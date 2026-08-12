@@ -3168,7 +3168,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - Added CombatPF to replace prototype overriding core Combat.
 - Added TokenPF to replace prototype overriding core Token.
 
-## 0.79.1
+## 0.79.1 - 2021-9-12
 
 ### Bug Fixes
 
@@ -3209,7 +3209,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Wild Shape's casts per day formula was incorrect (!283 by scapegoat57)
 
-## 0.79.0
+## 0.79.0 - 2021-8-21
 
 ### Changelog
 
@@ -3254,13 +3254,13 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - Added `.attack-notes`, `.effect-notes` and `.general-notes` classes to various notes in chat messages (!246 by mkahvi)
 - Uniform item size variables (!252 by mkahvi) (#733)
 
-## 0.78.18 (Hotfix)
+## 0.78.18 (Hotfix) - 2021-8-13
 
 ### Bug Fixes
 
 - Fixed an issue where unlabeled entity links could prevent sheets from opening
 
-## 0.78.17
+## 0.78.17 - 2021-8-12
 
 ### Bug Fixes
 
@@ -3299,7 +3299,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Updated the Chinese localization (thanks bnp800!)
 
-## 0.78.16
+## 0.78.16 - 2021-8-6
 
 ### Bug Fixes
 
@@ -3342,7 +3342,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - Updated Spanish localization (thanks Wharomaru Zhamal!)
 - Updated Italian localization (thanks Davide Mascaretti!)
 
-## 0.78.15
+## 0.78.15 - 2021-7-10
 
 ### Bug Fixes
 
@@ -3369,7 +3369,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Attack and effect notes could not be added to items from compendiums. Their existing notes were displayed incorrectly on chat cards.
 
-## 0.78.14 (Hotfix)
+## 0.78.14 (Hotfix) - 2021-7-3
 
 ### Localization
 
@@ -3384,7 +3384,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Added `flags.pf1.subject` to chat message data to know what it's about (thanks mkahvi!)
 
-## 0.78.13
+## 0.78.13 - 2021-7-2
 
 ### Bug Fixes
 
@@ -3407,13 +3407,13 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Most rollable functions on actor and items (such as `actor.rollAbilityTest` received an extra variable for their options: `chatMessage`, which is a boolean defaulting to true, which determines if a chat message should be created (thanks Michael Weisner!)
 
-## 0.78.12 (Hotfix)
+## 0.78.12 (Hotfix) - 2021-6-25
 
 ### Bug Fixes
 
 - The system could not load on certain server configurations (e.g. Forge hosting) (#909)
 
-## 0.78.11
+## 0.78.11 - 2021-6-25
 
 ### Bug Fixes
 
@@ -3436,7 +3436,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - The formula for Agile Maneuvers was changed in compliance with the nullish operator fix (see above), and will need to be adjusted or re-imported on any actors making use of it
 
-## 0.78.10
+## 0.78.10 - 2021-6-17
 
 ### Bug Fixes
 
@@ -3462,7 +3462,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - Most armor in the compendium didn't have an initial slot type set (#883)
 - Reimported Bestiaries with updated SBC. Missing ones will be added in future updates.
 
-## 0.78.9
+## 0.78.9 - 2021-6-12
 
 ### Bug Fixes
 
@@ -3477,13 +3477,13 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - Reduces memory usage of compendium browsers (at least client side, probably also partially server side)
 - Separated optional low-light vision multipliers on token configurations into dim and bright
 
-## 0.78.8 (hotfix)
+## 0.78.8 (hotfix) - 2021-6-6
 
 ### Bug Fixes
 
 - Attack rolls from unlinked tokens didn't work
 
-## 0.78.7
+## 0.78.7 - 2021-6-5
 
 ### Bug Fixes
 
@@ -3505,7 +3505,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Started using token UUIDs in chat cards (partially implements #868)
 
-## 0.78.6
+## 0.78.6 - 2021-6-1
 
 ### Bug Fixes
 
@@ -3529,7 +3529,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Update the Chinese localization (thanks bnp800!)
 
-## 0.78.5
+## 0.78.5 - 2021-5-25
 
 ### Bug Fixes
 
@@ -3551,7 +3551,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Changed the actor sheet's handling of feature types, enabling features of non-default types to be displayed.
 
-## 0.78.4
+## 0.78.4 - 2021-5-22
 
 ### Bug Fixes
 
@@ -3562,7 +3562,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 - Updated the French translation (thanks rectulo!)
 
-## 0.78.3
+## 0.78.3 - 2021-5-22
 
 ### Bug Fixes
 
@@ -3570,7 +3570,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - The bestiary browser wouldn't open
 - Bonus feats from changes were doubled on the total feat count
 
-## 0.78.2
+## 0.78.2 - 2021-5-21
 
 ### Bug Fixes
 
@@ -3579,7 +3579,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - Attacks for unlinked tokens were not working
 - ACP wasn't being subtracted from appropriate skill checks
 
-## 0.78.1
+## 0.78.1 - 2021-5-21
 
 ### Bug Fixes
 
@@ -3590,7 +3590,7 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 - Items with linked charges were behaving oddly
 - Token bars targeting charged items were incorrectly read-only
 
-## 0.78.0
+## 0.78.0 - 2021-5-20
 
 Initial release for Foundry 0.8.x
 
@@ -3598,7 +3598,7 @@ Initial release for Foundry 0.8.x
 
 - Added an option for low-light vision multiplier on tokens
 
-## 0.77.24
+## 0.77.24 - 2021-5-14
 
 ### Changelog
 
@@ -3638,7 +3638,7 @@ Initial release for Foundry 0.8.x
   - Spells: Admonishing Ray
 - Thanks to earlgrey, apetina, fadeshadow589, websterguy, Chris|Lyka, LePheel, SleepyWizard, and Mana!
 
-## 0.77.23
+## 0.77.23 - 2021-5-2
 
 ### Bug Fixes
 
@@ -3648,7 +3648,7 @@ Initial release for Foundry 0.8.x
 - Caster Level bonus increase incorrectly affected spell progression
 - Currency transfer of containers did not work as a player
 
-## 0.77.22
+## 0.77.22 - 2021-4-30
 
 ### Bug Fixes
 
@@ -3693,7 +3693,7 @@ Initial release for Foundry 0.8.x
 - Added a hook for activating and deactivating of conditions on actors keyed `pf1.toggleActorCondition`. See the system's GitLab wiki for more information.
 - Added `CurrencyTransfer.transfer` and `CurrencyTransfer.convert` to application API
 
-## 0.77.21
+## 0.77.21 - 2021-4-19
 
 ### Bug Fixes
 
@@ -3719,7 +3719,7 @@ Initial release for Foundry 0.8.x
 - The ItemPF methods `getItemDictionaryFlag` and `removeItemDictionaryFlag` defaulted to an empty object rather than an empty array, erroring out in certain cases (#761)
 - Setting a dictionary flag on an instance of ItemPF starting with numbers, but also containing alphabetical characters, incorrectly converted the value to a number (#763)
 
-## 0.77.20
+## 0.77.20 - 2021-4-5
 
 ### Bug Fixes
 
@@ -3730,7 +3730,7 @@ Initial release for Foundry 0.8.x
 - `@combat.round` was rarely refreshed (#738)
 - Dice So Nice settings were ignored for attack and damage rolls
 
-## 0.77.19
+## 0.77.19 - 2021-3-25
 
 ### Bug Fixes
 
@@ -3775,7 +3775,7 @@ Initial release for Foundry 0.8.x
 - Breath Weapon, Freedom's Call, Charmed Life and Stunning Fist had incorrect formula
 - Added back in similarly named class features that were automatically pruned
 
-## 0.77.18 (Hotfix)
+## 0.77.18 (Hotfix) - 2021-3-13
 
 ### Bug Fixes
 
@@ -3786,7 +3786,7 @@ Initial release for Foundry 0.8.x
 - Due to recent workflow changes, most PF1 classes will now need to be imported from `/systems/pf1/pf1.js`, instead of `/systems/pf1/modules/**/*.js`
   - Some modules referencing PF1 classes will need an update before they work again (many apologies)
 
-## 0.77.17
+## 0.77.17 - 2021-3-12
 
 ### Bug Fixes
 
@@ -3826,7 +3826,7 @@ Initial release for Foundry 0.8.x
 - Bestiaries were using incorrect sizeRoll arguments for non-medium monsters
 - Replaced some external links with compendium links for some races
 
-## 0.77.16
+## 0.77.16 - 2021-3-2
 
 ### Bug Fixes
 
@@ -3856,7 +3856,7 @@ Initial release for Foundry 0.8.x
 - Bestiaries were using incorrect sizeRoll arguments
 - Freedom's Call (class ability) was a free action
 
-## 0.77.15
+## 0.77.15 - 2021-2-27
 
 ### Bug Fixes
 
@@ -3914,7 +3914,7 @@ Initial release for Foundry 0.8.x
   - Manual intervention is required for pre-existing actors using these class features. Remove the previous class feature and re-add it from the feature compendium
 - Haste and Slow had their measure template radius fixed
 
-## 0.77.14 (Hotfix)
+## 0.77.14 (Hotfix) - 2021-2-20
 
 ### Bug Fixes
 
@@ -3923,13 +3923,13 @@ Initial release for Foundry 0.8.x
 - Show correct range label in item description sidebar
 - Change formulas could cause errors that were not properly handled
 
-## 0.77.13 (Hotfix)
+## 0.77.13 (Hotfix) - 2021-2-19
 
 ### Bug Fixes
 
 - Armor, shield and natural armor bonuses could double on unlinked tokens
 
-## 0.77.12 (Semi-hotfix)
+## 0.77.12 (Semi-hotfix) - 2021-2-19
 
 ### Bug Fixes
 
@@ -3941,13 +3941,13 @@ Initial release for Foundry 0.8.x
 - Added option to only show tooltips while Control is held
   - Similarly, without that option enabled, holding Control now hides tooltips
 
-## 0.77.11 (Hotfix)
+## 0.77.11 (Hotfix) - 2021-2-18
 
 ### Bug Fixes
 
 - Armor, shield and natural armor wasn't being applied to actors
 
-## 0.77.10
+## 0.77.10 - 2021-2-18
 
 ### Bug Fixes
 
@@ -3989,7 +3989,7 @@ Initial release for Foundry 0.8.x
 - Boar (Bestiary3) - Masterwork checked on attack
 - Spectre (Bestiary4) - Incorrect attacks
 
-## 0.77.9 (Hotfix)
+## 0.77.9 (Hotfix) - 2021-2-14
 
 ### Bug Fixes
 
@@ -4004,7 +4004,7 @@ Initial release for Foundry 0.8.x
 - The GM can now hold Shift to see tooltips from a player's perspective
 - All equipped armor is now shown in tooltips, rather than just the first piece of armor in the actor's inventory
 
-## 0.77.8
+## 0.77.8 - 2021-2-13
 
 ### Bug Fixes
 
@@ -4029,7 +4029,7 @@ Initial release for Foundry 0.8.x
 - Added a fairly robust (initial) tooltip system
 - Added `combat.round` to actor and item roll data
 
-## 0.77.7 (Hotfix)
+## 0.77.7 (Hotfix) - 2021-2-6
 
 ### Bug Fixes
 
@@ -4037,7 +4037,7 @@ Initial release for Foundry 0.8.x
 - Updating custom resources while only 1 bar was visible on the actor's tokens gave an error
 - Removing a class with links gave an error
 
-## 0.77.6
+## 0.77.6 - 2021-2-6
 
 ### Bug Fixes
 
@@ -4055,7 +4055,7 @@ Initial release for Foundry 0.8.x
 
 - Some lists are sorted by their localised strings now, e.g. conditions and languages (#390)
 
-## 0.77.5
+## 0.77.5 - 2021-2-4
 
 ### Bug Fixes
 
@@ -4068,7 +4068,7 @@ Initial release for Foundry 0.8.x
 - Encumbrance only took base strength into account
 - Damage breakdown tooltips on actor sheets didn't show correct ability bonus
 
-## 0.77.4 (Hotfix)
+## 0.77.4 (Hotfix) - 2021-2-3
 
 ### Bug Fixes
 
@@ -4078,7 +4078,7 @@ Initial release for Foundry 0.8.x
 - Unlinked tokens received incorrect information during migration processes
 - Critical hit multipliers were effectively always 2
 
-## 0.77.3
+## 0.77.3 - 2021-2-3
 
 ### Bug Fixes
 
@@ -4093,7 +4093,7 @@ Initial release for Foundry 0.8.x
 - Added tooltip display for attack damage formulas (thanks mkahvi!)
 - Added support for the module Drag Ruler by Stäbchenfisch
 
-## 0.77.2 (Hotfix)
+## 0.77.2 (Hotfix) - 2021-1-30
 
 ### Bug Fixes
 
@@ -4104,7 +4104,7 @@ Initial release for Foundry 0.8.x
 
 - Updated the Chinese localization (thanks bnp800!)
 
-## 0.77.1 (Hotfix)
+## 0.77.1 (Hotfix) - 2021-1-30
 
 ### Bug Fixes
 
@@ -4120,7 +4120,7 @@ Initial release for Foundry 0.8.x
 - Partial compatibility with Status Icon Counters module
   - Use right click to enable buff icons
 
-## 0.77.0
+## 0.77.0 - 2021-1-28
 
 ### Bug Fixes
 
@@ -4153,13 +4153,13 @@ Initial release for Foundry 0.8.x
   - actorRoll: (actor, type, id, options)
     - Types: skill, bab, cmb, cl, concentration, save, ability,
 
-## 0.76.13 (Hotfix)
+## 0.76.13 (Hotfix) - 2021-1-15
 
 ### Bug Fixes
 
 - Wound Tresholds was causing issues with actor variables if it wasn't initialized
 
-## 0.76.12
+## 0.76.12 - 2021-1-15
 
 ### Bug Fixes
 
@@ -4192,7 +4192,7 @@ Initial release for Foundry 0.8.x
 - Add context notes for initiative rolls and more specific attack rolls (thanks mkahvi!)
 - Changes now report the source of their warnings instead of just the warning
 
-## 0.76.11
+## 0.76.11 - 2020-12-24
 
 ### Bug Fixes
 
@@ -4206,14 +4206,14 @@ Initial release for Foundry 0.8.x
 
 - Updated the Chinese localization (thanks bnp800!)
 
-## 0.76.10 (Hotfix)
+## 0.76.10 (Hotfix) - 2020-12-20
 
 ### Bug Fixes
 
 - Changes to Specific Skills could only target Acrobatics
 - Items in containers could not be updated (#444)
 
-## 0.76.9
+## 0.76.9 - 2020-12-19
 
 ### Bug Fixes
 
@@ -4244,7 +4244,7 @@ Initial release for Foundry 0.8.x
 - Actor hit points can now go below -100 (#415)
 - Add text input for primary attack name (#413)
 
-## 0.76.8
+## 0.76.8 - 2020-12-12
 
 ### Bug Fixes
 
@@ -4276,7 +4276,7 @@ Initial release for Foundry 0.8.x
 
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 
-## 0.76.7
+## 0.76.7 - 2020-12-3
 
 ### Bug Fixes
 
@@ -4302,7 +4302,7 @@ Initial release for Foundry 0.8.x
 
 - Updated the German localization, due to the efforts of Nico Weichbrodt (many thanks!)
 
-## 0.76.6
+## 0.76.6 - 2020-11-27
 
 ### Bug Fixes
 
@@ -4319,7 +4319,7 @@ Initial release for Foundry 0.8.x
 
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 
-## 0.76.5
+## 0.76.5 - 2020-11-25
 
 ### Bug Fixes
 
@@ -4350,7 +4350,7 @@ Initial release for Foundry 0.8.x
 - Updated the German translation, due to the efforts of Nico Weichbrodt (many thanks!)
 - Updated the French translation, due to the efforts of rectulo (many thanks!)
 
-## 0.76.4 (Hotfix)
+## 0.76.4 (Hotfix) - 2020-11-21
 
 ### Bug Fixes
 
@@ -4367,7 +4367,7 @@ Initial release for Foundry 0.8.x
 
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 
-## 0.76.3
+## 0.76.3 - 2020-11-21
 
 ### Bug Fixes
 
@@ -4383,7 +4383,7 @@ Initial release for Foundry 0.8.x
 - Improve actor sheet rendering performance
 - Traits on the attributes page on actor sheets have improved visibility on the interface
 
-## 0.76.2
+## 0.76.2 - 2020-11-19
 
 ### Bug Fixes (Hotfix)
 
@@ -4394,7 +4394,7 @@ Initial release for Foundry 0.8.x
 - Show the item's name in its deletion confirmation dialog title (#363)
 - Added an attacks section to the NPC Lite sheet
 
-## 0.76.1
+## 0.76.1 - 2020-11-18
 
 ### Changelog
 
@@ -4406,7 +4406,7 @@ Initial release for Foundry 0.8.x
 - Change priorities now take precedence over change target, in terms of when they are processed (fixes #309)
 - Improved domain/school spell slots by adding a field for specifying allowed domain slots per spell level (#339)
 
-## 0.76.0
+## 0.76.0 - 2020-11-17
 
 ### Bug Fixes
 
@@ -4431,7 +4431,7 @@ Initial release for Foundry 0.8.x
 - Updated the German localization, due to the efforts of Nico Weichbrodt (many thanks!)
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 
-## 0.75.13
+## 0.75.13 - 2020-11-13
 
 ### Bug Fixes
 
@@ -4448,7 +4448,7 @@ Initial release for Foundry 0.8.x
 
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 
-## 0.75.12
+## 0.75.12 - 2020-11-12
 
 ### Bug Fixes
 
@@ -4468,7 +4468,7 @@ Initial release for Foundry 0.8.x
 
 - Implement ChatMessagePF#itemSource to retrieve message's linked item
 
-## 0.75.11
+## 0.75.11 - 2020-11-11
 
 ### Bug Fixes
 
@@ -4489,7 +4489,7 @@ Initial release for Foundry 0.8.x
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 - Updated the Italian localization, due to the efforts of Marco (many thanks!)
 
-## 0.75.10
+## 0.75.10 - 2020-11-9
 
 ### Bug Fixes
 
@@ -4505,7 +4505,7 @@ Initial release for Foundry 0.8.x
 
 - Add compatibility with FoundryVTT 0.7.6
 
-## 0.75.9
+## 0.75.9 - 2020-11-6
 
 ### Bug Fixes
 
@@ -4519,7 +4519,7 @@ Initial release for Foundry 0.8.x
 - Introduces a tab on actor sheets for settings
   - Made spellbooks selectable on the settings tab
 
-## 0.75.8
+## 0.75.8 - 2020-11-5
 
 ### Bug Fixes
 
@@ -4544,7 +4544,7 @@ Initial release for Foundry 0.8.x
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 - Updated the French localization, due to the efforts of rectulo (many thanks!)
 
-## 0.75.7
+## 0.75.7 - 2020-10-28
 
 ### Bug Fixes
 
@@ -4567,7 +4567,7 @@ Initial release for Foundry 0.8.x
 
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 
-## 0.75.6
+## 0.75.6 - 2020-10-23
 
 ### Bug Fixes
 
@@ -4585,7 +4585,7 @@ Initial release for Foundry 0.8.x
 
 - Redid the inner workings of changes slightly, allowing them to be valid classes
 
-## 0.75.5
+## 0.75.5 - 2020-10-22
 
 ### Bug Fixes
 
@@ -4608,7 +4608,7 @@ Initial release for Foundry 0.8.x
 
 - Update the German translation, due to the efforts of Nico Weichbrodt (many thanks!)
 
-## 0.75.4
+## 0.75.4 - 2020-10-19
 
 ### Bug Fixes
 
@@ -4621,7 +4621,7 @@ Initial release for Foundry 0.8.x
 - The rest option now has an extra selector for the amount of hours you want to rest
 - Made conditional modifiers which target damage have a text field for damage type
 
-## 0.75.3
+## 0.75.3 - 2020-10-18
 
 ### Bug Fixes
 
@@ -4647,7 +4647,7 @@ Initial release for Foundry 0.8.x
 - Added the hook event `actorRest`, which is called when an actor uses the Rest option on its sheet
   - Returning `false` from within a function assigned to this hook will prevent the (default) benefits from resting
 
-## 0.75.2
+## 0.75.2 - 2020-10-15
 
 ### Bug Fixes
 
@@ -4655,7 +4655,7 @@ Initial release for Foundry 0.8.x
 - Spell Resistance wasn't working
 - Actor sheets didn't update until a page refresh on Foundry 0.6.6
 
-## 0.75.1 (Hotfix)
+## 0.75.1 (Hotfix) - 2020-10-14
 
 ### Bug Fixes
 
@@ -4665,7 +4665,7 @@ Initial release for Foundry 0.8.x
 
 - Add button to open the race compendium browser from an actor sheet if it has no race
 
-## 0.75.0
+## 0.75.0 - 2020-10-14
 
 ### Bug Fixes
 
@@ -4681,7 +4681,7 @@ Initial release for Foundry 0.8.x
 - Improve health styling on actor sheets
 - Improve ability score styling
 
-## 0.74.11
+## 0.74.11 - 2020-10-13
 
 ### Bug Fixes
 
@@ -4704,7 +4704,7 @@ Initial release for Foundry 0.8.x
 - Updated the Chinese localization, due to the efforts of bnp800 (many thanks!)
 - Updated the German localization, due to the efforts of Nico Weichbrodt (many thanks!)
 
-## 0.74.10
+## 0.74.10 - 2020-10-8
 
 ### Bug Fixes
 
@@ -4724,7 +4724,7 @@ Initial release for Foundry 0.8.x
 - Updated the French translation, due to the efforts of rectulo (many thanks!)
 - Updated the German translation, due to the efforts of Nico Weichbrodt (many thanks!)
 
-## 0.74.9
+## 0.74.9 - 2020-10-2
 
 ### Bug Fixes
 
@@ -4740,7 +4740,7 @@ Initial release for Foundry 0.8.x
 - Hovering over a speed type on an actor's sheet now shows what sources it's all from
 - Improved the style of list header icons (such as those from an actor's inventory tab)
 
-## 0.74.8
+## 0.74.8 - 2020-9-30
 
 ### Bug Fixes
 
@@ -4755,7 +4755,7 @@ Initial release for Foundry 0.8.x
 - Turn 'yes' and 'no' labels on actors' inventories for identified, carried and equipped statuses of items to icons
 - Added a tooltip for speed, showing variables to use in roll formulas
 
-## 0.74.7
+## 0.74.7 - 2020-9-29
 
 ### Bug Fixes
 
@@ -4774,7 +4774,7 @@ Initial release for Foundry 0.8.x
 - Items and skills lists on actor sheets now show hover feedback
 - Removed the notes next to skills on an actor's skill page to clear up space (and they were redundant with change items)
 
-## 0.74.6
+## 0.74.6 - 2020-9-25
 
 ### Bug Fixes
 
@@ -4789,7 +4789,7 @@ Initial release for Foundry 0.8.x
 - Buffs and conditions are now shown as icons on tokens (unless turned off by a world setting)
 - Added conditions to actors without mechanical benefits
 
-## 0.74.5
+## 0.74.5 - 2020-9-23
 
 ### Bug Fixes
 
@@ -4808,20 +4808,20 @@ Initial release for Foundry 0.8.x
 - Added a note to attacks for charged items telling how many charges are left after the attack
 - Added a new option to weapon attacks to tell how it's held, which interacts with power attacks
 
-## 0.74.4 (Hotfix)
+## 0.74.4 (Hotfix) - 2020-9-17
 
 ### Bug Fixes
 
 - Certain rolls (like skill rolls) didn't work in Foundry 0.6.6
 
-## 0.74.3 (Hotfix)
+## 0.74.3 (Hotfix) - 2020-9-17
 
 ### Bug Fixes
 
 - Attacks without ammo didn't work
 - DC showed as 0 on spell attack cards
 
-## 0.74.2 (Hotfix)
+## 0.74.2 (Hotfix) - 2020-9-17
 
 ### Bug Fixes
 
@@ -4832,7 +4832,7 @@ Initial release for Foundry 0.8.x
 
 - Sped up attacks using ammo
 
-## 0.74.1 (Initial FoundryVTT 0.7.2 support)
+## 0.74.1 (Initial FoundryVTT 0.7.2 support) - 2020-9-17
 
 ### Bug Fixes
 
@@ -4847,7 +4847,7 @@ Initial release for Foundry 0.8.x
 - Added the ability to drag and drop skills, bab, cmb, defenses, concentration and caster level from an actor's sheet to the macro hotbar to quickly create a macro for it
 - Added a new link type for attacks: ammunition
 
-## 0.74.0
+## 0.74.0 - 2020-9-8
 
 ### Bug Fixes
 
@@ -4867,7 +4867,7 @@ Initial release for Foundry 0.8.x
 - Add compendium filter to compendium browsers
 - Remove the possibility of critically hitting for attacks with a critical multiplier of 1
 
-## 0.73.8
+## 0.73.8 - 2020-9-3
 
 ### Bug Fixes
 
@@ -4884,7 +4884,7 @@ Initial release for Foundry 0.8.x
 - Added field to change the base dice used for attack rolls in attack roll dialogs, due to the efforts of Ethaks (many thanks!)
 - Added a checkbox to enable a buff from the buff's sheet
 
-## 0.73.7
+## 0.73.7 - 2020-8-23
 
 ### Bug Fixes
 
@@ -4900,7 +4900,7 @@ Initial release for Foundry 0.8.x
 
 - Linked class abilities to classes, due to the efforts of holyplankton (many thanks!)
 
-## 0.73.6 (Hotfix)
+## 0.73.6 (Hotfix) - 2020-8-20
 
 ### Bug Fixes
 
@@ -4911,7 +4911,7 @@ Initial release for Foundry 0.8.x
 
 - Added support for spell points
 
-## 0.73.5
+## 0.73.5 - 2020-8-19
 
 ### Bug Fixes
 
@@ -4925,13 +4925,13 @@ Initial release for Foundry 0.8.x
 
 - Improved spellbook accessability
 
-## 0.73.4 (Hotfix)
+## 0.73.4 (Hotfix) - 2020-8-15
 
 ### Bug Fixes
 
 - Re-enabled system migration
 
-## 0.73.3
+## 0.73.3 - 2020-8-15
 
 ### Bug Fixes
 
@@ -4947,7 +4947,7 @@ Initial release for Foundry 0.8.x
 - Added a new item link type for classes, which automatically adds class abilities at certain levels
 - Added Caster Level and Concentration context notes
 
-## 0.73.2
+## 0.73.2 - 2020-8-8
 
 ### Bug Fixes
 
@@ -4959,7 +4959,7 @@ Initial release for Foundry 0.8.x
 
 - Added sample macro for creating a loot sheet from one or more tokens
 
-## 0.73.1
+## 0.73.1 - 2020-8-6
 
 ### Bug Fixes
 
@@ -4970,7 +4970,7 @@ Initial release for Foundry 0.8.x
 
 - Added the `template` property to chat card metadata (for use by module/macro developers)
 
-## 0.73
+## 0.73 - 2020-8-5
 
 ### Bug Fixes
 
@@ -4994,7 +4994,7 @@ Initial release for Foundry 0.8.x
   - Due to the way damage handling has changed, the variable `@critMult` may no longer be required, and old formulas will need to be changed
   - This also makes the last parameter on `sizeRoll` obsolete, though it won't do harm to leave it in (for now, at least)
 
-## 0.72.1
+## 0.72.1 - 2020-8-2
 
 ### Bug Fixes
 
@@ -5007,7 +5007,7 @@ Initial release for Foundry 0.8.x
 - You can now drop world or compendium entities onto items' attack, effect and change notes to create a link to them
 - Added a feat tracking interface from the feat tab on actor sheets
 
-## 0.72
+## 0.72 - 2020-8-2
 
 ### Bug Fixes
 
@@ -5024,7 +5024,7 @@ Initial release for Foundry 0.8.x
 - Added base ability scores and modifiers which are unaffected by changes except for the modifiers 'Untyped (Permanent)', 'Racial', 'Trait' and 'Base'
   - These can be accessed for formulas by writing something like `@abilities.str.base` or `@abilities.wis.baseMod` (see ability score tooltips as well)
 
-## 0.71
+## 0.71 - 2020-8-1
 
 ### Bug Fixes
 
@@ -5042,7 +5042,7 @@ Initial release for Foundry 0.8.x
   - Internally, the base speeds as entered on the front page of an actor sheet is used as a change with the appropriate target, a 'Base' modifier, an '=' operator and a priority of 1000
 - Added the ability to assign a sound effect to attacks, which will be fired upon showing the message for it
 
-## 0.701
+## 0.701 - 2020-7-28
 
 ### Bug Fixes
 
@@ -5054,7 +5054,7 @@ Initial release for Foundry 0.8.x
 - Added more class abilities, due to the efforts of holyplankton (many thanks!)
 - Updated the Ultimate Equipment roll tables, due to the efforts of Iron (many thanks!)
 
-## 0.7
+## 0.7 - 2020-7-24
 
 ### Bug Fixes
 
@@ -5074,7 +5074,7 @@ Initial release for Foundry 0.8.x
 - Add client-side setting for quick rolling items
 - Skills which require training and have no ranks are now displayed in a lighter shade
 
-## 0.69
+## 0.69 - 2020-7-21
 
 ### Bug Fixes
 
@@ -5094,7 +5094,7 @@ Initial release for Foundry 0.8.x
 - Buttons for saving throws on chat cards will now roll saving throws for all selected tokens
 - Added chat card buttons for applying half damage/healing
 
-## 0.68
+## 0.68 - 2020-7-21
 
 ### Bug Fixes
 
@@ -5108,7 +5108,7 @@ Initial release for Foundry 0.8.x
 - Improved actor sheets in regards to scrollable areas
 - Improved load speeds of compendium browsers
 
-## 0.67
+## 0.67 - 2020-7-18
 
 ### Bug Fixes
 
@@ -5122,7 +5122,7 @@ Initial release for Foundry 0.8.x
 - Made critical hits more compact in chat
 - Added an Italian translation, due to the efforts of Marco (many thanks!)
 
-## 0.66
+## 0.66 - 2020-7-17
 
 ### Bug Fixes
 
@@ -5136,7 +5136,7 @@ Initial release for Foundry 0.8.x
 - Added mythic paths, due to the efforts of ManaHime (many thanks!)
 - Show at-will status instead of spell uses in spellbooks for at-will useable spells
 
-## 0.65
+## 0.65 - 2020-7-13
 
 ### Bug Fixes
 
@@ -5150,7 +5150,7 @@ Initial release for Foundry 0.8.x
 - You can now choose how many charges charged items cost to use
 - Consumables and attacks can now have items linked to them to share charges
 
-## 0.64
+## 0.64 - 2020-7-9
 
 ### Bug Fixes
 
@@ -5167,7 +5167,7 @@ Initial release for Foundry 0.8.x
 - Added more class abilities, due to the efforts of holyplankton (many thanks!)
 - Added a class compendium browser
 
-## 0.63
+## 0.63 - 2020-7-7
 
 ### Bug Fixes
 
@@ -5178,7 +5178,7 @@ Initial release for Foundry 0.8.x
 - Sizes for measure templates on items are now formulas, rather than static numbers
 - Added an option for a custom experience track
 
-## 0.627
+## 0.627 - 2020-7-6
 
 ### Changelog
 
@@ -5190,7 +5190,7 @@ Initial release for Foundry 0.8.x
 - Actor sheets couldn't be opened in FoundryVTT 0.6.5
 - Changing the type of change the first time around had a delay of being applied until the next change to the item
 
-## 0.626
+## 0.626 - 2020-7-4
 
 ### Changelog
 
@@ -5198,13 +5198,13 @@ Initial release for Foundry 0.8.x
   - The individual entries of the bestiary are missing some info, so it's probably best to use them as a base only
 - Added a lot more class abilities, due to the efforts of holyplankton (many thanks!)
 
-## 0.625
+## 0.625 - 2020-7-3
 
 ### Bug Fixes
 
 - Spells were not updating since 0.624
 
-## 0.624
+## 0.624 - 2020-7-3
 
 ### Bug Fixes
 
@@ -5218,7 +5218,7 @@ Initial release for Foundry 0.8.x
 - Added a loading bar when opening compendium browsers
 - Adam added an initial version of a Wild Shape sample macro (many thanks!)
 
-## 0.623
+## 0.623 - 2020-6-28
 
 ### Bug Fixes
 
@@ -5227,7 +5227,7 @@ Initial release for Foundry 0.8.x
 - The Distribute XP macro sometimes wasn't correctly adding xp to characters
 - Negative dexterity wasn't being added to FF AC
 
-## 0.622
+## 0.622 - 2020-6-26
 
 ### Bug Fixes
 
@@ -5240,14 +5240,14 @@ Initial release for Foundry 0.8.x
 
 - Add button to duplicate an item on an actor
 
-## 0.621
+## 0.621 - 2020-6-25
 
 ### Bug Fixes
 
 - Items compendium was empty since v0.62
 - Races compendium items' changes were empty since v0.62
 
-## 0.62
+## 0.62 - 2020-6-25
 
 ### Bug Fixes
 
@@ -5264,7 +5264,7 @@ Initial release for Foundry 0.8.x
 - holyplankton created a compendium for creature templates (many thanks!)
 - Added a priority field to item changes
 
-## 0.61
+## 0.61 - 2020-6-21
 
 ### Bug Fixes
 
@@ -5278,7 +5278,7 @@ Initial release for Foundry 0.8.x
 - Added a new item link type: charge sharing (only for features for now)
 - Added a point buy calculator to actor sheets
 
-## 0.601
+## 0.601 - 2020-6-14
 
 ### Bug Fixes
 
@@ -5292,7 +5292,7 @@ Initial release for Foundry 0.8.x
 
 - Improved visibility of saving throw DCs on attack and spell chat cards
 
-## 0.6
+## 0.6 - 2020-6-13
 
 ### Bug Fixes
 
@@ -5309,7 +5309,7 @@ Initial release for Foundry 0.8.x
 - Marc Robinson added Rapid Shot and Point-blank Shot to attack dialogs (many thanks!)
 - rectulo updated the French translation (many thanks!)
 
-## 0.561
+## 0.561 - 2020-6-6
 
 ### Bug Fixes
 
@@ -5319,7 +5319,7 @@ Initial release for Foundry 0.8.x
 
 - Added fields for damage that's only applied on critical hits
 
-## 0.56
+## 0.56 - 2020-6-5
 
 ### Bug Fixes
 
@@ -5338,7 +5338,7 @@ Initial release for Foundry 0.8.x
 
 - Class items now use 'data.level' instead of 'data.levels', to be in sync with the internal data of buff levels
 
-## 0.551
+## 0.551 - 2020-5-30
 
 ### Bug Fixes
 
@@ -5354,7 +5354,7 @@ Initial release for Foundry 0.8.x
 - Added Lo's item compendium (many thanks!)
 - holyplankton added a bunch of races (many thanks!)
 
-## 0.55
+## 0.55 - 2020-5-29
 
 ### Bug Fixes
 
@@ -5370,7 +5370,7 @@ Initial release for Foundry 0.8.x
 - You can now easily select what ability score affects your hit points and saving throws
 - Added an option to preload compendiums
 
-## 0.54
+## 0.54 - 2020-5-22
 
 ### Bug Fixes
 
@@ -5384,7 +5384,7 @@ Initial release for Foundry 0.8.x
 - You can now add features to the token quickbar
 - The modifier key to show an item from the macro bar, rather than using the item, has been changed from Shift to Control
 
-## 0.53
+## 0.53 - 2020-5-20
 
 ### Bug Fixes
 
@@ -5401,7 +5401,7 @@ Initial release for Foundry 0.8.x
 - A spell resistance table is no longer shown on defense chat entries for creatures without spell resistance
 - Dan Gomme greatly improved the PF1 style measure templates (many thanks!)
 
-## 0.52
+## 0.52 - 2020-5-17
 
 ### Bug Fixes
 
@@ -5416,7 +5416,7 @@ Initial release for Foundry 0.8.x
 
 - Effect Notes (on attacks and spells) are now added to each individual attack roll, rather than once in the whole (full-round) attack
 
-## 0.51
+## 0.51 - 2020-5-11
 
 ### Bug Fixes
 
@@ -5429,7 +5429,7 @@ Initial release for Foundry 0.8.x
 - Added a rest option to actors which will automatically heal hit point and ability score damage, as well as restore daily uses of items, features, attacks, spells and spellbooks
 - Measure template previews now highlight the grid they affect
 
-## 0.5
+## 0.5 - 2020-5-10
 
 ### Bug Fixes
 
@@ -5444,7 +5444,7 @@ Initial release for Foundry 0.8.x
 - Added a few more bestiary entries
 - Edited the Award XP sample macro to add an option for distributing experience evenly among those selected
 
-## 0.44
+## 0.44 - 2020-5-7
 
 ### Bug Fixes
 
@@ -5459,13 +5459,13 @@ Initial release for Foundry 0.8.x
 - Added mechanism to automatically deduct spell uses
 - Added sample macro to award experience points
 
-## 0.431
+## 0.431 - 2020-5-6
 
 ### Changelog
 
 - Now pre-processes the `sizeRoll` function, which gives the ability to show the die you rolled as a result
 
-## 0.43
+## 0.43 - 2020-5-6
 
 ### Bug Fixes
 
@@ -5480,7 +5480,7 @@ Initial release for Foundry 0.8.x
 - Added feat tags and a feat compendium browser
 - Added context note options for all attack and damage rolls to items with changes
 
-## 0.42
+## 0.42 - 2020-5-5
 
 ### Bug Fixes
 
@@ -5494,7 +5494,7 @@ Initial release for Foundry 0.8.x
 - Turned certain dice rolls (such as skills and saving throws, but not attacks) into actual Roll type messages again, meaning they will work with modules that rely on that data (such as BubbleRolls)
 - Dorgendubal added quick attacks to tokens (many thanks!)
 
-## 0.411
+## 0.411 - 2020-5-3
 
 ### Bug Fixes
 
@@ -5505,7 +5505,7 @@ Initial release for Foundry 0.8.x
 - Dorgendubal added initial support for the metric system (many thanks!)
 - Moved defense tab on character and npc sheets
 
-## 0.41
+## 0.41 - 2020-5-2
 
 ### Bug Fixes
 
@@ -5520,7 +5520,7 @@ Initial release for Foundry 0.8.x
 - A lot of feats were updated (thanks, @Og and @Krise !)
 - Added 3 creatures to the bestiary
 
-## 0.4
+## 0.4 - 2020-5-1
 
 ### Changelog
 
@@ -5536,14 +5536,14 @@ Initial release for Foundry 0.8.x
 - Spells dropped on an actor's sheet now start out belonging to the currently open spellbook
 - Hovering over certain attributes on character sheets now shows a tooltip, where previously the intent was completely hidden (such as with alignment, deity, temp hp, etc.)
 
-## 0.361
+## 0.361 - 2020-4-30
 
 ### Bug Fixes
 
 - Automated HP calculation was not being done properly past level 2
 - Identified weapon names were being forgotten
 
-## 0.36
+## 0.36 - 2020-4-30
 
 ### Bug Fixes
 
@@ -5561,7 +5561,7 @@ Initial release for Foundry 0.8.x
 - @Grenadier added the Wounds and Vigor optional rules system (many thanks!)
 - @Grenadier changed automatic hit point calculation to be slightly higher (acknowledge the fact that there's no 0 on a dice) (many thanks!)
 
-## 0.35
+## 0.35 - 2020-4-28
 
 ### Bug Fixes
 
@@ -5576,7 +5576,7 @@ Initial release for Foundry 0.8.x
   - Updated creatures in the bestiary to use darkvision instead of bright vision
 - @Dorgendubal and @rectulo improved the French translation (many thanks!)
 
-## 0.34
+## 0.34 - 2020-4-26
 
 ### Bug Fixes
 
@@ -5592,7 +5592,7 @@ Initial release for Foundry 0.8.x
   - The old spells compendium is replaced
   - The spells all have a generic icon, and a lot of them don't have a damage formula or template yet when they could make use of one
 
-## 0.33
+## 0.33 - 2020-4-25
 
 ### Changelog
 
@@ -5604,7 +5604,7 @@ Initial release for Foundry 0.8.x
 - Merged the Armor, Weapons and Magic Items compendium into a single compendium
 - Added a bunch of entries to the following compendiums: bestiary, spells and items
 
-## 0.32
+## 0.32 - 2020-4-21
 
 ### Bug Fixes
 
@@ -5624,13 +5624,13 @@ Initial release for Foundry 0.8.x
   - When using the attack or spell, you get an option on whether you want to automatically insert the template
 - Add option to ignore arcane spell failure, on a per-spellbook basis
 
-## 0.311
+## 0.311 - 2020-4-20
 
 ### Bug Fixes
 
 - Character sheet glitch with incorrect class type set
 
-## 0.31
+## 0.31 - 2020-4-20
 
 ### Bug Fixes
 
@@ -5643,19 +5643,19 @@ Initial release for Foundry 0.8.x
 - Shows a warning on character sheets without a class, indicating that some attributes require one
 - Add option for natural attacks on whether it's a primary or secondary attack, and apply penalties as appropriate
 
-## 0.302
+## 0.302 - 2020-4-18
 
 ### Bug Fixes
 
 - Error with actor sheets in certain circumstances, causing them to not update
 
-## 0.301
+## 0.301 - 2020-4-17
 
 ### Changelog
 
 - Increased the compatible core version so that it works with FoundryVTT 0.5.5
 
-## 0.3
+## 0.3 - 2020-4-17
 
 ### Bug Fixes
 
@@ -5669,7 +5669,7 @@ Initial release for Foundry 0.8.x
 - Add a german translation (thanks, arwec!)
 - Add a french translation (thanks, rectulo!)
 
-## 0.26
+## 0.26 - 2020-4-15
 
 ### Bug Fixes
 
@@ -5683,7 +5683,7 @@ Initial release for Foundry 0.8.x
 - Add power attack option to attack rolls, and show their dialog by default (shift-click or right-click to circumvent dialog)
 - Add world setting to change low-light vision behaviour for players
 
-## 0.25
+## 0.25 - 2020-4-13
 
 ### Bug Fixes
 
@@ -5695,7 +5695,7 @@ Initial release for Foundry 0.8.x
 - Generate spell descriptions automatically (will require some re-editing of spells)
 - Updated spells compendium to reflect spell changes
 
-## 0.24
+## 0.24 - 2020-4-10
 
 ### Bug Fixes
 
@@ -5708,13 +5708,13 @@ Initial release for Foundry 0.8.x
 - Add lite version of the NPC sheet, which is meant to be used alongside an NPC stat block, and only shows the bare minimum
 - Added a bunch of feats to their compendium, thanks to Amakiir (some icons still missing, for now)
 
-## 0.23.2 (Shameful Emergency Update 2)
+## 0.23.2 (Shameful Emergency Update 2) - 2020-4-7
 
 ### Bug Fixes
 
 - Certain actor data not updating
 
-## 0.23.1 (Emergency Update)
+## 0.23.1 (Emergency Update) - 2020-4-6
 
 ### Bug Fixes
 
@@ -5722,7 +5722,7 @@ Initial release for Foundry 0.8.x
 - Saving throw butons on efense chat cards for unlinked tokens not working
 - Certain actor data not updating
 
-## 0.23
+## 0.23 - 2020-4-6
 
 ### Bug Fixes
 
@@ -5750,7 +5750,7 @@ Initial release for Foundry 0.8.x
 - A slight performance increase in actor and owned item sheets
 - Remove sound effect from showing defenses
 
-## 0.22
+## 0.22 - 2020-4-3
 
 ### Bug Fixes
 
@@ -5766,7 +5766,7 @@ Initial release for Foundry 0.8.x
   - Common Buffs
 - Add macro'able function to show an actor's defenses as a chatlog (game.pf1.rollDefenses()) (see [documentation](https://furyspark.gitlab.io/foundryvtt-pathfinder1-doc/advanced/macros/))
 
-## 0.21
+## 0.21 - 2020-4-1
 
 ### Bug Fixes
 
@@ -5779,7 +5779,7 @@ Initial release for Foundry 0.8.x
 
 - Add a button to show static defenses
 
-## 0.2002
+## 0.2002 - 2020-4-1
 
 ### Changelog
 
