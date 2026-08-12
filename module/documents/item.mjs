@@ -1774,10 +1774,10 @@ export class ItemPF extends foundry.documents.Item {
 
     const enrichOptions = {
       ...options,
-      custom: false,
-      rolls: false,
-      links: false,
-      documents: false,
+      custom: true,
+      rolls: false, // TODO: True for chat message embeds?
+      links: true, // hyperlinks
+      documents: true, // @UUIDs
       secrets: false,
     };
 
