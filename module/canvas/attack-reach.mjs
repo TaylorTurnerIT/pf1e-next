@@ -107,6 +107,10 @@ class RangeHighlight {
   }
 
   dispose() {
+    this[Symbol.dispose]();
+  }
+
+  [Symbol.dispose]() {
     this.clear();
 
     this.layer = undefined;
@@ -197,8 +201,8 @@ class GridlessHighlight extends RangeHighlight {
   /** @type {Point | undefined} */
   #center;
 
-  dispose() {
-    super.dispose();
+  [Symbol.dispose]() {
+    super[Symbol.dispose]();
 
     this.#rangeStops = undefined;
     this.#center = undefined;
@@ -360,8 +364,8 @@ class SquareGridHighlight extends GridHighlight {
     };
   }
 
-  dispose() {
-    super.dispose();
+  [Symbol.dispose]() {
+    super[Symbol.dispose]();
 
     this.gridAlt = undefined;
   }

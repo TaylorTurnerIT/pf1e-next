@@ -155,6 +155,10 @@ class Log {
   }
 
   dispose() {
+    this[Symbol.dispose]();
+  }
+
+  [Symbol.dispose]() {
     this.#stream.end();
   }
 }
@@ -476,7 +480,8 @@ async function startPrompt() {
 
 initData();
 readLog();
-const log = new Log();
+
+using log = new Log();
 
 try {
   const action = await startPrompt();
@@ -488,5 +493,3 @@ catch (err) {
   if (err.name !== "ExitPromptError") throw err;
   console.log("Aborted!");
 }
-
-log.dispose();
