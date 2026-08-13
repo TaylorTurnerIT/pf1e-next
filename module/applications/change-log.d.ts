@@ -33,6 +33,8 @@ declare module "./change-log.mjs" {
   };
 
   interface ChangeLog {
+    constructor: typeof ChangeLog;
+
     _versions: Map<string, VersionInfo>;
   }
 }

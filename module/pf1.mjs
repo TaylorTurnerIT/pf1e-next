@@ -639,8 +639,7 @@ Hooks.once("ready", async () => {
     const v = game.settings.get("pf1", "changelogVersion");
 
     if (foundry.utils.isNewerVersion(game.system.version, v)) {
-      const app = new pf1.applications.ChangeLog({ lastVersion: true });
-      app.render(true);
+      new pf1.applications.ChangeLog().render(true);
       game.settings.set("pf1", "changelogVersion", game.system.version);
     }
   }

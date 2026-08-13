@@ -18,6 +18,8 @@ export function slideUp(elem, options = {}) {
 
   if (options.remove) elem.inert = true;
 
+  elem.style.overflow = "hidden"; // Don't overlap collpsing contents
+
   const animation = elem.animate(
     [
       { height: `${height}px`, opacity: 1 },
@@ -31,7 +33,8 @@ export function slideUp(elem, options = {}) {
 
   animation.finished.then(() => {
     if (options.remove) elem.remove();
-    else elem.style.display = "none";
+    else if (options.hide) elem.style.display = "none";
+    elem.style.overflow = "";
   });
 
   return animation;
@@ -47,13 +50,13 @@ export function slideUp(elem, options = {}) {
  * @returns {Animation} - Resulting animation
  */
 export function slideDown(elem, options = {}) {
-  elem.style.display = "flex"; // Hitches without
-  if (options.parent) {
-    options.parent.append(elem);
-  }
+  elem.style.display = ""; // Undo any display:none
+  elem.style.height = "auto";
 
   const height = elem.scrollHeight;
-  if (options.animate === false) options.duration = 0;
+
+  if (options.animate === false)
+    options.duration = 0;
 
   const anim = elem.animate(
     [
@@ -67,7 +70,7 @@ export function slideDown(elem, options = {}) {
   );
 
   anim.finished.then(() => {
-    elem.style.display = "";
+    elem.style.height = "";
   });
 
   return anim;

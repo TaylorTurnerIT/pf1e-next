@@ -1,7 +1,7 @@
 <aside class="sidebar">
   {{#each versions}}
   <div class="version-group {{#if active}}expanded{{/if}}" data-version="{{major}}">
-    <div class="version-header" data-action="toggleGroup">
+    <div class="version-header" data-action="toggleGroup" data-version="{{major}}">
       <div class="version-title">
         {{#if major}}
           {{localize "PF1.Application.Changelog.Version" version=major}}
@@ -11,7 +11,7 @@
       </div>
       <i class="fa-solid fa-chevron-down" inert></i>
     </div>
-    <ul class="version-list tabs">
+    <ul class="version-list tabs" data-version="{{major}}">
       {{#each minors}}
       <li class="version {{#if active}}active{{/if}}"
         data-action="tab" data-tab="{{version}}" data-group="versions">

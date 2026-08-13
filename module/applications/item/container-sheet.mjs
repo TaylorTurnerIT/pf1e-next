@@ -602,7 +602,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       });
 
       const summary = div.firstElementChild;
-      await pf1.utils.dom.slideDown(summary, { animate: animation, parent: elem }).finished;
+      elem.append(summary);
+      await pf1.utils.dom.slideDown(summary, { animate: animation }).finished;
     }
   }
 

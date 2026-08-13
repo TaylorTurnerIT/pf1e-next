@@ -7,10 +7,24 @@
     </h2>
     <div class='url'>{{error.url}}</div>
   {{else}}
-    <h1 class="title">
-      <span class="version">{{vi.version.label}}</span>
-      <span class="date">{{vi.date.label}}</span>
-    </h1>
+    <header>
+      <h1 class="title">
+        <span class="version">
+          <div class="version-cycle">
+            <a {{#if vi.version.next}}data-action="tab" data-tab="{{vi.version.next}}" data-group="versions" data-tooltip-text="{{vi.version.next}}" data-tooltip-direction="LEFT"{{/if}}><i class="fa-solid fa-chevron-up" inert></i></a>
+            <a {{#if vi.version.prev}}data-action="tab" data-tab="{{vi.version.prev}}" data-group="versions" data-tooltip-text="{{vi.version.prev}}" data-tooltip-direction="LEFT"{{/if}}><i class="fa-solid fa-chevron-down" inert></i></a>
+          </div>
+          {{~vi.version.label~}}
+        </span>
+
+        <span class="date">{{vi.date.label}}</span>
+      </h1>
+
+      {{#if vi.subtitle}}
+      <h5 class="subtitle">{{vi.subtitle}}</h5>
+      {{/if}}
+    </header>
+
     <div class="content">
       {{{vi.content}}}
     </div>

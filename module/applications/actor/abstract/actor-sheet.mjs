@@ -1896,13 +1896,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (configEl.classList.contains(toggleCss)) {
       this._hiddenElems[sectionId] = false;
-
-      await pf1.utils.dom.slideDown(configEl).finished;
       configEl.classList.remove(toggleCss);
+      pf1.utils.dom.slideDown(configEl);
     }
     else {
       this._hiddenElems[sectionId] = true;
-
       await pf1.utils.dom.slideUp(configEl).finished;
       configEl.classList.add(toggleCss);
     }
@@ -2220,7 +2218,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       });
 
       const summary = div.firstElementChild;
-      await pf1.utils.dom.slideDown(summary, { animate: animation, parent: elem }).finished;
+      elem.append(summary);
+      await pf1.utils.dom.slideDown(summary, { animate: animation }).finished;
     }
   }
 

@@ -365,7 +365,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
       });
 
       const summary = div.firstElementChild;
-      pf1.utils.dom.slideDown(summary, { parent: li });
+      li.append(summary);
+      pf1.utils.dom.slideDown(summary);
     }
     li.classList.toggle("expanded");
   }

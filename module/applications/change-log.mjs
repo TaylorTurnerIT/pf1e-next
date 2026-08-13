@@ -1,6 +1,14 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import { Singleton } from "./mixins/singleton.mjs";
 
+const LOG_TYPES = new Set([
+  "Bug Fixes",
+  "Changelog",
+  "Compendium",
+  "Localization",
+  "API",
+]);
+
 /**
  * Changelog Fetcher
  *
@@ -106,24 +114,19 @@ class MDFetch {
     this.#resolver.resolve(true);
   }
 
-  #parseVersionChunk(part) {
-    const lines = part.split("\n");
+  #parseVersionChunk(chunk) {
+    const lines = chunk.split("\n");
 
+    // Handle ## header
     if (lines.length === 1 && /^##\s/.test(lines[0])) {
       const line = lines.shift();
 
-      const re = line.match(/^##\s+(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)/);
-      if (!re) return;
+      const re = line.match(/^##\s+(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)(?:\s(?<subtitle>.*))? - (?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
+      if (!re) return void console.warn("Failed to match changelog header line\n", line);
 
-      const version = re.groups.version;
-      const [major, minor, patch] = version.split(".").map((n) => parseInt(n));
-
-      let date;
-      const dateRe = line.match(/(?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
-      if (dateRe) {
-        const { year, month, day } = dateRe.groups;
-        date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-      }
+      const { version, subtitle, year, month, day } = re.groups;
+      const [major, minor, patch] = version.split(".", 3).map((n) => parseInt(n));
+      const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
 
       /** @type {VersionInfo} */
       this.#version = {
@@ -134,6 +137,7 @@ class MDFetch {
           patch,
           label: version,
         },
+        subtitle: subtitle?.trim().replace(/^\((.*)\)$/, "$1"),
         date: {
           raw: date,
           label: date?.toLocaleDateString(undefined, {
@@ -146,14 +150,14 @@ class MDFetch {
         lines: [],
       };
     }
-    // Content
+    // Append chunk to last version encountered
     else {
-      const chunk = this.#version;
-      if (!chunk) return; // Ignore, this is likely preface of the changelog file
-      chunk.lines.push(...lines);
-      return chunk;
+      const vchunk = this.#version;
+      if (!vchunk) return; // Ignore, this is likely preface of the changelog file
+      vchunk.lines.push(...lines);
+      return vchunk;
     }
-  };
+  }
 
   [Symbol.dispose]() {
     this.versions = undefined;
@@ -171,15 +175,14 @@ class MDFetch {
 export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV2)) {
   static PRELOAD = false;
 
+  /**
+   * @readonly
+   */
   static SOURCE = "systems/pf1/CHANGELOG.md";
 
   #converter = new showdown.Converter();
 
   #loading = true;
-
-  get lastVersion() {
-    return this.options.lastVersion ?? false;
-  }
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
@@ -195,8 +198,10 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
       height: 680,
     },
     actions: {
-      toggleGroup: this._toggleGroup,
+      toggleGroup: this._onToggleVersionGroup,
       toggleUpdateDisplay: this._toggleUpdateDisplay,
+      nextVersion: this._onNextVersion,
+      prevVersion: this._onPrevVersion,
     },
   };
 
@@ -213,8 +218,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
       template: "systems/pf1/templates/apps/changelog/footer.hbs",
     },
   };
-
-  /* -------------------------------------------- */
 
   /**
    * Cache of the changelog content, split into versions
@@ -240,8 +243,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
    */
   _expanded = new Set();
 
-  /* -------------------------------------------- */
-
   /**
    * Get the title of the changelog dialog.
    *
@@ -252,29 +253,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
   get title() {
     return `${_loc("PF1.Title")} ~ ${_loc("PF1.Application.Changelog.Title")}`;
   }
-
-  /**
-   * Configure the rendering options for the changelog dialog.
-   *
-   * @override
-   * @hidden
-   * @param {object} options - The options to configure.
-   */
-  _configureRenderOptions(options) {
-    super._configureRenderOptions(options);
-
-    // If the last version is requested, prevent sidebar render
-    if (this.lastVersion) {
-      options.parts?.findSplice((v) => v === "sidebar");
-
-      // Also adjust window size to be smaller
-      if (options.isFirstRender && options.position.width === 800) {
-        options.position.width = 700;
-      }
-    }
-  }
-
-  /* -------------------------------------------- */
 
   /**
    * Get Changelog
@@ -298,9 +276,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
       const { major } = vi.version;
       if (major !== lastMajor || major === first) this.render({ parts: ["sidebar"] });
       lastMajor = vi.version.major;
-
-      // Do not process other parts if we only wanted latest
-      if (this.lastVersion) return false;
     };
 
     const reporter = async (received, total) => {
@@ -325,19 +300,78 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
     this._expanded.add(versionInfo.version.major);
 
     // Wait for the rest
-    if (!this.lastVersion) {
-      await reader.promise;
+    await reader.promise;
+    this.#loading = false;
 
-      this.#loading = false;
-
-      this.render({ parts: ["sidebar"] }); // final render
+    const versions = [...this._versions.values()];
+    for (const [i, vi] of versions.entries()) {
+      vi.version.prev = versions[i + 1]?.version.label;
+      vi.version.next = versions[i - 1]?.version.label;
     }
+
+    this.#elevateNonstandardHeaders();
 
     // Cleanup
     msg.update({ pct: 1 });
+
+    this.render({ parts: ["sidebar", "main"] }); // final render
   }
 
-  /* -------------------------------------------- */
+  /**
+   * Ensure non-standard headers appear in all versions after the one introducing them
+   */
+  #elevateNonstandardHeaders() {
+    // Skip if this is the first of a major release
+    if (/^\d+\.0$/.test(game.system.version)) return;
+
+    const collator = pf1.utils.i18n.sortCollator;
+
+    let latest;
+
+    for (const vi of this._versions.values()) {
+      const { major } = vi.version;
+
+      if (!latest || major > latest.major)
+        latest = { major, main: null, entries: [] };
+
+      if (major !== latest.major) continue;
+
+      latest.entries.push(vi);
+      latest.entries.sort((a, b) => collator.compare(a.label, b.label));
+      latest.main = latest.entries[0];
+    }
+
+    const headers = {};
+
+    let current;
+    for (const vi of latest.entries) {
+      for (const [i, line] of vi.lines.entries()) {
+        if (line.startsWith("### ")) {
+          const header = line.replace(/^###\s+/, "").trim();
+          current = null;
+          if (LOG_TYPES.has(header)) continue;
+
+          current = header;
+          headers[header] = { lines: [line], vi };
+        }
+        else if (current) {
+          headers[current].lines.push(line);
+        }
+      }
+    }
+
+    // Copy found headers
+    for (const header of Object.values(headers)) {
+      for (const vi of latest.entries) {
+        if (header.vi.version.minor < vi.version.minor) {
+          // TODO: Fieldset with legend to inform where the notification is coming from?
+          vi.lines.unshift(...header.lines.map((line) => `> ${line}`));
+
+          delete vi.content; // Ensure early rendered instance also gets it
+        }
+      }
+    }
+  }
 
   /**
    * @override
@@ -395,14 +429,12 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
         if (vi) {
           context.vi = vi;
           vi.content ??= this.#converter.makeHtml(vi.lines.join("\n").trim());
-          delete vi.lines;
         }
         else {
           context.error = this._error;
         }
         break;
       }
-
       case "sidebar": {
         const activeVersion = this.tabGroups.versions;
 
@@ -412,6 +444,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
           group.push({
             version: vi.version.label,
             date: this._formatShortDate(vi),
+            subtitle: vi.subtitle,
             active: activeVersion === vi.version.label,
           });
           versionMap.set(vi.version.major, group);
@@ -425,7 +458,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
         context.loading = this.#loading;
         break;
       }
-
       case "footer":
         context.dontShowAgain = game.settings.get("pf1", "dontShowChangelog");
         context.link = game.system.changelog;
@@ -435,36 +467,34 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
     return context;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Toggle the visibility of a version group in the changelog.
    *
    * @param {Event} event - The event that triggered the action.
-   * @param {HTMLElement} button - The button that was clicked to toggle the group.
+   * @param {HTMLElement} target - The button that was clicked to toggle the group.
    */
-  static async _toggleGroup(event, button) {
+  static async _onToggleVersionGroup(event, target) {
     event.preventDefault();
 
-    const versionGroup = button.closest(".version-group");
-    if (!versionGroup) return;
-
-    const versionList = versionGroup.querySelector(".version-list");
-    const version = +versionGroup.dataset.version;
-
-    if (this._expanded.has(version)) {
-      await pf1.utils.dom.slideUp(versionList).finished;
-      this._expanded.delete(version);
-      versionGroup.classList.remove("expanded");
-    }
-    else {
-      await pf1.utils.dom.slideDown(versionList).finished;
-      this._expanded.add(version);
-      versionGroup.classList.add("expanded");
-    }
+    const version = Number(target.dataset.version);
+    this._toggleVersionGroup(version);
   }
 
-  /* -------------------------------------------- */
+  async _toggleVersionGroup(version) {
+    const list = this.window.content.querySelector(`.version-list[data-version="${version}"]`);
+    const group = list.parentElement;
+
+    if (this._expanded.has(version)) {
+      await pf1.utils.dom.slideUp(list).finished;
+      this._expanded.delete(version);
+      group.classList.remove("expanded");
+    }
+    else {
+      this._expanded.add(version);
+      group.classList.add("expanded"); // removes display:none
+      await pf1.utils.dom.slideDown(list, { displaySwap: false }).finished;
+    }
+  }
 
   /**
    * @override
@@ -472,6 +502,15 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
    */
   changeTab(tab, group, options) {
     super.changeTab(tab, group, options);
+
+    const major = parseInt(tab.split(".", 1)[0]);
+    if (!this._expanded.has(major))
+      this._toggleVersionGroup(major);
+
+    this.window.content
+      .querySelector(`aside.sidebar [data-tab="${tab}"][data-group="${group}"]`)
+      .scrollIntoView({ block: "nearest" });
+
     this.render({ parts: ["main"] });
   }
 
@@ -484,8 +523,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
 
     this.#converter = undefined;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Toggle the display of the update notification in the changelog.
