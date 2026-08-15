@@ -28,7 +28,6 @@ export async function prompt(options = {}, context = {}) {
   const templateData = {
     check: true,
     messageMode,
-    messageModes: CONFIG.ChatMessage.modes,
     // TODO: Move this standard roll obfuscation to dialog handling
     d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
     bonus: options.bonus,
@@ -37,7 +36,13 @@ export async function prompt(options = {}, context = {}) {
     noDC: options.noDC === true,
     action,
     actions: options.actions,
+    choices: {
+      messageModes: { ...CONFIG.ChatMessage.modes },
+    },
   };
+
+  // Disable IC as message mode choice
+  delete templateData.choices.messageModes.ic;
 
   if (options.compendium?.entry) {
     templateData.compendium = { uuid: options.compendium.entry };

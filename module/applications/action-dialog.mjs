@@ -359,9 +359,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         },
       },
       choices: {
-        messageModes: CONFIG.ChatMessage.modes,
+        messageModes: { ...CONFIG.ChatMessage.modes },
       },
     };
+
+    // Disable IC as message mode choice
+    delete context.choices.messageModes.ic;
 
     if (context.maxIncrement > 1) {
       context.rangePenalty = this.shared.config.rangePenalty; // Manual penalty
