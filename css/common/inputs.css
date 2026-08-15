@@ -29,6 +29,7 @@
     }
   }
 
+  color-picker input,
   file-picker input,
   input,
   select,
@@ -66,6 +67,7 @@
   }
 
   :is(
+    color-picker input,
     file-picker input,
     input[type="text"],
     input[type="number"],
@@ -104,6 +106,7 @@
     }
   }
 
+  color-picker input,
   file-picker input {
     /* fix foundry styling */
     border: 1px solid var(--input-border-color);
@@ -165,6 +168,7 @@
     }
   }
 
+  color-picker,
   file-picker {
     /* fix foundry styling */
     background: unset;
@@ -181,6 +185,7 @@
         }
       }
 
+      color-picker,
       file-picker {
         /* fix foundry styling */
         --input-border-color: var(--pf1-border-color);
@@ -219,6 +224,7 @@
   .pf1,
   :scope.pf1 {
     &.application .window-content {
+      color-picker,
       file-picker {
         /* fix foundry styling */
         --input-border-color: var(--pf1-border-color);
