@@ -30,6 +30,8 @@ if (import.meta.hot) {
 
     // Highlight data-action usage without associated action
     for (const actionEl of html.querySelectorAll("[data-action]")) {
+      if (actionEl.classList.contains("pf1-enriched-button")) continue;
+
       const { action } = actionEl.dataset;
       if (actionEl.closest("prose-mirror")) continue; // Ignore ProseMirror buttons
       if (!actions[action] && !actionBuiltIns.has(action)) {
