@@ -2579,6 +2579,7 @@
     "Area": {
       "Label": "Area",
       "Expansion": {
+        "Label": "Expansion",
         "burst": "Burst",
         "emanation": "Emanation",
         "spread": "Spread"
@@ -3289,6 +3290,7 @@
     },
     "Info": {
       "NotFunctioning": "The system (currently) doesn't use this feature",
+      "PartialFunction": "The system doesn't fully use this feature.",
       "NonfunctionalTemplateTexture": "Foundry no longer supports textured templates."
     },
     "Troubleshooter": {

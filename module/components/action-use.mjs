@@ -1336,11 +1336,11 @@ export class ActionUse {
     let attachment;
     if (selfOrigin) {
       // Attach only with emanations from self
-      if (this.action.areaTemplate.area === "emanation") {
+      if (this.action.areaTemplate.expansion === "emanation") {
         attachment = { token: this.token.id };
       }
       // Convert circles to emanations only if autoplacing circles
-      if (autoPlace && ["burst", "emanation"].includes(this.action.areaTemplate.area)) {
+      if (autoPlace && ["burst", "emanation"].includes(this.action.areaTemplate.expansion)) {
         shapeData.type = "emanation";
         const { x, y, width, height, shape } = this.token._source;
         shapeData.base = { type: "token", x, y, width, height, shape };

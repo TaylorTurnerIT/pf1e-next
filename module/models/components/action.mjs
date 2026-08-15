@@ -145,11 +145,12 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         },
         { ...optional },
       ),
+      // TODO: Swap to typedschemafield to support type specific data
       areaTemplate: new fields.SchemaField(
         {
           type: new fields.StringField({ ...optionalString }),
           size: new FormulaField(),
-          area: new fields.StringField({ ...optionalString }),
+          expansion: new fields.StringField({ ...optionalString }),
           origin: new fields.SchemaField(
             {
               self: new fields.BooleanField({ ...optional }),
@@ -615,6 +616,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       this.areaTemplate.origin ??= {};
       this.areaTemplate.origin.self ??= false;
       this.areaTemplate.origin.center ??= false;
+
+      // Line shape has no expansion
+      if (this.areaTemplate.type === "line") {
+        this.areaTemplate.expansion = "";
+      }
     }
 
     const item = this.item;

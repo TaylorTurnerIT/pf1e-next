@@ -23,17 +23,17 @@
   </div>
 
   {{!-- Template Area Type --}}
-  <div class="form-group area-expansion no-logic">
-    <label>{{localize "PF1.Area.Label"}}</label>
+  <div class="form-group area-expansion partial-logic">
+    <label>{{localize "PF1.Area.Expansion.Label"}}</label>
     <div class="form-fields">
-      <select name="areaTemplate.area">
-        {{selectOptions @root.choices.areaExpansion selected=source.areaTemplate.area blank=(localize "PF1.NonApplicable")}}
+      <select name="areaTemplate.expansion" {{disabled choices.expansionDisabled}}>
+        {{selectOptions @root.choices.areaExpansion selected=action.areaTemplate.expansion blank=(localize "PF1.NonApplicable")}}
       </select>
     </div>
   </div>
 
   {{!-- Template Area Origin --}}
-  <div class="form-group area-origin no-logic">
+  <div class="form-group area-origin partial-logic">
     <label>{{localize "PF1.Area.Origin.Label"}}</label>
     <div class="form-fields">
       <label class="checkbox">
@@ -74,7 +74,7 @@
     </div>
   </div>
   <div>
-    <p class="hint">* {{localize "PF1.Info.NotFunctioning"}}</p>
+    <p class="hint">* {{localize "PF1.Info.PartialFunction"}}</p>
     <p class="hint">** {{localize "PF1.Info.NonfunctionalTemplateTexture"}}</p>
   </div>
   {{/if}}

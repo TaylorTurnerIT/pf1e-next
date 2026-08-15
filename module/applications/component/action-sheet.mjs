@@ -268,15 +268,21 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       choices: {
         // damageTypes: pf1.registry.damageTypes.toObject(),
         areaTemplateTypes: pf1.utils.internal.getTemplateTypes(),
-        areaExpansion: pf1.config.areaExpansion,
+        areaExpansion: { ...pf1.config.areaExpansion },
         targetDisposition: pf1.config.targetDisposition,
         distanceUnits: foundry.utils.deepClone(pf1.config.distanceUnits),
+        expansionDisabled: action.areaTemplate?.type === "line",
       },
       settings: {},
     };
 
     // Remove redundant choice
     delete context.choices.distanceUnits.none;
+
+    // Remove invalid choice
+    if (action.areaTemplate?.type !== "circle") {
+      delete context.choices.areaExpansion.emanation;
+    }
 
     return context;
   }
