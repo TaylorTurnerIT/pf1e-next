@@ -905,8 +905,8 @@ export class SpellModel extends ActionItemModel {
       }
 
       // Convert template
-      if (action.measureTemplate?.type) {
-        action.measureTemplate.size = this._replaceConsumableConversionString(action.measureTemplate.size, rollData);
+      if (action.areaTemplate?.type) {
+        action.areaTemplate.size = this._replaceConsumableConversionString(action.areaTemplate.size, rollData);
       }
 
       // Convert extra attacks

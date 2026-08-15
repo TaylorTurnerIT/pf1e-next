@@ -361,6 +361,8 @@ export class ActionUse {
   applyConfig() {
     const { rollData, config } = this.shared;
 
+    if (config.templateCount < 1) config.templateCount = 1;
+
     // TODO: No Penalty Increments
     config.rangePenalty ??= (config.rangeIncrement - 1) * config.rangeIncrementPenalty;
 
@@ -1162,8 +1164,8 @@ export class ActionUse {
       return false;
     }
 
-    const selfOrigin = this.shared.config.templateCount === 1 && this.token && this.action.measureTemplate.origin.self;
-    const shapeType = this.#getShapeData(this.action.measureTemplate.type).type;
+    const selfOrigin = this.shared.config.templateCount === 1 && this.token && this.action.areaTemplate.origin.self;
+    const shapeType = this.#getShapeData(this.action.areaTemplate.type).type;
     const autoPlace = selfOrigin && shapeType === "circle";
 
     // eslint-disable-next-line no-unused-vars
@@ -1290,13 +1292,13 @@ export class ActionUse {
   /**
    * Prompts the user to place an area.
    *
-   * @param root0
-   * @param root0.autoPlace
-   * @param root0.selfOrigin
+   * @param {object} [options]
+   * @param {boolean} [options.autoPlace]
+   * @param {boolean} [options.selfOrigin]
    * @returns {Promise<foundry.documents.RegionDocument | false | null>} Region for placed area, false if cancelled, and null if placement was rejected.
    */
   async placeArea({ autoPlace = false, selfOrigin = false } = {}) {
-    const mt = this.action.measureTemplate;
+    const mt = this.action.areaTemplate;
 
     // Determine size (in feet)
     let distance = RollPF.safeRollSync(mt.size, this.rollData).total;
@@ -1334,11 +1336,11 @@ export class ActionUse {
     let attachment;
     if (selfOrigin) {
       // Attach only with emanations from self
-      if (this.action.measureTemplate.area === "emanation") {
+      if (this.action.areaTemplate.area === "emanation") {
         attachment = { token: this.token.id };
       }
       // Convert circles to emanations only if autoplacing circles
-      if (autoPlace && ["burst", "emanation"].includes(this.action.measureTemplate.area)) {
+      if (autoPlace && ["burst", "emanation"].includes(this.action.areaTemplate.area)) {
         shapeData.type = "emanation";
         const { x, y, width, height, shape } = this.token._source;
         shapeData.base = { type: "token", x, y, width, height, shape };
@@ -2220,7 +2222,7 @@ export class ActionUse {
     this.getRollData();
     const rollData = this.rollData;
 
-    shared.config.templateCount = RollPF.safeRollSync(action.measureTemplate.count || "1", this.rollData).total;
+    shared.config.templateCount = action.areaTemplate.count?.length ? RollPF.safeRollSync(action.areaTemplate.count, this.rollData).total : 1;
 
     // let modules modify the ActionUse before attacks are rolled
     Hooks.callAll("pf1CreateActionUse", this);

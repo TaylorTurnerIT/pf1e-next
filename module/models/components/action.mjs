@@ -145,7 +145,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         },
         { ...optional },
       ),
-      measureTemplate: new fields.SchemaField(
+      areaTemplate: new fields.SchemaField(
         {
           type: new fields.StringField({ ...optionalString }),
           size: new FormulaField(),
@@ -378,12 +378,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Added with v10
     source.area ||= source.spellArea;
 
-    const mt = source.measureTemplate;
-    if (mt) {
-      mt.color ||= mt.customColor;
-      mt.texture ||= mt.customTexture;
-    }
-
     // Action duration
     // @since v10
     if (source.duration) {
@@ -437,6 +431,30 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         conditionals[cond._id] = cond;
       }
       source.conditionals = conditionals;
+    }
+
+    // @since PF1 vNEXT
+    if (source.measureTemplate) {
+      source.areaTemplate ??= source.measureTemplate;
+    }
+
+    if (source.areaTemplate) {
+      // @since PF1 v10
+      const mt = source.areaTemplate;
+      if (mt) {
+        mt.color ||= mt.customColor;
+        mt.texture ||= mt.customTexture;
+      }
+
+      // @since PF1 vNEXT
+      switch (mt.type) {
+        case "ray":
+          mt.type = "line";
+          break;
+        case "rect":
+          mt.type = "rectangle";
+          break;
+      }
     }
 
     return super.migrateData(source, ...args);
@@ -592,11 +610,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.alignments.evil ??= null;
     this.flags ??= {};
 
-    this.measureTemplate ??= {};
-    if (this.measureTemplate.type) {
-      this.measureTemplate.origin ??= {};
-      this.measureTemplate.origin.self ??= false;
-      this.measureTemplate.origin.center ??= false;
+    this.areaTemplate ??= {};
+    if (this.areaTemplate.type) {
+      this.areaTemplate.origin ??= {};
+      this.areaTemplate.origin.self ??= false;
+      this.areaTemplate.origin.center ??= false;
     }
 
     const item = this.item;
@@ -1021,12 +1039,24 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
+   * @deprecated
+   */
+  get measureTemplate() {
+    foundry.utils.logCompatibilityWarning("Action#measureTemplate is deprecated in favor of Action#areaTemplate", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return this.areaTemplate;
+  }
+
+  /**
    * Has measured template?
    *
    * @type {boolean}
    */
   get hasTemplate() {
-    const { type, size } = this.measureTemplate;
+    const { type, size } = this.areaTemplate;
     return !!type && !!size;
   }
 
@@ -2642,17 +2672,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (!source.attackName) delete source.attackName;
     if (!source.attackBonus) delete source.attackBonus;
     if (!source.critConfirmBonus) delete source.critConfirmBonus;
-    if (source.measureTemplate) {
-      if (source.measureTemplate?.type) {
-        if (source.measureTemplate.count?.length === 0) delete source.measureTemplate.count;
-        if (source.measureTemplate.origin) {
-          if (source.measureTemplate.origin.self === false) delete source.measureTemplate.origin.self;
-          if (source.measureTemplate.origin.center === false) delete source.measureTemplate.origin.center;
-          if (foundry.utils.isEmpty(source.measureTemplate.origin)) delete source.measureTemplate.origin;
+    if (source.areaTemplate) {
+      if (source.areaTemplate?.type) {
+        if (source.areaTemplate.count?.length === 0) delete source.areaTemplate.count;
+        if (source.areaTemplate.origin) {
+          if (source.areaTemplate.origin.self === false) delete source.areaTemplate.origin.self;
+          if (source.areaTemplate.origin.center === false) delete source.areaTemplate.origin.center;
+          if (foundry.utils.isEmpty(source.areaTemplate.origin)) delete source.areaTemplate.origin;
         }
       }
       else {
-        delete source.measureTemplate;
+        delete source.areaTemplate;
       }
     }
     if (!source.extraAttacks?.type) delete source.extraAttacks;

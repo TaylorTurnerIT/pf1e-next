@@ -1,0 +1,5 @@
+{
+  "issue": "5074",
+  "type": "Bug Fixes",
+  "message": "_Line_ area template shape was incorrectly labeled _Ray_."
+}

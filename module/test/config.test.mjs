@@ -44,7 +44,6 @@ export function registerConfigTests() {
             /levelAbilityScoreFeature\./,
             /^classNames\./,
             /^currency.(base|standard)$/,
-            /measureTemplateTypes\./, // Foundry doesn't provide translations for these
             /sizeChart\./,
             /^sheetSections\./, // gives false positives for raw item data
             /^feedback\.deltas/, // Only colors

@@ -2603,7 +2603,7 @@
         "circle": "Circle",
         "cone": "Cone",
         "rectangle": "Rectangle",
-        "ray": "Ray"
+        "line": "Line"
       }
     },
     "LearnedAt": "Learned At",

@@ -5,18 +5,18 @@
   <div class="form-group select">
     <label>{{localize "PF1.Area.Shape"}}</label>
       <div class="form-fields">
-      <select name="measureTemplate.type">
-        {{selectOptions @root.choices.measureTemplateTypes selected=source.measureTemplate.type blank="PF1.NonApplicable" localize=true}}
+      <select name="areaTemplate.type">
+        {{selectOptions @root.choices.areaTemplateTypes selected=source.areaTemplate.type blank="PF1.NonApplicable" localize=true}}
       </select>
     </div>
   </div>
 
-  {{#if source.measureTemplate.type}}
+  {{#if source.areaTemplate.type}}
   {{!-- Template Size --}}
   <div class="form-group">
     <label>{{localize "PF1.Area.SizeFormula"}}</label>
     <div class="form-fields">
-      <input class="formula" type="text" name="measureTemplate.size" value="{{source.measureTemplate.size}}"
+      <input class="formula" type="text" name="areaTemplate.size" value="{{source.areaTemplate.size}}"
         placeholder="{{localize "PF1.Formula"}}" required>
     </div>
     <p class="hint">{{localize "PF1.Area.SizeFormulaHint"}}</p>
@@ -26,8 +26,8 @@
   <div class="form-group area-expansion no-logic">
     <label>{{localize "PF1.Area.Label"}}</label>
     <div class="form-fields">
-      <select name="measureTemplate.area">
-        {{selectOptions @root.choices.areaExpansion selected=source.measureTemplate.area blank=(localize "PF1.NonApplicable")}}
+      <select name="areaTemplate.area">
+        {{selectOptions @root.choices.areaExpansion selected=source.areaTemplate.area blank=(localize "PF1.NonApplicable")}}
       </select>
     </div>
   </div>
@@ -38,14 +38,14 @@
     <div class="form-fields">
       <label class="checkbox">
         {{localize "PF1.Area.Origin.self"}}
-        {{formInput fields.measureTemplate.fields.origin.fields.self value=action.measureTemplate.origin.self}}
+        {{formInput fields.areaTemplate.fields.origin.fields.self value=action.areaTemplate.origin.self}}
       </label>
       <label class="checkbox">
-        <input type="radio" name="measureTemplate.origin.center" data-dtype="Boolean" value="true" {{checked action.measureTemplate.origin.center}}>
+        <input type="radio" name="areaTemplate.origin.center" data-dtype="Boolean" value="true" {{checked action.areaTemplate.origin.center}}>
         {{localize "PF1.Area.Origin.center"}}
       </label>
       <label class="checkbox">
-        <input type="radio" name="measureTemplate.origin.center" data-dtype="Boolean" value="" {{checked (not action.measureTemplate.origin.center)}}>
+        <input type="radio" name="areaTemplate.origin.center" data-dtype="Boolean" value="" {{checked (not action.areaTemplate.origin.center)}}>
         {{localize "PF1.Area.Origin.intersection"}}
       </label>
     </div>
@@ -55,7 +55,7 @@
   <div class="form-group">
     <label>{{localize "PF1.Area.CountFormula"}}</label>
     <div class="form-fields">
-      <input class="formula" type="text" name="measureTemplate.count" value="{{source.measureTemplate.count}}" placeholder="1">
+      <input class="formula" type="text" name="areaTemplate.count" value="{{source.areaTemplate.count}}" placeholder="1">
     </div>
     <p class="hint">{{localize "PF1.Area.CountFormulaHint"}}</p>
   </div>
@@ -63,14 +63,14 @@
   <div class="form-group">
     <label>{{localize "PF1.Area.Custom.Color"}}</label>
     <div class="form-fields">
-      {{formInput fields.measureTemplate.fields.color value=source.measureTemplate.color placeholder=user.color}}
+      {{formInput fields.areaTemplate.fields.color value=source.areaTemplate.color placeholder=user.color}}
     </div>
   </div>
 
   <div class="form-group no-core-logic">
     <label>{{localize "PF1.Area.Custom.Texture"}}</label>
     <div class="form-fields">
-      {{formInput fields.measureTemplate.fields.texture value=source.measureTemplate.texture placeholder="path/to/image.png"}}
+      {{formInput fields.areaTemplate.fields.texture value=source.areaTemplate.texture placeholder="path/to/image.png"}}
     </div>
   </div>
   <div>

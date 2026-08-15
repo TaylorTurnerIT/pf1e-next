@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ Action area template types `rect` and `ray` are now `rectangle` and `line` respectively."
+}

@@ -381,8 +381,8 @@ export function getTemplateTypes() {
   return {
     circle: "PF1.Area.Types.circle",
     cone: "PF1.Area.Types.cone",
-    rect: "PF1.Area.Types.rectangle",
-    ray: "PF1.Area.Types.ray",
+    rectangle: "PF1.Area.Types.rectangle",
+    line: "PF1.Area.Types.line",
   };
 }
 

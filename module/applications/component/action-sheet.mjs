@@ -267,7 +267,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       rollData: action.getRollData(),
       choices: {
         // damageTypes: pf1.registry.damageTypes.toObject(),
-        measureTemplateTypes: pf1.utils.internal.getTemplateTypes(),
+        areaTemplateTypes: pf1.utils.internal.getTemplateTypes(),
         areaExpansion: pf1.config.areaExpansion,
         targetDisposition: pf1.config.targetDisposition,
         distanceUnits: foundry.utils.deepClone(pf1.config.distanceUnits),

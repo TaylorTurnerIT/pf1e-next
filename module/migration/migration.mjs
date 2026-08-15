@@ -39,6 +39,7 @@ const MUST_COMMIT = /** @type {const} */ ({
     // .links.classAssociations -> .links.supplements
     // .effectNotes & .attackNotes -> .notes
     // .items unfolding
+    // actiondata changes
     Item: ["class", "container", ...ACTION_ITEMS],
   },
 });

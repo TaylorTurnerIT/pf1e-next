@@ -28,7 +28,7 @@ export type UseOptions = Partial<{
   /**
    * Set measure template state
    */
-  measureTemplate: boolean;
+  areaTemplate: boolean;
 
   /**
    * Set power attack state
@@ -151,8 +151,8 @@ declare module "./action.mjs" {
         per: string;
       };
     };
-    measureTemplate: {
-      type?: "circle" | "rect" | "cone" | "ray";
+    areaTemplate: {
+      type?: "circle" | "rectangle" | "cone" | "line";
       size?: string;
       area?: keyof typeof pf1.config.areaExpansion;
       origin?: {
@@ -321,7 +321,7 @@ declare module "./action.mjs" {
       };
       spellPointCost: Formula;
     };
-    measureTemplate: {
+    areaTemplate: {
       type: string;
       size: Formula;
       area: string;
