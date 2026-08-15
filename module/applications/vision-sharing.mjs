@@ -6,7 +6,7 @@ function addVisionSharingContextMenu(html, entries) {
     label: "PF1.Application.VisionSharing.Label",
     icon: '<i class="fa-solid fa-eye"></i>',
     visible: () => game.user.isGM,
-    callback: (li) => {
+    onClick: (event, li) => {
       const actorId = li.dataset.entryId;
       game.actors.get(actorId).visionSharingSheet.render(true, {
         position: {

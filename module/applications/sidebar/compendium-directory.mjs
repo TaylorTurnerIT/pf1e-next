@@ -51,6 +51,10 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
 });
 
 // Add compendium sidebar context options
+/**
+ * @param html
+ * @param {object[]} entries
+ */
 function toggleCompendiumVisibility(html, entries) {
   // Add option to enable & disable pack
   entries.unshift(
@@ -62,7 +66,7 @@ function toggleCompendiumVisibility(html, entries) {
         const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
         return !hidden.has(packId);
       },
-      callback: (li) => {
+      onClick: (event, li) => {
         const { pack: packId } = li.dataset;
         const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
         hidden.add(packId);
@@ -77,7 +81,7 @@ function toggleCompendiumVisibility(html, entries) {
         const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
         return hidden.has(packId);
       },
-      callback: (li) => {
+      onClick: (event, li) => {
         const { pack: packId } = li.dataset;
         const hidden = new Set(game.settings.get("pf1", "hiddenCompendiums"));
         hidden.delete(packId);

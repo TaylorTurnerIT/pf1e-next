@@ -1,4 +1,17 @@
 /**
+ * @param {HTMLElement} html
+ * @returns {pf1.documents.ChatMessagePF}
+ */
+function getMessage(html) {
+  return game.messages.get(html.dataset.messageId);
+}
+
+function isOwnedSpellCard(msg) {
+  const item = msg.itemSource;
+  return item && item.type === "spell" && item.isOwner && !!item.actor;
+};
+
+/**
  * Extends `CONFIG.ui.chat`
  *
  * @hideconstructor
@@ -24,19 +37,13 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
   _getEntryContextOptions() {
     const entries = super._getEntryContextOptions();
 
-    const getMessage = (html) => game.messages.get(html.dataset.messageId);
-    const isOwnedSpellCard = (msg) => {
-      const item = msg.itemSource;
-      return item && item.type === "spell" && item.isOwner && !!item.actor;
-    };
-
     entries.unshift(
       {
         label: "PF1.Chat.FocusReference",
         id: "pf1-focus-reference", // made up ID field so modules can recognize this
         icon: '<i class="fa-solid fa-magnifying-glass context-icon pf1 focus-reference"></i>',
         visible: (html) => fromUuidSync(getMessage(html)?.system.reference) instanceof ChatMessage,
-        callback: (html) => {
+        onClick: (event, html) => {
           /** @type {ChatMessage} */
           const msg = fromUuidSync(getMessage(html).system.reference);
           /** @type {HTMLElement} */
@@ -50,11 +57,11 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         id: "pf1-roll-concentration",
         icon: '<i class="fa-solid fa-brain context-icon pf1 concentration"></i>',
         visible: (html) => isOwnedSpellCard(getMessage(html)),
-        callback: (html) => {
+        onClick: (event, html) => {
           const msg = getMessage(html);
           const item = msg.itemSource;
           const actor = item?.actor;
-          actor.rollConcentration(item.system.spellbook, { messageId: msg.id, reference: msg.uuid });
+          actor.rollConcentration(item.system._source.spellbook, { messageId: msg.id, reference: msg.uuid, event });
         },
       },
       {
@@ -62,7 +69,7 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         id: "pf1-roll-caster-level",
         icon: '<i class="fa-solid fa-wand-magic-sparkles context-icon pf1 caster-level"></i>',
         visible: (html) => isOwnedSpellCard(getMessage(html)),
-        callback: (html) => {
+        onClick: (event, html) => {
           const msg = getMessage(html);
           const item = msg.itemSource;
           const actor = item?.actor;

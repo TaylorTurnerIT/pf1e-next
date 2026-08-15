@@ -1096,7 +1096,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
           return getDocumentClass(this.constructor.documentName).canUserCreate(game.user);
         },
-        callback: async (li) => {
+        onClick: async (event, li) => {
           const collection = game.collections.get(this.constructor.documentName);
           const uuid = li.dataset.uuid;
           const entry = this.entries.get(uuid);
@@ -1107,7 +1107,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       {
         label: "PF1.CopyUuidToClipboard",
         icon: '<i class="fa-solid fa-id-badge"></i>',
-        callback: (li) => {
+        onClick: (event, li) => {
           const uuid = li.dataset.uuid;
           game.clipboard.copyPlainText(uuid);
           const label = _loc(getDocumentClass(this.constructor.documentName).metadata.label);

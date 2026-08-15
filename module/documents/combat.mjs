@@ -33,7 +33,7 @@ function addCombatTrackerContextOptions(html, entries) {
     label: "PF1.Duplicate.Initiative",
     icon: '<i class="fa-solid fa-dice-d20"></i>',
     visible: (/** @type {HTMLLIElement} */ li) => game.combat.combatants.get(li.dataset.combatantId)?.isOwner,
-    callback: (/** @type {HTMLLIElement} */ li) => {
+    onClick: (event, /** @type {HTMLLIElement} */ li) => {
       duplicateCombatantInitiativeDialog(li.dataset.combatantId);
     },
   });
