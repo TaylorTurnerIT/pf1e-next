@@ -660,6 +660,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       if (!entry.visible) continue;
       if (entry.hasPlayerOwner) continue; // Ignore player owned content
       if (!entry.testUserPermission(game.user, "LIMITED")) continue;
+      if (entry.inContainer) continue;
 
       // TODO: Make items not visible to players distinguish themselves in the UI for GM.
 
