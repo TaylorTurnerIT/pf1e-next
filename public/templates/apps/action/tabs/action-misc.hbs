@@ -41,11 +41,13 @@
         {{formInput fields.areaTemplate.fields.origin.fields.self value=action.areaTemplate.origin.self}}
       </label>
       <label class="checkbox">
-        <input type="radio" name="areaTemplate.origin.center" data-dtype="Boolean" value="true" {{checked action.areaTemplate.origin.center}}>
+        <input type="radio" name="areaTemplate.origin.center" data-dtype="Boolean" value="true"
+          {{checked action.areaTemplate.origin.center}} {{disabled choices.disableOrigin}}>
         {{localize "PF1.Area.Origin.center"}}
       </label>
       <label class="checkbox">
-        <input type="radio" name="areaTemplate.origin.center" data-dtype="Boolean" value="" {{checked (not action.areaTemplate.origin.center)}}>
+        <input type="radio" name="areaTemplate.origin.center" data-dtype="Boolean" value=""
+          {{checked (not action.areaTemplate.origin.center)}} {{disabled choices.disableOrigin}}>
         {{localize "PF1.Area.Origin.intersection"}}
       </label>
     </div>

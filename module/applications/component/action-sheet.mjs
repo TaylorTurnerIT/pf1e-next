@@ -272,6 +272,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         targetDisposition: pf1.config.targetDisposition,
         distanceUnits: foundry.utils.deepClone(pf1.config.distanceUnits),
         expansionDisabled: action.areaTemplate?.type === "line",
+        disableOrigin: action.areaTemplate.origin.self && action.areaTemplate.type === "circle",
       },
       settings: {},
     };

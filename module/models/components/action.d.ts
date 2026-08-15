@@ -154,7 +154,7 @@ declare module "./action.mjs" {
     areaTemplate: {
       type?: "circle" | "rectangle" | "cone" | "line";
       size?: string;
-      area?: keyof typeof pf1.config.areaExpansion;
+      expansion?: keyof typeof pf1.config.areaExpansion;
       origin?: {
         self: boolean;
         center: boolean;

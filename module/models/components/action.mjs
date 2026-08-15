@@ -621,6 +621,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (this.areaTemplate.type === "line") {
         this.areaTemplate.expansion = "";
       }
+
+      // Self originating circle is always centered
+      if (this.areaTemplate.origin.self && this.areaTemplate.type === "circle") {
+        this.areaTemplate.origin.center = true;
+      }
     }
 
     const item = this.item;
