@@ -71,7 +71,7 @@
           <h5>{{localize "PF1.Haunt.Shape"}}</h5>
           <span class="value">
             <select name="system.details.area.type" class="area-type live" {{disabled @root.play}}>
-              {{selectOptions choices.templateTypes selected=system.details.area.type blank=""}}
+              {{selectOptions choices.templateTypes selected=system.details.area.type blank="" localize=true}}
             </select>
           </span>
         </div>
