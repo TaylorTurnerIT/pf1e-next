@@ -1,0 +1,5 @@
+{
+  "issue": "4835",
+  "type": "Changelog",
+  "message": "⚠️ Ending combat no longer supports shift override to invert XP reward dialog behaviour."
+}
