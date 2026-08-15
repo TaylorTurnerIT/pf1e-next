@@ -77,10 +77,10 @@ export class PF1Tour extends foundry.nue.Tour {
    *
    * @param {string} compendium - The compendium to open.
    * @param {object} [options={}] - Additional options to pass to the render function.
-   * @returns {Promise<CompendiumCollection>} The opened compendium.
+   * @returns {Promise<foundry.documents.collections.CompendiumCollection>} The opened compendium.
    */
   async openCompendium(compendium, options = {}) {
-    /** @type {CompendiumCollection} */
+    /** @type {foundry.documents.collections.CompendiumCollection} */
     const comp = game.packs.get(compendium, { strict: true });
 
     const app = comp.apps.find((app) => app instanceof comp.applicationClass);

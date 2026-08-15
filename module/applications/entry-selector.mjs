@@ -99,7 +99,7 @@ export class EntrySelector extends AbstractListSelector {
     /**
      * List of packs based on the Document type
      *
-     * @type {CompendiumCollection[]}
+     * @type {foundry.documents.collections.CompendiumCollection[]}
      */
     const packs = game.packs.filter((p) => p.metadata.type === this.document.documentName);
 

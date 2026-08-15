@@ -482,7 +482,7 @@ export async function migrateSystem({
   _state.start();
   console.debug("PF1 | Migration | System migration starting...");
 
-  /** @type {CompendiumCollection[]} */
+  /** @type {foundry.documents.collections.CompendiumCollection[]} */
   const packs = [...game.packs.system];
 
   await migrateCompendiums(packs, { unlock, fast, server, prune, _state, dialog: false, noHooks: true });

@@ -8,6 +8,7 @@ export type IndexEntry = {
    * Name
    */
   name: string;
+  __name:string;
 
   /**
    * Document type
@@ -23,6 +24,9 @@ export type IndexEntry = {
    * The {@link CompendiumCollection} this entry is from
    */
   __pack: string;
+  __packType: "world" | "system" | "module";
+  __packTypeLabel: string;
+  __packTypeIcon: string;
 
   /**
    * Pack label
@@ -33,6 +37,8 @@ export type IndexEntry = {
    *
    */
   uuid: string;
+
+  details: Array<object>;
 };
 
 declare module "./compendium-browser.mjs" {

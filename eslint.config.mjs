@@ -268,11 +268,12 @@ export default [
       "unicorn/no-useless-switch-case": "off", // kills clarity in some cases
       "unicorn/prefer-array-flat-map": "off",
       "unicorn/prefer-await": "warn",
-      "unicorn/prefer-boolean-return": "warn",
+      "unicorn/prefer-boolean-return": "off",
       "unicorn/prefer-string-raw": "warn",
       "unicorn/no-top-level-side-effects": "off",
       "unicorn/no-negated-array-predicate": "warn",
       "unicorn/no-abusive-eslint-disable": "off",
+      "unicorn/no-new-array": "off",
       // Broken rules
       "unicorn/prefer-minimal-ternary": "off", // Triggers on things with nothing to change
       "unicorn/prefer-export-from": "off", // somewhat broken rule

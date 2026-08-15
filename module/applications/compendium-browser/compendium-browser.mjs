@@ -108,7 +108,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Compendium packs this browser gets entries from.
    *
-   * @type {CompendiumCollection[]}
+   * @type {foundry.documents.collections.CompendiumCollection[]}
    */
   packs = [];
 
@@ -325,8 +325,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Map an entry from a compendium to the format used by the browser.
    *
-   * @param {object} entry - The entry to map
-   * @param {CompendiumCollection} pack - The compendium the entry is from
+   * @param {object | pf1.documents.ItemPF | pf1.documents.ActorPF} entry - The entry to map
+   * @param {foundry.documents.collections.CompendiumCollection} pack - The compendium the entry is from
    * @returns {IndexEntry} The mapped entry
    */
   static _mapEntry(entry, pack) {
@@ -497,7 +497,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * Check whether a compendium should be included in the browser.
    *
-   * @param {CompendiumCollection} pack - The compendium to test
+   * @param {foundry.documents.collections.CompendiumCollection} pack - The compendium to test
    * @returns {boolean} Whether the compendium should be included
    */
   isPackIncluded(pack) {
@@ -549,8 +549,14 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.constructor._prepareIndexing();
     await CompendiumBrowser.getIndexes(this.packs.map((pack) => pack.collection));
 
-    let entries = await Promise.all(this.packs.map((pack) => this.loadPackIndex(pack)));
-    entries = entries.flat();
+    const entries = new Array(this.packs.map((p) => p.index.size).reduce((total, cur) => total + cur, 0));
+    let i = 0;
+    for (const pack of this.packs) {
+      for (const entry of this.preparePackIndex(pack)) {
+        entries[i++] = entry;
+      }
+    }
+    entries.length = i; // clamp size
 
     for (const entry of this.generateWorldIndex()) {
       entries.push(entry);
@@ -572,14 +578,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * Load a compendium's index to prepare it for browsing.
    *
    * @protected
-   * @param {CompendiumCollection} pack - The compendium to load
-   * @returns {Promise<IndexEntry[]>} The loaded index entries
+   * @param {foundry.documents.collections.CompendiumCollection} pack - The compendium to load
+   * @returns {MapIterator<IndexEntry>} The loaded index entries
    */
-  async loadPackIndex(pack) {
+  preparePackIndex(pack) {
     return pack.index
-      .filter((entry) => this._preFilterEntry(entry, pack))
-      .map((entry) => this.constructor._transformEntry(entry))
-      .filter((entry) => this.constructor._filterEntry(entry, pack))
+      .values()
+      .filter((entry) => this._filterEntry(entry, pack))
       .map((entry) => {
         try {
           return this.constructor._mapEntry(entry, pack);
@@ -600,34 +605,15 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * @protected
    * @param {object | foundry.abstract.Document} entry
-   * @returns {object} - Consistent form for given entry
-   */
-  static _transformEntry(entry) {
-    const isDocument = entry instanceof foundry.abstract.Document;
-
-    // NOTE: This decouples the entry from the compendium; it will no longer be refreshed automatically, but changes will stick
-    return isDocument ? entry.toObject() : foundry.utils.deepClone(entry);
-  }
-
-  /**
-   * @protected
-   * @param {object | foundry.abstract.Document} entry
    * @returns {boolean}
    */
-  _preFilterEntry(entry) {
-    return this.handledTypes.has(entry.type);
-  }
+  _filterEntry(entry) {
+    if (!this.handledTypes.has(entry.type)) return false;
 
-  /**
-   * @private
-   * @param {ReturnType<typeof this._transformEntry>} entry
-   * @param {CompendiumCollection} pack
-   * @returns {boolean}
-   */
-  static _filterEntry(entry, pack) {
-    // Ignore items in containers
-    const container = pf1.documents.ItemPF.getContainer(entry, pack);
-    return !container;
+    if (this.constructor.documentName === "Item" && pf1.documents.ItemPF.hasContainer(entry))
+      return false;
+
+    return true;
   }
 
   /**
@@ -657,10 +643,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     for (const entry of collection) {
       if (!this.handledTypes.has(entry.type)) continue;
+
       if (!entry.visible) continue;
-      if (entry.hasPlayerOwner) continue; // Ignore player owned content
+      if (!this._filterEntry(entry, pack)) continue;
+
       if (!entry.testUserPermission(game.user, "LIMITED")) continue;
-      if (entry.inContainer) continue;
 
       // TODO: Make items not visible to players distinguish themselves in the UI for GM.
 
@@ -1103,7 +1090,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       {
         label: "COMPENDIUM.ImportEntry",
         icon: '<i class="fa-solid fa-download"></i>',
-        visible: () => getDocumentClass(this.constructor.documentName).canUserCreate(game.user),
+        visible: (li) => {
+          const entry = this.entries.get(li.dataset.uuid);
+          if (entry.__packType === "world") return false;
+
+          return getDocumentClass(this.constructor.documentName).canUserCreate(game.user);
+        },
         callback: async (li) => {
           const collection = game.collections.get(this.constructor.documentName);
           const uuid = li.dataset.uuid;
