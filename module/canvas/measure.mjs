@@ -20,6 +20,8 @@ const withinRect = (point, rect) => {
  * Applies patches to core functions to integrate Pathfinder specific measurements.
  *
  * Replacement for `CONFIG.Canvas.layers.templates.layerClass`
+ *
+ * @deprecated - To be removed with PF1 vNEXT+1
  */
 export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
   /**

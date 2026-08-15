@@ -81,13 +81,31 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   /**
    * Associated measured template
    *
-   * @type {pf1.canvas.MeasuredTemplatePF | null}
+   * @deprecated
+   * @type {pf1.documents.RegionDocumentPF | pf1.canvas.MeasuredTemplatePF | null}
    */
   get measureTemplate() {
+    foundry.utils.logCompatibilityWarning("ChatMessagePF#measureTemplate is deprecated in favor of ChatMessagePF#areaTemplate", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
     const templateId = this.system.template;
     if (!templateId) return null;
 
     return fromUuidSync(templateId) ?? canvas.templates.get(templateId) ?? null;
+  }
+
+  /**
+   * Associated area template
+   *
+   * @type {pf1.documents.RegionDocumentPF | null}
+   */
+  get areaTemplate() {
+    const templateId = this.system.template;
+    if (!templateId) return null;
+
+    return fromUuidSync(templateId) || null;
   }
 
   /**

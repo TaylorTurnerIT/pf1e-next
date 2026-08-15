@@ -129,10 +129,10 @@ Hooks.once("init", function pf1Init() {
   // Text Editor
   CONFIG.ux.TextEditor = pf1.ux.TextEditorPF1;
 
-  // Canvas
+  // @deprecated Canvas
   CONFIG.Canvas.layers.templates.layerClass = pf1.canvas.TemplateLayerPF;
 
-  // Measured Template
+  // @deprecated Measured Template
   CONFIG.MeasuredTemplate.objectClass = pf1.canvas.MeasuredTemplatePF;
 
   // Token

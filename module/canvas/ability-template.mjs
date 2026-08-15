@@ -203,6 +203,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
     const result = {
       result: true,
       place: async () => {
+        /* global MeasuredTemplateDocument */
         this.document = await MeasuredTemplateDocument.create(this.document.toObject(), { parent: canvas.scene });
         return this.document;
       },

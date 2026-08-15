@@ -116,7 +116,6 @@ export default [
         Scene: "readonly",
         RollTable: "readonly",
         User: "readonly",
-        MeasuredTemplateDocument: "readonly",
         Handlebars: "readonly",
         PIXI: "readonly",
         fromUuid: "readonly",
