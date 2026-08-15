@@ -1,0 +1,5 @@
+.pf1.application.sheet:is(.actor, .item, .action) {
+  :where(.window-content) {
+    padding: 0.3rem;
+  }
+}
