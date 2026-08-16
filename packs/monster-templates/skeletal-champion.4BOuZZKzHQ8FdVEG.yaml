@@ -1,7 +1,7 @@
 _id: 4BOuZZKzHQ8FdVEG
 _key: '!items!4BOuZZKzHQ8FdVEG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/death/undead-skeleton-lich-armor.webp
 name: Skeletal Champion
 system:
@@ -44,11 +44,6 @@ system:
     - sen
     - spl
     - ste
-  crOffset: >-
-    ifelse(and(gte(@attributes.hd.total, 2), lte(@attributes.hd.total, 13)),
-    floor(@attributes.hd.total / 2), ifelse(lte(@attributes.hd.total, 1),
-    ifelse(eq(@attributes.hd.total, 1), 0.3375, 0.1625),
-    lookup(@attributes.hd.total - 13, 8, 6, 7, 7, 7))) + 1
   creatureTypes:
     - undead
   description:

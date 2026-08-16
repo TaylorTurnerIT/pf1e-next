@@ -1,7 +1,7 @@
 _id: nLoeB640GSsAUWYm
 _key: '!items!nLoeB640GSsAUWYm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Zombie
 system:
@@ -42,10 +42,6 @@ system:
       formula: '-2'
       target: dex
       type: untyped
-  crOffset: >-
-    ifelse(eq(@attributes.hd.total, 1), 0.25, ifelse(eq(@attributes.hd.total,
-    2), 0.5, ifelse(gte(@attributes.hd.total, 13), ceil(@attributes.hd.total /
-    4) + 2, floor((@attributes.hd.total - 1) / 2))))
   description:
     instructions: >-
       <p>Change the alignment in the <strong>Summary tab</strong> to neutral

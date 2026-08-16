@@ -1,7 +1,7 @@
 _id: pftwaky9o6qa4Q1q
 _key: '!items!pftwaky9o6qa4Q1q'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Petitioner
 system:
@@ -15,30 +15,25 @@ system:
       type: untyped
   ci:
     - mindAffecting
-  crOffset: >-
-    ifelse(lt(@details.cr.base, 1), (1 - @details.cr.base), -(@details.cr.base -
-    1))
   creatureTypes:
     - outsider
   description:
     instructions: >-
-      <p>Adjust <strong>CR</strong> to the values on Table 1-1 at
-      @Source[PZO1116;pages=293].</p><p>Change your alignment in the
-      <strong>Changes tab</strong> to that of its home plane.</p><p>Remove
-      <strong>all</strong> the creature <strong>types</strong> and
-      <strong>subtypes</strong>.</p><p>Remove the <strong>unusual
-      senses</strong> from the creature.</p><p>Remove the <strong>racial
-      bonuses</strong> to the <strong>Armor Class</strong>.</p><p>Remove the
-      <strong>racial</strong> and <strong>class-based</strong> <strong>Hit
-      Dice</strong> and set 2d10 as outsider.</p><p>Set good
-      <strong>Fortitude</strong> and <strong>Reflex</strong> saves.</p><p>Remove
-      <strong>all</strong> <strong>Defensive Abilities</strong>.</p><p>Remove
-      <strong>all Natural Attacks</strong>.</p><p>Remove <strong>all
-      Feats</strong> from the creature.</p><p>Remove <strong>all Skill
-      Ranks</strong> and redistribute them as a 2HD outsider (without the extra
-      4 class skills).</p><p>Remove <strong>all Special Qualities</strong> from
-      the creature.</p><p>Adjust the <strong>traits</strong> based on the home
-      plane.</p>
+      <p>Change your alignment in the <strong>Changes tab</strong> to that of
+      its home plane.</p><p>Remove <strong>all</strong> the creature
+      <strong>types</strong> and <strong>subtypes</strong>.</p><p>Remove the
+      <strong>unusual senses</strong> from the creature.</p><p>Remove the
+      <strong>racial bonuses</strong> to the <strong>Armor
+      Class</strong>.</p><p>Remove the <strong>racial</strong> and
+      <strong>class-based</strong> <strong>Hit Dice</strong> and set 2d10 as
+      outsider.</p><p>Set good <strong>Fortitude</strong> and
+      <strong>Reflex</strong> saves.</p><p>Remove <strong>all</strong>
+      <strong>Defensive Abilities</strong>.</p><p>Remove <strong>all Natural
+      Attacks</strong>.</p><p>Remove <strong>all Feats</strong> from the
+      creature.</p><p>Remove <strong>all Skill Ranks</strong> and redistribute
+      them as a 2HD outsider (without the extra 4 class skills).</p><p>Remove
+      <strong>all Special Qualities</strong> from the creature.</p><p>Adjust the
+      <strong>traits</strong> based on the home plane.</p>
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>
       No<br><b>Usable with Summons</b> No</p><p>Petitioners are the souls of

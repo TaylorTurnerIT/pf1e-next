@@ -1,7 +1,7 @@
 _id: gaTNMYfwYbFcqtEA
 _key: '!items!gaTNMYfwYbFcqtEA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Half-Dragon
 system:
@@ -41,7 +41,7 @@ system:
   ci:
     - paralyze
     - sleep
-  crOffset: max(@detail.cr.total + 2, 3)
+  crOffset: max(2, 8 - @details.cr.offset)
   creatureTypes:
     - dragon
   description:

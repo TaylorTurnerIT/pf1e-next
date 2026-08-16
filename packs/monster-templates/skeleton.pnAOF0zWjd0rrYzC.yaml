@@ -1,7 +1,7 @@
 _id: pnAOF0zWjd0rrYzC
 _key: '!items!pnAOF0zWjd0rrYzC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/death/undead-skeleton-fire-green.webp
 name: Skeleton
 system:
@@ -40,9 +40,6 @@ system:
       operator: set
       target: cha
       type: base
-  crOffset: >-
-    ifelse(eq(@attributes.hd.total, 1), 0.3375, ifelse(gte(@attributes.hd.total,
-    12), floor(@attributes.hd.total / 3) + 2, floor(@attributes.hd.total / 2)))
   creatureTypes:
     - undead
   description:
