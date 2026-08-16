@@ -1,7 +1,7 @@
 _id: Uaz02FMkVRqx017e
 _key: '!items!Uaz02FMkVRqx017e'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Man-Eating Animal
 system:
@@ -36,9 +36,7 @@ system:
       formula: '2'
       target: nac
       type: untyped
-  crOffset: >-
-    1 + if(gt(@attributes.hd.total, 4), 1) + if(gte(@attributes.hd.total, 11),
-    1)
+  crOffset: 1 + gt(@attributes.hd.total, 4) + gt(@attributes.hd.total, 10)
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>

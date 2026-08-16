@@ -1,7 +1,7 @@
 _id: TpzJ6KRAGlpGvPNx
 _key: '!items!TpzJ6KRAGlpGvPNx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/fire/projectile-fireball-smoke-strong-orange.webp
 name: Sorcerer (Rebuild)
 system:
@@ -12,9 +12,7 @@ system:
       formula: '4'
       target: cha
       type: untyped
-  crOffset: >-
-    1 + if(gt(@attributes.hd.total, 7), 1) + if(gte(@attributes.hd.total, 14),
-    1)
+  crOffset: 1 + gt(@attributes.hd.total, 7) + gt(@attributes.hd.total, 13)
   description:
     instructions: >-
       <p>Add new <strong>Spellbook</strong> with the needed configuration as

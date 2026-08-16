@@ -1,7 +1,7 @@
 _id: JuIM2J4m5c2hsmAk
 _key: '!items!JuIM2J4m5c2hsmAk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/instruments/lute-gold-brown.webp
 name: Bard (Quick)
 system:
@@ -17,7 +17,7 @@ system:
       formula: '2'
       target: chaChecks
       type: untyped
-  crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 1 + gte(@attributes.hd.total, 10)
   description:
     instructions: >-
       <p>Change the given Bardic Perfomance formula to be based on creature

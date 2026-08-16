@@ -1,7 +1,7 @@
 _id: Zf0dy41vkqU4fcl7
 _key: '!items!Zf0dy41vkqU4fcl7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/defensive/shield-barrier-flaming-pentagon-purple-orange.webp
 name: Paladin (Rebuild)
 system:
@@ -20,7 +20,7 @@ system:
       formula: '4'
       target: cha
       type: untyped
-  crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 2 + gte(@attributes.hd.total, 10)
   description:
     instructions: >-
       <p>Change the gained Smite Evil, Lay on Hands, Detect Evil and Divine

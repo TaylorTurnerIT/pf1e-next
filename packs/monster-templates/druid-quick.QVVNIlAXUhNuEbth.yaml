@@ -1,7 +1,7 @@
 _id: QVVNIlAXUhNuEbth
 _key: '!items!QVVNIlAXUhNuEbth'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/nature/leaf-glow-maple-teal.webp
 name: Druid (Quick)
 system:
@@ -22,9 +22,7 @@ system:
       formula: '2'
       target: will
       type: untyped
-  crOffset: >-
-    1 + if(gt(@attributes.hd.total, 6), 1) + if(gte(@attributes.hd.total, 13),
-    1)
+  crOffset: 1 + gt(@attributes.hd.total, 6) + gt(@attributes.hd.total, 12)
   description:
     instructions: >-
       <p>Change the given Wild Shape formula to be based on creature <strong>HD

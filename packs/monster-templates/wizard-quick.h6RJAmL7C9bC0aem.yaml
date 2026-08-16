@@ -1,7 +1,7 @@
 _id: h6RJAmL7C9bC0aem
 _key: '!items!h6RJAmL7C9bC0aem'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/light/beam-rays-magenta-large.webp
 name: Wizard (Quick)
 system:
@@ -17,9 +17,7 @@ system:
       formula: '2'
       target: intChecks
       type: untyped
-  crOffset: >-
-    1 + if(gt(@attributes.hd.total, 6), 1) + if(gte(@attributes.hd.total, 13),
-    1)
+  crOffset: 1 + gt(@attributes.hd.total, 6) + gt(@attributes.hd.total, 12)
   description:
     instructions: >-
       <p>Add new <strong>Spellbook</strong> with the needed configuration as

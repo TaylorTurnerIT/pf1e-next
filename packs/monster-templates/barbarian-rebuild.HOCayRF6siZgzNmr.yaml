@@ -1,7 +1,7 @@
 _id: HOCayRF6siZgzNmr
 _key: '!items!HOCayRF6siZgzNmr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/weapons/axes/axe-double-engraved-black.webp
 name: Barbarian (Rebuild)
 system:
@@ -12,7 +12,7 @@ system:
       formula: '4'
       target: str
       type: untyped
-  crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 2 + gte(@attributes.hd.total, 10)
   description:
     instructions: >-
       <p>Change your alignment in the <strong>Changes tab</strong> to any

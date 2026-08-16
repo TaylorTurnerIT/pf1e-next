@@ -1,7 +1,7 @@
 _id: EAB0ehDcASqXl5J6
 _key: '!items!EAB0ehDcASqXl5J6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Commando Construct
 system:
@@ -21,7 +21,7 @@ system:
       formula: '4'
       target: dex
       type: untyped
-  crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 1 + gte(@attributes.hd.total, 10)
   description:
     value: >-
       <p><strong>Acquired/Inherited Template</strong> Acquired<br><strong>Simple

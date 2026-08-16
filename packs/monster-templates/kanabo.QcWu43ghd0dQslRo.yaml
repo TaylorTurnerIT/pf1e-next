@@ -1,7 +1,7 @@
 _id: QcWu43ghd0dQslRo
 _key: '!items!QcWu43ghd0dQslRo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Kanabo
 system:
@@ -41,7 +41,7 @@ system:
       formula: '4'
       target: con
       type: untyped
-  crOffset: 1 + if(gte(@attributes.hd.total, 11), 1)
+  crOffset: 1 + gte(@attributes.hd.total, 11)
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Inherited<br><b>Simple Template</b>

@@ -1,11 +1,11 @@
 _id: M8xes1clRb7IzKfE
 _key: '!items!M8xes1clRb7IzKfE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Counterpoised
 system:
-  crOffset: if(gte(@attributes.hd.total, 5), 1)
+  crOffset: gte(@attributes.hd.total, 5)
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>

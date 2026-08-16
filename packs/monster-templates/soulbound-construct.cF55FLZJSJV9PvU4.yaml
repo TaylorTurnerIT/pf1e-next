@@ -1,7 +1,7 @@
 _id: cF55FLZJSJV9PvU4
 _key: '!items!cF55FLZJSJV9PvU4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Soulbound Construct
 system:
@@ -11,7 +11,7 @@ system:
       formula: '@abilities.cha.mod'
       target: ac
       type: deflection
-  crOffset: 1 + if(gte(@attributes.hd.total, 11), 1)
+  crOffset: 1 + gt(@attributes.hd.total, 10)
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Acquired<br><b>Simple Template</b>

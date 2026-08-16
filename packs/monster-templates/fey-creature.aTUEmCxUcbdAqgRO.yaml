@@ -1,7 +1,7 @@
 _id: aTUEmCxUcbdAqgRO
 _key: '!items!aTUEmCxUcbdAqgRO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fey Creature
 system:
@@ -56,7 +56,7 @@ system:
     N6EfiR03V5D9VECv:
       target: allSavingThrows
       text: +[[4]] against mind-affecting effects.
-  crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 1 + gte(@attributes.hd.total, 10)
   creatureTypes:
     - fey
   description:

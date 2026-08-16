@@ -1,7 +1,7 @@
 _id: BI0MvUb9zxGT8Nd9
 _key: '!items!BI0MvUb9zxGT8Nd9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/equipment/gloves.jpg
 name: Monk (Rebuild)
 system:
@@ -27,7 +27,7 @@ system:
       formula: '@abilities.wis.mod + (2 + floor(@attributes.hd.total / 4))'
       target: ac
       type: untyped
-  crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 2 + gte(@attributes.hd.total, 10)
   description:
     value: >-
       <p>A monk creature gains extra attacks with unarmed strikes or natural

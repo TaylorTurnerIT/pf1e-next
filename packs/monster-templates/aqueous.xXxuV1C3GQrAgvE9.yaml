@@ -1,12 +1,12 @@
 _id: xXxuV1C3GQrAgvE9
 _key: '!items!xXxuV1C3GQrAgvE9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Aqueous
 system:
   acquired: true
-  crOffset: if(gte(@attributes.hd.total, 5), 1)
+  crOffset: gte(@attributes.hd.total, 5)
   creatureSubtypes:
     - water
   description:

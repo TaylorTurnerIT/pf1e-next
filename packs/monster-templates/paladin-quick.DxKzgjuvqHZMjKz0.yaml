@@ -1,7 +1,7 @@
 _id: DxKzgjuvqHZMjKz0
 _key: '!items!DxKzgjuvqHZMjKz0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/defensive/shield-barrier-flaming-pentagon-purple-orange.webp
 name: Paladin (Quick)
 system:
@@ -40,7 +40,7 @@ system:
       formula: '2'
       target: mattack
       type: untyped
-  crOffset: 2 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 2 + gte(@attributes.hd.total, 10)
   description:
     instructions: >-
       <p>Change the gained Smite Evil, Lay on Hands, Detect Evil and Divine

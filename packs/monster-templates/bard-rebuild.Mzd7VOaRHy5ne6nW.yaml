@@ -1,7 +1,7 @@
 _id: Mzd7VOaRHy5ne6nW
 _key: '!items!Mzd7VOaRHy5ne6nW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/instruments/lute-gold-brown.webp
 name: Bard (Rebuild)
 system:
@@ -12,7 +12,7 @@ system:
       formula: '4'
       target: cha
       type: untyped
-  crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 1 + gte(@attributes.hd.total, 10)
   description:
     instructions: >-
       <p>Change the given Bardic Perfomance formula to be based on creature

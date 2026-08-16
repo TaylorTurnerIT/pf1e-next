@@ -1,7 +1,7 @@
 _id: kDaBd3zlTauG2f9n
 _key: '!items!kDaBd3zlTauG2f9n'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Fiendish
 system:
@@ -12,7 +12,7 @@ system:
       formula: '@details.cr.total + 5'
       target: spellResist
       type: untyped
-  crOffset: if(gte(@attributes.hd.total, 5), 1)
+  crOffset: gte(@attributes.hd.total, 5)
   description:
     value: >-
       <p>Creatures with the fiendish template live in the Lower Planes, such as

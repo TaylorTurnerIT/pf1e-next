@@ -1,7 +1,7 @@
 _id: bXmCFt7toGfodmok
 _key: '!items!bXmCFt7toGfodmok'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/weapons/bows/shortbow-recurve-blue.webp
 name: Ranger (Quick, Str)
 system:
@@ -42,7 +42,7 @@ system:
       formula: '2'
       target: strChecks
       type: untyped
-  crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 1 + gte(@attributes.hd.total, 10)
   description:
     instructions: >-
       <p>Change the gained Combat Style Feat formula to be based on the creature

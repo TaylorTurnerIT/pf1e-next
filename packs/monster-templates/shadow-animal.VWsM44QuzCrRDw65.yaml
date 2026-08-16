@@ -1,7 +1,7 @@
 _id: VWsM44QuzCrRDw65
 _key: '!items!VWsM44QuzCrRDw65'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow Animal
 system:
@@ -46,7 +46,7 @@ system:
       formula: '10'
       target: allSpeeds
       type: base
-  crOffset: 1 + if(gte(@attributes.hd.total, 10), 1)
+  crOffset: 1 + gte(@attributes.hd.total, 10)
   description:
     value: >-
       <p><b>Acquired/Inherited Template</b> Both<br><b>Simple Template</b>
