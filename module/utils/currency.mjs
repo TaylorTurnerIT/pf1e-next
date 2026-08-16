@@ -72,16 +72,18 @@ export function split(cp, { omit = [], standard = true, highest, pad = true } = 
  * merge({ pp: 4 }, "sp"); // => 400
  * ```
  * @param {object} currency - Currency object with keys according to {@link pf1.config.currencies}
- * @param {CoinType} [type] - Return coinage, defaults to {@link pf1.config.currency.base baseline currency}.
+ * @param {CoinType} [output] - Return coinage, defaults to {@link pf1.config.currency.base baseline currency}.
  * @returns {number} - Merged currency
  */
-export function merge({ ...currency } = {}, type) {
+export function merge({ ...currency } = {}, output = pf1.config.currency.base) {
+  const currencyIds = Object.keys(currency);
+  if (currencyIds.length === 1 && output in currency) return currency[output];
+
   const { rate: rates, base } = pf1.config.currency;
-  type ||= pf1.config.currency.base;
 
   let copper = 0;
-  for (let [type, value] of Object.entries(currency)) {
-    value ??= 0;
+  for (const type of currencyIds) {
+    const value = currency[type] ?? 0;
     if (!Number.isFinite(value)) throw new Error(`Invalid currency value "${value}" for type "${type}"`);
     if (value === 0) continue;
     /** @type {number} */
@@ -95,8 +97,8 @@ export function merge({ ...currency } = {}, type) {
     }
   }
 
-  if (type === base) return copper;
-  return copper / rates[type];
+  if (output === base) return copper;
+  return copper / rates[output];
 }
 
 /**

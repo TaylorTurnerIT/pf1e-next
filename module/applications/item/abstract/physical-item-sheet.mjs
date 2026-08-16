@@ -152,6 +152,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           min: 0,
           step: 1,
         },
+        unit: "#",
       },
       // Add weight
       {
@@ -170,11 +171,17 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           min: 0,
           step: 0.01,
         },
+        unit: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
       },
     );
 
     // Add price
     const priceDecimals = pf1.utils.internal.decimalPlaces(pf1.config.currency.standardRate);
+
+    const priceUnits = pf1.utils.currency.types();
+    // Avoid trashing custom units if module introducing them is temporarily removed
+    if (!(system.price.unit in priceUnits)) priceUnits[system.price.unit] = system.price.unit;
+    if (!(system.unidentified.price.unit in priceUnits)) priceUnits[system.unidentified.price.unit] = system.unidentified.price.unit;
 
     if (context.isGM) {
       context.sidebarFields.push(
@@ -184,13 +191,19 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           isRelative: true,
           name: "system.price.base",
           label: _loc("PF1.Price.Label"),
-          value: system.getValue({ inLowestDenomination: false }),
+          value: pf1.utils.currency.merge({ [pf1.config.currency.base]: system.getValue({ inLowestDenomination: true }) }, system.price.unit),
           decimals: priceDecimals,
           tooltip: "price",
           id: "data-price",
           constraints: {
             min: 0,
             step: 0.01,
+          },
+          unit: {
+            choices: priceUnits,
+            value: system.price.unit,
+            name: "system.price.unit",
+            css: "price-unit",
           },
         },
         {
@@ -199,13 +212,19 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           isRelative: true,
           name: "system.unidentified.price.base",
           label: _loc("PF1.Unidentified.Price"),
-          value: system.getValue({ forceUnidentified: true, inLowestDenomination: false }),
+          value: pf1.utils.currency.merge({ [pf1.config.currency.base]: system.getValue({ forceUnidentified: true, inLowestDenomination: true }) }, system.unidentified.price.unit),
           decimals: priceDecimals,
           tooltip: "unidprice",
           id: "data-unidentifiedPrice",
           constraints: {
             min: 0,
             step: 0.01,
+          },
+          unit: {
+            choices: priceUnits,
+            value: system.unidentified.price.unit,
+            name: "system.unidentified.price.unit",
+            css: "price-unit",
           },
         },
       );
@@ -217,13 +236,19 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         isRelative: true,
         name: "system.price.base",
         label: _loc("PF1.Price.Label"),
-        value: system.getValue(),
+        value: pf1.utils.currency.merge({ [pf1.config.currency.base]: system.getValue({ inLowestDenomination: true }) }, system.price.unit),
         decimals: priceDecimals,
         tooltip: "price",
         id: "data-price",
         constraints: {
           min: 0,
           step: 0.01,
+        },
+        unit: {
+          choices: priceUnits,
+          value: system.price.unit,
+          name: "system.price.unit",
+          css: "price-unit",
         },
       });
     }
@@ -235,13 +260,19 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         name: "system.unidentified.price",
         fakeName: true,
         label: _loc("PF1.Price.Label"),
-        value: system.getValue({ inLowestDenomination: false }),
+        value: pf1.utils.currency.merge({ [pf1.config.currency.base]: system.getValue({ inLowestDenomination: true }) }, system.unidentified.price.unit),
         decimals: priceDecimals,
         tooltip: "unidprice",
         id: "data-price",
         constraints: {
           min: 0,
           step: 0.01,
+        },
+        unit: {
+          choices: priceUnits,
+          value: system.unidentified.price.unit,
+          name: "system.unidentified.price.unit",
+          css: "price-unit",
         },
       });
     }
@@ -276,6 +307,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
               step: 1,
             },
           },
+          icon: "fa-regular fa-heart",
         },
         // Add hardness
         {
@@ -292,6 +324,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
             min: 0,
             step: 1,
           },
+          icon: "fa-solid fa-shield-halved",
         },
       );
     }

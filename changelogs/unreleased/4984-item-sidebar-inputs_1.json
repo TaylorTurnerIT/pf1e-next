@@ -1,0 +1,5 @@
+{
+  "issue": "3816",
+  "type": "Changelog",
+  "message": "Item sheet price input now has selectable unit of currency."
+}

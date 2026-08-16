@@ -269,6 +269,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const context = {
       ...(await super._prepareContext(options)),
+      rootId: this.id.replaceAll(".", "-"),
       notifications: [],
       actor,
       item,

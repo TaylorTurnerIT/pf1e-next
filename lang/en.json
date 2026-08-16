@@ -1366,7 +1366,7 @@
       "Implantation": "Implantation",
       "Install": "Install DC",
       "Slots": {
-        "none": "None",
+        "none": "Slotless",
         "arm": "Arm",
         "body": "Body",
         "brain": "Brain",

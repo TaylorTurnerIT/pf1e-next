@@ -5,7 +5,7 @@
       "header header" min-content
       "sidebar navigation" min-content
       "sidebar content" 1fr
-      / 2fr 6fr;
+      / 2fr 7fr;
 
     .unit {
       color: var(--color-text-subtle);

@@ -445,10 +445,12 @@ export class PhysicalItemModel extends ActionItemModel {
     this.identified ??= true;
 
     this.price.base ??= 0;
+    this.price.unit ||= pf1.config.currency.standard;
 
     this.unidentified ??= {};
     this.unidentified.price ??= {};
     this.unidentified.price.base ??= 0;
+    this.unidentified.price.unit ||= pf1.config.currency.standard;
     this.unidentified.name ||= this.parent.name;
 
     this.equipped ??= true;

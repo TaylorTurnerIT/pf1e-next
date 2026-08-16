@@ -1,18 +1,18 @@
 {{#*inline "input"}}
   {{#if isBoolean}}
-    <input type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
+    <input {{#if (ne id false)}}id="{{@root.rootId}}-{{name}}"{{/if}} type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
   {{else}}
-    <input data-action="protectedInput" name="{{name}}"
+    <input {{#if (ne id false)}}id="{{@root.rootId}}-{{name}}"{{/if}} data-action="protectedInput" name="{{name}}"
       class="select-on-click{{#if tooltip}} details-tooltip{{/if}}{{#if isRelative}} relative{{/if}}"
       {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}
       {{#with constraints}}
-      min="{{min}}" step="{{step}}" max="{{max}}"
+      min="{{min}}" {{#if step}}step="{{step}}"{{/if}} {{#if max}}max="{{max}}"{{/if}}
       {{/with}}
       {{#if derived}}data-derived="true"{{/if}}
       {{#if fakeValue}}data-input-value="{{inputValue}}"{{/if}}
       type="text"
       {{#if isNumber}}
-      value="{{numberFormat value decimals=decimals}}"
+      value="{{value}}"
       {{else}}
       value="{{value}}"
       {{/if}}
@@ -20,32 +20,46 @@
   {{/if}}
 {{/inline}}
 
+{{#*inline "unit"}}
+<select name="{{name}}" class="{{css}}">
+  {{selectOptions choices selected=value}}
+</select>
+{{/inline}}
+
 {{#*inline "inputGroup"}}
   {{#if isBoolean}}
-  <label class="descriptor checkbox">
-    {{> "input"}}
-    <span>{{label}}</span>
-  </label>
-  {{else if isRange}}
-  <div class="descriptor range-value">
-    <label>
-      <span>{{label}}</span>
-      {{> "input" current}}
+    <label class="descriptor checkbox">
+      {{> "input" id=false}}
+      <span class="label">{{label}}</span>
     </label>
-    <span class="separator">/</span>
-    {{!-- Max --}}
-    {{> "input" max}}
-  </div>
+  {{else if isRange}}
+    <div class="descriptor range-value">
+      <label for="{{@root.rootId}}-{{current.name}}">{{label}}</label>
+      <div class="range">
+        {{> "input" current}}
+        <span class="separator">/</span>
+        {{> "input" max id=false}}
+      </div>
+      {{#if unit}}
+      <span class="unit">{{unit}}</span>
+      {{else if icon}}
+      <i class="input-icon {{icon}}" inert></i>
+      {{/if}}
+    </div>
   {{else if isNumber}}
-  <label class="descriptor number">
-    <span>{{label}}</span>
-    {{> "input"}}
-  </label>
-  {{else}}
-  <label class="descriptor text">
-    <span>{{label}}</span>
-    {{> "input"}}
-  </label>
+    <div class="descriptor number">
+      <label class="number" for="{{@root.rootId}}-{{name}}">{{label}}</label>
+      {{> "input"}}
+      {{#if unit}}
+        {{#if unit.choices}}
+          {{> "unit" unit}}
+        {{else}}
+        <span class="unit">{{unit}}</span>
+        {{/if}}
+      {{else if icon}}
+      <i class="{{icon}}" inert></i>
+      {{/if}}
+    </div>
   {{/if}}
 {{/inline}}
 
@@ -55,16 +69,16 @@
 
 {{! Quick Action }}
 {{#if isActivatable}}
-<label class="descriptor checkbox quickbar" data-tooltip="PF1.QuickbarHint">
-  <input type="checkbox" name="system.showInQuickbar" {{checked system.showInQuickbar}}>
-  {{localize "PF1.Quickbar"}}
-</label>
+  <label class="descriptor checkbox quickbar" data-tooltip="PF1.QuickbarHint">
+    <input type="checkbox" name="system.showInQuickbar" {{checked system.showInQuickbar}}>
+    {{localize "PF1.Quickbar"}}
+  </label>
 {{/if}}
 
 {{! Combat Tab }}
 {{#if showInCombat}}
-<label class="descriptor checkbox quick-combat" data-tooltip="PF1.QuickCombatHint">
-  <input type="checkbox" name="system.showInCombat" {{checked system.showInCombat}}>
-  {{localize "PF1.QuickCombat"}}
-</label>
+  <label class="descriptor checkbox quick-combat" data-tooltip="PF1.QuickCombatHint">
+    <input type="checkbox" name="system.showInCombat" {{checked system.showInCombat}}>
+    {{localize "PF1.QuickCombat"}}
+  </label>
 {{/if}}

@@ -4,20 +4,37 @@
   --input-background-color: green;
   --pf1-header-background: var(--pf1-beige);
 
-  grid-row: span 2;
-
   border-right: 1px solid var(--color-border);
   padding-right: 2px;
-
-  display: flex;
-  flex-flow: column;
-  gap: 1px;
-
-  background-color: var(--pf1-bg-dark-0);
 
   font-size: var(--font-size-13);
 
   overflow: hidden auto;
+
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 2px;
+
+  h4,
+  h5 {
+    font-family: inherit;
+    font-size: inherit;
+    font-variant: normal;
+    color: var(--color-text-primary);
+
+    border: none;
+  }
+
+  h4 {
+    &:is(.item-subtype, .childtype, .slot) {
+      font-weight: normal;
+    }
+  }
+
+  li {
+    background: yellow;
+    margin: 0; /* Undo Foundry margin */
+  }
 
   > header {
     display: flex;
@@ -31,14 +48,47 @@
     }
   }
 
+  .descriptor {
+    align-items: center;
+
+    label {
+      font-weight: bold;
+      white-space: nowrap;
+    }
+  }
+
+  .properties {
+    display: grid;
+    grid-template-columns: min-content 1fr min-content;
+    grid-auto-rows: min-content;
+    gap: 2px;
+
+    align-items: center;
+
+    > .descriptor {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+
+      align-items: center;
+
+      &.checkbox {
+        display: flex;
+        flex-flow: row nowrap;
+      }
+    }
+  }
+
   input {
     --input-border-color: transparent; /* For uniform lack of borders */
     --input-background-color: var(--input-background-color-alt);
   }
 
   .range-value {
+    grid-column: 1 / -1;
     display: flex;
     flex-flow: row nowrap;
+
     gap: 3px;
 
     > label {
@@ -47,6 +97,20 @@
 
     input {
       text-align: right;
+    }
+
+    .input-icon {
+      flex: 0 1rem;
+    }
+
+    > .range {
+      display: flex;
+      flex-flow: row nowrap;
+    }
+
+    .separator {
+      flex: 0 1rem;
+      text-align: center;
     }
   }
 
@@ -70,8 +134,6 @@
     align-items: center;
 
     &.number {
-      display: flex;
-      flex-flow: row nowrap;
       gap: 0.3em;
 
       .sep {
@@ -83,6 +145,7 @@
       input {
         &[type="checkbox"] {
           --checkbox-size: var(--font-size-16);
+          font-weight: normal;
           height: var(--checkbox-size);
           flex: 0 var(--checkbox-size);
           margin: 0;
@@ -116,7 +179,7 @@
     }
   }
 
-  :is(label, h5, .range-value) {
+  :is(label, h5) {
     padding: 0 3px;
   }
 
@@ -213,38 +276,31 @@
 
       white-space: nowrap;
 
-      &.unit {
-        flex: 0;
-      }
-
-      &:first-child {
-        font-weight: bold;
-      }
-
-      &.value {
-        flex: 0;
-        text-align: right;
-        line-height: 1.5;
-
-        &.original {
-          &::before {
-            content: "(";
-          }
-
-          &::after {
-            content: ")";
-          }
-        }
-      }
-
       &.separator {
         flex: 0;
       }
     }
   }
+
+  .price-unit {
+    appearance: none;
+    padding: 0; /* Firefox fix */
+
+    color: var(--color-text-subtle);
+
+    background: transparent;
+    border: none;
+  }
+
+  > .descriptor {
+    display: flex;
+    flex-flow: row nowrap;
+  }
 }
 
 .pf1.sheet.item .window-content.editable .sidebar {
+  background-color: var(--pf1-bg-dark-0);
+
   input {
     &:not(:disabled) {
       pointer-events: all; /* v13 hack, in case they don't remove over-generic disabling rule */
