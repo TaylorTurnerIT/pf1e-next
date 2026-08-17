@@ -1,7 +1,7 @@
 _id: qonddloevozzwcfd
 _key: '!items!qonddloevozzwcfd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/coconut-fruit-milk.webp
 name: Grog (cup)
@@ -23,8 +23,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   sources:
     - id: PZO9410
     - id: PZO9422

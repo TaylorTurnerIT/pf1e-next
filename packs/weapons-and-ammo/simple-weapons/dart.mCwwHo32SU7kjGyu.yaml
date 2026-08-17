@@ -1,7 +1,7 @@
 _id: mCwwHo32SU7kjGyu
 _key: '!items!mCwwHo32SU7kjGyu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/dart.png
 name: Dart
@@ -49,8 +49,8 @@ system:
     base:
       value: steel
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   sources:
     - id: PZO1110
       pages: '142'

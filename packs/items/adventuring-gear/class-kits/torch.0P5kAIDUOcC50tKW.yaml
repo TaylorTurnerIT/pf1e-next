@@ -1,7 +1,7 @@
 _id: 0P5kAIDUOcC50tKW
 _key: '!items!0P5kAIDUOcC50tKW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: Xb8d1z9x8uWXCTBM
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     EB9weEaHdQsbc0sV:

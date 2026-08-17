@@ -1,7 +1,7 @@
 _id: iclfnaawjjxuvupa
 _key: '!items!iclfnaawjjxuvupa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/laboratory/bowl-liquid-orange.webp
 name: Incense
@@ -27,8 +27,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.7
-    unit: gp
+    base: 7
+    unit: sp
   sources:
     - id: PZO1132
       pages: '249'

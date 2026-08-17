@@ -1,7 +1,7 @@
 _id: fyvgjvyalienghml
 _key: '!items!fyvgjvyalienghml'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Shears
 system:
@@ -33,8 +33,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   subType: gear
   weight:
     value: 0.5

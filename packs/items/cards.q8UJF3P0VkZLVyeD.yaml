@@ -1,7 +1,7 @@
 _id: q8UJF3P0VkZLVyeD
 _key: '!items!q8UJF3P0VkZLVyeD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/gaming/playing-cards.webp
 name: Cards
 system:
@@ -15,8 +15,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   sources:
     - id: PZO1123
       pages: '92'

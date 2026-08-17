@@ -1,7 +1,7 @@
 _id: enbqq0Kfn1PodL2z
 _key: '!items!enbqq0Kfn1PodL2z'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: E13qnAa0Fdu7mvcZ
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     4sMHdEp4KZJZxYxI:

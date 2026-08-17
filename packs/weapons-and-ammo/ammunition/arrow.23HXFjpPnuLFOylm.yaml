@@ -1,7 +1,7 @@
 _id: 23HXFjpPnuLFOylm
 _key: '!items!23HXFjpPnuLFOylm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow.PNG
 name: Arrow
@@ -13,13 +13,14 @@ system:
       (critical multiplier x2).</p>
 
       <p>Arrows come in a leather quiver that holds 20 arrows.</p>
+  enh: null
   equipped: false
   hardness: 5
   hp:
     base: 1
   price:
-    base: 0.05
-    unit: gp
+    base: 5
+    unit: cp
   quantity: 20
   sources:
     - id: PZO1110
@@ -29,8 +30,8 @@ system:
   subType: arrow
   unidentified:
     price:
-      base: 0.05
-      unit: gp
+      base: 5
+      unit: cp
   weight:
     value: 0.15
 type: ammo

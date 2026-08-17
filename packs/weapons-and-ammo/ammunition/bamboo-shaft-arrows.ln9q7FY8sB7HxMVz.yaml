@@ -1,7 +1,7 @@
 _id: ln9q7FY8sB7HxMVz
 _key: '!items!ln9q7FY8sB7HxMVz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrow-simple-grey.webp
 name: Bamboo Shaft Arrows
@@ -16,8 +16,8 @@ system:
   hp:
     base: 1
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   quantity: 10
   sources:
     - id: PZO1123

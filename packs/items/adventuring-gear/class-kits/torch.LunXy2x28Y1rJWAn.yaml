@@ -1,7 +1,7 @@
 _id: LunXy2x28Y1rJWAn
 _key: '!items!LunXy2x28Y1rJWAn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: qYM1rGPtKbKo5Yqw
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     4vEEZ9ISgXmwGq5f:

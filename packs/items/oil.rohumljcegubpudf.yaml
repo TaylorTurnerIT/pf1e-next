@@ -1,7 +1,7 @@
 _id: rohumljcegubpudf
 _key: '!items!rohumljcegubpudf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/consumables/potions/potion-flask-corked-yellow.webp
 name: Oil
 system:
@@ -91,8 +91,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   sources:
     - id: PZO1110
       pages: 157, 158

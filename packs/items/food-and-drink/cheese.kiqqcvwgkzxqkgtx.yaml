@@ -1,7 +1,7 @@
 _id: kiqqcvwgkzxqkgtx
 _key: '!items!kiqqcvwgkzxqkgtx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/food/cheese-wheel-round-yellow.webp
 name: Cheese
@@ -15,8 +15,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   sources:
     - id: PZO1110
       pages: '159'

@@ -1,7 +1,7 @@
 _id: uzKEhoSnSenjM9TJ
 _key: '!items!uzKEhoSnSenjM9TJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow.PNG
 name: Iron-tipped distance arrows
@@ -20,8 +20,8 @@ system:
   hp:
     base: 1
   price:
-    base: 0.05
-    unit: gp
+    base: 5
+    unit: cp
   quantity: 20
   sources:
     - id: PZO1118
@@ -31,8 +31,8 @@ system:
     - Eastern
   unidentified:
     price:
-      base: 0.05
-      unit: gp
+      base: 5
+      unit: cp
   weight:
     value: 0.2
 type: ammo

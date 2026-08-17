@@ -1,7 +1,7 @@
 _id: a7bQ5AaYKYPFvOBE
 _key: '!items!a7bQ5AaYKYPFvOBE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Featherweight Dart
@@ -23,8 +23,8 @@ system:
   hp:
     base: 1
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   quantity: 10
   sources:
     - id: PZO1134

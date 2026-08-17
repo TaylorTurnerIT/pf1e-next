@@ -1,7 +1,7 @@
 _id: C43WV3uziMGgH2Hf
 _key: '!items!C43WV3uziMGgH2Hf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: 9NkBjZfztOP8qgsY
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     afEUp0JY4vD9IPOO:

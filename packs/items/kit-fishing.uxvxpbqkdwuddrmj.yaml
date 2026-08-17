@@ -1,7 +1,7 @@
 _id: uxvxpbqkdwuddrmj
 _key: '!items!uxvxpbqkdwuddrmj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Fishing
 system:
@@ -15,8 +15,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   subType: gear
   weight:
     value: 3

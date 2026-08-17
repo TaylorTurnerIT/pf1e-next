@@ -1,7 +1,7 @@
 _id: p6qVXA8Rac2CK6nx
 _key: '!items!p6qVXA8Rac2CK6nx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: T3gaWSK4oJ5vD7Ff
@@ -18,8 +18,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.8
-    unit: gp
+    base: 8
+    unit: sp
   sources:
     - id: PZO1123
       pages: '57'

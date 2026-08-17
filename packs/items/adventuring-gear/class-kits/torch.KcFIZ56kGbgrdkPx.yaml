@@ -1,7 +1,7 @@
 _id: KcFIZ56kGbgrdkPx
 _key: '!items!KcFIZ56kGbgrdkPx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: CUhcL6yCE9VW0AXv
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     H5wkdL1QU8uF4C1M:

@@ -1,7 +1,7 @@
 _id: jjdfqhjenucvwfbt
 _key: '!items!jjdfqhjenucvwfbt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/candle-lit-yellow.webp
 name: Lamp
@@ -42,8 +42,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   scriptCalls:
     OBGErU00u14dxK9C:
       _id: 0BYGlX6CLII8GjkN

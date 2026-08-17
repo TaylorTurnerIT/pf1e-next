@@ -1,7 +1,7 @@
 _id: bxbdOo9U1g2pVf6a
 _key: '!items!bxbdOo9U1g2pVf6a'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Throwing Arrow
@@ -19,16 +19,16 @@ system:
   hp:
     base: 1
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   sources:
     - id: PZO9452
       pages: '19'
   subType: arrow
   unidentified:
     price:
-      base: 0.5
-      unit: gp
+      base: 5
+      unit: sp
   weight:
     value: 0.5
 type: ammo

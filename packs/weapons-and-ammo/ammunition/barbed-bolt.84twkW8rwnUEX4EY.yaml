@@ -1,7 +1,7 @@
 _id: 84twkW8rwnUEX4EY
 _key: '!items!84twkW8rwnUEX4EY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Barbed Bolt
@@ -18,16 +18,16 @@ system:
   hp:
     base: 1
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   sources:
     - id: PZO9452
       pages: '19'
   subType: bolt
   unidentified:
     price:
-      base: 0.1
-      unit: gp
+      base: 1
+      unit: sp
   weight:
     value: 0.15
 type: ammo

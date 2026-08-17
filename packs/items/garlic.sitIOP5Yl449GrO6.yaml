@@ -1,7 +1,7 @@
 _id: sitIOP5Yl449GrO6
 _key: '!items!sitIOP5Yl449GrO6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: PI7uxv6NWE1RX7B8
@@ -19,8 +19,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   sources:
     - id: PZO9410
   subType: food

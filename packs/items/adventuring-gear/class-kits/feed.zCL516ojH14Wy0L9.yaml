@@ -1,7 +1,7 @@
 _id: zCL516ojH14Wy0L9
 _key: '!items!zCL516ojH14Wy0L9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: ThmwfGsUmtXOL36b
@@ -20,8 +20,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.05
-    unit: gp
+    base: 5
+    unit: cp
   quantity: 5
   sources:
     - id: PZO1123

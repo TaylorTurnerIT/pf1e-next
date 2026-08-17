@@ -1,7 +1,7 @@
 _id: mEOR0Hj86mCU1hwm
 _key: '!items!mEOR0Hj86mCU1hwm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Repeating Crossbow Bolt
@@ -17,8 +17,8 @@ system:
   hp:
     base: 1
   price:
-    base: 0.2
-    unit: gp
+    base: 2
+    unit: sp
   quantity: 5
   sources:
     - id: PZO1110
@@ -28,8 +28,8 @@ system:
   subType: repeatingBolt
   unidentified:
     price:
-      base: 0.2
-      unit: gp
+      base: 2
+      unit: sp
   weight:
     value: 0.2
 type: ammo

@@ -1,7 +1,7 @@
 _id: 8py10yW5rzx7PPhb
 _key: '!items!8py10yW5rzx7PPhb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/instruments/pipe-flute-yellow.webp
 name: Signal Whistle
 system:
@@ -17,8 +17,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.8
-    unit: gp
+    base: 8
+    unit: sp
   sources:
     - id: PZO1123
   subType: gear

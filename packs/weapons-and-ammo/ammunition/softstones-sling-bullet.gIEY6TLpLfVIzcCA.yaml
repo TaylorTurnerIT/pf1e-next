@@ -1,7 +1,7 @@
 _id: gIEY6TLpLfVIzcCA
 _key: '!items!gIEY6TLpLfVIzcCA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/shot-round-silver.webp
 name: Softstones Sling Bullet
@@ -15,8 +15,8 @@ system:
   hp:
     base: 1
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   sources:
     - id: PZO9415

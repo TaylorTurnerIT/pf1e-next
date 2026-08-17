@@ -1,7 +1,7 @@
 _id: snfogneawzopfzzl
 _key: '!items!snfogneawzopfzzl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/torch.jpg
 name: Torch
@@ -67,8 +67,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   scriptCalls:
     LxK99Y38MHkTx7XK:
       _id: B7q2csNBZkQnLMYQ

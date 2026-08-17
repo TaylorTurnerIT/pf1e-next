@@ -1,7 +1,7 @@
 _id: oFYFyKM3iLN2Xgw6
 _key: '!items!oFYFyKM3iLN2Xgw6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: NSMSSJ0Gd82OdHtd
@@ -26,8 +26,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   sources:
     - id: PZO1123
       pages: '57'

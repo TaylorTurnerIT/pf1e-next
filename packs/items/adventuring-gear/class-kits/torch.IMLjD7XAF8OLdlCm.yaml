@@ -1,7 +1,7 @@
 _id: IMLjD7XAF8OLdlCm
 _key: '!items!IMLjD7XAF8OLdlCm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: MpOdZs55Qg4Vg64a
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     GL0T3xhsSooeRUdv:

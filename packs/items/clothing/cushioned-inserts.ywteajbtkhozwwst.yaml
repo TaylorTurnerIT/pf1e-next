@@ -1,7 +1,7 @@
 _id: ywteajbtkhozwwst
 _key: '!items!ywteajbtkhozwwst'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/shoes-collared-leather-blue.webp
 name: Cushioned Inserts
@@ -21,8 +21,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   slot: clothing
   sources:
     - id: PZO1140

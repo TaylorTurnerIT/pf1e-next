@@ -1,7 +1,7 @@
 _id: ircamssdnmgdzehw
 _key: '!items!ircamssdnmgdzehw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/materials/bowl-liquid-white.webp
 name: Urea
@@ -18,8 +18,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   sources:
     - id: PZO9445
       pages: '33'

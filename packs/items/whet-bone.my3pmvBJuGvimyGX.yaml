@@ -1,7 +1,7 @@
 _id: my3pmvBJuGvimyGX
 _key: '!items!my3pmvBJuGvimyGX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/bar-bronze.jpg
 name: Whet bone
 system:
@@ -16,8 +16,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   sources:
     - id: PZO9429
       pages: '12'

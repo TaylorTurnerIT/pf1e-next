@@ -1,7 +1,7 @@
 _id: xrcgztyazquxrdfz
 _key: '!items!xrcgztyazquxrdfz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/wood/log-stack-hickory-brown.webp
 name: Firewood
@@ -12,8 +12,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   sources:
     - id: PZO1110
       pages: '158'

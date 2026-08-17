@@ -1,7 +1,7 @@
 _id: yazetnstqsojpnyd
 _key: '!items!yazetnstqsojpnyd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XCkbkkjqiREqRrM6
 img: icons/tools/cooking/bowl-steaming-brown.webp
 name: Bird feed
@@ -19,8 +19,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.05
-    unit: gp
+    base: 5
+    unit: cp
   sources:
     - id: PZO9429
       pages: '12'

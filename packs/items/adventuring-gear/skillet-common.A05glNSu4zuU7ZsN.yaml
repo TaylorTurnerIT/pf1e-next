@@ -1,7 +1,7 @@
 _id: A05glNSu4zuU7ZsN
 _key: '!items!A05glNSu4zuU7ZsN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/cooking/pot-camping-iron-black.webp
 name: Skillet, common
@@ -16,8 +16,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.8
-    unit: gp
+    base: 8
+    unit: sp
   sources:
     - id: PZO1123
       pages: '57'

@@ -1,7 +1,7 @@
 _id: mioexvfndsvhtkgn
 _key: '!items!mioexvfndsvhtkgn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Stabling
 system:
@@ -17,7 +17,7 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   subType: gear
 type: loot

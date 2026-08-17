@@ -1,7 +1,7 @@
 _id: 3Eg7R91R6UajA6vM
 _key: '!items!3Eg7R91R6UajA6vM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: nGuE4jwuo379IcNX
@@ -26,8 +26,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   quantity: 10
   sources:
     - id: PZO1123

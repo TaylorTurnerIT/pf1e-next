@@ -1,7 +1,7 @@
 _id: 42M7kFLkyccrj1uf
 _key: '!items!42M7kFLkyccrj1uf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/shuriken.png
 name: Shuriken
@@ -51,8 +51,8 @@ system:
     base:
       value: steel
   price:
-    base: 0.2
-    unit: gp
+    base: 2
+    unit: sp
   properties:
     - mnk
   quantity: 5
@@ -68,8 +68,8 @@ system:
     - Eastern
   unidentified:
     price:
-      base: 0.2
-      unit: gp
+      base: 2
+      unit: sp
   uses:
     per: single
   weaponGroups:

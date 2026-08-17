@@ -1,7 +1,7 @@
 _id: va9Ctx6U1oUoxhL2
 _key: '!items!va9Ctx6U1oUoxhL2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/badge-coin.jpg
 name: Performer's Token
@@ -17,8 +17,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.2
-    unit: gp
+    base: 2
+    unit: sp
   sources:
     - id: PZO1132
       pages: '249'

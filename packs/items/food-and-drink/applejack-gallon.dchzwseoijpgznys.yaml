@@ -1,7 +1,7 @@
 _id: dchzwseoijpgznys
 _key: '!items!dchzwseoijpgznys'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/alcohol-spirits-bottle-blue.webp
 name: Applejack (gallon)
@@ -15,8 +15,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.4
-    unit: gp
+    base: 4
+    unit: sp
   sources:
     - id: PZO1123
       pages: '95'

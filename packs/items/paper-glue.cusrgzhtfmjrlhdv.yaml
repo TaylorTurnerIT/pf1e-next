@@ -1,7 +1,7 @@
 _id: cusrgzhtfmjrlhdv
 _key: '!items!cusrgzhtfmjrlhdv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paper, Glue
 system:
@@ -18,7 +18,7 @@ system:
   hp:
     base: 10
   price:
-    base: 0.1
-    unit: gp
+    base: 1
+    unit: sp
   subType: gear
 type: loot

@@ -1,7 +1,7 @@
 _id: ST8H2ozK2r458L1s
 _key: '!items!ST8H2ozK2r458L1s'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: 8gOHyRFOj2K0F0Qj
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     T98Rsi6NYVCtYZE0:

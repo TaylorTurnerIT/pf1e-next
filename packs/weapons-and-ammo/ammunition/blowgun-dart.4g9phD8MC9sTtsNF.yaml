@@ -1,7 +1,7 @@
 _id: 4g9phD8MC9sTtsNF
 _key: '!items!4g9phD8MC9sTtsNF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Blowgun Dart
@@ -16,8 +16,8 @@ system:
   hp:
     base: 1
   price:
-    base: 0.05
-    unit: gp
+    base: 5
+    unit: cp
   quantity: 10
   sources:
     - id: PZO1110

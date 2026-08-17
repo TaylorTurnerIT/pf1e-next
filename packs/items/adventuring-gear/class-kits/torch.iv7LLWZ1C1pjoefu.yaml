@@ -1,7 +1,7 @@
 _id: iv7LLWZ1C1pjoefu
 _key: '!items!iv7LLWZ1C1pjoefu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: J5sXKSqZLcTwqGJi
@@ -68,8 +68,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     LtQLHIWECLk2qF33:

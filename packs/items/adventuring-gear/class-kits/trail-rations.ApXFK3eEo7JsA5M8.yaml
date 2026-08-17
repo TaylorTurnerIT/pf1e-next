@@ -1,7 +1,7 @@
 _id: ApXFK3eEo7JsA5M8
 _key: '!items!ApXFK3eEo7JsA5M8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: xHQnf15yV6edm5lz
@@ -28,8 +28,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   quantity: 5
   sources:
     - id: PZO1123

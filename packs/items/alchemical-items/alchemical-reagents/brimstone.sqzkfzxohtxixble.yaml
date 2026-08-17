@@ -1,7 +1,7 @@
 _id: sqzkfzxohtxixble
 _key: '!items!sqzkfzxohtxixble'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/stone/ore-pile-nuggets-gold.webp
 name: Brimstone
@@ -17,8 +17,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   sources:
     - id: PZO9445
       pages: '0'

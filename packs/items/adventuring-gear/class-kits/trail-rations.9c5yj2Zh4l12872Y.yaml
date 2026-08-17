@@ -1,7 +1,7 @@
 _id: 9c5yj2Zh4l12872Y
 _key: '!items!9c5yj2Zh4l12872Y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: CDQCyfYfW9aneX9e
@@ -28,8 +28,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   quantity: 5
   sources:
     - id: PZO1123

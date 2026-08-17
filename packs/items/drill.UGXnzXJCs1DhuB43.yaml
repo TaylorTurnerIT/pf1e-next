@@ -1,7 +1,7 @@
 _id: UGXnzXJCs1DhuB43
 _key: '!items!UGXnzXJCs1DhuB43'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/hand/drill-steel-brown-grey.webp
 name: Drill
 system:
@@ -19,8 +19,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.5
-    unit: gp
+    base: 5
+    unit: sp
   sources:
     - id: PZO1123
       pages: '56'

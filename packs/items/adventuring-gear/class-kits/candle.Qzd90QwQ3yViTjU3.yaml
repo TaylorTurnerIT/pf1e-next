@@ -1,7 +1,7 @@
 _id: Qzd90QwQ3yViTjU3
 _key: '!items!Qzd90QwQ3yViTjU3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: WWKhzslqDsrmw4ka
@@ -43,8 +43,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.01
-    unit: gp
+    base: 1
+    unit: cp
   quantity: 10
   scriptCalls:
     s3b89YVEGbK0qMuu:

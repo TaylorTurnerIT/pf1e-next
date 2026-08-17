@@ -1,7 +1,7 @@
 _id: nvqjwbgxvvdehfxv
 _key: '!items!nvqjwbgxvvdehfxv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/tools/laboratory/powder-red.webp
 name: Phosphorus
@@ -20,8 +20,8 @@ system:
   hp:
     base: 10
   price:
-    base: 0.2
-    unit: gp
+    base: 2
+    unit: sp
   sources:
     - id: PZO9445
       pages: '33'
