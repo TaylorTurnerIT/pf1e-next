@@ -1,7 +1,7 @@
 _id: hoYiIz30TAIZW5Gr
 _key: '!items!hoYiIz30TAIZW5Gr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: systems/pf1/icons/items/inventory/badge-hammer.jpg
 name: Gravity clip
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, graviton lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 10; <strong>Usage</strong> 1
       charge/round</p><h3>Description</h3><p>A gravity clip is a small,

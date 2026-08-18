@@ -1,12 +1,12 @@
 _id: kktjgtronckhmrsi
 _key: '!items!kktjgtronckhmrsi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Censer, Celestial
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This blessed thurible holds up to 10 pieces of incense, and burns at a
       rate of 1 stick per hour. If a <em>smokestick</em> is added to the incense
       in the censer while it burns, creatures with the <em>evil</em> subtype are

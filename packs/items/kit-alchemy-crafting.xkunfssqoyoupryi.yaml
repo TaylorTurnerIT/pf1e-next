@@ -1,12 +1,12 @@
 _id: xkunfssqoyoupryi
 _key: '!items!xkunfssqoyoupryi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/chest-stone.jpg
 name: Kit, Alchemy Crafting
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>An @UUID[Compendium.pf1.classes.JcaqlAawhf14q1lq]{Alchemist} with an
       alchemy crafting kit is assumed to have all the material
       <em>components</em> needed for his extracts, mutagens, and bombs, except

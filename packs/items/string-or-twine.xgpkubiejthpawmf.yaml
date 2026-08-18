@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: String or Twine
 system:
   description:
-    value: >-
+    unidentified: >-
       <h4>String or Twine</h4>
 
       <p><b>Price</b> 1 cp; <b>Weight</b> 1/2 lb.</p>

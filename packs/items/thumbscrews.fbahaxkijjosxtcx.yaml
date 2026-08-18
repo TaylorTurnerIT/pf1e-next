@@ -1,12 +1,12 @@
 _id: fbahaxkijjosxtcx
 _key: '!items!fbahaxkijjosxtcx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Thumbscrews
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Torture
       Implements</p><p><strong>Price</strong> 15 gp (common), 50 gp
       (masterwork)</p><p>Both a torture and restraining device, this small,

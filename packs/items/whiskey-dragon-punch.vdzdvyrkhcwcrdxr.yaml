@@ -1,12 +1,12 @@
 _id: vdzdvyrkhcwcrdxr
 _key: '!items!vdzdvyrkhcwcrdxr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Whiskey, Dragon Punch
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>According to legend, the inventor of this dark and harsh liquor
       actually did attack a dragon bare handed (and presumably lived to pass on
       the recipe). Halflings who drink four cups of Dragon Punch Whiskey in the

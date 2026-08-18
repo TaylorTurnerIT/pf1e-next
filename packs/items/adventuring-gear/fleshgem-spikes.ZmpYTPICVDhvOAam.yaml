@@ -1,7 +1,7 @@
 _id: ZmpYTPICVDhvOAam
 _key: '!items!ZmpYTPICVDhvOAam'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/gems/gem-fragments-rough-green.webp
 name: Fleshgem, spikes
@@ -48,7 +48,7 @@ system:
   baseTypes:
     - Armor Spikes
   description:
-    value: >-
+    unidentified: >-
       <p>Fleshgem spikes grow into elaborate crystalline shards that function as
       @UUID[Compendium.pf1.weapons-and-ammo.Item.aZ4tLZL0LIZAHnQ1]{armor
       spikes}, but the oread wearing them cannot wear armor over the spikes and

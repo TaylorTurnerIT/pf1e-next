@@ -1,13 +1,13 @@
 _id: JrPbYnmuqCLdlEFG
 _key: '!items!JrPbYnmuqCLdlEFG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/sundries/books/book-face-black.webp
 name: Occult Reference Material
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These books come in all manner of shapes and sizes, from hardbound,
       illustrated manuscripts to collections of journals, notes, and scrolls
       from multiple authors. When used as a reference (an action that typically

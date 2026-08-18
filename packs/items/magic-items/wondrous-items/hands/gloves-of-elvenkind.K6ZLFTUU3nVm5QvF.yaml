@@ -1,7 +1,7 @@
 _id: K6ZLFTUU3nVm5QvF
 _key: '!items!K6ZLFTUU3nVm5QvF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/glove-belted-leather-blue.webp
 name: Gloves of Elvenkind
@@ -28,7 +28,7 @@ system:
       @UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item}, creator
       must be an elf</p>
   description:
-    value: >-
+    unidentified: >-
       <p>These plain gray leather gloves grant a +5 competence bonus on
       Spellcraft checks and concentration checks made to cast a spell
       defensively. Both gloves must be worn for the magic to be effective.</p>

@@ -1,12 +1,12 @@
 _id: hbyvokbfefcrzmho
 _key: '!items!hbyvokbfefcrzmho'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/bouquet-pink.webp
 name: Merfolk's Comb
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 750 gp</p>
 
       <p>This vibrant yellow and pale-green variety of seaweed has wide fronds

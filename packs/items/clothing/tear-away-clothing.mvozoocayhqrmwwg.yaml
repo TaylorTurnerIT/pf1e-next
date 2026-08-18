@@ -1,7 +1,7 @@
 _id: mvozoocayhqrmwwg
 _key: '!items!mvozoocayhqrmwwg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/commodities/cloth/cloth-patterned-pink.webp
 name: Tear-Away Clothing
@@ -19,7 +19,7 @@ system:
       name: Remove
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Sneaks and thieves throughout Golarion know the value of a good
       disguise. The ability to remove that disguise in a hurry, thus revealing
       the next layer of disguise, is nearly as valuable. Tear-away clothing is

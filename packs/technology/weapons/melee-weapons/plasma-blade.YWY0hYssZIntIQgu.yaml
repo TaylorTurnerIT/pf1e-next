@@ -1,7 +1,7 @@
 _id: YWY0hYssZIntIQgu
 _key: '!items!YWY0hYssZIntIQgu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/swords/sword-flanged-lightning.webp
 name: Plasma blade
@@ -37,7 +37,7 @@ system:
   baseTypes:
     - Plasma blade
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
       <strong>Proficiency</strong> exotic</p><p><strong>Damage</strong> 1d8
       (small), 1d10 (medium); <strong>Damage Type</strong> E and F;

@@ -1,12 +1,12 @@
 _id: dxgyonpqubjscduu
 _key: '!items!dxgyonpqubjscduu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/hand/needle-grey.webp
 name: Tools, Surgeon's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 20 gp; <b>Weight</b> 5 lbs.</p>
 
       <p>When used in conjunction with a healer's kit, surgeon's tools raise the

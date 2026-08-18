@@ -1,12 +1,12 @@
 _id: oyhumduktbryhebi
 _key: '!items!oyhumduktbryhebi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/slime-thick-green.webp
 name: Blightburn Paste
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This heavy stone box measures 2 feet to a side, and the tiny
       compartment inside is lined with lead. Inside the compartment is a
       half-ounce of deep green paste. This paste is made of animal fat mixed

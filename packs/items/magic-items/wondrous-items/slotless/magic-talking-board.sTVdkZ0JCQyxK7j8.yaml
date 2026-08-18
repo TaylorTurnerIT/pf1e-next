@@ -1,7 +1,7 @@
 _id: sTVdkZ0JCQyxK7j8
 _key: '!items!sTVdkZ0JCQyxK7j8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/documents/document-symbol-eye.webp
 name: Magic Talking Board
@@ -29,7 +29,7 @@ system:
       value: 10000
     description: <p>Craft Wondrous Item, call spirit*</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This rectangular wooden board displays an arch of alphabetical letters,
       numbers, and short affirmative and negative messages, and comes with a
       small, heart-shaped, three-legged pointer. Though it can be used in place

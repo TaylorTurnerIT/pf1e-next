@@ -1,12 +1,12 @@
 _id: oqwtsjwjqmgaoxde
 _key: '!items!oqwtsjwjqmgaoxde'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Thieves' tool extenders, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These long-reaching extenders can be attached to or detached from
       thieves' tools as a <em>standard action</em>, allowing the user to make
       <em>Disable Device</em> checks on devices in any space he could reach with

@@ -1,12 +1,12 @@
 _id: mahdmunqdfvksoos
 _key: '!items!mahdmunqdfvksoos'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/major-red.jpg
 name: Hobgoblin War Draught
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This drink is a foul-smelling alchemical blend of raw alcohol, mashed
       grubs, and medicinal mushrooms. A hobgoblin under the effects of hobgoblin
       war draught ignores all penalties resulting from the <em>fatigued</em> and

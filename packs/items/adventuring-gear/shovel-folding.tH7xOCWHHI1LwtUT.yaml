@@ -1,7 +1,7 @@
 _id: tH7xOCWHHI1LwtUT
 _key: '!items!tH7xOCWHHI1LwtUT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/hand/shovel-spade-steel-white.webp
 name: Shovel, folding
@@ -39,7 +39,7 @@ system:
       name: Converting
       sort: 100000
   description:
-    value: >-
+    unidentified: >-
       <p>A folding shovel is a full-sized
       @UUID[Compendium.pf1.items.Item.tH7xOCWHHI1LwtUT]{shovel} with a sturdy
       sectional handle that folds into pieces no longer than the shovel blade,

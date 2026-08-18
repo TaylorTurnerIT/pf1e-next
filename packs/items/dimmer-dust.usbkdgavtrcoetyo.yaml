@@ -1,12 +1,12 @@
 _id: usbkdgavtrcoetyo
 _key: '!items!usbkdgavtrcoetyo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Dimmer Dust
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This small leather pouch is filled with a faintly radioactive ore, with
       a small percentage of reactants that activate the dust. When used, dimmer
       dust must be sprinkled in a 5-foot square, which then becomes the center

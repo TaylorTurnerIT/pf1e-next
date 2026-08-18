@@ -1,12 +1,12 @@
 _id: behsdqyttqdjulxo
 _key: '!items!behsdqyttqdjulxo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/clover-red.webp
 name: Dragon Rose
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp</p>
 
       <p>The vivid and thorny dragon rose is admired for its hardiness but is

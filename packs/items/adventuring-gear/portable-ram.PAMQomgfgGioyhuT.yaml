@@ -1,7 +1,7 @@
 _id: PAMQomgfgGioyhuT
 _key: '!items!PAMQomgfgGioyhuT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/weapons/maces/mace-skull-ram.webp
 name: Portable Ram
@@ -13,7 +13,7 @@ system:
         +2 circumstance bonus to break open a door.
         A second person helping increases this bonus by +2.
   description:
-    value: >-
+    unidentified: >-
       <p>This iron-shod wooden beam gives you a +2 circumstance bonus on
       Strength checks made to break open a door and allows a second person to
       help, automatically increasing your bonus by +2.</p>

@@ -1,12 +1,12 @@
 _id: bbjekcgrpijjwszb
 _key: '!items!bbjekcgrpijjwszb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/dandelion-pod-blue.webp
 name: Dream Lichen
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 2,000 gp</p>
 
       <p>This multicolored, shimmering lichen grows in places where powerful

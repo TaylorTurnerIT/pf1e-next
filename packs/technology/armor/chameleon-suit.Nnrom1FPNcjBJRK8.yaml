@@ -1,7 +1,7 @@
 _id: Nnrom1FPNcjBJRK8
 _key: '!items!Nnrom1FPNcjBJRK8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-green.webp
 name: Chameleon suit
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
       Bonus</strong> +2</p><p><strong>Max Dex Bonus</strong> +6; <strong>Armor
       Check Penalty</strong> 0</p><p><strong>Arcane Spell Failure

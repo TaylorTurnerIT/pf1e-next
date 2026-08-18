@@ -1,13 +1,13 @@
 _id: vsexfdomjmloyffd
 _key: '!items!vsexfdomjmloyffd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-blue.webp
 name: Gambeson
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This padded cloth jacket is often worn alone or with mail or plate
       armor and is favored by <em>hunters</em>, guards, and soldiers. A gambeson
       fitted with leather loops to more easily <em>attach</em> armor is called

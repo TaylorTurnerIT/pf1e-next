@@ -1,12 +1,12 @@
 _id: dsbyoedcjwjrogay
 _key: '!items!dsbyoedcjwjrogay'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paper
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price (per sheet)</b> 4 sp; <b>Weight</b> -</p>
 
       <p>A sheet of ordinary paper typically measures 9 inches by 6 inches and

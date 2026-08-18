@@ -1,12 +1,12 @@
 _id: klgarsgufbovztjz
 _key: '!items!klgarsgufbovztjz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Riding
 system:
   description:
-    value: >-
+    unidentified: >-
       <table border="1">
 
       <thead>

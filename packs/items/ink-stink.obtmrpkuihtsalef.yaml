@@ -1,12 +1,12 @@
 _id: obtmrpkuihtsalef
 _key: '!items!obtmrpkuihtsalef'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ink, Stink
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Stink ink is a special, pungent, musk-based ink that allows its user to
       encode information with smell rather than visually. Stink ink dries clear
       but its sharp, extremely localized smell can be picked out by those with

@@ -1,12 +1,12 @@
 _id: kgdqvrcwokcwbdmx
 _key: '!items!kgdqvrcwokcwbdmx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/plant-pot.webp
 name: Golden Maple Leaves
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These potent additives can only be culled from a rare maple tree known
       to grow exclusively in urban areas. These small, elaborately twisting
       trees are extremely slow to grow and mature-the leaves reach maturity only

@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Plaster, Casting
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 5 sp; <b>Weight</b> 5 lbs.</p>
 
       <p>This white, dry powder mixes with water to form a paste, which hardens

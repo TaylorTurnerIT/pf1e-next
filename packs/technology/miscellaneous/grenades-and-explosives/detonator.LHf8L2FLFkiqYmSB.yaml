@@ -1,7 +1,7 @@
 _id: LHf8L2FLFkiqYmSB
 _key: '!items!LHf8L2FLFkiqYmSB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qNFK7JR5XyV7kUIw
 img: icons/commodities/tech/detonator-radio.webp
 name: Detonator
@@ -24,7 +24,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 10; <strong>Usage</strong> 1
       charge</p><h3>Description</h3><p>A detonator is a small device that can be

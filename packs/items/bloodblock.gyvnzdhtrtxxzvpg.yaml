@@ -1,12 +1,12 @@
 _id: gyvnzdhtrtxxzvpg
 _key: '!items!gyvnzdhtrtxxzvpg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-red.jpg
 name: Bloodblock
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp; <b>Weight</b> -</p>
 
       <p>This gooey, pinkish substance helps treat wounds. Using a dose gives

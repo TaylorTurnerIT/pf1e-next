@@ -1,12 +1,12 @@
 _id: cvuwovxooiinnhtq
 _key: '!items!cvuwovxooiinnhtq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Cat Burglar's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 15 gp; <b>Weight</b> 12 lbs.</p>
 
       <p>This kit includes a <em>glass cutter</em>, <em>glue paper</em> (5

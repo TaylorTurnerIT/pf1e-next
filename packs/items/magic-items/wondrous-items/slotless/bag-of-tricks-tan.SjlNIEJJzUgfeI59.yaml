@@ -1,7 +1,7 @@
 _id: SjlNIEJJzUgfeI59
 _key: '!items!SjlNIEJJzUgfeI59'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-simple-leather-tan.webp
 name: Bag of Tricks, Tan
@@ -38,7 +38,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.lt5o1ui5tpyamcz4]{summon nature's ally
       V}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This small sack looks empty at first glance. Anyone reaching into the
       bag feels a small, fuzzy ball inside. If the ball is removed and tossed up
       to 20 feet away, it turns into an animal. The animal serves the character

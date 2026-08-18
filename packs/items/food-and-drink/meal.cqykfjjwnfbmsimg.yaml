@@ -1,13 +1,13 @@
 _id: cqykfjjwnfbmsimg
 _key: '!items!cqykfjjwnfbmsimg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Meal
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Poor meals might be composed of bread, baked turnips, onions, and
       water. Common meals might consist of bread, chicken stew, carrots, and
       watered-down ale or wine. Good meals might be composed of bread and

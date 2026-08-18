@@ -1,12 +1,12 @@
 _id: D0NxKkJTZebPbFZO
 _key: '!items!D0NxKkJTZebPbFZO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/metal/chain-steel.webp
 name: Chain
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Price 30 gp; Weight 2 lbs.<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>

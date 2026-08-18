@@ -1,7 +1,7 @@
 _id: ngxzcrutimgeoaio
 _key: '!items!ngxzcrutimgeoaio'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hCHieaLwQBMWDlYd
 img: icons/commodities/materials/bowl-powder-blue.webp
 name: Allnight
@@ -20,7 +20,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>This treated wafer dissolves into a chalky paste when placed under the
       tongue and then gives the imbiber a jolt of restless energy. It eliminates
       the effects of <em>fatigue</em> for the next 8 hours; when the drug's

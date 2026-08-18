@@ -1,7 +1,7 @@
 _id: 1a2dHUy0QLVPuZxX
 _key: '!items!1a2dHUy0QLVPuZxX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/swords/greatsword-evil-green.webp
 name: Null blade
@@ -131,7 +131,7 @@ system:
       Technological Arms and Armor}, military lab, discharge, dispel magic,
       summon monster I</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
       <strong>Proficiency</strong> exotic</p><p><strong>Damage</strong> 1d8
       (small), 1d10 (medium); <strong>Damage Type</strong> S;

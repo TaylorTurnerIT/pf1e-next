@@ -1,12 +1,12 @@
 _id: jkbfhstxwydccotf
 _key: '!items!jkbfhstxwydccotf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/kitchenware/jug-terracotta-orange.webp
 name: Jug, clay
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This basic jug is fitted with a stopper and holds 1 gallon of
       liquid.</p>
 

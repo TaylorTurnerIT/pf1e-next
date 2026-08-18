@@ -1,12 +1,12 @@
 _id: yjdzhwrqxldpdftn
 _key: '!items!yjdzhwrqxldpdftn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/laboratory/bowl-liquid-black.webp
 name: Tar Bomb
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A tar bomb is an easy weapon to make, and devastating in use. A
       head-sized lump of tar is wrapped around a rope and set on fire. You use
       the rope to lob the burning tar onto an enemy's deck, where it sticks and

@@ -28,7 +28,7 @@ system:
       value: 700
     description: <p>Craft Wondrous Item, dimensional anchor, ghostbane dirge</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Little distinguishes this bitter-smelling stick of incense from normal
       incense until it is lit. In still air, the incense's smoke permeates a
       40-foot-by-40-foot area to a height of 20 feet. Within that area,

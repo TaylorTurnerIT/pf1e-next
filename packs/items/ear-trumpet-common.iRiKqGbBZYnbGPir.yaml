@@ -1,12 +1,12 @@
 _id: iRiKqGbBZYnbGPir
 _key: '!items!iRiKqGbBZYnbGPir'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/instruments/megaphone.webp
 name: Ear trumpet (Common)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> 25 gp (common), 100 gp
       (masterwork)</p><h3>Description</h3><p>This foot-long brass funnel
       amplifies sounds entering through the broad end for anyone listening at

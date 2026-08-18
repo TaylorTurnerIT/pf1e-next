@@ -1,13 +1,13 @@
 _id: qYM1rGPtKbKo5Yqw
 _key: '!items!qYM1rGPtKbKo5Yqw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Magus's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The kit does not contain a spellbook because a magus begins play with a
       spellbook.</p>
   hp:

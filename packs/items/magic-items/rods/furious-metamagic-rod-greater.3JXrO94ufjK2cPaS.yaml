@@ -1,7 +1,7 @@
 _id: 3JXrO94ufjK2cPaS
 _key: '!items!3JXrO94ufjK2cPaS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-red.webp
 name: Furious Metamagic Rod, Greater
@@ -22,7 +22,7 @@ system:
       value: 22250
     description: <p>Craft Rod, Furious Spell</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The wielder of this metamagic rod can cast up to three spells per day
       that channel her anger as though using the Furious Spell feat.</p>
   equipmentSubtype: lightArmor

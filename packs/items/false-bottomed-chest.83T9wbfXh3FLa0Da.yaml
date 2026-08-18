@@ -1,12 +1,12 @@
 _id: 83T9wbfXh3FLa0Da
 _key: '!items!83T9wbfXh3FLa0Da'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-box-brown.webp
 name: False-bottomed chest
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These chests are typically used by smugglers transporting contraband or
       those with treasures they would prefer to keep hidden. The secret
       compartment in this chest is approximately 1 inch deep. Different styles

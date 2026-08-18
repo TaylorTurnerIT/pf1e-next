@@ -1,13 +1,13 @@
 _id: mGEAWmy0FuZoK747
 _key: '!items!mGEAWmy0FuZoK747'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/materials/orb-tassle-blue-yellow.webp
 name: Buoy, superior
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A buoy is used to mark a specific spot in a lake, river, or similar
       body of water, making it possible for you to return to that location at a
       later date. A common buoy includes a float (typically an air-filled

@@ -1,7 +1,7 @@
 _id: vkrpwszkdhhbuidy
 _key: '!items!vkrpwszkdhhbuidy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Merchant's Scale
 system:
@@ -10,7 +10,7 @@ system:
       target: skill.apr
       text: +2 circumstance bonus involving items that are valued by weight.
   description:
-    value: >-
+    unidentified: >-
       <p>A merchant's scale is a simple lever on a fulcrum, from which two trays
       hang. It grants a +2 <em>circumstance bonus</em> on <em>Appraise</em>
       checks involving items that are valued by weight, including anything made

@@ -1,12 +1,12 @@
 _id: ebwzhqqvpbfqqupw
 _key: '!items!ebwzhqqvpbfqqupw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/laboratory/vial-orange.webp
 name: Embalming Fluid
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This fluid is used to preserve corpses, whether for later dissection,
       taxidermy, necromancy, or magic such as raise dead. Embalming fluid is
       technically a poison, and using it makes a corpse unpalatable to most

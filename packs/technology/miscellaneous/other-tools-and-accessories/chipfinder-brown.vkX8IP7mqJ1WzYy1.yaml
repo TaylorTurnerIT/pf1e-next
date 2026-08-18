@@ -1,7 +1,7 @@
 _id: vkX8IP7mqJ1WzYy1
 _key: '!items!vkX8IP7mqJ1WzYy1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/skills/targeting/crosshair-bars-yellow.webp
 name: Chipfinder (brown)
@@ -30,7 +30,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 10; <strong>Usage</strong> 1
       charge/hour</p><h3>Description</h3><p>A chipfinder is a handheld device

@@ -1,7 +1,7 @@
 _id: kusFsJjMtQk7m1ee
 _key: '!items!kusFsJjMtQk7m1ee'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/commodities/materials/glass-orb-green.webp
 name: Clonepod
@@ -24,7 +24,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, nanotech lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 200; <strong>Usage</strong> 20
       charges</p><h3>Description</h3><p>A clonepod looks like a human-sized

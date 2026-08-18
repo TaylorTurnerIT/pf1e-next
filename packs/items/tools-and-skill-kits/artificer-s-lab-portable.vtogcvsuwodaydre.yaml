@@ -1,13 +1,13 @@
 _id: vtogcvsuwodaydre
 _key: '!items!vtogcvsuwodaydre'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Artificer's Lab, portable
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The portable artificer's lab contains everything needed to create magic
       items, though many of the tools and implements are of only the most basic
       type. This lab allows the artificer to spend 4 hours crafting each night

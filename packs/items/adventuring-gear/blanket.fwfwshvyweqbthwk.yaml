@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/inventory/cloth-green.jpg
 name: Blanket
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This warm, woven blanket has straps so it can be rolled up and tied.
       Blankets are often used in conjunction with bedrolls to provide additional
       warmth or a ground cushion.</p>

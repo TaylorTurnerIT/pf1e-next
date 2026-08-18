@@ -1,12 +1,12 @@
 _id: mytdbfjvyaymjdry
 _key: '!items!mytdbfjvyaymjdry'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/unique-9.jpg
 name: Belladonna
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Also known as deadly nightshade, this <em>plant</em>, with its
       distinctive greenish-purple leaves and dull black berries, has served as a
       cosmetic and medicine for longer than memory despite its toxicity. It can

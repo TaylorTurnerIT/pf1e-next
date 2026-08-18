@@ -1,13 +1,13 @@
 _id: wKplDpQyKjOanXDM
 _key: '!items!wKplDpQyKjOanXDM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/backpack.jpg
 name: Backpack, hydration
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This leather knapsack has one large pocket that closes with a buckled
       strap and holds about 2 cubic feet of material. Some may have one or more
       smaller pockets on the sides.</p><p>This mostly leather backpack has a

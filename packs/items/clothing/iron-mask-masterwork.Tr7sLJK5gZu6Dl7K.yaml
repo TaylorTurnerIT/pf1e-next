@@ -1,7 +1,7 @@
 _id: Tr7sLJK5gZu6Dl7K
 _key: '!items!Tr7sLJK5gZu6Dl7K'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/mask-carved-scream-tan.webp
 name: Iron Mask, masterwork
@@ -28,7 +28,7 @@ system:
       target: ac
       type: untyped
   description:
-    value: >-
+    unidentified: >-
       <p>This plain but heavy iron helmet covers the entire head and fastens
       around the neck and shoulders. The wearer becomes difficult to identify,
       as the mask obscures all facial features. A creature wearing an iron mask

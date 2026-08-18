@@ -6,7 +6,7 @@ img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Fishing
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 5 sp; <b>Weight</b> 3 lbs.</p>
 
       <p>This kit includes a simple fishing <em>pole</em> and a small box that

@@ -1,12 +1,12 @@
 _id: qpeofmksdupchzly
 _key: '!items!qpeofmksdupchzly'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Knight's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 751 gp; <b>Weight</b> 17 lbs.</p>
 
       <p>This kit is designed for melee-focused warriors who hope to kill or

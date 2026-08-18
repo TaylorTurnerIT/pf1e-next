@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Case, Map Or Scroll
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A bone, leather, or wooden scroll case easily holds four
       <em>scrolls</em>; you can cram more inside but retrieving any of them
       becomes a <em>full-round action</em> rather than a <em>move action</em>.

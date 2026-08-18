@@ -1,13 +1,13 @@
 _id: FNzC3A40WIEdEieN
 _key: '!items!FNzC3A40WIEdEieN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/navigation/hourglass-yellow.webp
 name: Hourglass (6 seconds)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hourglass takes 6 seconds to empty the sand from the upper
       chamber.</p>
   equipped: false

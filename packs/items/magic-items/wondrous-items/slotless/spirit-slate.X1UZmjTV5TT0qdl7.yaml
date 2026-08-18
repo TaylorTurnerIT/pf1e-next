@@ -1,7 +1,7 @@
 _id: X1UZmjTV5TT0qdl7
 _key: '!items!X1UZmjTV5TT0qdl7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: systems/pf1/icons/items/inventory/rune-purple.jpg
 name: Spirit Slate
@@ -25,7 +25,7 @@ system:
       value: 6000
     description: <p>Craft Wondrous Item, blood biography</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This simple chalkboard consists of a book-sized wooden frame
       surrounding a thin, rectangular slice of flat black slate. Though mediums
       typically use mundane slates to demonstrate automatic writing, this

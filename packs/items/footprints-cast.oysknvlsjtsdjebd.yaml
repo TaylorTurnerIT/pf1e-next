@@ -1,12 +1,12 @@
 _id: oysknvlsjtsdjebd
 _key: '!items!oysknvlsjtsdjebd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Footprints Cast
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This quick-drying cast is perfect for preserving a set of footprints in
       order to examine them later. By spending 1 minute setting the cast and
       waiting for it to dry, you can copy footprints, allowing others to examine

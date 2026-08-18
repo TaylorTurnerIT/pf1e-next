@@ -1,12 +1,12 @@
 _id: Bhq8Wf3NG9d51aLk
 _key: '!items!Bhq8Wf3NG9d51aLk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Marked cards
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Price 1 gp; Weight 1 lb.<br>Category Entertainment</p>
 
       <h3>Description</h3>

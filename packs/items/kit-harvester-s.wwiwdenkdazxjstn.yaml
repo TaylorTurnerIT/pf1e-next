@@ -1,12 +1,12 @@
 _id: wwiwdenkdazxjstn
 _key: '!items!wwiwdenkdazxjstn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kit, Harvester's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 65 gp; <b>Weight</b> -</p>
 
       <p>This set of surgical tools includes everything needed to quickly and

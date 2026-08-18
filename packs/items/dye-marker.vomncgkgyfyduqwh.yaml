@@ -1,12 +1,12 @@
 _id: vomncgkgyfyduqwh
 _key: '!items!vomncgkgyfyduqwh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/liquid-orange.webp
 name: Dye, Marker
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 15 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This dye (available in several colors) creates an obvious stain

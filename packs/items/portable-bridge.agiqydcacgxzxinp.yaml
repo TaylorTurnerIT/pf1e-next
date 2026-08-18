@@ -1,12 +1,12 @@
 _id: agiqydcacgxzxinp
 _key: '!items!agiqydcacgxzxinp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Portable Bridge
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>When staked down with eight pitons (four on each side of the gap), this
       <em>rope</em> and slat bridge can support up to 1,500 pounds and span a
       30-foot gap. It rolls up into a parcel that can be carried slung over the

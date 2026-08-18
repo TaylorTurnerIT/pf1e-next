@@ -1,7 +1,7 @@
 _id: 1PTAMKYN4M8DRx8M
 _key: '!items!1PTAMKYN4M8DRx8M'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/metal-insert.webp
 name: Optical Turrets
@@ -24,7 +24,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>These cybernetic implants replace the recipient's eyes with turrets
       containing multiple lenses, such as one finds on an optical microscope. In
       addition to providing normal vision, the implants can rapidly adjust to

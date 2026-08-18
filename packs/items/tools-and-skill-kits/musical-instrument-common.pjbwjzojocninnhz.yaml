@@ -1,13 +1,13 @@
 _id: pjbwjzojocninnhz
 _key: '!items!pjbwjzojocninnhz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: systems/pf1/icons/items/inventory/lute.jpg
 name: Musical instrument, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>If you want to perform using a
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u]{Perform}
       skill associated with a musical instrument (keyboard, percussion, string,

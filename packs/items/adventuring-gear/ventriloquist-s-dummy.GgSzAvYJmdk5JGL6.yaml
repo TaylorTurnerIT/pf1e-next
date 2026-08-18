@@ -1,7 +1,7 @@
 _id: GgSzAvYJmdk5JGL6
 _key: '!items!GgSzAvYJmdk5JGL6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/treasure/doll-mummy.webp
 name: Ventriloquist's Dummy
@@ -16,7 +16,7 @@ system:
     instructions: >-
       <p>Edit the skill bonus on the Changes tab to point to the proper skill
       after it's added to the actor.</p>
-    value: >-
+    unidentified: >-
       <p>A ventriloquist's dummy is made of finely sculpted and painted wood,
       shaped and dressed like a typical humanoid, and sized at roughly 2 feet.
       An insert in the back of the dummy allows a Small or Medium creature to

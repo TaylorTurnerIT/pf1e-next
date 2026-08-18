@@ -1,13 +1,13 @@
 _id: fzzorhnoyjwkeixv
 _key: '!items!fzzorhnoyjwkeixv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Wine, Fine (Bottle)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Wine is made from fermented fruit juice, usually grapes, but also
       sometimes berries, apples, or even rice (sake). Significantly finer wine
       than commonly served, though wine from certain vintners (and specific

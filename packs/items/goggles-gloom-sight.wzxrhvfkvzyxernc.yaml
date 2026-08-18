@@ -1,12 +1,12 @@
 _id: wzxrhvfkvzyxernc
 _key: '!items!wzxrhvfkvzyxernc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/head/goggles-leather-blue.webp
 name: Goggles, Gloom Sight
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These non-magical goggles are set with a piece of alchemically treated,
       black, obsidian-like stone found in the mountainous regions of the
       <em>Shadow Plane</em>. Gloom sight goggles interact with the unique eyes

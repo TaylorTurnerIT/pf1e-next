@@ -1,12 +1,12 @@
 _id: fmryzxhtejdnzllx
 _key: '!items!fmryzxhtejdnzllx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/treasure/trinket-totem-bone-green.webp
 name: Dissipating Fan
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 150 gp; <b>Weight</b> 6 lbs.</p>
 
       <p>This large wood-and-<em>canvas</em> fan is 2 feet wide and ideal for

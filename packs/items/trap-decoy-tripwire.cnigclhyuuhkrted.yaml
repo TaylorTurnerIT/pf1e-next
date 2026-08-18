@@ -1,12 +1,12 @@
 _id: cnigclhyuuhkrted
 _key: '!items!cnigclhyuuhkrted'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Trap, Decoy Tripwire
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp; <b>Weight</b> –</p>
 
       <p><b>Type</b> mechanical; <em>Perception</em> DC 15; <em>Sense

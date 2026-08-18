@@ -1,13 +1,13 @@
 _id: ufPl21w2dk4QLN68
 _key: '!items!ufPl21w2dk4QLN68'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-reinforced-steel-tan.webp
 name: Treasure chest, small
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A treasure chest is a common wooden chest treated with resin to make
       the wood water-resistant. Metal bands, usually bronze to prevent rusting,
       are strapped around the treasure chest for extra reinforcement, and the

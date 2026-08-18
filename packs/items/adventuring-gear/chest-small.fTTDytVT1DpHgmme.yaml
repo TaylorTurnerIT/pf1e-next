@@ -1,13 +1,13 @@
 _id: fTTDytVT1DpHgmme
 _key: '!items!fTTDytVT1DpHgmme'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-elm-steel-brown.webp
 name: Chest, small
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The common wooden chest comes in several sizes, including small (2
       cubic feet, 1 hit point, break DC 17), medium (4 cubic feet, 15 hp, break
       DC 23), large (6 cubic feet, 30 hit points, break DC 29), and huge (8

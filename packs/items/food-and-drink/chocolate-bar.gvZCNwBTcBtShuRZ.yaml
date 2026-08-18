@@ -1,13 +1,13 @@
 _id: gvZCNwBTcBtShuRZ
 _key: '!items!gvZCNwBTcBtShuRZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/liquid-purple.jpg
 name: Chocolate (Bar)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This dark, bitter treat can be consumed as a solid or melted and added
       to a beverage such as milk. In some lands it is mixed with sugar or
       chilies.</p>

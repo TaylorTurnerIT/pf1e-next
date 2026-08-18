@@ -1,7 +1,7 @@
 _id: QJP3ebGHVYhkLTA5
 _key: '!items!QJP3ebGHVYhkLTA5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/skills/trades/profession-sailing-ship.webp
 name: Flying Skiff
@@ -45,7 +45,7 @@ system:
       overland flight, plane shift, thought shield III*, tower of iron will
       II*</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A flying skiff is a long, flat-bottomed vehicle akin to a naval ship,
       and is covered in metallic veins. Without a psychic pilot, a flying skiff
       acts in all regards as a keelboat. A single Large direct-fire siege engine

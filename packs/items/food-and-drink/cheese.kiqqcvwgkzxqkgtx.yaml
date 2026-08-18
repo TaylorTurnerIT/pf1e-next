@@ -7,7 +7,7 @@ img: icons/consumables/food/cheese-wheel-round-yellow.webp
 name: Cheese
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The listed price is for a hunk of cheese from a wheel. A 5- or 10-pound
       wheel of aged cheese is encased in a tough rind, which keeps the interior
       fresh.</p>

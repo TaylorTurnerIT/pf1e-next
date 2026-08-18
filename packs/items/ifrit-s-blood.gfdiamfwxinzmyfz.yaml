@@ -1,12 +1,12 @@
 _id: gfdiamfwxinzmyfz
 _key: '!items!gfdiamfwxinzmyfz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-red.jpg
 name: Ifrit's Blood
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Ifrit <em>alchemists</em> claim to make this thick red oil from their
       own blood-hence the morbid name-but this claim is almost certainly false.
       Ifrit's blood ignites upon contact with air, but burns slowly and is

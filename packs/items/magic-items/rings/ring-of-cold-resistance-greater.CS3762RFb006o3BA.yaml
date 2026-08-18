@@ -1,7 +1,7 @@
 _id: CS3762RFb006o3BA
 _key: '!items!CS3762RFb006o3BA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: U5q4LhZ06bCIZWVh
 img: systems/pf1/icons/items/jewelry/ring-red.jpg
 name: Ring of Cold Resistance, Greater
@@ -15,7 +15,7 @@ system:
       value: 22000
     description: <p>Forge Ring, resist energy</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Rings of this type come in a wide variety of designs and colorations,
       typically related to the types of energy they defend against. These rings
       continually protect their wearers from damage from one type of

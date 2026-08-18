@@ -1,7 +1,7 @@
 _id: vxazeljboazfgszp
 _key: '!items!vxazeljboazfgszp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/tools/laboratory/bowl-liquid-black.webp
 name: Shadowcloy flask
@@ -30,7 +30,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>This thin black liquid is stored in airtight flasks because it
       evaporates quickly when exposed to air. Its cloying vapors cling to a
       target, obscuring vision for a short period of time. You can throw a

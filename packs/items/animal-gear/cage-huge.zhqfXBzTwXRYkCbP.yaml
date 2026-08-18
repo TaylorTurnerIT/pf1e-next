@@ -1,13 +1,13 @@
 _id: zhqfXBzTwXRYkCbP
 _key: '!items!zhqfXBzTwXRYkCbP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XCkbkkjqiREqRrM6
 img: systems/pf1/icons/items/inventory/cage.jpg
 name: Cage, huge
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This secure, portable enclosure is used to hold creatures— generally
       animals, but a large enough cage can hold anything. Cages are made from
       iron, wood, or bamboo, depending on local customs and available materials.

@@ -1,12 +1,12 @@
 _id: jjmnnryrmjuilbfw
 _key: '!items!jjmnnryrmjuilbfw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/navigation/map-marked-gold.webp
 name: Lure, Fake Area Map
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Among Darklanders, the process of luring surface dwellers into danger
       is known as "deepbaiting." This practice is highly refined in kobold
       culture, and requires a substantial amount of psychological subtlety. Many

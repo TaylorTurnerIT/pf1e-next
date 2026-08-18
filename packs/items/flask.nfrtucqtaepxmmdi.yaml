@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/potions/major-empty.jpg
 name: Flask
 system:
   description:
-    value: |-
+    unidentified: |-
       <p>A flask holds 1 pint of liquid and weighs 1 lb. when full.</p>
       <p><b>Empty Weight</b>: – (1 lb. full); <b>Capacity</b>: 1 pint/1 lb.</p>
   equipped: false

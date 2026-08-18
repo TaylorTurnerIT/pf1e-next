@@ -1,12 +1,12 @@
 _id: keiuuiwwnjcuxrjx
 _key: '!items!keiuuiwwnjcuxrjx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/currency/coins-assorted-mix-copper-silver-gold.webp
 name: Lure, Fake Coins
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Among Darklanders, the process of luring surface dwellers into danger
       is known as "deepbaiting." This practice is highly refined in kobold
       culture, and requires a substantial amount of psychological subtlety. Many

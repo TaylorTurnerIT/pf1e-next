@@ -1,13 +1,13 @@
 _id: urnyegqxtbxjyokm
 _key: '!items!urnyegqxtbxjyokm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Thieves' Tools, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This kit contains lockpicks and other tools you need to use the
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s]{Disable
       Device} skill. Without these tools, you must use improvised tools, and you

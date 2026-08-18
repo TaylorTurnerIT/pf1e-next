@@ -1,7 +1,7 @@
 _id: ltqyzaiqjpdpjhdh
 _key: '!items!ltqyzaiqjpdpjhdh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: cAy9ZJ6s0itRwD7c
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Antitoxin
@@ -25,7 +25,7 @@ system:
       <br><strong>Time</strong> 10 minutes; <strong>Tools</strong> crucible;
       <strong>Type</strong> alchemical remedy</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This substance counteracts a specific toxin. If you drink a vial of
       antitoxin, you gain a +5 alchemical bonus on Fortitude saving throws
       against poison for 1 hour.</p><h3>Alchemical Power Component</h3><p>Like

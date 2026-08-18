@@ -1,7 +1,7 @@
 _id: HYZfs5FpXSXimjX6
 _key: '!items!HYZfs5FpXSXimjX6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 2C15gO0uHVfUCCok
 img: icons/commodities/tech/wire-red.webp
 name: Power cable
@@ -15,7 +15,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A power cable is a short length of flexible cord (typically no more
       than 5 feet long) that can be used to attach a technological device to a
       power generator. It takes a move action to attach a cable to a generator

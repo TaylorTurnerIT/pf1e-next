@@ -1,7 +1,7 @@
 _id: rJLEHnjM4DoUEYgx
 _key: '!items!rJLEHnjM4DoUEYgx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Skillslot
@@ -15,7 +15,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A skillslot is implanted into the target's brain, leaving a small port
       at the base of the skull. This port is covered with a flap of skin when
       not in use. Once installed, a skillslot has no effect until a skillchip is

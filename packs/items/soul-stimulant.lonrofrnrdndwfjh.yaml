@@ -1,12 +1,12 @@
 _id: lonrofrnrdndwfjh
 _key: '!items!lonrofrnrdndwfjh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Soul Stimulant
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 300 gp; <b>Weight</b> -</p>
 
       <p>This soothing elixir was created to counter the energy-draining effects

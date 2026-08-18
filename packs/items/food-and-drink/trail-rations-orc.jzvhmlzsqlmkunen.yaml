@@ -1,7 +1,7 @@
 _id: jzvhmlzsqlmkunen
 _key: '!items!jzvhmlzsqlmkunen'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Orc
@@ -16,7 +16,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>A typical orc trail ration consists of coarse black bread, thin
       sausages as hard as leather that must be chewed slowly to soften them,
       dried meat of uncertain origin, and pungent peppers. If you are an orc or

@@ -1,12 +1,12 @@
 _id: qfewkrocvrgcrfxm
 _key: '!items!qfewkrocvrgcrfxm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/instruments/pipe-flute-yellow.webp
 name: Beast Whistle
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This small wooden whistle emits a high-pitched sound like that of a
       signal whistle, except the signal is audible only to a specific type of
       creature-other types of creatures hear only a quiet hissing

@@ -1,7 +1,7 @@
 _id: os3IidDlG66QJ5Ke
 _key: '!items!os3IidDlG66QJ5Ke'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: Vs4WiNGamVNMEEZI
@@ -10,7 +10,7 @@ img: icons/sundries/documents/document-symbol-triangle-pink.webp
 name: Magnetized Paper
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These specially charged pieces of parchment come in small packages
       containing seven sheets. Psychically attuned to the specific magnetic
       fluids a living creature needs to part the ethereal veil, these sheets add

@@ -1,7 +1,7 @@
 _id: IcA60ARtCaLPhSGp
 _key: '!items!IcA60ARtCaLPhSGp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/tabard-blue.jpg
 name: Artist's Poster
@@ -11,7 +11,7 @@ system:
       target: skill.dip
       text: +[[1]] Circumstance to gather information about the poster's subject
   description:
-    value: >-
+    unidentified: >-
       <p>This illustrated piece of paper typically measures 24 inches wide and
       32 inches long. An artist's poster is typically used as an advertisement
       that can be easily seen by crowds of people. Placing a poster within a

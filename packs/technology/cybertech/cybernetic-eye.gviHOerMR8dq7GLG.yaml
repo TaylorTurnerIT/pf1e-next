@@ -1,7 +1,7 @@
 _id: gviHOerMR8dq7GLG
 _key: '!items!gviHOerMR8dq7GLG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/biological/eye-lizard-green.webp
 name: Cybernetic Eye
@@ -25,7 +25,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A cybernetic eye can be enhanced by cyber art for no additional cost,
       giving it an unusual color or pattern. When a pair of eyes is installed,
       the user gains a +2 circumstance bonus on Perception checks and a +4

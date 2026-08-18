@@ -1,12 +1,12 @@
 _id: lysahnxmljquflql
 _key: '!items!lysahnxmljquflql'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/rosaecia-red.webp
 name: Bone Reed
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 75 gp</p>
 
       <p>This aquatic grass resembles translucent white horsetail.</p>

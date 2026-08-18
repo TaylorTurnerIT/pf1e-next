@@ -1,12 +1,12 @@
 _id: gpgicmwuxszjxhlx
 _key: '!items!gpgicmwuxszjxhlx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Gel, Fire Ward
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>When you apply this thin gel to your skin, armor, or clothing, it
       creates a resistant barrier that protects you from fire or heat damage.
       You gain fire <em>resistance</em> 5. The gel burns away as it absorbs fire

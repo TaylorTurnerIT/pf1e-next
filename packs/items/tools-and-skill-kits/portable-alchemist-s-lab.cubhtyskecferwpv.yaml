@@ -1,7 +1,7 @@
 _id: cubhtyskecferwpv
 _key: '!items!cubhtyskecferwpv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Portable Alchemist's Lab
@@ -16,7 +16,7 @@ system:
     instructions: >-
       <p>Sync the change skill target in Changes tab with your actor's Craft
       (Alchemy) skill.</p>
-    value: >-
+    unidentified: >-
       <p>This compact version of a
       @UUID[Compendium.pf1.items.Item.vsanawzysjtywomw]{full-sized alchemist's
       lab} provides a +1 <em>circumstance bonus</em> on <em>Craft</em> (alchemy)

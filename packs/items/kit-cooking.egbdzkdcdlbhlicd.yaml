@@ -1,12 +1,12 @@
 _id: egbdzkdcdlbhlicd
 _key: '!items!egbdzkdcdlbhlicd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Cooking
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 3 gp; <b>Weight</b> 16 lbs.</p>
 
       <p>This kit contains an iron <em>pot</em>, an iron skillet, a ladle, a

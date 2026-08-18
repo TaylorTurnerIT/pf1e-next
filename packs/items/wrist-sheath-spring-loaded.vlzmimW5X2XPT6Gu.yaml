@@ -1,12 +1,12 @@
 _id: vlzmimW5X2XPT6Gu
 _key: '!items!vlzmimW5X2XPT6Gu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/wrist/bracer-shadow.webp
 name: Wrist sheath (Spring loaded)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Adventuring
       Gear</p><h3>Description</h3><p>This item works like a standard wrist
       sheath, but releasing an item from it is a swift action. Preparing the

@@ -1,12 +1,12 @@
 _id: toezlwgbygnsakwh
 _key: '!items!toezlwgbygnsakwh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/books/book-worn-green.webp
 name: Traveler's Dictionary
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Traveler's Dictionary</b> Each of these books references a specific
       language and has two sections. The first presents a wide variety of useful
       phrases and words in Common (arranged by category) followed by a phonetic

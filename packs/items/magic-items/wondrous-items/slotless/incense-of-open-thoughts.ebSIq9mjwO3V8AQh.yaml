@@ -28,7 +28,7 @@ system:
       value: 1400
     description: <p>Craft Wondrous Item, telepathic bond</p>
   description:
-    value: >-
+    unidentified: >-
       <p>While a block of this sweet-scented incense burns, creatures inhaling
       its fumes become unusually receptive to thought. In still air, the
       incense's smoke permeates a 40-foot-by-40- foot area to a height of 20

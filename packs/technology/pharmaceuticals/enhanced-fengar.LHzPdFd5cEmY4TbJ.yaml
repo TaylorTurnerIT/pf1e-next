@@ -1,7 +1,7 @@
 _id: LHzPdFd5cEmY4TbJ
 _key: '!items!LHzPdFd5cEmY4TbJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: icons/consumables/fruit/dragonfruit-red-green.webp
 name: Enhanced Fengar
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This fuzzy fruit, bred eons ago by remote lashunta clans, possesses
       strange energetic properties. An unprocessed fruit is enough to sustain a
       person’s need for food for 24 hours, but pharmaceutical processes can

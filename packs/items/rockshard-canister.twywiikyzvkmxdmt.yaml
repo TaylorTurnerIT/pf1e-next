@@ -1,12 +1,12 @@
 _id: twywiikyzvkmxdmt
 _key: '!items!twywiikyzvkmxdmt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/kitchenware/pot-meal.webp
 name: Rockshard Canister
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 50 gp; <b>Weight</b> 25 lbs.</p>
 
       <p>Two separate compartments make up this black glass canister the size of

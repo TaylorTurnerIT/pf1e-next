@@ -1,7 +1,7 @@
 _id: jfQAYJE1A50HsUU2
 _key: '!items!jfQAYJE1A50HsUU2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: 9IQU7ZRO4KhglOV0
@@ -20,7 +20,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Typically crafted from hollowed-out animal horn, but increasingly
       crafted from metal in a wide variety of shapes, a powder horn can hold up
       to 10 doses of @UUID[Compendium.pf1.items.Item.trucdntfxjdukrox]{black

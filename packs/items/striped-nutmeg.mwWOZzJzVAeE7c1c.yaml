@@ -1,12 +1,12 @@
 _id: mwWOZzJzVAeE7c1c
 _key: '!items!mwWOZzJzVAeE7c1c'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Striped nutmeg
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Food spoils more quickly in hot climates, and Qadirans have become
       experts at using the spices that they trade to help preserve their meals.
       After importing plants from across the planes, Qadiran druids and

@@ -1,13 +1,13 @@
 _id: uhbuqzuyjthjlfrh
 _key: '!items!uhbuqzuyjthjlfrh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/alembic-glass-ball-blue.webp
 name: Portable Altar
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Portable altars are typically made of wood and are ornately carved and
       decorated with the religious iconography of a specific religion. The top
       of the altar lifts up, and items such as candles, incense, and oil can be

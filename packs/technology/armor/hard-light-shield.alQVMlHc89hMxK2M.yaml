@@ -1,7 +1,7 @@
 _id: alQVMlHc89hMxK2M
 _key: '!items!alQVMlHc89hMxK2M'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/shield/heater-steel-segmented-purple.webp
 name: Hard light shield
@@ -58,7 +58,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, graviton lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Shield</p><p><strong>Max Dex
       Bonus</strong> -; <strong>Armor Check Penalty</strong>
       0</p><p><strong>Arcane Spell Failure Chance</strong>

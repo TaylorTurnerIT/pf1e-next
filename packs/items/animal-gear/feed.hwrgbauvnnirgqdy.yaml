@@ -7,7 +7,7 @@ img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
 name: Feed
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Horses, donkeys, mules, and ponies can graze in some regions to sustain
       themselves, but feed provides more reliable nourishment. Riding dogs and
       other carnivores can be fed meat for the same cost. Except for horses,

@@ -1,12 +1,12 @@
 _id: mosbelrbyluvqbxk
 _key: '!items!mosbelrbyluvqbxk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Spy's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 140 gp; <b>Weight</b> 12-1/2 lbs.</p>
 
       <p>This kit includes a book of letters, a <em>disguise kit</em>, a

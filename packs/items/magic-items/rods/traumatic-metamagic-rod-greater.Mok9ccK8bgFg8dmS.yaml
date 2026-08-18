@@ -1,7 +1,7 @@
 _id: Mok9ccK8bgFg8dmS
 _key: '!items!Mok9ccK8bgFg8dmS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-eye.webp
 name: Traumatic Metamagic Rod, Greater
@@ -22,7 +22,7 @@ system:
       value: 36500
     description: <p>Craft Rod, Traumatic Spell</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The wielder of this rod can cast up to three spells per day that cause
       nightmares as though using the Traumatic Spell feat.</p>
   equipmentSubtype: lightArmor

@@ -1,7 +1,7 @@
 _id: kLUfZ7TJvmP37v3l
 _key: '!items!kLUfZ7TJvmP37v3l'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: Gravity pistol
@@ -47,7 +47,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, graviton lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
       <strong>Proficiency</strong> exotic
       (firearms)</p><p><strong>Damage</strong> 1d6 (small), 1d8 (medium);

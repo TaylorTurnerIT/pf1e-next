@@ -1,12 +1,12 @@
 _id: kedpoijexuzmffkp
 _key: '!items!kedpoijexuzmffkp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/weapons/daggers/dagger-jagged-handguard-black.webp
 name: Boline
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 10 gp; <b>Weight</b> 2 lbs.</p>
 
       <p>Bolines are hook-shaped knives commonly used by herbalists and

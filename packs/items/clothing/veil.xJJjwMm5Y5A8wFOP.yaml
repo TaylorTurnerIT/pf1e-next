@@ -1,7 +1,7 @@
 _id: xJJjwMm5Y5A8wFOP
 _key: '!items!xJJjwMm5Y5A8wFOP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-ringed-leather-red.webp
 name: Veil
@@ -20,7 +20,7 @@ system:
       target: attack
       text: 20% miss chance as other creatures count as concealed
   description:
-    value: >-
+    unidentified: >-
       <p>Whether made of sheer gauze or thicker material, a veil is useful for
       hiding one's facial expressions. While worn, a veil grants a +2
       circumstance bonus on Bluff checks; however, the wearer treats all other

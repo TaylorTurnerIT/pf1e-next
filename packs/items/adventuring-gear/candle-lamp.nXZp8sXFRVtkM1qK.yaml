@@ -1,13 +1,13 @@
 _id: nXZp8sXFRVtkM1qK
 _key: '!items!nXZp8sXFRVtkM1qK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/lantern.jpg
 name: Candle lamp
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A candle lamp is a small lanternlike device with glass panels and a
       slot to hold a @UUID[Compendium.pf1.items.Item.jewqhqesccxrvivd]{candle}.
       It protects the candle from drafts and catches wax drippings. It provides

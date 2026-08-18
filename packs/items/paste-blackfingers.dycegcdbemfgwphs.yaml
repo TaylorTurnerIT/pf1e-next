@@ -1,12 +1,12 @@
 _id: dycegcdbemfgwphs
 _key: '!items!dycegcdbemfgwphs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paste, Blackfingers
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This inky paste aids unskilled <em>poison</em>-users. When smeared on
       the fingers, a dose of blackfingers paste prevents accidental poisoning
       while applying <em>poison</em> to a weapon, as if the user possessed the

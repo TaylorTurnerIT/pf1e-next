@@ -1,12 +1,12 @@
 _id: cK51QG96kIE1lSFr
 _key: '!items!cK51QG96kIE1lSFr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Caltrops (Vicious)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These specially modified caltrops have clusters of needle-sharp spines
       that are slightly longer and more brittle than those on normal caltrops.
       Like standard caltrops, a 2-pound bag of vicious caltrops covers a

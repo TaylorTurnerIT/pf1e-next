@@ -1,14 +1,14 @@
 _id: 7nln4Ly6yEh4D2XW
 _key: '!items!7nln4Ly6yEh4D2XW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/environment/creatures/horse-brown.webp
 name: Horse, light
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>This Large quadruped is used as a mount and pack animal. Horses can be
       trained for war but otherwise are skittish around battle. Many cultures
       support breeding programs and often consider their horse the best at

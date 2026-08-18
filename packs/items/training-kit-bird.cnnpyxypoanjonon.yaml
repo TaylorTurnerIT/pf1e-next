@@ -1,12 +1,12 @@
 _id: cnnpyxypoanjonon
 _key: '!items!cnnpyxypoanjonon'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Training Kit, Bird
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 17 gp; <b>Weight</b> 8 lbs.</p>
 
       <p>This kit includes a falconry gauntlet, Tiny cage, training whip, and 2

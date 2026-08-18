@@ -1,7 +1,7 @@
 _id: W56QLR2hFzLPu6n3
 _key: '!items!W56QLR2hFzLPu6n3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-purple.webp
 name: Hollow Rod
@@ -22,7 +22,7 @@ system:
       value: 60750
     description: <p>Craft Rod, creator must be a 10th-level kineticist</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Slightly smaller and shorter than vril staves, hollow rods are hollow
       silver tubes covered in intricate glyphs and small, flute-like keys. Three
       times per day, a kineticist can utilize the hollow rod in conjunction with

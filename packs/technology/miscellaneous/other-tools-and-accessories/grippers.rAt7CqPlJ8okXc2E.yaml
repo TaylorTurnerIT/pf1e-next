@@ -1,7 +1,7 @@
 _id: rAt7CqPlJ8okXc2E
 _key: '!items!rAt7CqPlJ8okXc2E'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/tools/smithing/pincers.webp
 name: Grippers
@@ -39,7 +39,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Grippers are powerful, long-handled tools that resemble a blacksmith's
       tongs. Once they're set, they can be locked into place to grip an object.
       Used when attempting to pry open a stuck object (in a manner similar to

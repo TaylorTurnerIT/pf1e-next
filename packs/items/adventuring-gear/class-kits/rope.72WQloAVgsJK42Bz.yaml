@@ -1,7 +1,7 @@
 _id: 72WQloAVgsJK42Bz
 _key: '!items!72WQloAVgsJK42Bz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: gsNpMbSOoLgSHSIl
@@ -10,7 +10,7 @@ img: icons/sundries/survival/rope-wrapped-grey.webp
 name: Rope
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This 50-foot length of hemp rope has 2 hit points and can be burst with
       a DC 23 Strength check.</p>
   equipped: false

@@ -1,13 +1,13 @@
 _id: detecfeexzqvpogf
 _key: '!items!detecfeexzqvpogf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Mead, Linnorm
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This honey mead is sweet and strong and, according to <em>bards</em>,
       is an indisputable aid to singing.</p>
 

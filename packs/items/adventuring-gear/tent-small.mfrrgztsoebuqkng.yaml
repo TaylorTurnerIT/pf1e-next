@@ -1,13 +1,13 @@
 _id: mfrrgztsoebuqkng
 _key: '!items!mfrrgztsoebuqkng'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/environment/settlement/tent.webp
 name: Tent, small
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A small tent holds one Medium creature and takes 20 minutes to
       assemble.</p><hr><p>Two Small creatures count as a Medium creature.
       Packing up a tent takes half as long as assembling it.</p>

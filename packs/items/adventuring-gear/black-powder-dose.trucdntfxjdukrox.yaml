@@ -1,13 +1,13 @@
 _id: trucdntfxjdukrox
 _key: '!items!trucdntfxjdukrox'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/materials/powder-black.webp
 name: Black powder (dose)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Black powder is the key explosive component within a firearm that
       enables it to function, but in larger amounts this alchemical material can
       be quite destructive on its own as well. A single dose of black powder is

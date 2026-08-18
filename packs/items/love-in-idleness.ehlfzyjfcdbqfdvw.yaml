@@ -1,12 +1,12 @@
 _id: ehlfzyjfcdbqfdvw
 _key: '!items!ehlfzyjfcdbqfdvw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/lotus-purple.webp
 name: Love-In-Idleness
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 150 gp</p>
 
       <p>The deep-red flower has rich nectar with a honey-like

@@ -1,12 +1,12 @@
 _id: bjrlxzytqzpfagsi
 _key: '!items!bjrlxzytqzpfagsi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Beast Scent
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This is a mixture of scent gland extracts and aromatic herbs that
       serves as both attractor and olfactory camouflage. It masks the natural
       scent of a creature with an appealing if pungent musk that is alluring to

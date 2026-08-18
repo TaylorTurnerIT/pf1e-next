@@ -1,12 +1,12 @@
 _id: uwsosdlxynjlwlvw
 _key: '!items!uwsosdlxynjlwlvw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Bottle, Glass
 system:
   description:
-    value: |-
+    unidentified: |-
       <p>A glass bottle holds 1/2 pint and weighs 1.5 lb. when full.</p>
       <p><b>Empty Weight</b>: -; <b>Capacity</b>: 1/2 pint / 1/5 lb.</p>
   equipped: false

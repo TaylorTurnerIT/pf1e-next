@@ -1,12 +1,12 @@
 _id: peojhfvvysmdjwqr
 _key: '!items!peojhfvvysmdjwqr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/book-tan.jpg
 name: Book of War Prayers
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This small, leather-bound collection of war prayers features pages of
       fine vellum.</p><p>If you have a <em>Charisma</em> of 13 or higher, or at
       least 1 rank in <em>Perform</em> (oratory), you can read aloud prayers

@@ -1,7 +1,7 @@
 _id: tvmotdyqsqpmfdsu
 _key: '!items!tvmotdyqsqpmfdsu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-purple-mask.webp
 name: Filter Scarf
@@ -13,7 +13,7 @@ system:
         +[[1]] resistance vs. inhaled poisons and other airborne effects that
         require breathing
   description:
-    value: >-
+    unidentified: >-
       <p>Made of heavy material, this <em>scarf</em> filters out dust, sand,
       smoke, and other airborne contaminants. When worn over your nose and
       mouth, this <em>scarf</em> grants you a +1 <em>resistance bonus</em> on

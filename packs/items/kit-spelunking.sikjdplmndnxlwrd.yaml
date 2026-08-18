@@ -1,12 +1,12 @@
 _id: sikjdplmndnxlwrd
 _key: '!items!sikjdplmndnxlwrd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Spelunking
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 174 gp; <b>Weight</b> 32 lbs.</p>
 
       <p>This kit holds equipment for exploring underground, consisting of a

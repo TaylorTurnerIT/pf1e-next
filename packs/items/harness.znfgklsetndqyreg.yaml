@@ -1,12 +1,12 @@
 _id: znfgklsetndqyreg
 _key: '!items!znfgklsetndqyreg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Harness
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 2 gp; <b>Weight</b> 2 lbs.</p>
 
       <p>This leather or hemp harness allows a holder to restrain and control a

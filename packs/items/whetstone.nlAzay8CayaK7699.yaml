@@ -6,7 +6,7 @@ img: icons/commodities/metal/ingot-worn-iron.webp
 name: Whetstone
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Price 2 cp; Weight 1 lb.<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>

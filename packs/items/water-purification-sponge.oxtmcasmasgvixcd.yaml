@@ -1,12 +1,12 @@
 _id: oxtmcasmasgvixcd
 _key: '!items!oxtmcasmasgvixcd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/biological/suckers-green.webp
 name: Water Purification Sponge
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This fist-sized blue sponge absorbs up to 1 pint of water; squeezing

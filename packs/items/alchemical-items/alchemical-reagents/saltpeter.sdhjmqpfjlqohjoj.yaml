@@ -1,13 +1,13 @@
 _id: sdhjmqpfjlqohjoj
 _key: '!items!sdhjmqpfjlqohjoj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/gems/powder-raw-white.webp
 name: Saltpeter
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Saltpeter is used to create fertilizers, propellants, fireworks, and
       preservatives.</p><h3>Alchemical Power
       Component</h3><p><strong>Doses</strong> 1 (1 gp); <strong>Spells</strong>

@@ -1,12 +1,12 @@
 _id: bascdsklyibhfpmg
 _key: '!items!bascdsklyibhfpmg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Lamp, Celestial
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This polished lantern contains a <em>continual flame</em> and sheds
       light as a common lamp. If its font of consecrated crystal and metalwork
       is filled with <em>holy water</em>, the lamp's light is sanctified for 24

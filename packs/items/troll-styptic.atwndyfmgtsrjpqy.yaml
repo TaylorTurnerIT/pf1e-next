@@ -1,12 +1,12 @@
 _id: atwndyfmgtsrjpqy
 _key: '!items!atwndyfmgtsrjpqy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/bowl-liquid-white.webp
 name: Troll Styptic
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A witch's brew of <em>troll</em> blood, powdered <em>plant</em>
       extracts, and alchemical binders, troll styptic is intended as a field
       treatment for wounds and bleeding, particularly where magical

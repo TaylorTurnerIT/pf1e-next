@@ -1,12 +1,12 @@
 _id: rlhcjivyyofcwjwt
 _key: '!items!rlhcjivyyofcwjwt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Seance
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This stained mahogany box contains tools that aid in contacting
       <em>supernatural</em> beings either as part of an act or a genuine ritual.
       This kit includes a non-magical <em>spirit planchette</em> set (treat as a

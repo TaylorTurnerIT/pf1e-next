@@ -1,7 +1,7 @@
 _id: LYsaOuDqmVV36BGl
 _key: '!items!LYsaOuDqmVV36BGl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Unerring grenade
 system:
@@ -14,7 +14,7 @@ system:
       value: 186
     description: <p>Craft Magic Arms and Armor, true seeing</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The warped clay sphere of this +1 fuse grenade (Ultimate Equipment 107)
       is painted with a crimson bull’s-eye symbol and its fuse is dyed red. An
       unerring grenade can be lit as a move action and thrown like a splash

@@ -1,7 +1,7 @@
 _id: lCVENsUbGCGFHHtv
 _key: '!items!lCVENsUbGCGFHHtv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/boots-plain.jpg
 name: Artisan's outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This outfit includes a shirt with buttons, a skirt or pants with a
       drawstring, shoes, and perhaps a cap or hat. It may also include a belt or
       a leather or cloth apron for carrying tools.</p>

@@ -1,7 +1,7 @@
 _id: zeighvjcboutyfsa
 _key: '!items!zeighvjcboutyfsa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/back/cloak-layered-white.webp
 name: Wing Cloack
@@ -24,7 +24,7 @@ system:
         DC 15 check to fall safely from any height without taking falling
         damage, as if using feather fall.
   description:
-    value: >-
+    unidentified: >-
       <p>This strange piece of equipment only works for sylphs and similar
       creatures, whose light, airy bodies can be borne upon the winds. Looking
       like a fine silk traveler's cloak, a wing cloak is secretly reinforced

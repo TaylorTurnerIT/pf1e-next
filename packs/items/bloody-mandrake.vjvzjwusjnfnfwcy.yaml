@@ -1,12 +1,12 @@
 _id: vjvzjwusjnfnfwcy
 _key: '!items!vjvzjwusjnfnfwcy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/flower-grey-orange.webp
 name: Bloody Mandrake
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 15 gp</p>
 
       <p>Bloody mandrakes grow from the corpses of intelligent creatures who had

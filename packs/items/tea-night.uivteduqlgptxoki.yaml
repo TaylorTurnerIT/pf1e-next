@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Tea, Night
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This frothy tea made from the bone-white, triangular leaves of the
       night tea plant renders a <em>humanoid</em> female sterile if drunk every
       day. In high doses, it may be able to end a pregnancy.</p>

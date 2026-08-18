@@ -1,13 +1,13 @@
 _id: dggirkxotdvbedup
 _key: '!items!dggirkxotdvbedup'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/inventory/mask-bone.jpg
 name: Monster Mask
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> 5-10 gp</p><p>This articulated mask resembles a
       specific type of <em>humanoid</em> monster, such as a <em>bugbear</em>,
       <em>goblin</em>, <em>orc</em>, or <em>hobgoblin</em>. The mouth opens and

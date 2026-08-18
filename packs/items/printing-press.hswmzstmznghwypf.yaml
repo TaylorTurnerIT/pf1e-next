@@ -1,12 +1,12 @@
 _id: hswmzstmznghwypf
 _key: '!items!hswmzstmznghwypf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Printing Press
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A hand-cranked press uses a plate on which all of the text on a page is
       carved in reverse. Changing the plate is a simple process, but creating a
       new one is expensive and labor-intensive. The press prints one page at a

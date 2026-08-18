@@ -1,13 +1,13 @@
 _id: nliMlqfbQbgoDsfZ
 _key: '!items!nliMlqfbQbgoDsfZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/neck/necklace-triquetra-silver.webp
 name: Holy symbol (Platinum)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A holy symbol focuses positive energy and is used by good clerics and
       paladins (or by neutral clerics who want to cast good spells or channel
       positive energy). Each religion has its own holy symbol. The material used

@@ -1,7 +1,7 @@
 _id: vlzuiLKdvOy2UgC6
 _key: '!items!vlzuiLKdvOy2UgC6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/books/book-reye-reptile-brown.webp
 name: Tome of Origami Animals
@@ -47,7 +47,7 @@ system:
       value: 6750
     description: <p>Craft Wondrous Item, animate objects</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This massive, metal-bound tome is filled with thin pages of beaten
       copper, each of which is indented with arcane sigils indicating precise
       folding points for the creation of various origami creatures. Once one or

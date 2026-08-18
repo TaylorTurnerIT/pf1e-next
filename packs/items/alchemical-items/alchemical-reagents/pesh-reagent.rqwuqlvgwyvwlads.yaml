@@ -1,13 +1,13 @@
 _id: rqwuqlvgwyvwlads
 _key: '!items!rqwuqlvgwyvwlads'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/consumables/plants/aloe-succulent-green.webp
 name: Pesh (Reagent)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>When used as an alchemical reagent, refined keif is often sublimated
       along with other reagents to create new forms of the famous
       drug.</p><h3>Alchemical Power Component</h3><p><strong>Doses</strong> 1

@@ -1,7 +1,7 @@
 _id: PXV6MMSKcxqCEv4d
 _key: '!items!PXV6MMSKcxqCEv4d'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/belt-buckle.jpg
 name: Squire's Outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This outfit includes heavy woolen pants, a tunic, leather boots, a
       belt, sturdy gloves, a cap, and a heavy <em>tabard</em> bearing the colors
       or sigil of a noble house or organization. Many organizations provide new

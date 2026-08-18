@@ -1,7 +1,7 @@
 _id: PxPOntTd2KmDsLrM
 _key: '!items!PxPOntTd2KmDsLrM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-pink.jpg
 name: Royal outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This is just the clothing, not the royal scepter, crown, ring, and
       other accoutrements. Royal clothes are ostentatious, with gems, gold,
       silk, and fur in abundance.</p>

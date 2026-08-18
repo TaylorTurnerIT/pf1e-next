@@ -1,12 +1,12 @@
 _id: U9Wf88V9RrlMnZV6
 _key: '!items!U9Wf88V9RrlMnZV6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/tech/sensor-brown.webp
 name: Jetcaster
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This device consists of one watertight central ammunition bladder and
       several air bladders linked by specialized nozzles. When the wielder
       compresses the air bladders (a standard action that doesn’t provoke

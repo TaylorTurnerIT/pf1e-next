@@ -1,12 +1,12 @@
 _id: 9cvfaUTnmDiidfj6
 _key: '!items!9cvfaUTnmDiidfj6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/gaming/playing-cards-black.webp
 name: Fortune-teller's deck
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Price 1 gp (common), 50 gp (masterwork), 25 gp (quality); Weight 1/2
       lb. (common), 1 lb. (masterwork), 1 lb. (quality)</p>
 

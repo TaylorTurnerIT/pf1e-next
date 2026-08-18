@@ -7,7 +7,7 @@ img: icons/consumables/food/salt-seasoning-spice-pink.webp
 name: Salt
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Salt is a vital mineral commodity. It is most commonly used as a
       desiccant and as a catalyst.</p><h3>Alchemical Power
       Component</h3><p><strong>Doses</strong> 20 (10 gp);

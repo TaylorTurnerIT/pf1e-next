@@ -1,12 +1,12 @@
 _id: ftrkbsreopltvqdo
 _key: '!items!ftrkbsreopltvqdo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Chirurgeon's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 400 gp; <b>Weight</b> 4 lbs.</p>
 
       <p>This sturdy leather case straps to the waist or thigh, or can be slung

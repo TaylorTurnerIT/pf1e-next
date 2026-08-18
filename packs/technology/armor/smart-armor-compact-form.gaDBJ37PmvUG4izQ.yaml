@@ -1,7 +1,7 @@
 _id: gaDBJ37PmvUG4izQ
 _key: '!items!gaDBJ37PmvUG4izQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-banded-steel.webp
 name: Smart armor (compact form)
@@ -28,7 +28,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
       Bonus</strong> +4</p><p><strong>Max Dex Bonus</strong> +4; <strong>Armor
       Check Penalty</strong> -2</p><p><strong>Arcane Spell Failure

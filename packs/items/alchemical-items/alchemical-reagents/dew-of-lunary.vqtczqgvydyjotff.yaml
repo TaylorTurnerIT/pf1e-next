@@ -1,13 +1,13 @@
 _id: vqtczqgvydyjotff
 _key: '!items!vqtczqgvydyjotff'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/consumables/plants/leaf-broad-blue.webp
 name: Dew of lunary
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Moondew is derived from a potent herb. It is commonly used in the
       creation of medicinal, protective, and divinatory items.</p><h3>Alchemical
       Power Component</h3><p><strong>Doses</strong> 5 (20 gp);

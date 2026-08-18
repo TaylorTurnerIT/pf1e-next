@@ -1,12 +1,12 @@
 _id: krvuuxlzxjthsjnb
 _key: '!items!krvuuxlzxjthsjnb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/smithing/crucible.webp
 name: Bellows
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 1 gp; <b>Weight</b> 3 lbs.</p>
 
       <p>Bellows are useful for starting fires, providing a +1 <em>circumstance

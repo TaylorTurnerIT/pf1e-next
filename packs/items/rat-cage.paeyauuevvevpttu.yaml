@@ -1,12 +1,12 @@
 _id: paeyauuevvevpttu
 _key: '!items!paeyauuevvevpttu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/environment/traps/cage-simple-wood.webp
 name: Rat Cage
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Torture Implements</p><p>This specially
       crafted steel cage can hold up to 20 rats, and includes stout leather
       straps around its open end and a metal crucible for holding hot charcoal

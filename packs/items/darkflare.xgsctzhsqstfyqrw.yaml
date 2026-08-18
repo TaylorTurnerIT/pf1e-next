@@ -1,12 +1,12 @@
 _id: xgsctzhsqstfyqrw
 _key: '!items!xgsctzhsqstfyqrw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/orb-tassle-blue-yellow.webp
 name: Darkflare
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Created by the <em>drow</em>-hunters, this alchemical flare explodes in
       black sparks 1 round after lighting. Any creature in the same square as a
       darkflare when it explodes must make a DC 15 <em>Fortitude</em> save or be

@@ -1,7 +1,7 @@
 _id: gb6LCwqmJejAE3IQ
 _key: '!items!gb6LCwqmJejAE3IQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-plain.jpg
 name: Hot Weather Outfit
@@ -19,7 +19,7 @@ system:
         +[[2]] to resist warm or hot weather. Does not stack with survival skill
         bonus.
   description:
-    value: >-
+    unidentified: >-
       <p>Covering your body from head to foot in light, airy cloth keeps you
       cooler than baring your skin to the sun. This outfit typically consists of
       a loose linen robe and either a turban or loose head covering and veil.

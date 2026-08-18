@@ -1,12 +1,12 @@
 _id: ioaaGUF0OHsmkPqi
 _key: '!items!ioaaGUF0OHsmkPqi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/feet/shoes-rounded-brown.webp
 name: Hollow-heeled boot
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This boot contains a hollow that grants a +4 bonus on Sleight of Hand
       checks to conceal items within the boot while wearing it. The hollow can
       hold up to 8 cubic inches. Putting on or removing the boot is a standard

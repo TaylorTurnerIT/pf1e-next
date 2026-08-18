@@ -1,7 +1,7 @@
 _id: oSYqsWmZn7OkhNh4
 _key: '!items!oSYqsWmZn7OkhNh4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: CDQCyfYfW9aneX9e
@@ -10,7 +10,7 @@ img: systems/pf1/icons/items/inventory/waterskin.jpg
 name: Waterskin
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A water or wineskin holds 1/2 gallon of liquid and weighs 4 lb when
       full.</p><p><strong>Empty Weight</strong>: -; <strong>Capacity</strong>:
       1/2 gallon/4 lb.<sup>1</sup></p><p class="source"><sup>1</sup> When made

@@ -1,7 +1,7 @@
 _id: spzuundslwhwcrfn
 _key: '!items!spzuundslwhwcrfn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/navigation/spyglass-telescope-brass.webp
 name: Telescope (×10)
@@ -22,7 +22,7 @@ system:
         +[[2]] Circumstance bonus to discern celestial bodies and on Knowledge
         (geography) checks to learn about the planets when used at night.
   description:
-    value: >-
+    unidentified: >-
       <p>This basic, semi-portable telescope allows the user to see greater
       detail on very distant objects. Telescopes can be built to a variety of
       specifications, but those most often used by adventuring stargazers are

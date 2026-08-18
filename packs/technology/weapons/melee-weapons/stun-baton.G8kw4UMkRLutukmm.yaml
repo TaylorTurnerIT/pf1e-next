@@ -1,7 +1,7 @@
 _id: G8kw4UMkRLutukmm
 _key: '!items!G8kw4UMkRLutukmm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/staves/staff-ornate-engraved-blue.webp
 name: Stun baton
@@ -87,7 +87,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
       <strong>Proficiency</strong> martial</p><p><strong>Damage</strong> Special
       (small), Special (medium); <strong>Damage Type</strong> B and E (special);

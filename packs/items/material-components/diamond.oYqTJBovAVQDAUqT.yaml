@@ -1,13 +1,13 @@
 _id: oYqTJBovAVQDAUqT
 _key: '!items!oYqTJBovAVQDAUqT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: QZAhyNv4eE7EHL5v
 img: icons/commodities/gems/gem-faceted-radiant-teal.webp
 name: Diamond
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This rare gemstone acts as a material component for various spells and
       trade good.</p>
   hp:

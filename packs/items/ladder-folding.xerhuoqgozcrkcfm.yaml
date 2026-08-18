@@ -1,12 +1,12 @@
 _id: xerhuoqgozcrkcfm
 _key: '!items!xerhuoqgozcrkcfm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/misc/ladder-improvised.webp
 name: Ladder, Folding
 system:
   description:
-    value: >-
+    unidentified: >-
       <h4>Ladder, Folding</h4>
 
       <p><b>Price</b> 2 gp; <b>Weight</b> 16 lbs.</p>

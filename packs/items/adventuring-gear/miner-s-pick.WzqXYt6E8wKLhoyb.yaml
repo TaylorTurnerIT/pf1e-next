@@ -1,7 +1,7 @@
 _id: WzqXYt6E8wKLhoyb
 _key: '!items!WzqXYt6E8wKLhoyb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/weapons/pickaxe.png
 name: Miner's Pick
@@ -35,7 +35,7 @@ system:
         value: '0'
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>If a miner's pick is used in combat, treat it as a two-handed
       improvised weapon that deals piercing damage equal to that of a heavy pick
       of its size.</p>

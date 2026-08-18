@@ -1,12 +1,12 @@
 _id: wktvdbrytslfplpq
 _key: '!items!wktvdbrytslfplpq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Cap, Tinker's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 200 gp; <b>Weight</b> 4 lbs.</p>
 
       <p>This expertly crafted helmet has several small arms that hold

@@ -1,12 +1,12 @@
 _id: mpyngunfovxthhsz
 _key: '!items!mpyngunfovxthhsz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Oil, Quick Freeze
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 50 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This bottle of viscous blue oil sublimates slightly when exposed to

@@ -42,7 +42,7 @@ system:
   creation:
     dc: 30
   description:
-    value: >-
+    unidentified: >-
       <p>The powdered salts in this stoppered glass sphere contains reagents
       blessed by a cleric or another divine authority. You can throw a sphere of
       consecrated salts as a splash weapon with a range increment of 10 feet.

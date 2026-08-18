@@ -1,7 +1,7 @@
 _id: zz5maIKWAYrTpdSz
 _key: '!items!zz5maIKWAYrTpdSz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-forked-wood.webp
 name: Witching Rod
@@ -72,7 +72,7 @@ system:
       value: 16500
     description: <p>Craft Wondrous Item, control water, speak with dead, stone shape</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This especially powerful
       @UUID[Compendium.pf1.items.Item.q7WjXsVqc9uIyoC2] is typically made of a
       branch from an ancient tree or shafts forged of rare metals. When used for

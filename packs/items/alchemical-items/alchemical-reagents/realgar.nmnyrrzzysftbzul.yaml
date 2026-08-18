@@ -1,13 +1,13 @@
 _id: nmnyrrzzysftbzul
 _key: '!items!nmnyrrzzysftbzul'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/gems/gem-cluster-red.webp
 name: Realgar
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Realgar, also called ruby of arsenic, is a red crystal useful in
       creating poisons and medicines. It is commonly purified into arsenic, a
       crystalline metal known as the "king of poisons" for its popularity among

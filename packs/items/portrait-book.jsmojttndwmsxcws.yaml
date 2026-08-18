@@ -1,12 +1,12 @@
 _id: jsmojttndwmsxcws
 _key: '!items!jsmojttndwmsxcws'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/books/book-symbol-leaf-green.webp
 name: Portrait Book
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This 100-page book contains face drawings of male and female dwarves,
       elves, gnomes, half-elves, half-orcs, halflings, and humans. By selecting
       an appropriate drawing and adding hair, beard, or other small features

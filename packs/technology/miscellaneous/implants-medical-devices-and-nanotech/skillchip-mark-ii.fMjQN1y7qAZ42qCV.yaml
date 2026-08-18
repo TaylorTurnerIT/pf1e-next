@@ -1,7 +1,7 @@
 _id: fMjQN1y7qAZ42qCV
 _key: '!items!fMjQN1y7qAZ42qCV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/skills/trades/smithing-anvil-brown.webp
 name: Skillchip (mark II)
@@ -15,7 +15,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, at least 10 ranks in skill to be encoded, cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       skillslot</p><p><strong>Capacity</strong> -; <strong>Usage</strong>
       -</p><h3>Description</h3><p>A skillchip contains a wealth of knowledge and

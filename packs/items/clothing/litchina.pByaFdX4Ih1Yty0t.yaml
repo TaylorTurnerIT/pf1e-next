@@ -1,7 +1,7 @@
 _id: pByaFdX4Ih1Yty0t
 _key: '!items!pByaFdX4Ih1Yty0t'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/mask-carved-wood-white.webp
 name: Litchina
@@ -13,7 +13,7 @@ system:
       target: skill.int
       type: competence
   description:
-    value: >-
+    unidentified: >-
       <p>Though Taramai is long dead, and that first Keleshite invasion now
       little more than scattered stone foundations crumbling amid the grass, his
       legacy remains a point of great cultural pride among the Kara, with

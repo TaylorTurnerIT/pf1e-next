@@ -1,7 +1,7 @@
 _id: D71orxRee1KxA44X
 _key: '!items!D71orxRee1KxA44X'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: 0A67B0qcuGhlLnPK
@@ -10,7 +10,7 @@ img: icons/containers/bags/coinpouch-simple-leather-tan.webp
 name: Belt Pouch
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A typical leather or cloth belt pouch has a leather cord to cinch it
       shut and another to tie it to your belt. It is large enough to hold
       100–200 coins or two apples.</p>

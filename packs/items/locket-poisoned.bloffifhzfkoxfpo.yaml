@@ -1,12 +1,12 @@
 _id: bloffifhzfkoxfpo
 _key: '!items!bloffifhzfkoxfpo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Locket, Poisoned
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This heart-shaped locket is attached to a thin metal chain made of
       looped strands of gold or silver. Inside the locket is a small,
       spring-loaded vial that can hold a single dose of powdered

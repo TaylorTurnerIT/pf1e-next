@@ -1,13 +1,13 @@
 _id: NyRKpkbkTGy9F00T
 _key: '!items!NyRKpkbkTGy9F00T'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/time/clock-stopwatch-white-blue.webp
 name: Water Clock
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This large, bulky contrivance gives the time accurately to within half
       an hour per day since it was last set. It requires a source of water, and
       it must be kept still because it marks time by the regulated flow of

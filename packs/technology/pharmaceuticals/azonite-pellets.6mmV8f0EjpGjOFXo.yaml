@@ -1,7 +1,7 @@
 _id: 6mmV8f0EjpGjOFXo
 _key: '!items!6mmV8f0EjpGjOFXo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/affliction_22.jpg
 name: Azonite Pellets
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The crew of the Divinity did their best to avoid exposure to radiation,
       but during a mult-iyear exploration of uncharted space, accidents will
       happen. Azonite pellets were the typical answer to radiation exposure-a

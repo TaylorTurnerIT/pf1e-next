@@ -1,12 +1,12 @@
 _id: dsipnnttsrmcrqgx
 _key: '!items!dsipnnttsrmcrqgx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Zombie Slayer's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This large satchel contains the tools needed to put down potential
       <em>zombie</em> uprisings. The kit includes a shovel, two flasks of oil, a
       bullseye <em>lantern</em>, a <em>flask</em> of <em>alchemist's fire</em>,

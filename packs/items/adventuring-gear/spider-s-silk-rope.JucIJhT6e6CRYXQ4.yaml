@@ -1,13 +1,13 @@
 _id: JucIJhT6e6CRYXQ4
 _key: '!items!JucIJhT6e6CRYXQ4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/rope-wrapped-yellow.webp
 name: Spider's Silk Rope
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This 50-foot length of rope is woven of strands of silk from monstrous
       spiders. Rare to virtually nonexistent on the surface world, it is
       commonly used by the dark elves, though shorter spider’s silk rope scraps

@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Stabling
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 5 sp/day; <b>Weight</b> -</p>
 
       <p>This is the amount it costs to stable a single creature that is Large

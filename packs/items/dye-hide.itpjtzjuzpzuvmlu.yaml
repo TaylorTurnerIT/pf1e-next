@@ -1,12 +1,12 @@
 _id: itpjtzjuzpzuvmlu
 _key: '!items!itpjtzjuzpzuvmlu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/bowl-liquid-red.webp
 name: Dye, Hide
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This thick, murky liquid comes in a large earthenware jug, and can be
       purchased in a variety of colors. Hide dye can be applied to the feathers,
       fur, scales, or skin of most types of <em>animals</em> and <em>magical

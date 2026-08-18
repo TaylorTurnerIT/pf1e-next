@@ -1,7 +1,7 @@
 _id: 642TKruPm8EBSJnX
 _key: '!items!642TKruPm8EBSJnX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/neck/necklace-simple-hook-stone.webp
 name: Grappling hook, mithral
@@ -24,7 +24,7 @@ system:
         value: '10'
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Throwing a grappling hook requires a ranged attack roll, treating the
       hook as a thrown weapon with a range increment of 10 feet. Objects with
       ample places to catch the hook have an AC of 5.</p>

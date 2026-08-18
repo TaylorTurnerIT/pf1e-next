@@ -1,12 +1,12 @@
 _id: vgfrxllvvpmegziy
 _key: '!items!vgfrxllvvpmegziy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/fishing/net-gold.webp
 name: Bombchucker
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Tools</p><p>This curved wicker basket is worn
       like a glove over one hand. The basket extends approximately 2 feet in a
       steady curve, allowing you to launch a thrown splash weapon at incredible

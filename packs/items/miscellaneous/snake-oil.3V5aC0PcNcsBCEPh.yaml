@@ -1,7 +1,7 @@
 _id: 3V5aC0PcNcsBCEPh
 _key: '!items!3V5aC0PcNcsBCEPh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 00xL1sUGn7WuKuyH
 img: systems/pf1/icons/items/potions/minor-green.jpg
 name: Snake Oil
@@ -9,7 +9,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>This mildly toxic liniment numbs flesh and can soothe injuries. Though
       the tincture is actually poisonous, an imbiber who avoids becoming
       poisoned recovers from minor injuries.</p><h2>Snake

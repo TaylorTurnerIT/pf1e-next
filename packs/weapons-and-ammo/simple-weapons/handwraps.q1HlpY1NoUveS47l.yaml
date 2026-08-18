@@ -31,7 +31,7 @@ system:
     - Handwraps
   description:
     instructions: <p>Adjust attack action according to your unarmed attack</p>
-    value: >-
+    unidentified: >-
       <p>Many unarmed fighters wrap their hands in cloth to minimize injuries to
       their fists. Some martial artists also weave small coins or metal bars
       into their handwraps, adding special material effects as well. Handwraps

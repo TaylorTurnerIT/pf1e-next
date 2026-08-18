@@ -1,13 +1,13 @@
 _id: CjCsnvJHlgJECwe1
 _key: '!items!CjCsnvJHlgJECwe1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/alcohol-beer-stein-wooden-brown.webp
 name: Luglurch Ale (mug)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Most races find this pale and frothy beer too salty to swallow, but
       <em>halflings</em> simply consider it an acquired taste. Drinking three or
       more cups of Luglurch in a 1-minute span gives a <em>halfling</em> a -2

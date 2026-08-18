@@ -1,13 +1,13 @@
 _id: ollwxbprzkekqhhf
 _key: '!items!ollwxbprzkekqhhf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/fishing/net-simple-tan.webp
 name: Fishing net
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This net measures 5 feet by 5 feet, and can be used to cover a pit or
       to block Tiny or larger creatures from entering an area.</p>
   hp:

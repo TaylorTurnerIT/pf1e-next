@@ -1,12 +1,12 @@
 _id: ecwjuhlmxkexksfq
 _key: '!items!ecwjuhlmxkexksfq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/slime-thick-blue.webp
 name: Unguent of Revivification
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The preservation of dead flesh is important in undead-friendly
       cultures. In such places this alchemical ointment is commonly used as a
       cheaper alternative to <em>gentle repose</em> to give their

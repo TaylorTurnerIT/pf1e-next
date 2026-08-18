@@ -1,13 +1,13 @@
 _id: wpmpltchkryrlxlu
 _key: '!items!wpmpltchkryrlxlu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-white.webp
 name: Cleric's vestments
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These ceremonial clothes are worn when performing priestly functions
       within a church or temple, and aren’t well suited to adventuring. A
       cleric’s vestments typically include a cassock, stole, and surplice. The

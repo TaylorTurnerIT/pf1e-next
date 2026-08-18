@@ -1,13 +1,13 @@
 _id: gW1bPqOvVfpmqEqd
 _key: '!items!gW1bPqOvVfpmqEqd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XCkbkkjqiREqRrM6
 img: icons/containers/bags/pack-leather-black-brown.webp
 name: Saddlebags
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These sturdy, weatherproof bags are draped over a saddle to add extra
       carrying capacity. Each side of a saddlebag can typically carry 20 pound
       of items that can fit in the bags. Saddlebags do not increase the amount

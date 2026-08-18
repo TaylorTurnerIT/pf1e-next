@@ -1,7 +1,7 @@
 _id: oWdvwcpord1iUbEf
 _key: '!items!oWdvwcpord1iUbEf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/equipment/feet/boots-armored-red.webp
 name: Cybernetic Leg
@@ -31,7 +31,7 @@ system:
       cybernetics lab</p>
   description:
     instructions: <p>Remove changes if only one leg is installed</p>
-    value: >-
+    unidentified: >-
       <h3>Description</h3><p>A cybernetic leg completely replaces a normal leg,
       from the hip to the foot. It can take the place of a leg lost to a
       severing wound. The leg is fully functional and no different in appearance

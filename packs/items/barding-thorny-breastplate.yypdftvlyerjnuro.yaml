@@ -1,12 +1,12 @@
 _id: yypdftvlyerjnuro
 _key: '!items!yypdftvlyerjnuro'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Barding, Thorny Breastplate
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This barding is covered in thick metal spikes and is designed to
       protect the <em>owlbear's</em> chest, shoulders, and neck, while leaving
       the limbs mostly free for moving and attacking. It provides a +5 <em>armor

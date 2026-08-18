@@ -1,12 +1,12 @@
 _id: uyblvrzlawildlhs
 _key: '!items!uyblvrzlawildlhs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Chronicler's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 40 gp; <b>Weight</b> 4-1/2 lbs.</p>
 
       <p>This bundle contains a map case, two vials of <em>ink</em>, two

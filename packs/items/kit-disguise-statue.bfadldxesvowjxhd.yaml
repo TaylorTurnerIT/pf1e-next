@@ -1,12 +1,12 @@
 _id: bfadldxesvowjxhd
 _key: '!items!bfadldxesvowjxhd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kit, Disguise, Statue
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 50 gp; <b>Weight</b> 8 lbs.</p>
 
       <p>This <em>disguise kit</em> includes metallic or stone-colored makeup

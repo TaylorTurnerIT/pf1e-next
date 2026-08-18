@@ -1,12 +1,12 @@
 _id: jxsilxwfmburnjex
 _key: '!items!jxsilxwfmburnjex'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Lichen, Camouflage
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Though <em>oreads</em> with obviously stony features are rare, almost
       all <em>oreads</em> have an essentially earthen quality to their skin that
       makes it perfect for cultivating plant life. Where other races would be

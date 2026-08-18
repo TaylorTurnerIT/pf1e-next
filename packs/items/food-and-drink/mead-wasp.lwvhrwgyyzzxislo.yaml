@@ -1,13 +1,13 @@
 _id: lwvhrwgyyzzxislo
 _key: '!items!lwvhrwgyyzzxislo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Mead, Wasp
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A rare breed of wasp produces the honey used to make this spiced,
       mead-like drink. For 1 hour after consuming a glass of wasp mead (this
       takes 1 round), the drinker is quick to respond to harm, gaining a +1

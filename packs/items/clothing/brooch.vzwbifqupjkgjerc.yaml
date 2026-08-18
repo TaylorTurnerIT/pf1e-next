@@ -1,13 +1,13 @@
 _id: vzwbifqupjkgjerc
 _key: '!items!vzwbifqupjkgjerc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/neck/amulet-geometric-gold-green.webp
 name: Brooch
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This is a small ornament used to hold an element of clothing, such as a
       cloak or cape, in place. Many organizations provide special brooches as a
       symbol of membership or to honor a special achievement.</p>

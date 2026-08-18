@@ -1,12 +1,12 @@
 _id: dkiqzcabqfsinvcr
 _key: '!items!dkiqzcabqfsinvcr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Oil, Stink
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This glass container of foul-smelling oil shatters easily upon impact.
       You can throw a vial of stink oil as a <em>splash weapon</em> with a range
       increment of 10 feet. If a creature with the <em>scent</em> ability is

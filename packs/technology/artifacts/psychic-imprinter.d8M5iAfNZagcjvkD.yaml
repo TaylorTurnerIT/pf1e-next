@@ -1,7 +1,7 @@
 _id: d8M5iAfNZagcjvkD
 _key: '!items!d8M5iAfNZagcjvkD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Psychic Imprinter
@@ -17,7 +17,7 @@ system:
       sort: 0
   artifact: true
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       head</p><p><strong>Capacity</strong> 20; <strong>Usage</strong> 1
       charge</p><h3>Description</h3><p>A more advanced version of the neurocam,

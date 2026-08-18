@@ -35,7 +35,7 @@ system:
       value: 750
     description: <p>Craft Wondrous Item, antilife shell</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Crafted from collected ectoplasm and wax, candles of spirit protection
       ward off creatures from the spirit world. To function, a candle of spirit
       protection must be placed in the desired area. When it's lit, fine lines

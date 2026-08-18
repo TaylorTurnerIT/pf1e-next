@@ -1,7 +1,7 @@
 _id: qC4xLfQQUk6LmBfJ
 _key: '!items!qC4xLfQQUk6LmBfJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/green_19.jpg
 name: Cureall
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A dose of cureall allows the target to attempt an additional saving
       throw against a single disease or poison effect currently afflicting him.
       This additional saving throw counts for the total number of successful

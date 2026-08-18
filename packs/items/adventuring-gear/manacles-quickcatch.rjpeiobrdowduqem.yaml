@@ -1,7 +1,7 @@
 _id: rjpeiobrdowduqem
 _key: '!items!rjpeiobrdowduqem'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/cuffs-shackles-steel.webp
 name: Manacles, quickcatch
@@ -16,7 +16,7 @@ system:
       name: Retrieve
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>These masterwork <em>manacles</em> are designed to swiftly secure a
       restrained creature. The price includes a quick-release mechanism that,
       when attached to a belt or pack, allows you to retrieve the quickcatch

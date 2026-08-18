@@ -1,7 +1,7 @@
 _id: lKiAprdF0oKRNpxc
 _key: '!items!lKiAprdF0oKRNpxc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/fishing/net-hand-white.webp
 name: Butterfly net
@@ -39,7 +39,7 @@ system:
       sort: 0
       touch: true
   description:
-    value: >-
+    unidentified: >-
       <p>One end of this 6-foot-long pole supports a wide metal hoop covered by
       a thin mesh net. You can use this to sift objects from material capable of
       passing through the net, such as sand or water. You can also use a

@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Brush, Dandy
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 2 sp; <b>Weight</b> 2 lbs.</p>
 
       <p>This hard-bristled tool has a handle that slips over the wearer's hand,

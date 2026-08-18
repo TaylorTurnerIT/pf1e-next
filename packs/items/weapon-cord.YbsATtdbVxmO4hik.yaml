@@ -6,7 +6,7 @@ img: icons/commodities/tech/cable-end.webp
 name: Weapon cord
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Weapon cords are 2-foot-long leather straps that attach your weapon to
       your wrist. If you drop your weapon or are disarmed, you can recover it as
       a move action, and it never moves any farther away from you than an

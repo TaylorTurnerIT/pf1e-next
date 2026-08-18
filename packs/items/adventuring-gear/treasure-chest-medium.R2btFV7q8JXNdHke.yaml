@@ -1,13 +1,13 @@
 _id: R2btFV7q8JXNdHke
 _key: '!items!R2btFV7q8JXNdHke'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-reinforced-steel-tan.webp
 name: Treasure chest, medium
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A treasure chest is a common wooden chest treated with resin to make
       the wood water-resistant. Metal bands, usually bronze to prevent rusting,
       are strapped around the treasure chest for extra reinforcement, and the

@@ -1,12 +1,12 @@
 _id: tpvlfvviwfiessso
 _key: '!items!tpvlfvviwfiessso'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Troll Slayer's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 30 gp; <b>Weight</b> 17 lbs.</p>
 
       <p>This kit includes 1 vial of alchemist's fire, 1 flask of acid, 10

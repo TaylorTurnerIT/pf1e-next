@@ -1,7 +1,7 @@
 _id: lisdxvuofmgqthwz
 _key: '!items!lisdxvuofmgqthwz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/alcohol-spirits-bottle-green.webp
 name: Absinthe (bottle)
@@ -16,7 +16,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>This green alcoholic drink, made from wormwood, is rumored to enhance
       creativity, which makes it a favored beverage of artists and
       eccentrics.</p>

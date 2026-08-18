@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Vial, Iron
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This metal <em>potion</em> bottle has <em>hardness</em> 5, 3 <em>hit
       points</em>, and break DC 14.</p>
   equipped: false

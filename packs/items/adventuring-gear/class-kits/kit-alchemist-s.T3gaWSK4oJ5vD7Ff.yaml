@@ -1,13 +1,13 @@
 _id: T3gaWSK4oJ5vD7Ff
 _key: '!items!T3gaWSK4oJ5vD7Ff'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Alchemist's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The kit does not contain a formula book because an alchemist begins
       play with a formula book and does not need to purchase one.</p>
   hp:

@@ -1,12 +1,12 @@
 _id: tdsxeblxeohbxbzl
 _key: '!items!tdsxeblxeohbxbzl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/mask-bone.jpg
 name: Mask, Battle
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Made from wood, bone, or similar materials, this mask covers its
       wearer's actual appearance and identity by depicting a hateful, leering
       face instead. Because of a battle mask's excellent craftsmanship and

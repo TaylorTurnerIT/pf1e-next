@@ -1,7 +1,7 @@
 _id: hbymhteghwtcsyoy
 _key: '!items!hbymhteghwtcsyoy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Climber's Kit
 system:
@@ -12,7 +12,7 @@ system:
       target: skill.clm
       type: circumstance
   description:
-    value: >-
+    unidentified: >-
       <p>These crampons, pitons, ropes, and other tools give you a +2
       <em>circumstance bonus</em> on <em>Climb</em> checks.</p>
   equipped: false

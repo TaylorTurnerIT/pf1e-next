@@ -1,13 +1,13 @@
 _id: YJrLwJAI59DPKzdH
 _key: '!items!YJrLwJAI59DPKzdH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/eye-lizard-orange-red.webp
 name: Hippogriff Egg
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>While it is easier to train a full-grown hippogriff than a griffon, the
       eggs of these creatures are still prized by breeders.</p>
   equipped: false

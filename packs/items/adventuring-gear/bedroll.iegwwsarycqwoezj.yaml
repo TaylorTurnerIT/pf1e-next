@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/inventory/cloth-blue.jpg
 name: Bedroll
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This consists of two woolen sheets sewn together along the bottom and
       one side to create a bag for sleeping in. Some have cloth straps along the
       open side so the bedroll can be tied closed while you are sleeping. It can

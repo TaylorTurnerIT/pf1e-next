@@ -1,12 +1,12 @@
 _id: oksjslnshfrpaouh
 _key: '!items!oksjslnshfrpaouh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/lily-grey-orange.webp
 name: Cloud Puff
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 100 gp</p>
 
       <p>The spores of this odorous pale-gray fungus cause a euphoric

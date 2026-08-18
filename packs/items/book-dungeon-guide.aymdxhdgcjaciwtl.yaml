@@ -1,12 +1,12 @@
 _id: aymdxhdgcjaciwtl
 _key: '!items!aymdxhdgcjaciwtl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Book, Dungeon Guide
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>While mundane and magical research are paramount to the planning stages
       of any expedition, the ultimate prize in dungeon research is undoubtedly a
       dungeon guide. Each of these valuable books is about a different dungeon

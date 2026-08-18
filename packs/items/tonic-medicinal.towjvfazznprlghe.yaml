@@ -1,12 +1,12 @@
 _id: towjvfazznprlghe
 _key: '!items!towjvfazznprlghe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Tonic, Medicinal
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This mild sedative is normally used to treat insomnia, making the
       drinker reluctant to take hasty actions but adept at remaining still or
       silent. One cup of the tonic gives a <em>halfling</em> a -4 penalty on

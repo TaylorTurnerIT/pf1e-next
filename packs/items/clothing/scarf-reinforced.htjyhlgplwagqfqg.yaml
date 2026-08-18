@@ -1,13 +1,13 @@
 _id: htjyhlgplwagqfqg
 _key: '!items!htjyhlgplwagqfqg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-cloth-pink-red.webp
 name: Scarf, Reinforced
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>One side of this 8-foot-long scarf is reinforced with chain links and
       metal plates. While not enough to provide a benefit to <em>Armor
       Class</em>, these versatile scarves can be used like a length of chain to

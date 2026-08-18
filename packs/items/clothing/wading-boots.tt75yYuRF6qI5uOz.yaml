@@ -1,7 +1,7 @@
 _id: tt75yYuRF6qI5uOz
 _key: '!items!tt75yYuRF6qI5uOz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/boots-folded-leather-brown.webp
 name: Wading boots
@@ -11,7 +11,7 @@ system:
       target: skill.pro
       text: +[[1]] circumstance bonus while fishing in shallow water.
   description:
-    value: >-
+    unidentified: >-
       <p>These waterproof boots are felt lined and have a thin layer of metal
       around the soles. The top of each boot ends just before the knee, with a
       cord for tying the top shut over clothing or exposed skin. These boots

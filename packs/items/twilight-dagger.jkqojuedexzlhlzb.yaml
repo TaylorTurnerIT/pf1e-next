@@ -1,12 +1,12 @@
 _id: jkqojuedexzlhlzb
 _key: '!items!jkqojuedexzlhlzb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Twilight Dagger
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 50 gp; <b>Check</b> <em>Profession</em> (herbalist) DC 18;
       <b>Weight</b> -; <b>Terrain</b> deserts</p>
 

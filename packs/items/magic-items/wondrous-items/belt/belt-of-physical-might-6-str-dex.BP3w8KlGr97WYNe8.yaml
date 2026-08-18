@@ -1,7 +1,7 @@
 _id: BP3w8KlGr97WYNe8
 _key: '!items!BP3w8KlGr97WYNe8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qhnlPkeZecr9UJfi
 img: icons/equipment/waist/belt-buckle-gold-green.webp
 name: Belt of Physical Might +6 (Str & Dex)
@@ -29,7 +29,7 @@ system:
       @UUID[Compendium.pf1.spells.05i5rxwim12hwktu]{bull's strength},
       @UUID[Compendium.pf1.spells.ns8jbp0ilbvbvuif]{cat's grace}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This belt grants the wearer an enhancement bonus to two physical
       ability scores of +2, +4, or +6. Treat this as a temporary ability bonus
       for the first 24 hours the belt is worn. These bonuses are chosen when the

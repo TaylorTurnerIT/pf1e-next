@@ -1,12 +1,12 @@
 _id: SMafawGRCZxdUjgR
 _key: '!items!SMafawGRCZxdUjgR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/bowl-powder-grey.webp
 name: Bachelor snuff
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Black Market</p><h3>Description</h3><p>If
       inhaled through the nose, this sootysmelling golden powder renders
       humanoid males temporarily sterile without otherwise affecting their

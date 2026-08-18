@@ -1,12 +1,12 @@
 _id: lbauzobqjbfrghth
 _key: '!items!lbauzobqjbfrghth'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Bomb Launcher
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These odd looking, egg-shaped contraptions have cleverly placed fins
       that improve bombs' accuracy. <em>Goblin alchemists</em> use these special
       containers to make their bombs more accurate when thrown long distances.

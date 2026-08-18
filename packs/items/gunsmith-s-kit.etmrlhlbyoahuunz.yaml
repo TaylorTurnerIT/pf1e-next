@@ -1,12 +1,12 @@
 _id: etmrlhlbyoahuunz
 _key: '!items!etmrlhlbyoahuunz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/ammunition/bullets-belt.webp
 name: Gunsmith's Kit
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This small kit has all the tools a person needs to create, repair, and
       restore firearms, except for the necessary raw materials. Without such a
       kit, you cannot properly construct or provide upkeep for firearms.</p>

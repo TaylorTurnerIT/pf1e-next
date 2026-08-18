@@ -1,12 +1,12 @@
 _id: avdskczyslzefify
 _key: '!items!avdskczyslzefify'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Scent Cloak
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 20 gp; <b>Weight</b> 2 lbs.</p>
 
       <p>This collection of coarsely ground spices, seeds, and alchemical

@@ -1,13 +1,13 @@
 _id: v2JMw8TgQ9yOoe9c
 _key: '!items!v2JMw8TgQ9yOoe9c'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/containers/boxes/crate-wooden-brown.webp
 name: Portable Solarium
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This long, wooden case contains a complicated framework of brass
       armatures, balance weights, a foldable mat, and purplehued lenses of
       various shapes and sizes. When assembled, the case becomes a small bed

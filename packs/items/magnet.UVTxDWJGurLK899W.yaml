@@ -6,7 +6,7 @@ img: icons/commodities/metal/ingot-steel.webp
 name: Magnet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Price 5 sp; Weight 1/2 lb.<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>

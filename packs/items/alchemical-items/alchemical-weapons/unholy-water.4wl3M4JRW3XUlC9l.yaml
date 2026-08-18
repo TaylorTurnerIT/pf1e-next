@@ -41,7 +41,7 @@ system:
   baseTypes:
     - Unholy water
   description:
-    value: >-
+    unidentified: >-
       <p>Unholy water damages good outsiders almost as if it were acid. A flask
       of unholy water can be thrown as a splash weapon.</p><p>Treat this attack
       as a ranged touch attack with a range increment of 10 feet. A flask breaks

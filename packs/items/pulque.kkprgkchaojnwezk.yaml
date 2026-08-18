@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Pulque
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> 1 sp-4 sp; <strong>Weight</strong> 1/2 lb.-2
       lbs.</p><p>This nutritious milk-colored alcoholic beverage is fermented
       from the heart of the agave or century plant.</p>

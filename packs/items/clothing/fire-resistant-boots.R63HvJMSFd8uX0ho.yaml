@@ -1,13 +1,13 @@
 _id: R63HvJMSFd8uX0ho
 _key: '!items!R63HvJMSFd8uX0ho'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/boots-collared-red.webp
 name: Fire-resistant boots
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These heavy leather boots contain a layer of brick dust that protects
       your feet from heat. You gain fire resistance 2 against fire attacks
       directed at or under your feet, such as walking across hot coals. Repeat

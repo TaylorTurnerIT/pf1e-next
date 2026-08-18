@@ -1,7 +1,7 @@
 _id: LhUexHZ2l8Y2bsgD
 _key: '!items!LhUexHZ2l8Y2bsgD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cowl.jpg
 name: Burglar's Outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This outfit consists of fitted pants, a shirt, a hooded reversible
       cloak, soft leather boots, and a face <em>mask</em>, all in dark or
       neutral colors. The outfit's few buttons and rivets are wrapped in dull,

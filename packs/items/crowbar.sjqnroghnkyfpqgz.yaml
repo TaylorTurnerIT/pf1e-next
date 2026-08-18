@@ -1,7 +1,7 @@
 _id: sjqnroghnkyfpqgz
 _key: '!items!sjqnroghnkyfpqgz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/pickaxe.jpg
 name: Crowbar
 system:
@@ -10,7 +10,7 @@ system:
       target: strChecks
       text: +2 circumstance bonus to force open a door or chest.
   description:
-    value: >-
+    unidentified: >-
       <p>This versatile tool is designed to help pry open whatever the user
       desires. A crowbar grants a +2 circumstance bonus on Strength checks made
       to force open a door or chest. If it is used in combat, treat a crowbar as

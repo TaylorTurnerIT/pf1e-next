@@ -1,12 +1,12 @@
 _id: buiyyqkifxnctkzy
 _key: '!items!buiyyqkifxnctkzy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/lily-bloom.webp
 name: Flayleaf
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These narrow, rust-colored leaves produce a mildly hallucinogenic smoke
       that also serves as powerful sedative. Users are immune to pain for 4
       hours after smoking flayleaf, but during this time they take a -5 penalty

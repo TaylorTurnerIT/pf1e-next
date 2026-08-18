@@ -1,7 +1,7 @@
 _id: dJKjMvwGI7LybfEP
 _key: '!items!dJKjMvwGI7LybfEP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: AbsmFRkZuPUQXDbF
 img: icons/commodities/tech/metal-jaws.webp
 name: Chainsaw
@@ -44,7 +44,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed melee;
       <strong>Proficiency</strong> exotic</p><p><strong>Damage</strong> 1d12
       (small), 3d6 (medium); <strong>Damage Type</strong> S;

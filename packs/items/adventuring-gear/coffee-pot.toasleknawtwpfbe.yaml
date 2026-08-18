@@ -1,13 +1,13 @@
 _id: toasleknawtwpfbe
 _key: '!items!toasleknawtwpfbe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/kitchenware/stein-empty.webp
 name: Coffee Pot
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This tall, teapot-like device contains a small chamber for coffee
       grounds and a large chamber for water, connected by a small tube. Heating
       the <em>pot</em> forces boiling water through the tube and into the

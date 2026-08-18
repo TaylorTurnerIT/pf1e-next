@@ -1,7 +1,7 @@
 _id: qlweoovcvtklmsre
 _key: '!items!qlweoovcvtklmsre'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Healer's Kit
 system:
@@ -23,7 +23,7 @@ system:
       target: skill.hea
       type: circumstance
   description:
-    value: >-
+    unidentified: >-
       <p>This collection of bandages and herbs provides a +2 <em>circumstance
       bonus</em> on <em>Heal</em> checks. A healer's kit is exhausted after 10
       uses.</p>

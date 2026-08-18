@@ -1,7 +1,7 @@
 _id: yKXzrTqlG3cfA8z7
 _key: '!items!yKXzrTqlG3cfA8z7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: U5q4LhZ06bCIZWVh
 img: icons/equipment/finger/ring-band-engraved-scrolls-silver.webp
 name: Ring of Jumping
@@ -21,7 +21,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.HVu9JzllWoLzKKqH]{Forge Ring}, creator must
       have 5 ranks in Acrobatics</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This ring continually allows the wearer to leap about, providing a +5
       competence bonus on all her Acrobatics checks made to make high or long
       jumps.</p>

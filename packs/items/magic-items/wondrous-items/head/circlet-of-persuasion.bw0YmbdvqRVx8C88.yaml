@@ -1,7 +1,7 @@
 _id: bw0YmbdvqRVx8C88
 _key: '!items!bw0YmbdvqRVx8C88'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4S71d2zlP8LTI0yb
 img: icons/equipment/finger/ring-crown-dragon-green.webp
 name: Circlet of Persuasion
@@ -23,7 +23,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.d4oubr5bdoo8w1ev]{eagle's splendor}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This delicately engraved silver headband grants its wearer a +3
       competence bonus on Charisma-based checks.</p>
   equipmentSubtype: lightArmor

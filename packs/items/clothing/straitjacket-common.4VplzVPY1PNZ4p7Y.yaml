@@ -1,7 +1,7 @@
 _id: 4VplzVPY1PNZ4p7Y
 _key: '!items!4VplzVPY1PNZ4p7Y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/shirt-simple-white.webp
 name: Straitjacket, common
@@ -16,7 +16,7 @@ system:
       name: Binding
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Fashioned of durable canvas and leather straps, this instrument of
       restraint prevents its wearer from using his arms entirely. Properly
       binding a creature in a straitjacket requires 1 minute, and the creature

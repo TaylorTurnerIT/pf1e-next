@@ -1,12 +1,12 @@
 _id: cftwbwjyjhhdhdtk
 _key: '!items!cftwbwjyjhhdhdtk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Campsite
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 12 gp; <b>Weight</b> 80 lbs.</p>
 
       <p>This kit is actually four bundles of gear, designed so four individuals

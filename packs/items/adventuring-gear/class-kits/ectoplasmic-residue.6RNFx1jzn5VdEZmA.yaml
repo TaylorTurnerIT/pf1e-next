@@ -38,7 +38,7 @@ system:
   baseTypes:
     - Ectoplasmic Residue
   description:
-    value: >-
+    unidentified: >-
       <p>This flask is filled with the detritus of minor ectoplasmic phantoms
       and similar creatures. You can throw a flask of ectoplasmic residue as a
       splash weapon. Treat this attack as a ranged touch attack with a range

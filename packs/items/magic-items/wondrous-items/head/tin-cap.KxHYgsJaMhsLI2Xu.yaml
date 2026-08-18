@@ -1,7 +1,7 @@
 _id: KxHYgsJaMhsLI2Xu
 _key: '!items!KxHYgsJaMhsLI2Xu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4S71d2zlP8LTI0yb
 img: icons/equipment/head/hood-cloth-blue-white.webp
 name: Tin Cap
@@ -37,7 +37,7 @@ system:
       value: 7500
     description: <p>Craft Wondrous Item, mind blank</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This simple tin headpiece is a lesser replica of the powerful stannum
       crown. A tin cap feeds on its wearer's paranoia, granting her a +4 insight
       bonus on saving throws against mind-affecting effects and divinations that

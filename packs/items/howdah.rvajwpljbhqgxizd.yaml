@@ -1,12 +1,12 @@
 _id: rvajwpljbhqgxizd
 _key: '!items!rvajwpljbhqgxizd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/wood/framing-brace-reinforced.webp
 name: Howdah
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This wooden platform is tied like a <em>saddle</em> to a Huge
       creature's back. The platform is 10 feet square and enclosed by a low wall
       and sometimes a roof. The howdah has room for four Medium creatures

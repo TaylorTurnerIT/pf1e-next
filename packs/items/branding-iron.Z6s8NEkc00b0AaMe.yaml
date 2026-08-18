@@ -1,12 +1,12 @@
 _id: Z6s8NEkc00b0AaMe
 _key: '!items!Z6s8NEkc00b0AaMe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Branding Iron
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> 2 gp (common), 10 gp (custom shape)</p><p>This
       length of bare metal is 2 to 4 feet long. One end serves as a handle,
       while the other forms a simple shape, such as a square or circle. Branding

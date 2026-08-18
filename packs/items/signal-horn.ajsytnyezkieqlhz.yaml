@@ -1,12 +1,12 @@
 _id: ajsytnyezkieqlhz
 _key: '!items!ajsytnyezkieqlhz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/monster-horn.jpg
 name: Signal horn
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Sounding a horn requires a DC 10 <em>Perform</em> (wind instruments)
       check and can convey concepts such as "Attack!", "Help!", "Advance!",
       "Retreat!", "Fire!", and, "Alarm!" The report of a signal horn can be

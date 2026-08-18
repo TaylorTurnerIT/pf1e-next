@@ -87,7 +87,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
       <strong>Proficiency</strong> exotic (heavy
       weaponry)</p><p><strong>Damage</strong> 2d6 (small), 3d6 (medium);

@@ -1,12 +1,12 @@
 _id: ilrlpecljcitjnjz
 _key: '!items!ilrlpecljcitjnjz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/buds-black.webp
 name: Moly
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 1,200 gp</p>
 
       <p>Moly is a plant with flowers white as pure milk and roots black as

@@ -1,7 +1,7 @@
 _id: emnNEjzwJW7Vj9Y4
 _key: '!items!emnNEjzwJW7Vj9Y4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: cAy9ZJ6s0itRwD7c
 img: icons/consumables/potions/potion-bottle-corked-fancy-blue.webp
 name: Pedzahr
@@ -18,7 +18,7 @@ system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>Drinking this crystal-clear liquid accelerates the natural process of
       healing Constitution damage. Resting for 1 hour after drinking a vial
       heals you of 1 point of Constitution damage as if you had benefited from a

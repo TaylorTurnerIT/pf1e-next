@@ -1,12 +1,12 @@
 _id: isaceldvwsdzpofk
 _key: '!items!isaceldvwsdzpofk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/feet/shoes-rounded-pink.webp
 name: Skis
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 5 gp; <b>Weight</b> 20 lb.</p>
 
       <p>Each ski is a flat piece of wood about 5-6 feet long for a Medium

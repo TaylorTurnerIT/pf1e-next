@@ -1,12 +1,12 @@
 _id: ootkkdzkeouimwre
 _key: '!items!ootkkdzkeouimwre'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Tracker's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 563 gp; <b>Weight</b> 33 lbs.</p>
 
       <p>The exact location of a <em>dragon's</em> lair must sometimes be

@@ -1,7 +1,7 @@
 _id: QbGa696lb19OFghX
 _key: '!items!QbGa696lb19OFghX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: SbFyTToC7yBBC8Sb
 img: icons/equipment/wrist/bracer-segmented-leather.webp
 name: Bracers of Armor +5
@@ -21,7 +21,7 @@ system:
       caster level must be at least two times that of the bonus placed on the
       bracers, plus any requirements of the armor special abilities</p>
   description:
-    value: >-
+    unidentified: >-
       <p>These items appear to be wrist or arm guards, sometimes etched with
       symbols of protection or depictions of vigilant-looking animals. Bracers
       of armor surround the wearer with an invisible but tangible field of

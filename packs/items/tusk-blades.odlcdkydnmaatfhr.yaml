@@ -1,12 +1,12 @@
 _id: odlcdkydnmaatfhr
 _key: '!items!odlcdkydnmaatfhr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/arrowhead.jpg
 name: Tusk Blades
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These metal caps must be specially fitted to a creature’s horns or
       tusks; a blade reminiscent of a sword or axe head projects from each
       cap.</p><p>If the creature makes a gore attack (including as part of a

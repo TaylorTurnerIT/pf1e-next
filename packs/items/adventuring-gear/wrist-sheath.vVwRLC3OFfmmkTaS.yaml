@@ -1,7 +1,7 @@
 _id: vVwRLC3OFfmmkTaS
 _key: '!items!vVwRLC3OFfmmkTaS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/wrist/bracer-shadow.webp
 name: Wrist sheath
@@ -14,7 +14,7 @@ system:
         +[[2]] vs Perception check of someone observing or frisking you
         regarding items in the sheath
   description:
-    value: >-
+    unidentified: >-
       <p>This is a sheath designed to be strapped to your forearm and hidden
       under a long sleeve. The sheath can hold one forearm-length item such as a
       <em>dagger</em>, <em>dart</em>, or <em>wand</em>, or up to five arrows or

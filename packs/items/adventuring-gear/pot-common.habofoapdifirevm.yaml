@@ -7,7 +7,7 @@ img: icons/tools/cooking/cauldron-empty.webp
 name: Pot, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This 8-inch-diameter iron pot is sturdy and has feet, a lid, and a
       rounded handle. It can hold enough stew to feed one hungry human for one
       meal.</p>

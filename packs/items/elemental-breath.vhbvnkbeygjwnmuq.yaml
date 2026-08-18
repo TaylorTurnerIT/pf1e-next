@@ -1,12 +1,12 @@
 _id: vhbvnkbeygjwnmuq
 _key: '!items!vhbvnkbeygjwnmuq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-red.jpg
 name: Elemental Breath
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This vial at first seems to be empty, but when it's opened, a rush of
       wind issues forth from within. When elemental breath is inhaled (as
       drinking a <em>potion</em>) by an air-breathing creature, that creature

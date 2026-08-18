@@ -54,7 +54,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>This flask of caustic liquid reacts with an <em>ooze's natural</em>
       acids. You can throw an alkali flask as a <em>splash weapon</em> with a
       range increment of 10 feet. Against non-ooze creatures, an alkali flask

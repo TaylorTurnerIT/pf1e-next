@@ -1,7 +1,7 @@
 _id: UKtcJsWJy2suyWQ5
 _key: '!items!UKtcJsWJy2suyWQ5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/token-brass-round.webp
 name: Soultheft Glass
@@ -29,7 +29,7 @@ system:
       value: 16500
     description: <p>Craft Wondrous Item, call spirit*, enervation</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The wielder of this hand-sized, fine glass mirror can view another's
       reflection in the mirror to capture a portion of that creature's soul.
       Doing so requires the wielder to avert his eyes as if defending against a

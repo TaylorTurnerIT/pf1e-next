@@ -1,7 +1,7 @@
 _id: erNrPgCn7FIkROmh
 _key: '!items!erNrPgCn7FIkROmh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
 name: Mindrender
@@ -48,7 +48,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, nanotech lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed ranged;
       <strong>Proficiency</strong> exotic
       (firearms)</p><p><strong>Damage</strong> Special (small), Special

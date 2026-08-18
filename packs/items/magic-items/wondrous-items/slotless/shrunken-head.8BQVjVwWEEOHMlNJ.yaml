@@ -1,7 +1,7 @@
 _id: 8BQVjVwWEEOHMlNJ
 _key: '!items!8BQVjVwWEEOHMlNJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/magic/death/skull-weapon-staff-glow-pink.webp
 name: Shrunken Head
@@ -24,7 +24,7 @@ system:
       value: 45000
     description: <p>Craft Wondrous Item, break enchantment, enervation, fear</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The mouth of this shriveled, distorted head is stitched shut with
       coarse thread. A shrunken head can be used if it's held in one hand or
       worn in the neck slot by suspending it from a thong.</p><p>Once per day as

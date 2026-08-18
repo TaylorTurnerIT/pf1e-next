@@ -1,13 +1,13 @@
 _id: kVme3GSWM2YojgJ3
 _key: '!items!kVme3GSWM2YojgJ3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/head/helm-spangen-horned.webp
 name: Helmet candle
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This device consists of a helmet with a short, thin spike on top upon
       which a @UUID[Compendium.pf1.items.Item.jewqhqesccxrvivd]{candle} is
       stuck, freeing your hands for other tasks.</p>

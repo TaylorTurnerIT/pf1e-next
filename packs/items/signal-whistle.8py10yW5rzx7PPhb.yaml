@@ -6,7 +6,7 @@ img: icons/tools/instruments/pipe-flute-yellow.webp
 name: Signal Whistle
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>With a DC 5 <em>Perform</em> (wind instruments) check, you can use a
       whistle to signal the same sorts of situations as
       @UUID[Compendium.pf1.items.Item.ajsytnyezkieqlhz]{signal horns}. A

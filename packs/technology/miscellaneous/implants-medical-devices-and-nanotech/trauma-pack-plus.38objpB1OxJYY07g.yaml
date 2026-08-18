@@ -1,7 +1,7 @@
 _id: 38objpB1OxJYY07g
 _key: '!items!38objpB1OxJYY07g'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/life/cross-worn-green.webp
 name: Trauma pack plus
@@ -25,7 +25,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 5; <strong>Usage</strong> 1 charge
       (disposable)</p><h3>Description</h3><p>A trauma pack plus functions as a

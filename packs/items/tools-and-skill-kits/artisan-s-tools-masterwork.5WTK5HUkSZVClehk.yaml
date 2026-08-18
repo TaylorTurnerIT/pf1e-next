@@ -1,7 +1,7 @@
 _id: 5WTK5HUkSZVClehk
 _key: '!items!5WTK5HUkSZVClehk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/hand/hammer-and-nail.webp
 name: Artisan's Tools, masterwork
@@ -13,7 +13,7 @@ system:
       target: skill.crf
       type: circumstance
   description:
-    value: >-
+    unidentified: >-
       <p>These tools serve the same purpose as
       @UUID[Compendium.pf1.items.Item.pvyrghmqefkulkik]{artisan's tools}, but
       masterwork artisan's tools are the perfect tools for the job, so you get a

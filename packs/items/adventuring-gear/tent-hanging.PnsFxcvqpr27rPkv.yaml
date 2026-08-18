@@ -1,13 +1,13 @@
 _id: PnsFxcvqpr27rPkv
 _key: '!items!PnsFxcvqpr27rPkv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/environment/settlement/tent.webp
 name: Tent, hanging
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A hanging tent is a
       @UUID[Compendium.pf1.items.Item.mfrrgztsoebuqkng]{small tent} (able to
       comfortably house a single Medium creature) with a teardrop shape, which

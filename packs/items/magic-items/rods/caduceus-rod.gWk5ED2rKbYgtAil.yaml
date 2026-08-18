@@ -123,7 +123,7 @@ system:
     instructions: >-
       <p>On the actor's Skills tab, set the tag for Craft (Alchemy) skill to
       <code>alchemy</code>.</p>
-    value: >-
+    unidentified: >-
       <p>Two entwined wooden snakes run the length of this laurel rod, which is
       capped with a pair of brass wings. This mystical implement gives its
       possessor a +5 insight bonus on Craft (alchemy) checks and a +1 insight

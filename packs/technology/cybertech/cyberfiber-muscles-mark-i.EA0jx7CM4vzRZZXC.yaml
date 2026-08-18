@@ -1,7 +1,7 @@
 _id: EA0jx7CM4vzRZZXC
 _key: '!items!EA0jx7CM4vzRZZXC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/smoke-bomb-red-yellow.webp
 name: Cyberfiber Muscles (Mark I)
@@ -21,7 +21,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Cyberfiber muscles are powerful synthetic muscles that augment but do
       not replace existing muscle mass in a creature. Once installed, cyberfiber
       muscles grant an enhancement bonus to Strength. This enhancement bonus

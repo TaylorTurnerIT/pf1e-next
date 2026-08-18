@@ -1,12 +1,12 @@
 _id: rsunbmbudtzfaozq
 _key: '!items!rsunbmbudtzfaozq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/head/helm-spangen-tan.webp
 name: Owlbear Blinders
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Used in siege warfare, these blinders restrict the <em>owlbear's</em>
       vision to directly where its head is pointing, helping to stop the
       <em>owlbear</em> from getting distracted and allowing the rider to focus

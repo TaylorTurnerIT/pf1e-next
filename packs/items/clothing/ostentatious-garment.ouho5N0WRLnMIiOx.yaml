@@ -1,13 +1,13 @@
 _id: ouho5N0WRLnMIiOx
 _key: '!items!ouho5N0WRLnMIiOx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/coat-collared-red-gold.webp
 name: Ostentatious garment
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This term covers items not listed elsewhere, such as elaborate wigs,
       silk-lined cloaks, and ruffled blouses. While such garments usually offers
       no benefit beyond fashion, a silksworn occultist must wear several such

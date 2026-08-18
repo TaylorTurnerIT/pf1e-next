@@ -1,7 +1,7 @@
 _id: Pg5aON2QSqZB9aYj
 _key: '!items!Pg5aON2QSqZB9aYj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/commodities/materials/bowl-powder-blue.webp
 name: Sunblock kohl
@@ -22,7 +22,7 @@ system:
           - '@Apply[Compendium.pf1.buffs.Item.Uc5GpPwgJcxwfnVa]'
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Made from ground antimony, this sooty cosmetic is used to line the
       eyes. It grants the wearer a +2 circumstance bonus on saves against
       light-based effects that would dazzle or blind him for 8 hours. A

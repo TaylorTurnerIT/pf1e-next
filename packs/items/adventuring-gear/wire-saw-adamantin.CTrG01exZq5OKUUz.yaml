@@ -1,13 +1,13 @@
 _id: CTrG01exZq5OKUUz
 _key: '!items!CTrG01exZq5OKUUz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/hand/saw-steel-grey.webp
 name: Wire saw, adamantin
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This flexible saw consists of an abrasive wire hooked to two metal
       rings. By feeding the wire around a deadbolt or small door bar, you can
       use the rings to quietly saw through the obstruction. The saw takes 10

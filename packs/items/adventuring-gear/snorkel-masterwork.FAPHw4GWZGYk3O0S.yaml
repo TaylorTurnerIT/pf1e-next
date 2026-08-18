@@ -1,13 +1,13 @@
 _id: FAPHw4GWZGYk3O0S
 _key: '!items!FAPHw4GWZGYk3O0S'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/wood/bamboo-brown.webp
 name: Snorkel, masterwork
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This @UUID[Compendium.pf1.items.Item.CpdzRs10h7wTjG4A]{snorkel} has a
       valve at the top to keep out of the water, keeping it from being flooded
       from splashes or when you submerge. It also has a sump and valve near your

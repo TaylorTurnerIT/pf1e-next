@@ -1,13 +1,13 @@
 _id: YQL1bx6C6Gq8mk3c
 _key: '!items!YQL1bx6C6Gq8mk3c'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/eye-lizard-orange-red.webp
 name: Axe Beak Egg
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Axe beaks raised from eggs are easily trained as mounts or used as
       livestock.</p>
   equipped: false

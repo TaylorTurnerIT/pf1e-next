@@ -1,7 +1,7 @@
 _id: vwsnptdrtgzqprll
 _key: '!items!vwsnptdrtgzqprll'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: cAy9ZJ6s0itRwD7c
 img: icons/commodities/gems/gem-faceted-cushion-teal-black.webp
 name: Air Crystals
@@ -20,7 +20,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>These unpleasant-tasting, alchemically grown crystals release
       breathable air when chewed. A pouch of air crystals provides 1 minute of
       breathable air. Placing air crystals in your mouth takes a <em>standard

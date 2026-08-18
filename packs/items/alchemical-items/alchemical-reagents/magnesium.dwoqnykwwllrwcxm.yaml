@@ -1,13 +1,13 @@
 _id: dwoqnykwwllrwcxm
 _key: '!items!dwoqnykwwllrwcxm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/stone/masonry-block-cube-grey-teal.webp
 name: Magnesium
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Magnesium is an extremely light and reactive metal that burns brightly
       when exposed to air. It is important for all living things, especially
       plants.</p><h3>Alchemical Power Component</h3><p><strong>Doses</strong> 2

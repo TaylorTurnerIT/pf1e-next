@@ -1,12 +1,12 @@
 _id: hhprblxrbmqvoine
 _key: '!items!hhprblxrbmqvoine'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/map-treasure.jpg
 name: Compass
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>An ordinary compass that points to the magnetic north pole grants you a
       +2 circumstance bonus on Survival checks made to avoid becoming lost. You
       can also use it to grant the same bonus on <em>Knowledge</em>

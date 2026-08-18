@@ -1,7 +1,7 @@
 _id: IXwQAiQjxrCgYnRv
 _key: '!items!IXwQAiQjxrCgYnRv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Zortaphen
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical l</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Zortaphen is a powerful anesthetic. A creature that takes a dose of
       zortaphen must succeed at a DC 15 Fortitude saving throw or become
       unconscious for 1 hour; the unconsciousness takes effect 1d6 rounds after

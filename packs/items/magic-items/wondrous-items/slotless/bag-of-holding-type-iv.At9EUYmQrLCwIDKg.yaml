@@ -1,7 +1,7 @@
 _id: At9EUYmQrLCwIDKg
 _key: '!items!At9EUYmQrLCwIDKg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-simple-leather-teal.webp
 name: Bag of Holding (Type IV)
@@ -17,7 +17,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This appears to be a common cloth sack about 2 feet by 4 feet in size.
       The <em>bag of holding</em> opens into a nondimensional space: its inside
       is larger than its outside dimensions. Regardless of what is put into the

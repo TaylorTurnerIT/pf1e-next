@@ -1,7 +1,7 @@
 _id: JfUAtXlsqXdbZsYJ
 _key: '!items!JfUAtXlsqXdbZsYJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Stubborn nail
 system:
@@ -14,7 +14,7 @@ system:
       value: 50
     description: <p>Craft Wondrous Item, arcane lock, mending</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This adamantine piton is 6 inches long. As a standard action, the
       bearer may push the nail by hand into any non-living material, including
       metal, stone, or wood. The bearer may push it through more than one item

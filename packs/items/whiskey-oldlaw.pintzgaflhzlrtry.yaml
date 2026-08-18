@@ -1,12 +1,12 @@
 _id: pintzgaflhzlrtry
 _key: '!items!pintzgaflhzlrtry'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Whiskey, Oldlaw
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This single-malt smooth rye whiskey is a favorite of old soldiers
       everywhere.</p>
 

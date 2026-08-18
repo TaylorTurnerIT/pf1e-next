@@ -1,7 +1,7 @@
 _id: tdocjgyuereurcno
 _key: '!items!tdocjgyuereurcno'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/plant-branch-brown-green.webp
 name: Tindertwig
 system:
@@ -19,7 +19,7 @@ system:
       sort: 0
       tag: ignite
   description:
-    value: >-
+    unidentified: >-
       <p>The alchemical substance on the end of this small, wooden stick ignites
       when struck against a rough surface (a move action). Creating a flame with
       a tindertwig is much faster than creating a flame with tinder and a flint

@@ -1,12 +1,12 @@
 _id: xdzgeyaejzeyilhn
 _key: '!items!xdzgeyaejzeyilhn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Trickster's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 474 gp; <b>Weight</b> 23 lbs.</p>
 
       <p>For those brave enough to match wits with draconic intellects, this kit

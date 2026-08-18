@@ -1,7 +1,7 @@
 _id: 1jPapJtuRXSOvAXr
 _key: '!items!1jPapJtuRXSOvAXr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/sensor-yellow.webp
 name: Camera
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 20; <strong>Usage</strong> 1
       charge/hour</p><h3>Description</h3><p>This handheld device can capture

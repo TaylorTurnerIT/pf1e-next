@@ -1,13 +1,13 @@
 _id: pvyrghmqefkulkik
 _key: '!items!pvyrghmqefkulkik'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/hand/hammer-and-nail.webp
 name: Artisan's Tools, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These special tools include the items needed to pursue any single
       craft. Without them, you have to use improvised tools (–2 penalty on Craft
       checks), if you can do the job at all. </p>

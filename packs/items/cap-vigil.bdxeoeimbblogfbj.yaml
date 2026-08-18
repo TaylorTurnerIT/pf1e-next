@@ -1,12 +1,12 @@
 _id: bdxeoeimbblogfbj
 _key: '!items!bdxeoeimbblogfbj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Cap, Vigil
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 400 gp; <b>Weight</b> 4 lbs.</p>
 
       <p>A vigil cap is built like a tinker's cap, but with shades and wide-view

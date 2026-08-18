@@ -1,7 +1,7 @@
 _id: Q5MDF5BlNc1uCrhm
 _key: '!items!Q5MDF5BlNc1uCrhm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/red_15.jpg
 name: Cardioamp
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This potent drug can revive a recently deceased victim. If administered
       to a corpse within 1 minute of death, the victim can immediately attempt a
       Fortitude saving throw (DC = 15 + 1 per round since death occurred) to be

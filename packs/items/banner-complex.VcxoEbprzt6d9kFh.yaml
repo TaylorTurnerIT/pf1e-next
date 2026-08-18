@@ -1,12 +1,12 @@
 _id: VcxoEbprzt6d9kFh
 _key: '!items!VcxoEbprzt6d9kFh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/flags/banner-sword-blue.webp
 name: Banner (Complex)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This is a banner, flag, or pennant. You tie it to a pole, lance, or
       polearm. Most are woven, dyed, or painted with a pattern or symbol, such
       as a knight’s crest or a country’s flag.</p><p>A banner with two to four

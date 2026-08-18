@@ -1,12 +1,12 @@
 _id: jsyyeljcfsxkrazj
 _key: '!items!jsyyeljcfsxkrazj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/fasteners/nail-steel.webp
 name: Iron Maiden
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Torture Implements</p><p>These dreadful
       devices are large, stylized iron coffins lined with sharp spikes used to
       torture and execute unfortunate victims.</p><p>When a Small or Medium

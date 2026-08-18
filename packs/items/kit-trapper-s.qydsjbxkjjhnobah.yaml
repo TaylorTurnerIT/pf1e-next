@@ -1,12 +1,12 @@
 _id: qydsjbxkjjhnobah
 _key: '!items!qydsjbxkjjhnobah'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Trapper's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 263 gp; <b>Weight</b> 90 lbs.</p>
 
       <p>This kit is particularly useful for dungeon explorers who specialize in

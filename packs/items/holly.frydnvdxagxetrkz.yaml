@@ -1,12 +1,12 @@
 _id: frydnvdxagxetrkz
 _key: '!items!frydnvdxagxetrkz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/holly-buds-red.webp
 name: Holly
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The bright red berries of the holly tree have many uses as decorations
       and ritual objects. Druids harvest holly berries with specially prepared
       tools and during sacred times of the year.</p>

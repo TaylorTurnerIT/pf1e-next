@@ -31,7 +31,7 @@ system:
       sort: 0
       tag: ignite
   description:
-    value: >-
+    unidentified: >-
       <p>A common lamp illuminates a small area, providing normal light in a
       15-foot radius and increasing the light level by one step for an
       additional 15 feet beyond that area (darkness becomes dim light and dim

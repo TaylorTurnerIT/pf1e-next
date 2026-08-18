@@ -47,7 +47,7 @@ system:
       <br><strong>Time</strong> 1 day; <strong>Tools</strong> heat source;
       <strong>Type</strong> alchemical weapon</p>
   description:
-    value: >-
+    unidentified: >-
       <p>You can throw this stone as a ranged attack with a range increment of
       20 feet. When it strikes a hard surface (or is struck hard), it creates a
       deafening bang that is treated as a sonic attack. Each creature within a

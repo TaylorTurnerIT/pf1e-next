@@ -1,12 +1,12 @@
 _id: qgmjiqhapfhrdtvq
 _key: '!items!qgmjiqhapfhrdtvq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ooze, Petrified
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 80 gp; <b>Weight</b> 1/2 lb.</p>
 
       <p>This tiny blob of <em>ooze</em> looks like a small disc of green stone

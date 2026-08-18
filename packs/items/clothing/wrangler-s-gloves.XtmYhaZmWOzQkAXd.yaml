@@ -1,7 +1,7 @@
 _id: XtmYhaZmWOzQkAXd
 _key: '!items!XtmYhaZmWOzQkAXd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-tooled-leather-brown.webp
 name: Wrangler's gloves
@@ -23,7 +23,7 @@ system:
         you strike a creature with a nonreach weapon, unarmed strike, or natural
         attack
   description:
-    value: >-
+    unidentified: >-
       <p>Fine plates of articulated steel reinforce these elbow-length leather
       gloves, which are designed to allow animal handlers and animal hunters
       alike to confront beasts with natural defenses like spines and quills.

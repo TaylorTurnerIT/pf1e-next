@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/satchel-leather.jpg
 name: Bandolier
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 5 sp; <b>Weight</b> -</p>
 
       <p>This leather belt is worn over one shoulder and runs diagonally across

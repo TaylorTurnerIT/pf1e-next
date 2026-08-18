@@ -1,12 +1,12 @@
 _id: tjbmqhvqzbqgtemd
 _key: '!items!tjbmqhvqzbqgtemd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/lotus-purple.webp
 name: Nightsage
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 100 gp</p>
 
       <p>The fragrant purple blossoms of this night-blooming wildflower are so

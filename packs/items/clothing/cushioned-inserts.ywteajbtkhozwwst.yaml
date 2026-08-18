@@ -11,7 +11,7 @@ system:
       target: conChecks
       text: +[[1]] to avoid nonlethal damage from a forced march
   description:
-    value: >-
+    unidentified: >-
       <p>These rubber boot or shoe inserts cushion your feet and improve your
       gait, granting you a +1 <em>circumstance bonus</em> on
       <em>Constitution</em> checks to continue running and to avoid

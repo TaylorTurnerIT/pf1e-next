@@ -1,12 +1,12 @@
 _id: gzbzrwxjddrwjihu
 _key: '!items!gzbzrwxjddrwjihu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/dandelion-pod-blue.webp
 name: Winterbite
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 20 gp</p>
 
       <p>The white-veined leaves of this minty sprig carry a pleasant and

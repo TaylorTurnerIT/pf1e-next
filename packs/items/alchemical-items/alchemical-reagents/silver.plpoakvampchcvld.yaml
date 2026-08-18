@@ -1,13 +1,13 @@
 _id: plpoakvampchcvld
 _key: '!items!plpoakvampchcvld'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/stone/ore-chunk-silver-gray.webp
 name: Silver
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Silver is a lustrous precious metal used in mirrors, disinfectants,
       electrics, and illusion-creating magic items.</p><h3>Alchemical Power
       Component</h3><p><strong>Doses</strong> 10; <strong>Spells</strong>

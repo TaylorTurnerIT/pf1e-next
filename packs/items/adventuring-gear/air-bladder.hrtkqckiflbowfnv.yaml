@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/inventory/monster-lung.jpg
 name: Air Bladder
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Used by swimmers for longer dives, this bladder is similar to a
       <em>waterskin</em>, but is relatively airtight. Ifinflated, it holds
       enough air to sustain a Medium creature for 1 round or a Small creature

@@ -1,13 +1,13 @@
 _id: 8En8Z5A6XNOwytWB
 _key: '!items!8En8Z5A6XNOwytWB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/misc/lock-bronze-reinforced.webp
 name: Lock, good
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This can be a padlock, an inset lock in a door or chest, or any other
       type of keyed lock. The DC to open a lock with the Disable Device skill
       depends on the lock’s quality: good (DC 30).</p>

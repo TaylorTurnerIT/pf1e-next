@@ -1,13 +1,13 @@
 _id: zopwdgykghmkpulz
 _key: '!items!zopwdgykghmkpulz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/scribal/ink-quill-red.webp
 name: Ink
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This vial contains 1 ounce of ink. Ink in colors other than black costs
       twice as much.</p>
   equipped: false

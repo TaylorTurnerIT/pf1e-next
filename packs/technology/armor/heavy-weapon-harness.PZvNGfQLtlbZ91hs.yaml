@@ -1,7 +1,7 @@
 _id: PZvNGfQLtlbZ91hs
 _key: '!items!PZvNGfQLtlbZ91hs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-studded-black.webp
 name: Heavy weapon harness
@@ -22,7 +22,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
       Bonus</strong> +1</p><p><strong>Max Dex Bonus</strong> +6; <strong>Armor
       Check Penalty</strong> -1</p><p><strong>Arcane Spell Failure

@@ -6,7 +6,7 @@ img: icons/consumables/drinks/tea-jug-glowing-brown-pink.webp
 name: Tea (cup)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A popular beverage in most civilized regions, tea is usually served
       with milk, sugar, or spices.</p>
 

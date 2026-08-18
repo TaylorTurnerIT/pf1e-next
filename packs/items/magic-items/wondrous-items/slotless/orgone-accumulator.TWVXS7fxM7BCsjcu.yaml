@@ -1,7 +1,7 @@
 _id: TWVXS7fxM7BCsjcu
 _key: '!items!TWVXS7fxM7BCsjcu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/misc/coffin-wood-brown.webp
 name: Orgone Accumulator
@@ -17,7 +17,7 @@ system:
       <p>Craft Wondrous Item, lesser restoration, remove blindness/ deafness,
       restoration</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This cold-iron-lined wooden cabinet is the size of a large upright
       chest, with just enough room inside for a Medium-sized creature to sit
       comfortably on a small wooden seat. The cabinet is constructed of

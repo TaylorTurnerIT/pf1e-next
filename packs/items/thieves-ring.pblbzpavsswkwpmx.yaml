@@ -1,12 +1,12 @@
 _id: pblbzpavsswkwpmx
 _key: '!items!pblbzpavsswkwpmx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Thieves' Ring
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 300 gp; <b>Weight</b> -</p>
 
       <p>This slightly over-sized ring conceals a few lockpicks and other tools

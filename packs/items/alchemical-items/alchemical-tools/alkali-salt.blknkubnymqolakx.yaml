@@ -1,7 +1,7 @@
 _id: blknkubnymqolakx
 _key: '!items!blknkubnymqolakx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/commodities/materials/bowl-powder-grey.webp
 name: Alkali Salt
@@ -18,7 +18,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>These tiny granules can be dissolved in water, creating a slimy
       material used to coat metallic items such as weapons or armor. Such a
       coating neutralizes the metal-eating acid of <em>black puddings</em> and

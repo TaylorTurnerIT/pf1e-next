@@ -1,13 +1,13 @@
 _id: pmmhtjogemjnlicl
 _key: '!items!pmmhtjogemjnlicl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/back/cloak-plain-white.webp
 name: Tabard
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Often worn over <em>armor</em>, this outer garment is usually
       sleeveless and open at the sides. The broad front provides a
       <em>canvas</em> for insignias and coats of arms, making a wearer's

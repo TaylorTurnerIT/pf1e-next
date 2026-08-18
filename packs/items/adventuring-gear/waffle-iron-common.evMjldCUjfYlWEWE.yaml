@@ -1,13 +1,13 @@
 _id: evMjldCUjfYlWEWE
 _key: '!items!evMjldCUjfYlWEWE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/consumables/grains/waffle-golden-yellow.webp
 name: Waffle iron, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This pair of hinged metal plates is decorated with studs to add texture
       to the pastry cakes you cook with it. You pour batter on it, close it, and
       place it on a fire or stove to cook. Some waffle irons have plates that

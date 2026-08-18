@@ -1,12 +1,12 @@
 _id: lLILAhtA44UTK57M
 _key: '!items!lLILAhtA44UTK57M'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/wrist/bracer-shadow.webp
 name: Speed sheath
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This sheath is designed to be strapped around your forearm, but it is
       too bulky to be hidden under a long sleeve. It can hold one forearm-length
       item, such as a dagger, dart, potion, scroll containing a single spell, or

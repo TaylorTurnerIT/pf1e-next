@@ -1,7 +1,7 @@
 _id: 8HOoYnjr7VMRBIv5
 _key: '!items!8HOoYnjr7VMRBIv5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/bearing-steel-green.webp
 name: Compact AI Core
@@ -20,7 +20,7 @@ system:
       sort: 0
   artifact: true
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 240; <strong>Usage</strong>
       1/hour</p><h3>Description</h3><p>A compact AI core is a flat sheet of

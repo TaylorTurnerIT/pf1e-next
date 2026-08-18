@@ -7,7 +7,7 @@ img: icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp
 name: Ale (mug)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Ale is a type of beer brewed from malted barley. It has a sweet,
       full-bodied, and sometimes fruity taste.</p>
   equipped: false

@@ -1,12 +1,12 @@
 _id: ifqmdkkbpjjtwwzo
 _key: '!items!ifqmdkkbpjjtwwzo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kit, Dragonslayer's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 485 gp; <b>Weight</b> 64 lbs.</p>
 
       <p>Aimed more at hired blades than seasoned adventurers, this kit provides

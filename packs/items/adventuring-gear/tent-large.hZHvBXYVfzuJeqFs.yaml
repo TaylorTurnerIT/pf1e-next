@@ -1,13 +1,13 @@
 _id: hZHvBXYVfzuJeqFs
 _key: '!items!hZHvBXYVfzuJeqFs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/environment/settlement/tent.webp
 name: Tent, large
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A large tent holds four creatures and takes 45 minutes to
       assemble.</p><hr><p>Two Small creatures count as a Medium creature, and
       one Large creature counts as two Medium creatures. Packing up a tent takes

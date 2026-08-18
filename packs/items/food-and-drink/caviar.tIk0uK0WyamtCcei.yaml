@@ -1,13 +1,13 @@
 _id: tIk0uK0WyamtCcei
 _key: '!items!tIk0uK0WyamtCcei'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/environment/creatures/fish-spotted-tan.webp
 name: Caviar
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These translucent, salty fish eggs are a delicacy. They are usually
       eaten as a spread on crackers, boiled eggs, bread, pastries, or
       vegetables. They tend to spoil quickly and are rare outside of the coastal

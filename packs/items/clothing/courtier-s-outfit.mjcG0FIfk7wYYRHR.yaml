@@ -1,7 +1,7 @@
 _id: mjcG0FIfk7wYYRHR
 _key: '!items!mjcG0FIfk7wYYRHR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/bootsfancy.png
 name: Courtier's outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This outfit includes fancy, tailored clothes in whatever fashion
       happens to be the current style in the courts of the nobles. Anyone trying
       to influence nobles or courtiers while wearing street dress will have a

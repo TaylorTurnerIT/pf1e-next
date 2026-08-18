@@ -1,12 +1,12 @@
 _id: pkdwduxpjohocjyv
 _key: '!items!pkdwduxpjohocjyv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/stone/ore-chunk-magma-brown.webp
 name: Heatstone
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Heatstones are pieces of volcanic glass formed naturally in deserts
       that have the ability to keep an area pleasantly warm even in otherwise
       frigid conditions.</p><p>Though these stones are often traded away to

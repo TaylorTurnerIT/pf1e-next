@@ -1,12 +1,12 @@
 _id: xnpgylpylnxlmhlr
 _key: '!items!xnpgylpylnxlmhlr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/fasteners/pin-spiked.webp
 name: Manacle Barbs
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Barbs added to these manacles wound a captive who does more than move
       slowly and with care. A creature secured in barbed manacles takes 1 point
       of piercing damage if it takes more than a single <em>move action</em>

@@ -1,7 +1,7 @@
 _id: bZQ8FPTZGRPV3HIt
 _key: '!items!bZQ8FPTZGRPV3HIt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/nature/stealth-hide-beast-eyes-green.webp
 name: Camouflage netting
@@ -48,7 +48,7 @@ system:
         units: personal
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>This loose mesh of twine and varicolored cloth is used to disguise the
       presence of creatures or large objects. Camouflage netting must be
       manufactured to provide camouflage in a single type of terrain, such as

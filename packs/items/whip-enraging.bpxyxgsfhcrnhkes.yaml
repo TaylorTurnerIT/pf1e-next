@@ -1,12 +1,12 @@
 _id: bpxyxgsfhcrnhkes
 _key: '!items!bpxyxgsfhcrnhkes'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/weapons/whip.png
 name: Whip, Enraging
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Animal Gear</p><p>This whip has small
       <em>caltrops</em> or metal barbs woven into its length and a quartet of
       metal whistles attached to the fall; when snapped, the whistle sounds like

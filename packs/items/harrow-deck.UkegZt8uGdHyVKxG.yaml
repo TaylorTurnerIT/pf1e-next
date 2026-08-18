@@ -1,12 +1,12 @@
 _id: UkegZt8uGdHyVKxG
 _key: '!items!UkegZt8uGdHyVKxG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/gaming/playing-cards-black.webp
 name: Harrow deck
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Price 100 gp; Weight —<br>Category Entertainment</p>
 
       <h3>Description</h3>

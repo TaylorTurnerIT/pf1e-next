@@ -1,7 +1,7 @@
 _id: 5LQhfAEHqqSplNC4
 _key: '!items!5LQhfAEHqqSplNC4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/life/cross-explosion-burst-green.webp
 name: Nanite hypogun (gray)
@@ -79,7 +79,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, nanotech lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 1 nanite canister;
       <strong>Usage</strong> 1 charge or 5

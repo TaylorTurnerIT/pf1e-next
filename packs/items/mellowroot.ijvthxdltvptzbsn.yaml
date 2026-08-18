@@ -1,12 +1,12 @@
 _id: ijvthxdltvptzbsn
 _key: '!items!ijvthxdltvptzbsn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Mellowroot
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Sneaky <em>goblin</em> chieftains give this orange paste to the tribe's
       warriors before proposing a particularly bold raid. Consuming mellowroot
       causes a euphoric feeling that makes you feel invulnerable. For 1 hour

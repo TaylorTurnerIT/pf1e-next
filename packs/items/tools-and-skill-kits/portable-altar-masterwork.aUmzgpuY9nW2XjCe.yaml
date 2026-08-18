@@ -1,7 +1,7 @@
 _id: aUmzgpuY9nW2XjCe
 _key: '!items!aUmzgpuY9nW2XjCe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/alembic-glass-ball-blue.webp
 name: Portable Altar, masterwork
@@ -19,7 +19,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Consecrated to one of Golarion’s many deities, this intricately etched
       case contains numerous candles, stands, scented herbs, dishes, silks,
       small cups, containers, and similar ceremonial tools all bearing colors

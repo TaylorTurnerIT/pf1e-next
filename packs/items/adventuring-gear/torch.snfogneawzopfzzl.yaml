@@ -55,7 +55,7 @@ system:
       sort: 200000
       tag: extinguish
   description:
-    value: >-
+    unidentified: >-
       <p>A torch burns for 1 hour, shedding normal light in a 20-foot radius and
       increasing the light level by one step for an additional 20 feet beyond
       that area (darkness becomes dim light and dim light becomes normal light).

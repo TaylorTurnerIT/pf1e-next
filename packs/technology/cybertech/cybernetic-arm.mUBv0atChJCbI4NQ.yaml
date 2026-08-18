@@ -1,7 +1,7 @@
 _id: mUBv0atChJCbI4NQ
 _key: '!items!mUBv0atChJCbI4NQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/equipment/hand/gauntelet-tooled-blue.webp
 name: Cybernetic Arm
@@ -33,7 +33,7 @@ system:
     instructions: >-
       <p>The changes maintained are set up for two arms. Adjust accordingly if
       only one arm is installed.</p>
-    value: >-
+    unidentified: >-
       <h3>Description</h3><p>A cybernetic arm completely replaces a normal arm,
       from the shoulder to the hand. It can take the place of an arm lost to a
       severing wound. The arm is fully functional and no different in appearance

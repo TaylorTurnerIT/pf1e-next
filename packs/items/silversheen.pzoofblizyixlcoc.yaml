@@ -1,7 +1,7 @@
 _id: pzoofblizyixlcoc
 _key: '!items!pzoofblizyixlcoc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Silversheen
 system:
@@ -9,7 +9,7 @@ system:
     school: trs
   cl: 5
   description:
-    value: >-
+    unidentified: >-
       <p>This shimmering paste-like substance can be applied to a weapon as a
       <em>standard action</em>. It gives the weapon the properties of
       <em>alchemical silver</em> for 1 hour, replacing the properties of any

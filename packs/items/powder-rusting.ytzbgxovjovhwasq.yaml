@@ -1,12 +1,12 @@
 _id: ytzbgxovjovhwasq
 _key: '!items!ytzbgxovjovhwasq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Powder, Rusting
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 60 gp; <b>Weight</b> -</p>
 
       <p>This flaky brown powder derived from rust monster fluids causes iron

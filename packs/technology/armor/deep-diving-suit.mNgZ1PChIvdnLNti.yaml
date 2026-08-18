@@ -1,7 +1,7 @@
 _id: mNgZ1PChIvdnLNti
 _key: '!items!mNgZ1PChIvdnLNti'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-blue.webp
 name: Deep diving suit
@@ -28,7 +28,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
       Bonus</strong> +3</p><p><strong>Max Dex Bonus</strong> +5; <strong>Armor
       Check Penalty</strong> -2</p><p><strong>Arcane Spell Failure

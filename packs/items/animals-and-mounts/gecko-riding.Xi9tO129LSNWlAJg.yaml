@@ -1,14 +1,14 @@
 _id: Xi9tO129LSNWlAJg
 _key: '!items!Xi9tO129LSNWlAJg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/foot-amphibian-green.webp
 name: Gecko, riding
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>Larger than even giant geckos, these mammoth lizards have been
       specifically bred to be used as mounts. Prized for their ability to run
       along cave ceilings and sheer walls, they require exotic saddles to ride.

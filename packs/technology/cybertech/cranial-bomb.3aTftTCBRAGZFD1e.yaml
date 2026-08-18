@@ -59,7 +59,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A cranial bomb is a bomb implanted at the base of the skull that
       explodes when remotely activated by a detonator's signal. Though normally
       implanted, a cranial bomb can also be detonated outside of a body. If

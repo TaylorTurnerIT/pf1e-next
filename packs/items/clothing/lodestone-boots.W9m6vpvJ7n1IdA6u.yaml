@@ -1,7 +1,7 @@
 _id: W9m6vpvJ7n1IdA6u
 _key: '!items!W9m6vpvJ7n1IdA6u'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/boots-armored-studded-steel.webp
 name: Lodestone boots
@@ -21,7 +21,7 @@ system:
         +[[4]] circumstance on magnetic surface to not get blown away by strong
         wind
   description:
-    value: >-
+    unidentified: >-
       <p>The soles of these tough boots include lodestones that have been
       augmented through alchemical processes to be very strong. While climbing a
       rope, you can pinch the rope between the boots to prevent yourself from

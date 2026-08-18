@@ -1,13 +1,13 @@
 _id: xmpdtmcopsgtnqry
 _key: '!items!xmpdtmcopsgtnqry'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/stone/geode-raw-white.webp
 name: Cold Iron
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Cold iron is often used to produce alloyed metals, catalysts, and items
       that interfere with magic.</p><h3>Alchemical Power
       Component</h3><p><strong>Doses</strong> 5 (5 gp); <strong>Spells</strong>

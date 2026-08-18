@@ -7,7 +7,7 @@ img: icons/sundries/lights/candle-lit-yellow.webp
 name: Candlestick
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This saucerlike object has a flat bottom, a handle, and a spike on top.
       You can affix a @UUID[Compendium.pf1.items.Item.jewqhqesccxrvivd]{candle}
       onto the spike (up to 3 inches in diameter) and hold the candlestick by

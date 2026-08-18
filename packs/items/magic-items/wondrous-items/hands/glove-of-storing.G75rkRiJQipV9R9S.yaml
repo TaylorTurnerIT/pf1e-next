@@ -1,7 +1,7 @@
 _id: G75rkRiJQipV9R9S
 _key: '!items!G75rkRiJQipV9R9S'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/glove-simple-leather-gem-blue.webp
 name: Glove of Storing
@@ -30,7 +30,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf]{shrink item}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This device is a single leather glove. On command, one item held in the
       hand wearing the glove disappears. The item can weigh no more than 20
       pounds and must be able to be held in one hand. While stored, the item has

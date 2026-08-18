@@ -1,12 +1,12 @@
 _id: zosmyhxryrpqcrlk
 _key: '!items!zosmyhxryrpqcrlk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Fishing Tackle
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>More than a mere fishhook, this set includes birch poles, silk line,
       sinkers, hooks, lures, and tackle box. It grants a +1 <em>circumstance
       bonus</em> on <em>Survival</em> checks when gathering food around bodies

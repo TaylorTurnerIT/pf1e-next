@@ -1,7 +1,7 @@
 _id: 9koipsUQY72cbjU9
 _key: '!items!9koipsUQY72cbjU9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: U5q4LhZ06bCIZWVh
 img: systems/pf1/icons/items/jewelry/ring-red.jpg
 name: Ring of Psychic Mastery
@@ -16,7 +16,7 @@ system:
     instructions: >-
       <p>In your psychic spellbook's settings, add 1 extra spell per day for
       each level up to 4th that you are able to access.</p>
-    value: >-
+    unidentified: >-
       <p>The large sapphire that adorns this platinum ring darkens in hue as its
       wearer depletes her psychic spellcasting potential. The gem turns black
       when the wearer's daily spells are exhausted or if the wearer has no

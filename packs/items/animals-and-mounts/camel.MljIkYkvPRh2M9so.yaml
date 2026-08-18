@@ -1,14 +1,14 @@
 _id: MljIkYkvPRh2M9so
 _key: '!items!MljIkYkvPRh2M9so'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/bones/hooves-cloven-brown.webp
 name: Camel
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>Due to their incredible endurance, these Large animals are the
       preferred mounts of desert-dwelling people. They tend to be ill-tempered
       beasts. More information on camels can be found in <em>Bestiary

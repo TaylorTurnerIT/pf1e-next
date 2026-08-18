@@ -1,7 +1,7 @@
 _id: HWlPYAmdrsouj3oa
 _key: '!items!HWlPYAmdrsouj3oa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/weapons/wands/wand-carved-stone-shard.webp
 name: Medlance
@@ -49,7 +49,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 10 uses; <strong>Usage</strong>
       disposable</p><h3>Description</h3><p>This wand-like device contains a

@@ -1,7 +1,7 @@
 _id: Sd8DZwPCsPiOcFeW
 _key: '!items!Sd8DZwPCsPiOcFeW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Chemalyzer
@@ -24,7 +24,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 10; <strong>Usage</strong> 1
       charge</p><h3>Description</h3><p>A chemalyzer is a handheld unit with an

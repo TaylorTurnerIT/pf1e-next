@@ -1,7 +1,7 @@
 _id: PYDaaCLRWqEJDgo8
 _key: '!items!PYDaaCLRWqEJDgo8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/sensor-brown.webp
 name: Cybernetic Ear
@@ -26,7 +26,7 @@ system:
       cybernetics lab</p>
   description:
     instructions: <p>Remove changes if only one ear is installed</p>
-    value: >-
+    unidentified: >-
       <h3>Description</h3><p>A cybernetic ear can be enhanced by cyberart at no
       additional cost, giving it an unusual color or shape. When a pair of ears
       is installed, the user gains a +2 circumstance bonus on Perception checks.

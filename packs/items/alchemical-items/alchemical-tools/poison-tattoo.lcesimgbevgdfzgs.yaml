@@ -1,7 +1,7 @@
 _id: lcesimgbevgdfzgs
 _key: '!items!lcesimgbevgdfzgs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/skills/toxins/symbol-poison-drop-skull-green.webp
 name: Poison Tattoo
@@ -9,7 +9,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>This henna-like paste creates a dark brown tattoo on the hands or feet
       that fades over the next 2d6 days. The tattoo temporarily boosts the
       strength of a vishkanya's natural poison, increasing the DC of the next

@@ -1,7 +1,7 @@
 _id: VwjRtVmRcfForvE7
 _key: '!items!VwjRtVmRcfForvE7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-claws.webp
 name: Arms of the Iron God
@@ -45,7 +45,7 @@ system:
       target: cmd
       text: +5 bonus to CMD against disarm
   description:
-    value: >-
+    unidentified: >-
       <p>The <em>Arms of the Iron God</em> replace the arms, shoulders, and much
       of the recipient's spine. They double the creature's lifting and carrying
       capacity, grant a +5 circumstance bonus on Climb checks, and grant a +5

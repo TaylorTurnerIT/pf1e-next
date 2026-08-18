@@ -1,12 +1,12 @@
 _id: uxbongjrdmealpjd
 _key: '!items!uxbongjrdmealpjd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/chest/breastplate-layered-leather-studded-brown.webp
 name: Sparring Gear
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This array of thick, heavily lined pads, including a quilted helmet,
       rigid shin guards, and a wraparound rib guard, protects you during
       hand-to-hand training. Sparring gear cannot be worn with <em>armor</em>,

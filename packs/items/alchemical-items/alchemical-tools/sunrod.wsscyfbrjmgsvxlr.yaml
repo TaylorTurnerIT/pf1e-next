@@ -1,7 +1,7 @@
 _id: wsscyfbrjmgsvxlr
 _key: '!items!wsscyfbrjmgsvxlr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/sundries/lights/torch-brown.webp
 name: Sunrod
@@ -26,7 +26,7 @@ system:
       phosphorus)/ceration;</p><p><strong>Time</strong> 10 minutes;
       <strong>Tools</strong> crucible; <strong>Type</strong> alchemical tool</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This 1-foot-long, gold-tipped iron rod glows brightly when struck (a
       standard action).</p><p>It sheds normal light in a 30-foot radius and
       increases the light level by one step for an additional 30 feet beyond

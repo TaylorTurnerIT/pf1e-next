@@ -1,7 +1,7 @@
 _id: Jeh2OanGcKwqoNjj
 _key: '!items!Jeh2OanGcKwqoNjj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/metal-blue.webp
 name: Implant Mesh
@@ -15,7 +15,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics l</p>
   description:
-    value: >-
+    unidentified: >-
       <p>An implant mesh is a cybernetic augmentation that enhanced other
       cybernetic implants, notably those that heighten their wearers' physical
       abilities. If used to enhance cyberfiber muscles<sup>TG</sup>, a thoracic

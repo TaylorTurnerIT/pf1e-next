@@ -1,13 +1,13 @@
 _id: mschzkuductvbzkt
 _key: '!items!mschzkuductvbzkt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-reticulated-steel.webp
 name: Metal Glove
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This thick iron <em>gauntlet</em> is more an encasing than a piece of
       armor. It has only a few moving joints, and the position of its fingers
       and wrist must be adjusted and locked into place before the wielder can

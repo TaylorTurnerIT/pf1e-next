@@ -1,7 +1,7 @@
 _id: 9OAxJICb7xkxnclB
 _key: '!items!9OAxJICb7xkxnclB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Thieves' Tools, concealable
@@ -17,7 +17,7 @@ system:
       target: skill.slt
       text: +4 to conceal concealable thieves tools on your body
   description:
-    value: >-
+    unidentified: >-
       <p>This kit contains lockpicks and other tools you need to use the
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s]{Disable
       Device} skill. Without these tools, you must use improvised tools, and you

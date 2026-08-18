@@ -1,7 +1,7 @@
 _id: Gq3iB3i4tG55AFbE
 _key: '!items!Gq3iB3i4tG55AFbE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4S71d2zlP8LTI0yb
 img: icons/equipment/head/hood-cloth-blue-white.webp
 name: Sensory Deprivation Hood
@@ -19,7 +19,7 @@ system:
       <p>When equipped, turn on the Blind and Deaf conditions. If one of the
       listed senses or a similar ability is active, turn off the Blind and Deaf
       conditions.</p>
-    value: >-
+    unidentified: >-
       <p>This especially heavy leather hoodwink cowl is designed to quiet the
       wearer's mundane senses, allowing him to focus on his supernatural senses.
       Donning or removing the hood requires 1 minute, or 5 rounds with

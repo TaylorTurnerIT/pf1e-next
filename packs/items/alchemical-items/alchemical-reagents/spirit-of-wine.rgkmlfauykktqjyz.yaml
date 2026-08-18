@@ -7,7 +7,7 @@ img: icons/consumables/potions/potion-jar-corked-labeled-red.webp
 name: Spirit of Wine
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Spirit of wine is purified, alchemically active alcohol commonly used
       as a fuel or solvent in alchemical items, specialized inks, and perfumes.
       It is too pure to drink alone, but can be used as a reagent to form

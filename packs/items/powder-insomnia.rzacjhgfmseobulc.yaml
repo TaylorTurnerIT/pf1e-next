@@ -1,12 +1,12 @@
 _id: rzacjhgfmseobulc
 _key: '!items!rzacjhgfmseobulc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Powder, Insomnia
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 60 gp; <b>Weight</b> 2 lbs.</p>
 
       <p>This fine white powder is a powerful stimulant that affects the nervous

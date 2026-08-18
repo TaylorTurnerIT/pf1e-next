@@ -1,12 +1,12 @@
 _id: kgbciqsmydgmxjmx
 _key: '!items!kgbciqsmydgmxjmx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/navigation/spyglass-telescope-brass.webp
 name: Spyglass
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Objects viewed through a spyglass are magnified to twice their size.
       Characters using a spyglass take a -1 penalty on Perception skill checks
       per 20 feet of distance to the target, if the target is visible.</p>

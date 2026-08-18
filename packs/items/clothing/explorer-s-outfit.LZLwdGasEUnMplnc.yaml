@@ -1,7 +1,7 @@
 _id: LZLwdGasEUnMplnc
 _key: '!items!LZLwdGasEUnMplnc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/belt-plain.jpg
 name: Explorer's outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This set of clothes is for someone who never knows what to expect. It
       includes sturdy boots, leather breeches or a skirt, a belt, a shirt
       (perhaps with a vest or jacket), gloves, and a cloak. Rather than a

@@ -1,7 +1,7 @@
 _id: zylvLcc5P4EPkxzu
 _key: '!items!zylvLcc5P4EPkxzu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/lantern-iron-lit-yellow.webp
 name: Hooded lantern
@@ -29,7 +29,7 @@ system:
       sort: 100000
       tag: extinguish
   description:
-    value: >-
+    unidentified: >-
       <p>A hooded lantern sheds normal light in a 30-foot radius and increases
       the light level by one step for an additional 30 feet beyond that area
       (darkness becomes dim light and dim light becomes normal light). A hooded

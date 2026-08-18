@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/potions/unique-9.jpg
 name: Wolfsbane
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The root of this tall plant with blue flowers is toxic, but herbalists
       use it in low doses to reduce pain and regulate the heart. Folklore says
       it can help a victim of lycanthropy throw off the curse.</p>

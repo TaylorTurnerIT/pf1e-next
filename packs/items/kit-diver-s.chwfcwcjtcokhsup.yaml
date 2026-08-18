@@ -1,12 +1,12 @@
 _id: chwfcwcjtcokhsup
 _key: '!items!chwfcwcjtcokhsup'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Diver's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 121 gp; <b>Weight</b> 38 lbs.</p>
 
       <p>This kit is ideal for adventurers who venture into sunken ruins or

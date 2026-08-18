@@ -1,12 +1,12 @@
 _id: xgzgqavuwmmmwcup
 _key: '!items!xgzgqavuwmmmwcup'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/laboratory/bowl-powder-red.webp
 name: Beast Lure
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This light brown oil works similar to <em>wild animal musk</em> but
       attracts one specific kind of creature (dogs, giant bees, and so on).</p>
 

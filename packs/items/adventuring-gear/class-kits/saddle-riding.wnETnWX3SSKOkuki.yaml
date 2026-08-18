@@ -1,7 +1,7 @@
 _id: wnETnWX3SSKOkuki
 _key: '!items!wnETnWX3SSKOkuki'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: gui1XLiivTOxvLSN
@@ -10,7 +10,7 @@ img: icons/equipment/waist/belt-buckle-ring-leather-tan.webp
 name: Saddle (riding)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Saddles are used to support a rider or supplies on a
       mount.</p><p><strong>Riding Saddle</strong>: These saddles are the most
       pervasive type of riding equipment. If the rider is knocked unconscious

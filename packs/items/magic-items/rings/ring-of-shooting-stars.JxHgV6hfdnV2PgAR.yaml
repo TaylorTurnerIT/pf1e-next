@@ -289,7 +289,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.ip9onjfp6nf1vlv9]{light},
       @UUID[Compendium.pf1.spells.Item.m84969gni5iu4bdt]{lightning bolt}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This ring has two modes of operation: one for when the wearer is in dim
       light or outdoors at night, and a second one when the wearer is
       underground or indoors at night. At night or in areas of shadow or

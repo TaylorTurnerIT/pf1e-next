@@ -1,12 +1,12 @@
 _id: 0il69Bzuhtm0jdrn
 _key: '!items!0il69Bzuhtm0jdrn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/neck/amulet-carved-stone-bottle.webp
 name: Holy symbol (Flask)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> +10 gp</p><h3>Description</h3><p>This version of
       a standard holy symbol is oversized and has a watertight compartment that
       can hold 1 pint (the same volume as a flask of holy water). Adventurers

@@ -1,7 +1,7 @@
 _id: 2LIqbNtQECPqZnL9
 _key: '!items!2LIqbNtQECPqZnL9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: J04fmdLYZ0rufV2c
 img: icons/skills/trades/security-locksmith-key-gray.webp
 name: E-pick (red)
@@ -24,7 +24,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 10; <strong>Usage</strong> 1
       charge</p><h3>Description</h3><p>An e-pick (short for "electronic lock

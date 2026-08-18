@@ -1,12 +1,12 @@
 _id: sxtjnsdsrkkdqtxc
 _key: '!items!sxtjnsdsrkkdqtxc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/navigation/sextant-steel-blue.webp
 name: Orrery
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 100-2,000 gp; <b>Weight</b> 2-12 lbs.</p>
 
       <p>This complex mechanism simulates the angles and relative distances

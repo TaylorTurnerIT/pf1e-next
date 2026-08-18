@@ -1,7 +1,7 @@
 _id: yPYxLtsmYfzhu3Tt
 _key: '!items!yPYxLtsmYfzhu3Tt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/conduit-transmission-red.webp
 name: Extinction Wave Device
@@ -17,7 +17,7 @@ system:
       sort: 0
   artifact: true
   description:
-    value: >-
+    unidentified: >-
       <p>An extinction wave device is a devastating and ruinous weapon indeed.
       When activated by a remote detonator, this bomb explodes in a spherical
       wash of realitywarping radiation, killing virtually all living creatures

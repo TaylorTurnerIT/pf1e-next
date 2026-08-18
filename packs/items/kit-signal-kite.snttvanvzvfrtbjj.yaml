@@ -1,12 +1,12 @@
 _id: snttvanvzvfrtbjj
 _key: '!items!snttvanvzvfrtbjj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Kit, Signal Kite
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Though wingless, tengus have long cast their thoughts toward the sky
       and flight. Built from paper glued to bamboo frames, their kites are
       painted with various colors and pictures. In addition to flying kites as a

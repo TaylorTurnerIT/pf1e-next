@@ -1,12 +1,12 @@
 _id: akrnqognxpokqnqz
 _key: '!items!akrnqognxpokqnqz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Healy Myrrh
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>When you burn this powerful resin, it fills 8,000 cubic feet with faint
       smoke that persists for 8 full hours. Any creatures resting or receiving
       long-term care in the area while the healy myrrh is active regain 1

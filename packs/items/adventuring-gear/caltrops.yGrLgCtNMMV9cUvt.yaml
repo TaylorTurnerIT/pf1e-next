@@ -46,7 +46,7 @@ system:
       uses:
         cost: '0'
   description:
-    value: >-
+    unidentified: >-
       <p>A caltrop is a four-pronged metal spike crafted so that one prong
       always faces up no matter how the caltrop comes to rest. You scatter
       caltrops on the ground in the hope that your enemies step on them or are

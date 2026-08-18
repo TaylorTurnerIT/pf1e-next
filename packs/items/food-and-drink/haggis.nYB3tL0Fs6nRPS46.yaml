@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/inventory/meat.jpg
 name: Haggis
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This dish is a meaty pudding made of sheep organs (mainly heart, liver,
       and lungs) minced with onion, oats, fat, spices, and salt, wrapped in a
       sheep stomach and slow-cooked. Though its ingredients discourage cautious

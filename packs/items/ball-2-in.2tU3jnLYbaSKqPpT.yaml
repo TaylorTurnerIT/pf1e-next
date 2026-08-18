@@ -6,7 +6,7 @@ img: icons/commodities/gems/pearl-brown.webp
 name: Ball (2 in)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ball may be an inflated animal bladder, carved from light wood,
       fabric stuffed with cloth or plant fiber and sewn shut.</p>
   equipped: false

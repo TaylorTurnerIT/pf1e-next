@@ -1,12 +1,12 @@
 _id: 8PWtgJdFdNMT1HOl
 _key: '!items!8PWtgJdFdNMT1HOl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Holy flask (Compartment)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> +5 gp</p><h3>Description</h3><p>Designed and
       approved by a member of the appropriate religion, this modification to a
       holy symbol creates a secret compartment large enough to hold a potion

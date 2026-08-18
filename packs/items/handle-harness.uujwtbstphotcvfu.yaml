@@ -1,12 +1,12 @@
 _id: uujwtbstphotcvfu
 _key: '!items!uujwtbstphotcvfu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/leather/leather-buckle-clip-steel.webp
 name: Handle Harness
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp; <b>Weight</b> 10 lbs.</p>
 
       <p>This wood-and-leather <em>harness</em> fits over clothing or armor and

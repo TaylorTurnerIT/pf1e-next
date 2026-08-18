@@ -7,7 +7,7 @@ img: icons/containers/barrels/barrel-oak-banded-tan.webp
 name: Ale (gallon)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Ale is a type of beer brewed from malted barley. It has a sweet,
       full-bodied, and sometimes fruity taste.</p>
   hp:

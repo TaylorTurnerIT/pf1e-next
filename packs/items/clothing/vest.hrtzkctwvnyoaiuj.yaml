@@ -7,7 +7,7 @@ img: icons/equipment/chest/vest-leather-brown.webp
 name: Vest
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> 1 sp-50 gp;</p><p>Much like hats, vests appear
       in almost all cultures. Though the basic design remains the same, they
       vary wildly in cut, color, and function. The difference between court

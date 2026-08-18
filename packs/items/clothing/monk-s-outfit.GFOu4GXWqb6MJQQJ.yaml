@@ -1,7 +1,7 @@
 _id: GFOu4GXWqb6MJQQJ
 _key: '!items!GFOu4GXWqb6MJQQJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/belt-girdle.jpg
 name: Monk's outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This simple outfit includes sandals, loose breeches, and a loose shirt,
       and is bound together with sashes. The outfit is designed to give you
       maximum mobility, and it's made of high-quality fabric. You can conceal

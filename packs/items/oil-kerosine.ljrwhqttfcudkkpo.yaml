@@ -1,12 +1,12 @@
 _id: ljrwhqttfcudkkpo
 _key: '!items!ljrwhqttfcudkkpo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Oil, Kerosine
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Also known as firebreather's oil, this bitter liquid is harder to
       ignite than common oil but burns quickly at a low temperature, making it
       ideal for exotic performers. You may spit a mouthful of kerosine past an

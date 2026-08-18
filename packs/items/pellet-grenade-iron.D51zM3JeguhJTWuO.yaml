@@ -1,14 +1,14 @@
 _id: D51zM3JeguhJTWuO
 _key: '!items!D51zM3JeguhJTWuO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Pellet grenade (Iron)
 system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>This variant of a fuse grenade has most of the black powder replaced
       with metal pellets. When it explodes, it deals 1d6 points of bludgeoning
       damage, 1d6 points of piercing damage, and 1d6 points of fire damage in a

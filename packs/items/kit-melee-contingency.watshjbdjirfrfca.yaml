@@ -1,12 +1,12 @@
 _id: watshjbdjirfrfca
 _key: '!items!watshjbdjirfrfca'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Melee Contingency
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 150 gp; <b>Weight</b> 14 lbs.</p>
 
       <p>This kit contains items necessary for a melee combatant to overcome the

@@ -1,7 +1,7 @@
 _id: KcR1aO6NktK6bk98
 _key: '!items!KcR1aO6NktK6bk98'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-banded-steel-studded.webp
 name: Nanite ablative armor
@@ -28,7 +28,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, graviton lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Medium; <strong>Armor
       Bonus</strong> +4</p><p><strong>Max Dex Bonus</strong> +4; <strong>Armor
       Check Penalty</strong> -3</p><p><strong>Arcane Spell Failure

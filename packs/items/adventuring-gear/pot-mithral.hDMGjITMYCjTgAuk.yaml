@@ -1,13 +1,13 @@
 _id: hDMGjITMYCjTgAuk
 _key: '!items!hDMGjITMYCjTgAuk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/cauldron.jpg
 name: Pot, mithral
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This 8-inch-diameter iron pot is sturdy and has feet, a lid, and a
       rounded handle. It can hold enough stew to feed one hungry human for one
       meal. A mithral pot is lighter and food rarely sticks to it.</p>

@@ -1,13 +1,13 @@
 _id: mnixclquccxhziyh
 _key: '!items!mnixclquccxhziyh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/stone/ore-chunk-yellow-gold.webp
 name: Gold
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>In its purest form, gold is a dense, nonreactive metal. Its alchemical
       products are useful in stains and in treating swelling, pain, and
       infections.</p><h3>Alchemical Power

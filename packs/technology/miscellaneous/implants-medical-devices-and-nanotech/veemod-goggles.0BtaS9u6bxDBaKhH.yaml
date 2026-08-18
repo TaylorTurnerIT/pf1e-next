@@ -1,7 +1,7 @@
 _id: 0BtaS9u6bxDBaKhH
 _key: '!items!0BtaS9u6bxDBaKhH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/equipment/head/goggles-leather-blue.webp
 name: Veemod goggles
@@ -28,7 +28,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       eyes</p><p><strong>Capacity</strong> 10; <strong>Usage</strong>
       varies</p><h3>Description</h3><p>These goggles come in a variety of colors

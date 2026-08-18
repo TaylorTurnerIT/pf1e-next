@@ -1,12 +1,12 @@
 _id: deqmopvxcpbtlwdi
 _key: '!items!deqmopvxcpbtlwdi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Heretic's Fork
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Torture Implements</p><p>This device is a
       sharp, double-ended prong that is approximately 9 inches in length and
       fitted with a stout leather neckband.</p><p>This nefarious device is

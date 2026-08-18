@@ -1,13 +1,13 @@
 _id: dhloqorqrxaqghis
 _key: '!items!dhloqorqrxaqghis'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/hand/ruler-steel-grey.webp
 name: Abacus
 system:
   description:
-    value: <p>This device helps you perform mathematical calculations.</p>
+    unidentified: <p>This device helps you perform mathematical calculations.</p>
   equipped: false
   hp:
     base: 10

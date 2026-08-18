@@ -10,7 +10,7 @@ img: icons/tools/scribal/ink-quill-red.webp
 name: Inkpen
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This is a wooden stylus with a metal tip that retains a small amount of
       ink after you dip it in a vial of ink.</p>
   equipped: false

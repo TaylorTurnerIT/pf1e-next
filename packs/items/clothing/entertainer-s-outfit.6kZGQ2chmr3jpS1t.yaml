@@ -1,7 +1,7 @@
 _id: 6kZGQ2chmr3jpS1t
 _key: '!items!6kZGQ2chmr3jpS1t'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/belt-cloth.jpg
 name: Entertainer's outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This set of flashy-perhaps even gaudy-clothes is for entertaining.
       While the outfit looks whimsical, its practical design lets you tumble,
       dance, walk a tightrope, or just run (if the audience turns ugly).</p>

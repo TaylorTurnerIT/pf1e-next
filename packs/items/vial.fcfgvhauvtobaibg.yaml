@@ -1,12 +1,12 @@
 _id: fcfgvhauvtobaibg
 _key: '!items!fcfgvhauvtobaibg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-empty.jpg
 name: Vial
 system:
   description:
-    value: <p>A vial is made out of glass or steel and holds 1 ounce of liquid.</p>
+    unidentified: <p>A vial is made out of glass or steel and holds 1 ounce of liquid.</p>
   equipped: false
   hp:
     base: 10

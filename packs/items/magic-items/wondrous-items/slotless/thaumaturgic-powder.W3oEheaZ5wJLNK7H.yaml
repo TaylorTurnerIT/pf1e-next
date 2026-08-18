@@ -1,7 +1,7 @@
 _id: W3oEheaZ5wJLNK7H
 _key: '!items!W3oEheaZ5wJLNK7H'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/laboratory/mortar-empty-grey.webp
 name: Thaumaturgic Powder
@@ -27,7 +27,7 @@ system:
       <p>Craft Wondrous Item, Extend Spell, dimensional anchor, magic circle
       against evil</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This silver powder typically comes in a fist-sized leather bag. When
       poured on the ground, the dust animates over the course of 1 round to
       scribble silver thaumaturgic script and symbols in a circular pattern with

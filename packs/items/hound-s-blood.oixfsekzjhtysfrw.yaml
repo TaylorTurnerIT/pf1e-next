@@ -1,12 +1,12 @@
 _id: oixfsekzjhtysfrw
 _key: '!items!oixfsekzjhtysfrw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Hound's Blood
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>If you apply the thick, red paste known as hound's blood to your
       nostrils or upper lip, it greatly enhances your sense of smell. For most
       creatures, this grants a +2 <em>alchemical bonus</em> on

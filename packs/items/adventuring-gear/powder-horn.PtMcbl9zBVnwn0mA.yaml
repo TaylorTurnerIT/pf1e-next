@@ -1,7 +1,7 @@
 _id: PtMcbl9zBVnwn0mA
 _key: '!items!PtMcbl9zBVnwn0mA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/ammunition/powder-horn-leather.webp
 name: Powder horn
@@ -17,7 +17,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Typically crafted from hollowed-out animal horn, but increasingly
       crafted from metal in a wide variety of shapes, a powder horn can hold up
       to 10 doses of @UUID[Compendium.pf1.items.Item.trucdntfxjdukrox]{black

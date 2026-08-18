@@ -1,12 +1,12 @@
 _id: ejxztxdidupiifax
 _key: '!items!ejxztxdidupiifax'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/leather/leather-leaf-tan.webp
 name: Barding, Hellknight
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> varies; <b>Weight</b> varies</p>
 
       <p>Hellknights often equip their steeds with armor similar to their own.

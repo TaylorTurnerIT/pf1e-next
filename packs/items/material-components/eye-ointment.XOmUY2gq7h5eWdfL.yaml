@@ -1,13 +1,13 @@
 _id: XOmUY2gq7h5eWdfL
 _key: '!items!XOmUY2gq7h5eWdfL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: QZAhyNv4eE7EHL5v
 img: icons/commodities/materials/bowl-powder-teal.webp
 name: Eye Ointment
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These special ointment are used to treat eye problems. In addition they
       can be used as material component for certain spells.</p>
   hp:

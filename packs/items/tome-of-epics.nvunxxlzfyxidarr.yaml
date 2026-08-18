@@ -1,12 +1,12 @@
 _id: nvunxxlzfyxidarr
 _key: '!items!nvunxxlzfyxidarr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/books/book-worn-purple.webp
 name: Tome of Epics
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hefty book is bound in oilskin and decorated with scenes of
       glorious combat between ancient heroes and ferocious monsters. It contains
       several tales of valor, defeat, and victory, all with brightly colored

@@ -1,12 +1,12 @@
 _id: ypjtcrhqnfrjkkfi
 _key: '!items!ypjtcrhqnfrjkkfi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/orb-tassle-blue-yellow.webp
 name: Buoyant Balloon
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 10 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This fist-sized alchemically treated animal bladder is tightly sealed

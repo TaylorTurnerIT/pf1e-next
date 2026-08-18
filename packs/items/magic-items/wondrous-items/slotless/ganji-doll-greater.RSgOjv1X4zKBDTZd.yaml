@@ -1,7 +1,7 @@
 _id: RSgOjv1X4zKBDTZd
 _key: '!items!RSgOjv1X4zKBDTZd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/doll-voodoo.webp
 name: Ganji Doll, Greater
@@ -86,7 +86,7 @@ system:
       <p>Craft Wondrous Item, bestow cure, locate creature, suggestion, and a
       piece of the body of the humanoid to be affected</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A greater ganji doll looks similar to and functions as the normal
       version, except that it can be used 5 times per day, imposes a -4 penalty
       on the target's saving throws against its effects, and has the following

@@ -1,12 +1,12 @@
 _id: vpmksklkqlcvsjbs
 _key: '!items!vpmksklkqlcvsjbs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Veterinarian's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This item is the equivalent of a healer's kit, except its materials are

@@ -1,7 +1,7 @@
 _id: 110cWpBoK3oSO9WM
 _key: '!items!110cWpBoK3oSO9WM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: PI7uxv6NWE1RX7B8
@@ -36,7 +36,7 @@ system:
   baseTypes:
     - Wooden Stake
   description:
-    value: >-
+    unidentified: >-
       <p>This close combat weapon is just a sharpened piece of wood. Iron spikes
       that are used as weapons deal damage as wooden stakes.</p>
   hardness: 10

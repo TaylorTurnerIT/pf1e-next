@@ -1,7 +1,7 @@
 _id: WoNxxoOiD7cMiaMs
 _key: '!items!WoNxxoOiD7cMiaMs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-simple-green.webp
 name: Bag of Holding, Minor
@@ -15,7 +15,7 @@ system:
       value: 500
     description: <p>Craft Wondrous Item, secret chest</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This more economical version of the
       @UUID[Compendium.pf1.items.Item.K1PJo4dWwVcYbTp7]{bag of holding}
       functions in the same manner, but its internal measurements are smaller

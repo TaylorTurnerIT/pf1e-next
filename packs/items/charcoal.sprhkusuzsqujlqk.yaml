@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/ore-silver.jpg
 name: Charcoal
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Sticks of charcoal are useful for marking floors and walls, writing on
       paper or parchment, and making rubbings of engravings or other markings.
       In a pinch, they can even be burned to stay warm. A good-quality rubbing

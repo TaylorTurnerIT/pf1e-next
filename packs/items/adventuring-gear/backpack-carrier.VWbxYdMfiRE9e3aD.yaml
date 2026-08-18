@@ -1,13 +1,13 @@
 _id: VWbxYdMfiRE9e3aD
 _key: '!items!VWbxYdMfiRE9e3aD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/backpack.jpg
 name: Backpack, carrier
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This leather knapsack has one large pocket that closes with a buckled
       strap and holds about 2 cubic feet of material. Some may have one or more
       smaller pockets on the sides.</p><p>Reinforced metal bars allow for this

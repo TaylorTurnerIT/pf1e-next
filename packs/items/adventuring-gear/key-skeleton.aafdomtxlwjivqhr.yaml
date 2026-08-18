@@ -1,13 +1,13 @@
 _id: aafdomtxlwjivqhr
 _key: '!items!aafdomtxlwjivqhr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Key, Skeleton
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Many door locks have a similar design and thus can be unlocked by a
       similar key. A skeleton key may be tried on any standard door lock that
       uses a key, even if you don't have the <em>Disable Device</em> skill. You

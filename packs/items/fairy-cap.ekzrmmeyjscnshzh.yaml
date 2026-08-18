@@ -1,12 +1,12 @@
 _id: ekzrmmeyjscnshzh
 _key: '!items!ekzrmmeyjscnshzh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/cornflower-blue.webp
 name: Fairy Cap
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 250 gp</p>
 
       <p>This toadstool's pale-gray cap is stippled with yellow spots. Its

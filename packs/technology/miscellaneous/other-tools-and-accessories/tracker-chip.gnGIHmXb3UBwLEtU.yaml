@@ -1,7 +1,7 @@
 _id: gnGIHmXb3UBwLEtU
 _key: '!items!gnGIHmXb3UBwLEtU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
 name: Tracker chip
@@ -15,7 +15,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A tracker chip appears to be a bit of metal the size of a small
       fingernail. Before a tracker chip activates, it must be implanted in a
       living creature just under the skin. This procedure takes 1 minute to

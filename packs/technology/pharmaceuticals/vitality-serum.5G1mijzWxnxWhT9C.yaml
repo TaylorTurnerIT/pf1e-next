@@ -1,7 +1,7 @@
 _id: 5G1mijzWxnxWhT9C
 _key: '!items!5G1mijzWxnxWhT9C'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/yellow_11.jpg
 name: Vitality Serum
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The glass receptacle of this injector contains 1 dose of a
       bright-yellow serum. When injected into a creature (this is a standard
       action), the substance grants immunity to low radiation for 1 hour, and a

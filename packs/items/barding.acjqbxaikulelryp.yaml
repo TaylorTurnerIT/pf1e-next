@@ -1,12 +1,12 @@
 _id: acjqbxaikulelryp
 _key: '!items!acjqbxaikulelryp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Barding
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Barding is a type of armor that covers the head, neck, chest, body, and
       possibly legs of a <em>horse</em> or other mount. Barding made of medium
       or heavy armor provides better protection than light barding, but at the

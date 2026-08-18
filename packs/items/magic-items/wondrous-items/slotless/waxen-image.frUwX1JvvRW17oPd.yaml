@@ -1,7 +1,7 @@
 _id: frUwX1JvvRW17oPd
 _key: '!items!frUwX1JvvRW17oPd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/bust-carved-stone.webp
 name: Waxen Image
@@ -62,7 +62,7 @@ system:
       value: 500
     description: <p>Craft Wondrous Item, bestow curse</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This poorly formed wax figure resembles an unfinished sculpt of a
       humanoid. It can be bound to a living humanoid in a similar way to a
       @UUID[Compendium.pf1.items.Item.OSP9h557TWWbgwEh], but must be sculpted

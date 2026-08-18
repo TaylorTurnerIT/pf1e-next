@@ -1,12 +1,12 @@
 _id: antkhgbaltnwhkcp
 _key: '!items!antkhgbaltnwhkcp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/material-cotton-white.webp
 name: Smoke Pellet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp; <b>Weight</b> -</p>
 
       <p>This small clay sphere contains two alchemical substances separated by

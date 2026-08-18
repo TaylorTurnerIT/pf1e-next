@@ -1,12 +1,12 @@
 _id: pkqnjlqjlxlhyfjk
 _key: '!items!pkqnjlqjlxlhyfjk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/hand/hammer-backing-steel.webp
 name: Tool, masterwork
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This tool is perfect for its intended job. It grants a +2
       <em>circumstance bonus</em> on a related skill check (if any). The bonuses
       provided by multiple masterwork items do not stack.</p><p>Several common

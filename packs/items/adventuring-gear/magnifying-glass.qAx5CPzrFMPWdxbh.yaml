@@ -1,7 +1,7 @@
 _id: qAx5CPzrFMPWdxbh
 _key: '!items!qAx5CPzrFMPWdxbh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/scribal/magnifying-glass.webp
 name: Magnifying glass
@@ -13,7 +13,7 @@ system:
       target: skill.apr
       type: circumstance
   description:
-    value: >-
+    unidentified: >-
       <p>This simple lens allows a closer look at small objects. It is also
       useful as a substitute for a flint and steel when starting fires. Lighting
       a fire with a magnifying glass requires bright light, such as sunlight to

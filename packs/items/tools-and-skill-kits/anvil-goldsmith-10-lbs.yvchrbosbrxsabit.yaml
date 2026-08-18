@@ -1,13 +1,13 @@
 _id: yvchrbosbrxsabit
 _key: '!items!yvchrbosbrxsabit'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/smithing/anvil.webp
 name: Anvil, goldsmith (10 lbs)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>While anvil sizes vary depending on the type of smithing for which they
       are used, all anvils have the same basic shape and construction.
       Blacksmith anvils are much heavier and larger (100 pounds) than farrier

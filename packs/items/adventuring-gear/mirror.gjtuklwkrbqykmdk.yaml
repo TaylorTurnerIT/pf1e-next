@@ -1,13 +1,13 @@
 _id: gjtuklwkrbqykmdk
 _key: '!items!gjtuklwkrbqykmdk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/scribal/lens-grey-brown.webp
 name: Mirror
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hand-held mirror is about a foot across. Unlike many
       higher-quality glass mirrors, this one is made out of polished steel and
       sturdy enough that you can drop it without risk of breakage.</p>

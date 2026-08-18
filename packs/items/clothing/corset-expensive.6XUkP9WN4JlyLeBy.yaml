@@ -1,13 +1,13 @@
 _id: 6XUkP9WN4JlyLeBy
 _key: '!items!6XUkP9WN4JlyLeBy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-red.webp
 name: Corset, expensive
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Sewn-in boning and laces allow this bodice to adjust your waist size in
       a way considered alluring by some cultures. The restrictive nature of this
       garment makes it a poor choice for combat or other athletic exertions, but

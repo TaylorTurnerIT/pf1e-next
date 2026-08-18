@@ -1,12 +1,12 @@
 _id: szdqdqibnutahmno
 _key: '!items!szdqdqibnutahmno'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Unstable Accelerant
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A volatile mix of incendiary reagents, unstable accelerant can be
       thrown just like alchemist's fire. In the hands of an <em>alchemist</em>,
       a flask of unstable accelerant can be used as part of creating a bomb,

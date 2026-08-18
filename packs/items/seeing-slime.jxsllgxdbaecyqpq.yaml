@@ -1,12 +1,12 @@
 _id: jxsllgxdbaecyqpq
 _key: '!items!jxsllgxdbaecyqpq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/blooms-purple.webp
 name: Seeing Slime
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 160 gp</p>
 
       <p>This violet <em>slime mold</em> is found only in rock formations

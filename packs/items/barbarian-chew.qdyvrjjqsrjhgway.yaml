@@ -1,12 +1,12 @@
 _id: qdyvrjjqsrjhgway
 _key: '!items!qdyvrjjqsrjhgway'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/buds-red.webp
 name: Barbarian Chew
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This bitter red chew comes from dried leaves of a stunted bush found in
       northern climates. It stains the teeth dark crimson but also increases the
       duration of <em>barbarian rage</em> entered into during the next hour by 1

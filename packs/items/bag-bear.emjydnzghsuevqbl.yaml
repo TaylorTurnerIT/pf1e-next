@@ -1,12 +1,12 @@
 _id: emjydnzghsuevqbl
 _key: '!items!emjydnzghsuevqbl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/pouch.jpg
 name: Bag, Bear
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These sacks each include a 20-foot-long rope, from which they may be
       easily suspended from a tree limb or similar anchor point. Placing
       foodstuffs or fragile materials in hanging sacks is often considered a

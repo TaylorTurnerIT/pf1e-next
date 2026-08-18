@@ -1,7 +1,7 @@
 _id: rgtekmzusxufhcuf
 _key: '!items!rgtekmzusxufhcuf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: cAy9ZJ6s0itRwD7c
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ointment, Loping
@@ -9,7 +9,7 @@ system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>This gray, greasy topical lotion strengthens and straightens the leg
       muscles of bandy-legged <em>hobgoblins</em>. Applying loping ointment
       requires 1 <em>full-round action</em>. A <em>hobgoblin</em> under the

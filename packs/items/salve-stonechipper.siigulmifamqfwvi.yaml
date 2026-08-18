@@ -1,12 +1,12 @@
 _id: siigulmifamqfwvi
 _key: '!items!siigulmifamqfwvi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Salve, Stonechipper
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This gritty, gray ointment weakens rocky materials. When applied to an
       object made of stone, it reduces the object's <em>hardness</em> by 3 for
       10 minutes. As a <em>standard action</em>, a creature can apply the paste

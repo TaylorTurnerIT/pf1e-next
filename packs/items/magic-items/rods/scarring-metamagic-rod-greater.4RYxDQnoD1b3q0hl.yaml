@@ -1,7 +1,7 @@
 _id: 4RYxDQnoD1b3q0hl
 _key: '!items!4RYxDQnoD1b3q0hl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-animal-skull-horn-brown.webp
 name: Scarring Metamagic Rod, Greater
@@ -22,7 +22,7 @@ system:
       value: 22250
     description: <p>Craft Rod, Scarring Spell</p>
   description:
-    value: >-
+    unidentified: >-
       <p>The wielder of this rod can cast up to three spells per day that weaken
       her target's will as though using the Scarring Spell feat.</p>
   equipmentSubtype: lightArmor

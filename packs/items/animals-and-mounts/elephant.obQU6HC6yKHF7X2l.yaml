@@ -1,14 +1,14 @@
 _id: obQU6HC6yKHF7X2l
 _key: '!items!obQU6HC6yKHF7X2l'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/foot-black-grey.webp
 name: Elephant
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>These Huge animals are exceptionally strong and are quick learners.
       Some cultures train them for battle or labor. Most known elephants come
       from savannas or vast rainforest regions. They eat so much that housing

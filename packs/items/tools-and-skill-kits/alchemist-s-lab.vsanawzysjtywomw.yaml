@@ -1,7 +1,7 @@
 _id: vsanawzysjtywomw
 _key: '!items!vsanawzysjtywomw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Alchemist's Lab
@@ -16,7 +16,7 @@ system:
     instructions: >-
       <p>Sync the change skill target in Changes tab with your actor's Craft
       (Alchemy) skill.</p>
-    value: >-
+    unidentified: >-
       <p>This lab is used for making alchemical items, and provides a +2
       circumstance bonus on Craft (alchemy) checks. It has no bearing on the
       costs related to the Craft (alchemy) skill. Without this lab, a character

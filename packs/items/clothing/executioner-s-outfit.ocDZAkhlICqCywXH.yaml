@@ -1,7 +1,7 @@
 _id: ocDZAkhlICqCywXH
 _key: '!items!ocDZAkhlICqCywXH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cowl.jpg
 name: Executioner's Outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>Typically worn by jailers or executioners, this outfit includes a black
       woolen shirt, a tunic, pants, a belt, sturdy boots, a balaclava or hood,
       and a great cloak. This outfit is generally too intimidating and macabre

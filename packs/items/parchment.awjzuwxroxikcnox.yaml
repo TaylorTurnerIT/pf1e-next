@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Parchment
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price (per sheet)</b> 2 sp; <b>Weight</b> -</p>
 
       <p>This sheet of thin, treated animal skin is a durable writing surface

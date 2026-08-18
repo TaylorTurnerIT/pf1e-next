@@ -1,12 +1,12 @@
 _id: hngguiwsknprngyy
 _key: '!items!hngguiwsknprngyy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Elemental Flux
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This flask of alchemical powder reacts to the elemental power in suli
       blood. Adding at least 1 hit point worth of suli blood to it creates an
       alchemical <em>splash weapon</em>. The <em>splash weapon</em> works like a

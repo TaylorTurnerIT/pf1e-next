@@ -1,7 +1,7 @@
 _id: ugfcxwedwbkcqqlz
 _key: '!items!ugfcxwedwbkcqqlz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/consumables/potions/flask-corked-blue-glow.webp
 name: Focusing Flask
@@ -38,7 +38,7 @@ system:
       @UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.gvfrhibwwuar2rcf]{shrink item}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This round, rainbow-hued glass flask allows up to three alchemical
       <em>splash weapons</em> of the same type to be poured into it,
       concentrating them such that they never increase its weight noticeably. If

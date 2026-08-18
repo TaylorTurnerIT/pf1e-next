@@ -7,7 +7,7 @@ img: icons/commodities/wood/log-stack-hickory-brown.webp
 name: Firewood
 system:
   description:
-    value: <p>This bundle of dry wood includes twigs and logs.</p>
+    unidentified: <p>This bundle of dry wood includes twigs and logs.</p>
   equipped: false
   hp:
     base: 10

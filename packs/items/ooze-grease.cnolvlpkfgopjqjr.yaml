@@ -1,12 +1,12 @@
 _id: cnolvlpkfgopjqjr
 _key: '!items!cnolvlpkfgopjqjr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ooze, Grease
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This alchemical concoction can be spread over a Medium or Small
       creature's body as a <em>full-round action</em>. It provides a +5
       <em>alchemical bonus</em> on <em>Escape Artist</em> checks, CMD checks to

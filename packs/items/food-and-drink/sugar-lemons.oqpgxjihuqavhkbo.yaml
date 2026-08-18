@@ -1,13 +1,13 @@
 _id: oqpgxjihuqavhkbo
 _key: '!items!oqpgxjihuqavhkbo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Sugar Lemons
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Sugar lemons make prized preserves when ground, salted, and sealed in
       jars, adding an intense citrus flavor when sprinkled atop other foods. If,
       within 8 hours of consuming a <em>meal</em> seasoned with Sugar lemons,

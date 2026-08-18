@@ -1,12 +1,12 @@
 _id: bjgstxhylfrbzsle
 _key: '!items!bjgstxhylfrbzsle'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Spycatcher's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 260 gp; <b>Weight</b> 7-1/2 lbs.</p>
 
       <p>This kit includes an <em>antidote kit</em>, a cryptography book (see

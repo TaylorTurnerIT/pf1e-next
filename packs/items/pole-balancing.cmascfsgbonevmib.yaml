@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Pole, Balancing
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 8 sp; <b>Weight</b> 12 lbs.</p>
 
       <p>This flexible pole can be anywhere from 15 to 30 feet in length. When

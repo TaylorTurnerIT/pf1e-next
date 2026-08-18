@@ -1,12 +1,12 @@
 _id: wvwuktjsglevaurn
 _key: '!items!wvwuktjsglevaurn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Cream, Chill
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 15gp; <b>Weight</b>1lb.</p>
 
       <p>This sticky light blue paste grows pleasantly cool to the touch

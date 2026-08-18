@@ -1,12 +1,12 @@
 _id: wfbzptoyeyvicieq
 _key: '!items!wfbzptoyeyvicieq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/flower-green.webp
 name: Nepenthe
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 400 gp</p>
 
       <p>This foot-tall blue-green pitcher <em>plant</em> produces a pollen that

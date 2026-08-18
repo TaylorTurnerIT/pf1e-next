@@ -1,7 +1,7 @@
 _id: o2QB3nWZWD4wXPU4
 _key: '!items!o2QB3nWZWD4wXPU4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/bootsfancy.png
 name: Noble's outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>These clothes are designed specifically to be expensive and gaudy.
       Precious metals and gems are worked into the clothing. A would-be noble
       also needs a signet ring and jewelry (worth at least 100 gp) to

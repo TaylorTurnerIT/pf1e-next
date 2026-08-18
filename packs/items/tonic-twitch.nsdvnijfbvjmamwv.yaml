@@ -1,12 +1,12 @@
 _id: nsdvnijfbvjmamwv
 _key: '!items!nsdvnijfbvjmamwv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Tonic, Twitch
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 45 gp; <b>Weight</b> -</p>
 
       <p>This thick syrup is extracted from bitter herbs and enhanced by alchemy

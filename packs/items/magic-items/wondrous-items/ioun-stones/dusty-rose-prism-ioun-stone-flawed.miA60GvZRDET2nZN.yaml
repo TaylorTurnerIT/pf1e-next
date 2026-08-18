@@ -1,7 +1,7 @@
 _id: miA60GvZRDET2nZN
 _key: '!items!miA60GvZRDET2nZN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: E1BfX7H0HjkPZD91
 img: icons/commodities/gems/gem-rough-rose-red.webp
 name: Dusty Rose Prism Ioun Stone, flawed
@@ -28,7 +28,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       creator must be 12th level</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Effect</h3><p>This stone grants a +1 insight bonus to AC and a –2
       penalty to Strength.</p><h3>Resonance</h3><p>+1 insight bonus on combat
       maneuver checks.</p>

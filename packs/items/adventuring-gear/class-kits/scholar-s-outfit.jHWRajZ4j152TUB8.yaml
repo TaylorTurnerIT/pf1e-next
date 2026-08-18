@@ -1,7 +1,7 @@
 _id: jHWRajZ4j152TUB8
 _key: '!items!jHWRajZ4j152TUB8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: ZscTIwRwTi7EW0oW
@@ -16,7 +16,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>Perfect for a scholar, this outfit includes a robe, a belt, a cap, soft
       shoes, and possibly a cloak.</p>
   equipmentSubtype: lightArmor

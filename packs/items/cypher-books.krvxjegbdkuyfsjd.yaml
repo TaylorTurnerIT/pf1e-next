@@ -1,12 +1,12 @@
 _id: krvxjegbdkuyfsjd
 _key: '!items!krvxjegbdkuyfsjd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Cypher Books
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These books, always sold in identical pairs, contain numbered grids on
       each page which simply and easily catalog random lists of words. This
       allows a user to write messages which substitute letters and numbers that

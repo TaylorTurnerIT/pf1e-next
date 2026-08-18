@@ -42,7 +42,7 @@ system:
   baseTypes:
     - Holy water
   description:
-    value: >-
+    unidentified: >-
       <p>Holy water damages undead creatures and evil outsiders almost as if it
       were acid. A flask of holy water can be thrown as a splash
       weapon.</p><p>Treat this attack as a ranged touch attack with a range

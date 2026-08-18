@@ -1,7 +1,7 @@
 _id: bqdgdzahtubuuxmn
 _key: '!items!bqdgdzahtubuuxmn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Disguise Kit
 system:
@@ -21,7 +21,7 @@ system:
       target: skill.dis
       type: circumstance
   description:
-    value: >-
+    unidentified: >-
       <p>This kit contains tools like makeup and fake facial hair, and provides
       a +2 <em>circumstance bonus</em> on <em>Disguise</em> checks. A disguise
       kit is exhausted after 10 uses.</p>

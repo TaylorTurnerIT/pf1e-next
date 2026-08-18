@@ -1,7 +1,7 @@
 _id: lilvcunrgpcxsibr
 _key: '!items!lilvcunrgpcxsibr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Gnome
@@ -16,7 +16,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Almost any preserved food can be found in gnome trail rations, which
       are designed to keep a wandering gnome from needing to dine on the same
       meal twice in a week. If you are a gnome who subsists on nothing but these

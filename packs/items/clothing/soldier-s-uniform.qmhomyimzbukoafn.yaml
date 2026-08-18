@@ -1,13 +1,13 @@
 _id: qmhomyimzbukoafn
 _key: '!items!qmhomyimzbukoafn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/back/mantle-collared-blue.webp
 name: Soldier's Uniform
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The exact details of this item varies from country to country, but
       typically includes sturdy boots, leather breeches or a kilt, a belt, a
       shirt, gloves, a cloak or jacket, and a hat. The belt includes several

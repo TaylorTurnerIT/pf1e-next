@@ -1,7 +1,7 @@
 _id: 9bGfJ3KE5ns1yYob
 _key: '!items!9bGfJ3KE5ns1yYob'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/magic-red.jpg
 name: Dung grenade
@@ -9,7 +9,7 @@ system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>The casing of this modified
       @UUID[Compendium.pf1.items.Item.50ofjPm8BcMLQblh]{fuse grenade} is
       partially filled with animal dung or guano. You can throw a dung grenade

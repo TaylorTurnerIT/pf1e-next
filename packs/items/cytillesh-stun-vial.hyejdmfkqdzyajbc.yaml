@@ -1,12 +1,12 @@
 _id: hyejdmfkqdzyajbc
 _key: '!items!hyejdmfkqdzyajbc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Cytillesh stun vial
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Harvested from the cytillesh fungus commonly found in the Darklands,
       these small vials emit a bright blue glow, and are commonly used in
       intertribal kobold disputes. When broken, a cytillesh stun vial releases a

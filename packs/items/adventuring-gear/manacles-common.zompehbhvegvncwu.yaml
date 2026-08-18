@@ -1,13 +1,13 @@
 _id: zompehbhvegvncwu
 _key: '!items!zompehbhvegvncwu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/cuffs-shackles-steel.webp
 name: Manacles, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Manacles can bind a Medium creature. A manacled creature can use the
       <em>Escape Artist</em> skill to slip free (DC 30, or DC 35 for masterwork
       manacles). Breaking the manacles requires a <em>Strength</em> check (DC

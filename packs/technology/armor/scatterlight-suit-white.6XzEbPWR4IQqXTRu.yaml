@@ -1,7 +1,7 @@
 _id: 6XzEbPWR4IQqXTRu
 _key: '!items!6XzEbPWR4IQqXTRu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-blue-gold.webp
 name: Scatterlight suit (white)
@@ -29,7 +29,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Light; <strong>Armor
       Bonus</strong> +3 (see text)</p><p><strong>Max Dex Bonus</strong> +8;
       <strong>Armor Check Penalty</strong> -1</p><p><strong>Arcane Spell Failure

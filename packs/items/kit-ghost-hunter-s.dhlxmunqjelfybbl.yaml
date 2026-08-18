@@ -1,12 +1,12 @@
 _id: dhlxmunqjelfybbl
 _key: '!items!dhlxmunqjelfybbl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Ghost Hunter's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This sturdy satchel is the quintessential toolkit for detecting
       <em>ghosts</em> and sending them to their final slumber. This kit includes
       10 candles, three flasks of <em>holy water</em>, one <em>potion of lesser

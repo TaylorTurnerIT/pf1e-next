@@ -1,7 +1,7 @@
 _id: zR9feutoDO3reTkH
 _key: '!items!zR9feutoDO3reTkH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: AbsmFRkZuPUQXDbF
 img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Laser torch
@@ -42,7 +42,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> one-handed melee;
       <strong>Proficiency</strong> martial</p><p><strong>Damage</strong> 1d8
       (small), 1d10 (medium); <strong>Damage Type</strong> F;

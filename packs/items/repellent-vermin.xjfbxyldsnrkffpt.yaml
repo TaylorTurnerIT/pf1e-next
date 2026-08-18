@@ -1,12 +1,12 @@
 _id: xjfbxyldsnrkffpt
 _key: '!items!xjfbxyldsnrkffpt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Repellent, Vermin
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This vile-smelling white paste keeps <em>vermin</em> at bay if spread
       on the skin. Normal-sized (Fine) <em>vermin</em> avoid you. Swarms of
       <em>vermin</em> must make a DC 15 <em>Fortitude saving throw</em> in order

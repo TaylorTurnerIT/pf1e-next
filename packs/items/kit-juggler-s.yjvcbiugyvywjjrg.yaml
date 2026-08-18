@@ -1,12 +1,12 @@
 _id: yjvcbiugyvywjjrg
 _key: '!items!yjvcbiugyvywjjrg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Juggler's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 15 gp; <b>Weight</b> 10 lbs.</p>
 
       <p>This kit includes multiple sets of well-balanced objects, such as

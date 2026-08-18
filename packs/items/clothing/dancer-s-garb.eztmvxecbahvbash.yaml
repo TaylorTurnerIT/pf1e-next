@@ -1,14 +1,14 @@
 _id: eztmvxecbahvbash
 _key: '!items!eztmvxecbahvbash'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/vest-leather-pink.webp
 name: Dancer's Garb
 system:
   description:
     instructions: <p>Add +[[2]] for perform (dance) skill after dragged to actor</p>
-    value: >-
+    unidentified: >-
       <p>This combination of loose-fitting sashes, veils, and ornamentation
       accentuates a dancer's form and movements.</p><p>Dancer's garb provides a
       +2 <em>circumstance bonus</em> on <em>Perform</em> (dance) checks, similar

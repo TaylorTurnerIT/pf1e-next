@@ -1,7 +1,7 @@
 _id: PjbUBvxyqsugkbcf
 _key: '!items!PjbUBvxyqsugkbcf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/pack-leather-white-tan.webp
 name: Handy Haversack
@@ -17,7 +17,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A backpack of this sort appears to be well made, well used, and quite
       ordinary. It has two side pouches, each of which appears large enough to
       hold about a quart of material. In fact, each is like a bag of holding and

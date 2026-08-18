@@ -1,13 +1,13 @@
 _id: ZscTIwRwTi7EW0oW
 _key: '!items!ZscTIwRwTi7EW0oW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Medium's
 system:
   description:
-    value: <p>This kit includes tools that aid in contacting supernatural beings.</p>
+    unidentified: <p>This kit includes tools that aid in contacting supernatural beings.</p>
   hp:
     base: 10
   price:

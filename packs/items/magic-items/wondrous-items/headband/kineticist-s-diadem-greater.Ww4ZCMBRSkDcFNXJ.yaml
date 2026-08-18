@@ -1,7 +1,7 @@
 _id: Ww4ZCMBRSkDcFNXJ
 _key: '!items!Ww4ZCMBRSkDcFNXJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: LhglMTF2yolyMayX
 img: icons/equipment/finger/ring-crown-teal-gold.webp
 name: Kineticist's Diadem, Greater
@@ -20,7 +20,7 @@ system:
     instructions: >-
       <p>Adjust the damage of each of your blasts that match the associated
       element by adding 3d6 to the damage entry.</p>
-    value: >-
+    unidentified: >-
       <p>This metal headband holds a glistening, diamond-shaped gem. A
       kineticist's diadem includes one of five colors of gem, each corresponding
       to a different element: blue (water), clear (aether), green (earth), red

@@ -1,12 +1,12 @@
 _id: dogtezpqkvktxbhp
 _key: '!items!dogtezpqkvktxbhp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Gel, Phosphorescent
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 45 gp; <b>Weight</b> 1/2 lb.</p>
 
       <p>This sealed vial contains 1 ounce of milky white gel. Once the vial's

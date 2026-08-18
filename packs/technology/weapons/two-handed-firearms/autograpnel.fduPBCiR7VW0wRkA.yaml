@@ -1,7 +1,7 @@
 _id: fduPBCiR7VW0wRkA
 _key: '!items!fduPBCiR7VW0wRkA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Gm3et0ekwJWNXOw0
 img: icons/weapons/guns/gun-blunderbuss-gold.webp
 name: Autograpnel
@@ -43,7 +43,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
       <strong>Proficiency</strong> exotic
       (firearms)</p><p><strong>Damage</strong> 1d6+6 (small), 1d8+6 (medium);

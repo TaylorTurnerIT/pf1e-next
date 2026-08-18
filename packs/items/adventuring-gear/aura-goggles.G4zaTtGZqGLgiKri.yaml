@@ -1,13 +1,13 @@
 _id: G4zaTtGZqGLgiKri
 _key: '!items!G4zaTtGZqGLgiKri'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/head/goggles-leather-blue.webp
 name: Aura Goggles
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These leather goggles have dark, purple-hued lenses coated with a
       special alchemical substance that reveals particular psychic spectrums. To
       provide any benefit, the goggles must be continuously worn for 1 hour,

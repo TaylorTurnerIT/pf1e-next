@@ -44,7 +44,7 @@ system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>This fine gray powder causes targets to suffer from uncontrollable
       itching until they spend at least 1 round washing it off. Throwing a
       packet of itching powder is a splash attack with a range increment of 10

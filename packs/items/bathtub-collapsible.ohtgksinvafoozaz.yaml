@@ -1,12 +1,12 @@
 _id: ohtgksinvafoozaz
 _key: '!items!ohtgksinvafoozaz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Bathtub, Collapsible
 system:
   description:
-    value: >-
+    unidentified: >-
       <h4>Bathtub, Collapsible</h4>
 
       <p><b>Price</b> 15 gp; <b>Weight</b> 20 lbs.</p>

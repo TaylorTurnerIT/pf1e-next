@@ -1,12 +1,12 @@
 _id: erdrrhlweneormnm
 _key: '!items!erdrrhlweneormnm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/lily-grey-orange.webp
 name: Goblinvine
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 30 gp</p>
 
       <p>The leaves of this invasive creeper produce oil that irritates the

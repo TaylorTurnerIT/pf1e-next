@@ -1,7 +1,7 @@
 _id: naxaqhpuvwccmgzv
 _key: '!items!naxaqhpuvwccmgzv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/creatures/mammals/rodent-rat-diseaed-gray.webp
 name: Wild Animal Musk
@@ -9,7 +9,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>This emerald-colored adhesive is a concoction made from animal glands,
       urine, and other powerful scents combined with a strong alchemical binding
       agent that is difficult to wash off. A target splashed with it smells like

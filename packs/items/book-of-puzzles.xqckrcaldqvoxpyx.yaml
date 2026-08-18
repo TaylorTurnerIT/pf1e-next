@@ -1,12 +1,12 @@
 _id: xqckrcaldqvoxpyx
 _key: '!items!xqckrcaldqvoxpyx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/books/book-tooled-gold-brown.webp
 name: Book of Puzzles
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Each book contains 10 puzzles made to test the mind and stir the
       intellect.</p><p>Solving a single puzzle requires at least an hour and a
       successful DC 10 <em>Intelligence</em> check, though every 5 points by

@@ -1,12 +1,12 @@
 _id: kzjopnqwektidpkk
 _key: '!items!kzjopnqwektidpkk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Forger's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 200 gp; <b>Weight</b> 6 lbs.</p>
 
       <p>These inks, pens, papers, templates for certificates, and tools for

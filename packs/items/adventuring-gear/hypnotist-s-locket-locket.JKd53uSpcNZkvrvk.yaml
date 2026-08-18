@@ -1,7 +1,7 @@
 _id: JKd53uSpcNZkvrvk
 _key: '!items!JKd53uSpcNZkvrvk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/control/hypnosis-mesmerism-pendulum.webp
 name: Hypnotist’s locket (locket)
@@ -11,7 +11,7 @@ system:
       target: skill.dip
       text: +2 circumstance bonus for the hypnotism occult skill unlock.
   description:
-    value: >-
+    unidentified: >-
       <p>A small, elliptical metal case containing a small portrait or keepsake,
       a hypnotist’s locket can be attached to a belt or worn as a pendant. When
       hanging from a metal chain, a hypnotist’s locket grants a +2 circumstance

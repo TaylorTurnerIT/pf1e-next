@@ -7,7 +7,7 @@ img: icons/consumables/drinks/alcohol-spirits-bottle-blue.webp
 name: Applejack (gallon)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This even stronger version of hard cider is typically made by allowing
       hard cider to freeze during the winter cold, then removing the ice to
       extract much of the water from the cider and concentrate the alcohol.</p>

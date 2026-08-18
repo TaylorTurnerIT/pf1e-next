@@ -1,12 +1,12 @@
 _id: ekdqslebizhgmrbq
 _key: '!items!ekdqslebizhgmrbq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/scribal/ink-quill-red.webp
 name: Ink, Light Fire
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 40 gp; <b>Weight</b> -</p>
 
       <p>This alchemically infused ink ensures secret messages destroy

@@ -1,12 +1,12 @@
 _id: O5LXtYlHzv4Sk0P4
 _key: '!items!O5LXtYlHzv4Sk0P4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/chest/breastplate-scale-leather.webp
 name: Sponge suit
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Price</strong> 30 gp; <strong>Weight</strong> 2 lbs. (or 10
       lbs.)</p><p>Outwardly, this suit of clothing appears to be an ordinary
       traveler's outfit, albeit cut from thicker-thannormal cloth. The suit's

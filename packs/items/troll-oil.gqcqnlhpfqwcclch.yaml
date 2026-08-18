@@ -1,12 +1,12 @@
 _id: gqcqnlhpfqwcclch
 _key: '!items!gqcqnlhpfqwcclch'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/consumables/potions/potion-flask-stopped-red.webp
 name: Troll Oil
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 50 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This crimson liquid is viscous and tastes foul. If you drink it, for

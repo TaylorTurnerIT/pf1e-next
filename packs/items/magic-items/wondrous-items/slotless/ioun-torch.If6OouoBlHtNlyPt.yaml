@@ -1,7 +1,7 @@
 _id: If6OouoBlHtNlyPt
 _key: '!items!If6OouoBlHtNlyPt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ioun Torch
@@ -15,7 +15,7 @@ system:
       value: 62.5
     description: <p>Craft Wondrous Item, continual flame, creator must be 12th level</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This item is merely a burned out, dull gray ioun stone with a
       @UUID[Compendium.pf1.spells.Item.b8vp8fgt1o6pq1qc]{continual flame} spell
       cast upon it. It retains the ability to float and orbit, and allows the

@@ -1,12 +1,12 @@
 _id: apladajbicmixbev
 _key: '!items!apladajbicmixbev'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Copy of a key
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A craftsman can make a working copy of a key in an hour (making a
       duplicate that looks exactly like the original requires a skilled smith, a
       DC 25 <em>Craft</em> check, and one day).</p>

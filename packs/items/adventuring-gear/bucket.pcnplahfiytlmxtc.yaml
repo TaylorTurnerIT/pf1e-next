@@ -7,7 +7,7 @@ img: icons/containers/misc/bucket-steel.webp
 name: Bucket
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A typical bucket has a rope handle and can hold 1–2 gallons of
       liquid.</p>
   equipped: false

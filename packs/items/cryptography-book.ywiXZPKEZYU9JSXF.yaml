@@ -1,12 +1,12 @@
 _id: ywiXZPKEZYU9JSXF
 _key: '!items!ywiXZPKEZYU9JSXF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/book-folder.jpg
 name: Cryptography book
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Adventuring
       Gear</p><h3>Description</h3><p>You can consult this book while attempting
       a Linguistics check to understand or create a coded message; doing so

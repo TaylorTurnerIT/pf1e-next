@@ -1,12 +1,12 @@
 _id: mcdevztugeyrybqm
 _key: '!items!mcdevztugeyrybqm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Antidote
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 100 gp; <b>Weight</b> 3 lbs.</p>
 
       <p>This small box contains a wide variety of remedies and treatments

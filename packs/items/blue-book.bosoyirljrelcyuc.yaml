@@ -1,12 +1,12 @@
 _id: bosoyirljrelcyuc
 _key: '!items!bosoyirljrelcyuc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/books/book-embossed-blue.webp
 name: Blue Book
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This book details the seedier entertainment establishments in one major
       city. It contains the names of brothels, burlesque houses, and gambling
       halls in that city. By consulting the book for 1 hour, for the next 24

@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Rumboozle
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A potent drink featuring rum, wine, ale, eggs, sugar, and spices,
       rumboozle is served warm in finer taverns around the Inner Sea.</p>
 

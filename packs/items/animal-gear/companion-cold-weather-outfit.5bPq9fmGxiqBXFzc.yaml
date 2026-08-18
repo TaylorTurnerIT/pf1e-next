@@ -1,7 +1,7 @@
 _id: 5bPq9fmGxiqBXFzc
 _key: '!items!5bPq9fmGxiqBXFzc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XCkbkkjqiREqRrM6
 img: systems/pf1/icons/items/equipment/cloak-fur.jpg
 name: Companion Cold-Weather Outfit
@@ -11,7 +11,7 @@ system:
       target: fort
       text: +[[5]] <b>Circumstance</b> vs cold weather effects
   description:
-    value: >-
+    unidentified: >-
       <p>This vestment works just like a
       @UUID[Compendium.pf1.items.Item.RfQvOISVKf3WU8Nl]{cold-weather outfit},
       granting a +5 <em>circumstance bonus</em> on <em>Fortitude</em> saving

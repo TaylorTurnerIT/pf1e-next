@@ -1,7 +1,7 @@
 _id: MmrLS7XTeJdRCQcI
 _key: '!items!MmrLS7XTeJdRCQcI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: WbHNkzw38hLyhCZd
 img: icons/consumables/potions/flask-corked-blue.webp
 name: Blue Whinnis
@@ -30,7 +30,7 @@ system:
       target:
         value: One Weapon or single ammunition
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Type</strong> injury; <strong>Save</strong> Fortitude DC
       14</p><p><strong>Frequency</strong> 1/round for 2
       rounds</p><p><strong>Initial Effect</strong> 1 Con; <strong>Secondary

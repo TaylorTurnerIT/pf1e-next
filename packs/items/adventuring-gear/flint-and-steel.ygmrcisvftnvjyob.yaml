@@ -1,7 +1,7 @@
 _id: ygmrcisvftnvjyob
 _key: '!items!ygmrcisvftnvjyob'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/stone/rock-chunk-grey.webp
 name: Flint And Steel
@@ -17,7 +17,7 @@ system:
       name: Light any fire
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a
       full-round action. Lighting any other fire with them takes at least that
       long.</p>

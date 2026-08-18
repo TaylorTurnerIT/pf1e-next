@@ -1,7 +1,7 @@
 _id: ydrBk5pvCm5Z45gv
 _key: '!items!ydrBk5pvCm5Z45gv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/blood_04.jpg
 name: Hemochem (Grade V)
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Hemochem stops bleeding and promotes healing. A single dose of hemochem
       grants fast healing for 1 minute. Multiple doses injected do not stack,
       but they do reset the duration of the fast healing back to 1 minute. Five

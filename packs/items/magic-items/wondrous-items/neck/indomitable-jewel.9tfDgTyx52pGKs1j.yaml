@@ -1,7 +1,7 @@
 _id: 9tfDgTyx52pGKs1j
 _key: '!items!9tfDgTyx52pGKs1j'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
 name: Indomitable Jewel
@@ -15,7 +15,7 @@ system:
       value: 6000
     description: <p>Craft Wondrous Item, freedom of movement, thought shield I</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Set in a burnished copper pendant, the colors of this black opal shift
       with the wearer's mood. While the wearer is dazed, nauseated, paralyzed,
       or stunned because of a mind-affecting effect, at the start of his turn he

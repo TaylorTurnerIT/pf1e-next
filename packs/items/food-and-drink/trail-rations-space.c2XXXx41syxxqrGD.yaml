@@ -1,7 +1,7 @@
 _id: c2XXXx41syxxqrGD
 _key: '!items!c2XXXx41syxxqrGD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations, Space
@@ -16,7 +16,7 @@ system:
       name: Use
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Generally composed of meat, hard cheese, fruits and vegetables, nut and
       bean pastes, and vital herbs, space rations are dehydrated and then kept
       extremely dry in order to maximize preservation and storage efficiency. A

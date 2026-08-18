@@ -1,12 +1,12 @@
 _id: maodkxvdbjqufjca
 _key: '!items!maodkxvdbjqufjca'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/bowl-powder-teal.webp
 name: Plague Powder
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> varies; <b>Weight</b> -</p>
 
       <p>This ash-gray powder is refined from the crushed bones of creatures

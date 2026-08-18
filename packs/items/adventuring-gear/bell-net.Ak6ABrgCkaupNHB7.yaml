@@ -1,13 +1,13 @@
 _id: Ak6ABrgCkaupNHB7
 _key: '!items!Ak6ABrgCkaupNHB7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/fishing/net-tan.webp
 name: Bell net
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Copper bells hang at each the corners of this 5-foot-by-5- foot wire
       net. A bell net is designed to blanket gear while you sleep, hunt, cook,
       or otherwise can’t give it your full attention, raising an alarm if your

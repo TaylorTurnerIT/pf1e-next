@@ -1,7 +1,7 @@
 _id: KjehdvYS9zI7rtDV
 _key: '!items!KjehdvYS9zI7rtDV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/ammunition/arrows-quiver-black.webp
 name: Efficient Quiver
@@ -17,7 +17,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This appears to be a typical arrow container capable of holding about
       20 arrows. It has three distinct portions, each with a nondimensional
       space allowing it to store far more than would normally be possible. The

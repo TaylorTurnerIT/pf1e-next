@@ -1,12 +1,12 @@
 _id: wjwlkmtwaiqezfhg
 _key: '!items!wjwlkmtwaiqezfhg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/books/book-open-red.webp
 name: Obsession Log
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Gnomes use these small books to record information about their
       obsessions.</p><p>When a <em>gnome</em> consults her obsession log (taking
       1 minute), she gains a +2 <em>circumstance bonus</em> on the next

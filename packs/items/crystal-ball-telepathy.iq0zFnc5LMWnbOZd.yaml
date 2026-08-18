@@ -1,7 +1,7 @@
 _id: iq0zFnc5LMWnbOZd
 _key: '!items!iq0zFnc5LMWnbOZd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (Telepathy)
 system:
@@ -29,7 +29,7 @@ system:
     school: div
   cl: 10
   description:
-    value: >-
+    unidentified: >-
       <p>This is the most common form of scrying device, a crystal sphere about
       6 inches in diameter. So well-known are these items that many so-called
       oracles or fortune-tellers use similar appearing (but completely

@@ -1,12 +1,12 @@
 _id: pWELX6ZgwkxnXcL8
 _key: '!items!pWELX6ZgwkxnXcL8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/tech/wire-red.webp
 name: Wire
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This 6-foot length of copper wire is strong and flexible. By attaching
       it to two pitons or iron spikes across an area, you can create a simple
       tripwire trap.</p><h3>Tripwire Trap - CR 1/3</h3><p>Type mechanical;

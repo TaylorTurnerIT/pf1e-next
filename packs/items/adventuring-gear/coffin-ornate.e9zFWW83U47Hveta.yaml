@@ -1,13 +1,13 @@
 _id: e9zFWW83U47Hveta
 _key: '!items!e9zFWW83U47Hveta'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/misc/coffin-wood-brown.webp
 name: Coffin, ornate
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A plain coffin is made of simple wood and has a loose, flat lid that
       can be nailed onto it. Ornate coffins are favored by aristocratic families
       for displaying their dead, and include upholstered cloth liners and a

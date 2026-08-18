@@ -241,7 +241,7 @@ system:
     value: 10
   artifact: true
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> Heavy; <strong>Armor
       Bonus</strong> +10</p><p><strong>Max Dex Bonus</strong> +4 <strong>Armor
       Check Penalty </strong>-2</p><p><strong>Arcane Spell Failure

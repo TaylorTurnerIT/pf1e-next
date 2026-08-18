@@ -1,7 +1,7 @@
 _id: glpxtqnicsmuyngy
 _key: '!items!glpxtqnicsmuyngy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: cAy9ZJ6s0itRwD7c
 img: icons/commodities/materials/slime-thick-orange.webp
 name: Alchemical Preserves
@@ -21,7 +21,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>Each small tin of this specially treated jam contains just enough of
       the gooey stuff to provide a <em>halfling</em> with a single serving of
       revitalizing nourishment. While any creature can eat these preserves as a

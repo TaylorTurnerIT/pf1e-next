@@ -1,13 +1,13 @@
 _id: 51x0lv7ZfztqvTs2
 _key: '!items!51x0lv7ZfztqvTs2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/shield/buckler-wooden-triangle-brown.webp
 name: Automatic writing planchette
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This finely crafted, heart-shaped wooden board has two delicate wheels
       and a small aperture to hold a pencil, which acts as the board’s third
       leg. Typically used on a tabletop covered in butcher’s paper, the device

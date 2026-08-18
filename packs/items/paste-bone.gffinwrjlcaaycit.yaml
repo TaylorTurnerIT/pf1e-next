@@ -1,12 +1,12 @@
 _id: gffinwrjlcaaycit
 _key: '!items!gffinwrjlcaaycit'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paste, Bone
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 75 gp; <b>Weight</b> 1 lb.</p>
 
       <p>Typically stored in an airtight leather wineskin cured with rare

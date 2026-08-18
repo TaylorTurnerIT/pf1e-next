@@ -1,13 +1,13 @@
 _id: nuzdbuwlphkhtvtz
 _key: '!items!nuzdbuwlphkhtvtz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/back/cape-layered-blue.webp
 name: Billow Cape
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This silk cape is constructed of many carefully arranged overlapping
       layers that are loosely stitched together. When exposed to a sudden influx
       of air, like that caused by falling, the cloak unfolds like a crude

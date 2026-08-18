@@ -1,12 +1,12 @@
 _id: khjlezdjpmtutbfr
 _key: '!items!khjlezdjpmtutbfr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Leeching
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 5 gp; <b>Weight</b> 5 lbs.</p>
 
       <p>This sturdy ceramic jar has a heavy lid with a few tiny holes to let

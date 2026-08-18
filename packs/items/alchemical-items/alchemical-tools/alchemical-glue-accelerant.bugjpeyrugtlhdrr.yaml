@@ -46,7 +46,7 @@ system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>This tiny dropper contains a liquid that speeds up the cure time of
       alchemical glue. Applying the accelerant is a standard action. Accelerated
       glue is tacky after 1 round and fully cured in 1 minute. The dropper

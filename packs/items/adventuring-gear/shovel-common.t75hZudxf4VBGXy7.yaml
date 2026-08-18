@@ -1,7 +1,7 @@
 _id: t75hZudxf4VBGXy7
 _key: '!items!t75hZudxf4VBGXy7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/hand/shovel-spade-steel-white.webp
 name: Shovel, common
@@ -29,7 +29,7 @@ system:
       name: Attack
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>This tool lets you dig a pit at a rate of 2 cubic feet per
       minute.</p><p>If a shovel is used in combat, treat it as a one-handed
       improvised weapon that deals bludgeoning damage equal to that of a club of

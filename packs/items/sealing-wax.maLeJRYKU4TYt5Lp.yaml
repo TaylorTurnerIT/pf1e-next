@@ -1,12 +1,12 @@
 _id: maLeJRYKU4TYt5Lp
 _key: '!items!maLeJRYKU4TYt5Lp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/slime-white.webp
 name: Sealing wax
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Price 1 gp; Weight 1 lb.<br>Category Adventuring Gear</p>
 
       <h3>Description</h3>

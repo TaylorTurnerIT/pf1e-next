@@ -1,13 +1,13 @@
 _id: brSqy6LkzVDnRwV9
 _key: '!items!brSqy6LkzVDnRwV9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/books/book-red-cross.webp
 name: Holy text, typical
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This is the religious text of a particular religion, with a title,
       text, and detailed rites specific to that faith. A typical <em>holy
       text</em> for an experienced adventuring priest is durable, with a leather

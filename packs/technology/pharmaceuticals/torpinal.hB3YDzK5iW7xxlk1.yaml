@@ -1,7 +1,7 @@
 _id: hB3YDzK5iW7xxlk1
 _key: '!items!hB3YDzK5iW7xxlk1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/light_07.jpg
 name: Torpinal
@@ -27,7 +27,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.9SLkAHfOX4UEnkmS]{Craft
       Pharmaceutical}, medical lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Torpinal is a serum that makes the injected subject more cooperative
       during interrogation. It has a 1-minute onset time. The effects of a
       single dose of torpinal can be resisted with a successful DC 12 Will

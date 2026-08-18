@@ -1,7 +1,7 @@
 _id: 7P3H1yV8835Am6c6
 _key: '!items!7P3H1yV8835Am6c6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/smithing/horseshoe-steel-blue.webp
 name: Lucky Horseshoe
@@ -30,7 +30,7 @@ system:
       value: 3400
     description: <p>Craft Wondrous Item, divine favor</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Although it appears to be a simple horseshoe, a lucky horseshoe focuses
       and channels the mystical energies of good fortune. As long as a lucky
       horseshoe's owner carries it on her person, she gains a +1 luck bonus on

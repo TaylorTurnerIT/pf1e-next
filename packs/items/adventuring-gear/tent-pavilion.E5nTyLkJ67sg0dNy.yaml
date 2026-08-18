@@ -1,13 +1,13 @@
 _id: E5nTyLkJ67sg0dNy
 _key: '!items!E5nTyLkJ67sg0dNy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/environment/settlement/tent.webp
 name: Tent, pavilion
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A huge open-air canopy, plus stakes, poles, and ropes. A pavilion holds
       10 creatures and takes 90 minutes to assemble. Pavilion tents are large
       enough to accommodate a small fire in the center.</p><hr><p>Two Small

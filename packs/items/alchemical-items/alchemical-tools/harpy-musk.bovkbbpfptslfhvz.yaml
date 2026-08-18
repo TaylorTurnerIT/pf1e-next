@@ -1,7 +1,7 @@
 _id: bovkbbpfptslfhvz
 _key: '!items!bovkbbpfptslfhvz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/creatures/claws/claw-scaled-red.webp
 name: Harpy Musk
@@ -9,7 +9,7 @@ system:
   creation:
     dc: 20
   description:
-    value: >-
+    unidentified: >-
       <p>For all their cowardice and cruelty, goblins have a keen sense of what
       can kill them, and harpies number among goblins’ most feared predators.
       Using this knowledge to their advantage, Varisian alchemists have devised

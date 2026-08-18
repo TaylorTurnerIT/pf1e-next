@@ -1,7 +1,7 @@
 _id: dALk8tzHMqQOQCkM
 _key: '!items!dALk8tzHMqQOQCkM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/misc/whip-red-yellow.webp
 name: Monowhip
@@ -42,7 +42,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, graviton lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> light melee;
       <strong>Proficiency</strong> exotic</p><p><strong>Damage</strong> 1d10
       (small), 2d6 (medium); <strong>Damage Type</strong> S;

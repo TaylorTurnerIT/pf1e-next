@@ -1,14 +1,14 @@
 _id: mwnptfrbjpbafgiq
 _key: '!items!mwnptfrbjpbafgiq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/vest-leather-pink.webp
 name: Dancer's Garb, Silver
 system:
   description:
     instructions: <p>Add +[[2]] for perform (dance) skill after dragged to actor</p>
-    value: >-
+    unidentified: >-
       <p class="source">In addition to granting the same bonus on Perform
       (dance) checks as regular
       @UUID[Compendium.pf1.items.Item.eztmvxecbahvbash]{dancer’s garb}, silver

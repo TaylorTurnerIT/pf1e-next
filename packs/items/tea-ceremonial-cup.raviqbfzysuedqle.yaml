@@ -6,7 +6,7 @@ img: icons/consumables/drinks/tea-jug-gourd-brown.webp
 name: Tea, Ceremonial (cup)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This dark, hot tea comes from the east, and its brewing is part of the
       classical tea ceremony. Knowing the proper steps of preparing and
       participating in a tea ceremony requires a successful DC 15

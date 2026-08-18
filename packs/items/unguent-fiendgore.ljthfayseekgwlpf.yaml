@@ -1,12 +1,12 @@
 _id: ljthfayseekgwlpf
 _key: '!items!ljthfayseekgwlpf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Unguent, Fiendgore
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>When this unguent-prepared with vile alchemical reagents and the gore
       of fiends-is applied to a wounded <em>tiefling</em> or evil
       <em>outsider</em> (not currently at maximum <em>hit points</em>), it

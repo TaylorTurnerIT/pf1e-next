@@ -1,12 +1,12 @@
 _id: luuowowtctuosxey
 _key: '!items!luuowowtctuosxey'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Vest, Barbed
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Thin leather flaps keep the hundreds of tiny, fishhook-like needles
       dotting the surface of this black vest from harming you while you wear it.
       However, any creature that injures you with a natural or unarmed attack

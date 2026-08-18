@@ -1,12 +1,12 @@
 _id: hncjukhvhkeijzsg
 _key: '!items!hncjukhvhkeijzsg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/tech/motor-rotating.webp
 name: Pantograph
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This framework of interlocking metal arms is used to duplicate
       drawings, allowing enlarging (up to twice the original size) or shrinking
       (down to half the original size) of the copy in the process. The

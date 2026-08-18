@@ -45,7 +45,7 @@ system:
       <br><strong>Time</strong> 10 minutes; <strong>Tools</strong> alchemist's
       lab; <strong>Type</strong> alchemical weapon</p>
   description:
-    value: >-
+    unidentified: >-
       <p>You can throw a flask of alchemist's fire as a <em>splash weapon</em>
       with a range increment of 10 feet.</p><p>A direct hit deals 1d6 points of
       fire damage. Every creature within 5 feet of the point where the flask

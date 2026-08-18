@@ -1,14 +1,14 @@
 _id: baWYQvT8BrTgVNyN
 _key: '!items!baWYQvT8BrTgVNyN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/materials/feather-orange.webp
 name: Griffon (combat trained)
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>These deadly but majestic fliers are the favored aerial cavalry of many
       kingdoms. While griffons can be trained, some good deities consider doing
       so akin to enacting slavery, insisting that a griffon must come to its

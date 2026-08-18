@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/inventory/badge-coin.jpg
 name: Performer's Token
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Most commonly shaped like a coin, a performer's token is a small
       keepsake given out by stage performers prior to their presentations or
       used as a token of admission to closed-door performances. Similar tokens

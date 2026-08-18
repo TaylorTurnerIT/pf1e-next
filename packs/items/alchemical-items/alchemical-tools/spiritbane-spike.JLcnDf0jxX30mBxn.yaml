@@ -1,7 +1,7 @@
 _id: JLcnDf0jxX30mBxn
 _key: '!items!JLcnDf0jxX30mBxn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/weapons/staves/staff-skull-brown.webp
 name: Spiritbane spike
@@ -9,7 +9,7 @@ system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>When you slash this alchemically treated iron spike against your
       flesh—a move action that deals 1d6 points of damage— the spike extends and
       becomes a short sword with the ghost touch weapon special ability. The

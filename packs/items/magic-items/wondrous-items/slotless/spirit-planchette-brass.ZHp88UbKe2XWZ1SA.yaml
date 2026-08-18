@@ -1,7 +1,7 @@
 _id: ZHp88UbKe2XWZ1SA
 _key: '!items!ZHp88UbKe2XWZ1SA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/documents/document-worn-symbol-brown.webp
 name: Spirit planchette (Brass)
@@ -29,7 +29,7 @@ system:
       value: 2000
     description: <p>Craft Wondrous Item, contact other planes, speak with dead</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A spirit planchette is typically found in a wooden case along with a
       thin wooden board printed with numerous letters and numbers. Nonmagical
       versions of these divination tools can be purchased in curiosity shops

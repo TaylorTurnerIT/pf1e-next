@@ -1,13 +1,13 @@
 _id: 4EAxqo0n8LEc0nsD
 _key: '!items!4EAxqo0n8LEc0nsD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XCkbkkjqiREqRrM6
 img: icons/equipment/waist/belt-buckle-ring-leather-tan.webp
 name: Saddle (exotic, military)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Saddles are used to support a rider or supplies on a
       mount.</p><p><strong>Military Saddle</strong>: This saddle braces the
       rider, providing a +2 circumstance bonus on Ride checks related to staying

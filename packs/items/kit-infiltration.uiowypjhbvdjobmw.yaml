@@ -1,12 +1,12 @@
 _id: uiowypjhbvdjobmw
 _key: '!items!uiowypjhbvdjobmw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Infiltration
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 140 gp; <b>Weight</b> 15 lbs.</p>
 
       <p>This kit is useful to adventurers who must practice guile and deception

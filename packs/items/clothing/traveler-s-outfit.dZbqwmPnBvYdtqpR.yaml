@@ -1,7 +1,7 @@
 _id: dZbqwmPnBvYdtqpR
 _key: '!items!dZbqwmPnBvYdtqpR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-plain.jpg
 name: Traveler's outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This set of clothes consists of boots, a wool skirt or breeches, a
       sturdy belt, a shirt (perhaps with a vest or jacket), and an ample cloak
       with a hood.</p>

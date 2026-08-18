@@ -1,12 +1,12 @@
 _id: nrhqlfyafrtjbnks
 _key: '!items!nrhqlfyafrtjbnks'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/wood/wood-pole.webp
 name: Waster
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 1 gp; <b>Weight</b> varies</p>
 
       <p>A waster is a heavily weighted wooden practice weapon, used as a way to

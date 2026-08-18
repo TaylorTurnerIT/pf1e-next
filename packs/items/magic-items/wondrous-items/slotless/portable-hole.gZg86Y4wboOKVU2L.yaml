@@ -1,7 +1,7 @@
 _id: gZg86Y4wboOKVU2L
 _key: '!items!gZg86Y4wboOKVU2L'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/magic/movement/portal-vortex-orange.webp
 name: Portable Hole
@@ -17,7 +17,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v]{plane shift}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A portable hole is a circle of cloth spun from the webs of a phase
       spider interwoven with strands of ether and beams of starlight, resulting
       in a portable extradimensional space. When opened fully, a portable hole

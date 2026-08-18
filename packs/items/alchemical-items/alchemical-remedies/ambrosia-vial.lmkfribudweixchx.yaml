@@ -52,7 +52,7 @@ system:
       name: Drink
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Upon consumption, this heavenly elixir, brewed from holy water and
       blessed herbs, grants a +2 <em>sacred bonus</em> on saving throws against
       negative energy, <em>energy drain</em>, and death effects for 1 hour,

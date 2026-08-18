@@ -1,13 +1,13 @@
 _id: ufgxrhfkgrmgfqgf
 _key: '!items!ufgxrhfkgrmgfqgf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/wine-amphora-clay-gray.webp
 name: Wine, Sealord
 system:
   description:
-    value: >-
+    unidentified: >-
       <h4>Wine, Sealord</h4>
 
       <p><b>Price</b> 15 gp; <b>Weight</b> 1/2 lb.</p>

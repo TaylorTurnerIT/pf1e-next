@@ -1,12 +1,12 @@
 _id: xduktluxilowrlla
 _key: '!items!xduktluxilowrlla'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Perfume
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 40 gp; <b>Weight</b> 10 lbs.</p>
 
       <p>A perfume kit consists of an atomizer and a diverse array of perfumes,

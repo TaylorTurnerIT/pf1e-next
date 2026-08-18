@@ -1,7 +1,7 @@
 _id: 6DhqaqxvKCOCRY4h
 _key: '!items!6DhqaqxvKCOCRY4h'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-wood.webp
 name: Rod of Wonder
@@ -31,7 +31,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.rt2cBQvEU0ANE3z4]{Craft Rod},
       confusion, creator must be chaotic</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A rod of wonder is a strange and unpredictable device that randomly
       generates any number of weird effects each time it is used. Activating the
       rod is a standard action. Typical powers of the rod include the

@@ -1,12 +1,12 @@
 _id: zmuyimoowyrucivg
 _key: '!items!zmuyimoowyrucivg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/biological/suckers-green.webp
 name: Potion Sponge
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This egg-sized sponge is covered in a layer of waterproof edible wax,
       designed to absorb 1 dose of a <em>potion</em>. Chewing a <em>potion</em>
       sponge and swallowing its liquid contents is a <em>full-round action</em>.

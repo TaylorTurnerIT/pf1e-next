@@ -1,12 +1,12 @@
 _id: cegkskqzbdwnqwez
 _key: '!items!cegkskqzbdwnqwez'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Exemplar weapon salve
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This alchemical salve strengthens the material of a weapon, improves
       its balance, gives it greater flexibility without sacrificing resilience,
       and enhances its ability to hold an edge or point and survive an impact.

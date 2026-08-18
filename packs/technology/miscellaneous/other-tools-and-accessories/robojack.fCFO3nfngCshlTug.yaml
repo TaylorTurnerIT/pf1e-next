@@ -1,7 +1,7 @@
 _id: fCFO3nfngCshlTug
 _key: '!items!fCFO3nfngCshlTug'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/lever.webp
 name: Robojack
@@ -36,7 +36,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> 10; <strong>Usage</strong> 1
       charge</p><h3>Description</h3><p>A robojack is a strange, rod-like device

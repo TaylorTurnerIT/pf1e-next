@@ -1,7 +1,7 @@
 _id: zXL8qYmKPOd1lSNF
 _key: '!items!zXL8qYmKPOd1lSNF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: systems/pf1/icons/skills/blue_35.jpg
 name: Hologram generator (green)
@@ -48,7 +48,7 @@ system:
       Item}, production lab (prismatic hologram generator requires a graviton
       lab)</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> varies; <strong>Usage</strong> 1
       charge/round</p><h3>Description</h3><p>A hologram generator is a handheld

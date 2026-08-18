@@ -1,13 +1,13 @@
 _id: g10VOIWHVn62Z9Ht
 _key: '!items!g10VOIWHVn62Z9Ht'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/instruments/bell-gold.webp
 name: Ritual Bell
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This large, handheld silver bell has a long wooden handle. Ritual bells
       are typically used for ceremonial purposes, often as a means of getting
       the attention of large audiences. Each ritual bell is specifically

@@ -1,12 +1,12 @@
 _id: luvkdcbykroosccf
 _key: '!items!luvkdcbykroosccf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Peptus Salix
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 30 gp; <b>Weight</b> -</p>
 
       <p>This pink liquid has a horrible chalky taste, but is quite effective at

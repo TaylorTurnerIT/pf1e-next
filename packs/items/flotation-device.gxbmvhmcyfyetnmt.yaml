@@ -1,7 +1,7 @@
 _id: gxbmvhmcyfyetnmt
 _key: '!items!gxbmvhmcyfyetnmt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/fishing/bobber-round-green.webp
 name: Flotation Device
 system:
@@ -12,7 +12,7 @@ system:
       target: skill.swm
       type: circumstance
   description:
-    value: >-
+    unidentified: >-
       <p>Usually composed of an inflated animal bladder sealed with pitch, a
       held flotation device adds a +1 <em>circumstance bonus</em> on
       <em>Swim</em> checks.</p>

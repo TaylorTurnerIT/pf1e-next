@@ -1,7 +1,7 @@
 _id: qyUIGgiy62wtP3rE
 _key: '!items!qyUIGgiy62wtP3rE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-silver-red.webp
 name: Amulet of Mighty Fists +5
@@ -30,7 +30,7 @@ system:
       creator's caster level must be at least three times the amulet's bonus,
       plus any requirements of the melee weapon special abilities</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This amulet grants an enhancement bonus of +1 to +5 on attack and
       damage rolls with unarmed attacks and natural
       weapons.</p><p>Alternatively, this amulet can grant melee weapon special

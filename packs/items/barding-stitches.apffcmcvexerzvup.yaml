@@ -1,12 +1,12 @@
 _id: apffcmcvexerzvup
 _key: '!items!apffcmcvexerzvup'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/leather/leather-scraps-yellow.webp
 name: Barding Stitches
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 50 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This thin, specially treated wire can be used to attach barding to

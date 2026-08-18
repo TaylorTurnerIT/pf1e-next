@@ -1,12 +1,12 @@
 _id: ylhwurdglurvqbdz
 _key: '!items!ylhwurdglurvqbdz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/minor-empty.jpg
 name: Smelling Salts
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These sharply scented gray crystals cause people inhaling them to
       regain consciousness. Smelling salts grant you a new <em>saving throw</em>
       to resist any spell or effect that has already rendered you

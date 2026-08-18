@@ -1,7 +1,7 @@
 _id: MpTSucXJf45Boum1
 _key: '!items!MpTSucXJf45Boum1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/lantern-iron-yellow.webp
 name: Waterproof lantern
@@ -10,7 +10,7 @@ system:
     instructions: >-
       <p>This is an addon to an existing lantern similar to shield spikes to
       shields.</p>
-    value: >-
+    unidentified: >-
       <p>Meant to shelter its flame from both water and wind, this lantern
       treats severe winds as strong winds, windstorms as severe winds, and
       hurricanes as windstorms for the purpose of determining whether they

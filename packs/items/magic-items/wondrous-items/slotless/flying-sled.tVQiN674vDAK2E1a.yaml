@@ -1,7 +1,7 @@
 _id: tVQiN674vDAK2E1a
 _key: '!items!tVQiN674vDAK2E1a'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/skills/trades/profession-sailing-ship.webp
 name: Flying Sled
@@ -41,7 +41,7 @@ system:
       value: 40000
     description: <p>Craft Wondrous Item, overland flight, plane shift</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A flying sled is a small vehicle akin to a rowboat, and is covered in
       metallic veins. The sled can hold one occupant. A psychic pilot can the
       control the craft. Without a psychic pilot, a flying sled acts in all

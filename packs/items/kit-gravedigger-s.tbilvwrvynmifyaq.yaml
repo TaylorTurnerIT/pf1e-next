@@ -1,12 +1,12 @@
 _id: tbilvwrvynmifyaq
 _key: '!items!tbilvwrvynmifyaq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Gravedigger's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This kit provides all the tools necessary to seal a <em>coffin</em> or
       other burial container and ensure that it stays closed. It includes 20
       feet of <em>chain</em>, a good <em>lock</em>, 1 dose of <em>alchemical

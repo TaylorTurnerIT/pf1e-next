@@ -1,12 +1,12 @@
 _id: fcqogbwybinvqxht
 _key: '!items!fcqogbwybinvqxht'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/bowl-powder-grey.webp
 name: Tobacco
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These crushed and shredded leaves range in color from peppery red to
       black; users can either smoke or chew them. Tobacco users experience a
       certain level of calm and are more easily able to shrug off hunger pangs.

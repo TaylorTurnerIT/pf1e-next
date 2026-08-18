@@ -1,13 +1,13 @@
 _id: CDQCyfYfW9aneX9e
 _key: '!items!CDQCyfYfW9aneX9e'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
 name: Kit, Wizard's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The kit does not contain a spellbook because a wizard begins play with
       a spellbook and does not need to purchase one.</p>
   hp:

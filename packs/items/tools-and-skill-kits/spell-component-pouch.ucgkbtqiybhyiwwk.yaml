@@ -1,13 +1,13 @@
 _id: ucgkbtqiybhyiwwk
 _key: '!items!ucgkbtqiybhyiwwk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/containers/bags/sack-cloth-purple.webp
 name: Spell Component Pouch
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A spellcaster with a spell component pouch is assumed to have all the
       material components and focuses needed for spellcasting, except for
       components that have a specific cost, divine focuses, and focuses that

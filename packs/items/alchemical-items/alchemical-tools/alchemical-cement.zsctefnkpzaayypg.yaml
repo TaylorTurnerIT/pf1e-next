@@ -1,7 +1,7 @@
 _id: zsctefnkpzaayypg
 _key: '!items!zsctefnkpzaayypg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/commodities/materials/bowl-powder-yellow.webp
 name: Alchemical Cement
@@ -20,7 +20,7 @@ system:
   creation:
     dc: 15
   description:
-    value: >-
+    unidentified: >-
       <p>You mix this fine gray powder with water and a cubic foot of sand or
       gravel to form a durable stone-like material. Until it cures, it has the
       consistency of thick mud, and you must hold it in place (typically with a

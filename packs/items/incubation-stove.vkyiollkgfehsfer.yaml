@@ -1,12 +1,12 @@
 _id: vkyiollkgfehsfer
 _key: '!items!vkyiollkgfehsfer'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/cooking/oven-stone-grey.webp
 name: Incubation Stove
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Designed by <em>dwarves</em>, this iron pot-bellied stove is about the
       size of a <em>halfling</em>. It burns wood, coal, dung, or fungus stalks,
       and has a large moveable compartment on the outside to hold maturing

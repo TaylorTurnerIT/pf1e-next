@@ -30,7 +30,7 @@ system:
         type: ref
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>@UUID[Compendium.pf1.items.Item.trucdntfxjdukrox]{Black powder} is
       often stored and transported in kegs (which hold 100 doses), but in this
       quantity the powder itself becomes dangerous. Exposure to fire,

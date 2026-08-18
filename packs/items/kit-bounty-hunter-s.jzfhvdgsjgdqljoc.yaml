@@ -1,12 +1,12 @@
 _id: jzfhvdgsjgdqljoc
 _key: '!items!jzfhvdgsjgdqljoc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Bounty Hunter's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> varies; <b>Weight</b> varies</p>
 
       <p><b>Common</b> 105 gp 15 lbs.</p>

@@ -1,7 +1,7 @@
 _id: LhK9F6eKvWKfwQyw
 _key: '!items!LhK9F6eKvWKfwQyw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/coinpouch-cloth-purple.webp
 name: Ghost Powder
@@ -17,7 +17,7 @@ system:
       <p>Craft Wondrous Item, anti-incorporeal shell, magic circle against
       evil</p>
   description:
-    value: >-
+    unidentified: >-
       <p>When sprinkled on the ground, this mixture of salt and powdered iron
       forms a barrier that is invisible and impenetrable for spirits. Ghost
       powder is typically found in bags or tubes, and a single dose of ghost

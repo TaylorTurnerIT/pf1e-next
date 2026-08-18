@@ -46,7 +46,7 @@ system:
   creation:
     dc: 25
   description:
-    value: >-
+    unidentified: >-
       <p>This coarse yellowish-red powder is a <em>splash weapon</em> that
       causes uncontrollable sneezing for 1d4+1 rounds. Anyone standing in the
       square of impact must succeed on a DC 12 <em>Fortitude</em> save to resist

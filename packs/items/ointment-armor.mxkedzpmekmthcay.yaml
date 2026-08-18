@@ -1,12 +1,12 @@
 _id: mxkedzpmekmthcay
 _key: '!items!mxkedzpmekmthcay'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ointment, Armor
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 30 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This thick lubricant makes the joints of armor move more freely.

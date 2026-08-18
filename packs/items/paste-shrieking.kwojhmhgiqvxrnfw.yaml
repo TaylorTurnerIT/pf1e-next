@@ -1,12 +1,12 @@
 _id: kwojhmhgiqvxrnfw
 _key: '!items!kwojhmhgiqvxrnfw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paste, Shrieking
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 35 gp; <b>Weight</b> 2 lbs.</p>
 
       <p>Created by suspending the spores of a shrieker mushroom in a thick

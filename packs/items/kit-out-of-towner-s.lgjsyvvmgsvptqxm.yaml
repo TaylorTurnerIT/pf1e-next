@@ -1,12 +1,12 @@
 _id: lgjsyvvmgsvptqxm
 _key: '!items!lgjsyvvmgsvptqxm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Out-of-Towner's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 55 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This bundle is often given to operatives sent to new cities to help

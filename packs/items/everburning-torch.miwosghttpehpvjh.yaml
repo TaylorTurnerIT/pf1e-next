@@ -1,7 +1,7 @@
 _id: miwosghttpehpvjh
 _key: '!items!miwosghttpehpvjh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/torch.jpg
 name: Everburning torch
 system:
@@ -32,7 +32,7 @@ system:
       uses:
         cost: '0'
   description:
-    value: >-
+    unidentified: >-
       <p>This otherwise normal torch has a
       <em>@UUID[Compendium.pf1.spells.Item.b8vp8fgt1o6pq1qc]{continual
       flame}</em> spell cast on it. This causes it to shed light like an

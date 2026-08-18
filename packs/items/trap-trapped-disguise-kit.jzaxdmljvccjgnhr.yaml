@@ -1,12 +1,12 @@
 _id: jzaxdmljvccjgnhr
 _key: '!items!jzaxdmljvccjgnhr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Trap, Trapped Disguise Kit
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This appears to be a normal disguise kit, except that if any of the
       makeup or false facial hair is applied, the victim is marked with a strong
       <em>scent</em>. This scent mark decreases the DC of tracking the victim by

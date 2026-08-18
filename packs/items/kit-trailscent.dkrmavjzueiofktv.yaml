@@ -1,12 +1,12 @@
 _id: dkrmavjzueiofktv
 _key: '!items!dkrmavjzueiofktv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Kit, Trailscent
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This small box of specially prepared <em>catfolk</em> pheromones and
       alchemical reagents can be used to leave a small group of subtle but
       long-lasting scents that only <em>catfolk</em> can smell and decipher.

@@ -7,7 +7,7 @@ img: systems/pf1/icons/items/inventory/gems-crate.jpg
 name: Basket
 system:
   description:
-    value: <p>This large basket has a lid and holds about 2 cubic feet.</p>
+    unidentified: <p>This large basket has a lid and holds about 2 cubic feet.</p>
   equipped: false
   hp:
     base: 10

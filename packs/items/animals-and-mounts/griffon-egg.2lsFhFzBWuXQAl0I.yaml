@@ -1,13 +1,13 @@
 _id: 2lsFhFzBWuXQAl0I
 _key: '!items!2lsFhFzBWuXQAl0I'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/eye-lizard-orange-red.webp
 name: Griffon Egg
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Unscrupulous adventurers and the desperate sometimes steal eggs from
       griffon nests, as trainers find it easier to raise a griffon from a
       hatchling than trying to train a spirited adult.</p>

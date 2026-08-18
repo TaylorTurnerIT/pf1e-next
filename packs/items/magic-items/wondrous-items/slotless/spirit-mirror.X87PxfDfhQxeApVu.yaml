@@ -1,7 +1,7 @@
 _id: X87PxfDfhQxeApVu
 _key: '!items!X87PxfDfhQxeApVu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/crystal-ball-blue-purple.webp
 name: Spirit Mirror
@@ -15,7 +15,7 @@ system:
       value: 9450
     description: <p>Craft Wondrous Item, call spirit</p>
   description:
-    value: >-
+    unidentified: >-
       <p>These unusual hand-mirrors allow the user to communicate with the
       spirits of the recently deceased, although such communication comes with
       great risk.</p><p>On command, the user can look into the mirror and name a

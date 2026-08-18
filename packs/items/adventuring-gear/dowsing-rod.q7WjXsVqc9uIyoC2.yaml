@@ -1,7 +1,7 @@
 _id: q7WjXsVqc9uIyoC2
 _key: '!items!q7WjXsVqc9uIyoC2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/weapons/wands/wand-gem-green.webp
 name: Dowsing Rod
@@ -11,7 +11,7 @@ system:
       target: skill.sur
       text: +[[2]] Circumstance on Occult Skill Unlocks
   description:
-    value: >-
+    unidentified: >-
       <p>Made from specially crafted materials, a dowsing rod is used by the
       psychically attuned to locate water, find graves, or uncover minerals.
       Most commonly manufactured from forked branches cut from hazel, peach, or

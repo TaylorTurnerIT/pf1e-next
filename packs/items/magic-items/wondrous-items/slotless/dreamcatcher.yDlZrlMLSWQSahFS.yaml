@@ -1,7 +1,7 @@
 _id: yDlZrlMLSWQSahFS
 _key: '!items!yDlZrlMLSWQSahFS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/dreamcatcher-blue.webp
 name: Dreamcatcher
@@ -19,7 +19,7 @@ system:
       value: 1400
     description: <p>Craft Wondrous Item, resistance</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This protective ward is fashioned from a thin, supple piece of wood
       bound in a circle, and then woven with sinew to create a weblike pattern.
       Dreamcatchers are often decorated with beads and feathers. More elaborate

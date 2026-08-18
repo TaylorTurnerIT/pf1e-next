@@ -1,13 +1,13 @@
 _id: psbbhnycxkdaqmms
 _key: '!items!psbbhnycxkdaqmms'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Coffee
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This drink is brewed by pouring boiling water through crushed, roasted
       coffee beans. A very strong form is potent enough to reduce the penalties
       from the <em>fatigued</em> condition from -2 to -1 for 1 hour.</p>

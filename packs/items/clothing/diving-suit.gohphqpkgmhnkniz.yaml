@@ -1,7 +1,7 @@
 _id: gohphqpkgmhnkniz
 _key: '!items!gohphqpkgmhnkniz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/tools/nautical/diving-helmet.webp
 name: Diving Suit
@@ -13,7 +13,7 @@ system:
       target: skill.swm
       type: circumstance
   description:
-    value: >-
+    unidentified: >-
       <p>This one-piece suit of clothing reduces one's drag in the water, making
       swimming easier. It provides a +1 <em>circumstance bonus</em> on
       <em>Swim</em> checks. The suit only grants this bonus if it is the

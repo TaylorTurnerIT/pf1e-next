@@ -1,12 +1,12 @@
 _id: aa47e2sabdjpgUPd
 _key: '!items!aa47e2sabdjpgUPd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/feet/shoes-leather-simple-brown.webp
 name: Fake footprint shoes
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These oversized shoes are worn over normal footwear. They create
       footprints or bootprints that look like those left by another creature.
       Each pair creates a specific type of footprint, such as tiger, orc,

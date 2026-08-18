@@ -1,13 +1,13 @@
 _id: cdjqfzethpqxgpxu
 _key: '!items!cdjqfzethpqxgpxu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/consumables/plants/cilantro-parsley-herb-leaf-green.webp
 name: Mugwort Extract
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Many varieties of mugwort exist; some are used in acupuncture, while
       others are key ingredients in herbal remedies that ward off
       <em>fatigue</em>, cold, or even <em>supernatural</em>

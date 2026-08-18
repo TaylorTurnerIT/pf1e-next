@@ -1,12 +1,12 @@
 _id: yrgbjejhfwctpvbe
 _key: '!items!yrgbjejhfwctpvbe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ring, Poison Pill
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ring has a tiny compartment under the setting, typically used to
       hold <em>poison</em>. Opening and closing a ring is a <em>move
       action</em>; doing so unseen requires a DC 20 <em>Sleight of Hand</em>

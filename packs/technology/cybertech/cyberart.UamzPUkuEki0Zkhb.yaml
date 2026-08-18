@@ -1,7 +1,7 @@
 _id: UamzPUkuEki0Zkhb
 _key: '!items!UamzPUkuEki0Zkhb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/coil-steel-grey.webp
 name: Cyberart
@@ -15,7 +15,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>Cyberart is the least invasive of all cybertech. This implant is
       similar in appearance to a tattoo, except that it can glow softly if
       desired, providing illumination equal to that provided by a candle. Some

@@ -1,7 +1,7 @@
 _id: oLILT9z1Brjmh3Uz
 _key: '!items!oLILT9z1Brjmh3Uz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Atom gun
@@ -39,7 +39,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.SkiZsGPMlsMNeBhf]{Craft Technological
       Arms and Armor}, military lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Type</strong> two-handed ranged;
       <strong>Proficiency</strong> exotic (heavy
       weaponry)</p><p><strong>Damage</strong> Special (small), Special (medium);

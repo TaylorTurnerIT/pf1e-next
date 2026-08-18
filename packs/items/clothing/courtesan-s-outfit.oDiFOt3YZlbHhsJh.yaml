@@ -1,7 +1,7 @@
 _id: oDiFOt3YZlbHhsJh
 _key: '!items!oDiFOt3YZlbHhsJh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cloak-pink.jpg
 name: Courtesan's Outfit
@@ -13,7 +13,7 @@ system:
       normal:
         value: leather
   description:
-    value: >-
+    unidentified: >-
       <p>This outfit includes fine silk or satin garments tailored to complement
       your figure. In addition, the outfit contains a loose shawl or robe with
       several discreet pockets for items such as <em>perfume</em>, massage oils,

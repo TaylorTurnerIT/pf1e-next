@@ -1,12 +1,12 @@
 _id: atfkjcipirfddasq
 _key: '!items!atfkjcipirfddasq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/chest/vest-leather-tattered-white.webp
 name: Swarmsuit
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These heavy and overlapping layers of clothing, coupled with a wide hat
       outfitted with a dense, veil-like netting around its brim makes it all but
       impossible for Diminutive and Fine creatures to make physical contact with

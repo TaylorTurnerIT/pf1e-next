@@ -1,13 +1,13 @@
 _id: qvjahbyatqundcnq
 _key: '!items!qvjahbyatqundcnq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/boots-leather-simple-furred.webp
 name: Snowshoes
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>These high-tension nets of rope or sinew in wooden frames are lashed to
       the feet to spread your weight across the snow, making you much less
       likely to break through the crust and rendering walking much

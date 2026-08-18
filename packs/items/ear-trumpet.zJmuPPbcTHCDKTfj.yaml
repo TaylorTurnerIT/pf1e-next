@@ -1,12 +1,12 @@
 _id: zJmuPPbcTHCDKTfj
 _key: '!items!zJmuPPbcTHCDKTfj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/instruments/megaphone.webp
 name: Ear trumpet
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>By holding this specially crafted ear trumpet to your ear and placing
       the other end against a door or wall, you reduce the DC penalty for
       listening through a door or wall by 5.</p>

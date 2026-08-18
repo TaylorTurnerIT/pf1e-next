@@ -1,12 +1,12 @@
 _id: uiecpzatsjjjntzc
 _key: '!items!uiecpzatsjjjntzc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/daisies-pink.webp
 name: Leechwort
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 3 gp</p>
 
       <p>When dried and ground into a powder, the mottled red-and-gray bark of

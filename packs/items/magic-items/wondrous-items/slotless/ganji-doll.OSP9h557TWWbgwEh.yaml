@@ -1,7 +1,7 @@
 _id: OSP9h557TWWbgwEh
 _key: '!items!OSP9h557TWWbgwEh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/treasure/doll-voodoo.webp
 name: Ganji Doll
@@ -61,7 +61,7 @@ system:
       <p>Craft Wondrous Item, bestow curse, and a piece of the body of the
       humanoid to be affected</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A ganji doll is a fetish tied so intimately to its intended victim that
       good or ill can be done to the target through the doll itself. During the
       item's creation, the creator must choose a humanoid creature to bind the

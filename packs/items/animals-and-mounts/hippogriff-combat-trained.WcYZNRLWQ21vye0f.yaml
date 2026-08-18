@@ -1,14 +1,14 @@
 _id: WcYZNRLWQ21vye0f
 _key: '!items!WcYZNRLWQ21vye0f'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/materials/feather-yellow.webp
 name: Hippogriff (combat trained)
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>Less intelligent and easier to train than griffons, hippogriffs make
       reliable winged mounts. More information about hippogriffs can be found in
       <em>Bestiary 2</em>.</p>

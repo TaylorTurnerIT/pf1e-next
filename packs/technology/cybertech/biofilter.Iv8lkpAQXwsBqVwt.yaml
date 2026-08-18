@@ -1,7 +1,7 @@
 _id: Iv8lkpAQXwsBqVwt
 _key: '!items!Iv8lkpAQXwsBqVwt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/cylinder-blue.webp
 name: Biofilter
@@ -22,7 +22,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.0yDBOWqCLugDCUeW]{Craft Cybertech},
       cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <p>A nanite matrix is installed in the kidneys and liver to help purge the
       body of toxins. A biofilter provides a +4 competence bonus on saving
       throws against disease and poison. In addition, when the user attempts

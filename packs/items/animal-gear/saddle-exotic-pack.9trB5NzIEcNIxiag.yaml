@@ -1,13 +1,13 @@
 _id: 9trB5NzIEcNIxiag
 _key: '!items!9trB5NzIEcNIxiag'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XCkbkkjqiREqRrM6
 img: icons/equipment/waist/belt-buckle-ring-leather-tan.webp
 name: Saddle (exotic, pack)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Saddles are used to support a rider or supplies on a
       mount.</p><p><strong>Pack Saddle</strong>: A pack saddle holds gear and
       supplies, but not a rider. It holds as much gear as the mount can

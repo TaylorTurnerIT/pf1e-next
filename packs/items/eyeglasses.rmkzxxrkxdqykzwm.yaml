@@ -1,12 +1,12 @@
 _id: rmkzxxrkxdqykzwm
 _key: '!items!rmkzxxrkxdqykzwm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/scribal/spectacles-glasses.webp
 name: Eyeglasses
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Also known as spectacles, eyeglasses compensate for poor vision or
       magnify small details.</p>
   equipped: false

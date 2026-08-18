@@ -1,12 +1,12 @@
 _id: cuthceisvorerlyl
 _key: '!items!cuthceisvorerlyl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Incendiary Catalyst
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 40 gp; <b>Weight</b> 1 lb.</p>
 
       <p>Incendiary catalyst can be thrown at a creature as a ranged <em>touch

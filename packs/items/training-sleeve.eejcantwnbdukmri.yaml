@@ -1,12 +1,12 @@
 _id: eejcantwnbdukmri
 _key: '!items!eejcantwnbdukmri'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/leather/leather-buckle-steel-tan.webp
 name: Training Sleeve
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 100 gp; <b>Weight</b> 5 lbs.</p>
 
       <p>This thick, heavily padded sleeve fits over the wearer's arm and serves

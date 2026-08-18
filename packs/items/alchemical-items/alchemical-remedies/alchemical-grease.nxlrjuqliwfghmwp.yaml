@@ -1,7 +1,7 @@
 _id: nxlrjuqliwfghmwp
 _key: '!items!nxlrjuqliwfghmwp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: cAy9ZJ6s0itRwD7c
 img: icons/tools/laboratory/bowl-liquid-black.webp
 name: Alchemical Grease
@@ -21,7 +21,7 @@ system:
   creation:
     dc: 15
   description:
-    value: >-
+    unidentified: >-
       <p>Each pot of this slick black goo has sufficient contents to cover one
       Medium or two Small creatures. If you coat yourself in alchemical grease,
       you gain a +5 <em>alchemical bonus</em> on <em>Escape Artist</em> checks,

@@ -1,7 +1,7 @@
 _id: f6etDinajA9mBqnu
 _key: '!items!f6etDinajA9mBqnu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: 3QoyxChtFEAw4TUj
@@ -10,7 +10,7 @@ img: icons/commodities/cloth/cloth-bolt-gold-red.webp
 name: Occultist's Implement
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This bauble, bit of clothing, or relic has some minor historical
       significance. Though not especially valuable, it’s useful to an occultist,
       who can use it as an implement. Any such item is nonmagical, even if it

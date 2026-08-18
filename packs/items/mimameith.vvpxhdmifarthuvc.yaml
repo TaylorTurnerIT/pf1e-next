@@ -1,12 +1,12 @@
 _id: vvpxhdmifarthuvc
 _key: '!items!vvpxhdmifarthuvc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/flowers/daisies-pink.webp
 name: Mimameith
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 600 gp</p>
 
       <p>The bark of this wide-trunked but relatively squat tree is resistant to

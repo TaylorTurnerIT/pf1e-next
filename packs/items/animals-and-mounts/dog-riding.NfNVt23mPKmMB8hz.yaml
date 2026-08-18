@@ -1,14 +1,14 @@
 _id: NfNVt23mPKmMB8hz
 _key: '!items!NfNVt23mPKmMB8hz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/bones/bone-jaw-teeth-white.webp
 name: Dog, riding
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>This Medium dog is bred for carrying Small riders, and is combat
       trained. Breeders select dogs with strong backs, endurance, and loyal
       dispositions and train them for riding and combat before sale. Reputable

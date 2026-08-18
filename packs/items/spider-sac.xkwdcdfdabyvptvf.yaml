@@ -1,12 +1,12 @@
 _id: xkwdcdfdabyvptvf
 _key: '!items!xkwdcdfdabyvptvf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/material-webbing.webp
 name: Spider Sac
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Despite their name, spider sacs have nothing to do with
       <em>spiders</em> but rather are alchemical devices with a unique delivery
       system. Used for climbing as well as combat, these grayish, gourd-like

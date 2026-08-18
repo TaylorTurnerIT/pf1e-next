@@ -1,7 +1,7 @@
 _id: cyGIfo0XuNxxmh4j
 _key: '!items!cyGIfo0XuNxxmh4j'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/consumables/potions/potion-tube-corked-bubbling-green.webp
 name: Goo Tube
@@ -15,7 +15,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, production lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       none</p><p><strong>Capacity</strong> -; <strong>Usage</strong>
       disposable</p><h3>Description</h3><p>Goo tubes are a form of preserved

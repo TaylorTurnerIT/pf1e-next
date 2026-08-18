@@ -1,12 +1,12 @@
 _id: nmzgaxvydqstysvt
 _key: '!items!nmzgaxvydqstysvt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Light
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Ideal for use in subterranean environments or in combat against
       light-averse creatures, this small kit provides ample alchemical and
       magical sources of illumination. It contains an <em>ioun torch</em>,

@@ -1,12 +1,12 @@
 _id: jbqzkkvrbhtzcsih
 _key: '!items!jbqzkkvrbhtzcsih'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ink, Stink (Arcane)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Most common among ratfolk <em>alchemists</em>, arcane stink ink is used
       to inscribe formulae or spells into formula books and spellbooks. Like
       normal stink ink, the arcane version can only be read by creatures with

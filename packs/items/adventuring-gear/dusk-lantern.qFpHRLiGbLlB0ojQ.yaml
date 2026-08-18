@@ -1,7 +1,7 @@
 _id: qFpHRLiGbLlB0ojQ
 _key: '!items!qFpHRLiGbLlB0ojQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/lantern-bullseye-signal-copper.webp
 name: Dusk lantern
@@ -29,7 +29,7 @@ system:
       sort: 0
       tag: ignite
   description:
-    value: >-
+    unidentified: >-
       <p>This specialized
       @UUID[Compendium.pf1.items.Item.e9tokjwpM4sqNd2I]{bullseye lantern} has a
       ruby lens that covers the original lens, providing a deep crimson hue to

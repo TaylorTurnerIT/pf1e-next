@@ -1,12 +1,12 @@
 _id: ajttarrnkljnmayq
 _key: '!items!ajttarrnkljnmayq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Pyramid Buster's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This kit contains items helpful in navigating the winding corridors of
       pyramids, but is also useful in other crypts and tombs. It contains three
       sticks of <em>chalk</em>, five sheets of <em>parchment</em>, 1 dose of

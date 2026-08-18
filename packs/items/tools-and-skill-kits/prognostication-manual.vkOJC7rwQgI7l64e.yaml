@@ -1,13 +1,13 @@
 _id: vkOJC7rwQgI7l64e
 _key: '!items!vkOJC7rwQgI7l64e'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/sundries/books/book-tooled-gold-brown.webp
 name: Prognostication Manual
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This small but thick booklet contains information on a specific form of
       folk divination, such as cartomancy, cheiromancy, crystallomancy, or
       horoscopy. Using such a book while reading a creature's fortune reduces

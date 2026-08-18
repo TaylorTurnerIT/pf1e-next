@@ -1,12 +1,12 @@
 _id: KKVx0R4EH17PZonh
 _key: '!items!KKVx0R4EH17PZonh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/gems/pearl-brown.webp
 name: Ball (10 in)
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This ball may be an inflated animal bladder, carved from light wood,
       fabric stuffed with cloth or plant fiber and sewn shut.</p>
   equipped: false

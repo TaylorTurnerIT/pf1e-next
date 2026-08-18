@@ -31,7 +31,7 @@ system:
       uses:
         cost: '1'
   description:
-    value: >-
+    unidentified: >-
       <p>A candle dimly illuminates a small area, increasing the light level in
       a 5-foot radius by one step (darkness becomes dim light and dim light
       becomes normal light). A candle cannot increase the light level above

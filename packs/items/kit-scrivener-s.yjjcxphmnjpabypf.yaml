@@ -1,12 +1,12 @@
 _id: yjjcxphmnjpabypf
 _key: '!items!yjjcxphmnjpabypf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Scrivener's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 2 gp; <b>Weight</b> 1 lb.</p>
 
       <p>This soft leather case contains a vial for holding ink, an ink pen,

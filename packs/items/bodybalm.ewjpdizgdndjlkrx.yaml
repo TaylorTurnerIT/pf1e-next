@@ -1,12 +1,12 @@
 _id: ewjpdizgdndjlkrx
 _key: '!items!ewjpdizgdndjlkrx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/materials/bowl-powder-gold.webp
 name: Bodybalm
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>When this pungent yellow powder is boiled in water and given to a
       creature to drink, it provides the attending healer a +5 <em>alchemical
       bonus</em> on <em>Heal</em> checks for providing long-term care, treating

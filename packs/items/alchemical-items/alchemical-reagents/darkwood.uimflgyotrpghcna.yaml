@@ -1,13 +1,13 @@
 _id: uimflgyotrpghcna
 _key: '!items!uimflgyotrpghcna'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: sXr3Mi0JygaDjcGT
 img: icons/commodities/wood/kindling-sticks-brown.webp
 name: Darkwood
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>The bark of the darkwood tree is useful in numerous alchemical
       applications, especially those that require a light but strong
       foundation.</p><h3>Alchemical Power

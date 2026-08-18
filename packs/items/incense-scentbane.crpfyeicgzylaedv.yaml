@@ -1,12 +1,12 @@
 _id: crpfyeicgzylaedv
 _key: '!items!crpfyeicgzylaedv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Incense, Scentbane
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Scentbane incense is a form of <em>smokestick</em> that also blocks
       most scents. As long as the smoke lasts, creatures with the <em>scent</em>
       special ability must make <em>Perception</em> checks, opposed by the

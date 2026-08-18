@@ -1,13 +1,13 @@
 _id: imjzvhkbuulcbype
 _key: '!items!imjzvhkbuulcbype'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/cuffs-shackles-tan.webp
 name: Fetters, common
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Fetters are manacles fitted around the ankles rather than the wrists,
       and use the same rules for breaking, escape, and cost relative to size. A
       creature in fetters is <em>entangled</em> and can only move at half speed.

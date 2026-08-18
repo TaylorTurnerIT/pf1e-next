@@ -1,7 +1,7 @@
 _id: 2rDdqODASJmbq7WP
 _key: '!items!2rDdqODASJmbq7WP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: TQir6rREbQbhFUtK
 img: systems/pf1/icons/items/equipment/cloak-plain.jpg
 name: Cloak of Resistance +3
@@ -30,7 +30,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.g8j278xcu2s1zlwy]{resistance}, creator's
       caster level must be at least three times the cloak's bonus</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This garment offers magic protection in the form of a +1 to +5
       <em>resistance bonus</em> on all saving throws (<em>Fortitude</em>,
       <em>Reflex</em>, and <em>Will</em>).</p>

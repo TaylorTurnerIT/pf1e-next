@@ -1,7 +1,7 @@
 _id: wiufrzfxrmcoudhz
 _key: '!items!wiufrzfxrmcoudhz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: hN7XSgK640IpD3iM
 img: icons/commodities/metal/clasp-steel-green.webp
 name: Armor Truss
@@ -20,7 +20,7 @@ system:
       name: Prepare armor
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>This collection of flexible strips of wood, durable shims, and thin
       cords allows you to prop open the buckles, padding, and plates of armor
       for easy entry. If you take at least 15 minutes preparing an empty suit of

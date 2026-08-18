@@ -1,7 +1,7 @@
 _id: Jf9pz2BAVihfuEPo
 _key: '!items!Jf9pz2BAVihfuEPo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: tfzw8qvCDCdcwsgT
 img: icons/equipment/head/helm-barbute-horned-glowing.webp
 name: Neurocam
@@ -33,7 +33,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, cybernetics lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       head</p><p><strong>Capacity</strong> 1; <strong>Usage</strong>
       disposable</p><h3>Description</h3><p>A neurocam consists of a strange

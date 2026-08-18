@@ -1,7 +1,7 @@
 _id: 36T21DWohiHCTXUQ
 _key: '!items!36T21DWohiHCTXUQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/laboratory/bowl-powder-purple.webp
 name: Spirit Revivification Incense
@@ -15,7 +15,7 @@ system:
       value: 400
     description: <p>Craft Wondrous Item, heal</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This stick of incense is coated in the ectoplasmic residue of slain
       spirits. A spiritualist can burn the incense as part of her ritual to
       manifest her phantom, in which case the manifested phantom returns with

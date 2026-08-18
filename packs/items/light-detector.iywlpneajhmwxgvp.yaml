@@ -1,12 +1,12 @@
 _id: iywlpneajhmwxgvp
 _key: '!items!iywlpneajhmwxgvp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/lights/lantern-iron-yellow.webp
 name: Light Detector
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This hand-sized metal plate is covered with a thin layer of
       light-sensitive transparent paste. If exposed to light, the paste darkens
       and becomes opaque, depending on the amount of light. Bright light causes

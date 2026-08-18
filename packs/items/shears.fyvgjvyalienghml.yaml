@@ -6,7 +6,7 @@ img: systems/pf1/icons/items/inventory/dice.jpg
 name: Shears
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>Small- <b>Weight</b> 1/2 lb. <b>Price</b> 5 sp; Lopping- <b>Weight</b>
       8 lbs. <b>Price</b> 3 gp; Adamantine- <b>Weight</b> 8 lbs. <b>Price</b>
       3,003 gp</p>

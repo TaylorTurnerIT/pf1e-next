@@ -1,7 +1,7 @@
 _id: ykmiPCl7EeyXklY4
 _key: '!items!ykmiPCl7EeyXklY4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/magic/water/barrier-ice-shield.webp
 name: Force field (blue)
@@ -38,7 +38,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.u9wRB7bsYgX0jCdk]{Craft Technological
       Item}, graviton lab</p>
   description:
-    value: >-
+    unidentified: >-
       <h3>Statistics</h3><p><strong>Slot</strong>
       wrist</p><p><strong>Capacity</strong> varies; <strong>Usage</strong> 1
       charge/minute</p><h3>Description</h3><p>Force fields are powered by a

@@ -1,12 +1,12 @@
 _id: atbwrtnbcpflqyrt
 _key: '!items!atbwrtnbcpflqyrt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Pathfinder's
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 12 gp; <b>Weight</b> 22 lbs.</p>
 
       <p>This kit consists of a <em>backpack</em>, a <em>bedroll</em>, a

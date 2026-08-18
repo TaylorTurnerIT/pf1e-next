@@ -1,12 +1,12 @@
 _id: jvnlfptrftfhlkkp
 _key: '!items!jvnlfptrftfhlkkp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/tools/navigation/map-chart-tan.webp
 name: Map
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>A geographically relevant map grants a user a +1 <em>circumstance
       bonus</em> on <em>Survival</em> checks made to navigate in the wilderness.
       It also can be used to grant the same bonus on <em>Knowledge</em>

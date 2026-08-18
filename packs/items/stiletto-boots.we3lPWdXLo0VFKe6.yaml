@@ -1,12 +1,12 @@
 _id: we3lPWdXLo0VFKe6
 _key: '!items!we3lPWdXLo0VFKe6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/equipment/feet/boots-plate-pointed.webp
 name: Stiletto boots
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><strong>Category</strong> Clothing</p><p>The most ostentatious and
       impractical of footwear, the tall heel attached to these boots adds
       several inches to your height. This type of boot is popular among Chelish

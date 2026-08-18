@@ -1,7 +1,7 @@
 _id: qAbTiB9oqB6D5kWX
 _key: '!items!qAbTiB9oqB6D5kWX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-leather-stitched-brown.webp
 name: Bag of Holding, Giant (Type V)
@@ -17,7 +17,7 @@ system:
       <p>@UUID[Compendium.pf1.feats.Item.tD76K8QGco9scT0r]{Craft Wondrous Item},
       @UUID[Compendium.pf1.spells.Item.d6lfhyonb3ewpjt4]{secret chest}</p>
   description:
-    value: >-
+    unidentified: >-
       <p>This appears to be a rugged leather sack about 4 feet by 6 feet in
       size. It functions exactly the same as other types of
       @UUID[Compendium.pf1.items.Item.K1PJo4dWwVcYbTp7]{bags of holding}, but

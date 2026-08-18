@@ -1,14 +1,14 @@
 _id: cb28JvrUwP62m1i1
 _key: '!items!cb28JvrUwP62m1i1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/wing-bat-pink.webp
 name: Dire Bat, riding (combat trained)
 system:
   carried: false
   description:
-    value: >-
+    unidentified: >-
       <p>These feral beasts are all but untamable, and are typically only sought
       out by violent brawlers or cruel lords, either for brutish protection or
       to pit against equally vicious creatures in violent animal fights. At the

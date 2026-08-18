@@ -1,12 +1,12 @@
 _id: jrdrvgdrheqbihvz
 _key: '!items!jrdrvgdrheqbihvz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/consumables/potions/potion-bottle-corked-white.webp
 name: Defoliant
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This milky fluid can be mixed with water to quickly kill light and
       medium vegetation. One flask of defoliant kills light brush and small
       trees in 50 5-foot squares. Light vegetation (anything but trees) dies

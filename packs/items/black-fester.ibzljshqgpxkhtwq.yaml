@@ -1,12 +1,12 @@
 _id: ibzljshqgpxkhtwq
 _key: '!items!ibzljshqgpxkhtwq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Black Fester
 system:
   description:
-    value: >-
+    unidentified: >-
       <p>This black paste is often applied on <em>orc</em> weapons before going
       on raids to stymie an enemy's healing magic. Like a poison, black fester
       stays on a weapon until the first time it strikes an opponent. It remains

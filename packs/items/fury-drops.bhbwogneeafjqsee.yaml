@@ -1,12 +1,12 @@
 _id: bhbwogneeafjqsee
 _key: '!items!bhbwogneeafjqsee'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/potions/unique-7.jpg
 name: Fury Drops
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 50 gp; <b>Weight</b> -</p>
 
       <p>Anointing a creature's eyes with a dose of fury drops causes it to

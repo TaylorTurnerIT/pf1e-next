@@ -1,12 +1,12 @@
 _id: gtwonlvknrijuisz
 _key: '!items!gtwonlvknrijuisz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/bones/bone-jaw-white.webp
 name: Poison Caps
 system:
   description:
-    value: >-
+    unidentified: >-
       <p><b>Price</b> 25 gp; <b>Weight</b> 1/2 lb.</p>
 
       <p>These small rubber cones attach to a creature's fangs and allow it to

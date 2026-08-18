@@ -1,7 +1,7 @@
 _id: p3A1lmYFPjbujRzw
 _key: '!items!p3A1lmYFPjbujRzw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: PI7uxv6NWE1RX7B8
@@ -12,7 +12,7 @@ system:
     school: trs
   cl: 5
   description:
-    value: >-
+    unidentified: >-
       <p>This shimmering paste-like substance can be applied to a weapon as a
       <em>standard action</em>. It gives the weapon the properties of
       <em>alchemical silver</em> for 1 hour, replacing the properties of any

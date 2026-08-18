@@ -1,7 +1,7 @@
 _id: NSCUPBTATyMUTWei
 _key: '!items!NSCUPBTATyMUTWei'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/robe-layered-teal.webp
 name: Silk kimono
@@ -19,7 +19,7 @@ system:
         +[[2]] circumstance to appear as a geisha, noble, or other high standing
         member of Minkai society
   description:
-    value: >-
+    unidentified: >-
       <p>This exquisite silken garment is vitally important formal wear for
       certain social roles in many Tian cultures, including Minkai. Properly
       donning a kimono requires assistance and a successful DC 15 Knowledge

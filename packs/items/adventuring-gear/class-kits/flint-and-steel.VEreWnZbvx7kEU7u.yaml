@@ -1,7 +1,7 @@
 _id: VEreWnZbvx7kEU7u
 _key: '!items!VEreWnZbvx7kEU7u'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: xHQnf15yV6edm5lz
@@ -20,7 +20,7 @@ system:
       name: Light any fire
       sort: 0
   description:
-    value: >-
+    unidentified: >-
       <p>Lighting a <em>torch</em> with a <em>flint and steel</em> is a
       full-round action. Lighting any other fire with them takes at least that
       long.</p>
