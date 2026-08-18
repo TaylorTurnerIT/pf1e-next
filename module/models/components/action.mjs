@@ -448,6 +448,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
 
       // @since PF1 vNEXT
+      if (source.areaTemplate.area) {
+        source.areaTemplate.expansion ??= source.areaTemplate.area;
+      }
+
       switch (mt.type) {
         case "ray":
           mt.type = "line";
