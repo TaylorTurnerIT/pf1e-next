@@ -1,7 +1,7 @@
 _id: d3mtqenonzsc8qzp
 _key: '!items!d3mtqenonzsc8qzp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Siege Scatter
@@ -16,12 +16,12 @@ system:
           cost: 3
           type: action
       area: 50-ft.-radius spread
-      duration:
-        units: inst
-      measureTemplate:
-        area: spread
+      areaTemplate:
+        expansion: spread
         size: '50'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: long

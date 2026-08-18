@@ -1,7 +1,7 @@
 _id: o3lkcnlt91matmbb
 _key: '!items!o3lkcnlt91matmbb'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Terraform
@@ -14,16 +14,16 @@ system:
         unchained:
           type: hour
       area: 100-foot-radius emanation, centered on you
-      duration:
-        units: spec
-        value: 1 day/level (see text)
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '100'
         type: circle
+      duration:
+        units: spec
+        value: 1 day/level (see text)
       name: Use
       range:
         units: ft

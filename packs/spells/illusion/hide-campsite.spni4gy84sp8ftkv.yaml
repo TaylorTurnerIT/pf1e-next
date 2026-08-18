@@ -1,7 +1,7 @@
 _id: spni4gy84sp8ftkv
 _key: '!items!spni4gy84sp8ftkv'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Hide Campsite
@@ -17,13 +17,13 @@ system:
           cost: 10
           type: minute
       area: one 20-ft. cube
+      areaTemplate:
+        size: '20'
+        type: rectangle
       duration:
         dismiss: true
         units: hour
         value: 2 * @cl
-      measureTemplate:
-        size: '20'
-        type: rect
       name: Use
       range:
         units: close

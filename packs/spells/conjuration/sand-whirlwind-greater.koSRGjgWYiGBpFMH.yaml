@@ -1,7 +1,7 @@
 _id: koSRGjgWYiGBpFMH
 _key: '!items!koSRGjgWYiGBpFMH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Sand Whirlwind, Greater
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '10'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '10'
-        type: circle
       name: Use
       range:
         units: medium

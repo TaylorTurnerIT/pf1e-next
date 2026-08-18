@@ -1,7 +1,7 @@
 _id: I9IPRFE4DBooAKoy
 _key: '!items!I9IPRFE4DBooAKoy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/sundries/documents/document-symbol-person-brown.webp
 name: Kikuya's Sensu
 system:
@@ -52,16 +52,16 @@ system:
           cost: 2
           type: action
       area: creatures in a 20-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       description: <p>@Embed[Compendium.pf1.spells.Item.6orhthk4g27rncuu inline=true]</p>
       duration:
         concentration: true
         units: spec
         value: concentration, up to 1 round/level
       img: icons/magic/holy/meditation-chi-focus-blue.webp
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Use Calm Emotions
       range:
         units: medium

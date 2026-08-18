@@ -1,7 +1,7 @@
 _id: be88e90guqbi1q1z
 _key: '!items!be88e90guqbi1q1z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/control/fear-fright-monster-grin-red-orange.webp
 name: Fear
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
-      duration:
-        units: spec
-        value: 1 round/level or 1 round; see text
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '30'
         type: cone
+      duration:
+        units: spec
+        value: 1 round/level or 1 round; see text
       name: Use
       range:
         units: ft

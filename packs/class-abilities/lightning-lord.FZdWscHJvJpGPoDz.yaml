@@ -1,7 +1,7 @@
 _id: FZdWscHJvJpGPoDz
 _key: '!items!FZdWscHJvJpGPoDz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/lighting-sky-3.jpg
 name: Lightning Lord
 system:
@@ -14,11 +14,11 @@ system:
         unchained:
           cost: 2
           type: action
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '15'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

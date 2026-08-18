@@ -1,7 +1,7 @@
 _id: k8va0g2bqb8w31q6
 _key: '!items!k8va0g2bqb8w31q6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/control/control-influence-puppet.webp
 name: Castigate, Mass
@@ -15,12 +15,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: spec
         value: 1 round/level or 1 round; see text
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: medium

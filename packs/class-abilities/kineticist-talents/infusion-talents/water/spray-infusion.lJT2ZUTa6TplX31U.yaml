@@ -1,7 +1,7 @@
 _id: lJT2ZUTa6TplX31U
 _key: '!items!lJT2ZUTa6TplX31U'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kHv7NTNPqrfHVGpw
 img: systems/pf1/icons/spells/ice-blue-2.jpg
 name: Spray Infusion
@@ -15,7 +15,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
+      areaTemplate:
         size: '30'
         type: cone
       name: Use

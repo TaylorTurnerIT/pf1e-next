@@ -1,7 +1,7 @@
 _id: 4wl3M4JRW3XUlC9l
 _key: '!items!4wl3M4JRW3XUlC9l'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/grand-violet.jpg
 name: Unholy water
@@ -18,6 +18,10 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        color: '#d400ff'
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 2d4
@@ -25,10 +29,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        color: '#d400ff'
-        size: '5'
-        type: circle
       name: Throw
       range:
         maxIncrements: 5

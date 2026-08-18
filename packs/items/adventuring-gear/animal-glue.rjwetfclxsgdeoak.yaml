@@ -13,12 +13,12 @@ system:
         type: special
         unchained:
           type: special
+      areaTemplate:
+        size: '5'
+        type: rectangle
       duration:
         units: minute
         value: '1'
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Glue large area
       sort: 0
       uses:

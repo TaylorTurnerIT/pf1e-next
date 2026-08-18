@@ -1,7 +1,7 @@
 _id: 1kwmd162fumjm5bj
 _key: '!items!1kwmd162fumjm5bj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Fester, Mass
@@ -15,12 +15,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: spec
         value: 1 round/level or 1 round; see text
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

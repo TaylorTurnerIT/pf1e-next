@@ -1,7 +1,7 @@
 _id: 6RNFx1jzn5VdEZmA
 _key: '!items!6RNFx1jzn5VdEZmA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: Vs4WiNGamVNMEEZI
@@ -19,11 +19,11 @@ system:
         type: attack
         unchained:
           type: attack
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '5'
         type: circle
+      duration:
+        units: inst
       name: Throw
       range:
         maxIncrements: 5

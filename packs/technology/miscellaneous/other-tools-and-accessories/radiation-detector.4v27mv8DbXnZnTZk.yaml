@@ -1,7 +1,7 @@
 _id: 4v27mv8DbXnZnTZk
 _key: '!items!4v27mv8DbXnZnTZk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/detonator-timer.webp
 name: Radiation detector
@@ -14,12 +14,12 @@ system:
         unchained:
           type: action
       area: 120-foot-radius
+      areaTemplate:
+        size: '120'
+        type: circle
       duration:
         units: hour
         value: '1'
-      measureTemplate:
-        size: '120'
-        type: circle
       name: Use
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: FHquac6fZEAhUy0q
 _key: '!items!FHquac6fZEAhUy0q'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/four-mirror.PNG
 name: Ghost Mirror Armor
@@ -15,18 +15,18 @@ system:
           cost: 2
           type: action
       area: cone-shaped emanation
-      description: <p>@Embed[Compendium.pf1.spells.Item.1hjxxr3k62rcpb5c inline=true]</p>
-      duration:
-        units: minute
-        value: '10'
-      img: icons/magic/death/undead-skeleton-worn-blue.webp
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '30'
         type: cone
+      description: <p>@Embed[Compendium.pf1.spells.Item.1hjxxr3k62rcpb5c inline=true]</p>
+      duration:
+        units: minute
+        value: '10'
+      img: icons/magic/death/undead-skeleton-worn-blue.webp
       name: Cast Deathward
       range:
         units: ft

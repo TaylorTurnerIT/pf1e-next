@@ -1,7 +1,7 @@
 _id: Ktda1hno3geFi4j8
 _key: '!items!Ktda1hno3geFi4j8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/feats/alignment-channel.jpg
 name: Channel Energy (WAR)
 system:
@@ -15,6 +15,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (floor((@class.unlevel + 1) / 3))d6
@@ -22,13 +29,6 @@ system:
               - positive
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Positive - Heal living
       range:
         units: ft
@@ -46,6 +46,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (floor((@class.unlevel + 1) / 3))d6
@@ -54,13 +61,6 @@ system:
       duration:
         units: inst
       img: icons/magic/unholy/strike-body-explode-disintegrate.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Negative - Harm living
       range:
         units: ft
@@ -82,6 +82,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (floor((@class.unlevel + 1) / 3))d6
@@ -90,13 +97,6 @@ system:
       duration:
         units: inst
       img: icons/magic/death/undead-skeleton-fire-green.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Negative - Heal undead
       range:
         units: ft
@@ -114,6 +114,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (floor((@class.unlevel + 1) / 3))d6
@@ -122,13 +129,6 @@ system:
       duration:
         units: inst
       img: icons/magic/death/projectile-skull-fire-orange.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Positive - Harm undead
       range:
         units: ft

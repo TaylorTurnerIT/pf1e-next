@@ -1,7 +1,7 @@
 _id: 07adg3f6f6lu8jz5
 _key: '!items!07adg3f6f6lu8jz5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Tactical Formation
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: up to one creature/level, no two of which may be more than 30 ft. apart
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: minute
         value: 10 * @cl
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

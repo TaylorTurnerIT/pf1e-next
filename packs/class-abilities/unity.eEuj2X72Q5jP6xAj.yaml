@@ -1,7 +1,7 @@
 _id: eEuj2X72Q5jP6xAj
 _key: '!items!eEuj2X72Q5jP6xAj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_03.jpg
 name: Unity
 system:
@@ -13,11 +13,11 @@ system:
         type: immediate
         unchained:
           type: reaction
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '30'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: personal

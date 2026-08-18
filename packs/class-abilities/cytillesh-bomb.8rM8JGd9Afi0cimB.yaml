@@ -1,7 +1,7 @@
 _id: 8rM8JGd9Afi0cimB
 _key: '!items!8rM8JGd9Afi0cimB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/control/silhouette-aura-energy.webp
 name: Cytillesh Bomb
 system:
@@ -20,6 +20,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d4
@@ -32,9 +35,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:

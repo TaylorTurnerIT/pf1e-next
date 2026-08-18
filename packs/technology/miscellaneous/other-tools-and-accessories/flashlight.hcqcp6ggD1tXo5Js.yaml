@@ -1,7 +1,7 @@
 _id: hcqcp6ggD1tXo5Js
 _key: '!items!hcqcp6ggD1tXo5Js'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/magic/light/circle-window-clock-blue.webp
 name: Flashlight
@@ -14,16 +14,16 @@ system:
         unchained:
           type: action
       area: 60-foot cone
-      duration:
-        units: hour
-        value: '8'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '60'
         type: cone
+      duration:
+        units: hour
+        value: '8'
       name: Use
       sort: 0
   creation:

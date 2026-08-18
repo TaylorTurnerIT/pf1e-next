@@ -1,7 +1,7 @@
 _id: zp2xsm4fdwfbw55k
 _key: '!items!zp2xsm4fdwfbw55k'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/control/control-influence-puppet.webp
 name: Tactical Acumen
@@ -18,13 +18,13 @@ system:
       area: >-
         The caster and all allies within a 30-ft.-radius burst, centered on the
         caster
+      areaTemplate:
+        size: '30'
+        type: circle
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Use
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: dy9heupz99aivfrr
 _key: '!items!dy9heupz99aivfrr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: systems/pf1/icons/skills/ice_02.jpg
 name: Ice Spears
@@ -38,6 +38,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: rectangle
       attackName: Trip
       damage:
         parts:
@@ -55,9 +58,6 @@ system:
           count: floor(@cl / 4) - 1
           label: 'Ice Spear #{0}'
         type: custom
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Spears
       range:
         units: close

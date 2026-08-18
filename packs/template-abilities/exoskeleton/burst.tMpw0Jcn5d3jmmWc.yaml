@@ -1,7 +1,7 @@
 _id: tMpw0Jcn5d3jmmWc
 _key: '!items!tMpw0Jcn5d3jmmWc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: qj4roBOShMwyBzTp
 img: icons/magic/air/fog-gas-smoke-dense-brown.webp
 name: Burst
@@ -15,12 +15,12 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '5'
+        type: rectangle
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Use
       save:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod

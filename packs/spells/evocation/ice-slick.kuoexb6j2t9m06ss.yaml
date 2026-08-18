@@ -1,7 +1,7 @@
 _id: kuoexb6j2t9m06ss
 _key: '!items!kuoexb6j2t9m06ss'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Ice Slick
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 5-ft.-radius burst
+      areaTemplate:
+        size: '5'
+        type: circle
       duration:
         units: spec
         value: instantaneous (see text)
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Use
       range:
         units: close

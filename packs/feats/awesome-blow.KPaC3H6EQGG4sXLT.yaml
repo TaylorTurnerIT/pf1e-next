@@ -1,7 +1,7 @@
 _id: KPaC3H6EQGG4sXLT
 _key: '!items!KPaC3H6EQGG4sXLT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/blue_27.jpg
 name: Awesome Blow
 system:
@@ -19,6 +19,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#ffffff'
+        size: '10'
+        type: line
       damage:
         parts:
           - formula: sizeRoll(1, 4, @size)
@@ -26,10 +30,6 @@ system:
               - bludgeoning
       duration:
         units: inst
-      measureTemplate:
-        color: '#ffffff'
-        size: '10'
-        type: ray
       name: Use
       range:
         units: melee

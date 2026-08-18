@@ -1,7 +1,7 @@
 _id: auqa5b0x0een6jcm
 _key: '!items!auqa5b0x0een6jcm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-green.webp
 name: Trace Teleport
@@ -15,12 +15,12 @@ system:
           cost: 3
           type: action
       area: 40-ft.-radius emanation centered on you
+      areaTemplate:
+        size: '40'
+        type: circle
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '40'
-        type: circle
       name: Study point of origin or termination
       range:
         units: ft
@@ -34,16 +34,16 @@ system:
           cost: 2
           type: action
       area: 40-ft.-radius emanation centered on you
-      duration:
-        units: minute
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '40'
         type: circle
+      duration:
+        units: minute
+        value: '@cl'
       name: Use
       range:
         units: ft

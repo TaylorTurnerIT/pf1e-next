@@ -1,7 +1,7 @@
 _id: ow4t1zox6dtybgji
 _key: '!items!ow4t1zox6dtybgji'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Silence
@@ -18,13 +18,13 @@ system:
       area: >-
         20-ft.-radius emanation centered on a creature, object, or point in
         space
+      areaTemplate:
+        size: '20'
+        type: circle
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Use
       range:
         units: long

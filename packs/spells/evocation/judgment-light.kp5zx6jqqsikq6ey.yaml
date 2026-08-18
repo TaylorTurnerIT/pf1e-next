@@ -1,7 +1,7 @@
 _id: kp5zx6jqqsikq6ey
 _key: '!items!kp5zx6jqqsikq6ey'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Judgment Light
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius burst
+      areaTemplate:
+        expansion: burst
+        size: '30'
+        type: circle
       duration:
         units: spec
         value: instantaneous, see text
-      measureTemplate:
-        area: burst
-        size: '30'
-        type: circle
       name: Use
       range:
         units: personal

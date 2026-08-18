@@ -1,7 +1,7 @@
 _id: a5gcbpwfhu4hh5ic
 _key: '!items!a5gcbpwfhu4hh5ic'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/earth/explosion-lava-stone-yellow.webp
 name: Earthquake
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 80-ft.-radius spread (S)
+      areaTemplate:
+        expansion: spread
+        size: '80'
+        type: circle
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        area: spread
-        size: '80'
-        type: circle
       name: Use
       range:
         units: long

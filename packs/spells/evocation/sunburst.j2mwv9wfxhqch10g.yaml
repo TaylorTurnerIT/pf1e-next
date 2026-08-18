@@ -1,7 +1,7 @@
 _id: j2mwv9wfxhqch10g
 _key: '!items!j2mwv9wfxhqch10g'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/explosion-star-glow-orange.webp
 name: Sunburst
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: 80-ft.-radius burst
+      areaTemplate:
+        color: '#fa9e00'
+        size: '80'
+        type: circle
       damage:
         parts:
           - formula: 6d6
@@ -23,10 +27,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        color: '#fa9e00'
-        size: '80'
-        type: circle
       name: Use
       range:
         units: long

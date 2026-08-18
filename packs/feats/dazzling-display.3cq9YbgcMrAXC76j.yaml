@@ -1,7 +1,7 @@
 _id: 3cq9YbgcMrAXC76j
 _key: '!items!3cq9YbgcMrAXC76j'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/feats/dazzling-display.jpg
 name: Dazzling Display
 system:
@@ -13,7 +13,7 @@ system:
         unchained:
           cost: 3
           type: action
-      measureTemplate:
+      areaTemplate:
         size: '30'
         type: circle
       name: Use

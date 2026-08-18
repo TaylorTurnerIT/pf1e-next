@@ -1,7 +1,7 @@
 _id: 14chms7xurvi85x9
 _key: '!items!14chms7xurvi85x9'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/creatures/birds/raptor-owl-flying-moon.webp
 name: Owl's Wisdom, Mass
@@ -15,12 +15,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

@@ -1,7 +1,7 @@
 _id: zwUHrTqbHjhreYFo
 _key: '!items!zwUHrTqbHjhreYFo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Breath Weapon (ORA)
 system:
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 60-foot line
+      areaTemplate:
+        size: '60'
+        type: line
       damage:
         parts:
           - formula: (max(1, floor(@class.unlevel / 2)))d6
-      measureTemplate:
-        size: '60'
-        type: ray
       name: Line
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod
@@ -37,12 +37,12 @@ system:
           cost: 2
           type: action
       area: 30-foot cone
+      areaTemplate:
+        size: '30'
+        type: cone
       damage:
         parts:
           - formula: (max(1, floor(@class.unlevel / 2)))d6
-      measureTemplate:
-        size: '30'
-        type: cone
       name: Cone
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod

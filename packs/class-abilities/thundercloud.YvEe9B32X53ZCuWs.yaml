@@ -1,7 +1,7 @@
 _id: YvEe9B32X53ZCuWs
 _key: '!items!YvEe9B32X53ZCuWs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/fog-blue-2.jpg
 name: Thundercloud
 system:
@@ -14,6 +14,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: 2d6
@@ -22,9 +25,6 @@ system:
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Use
       sort: 0
   associations:

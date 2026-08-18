@@ -1,7 +1,7 @@
 _id: bU5ry2F5WAKhacZI
 _key: '!items!bU5ry2F5WAKhacZI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: abSp08elNrsecBYc
 img: icons/equipment/back/mantle-collared-leather.webp
 name: Wrathful Mantle
@@ -13,15 +13,15 @@ system:
         type: swift
         unchained:
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 2d8
             types:
               - force
       img: icons/equipment/back/mantle-collared-leather.webp
-      measureTemplate:
-        size: '5'
-        type: circle
       name: End effect
       sort: 0
       target:

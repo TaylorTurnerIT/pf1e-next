@@ -1,7 +1,7 @@
 _id: t8591zpp68cvxibv
 _key: '!items!t8591zpp68cvxibv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-green.webp
 name: Domination Link
@@ -16,18 +16,18 @@ system:
           cost: 2
           type: action
       area: cone-shaped emanation
-      duration:
-        concentration: true
-        dismiss: true
-        units: spec
-        value: concentration, up to 1 min./level
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '60'
         type: cone
+      duration:
+        concentration: true
+        dismiss: true
+        units: spec
+        value: concentration, up to 1 min./level
       name: Use
       range:
         units: ft

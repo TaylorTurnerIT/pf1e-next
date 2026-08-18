@@ -1,7 +1,7 @@
 _id: lmkfribudweixchx
 _key: '!items!lmkfribudweixchx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: cAy9ZJ6s0itRwD7c
 img: icons/consumables/potions/potion-flask-corked-yellow.webp
 name: Ambrosia (vial)
@@ -18,6 +18,10 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        color: '#00cfeb'
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 2d4
@@ -25,10 +29,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        color: '#00cfeb'
-        size: '5'
-        type: circle
       name: Throw as holy water
       range:
         maxIncrements: 5

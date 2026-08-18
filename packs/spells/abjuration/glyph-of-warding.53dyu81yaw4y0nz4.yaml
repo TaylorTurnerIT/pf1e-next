@@ -1,7 +1,7 @@
 _id: 53dyu81yaw4y0nz4
 _key: '!items!53dyu81yaw4y0nz4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Glyph of Warding
@@ -17,13 +17,13 @@ system:
           cost: 10
           type: minute
       area: object touched or up to 5 sq. ft./level
+      areaTemplate:
+        size: 5 * @cl
+        type: rectangle
       duration:
         dismiss: true
         units: spec
         value: permanent until discharged
-      measureTemplate:
-        size: 5 * @cl
-        type: rect
       name: Square
       range:
         units: touch

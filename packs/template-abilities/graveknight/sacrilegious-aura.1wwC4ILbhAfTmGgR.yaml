@@ -1,7 +1,7 @@
 _id: 1wwC4ILbhAfTmGgR
 _key: '!items!1wwC4ILbhAfTmGgR'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: cSS1xBWfm5bSmruR
 img: icons/magic/death/skull-flames-white-blue.webp
 name: Sacrilegious Aura
@@ -15,7 +15,7 @@ system:
         unchained:
           type: nonaction
       area: 30-foot radius emanation
-      measureTemplate:
+      areaTemplate:
         size: '30'
         type: circle
       name: Use

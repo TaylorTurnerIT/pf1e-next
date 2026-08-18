@@ -1,7 +1,7 @@
 _id: zbfsxv8lw6n8kxbh
 _key: '!items!zbfsxv8lw6n8kxbh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Invisibility Bubble, Giant
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius emanation centered on the touched creature's space
-      duration:
-        dismiss: true
-        units: minute
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '10'
         type: circle
+      duration:
+        dismiss: true
+        units: minute
+        value: '@cl'
       name: Use
       range:
         units: touch

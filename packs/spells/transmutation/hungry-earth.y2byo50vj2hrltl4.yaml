@@ -1,7 +1,7 @@
 _id: y2byo50vj2hrltl4
 _key: '!items!y2byo50vj2hrltl4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Hungry Earth
@@ -15,13 +15,13 @@ system:
           cost: 2
           type: action
       area: 20-foot-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Use
       range:
         units: medium

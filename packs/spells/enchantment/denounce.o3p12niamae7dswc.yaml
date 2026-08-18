@@ -1,7 +1,7 @@
 _id: o3p12niamae7dswc
 _key: '!items!o3p12niamae7dswc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/control/control-influence-puppet.webp
 name: Denounce
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius burst
+      areaTemplate:
+        size: '30'
+        type: circle
       duration:
         units: hour
         value: '@cl'
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Use
       range:
         units: close

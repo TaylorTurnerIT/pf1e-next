@@ -1,7 +1,7 @@
 _id: 8rf2ucrtzmxooyw6
 _key: '!items!8rf2ucrtzmxooyw6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Lunar Veil
@@ -16,15 +16,15 @@ system:
           cost: 2
           type: action
       area: 120-ft.-radius emanation
-      duration:
-        units: minute
-        value: 10 * @cl
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '120'
         type: circle
+      duration:
+        units: minute
+        value: 10 * @cl
       name: Use
       range:
         units: long

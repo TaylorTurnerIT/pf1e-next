@@ -1,7 +1,7 @@
 _id: 0mt9mso6wdhfafpo
 _key: '!items!0mt9mso6wdhfafpo'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/water/orb-ice-glow.webp
 name: Polar Midnight
@@ -15,6 +15,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#76aab7'
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: 5d6
@@ -24,10 +28,6 @@ system:
         units: round
         value: '@cl'
       effect: 30-ft. spread
-      measureTemplate:
-        color: '#76aab7'
-        size: '30'
-        type: circle
       name: Use
       notes:
         footer:

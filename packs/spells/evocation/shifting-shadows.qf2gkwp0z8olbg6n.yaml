@@ -1,7 +1,7 @@
 _id: qf2gkwp0z8olbg6n
 _key: '!items!qf2gkwp0z8olbg6n'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Shifting Shadows
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius emanation centered on a point in space
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '20'
         type: circle
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
       name: Use
       range:
         units: medium

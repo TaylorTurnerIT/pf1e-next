@@ -1,7 +1,7 @@
 _id: co28xtj01acamq9z
 _key: '!items!co28xtj01acamq9z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/fire/blast-jet-stream-embers-orange.webp
 name: Firefall
@@ -15,6 +15,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#fcab05'
+        size: '60'
+        type: circle
       damage:
         parts:
           - formula: 5d6
@@ -22,10 +26,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        color: '#fcab05'
-        size: '60'
-        type: circle
       name: Use
       notes:
         effect:

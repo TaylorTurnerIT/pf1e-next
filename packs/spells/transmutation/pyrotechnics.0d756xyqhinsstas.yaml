@@ -1,7 +1,7 @@
 _id: 0d756xyqhinsstas
 _key: '!items!0d756xyqhinsstas'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/fire/explosion-fireball-medium-purple-orange.webp
 name: Pyrotechnics
@@ -16,15 +16,15 @@ system:
           cost: 2
           type: action
       area: 120 foot radius
+      areaTemplate:
+        expansion: burst
+        size: '120'
+        type: circle
       duration:
         units: spec
         value: >-
           [[1d4+1]] rounds, or [[1d4+1]] rounds after creatures leave the smoke
           cloud; see text
-      measureTemplate:
-        area: burst
-        size: '120'
-        type: circle
       name: Fireworks
       range:
         units: long
@@ -42,13 +42,13 @@ system:
         unchained:
           cost: 2
           type: action
-      duration:
-        units: round
-        value: '@cl'
-      measureTemplate:
+      areaTemplate:
         color: '#a49e94'
         size: '20'
         type: circle
+      duration:
+        units: round
+        value: '@cl'
       name: Smoke Cloud
       range:
         units: long

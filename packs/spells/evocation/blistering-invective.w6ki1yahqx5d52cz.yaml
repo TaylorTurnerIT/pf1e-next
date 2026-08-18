@@ -1,7 +1,7 @@
 _id: w6ki1yahqx5d52cz
 _key: '!items!w6ki1yahqx5d52cz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: systems/pf1/icons/skills/yellow_17.jpg
 name: Blistering Invective
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: 30-ft. radius
+      areaTemplate:
+        color: '#ff6600'
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: 1d10
@@ -23,10 +27,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        color: '#ff6600'
-        size: '30'
-        type: circle
       name: Use
       range:
         units: personal

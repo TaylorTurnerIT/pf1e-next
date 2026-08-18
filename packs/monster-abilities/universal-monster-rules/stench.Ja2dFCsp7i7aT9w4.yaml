@@ -1,7 +1,7 @@
 _id: Ja2dFCsp7i7aT9w4
 _key: '!items!Ja2dFCsp7i7aT9w4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ks1gs7KC2CO3U9hN
 img: icons/magic/air/fog-gas-smoke-dense-green.webp
 name: Stench
@@ -15,7 +15,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
+      areaTemplate:
         size: '30'
         type: circle
       name: Use

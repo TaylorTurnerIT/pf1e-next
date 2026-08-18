@@ -1,7 +1,7 @@
 _id: eu6ex500obl17t6h
 _key: '!items!eu6ex500obl17t6h'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Slowing Mud
@@ -15,12 +15,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: spec
         value: 1 round/level (see text)
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

@@ -1,7 +1,7 @@
 _id: lzupxmcxhslzyiyj
 _key: '!items!lzupxmcxhslzyiyj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
 name: Smokestick
 system:
@@ -14,12 +14,12 @@ system:
           cost: 3
           type: action
       area: 10-foot cube
+      areaTemplate:
+        size: '10'
+        type: rectangle
       duration:
         units: minute
         value: '1'
-      measureTemplate:
-        size: '10'
-        type: rect
       name: Use
       sort: 0
   description:

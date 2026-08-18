@@ -1,14 +1,14 @@
 _id: Pqgajk9PT0l5C2iE
 _key: '!actors!Pqgajk9PT0l5C2iE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/creatures/unholy/demon-hairy-winged-pink.webp
 items:
   - _id: NvOfRROzG8g2GhOj
     _key: '!actors.items!Pqgajk9PT0l5C2iE.NvOfRROzG8g2GhOj'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.H8FbMUps5Z0gQdvV
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/skills/mech_7.jpg
     name: Construct
     system:
@@ -201,7 +201,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.T2giFcEScuuYky5N'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.0bZf3SDkvVOe2ujH
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/feats/lighting-reflexes.jpg
     name: Lightning Reflexes
     system:
@@ -228,7 +228,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.bOZ2ntYUb9gRFGy7'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/skills/red_29.jpg
     name: Bite
     system:
@@ -281,7 +281,7 @@ items:
   - _id: dLRQJq2axyYKlPR3
     _key: '!actors.items!Pqgajk9PT0l5C2iE.dLRQJq2axyYKlPR3'
     _stats:
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/spells/link-blue-1.jpg
     name: Telepathic Link
     system:
@@ -303,7 +303,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.HZ5AOwHntCPvlur0'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.tM956KLS078oZF72
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/races/android.png
     name: Construct Traits
     system:
@@ -338,7 +338,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.wMmqDxajo7H0ZCTT'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
     system:
@@ -371,7 +371,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.Ynua9MxQUUImnj50'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/creatures/eyes/humanoid-single-yellow.webp
     name: Low-Light Vision
     system:
@@ -400,7 +400,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.1krZ0FlBKhIuVJDq'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.R4HTn8pmyiBaMTC5
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/races/drow.png
     name: Poison
     system:

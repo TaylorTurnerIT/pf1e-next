@@ -1,7 +1,7 @@
 _id: baocube6vvey9zlc
 _key: '!items!baocube6vvey9zlc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Blasphemy
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: nonevil creatures in a 40-ft.-radius spread centered on you
-      duration:
-        units: inst
-      measureTemplate:
-        area: spread
+      areaTemplate:
+        expansion: spread
         size: '40'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

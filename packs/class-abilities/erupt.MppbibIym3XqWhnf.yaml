@@ -1,7 +1,7 @@
 _id: MppbibIym3XqWhnf
 _key: '!items!MppbibIym3XqWhnf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Erupt
 system:
@@ -14,6 +14,10 @@ system:
         type: swift
         unchained:
           type: action
+      areaTemplate:
+        color: '#000000'
+        size: '10'
+        type: circle
       damage:
         parts:
           - formula: (max(1, floor(@class.unlevel / 2)))d6
@@ -21,10 +25,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        color: '#000000'
-        size: '10'
-        type: circle
       name: Use
       range:
         units: personal

@@ -1,7 +1,7 @@
 _id: 4osvw3l6mq9unkec
 _key: '!items!4osvw3l6mq9unkec'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/creatures/abilities/mouth-teeth-rows-white.webp
 name: Hungry Pit
@@ -15,6 +15,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '10'
+        type: rectangle
       damage:
         parts:
           - formula: (min(10, floor(@cl / 2)))d6
@@ -24,9 +27,6 @@ system:
         units: round
         value: 1 + @class.level
       effect: 10-ft.-by-10-ft. hole, 10 ft. deep/2 levels
-      measureTemplate:
-        size: '10'
-        type: rect
       name: Use
       notes:
         effect:

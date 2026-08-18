@@ -12,10 +12,10 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
+      areaTemplate:
         color: '#ff9500'
         size: '5'
-        type: rect
+        type: rectangle
       name: Pour
       notes:
         footer:
@@ -53,6 +53,10 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        color: '#ff9500'
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 1d6
@@ -60,10 +64,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        color: '#ff9500'
-        size: '5'
-        type: circle
       name: Throw
       notes:
         footer:

@@ -1,7 +1,7 @@
 _id: 0NPPWtbVko8XeYXU
 _key: '!items!0NPPWtbVko8XeYXU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 2qJb4ZHbY9Zmp2kA
 img: systems/pf1/icons/spells/link-blue-2.jpg
 name: Healing Burst
@@ -16,6 +16,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: >-
@@ -26,13 +33,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Energy blast
       notes:
         effect:
@@ -53,6 +53,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: >-
@@ -62,13 +69,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Positive blast
       notes:
         effect:
@@ -89,6 +89,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: >-
@@ -97,13 +104,6 @@ system:
               floor(@class.unlevel / 3)) * 2)[Elemental Overflow]) / 2)
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Physical blast
       notes:
         effect:

@@ -1,7 +1,7 @@
 _id: glvtd09wmsbapbcf
 _key: '!items!glvtd09wmsbapbcf'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Unbearable Brightness
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius emanation centered on you
-      duration:
-        units: round
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '30'
         type: circle
+      duration:
+        units: round
+        value: '@cl'
       name: Use
       range:
         units: personal

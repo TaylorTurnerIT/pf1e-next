@@ -1,7 +1,7 @@
 _id: SjZwLarX0B0yhUUT
 _key: '!items!SjZwLarX0B0yhUUT'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NGgt5Au4eLsVKYsz
 img: icons/magic/air/fog-gas-smoke-swirling-yellow.webp
 name: Sandstorm Wrath
@@ -16,6 +16,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '40'
+        type: cone
       damage:
         parts:
           - formula: ((2 * max(1, floor(@attributes.hd.total / 3)))d8)
@@ -24,13 +31,6 @@ system:
               - slashing
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '40'
-        type: cone
       name: Use
       save:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.cha.mod

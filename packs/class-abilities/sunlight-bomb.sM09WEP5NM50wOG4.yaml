@@ -1,7 +1,7 @@
 _id: sM09WEP5NM50wOG4
 _key: '!items!sM09WEP5NM50wOG4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/light/beam-strike-orange-gold.webp
 name: Sunlight Bomb
 system:
@@ -46,6 +46,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: >-
@@ -60,9 +63,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:

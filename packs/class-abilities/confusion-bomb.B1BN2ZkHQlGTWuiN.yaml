@@ -1,7 +1,7 @@
 _id: B1BN2ZkHQlGTWuiN
 _key: '!items!B1BN2ZkHQlGTWuiN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/control/hypnosis-mesmerism-eye.webp
 name: Confusion Bomb
 system:
@@ -21,6 +21,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 3)d6
@@ -33,9 +36,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:
@@ -57,12 +57,12 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: round
         value: '@class.level'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Confusion
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod

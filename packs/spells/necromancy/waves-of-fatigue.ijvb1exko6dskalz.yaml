@@ -1,7 +1,7 @@
 _id: ijvb1exko6dskalz
 _key: '!items!ijvb1exko6dskalz'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Waves of Fatigue
@@ -15,15 +15,15 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '30'
         type: cone
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

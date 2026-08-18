@@ -1,7 +1,7 @@
 _id: 8d355ac8allqcfwm
 _key: '!items!8d355ac8allqcfwm'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Dark-Light
@@ -16,11 +16,11 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius burst
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '20'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: medium

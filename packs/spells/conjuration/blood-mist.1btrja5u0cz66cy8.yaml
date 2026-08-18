@@ -1,7 +1,7 @@
 _id: 1btrja5u0cz66cy8
 _key: '!items!1btrja5u0cz66cy8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Blood Mist
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 60-ft. radius
-      duration:
-        units: minute
-        value: '@cl'
-      measureTemplate:
+      areaTemplate:
         color: '#b32d00'
         size: '60'
         type: circle
+      duration:
+        units: minute
+        value: '@cl'
       name: Use
       range:
         units: medium

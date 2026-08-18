@@ -1,7 +1,7 @@
 _id: 9meWuDhxKqBDil51
 _key: '!items!9meWuDhxKqBDil51'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/blowgun.PNG
 name: Poisoned Sand Tube
@@ -15,15 +15,15 @@ system:
           cost: 2
           type: action
       area: Cone
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '15'
         type: cone
+      duration:
+        units: inst
       name: Blow Poison
       range:
         units: ft
@@ -37,15 +37,15 @@ system:
           cost: 2
           type: action
       area: Cone
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '15'
         type: cone
+      duration:
+        units: inst
       name: Blow Sand
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: ymn35wwseihya15d
 _key: '!items!ymn35wwseihya15d'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Wreath of Blades
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: 5-foot-radius emanation centered on you
-      duration:
-        units: round
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '5'
         type: circle
+      duration:
+        units: round
+        value: '@cl'
       name: Use
       range:
         units: personal

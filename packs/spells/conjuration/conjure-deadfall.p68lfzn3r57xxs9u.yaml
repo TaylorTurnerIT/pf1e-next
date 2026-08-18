@@ -1,7 +1,7 @@
 _id: p68lfzn3r57xxs9u
 _key: '!items!p68lfzn3r57xxs9u'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/environment/traps/metal-spikes.webp
 name: Conjure Deadfall
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: see text
+      areaTemplate:
+        color: '#8f8f8f'
+        size: '5'
+        type: rectangle
       damage:
         parts:
           - formula: (min(@cl, 15))d6
@@ -24,10 +28,6 @@ system:
       duration:
         units: inst
       effect: one spiked, falling block
-      measureTemplate:
-        color: '#8f8f8f'
-        size: '5'
-        type: rect
       name: 5-Foot Square Block
       range:
         units: medium
@@ -44,6 +44,10 @@ system:
           cost: 2
           type: action
       area: see text
+      areaTemplate:
+        color: '#8f8f8f'
+        size: '20'
+        type: rectangle
       damage:
         parts:
           - formula: (floor(min(@cl, 15) / 4))d6
@@ -52,10 +56,6 @@ system:
       duration:
         units: inst
       effect: one spiked, falling block
-      measureTemplate:
-        color: '#8f8f8f'
-        size: '20'
-        type: rect
       name: 20-Foot Square Block
       range:
         units: medium
@@ -72,6 +72,10 @@ system:
           cost: 2
           type: action
       area: see text
+      areaTemplate:
+        color: '#8f8f8f'
+        size: '25'
+        type: rectangle
       damage:
         parts:
           - formula: (floor(min(@cl, 15) / 5))d6
@@ -80,10 +84,6 @@ system:
       duration:
         units: inst
       effect: one spiked, falling block
-      measureTemplate:
-        color: '#8f8f8f'
-        size: '25'
-        type: rect
       name: 25-Foot Square Block
       range:
         units: medium
@@ -100,6 +100,10 @@ system:
           cost: 2
           type: action
       area: see text
+      areaTemplate:
+        color: '#8f8f8f'
+        size: '10'
+        type: rectangle
       damage:
         parts:
           - formula: (floor(min(@cl, 15) / 2))d6
@@ -108,10 +112,6 @@ system:
       duration:
         units: inst
       effect: one spiked, falling block
-      measureTemplate:
-        color: '#8f8f8f'
-        size: '10'
-        type: rect
       name: 10-Foot Square Block
       range:
         units: medium
@@ -128,6 +128,10 @@ system:
           cost: 2
           type: action
       area: see text
+      areaTemplate:
+        color: '#8f8f8f'
+        size: '15'
+        type: rectangle
       damage:
         parts:
           - formula: (floor(min(@cl, 15) / 3))d6
@@ -136,10 +140,6 @@ system:
       duration:
         units: inst
       effect: one spiked, falling block
-      measureTemplate:
-        color: '#8f8f8f'
-        size: '15'
-        type: rect
       name: 15-Foot Square Block
       range:
         units: medium

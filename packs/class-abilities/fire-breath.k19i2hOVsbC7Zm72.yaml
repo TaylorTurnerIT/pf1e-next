@@ -1,7 +1,7 @@
 _id: k19i2hOVsbC7Zm72
 _key: '!items!k19i2hOVsbC7Zm72'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Fire Breath
 system:
@@ -15,6 +15,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       damage:
         parts:
           - formula: (@class.unlevel)d4
@@ -22,13 +29,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
       name: Use
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.cha.mod

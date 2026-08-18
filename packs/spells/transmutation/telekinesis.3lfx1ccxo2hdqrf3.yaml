@@ -1,7 +1,7 @@
 _id: 3lfx1ccxo2hdqrf3
 _key: '!items!3lfx1ccxo2hdqrf3'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/control/debuff-energy-snare-blue.webp
 name: Telekinesis
@@ -20,11 +20,11 @@ system:
           cost: 2
           type: action
       area: all targets within 10 feet of each other
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '5'
         type: circle
+      duration:
+        units: inst
       name: Violet Thrust
       range:
         units: long

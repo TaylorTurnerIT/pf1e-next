@@ -1,7 +1,7 @@
 _id: eecEg8w7FECEclV5
 _key: '!items!eecEg8w7FECEclV5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/sensor-brown.webp
 name: Powered Armor
@@ -14,6 +14,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       damage:
         parts:
           - formula: 4d6
@@ -22,13 +29,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/skills/ice_09.jpg
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
       name: Use Fire Extinguisher
       range:
         units: ft
@@ -188,12 +188,12 @@ system:
         unchained:
           type: action
       area: 120-foot-radius
+      areaTemplate:
+        size: '120'
+        type: circle
       duration:
         units: hour
         value: '1'
-      measureTemplate:
-        size: '120'
-        type: circle
       name: Use Radiation Detector
       range:
         units: ft

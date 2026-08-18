@@ -1,7 +1,7 @@
 _id: 8y24u1ejlqeoiyqb
 _key: '!items!8y24u1ejlqeoiyqb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: systems/pf1/icons/spells/heal-sky-3.jpg
 name: Cure Serious Wounds, Mass
@@ -15,6 +15,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       damage:
         parts:
           - formula: 3d8 + min(35, @cl)
@@ -22,9 +25,6 @@ system:
               - positive
       duration:
         units: inst
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

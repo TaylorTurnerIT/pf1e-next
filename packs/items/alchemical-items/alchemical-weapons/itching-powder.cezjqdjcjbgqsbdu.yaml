@@ -1,7 +1,7 @@
 _id: cezjqdjcjbgqsbdu
 _key: '!items!cezjqdjcjbgqsbdu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/materials/bowl-powder-grey.webp
 name: Itching Powder
@@ -18,11 +18,11 @@ system:
         type: attack
         unchained:
           type: attack
-      duration:
-        units: seeText
-      measureTemplate:
+      areaTemplate:
         size: '5'
         type: circle
+      duration:
+        units: seeText
       name: Throw
       notes:
         effect:

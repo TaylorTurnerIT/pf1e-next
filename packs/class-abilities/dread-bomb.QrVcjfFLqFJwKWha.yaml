@@ -1,7 +1,7 @@
 _id: QrVcjfFLqFJwKWha
 _key: '!items!QrVcjfFLqFJwKWha'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/control/fear-fright-monster-grin-green.webp
 name: Dread Bomb
 system:
@@ -20,6 +20,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       conditionals:
         AXD43qRho0VLiIhP:
           _id: AXD43qRho0VLiIhP
@@ -44,9 +47,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       range:
         units: ft

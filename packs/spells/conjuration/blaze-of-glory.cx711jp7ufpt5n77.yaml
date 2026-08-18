@@ -1,7 +1,7 @@
 _id: cx711jp7ufpt5n77
 _key: '!items!cx711jp7ufpt5n77'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Blaze of Glory
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius burst centered on you
+      areaTemplate:
+        size: '30'
+        type: circle
       duration:
         units: spec
         value: instantaneous and 1 round/level; see text
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Use
       range:
         units: ft

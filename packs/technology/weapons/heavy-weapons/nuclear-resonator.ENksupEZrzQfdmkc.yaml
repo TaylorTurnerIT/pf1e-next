@@ -1,7 +1,7 @@
 _id: ENksupEZrzQfdmkc
 _key: '!items!ENksupEZrzQfdmkc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Nuclear resonator
@@ -60,6 +60,9 @@ system:
         unchained:
           cost: 3
           type: action
+      areaTemplate:
+        size: '80'
+        type: line
       damage:
         parts:
           - formula: 9d6
@@ -67,9 +70,6 @@ system:
               - sonic
       duration:
         units: inst
-      measureTemplate:
-        size: '80'
-        type: ray
       name: Attack
       range:
         maxIncrements: 10

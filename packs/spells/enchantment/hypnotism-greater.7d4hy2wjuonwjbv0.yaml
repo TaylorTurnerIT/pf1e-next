@@ -1,7 +1,7 @@
 _id: 7d4hy2wjuonwjbv0
 _key: '!items!7d4hy2wjuonwjbv0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/control/hypnosis-mesmerism-watch.webp
 name: Hypnotism, Greater
@@ -16,13 +16,13 @@ system:
           cost: 3
           type: action
       area: several living creatures, no two of which may be more than 30 ft. apart
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         dismiss: true
         units: minute
         value: 10 * @cl
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

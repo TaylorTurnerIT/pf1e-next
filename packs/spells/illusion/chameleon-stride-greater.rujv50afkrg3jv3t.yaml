@@ -1,7 +1,7 @@
 _id: rujv50afkrg3jv3t
 _key: '!items!rujv50afkrg3jv3t'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/creatures/reptiles/chameleon-camouflage-green-brown.webp
 name: Chameleon Stride, Greater
@@ -15,16 +15,16 @@ system:
           cost: 2
           type: action
       area: allies in a 10-ft.-radius emanation centered on you
-      duration:
-        units: spec
-        value: 1 minute/level (see text)
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '10'
         type: circle
+      duration:
+        units: spec
+        value: 1 minute/level (see text)
       name: Use
       range:
         units: ft

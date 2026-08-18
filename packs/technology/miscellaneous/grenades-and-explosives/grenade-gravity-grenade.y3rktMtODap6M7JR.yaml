@@ -1,7 +1,7 @@
 _id: y3rktMtODap6M7JR
 _key: '!items!y3rktMtODap6M7JR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (gravity grenade)
@@ -53,6 +53,10 @@ system:
           type: nonaction
       alwaysUsable: true
       area: 20-foot radius spread
+      areaTemplate:
+        color: '#ca53c0'
+        size: '20'
+        type: circle
       attackName: Trip Attack
       bab: '15'
       damage:
@@ -62,10 +66,6 @@ system:
               - force
       duration:
         units: inst
-      measureTemplate:
-        color: '#ca53c0'
-        size: '20'
-        type: circle
       name: Explosion
       save:
         dc: '15'

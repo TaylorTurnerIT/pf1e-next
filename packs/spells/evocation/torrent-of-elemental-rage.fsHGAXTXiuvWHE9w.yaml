@@ -1,7 +1,7 @@
 _id: fsHGAXTXiuvWHE9w
 _key: '!items!fsHGAXTXiuvWHE9w'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/air/wind-tornado-cyclone-purple-pink.webp
 name: Torrent of Elemental Rage
@@ -15,6 +15,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '30'
+        type: line
       damage:
         parts:
           - formula: 2d6
@@ -35,9 +38,6 @@ system:
         units: spec
         value: concentration, 1 round/3 levels (see below)
       effect: persistent line of elements 30 ft. long
-      measureTemplate:
-        size: '30'
-        type: ray
       name: Use
       range:
         units: ft

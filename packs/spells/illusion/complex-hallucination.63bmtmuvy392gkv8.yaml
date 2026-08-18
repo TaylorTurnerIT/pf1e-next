@@ -1,7 +1,7 @@
 _id: 63bmtmuvy392gkv8
 _key: '!items!63bmtmuvy392gkv8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Complex Hallucination
@@ -15,13 +15,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         concentration: true
         units: spec
         value: concentration + 3 rounds
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: long

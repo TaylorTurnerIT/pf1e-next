@@ -1,7 +1,7 @@
 _id: 478jgozgfbt20u0q
 _key: '!items!478jgozgfbt20u0q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Hydraulic Torrent
@@ -15,11 +15,11 @@ system:
           cost: 2
           type: action
       area: 60-ft. line
+      areaTemplate:
+        size: '60'
+        type: line
       duration:
         units: inst
-      measureTemplate:
-        size: '60'
-        type: ray
       name: Use
       range:
         units: ft

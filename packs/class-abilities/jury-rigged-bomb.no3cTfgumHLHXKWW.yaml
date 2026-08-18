@@ -1,7 +1,7 @@
 _id: no3cTfgumHLHXKWW
 _key: '!items!no3cTfgumHLHXKWW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/weapons/thrown/bomb-purple.webp
 name: Jury-Rigged Bomb
 system:
@@ -20,6 +20,9 @@ system:
         type: swift
         unchained:
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d4
@@ -31,9 +34,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:

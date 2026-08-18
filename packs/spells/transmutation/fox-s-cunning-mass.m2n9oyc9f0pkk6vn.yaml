@@ -1,7 +1,7 @@
 _id: m2n9oyc9f0pkk6vn
 _key: '!items!m2n9oyc9f0pkk6vn'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
 name: Fox's Cunning, Mass
@@ -15,12 +15,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

@@ -1,7 +1,7 @@
 _id: INZNYI5LN0PVhmbr
 _key: '!items!INZNYI5LN0PVhmbr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/earth/projectiles-lava-salvo-orange.webp
 name: Magma Furrow
 system:
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: 20 ft. line
+      areaTemplate:
+        size: '20'
+        type: line
       damage:
         parts:
           - formula: 1d6 + floor(@class.unlevel / 2)
             types:
               - fire
-      measureTemplate:
-        size: '20'
-        type: ray
       name: Use
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod

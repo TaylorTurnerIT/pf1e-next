@@ -1,7 +1,7 @@
 _id: 9smnjoxx4y6bb6iz
 _key: '!items!9smnjoxx4y6bb6iz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Silver Darts
@@ -16,15 +16,15 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '15'
         type: cone
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

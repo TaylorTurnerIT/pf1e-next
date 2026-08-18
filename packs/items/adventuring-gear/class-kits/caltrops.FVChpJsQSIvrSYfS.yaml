@@ -1,7 +1,7 @@
 _id: FVChpJsQSIvrSYfS
 _key: '!items!FVChpJsQSIvrSYfS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 flags:
   pf1:
     container: nGuE4jwuo379IcNX
@@ -17,9 +17,9 @@ system:
         unchained:
           cost: 2
           type: action
-      measureTemplate:
+      areaTemplate:
         size: '5'
-        type: rect
+        type: rectangle
       name: Use
       sort: 100000
     fYunecqFrSBmcWnN:

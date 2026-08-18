@@ -1,7 +1,7 @@
 _id: w337355nk3cvom02
 _key: '!items!w337355nk3cvom02'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Haunting Choir
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius emanation
-      duration:
-        concentration: true
-        units: spec
-        value: concentration + 2 rounds
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '30'
         type: circle
+      duration:
+        concentration: true
+        units: spec
+        value: concentration + 2 rounds
       name: Use
       range:
         units: close

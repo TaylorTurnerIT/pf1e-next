@@ -1,7 +1,7 @@
 _id: 5lwbistj6waf2ei0
 _key: '!items!5lwbistj6waf2ei0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Brittle Portal
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 5-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '5'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '5'
-        type: circle
       name: Use
       range:
         units: close

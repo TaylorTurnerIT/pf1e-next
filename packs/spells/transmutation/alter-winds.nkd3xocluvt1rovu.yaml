@@ -1,7 +1,7 @@
 _id: nkd3xocluvt1rovu
 _key: '!items!nkd3xocluvt1rovu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Alter Winds
@@ -15,15 +15,15 @@ system:
         unchained:
           type: minute
       area: immobile 10-ft.-radius emanation
-      duration:
-        units: hour
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '10'
         type: circle
+      duration:
+        units: hour
+        value: '@cl'
       name: Use
       range:
         units: touch

@@ -1,7 +1,7 @@
 _id: cXuzSqklJEBXhZqg
 _key: '!items!cXuzSqklJEBXhZqg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Planned Assault
@@ -15,12 +15,12 @@ system:
           cost: 2
           type: action
       area: one creature/level, no two of which can be more than 30 ft. apart
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: spec
         value: 1 minute/level or until discharged
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

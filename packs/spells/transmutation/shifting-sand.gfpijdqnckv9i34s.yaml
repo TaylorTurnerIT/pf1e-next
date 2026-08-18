@@ -1,7 +1,7 @@
 _id: gfpijdqnckv9i34s
 _key: '!items!gfpijdqnckv9i34s'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Shifting Sand
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: 20-ft. spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Use
       range:
         units: medium

@@ -1,7 +1,7 @@
 _id: pNbKBq0ewMnYlXhu
 _key: '!items!pNbKBq0ewMnYlXhu'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 3dE1lIIxfOh4DfuI
 img: icons/magic/light/hand-sparks-smoke-teal.webp
 name: Telekinesis
@@ -62,11 +62,11 @@ system:
           cost: 2
           type: action
       area: all targets within 10 feet of each other
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '5'
         type: circle
+      duration:
+        units: inst
       name: Violet Thrust
       save:
         dc: 10 + 5 + @abilities.cha.mod

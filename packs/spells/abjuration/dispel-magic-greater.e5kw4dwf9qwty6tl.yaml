@@ -1,7 +1,7 @@
 _id: e5kw4dwf9qwty6tl
 _key: '!items!e5kw4dwf9qwty6tl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/symbols/runes-star-pentagon-orange-purple.webp
 name: Dispel Magic, Greater
@@ -31,12 +31,12 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius burst
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '20'
         type: circle
+      duration:
+        units: inst
       name: Area Dispel
       range:
         units: medium

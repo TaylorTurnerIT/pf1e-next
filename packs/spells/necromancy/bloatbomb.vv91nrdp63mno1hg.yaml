@@ -1,7 +1,7 @@
 _id: vv91nrdp63mno1hg
 _key: '!items!vv91nrdp63mno1hg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/acid/orb-bubble-smoke-drip.webp
 name: Bloatbomb
@@ -14,6 +14,10 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        color: '#28cc51'
+        size: '10'
+        type: circle
       damage:
         parts:
           - formula: 3d6
@@ -22,10 +26,6 @@ system:
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        color: '#28cc51'
-        size: '10'
-        type: circle
       name: Explosion
       save:
         description: Reflex halfes

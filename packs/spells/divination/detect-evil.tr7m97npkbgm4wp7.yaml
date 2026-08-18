@@ -1,7 +1,7 @@
 _id: tr7m97npkbgm4wp7
 _key: '!items!tr7m97npkbgm4wp7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect Evil
@@ -15,17 +15,17 @@ system:
           cost: 2
           type: action
       area: cone-shaped emanation
-      duration:
-        concentration: true
-        units: spec
-        value: concentration, up to 10 min./level
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '60'
         type: cone
+      duration:
+        concentration: true
+        units: spec
+        value: concentration, up to 10 min./level
       name: Use
       range:
         units: ft

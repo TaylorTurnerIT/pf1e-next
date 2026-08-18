@@ -1,7 +1,7 @@
 _id: RYNN9nlsOqF5UfxK
 _key: '!items!RYNN9nlsOqF5UfxK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/barrel.jpg
 name: Black powder (keg)
@@ -14,15 +14,15 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        expansion: burst
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: 5d6
             types:
               - fire
-      measureTemplate:
-        area: burst
-        size: '20'
-        type: circle
       name: Explosion
       save:
         dc: '15'

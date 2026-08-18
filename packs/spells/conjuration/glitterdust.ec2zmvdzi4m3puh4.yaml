@@ -1,7 +1,7 @@
 _id: ec2zmvdzi4m3puh4
 _key: '!items!ec2zmvdzi4m3puh4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/light/orbs-smoke-pink.webp
 name: Glitterdust
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: creatures and objects within 10-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '10'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '10'
-        type: circle
       name: Use
       range:
         units: medium

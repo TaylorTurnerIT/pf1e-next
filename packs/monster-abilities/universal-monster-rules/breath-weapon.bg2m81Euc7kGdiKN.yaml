@@ -1,7 +1,7 @@
 _id: bg2m81Euc7kGdiKN
 _key: '!items!bg2m81Euc7kGdiKN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ks1gs7KC2CO3U9hN
 img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Breath Weapon
@@ -17,6 +17,13 @@ system:
           cost: 2
           type: action
       area: 60-ft. cone
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: cone
       damage:
         parts:
           - formula: 8d6
@@ -24,13 +31,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: cone
       name: Use
       save:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod

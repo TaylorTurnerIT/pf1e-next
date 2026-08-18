@@ -1,7 +1,7 @@
 _id: kYkypSdJtF2uEiom
 _key: '!items!kYkypSdJtF2uEiom'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qf1RdjYT0eba3ceg
 img: icons/skills/ranged/cannon-barrel-firing-orange.webp
 name: Beam cannon (laser cannon)
@@ -15,6 +15,10 @@ system:
           cost: 3
           type: action
       area: 20 ft. radius
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: 6d6
@@ -22,10 +26,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Blast
       range:
         units: ft

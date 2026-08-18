@@ -1,7 +1,7 @@
 _id: pmf5luoblkdc4zfk
 _key: '!items!pmf5luoblkdc4zfk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: systems/pf1/icons/misc/magic-swirl.png
 name: Glyph of Warding, Greater
@@ -17,13 +17,13 @@ system:
           cost: 10
           type: minute
       area: object touched or up to 5 sq. ft./level
+      areaTemplate:
+        size: 5 * @cl
+        type: rectangle
       duration:
         dismiss: true
         units: spec
         value: permanent until discharged
-      measureTemplate:
-        size: 5 * @cl
-        type: rect
       name: Square
       range:
         units: touch

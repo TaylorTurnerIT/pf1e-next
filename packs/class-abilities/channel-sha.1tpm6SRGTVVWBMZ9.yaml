@@ -1,7 +1,7 @@
 _id: 1tpm6SRGTVVWBMZ9
 _key: '!items!1tpm6SRGTVVWBMZ9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Channel (SHA)
 system:
@@ -15,6 +15,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (ceil(@class.unlevel / 2))d6
@@ -22,13 +29,6 @@ system:
               - positive
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Heal
       range:
         units: ft
@@ -44,6 +44,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (ceil(@class.unlevel / 2))d6
@@ -52,13 +59,6 @@ system:
       duration:
         units: inst
       img: icons/magic/death/projectile-skull-fire-orange.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Harm Undead
       range:
         units: ft

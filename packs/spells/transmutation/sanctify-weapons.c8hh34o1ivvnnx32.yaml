@@ -1,7 +1,7 @@
 _id: c8hh34o1ivvnnx32
 _key: '!items!c8hh34o1ivvnnx32'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Sanctify Weapons
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Use
       range:
         units: close

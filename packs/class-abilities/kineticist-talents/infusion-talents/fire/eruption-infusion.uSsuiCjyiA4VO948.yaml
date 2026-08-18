@@ -1,7 +1,7 @@
 _id: uSsuiCjyiA4VO948
 _key: '!items!uSsuiCjyiA4VO948'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Eruption Infusion
@@ -15,7 +15,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
+      areaTemplate:
         size: '10'
         type: circle
       name: Use

@@ -1,7 +1,7 @@
 _id: ef75tkrzjuotgra2
 _key: '!items!ef75tkrzjuotgra2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Dimensional Lock
@@ -15,15 +15,15 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius emanation centered on a point in space
-      duration:
-        units: day
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '20'
         type: circle
+      duration:
+        units: day
+        value: '@cl'
       name: Use
       range:
         units: medium

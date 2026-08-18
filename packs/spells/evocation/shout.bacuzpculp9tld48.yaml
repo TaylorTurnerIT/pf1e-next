@@ -1,7 +1,7 @@
 _id: bacuzpculp9tld48
 _key: '!items!bacuzpculp9tld48'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: systems/pf1/icons/skills/affliction_24.jpg
 name: Shout
@@ -16,6 +16,13 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: cone
       damage:
         parts:
           - formula: 5d6
@@ -23,13 +30,6 @@ system:
               - sonic
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: cone
       name: Use
       range:
         units: ft
@@ -47,6 +47,13 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: cone
       damage:
         parts:
           - formula: (min(15, @cl))d6
@@ -54,13 +61,6 @@ system:
               - sonic
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: cone
       name: Against Crystalline
       range:
         units: ft

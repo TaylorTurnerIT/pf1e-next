@@ -1,7 +1,7 @@
 _id: dfrCk6U40q3R5c0J
 _key: '!items!dfrCk6U40q3R5c0J'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/skills/wounds/anatomy-organ-brain-pink-red.webp
 name: Psychoactive Bomb
 system:
@@ -20,6 +20,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 2)d6
@@ -33,9 +36,6 @@ system:
         units: hour
         value: '@class.level'
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:

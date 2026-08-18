@@ -1,7 +1,7 @@
 _id: VtiYY27yIG8ctrE8
 _key: '!items!VtiYY27yIG8ctrE8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/air/fog-gas-smoke-swirling-orange.webp
 name: Inferno Bomb
 system:
@@ -20,6 +20,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -32,9 +35,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:
@@ -56,6 +56,12 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        color: '#cc7228'
+        origin:
+          center: true
+        size: '10'
+        type: circle
       damage:
         parts:
           - formula: 6d6
@@ -64,12 +70,6 @@ system:
       duration:
         units: round
         value: '@class.level'
-      measureTemplate:
-        color: '#cc7228'
-        origin:
-          center: true
-        size: '10'
-        type: circle
       name: Incendiary Cloud
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod

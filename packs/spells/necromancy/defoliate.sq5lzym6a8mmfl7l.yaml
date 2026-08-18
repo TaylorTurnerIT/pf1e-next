@@ -1,7 +1,7 @@
 _id: sq5lzym6a8mmfl7l
 _key: '!items!sq5lzym6a8mmfl7l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Defoliate
@@ -15,12 +15,12 @@ system:
           cost: 2
           type: action
       area: 10 ft spread
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         color: '#73623f'
         size: '10'
         type: circle
+      duration:
+        units: inst
       name: 10 Ft Spread
       range:
         units: close
@@ -36,6 +36,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#73623f'
+        size: '10'
+        type: circle
       damage:
         parts:
           - formula: 2d8
@@ -43,10 +47,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        color: '#73623f'
-        size: '10'
-        type: circle
       name: Plant Creature
       range:
         units: close
@@ -61,12 +61,12 @@ system:
         unchained:
           cost: 2
           type: action
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         color: '#73623f'
         size: '60'
-        type: ray
+        type: line
+      duration:
+        units: inst
       name: 60 Ft Line
       range:
         units: ft

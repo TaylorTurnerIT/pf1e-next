@@ -1,7 +1,7 @@
 _id: 7e22urxux6i2mua5
 _key: '!items!7e22urxux6i2mua5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Dictum
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: nonlawful creatures in a 40-ft.-radius spread centered on you
-      duration:
-        units: inst
-      measureTemplate:
-        area: spread
+      areaTemplate:
+        expansion: spread
         size: '40'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

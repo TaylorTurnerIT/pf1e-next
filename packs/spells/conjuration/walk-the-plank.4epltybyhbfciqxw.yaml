@@ -1,7 +1,7 @@
 _id: 4epltybyhbfciqxw
 _key: '!items!4epltybyhbfciqxw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/creatures/fish/fish-shark-swimming.webp
 name: Walk the Plank
@@ -15,13 +15,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '20'
+        type: rectangle
       duration:
         units: spec
         value: 1 round plus 1 round/level
       effect: 20-ft.-by-20-ft. hole, 10 ft. deep/4 levels
-      measureTemplate:
-        size: '20'
-        type: rect
       name: Use
       range:
         units: close

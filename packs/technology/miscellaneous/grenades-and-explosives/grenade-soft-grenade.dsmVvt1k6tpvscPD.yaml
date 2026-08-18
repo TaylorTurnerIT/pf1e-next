@@ -1,7 +1,7 @@
 _id: dsmVvt1k6tpvscPD
 _key: '!items!dsmVvt1k6tpvscPD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (soft grenade)
@@ -49,6 +49,10 @@ system:
           type: attack
       alwaysUsable: true
       area: 20-foot radius spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: 5d6
@@ -57,10 +61,6 @@ system:
               - areaOfEffect
       duration:
         units: inst
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Explosion
       nonlethal: true
       save:

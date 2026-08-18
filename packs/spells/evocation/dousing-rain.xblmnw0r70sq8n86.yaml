@@ -1,7 +1,7 @@
 _id: xblmnw0r70sq8n86
 _key: '!items!xblmnw0r70sq8n86'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Dousing Rain
@@ -15,13 +15,13 @@ system:
           cost: 2
           type: action
       area: cylinder (10-ft. radius, 40 ft. high)
+      areaTemplate:
+        size: '10'
+        type: circle
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '10'
-        type: circle
       name: Use
       range:
         units: medium

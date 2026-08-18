@@ -1,7 +1,7 @@
 _id: 55yke7az6gco0tyn
 _key: '!items!55yke7az6gco0tyn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/creatures/abilities/mouth-teeth-rows-needles-purple.webp
 name: Spiked Pit
@@ -15,6 +15,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '10'
+        type: rectangle
       damage:
         parts:
           - formula: (min(5, floor(@cl / 2)))d6
@@ -27,9 +30,6 @@ system:
         units: spec
         value: 1 round + 1 round/level
       effect: 10-ft.-by-10-ft. hole, 10 ft. deep/2 levels
-      measureTemplate:
-        size: '10'
-        type: rect
       name: Use
       range:
         units: medium

@@ -1,7 +1,7 @@
 _id: wek2dovt5lf9twu2
 _key: '!items!wek2dovt5lf9twu2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Zone of Silence
@@ -15,16 +15,16 @@ system:
           cost: 3
           type: action
       area: 5-ft.-radius emanation centered on you
-      duration:
-        units: hour
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '5'
         type: circle
+      duration:
+        units: hour
+        value: '@cl'
       name: Use
       range:
         units: personal

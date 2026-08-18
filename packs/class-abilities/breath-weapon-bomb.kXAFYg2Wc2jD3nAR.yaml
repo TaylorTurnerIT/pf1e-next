@@ -1,7 +1,7 @@
 _id: kXAFYg2Wc2jD3nAR
 _key: '!items!kXAFYg2Wc2jD3nAR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Breath Weapon Bomb
 system:
@@ -16,6 +16,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -27,13 +34,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
       name: Breath
       range:
         units: melee

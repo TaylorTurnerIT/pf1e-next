@@ -1,7 +1,7 @@
 _id: 3ZLttYvUUgMdT1Tf
 _key: '!items!3ZLttYvUUgMdT1Tf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/air/fog-gas-smoke-dense-green.webp
 name: Stink Bomb
 system:
@@ -20,6 +20,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -32,9 +35,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:
@@ -57,6 +57,10 @@ system:
         unchained:
           type: nonaction
       area: 10 feet
+      areaTemplate:
+        color: '#b0b0b0'
+        size: '10'
+        type: circle
       description: >-
         <p><em>Stinking cloud</em> creates a bank of fog like that created by
         <em>fog cloud</em>, except that the vapors are nauseating. Living
@@ -68,10 +72,6 @@ system:
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        color: '#b0b0b0'
-        size: '10'
-        type: circle
       name: Stinking Cloud
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod

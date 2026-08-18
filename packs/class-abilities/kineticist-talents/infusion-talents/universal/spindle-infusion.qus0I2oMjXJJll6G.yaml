@@ -1,7 +1,7 @@
 _id: qus0I2oMjXJJll6G
 _key: '!items!qus0I2oMjXJJll6G'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Qg45hLvbihKar9LE
 img: systems/pf1/icons/spells/runes-blue-1.jpg
 name: Spindle Infusion
@@ -15,9 +15,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
+      areaTemplate:
         size: '10'
-        type: ray
+        type: line
       name: Use
       save:
         dc: 10[Base] + 2[Level] + @abilities.dex.mod[Dex]

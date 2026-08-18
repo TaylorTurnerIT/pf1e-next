@@ -1,7 +1,7 @@
 _id: jojn72j6k6hs8vvp
 _key: '!items!jojn72j6k6hs8vvp'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Shard of Chaos
@@ -43,6 +43,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (min(10, @cl))d6
@@ -50,9 +53,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Damage against Lawful Outsider
       save:
         description: Will partial; see text

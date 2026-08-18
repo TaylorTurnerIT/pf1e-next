@@ -1,7 +1,7 @@
 _id: zqde5f3fxhad7ub4
 _key: '!items!zqde5f3fxhad7ub4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/lightning/bolt-strike-blue.webp
 name: Lightning Lash
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: 20-foot-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Use
       range:
         units: personal

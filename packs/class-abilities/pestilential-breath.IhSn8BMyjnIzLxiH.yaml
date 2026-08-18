@@ -1,7 +1,7 @@
 _id: IhSn8BMyjnIzLxiH
 _key: '!items!IhSn8BMyjnIzLxiH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/green_21.jpg
 name: Pestilential Breath
 system:
@@ -14,12 +14,12 @@ system:
         unchained:
           cost: 2
           type: action
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         color: '#1eb300'
         size: '30'
         type: cone
+      duration:
+        units: inst
       name: Use
       range:
         units: seeText

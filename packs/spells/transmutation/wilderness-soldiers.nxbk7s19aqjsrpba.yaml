@@ -1,7 +1,7 @@
 _id: nxbk7s19aqjsrpba
 _key: '!items!nxbk7s19aqjsrpba'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Wilderness Soldiers
@@ -15,16 +15,16 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius emanation, centered on you
-      duration:
-        units: round
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '30'
         type: circle
+      duration:
+        units: round
+        value: '@cl'
       name: Use
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: dCg1ecr5Ofguqq5x
 _key: '!items!dCg1ecr5Ofguqq5x'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/creatures/magical/humanoid-silhouette-aliens-green.webp
 name: Leshy Swarm
@@ -14,13 +14,13 @@ system:
         unchained:
           cost: 3
           type: action
+      areaTemplate:
+        size: '10'
+        type: rectangle
       duration:
         units: round
         value: '@cl'
       effect: 10-ft.-square swarm of leshys
-      measureTemplate:
-        size: '10'
-        type: rect
       name: Use
       range:
         units: close

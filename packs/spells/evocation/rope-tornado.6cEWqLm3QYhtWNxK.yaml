@@ -1,7 +1,7 @@
 _id: 6cEWqLm3QYhtWNxK
 _key: '!items!6cEWqLm3QYhtWNxK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/air/wind-tornado-cyclone-white.webp
 name: Rope Tornado
@@ -16,11 +16,11 @@ system:
           cost: 2
           type: action
       area: 120 ft. line
+      areaTemplate:
+        size: '120'
+        type: line
       duration:
         units: inst
-      measureTemplate:
-        size: '120'
-        type: ray
       name: Use
       range:
         units: ft

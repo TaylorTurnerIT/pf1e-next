@@ -1,7 +1,7 @@
 _id: yF0wlmP7n6QHPKe7
 _key: '!items!yF0wlmP7n6QHPKe7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/fire/elemental-creature-horse.webp
 name: Flame Steed
@@ -15,13 +15,13 @@ system:
         unchained:
           type: free
       area: 15 ft. Cone
+      areaTemplate:
+        size: '15'
+        type: cone
       duration:
         units: round
         value: 1d6
       effect: sickens creatures in a 15-foot cone of smoke and ash
-      measureTemplate:
-        size: '15'
-        type: cone
       name: Cone
       save:
         description: Fortitude negates

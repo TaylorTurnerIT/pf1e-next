@@ -1,7 +1,7 @@
 _id: JR0T67kfvoS5RQ9w
 _key: '!items!JR0T67kfvoS5RQ9w'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/water/projectile-water-wave-teal.webp
 name: Wave
 system:
@@ -15,9 +15,9 @@ system:
           cost: 2
           type: action
       area: 20 feet high and 5 feet long per level
-      measureTemplate:
+      areaTemplate:
         size: 5 * @class.level
-        type: ray
+        type: line
       name: Use
       range:
         units: ft

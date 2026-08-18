@@ -1,7 +1,7 @@
 _id: tuofaj8ofz6a97qc
 _key: '!items!tuofaj8ofz6a97qc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/control/control-influence-puppet.webp
 name: Synaptic Pulse
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius spread centered on you
+      areaTemplate:
+        expansion: spread
+        size: '30'
+        type: circle
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        area: spread
-        size: '30'
-        type: circle
       name: Use
       range:
         units: ft

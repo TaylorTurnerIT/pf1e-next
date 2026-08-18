@@ -1,7 +1,7 @@
 _id: auvsi3fenss2hga9
 _key: '!items!auvsi3fenss2hga9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/acid/projectile-needles-salvo-green.webp
 name: Burst of Nettles
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius burst
+      areaTemplate:
+        color: '#38da0b'
+        size: '10'
+        type: circle
       damage:
         parts:
           - formula: 3d6
@@ -24,10 +28,6 @@ system:
               - areaOfEffect
       duration:
         units: inst
-      measureTemplate:
-        color: '#38da0b'
-        size: '10'
-        type: circle
       name: Use
       range:
         units: close

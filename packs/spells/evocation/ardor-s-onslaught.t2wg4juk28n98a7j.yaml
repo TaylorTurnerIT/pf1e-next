@@ -1,7 +1,7 @@
 _id: t2wg4juk28n98a7j
 _key: '!items!t2wg4juk28n98a7j'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Ardor's Onslaught
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius burst
+      areaTemplate:
+        expansion: burst
+        size: '20'
+        type: circle
       duration:
         units: spec
         value: instantaneous or 1d6 rounds; see text
-      measureTemplate:
-        area: burst
-        size: '20'
-        type: circle
       name: Use
       range:
         units: medium

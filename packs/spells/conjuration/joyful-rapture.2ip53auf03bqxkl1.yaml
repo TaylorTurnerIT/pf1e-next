@@ -1,7 +1,7 @@
 _id: 2ip53auf03bqxkl1
 _key: '!items!2ip53auf03bqxkl1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Joyful Rapture
@@ -16,11 +16,11 @@ system:
           cost: 2
           type: action
       area: all allies and opponents within a 60-ft.-radius burst centered on you
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '60'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

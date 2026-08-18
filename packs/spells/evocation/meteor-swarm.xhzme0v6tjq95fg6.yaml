@@ -1,7 +1,7 @@
 _id: xhzme0v6tjq95fg6
 _key: '!items!xhzme0v6tjq95fg6'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/fire/projectile-fireball-sparks-orange.webp
 name: Meteor Swarm
@@ -15,6 +15,10 @@ system:
         unchained:
           type: nonaction
       area: 40-ft.-radius spreads, see text
+      areaTemplate:
+        color: '#ff9500'
+        size: '40'
+        type: circle
       damage:
         parts:
           - formula: 6d6
@@ -22,10 +26,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        color: '#ff9500'
-        size: '40'
-        type: circle
       name: Explosion
       range:
         units: long

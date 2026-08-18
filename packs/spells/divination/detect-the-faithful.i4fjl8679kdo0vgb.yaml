@@ -1,7 +1,7 @@
 _id: i4fjl8679kdo0vgb
 _key: '!items!i4fjl8679kdo0vgb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-glow-angry-small-teal.webp
 name: Detect the Faithful
@@ -15,18 +15,18 @@ system:
           cost: 2
           type: action
       area: cone-shaped emanation
-      duration:
-        concentration: true
-        dismiss: true
-        units: spec
-        value: concentration, up to 1 minute/level
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '60'
         type: cone
+      duration:
+        concentration: true
+        dismiss: true
+        units: spec
+        value: concentration, up to 1 minute/level
       name: Use
       range:
         units: ft

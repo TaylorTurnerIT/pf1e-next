@@ -1,7 +1,7 @@
 _id: 2nn2tshkn4p7k25l
 _key: '!items!2nn2tshkn4p7k25l'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/nature/root-vine-entangled-hands.webp
 name: Entangle
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: plants in a 40-ft.-radius spread
+      areaTemplate:
+        color: '#658726'
+        size: '40'
+        type: circle
       duration:
         dismiss: true
         units: minute
         value: '@cl'
-      measureTemplate:
-        color: '#658726'
-        size: '40'
-        type: circle
       name: Use
       range:
         units: long

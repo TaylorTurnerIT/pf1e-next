@@ -1,7 +1,7 @@
 _id: 0mvIMzqn99fgLnw7
 _key: '!items!0mvIMzqn99fgLnw7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/air/air-burst-spiral-large-blue.webp
 name: Hurricane Blast
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 5-ft.-radius burst/2 levels (maximum 25-ft.-radius burst)
+      areaTemplate:
+        size: min(25, floor(@cl/2) * 5)
+        type: circle
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        size: min(25, floor(@cl/2) * 5)
-        type: circle
       name: Use
       range:
         units: personal

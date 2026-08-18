@@ -1,7 +1,7 @@
 _id: ccklt2ehmeacsojx
 _key: '!items!ccklt2ehmeacsojx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Spear of Purity
@@ -43,6 +43,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (min(10, @cl))d6
@@ -50,9 +53,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Damage against Evil Outsider
       save:
         description: Will partial; see text

@@ -1,7 +1,7 @@
 _id: xjv9gmx42uqn7d85
 _key: '!items!xjv9gmx42uqn7d85'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Firestream
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 20-ft. line
+      areaTemplate:
+        size: '20'
+        type: line
       duration:
         concentration: true
         units: spec
         value: concentration, up to 1 round/level; see text
-      measureTemplate:
-        size: '20'
-        type: ray
       name: Use
       range:
         units: ft

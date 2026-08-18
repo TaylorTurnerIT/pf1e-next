@@ -1,7 +1,7 @@
 _id: veyAa4qdI9lqSx6m
 _key: '!items!veyAa4qdI9lqSx6m'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/skills/violet_17.jpg
 name: Channel Negative Energy
 system:
@@ -15,6 +15,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (ceil(@class.unlevel / 2))d6
@@ -22,13 +29,6 @@ system:
               - negative
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Harm living
       range:
         units: ft
@@ -50,6 +50,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (ceil(@class.unlevel / 2))d6
@@ -58,13 +65,6 @@ system:
       duration:
         units: inst
       img: icons/magic/death/undead-skeleton-fire-green.webp
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Heal undead
       range:
         units: ft

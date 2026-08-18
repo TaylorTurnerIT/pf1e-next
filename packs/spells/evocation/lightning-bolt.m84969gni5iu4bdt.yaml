@@ -1,7 +1,7 @@
 _id: m84969gni5iu4bdt
 _key: '!items!m84969gni5iu4bdt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/lightning/bolt-strike-blue.webp
 name: Lightning Bolt
@@ -16,6 +16,9 @@ system:
           cost: 2
           type: action
       area: 120-ft. line
+      areaTemplate:
+        size: '120'
+        type: line
       damage:
         parts:
           - formula: (min(10, @cl))d6
@@ -23,9 +26,6 @@ system:
               - electric
       duration:
         units: inst
-      measureTemplate:
-        size: '120'
-        type: ray
       name: Use
       range:
         units: ft

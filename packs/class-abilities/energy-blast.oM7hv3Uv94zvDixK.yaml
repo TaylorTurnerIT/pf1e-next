@@ -1,7 +1,7 @@
 _id: oM7hv3Uv94zvDixK
 _key: '!items!oM7hv3Uv94zvDixK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/weapons/lantern-staff.png
 name: Energy Blast
 system:
@@ -15,6 +15,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (5 + floor((@class.unlevel - 5) / 2))d6
@@ -23,9 +26,6 @@ system:
       duration:
         units: inst
       img: icons/magic/acid/orb-bubble-smoke-drip.webp
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Acid Blast
       range:
         units: ft
@@ -47,6 +47,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#006eff'
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (5 + floor((@class.unlevel - 5) / 2))d6
@@ -55,10 +59,6 @@ system:
       duration:
         units: inst
       img: icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp
-      measureTemplate:
-        color: '#006eff'
-        size: '20'
-        type: circle
       name: Cold Blast
       range:
         units: ft
@@ -80,6 +80,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#fbff00'
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (5 + floor((@class.unlevel - 5) / 2))d6
@@ -88,10 +92,6 @@ system:
       duration:
         units: inst
       img: icons/magic/lightning/bolt-strike-explosion-blue.webp
-      measureTemplate:
-        color: '#fbff00'
-        size: '20'
-        type: circle
       name: Electricity Blast
       range:
         units: ft
@@ -113,6 +113,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#ff9500'
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (5 + floor((@class.unlevel - 5) / 2))d6
@@ -121,10 +125,6 @@ system:
       duration:
         units: inst
       img: icons/magic/fire/barrier-wall-explosion-orange.webp
-      measureTemplate:
-        color: '#ff9500'
-        size: '20'
-        type: circle
       name: Fire Blast
       range:
         units: ft

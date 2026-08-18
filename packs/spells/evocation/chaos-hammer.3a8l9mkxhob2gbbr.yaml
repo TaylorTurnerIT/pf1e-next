@@ -1,7 +1,7 @@
 _id: 3a8l9mkxhob2gbbr
 _key: '!items!3a8l9mkxhob2gbbr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Chaos Hammer
@@ -16,6 +16,9 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius burst
+      areaTemplate:
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (min(5, @cl))d8
@@ -25,9 +28,6 @@ system:
       duration:
         units: spec
         value: instantaneous (1d6 rounds); see text
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Use
       notes:
         effect:
@@ -47,6 +47,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (min(10, @cl))d6
@@ -55,9 +58,6 @@ system:
               - areaOfEffect
       duration:
         units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Damage against Lawful Outsider
       save:
         description: Will partial; see text

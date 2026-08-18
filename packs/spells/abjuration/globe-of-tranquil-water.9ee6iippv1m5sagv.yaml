@@ -1,7 +1,7 @@
 _id: 9ee6iippv1m5sagv
 _key: '!items!9ee6iippv1m5sagv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Globe of Tranquil Water
@@ -15,17 +15,17 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius emanation, centered on you
-      duration:
-        dismiss: true
-        units: minute
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '20'
         type: circle
+      duration:
+        dismiss: true
+        units: minute
+        value: '@cl'
       name: Use
       range:
         units: ft

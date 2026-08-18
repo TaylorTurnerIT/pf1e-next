@@ -1,7 +1,7 @@
 _id: qq0r0sldae6ole7n
 _key: '!items!qq0r0sldae6ole7n'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Rebuke
@@ -16,11 +16,11 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius burst centered on you
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '20'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

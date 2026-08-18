@@ -1,7 +1,7 @@
 _id: oy3ZtkRWi13JixnX
 _key: '!items!oy3ZtkRWi13JixnX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 3NP4tRu91aeCNCFk
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Fragmentation Infusion
@@ -15,8 +15,8 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
         size: '20'

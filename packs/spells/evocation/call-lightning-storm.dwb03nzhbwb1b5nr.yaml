@@ -1,7 +1,7 @@
 _id: dwb03nzhbwb1b5nr
 _key: '!items!dwb03nzhbwb1b5nr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: systems/pf1/icons/spells/lighting-sky-3.jpg
 name: Call Lightning Storm
@@ -33,6 +33,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '5'
+        type: rectangle
       damage:
         parts:
           - formula: 5d10
@@ -41,9 +44,6 @@ system:
       duration:
         units: inst
       effect: One 5-foot-wide, 30-foot-long, vertical bolt of lightning
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Damage (in stormy area)
       range:
         units: medium
@@ -58,6 +58,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '5'
+        type: rectangle
       damage:
         parts:
           - formula: 5d6
@@ -66,9 +69,6 @@ system:
       duration:
         units: inst
       effect: One 5-foot-wide, 30-foot-long, vertical bolt of lightning
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Damage
       range:
         units: medium

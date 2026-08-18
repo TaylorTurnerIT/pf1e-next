@@ -1,7 +1,7 @@
 _id: QPuNOJVdydVWO1gd
 _key: '!items!QPuNOJVdydVWO1gd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Breath of the Ancestors
 system:
@@ -14,8 +14,8 @@ system:
         unchained:
           cost: 2
           type: action
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true

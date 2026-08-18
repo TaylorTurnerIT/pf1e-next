@@ -1,7 +1,7 @@
 _id: xldUSUuYkUkxtg9m
 _key: '!items!xldUSUuYkUkxtg9m'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Rail gun
@@ -19,6 +19,9 @@ system:
         unchained:
           cost: 3
           type: action
+      areaTemplate:
+        size: '2000'
+        type: line
       damage:
         parts:
           - formula: sizeRoll(3, 10, @size)
@@ -27,9 +30,6 @@ system:
               - piercing
       duration:
         units: inst
-      measureTemplate:
-        size: '2000'
-        type: ray
       name: Attack
       range:
         maxIncrements: 10

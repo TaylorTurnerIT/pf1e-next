@@ -1,7 +1,7 @@
 _id: 1ziz3r5a1gzd1jw2
 _key: '!items!1ziz3r5a1gzd1jw2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Nap Stack
@@ -15,15 +15,15 @@ system:
         unchained:
           type: minute
       area: 30-ft.-radius emanation
-      duration:
-        units: hour
-        value: '8'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '30'
         type: circle
+      duration:
+        units: hour
+        value: '8'
       name: Use
       range:
         units: ft

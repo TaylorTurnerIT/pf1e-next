@@ -1,7 +1,7 @@
 _id: lid40c5jz6dsomo4
 _key: '!items!lid40c5jz6dsomo4'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/acid/dissolve-drip-droplet-smoke.webp
 name: Caustic Blood
@@ -14,6 +14,10 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        color: '#3ccc28'
+        size: '10'
+        type: line
       damage:
         parts:
           - formula: (@cl)d6
@@ -21,10 +25,6 @@ system:
               - acid
       duration:
         units: inst
-      measureTemplate:
-        color: '#3ccc28'
-        size: '10'
-        type: ray
       name: Damage
       save:
         description: Reflex half

@@ -1,7 +1,7 @@
 _id: bugjpeyrugtlhdrr
 _key: '!items!bugjpeyrugtlhdrr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: gm8oRtGnrytDCA3z
 img: icons/commodities/materials/slime-white.webp
 name: Alchemical Glue Accelerant
@@ -14,12 +14,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: rectangle
       duration:
         units: spec
         value: 1 round and fully cured in 1 minute
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Use on small area
       sort: 100000
       target:
@@ -31,12 +31,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: rectangle
       duration:
         units: spec
         value: 1 round and fully cured in 1 minute
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Use on large area
       sort: 0
       target:

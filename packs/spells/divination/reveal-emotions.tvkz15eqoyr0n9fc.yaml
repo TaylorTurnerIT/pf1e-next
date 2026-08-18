@@ -1,7 +1,7 @@
 _id: tvkz15eqoyr0n9fc
 _key: '!items!tvkz15eqoyr0n9fc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-green.webp
 name: Reveal Emotions
@@ -14,14 +14,14 @@ system:
         unchained:
           type: minute
       area: 40-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '40'
+        type: circle
       duration:
         dismiss: true
         units: hour
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '40'
-        type: circle
       name: Use
       range:
         units: close

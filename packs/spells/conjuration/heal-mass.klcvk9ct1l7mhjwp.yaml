@@ -1,7 +1,7 @@
 _id: klcvk9ct1l7mhjwp
 _key: '!items!klcvk9ct1l7mhjwp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/life/heart-cross-strong-flame-green.webp
 name: Heal, Mass
@@ -15,6 +15,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: min(250, @cl * 10)
@@ -22,9 +25,6 @@ system:
               - positive
       duration:
         units: inst
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Use
       range:
         units: close

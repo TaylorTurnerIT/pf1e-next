@@ -1,7 +1,7 @@
 _id: zbjimz8u9siobpbp
 _key: '!items!zbjimz8u9siobpbp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-green.webp
 name: Aquatic Trail
@@ -15,12 +15,12 @@ system:
           cost: 2
           type: action
       area: circle centered on you, with a radius of 100 feet + 10 feet per level
+      areaTemplate:
+        size: 100 + (10 * @cl)
+        type: circle
       duration:
         units: hour
         value: '@cl'
-      measureTemplate:
-        size: 100 + (10 * @cl)
-        type: circle
       name: Use
       range:
         units: medium

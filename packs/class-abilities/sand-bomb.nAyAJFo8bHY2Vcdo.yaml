@@ -1,7 +1,7 @@
 _id: nAyAJFo8bHY2Vcdo
 _key: '!items!nAyAJFo8bHY2Vcdo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/air/fog-gas-smoke-brown.webp
 name: Sand Bomb
 system:
@@ -19,12 +19,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: OJQTYO08QXGm4EUa
 _key: '!items!OJQTYO08QXGm4EUa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
 name: Manticore's Tail
@@ -19,6 +19,12 @@ system:
         unchained:
           type: attack
       area: 60-foot cone
+      areaTemplate:
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: cone
       attackBonus: '-2'
       damage:
         parts:
@@ -27,12 +33,6 @@ system:
               - piercing
       duration:
         units: inst
-      measureTemplate:
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: cone
       name: Attack
       range:
         units: ft

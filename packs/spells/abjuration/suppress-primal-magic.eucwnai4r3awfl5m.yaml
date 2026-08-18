@@ -1,7 +1,7 @@
 _id: eucwnai4r3awfl5m
 _key: '!items!eucwnai4r3awfl5m'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Suppress Primal Magic
@@ -15,16 +15,16 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius emanation centered on you
-      duration:
-        units: round
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '10'
         type: circle
+      duration:
+        units: round
+        value: '@cl'
       name: Use
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: IyAsdCtz2VZZSfYr
 _key: '!items!IyAsdCtz2VZZSfYr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
 name: Plasmathrower
@@ -19,6 +19,9 @@ system:
         unchained:
           cost: 3
           type: action
+      areaTemplate:
+        size: '60'
+        type: line
       attackBonus: '-2'
       damage:
         parts:
@@ -28,9 +31,6 @@ system:
               - electric
       duration:
         units: inst
-      measureTemplate:
-        size: '60'
-        type: ray
       name: Automatic
       notes:
         effect:
@@ -61,6 +61,13 @@ system:
         unchained:
           cost: 3
           type: action
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: cone
       attackBonus: '-2'
       damage:
         parts:
@@ -70,13 +77,6 @@ system:
               - electric
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: cone
       name: Scattering
       notes:
         effect:

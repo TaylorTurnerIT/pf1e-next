@@ -1,7 +1,7 @@
 _id: 4dczr3vd96vbcirc
 _key: '!items!4dczr3vd96vbcirc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 9hBqwSiT8GIHl0Ht
 img: icons/magic/death/undead-skeleton-worn-blue.webp
 name: Hunter's Howl
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius burst
+      areaTemplate:
+        size: '20'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Use
       range:
         units: ft

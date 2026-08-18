@@ -1,7 +1,7 @@
 _id: ROJkE2g2kWfhy6TI
 _key: '!items!ROJkE2g2kWfhy6TI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/unholy/barrier-shield-glowing-pink.webp
 name: Aura of Prescience
 system:
@@ -15,7 +15,7 @@ system:
           cost: 2
           type: action
       area: Aura in a 30 ft. radius
-      measureTemplate:
+      areaTemplate:
         size: '30'
         type: circle
       name: Use

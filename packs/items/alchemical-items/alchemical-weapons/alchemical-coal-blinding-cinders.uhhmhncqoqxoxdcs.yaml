@@ -1,7 +1,7 @@
 _id: uhhmhncqoqxoxdcs
 _key: '!items!uhhmhncqoqxoxdcs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/stone/ore-chunk-red-brown.webp
 name: Alchemical Coal (blinding cinders)
@@ -15,6 +15,9 @@ system:
           cost: 2
           type: action
       area: 30-foot line
+      areaTemplate:
+        size: '30'
+        type: line
       damage:
         parts:
           - formula: 1d6
@@ -22,9 +25,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        size: '30'
-        type: ray
       name: Breath Weapon
       save:
         dc: '15'

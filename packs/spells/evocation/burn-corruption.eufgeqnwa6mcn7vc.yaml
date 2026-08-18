@@ -1,7 +1,7 @@
 _id: eufgeqnwa6mcn7vc
 _key: '!items!eufgeqnwa6mcn7vc'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/fire/explosion-embers-evade-silhouette.webp
 name: Burn Corruption
@@ -16,6 +16,9 @@ system:
           cost: 2
           type: action
       area: 10-ft. cube/level (S)
+      areaTemplate:
+        size: '10'
+        type: rectangle
       damage:
         parts:
           - formula: (min(floor(@cl / 2), 15))d8
@@ -23,9 +26,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        size: '10'
-        type: rect
       name: Use
       range:
         units: long

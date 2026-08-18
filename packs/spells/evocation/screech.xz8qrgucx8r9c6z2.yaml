@@ -1,7 +1,7 @@
 _id: xz8qrgucx8r9c6z2
 _key: '!items!xz8qrgucx8r9c6z2'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Screech
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius spread centered on you
-      duration:
-        units: inst
-      measureTemplate:
-        area: spread
+      areaTemplate:
+        expansion: spread
         size: '30'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

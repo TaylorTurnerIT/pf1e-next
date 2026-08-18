@@ -1,7 +1,7 @@
 _id: niubngvuabbkxgxa
 _key: '!items!niubngvuabbkxgxa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/gems/powder-raw-white.webp
 name: Flash powder
@@ -15,12 +15,12 @@ system:
           cost: 2
           type: action
       area: 10-foot-radius
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '10'
         type: circle
+      duration:
+        units: inst
       name: Throw
       range:
         maxIncrements: 5

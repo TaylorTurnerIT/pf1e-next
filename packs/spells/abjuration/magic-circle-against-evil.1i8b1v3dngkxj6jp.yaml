@@ -1,7 +1,7 @@
 _id: 1i8b1v3dngkxj6jp
 _key: '!items!1i8b1v3dngkxj6jp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/skills/targeting/target-glowing-yellow.webp
 name: Magic Circle against Evil
@@ -16,15 +16,15 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius emanation from touched creature
-      duration:
-        units: minute
-        value: 10 * @cl
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '10'
         type: circle
+      duration:
+        units: minute
+        value: 10 * @cl
       name: Use
       range:
         units: touch

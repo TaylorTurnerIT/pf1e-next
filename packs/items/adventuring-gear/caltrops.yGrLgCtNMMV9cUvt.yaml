@@ -1,7 +1,7 @@
 _id: yGrLgCtNMMV9cUvt
 _key: '!items!yGrLgCtNMMV9cUvt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: BzkdxtDgGZ96mdwR
 img: icons/weapons/thrown/ball-spiked.webp
 name: Caltrops
@@ -14,9 +14,9 @@ system:
         unchained:
           cost: 2
           type: action
-      measureTemplate:
+      areaTemplate:
         size: '5'
-        type: rect
+        type: rectangle
       name: Use
       sort: 100000
     fYunecqFrSBmcWnN:

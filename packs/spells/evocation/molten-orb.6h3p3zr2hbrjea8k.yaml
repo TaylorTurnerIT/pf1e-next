@@ -1,7 +1,7 @@
 _id: 6h3p3zr2hbrjea8k
 _key: '!items!6h3p3zr2hbrjea8k'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/earth/orb-lava-orange.webp
 name: Molten Orb
@@ -38,6 +38,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 2d6
@@ -46,9 +49,6 @@ system:
       duration:
         units: inst
       effect: ranged attack
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Direct attack
       range:
         units: close

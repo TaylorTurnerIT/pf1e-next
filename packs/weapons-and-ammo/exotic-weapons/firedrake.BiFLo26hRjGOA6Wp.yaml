@@ -1,7 +1,7 @@
 _id: BiFLo26hRjGOA6Wp
 _key: '!items!BiFLo26hRjGOA6Wp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: NC6hzyQTx69Ri5NB
 img: icons/commodities/treasure/statue-carved-figurehead.webp
 name: Firedrake
@@ -14,6 +14,13 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: cone
       damage:
         parts:
           - formula: sizeRoll(6, 6, @item.size, 6)
@@ -21,13 +28,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: cone
       name: Cone
       range:
         units: ft
@@ -45,6 +45,13 @@ system:
         unchained:
           type: attack
       area: 20-foot blast
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: sizeRoll(6, 6, @item.size, 6)
@@ -52,13 +59,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '20'
-        type: circle
       name: Explode
       range:
         units: ft
@@ -77,6 +77,12 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: line
       damage:
         parts:
           - formula: sizeRoll(6, 6, @item.size, 6)
@@ -84,12 +90,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: ray
       name: Line
       range:
         units: ft

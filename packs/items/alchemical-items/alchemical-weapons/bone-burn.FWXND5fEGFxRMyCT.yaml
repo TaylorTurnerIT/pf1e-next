@@ -1,7 +1,7 @@
 _id: FWXND5fEGFxRMyCT
 _key: '!items!FWXND5fEGFxRMyCT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp
 name: Bone Burn
@@ -18,6 +18,9 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 1d6
@@ -25,9 +28,6 @@ system:
               - acid
       duration:
         units: inst
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw on non-undead
       range:
         maxIncrements: 5
@@ -48,6 +48,9 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 2d6
@@ -55,9 +58,6 @@ system:
               - acid
       duration:
         units: inst
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw on undead
       range:
         maxIncrements: 5

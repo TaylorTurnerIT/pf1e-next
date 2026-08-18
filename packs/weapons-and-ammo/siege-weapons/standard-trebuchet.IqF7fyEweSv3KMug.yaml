@@ -1,7 +1,7 @@
 _id: IqF7fyEweSv3KMug
 _key: '!items!IqF7fyEweSv3KMug'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/trebuchet-simple.webp
 name: Standard Trebuchet
@@ -17,14 +17,14 @@ system:
       ammo:
         type: none
       area: creatures and objects within 15 feet of the target square
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
         size: '15'
         type: circle
+      duration:
+        units: inst
       name: Scatter
       save:
         dc: '20'

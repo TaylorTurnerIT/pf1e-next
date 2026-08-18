@@ -1,7 +1,7 @@
 _id: 8zu33gg0ri50jv6h
 _key: '!items!8zu33gg0ri50jv6h'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Echo
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: one 10-ft. cube/level (S)
+      areaTemplate:
+        size: '10'
+        type: rectangle
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '10'
-        type: rect
       name: Use
       range:
         units: close

@@ -1,7 +1,7 @@
 _id: x3t6kiraduh9y4oh
 _key: '!items!x3t6kiraduh9y4oh'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/earth/laval-stone-orange.webp
 name: Earth Tremor
@@ -18,11 +18,11 @@ system:
       area: >-
         30-ft. line, 20-ft. cone-shaped spread, or 10-ft.-radius spread (see
         text)
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '10'
         type: circle
+      duration:
+        units: inst
       name: Radius
       range:
         units: spec
@@ -42,15 +42,15 @@ system:
       area: >-
         30-ft. line, 20-ft. cone-shaped spread, or 10-ft.-radius spread (see
         text)
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '20'
         type: cone
+      duration:
+        units: inst
       name: Cone
       range:
         units: spec
@@ -70,11 +70,11 @@ system:
       area: >-
         30-ft. line, 20-ft. cone-shaped spread, or 10-ft.-radius spread (see
         text)
+      areaTemplate:
+        size: '30'
+        type: line
       duration:
         units: inst
-      measureTemplate:
-        size: '30'
-        type: ray
       name: Line
       range:
         units: spec

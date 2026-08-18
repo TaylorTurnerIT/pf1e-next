@@ -1,7 +1,7 @@
 _id: ci6r8zasm4exo85c
 _key: '!items!ci6r8zasm4exo85c'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: systems/pf1/icons/items/inventory/drum.jpg
 name: Thundering Drums
@@ -16,6 +16,13 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       damage:
         parts:
           - formula: (min(5, @cl))d8
@@ -23,13 +30,6 @@ system:
               - untyped
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
       name: Use
       range:
         units: ft

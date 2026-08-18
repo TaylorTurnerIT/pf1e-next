@@ -1,7 +1,7 @@
 _id: m8EVRMw5zntAIuqQ
 _key: '!items!m8EVRMw5zntAIuqQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 3KP2CoEjkygNR3Po
 img: systems/pf1/icons/spells/rock-sky-3.jpg
 name: Seismic Master
@@ -17,13 +17,13 @@ system:
           cost: 2
           type: action
       area: 80-ft.-radius spread (S)
+      areaTemplate:
+        expansion: spread
+        size: '80'
+        type: circle
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        area: spread
-        size: '80'
-        type: circle
       name: Use
       save:
         description: see text

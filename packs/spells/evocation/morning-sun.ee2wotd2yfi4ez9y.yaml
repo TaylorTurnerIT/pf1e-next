@@ -1,7 +1,7 @@
 _id: ee2wotd2yfi4ez9y
 _key: '!items!ee2wotd2yfi4ez9y'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Morning Sun
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 60-ft. radius
+      areaTemplate:
+        size: '60'
+        type: circle
       duration:
         dismiss: true
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '60'
-        type: circle
       name: Use
       range:
         units: close

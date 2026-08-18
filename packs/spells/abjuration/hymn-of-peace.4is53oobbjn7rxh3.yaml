@@ -1,7 +1,7 @@
 _id: 4is53oobbjn7rxh3
 _key: '!items!4is53oobbjn7rxh3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Hymn of Peace
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 40-ft.-radius burst centered on you
+      areaTemplate:
+        size: '40'
+        type: circle
       duration:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '40'
-        type: circle
       name: Use
       range:
         units: ft

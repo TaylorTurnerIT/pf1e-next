@@ -1,7 +1,7 @@
 _id: wuxy7y7voivz3gza
 _key: '!items!wuxy7y7voivz3gza'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/acid/projectile-stream-bubbles.webp
 name: Acidic Spray
@@ -15,6 +15,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '60'
+        type: line
       damage:
         parts:
           - formula: (min(15, @cl))d6
@@ -23,9 +26,6 @@ system:
       duration:
         units: inst
       effect: 60-ft. line
-      measureTemplate:
-        size: '60'
-        type: ray
       name: Use
       range:
         units: ft

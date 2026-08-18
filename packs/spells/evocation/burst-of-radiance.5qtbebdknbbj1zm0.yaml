@@ -1,7 +1,7 @@
 _id: 5qtbebdknbbj1zm0
 _key: '!items!5qtbebdknbbj1zm0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Burst of Radiance
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius burst
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '10'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: long

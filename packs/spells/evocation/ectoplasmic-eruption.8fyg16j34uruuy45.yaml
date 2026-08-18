@@ -1,7 +1,7 @@
 _id: 8fyg16j34uruuy45
 _key: '!items!8fyg16j34uruuy45'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Ectoplasmic Eruption
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius burst
+      areaTemplate:
+        size: '30'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Use
       range:
         units: medium

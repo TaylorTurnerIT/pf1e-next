@@ -1,7 +1,7 @@
 _id: mqrflbi6p6cltdze
 _key: '!items!mqrflbi6p6cltdze'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/acid/projectile-beams-salvo-green.webp
 name: Caustic Eruption
@@ -38,6 +38,10 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius burst
+      areaTemplate:
+        expansion: burst
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (min(20, @cl))d6
@@ -46,10 +50,6 @@ system:
       duration:
         units: spec
         value: instantaneous and 2 rounds; see text
-      measureTemplate:
-        area: burst
-        size: '30'
-        type: circle
       name: Use
       notes:
         effect:

@@ -1,7 +1,7 @@
 _id: LLDsib72D95cjxi7
 _key: '!items!LLDsib72D95cjxi7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kcvTVAG7Ax7g3UcQ
 img: systems/pf1/icons/feats/martial-weapon-proficiency.jpg
 name: Earthmaul
@@ -17,6 +17,12 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       damage:
         parts:
           - formula: sizeRoll(6, 6, @item.size, 6)
@@ -24,12 +30,6 @@ system:
               - bludgeoning
       duration:
         units: inst
-      measureTemplate:
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
       name: Attack
       range:
         units: melee

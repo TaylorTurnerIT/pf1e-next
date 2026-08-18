@@ -1,7 +1,7 @@
 _id: nMElupuNQQ7szZXY
 _key: '!items!nMElupuNQQ7szZXY'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/explosion-star-blue-yellow.webp
 name: Silverlight
@@ -19,12 +19,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '20'
+        type: circle
       duration:
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Use
       range:
         units: touch

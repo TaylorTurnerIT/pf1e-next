@@ -1,7 +1,7 @@
 _id: a4Dm2SgIwTOfHyVx
 _key: '!items!a4Dm2SgIwTOfHyVx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/light/projectile-bolts-salvo-white.webp
 name: Shrapnel Burst
 system:
@@ -15,14 +15,14 @@ system:
         unchained:
           type: action
       area: 10-foot-radius burst
+      areaTemplate:
+        size: '10'
+        type: circle
       damage:
         parts:
           - formula: (max(1,floor(@class.unlevel / 2)))d6
             types:
               - piercing
-      measureTemplate:
-        size: '10'
-        type: circle
       name: Use
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod

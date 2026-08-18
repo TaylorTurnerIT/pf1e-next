@@ -1,7 +1,7 @@
 _id: zmov0qwirfkkpnna
 _key: '!items!zmov0qwirfkkpnna'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Sign of Wrath
@@ -16,11 +16,11 @@ system:
           cost: 2
           type: action
       area: 25-ft.-radius burst centered on you
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '25'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: personal

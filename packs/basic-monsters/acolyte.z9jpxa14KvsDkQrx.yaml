@@ -1,14 +1,14 @@
 _id: z9jpxa14KvsDkQrx
 _key: '!actors!z9jpxa14KvsDkQrx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 items:
   - _id: wPDpC0ENDXhtc76U
     _key: '!actors.items!z9jpxa14KvsDkQrx.wPDpC0ENDXhtc76U'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/races/human.jpg
     name: Human
     system:
@@ -88,7 +88,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.RQu3XxS3F6bOraVc'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.SjFqQceVeVBzBwgn
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     flags:
       pf1:
         links:
@@ -208,7 +208,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.rX1yPdGR7V2qy5dr'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.kXXz1lO4i7CibHJ9
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/skills/blue_20.jpg
     name: Channel Energy
     system:
@@ -222,6 +222,9 @@ items:
             unchained:
               cost: 2
               type: action
+          areaTemplate:
+            size: '30'
+            type: circle
           damage:
             parts:
               - formula: (ceil(@class.unlevel / 2))d6
@@ -229,9 +232,6 @@ items:
                   - positive
           duration:
             units: inst
-          measureTemplate:
-            size: '30'
-            type: circle
           name: Positive - Heal living
           range:
             units: ft
@@ -247,6 +247,9 @@ items:
             unchained:
               cost: 2
               type: action
+          areaTemplate:
+            size: '30'
+            type: circle
           damage:
             parts:
               - formula: (ceil(@class.unlevel / 2))d6
@@ -255,9 +258,6 @@ items:
           duration:
             units: inst
           img: icons/magic/unholy/strike-body-explode-disintegrate.webp
-          measureTemplate:
-            size: '30'
-            type: circle
           name: Negative - Harm living
           range:
             units: ft
@@ -277,6 +277,9 @@ items:
             unchained:
               cost: 2
               type: action
+          areaTemplate:
+            size: '30'
+            type: circle
           damage:
             parts:
               - formula: (ceil(@class.unlevel / 2))d6
@@ -285,9 +288,6 @@ items:
           duration:
             units: inst
           img: icons/magic/death/undead-skeleton-fire-green.webp
-          measureTemplate:
-            size: '30'
-            type: circle
           name: Negative - Heal undead
           range:
             units: ft
@@ -303,6 +303,9 @@ items:
             unchained:
               cost: 2
               type: action
+          areaTemplate:
+            size: '30'
+            type: circle
           damage:
             parts:
               - formula: (ceil(@class.unlevel / 2))d6
@@ -311,9 +314,6 @@ items:
           duration:
             units: inst
           img: icons/magic/death/projectile-skull-fire-orange.webp
-          measureTemplate:
-            size: '30'
-            type: circle
           name: Positive - Harm undead
           range:
             units: ft
@@ -378,7 +378,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.cxClq3HYFBIyV8RO'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.zrUJt7YpAJkf2NC6
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/inventory/candle.jpg
     name: Domains
     system:
@@ -419,7 +419,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.0IgaDffHCkFPvJZw'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.Wkv124hVPATT35bm
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/skills/blue_35.jpg
     name: Aura
     system:
@@ -444,7 +444,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.TagKLrj0h1cFLOLn'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.kx2ZfV2wjlAZgQ6E
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/inventory/pearl.jpg
     name: Spontaneous Casting (CLE)
     system:
@@ -479,7 +479,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.yqAYkbNbgs3H7f1o'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.exdHrqciehozr5SD
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/magic/symbols/cross-circle-blue.webp
     name: Chaotic, Evil, Good, and Lawful Spells
     system:
@@ -507,7 +507,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.BOsBPBjjAJ2vcqFM'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.EvrFDqZDbbFS4Avb
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/sundries/scrolls/scroll-writing-beige.webp
     name: Bonus Languages (CLE)
     system:
@@ -530,7 +530,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.aArvTCYKPrFDc8V4'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.RaFl9SpbAlXqhsDk
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/magic/holy/prayer-hands-glowing-yellow.webp
     name: Orisons
     system:
@@ -561,7 +561,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.yu1uTUnJtSCMcpvh'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.N37FFAdWjVV6EolR
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/weapons/shortspear.PNG
     name: Shortspear
     system:
@@ -657,7 +657,7 @@ items:
   - _id: 4QgFCDnydaIIwroU
     _key: '!actors.items!z9jpxa14KvsDkQrx.4QgFCDnydaIIwroU'
     _stats:
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/weapons/shortspear.PNG
     name: Shortspear
     system:
@@ -728,7 +728,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.3EM5dijfI9dzTE8i'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.pgRX4VpFemwv9R0E
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/feats/extra-channel.jpg
     name: Extra Channel
     system:
@@ -756,7 +756,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.dzQSaPeIKAFrvziF'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.WnWRcte0jppClLpz
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/feats/selective-channeling.jpg
     name: Selective Channeling
     system:
@@ -781,7 +781,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.xBwqxI9OyEmpHFjt'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.6zjwZeZmhqmAFC82
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/armor/shield-heavy-wood.png
     name: Heavy Wooden Shield
     system:
@@ -817,7 +817,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.NBj1nihb4nltfgnS'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.nnDSj5NxUb9Q8z8S
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/armor/scale-mail.png
     name: Scale Mail
     system:
@@ -857,7 +857,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.h2qjHLNhciAnaouu'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.rOTfc8RWj3k9JwT7
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/equipment/neck/amulet-carved-stone-cross.webp
     name: Holy symbol (Silver)
     system:
@@ -891,7 +891,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.dVVjLTZHtTV27ZBx'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.qlweoovcvtklmsre
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/containers/chest/chest-simple-box-red.webp
     name: Healer's Kit
     system:
@@ -939,7 +939,7 @@ items:
   - _id: zqQChAUymthAzaqd
     _key: '!actors.items!z9jpxa14KvsDkQrx.zqQChAUymthAzaqd'
     _stats:
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Protection from Chaos
     system:
@@ -1015,7 +1015,7 @@ items:
   - _id: 3v366cpPmkIiWLsi
     _key: '!actors.items!z9jpxa14KvsDkQrx.3v366cpPmkIiWLsi'
     _stats:
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Sanctuary
     system:
@@ -1096,7 +1096,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.G7W4Mg3xuQbWk467'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.lqCm6Fy7JVezprqU
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/spells/light-blue-2.jpg
     name: Healing Domain
     system:
@@ -1154,7 +1154,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.jddeKAyPBGpgPhDl'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.lqCm6Fy7JVezprqU
@@ -1214,7 +1214,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.3EOcaWu2rxlZ3JHA'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.MjHk9UdpaiosqVMq
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/skills/blue_18.jpg
     name: Law Domain
     system:
@@ -1277,7 +1277,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.GB0p6gApW0mu0lfJ'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.MjHk9UdpaiosqVMq
@@ -1336,7 +1336,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.IuB7y2xQMuqPOYMa'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.wa0zb2pncesmm9lz
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/skills/light_04.jpg
     name: Bless
     system:
@@ -1351,12 +1351,12 @@ items:
           area: >-
             The caster and all allies within a 50-ft. burst, centered on the
             caster
+          areaTemplate:
+            size: '50'
+            type: circle
           duration:
             units: minute
             value: '@cl'
-          measureTemplate:
-            size: '50'
-            type: circle
           name: Use
           range:
             units: ft
@@ -1405,7 +1405,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.kemkwOPEpNOAWlu4'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.2p6fzj5t03oivndd
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/magic/sonic/scream-wail-shout-teal.webp
     name: Command
     system:
@@ -1487,7 +1487,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.2t2IIlKruMUuVOoW'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.xoc3vhg3btmfjauq
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/spells/heal-sky-1.jpg
     name: Cure Light Wounds
     system:
@@ -1598,7 +1598,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.CJzqmNZUmET6WCNW'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.o8ds5jtvf0hf92dw
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/magic/holy/prayer-hands-glowing-yellow.webp
     name: Guidance
     system:
@@ -1665,7 +1665,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.TXh3PopUCzzuH3HS'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.g8j278xcu2s1zlwy
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/magic/defensive/shield-barrier-glowing-triangle-teal.webp
     name: Resistance
     system:
@@ -1742,7 +1742,7 @@ items:
     _key: '!actors.items!z9jpxa14KvsDkQrx.WwpHsY8aqcgwwcln'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.22x4iooz3c3vqof9
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: icons/magic/life/heart-hand-gold-green.webp
     name: Virtue
     system:
@@ -1799,7 +1799,7 @@ items:
   - _id: oSgGXwQx9uNBL32k
     _key: '!actors.items!z9jpxa14KvsDkQrx.oSgGXwQx9uNBL32k'
     _stats:
-      coreVersion: '14.365'
+      coreVersion: '14.366'
     img: systems/pf1/icons/skills/light_07.jpg
     name: Boon
     system:

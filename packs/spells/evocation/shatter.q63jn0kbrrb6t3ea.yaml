@@ -1,7 +1,7 @@
 _id: q63jn0kbrrb6t3ea
 _key: '!items!q63jn0kbrrb6t3ea'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Shatter
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 5-ft.-radius spread
-      duration:
-        units: inst
-      measureTemplate:
-        area: spread
+      areaTemplate:
+        expansion: spread
         size: '5'
         type: circle
+      duration:
+        units: inst
       name: 5-ft. Radius
       range:
         units: close

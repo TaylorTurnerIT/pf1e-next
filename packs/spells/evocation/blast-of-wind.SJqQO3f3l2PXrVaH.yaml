@@ -1,7 +1,7 @@
 _id: SJqQO3f3l2PXrVaH
 _key: '!items!SJqQO3f3l2PXrVaH'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/air/wind-tornado-spiral-blue-gray.webp
 name: Blast of Wind
@@ -15,15 +15,15 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '60'
+        type: line
       duration:
         units: round
         value: '1'
       effect: >-
         line-shaped blast of hurricane-force wind emanating out from you to the
         extreme of the range
-      measureTemplate:
-        size: '60'
-        type: ray
       name: Use
       range:
         units: ft

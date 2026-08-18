@@ -1,7 +1,7 @@
 _id: jsVrIqFnj01QjqAM
 _key: '!items!jsVrIqFnj01QjqAM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/stone/paver-tile-purple.webp
 name: Solid Ground
 system:
@@ -19,13 +19,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: rectangle
       duration:
         units: minute
         value: '@class.level'
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Throw
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: Fkt9Z6CdwJpgRqsY
 _key: '!items!Fkt9Z6CdwJpgRqsY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
 name: Rocket Springal
@@ -18,6 +18,12 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+        size: '15'
+        type: circle
       damage:
         parts:
           - formula: sizeRoll(3, 10, @item.size, 6)
@@ -27,12 +33,6 @@ system:
         units: inst
       extraAttacks:
         type: standard
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-        size: '15'
-        type: circle
       name: Attack
       range:
         maxIncrements: 10

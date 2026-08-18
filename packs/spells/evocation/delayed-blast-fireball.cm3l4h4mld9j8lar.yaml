@@ -1,7 +1,7 @@
 _id: cm3l4h4mld9j8lar
 _key: '!items!cm3l4h4mld9j8lar'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Delayed Blast Fireball
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: (min(20, @cl))d6
@@ -24,10 +28,6 @@ system:
       duration:
         units: spec
         value: 5 rounds or less; see text
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Use
       range:
         units: long

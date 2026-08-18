@@ -1,7 +1,7 @@
 _id: b433azw2m5ov8pkq
 _key: '!items!b433azw2m5ov8pkq'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/nature/root-vine-entangled-humanoid.webp
 name: Thorny Entanglement
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: plants in a 40-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '40'
+        type: circle
       duration:
         dismiss: true
         units: minute
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '40'
-        type: circle
       name: Use
       range:
         units: long
@@ -42,6 +42,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '40'
+        type: circle
       bab: '@cl'
       damage:
         parts:
@@ -50,9 +53,6 @@ system:
               - piercing
       duration:
         units: inst
-      measureTemplate:
-        size: '40'
-        type: circle
       name: Thorn Attack
       range:
         units: ft

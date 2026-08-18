@@ -1,7 +1,7 @@
 _id: 9rlo80SFRpzskmjx
 _key: '!items!9rlo80SFRpzskmjx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: NC6hzyQTx69Ri5NB
 img: icons/commodities/treasure/statue-carved-figurehead.webp
 name: Firewyrm
@@ -15,6 +15,13 @@ system:
         unchained:
           type: attack
       area: 30 ft blast
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: sizeRoll(6, 6, @item.size, 7)
@@ -22,13 +29,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: circle
       name: Explode
       range:
         units: ft
@@ -47,6 +47,13 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: cone
       damage:
         parts:
           - formula: sizeRoll(6, 6, @item.size, 7)
@@ -54,13 +61,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: cone
       name: Cone
       range:
         units: ft
@@ -77,6 +77,12 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        origin:
+          center: true
+          self: true
+        size: '120'
+        type: line
       damage:
         parts:
           - formula: sizeRoll(6, 6, @item.size, 7)
@@ -84,12 +90,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        origin:
-          center: true
-          self: true
-        size: '120'
-        type: ray
       name: Line
       range:
         units: ft

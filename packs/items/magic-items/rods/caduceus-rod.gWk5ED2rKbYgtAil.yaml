@@ -1,7 +1,7 @@
 _id: gWk5ED2rKbYgtAil
 _key: '!items!gWk5ED2rKbYgtAil'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-orb-steel-red.webp
 name: Caduceus Rod
@@ -14,8 +14,8 @@ system:
         unchained:
           cost: 2
           type: action
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '40'
         type: circle
       name: Awaken
@@ -27,15 +27,15 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        expansion: burst
+        size: '40'
+        type: circle
       damage:
         parts:
           - formula: 1d6
             types:
               - negative
-      measureTemplate:
-        area: burst
-        size: '40'
-        type: circle
       name: Mercy
       save:
         dc: '19'
@@ -52,8 +52,8 @@ system:
         unchained:
           cost: 2
           type: action
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '20'
         type: circle
       name: Slumber

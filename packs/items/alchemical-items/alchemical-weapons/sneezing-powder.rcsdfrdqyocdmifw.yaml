@@ -1,7 +1,7 @@
 _id: rcsdfrdqyocdmifw
 _key: '!items!rcsdfrdqyocdmifw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/materials/bowl-powder-gold.webp
 name: Sneezing Powder
@@ -18,13 +18,13 @@ system:
         type: attack
         unchained:
           type: attack
-      duration:
-        units: round
-        value: 1d4 + 1
-      measureTemplate:
+      areaTemplate:
         color: '#ffa50a'
         size: '5'
         type: circle
+      duration:
+        units: round
+        value: 1d4 + 1
       name: Throw
       notes:
         effect:

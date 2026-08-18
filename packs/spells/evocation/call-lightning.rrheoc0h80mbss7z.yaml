@@ -1,7 +1,7 @@
 _id: rrheoc0h80mbss7z
 _key: '!items!rrheoc0h80mbss7z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/lightning/bolt-forked-blue.webp
 name: Call Lightning
@@ -14,6 +14,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '5'
+        type: rectangle
       damage:
         parts:
           - formula: 3d6
@@ -22,9 +25,6 @@ system:
       duration:
         units: inst
       effect: One 5-foot-wide, 30-foot-long, vertical bolt of lightning
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Damage
       range:
         units: medium
@@ -39,6 +39,9 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        size: '5'
+        type: rectangle
       damage:
         parts:
           - formula: 3d10
@@ -47,9 +50,6 @@ system:
       duration:
         units: inst
       effect: One 5-foot-wide, 30-foot-long, vertical bolt of lightning
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Damage (in stormy area)
       range:
         units: medium

@@ -1,7 +1,7 @@
 _id: pTJyyNp28f2Yd42u
 _key: '!items!pTJyyNp28f2Yd42u'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/air/fog-gas-smoke-dense-green.webp
 name: Acid Cloud
 system:
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: 5 ft. radius
+      areaTemplate:
+        color: '#00c217'
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 1d6 + floor(@class.unlevel / 2)
@@ -24,10 +28,6 @@ system:
       duration:
         units: round
         value: '1'
-      measureTemplate:
-        color: '#00c217'
-        size: '5'
-        type: circle
       name: Use
       notes:
         effect:

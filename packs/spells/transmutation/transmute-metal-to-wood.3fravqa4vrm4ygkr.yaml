@@ -1,7 +1,7 @@
 _id: 3fravqa4vrm4ygkr
 _key: '!items!3fravqa4vrm4ygkr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Transmute Metal to Wood
@@ -15,11 +15,11 @@ system:
           cost: 2
           type: action
       area: all metal objects within a 40-ft.-radius burst
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '40'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: long

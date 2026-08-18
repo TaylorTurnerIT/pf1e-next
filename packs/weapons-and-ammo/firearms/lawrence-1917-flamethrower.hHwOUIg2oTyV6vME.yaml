@@ -1,7 +1,7 @@
 _id: hHwOUIg2oTyV6vME
 _key: '!items!hHwOUIg2oTyV6vME'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/rifle-brown.webp
 name: Lawrence 1917 Flamethrower
@@ -19,6 +19,9 @@ system:
         unchained:
           type: attack
       area: 60-foot line
+      areaTemplate:
+        size: '60'
+        type: line
       damage:
         parts:
           - formula: sizeRoll(4, 6, @size)
@@ -28,9 +31,6 @@ system:
         units: inst
       extraAttacks:
         type: standard
-      measureTemplate:
-        size: '60'
-        type: ray
       name: Attack
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: Wj2W2g5Ive3PlIlg
 _key: '!items!Wj2W2g5Ive3PlIlg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/runes-orange-2.jpg
 name: Blast Rune (Domain Power)
 system:
@@ -14,12 +14,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: rectangle
       duration:
         units: round
         value: '@class.level'
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Use
       range:
         units: ft

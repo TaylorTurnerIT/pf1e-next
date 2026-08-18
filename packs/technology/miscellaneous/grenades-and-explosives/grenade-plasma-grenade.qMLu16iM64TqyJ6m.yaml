@@ -1,7 +1,7 @@
 _id: qMLu16iM64TqyJ6m
 _key: '!items!qMLu16iM64TqyJ6m'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (plasma grenade)
@@ -34,6 +34,10 @@ system:
           type: nonaction
       alwaysUsable: true
       area: 20-foot radius spread
+      areaTemplate:
+        color: '#fe167a'
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: 4d6
@@ -46,10 +50,6 @@ system:
               - areaOfEffect
       duration:
         units: inst
-      measureTemplate:
-        color: '#fe167a'
-        size: '20'
-        type: circle
       name: Explosion
       save:
         dc: '15'

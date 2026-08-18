@@ -1,7 +1,7 @@
 _id: EZhGOBSgLu42LqC0
 _key: '!items!EZhGOBSgLu42LqC0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/fire/blast-jet-stream-embers-yellow.webp
 name: Strafe Bomb
 system:
@@ -21,6 +21,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#eb7100'
+        size: '80'
+        type: line
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -32,10 +36,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        color: '#eb7100'
-        size: '80'
-        type: ray
       name: Throw (Explosive)
       notes:
         effect:
@@ -64,6 +64,10 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        color: '#eb7100'
+        size: '40'
+        type: line
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -76,10 +80,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        color: '#eb7100'
-        size: '40'
-        type: ray
       name: Throw
       notes:
         effect:

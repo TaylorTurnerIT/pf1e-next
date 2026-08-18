@@ -1,7 +1,7 @@
 _id: p4apbo93ysm9u1ak
 _key: '!items!p4apbo93ysm9u1ak'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Healing Flames
@@ -16,11 +16,11 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius burst, centered on you
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '10'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: m7jh3m0isjo6cj9t
 _key: '!items!m7jh3m0isjo6cj9t'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 4NHp2XrrZ02oHYog
 img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
 name: Lament of Summer's Last Breath
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: 30-ft. radius spread centered on a creature, object, or point in space
+      areaTemplate:
+        expansion: spread
+        size: '30'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        area: spread
-        size: '30'
-        type: circle
       name: Use
       range:
         units: close

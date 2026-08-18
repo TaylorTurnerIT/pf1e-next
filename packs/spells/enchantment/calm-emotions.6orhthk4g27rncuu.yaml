@@ -1,7 +1,7 @@
 _id: 6orhthk4g27rncuu
 _key: '!items!6orhthk4g27rncuu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/holy/meditation-chi-focus-blue.webp
 name: Calm Emotions
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: creatures in a 20-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '20'
+        type: circle
       duration:
         concentration: true
         units: spec
         value: concentration, up to 1 round/level
-      measureTemplate:
-        area: spread
-        size: '20'
-        type: circle
       name: Use
       range:
         units: medium

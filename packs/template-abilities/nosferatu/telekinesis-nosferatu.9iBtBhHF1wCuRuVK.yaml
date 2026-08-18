@@ -1,7 +1,7 @@
 _id: 9iBtBhHF1wCuRuVK
 _key: '!items!9iBtBhHF1wCuRuVK'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NBG2JKaaRWBz3GxR
 img: icons/magic/control/debuff-energy-snare-blue.webp
 name: Telekinesis (Nosferatu)
@@ -65,11 +65,11 @@ system:
           cost: 2
           type: action
       area: all targets within 10 feet of each other
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '5'
         type: circle
+      duration:
+        units: inst
       name: Violet Thrust
       range:
         units: long

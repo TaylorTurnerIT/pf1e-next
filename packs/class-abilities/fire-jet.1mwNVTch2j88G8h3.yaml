@@ -1,7 +1,7 @@
 _id: 1mwNVTch2j88G8h3
 _key: '!items!1mwNVTch2j88G8h3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/fire/beam-jet-stream-embers.webp
 name: Fire Jet
 system:
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: 20 ft. Line
+      areaTemplate:
+        size: '20'
+        type: line
       damage:
         parts:
           - formula: 1d6 + floor(@class.unlevel / 2)
             types:
               - fire
-      measureTemplate:
-        size: '20'
-        type: ray
       name: Line of Fire
       notes:
         effect:

@@ -1,7 +1,7 @@
 _id: bf3EBXbwhT85Qq16
 _key: '!items!bf3EBXbwhT85Qq16'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: 40kHt30oMgKQGdSH
 img: icons/magic/unholy/orb-colllecting-energy-green.webp
 name: Poison Spore Cloud
@@ -16,13 +16,13 @@ system:
         unchained:
           type: nonaction
       area: 15-foot-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '15'
+        type: circle
       duration:
         units: round
         value: '10'
-      measureTemplate:
-        area: spread
-        size: '15'
-        type: circle
       name: Use
       save:
         dc: 10 + floor(@attributes.hd.total / 2) + @abilities.con.mod

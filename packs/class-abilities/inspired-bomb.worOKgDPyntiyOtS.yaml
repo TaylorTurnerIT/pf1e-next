@@ -1,7 +1,7 @@
 _id: worOKgDPyntiyOtS
 _key: '!items!worOKgDPyntiyOtS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/skills/ranged/bomb-grenade-thrown-purple.webp
 name: Inspired Bomb
 system:
@@ -21,6 +21,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2))d6
@@ -33,9 +36,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:

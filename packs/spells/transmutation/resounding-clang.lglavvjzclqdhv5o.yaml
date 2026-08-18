@@ -1,7 +1,7 @@
 _id: lglavvjzclqdhv5o
 _key: '!items!lglavvjzclqdhv5o'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Resounding Clang
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: 30-ft.-radius burst, centered on you
+      areaTemplate:
+        size: '30'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Use
       range:
         units: ft

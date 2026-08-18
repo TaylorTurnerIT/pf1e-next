@@ -1,7 +1,7 @@
 _id: akgicrcsuznrhvkk
 _key: '!items!akgicrcsuznrhvkk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/stone/stone-chunk-teal.webp
 name: Thunderstone
@@ -18,12 +18,12 @@ system:
         type: attack
         unchained:
           type: attack
-      duration:
-        units: inst
-      measureTemplate:
-        area: spread
+      areaTemplate:
+        expansion: spread
         size: '10'
         type: circle
+      duration:
+        units: inst
       name: Attack
       notes:
         effect:

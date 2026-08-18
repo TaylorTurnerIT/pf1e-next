@@ -1,7 +1,7 @@
 _id: wt8fih9q3once7vr
 _key: '!items!wt8fih9q3once7vr'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/creatures/abilities/dragon-fire-breath-orange.webp
 name: Fire Breath
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
-      duration:
-        units: spec
-        value: 1 round/level or until discharged; see text
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '15'
         type: cone
+      duration:
+        units: spec
+        value: 1 round/level or until discharged; see text
       name: Use
       range:
         units: ft

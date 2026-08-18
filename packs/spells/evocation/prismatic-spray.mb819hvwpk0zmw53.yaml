@@ -1,7 +1,7 @@
 _id: mb819hvwpk0zmw53
 _key: '!items!mb819hvwpk0zmw53'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/control/buff-luck-fortune-rainbow.webp
 name: Prismatic Spray
@@ -16,15 +16,15 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '60'
         type: cone
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

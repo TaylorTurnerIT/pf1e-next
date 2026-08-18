@@ -1,7 +1,7 @@
 _id: 8MBgNjcE2qdluyCF
 _key: '!items!8MBgNjcE2qdluyCF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/stone/ore-pile-grey.webp
 name: Alchemical Coal (choking smoke)
@@ -15,6 +15,13 @@ system:
           cost: 2
           type: action
       area: 15-foot cone
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       damage:
         parts:
           - formula: 1d6
@@ -22,13 +29,6 @@ system:
               - acid
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
       name: Breath Weapon
       save:
         dc: '15'

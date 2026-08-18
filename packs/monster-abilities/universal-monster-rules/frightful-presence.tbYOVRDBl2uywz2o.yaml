@@ -1,7 +1,7 @@
 _id: tbYOVRDBl2uywz2o
 _key: '!items!tbYOVRDBl2uywz2o'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: ks1gs7KC2CO3U9hN
 img: icons/creatures/mammals/bat-giant-tattered-purple.webp
 name: Frightful Presence
@@ -15,12 +15,12 @@ system:
         type: free
         unchained:
           type: free
+      areaTemplate:
+        size: '30'
+        type: circle
       duration:
         units: round
         value: 5d6
-      measureTemplate:
-        size: '30'
-        type: circle
       name: Use
       notes:
         effect:

@@ -1,7 +1,7 @@
 _id: egbw0mba2cpe3xe5
 _key: '!items!egbw0mba2cpe3xe5'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Telekinetic Storm
@@ -16,11 +16,11 @@ system:
           cost: 2
           type: action
       area: 40-ft.-radius burst centered on you
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '40'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

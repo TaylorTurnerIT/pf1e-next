@@ -1,7 +1,7 @@
 _id: jYq1EDQjqjBaz6xN
 _key: '!items!jYq1EDQjqjBaz6xN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/water/wave-water-blue.webp
 name: Flash Flood
@@ -16,6 +16,13 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '60'
+        type: cone
       damage:
         parts:
           - formula: (floor(@cl / 2))d6
@@ -24,13 +31,6 @@ system:
       duration:
         units: spec
         value: instantaneous and 1 round per level; see text
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '60'
-        type: cone
       name: Use
       range:
         units: ft

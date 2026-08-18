@@ -1,7 +1,7 @@
 _id: bhma1oIN9I9hTi19
 _key: '!items!bhma1oIN9I9hTi19'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/creatures/slimes/slime-movement-splashing-yellow.webp
 name: Hindering Muck
 system:
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: 15 ft. cone
-      duration:
-        units: round
-        value: 1 round/level
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
           self: true
         size: '15'
         type: cone
+      duration:
+        units: round
+        value: 1 round/level
       name: Use
       notes:
         effect:

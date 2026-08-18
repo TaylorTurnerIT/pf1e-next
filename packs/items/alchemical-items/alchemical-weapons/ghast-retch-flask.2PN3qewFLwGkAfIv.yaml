@@ -1,7 +1,7 @@
 _id: 2PN3qewFLwGkAfIv
 _key: '!items!2PN3qewFLwGkAfIv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-jug-corked-skull-poison-brown-green.webp
 name: Ghast retch flask
@@ -18,11 +18,11 @@ system:
         type: attack
         unchained:
           type: attack
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '5'
         type: circle
+      duration:
+        units: inst
       name: Throw
       range:
         maxIncrements: 5

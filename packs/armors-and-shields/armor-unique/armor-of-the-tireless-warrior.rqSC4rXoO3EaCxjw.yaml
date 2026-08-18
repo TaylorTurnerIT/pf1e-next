@@ -1,7 +1,7 @@
 _id: rqSC4rXoO3EaCxjw
 _key: '!items!rqSC4rXoO3EaCxjw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/leather.PNG
 name: Armor of the Tireless Warrior
@@ -15,16 +15,16 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
-      duration:
-        units: inst
-      img: icons/magic/death/undead-skeleton-worn-blue.webp
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '30'
         type: cone
+      duration:
+        units: inst
+      img: icons/magic/death/undead-skeleton-worn-blue.webp
       name: Use Waves of Fatigue
       range:
         units: ft

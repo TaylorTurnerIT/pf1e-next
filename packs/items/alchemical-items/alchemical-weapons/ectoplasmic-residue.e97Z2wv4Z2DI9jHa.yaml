@@ -1,7 +1,7 @@
 _id: e97Z2wv4Z2DI9jHa
 _key: '!items!e97Z2wv4Z2DI9jHa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/flask-ornate-skull-green.webp
 name: Ectoplasmic Residue
@@ -18,11 +18,11 @@ system:
         type: attack
         unchained:
           type: attack
-      duration:
-        units: inst
-      measureTemplate:
+      areaTemplate:
         size: '5'
         type: circle
+      duration:
+        units: inst
       name: Throw
       range:
         maxIncrements: 5

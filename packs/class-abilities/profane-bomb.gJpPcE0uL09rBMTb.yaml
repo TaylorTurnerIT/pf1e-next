@@ -1,7 +1,7 @@
 _id: gJpPcE0uL09rBMTb
 _key: '!items!gJpPcE0uL09rBMTb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/commodities/gems/pearl-purple-dark.webp
 name: Profane Bomb
 system:
@@ -22,6 +22,9 @@ system:
           type: action
       alignments:
         evil: true
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -36,9 +39,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:

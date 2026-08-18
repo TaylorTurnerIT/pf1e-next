@@ -1,7 +1,7 @@
 _id: u2dAeNDG2x6KDuqe
 _key: '!items!u2dAeNDG2x6KDuqe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
 name: Grenade (gas grenade)
@@ -49,13 +49,13 @@ system:
           type: nonaction
       alwaysUsable: true
       area: 20-foot radius spread
-      duration:
-        units: round
-        value: '5'
-      measureTemplate:
+      areaTemplate:
         color: '#adadad'
         size: '20'
         type: circle
+      duration:
+        units: round
+        value: '5'
       name: Explosion
       notes:
         effect:

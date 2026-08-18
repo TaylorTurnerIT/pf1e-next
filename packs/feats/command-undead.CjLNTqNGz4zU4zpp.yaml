@@ -1,7 +1,7 @@
 _id: CjLNTqNGz4zU4zpp
 _key: '!items!CjLNTqNGz4zU4zpp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/feats/command-undead.png
 name: Command Undead
 system:
@@ -14,7 +14,7 @@ system:
         unchained:
           cost: 2
           type: action
-      measureTemplate:
+      areaTemplate:
         size: '30'
         type: circle
       name: Use

@@ -1,7 +1,7 @@
 _id: r696gayroq1pwaik
 _key: '!items!r696gayroq1pwaik'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Invisibility Bubble
@@ -16,13 +16,13 @@ system:
           cost: 2
           type: action
       area: touched creature's space, up to one 5-foot-cube
+      areaTemplate:
+        size: '5'
+        type: rectangle
       duration:
         dismiss: true
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '5'
-        type: rect
       name: Use
       range:
         units: touch

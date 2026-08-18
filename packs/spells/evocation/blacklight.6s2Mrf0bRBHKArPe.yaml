@@ -1,7 +1,7 @@
 _id: 6s2Mrf0bRBHKArPe
 _key: '!items!6s2Mrf0bRBHKArPe'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/unholy/barrier-shield-glowing-pink.webp
 name: Blacklight
@@ -16,16 +16,16 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius emanation
-      duration:
-        dismiss: true
-        units: round
-        value: '@cl'
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '20'
         type: circle
+      duration:
+        dismiss: true
+        units: round
+        value: '@cl'
       name: Use
       range:
         units: close

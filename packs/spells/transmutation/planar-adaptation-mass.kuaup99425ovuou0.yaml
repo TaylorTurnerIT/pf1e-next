@@ -1,7 +1,7 @@
 _id: kuaup99425ovuou0
 _key: '!items!kuaup99425ovuou0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Planar Adaptation, Mass
@@ -15,13 +15,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         dismiss: true
         units: hour
         value: '@cl'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: close

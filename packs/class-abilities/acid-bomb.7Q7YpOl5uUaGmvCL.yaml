@@ -1,7 +1,7 @@
 _id: 7Q7YpOl5uUaGmvCL
 _key: '!items!7Q7YpOl5uUaGmvCL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/acid/projectile-smoke-glowing.webp
 name: Acid Bomb
 system:
@@ -36,6 +36,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -48,9 +51,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:

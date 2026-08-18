@@ -1,7 +1,7 @@
 _id: tsndfcfijmgxs37p
 _key: '!items!tsndfcfijmgxs37p'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/unholy/barrier-shield-glowing-pink.webp
 name: Darkness
@@ -14,13 +14,13 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '20'
+        type: circle
       duration:
         dismiss: true
         units: minute
         value: '@cl'
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Use
       range:
         units: touch

@@ -1,7 +1,7 @@
 _id: ZnPo4ZUwpJCH5j9Z
 _key: '!items!ZnPo4ZUwpJCH5j9Z'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 6XZWJB1Fu5AQ6KhP
 img: systems/pf1/icons/items/weapons/nunchaku.png
 name: Dragonmaw Nunchaku
@@ -40,14 +40,14 @@ system:
         type: free
         unchained:
           type: free
+      areaTemplate:
+        size: '15'
+        type: circle
       description: <p>@Embed[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo inline=true]</p>
       duration:
         units: round
         value: '8'
       img: icons/magic/control/hypnosis-mesmerism-eye.webp
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use Confusion on Crit
       notes:
         effect:

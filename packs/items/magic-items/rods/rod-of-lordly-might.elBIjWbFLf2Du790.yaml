@@ -1,7 +1,7 @@
 _id: elBIjWbFLf2Du790
 _key: '!items!elBIjWbFLf2Du790'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-wood-red.webp
 name: Rod of Lordly Might
@@ -110,13 +110,13 @@ system:
           cost: 2
           type: action
       area: 10 foot radius
+      areaTemplate:
+        size: '10'
+        type: circle
       duration:
         units: spec
         value: 19 rounds or 1 round; see text
       img: icons/magic/control/fear-fright-monster-grin-red-orange.webp
-      measureTemplate:
-        size: '10'
-        type: circle
       name: Fear
       range:
         units: ft

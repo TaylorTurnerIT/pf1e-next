@@ -1,7 +1,7 @@
 _id: wsdIf9XcFKnM6c0D
 _key: '!items!wsdIf9XcFKnM6c0D'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F2iyhQhMsfhauVjr
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Fire Corridor
@@ -15,12 +15,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: 10 + (5 * floor(@class.unlevel / 3))
+        type: line
       duration:
         units: hour
         value: '1'
-      measureTemplate:
-        size: 10 + (5 * floor(@class.unlevel / 3))
-        type: ray
       name: Use
       sort: 0
   associations:

@@ -1,7 +1,7 @@
 _id: uZf4VqssxJFH6Yov
 _key: '!items!uZf4VqssxJFH6Yov'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/antenna-powered-purple.webp
 name: Signal jammer
@@ -13,13 +13,13 @@ system:
         type: move
         unchained:
           type: action
+      areaTemplate:
+        expansion: spread
+        size: '60'
+        type: circle
       duration:
         units: hour
         value: '1'
-      measureTemplate:
-        area: spread
-        size: '60'
-        type: circle
       name: Use
       sort: 0
   creation:

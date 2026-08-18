@@ -1,7 +1,7 @@
 _id: rAXKZrrdKNJdXbWC
 _key: '!items!rAXKZrrdKNJdXbWC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/explosion-sky-3.jpg
 name: Elemental Blast
 system:
@@ -14,14 +14,14 @@ system:
         unchained:
           cost: 2
           type: action
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
         size: '20'
         type: circle
+      duration:
+        units: inst
       name: Use
       range:
         units: spec

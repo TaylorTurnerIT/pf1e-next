@@ -1,7 +1,7 @@
 _id: gqtg9ruv8kkd0knf
 _key: '!items!gqtg9ruv8kkd0knf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Stone Call
@@ -15,12 +15,12 @@ system:
           cost: 2
           type: action
       area: cylinder (40-ft. radius, 20 ft. high)
+      areaTemplate:
+        size: '40'
+        type: circle
       duration:
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '40'
-        type: circle
       name: Use
       range:
         units: medium

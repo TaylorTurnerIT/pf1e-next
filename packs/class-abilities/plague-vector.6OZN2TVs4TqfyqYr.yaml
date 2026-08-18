@@ -1,7 +1,7 @@
 _id: 6OZN2TVs4TqfyqYr
 _key: '!items!6OZN2TVs4TqfyqYr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Plague Vector
 system:
@@ -20,6 +20,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -32,9 +35,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:
@@ -57,6 +57,10 @@ system:
         unchained:
           type: nonaction
       area: 10 feet
+      areaTemplate:
+        color: '#b0b0b0'
+        size: '10'
+        type: circle
       description: >-
         <p>The subject contracts one of the following diseases: blinding
         sickness, bubonic plague, cackle fever, filth fever, leprosy, mindfire,
@@ -66,10 +70,6 @@ system:
       duration:
         units: round
         value: '@class.level'
-      measureTemplate:
-        color: '#b0b0b0'
-        size: '10'
-        type: circle
       name: Contagion
       save:
         dc: 10 + floor(@class.unlevel / 2) + @abilities.int.mod

@@ -1,7 +1,7 @@
 _id: rF7MbPh6ENVkP8ue
 _key: '!items!rF7MbPh6ENVkP8ue'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: TXL7NOj1ty3XjYyH
 img: systems/pf1/icons/spells/rip-sky-1.jpg
 name: Singularity Infusion
@@ -15,8 +15,8 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '5'
         type: circle
       name: Initial Use
@@ -34,8 +34,8 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '15'
         type: circle
       name: 3rd Turn
@@ -53,8 +53,8 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         size: '10'
         type: circle
       name: 2nd Turn

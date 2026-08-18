@@ -1,7 +1,7 @@
 _id: EH4TJ9juWty8GOGb
 _key: '!items!EH4TJ9juWty8GOGb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: fYBFX60zXTHlg9r4
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Detonation Infusion
@@ -22,6 +22,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '20'
+        type: circle
       attackBonus: >-
         (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
         Overflow]
@@ -34,9 +37,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Fire
       notes:
         effect:
@@ -68,6 +68,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '20'
+        type: circle
       attackBonus: >-
         (min(@resources.burn.value, floor(@class.unlevel / 3)))[Elemental
         Overflow]
@@ -80,9 +83,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Blue Flame
       notes:
         effect:

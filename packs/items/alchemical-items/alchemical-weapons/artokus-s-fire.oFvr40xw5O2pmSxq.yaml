@@ -1,7 +1,7 @@
 _id: oFvr40xw5O2pmSxq
 _key: '!items!oFvr40xw5O2pmSxq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/gems/pearl-fire-swirl.webp
 name: Artokus's fire
@@ -18,6 +18,10 @@ system:
         type: attack
         unchained:
           type: attack
+      areaTemplate:
+        color: '#ff1900'
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 2d6
@@ -25,10 +29,6 @@ system:
               - fire
       duration:
         units: inst
-      measureTemplate:
-        color: '#ff1900'
-        size: '5'
-        type: circle
       name: Throw
       range:
         maxIncrements: 5

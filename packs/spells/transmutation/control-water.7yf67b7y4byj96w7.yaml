@@ -1,7 +1,7 @@
 _id: 7yf67b7y4byj96w7
 _key: '!items!7yf67b7y4byj96w7'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: EmIafjKl7hvbinLh
 img: icons/magic/water/wave-water-teal.webp
 name: Control Water
@@ -16,12 +16,12 @@ system:
           cost: 2
           type: action
       area: water in a volume of 10 ft./level by 10 ft./level by 2 ft./level
+      areaTemplate:
+        size: '@cl * 10'
+        type: rectangle
       duration:
         units: minute
         value: 10 * @cl
-      measureTemplate:
-        size: '@cl * 10'
-        type: rect
       name: Use
       range:
         units: long

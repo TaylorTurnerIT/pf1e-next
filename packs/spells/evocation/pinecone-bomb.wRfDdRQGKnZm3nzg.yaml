@@ -1,7 +1,7 @@
 _id: wRfDdRQGKnZm3nzg
 _key: '!items!wRfDdRQGKnZm3nzg'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/acid/projectile-needles-salvo-green.webp
 name: Pinecone Bomb
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius spread
+      areaTemplate:
+        expansion: spread
+        size: '10'
+        type: circle
       damage:
         parts:
           - formula: (min(5, floor(@cl / 2)))d6
@@ -23,10 +27,6 @@ system:
               - piercing
       duration:
         units: inst
-      measureTemplate:
-        area: spread
-        size: '10'
-        type: circle
       name: Use
       range:
         units: close

@@ -1,7 +1,7 @@
 _id: pT7c2VLJk8Pq4YgK
 _key: '!items!pT7c2VLJk8Pq4YgK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
 name: Smoke Bomb
 system:
@@ -20,6 +20,9 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         nonCritParts:
           - formula: (ceil(@class.unlevel / 2) - 1)d6
@@ -32,9 +35,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/items/inventory/bomb.jpg
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Throw
       notes:
         effect:
@@ -56,17 +56,17 @@ system:
         type: nonaction
         unchained:
           type: nonaction
-      description: <p>@Embed[Compendium.pf1.spells.Item.g33euis7yi9pwddy inline=true]</p>
-      duration:
-        units: round
-        value: '@class.level'
-      img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
-      measureTemplate:
+      areaTemplate:
         color: '#b0b0b0'
         origin:
           center: true
         size: '10'
         type: circle
+      description: <p>@Embed[Compendium.pf1.spells.Item.g33euis7yi9pwddy inline=true]</p>
+      duration:
+        units: round
+        value: '@class.level'
+      img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
       name: Fog Cloud
       sort: 100000
       uses:

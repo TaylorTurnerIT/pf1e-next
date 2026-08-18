@@ -1,7 +1,7 @@
 _id: nWMmwUHdtdPPVbfP
 _key: '!items!nWMmwUHdtdPPVbfP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: 6XZWJB1Fu5AQ6KhP
 img: icons/weapons/polearms/glaive-simple.webp
 name: The Thundering Blade of the House of Sugimatu
@@ -16,6 +16,13 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '30'
+        type: cone
       damage:
         parts:
           - formula: 5d6
@@ -24,13 +31,6 @@ system:
       duration:
         units: inst
       img: systems/pf1/icons/skills/affliction_24.jpg
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '30'
-        type: cone
       name: Use Shout
       range:
         units: ft

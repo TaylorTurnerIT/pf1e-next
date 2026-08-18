@@ -1,7 +1,7 @@
 _id: ftk1lfeflos25q4s
 _key: '!items!ftk1lfeflos25q4s'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Chord of Shards
@@ -16,6 +16,13 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+          self: true
+        size: '15'
+        type: cone
       damage:
         parts:
           - formula: 2d6
@@ -23,13 +30,6 @@ system:
               - piercing
       duration:
         units: inst
-      measureTemplate:
-        area: burst
-        origin:
-          center: true
-          self: true
-        size: '15'
-        type: cone
       name: Use
       range:
         units: ft

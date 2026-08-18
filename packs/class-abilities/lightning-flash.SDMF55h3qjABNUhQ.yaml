@@ -1,7 +1,7 @@
 _id: SDMF55h3qjABNUhQ
 _key: '!items!SDMF55h3qjABNUhQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: icons/magic/lightning/orb-ball-spiral-blue.webp
 name: Lightning Flash
 system:
@@ -16,14 +16,14 @@ system:
           cost: 2
           type: action
       area: 5 ft. Radius
+      areaTemplate:
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 1d6 + floor(@class.unlevel / 2)
             types:
               - electric
-      measureTemplate:
-        size: '5'
-        type: circle
       name: Use
       notes:
         effect:

@@ -1,7 +1,7 @@
 _id: cBGbpaNdLvb3Rxk0
 _key: '!items!cBGbpaNdLvb3Rxk0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/tech/smoke-bomb-yellow.webp
 name: Fugitive's Grenade
@@ -18,13 +18,13 @@ system:
         type: attack
         unchained:
           type: attack
-      duration:
-        units: round
-        value: '2'
-      measureTemplate:
+      areaTemplate:
         color: '#cccccc'
         size: '10'
         type: circle
+      duration:
+        units: round
+        value: '2'
       name: Throw
       range:
         maxIncrements: 5

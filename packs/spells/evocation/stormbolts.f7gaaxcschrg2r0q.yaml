@@ -1,7 +1,7 @@
 _id: f7gaaxcschrg2r0q
 _key: '!items!f7gaaxcschrg2r0q'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/lightning/projectile-tendrils-teal.webp
 name: Stormbolts
@@ -16,6 +16,10 @@ system:
           cost: 2
           type: action
       area: a 30-ft.-radius spread, centered on you
+      areaTemplate:
+        expansion: spread
+        size: '30'
+        type: circle
       damage:
         parts:
           - formula: (@cl)d8
@@ -23,10 +27,6 @@ system:
               - electric
       duration:
         units: inst
-      measureTemplate:
-        area: spread
-        size: '30'
-        type: circle
       name: Use
       range:
         units: ft

@@ -1,7 +1,7 @@
 _id: 8qligfr61kotnlwx
 _key: '!items!8qligfr61kotnlwx'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: systems/pf1/icons/spells/fire-arrows-2.jpg
 name: Volcanic Storm
@@ -16,6 +16,9 @@ system:
           cost: 2
           type: action
       area: cylinder (20-ft. radius, 40 ft. high)
+      areaTemplate:
+        size: '20'
+        type: circle
       damage:
         parts:
           - formula: 3d6
@@ -28,9 +31,6 @@ system:
         dismiss: true
         units: round
         value: '@cl'
-      measureTemplate:
-        size: '20'
-        type: circle
       name: Use
       range:
         units: long

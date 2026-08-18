@@ -1,7 +1,7 @@
 _id: 3aTftTCBRAGZFD1e
 _key: '!items!3aTftTCBRAGZFD1e'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/sensor-yellow.webp
 name: Cranial Bomb
@@ -13,6 +13,10 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      areaTemplate:
+        expansion: burst
+        size: '5'
+        type: circle
       damage:
         parts:
           - formula: 2d6
@@ -21,10 +25,6 @@ system:
           - formula: 2d6
             types:
               - bludgeoning
-      measureTemplate:
-        area: burst
-        size: '5'
-        type: circle
       name: Detonate (outside of body)
       save:
         dc: '13'

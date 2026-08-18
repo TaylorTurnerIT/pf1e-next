@@ -1,7 +1,7 @@
 _id: b5apdmp3s5g78uxw
 _key: '!items!b5apdmp3s5g78uxw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 folder: Ix6Dc5gXEobiIHKD
 img: icons/magic/life/heart-hand-gold-green.webp
 name: Remove Radioactivity
@@ -45,15 +45,15 @@ system:
           cost: 2
           type: action
       area: 20-foot-radius
-      duration:
-        units: inst
-      held: 1h
-      measureTemplate:
-        area: spread
+      areaTemplate:
+        expansion: spread
         origin:
           center: true
         size: '20'
         type: circle
+      duration:
+        units: inst
+      held: 1h
       name: Area
       range:
         units: touch

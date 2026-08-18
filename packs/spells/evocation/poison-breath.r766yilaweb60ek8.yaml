@@ -1,7 +1,7 @@
 _id: r766yilaweb60ek8
 _key: '!items!r766yilaweb60ek8'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Poison Breath
@@ -16,15 +16,15 @@ system:
           cost: 2
           type: action
       area: cone-shaped burst
-      duration:
-        units: inst
-      measureTemplate:
-        area: burst
+      areaTemplate:
+        expansion: burst
         origin:
           center: true
           self: true
         size: '15'
         type: cone
+      duration:
+        units: inst
       name: Use
       range:
         units: ft

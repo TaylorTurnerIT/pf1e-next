@@ -1,7 +1,7 @@
 _id: pto0ekyn6i9udbrj
 _key: '!items!pto0ekyn6i9udbrj'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.366'
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/light/beam-rays-blue.webp
 name: Sacred Space
@@ -15,15 +15,15 @@ system:
           cost: 2
           type: action
       area: 20-ft.-radius emanation
-      duration:
-        units: hour
-        value: 2 * @cl
-      measureTemplate:
-        area: emanation
+      areaTemplate:
+        expansion: emanation
         origin:
           center: true
         size: '20'
         type: circle
+      duration:
+        units: hour
+        value: 2 * @cl
       name: Use
       range:
         units: close

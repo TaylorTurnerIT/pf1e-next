@@ -1,7 +1,7 @@
 _id: M45vuNqz7QoOFW6s
 _key: '!items!M45vuNqz7QoOFW6s'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.366'
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Unwilling Host
 system:
@@ -14,12 +14,12 @@ system:
         unchained:
           cost: 2
           type: action
+      areaTemplate:
+        size: '15'
+        type: circle
       duration:
         units: round
         value: '@class.level'
-      measureTemplate:
-        size: '15'
-        type: circle
       name: Use
       range:
         units: ft
