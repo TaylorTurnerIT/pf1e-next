@@ -15,7 +15,7 @@ import * as actionMigration from "./action-migration.mjs";
  * @param {boolean} [options._dryRun=true] - Internal use. Perform dry run even when not committing.
  * @returns {Promise<ReturnType<foundry.documents.modifyBatch> | Array<object> | null>} - Promise to updated documents, array of update operations, or null if no update was to be performed.
  */
-export async function migrate(item, { commit = true, prune = false, marker = true, reservedIds, _dryRun = true } = {}) {
+export async function migrate(item, { commit = true, prune = false, marker = true, reservedIds, _dryRun = false } = {}) {
   const updates = [];
 
   const isRealDocument = item instanceof Item && !!item.id;

@@ -1,13 +1,176 @@
 import { initializeStateAndDialog } from "./migration-utils.mjs";
 import { isMigrated } from "./migration-utils.mjs";
 
+const ICON_MAP = /** @type {const} */ ({
+  gladius: "gladius",
+  "all-for-one": "all-for-one",
+  "punch-blast": "punch-blast",
+  "icon-range": "arrow-drunk",
+  "icon-gears": "gears",
+  "icon-inventory-slot": "inventory-slot",
+  "icon-coins": "coins",
+  "icon-weight": "weight",
+  "icon-magnifying-glass": "magnifying-glass",
+  "icon-wheelbarrow": "wheelbarrow",
+  "icon-battle-gear": "battle-gear",
+  "icon-battery-pack": "battery-pack",
+  "icon-magic-palm": "magic-palm",
+  "icon-hand": "hand",
+  "icon-hourglass": "hourglass",
+  "icon-upgrade": "upgrade",
+  "icon-expense": "expense",
+  "icon-spell-book": "spell-book",
+  "icon-brain": "brain",
+  "icon-heart-plus": "heart-plus",
+  "icon-divert": "divert",
+});
+
+const RA_ICON_MAP = /** @type {const} */ ({
+  "archery-target": "archery-target",
+  hand: "hand",
+  uncertainty: "uncertainty",
+  "bomb-explosion": "gooey-impact",
+  sword: "gladius",
+  "spear-head": "spear-head",
+  "large-hammer": "gavel",
+  fire: "small-fire",
+  "frost-emblem": "frozen-orb",
+  "lightning-bolt": "electric",
+  acid: "acid",
+  "horn-call": "bugle-call",
+  doubled: "doubled",
+  skull: "death-skull",
+  sunbeams: "sunbeams",
+});
+
+/**
+ * Migrate chat messages.
+ *
+ * @param {object} options - Additional options
+ * @param {boolean} [options.fast=true] - Skip already migrated documents.
+ * @param {object | null} [options.dialog=null] - Dialog configuration.
+ * @param {boolean} [options.noHooks=false] - Emit hooks
+ * @param {MigrationState} [options._state] - Internal only. State tracker.
+ */
+export async function migrate({ fast, _state, dialog = null, noHooks = false } = {}) {
+  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "chat" });
+
+  // Locally generated state tracker
+  const localState = !_state;
+  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Chat", dialog);
+
+  if (localState) _state.start();
+
+  const tracker = _state.createCategory("chat", "PF1.Migration.Category.Chat", true);
+
+  console.log("PF1 | Migration | Chat log starting...");
+  tracker.start();
+
+  tracker.setTotal(game.messages.size);
+  tracker.setInvalid(game.messages.invalidDocumentIds.size);
+
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await pf1.utils.yieldRender();
+
+  const updates = [];
+
+  const applyUpdates = async (force = false) => {
+    if (!force && updates.length < pf1.migrations.UPDATE_CHUNK_SIZE) return;
+
+    try {
+      console.debug("PF1 | Migration | Chat Log | Applying updates to", updates.length, "chat message(s)");
+      await ChatMessage.updateDocuments(updates);
+    }
+    catch (err) {
+      console.error("Error migrating chat messages\n", err, "\n", { updates });
+    }
+    updates.length = 0;
+
+    // HACK: Yield to keep UI somewhat responsive, without this it can become completely unresponsive for a long period of time
+    // This issue probably can happen with the other document types, but is especially prone to happening with messages
+    await pf1.utils.yieldRender();
+  };
+
+  // Do actual migration
+  // One by one migration, this is slow but works
+  for (const msg of game.messages) {
+    if (fast && isMigrated(msg)) {
+      tracker.ignoreEntry(msg);
+      continue;
+    }
+
+    tracker.startEntry(msg);
+    try {
+      const updateData = await _migrateMessage(msg, { commit: false });
+      if (!foundry.utils.isEmpty(updateData)) {
+        updateData._id = msg.id;
+        updates.push(updateData);
+
+        if (_state && updateData.type && updateData.type !== msg.type) {
+          _state.typeChanges = true;
+        }
+      }
+    }
+    catch (err) {
+      console.error(err, msg);
+      tracker.recordError(msg, err);
+    }
+    tracker.finishEntry(msg);
+
+    await applyUpdates();
+  }
+
+  await applyUpdates(true);
+
+  // Migration complete
+  console.log("PF1 | Migration | Chat log complete!");
+  tracker.finish();
+  if (localState) _state.finish();
+
+  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "chat" });
+}
+
+/**
+ * Migrate specific chat message.
+ *
+ * Exposed only for unit testing reasons.
+ *
+ * @internal
+ * @param {pf1.documents.ChatMessagePF} cm - Chat Message document
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
+ * @param {MigrationState} [options._state] - State tracker. Internal use only.
+ * @returns {Promise<pf1.documents.ChatMessagePF | object | null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
+ */
+export async function _migrateMessage(cm, { commit = true, _state } = {}) {
+  const updateData = _migrateMessageData(cm.toObject());
+
+  if (updateData.type && updateData.type !== cm.type) {
+    if (_state) {
+      _state.typeChanges = true;
+    }
+    else console.warn("Document type changed! Refresh required!");
+
+    const systemUpdate = foundry.utils.mergeObject(cm.system.toObject(), updateData.system, { applyOperators: true });
+    updateData.system = _replace(systemUpdate);
+  }
+
+  const msgActionUpdate = _migrateCardActions(cm);
+  if (msgActionUpdate) foundry.utils.mergeObject(updateData, msgActionUpdate);
+
+  if (foundry.utils.isEmpty(updateData)) return null;
+
+  if (commit) return cm.update(updateData);
+  return updateData;
+}
+
 /**
  * Migrate Chat Message data
  *
  * @param {object} cmData - Chat message data (such as result of message.toObject())
  * @returns {object} - Update data
  */
-function _migrateData(cmData) {
+function _migrateMessageData(cmData) {
   const updateData = {};
 
   const flags = cmData.flags?.pf1;
@@ -142,24 +305,7 @@ function _migrateData(cmData) {
     html.innerHTML = content;
     let updated = false;
 
-    const raIconMap = {
-      "archery-target": "archery-target",
-      hand: "hand",
-      uncertainty: "uncertainty",
-      "bomb-explosion": "gooey-impact",
-      sword: "gladius",
-      "spear-head": "spear-head",
-      "large-hammer": "gavel",
-      fire: "small-fire",
-      "frost-emblem": "frozen-orb",
-      "lightning-bolt": "electric",
-      acid: "acid",
-      "horn-call": "bugle-call",
-      doubled: "doubled",
-      skull: "death-skull",
-      sunbeams: "sunbeams",
-    };
-    for (const [oldIcon, newIcon] of Object.entries(raIconMap)) {
+    for (const [oldIcon, newIcon] of Object.entries(RA_ICON_MAP)) {
       for (const iconElement of html.querySelectorAll(`.ra.ra-${oldIcon}`)) {
         iconElement.classList.remove("icon-pf", `ra-${oldIcon}`, "ra");
         iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
@@ -167,30 +313,7 @@ function _migrateData(cmData) {
       }
     }
 
-    const pfIconMap = /** @type {const} */ ({
-      gladius: "gladius",
-      "all-for-one": "all-for-one",
-      "punch-blast": "punch-blast",
-      "icon-range": "arrow-drunk",
-      "icon-gears": "gears",
-      "icon-inventory-slot": "inventory-slot",
-      "icon-coins": "coins",
-      "icon-weight": "weight",
-      "icon-magnifying-glass": "magnifying-glass",
-      "icon-wheelbarrow": "wheelbarrow",
-      "icon-battle-gear": "battle-gear",
-      "icon-battery-pack": "battery-pack",
-      "icon-magic-palm": "magic-palm",
-      "icon-hand": "hand",
-      "icon-hourglass": "hourglass",
-      "icon-upgrade": "upgrade",
-      "icon-expense": "expense",
-      "icon-spell-book": "spell-book",
-      "icon-brain": "brain",
-      "icon-heart-plus": "heart-plus",
-      "icon-divert": "divert",
-    });
-    for (const [oldIcon, newIcon] of Object.entries(pfIconMap)) {
+    for (const [oldIcon, newIcon] of Object.entries(ICON_MAP)) {
       for (const iconElement of html.querySelectorAll(`.icon-pf.${oldIcon}`)) {
         iconElement.classList.remove("icon-pf", oldIcon);
         iconElement.classList.add(`pf-${newIcon}`, "pf-icon");
@@ -207,134 +330,13 @@ function _migrateData(cmData) {
 }
 
 /**
- * Migrate specific chat message.
- *
- * Exposed only for unit testing reasons.
- *
- * @internal
- * @param {pf1.documents.ChatMessagePF} cm - Chat Message document
- * @param {object} [options] - Additional options
- * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
- * @param {MigrationState} [options._state] - State tracker. Internal use only.
- * @returns {Promise<pf1.documents.ChatMessagePF | object | null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
- */
-export async function _migrateMessage(cm, { commit = true, _state } = {}) {
-  const updateData = foundry.utils.expandObject(_migrateData(cm.toObject()));
-
-  if (updateData.type && updateData.type !== cm.type) {
-    if (_state) {
-      _state.typeChanges = true;
-    }
-    else console.warn("Document type changed! Refresh required!");
-
-    const systemUpdate = foundry.utils.mergeObject(cm.system.toObject(), updateData.system, { applyOperators: true });
-    updateData.system = _replace(systemUpdate);
-  }
-
-  const msgActionUpdate = _migrateActions(cm);
-  if (msgActionUpdate) foundry.utils.mergeObject(updateData, msgActionUpdate);
-
-  if (foundry.utils.isEmpty(updateData)) return null;
-
-  if (commit) return cm.update(updateData);
-  return updateData;
-}
-
-/**
- * Migrate chat messages.
- *
- * @param {object} options - Additional options
- * @param {boolean} [options.fast=true] - Skip already migrated documents.
- * @param {object | null} [options.dialog=null] - Dialog configuration.
- * @param {boolean} [options.noHooks=false] - Emit hooks
- * @param {MigrationState} [options._state] - Internal only. State tracker.
- */
-export async function migrate({ fast, _state, dialog = null, noHooks = false } = {}) {
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "chat" });
-
-  // Locally generated state tracker
-  const localState = !_state;
-  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Chat", dialog);
-
-  if (localState) _state.start();
-
-  const tracker = _state.createCategory("chat", "PF1.Migration.Category.Chat", true);
-
-  console.log("PF1 | Migration | Chat log starting...");
-  tracker.start();
-
-  tracker.setTotal(game.messages.size);
-  tracker.setInvalid(game.messages.invalidDocumentIds.size);
-
-  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
-  if (dialog) await pf1.utils.yieldRender();
-
-  const updates = [];
-
-  const applyUpdates = async () => {
-    try {
-      console.debug("PF1 | Migration | Chat Log | Applying updates to", updates.length, "chat message(s)");
-      await ChatMessage.updateDocuments(updates);
-    }
-    catch (err) {
-      console.error("Error migrating chat messages\n", err, "\n", { updates });
-    }
-    updates.length = 0;
-
-    // HACK: Yield to keep UI somewhat responsive, without this it can become completely unresponsive for a long period of time
-    // This issue probably can happen with the other document types, but is especially prone to happening with messages
-    await pf1.utils.yieldRender();
-  };
-
-  // Do actual migration
-  // One by one migration, this is slow but works
-  for (const msg of game.messages) {
-    if (fast && isMigrated(msg)) {
-      tracker.ignoreEntry(msg);
-      continue;
-    }
-
-    tracker.startEntry(msg);
-    try {
-      const updateData = _migrateData(msg.toObject());
-      if (!foundry.utils.isEmpty(updateData)) {
-        updateData._id = msg.id;
-        updates.push(updateData);
-
-        if (_state && updateData.type && updateData.type !== msg.type) {
-          _state.typeChanges = true;
-        }
-      }
-    }
-    catch (err) {
-      console.error(err, msg);
-      tracker.recordError(msg, err);
-    }
-    tracker.finishEntry(msg);
-
-    if (updates.length >= pf1.migrations.UPDATE_CHUNK_SIZE) await applyUpdates();
-  }
-
-  if (updates.length > 0) await applyUpdates();
-
-  // Migration complete
-  console.log("PF1 | Migration | Chat log complete!");
-  tracker.finish();
-  if (localState) _state.finish();
-
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "chat" });
-}
-
-/**
  * Convert old chat actions to current ones
  *
  * @param {pf1.documents.ChatMessagePF} msg
  * @returns {object | null} - Update data
  * @since PF1 vNEXT
  */
-function _migrateActions(msg) {
-  const updateData = {};
-
+function _migrateCardActions(msg) {
   const dom = document.createElement("div");
   dom.innerHTML = msg.content;
 
@@ -411,7 +413,7 @@ function _migrateActions(msg) {
  *
  * Creates clone of the roll object.
  *
- * @param {object} roll JSON
+ * @param {object} roll JSON object
  * @param {boolean} inplace - Update in-place, modifying the original object
  * @returns {object | void} - Updated roll object or undefined if nothing was changed
  */

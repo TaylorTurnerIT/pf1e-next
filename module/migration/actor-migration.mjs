@@ -11,9 +11,10 @@ import { SHEET_RENAMES } from "./migration-data.mjs";
  * @param {boolean} [options.commit=true] - Commit changes to database
  * @param {boolean} [options.prune] - Prune data
  * @param {boolean} [options.marker] - Add migration marker
+ * @param {boolean} [options._dryRun]
  * @returns {Promise<Array<object> | null>} - Array of update data, array of updated documents, or null if no updates were needed
  */
-export async function migrate(actor, { commit = true, prune = false, marker = true } = {}) {
+export async function migrate(actor, { commit = true, prune = false, marker = true, _dryRun = false } = {}) {
   if (commit) console.debug("PF1 | Migration | Starting |", actor.name, actor.uuid);
 
   let actorUpdate, itemUpdates, aeUpdates;
@@ -79,12 +80,15 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
   if (commit) {
     console.log(`PF1 | Migration | Actor | ${actor.uuid} | Applying updates...`);
   }
-  else {
+  else if (_dryRun) {
     // Do dry run if commit is disabled
     for (const op of updates) op.dryRun = true;
   }
 
-  const res = await foundry.documents.modifyBatch(updates);
+  let res;
+  if (commit || _dryRun) {
+    res = await foundry.documents.modifyBatch(updates);
+  }
 
   if (commit) {
     // console.debug("PF1 | Migration | Finished |", actor.name, actor.uuid);

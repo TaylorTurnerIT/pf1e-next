@@ -1,6 +1,13 @@
 import { RollPF } from "@dice/roll.mjs";
 
 /**
+ * Frequency at which yield to browser can happen.
+ *
+ * 32ms allows skipping single frame at standard 60hz
+ */
+const YIELD_FREQUENCY = 32;
+
+/**
  * Creates a tag from a string.
  *
  * @example
@@ -1324,15 +1331,26 @@ function _deepClone(original, strict = false, source = false, _depth = 0) {
   return clone;
 }
 
+let _lastYield = performance.now();
 /**
- * Yield processing to allow rendering
+ * Yield to browser to allow UI to remain responsive.
  *
- * MUST be awaited or this has no effect.
+ * MUST be awaited or this has no meaningful effect.
  *
  * @returns {Promise<void>}
  */
 export async function yieldRender() {
-  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  const now = performance.now();
+  if (now - _lastYield < YIELD_FREQUENCY) return;
+  _lastYield = now;
+
+  if (globalThis.scheduler?.yield) {
+    return scheduler.yield();
+  }
+  else {
+    // Fallback for Safari
+    return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  }
 }
 
 /**

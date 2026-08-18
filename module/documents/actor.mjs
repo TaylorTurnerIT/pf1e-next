@@ -2649,7 +2649,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category Foundry API
    */
   static migrateData(source, ...args) {
-    pf1.migrations.actors._softMigrate(source);
+    pf1.migrations.actor._softMigrate(source);
 
     return super.migrateData(source, ...args);
   }

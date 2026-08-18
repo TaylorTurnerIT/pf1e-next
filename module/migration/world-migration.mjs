@@ -1,0 +1,289 @@
+import { isMigrated, initializeStateAndDialog } from "./migration-utils.mjs";
+
+/**
+ * Perform a system migration for the entire World,
+ * applying migrations for Actors, Items, Scenes, Tokens and Compendium packs
+ *
+ * @param {object} [options={}] - Additional options
+ * @param {boolean} [options.unlock=false] - If false, locked compendiums are ignored.
+ * @param {boolean} [options.systemPacks=false] - Migrate system packs.
+ * @param {object} [options.dialog={}] - Progress dialog options. Set to falsy to disable the dialog.
+ * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
+ * @param {boolean} [options.server=false] - Perform server-side migration of packs.
+ * @param {MigrationState} [options._state] - Migration state tracker
+ * @returns {Promise<void>} - A Promise which resolves once the migration is completed
+ */
+export async function migrate({
+  unlock = false,
+  fast = true,
+  server = false,
+  systemPacks = false,
+  dialog = {},
+  _state,
+} = {}) {
+  const activeGM = game.users.activeGM;
+  const isActiveGM = activeGM?.isSelf ?? false;
+
+  const { need: needMigration } = pf1.migrations.check();
+
+  // Deny migration if migration is in progress and there's an active GM,
+  // otherwise assume it's an error and allow migration to start anew.
+  // Don't check for the setting to avoid migration state getting stuck, only trust the in-memory state
+  if (needMigration && activeGM && !isActiveGM) {
+    return void ui.notifications.error(_loc("PF1.Migration.InProgress"));
+  }
+
+  pf1.migrations.isMigrating = true;
+  Hooks.callAll("pf1MigrationStarted", { scope: "world" });
+
+  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.World", dialog);
+  _state.unlock = unlock;
+  _state.fast = fast;
+
+  _state.start();
+
+  const sMsgId = ui.notifications.info("PF1.Migration.Start", {
+    format: { version: game.system.version },
+    permanent: true,
+    console: false,
+  });
+  console.log("PF1 | Migration | Starting...");
+
+  // Pre-register  migration categories so they all show on the dialog immediately
+  if (dialog) {
+    _state.createCategory("actors", "PF1.Migration.Category.Actors", true);
+    _state.createCategory("items", "PF1.Migration.Category.Items", true);
+    _state.createCategory("chat", "PF1.Migration.Category.Chat", true);
+    _state.createCategory("packs", "PF1.Migration.Category.Packs", true);
+    _state.createCategory("scenes", "PF1.Migration.Category.Scenes", true);
+
+    // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+    await pf1.utils.yieldRender();
+  }
+
+  // Migrate World Actors
+  const actorMigration = pf1.migrations.world.migrateActors({ _state, fast, noHooks: true });
+
+  // Migrate World Items
+  const itemMigration = pf1.migrations.world.migrateItems({ _state, fast, noHooks: true });
+
+  let packMigration = Promise.resolve(),
+    chatMigration = Promise.resolve();
+
+  if (isActiveGM) {
+    // Migrate chat messages
+    chatMigration = pf1.migrations.chat.migrate({ _state, fast, noHooks: true });
+
+    // Migrate Compendium Packs
+    const packs = game.packs.filter((p) => {
+      const source = p.metadata.packageType;
+      // Ignore modules, adventures, etc.
+      if (!["world", "system"].includes(source)) return false;
+      // Ignore system packs unless configured to include them
+      if (source === "system" && !systemPacks) return false;
+      // Ignore unsupported pack types
+      return ["Actor", "Item", "Scene"].includes(p.metadata.type);
+    });
+
+    packMigration = pf1.migrations.migrateCompendiums(packs, { unlock, fast, server, _state, noHooks: true });
+  }
+
+  // TODO/HACK: Prevent scene migration if base actors received any updates.
+  // Re-run automatic migration on refresh to allow synthetic actors to.
+
+  // Migrate Unlinked Actors
+  await actorMigration; // Base actors must be migrated before unlinked actors are migrated
+  const sceneMigration = pf1.migrations.world.migrateScenes({ _state, fast, noHooks: true });
+
+  // Wait for migrations to finish
+  await Promise.allSettled([itemMigration, packMigration, sceneMigration, chatMigration]);
+
+  // Remove start message
+  ui.notifications.remove(sMsgId);
+
+  ui.notifications.success("PF1.Migration.End", { format: { version: game.system.version }, console: false });
+  console.log("PF1 | Migration | Completed!");
+
+  if (isActiveGM) {
+    // Set the migration as complete
+    await game.settings.set("pf1", "systemMigrationVersion", game.system.version);
+  }
+
+  _state.finish();
+
+  Hooks.callAll("pf1MigrationFinished", { scope: "world" });
+}
+
+/**
+ * Migrate actors directory.
+ *
+ * @param {object} [options={}] - Additional options
+ * @param {boolean} [options.fast] - If true, skip already migrated documents.
+ * @param {boolean} [options.marker] - Add migration markers.
+ * @param {MigrationState} [options._state] - Internal use only. State tracker.
+ * @param {object} [options.dialog=null] - Dialog configuration.
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
+ * @returns {Promise<void>}
+ */
+export async function migrateActors({ fast, marker, _state, dialog = null, noHooks = false } = {}) {
+  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "actors" });
+
+  // Locally generated state tracker
+  const localState = !_state;
+  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Actors", dialog);
+
+  if (localState) _state.start();
+
+  const _tracker = _state.createCategory("actors", "PF1.Migration.Category.Actors", true);
+
+  console.log("PF1 | Migration | Actors directory starting...");
+  _tracker.start();
+
+  _tracker.setTotal(game.actors.size);
+  _tracker.setInvalid(game.actors.invalidDocumentIds.size);
+
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await pf1.utils.yieldRender();
+
+  for (const actor of game.actors) {
+    if (!actor.isOwner || (fast && isMigrated(actor))) {
+      _tracker.ignoreEntry(actor);
+      continue;
+    }
+
+    _tracker.startEntry(actor);
+
+    try {
+      const updates = await pf1.migrations.actor.migrate(actor, { marker, commit: false });
+      if (updates?.length) {
+        console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
+        await foundry.documents.modifyBatch(updates);
+      }
+    }
+    catch (err) {
+      _tracker.recordError(actor, err);
+      console.error(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}]\nError:\n`, err);
+    }
+
+    _tracker.finishEntry(actor);
+  }
+
+  console.log("PF1 | Migration | Actors directory complete!");
+  _tracker.finish();
+  if (localState) _state.finish();
+
+  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "actors" });
+}
+
+/**
+ * Migrate items directory.
+ *
+ * @param {object} [options={}] - Additional options
+ * @param {boolean} [options.fast=true] - Ignore already migrated documents.
+ * @param {MigrationState} [options._state] - Internal use only.
+ * @param {object} [options.dialog=null] - Dialog configuration.
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
+ * @returns {Promise<void>}
+ */
+export async function migrateItems({ fast = true, _state, dialog = null, noHooks = false } = {}) {
+  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "items" });
+
+  // Locally generated state tracker
+  const localState = !_state;
+  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Items", dialog);
+
+  if (localState) _state.start();
+
+  const _tracker = _state.createCategory("items", "PF1.Migration.Category.Items", true);
+
+  console.log("PF1 | Migration | Items directory starting...");
+  _tracker.start();
+
+  _tracker.setTotal(game.items.size);
+  _tracker.setInvalid(game.items.invalidDocumentIds.size);
+
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await pf1.utils.yieldRender();
+
+  const reservedIds = new Set(game.items.map((i) => i.id));
+
+  for (const worldItem of game.items) {
+    if (!worldItem.isOwner || (fast && isMigrated(worldItem))) {
+      _tracker.ignoreEntry(worldItem);
+      continue;
+    }
+
+    _tracker.startEntry(worldItem);
+
+    try {
+      const updates = await pf1.migrations.item.migrate(worldItem, { item: worldItem, reservedIds, commit: false });
+      if (updates?.length) {
+        console.debug(`PF1 | Migration | Item: ${worldItem.name} [${worldItem.uuid}] | Applying updates...`);
+        await foundry.documents.modifyBatch(updates);
+      }
+    }
+    catch (err) {
+      _tracker.recordError(worldItem, err);
+      console.error(`PF1 | Migration | Item: ${worldItem.name} [${worldItem.uuid}]\nError:\n`, err);
+    }
+    _tracker.finishEntry(worldItem);
+  }
+
+  _tracker.finish();
+  if (localState) _state.finish();
+  console.log("PF1 | Migration | Items directory complete!");
+
+  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "items" });
+}
+
+/**
+ * Migrate all world scenes.
+ *
+ * @see {@link pf1.migrations.scene.migrate}
+ *
+ * @param {object} [options={}] - Additional options
+ * @param {boolean} [options.fast=true] - Skip already migrated documents.
+ * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
+ * @param {object} [options.dialog=null] - Dialog configuration.
+ * @param {MigrationState} [options._state] - Internal use only. State tracker.
+ * @returns {Promise<void>}
+ */
+export async function migrateScenes({ fast, _state, noHooks = false, dialog = null } = {}) {
+  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "scenes" });
+
+  // Locally generated state tracker
+  const localState = !_state;
+  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Scenes", dialog);
+
+  if (localState) _state.start();
+
+  const _tracker = _state.createCategory("scenes", "PF1.Migration.Category.Scenes", true);
+
+  console.log("PF1 | Migration | Scene directory starting...");
+  _tracker.start();
+
+  _tracker.setTotal(game.scenes.size);
+  _tracker.setInvalid(game.scenes.invalidDocumentIds.size);
+
+  // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
+  if (dialog) await pf1.utils.yieldRender();
+
+  for (const scene of game.scenes) {
+    _tracker.startEntry(scene);
+    try {
+      const done = await pf1.migrations.scene.migrate(scene, { fast, _state, _tracker });
+      if (done) _tracker.finishEntry(scene);
+      else _tracker.ignoreEntry(scene);
+    }
+    catch (err) {
+      _tracker.recordError(scene, err);
+    }
+  }
+
+  _tracker.finish();
+
+  if (localState) _state.finish();
+  console.log("PF1 | Migration | Scene directory complete!");
+
+  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "scenes" });
+}

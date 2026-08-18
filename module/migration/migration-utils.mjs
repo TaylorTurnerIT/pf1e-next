@@ -2,6 +2,8 @@ import { MigrationState } from "./migration-state.mjs";
 import { MigrationDialog } from "@app/migration/migration-dialog.mjs";
 import { moved, compendiumRenames } from "./migration-data.mjs";
 
+export const SUPPORTED_DOCUMENT_TYPES = new Set(["Actor", "Item", "Scene", "RollTable", "Macro", "JournalEntry"]);
+
 export const contextMarker = () => ({ pf1: { action: "migration" } });
 
 /**

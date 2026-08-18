@@ -2152,7 +2152,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onMigrate(event, target) {
     this._toggleDisabled(true);
 
-    await pf1.migrations.items.migrate(this.item, { prune: true });
+    await pf1.migrations.item.migrate(this.item, { prune: true });
     ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
   }
 
