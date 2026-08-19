@@ -3,7 +3,7 @@
 /**
  * Semantic Version helper class
  *
- * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
+ * @deprecated - No replacement. To be removed with PF1 vNEXT+1.
  * @category Deprecated
  */
 export class SemanticVersion {

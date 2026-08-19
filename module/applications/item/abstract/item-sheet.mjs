@@ -3039,38 +3039,29 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @returns {void}
    */
   _relativeInput(name, key, updateData, { min = -Infinity, max = Infinity, current, decimals = 0, fallback = 0 } = {}) {
-    let value = foundry.utils.getProperty(updateData, key);
-
     // Not editing, unset value to prevent absurd changes
     if (name !== `system.${key}`) {
       foundry.utils.setProperty(updateData, key, undefined);
       return null;
     }
 
-    value = value.normalize("NFKD");
+    // Normalized input, defaulting to empty string
+    const str = foundry.utils.getProperty(updateData, key)?.normalize("NFKD") ?? "";
 
-    // Add or subtract values
     let newValue;
 
-    // Cast to zero
-    if (value === undefined || value === null) {
+    // Empty, null, undefined, etc. cast to zero
+    if (str === "") {
       newValue = 0;
     }
-    // Relative input
-    else if (/^(\+|-)([.\d]+)/.test(value)) {
-      const operator = RegExp.$1;
-      let value = parseFloat(RegExp.$2);
-      if (operator === "-") value = -value;
+    // Relative input (-5, +5)
+    else if (/^(?<value>[+-][\d.]+)$/.test(str)) {
       current ??= foundry.utils.getProperty(this.item.system._source, key);
-      newValue = current + value;
+      newValue = current + Number(str);
     }
-    // Cleared
-    else if (value === "") {
-      newValue = 0;
-    }
-    // Exact value
-    else if (/^=?-?\d*(\.\d+)?$/.test(value)) {
-      newValue = parseFloat(value.replace(/^=/, ""));
+    // Exact value (5, =-2)
+    else if (/^=?-?(\d+\.)?\d+$/.test(str)) {
+      newValue = parseFloat(str.replace(/^=/, ""));
     }
     // Reset on invalid value
     else {

@@ -1119,10 +1119,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       for (const cc of c.modifiers) {
         const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
         if (bonusRoll.total === 0) continue;
-        if (cc.subTarget?.match(/^attack\.(\d+)$/)) {
-          const atk = parseInt(RegExp.$1, 10);
-          if (atk in condBonuses) condBonuses[atk] += bonusRoll.total;
-        }
+        const atkIndex = Number(cc.subTarget?.match(/^attack\.(?<index>\d+)$/)?.groups.index);
+        if (atkIndex in condBonuses) condBonuses[atkIndex] += bonusRoll.total;
       }
     }
 
