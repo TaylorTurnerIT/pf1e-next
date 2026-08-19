@@ -84,10 +84,11 @@ const testFilter = (f, value) => {
 // Only handle commands if this script was executed directly
 if (process.argv[1] === __filename) {
   yargs(process.argv.slice(2))
+    .version(false)
     .demandCommand(1, 1, "You must specify a valid command")
     .strict()
     .command({
-      command: "extract [packs...]",
+      command: "extract [packs..]",
       describe: "Extract Foundry database contents into source yaml files.",
       builder: (yargs) =>
         yargs
@@ -117,11 +118,12 @@ if (process.argv[1] === __filename) {
           filters: argv.filter,
           required: argv.require,
           format: argv.format,
+          verbose: argv.verbose,
         });
       },
     })
     .command({
-      command: "compile [packs...]",
+      command: "compile [packs..]",
       describe: "Compile yaml files from source into Foundry database.",
       builder: (yargs) =>
         yargs
@@ -134,8 +136,14 @@ if (process.argv[1] === __filename) {
             description: "Copy to dist (live packs) also.",
           }),
       handler: async (argv) => {
-        await compilePacks(argv.packs, { live: argv.live });
+        await compilePacks(argv.packs, { live: argv.live, verbose: argv.verbose });
       },
+    })
+    .option("verbose", {
+      alias: "v",
+      type: "boolean",
+      default: false,
+      desc: "Verbose output, extremely slow.",
     })
     .help()
     .parse();
@@ -180,6 +188,9 @@ async function formatPack(pack) {
  * @returns {Promise<PackResult[]>} An array of pack results
  */
 async function extractPacks(packNames = [], options = {}) {
+  logger.info("Extracting packs...");
+  const t0 = performance.now();
+
   const entries = await fsp.readdir(resolveDist(), { withFileTypes: true });
   // Only include directories
   const packDirs = entries.filter((packDir) => packDir.isDirectory());
@@ -207,11 +218,16 @@ async function extractPacks(packNames = [], options = {}) {
       return {
         task: async (_, task) => {
           let entries = 0;
-          task.title = `Extracting ${pc.cyan(packDir.name)} ` + pc.dim("(Initializing...)");
+          if (options.verbose)
+            task.title = `Extracting ${pc.cyan(packDir.name)} ` + pc.dim("– Initializing...");
+          else
+            task.title = `Extracting ${pc.cyan(packDir.name)}...`;
 
           const processFile = (fn, _isFile) => {
             entries += 1;
-            task.title = `Extracting ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries): ${pc.cyan(fn)}`);
+            if (options.verbose) {
+              task.title = `Extracting ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries): ${pc.cyan(fn)}`);
+            }
           };
 
           let packResult;
@@ -275,7 +291,12 @@ async function extractPacks(packNames = [], options = {}) {
     // Collect errors is set to false to save resources on things that aren't handled
     { concurrent: true, exitOnError: true, collectErrors: false },
   );
-  return tasks.run();
+
+  await tasks.run();
+
+  const t1 = performance.now();
+  const s = Math.floor((t1 - t0) / 10) / 100;
+  logger.info("Pack extraction complete" + pc.dim(` (in ${s} s)`));
 }
 
 /**
@@ -866,9 +887,10 @@ function enforceTemplate(entry, options = {}) {
  * @param {string[]} packs
  * @param {object} [options]
  * @param {boolean} [options.live]
+ * @param {boolean} [options.verbose]
  * @returns {Promise<void>}
  */
-async function compilePacks(packs = null, { live = false } = {}) {
+async function compilePacks(packs = null, { live = false, verbose = false } = {}) {
   logger.info("Compiling packs...");
   const t0 = performance.now();
   const DEST = resolvePublic();
@@ -895,10 +917,58 @@ async function compilePacks(packs = null, { live = false } = {}) {
     packs = knownPacks;
   }
 
-  await Promise.all(packs.map((d) => compilePack(d, { live })));
+  const tasks = new Listr(
+    packs.map((pack) => {
+      return {
+        task: async (_, task) => {
+          let entries = 0;
+
+          const dn = PACK_DEST.replace("dist/", "");
+          if (verbose)
+            task.title = `Compiling ${pc.dim(dn + "/")}${pc.cyan(pack)} ` + pc.dim("– Initializing...");
+          else
+            task.title = `Compiling ${pc.dim(dn + "/")}${pc.cyan(pack)}...`;
+
+          const processFile = (entry, context) => {
+            entries += 1;
+            if (verbose) {
+              task.title = `Compiling ${pc.dim(dn + "/")}${pc.cyan(pack)} ` + pc.dim(`(${pc.greenBright(entries)} entries): ${pc.cyan(entry.name)}`);
+            }
+          };
+
+          let packResult;
+          try {
+            packResult = await compilePack(pack, { processFile });
+
+            if (live) {
+              task.output = pc.dim(`CC ${pack} to ${packResult.target}`);
+              await fsp.cp(packResult.target, packResult.dist, { recursive: true });
+            }
+          }
+          catch (err) {
+            // Pack is already opened by another process (e.g. Foundry)
+            if (err.code === "LEVEL_ITERATOR_NOT_OPEN") {
+              throw new Error(`Access denied to ${pack}`, { cause: err });
+            }
+            throw err;
+          }
+
+          task.title = `Compiled ${pc.cyan(pack)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`);
+        },
+      };
+    }),
+    {
+      concurrent: true,
+      exitOnError: true,
+      collectErrors: false,
+    },
+  );
+
+  await tasks.run();
+
   const t1 = performance.now();
-  const t = Math.floor((t1 - t0) * 10) / 10;
-  logger.info("Pack compilation complete" + pc.dim(` (${t} ms)`));
+  const s = Math.floor((t1 - t0) / 10) / 100;
+  logger.info("Pack compilation complete" + pc.dim(` (in ${s} s)`));
 }
 
 /**
@@ -907,19 +977,13 @@ async function compilePacks(packs = null, { live = false } = {}) {
  *
  * @param {string} name - Name of the db
  * @param {object} [options]
- * @param {boolean} [options.live]
+ * @param {Function} [options.processFile]
  * @returns {Promise<void>}
  */
-async function compilePack(name, { live = false } = {}) {
-  const dn = PACK_DEST.replace("dist/", "");
-  logger.info(`Compiling ${pc.dim(dn + "/")}${pc.bold(name)}`);
-
+async function compilePack(name, { processFile } = {}) {
   const target = resolvePublic(name);
   if (fs.existsSync(target)) await fsp.rm(target, { recursive: true });
-  await fvtt.compilePack(resolveSource(name), target, { recursive: true, yaml: true });
+  await fvtt.compilePack(resolveSource(name), target, { recursive: true, yaml: true, transformEntry: processFile });
 
-  if (live) {
-    logger.info(pc.dim(`CC to ${PACK_LIVE}`));
-    fsp.cp(target, resolveDist(name), { recursive: true });
-  }
+  return { target, dist: resolveDist(name) };
 }
