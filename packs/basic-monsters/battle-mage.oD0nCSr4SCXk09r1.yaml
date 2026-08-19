@@ -2497,16 +2497,8 @@ system:
       value: 10
   attributes:
     speed:
-      burrow:
-        base: null
-      climb:
-        base: null
-      fly:
-        base: null
       land:
         base: 30
-      swim:
-        base: null
   currency:
     gp: 113
   details:
@@ -2588,7 +2580,6 @@ system:
       autoSlots: true
       casterType: high
       class: wizard
-      domainSlotValue: null
       hasCantrips: true
       kind: arcane
       mode: prepared

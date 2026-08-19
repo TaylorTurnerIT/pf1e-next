@@ -2621,16 +2621,8 @@ system:
       value: 8
   attributes:
     speed:
-      burrow:
-        base: null
-      climb:
-        base: null
-      fly:
-        base: null
       land:
         base: 20
-      swim:
-        base: null
   currency:
     gp: 67
   details:
