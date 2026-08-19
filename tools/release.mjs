@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import yargs from "yargs";
+import { hideBin } from "yargs/helpers";
 import git from "simple-git";
 import dprint from "@dprint/formatter";
 
@@ -10,7 +11,7 @@ import dprintConfig from "../dprint.json" with { type: "json" };
 
 const SYSTEM_MANIFEST = "public/system.json";
 
-yargs(process.argv.slice(2))
+yargs(hideBin(process.argv))
   .demandCommand(1, 1)
   .command("major", "Bump version to next major", async () => {
     await inc("major");

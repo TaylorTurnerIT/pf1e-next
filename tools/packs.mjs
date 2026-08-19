@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path/posix";
 import url from "node:url";
 import yargs from "yargs";
+import { hideBin } from "yargs/helpers";
 import { Listr } from "listr2";
 import pc from "picocolors";
 import * as yaml from "js-yaml";
@@ -82,8 +83,8 @@ const testFilter = (f, value) => {
 };
 
 // Only handle commands if this script was executed directly
-if (process.argv[1] === __filename) {
-  yargs(process.argv.slice(2))
+if (import.meta.main) {
+  yargs(hideBin(process.argv))
     .version(false)
     .demandCommand(1, 1, "You must specify a valid command")
     .strict()

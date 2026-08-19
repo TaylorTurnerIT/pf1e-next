@@ -3,6 +3,7 @@ import { simpleGit } from "simple-git";
 import path from "node:path/posix";
 import process from "node:process";
 import yargs from "yargs";
+import { hideBin } from "yargs/helpers";
 import * as inquirer from "@inquirer/prompts";
 
 const SOURCE_DIR = "changelogs/unreleased/";
@@ -237,7 +238,7 @@ async function addEntry() {
 }
 
 if (import.meta.main) {
-  yargs(process.argv.slice(2))
+  yargs(hideBin(process.argv))
     .demandCommand(1, 1, "You must specify a valid command")
     .strict()
     .command({

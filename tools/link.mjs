@@ -34,7 +34,7 @@ const PACKAGE_TYPE = "system";
 
 // Command handling
 
-if (process.argv[1] === __filename) {
+if (import.meta.main) {
   yargs(hideBin(process.argv))
     .strict()
     .demandCommand(1, 1)
