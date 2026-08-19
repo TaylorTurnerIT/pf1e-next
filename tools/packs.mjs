@@ -10,12 +10,7 @@ import * as fvtt from "@foundryvtt/foundryvtt-cli";
 import { execFile } from "node:child_process";
 
 import * as utils from "./utils.mjs";
-import {
-  getActionDefaultData,
-  getChangeDefaultData,
-  getTokenDefaultData,
-  getCharacterDefaultData,
-} from "./pack-default-data.mjs";
+import { getDefaultData, KEEP, DELETE } from "./pack-default-data.mjs";
 import { ViteLoggerPF } from "./vite-logger.mjs";
 
 import { mkdir } from "./lib.mjs";
@@ -413,18 +408,18 @@ async function extractPack(packName, options = {}, processFile) {
 }
 
 /**
- * Clean up Foundry's _stats entry to contain only the bare minimum.
+ * Clean up Foundry's `_stats` entry to contain only the bare minimum.
  *
  * @param {object} entry - Document object
  * @param {Array<string>} keep - Extra keys to keep
  */
 function sanitizeStats(entry, keep = []) {
-  if (!entry?._stats) return;
+  if (!entry._stats) return;
 
   keep.push("coreVersion"); // Ensure Foundry migration plays nice
 
   for (const key of Object.keys(entry._stats)) {
-    if (keep.includes(key) && entry._stats[key]) continue;
+    if (keep.includes(key)) continue;
     delete entry._stats[key];
   }
 
@@ -446,28 +441,68 @@ function sanitizeFolder(folder) {
   if (utils.isEmpty(folder.flags)) delete folder.flags;
 }
 
-// Remove Actor/Item top-level keys not part of Foundry's core data model
+// Remove document top-level keys not part of Foundry's core data model
 // For usual documents, this is enforced by Foundry. For inventory items, it is not.
-const allowedCoreFields = new Set([
+const ALLOWED_CORE_FIELDS = new Set(/** @type {const} */ ([
   "name",
   "type",
   "img",
   "flags",
-  "items",
-  "effects",
   "system",
-  "prototypeToken",
   "_id",
   "_key",
   "_stats",
   "folder",
-]);
+]));
 
-function sanitizeItem(entry) {
-  for (const key of Object.keys(entry)) {
-    if (!allowedCoreFields.has(key)) delete entry[key];
+const ALLOWED_CORE_ACTOR_FIELDS = new Set(/** @type {const} */ ([
+  "items",
+  "prototypeToken",
+  "effects",
+]));
+
+const ALLOWED_CORE_ITEM_FIELDS = new Set(/** @type {const} */ ([
+  "effects",
+]));
+
+const ALLOWED_CORE_TOKEN_FIELDS = new Set(/** @type {const} */ ([
+  "light",
+  "sight",
+  "texture",
+  "height",
+  "width",
+]));
+
+const ALLOWED_CORE_ACTIVE_EFFECT_FIELDS = new Set(/** @type {const} */ ([
+  "light",
+  "sight",
+  "texture",
+]));
+
+function getAllowedCoreFields(entry, documentName) {
+  const allowed = new Set(ALLOWED_CORE_FIELDS);
+
+  switch (documentName) {
+    case "Actor":
+      return allowed.union(ALLOWED_CORE_ACTOR_FIELDS);
+    case "Item":
+      return allowed.union(ALLOWED_CORE_ITEM_FIELDS);
+    case "Token":
+      return allowed.union(ALLOWED_CORE_TOKEN_FIELDS);
+      /*
+    case "ActiveEffect":
+      return allowed.union(ALLOWED_CORE_ACTIVE_EFFECT_FIELDS);
+      */
+    case "JournalEntry":
+    case "JournalEntryPage":
+      return allowed;
   }
 
+  // Non-matching types should not cull anything
+  return null;
+}
+
+function sanitizeItem(entry) {
   // Compact DR/ER
   if (entry.system.dr) {
     for (const e of entry.system.dr) {
@@ -485,10 +520,16 @@ function sanitizeItem(entry) {
     delete entry.system.ammo?.type;
   }
 
-  // Delete non-set weapon properties
-  if (["weapon", "attack"].includes(entry.type) && entry.system.properties) {
-    for (const [key, have] of Object.entries(entry.system.properties)) {
-      if (!have) delete entry.system.properties[key];
+  if ("actions" in entry.system) {
+    for (const action of Object.values(entry.system.actions)) {
+      enforceTemplate(action, { documentName: "pf1Action" });
+      sanitizeAction(action);
+    }
+  }
+
+  if ("changes" in entry.system) {
+    for (const ch of Object.values(entry.system.changes)) {
+      enforceTemplate(ch, { documentName: "pf1Change" });
     }
   }
 
@@ -496,10 +537,23 @@ function sanitizeItem(entry) {
 }
 
 function sanitizeActor(entry) {
-  for (const key of Object.keys(entry)) {
-    if (!allowedCoreFields.has(key)) delete entry[key];
-  }
+  enforceTemplate(entry, { documentName: "Actor" });
 
+  switch (entry.type) {
+    case "character":
+    case "npc":
+      _sanitizeCharacter(entry);
+      break;
+  }
+}
+
+/**
+ * Sanitize `character` or `npc` actor
+ *
+ * @param {object} entry
+ */
+function _sanitizeCharacter(entry) {
+  // Reduce excess skill info
   if (entry.system.skills) {
     if (Object.values(entry.system.skills ?? {}).some((sk) => sk.rank)) {
       // Prune individual skill data
@@ -538,33 +592,16 @@ function sanitizeActor(entry) {
     }
   }
 
-  if (entry.system.attributes) {
-    const saves = entry.system.attributes.savingThrows;
-    if (saves) {
-      if (saves.fort?.ability === "con") delete saves.fort;
-      if (saves.ref?.ability === "dex") delete saves.ref;
-      if (saves.will?.ability === "wis") delete saves.will;
-      if (utils.isEmpty(saves)) delete entry.system.attributes?.savingThrows;
+  // Remove spellbooks with no spells and no associated class
+  for (const [bookId, book] of Object.entries(entry.system.spells ?? {})) {
+    if (book.class !== "_hd") {
+      const ccls = entry.items?.find((i) => i.type === "class" && i.system.tag === book.class) ?? [];
+      if (ccls) continue;
     }
 
-    // Clear fully default HP info
-    for (const id of ["hp", "vigor", "wounds"]) {
-      const hp = entry.system.attributes[id];
-      if (hp === undefined) continue;
-      if (Object.values(hp).every((v) => v === 0)) {
-        delete entry.system.attributes[id];
-      }
-    }
+    const spells = entry.items?.filter((i) => i.type === "spell" && i.system.spellbook === bookId) ?? [];
+    if (spells.length === 0) delete entry.system.spells[bookId];
   }
-
-  // Remove default values
-  const defaults = utils.flattenObject(getCharacterDefaultData());
-  for (const [path, defaultValue] of Object.entries(defaults)) {
-    const value = utils.getProperty(entry.system, path);
-    if (value === defaultValue) utils.unsetProperty(entry.system, path);
-  }
-
-  // TODO: Delete spellbooks with no spells?
 
   utils.cullEmpty(entry, [["system", "skills"]]);
 }
@@ -632,8 +669,12 @@ function sanitizeHTML(text, html = true) {
  * @returns {object} The sanitized content.
  */
 function sanitizePackEntry(entry, documentType = "", { childDocument = false, parent } = {}) {
-  // Delete unwanted fields
-  delete entry.ownership;
+  const allowedCoreFields = getAllowedCoreFields(entry, documentType);
+  if (allowedCoreFields) {
+    for (const key of Object.keys(entry)) {
+      if (!allowedCoreFields.has(key)) delete entry[key];
+    }
+  }
 
   sanitizeStats(entry, childDocument ? ["compendiumSource"] : undefined);
 
@@ -727,38 +768,30 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   // Remove folders anyway if null or document is in actor
   if (entry.folder === null || childDocument) delete entry.folder;
 
-  switch (documentType) {
-    case "Actor":
-      if (entry.items?.length > 0) {
-        // Treat embedded items like normal items for sanitization
-        entry.items = entry.items.map((i) => sanitizePackEntry(i, "Item", { childDocument: true, parent: entry }));
-      }
-      if (entry.prototypeToken) {
-        entry.prototypeToken = sanitizePackEntry(entry.prototypeToken, "Token", {
-          childDocument: true,
-          parent: entry,
-        });
-      }
-      break;
-    case "Item":
-      if (entry.system.items && Object.keys(entry.system.items).length > 0) {
-        // Treat embedded items like normal items for sanitization
-        for (const [itemId, itemData] of Object.entries(entry.system.items)) {
-          entry.system.items[itemId] = sanitizePackEntry(itemData, "Item", { childDocument: true, parent: entry });
-        }
-      }
-      break;
-  }
-
   if (["Actor", "Item"].includes(documentType) && entry.effects?.length > 0) {
     for (const effect of entry.effects) {
       sanitizePackEntry(effect, "ActiveEffect", { childDocument: true, parent: entry });
     }
   }
 
-  if (documentType === "Token") {
-    const defaultData = getTokenDefaultData();
-    return enforceTemplate(entry, defaultData, { documentName: "Token", childDocument: true, parent: entry });
+  switch (documentType) {
+    case "Actor":
+      if (entry.items?.length > 0) {
+        // Treat embedded items like normal items for sanitization
+        for (const item of entry.items) {
+          sanitizePackEntry(item, "Item", { childDocument: true, parent: entry });
+        }
+      }
+      if (entry.prototypeToken) {
+        sanitizePackEntry(entry.prototypeToken, "Token", {
+          childDocument: true,
+          parent: entry,
+        });
+      }
+      break;
+    case "Token":
+      enforceTemplate(entry, { documentName: "Token", childDocument: true, parent: entry });
+      break;
   }
 
   return entry;
@@ -767,75 +800,64 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
 /**
  * Enforce a template on an object.
  *
- * @param {object} object - The data object to be trimmed
- * @param {object} template - The template to enforce
+ * @param {object} entry - The data object to be trimmed
  * @param {object} [options={}] - Additional options to augment the behavior.
- * @param {"Actor" | "Item" | "Component"} [options.documentName] - The document(-like) name to which this template belongs.
- * @param {"Action" | "Change"} [options.componentName] - The component name to which this template belongs.
+ * @param {"Actor" | "Item" | "pf1Action" | "pf1Change"} [options.documentName] - The document(-like) name to which this template belongs.
  * @param {boolean} [options.childDocument] - Is this child document of an actor?
  * @param {string} [options.type] - The document type of the object, if it is not already present.
  * @returns {object} A data object which has been trimmed to match the template
  */
-function enforceTemplate(object, template, options = {}) {
+function enforceTemplate(entry, options = {}) {
+  const template = getDefaultData(entry, options.documentName);
+
   // Do not enforce templates on documents which do not have them
-  if (!object || !template || !["Actor", "Item", "Token", "Component"].includes(options.documentName)) return object;
+  if (!entry || !template || !["Actor", "Item", "Token", "pf1Action", "pf1Change"].includes(options.documentName)) return entry;
 
   // Create a diff of the object and template to remove all default values
-  const diff = utils.diffObject(template, object);
+  const diff = utils.diffObject(template, entry);
   const flattened = utils.flattenObject(diff);
 
+  // eslint-disable-next-line unicorn/prefer-object-iterable-methods
   for (const path of Object.keys(flattened)) {
-    // Delete additional properties unless in template or in the exception list
-    // ... but remove exceptions anyway if they're null or empty string.
     const inTemplate = utils.hasProperty(template, path);
 
-    const isExempt = false;
+    if (inTemplate) {
+      const templateValue = utils.getProperty(template, path);
 
-    const value = flattened[path];
-    if (!inTemplate && (!isExempt || (isExempt && (value === "" || value === null)))) {
-      delete flattened[path];
-      continue;
+      // Explicit data storage symbols
+      if (templateValue === KEEP) continue;
+      if (templateValue === DELETE) {
+        utils.unsetProperty(entry, path);
+        continue;
+      }
+
+      const entryValue = utils.getProperty(entry, path);
+
+      // Delete null values if template has empty string, zero, or array
+      if (entryValue === null && (templateValue === "" || templateValue === 0 || Array.isArray(templateValue)))
+        utils.unsetProperty(entry, path);
+
+      // Delete empty strings in general if they don't default to something more specific
+      if (entryValue === "" && typeof templateValue === "string" && templateValue.length === 0)
+        utils.unsetProperty(entry, path);
+
+      // Delete empty arrys
+      if (Array.isArray(entryValue) && entryValue.length === 0) {
+        utils.unsetProperty(entry, path);
+      }
     }
+    // Generic removal for data not in the template stub
+    else {
+      const value = flattened[path];
 
-    // Delete null values if template has empty string
-    const currentValue = utils.getProperty(object, path);
-    const templateValue = utils.getProperty(template, path);
-    if (templateValue === "" && currentValue === null) delete flattened[path];
-    // Delete empty strings in general if they don't default to something more specific
-    if (currentValue === "" && !(templateValue?.length > 0)) delete flattened[path];
-
-    const templateHasArray = Array.isArray(templateValue);
-    if (templateHasArray) {
-      const isEmptyArray = Array.isArray(flattened[path]) && flattened[path].length === 0;
-      if (isEmptyArray) delete flattened[path];
-    }
-  }
-
-  /* -------------------------------------------- */
-  /*  Handling components                         */
-  /* -------------------------------------------- */
-  if ("actions" in flattened && Array.isArray(flattened.actions)) {
-    const defaultData = getActionDefaultData();
-    flattened.actions = flattened.actions.map((action) => {
-      action = enforceTemplate(action, defaultData, { documentName: "Component", componentName: "Action" });
-
-      sanitizeAction(action);
-
-      return action;
-    });
-  }
-  if ("changes" in flattened && Array.isArray(flattened.changes)) {
-    const defaultData = getChangeDefaultData();
-    flattened.changes = flattened.changes.map((change) =>
-      enforceTemplate(change, defaultData, { documentName: "Component", componentName: "Change" }),
-    );
-    // Delete special cases
-    for (const ch of flattened.changes) {
-      if (ch.priority === null) delete ch.priority;
+      if (value === "" || value === null) {
+        utils.unsetProperty(entry, path);
+      }
+      else if (Array.isArray(value) && value.length === 0) {
+        utils.unsetProperty(entry, path);
+      }
     }
   }
-
-  return utils.expandObject(flattened);
 }
 
 /**
