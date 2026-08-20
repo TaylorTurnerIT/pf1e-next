@@ -1,5 +1,5 @@
 /* Enriched link */
-a.pf1-enriched {
+enriched-content > a.pf1-enriched {
   white-space: nowrap;
   word-break: break-all;
 
@@ -14,7 +14,7 @@ a.pf1-enriched {
     border-radius: 5px;
     padding: 0 4px;
     background: var(--pf1-button-bg, #ddd);
-    color: var(--pf1-button-text);
+    color: var(--color-text-primary, #111);
   }
 
   &.broken {
@@ -42,12 +42,11 @@ a.pf1-enriched {
   }
 }
 
-@scope (.theme-dark) to (.themed) {
-  a.pf1-enriched.pf1-link {
+@scope (.theme-light) to (.themed) {
+  enriched-content > a.pf1-enriched {
     --pf1-button-bg: #ddd;
     --pf1-button-broken-bg: #ecc;
-    --pf1-button-outline: var(--color-border);
-    --pf1-button-text: inherit;
+    --pf1-button-outline: color-mix(in srgb, var(--color-light-5) 60%, transparent);
 
     &.pf1-info {
       > i {
@@ -57,15 +56,10 @@ a.pf1-enriched {
   }
 }
 
-@scope (.theme-light) to (.themed) {
-  a.pf1-enriched.pf1-link {
-    --pf1-button-bg: #ddd;
-    --pf1-button-broken-bg: #ecc;
-    --pf1-button-outline: color-mix(in srgb, var(--color-light-5) 60%, transparent);
-    --pf1-button-text: inherit;
-
-    &:hover {
-      --pf1-button-text: black; /* Without this it turns white against white on v13 */
-    }
+@scope (.theme-dark) to (.themed) {
+  enriched-content > a.pf1-enriched {
+    --pf1-button-bg: #2e2e2e;
+    --pf1-button-broken-bg: #522;
+    --pf1-button-outline: var(--color-border);
   }
 }
