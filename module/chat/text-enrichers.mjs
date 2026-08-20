@@ -675,14 +675,13 @@ function _actionHandlerFindAction(item, actionIdent) {
  */
 export function onAction(event, target) {
   // Add additional options
-  const options = {};
   const { action: actionIdent } = target.dataset;
 
   const msgId = target.closest(".chat-message[data-message-id]")?.dataset.messageId;
   const msg = game.messages.get(msgId);
-  const item = msg.itemSource;
+  const item = msg?.itemSource ?? getSheet(target).document;
 
-  if (!item) {
+  if (!(item instanceof Item)) {
     const warn = _loc("PF1.EnrichedText.Errors.NoItemInMessage");
     ui.notifications.warn(warn, { console: false });
     return void console.warn("PF1 | @Action |", warn, msg);
