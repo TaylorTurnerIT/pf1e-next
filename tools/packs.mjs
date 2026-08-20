@@ -463,62 +463,55 @@ function sanitizeFolder(folder) {
   if (utils.isEmpty(folder.flags)) delete folder.flags;
 }
 
-// Remove document top-level keys not part of Foundry's core data model
-// For usual documents, this is enforced by Foundry. For inventory items, it is not.
-const ALLOWED_CORE_FIELDS = new Set(/** @type {const} */ ([
-  "name",
-  "type",
-  "img",
-  "flags",
-  "system",
-  "_id",
-  "_key",
-  "_stats",
-  "folder",
-]));
-
-const ALLOWED_CORE_ACTOR_FIELDS = new Set(/** @type {const} */ ([
-  "items",
-  "prototypeToken",
-  "effects",
-]));
-
-const ALLOWED_CORE_ITEM_FIELDS = new Set(/** @type {const} */ ([
-  "effects",
-]));
-
-const ALLOWED_CORE_TOKEN_FIELDS = new Set(/** @type {const} */ ([
-  "light",
-  "sight",
-  "texture",
-  "height",
-  "width",
-]));
-
-const ALLOWED_CORE_ACTIVE_EFFECT_FIELDS = new Set(/** @type {const} */ ([
-  "light",
-  "sight",
-  "texture",
-]));
+/**
+ * Allowed core fields, the rest are stripped
+ */
+const ALLOWED_CORE_FIELDS = {
+  common: new Set(/** @type {const} */ ([
+    "name",
+    "type",
+    "img",
+    "flags",
+    "system",
+    "_id",
+    "_key",
+    "_stats",
+    "folder",
+  ])),
+  Actor: new Set(/** @type {const} */ ([
+    "items",
+    "prototypeToken",
+    "effects",
+  ])),
+  Item: new Set(/** @type {const} */ ([
+    "effects",
+  ])),
+  Token: new Set(/** @type {const} */ ([
+    "light",
+    "sight",
+    "texture",
+    "height",
+    "width",
+  ])),
+  ActiveEffect: new Set(/** @type {const} */ ([
+    "light",
+    "sight",
+    "texture",
+  ])),
+  JournalEntry: new Set(/** @type {const} */ ([
+    "pages",
+    "sort",
+  ])),
+  JournalEntryPage: new Set(/** @type {const} */ ([
+    "sort",
+    "text",
+    "title",
+  ])),
+};
 
 function getAllowedCoreFields(entry, documentName) {
-  const allowed = new Set(ALLOWED_CORE_FIELDS);
-
-  switch (documentName) {
-    case "Actor":
-      return allowed.union(ALLOWED_CORE_ACTOR_FIELDS);
-    case "Item":
-      return allowed.union(ALLOWED_CORE_ITEM_FIELDS);
-    case "Token":
-      return allowed.union(ALLOWED_CORE_TOKEN_FIELDS);
-      /*
-    case "ActiveEffect":
-      return allowed.union(ALLOWED_CORE_ACTIVE_EFFECT_FIELDS);
-      */
-    case "JournalEntry":
-    case "JournalEntryPage":
-      return allowed;
-  }
+  const allowed = ALLOWED_CORE_FIELDS[documentName];
+  if (allowed) return ALLOWED_CORE_FIELDS.common.union(allowed);
 
   // Non-matching types should not cull anything
   return null;
