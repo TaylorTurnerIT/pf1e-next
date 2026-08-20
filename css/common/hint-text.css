@@ -1,0 +1,5 @@
+.pf1.application :where(.window-content) {
+  .hint {
+    color: var(--color-text-subtle);
+  }
+}

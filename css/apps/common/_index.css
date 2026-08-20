@@ -1,3 +1,7 @@
+@import "application.css";
+@import "standard-form.css";
 @import "tabs.css";
 @import "form-group.css";
 @import "document-name.css";
+
+@import "footer-buttons.css";

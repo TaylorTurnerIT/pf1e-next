@@ -10,7 +10,7 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
 
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1", "pf1-config"],
+    classes: ["pf1", "pf1-config", "settings"],
     window: {
       contentClasses: ["standard-form"],
     },

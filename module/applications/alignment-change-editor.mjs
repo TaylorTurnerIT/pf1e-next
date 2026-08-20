@@ -3,7 +3,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1", "alignment-change-editor", "standard-form"],
+    classes: ["pf1", "alignment-change-editor"],
     form: {
       handler: this._onSubmit,
       submitOnChange: false,

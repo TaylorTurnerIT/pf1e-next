@@ -1,8 +1,6 @@
-.pf1,
-.pf1.application {
-  :where(.window-content) {
-    .unit {
-      color: var(--color-text-subtle);
-    }
+.pf1:not(.application),
+.pf1.application :where(.window-content) {
+  .unit {
+    color: var(--color-text-subtle);
   }
 }

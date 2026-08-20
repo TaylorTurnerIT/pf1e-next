@@ -143,8 +143,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const context = await super._prepareContext(options);
     context.isContainer = true;
 
-    const system = this.item.system;
-
     context.units = {
       weight: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
@@ -154,7 +152,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     // Get contents weight
     context.weight = {
-      units: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
+      unit: pf1.settings.weight.metric ? pf1.config.weightUnitsShort.kg : pf1.config.weightUnitsShort.lbs,
     };
 
     // In compendium where content has not been fully fetched

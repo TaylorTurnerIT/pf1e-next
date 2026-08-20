@@ -1,0 +1,13 @@
+/* Make default button stand out */
+.pf1.application :where(.window-content) > .form-footer {
+  display: flex;
+  gap: 0.5rem;
+
+  button {
+    --button-size: 2.5em;
+
+    &[type="submit"] {
+      outline: var(--pf1-default-button-outline);
+    }
+  }
+}

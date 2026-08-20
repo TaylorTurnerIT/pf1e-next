@@ -581,7 +581,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
             const [distance, units] = pf1.utils.convertDistance(value.total);
             const range = _loc("PF1.Range.Format", {
               distance,
-              units: pf1.config.measureUnitsShort[units],
+              unit: pf1.config.measureUnitsShort[units],
             });
             result[key] = {
               label: `${pf1.config.senses[key]} ${range}`, // TODO: i18n

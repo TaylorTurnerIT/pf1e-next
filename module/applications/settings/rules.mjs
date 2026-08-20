@@ -34,7 +34,7 @@ export class RulesConfig extends ConfigWrapper {
 
   static DEFAULT_OPTIONS = {
     id: "pf1-rules-config",
-    classes: ["rules-config"],
+    classes: ["rules-config", "settings"],
     window: {
       icon: "fa-solid fa-graduation-cap",
       title: "PF1.Application.Settings.Rules.Title",

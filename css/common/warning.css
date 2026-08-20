@@ -1,0 +1,7 @@
+.pf1 {
+  :where(.window-content) {
+    .warning {
+      color: var(--pf1-text-warning);
+    }
+  }
+}

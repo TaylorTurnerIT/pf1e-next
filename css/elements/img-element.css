@@ -1,0 +1,7 @@
+.pf1.application {
+  :where(.window-content) {
+    img {
+      border: none;
+    }
+  }
+}

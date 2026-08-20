@@ -98,7 +98,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
             || false,
           senses,
           isMetric,
-          gridUnits: isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
+          unit: isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
         };
       }
     }

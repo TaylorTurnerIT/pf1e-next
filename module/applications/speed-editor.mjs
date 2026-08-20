@@ -57,7 +57,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       speeds,
       item: this.document,
       system: itemData,
-      units: isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
+      unit: isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
       step: isMetric ? 1.5 : 5,
       flyManeuverability: {
         clumsy: "PF1.Movement.FlyManeuverability.Quality.clumsy",

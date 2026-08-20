@@ -40,6 +40,7 @@ export class IntegrationConfig extends AbstractSettingsApplication {
     configKey: "integration",
     phraseKey: "PF1.Application.Settings.Integration",
     model: IntegrationConfigModel,
+    classes: ["integration-config"],
     window: {
       icon: "fa-solid fa-check-to-slot",
     },

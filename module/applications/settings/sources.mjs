@@ -33,6 +33,7 @@ export class SourcesConfig extends AbstractSettingsApplication {
     configKey: "sources",
     phraseKey: "PF1.Application.Settings.Sources",
     model: SourcesConfigModel,
+    classes: ["source-config"],
     window: {
       icon: "fa-solid fa-filter",
     },

@@ -12,7 +12,7 @@ export class AccessibilitySettings extends api.HandlebarsApplicationMixin(api.Ap
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "pf1-user-accessibility-config",
-    classes: ["pf1", "user-accessibility-config"],
+    classes: ["pf1", "settings", "accessibility-config"],
     window: {
       icon: "fa-solid fa-hands-asl-interpreting",
       title: "PF1.Application.Settings.UX.Title",

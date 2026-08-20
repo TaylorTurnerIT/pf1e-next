@@ -11,5 +11,14 @@
     fieldset {
       padding: 0.3rem;
     }
+
+    .form-group {
+      gap: 0 0.5rem;
+
+      /* Used only in settings apps? */
+      p.hint {
+        margin-bottom: 0.5rem;
+      }
+    }
   }
 }

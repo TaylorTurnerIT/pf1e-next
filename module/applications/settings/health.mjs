@@ -208,6 +208,7 @@ export class HealthConfig extends AbstractSettingsApplication {
     configKey: "healthConfig",
     phraseKey: "PF1.Application.Settings.Health",
     model: HealthConfigModel,
+    classes: ["health-config"],
     window: {
       icon: "fa-solid fa-heartbeat",
     },

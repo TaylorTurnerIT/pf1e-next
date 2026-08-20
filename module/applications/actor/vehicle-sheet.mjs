@@ -102,7 +102,23 @@ export class VehicleSheetPF extends ActorSheetPF {
     return parts;
   }
 
-  /** @inheritDoc */
+  /**
+   * @override
+   * @hidden
+   */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+
+    context.labels.currency = _loc(`PF1.Currency.Abbr.${this.itemValueDenomination}`);
+
+    return context;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
 

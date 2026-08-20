@@ -1,43 +1,5 @@
-.pf1 {
+.pf1.application {
   :where(.window-content) {
-    label[for] {
-      cursor: pointer;
-    }
-
-    .button {
-      background: var(--input-background-color);
-      border: 1px solid var(--button-border-color);
-      border-radius: var(--pf1-border-radius);
-      cursor: pointer;
-      padding: 0 0.5rem;
-      transition: background-color 0.5s, border-color 0.5s, color 0.5s;
-
-      &:is(:active, :focus) {
-        border-color: var(--pf1-border-primary);
-        box-shadow: unset;
-        outline: var(--pf1-border-width) solid var(--pf1-border-primary);
-      }
-
-      &:hover {
-        background-color: var(--color-warm-2);
-        color: var(--color-text-selection);
-      }
-
-      &:is(:disabled, .disabled) {
-        border-color: transparent;
-        --input-background-color: var(--pf1-background-fade-15);
-        color: var(--color-text-subtle);
-      }
-    }
-
-    .entry-control button.icon-button {
-      padding: 0.5rem;
-
-      > i {
-        margin-right: unset;
-      }
-    }
-
     .radio {
       display: flex;
       gap: 0;
@@ -75,29 +37,13 @@
         white-space: nowrap;
       }
     }
-
-    .hint {
-      color: var(--color-text-subtle);
-      font-size: var(--font-size-14);
-    }
-
-    .warning {
-      color: var(--pf1-text-warning);
-      font-size: var(--font-size-14);
-    }
-
-    .form-group {
-      span.units {
-        color: var(--color-text-subtle);
-      }
-    }
   }
 }
 
 @scope (.theme-light) to (.themed) {
   .pf1,
   :scope.pf1 {
-    &.application .window-content {
+    &.application :where(.window-content) {
       --pf1-button-active-bg: #3d0900;
 
       .button {
@@ -110,7 +56,7 @@
 @scope (.theme-dark) to (.themed) {
   .pf1,
   :scope.pf1 {
-    &.application .window-content {
+    &.application :where(.window-content) {
       --pf1-button-active-bg: #3d0900;
 
       .button {

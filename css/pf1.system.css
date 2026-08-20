@@ -1,12 +1,9 @@
 @import "foundry-overrides.css";
 
 @import "variables.css";
+@import "variables-dark.css";
+@import "variables-light.css";
 @import "animations.css";
-
-@import "v2-variables.css";
-@import "v2-variables-light.css";
-@import "v2-variables-dark.css";
-@import "v2-apps.css";
 
 @import "elements/_index.css";
 @import "common/_index.css";

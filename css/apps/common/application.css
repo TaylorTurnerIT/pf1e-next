@@ -1,8 +1,18 @@
 .pf1.application {
-  :where(.window-content) {
+  border-radius: var(--pf1-border-radius);
+
+  > .window-content {
     /* Reduce standard-form padding for uniform system style */
     /* Most apps look weird with Foundry default padding */
     /* They also look kinda weird with the even more reduced sheet padding */
     padding: 0.5rem;
+
+    font-size: var(--font-size-13);
+  }
+
+  > .window-header {
+    button {
+      --button-hover-background-color: rgba(255, 255, 255, 0.15);
+    }
   }
 }

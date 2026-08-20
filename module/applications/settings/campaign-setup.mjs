@@ -38,7 +38,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
   static DEFAULT_OPTIONS = {
     tag: "form",
     id: "campaign-setup",
-    classes: ["pf1-v2", "campaign-setup", "standard-form"],
+    classes: ["pf1", "settings", "campaign-setup", "standard-form"],
     window: {
       icon: "fa-solid fa-book-atlas",
       title: "PF1.Application.Settings.Campaign.Title",

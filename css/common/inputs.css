@@ -173,6 +173,15 @@
     /* fix foundry styling */
     background: unset;
   }
+
+  label[for] {
+    cursor: pointer;
+  }
+
+  /* Pointer for labels with inner inputs */
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
 }
 
 @scope (.theme-dark) to (.themed) {

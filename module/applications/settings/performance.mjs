@@ -40,6 +40,7 @@ export class PerformanceConfig extends AbstractSettingsApplication {
     configKey: "performance",
     phraseKey: "PF1.Application.Settings.Performance",
     model: PerformanceConfigModel,
+    classes: ["performance-config"],
     window: {
       icon: "fa-solid fa-gauge",
     },
