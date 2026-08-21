@@ -1,6 +1,6 @@
 # Descriptions
 
-![Description example](/Help/img/item-description.webp)
+![Description example](systems/pf1/help/item-description.webp)
 
 1. **Name**: The name of the item, if identified.
 1. **Unidentified Name**: The name of the item, if unidentified. Shows the identified name for players if left empty.

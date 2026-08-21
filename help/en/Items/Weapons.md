@@ -2,7 +2,7 @@
 
 Weapons are meant to represent physical weapons that a character can hold.
 
-![Weapon Details](/Help/img/weapon-details.webp)
+![Weapon Details](systems/pf1/help/weapon-details.webp)
 
 ## Actions
 

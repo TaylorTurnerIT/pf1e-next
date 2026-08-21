@@ -65,13 +65,11 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
    * @type {showdown.Converter}
    */
   #converter = new showdown.Converter({
-    extensions: [HelpBrowserPF.defaultExtensions],
+    extensions: [],
     noHeaderId: false,
     ghCompatibleHeaderId: true,
     prefixHeaderId: "pf1-help-browser-",
   });
-
-  /* -------------------------------------------- */
 
   /**
    * The URL of the page currently displayed
@@ -81,8 +79,6 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
   get currentUrl() {
     return this._currentPage.url;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Markdown
@@ -118,8 +114,6 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
     };
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Opens a specific page in the help browser.
    *
@@ -144,8 +138,6 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
     this.render({ header, force: true });
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Returns a {@link HistoryEntry} containing a snapshot of the currently rendered state.
    *
@@ -160,8 +152,6 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
     };
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Go back one page in history.
    *
@@ -174,8 +164,6 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
     this._currentPage = this._backwardHistory.pop();
     this.render();
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Go forward one page in history.
@@ -190,8 +178,6 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
     this.render();
   }
 
-  /* -------------------------------------------- */
-
   /**
    * On navigation action
    *
@@ -205,8 +191,6 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
 
     this.openUrl(elem.dataset.url);
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Attach event listeners to the rendered application form.
@@ -255,26 +239,5 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
 
     this.#controller.abort();
     this.#controller = null;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Extensions for the Markdown converter used by the help browser.
-   *
-   * @type {showdown.ShowdownExtension[]}
-   */
-  static get defaultExtensions() {
-    return [
-      // Replace image paths from the wiki with localized paths available in the current Foundry context
-      {
-        type: "output",
-        regex: /<img.*?src="(.+?)".*?>/g,
-        replace: (match, src, _offset, _string) => {
-          const foundrySrc = _loc(`PF1.${src.startsWith("/") ? src.slice(1) : src}`);
-          return match.replace(src, foundry.utils.getRoute(`systems/pf1/${foundrySrc}`));
-        },
-      },
-    ];
   }
 }

@@ -46,7 +46,7 @@ async function buildHelp() {
   const t1 = performance.now();
   const t = Math.floor((t1 - t0) * 10) / 10;
   const fn = path.basename(OUT_PATH);
-  logger.info(`Bundled ${pc.bold(fn)}` + pc.dim(` (${t} ms)`));
+  logger.info(`Bundled ${pc.bold(fn)}` + pc.dim(` (in ${t} ms)`));
 }
 
 await buildHelp();

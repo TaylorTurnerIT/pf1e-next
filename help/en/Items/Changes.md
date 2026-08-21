@@ -1,6 +1,6 @@
 # Changes
 
-![Changes examples](/Help/img/item-changes.webp)
+![Changes examples](systems/pf1/help/item-changes.webp)
 
 ## Flags
 
