@@ -718,6 +718,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   _onRender(context, options) {
     super._onRender(context, options);
 
+    // Focus tab for created item
+    if (options.renderContext === "createitems") {
+      const item = options.renderData[0];
+      if (item.type === "container" || options.renderData.length === 1) {
+        this._focusTabByItem(item);
+
+        // Scroll into view
+        this.window.content
+          .querySelector(`.tab.active [data-item-id="${item._id}"]`)
+          ?.scrollIntoView({ block: "nearest" });
+
+        // TODO: Flash item? Only if user has no accessibility setting to disable such.
+      }
+    }
+
     this.#resetPending();
     this.#refreshMode();
 
@@ -4045,15 +4060,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           const cls = await pf1.applications.LevelUpForm.addClass(this.actor, newItem.toObject(), {
             token: this.activeToken,
           });
-          if (cls && itemDatas.length === 1) this._focusTabByItem(cls);
           continue;
         }
       }
 
       creationData.push(newItem.toObject());
     }
-
-    if (creationData.length === 1) this._focusTabByItem(creationData[0]);
 
     return this.actor.createEmbeddedDocuments("Item", creationData);
   }

@@ -927,6 +927,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    */
   _focusTabByItem(item) {
     let tabId;
+
+    // TODO: Use sheet section config?
     switch (item.type) {
       case "race":
       case "class":

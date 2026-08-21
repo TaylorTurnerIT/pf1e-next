@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Changelog",
+  "message": "Dropping an item on actor sheet now also automatically scrolls the new item into view."
+}
