@@ -24,8 +24,6 @@
       display: flex;
       flex-flow: column nowrap;
       gap: 3px;
-
-      padding: 0.5rem;
     }
 
     .form-group:hover {

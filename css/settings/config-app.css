@@ -12,13 +12,6 @@
       gap: 0.7rem;
 
       overflow: hidden scroll;
-      /*padding-right: 0.5rem;*/
-
-      .setting-group {
-        display: flex;
-        flex-flow: column nowrap;
-        gap: 0.3rem;
-      }
     }
 
     legend {

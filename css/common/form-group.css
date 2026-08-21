@@ -1,18 +1,5 @@
-.pf1.application {
-  :where(.window-content) {
-    .form-group {
-      gap: 0 0.5rem;
-
-      /* Used only in settings apps? */
-      p.hint {
-        margin-bottom: 0.5rem;
-      }
-
-      &:last-child {
-        p.hint {
-          margin-bottom: 0;
-        }
-      }
-    }
+.pf1.application :where(.window-content) {
+  .form-group {
+    gap: 0 0.5rem;
   }
 }

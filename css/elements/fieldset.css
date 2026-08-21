@@ -1,0 +1,15 @@
+.pf1 {
+  fieldset {
+    padding: 0 0.5rem 0.3rem;
+
+    border-radius: var(--pf1-border-radius);
+
+    legend {
+      font-size: var(--font-size-16);
+    }
+
+    .form-group {
+      margin: unset;
+    }
+  }
+}

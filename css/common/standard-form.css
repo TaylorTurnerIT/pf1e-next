@@ -7,8 +7,13 @@
   }
 }
 
-.pf1.application {
-  :where(.window-content).standard-form {
-    gap: 0.3rem;
+.pf1.application :where(.window-content).standard-form {
+  gap: 0.3rem;
+}
+
+.pf1.application.standard-form,
+.pf1.application :where(.window-content).standard-form {
+  fieldset {
+    gap: var(--spacer-4);
   }
 }

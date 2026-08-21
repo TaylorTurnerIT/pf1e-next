@@ -154,6 +154,9 @@
     outline: 1px solid transparent;
     padding: 2px 3px;
 
+    /* margin to avoid hover effect from clipping */
+    margin: 0 3px;
+
     input {
       margin: 0;
     }

@@ -14,7 +14,6 @@
 
   &.stacked {
     line-height: 1.5;
-    margin: 0 3px;
 
     display: flex;
     flex-flow: row wrap;
@@ -40,5 +39,9 @@
         color: var(--color-form-label);
       }
     }
+  }
+
+  .controls {
+    flex: 0;
   }
 }
