@@ -132,7 +132,7 @@ export class ContainerModel extends PhysicalItemModel {
     if (container.actor) sContext.parent = container.actor;
     if (container.pack) sContext.pack = container.pack;
 
-    console.debug("PF1 | Deleting %d items contained in %s", containedIds.size, container.name);
+    console.debug("PF1 | Deleting", containedIds.size, "contained items with", container.name);
     Item.deleteDocuments([...containedIds], sContext);
   }
 

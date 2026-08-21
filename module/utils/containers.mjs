@@ -24,34 +24,38 @@ export function getTreeSync(item, collection, items) {
 
   items ??= [...collection.values()];
 
-  return _getTreeSync(item, items, new Set());
+  return _getTreeSync(item, items, new Set(), new Set());
 }
 
 /**
  * Get container tree synchronously.
  *
  * @experimental
- * @param {pf1.documents.ItemPF | object} item - Root item
+ * @param {pf1.documents.ItemPF | object} parent - Parent item (the container)
  * @param {pf1.documents.ItemPF[] | object[]} [items] - Items to limit searching nested items from
  * @param {Set<string>} [_ids] - Internal use
+ * @param {Set<string>} [_visited] - Internal use
  * @param {number} [_depth] - Internal use
  * @returns {object}
  */
-function _getTreeSync(item, items, _ids, _depth = 0) {
+function _getTreeSync(parent, items, _ids, _visited, _depth = 0) {
+  if (_visited.has(parent.uuid)) throw new Error(`PF1 | Circular containment ${parent.name} [${parent.uuid}]`);
+  _visited.add(parent.uuid);
+
   const tree = {
-    id: item.id,
-    name: item.name,
-    entry: item,
+    id: parent._id,
+    name: parent.name,
+    entry: parent,
     children: [],
   };
 
   _ids.add(tree.id);
 
-  for (const item of items) {
-    if (_ids.has(item._id)) continue;
+  for (const child of items) {
+    if (_ids.has(child._id)) continue;
 
-    if (inContainer(item, tree.id)) {
-      tree.children.push(_getTreeSync(item, items, _ids, _depth + 1));
+    if (inContainer(child, tree.id)) {
+      tree.children.push(_getTreeSync(child, items, _ids, _visited, _depth + 1));
     }
   }
 
@@ -80,18 +84,25 @@ function _getTreeSync(item, items, _ids, _depth = 0) {
  * ```
  * @remarks
  * - `keepId:true` must be used
+ * - Can be incredibly slow.
  *
  * @experimental
  * @param {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} item - Dropped container
  * @param {foundry.documents.abstract.DocumentCollection} collection - Target collection
- * @param {Set<string>} [ignoreIDs] - IDs that should not be used. This set is mutated.
+ * @param {object} importOptions
+ * @param {object} [options]
+ * @param {Set<string>} [options.ignoreIDs] - IDs that should not be used. This set is mutated.
  * @returns {Array<object>} - Update data. First entry is the container provided.
  */
-export async function getImportData(item, collection, ignoreIDs = new Set()) {
+export async function getImportData(item, collection, importOptions = {}, { ignoreIDs } = {}) {
   const tree = getTreeSync(item, item.collection);
 
+  // TODO: Batch prefetch associated documents if they're in a pack?
+
+  ignoreIDs = new Set(ignoreIDs);
+
   const updates = [];
-  await _getLeafUpdates(tree, collection, updates, ignoreIDs);
+  await _getLeafUpdates(tree, collection, updates, ignoreIDs, importOptions);
 
   return updates;
 }
@@ -104,16 +115,24 @@ export async function getImportData(item, collection, ignoreIDs = new Set()) {
  * @param {Array<object>} updates
  * @param {Set<string>} ids
  * @param {string} parentId
+ * @param importOptions
  * @param {number} [_depth]
  */
-async function _getLeafUpdates(leaf, collection, updates, ids, parentId, _depth = 0) {
+async function _getLeafUpdates(leaf, collection, updates, ids, importOptions, parentId, _depth = 0) {
   let item = leaf.entry;
   if (!(item instanceof Item)) item = await fromUuid(item.uuid);
 
   // Basic data setup
-  const itemData = game.items.fromCompendium(item, { clearFolder: true, clearSort: true });
+  const itemData = game.items.fromCompendium(item, { ...importOptions, clearFolder: true, clearSort: !parentId });
+
+  // Keep ID for root item if requested
+  if (importOptions.keepId && !parentId) {
+    itemData._id = item.id;
+  }
   // Ensure we have unique ID for keepId to function and for container relations to persist
-  itemData._id = pf1.utils.internal.getUniqueId(collection, item.id, ids);
+  else {
+    itemData._id = pf1.utils.internal.getUniqueId(collection, item.id, ids);
+  }
   ids.add(itemData._id);
 
   // Manage container references
@@ -124,7 +143,7 @@ async function _getLeafUpdates(leaf, collection, updates, ids, parentId, _depth 
   updates.push(itemData);
 
   for (const child of leaf.children) {
-    await _getLeafUpdates(child, collection, updates, ids, itemData._id, _depth + 1);
+    await _getLeafUpdates(child, collection, updates, ids, importOptions, itemData._id, _depth + 1);
   }
 }
 
@@ -233,7 +252,11 @@ export function refreshTree(item, _visited = new Set()) {
  */
 function inContainer(child, container) {
   if (container instanceof Item) container = container.id;
-  return child.flags?.pf1?.container === container;
+  return getContainerId(child) === container;
+}
+
+function getContainerId(entry) {
+  return entry.flags?.pf1?.container;
 }
 
 /**
@@ -254,7 +277,7 @@ function inContainer(child, container) {
  */
 export async function swap(item, target, additionalData) {
   const context = { pf1: { action: "swapContainer" } };
-  if (item.inContainer) context.pf1.origin = item.flags.pf1.container;
+  if (item.inContainer) context.pf1.origin = getContainerId(item);
 
   const updateData = {};
 
