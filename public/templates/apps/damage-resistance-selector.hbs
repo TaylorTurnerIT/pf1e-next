@@ -34,6 +34,7 @@
           <input type="text" class="formula" data-key="formula" value="{{formula}}"
             name="entries.{{@index}}.formula" placeholder="0">
         </div>
+
         <div class="resistances">
         {{#if @root.isDR}}
           <ul class="resistance-tag-list">
@@ -66,6 +67,7 @@
           {{/if}}
         {{/if}}
         </div>
+
         <div class="entry-control">
           <button type="button" data-action="deleteEntry" class="entry-control icon-button delete-entry">
             <i class="fa-solid fa-trash" inert></i>

@@ -13,17 +13,18 @@
         line-height: 1.5;
         font-size: var(--font-size-12);
 
+        /* Remove action  */
         > a {
           display: inline-flex;
           align-items: center;
           gap: 0.3em;
 
-          /* Undo generic system styling */
-          text-decoration: none;
+          i {
+            color: var(--color-text-subtle);
+          }
 
-          > span {
-            background-color: rgba(0, 0, 0, 0.05);
-            border-radius: 5px;
+          &:is(:hover, :focus) i {
+            color: var(--color-text-secondary);
           }
 
           &[data-action] {
@@ -31,53 +32,27 @@
               text-decoration: underline;
             }
           }
-
-          > i {
-            opacity: 0.4;
-          }
-          &:hover {
-            > i {
-              opacity: 1;
-            }
-          }
         }
 
         &.pre-delete {
           > a {
             text-shadow: 0 0 5px red;
+
             > span {
               background-color: rgba(255, 0, 0, 0.3);
+              padding: 0 3px;
+              text-decoration: line-through;
             }
             > i {
-              opacity: 1;
+              color: var(--color-text-emphatic);
             }
           }
         }
       }
     }
 
-    .resistance-list {
-      width: 100%;
-      line-height: inherit;
-    }
-
-    .resistances {
-      position: relative;
-
-      a i {
-        color: var(--color-text-subtle);
-      }
-
-      &:is(:hover, :focus) i {
-        opacity: 1;
-        color: var(--color-text-emphasis);
-      }
-    }
-
     .hint {
       font-size: var(--font-size-12);
-      color: var(--color-text-subtle);
-      display: block;
       text-align: center;
     }
 
@@ -96,10 +71,8 @@
         display: grid;
         grid-template-columns: subgrid;
         grid-column: 1 / -1;
-        gap: 3px;
 
         > div {
-          height: 100%;
           padding: 0.3rem;
           border-right: 1px solid var(--color-border);
 
@@ -135,14 +108,34 @@
         margin: 0;
         padding: 0;
       }
+    }
+  }
+}
 
+@scope (.theme-light) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.application.damage-resistance-selector :where(.window-content) {
       .header {
         background-color: #0002;
-        font-weight: bold;
       }
 
-      .resistance-entry {
-        align-items: center;
+      .resistance-tag {
+        a > span {
+          background-color: rgba(0, 0, 0, 0.05);
+          border-radius: 3px;
+        }
+      }
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.application.damage-resistance-selector :where(.window-content) {
+      .header {
+        background-color: #fff1;
       }
     }
   }

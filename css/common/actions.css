@@ -16,9 +16,11 @@
   .pf1,
   :scope.pf1 {
     --pf1-border-dark: #333;
+
     :where(.window-content) {
       [data-action] {
         --pf1-disabled-action: gray;
+
         &.disabled {
           opacity: 0.6;
         }
