@@ -414,7 +414,10 @@
     }
   }
 
-  transition: opacity 200ms ease-in-out;
+  &:not(.minimizing, .maximizing) {
+    transition: opacity 200ms ease-in-out;
+  }
+
   &.active-drag {
     opacity: 0.3;
     pointer-events: none;
