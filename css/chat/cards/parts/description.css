@@ -1,4 +1,5 @@
 .chat-message.pf1 {
+  document-embed,
   .card-content {
     blockquote.identified-properties {
       /* Same styling as item-summary */
@@ -22,6 +23,39 @@
         padding: 0;
         margin: 0;
       }
+    }
+
+    .description-metadata {
+      flex: 0 1;
+      text-align: right;
+      color: var(--pf1-olive);
+      font-size: var(--font-size-20);
+    }
+
+    .item-description *,
+    .action-description * {
+      user-select: text;
+    }
+
+    .item-description,
+    .action-description {
+      p:empty {
+        /* Undo Foundry's insistence <p> must have minimum size */
+        min-height: unset;
+      }
+    }
+
+    .item-description {
+      max-height: 600px;
+      overflow: hidden auto;
+    }
+
+    .identified-info {
+      background: var(--pf1-bg-dark-0);
+      border-radius: 3px;
+      border: var(--color-border);
+      padding: 2px;
+      margin-bottom: 0.75em;
     }
   }
 }
