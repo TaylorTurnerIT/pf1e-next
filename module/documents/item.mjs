@@ -1775,8 +1775,9 @@ export class ItemPF extends foundry.documents.Item {
     const enrichOptions = {
       ...options,
       custom: true,
-      rolls: false, // TODO: True for chat message embeds?
-      links: true, // hyperlinks
+      evaluate: false, // Embeds can not store roll resolution
+      rolls: true, // Inline rolls
+      links: true, // Hyperlinks
       documents: true, // @UUIDs
       secrets: false,
     };
