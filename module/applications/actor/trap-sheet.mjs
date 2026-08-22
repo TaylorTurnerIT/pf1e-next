@@ -44,6 +44,7 @@ export class TrapSheetPF extends ActorSheetPF {
     },
     summary: {
       template: "systems/pf1/templates/actors/trap/trap-summary.hbs",
+      templates: ["systems/pf1/templates/actors/parts/actor-actions.hbs"],
       scrollable: [""],
     },
     notes: {
@@ -172,6 +173,8 @@ export class TrapSheetPF extends ActorSheetPF {
       const noDesc = "<p class='placeholder'>" + _loc("PF1.NoDescription") + "</p>";
       context.effectHTML = noDesc;
     }
+
+    this._prepareAttacks(context);
   }
 
   /** @inheritDoc */
@@ -249,9 +252,7 @@ export class TrapSheetPF extends ActorSheetPF {
    * @private
    * @param {Awaited<ReturnType<typeof this._preparePartContext>>} context The rendering context
    */
-  _prepareItems(context) {
-    super._prepareItems(context);
-
+  _prepareAttacks(context) {
     const attacks = context.items.filter((i) => i.type === "attack");
 
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)

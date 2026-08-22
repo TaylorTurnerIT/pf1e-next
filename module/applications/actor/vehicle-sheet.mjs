@@ -61,6 +61,7 @@ export class VehicleSheetPF extends ActorSheetPF {
     },
     summary: {
       template: "systems/pf1/templates/actors/vehicle/vehicle-summary.hbs",
+      templates: ["systems/pf1/templates/actors/parts/actor-actions.hbs"],
       scrollable: [""],
     },
     cargo: {
@@ -156,6 +157,8 @@ export class VehicleSheetPF extends ActorSheetPF {
           }
           context.driver.skillBonus = 0;
         }
+
+        this._prepareAttacks(context, options);
         break;
       case "cargo": {
         this._prepareInventory(context);
@@ -516,15 +519,14 @@ export class VehicleSheetPF extends ActorSheetPF {
   // --- Context Data Preparation ---
 
   /**
-   * Organize and classify Owned Items - We just need attacks
+   * Prepare attacks
    *
    * @override
    * @private
-   * @param {object} context The rendering context
+   * @param {Awaited<ReturnType<typeof this._preparePartContext>>} context The rendering context
+   * @param {object} _options
    */
-  _prepareItems(context) {
-    super._prepareItems(context);
-
+  _prepareAttacks(context, _options) {
     const attacks = context.items.filter((i) => i.type === "attack");
 
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
@@ -543,36 +545,6 @@ export class VehicleSheetPF extends ActorSheetPF {
     }
 
     context.attacks = attackSections;
-
-    // Categorize items as inventory, spellbook, features, and classes
-    const inventory = Object.values(pf1.config.sheetSections.inventory)
-      .map((data) => ({ ...data }))
-      .sort((a, b) => a.sort - b.sort);
-
-    // Alter inventory columns
-    for (const section of inventory) {
-      section.interface = { ...section.interface, value: true, actions: false, noEquip: true };
-    }
-
-    const items = context.items.filter((i) => i.isPhysical);
-
-    // Organize Inventory
-    for (const i of items) {
-      const section = inventory.find((section) => this._applySectionFilter(i, section));
-      if (section) {
-        section.items ??= [];
-        this._prepareItemForSection(i, section);
-        section.items.push(i);
-      }
-    }
-
-    // Apply user filters
-    const set = this._filters.sections.inventory ?? new Set();
-    for (const section of inventory) {
-      this._filterSection("inventory", section, set);
-    }
-
-    context.inventory = inventory;
   }
 
   _getCargoCapacity(context) {

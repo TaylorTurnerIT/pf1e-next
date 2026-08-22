@@ -42,6 +42,7 @@ export class HauntSheetPF extends ActorSheetPF {
     },
     summary: {
       template: "systems/pf1/templates/actors/haunt/haunt-summary.hbs",
+      templates: ["systems/pf1/templates/actors/parts/actor-actions.hbs"],
       scrollable: [""],
     },
     notes: {
@@ -193,6 +194,8 @@ export class HauntSheetPF extends ActorSheetPF {
     });
 
     await Promise.all([pDestruction, pEffect]);
+
+    this._prepareAttacks(context);
   }
 
   /** @inheritDoc */
@@ -289,9 +292,7 @@ export class HauntSheetPF extends ActorSheetPF {
    * @param {object} context - The data object to render the sheet
    * @returns {void}
    */
-  _prepareItems(context) {
-    super._prepareItems(context);
-
+  _prepareAttacks(context) {
     const attacks = context.items.filter((i) => i.type === "attack");
 
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
