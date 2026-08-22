@@ -3195,16 +3195,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * Organize and classify Owned Items
-   *
-   * @protected
-   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
-   */
-  _prepareItems(context) {
-    this._prepareItemSections(context);
-  }
-
-  /**
    * Clone section data and prepare it
    *
    * @protected
@@ -3215,25 +3205,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     section = foundry.utils.deepClone(section);
     section.items = [];
     return section;
-  }
-
-  /**
-   * @protected
-   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context - Render context
-   */
-  _prepareItemSections(context) {
-    // Partition items by category
-    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalModel>[]} */
-    const items = [],
-      /** @type {pf1.documents.ItemPF} */
-      other = [];
-
-    for (const item of context.items) {
-      if (item.type === "spell") continue;
-
-      if (item.isPhysical) items.push(item);
-      else other.push(item);
-    }
   }
 
   /**
