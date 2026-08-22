@@ -242,3 +242,15 @@
     }
   }
 }
+
+@scope (.theme-light) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.sheet.actor.haunt :where(.window-content) {
+      .info-box h5 .unit {
+        color: inherit;
+        font-weight: lighter;
+      }
+    }
+  }
+}
