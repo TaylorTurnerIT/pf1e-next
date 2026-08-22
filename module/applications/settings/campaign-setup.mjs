@@ -66,10 +66,13 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
 
   /**
    * @override
-   * @param {string} partId
+   * @hidden
+   * @protected
+   * @category Foundry API
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
-   * @returns {Promise<object>}
+   * @returns {Promise<object>} - Part context
    */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);

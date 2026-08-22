@@ -822,7 +822,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * @override
    * @hidden
-   * @param {string} partId
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {HTMLElement} newElement
    * @param {HTMLElement} priorElement
    * @param {object} state
@@ -844,7 +844,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   /**
    * @override
    * @hidden
-   * @param {string} partId
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {HTMLElement} newElement
    * @param {HTMLElement} priorElement
    * @param {object} state

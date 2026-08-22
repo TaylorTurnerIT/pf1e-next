@@ -244,31 +244,32 @@ export class HealthConfig extends AbstractSettingsApplication {
     },
   };
 
-  /* -------------------------------------------- */
-
   /**
    * @override
    * @hidden
-   * @param {string} partId
+   * @protected
+   * @category Foundry API
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
-   * @returns {Promise<object>}
+   * @returns {Promise<object>} - Part context
    */
   async _preparePartContext(partId, context) {
     context = await super._preparePartContext(partId, context);
-    if (partId !== "form") return context;
 
-    Object.assign(context, {
-      showWoundsVigorWarning: {
-        pc: this.settings.pc.rules.useWoundsAndVigor && this.settings.pc.rules.useWoundThresholds !== 0,
-        npc: this.settings.npc.rules.useWoundsAndVigor && this.settings.npc.rules.useWoundThresholds !== 0,
-      },
-    });
+    if (partId === "form") {
+      Object.assign(context, {
+        showWoundsVigorWarning: {
+          pc: this.settings.pc.rules.useWoundsAndVigor && this.settings.pc.rules.useWoundThresholds !== 0,
+          npc: this.settings.npc.rules.useWoundsAndVigor && this.settings.npc.rules.useWoundThresholds !== 0,
+        },
+      });
 
-    for (const actorType of ["pc", "npc"]) {
-      for (const [hdId, hdData] of Object.entries(context.settings[actorType].classes)) {
-        hdData.label = `PF1.Application.Settings.Health.Class.${hdId}`;
-        hdData.fields = context.fields[actorType].fields.classes.fields[hdId].fields;
+      for (const actorType of ["pc", "npc"]) {
+        for (const [hdId, hdData] of Object.entries(context.settings[actorType].classes)) {
+          hdData.label = `PF1.Application.Settings.Health.Class.${hdId}`;
+          hdData.fields = context.fields[actorType].fields.classes.fields[hdId].fields;
+        }
       }
     }
 

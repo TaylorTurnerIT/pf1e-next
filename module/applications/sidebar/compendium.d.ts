@@ -20,5 +20,7 @@ declare module "./compendium.mjs" {
     visible: boolean;
   };
 
-  interface CompendiumPF {}
+  interface CompendiumPF {
+    constructor: typeof CompendiumPF;
+  }
 }

@@ -547,12 +547,14 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * @override
    * @hidden
-   * @param {string} partId
+   * @protected
+   * @category Foundry API
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
-   * @returns {Promise<object>}
+   * @returns {Promise<object>} - Part context
    */
-  _preparePartContext(partId, context, options) {
+  async _preparePartContext(partId, context, options) {
     switch (partId) {
       case "footer":
         // Hopefully eventually obsoleted: https://github.com/foundryvtt/foundryvtt/issues/8856
@@ -622,7 +624,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /**
    * Perform modifications for specific part
    *
-   * @param {string} partId
+   * @param {keyof typeof this.constructor.PARTS} partId
    */
   _adjustPartConfig(partId) {
     switch (partId) {

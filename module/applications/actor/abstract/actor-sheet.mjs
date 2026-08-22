@@ -251,7 +251,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @override
    * @hidden
-   * @param {string} partId
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {HTMLElement} newElement
    * @param {HTMLElement} priorElement
    * @param {object} state
@@ -374,10 +374,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   /**
-   * @param {string} partId
+   * @override
+   * @hidden
+   * @protected
+   * @category Foundry API
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
-   * @returns {object} - Part context
+   * @returns {Promise<object>} - Part context
    */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
@@ -3316,7 +3320,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /**
    * @protected
-   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {Awaited<ReturnType<typeof this._preparePartContext>>} context
    */
   _prepareInventory(context) {
     // Currency

@@ -165,18 +165,21 @@ export class SourcesConfig extends AbstractSettingsApplication {
   /**
    * @override
    * @hidden
-   * @param {string} partId
+   * @protected
+   * @category Foundry API
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
-   * @returns {Promise<object>}
+   * @returns {Promise<object>} - Part context
    */
   async _preparePartContext(partId, context) {
     context = await super._preparePartContext(partId, context);
-    if (partId !== "form") return context;
 
-    context.allChecked = context.settings.sources?.size === pf1.registry.sources.size;
-    context.options = this.#CHOICES;
-    context.appId = this.id;
+    if (partId === "form") {
+      context.allChecked = context.settings.sources?.size === pf1.registry.sources.size;
+      context.options = this.#CHOICES;
+      context.appId = this.id;
+    }
 
     return context;
   }

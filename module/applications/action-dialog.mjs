@@ -393,10 +393,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /**
    * @override
    * @hidden
-   * @param {string} partId
+   * @protected
+   * @category Foundry API
+   * @param {keyof typeof this.constructor.PARTS} partId
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    * @param {object} options
-   * @returns {Promise<object>}
+   * @returns {Promise<object>} - Part context
    */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
