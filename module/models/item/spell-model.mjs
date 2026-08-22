@@ -945,7 +945,7 @@ export class SpellModel extends ActionItemModel {
     // Set description
     const embedUuid = origData.uuid ?? origData._stats?.compendiumSource ?? itemData._stats?.compendiumSource;
     // TODO: Make range and duration appear as inline rolls that scale on item CL?
-    itemData.system.description.value = `<p>@Embed[${embedUuid} header=true cite=false caption=false]</p>`;
+    itemData.system.description.value = `<div>@Embed[${embedUuid} header=true cite=false caption=false]</div>`;
 
     // Create and return synthetic item data
     return new itemCls(foundry.utils.expandObject(itemData)).toObject();
