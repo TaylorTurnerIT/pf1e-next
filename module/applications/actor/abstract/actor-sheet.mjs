@@ -1168,7 +1168,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       context,
     );
 
-    Hooks.callAll("renderPF1ExtendedTooltip", this, id, template);
+    pf1.utils.internal.callOldHook("renderPF1ExtendedTooltip", "pf1.app.tooltip.render", false, this, id, template);
+    Hooks.callAll("pf1.app.tooltip.render", this, id, template);
 
     game.tooltip.activate(target, {
       html: template.content,

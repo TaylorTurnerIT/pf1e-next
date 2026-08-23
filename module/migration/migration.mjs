@@ -73,7 +73,10 @@ export async function migrateCompendiums(
   packs = null,
   { unlock = false, fast = true, _state, server = false, prune = false, noHooks = false, dialog = null } = {},
 ) {
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "packs", packs: foundry.utils.deepClone(packs) });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "packs", packs: foundry.utils.deepClone(packs) });
+    Hooks.callAll("pf.migration.start", { scope: "packs", packs: foundry.utils.deepClone(packs) });
+  }
 
   if (packs === null) packs = [...game.packs];
 
@@ -122,7 +125,10 @@ export async function migrateCompendiums(
   _tracker?.finish();
   if (localState) _state?.finish();
 
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "packs", packs: foundry.utils.deepClone(packs) });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "packs", packs: foundry.utils.deepClone(packs) });
+    Hooks.callAll("pf.migration.finished", { scope: "packs", packs: foundry.utils.deepClone(packs) });
+  }
 }
 
 let migrateSystem;
@@ -150,7 +156,7 @@ export async function _migrateSystem({
   _state,
   dialog = {},
 } = {}) {
-  Hooks.callAll("pf1MigrationStarted", { scope: "system" });
+  Hooks.callAll("pf1.migration.start", { scope: "system" });
 
   _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.System", dialog);
   _state.unlock = unlock;
@@ -167,7 +173,7 @@ export async function _migrateSystem({
   console.debug("PF1 | Migration | System migration complete!");
   _state.finish();
 
-  Hooks.callAll("pf1MigrationFinished", { scope: "system" });
+  Hooks.callAll("pf1.migration.finished", { scope: "system" });
 }
 
 if (import.meta.env.DEV)
@@ -196,7 +202,8 @@ export { migrateSystem };
  * @returns {Promise<void>}
  */
 export async function migrateModules({ unlock = true, server = true, fast = true, _state, dialog = {} } = {}) {
-  Hooks.callAll("pf1MigrationStarted", { scope: "modules" });
+  pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "modules" });
+  Hooks.callAll("pf.migration.start", { scope: "modules" });
 
   _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Modules", dialog);
   _state.unlock = unlock;
@@ -211,7 +218,8 @@ export async function migrateModules({ unlock = true, server = true, fast = true
   console.debug("PF1 | Migration | Module pack migration complete!");
   _state.finish();
 
-  Hooks.callAll("pf1MigrationFinished", { scope: "modules" });
+  pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "modules" });
+  Hooks.callAll("pf.migration.finished", { scope: "modules" });
 }
 
 /**

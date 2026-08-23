@@ -220,9 +220,8 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
         break;
     }
 
-    if (Hooks.events.renderChatMessagePF?.length) {
-      Hooks.callAll("renderChatMessagePF", this, html);
-    }
+    // TODO: Remove this hook when the above classes can be inserted in order
+    pf1.utils.internal.callHook("pf1.message.render", this, html);
 
     return html;
   }
@@ -307,10 +306,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
       if (cfg.critMult !== undefined) rollData.critMult = cfg.critMult;
     }
 
-    const hookId = "pf1GetMessageRollData";
-    if (hookId in Hooks.events) {
-      Hooks.callAll(hookId, this, rollData);
-    }
+    pf1.utils.internal.callHook("pf1.message.rollData", this, rollData);
 
     return rollData;
   }

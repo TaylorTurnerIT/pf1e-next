@@ -34,7 +34,8 @@ export async function migrate({
   }
 
   pf1.migrations.isMigrating = true;
-  Hooks.callAll("pf1MigrationStarted", { scope: "world" });
+  pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "world" });
+  Hooks.callAll("pf1.migration.start", { scope: "world" });
 
   _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.World", dialog);
   _state.unlock = unlock;
@@ -111,7 +112,8 @@ export async function migrate({
 
   _state.finish();
 
-  Hooks.callAll("pf1MigrationFinished", { scope: "world" });
+  pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "world" });
+  Hooks.callAll("pf1.migration.finished", { scope: "world" });
 }
 
 /**
@@ -126,7 +128,10 @@ export async function migrate({
  * @returns {Promise<void>}
  */
 export async function migrateActors({ fast, marker, _state, dialog = null, noHooks = false } = {}) {
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "actors" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "actors" });
+    Hooks.callAll("pf1.migration.start", { scope: "actors" });
+  }
 
   // Locally generated state tracker
   const localState = !_state;
@@ -172,7 +177,10 @@ export async function migrateActors({ fast, marker, _state, dialog = null, noHoo
   _tracker.finish();
   if (localState) _state.finish();
 
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "actors" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migation.finished", false, { scope: "actors" });
+    Hooks.callAll("pf1.migration.finished", { scope: "actors" });
+  }
 }
 
 /**
@@ -186,7 +194,10 @@ export async function migrateActors({ fast, marker, _state, dialog = null, noHoo
  * @returns {Promise<void>}
  */
 export async function migrateItems({ fast = true, _state, dialog = null, noHooks = false } = {}) {
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "items" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "items" });
+    Hooks.callAll("pf1.migration.start", { scope: "items" });
+  }
 
   // Locally generated state tracker
   const localState = !_state;
@@ -233,7 +244,10 @@ export async function migrateItems({ fast = true, _state, dialog = null, noHooks
   if (localState) _state.finish();
   console.log("PF1 | Migration | Items directory complete!");
 
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "items" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migation.finished", false, { scope: "items" });
+    Hooks.callAll("pf1.migration.finished", { scope: "items" });
+  }
 }
 
 /**
@@ -249,7 +263,10 @@ export async function migrateItems({ fast = true, _state, dialog = null, noHooks
  * @returns {Promise<void>}
  */
 export async function migrateScenes({ fast, _state, noHooks = false, dialog = null } = {}) {
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "scenes" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "scenes" });
+    Hooks.callAll("pf1.migration.start", { scope: "scenes" });
+  }
 
   // Locally generated state tracker
   const localState = !_state;
@@ -285,5 +302,8 @@ export async function migrateScenes({ fast, _state, noHooks = false, dialog = nu
   if (localState) _state.finish();
   console.log("PF1 | Migration | Scene directory complete!");
 
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "scenes" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migation.finished", false, { scope: "scenes" });
+    Hooks.callAll("pf1.migration.finished", { scope: "scenes" });
+  }
 }

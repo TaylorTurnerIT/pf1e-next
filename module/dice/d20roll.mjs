@@ -722,7 +722,8 @@ export async function d20Roll(options = {}) {
 
   if (bonus) roll.addBonus(bonus);
 
-  if (Hooks.call("pf1PreD20Roll", roll, options) === false) return null;
+  if (pf1.utils.internal.callOldHook("pf1PreD20Roll", "pf1.roll.d20.configure", true, roll, options) === false) return null;
+  if (Hooks.call("pf1.roll.d20.configure", roll, options) === false) return null;
 
   await roll.evaluate({ allowInteractive: options.interactive !== false });
 

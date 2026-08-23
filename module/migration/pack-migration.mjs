@@ -68,7 +68,10 @@ export async function migrate(
     return false;
   }
 
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "pack", collection: pack });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "pack", collection: pack });
+    Hooks.callAll("pf.migration.start", { scope: "pack", collection: pack });
+  }
 
   // Iterate over compendium entries - applying fine-tuned migration functions
   console.log(`PF1 | Migration | Pack: ${pack.collection} | Starting...`);
@@ -222,7 +225,10 @@ export async function migrate(
 
   progressBar.update({ pct: 1 }); // Close progress bar
 
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "pack", collection: pack });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "pack", collection: pack });
+    Hooks.callAll("pf.migration.finished", { scope: "pack", collection: pack });
+  }
 
   const t1 = performance.now();
   const t = Math.round((t1 - t0) / 100) / 10;

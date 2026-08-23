@@ -53,7 +53,10 @@ const RA_ICON_MAP = /** @type {const} */ ({
  * @param {MigrationState} [options._state] - Internal only. State tracker.
  */
 export async function migrate({ fast, _state, dialog = null, noHooks = false } = {}) {
-  if (!noHooks) Hooks.callAll("pf1MigrationStarted", { scope: "chat" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "chat" });
+    Hooks.callAll("pf.migration.start", { scope: "chat" });
+  }
 
   // Locally generated state tracker
   const localState = !_state;
@@ -127,7 +130,10 @@ export async function migrate({ fast, _state, dialog = null, noHooks = false } =
   tracker.finish();
   if (localState) _state.finish();
 
-  if (!noHooks) Hooks.callAll("pf1MigrationFinished", { scope: "chat" });
+  if (!noHooks) {
+    pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migration.finished", false, { scope: "chat" });
+    Hooks.callAll("pf.migration.finished", { scope: "chat" });
+  }
 }
 
 /**

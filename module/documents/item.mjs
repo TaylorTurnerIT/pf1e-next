@@ -1117,7 +1117,9 @@ export class ItemPF extends foundry.documents.Item {
     const actor = this.actor;
     const result = this.system.getRollData?.(options) ?? actor?.getRollData(options) ?? {};
 
-    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    const hookId = "pf1.rollData";
+    pf1.utils.internal.callOldHook("pf1GetRollData", hookId, this, result);
+    pf1.utils.internal.callHook(hookId, this, result);
 
     return result;
   }
@@ -1341,8 +1343,8 @@ export class ItemPF extends foundry.documents.Item {
       },
     };
 
-    const resume = Hooks.call("pf1DisplayCard", this, hookData);
-    if (resume === false) return;
+    if (pf1.utils.internal.callOldHook("pf1DisplayCard", "pf1.item.card.configure", true, this, hookData) === false) return;
+    if (Hooks.call("pf1.item.card.configure", this, hookData) === false) return;
 
     // Create the chat message
     const content = await foundry.applications.handlebars.renderTemplate(hookData.template, templateData);
@@ -2342,7 +2344,8 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     // Call link creation hook
-    Hooks.callAll("pf1CreateItemLink", this, linkData, type);
+    pf1.utils.internal.callOldHook("pf1CreateItemLink", "pf1.link.create", false, this, linkData, type);
+    Hooks.callAll("pf1.link.create", this, linkData, { type });
 
     return true;
   }

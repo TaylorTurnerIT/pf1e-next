@@ -298,7 +298,9 @@ export class TrapModel extends BaseActorModel {
       },
     };
 
-    if (Hooks.call("pf1PreActorRollPerception", actor, rollOptions) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollPerception", "pf1.roll.skill", true, this, rollOptions, "per") === false) return;
+    if (Hooks.call("pf1.roll.skill.configure", this, "per", rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -312,7 +314,10 @@ export class TrapModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.call("pf1PostActorRollPerception", actor, rollOptions, result.message);
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollSkill", "pf1.roll.skill", false, this, result.message, "per");
+      Hooks.callAll("pf1.roll.skill", this, "per", result);
+    }
 
     return result;
   }

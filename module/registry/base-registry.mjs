@@ -68,7 +68,8 @@ export class Registry extends foundry.utils.Collection {
     }
 
     // Allow modules to register their own content
-    Hooks.callAll(`pf1Register${this.name}`, this);
+    pf1.utils.internal.callOldHook(`pf1Register${this.name}`, this);
+    Hooks.callAll(`pf1.register.${this.name}`, this);
 
     this.setup();
   }

@@ -257,7 +257,8 @@ export class CombatPF extends foundry.documents.Combat {
       else if (roundChange && index > turn) skipped.add(combatant);
     }
 
-    Hooks.callAll("pf1CombatTurnSkip", this, skipped, context);
+    pf1.utils.internal.callOldHook("pf1CombatTurnSkip", "pf1.combat.turnSkip", false, this, skipped, context);
+    Hooks.callAll("pf1.combat.turnSkip", this, skipped, context);
 
     return skipped;
   }

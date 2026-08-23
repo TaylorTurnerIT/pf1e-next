@@ -251,6 +251,7 @@ export class ChatAttack {
         bonus,
         extraParts,
         extraChanges,
+        actionUse: this.action,
         shared: this.actionUse.shared,
       });
 
@@ -295,6 +296,7 @@ export class ChatAttack {
           extraParts,
           critical,
           conditionalParts,
+          actionUse: this.actionUse,
           shared: this.actionUse.shared,
         })),
       );

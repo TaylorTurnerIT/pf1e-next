@@ -118,8 +118,10 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    const allowed = Hooks.call("modifyTokenAttribute", { attribute, value, isDelta, isBar }, updates);
-    return allowed === false ? this : doc.update(updates);
+    // Mimic core hook
+    if (Hooks.call("modifyTokenAttribute", { attribute, value, isDelta, isBar }, updates, this) === false) return this;
+
+    return doc.update(updates);
   }
 
   /**
@@ -355,8 +357,10 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {Record<string,boolean>} conditions - Condition toggle state
    */
   _conditionToggleNotify(conditions = {}) {
+    const hookId = "pf1.condition";
     for (const [conditionId, state] of Object.entries(conditions)) {
-      Hooks.callAll("pf1ToggleActorCondition", this, conditionId, state);
+      pf1.utils.internal.callOldHook("pf1ToggleActorCondition", hookId, false, this, conditionId, state);
+      pf1.utils.internal.callHook(hookId, this, conditionId, state);
     }
   }
 
@@ -451,11 +455,11 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // Call hook
-    if (Hooks.events.pf1AddDefaultChanges?.length) {
-      const tempChanges = [];
-      Hooks.callAll("pf1AddDefaultChanges", this, tempChanges);
-      changes.push(...tempChanges);
-    }
+    const tempChanges = [];
+    const hookId = "pf1.change.defaults";
+    pf1.utils.internal.callOldHook("pf1AddDefaultChanges", hookId, false, this, tempChanges);
+    pf1.utils.internal.callHook(hookId, this, tempChanges);
+    changes.push(...tempChanges);
 
     for (const change of changes) {
       this.changes.set(change.uniqueId, change);
@@ -1478,9 +1482,9 @@ export class ActorPF extends foundry.documents.Actor {
       },
     });
 
-    if (Hooks.events.pf1PrepareBaseActorData?.length) {
-      Hooks.callAll("pf1PrepareBaseActorData", this);
-    }
+    const hookId = "pf1.actor.prepareBaseData";
+    pf1.utils.internal.callOldHook("pf1PrepareBaseActorData", hookId, false, this);
+    pf1.utils.internal.callHook(hookId, this);
   }
 
   /**
@@ -1496,9 +1500,9 @@ export class ActorPF extends foundry.documents.Actor {
     pf1.utils.changes.applyChanges(this);
     this._refreshDerivedData();
 
-    if (Hooks.events.pf1PrepareDerivedActorData?.length) {
-      Hooks.callAll("pf1PrepareDerivedActorData", this);
-    }
+    const hookId = "pf1.actor.prepareDerivedData";
+    pf1.utils.internal.callOldHook("pf1PrepareDerivedActorData", hookId, false, this);
+    pf1.utils.internal.callHook(hookId, this);
 
     this._rollData = null; // Reset again
     this.system._preparePostChanges();
@@ -1650,7 +1654,9 @@ export class ActorPF extends foundry.documents.Actor {
     result ??= this.system.getRollData?.(options) ?? this.system;
 
     // Call hook
-    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    const hookId = "pf1.rollData";
+    pf1.utils.internal.callOldHook("pf1GetRollData", hookId, this, result);
+    pf1.utils.internal.callHook(hookId, this, result);
 
     if (options.cache) {
       this._rollData = new WeakRef(result);
@@ -2155,8 +2161,9 @@ export class ActorPF extends foundry.documents.Actor {
     options.reduction ??= 0;
     options.ratio ??= 1;
 
-    // Call hook
-    Hooks.callAll("pf1ApplyDamage", this, options);
+    // Config
+    pf1.utils.internal.callOldHook("pf1ApplyDamage", "pf1.damage.configure", false, this, options);
+    Hooks.callAll("pf1.damage.configure", this, options);
 
     // Re-establish value in case the hooks modified it
     value = options.value;
@@ -2487,16 +2494,19 @@ export class ActorPF extends foundry.documents.Actor {
       itemUpdates = await this.rechargeItems({ commit: false, updateData, period: "day" });
     }
 
+    const updates = []; // FIXME: Update operations for modifyBatch()
+
     options = { restoreHealth, restoreDailyUses, longTermCare, hours };
-    const allowed = Hooks.call("pf1PreActorRest", this, options, updateData, itemUpdates);
-    if (allowed === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRest", "pf1.rest.configure", true, this, options, updateData, itemUpdates) === false) return;
+    if (Hooks.call("pf1.rest", this, options, updates) === false) return;
 
     const context = { pf1: { action: "rest", restOptions: options } };
 
     if (itemUpdates.length) await this.updateEmbeddedDocuments("Item", itemUpdates, foundry.utils.deepClone(context));
     if (!foundry.utils.isEmpty(updateData.system)) await this.update(updateData, foundry.utils.deepClone(context));
 
-    Hooks.callAll("pf1ActorRest", this, options, updateData, itemUpdates);
+    pf1.utils.internal.callOldHook("pf1ActorRest", "pf1.rest", false, this, options, updateData, itemUpdates);
+    Hooks.callAll("pf1.rest", this, options, updates);
 
     if (verbose) {
       const message = restoreDailyUses ? "PF1.Rest.Message.FullRestore" : "PF1.Rest.Message.Basic";
@@ -3176,7 +3186,9 @@ export class ActorPF extends foundry.documents.Actor {
       },
     };
 
-    if (Hooks.call("pf1PreActorRollSkill", this, rollOptions, skillId) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollSkill", "pf1.roll.skill.configure", true, this, rollOptions, skillId) === false) return;
+    if (Hooks.call("pf1.roll.skill.configure", this, skillId, rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -3228,10 +3240,12 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    rollOptions.parts = parts;
-
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollSkill", this, result.message, skillId);
+
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollSkill", "pf1.roll.skill", false, this, result.message, skillId);
+      Hooks.callAll("pf1.roll.skill", this, skillId, result);
+    }
 
     return result;
   }
@@ -3274,7 +3288,9 @@ export class ActorPF extends foundry.documents.Actor {
       speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
-    if (Hooks.call("pf1PreActorRollBab", this, rollOptions) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollBab", "pf1.roll.bab.configure", true, this, rollOptions) === false) return;
+    if (Hooks.call("pf1.roll.bab.configure", this, rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -3288,7 +3304,10 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollBab", this, result.message);
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollBab", "pf1.roll.bab", false, this, result.message);
+      Hooks.callAll("pf1.roll.bab", this, result);
+    }
 
     return result;
   }
@@ -3470,7 +3489,9 @@ export class ActorPF extends foundry.documents.Actor {
       speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
-    if (Hooks.call("pf1PreActorRollCl", this, rollOptions, bookId) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollCl", "pf1.roll.cl.configure", true, this, rollOptions, bookId) === false) return;
+    if (Hooks.callAll("pf1.roll.cl", this, bookId, rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -3484,7 +3505,10 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollCl", this, result.message, bookId);
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollCl", "pf1.roll.cl", false, this, result.message, bookId);
+      Hooks.callAll("pf1.roll.cl", this, bookId, result);
+    }
 
     return result;
   }
@@ -3508,12 +3532,6 @@ export class ActorPF extends foundry.documents.Actor {
     rollData.mod = this.system.abilities[spellbook.ability]?.mod ?? 0;
     rollData.sl = options?.sl ?? options.item?.spellLevel;
     rollData.damage = options?.damage ?? 0;
-
-    if (
-      Hooks.call("actorRoll", "pf1PreActorRollConcentration", undefined, this, "concentration", bookId, options)
-      === false
-    )
-      return;
 
     // Set up roll parts
     const parts = [];
@@ -3549,7 +3567,9 @@ export class ActorPF extends foundry.documents.Actor {
       speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
-    if (Hooks.call("pf1PreActorRollConcentration", this, rollOptions, bookId) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollConcentration", "pf1.roll.concentration.configure", true, this, rollOptions, bookId) === false) return;
+    if (Hooks.call("pf1.roll.concentration.configure", this, bookId, rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -3576,7 +3596,10 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollConcentration", this, result.message, bookId);
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollConcentration", "pf1.roll.concentration", false, this, result.message, bookId);
+      Hooks.callAll("pf1.roll.concentration", this, bookId, result);
+    }
 
     return result;
   }
@@ -3715,7 +3738,8 @@ export class ActorPF extends foundry.documents.Actor {
       },
     };
 
-    if (Hooks.call("pf1PreActorRollInitiative", this, rollOptions) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollInitiative", "pf1.roll.initiative.configure", true, this, rollOptions) === false) return;
+    if (Hooks.call("pf1.roll.initiative", this, rollOptions) === false) return;
 
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
@@ -3756,20 +3780,18 @@ export class ActorPF extends foundry.documents.Actor {
     const rollResult = await pf1.dice.d20Roll(rollOptions);
     if (!rollResult) return null; // Cancelled
 
-    const { message, roll } = rollResult;
-
     const result = {
+      ...rollResult,
       combatant,
       token,
-      message,
-      roll,
+      options: rollOptions,
     };
 
     Hooks.callAll("pf1.roll.initiative", this, result);
 
     if (updateCombat) {
       if (combatant.initiative !== null || rerollInitiative) {
-        combatant.update({ initiative: roll.total });
+        combatant.update({ initiative: rollResult.roll.total });
       }
     }
 
@@ -3862,7 +3884,9 @@ export class ActorPF extends foundry.documents.Actor {
       action: options.action,
     };
 
-    if (Hooks.call("pf1PreActorRollAbility", this, rollOptions, abilityId) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollAbility", "pf1.roll.ability.configure", true, this, rollOptions, abilityId) === false) return;
+    if (Hooks.call("pf1.roll.ability.configure", this, abilityId, rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -3912,7 +3936,10 @@ export class ActorPF extends foundry.documents.Actor {
     rollOptions.parts = parts;
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollAbility", this, result.message, abilityId);
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollAbility", "pf1.roll.ability", false, this, result.message, abilityId);
+      Hooks.callAll("pf1.roll.ability", this, abilityId, result);
+    }
 
     return result;
   }

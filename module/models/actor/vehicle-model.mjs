@@ -478,11 +478,11 @@ export class VehicleModel extends BaseActorModel {
    * await actor.system.rollSave("ref", { skipDialog: true, dice: "2d20kh", bonus: "4" });
    * ```
    *
-   * @param {SaveId} savingThrowId Identifier for saving throw type.
+   * @param {SaveId} saveId Identifier for saving throw type.
    * @param {pf1.documents.ActorRollOptions} [options={}] Roll options.
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<ReturnType<typeof pf1.dice.d20Roll>> | void>} Result of d20Roll or `void` if the roll was cancelled.
    */
-  async rollSave(savingThrowId, options = {}) {
+  async rollSave(saveId, options = {}) {
     const actor = this.parent;
     if (!actor.isOwner) {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
@@ -491,7 +491,7 @@ export class VehicleModel extends BaseActorModel {
     const token = options.token ?? actor.token;
     // Add contextual notes
     const rollData = actor.getRollData();
-    const genericNotes = await actor.getContextNotesParsed(`savingThrow.${savingThrowId}`, { rollData });
+    const genericNotes = await actor.getContextNotesParsed(`savingThrow.${saveId}`, { rollData });
 
     const parts = [];
 
@@ -500,7 +500,7 @@ export class VehicleModel extends BaseActorModel {
     if (base) parts.push(`${base}[${_loc("PF1.ModifierType.base")}]`);
 
     // Add changes
-    const changes = actor.changes.filter((c) => ["vehicle", savingThrowId].includes(c.target));
+    const changes = actor.changes.filter((c) => ["vehicle", saveId].includes(c.target));
 
     // Get damage bonus
     const changeBonus = pf1.utils.changes
@@ -526,19 +526,21 @@ export class VehicleModel extends BaseActorModel {
       ],
     };
 
-    const saveLabel = pf1.config.savingThrows[savingThrowId]?.label;
+    const saveLabel = pf1.config.savingThrows[saveId]?.label;
 
     const rollOptions = {
       ...options,
       parts,
       rollData,
       flavor: _loc("PF1.SavingThrow.RollLabel", { save: saveLabel }),
-      subject: { save: savingThrowId },
+      subject: { save: saveId },
       notes,
       speaker: ChatMessage.getSpeaker({ actor: this, token }),
     };
 
-    if (Hooks.call("pf1PreActorRollSave", this.parent, rollOptions, savingThrowId) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollSave", "pf1.roll.save", true, this.parent, rollOptions, saveId) === false) return;
+    if (Hooks.call("pf1.roll.save.configure", this.parent, saveId, rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -552,7 +554,11 @@ export class VehicleModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollSave", this.parent, result.message, savingThrowId);
+
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollSave", "pf1.roll.save", false, this.parent, result.message, saveId);
+      Hooks.callAll("pf1.roll.save", this.parent, saveId, result);
+    }
 
     return result;
   }

@@ -959,29 +959,30 @@ export async function onApply(event, target) {
     const old = actor.itemTypes[item.type].find(
       (i) => i._stats?.compendiumSource === uuid || i._stats?.duplicateSource === uuid,
     );
+
+    const context = {
+      actor,
+      dataset: target.dataset,
+      existing: old ?? null,
+      message,
+      rollData,
+      event,
+      target,
+    };
+
     if (old) {
       const activationData = { system: { active: true } };
       if (roll) activationData.system.level = roll.total;
-      Hooks.callAll("pf1ApplyEnricher", activationData, {
-        actor,
-        dataset: target.dataset,
-        existing: old,
-        message,
-        rollData,
-      });
+      pf1.utils.internal.callOldHook("pf1ApplyEnricher", "pf1.enricher.apply", false, activationData, context);
+      Hooks.callAll("pf1.enricher.apply", activationData, context);
       const p = old.update(activationData);
       promises.push(p);
     }
     // Add new
     else {
-      Hooks.callAll("pf1ApplyEnricher", itemData, {
-        actor,
-        dataset: target.dataset,
-        existing: null,
-        message,
-        rollData,
-      });
+      pf1.utils.internal.callOldHook("pf1ApplyEnricher", "pf1.enricher.apply", false, itemData, context);
       const p = Item.implementation.create(itemData, { parent: actor });
+      Hooks.callAll("pf1.enricher.apply", itemData, context);
       promises.push(p);
     }
 

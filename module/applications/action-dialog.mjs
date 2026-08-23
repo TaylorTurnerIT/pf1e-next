@@ -412,7 +412,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         break;
     }
 
-    Hooks.callAll("pf1.dialog.action.context", this, partId, context, options);
     return context;
   }
 

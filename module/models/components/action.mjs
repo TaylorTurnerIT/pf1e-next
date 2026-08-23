@@ -1418,7 +1418,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Add @bab alias
     result.bab = result.attributes?.bab?.total || 0;
 
-    if (Hooks.events.pf1GetRollData?.length > 0) Hooks.callAll("pf1GetRollData", this, result);
+    const hookId = "pf1.rollData";
+    pf1.utils.internal.callOldHook("pf1GetRollData", hookId, this, result);
+    pf1.utils.internal.callHook(hookId, this, result);
 
     return result;
   }
@@ -1885,7 +1887,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // call pre attack hook before changes are filtered and before specific [parts] from config and roll data are created
-    Hooks.call("pf1PreAttackRoll", this, config, rollData, rollOptions, parts, changes);
+    pf1.utils.internal.callOldHook("pf1PreAttackRoll", "", false, this, config, rollData, rollOptions, parts, changes);
+    Hooks.callAll("pf1.action.attack.configure", this, config, rollOptions, { rollData, parts, changes, options });
 
     // Get attack bonus
     const hightest = getHighestChanges(
@@ -1940,7 +1943,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Cleanup roll data that was altered here.
     delete rollData.bonus;
 
-    Hooks.call("pf1AttackRoll", this, roll, config);
+    pf1.utils.internal.callOldHook("pf1AttackRoll", "pf1.action.attack", false, this, roll, config);
+    Hooks.callAll("pf1.action.attack", this, roll, config, options);
 
     return roll;
   }
@@ -2052,7 +2056,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // call pre damage hook before changes are filtered and before specific [parts] from roll data are created
-    Hooks.call("pf1PreDamageRoll", this, rollData, parts, changes);
+    pf1.utils.internal.callOldHook("pf1PreDamageRoll", "pf1.action.damage.configure", false, this, rollData, parts, changes);
+    Hooks.callAll("pf1.action.damage.configure", this, options, { rollData, parts, changes });
 
     // Get damage bonus
     for (const c of getHighestChanges(

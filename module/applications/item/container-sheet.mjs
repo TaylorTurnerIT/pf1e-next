@@ -739,7 +739,9 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const item = this.item;
 
     // Handle the drop with a Hooked function
-    const allowed = Hooks.call("pf1DropContainerSheetData", item, this, data);
+    if (pf1.utils.internal.callOldHook("pf1DropContainerSheetData", "dropItemSheetData", true, item, this, data) === false) return;
+    // Clone of Foundry hook
+    const allowed = Hooks.call("dropItemSheetData", this.document, this, data);
     if (allowed === false) return;
 
     // Handle different data types

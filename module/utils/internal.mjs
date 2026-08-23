@@ -640,3 +640,39 @@ export class MinimizeApps {
     return this.#disposed;
   }
 }
+
+/**
+ * @deprecated
+ * @internal
+ * @param {string} hookId - old hook ID
+ * @param {keyof pf1Hooks} newHookId - new hook ID
+ * @param {boolean} cancelable - If true, calls Hooks.call(), otherwise Hooks.callAll()
+ * @param {...any} args - Hook args
+ */
+export function callOldHook(hookId, newHookId, cancelable, ...args) {
+  if (!Hooks.events[hookId]?.length) return;
+
+  foundry.utils.logCompatibilityWarning(`Hook "${hookId}" is deprecated in favor of "${newHookId}`, {
+    since: "PF1 vNEXT",
+    until: "PF1 vNEXT+1",
+    once: true,
+  });
+
+  if (cancelable)
+    return Hooks.call(hookId, ...args);
+  else
+    Hooks.callAll(hookId, ...args);
+}
+
+/**
+ * Call hook but only if it has listeners
+ *
+ * @internal
+ * @param {keyof import("../hooks").Events} hookId
+ * @param {...any} args
+ */
+export function callHook(hookId, ...args) {
+  if (!Hooks.events[hookId]?.length) return;
+
+  Hooks.callAll(hookId, ...args);
+}

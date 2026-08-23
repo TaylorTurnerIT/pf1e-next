@@ -145,7 +145,8 @@ export class ClassModel extends BaseItemModel {
         new: this.level,
       };
 
-      Hooks.callAll("pf1ClassLevelChange", this.parent.actor, this.parent, oldLevel, this.level);
+      pf1.utils.internal.callOldHook("pf1ClassLevelChange", "pf1.item.level", false, this.parent.actor, this.parent, oldLevel, this.level);
+      Hooks.callAll("pf1.item.level", this.parent, level);
 
       if (game.user.id === userId) {
         this.parent._executeScriptCalls("changeLevel", { level });

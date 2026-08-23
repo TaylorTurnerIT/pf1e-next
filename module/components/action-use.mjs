@@ -1403,10 +1403,7 @@ export class ActionUse {
       },
     };
 
-    const hookId = "pf1.action.template.configure";
-    if (Hooks.events[hookId]?.length) {
-      Hooks.callAll(hookId, this, templateData, placementOptions);
-    }
+    pf1.utils.internal.callHook("pf1.action.template.configure", this, templateData, placementOptions);
 
     // Process actual placement
     let result;
@@ -2013,7 +2010,8 @@ export class ActionUse {
    * @returns {Promise<void>}
    */
   async postMessage() {
-    if (Hooks.call("pf1PreDisplayActionUse", this) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreDisplayActionUse", "pf1.action.message", true, this) === false) return;
+    if (Hooks.call("pf1.action.message.configure", this) === false) return;
 
     // Return early if no chat message is to be provided
     if (this.shared.chatMessage === false) return;
@@ -2225,7 +2223,8 @@ export class ActionUse {
     shared.config.templateCount = action.areaTemplate.count?.length ? RollPF.safeRollSync(action.areaTemplate.count, this.rollData).total : 1;
 
     // let modules modify the ActionUse before attacks are rolled
-    Hooks.callAll("pf1CreateActionUse", this);
+    pf1.utils.internal.callOldHook("pf1CreateActionUse", "pf1.action.init", false, this);
+    Hooks.callAll("pf1.action.init", this);
 
     // Generate default attacks
     await this.generateAttacks(true);
@@ -2328,7 +2327,9 @@ export class ActionUse {
     await this.addFootnotes();
 
     // Call itemUse hook and determine whether the item can be used based off that
-    if (Hooks.call("pf1PreActionUse", this) === false) {
+    let denied = pf1.utils.internal.callOldHook("pf1PreActionUse", "pf1.action.configure", true, this) === false;
+    denied ||= Hooks.call("pf1.action.configure", this) === false;
+    if (denied) {
       await canvas.scene.deleteEmbeddedDocuments(
         "MeasuredTemplate",
         shared.templates.map((m) => m.id),
@@ -2396,7 +2397,8 @@ export class ActionUse {
     // Call post-use script calls
     await this.executeScriptCalls("postUse");
 
-    Hooks.callAll("pf1PostActionUse", this, this.shared.message ?? null);
+    pf1.utils.internal.callOldHook("pf1PostActionUse", "pf1.action.finished", false, this, this.shared.message ?? null);
+    Hooks.callAll("pf1.action.finished", this);
 
     console.debug('PF1 | Action "%s (%s)" completed.', this.item.name, this.action.name);
     return this;

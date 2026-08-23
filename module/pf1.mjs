@@ -329,7 +329,8 @@ Hooks.once("init", function pf1Init() {
   markDeprecations();
 
   // Call post-init hook
-  Hooks.callAll("pf1PostInit");
+  pf1.utils.internal.callOldHook("pf1PostInit", "pf1.init", false);
+  Hooks.callAll("pf1.init");
 
   pf1.utils.Size._init();
 });
@@ -619,7 +620,8 @@ Hooks.once("setup", function pf1Setup() {
     pack.applicationClass = pf1.applications.sidebar.CompendiumPF;
   }
 
-  Hooks.callAll("pf1PostSetup");
+  pf1.utils.internal.callOldHook("pf1PostSetup", "pf1.setup", false);
+  Hooks.callAll("pf1.setup");
 });
 
 /* -------------------------------------------- */
@@ -644,11 +646,12 @@ Hooks.once("ready", async () => {
     }
   }
 
-  Hooks.callAll("pf1PostReady");
+  pf1.utils.internal.callOldHook("pf1PostReady", "pf1.ready", false);
+  Hooks.callAll("pf1.ready");
 
   const firstLaunch = game.settings.get("pf1", "firstLaunch");
   if (firstLaunch) {
-    Hooks.callAll("pf1FirstLaunch");
+    Hooks.callAll("pf1.nue.firstLaunch");
 
     if (game.user.isActiveGM) {
       pf1.applications.settings.CampaignSetup.open();
@@ -657,6 +660,15 @@ Hooks.once("ready", async () => {
 
   refreshContainers();
 });
+
+/**
+ * beb
+ *
+ * @type {pf1.hooks["pf1.ready"]}
+ */
+function onReady() {
+
+}
 
 /**
  * HACK: Ensure items directory containers are in valid state at world launch

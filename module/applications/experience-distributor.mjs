@@ -247,12 +247,16 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
     if (splitEvenly)
       console.debug("PF1 | XP Reward |", total, "split evenly as", split, "to", characters.length, "characters");
-    else console.debug("PF1 | XP Reward |", total, "to all");
+    else
+      console.debug("PF1 | XP Reward |", total, "to all");
 
-    for (const actorData of characters) {
+    for (const entry of characters) {
       const result = { value };
-      Hooks.callAll("pf1GainXp", actorData.actor, result);
-      actorData.value = Math.floor(result.value);
+
+      pf1.utils.internal.callOldHook("pf1GainXp", "pf1.combat.reward", false, entry.actor, result);
+      Hooks.callAll("pf1.combat.reward", this, entry.actor, result);
+
+      entry.value = Math.floor(result.value);
     }
 
     const updates = characters

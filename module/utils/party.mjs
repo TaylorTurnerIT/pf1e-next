@@ -335,7 +335,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
    * @returns {Promise<boolean>} - False if cancelled.
    */
   static async _performRest(config) {
-    if (Hooks.call("pf1PrePartyRest", config) === false) return false;
+    if (pf1.utils.internal.callOldHook("pf1PrePartyRest", "pf1.party.rest.configure", true, config) === false) return false;
+    if (Hooks.call("pf1.party.rest.configure", config) === false) return false;
 
     const { actors, hours } = config;
 
@@ -352,7 +353,8 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
 
     if (hours > 0 && game.user.isGM) await game.time.advance(Math.floor(hours * 3_600));
 
-    Hooks.callAll("pf1PartyRest", config);
+    pf1.utils.internal.callOldHook("pf1PartyRest", "pf1.party.rest.finished", false, config);
+    Hooks.callAll("pf1.party.rest.finished", config);
 
     return true;
   }

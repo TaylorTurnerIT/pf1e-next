@@ -128,7 +128,8 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
 
     this.addQuickActionListeners(fragment);
 
-    Hooks.callAll("pf1RenderQuickActions", app, token, fragment);
+    pf1.utils.internal.callOldHook("pf1RenderQuickActions", "pf1.hud.actions.render", false, app, token, fragment);
+    Hooks.callAll("pf1.hud.actions.render", app, actor, token, fragment);
 
     html.querySelector(".col.middle").after(fragment);
   }

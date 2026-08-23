@@ -96,7 +96,8 @@ export class BuffModel extends ActionItemModel {
     // Toggle buff hook
     const isActive = changed.system?.active;
     if (isActive !== undefined) {
-      Hooks.callAll("pf1ToggleActorBuff", actor, this.parent, isActive);
+      pf1.utils.internal.callOldHook("pf1ToggleActorBuff", "pf1.item.toggle", false, actor, this.parent, isActive);
+      Hooks.callAll("pf1.item.toggle", this.parent, isActive);
     }
 
     if (game.user.id === userId) {
@@ -125,7 +126,8 @@ export class BuffModel extends ActionItemModel {
     const actor = this.parent.actor;
     const isActive = this.isActive;
     if (actor && isActive) {
-      Hooks.callAll("pf1ToggleActorBuff", actor, this.parent, true);
+      pf1.utils.internal.callOldHook("pf1ToggleActorBuff", "pf1.item.toggle", false, actor, this.parent, true);
+      Hooks.callAll("pf1.item.toggle", this.parent, true);
     }
   }
 
@@ -148,8 +150,8 @@ export class BuffModel extends ActionItemModel {
         this.parent._executeScriptCalls("toggle", { state: false, startTime });
       }
 
-      // Call buff removal hook
-      Hooks.callAll("pf1ToggleActorBuff", actor, this.parent, false);
+      pf1.utils.internal.callOldHook("pf1ToggleActorBuff", "pf1.item.toggle", false, actor, this.parent, false);
+      Hooks.callAll("pf1.item.toggle", this.parent, false);
     }
   }
 

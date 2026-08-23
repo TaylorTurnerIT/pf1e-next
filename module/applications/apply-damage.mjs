@@ -1262,7 +1262,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       }),
     };
 
-    Hooks.callAll("pf1ApplyDamageTargetOptions", this, target, options);
+    pf1.utils.internal.callOldHook("pf1ApplyDamageTargetOptions", "pf1.damage.target.configure", false, this, target, options);
+    Hooks.callAll("pf1.damage.target.configure", this, target, options);
 
     return options;
   }

@@ -2720,7 +2720,7 @@ export class BaseCharacterModel extends BaseActorModel {
    *
    * @param {SaveId} saveId - Identifier for saving throw type.
    * @param {pf1.documents.ActorRollOptions} [options={}] - Roll options.
-   * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} - The chat message if one was created, or its data if not. `void` if the roll was cancelled.
+   * @returns {Promise<ReturnType<typeof pf1.dice.d20Roll> | void>} - Result of d20Roll or `void` if the roll was cancelled.
    */
   async rollSave(saveId, options = {}) {
     const actor = this.parent;
@@ -2787,7 +2787,9 @@ export class BaseCharacterModel extends BaseActorModel {
     };
 
     // Roll saving throw
-    if (Hooks.call("pf1PreActorRollSave", actor, rollOptions, saveId) === false) return;
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollSave", "pf1.roll.save", true, this.parent, rollOptions, saveId) === false) return;
+    if (Hooks.call("pf1.roll.save.configure", this.parent, saveId, rollOptions) === false) return;
+
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -2801,7 +2803,11 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) Hooks.callAll("pf1ActorRollSave", this.parent, result.message, saveId);
+
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollSave", "pf1.roll.save", false, this.parent, result.message, saveId);
+      Hooks.callAll("pf1.roll.save", this.parent, saveId, result);
+    }
 
     return result;
   }
@@ -3235,7 +3241,8 @@ export class BaseCharacterModel extends BaseActorModel {
           jitter: 0.5,
         };
 
-        if (Hooks.call("pf1HealthDeltaRender", this.parent, options, textData) === false) continue;
+        if (pf1.utils.internal.callOldHook("pf1HealthDeltaRender", "pf1.token.text.configure", true, this.parent, options, textData) === false) continue;
+        if (Hooks.call("pf1.token.text.configure", this.parent, options, textData) === false) continue;
 
         const t1 = performance.now();
 

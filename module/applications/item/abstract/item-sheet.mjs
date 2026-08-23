@@ -2232,7 +2232,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (deleted.uuid && deleted.uuid !== uuid) throw new Error("Link deletion UUID mismatch");
 
     // Call hook for deleting a link
-    Hooks.callAll("pf1DeleteItemLink", this.item, deleted, type);
+    pf1.utils.internal.callOldHook("pf1DeleteItemLink", "pf1.link.delete", false, this.item, deleted, type);
+    Hooks.callAll("pf1.link.delete", this.item, type, deleted);
 
     const updateData = { "system.links": { [type]: links } };
 
