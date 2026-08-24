@@ -36,5 +36,7 @@ declare module "./damage-types.mjs" {
     color: string;
   }
 
-  interface DamageTypes extends Registry<DamageType> {}
+  interface DamageTypes extends Registry<DamageType> {
+    constructor: typeof DamageTypes;
+  }
 }

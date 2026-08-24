@@ -5,7 +5,6 @@
  * or [`Hooks.call`](https://foundryvtt.com/api/v10/classes/client.Hooks.html#callAll).
  * Only hooks that are called with `Hooks.call` can be stopped by returning `false` from the callback.
  *
- * @module hookEvents
  * @example Registering callback
  * ```javascript
  * Hooks.on("pf1PostReady", () => {
@@ -18,6 +17,7 @@
  *  return false; // No chat message will be posted
  * });
  * ```
+ * @module hookEvents
  */
 import { ActorPF } from "@root/documents/actor.mjs";
 import { ItemPF } from "@root/documents/item.mjs";
@@ -35,16 +35,16 @@ declare global {
       /**
        * A hook event fired by the system when it has finished its own `init` phase.
        *
-       * @group Initialization
        * @remarks Called by {@link Hooks.callAll}
+       * @group Initialization
        */
       pf1PostInit: () => void;
 
       /**
        * A hook event fired by the system when it has finished its own `setup` phase.
        *
-       * @group Initialization
        * @remarks Called by {@link Hooks.callAll}
+       * @group Initialization
        */
       pf1PostSetup: () => void;
 
@@ -53,8 +53,8 @@ declare global {
        * As the system's `ready` hook is asynchronous, this is the only hook that guarantees that the system is ready.
        * The default `ready` hook includes no such guarantee.
        *
-       * @group Initialization
        * @remarks Called by {@link Hooks.callAll}
+       * @group Initialization
        */
       pf1PostReady: () => void;
 
@@ -65,9 +65,9 @@ declare global {
        * A hook event fired by the system when one or more of an actor's conditions have changed.
        * The `conditions` object can be found in `actor.system.conditions`.
        *
-       * @group Actor
-       * @remarks Called by {@link Hooks.callAll}
        * @see {@link pf1.registry.conditions conditions}
+       * @remarks Called by {@link Hooks.callAll}
+       * @group Actor
        * @param actor - The actor whose conditions have changed.
        * @param condition - The name of the condition that has changed as per `CONFIG.PF1.conditionTypes`.
        * @param state - The new state of the condition.
@@ -75,7 +75,7 @@ declare global {
       pf1ToggleActorCondition: (
         actor: pf1.documents.ActorPF,
         condition: keyof typeof pf1.config.conditionTypes | (string & {}), // string & {} prevents the enum strings from disappearing into string
-        state: boolean
+        state: boolean,
       ) => void;
 
       /**
@@ -84,8 +84,8 @@ declare global {
        *
        * This is also fired when a buff with its `active` state already set to `true` is added to an actor.
        *
-       * @group Actor
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor
        * @param actor - The actor whose buff's active state has changed.
        * @param item - The buff whose active state has changed.
        * @param state - The new state of the buff.
@@ -95,8 +95,8 @@ declare global {
       /**
        * Extended tooltip render hook just before tooltip is activated.
        *
-       * @group Actor Sheet
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor Sheet
        * @param sheet - Linked sheet
        * @param id - Tooltip ID
        * @param template - HTML document fragment providing live DOM to the tooltip.
@@ -132,8 +132,8 @@ declare global {
       /**
        * A hook event fired by the system when an {@link pf1.documents.ActorPF} gains XP.
        *
-       * @group Actor
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor
        * @param actor - The actor who gained XP.
        * @param xp - An object containing a number that can be adjusted in callbacks.
        * @param xp.value - The amount of XP gained.
@@ -145,8 +145,8 @@ declare global {
        * This happens whenever an actor is updated, and the preparation process is expected to be synchronous.
        * Data added or mutated asynchronously might not be factored in at all.
        *
-       * @group Actor
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor
        * @param actor - The actor whose data is prepared.
        */
       pf1PrepareBaseActorData: (actor: pf1.documents.ActorPF) => void;
@@ -156,8 +156,8 @@ declare global {
        * This happens whenever an actor is updated, and the preparation process is expected to be synchronous.
        * Data added or mutated asynchronously might not be factored in at all.
        *
-       * @group Actor
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor
        * @param actor - The actor whose data is prepared.
        */
       pf1PrepareDerivedActorData: (actor: pf1.documents.ActorPF) => void;
@@ -165,9 +165,9 @@ declare global {
       /**
        * A hook event fired by the system when an actor's {@link pf1.documents.ActorPF.performRest} is called.
        *
-       * @group Actor
-       * @remarks Called by {@link Hooks.call}
        * @see {@link pf1.documents.ActorPF.performRest ActorPF#performRest}
+       * @remarks Called by {@link Hooks.call}
+       * @group Actor
        * @param actor - The actor who is resting.
        * @param restOptions - The options passed to the method's call.
        *   Mutating this data will not affect the system's calculations, as they are finished when this hook is fired.
@@ -182,15 +182,15 @@ declare global {
         actor: pf1.documents.ActorPF,
         restOptions: pf1.documents.ActorRestOptions,
         updateData: Record<string, unknown>,
-        itemUpdates: Record<string, unknown>[]
+        itemUpdates: Record<string, unknown>[],
       ) => boolean;
 
       /**
        * A hook event fired by the system after an actor has rested.
        *
-       * @group Actor
-       * @remarks Called by {@link Hooks.callAll}
        * @see {@link pf1.documents.ActorPF.performRest ActorPF#performRest}
+       * @remarks Called by {@link Hooks.callAll}
+       * @group Actor
        * @param actor - The actor who has rested.
        * @param restOptions - The options passed to the method's call.
        *   Mutating this data will not affect the system's calculations, as they are finished when this hook is fired.
@@ -202,7 +202,7 @@ declare global {
         actor: pf1.documents.ActorPF,
         restOptions: pf1.documents.ActorRestOptions,
         updateData: Record<string, unknown>,
-        itemUpdates: Record<string, unknown>[]
+        itemUpdates: Record<string, unknown>[],
       ) => void;
 
       /**
@@ -226,7 +226,7 @@ declare global {
       pf1ApplyDamageTargetOptions: (
         app: pf1.applications.ApplyDamage,
         target: object,
-        options: ApplyDamageOptions
+        options: ApplyDamageOptions,
       ) => void;
 
       // ------------------------- //
@@ -235,8 +235,8 @@ declare global {
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls a skill.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
+       * @group Actor Rolls
        * @param actor - The actor rolling a skill
        * @param options - Additional options for the roll
        * @param skill - The ID of the skill being rolled
@@ -247,8 +247,8 @@ declare global {
       /**
        * A hook event fired by the system after an {@link pf1.documents.ActorPF} rolled a skill.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor Rolls
        * @param actor - The actor who rolled a skill
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param skill - The ID of the skill that was rolled
@@ -258,8 +258,8 @@ declare global {
       /**
        * A hook event fired by the system when an {@link pf1.documents.ActorPF} rolls their BAB.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
+       * @group Actor Rolls
        * @param actor - The actor rolling their BAB
        * @param options - Additional options for the roll
        * @returns Explicitly return `false` to prevent the actor from rolling their BAB.
@@ -269,8 +269,8 @@ declare global {
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled their BAB.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor Rolls
        * @param actor - The actor who rolled their BAB
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        */
@@ -279,8 +279,8 @@ declare global {
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls a caster level check.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
+       * @group Actor Rolls
        * @param actor - The actor rolling a caster level check
        * @param options - Additional options for the roll
        * @param spellbook - The key of the spellbook whose caster level is rolled
@@ -291,8 +291,8 @@ declare global {
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a caster level check.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor Rolls
        * @param actor - The actor who rolled a caster level check
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param spellbook - The key of the spellbook whose caster level was rolled
@@ -302,8 +302,8 @@ declare global {
       /**
        * A hook event fired by the system when an {@link pf1.documents.ActorPF} rolls a concentration check.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
+       * @group Actor Rolls
        * @param actor - The actor rolling a concentration check
        * @param options - Additional options for the roll
        * @param spellbook - The key of the spellbook whose concentration is rolled
@@ -314,8 +314,8 @@ declare global {
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a concentration check.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor Rolls
        * @param actor - The actor who rolled a concentration check
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param spellbook - The key of the spellbook whose concentration was rolled
@@ -323,14 +323,14 @@ declare global {
       pf1ActorRollConcentration: (
         actor: pf1.documents.ActorPF,
         result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
-        spellbook: string
+        spellbook: string,
       ) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls a save.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
+       * @group Actor Rolls
        * @param actor - The actor rolling a save
        * @param options - Additional options for the roll
        * @param save - The key of the save being rolled
@@ -341,8 +341,8 @@ declare global {
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled a save.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor Rolls
        * @param actor - The actor who rolled a save
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param save - The key of the save that was rolled
@@ -350,14 +350,14 @@ declare global {
       pf1ActorRollSave: (
         actor: pf1.documents.ActorPF,
         result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
-        save: "fort" | "ref" | "will"
+        save: "fort" | "ref" | "will",
       ) => void;
 
       /**
        * A hook event fired by the system when an {@link ActorPF} rolls an ability check.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.call}
+       * @group Actor Rolls
        * @param actor - The actor rolling an ability check
        * @param options - Additional options for the roll
        * @param ability - The key of the ability being rolled
@@ -368,8 +368,8 @@ declare global {
       /**
        * A hook event fired by the system after an {@link ActorPF} rolled an ability check.
        *
-       * @group Actor Rolls
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actor Rolls
        * @param actor - The actor who rolled an ability check
        * @param result - Result from {@link pf1.dice.d20Roll()}.
        * @param ability - The key of the ability that was rolled
@@ -377,7 +377,7 @@ declare global {
       pf1ActorRollAbility: (
         actor: pf1.documents.ActorPF,
         result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
-        ability: string
+        ability: string,
       ) => void;
 
       // ------------------------- //
@@ -386,8 +386,8 @@ declare global {
       /**
        * A hook event fired by the system when the level of a class item is changed.
        *
-       * @group Item
        * @remarks Called by {@link Hooks.callAll}
+       * @group Item
        * @param actor - The actor whose class item's level is being changed.
        * @param classItem - The class item whose level is being changed.
        * @param currentLevel - The current level of the class item.
@@ -397,15 +397,15 @@ declare global {
         actor: pf1.documents.ActorPF,
         classItem: pf1.documents.ItemPF<pf1.models.item.ClassModel>,
         currentLevel: number,
-        newLevel: number
+        newLevel: number,
       ) => void;
 
       /**
        * A hook event fired by the system when an item's chat card is to be displayed.
        *
-       * @group Item
-       * @remarks Called by {@link Hooks.call}
        * @see {@link pf1.documents.ItemPF.displayCard ItemPF#displayCard}
+       * @remarks Called by {@link Hooks.call}
+       * @group Item
        * @param item - The item whose chat card is being displayed.
        * @param data - Data related to the item's use.
        * @returns Explicitly return `false` to prevent the item's chat card from being displayed.
@@ -423,7 +423,7 @@ declare global {
           templateData: Record<string, unknown>;
           /** The data passed to {@link ChatMessage.create} (excluding `content` from the rendered template) */
           msgData: Record<string, unknown>;
-        }
+        },
       ) => boolean;
 
       // ------------------------- //
@@ -434,8 +434,8 @@ declare global {
        * This hook fires before any updates are applied to the actor/item, like ammo or spell slots, and before
        * any attacks are rolled.
        *
-       * @group Actions
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actions
        * @param actionUse - The {@link ActionUse} instance containing all data relevant to the action use.
        */
       pf1CreateActionUse: (actionUse: ActionUse) => void;
@@ -445,8 +445,8 @@ declare global {
        * This hook fires before any updates are applied to the actor/item, like ammo or spell slots and includes
        * all of the action's rolled attacks.
        *
-       * @group Actions
        * @remarks Called by {@link Hooks.call}
+       * @group Actions
        * @param actionUse - The {@link ActionUse} instance containing all data relevant to the action use.
        * @returns Explicitly return `false` to prevent the action from being used.
        */
@@ -455,8 +455,8 @@ declare global {
       /**
        * A hook event fired by the system when an action is used, before the chat message is created.
        *
-       * @group Actions
        * @remarks Called by {@link Hooks.call}
+       * @group Actions
        * @param actionUse - The {@link ActionUse} instance containing all data relevant to the action use.
        * @returns Explicitly return `false` to prevent the action's usage chat card being displayed.
        */
@@ -466,8 +466,8 @@ declare global {
        * A hook event fired by the system when an action has been successfully used.
        * This hook fires after the action has been used and after any chat .
        *
-       * @group Actions
        * @remarks Called by {@link Hooks.callAll}
+       * @group Actions
        * @param actionUse - The {@link pf1.components.ActionUse} instance containing all data relevant to the action use.
        * @param chatMessage - The {@link pf1.documents.ChatMessagePF | null} created by using the action, or null if no message was created.
        */
@@ -489,7 +489,7 @@ declare global {
         rollData: object,
         rollOptions: object,
         parts: string[],
-        changes: Change[]
+        changes: Change[],
       ) => void;
 
       /**
@@ -520,8 +520,6 @@ declare global {
        * This is called for every {@link pf1.models.components.Change Change} on every actor for every data preparation,
        * so callbacks should be efficient.
        *
-       * @group Changes
-       * @remarks Called by {@link Hooks.callAll}
        * @example Adding a (weird) Change that increases an actor's gold
        * ```js
        * // Add a change target
@@ -538,6 +536,8 @@ declare global {
        *   }
        * });
        * ```
+       * @remarks Called by {@link Hooks.callAll}
+       * @group Changes
        * @param result - An array of target data fields.
        * @param target - The change target as per the change's `target` property,
        *   see {@link pf1.models.components.Change.target Change#target} and {@link pf1.config.buffTargets change targets}.
@@ -551,14 +551,12 @@ declare global {
         target: BuffTarget | (string & {}),
         modifierType: ModifierType | (string & {}) | undefined,
         value: number | undefined,
-        actor: pf1.documents.ActorPF
+        actor: pf1.documents.ActorPF,
       ) => void;
 
       /**
        * A hook event fired by the system when an actor's data is prepared and the system adds inherent/default Changes.
        *
-       * @group Changes
-       * @remarks Called by {@link Hooks.callAll}
        * @example Adding a default Change that increases every actor's strength
        * ```js
        * Hooks.on("pf1AddDefaultChanges", (actor, changes) => {
@@ -570,6 +568,8 @@ declare global {
        *   );
        * });
        * ```
+       * @remarks Called by {@link Hooks.callAll}
+       * @group Changes
        * @param actor - The actor whose data is being prepared.
        * @param changes - An array of default changes to be applied to the actor.
        */
@@ -581,15 +581,15 @@ declare global {
       /**
        * A hook event fired by the system when it starts its {@link pf1.migrations.migrateWorld migration}.
        *
-       * @group Migration
        * @remarks Called by {@link Hooks.callAll}
+       * @group Migration
        */
       pf1MigrationStarted: () => void;
       /**
        * A hook event fired by the system when it has finished its {@link pf1.migrations.migrateWorld migration}.
        *
-       * @group Migration
        * @remarks Called by {@link Hooks.callAll}
+       * @group Migration
        */
       pf1MigrationFinished: () => void;
 
@@ -599,8 +599,8 @@ declare global {
       /**
        * A hook event fired by the system when data is dropped onto an  {@link ContainerSheetPF}.
        *
-       * @group Sheet Events
        * @remarks Called by {@link Hooks.call}
+       * @group Sheet Events
        * @param item - The container item the sheet belongs to.
        * @param sheet - The container item's sheet.
        * @param data - The data that was dropped.
@@ -609,7 +609,7 @@ declare global {
       pf1DropContainerSheetData: (
         item: pf1.documents.ItemPF<pf1.models.item.ContainerModel>,
         sheet: ContainerSheetPF,
-        data: Record<string, unknown>
+        data: Record<string, unknown>,
       ) => boolean;
 
       // ------------------------- //
@@ -618,8 +618,8 @@ declare global {
       /**
        * A hook event fired by the system after an item link is created.
        *
-       * @group Item Links
        * @remarks Called by {@link Hooks.callAll}
+       * @group Item Links
        * @param item - The item on which the link is being created.
        * @param link - The link being created.
        * @param kind - The kind of link being created.
@@ -627,13 +627,13 @@ declare global {
       pf1CreateItemLink: (
         item: pf1.documents.ItemPF,
         link: ItemLink,
-        kind: "children" | "charges" | "classAssociations" | "ammunition"
+        kind: "children" | "charges" | "classAssociations" | "ammunition",
       ) => void;
       /**
        * A hook event fired by the system after an item link is deleted.
        *
-       * @group Item Links
        * @remarks Called by {@link Hooks.callAll}
+       * @group Item Links
        * @param item - The item whose links data was changed.
        * @param link - Link data that was deleted.
        * @param kind - The type of the link that was deleted.
@@ -641,7 +641,7 @@ declare global {
       pf1DeleteItemLink: (
         item: pf1.documents.ItemPF,
         link: ItemLink,
-        kind: "children" | "charges" | "classAssociations" | "ammunition"
+        kind: "children" | "charges" | "classAssociations" | "ammunition",
       ) => void;
 
       // ------------------------- //
@@ -652,8 +652,6 @@ declare global {
        * A hook event fired by the system when the `@Apply` text enricher writes a buff to an actor.
        * Fires once per target actor. Listeners may mutate `itemData` before it is written.
        *
-       * @group Text Enrichers
-       * @remarks Called by {@link Hooks.callAll}
        * @example Set a dictionary flag from a custom bracket option
        * ```js
        * Hooks.on("pf1ApplyEnricher", (itemData, { dataset, actor, rollData }) => {
@@ -663,6 +661,8 @@ declare global {
        *   foundry.utils.setProperty(itemData, "system.flags.dictionary.mydflag", roll.total);
        * });
        * ```
+       * @remarks Called by {@link Hooks.callAll}
+       * @group Text Enrichers
        * @param itemData - Mutable payload. Full item data when `context.existing` is null, `Item#update` payload otherwise.
        * @param context - Apply context.
        * @param context.actor - The actor receiving the buff.
@@ -679,7 +679,7 @@ declare global {
           existing: pf1.documents.ItemPF | null;
           message: pf1.documents.ChatMessagePF | null;
           rollData: Record<string, unknown> | null;
-        }
+        },
       ) => void;
 
       // ------------------------- //
@@ -690,12 +690,12 @@ declare global {
        * A hook event fired by the system when roll data is created.
        * The hook is fired at the end of the system's roll data creation process.
        *
-       * @group Roll Data
-       * @remarks Called by {@link Hooks.callAll}
        * @see {@link pf1.documents.ActorPF.getRollData ActorPF#getRollData}
        * @see {@link pf1.documents.ItemPF.getRollData ItemPF#getRollData}
        * @see {@link pf1.models.item.BaseItemModel#getRollData BaseItemModel#getRollData}
        * @see {@link pf1.components.Action.getRollData ItemAction#getRollData}
+       * @remarks Called by {@link Hooks.callAll}
+       * @group Roll Data
        * @param document - The document or component whose roll data is to be created.
        * @param data - The created roll data that can be modified.
        */
@@ -705,8 +705,8 @@ declare global {
        * A hook event fired by the system when message roll data is created.
        * The hook is fired at the end of the system's message roll data creation process.
        *
-       * @group Roll Data
        * @remarks Called by {@link Hooks.callAll}
+       * @group Roll Data
        * @param message - The chat message the roll data was derived from.
        * @param data - The roll data that can be modified.
        */
@@ -719,8 +719,8 @@ declare global {
       /**
        * A hook event fired by the system when a {@link pf1.dice.d20Roll} is rolled. Primarily used by actor non-attack rolls (e.g. skills, attributes, etc).
        *
-       * @group D20 Rolls
        * @remarks Called by {@link Hooks.call}
+       * @group D20 Rolls
        * @param roll - The roll object, before it's evaluated
        * @param options - Options used to create the roll
        * @returns Explicitly return `false` to prevent the roll.
@@ -755,8 +755,8 @@ declare global {
       /**
        * Hook event fired when turns are skipped in combat.
        *
-       * @group Combat
        * @remarks Called by {@link Hooks.callAll}
+       * @group Combat
        * @param combat - Relevant combat instance
        * @param skipped - Set of combatants whose turn was passed over.
        * @param context - Combat update context object.
@@ -769,9 +769,6 @@ declare global {
      * Substitute the `Registry` part of the hook name with the name of the registry,
      * for example `pf1RegisterDamageTypes`.
      *
-     * @group Registry
-     * @remarks Called by {@link Hooks.callAll}
-     * @param registry - The registry that is initialized.
      * @see {@link pf1.registry.Registry.register Registry#register}
      * @see {@link pf1.registry.Registry.unregister Registry#unregister}
      * @example
@@ -785,6 +782,9 @@ declare global {
      *   });
      * });
      * ```
+     * @remarks Called by {@link Hooks.callAll}
+     * @group Registry
+     * @param registry - The registry that is initialized.
      */
     export type pf1RegisterRegistry<R extends pf1.registry.Registry = pf1.registry.Registry> = (registry: R) => void;
   }

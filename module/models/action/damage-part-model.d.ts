@@ -11,7 +11,7 @@ declare module "./damage-part-model.mjs" {
      *
      * Is an array in raw data instead.
      */
-    types: Set<String>;
+    types: Set<string>;
   }
 
   type DamagePartData = Partial<{

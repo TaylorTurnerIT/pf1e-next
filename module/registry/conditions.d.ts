@@ -31,5 +31,7 @@ declare module "./conditions.mjs" {
     };
   }
 
-  interface Conditions extends Registry<Condition> {}
+  interface Conditions extends Registry<Condition> {
+    constuctor: typeof Conditions;
+  }
 }

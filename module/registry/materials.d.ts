@@ -125,18 +125,20 @@ declare module "./materials.mjs" {
     };
   }
 
-  interface Materials extends Registry<Material> {}
+  interface Materials extends Registry<Material> {
+    constructor: typeof Materials;
+  }
 
-  type MaterialTarget =
-    | "ammunition"
-    | "lightWeapon"
-    | "oneHandWeapon"
-    | "twoHandWeapon"
-    | "rangedOneHandWeapon"
-    | "rangedTwoHandWeapon"
-    | "shield"
-    | "lightArmor"
-    | "mediumArmor"
-    | "heavyArmor"
-    | "spell";
+  type MaterialTarget
+    = | "ammunition"
+      | "lightWeapon"
+      | "oneHandWeapon"
+      | "twoHandWeapon"
+      | "rangedOneHandWeapon"
+      | "rangedTwoHandWeapon"
+      | "shield"
+      | "lightArmor"
+      | "mediumArmor"
+      | "heavyArmor"
+      | "spell";
 }

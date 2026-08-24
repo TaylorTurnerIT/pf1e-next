@@ -28,6 +28,6 @@ declare module "./equipment-model.mjs" {
     ammo: AmmoData;
     uses: ResourceData;
 
-    mods: Record<string, pf1.models.item.modifications.BasicModification | pf1.models.item.modifications.MagicQuality | pf1.models.item.modifications.ArmorModification>
+    mods: Record<string, pf1.models.item.modifications.BasicModification | pf1.models.item.modifications.MagicQuality | pf1.models.item.modifications.ArmorModification>;
   }
 }

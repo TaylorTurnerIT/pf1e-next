@@ -38,7 +38,7 @@ export type ApplyDamageTarget = {
   ratio: number;
   dr: Array<object>;
   activeDR: boolean;
-  eres: Array<Object>;
+  eres: Array<object>;
   activeER: boolean;
   hardness: number;
   reduction: number;

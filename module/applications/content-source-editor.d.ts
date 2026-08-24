@@ -1,4 +1,4 @@
-export {}
+export {};
 
 declare module "./content-source-editor.mjs" {
   interface ContentSourceEditor {

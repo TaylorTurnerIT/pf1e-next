@@ -9,6 +9,7 @@
  *
  * Not all formula fields support random elements (dice).
  *
+ * @see {@link https://foundryvtt.com/article/dice/}
  * @example Half HD
  * ```
  * floor(@attributes.hd.total / 2)
@@ -17,8 +18,6 @@
  * ```
  * (ceil(@class.level / 2))d6
  * ```
- *
- * @see {@link https://foundryvtt.com/article/dice/}
  */
 type Formula = string & { __brand?: "Formula" };
 

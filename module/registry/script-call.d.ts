@@ -16,5 +16,7 @@ declare module "./script-call.mjs" {
     cancelable?: boolean;
   }
 
-  interface ScriptCalls extends Registry<ScriptCallCategory> {}
+  interface ScriptCalls extends Registry<ScriptCallCategory> {
+    constructor: typeof ScriptCalls;
+  }
 }

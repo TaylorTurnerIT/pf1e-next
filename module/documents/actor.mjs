@@ -1301,10 +1301,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {object} [options] - Additional options
    * @param {boolean} [options.active] - Force active state
    * @param {boolean} [options.overlay=false] - Overlay effect
-   * @param {boolean} [options.interaction=true] - Nonstandard. Is this triggered by user interaction?
    * @returns {Promise<pf1.documents.ActiveEffectPF | boolean | void>}
    */
-  async toggleStatusEffect(statusId, { active, overlay = false, interaction } = {}) {
+  async toggleStatusEffect(statusId, { active, overlay = false } = {}) {
     const status = CONFIG.statusEffects[statusId];
     if (status?._id) return super.toggleStatusEffect(statusId, { active, overlay });
 
@@ -1712,7 +1711,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {number} - CR
    */
   getCR(options) {
-    this.system.getCR?.(options) ?? NaN;
+    return this.system.getCR?.(options) ?? NaN;
   }
 
   /**
@@ -3934,6 +3933,7 @@ export class ActorPF extends foundry.documents.Actor {
       armor: { value: 0, item: null, broken: false },
       shield: { value: 0, item: null, broken: false },
     };
+    // FIXME: Broken handling may not function correctly
     const broken = {
       armor: { value: 0, item: null },
       shield: { value: 0, item: null },
@@ -4393,7 +4393,7 @@ export class ActorPF extends foundry.documents.Actor {
     const books = this.system.spells ?? {};
 
     const oldBook = casting.class
-      ? Object.entries(books).find(([_, book]) => !!book.class && book.class === casting.class)
+      ? Object.entries(books).find(([, book]) => !!book.class && book.class === casting.class)
       : null;
 
     let [bookId, book] = oldBook ?? [];

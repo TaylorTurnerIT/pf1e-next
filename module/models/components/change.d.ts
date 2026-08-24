@@ -77,11 +77,11 @@ declare module "./change.mjs" {
      * @defaultValue Randomized
      */
     _id: string;
-  }> &
-    Partial<
-      Pick<
-        Change,
+  }>
+  & Partial<
+    Pick<
+      Change,
         "formula" | "operator" | "target" | "type" | "priority" | "value" | "flavor" | "continuous" | "builtIn"
-      >
-    >;
+    >
+  >;
 }

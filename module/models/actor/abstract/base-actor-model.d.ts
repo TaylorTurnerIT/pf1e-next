@@ -7,7 +7,7 @@ declare module "./base-actor-model.mjs" {
      */
     constructor: typeof BaseActorModel;
 
-    resources: {};
+    resources: Record<string, pf1.components.Resource>;
 
     /**
      * @hidden

@@ -29,5 +29,7 @@ declare module "./sources.mjs" {
     type?: typeof Source.TYPES;
   }
 
-  interface Sources extends Registry<Source> {}
+  interface Sources extends Registry<Source> {
+    constructor: typeof Sources;
+  }
 }

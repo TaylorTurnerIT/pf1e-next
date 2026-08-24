@@ -290,7 +290,7 @@ export type MovementInfo = {
 };
 
 declare module "./actor.mjs" {
-  type PhysicalItem = pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>
+  type PhysicalItem = pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>;
 
   type MovementType = "walk" | "fly" | "prone" | "burrow" | "crawl";
 
@@ -298,19 +298,19 @@ declare module "./actor.mjs" {
     /**
      * Damage Reduction
      */
-    dr: any;
+    dr: unknown;
     /**
      * Energy Resistances
      */
-    er: any;
+    er: unknown;
     /**
      * Vulnerabilities
      */
-    dv: any;
+    dv: unknown;
     /**
      * Immunities
      */
-    di: any;
+    di: unknown;
     /**
      * Hardness
      */
@@ -397,8 +397,8 @@ declare module "./actor.mjs" {
    * Also includes any module introduced types.
    */
   type ItemTypesMap = {
-    [K in keyof typeof MODELS.ITEM]: Array<pf1.documents.ItemPF<InstanceType<(typeof MODELS.ITEM)[K]>>> &
-      ItemTypesExtensions;
+    [K in keyof typeof MODELS.ITEM]: Array<pf1.documents.ItemPF<InstanceType<(typeof MODELS.ITEM)[K]>>>
+      & ItemTypesExtensions;
   };
 
   interface ActorPF<Model extends pf1.models.actor.abstract.BaseActorModel = pf1.models.actor.abstract.BaseActorModel> {
@@ -444,7 +444,7 @@ declare module "./actor.mjs" {
      */
     itemFlags: {
       boolean: Record<string, { sources: Array<pf1.documents.ItemPF> }>;
-      dictionary: Record<string, Record<any>>;
+      dictionary: Record<string, Record<string, string>>;
     };
 
     equipment: EquipmentInfo;
@@ -658,20 +658,19 @@ declare module "./actor.mjs" {
     message: pf1.documents.ChatMessagePF | object;
   };
 
-
-export interface ActorRollOptions
-  extends Omit<
-    pf1.dice.D20RollOptions,
+  export interface ActorRollOptions
+    extends Omit<
+      pf1.dice.D20RollOptions,
     "rollData" | "parts" | "subject" | "flavor" | "compendium" | "speaker"
-  > {
+    > {
   /**
    * Whether this is a maneuver and its id.
    */
-  maneuver?: string | boolean | null;
+    maneuver?: string | boolean | null;
 
-  /**
-   * Spell level
-   */
-  sl?: number;
-}
+    /**
+     * Spell level
+     */
+    sl?: number;
+  }
 }

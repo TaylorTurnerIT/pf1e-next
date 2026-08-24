@@ -2,14 +2,14 @@ export {};
 
 declare module "./party.mjs" {
   type RestConfig = {
-    actors: [];
+    actors: Array<pf1.documents.ActorPF>;
     watches: boolean;
     hours: null | number;
     restoreHealth: boolean;
     restoreUses: boolean;
     longTermCare: boolean;
     skipDialog: boolean;
-    restOptions: {};
+    restOptions: object;
   };
 
   interface PartyRestConfig {

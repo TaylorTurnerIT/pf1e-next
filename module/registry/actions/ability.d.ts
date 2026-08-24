@@ -12,5 +12,7 @@ declare module "./ability.mjs" {
     actionId: string;
   }
 
-  interface AbilityChecks extends Registry<SubAction> {}
+  interface AbilityChecks extends Registry<SubAction> {
+    constructor: typeof AbilityChecks;
+  }
 }

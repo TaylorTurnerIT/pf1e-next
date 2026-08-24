@@ -1,4 +1,4 @@
-export {}
+export {};
 
 declare module "./token.mjs" {
   interface TokenPF {

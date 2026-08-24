@@ -1,7 +1,7 @@
 export {};
 
 declare module "./action-use.mjs" {
-    /**
+  /**
    * Used by ActionUse#applyConfig() and ActionDialog
    *
    * Commonly accessed via `shared.config`
@@ -55,7 +55,6 @@ declare module "./action-use.mjs" {
 
     areaTemplate: boolean;
   };
-
 
   export type AttackAmmo = {
     /**
@@ -127,5 +126,5 @@ declare module "./action-use.mjs" {
     event: PointerEvent;
     shape: foundry.data.ShapeData;
     precise: boolean;
-  }
+  };
 }

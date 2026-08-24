@@ -1,4 +1,4 @@
-export {}
+export {};
 
 declare module "./action-sheet.mjs" {
   interface ActionSheet {

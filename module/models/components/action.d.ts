@@ -374,7 +374,7 @@ declare module "./action.mjs" {
       primary: boolean;
       secondary: {
         attackBonus: Formula;
-        damageMult: Number;
+        damageMult: number;
       };
     };
     ammo: {
@@ -398,26 +398,26 @@ declare module "./action.mjs" {
       good: boolean;
       evil: boolean;
     };
-  }> &
-    Partial<
-      Pick<
-        Action,
-        | "effect"
-        | "area"
-        | "alwaysUsable"
-        | "soundEffect"
-        | "tag"
-        | "bab"
-        | "attackName"
-        | "actionType"
-        | "maneuverType"
-        | "attackBonus"
-        | "critConfirmBonus"
-        | "held"
-        | "nonlethal"
-        | "splash"
-        | "touch"
-        | "flags"
-      >
-    >;
+  }>
+  & Partial<
+    Pick<
+      Action,
+      | "effect"
+      | "area"
+      | "alwaysUsable"
+      | "soundEffect"
+      | "tag"
+      | "bab"
+      | "attackName"
+      | "actionType"
+      | "maneuverType"
+      | "attackBonus"
+      | "critConfirmBonus"
+      | "held"
+      | "nonlethal"
+      | "splash"
+      | "touch"
+      | "flags"
+    >
+  >;
 }

@@ -32,18 +32,18 @@ declare module "./spellbook-model.mjs" {
       /**
        * Normal slots used
        */
-       used: number;
-       /**
+      used: number;
+      /**
         * Normal slots
         */
-       max: number;
-       /**
+      max: number;
+      /**
         * Normal & Domain slots
         */
-       total:number;
-       ability: number;
-       remaining: number;
-       excess: number
+      total: number;
+      ability: number;
+      remaining: number;
+      excess: number;
     };
   };
 

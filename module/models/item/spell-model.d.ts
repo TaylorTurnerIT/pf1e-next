@@ -108,30 +108,30 @@ declare module "./spell-model.mjs" {
     {
       type: "consumable";
     } & BaseDocumentData & {
-        system: {
-          subType: "wand" | "scroll" | "potion";
-          spellType: SpellKind;
-          description: {
-            value: HTML;
-          };
-          identified: boolean;
-          unidentified: {
-            name: string;
-          };
-          cl: number;
-          aura: { school: string };
-          uses: {
-            per: "single";
-            value: number;
-            maxFormula: Formula;
-            pricePerUse: number;
-          };
-          price: number;
-          hardness: number;
-          hp: { value: number; max: number };
-          actions: Record<string, object>;
-          sources: Array<object>;
+      system: {
+        subType: "wand" | "scroll" | "potion";
+        spellType: SpellKind;
+        description: {
+          value: HTML;
         };
-      }
+        identified: boolean;
+        unidentified: {
+          name: string;
+        };
+        cl: number;
+        aura: { school: string };
+        uses: {
+          per: "single";
+          value: number;
+          maxFormula: Formula;
+          pricePerUse: number;
+        };
+        price: number;
+        hardness: number;
+        hp: { value: number; max: number };
+        actions: Record<string, object>;
+        sources: Array<object>;
+      };
+    }
   >;
 }

@@ -4,8 +4,8 @@ declare module "./base-item-model.mjs" {
   /**
    * Data required to render an item's summary or chat card, including descriptions and properties/tags/labels
    */
-  type ChatData = object &
-    Partial<{
+  type ChatData = object
+    & Partial<{
       /**
        * The item's enriched description as appropriate for the current user
        */

@@ -20,5 +20,7 @@ declare module "./base-registry.mjs" {
     namespace: string;
   }
 
-  interface Registry<Model extends RegistryEntry = RegistryEntry> extends foundry.utils.Collection<string, Model> {}
+  interface Registry<Model extends RegistryEntry = RegistryEntry> extends foundry.utils.Collection<string, Model> {
+    constructor: typeof Registry;
+  }
 }

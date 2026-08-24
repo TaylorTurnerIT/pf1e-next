@@ -12,9 +12,7 @@ const PUBLIC_OUT = `public/${FILE}`;
 const DIST_OUT = `dist/${FILE}`;
 
 // Data needed to link the CSS
-const LINK_CSS = `\n/*# sourceMappingURL=${FILE}.map */`;
-
-const writeFile = makeRetryFsFn(fsp.writeFile);
+// const LINK_CSS = `\n/*# sourceMappingURL=${FILE}.map */`;
 
 /** @type {ViteLoggerPF} */
 let logger,

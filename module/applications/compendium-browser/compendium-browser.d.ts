@@ -8,7 +8,7 @@ export type IndexEntry = {
    * Name
    */
   name: string;
-  __name:string;
+  __name: string;
 
   /**
    * Document type
@@ -33,9 +33,6 @@ export type IndexEntry = {
    */
   __packLabel: string;
 
-  /**
-   *
-   */
   uuid: string;
 
   details: Array<object>;

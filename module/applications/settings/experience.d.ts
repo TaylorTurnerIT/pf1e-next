@@ -12,5 +12,7 @@ declare module "./experinece.mjs" {
     openDistributor: boolean;
   }
 
-  interface ExperienceConfig extends AbstractSettingsApplication<ExperienceConfigModel> {}
+  interface ExperienceConfig extends AbstractSettingsApplication<ExperienceConfigModel> {
+    constructor: typeof ExperienceConfig;
+  }
 }

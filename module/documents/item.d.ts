@@ -1,44 +1,20 @@
 export {};
 
-interface LabelGroup {
-  /**
-   * Unique identifier for the group.
-   */
-  id?: string;
-  /**
-   * Header text
-   */
-  header: string;
-  /**
-   * CSS selector
-   */
-  css: string;
-  /**
-   * Labels
-   */
-  value: LabelObject[];
-}
-
-interface LabelObject {
-  label: string;
-  source?: string;
-}
-
 declare module "./item.mjs" {
   /**
    * All available subtypes for items.
    *
    * @hidden
    */
-  type ItemSubtypes =
-    | ConsumableType
-    | FeatType
-    | AmmoType
-    | keyof typeof pf1.config.attackTypes
-    | keyof typeof pf1.config.classTypes
-    | keyof typeof pf1.config.weaponTypes
-    | keyof typeof pf1.config.implantTypes
-    | keyof typeof pf1.config.buffTypes;
+  type ItemSubtypes
+    = | ConsumableType
+      | FeatType
+      | AmmoType
+      | keyof typeof pf1.config.attackTypes
+      | keyof typeof pf1.config.classTypes
+      | keyof typeof pf1.config.weaponTypes
+      | keyof typeof pf1.config.implantTypes
+      | keyof typeof pf1.config.buffTypes;
 
   interface ItemPF<Model extends pf1.models.item.abstract.BaseItemModel = pf1.models.item.abstract.BaseItemModel> extends foundry.documents.Item {
     constructor: typeof ItemPF;

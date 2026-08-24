@@ -22,6 +22,6 @@ type MaterialInfo = {
     value: MaterialTypes;
     custom: boolean;
   };
-  addon: Set<String>;
-  countAs: Set<String>;
+  addon: Set<string>;
+  countAs: Set<string>;
 };

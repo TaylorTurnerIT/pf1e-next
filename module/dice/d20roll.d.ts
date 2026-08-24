@@ -10,8 +10,8 @@ declare module "./d20roll.mjs" {
   }
 
   type D20RollContext = {
-    speaker: object
-  }
+    speaker: object;
+  };
 
   interface D20RollOptions extends D20RollConstructorOptions, Pick<pf1.dice.D20RollChatOptions, "messageMode"> {}
 
@@ -133,7 +133,7 @@ declare module "./d20roll.mjs" {
 
   export interface D20RollOptions
     extends Pick<D20RollConstructorOptions, "flavor" | "bonus" | "staticRoll" | "action">,
-      Pick<pf1.dice.D20RollChatOptions, "noSound" | "compendium" | "messageMode" | "subject" | "speaker"> {
+    Pick<pf1.dice.D20RollChatOptions, "noSound" | "compendium" | "messageMode" | "subject" | "speaker"> {
     /**
      * Data object the roll is evaluated against.
      *
