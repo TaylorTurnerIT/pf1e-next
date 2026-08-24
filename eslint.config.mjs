@@ -1,6 +1,8 @@
 import globals from "globals";
 import js from "@eslint/js";
 import jsdoc from "eslint-plugin-jsdoc";
+import tsPlugin from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
 import stylistic from "@stylistic/eslint-plugin";
 import unicorn from "eslint-plugin-unicorn";
 
@@ -279,6 +281,43 @@ export default [
       "unicorn/prefer-export-from": "off", // somewhat broken rule
       "unicorn/no-array-method-this-argument": "off", // BUG: fires incorrectly
       "unicorn/text-encoding-identifier-case": "off", // Broken, configuration doesn't work
+    },
+  },
+  {
+    files: ["module/**/*.d.ts"],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        sourceType: "module",
+        project: ["./module/tsconfig.json"],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      globals: {
+        pf1: "readonly",
+        foundry: "readonly",
+      },
+    },
+    plugins: {
+      "@typescript-eslint": tsPlugin,
+    },
+    rules: {
+      // Typescript (subset of recommended)
+      "@typescript-eslint/no-duplicate-enum-values": "error",
+      "@typescript-eslint/no-empty-object-type": "error",
+      "@typescript-eslint/no-wrapper-object-types": "error",
+      "no-unused-expressions": "off",
+      "@typescript-eslint/no-unused-expressions": "error",
+      // Disable problematic rules (false positives in .d.ts-only project)
+      "no-undef": "off",
+      "@typescript-eslint/no-undef": "off",
+      "no-redeclare": "off",
+      "@typescript-eslint/no-redeclare": "off",
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
+      // Unicorn interference fixes
+      "unicorn/require-module-specifiers": "off",
+      // stylistic interference fixes
+      "@stylistic/member-delimiter-style": ["error", { multiline: { delimiter: "semi" } }],
     },
   },
 ];
