@@ -31,11 +31,6 @@
     }
   }
 
-  li {
-    background: yellow;
-    margin: 0; /* Undo Foundry margin */
-  }
-
   > header {
     display: flex;
     flex-flow: column nowrap;
