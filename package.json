@@ -78,12 +78,12 @@
     "addlog": "node ./tools/changelog.mjs add",
     "prepare": "npx husky"
   },
-  "dependencies": {
-    "fuzzysort": "^3.1.0"
-  },
   "browserslist": [
     "chrome 146",
     "firefox 150",
     "electron 41.3"
-  ]
+  ],
+  "dependencies": {
+    "fuzzysort": "^4.0.1"
+  }
 }
