@@ -95,6 +95,22 @@ Do NOT use merge commits, they're difficult to work with merge requests.
 
 ## Problems?
 
+### Missing executables
+
+Ensure you are running NodeJS in development mode so dev dependencies get installed and rerun `npm ci`.
+
+Bash
+
+```sh
+set NODE_ENV="development"
+```
+
+PowerShell
+
+```pwsh
+$env:NODE_ENV="development"
+```
+
 ### Failing pipelines
 
 - Ensure `npm ci` has been run.
@@ -105,6 +121,16 @@ Do NOT use merge commits, they're difficult to work with merge requests.
 Some helpful tips that don't directly relate to the system but can be incredibly useful.
 
 ### VS Code
+
+#### Settings
+
+On Windows at least the following workspace setting may be helpful:
+
+```json
+"terminal.integrated.env.windows": {
+  "NODE_ENV": "development"
+}
+```
 
 #### Extensions
 
