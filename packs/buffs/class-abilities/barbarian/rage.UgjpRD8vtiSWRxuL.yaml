@@ -9,7 +9,7 @@ system:
   changes:
     6i7dqnX9:
       _id: 6i7dqnX9
-      formula: 4 + (floor((@classes.barbarian.level - 2) / 9) * 2)
+      formula: 4 + (floor(max(0, (@classes.barbarian.level - 2)) / 9) * 2)
       target: con
       type: morale
     Ffm7Dn9d:
@@ -19,12 +19,12 @@ system:
       type: untyped
     lIgrzIpA:
       _id: lIgrzIpA
-      formula: 4 + (floor((@classes.barbarian.level - 2) / 9) * 2)
+      formula: 4 + (floor(max(0, (@classes.barbarian.level - 2)) / 9) * 2)
       target: str
       type: morale
     vNiZTayy:
       _id: vNiZTayy
-      formula: 2 + floor((@classes.barbarian.level - 2) / 9)
+      formula: 2 + floor(max(0, (@classes.barbarian.level - 2)) / 9)
       target: will
       type: morale
   contextNotes:
