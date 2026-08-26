@@ -723,19 +723,18 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     super._onRender(context, options);
 
     // Focus tab for created item
-    if (options.renderContext === "createitems") {
+    if (this.#PENDING.drop && options.renderContext === "createitems" && options.renderData.length === 1) {
       const item = options.renderData[0];
-      if (item.type === "container" || options.renderData.length === 1) {
-        this._focusTabByItem(item);
+      this._focusTabByItem(item);
 
-        // Scroll into view
-        this.window.content
-          .querySelector(`.tab.active [data-item-id="${item._id}"]`)
-          ?.scrollIntoView({ block: "nearest" });
+      // Scroll into view
+      this.window.content
+        .querySelector(`.tab.active [data-item-id="${item._id}"]`)
+        ?.scrollIntoView({ block: "nearest" });
 
-        // TODO: Flash item? Only if user has no accessibility setting to disable such.
-      }
+      // TODO: Flash item? Only if user has no accessibility setting to disable such.
     }
+    this.#PENDING.drop = false;
 
     this.#resetPending();
     this.#refreshMode();
@@ -919,6 +918,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /** Pending events */
   #PENDING = {
+    drop: false,
     leave: {},
   };
 
@@ -3951,6 +3951,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   async _onDropItemCreate(event, itemData, sourceItem) {
     const itemDatas = Array.isArray(itemData) ? itemData : [itemData];
     const sourceItems = Array.isArray(sourceItem) ? sourceItem : [sourceItem];
+
+    this.#PENDING.drop = true;
 
     const creationData = [];
     for (const [index, itemData] of itemDatas.entries()) {
