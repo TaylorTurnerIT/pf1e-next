@@ -5,13 +5,15 @@
   </header>
 
   {{#if hasTypeChoices}}
-  <div class="radios type">
-    <h5>{{localize "PF1.Type"}}</h5>
+  <fieldset class="radios type">
+    <legend>{{localize "PF1.Type"}}</legend>
     {{radioBoxes "config.type" choices.scriptTypes checked=config.type localize=true}}
-  </div>
+  </fieldset>
   {{/if}}
 
   <fieldset class="options">
+    <legend>{{localize "PF1.Options"}}</legend>
+
     {{! Skip Dialog }}
     <label class="checkbox">
       {{formInput fields.boolean name="config.skipDialog" value=config.skipDialog disabled=disabled.skipDialog}}
