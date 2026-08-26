@@ -1280,14 +1280,31 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       newItems.unshift(cls.toObject());
     }
 
+    const operations = [];
+
     // Add items
     if (newItems.length > 0) {
-      await this.actor.createEmbeddedDocuments("Item", newItems, { render: itemUpdates.length === 0 });
+      operations.push({
+        action: "create",
+        documentName: "Item",
+        data: newItems,
+        parent: this.actor,
+        render: itemUpdates.length === 0,
+      });
     }
 
     if (itemUpdates.length > 0) {
-      const newItems = await this.actor.updateEmbeddedDocuments("Item", itemUpdates);
-      cls = newItems.find((i) => i.type === "class");
+      operations.push({
+        action: "update",
+        documentName: "Item",
+        updates: itemUpdates,
+        parent: this.actor,
+      });
+    }
+
+    const result = await foundry.documents.modifyBatch(operations);
+    if (newItems.length > 0) {
+      cls = result[0].find((i) => i.type === "class");
       if (cls) this.item = cls;
     }
 

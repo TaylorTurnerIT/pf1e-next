@@ -4427,7 +4427,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     if (book) {
       // Reuse old book
-      return void ui.notifications.warn("PF1.Error.SpellbookExists", { format: { boook: bookId } });
+      return void ui.notifications.warn("PF1.Error.SpellbookExists", { format: { book: bookId } });
     }
 
     // Clone to avoid mutation of source data
@@ -4457,16 +4457,22 @@ export class ActorPF extends foundry.documents.Actor {
     bookId = newId;
 
     const updateData = {
-      [`system.spells.==${bookId}`]: {
-        kind: casting.spells,
-        class: casting.class,
-        mode: casting.type,
-        casterType: casting.progression,
-        ability: casting.ability,
-        asf: casting.spells === "arcane",
-        hasCantrips: casting.cantrips,
-        domainSlotValue: casting.domain,
-        "cl.formula": casting.offset ? String(casting.offset) : "",
+      system: {
+        spells: {
+          [bookId]: {
+            kind: casting.spells,
+            class: casting.class,
+            mode: casting.type,
+            casterType: casting.progression,
+            ability: casting.ability,
+            asf: casting.spells === "arcane",
+            hasCantrips: casting.cantrips,
+            domainSlotValue: casting.domain,
+            cl: {
+              formula: casting.offset ? String(casting.offset) : "",
+            },
+          },
+        },
       },
     };
 
