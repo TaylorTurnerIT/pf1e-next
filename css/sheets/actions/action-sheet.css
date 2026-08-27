@@ -17,10 +17,71 @@
     [data-application-part="header"] {
       grid-area: header;
       align-items: baseline;
+
+      .action-name {
+        width: 100%;
+
+        flex: 0;
+      }
+
+      .header-details {
+        display: flex;
+        flex-flow: column nowrap;
+        align-items: flex-start;
+
+        justify-content: space-between;
+
+        gap: 0.3rem;
+      }
+
+      ul.details {
+        flex: 0;
+
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        display: flex;
+
+        flex-flow: row;
+      }
+
+      .detail {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 0.3rem;
+
+        align-items: center;
+
+        --input-height: 1.5rem;
+
+        flex: 1;
+
+        label {
+          font-weight: bold;
+        }
+      }
     }
 
     [data-application-part="nav"] {
       grid-area: nav;
+    }
+
+    [data-application-part="description"] {
+      .description-body {
+        flex: 1;
+
+        .description-controls {
+          display: none;
+          float: right;
+        }
+
+        &:hover {
+          .description-controls {
+            display: block;
+          }
+        }
+      }
     }
 
     prose-mirror {

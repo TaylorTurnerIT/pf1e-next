@@ -78,6 +78,9 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       copyUuid: { handler: this.#onCopyUuid, buttons: [0, 2] },
       editImage: this._onEditImage,
 
+      // Misc
+      editDescription: this._onEditDescription,
+
       // Manual Attacks
       addAttack: this._onAttackControl,
       removeAttack: this._onRemoveAttack,
@@ -246,6 +249,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const context = {
       ...(await super._prepareContext(options)),
+      id: this.id,
       owner: item.isOwner,
       isGM: game.user.isGM,
       config: pf1.config,
@@ -786,6 +790,31 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         });
 
     if (confirmed) this.action.update(updateData);
+  }
+
+  /**
+   * Edit Description
+   *
+   * @private
+   * @this {ActionSheet}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onEditDescription(event, target) {
+    if (!this.isEditable) throw new Error("Document is not editable!");
+
+    event.preventDefault();
+
+    const result = await pf1.applications.HTMLEditor.wait({
+      document: this.action,
+      path: "description",
+      window: { title: `${_loc("PF1.Description")} – ${this.title}` },
+    });
+
+    if (result === null) return;
+
+    this.action.update({ description: result });
   }
 
   /**

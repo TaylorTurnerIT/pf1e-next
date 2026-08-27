@@ -1,9 +1,16 @@
 <header class="sheet-header flexrow">
   <img class="profile" src="{{img}}" data-edit="img" data-action="editImage">
-  <div class="header-details flexrow">
+  <section class="header-details flexrow">
     <h1 class="action-name">
       <input name="name" type="text" value="{{source.name}}"
         placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
     </h1>
-  </div>
+
+    <ul class="details">
+      <li class="detail tag">
+        <label for="{{@root.id}}-tag">{{localize "PF1.Tag.one"}}</label>
+        {{formInput fields.tag value=source.tag placeholder=action.tag id=(concat @root.id "-tag")}}
+      </li>
+    </ul>
+  </section>
 </header>
