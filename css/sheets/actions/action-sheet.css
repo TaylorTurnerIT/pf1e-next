@@ -67,23 +67,6 @@
       grid-area: nav;
     }
 
-    [data-application-part="description"] {
-      .description-body {
-        flex: 1;
-
-        .description-controls {
-          display: none;
-          float: right;
-        }
-
-        &:hover {
-          .description-controls {
-            display: block;
-          }
-        }
-      }
-    }
-
     prose-mirror {
       flex: 1;
     }

@@ -11,5 +11,9 @@
 
   .summary-text input {
     --input-height: 1.5rem;
+
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 0;
   }
 }

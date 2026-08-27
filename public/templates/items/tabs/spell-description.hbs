@@ -3,9 +3,20 @@
     {{{descriptionHTML.header}}}
 
     {{!-- Spell Description --}}
-    <h2>{{localize "PF1.Description"}}</h2>
+    <h2 class="form-header flexrow">
+      <span>{{localize "PF1.Description"}}</span>
+      <div class="icons"></div>
+      <div class="controls">
+        <a class="html-editor control" data-action="editText" data-path="system.description.value"
+          data-tooltip="PF1.Edit.Verb" data-title="PF1.Identified.Description">
+          <i class="fa-solid fa-edit fa-fw" inert></i>
+        </a>
+      </div>
+    </h2>
 
-    {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
+    <div class="description-body">
+      {{{@root.descriptionHTML.identified}}}
+    </div>
   </div>
 
   {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}

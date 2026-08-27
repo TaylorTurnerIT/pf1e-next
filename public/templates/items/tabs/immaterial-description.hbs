@@ -2,7 +2,18 @@
   <div class="description-sections">
     {{{descriptionHTML.header}}}
 
-    {{formInput @root.schema.fields.description.fields.value value=source.description.value enriched=@root.descriptionHTML.identified toggled=true disabled=@root.disabled}}
+    <div class="description-body">
+      {{#if @root.editable}}
+      <div class="description-controls">
+        <button type="button" class="icon" data-action="editText" data-path="system.description.value"
+          data-tooltip="PF1.Edit.Verb" data-title="PF1.Description">
+          <i class="fa-solid fa-edit fa-fw" inert></i>
+        </button>
+      </div>
+      {{/if}}
+
+      {{{@root.descriptionHTML.identified}}}
+    </div>
 
     {{{descriptionHTML.footer}}}
   </div>

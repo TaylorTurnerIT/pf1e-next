@@ -1,0 +1,16 @@
+.pf1.application {
+  .description-body {
+    flex: 1;
+
+    .description-controls {
+      display: none;
+      float: right;
+    }
+
+    &:hover {
+      .description-controls {
+        display: block;
+      }
+    }
+  }
+}
