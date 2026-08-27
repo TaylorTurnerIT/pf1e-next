@@ -28,6 +28,8 @@
       > li {
         display: flex;
         gap: 0.3em;
+
+        margin: 0 2px;
       }
 
       select {

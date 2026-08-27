@@ -55,6 +55,7 @@ export class SpellSheetPF extends ActionItemSheetPF {
         "systems/pf1/templates/items/parts/item-notes.hbs",
         "systems/pf1/templates/items/parts/spell-subschool.hbs",
         "systems/pf1/templates/items/parts/spell-descriptors.hbs",
+        "systems/pf1/templates/items/parts/spell-learned-at.hbs",
         "systems/pf1/templates/items/parts/item-materials.hbs",
         "systems/pf1/templates/items/parts/item-alignments.hbs",
         "systems/pf1/templates/items/parts/item-tags.hbs",
@@ -127,6 +128,41 @@ export class SpellSheetPF extends ActionItemSheetPF {
     context.alignments = this._prepareAlignments();
 
     return context;
+  }
+
+  /** @inheritDoc */
+  _prepareDetails(context) {
+    super._prepareDetails(context);
+
+    context.labels.learnedAt = {};
+
+    if (context.system.learnedAt) {
+      const labelSource = {
+        class: pf1.utils.packs.classIdMap,
+      };
+
+      for (const [type, learned] of Object.entries(context.system.learnedAt)) {
+        if (!learned) continue;
+
+        const entries = [];
+        const labels = labelSource[type] ?? {};
+        for (const [id, level] of Object.entries(learned)) {
+          entries.push({
+            id,
+            label: labels[id] || id,
+            level,
+            hasLevel: Number.isFinite(level),
+          });
+        }
+
+        const collator = pf1.utils.i18n.sortCollator;
+        entries.sort((a, b) => collator.compare(a.label, b.label));
+        context.labels.learnedAt[type] = {};
+        for (const clsInfo of entries) {
+          context.labels.learnedAt[type][clsInfo.id] = clsInfo;
+        }
+      }
+    }
   }
 
   /**
