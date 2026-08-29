@@ -228,6 +228,13 @@ export class EquipmentModel extends PhysicalItemModel {
 
     this.isArmor = ["armor", "shield"].includes(this.subType);
 
+    if (this.equipped && this.parent.inContainer) {
+      // Only slotless wondrous magic items are active in containers
+      if (this.subtype !== "wondrous" && this.slot !== "slotless") {
+        this.equipped = false;
+      }
+    }
+
     this.slot ??= "slotless";
     this.subType ??= "armor";
     this.equipmentSubtype ??= "lightArmor";
@@ -386,7 +393,7 @@ export class EquipmentModel extends PhysicalItemModel {
   /** @inheritDoc */
   get canEquip() {
     // Always true if not in container
-    if (!this.inContainer) return true;
+    if (!this.parent.inContainer) return true;
 
     switch (this.subType) {
       case "armor":
@@ -500,10 +507,6 @@ export class EquipmentModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   get isActive() {
-    if (this.parent.inContainer) {
-      // Only slotless wondrous magic items are active in containers
-      if (this.subtype !== "wondrous" && this.slot !== "slotless") return false;
-    }
     if (this.quantity === 0) return false;
     if (this.hp.value <= 0) return false; // Destroyed
     return this.equipped === true;
