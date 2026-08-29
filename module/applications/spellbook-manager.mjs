@@ -83,7 +83,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
       context.books.push({
         ...book,
         label: book.label,
-        spells: spells.filter((s) => s.system._source.spellbook === bookId).length,
+        spells: spells.filter((s) => s.system.spellbook === bookId).length,
         id: bookId,
       });
     }
@@ -348,7 +348,7 @@ export class SpellbookManager extends HandlebarsApplicationMixin(DocumentSheetV2
     const book = this.document.system.spells[bookId];
 
     const content = ["<div>", `<p>${_loc("PF1.Application.SpellbookManager.DeleteConfirm")}</p>`];
-    const associatedSpells = this.document.itemTypes.spell.filter((s) => s.system._source.spellbook === bookId);
+    const associatedSpells = this.document.itemTypes.spell.filter((s) => s.system.spellbook === bookId);
     if (associatedSpells.length) {
       content.push(
         `<p>${_loc("PF1.Application.SpellbookManager.DeleteSideEffects", { count: associatedSpells.length })}</p>`,

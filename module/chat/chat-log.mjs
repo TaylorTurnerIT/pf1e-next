@@ -61,7 +61,7 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
           const msg = getMessage(html);
           const item = msg.itemSource;
           const actor = item?.actor;
-          actor.rollConcentration(item.system._source.spellbook, { messageId: msg.id, reference: msg.uuid, event });
+          actor.rollConcentration(item.system.spellbook, { messageId: msg.id, reference: msg.uuid, event });
         },
       },
       {

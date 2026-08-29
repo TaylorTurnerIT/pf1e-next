@@ -1060,7 +1060,7 @@ export class SpellbookModel extends CompactingMixin(PreparedModel) {
    */
   get items() {
     const bookId = this.id;
-    return this.parent.parent.itemTypes.spell.filter((s) => s.system.spellbookId === bookId) ?? [];
+    return this.parent.parent.itemTypes.spell.filter((s) => s.system.spellbook === bookId) ?? [];
   }
 
   /**

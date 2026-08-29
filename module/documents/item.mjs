@@ -2780,12 +2780,11 @@ export class ItemPF extends foundry.documents.Item {
    * @type {object | void}
    */
   get spellbook() {
-    foundry.utils.logCompatibilityWarning("ItemSpellPF#spellbook is deprecated in favor of SpellModel#spellbook()", {
+    foundry.utils.logCompatibilityWarning("ItemSpellPF#spellbook is deprecated in favor of SpellModel#getSpellbook()", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
-    const book = this.system.spellbook;
-    if (typeof book !== "string") return book;
+    return this.system.getSpellbook();
   }
 
   /**

@@ -35,7 +35,7 @@ declare module "./spell-model.mjs" {
       focus?: FreeText;
       gpValue?: number;
     };
-    spellbook: Slug | pf1.models.actor.components.SpellbookModel;
+    spellbook: Slug;
     preparation: {
       value: number;
       max: number;

@@ -489,7 +489,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
       const tabConfig = context.tabs.spellbooks[bookId];
 
-      const bookSpells = spells.filter((obj) => obj.system.spellbookId === bookId);
+      const bookSpells = spells.filter((obj) => obj.system.spellbook === bookId);
 
       const bookData = {
         ...spellbook, // FIXME: Have more specific data instead of everything
@@ -975,7 +975,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     const priorItems = this.actor.itemTypes.spell.filter(
       (i) =>
-        i.system._source.spellbook === bookId
+        i.system.spellbook === bookId
         && i.name === item.name
         && i._stats.compendiumSource === item._stats.compendiumSource,
     );

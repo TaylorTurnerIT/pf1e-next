@@ -668,7 +668,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (item.type === "spell") {
       // Early transform key ability reference to spellbook ability
       // TODO: Support key ability via class-association
-      const keyAbility = item.system.spellbook?.ability;
+      const book = item.system.getSpellbook();
+      const keyAbility = book?.ability;
       if (keyAbility) {
         if (this.ability?.damage === "_key") {
           this.ability.damage = keyAbility;

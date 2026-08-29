@@ -371,8 +371,6 @@ export class SpellModel extends ActionItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.spellbookId = this._source.spellbook;
-
     this.slotCost ??= 1;
     this.restricted = false;
 
@@ -415,7 +413,6 @@ export class SpellModel extends ActionItemModel {
       const book = this.getSpellbook();
       if (!book) return;
 
-      this.spellbook = book;
       this.spellPoints.enabled = book.spellPoints.useSystem;
 
       // Restricted schools
@@ -574,7 +571,7 @@ export class SpellModel extends ActionItemModel {
    * @returns {pf1.models.actor.components.SpellbookModel | void} - Spellbook
    */
   getSpellbook() {
-    return this.parent.actor?.system.spells?.[this.spellbookId];
+    return this.parent.actor?.system.spells?.[this.spellbook];
   }
 
   /**
@@ -1090,7 +1087,7 @@ export class SpellModel extends ActionItemModel {
       else result.class = result.classes?.[spellbook.class] ?? {};
 
       // Add @spellbook shortcut to @spells[bookId]
-      result.spellbook = result.spells[this.spellbookId];
+      result.spellbook = result.spells[this.spellbook];
 
       if (this.spellPoints.enabled) {
         result.sp = result.spellbook.spellPoints;
@@ -1124,7 +1121,7 @@ export class SpellModel extends ActionItemModel {
     const spellbook = this.spellbook;
     if (!spellbook) return;
 
-    const bookId = this.spellbookId;
+    const bookId = this.spellbook;
     if (!bookId) throw new Error(`Spell "${this.parent.name}" lacks associated spellbook.`);
 
     if (this.usesSpellPoints) {
