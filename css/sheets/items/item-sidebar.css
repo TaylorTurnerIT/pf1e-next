@@ -272,6 +272,16 @@
       &.value {
         flex: 0;
         text-align: right;
+
+        &.original {
+          color: var(--color-text-subtle);
+          &::before {
+            content: "(";
+          }
+          &::after {
+            content: ")";
+          }
+        }
       }
 
       white-space: nowrap;
