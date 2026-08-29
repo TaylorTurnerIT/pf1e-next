@@ -269,6 +269,11 @@
     > span {
       flex: 2;
 
+      &.value {
+        flex: 0;
+        text-align: right;
+      }
+
       white-space: nowrap;
 
       &.separator {
