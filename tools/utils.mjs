@@ -237,7 +237,7 @@ export function diffObject(original, other) {
       // Check individual entries
       for (const [i, o0] of original.entries()) {
         const o1 = other[i];
-        const [isDifferent, difference] = _diff(o0, o1);
+        const [isDifferent] = _diff(o0, o1);
         if (isDifferent) return [true, other];
       }
 

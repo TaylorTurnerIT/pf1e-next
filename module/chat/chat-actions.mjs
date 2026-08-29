@@ -176,8 +176,6 @@ export class Actions {
    * @param {HTMLElement} target
    */
   static async onToggleDescription(event, target) {
-    const cm = Actions._getMessage(target);
-
     /** @type {HTMLElement} */
     const msgContent = target.closest(".message-content");
     const content = msgContent.querySelector(".card-content");
@@ -355,7 +353,7 @@ export class Actions {
     let recovered = 0;
     if (chance > 0) {
       for (let i = 0; i < ammoQuantity; i++) {
-        const rngResult = Math.random() * 100;
+        const rngResult = foundry.dice.MersenneTwister.random() * 100;
         if (rngResult <= chance) {
           recovered += 1; // BUG: Ignores ammo usage per attack
         }

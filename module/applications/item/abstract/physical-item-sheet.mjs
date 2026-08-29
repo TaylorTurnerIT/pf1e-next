@@ -440,7 +440,6 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     const system = this.item.system;
 
     const baseUnit = pf1.config.currency.base;
-    const standardUnit = pf1.config.currency.standard;
 
     const one = system.getValue({ single: true, forceUnidentified: !identified });
     const base = system.getValue({ base: true, forceUnidentified: !identified });

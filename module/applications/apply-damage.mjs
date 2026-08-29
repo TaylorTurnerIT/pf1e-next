@@ -1222,8 +1222,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       const targetCount = await Promise.all(promises).then((res) => res.filter((r) => !!r).length);
 
-      value = Math.abs(value);
-
       if (this.isHealing)
         ui.notifications.info("PF1.Application.Damage.ApplyHeal", { format: { targets: targetCount } });
       else ui.notifications.info("PF1.Application.Damage.ApplyDamage", { format: { targets: targetCount } });

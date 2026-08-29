@@ -54,7 +54,7 @@ export const registerActorBasicTests = () => {
           });
 
           it("should have the correct subject", () => {
-            expect(msg?.system?.subject === "bab");
+            expect(msg?.system?.subject).to.equal("bab");
           });
         });
 

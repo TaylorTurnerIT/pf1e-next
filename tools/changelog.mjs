@@ -54,7 +54,7 @@ export async function releaseLog(newVersion, release = true) {
 
     if (fs.existsSync(OUTPUT_FILE)) {
       changelog = fs.readFileSync(OUTPUT_FILE);
-      const match = changelog.toString().match(/((.|\s)+?){1}((## (.|\s)+))/);
+      const match = changelog.toString().match(/((.|\s)+?)((## (.|\s)+))/);
       beginningText = match[1];
       endText = match[3];
     }

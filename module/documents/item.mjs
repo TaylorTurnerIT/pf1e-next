@@ -2026,7 +2026,7 @@ export class ItemPF extends foundry.documents.Item {
    */
   async addItemBooleanFlag(flagName, context = {}) {
     flagName = String(flagName)
-      .replaceAll(/[^\w_-]/g, "-")
+      .replaceAll(/[^\w-]/g, "-")
       .replace(/^-+/, "_");
 
     const flagData = this.system.toObject().flags?.boolean ?? [];
@@ -2095,7 +2095,7 @@ export class ItemPF extends foundry.documents.Item {
    */
   async setItemDictionaryFlag(flagName, value, context = {}) {
     flagName = String(flagName)
-      .replaceAll(/[^\w_-]/g, "-")
+      .replaceAll(/[^\w-]/g, "-")
       .replace(/^-+/, "_");
     const flags = this.system.flags?.dictionary ?? {};
 

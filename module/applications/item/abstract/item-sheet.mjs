@@ -2971,7 +2971,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   async _onSubmitForm(formConfig, event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const { handler, closeOnSubmit } = formConfig;
+    const { handler } = formConfig;
     const formData = new foundry.applications.ux.FormDataExtended(form, { readonly: false });
     try {
       await handler.call(this, event, form, formData);

@@ -1,7 +1,6 @@
 import fsp from "node:fs/promises";
 import fs from "node:fs";
 import path from "node:path/posix";
-import url from "node:url";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 import { Listr } from "listr2";
@@ -20,7 +19,6 @@ import "./shims.mjs";
 import * as systemConfig from "../module/config.mjs";
 
 const logger = new ViteLoggerPF(console);
-const __filename = url.fileURLToPath(import.meta.url);
 const PACK_SRC = "packs";
 const PACK_DEST = "packs";
 const PACK_LIVE = `dist/${PACK_DEST}`;
@@ -333,7 +331,6 @@ async function extractPack(packName, options = {}, processFile) {
   /** @type {Map<string, Set<string>>} */
   const docIds = new Map();
   /** @type {Map<string, Set<string>>} */
-  const folderIds = new Map();
 
   // Find associated manifest pack data
   const packData = manifest.packs.find((p) => {
@@ -341,8 +338,6 @@ async function extractPack(packName, options = {}, processFile) {
     else return p.name === packName;
   });
   if (!packData) logger.warn(`No data found for package ${pc.bold(packName)} within the system manifest.`);
-
-  const entries = 0;
 
   // Init filters
   await fvtt.extractPack(distPath, sourcePath, {

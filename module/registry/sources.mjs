@@ -18,7 +18,7 @@ class URLField extends foundry.data.fields.StringField {
   _validateType(value) {
     super._validateType(value);
 
-    if (!/^https?:\/\/[\w\d.]+\.\w+/.test(value)) throw new Error("Must be a valid URL");
+    if (!/^https?:\/\/[\w-]+\./.test(value)) throw new Error("Must be a valid URL");
   }
 }
 

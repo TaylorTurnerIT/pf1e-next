@@ -121,7 +121,7 @@ class MDFetch {
     if (lines.length === 1 && /^##\s/.test(lines[0])) {
       const line = lines.shift();
 
-      const re = line.match(/^##\s+(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)(?:\s(?<subtitle>.*))? - (?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
+      const re = line.match(/^##\s+(?<version>\d+\.\d+(\.\d+)?)(?:\s(?<subtitle>.*))? - (?<year>\d{4})-(?<month>\d{1,2})-(?<day>\d{1,2})/);
       if (!re) return void console.warn("Failed to match changelog header line\n", line);
 
       const { version, subtitle, year, month, day } = re.groups;
@@ -345,7 +345,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
 
     let current;
     for (const vi of latest.entries) {
-      for (const [i, line] of vi.lines.entries()) {
+      for (const line of vi.lines.values()) {
         if (line.startsWith("### ")) {
           const header = line.replace(/^###\s+/, "").trim();
           current = null;

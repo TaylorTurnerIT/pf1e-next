@@ -393,8 +393,6 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   static async _onSave(event, target) {
     this.close({ force: true });
 
-    const isAction = this.document instanceof pf1.models.components.Action;
-
     const formData = new foundry.applications.ux.FormDataExtended(this.form);
     this.#mergeFormData(foundry.utils.expandObject(formData.object));
 

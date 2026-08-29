@@ -33,7 +33,6 @@ function handleReflection(context, reflection) {
   // Ignore completely some reflection types
   switch (reflection.constructor.name) {
     case "SignatureReflection":
-      return;
     case "ReferenceReflection":
       return;
   }

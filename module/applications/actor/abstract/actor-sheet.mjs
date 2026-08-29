@@ -1067,7 +1067,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (target.dataset.tooltipExtended || target.dataset.hover) {
       game.tooltip.deactivate();
-      return;
     }
   }
 
@@ -4035,7 +4034,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           // Set new class to be always level 1
           newItem.updateSource({ system: { level: 1 } });
 
-          const cls = await pf1.applications.LevelUpForm.addClass(this.actor, newItem.toObject(), {
+          await pf1.applications.LevelUpForm.addClass(this.actor, newItem.toObject(), {
             token: this.activeToken,
           });
           continue;

@@ -306,7 +306,6 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     context = await super._preparePartContext(partId, context, options);
 
     const action = this.action;
-    const item = this.item;
 
     switch (partId) {
       case "description": {
@@ -684,8 +683,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
           }
           if (modifier.subTarget) {
             const choices = targets?.[modifier.target]?.choices;
-            if (!choices) delete modifier.subTarget;
-            else if (!(modifier.subTarget in choices)) delete modifier.subTarget;
+            if (!choices || !(modifier.subTarget in choices)) delete modifier.subTarget;
           }
           if (modifier.type) {
             const modTarges = action.getConditionalModifierTypes(modifier.target);

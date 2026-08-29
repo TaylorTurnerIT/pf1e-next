@@ -33,7 +33,6 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
     const _itemUpdates = itemUpdates.find((op) => op.operator === "update");
 
     for (const resUpdate of resourceUpdates) {
-      const ruData = resUpdate.updates[0];
       const op = _itemUpdates.find((e) => e._id === resUpdate._id);
       if (op) {
         foundry.utils.mergeObject(op, resUpdate);
@@ -115,7 +114,6 @@ async function _migrateData(actor, { prune = false, marker = true } = {}) {
   if (!game.system.documentTypes.Actor[actor.type]) return null;
 
   const actorData = actor.toObject();
-  const token = actor.token;
 
   const updateData = {};
 
@@ -146,7 +144,6 @@ async function _migrateData(actor, { prune = false, marker = true } = {}) {
 
   for (const item of actor.items) {
     // Migrate the Owned Item
-    const itemData = item.toObject();
     try {
       const oItemUpdates = await _items.migrate(item, { commit: false, prune, reservedIds, _dryRun: false });
 

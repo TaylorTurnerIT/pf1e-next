@@ -13,7 +13,7 @@
  * @readonly
  */
 export const re = /** @type {const} */ ({
-  traitSeparator: /\s*[;]\s*/g,
+  traitSeparator: /\s*;\s*/g,
 });
 
 /**

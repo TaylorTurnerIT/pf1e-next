@@ -792,12 +792,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     // Pass sort order/direction and assemble direction icon
     const sortSymbols = this.constructor.sortOrders[this.sort.order].numeric ? ["1", "9"] : ["a", "z"];
+
+    const sortSymbol = this.sort.direction === "asc" ? `${sortSymbols[0]}-${sortSymbols[1]}` : `${sortSymbols[1]}-${sortSymbols[0]}`;
+
     context.sort = {
       ...this.sort,
       direction: this._query ? "relevance" : this.sort.direction,
-      icon: this._query
-        ? "fa-arrow-down-wide-short"
-        : `fa-arrow-down-${this.sort.direction === "asc" ? `${sortSymbols[0]}-${sortSymbols[1]}` : `${sortSymbols[1]}-${sortSymbols[0]}`}`,
+      icon: this._query ? "fa-arrow-down-wide-short" : `fa-arrow-down-${sortSymbol}`,
     };
 
     if (this.#ready) {

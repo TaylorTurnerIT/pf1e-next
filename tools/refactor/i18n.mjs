@@ -7,10 +7,8 @@
  * - ctrl-c to abort
  */
 
-import pc from "picocolors";
 import fs from "node:fs";
 import path from "node:path/posix";
-import process from "node:process";
 import * as inquirer from "@inquirer/prompts";
 import * as utils from "../utils.mjs";
 import fuzzysort from "fuzzysort";
