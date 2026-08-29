@@ -1333,7 +1333,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         notes = await getNotes(`abilityChecks.${abl}`);
         break;
       }
-      case "acp":
+      case "acp": {
+        const isSkill = detail === "skill";
+
         paths.push(
           {
             path: "@attributes.acp.total",
@@ -1370,6 +1372,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           },
         );
         break;
+      }
       case "max-dex": {
         const mdex = system.attributes.maxDexBonus;
         paths.push({

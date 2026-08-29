@@ -250,6 +250,8 @@ export class EquipmentModel extends PhysicalItemModel {
     this.armor.enh ??= null;
     this.armor.value ??= 0;
     this.armor.total = this.armor.value + this.armor.enh;
+    this.armor.acp ||= 0;
+    this.armor.acpBase = this.armor.acp;
 
     this.armor.material ??= {};
     this.armor.material.base ??= {};
@@ -268,6 +270,11 @@ export class EquipmentModel extends PhysicalItemModel {
           if (addonMwk) this.masterwork = true;
         }
       }
+    }
+
+    // Masterwork reduces ACP by 1
+    if (this.masterwork && this.isArmor) {
+      this.armor.acp -= 1;
     }
 
     // Modifications
@@ -556,11 +563,6 @@ export class EquipmentModel extends PhysicalItemModel {
       }
     }
 
-    const acp = this.armor?.acp || 0;
-    if (acp > 0) {
-      labels.acp = true;
-      labels.acpEffective = Math.max(0, acp + (this.masterwork ? -1 : 0));
-    }
     const mdex = this.armor?.dex ?? null;
     if (Number.isFinite(mdex)) labels.mdex = true;
 

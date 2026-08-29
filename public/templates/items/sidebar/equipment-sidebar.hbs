@@ -45,10 +45,13 @@
       {{/if}}
     </label>
     {{/if}}
-    {{#if labels.acp}}
+    {{#if system.armor.acp}}
     <label class="acp">
       <span>{{localize "PF1.ACP.Abbr"}}</span>
-      <span class="value">{{labels.acpEffective}}</span>
+      <span class="value">{{system.armor.acp}}</span>
+      {{#if (ne system.armor.acpBase system.armor.acp)}}
+      <span class="value original">{{system.armor.acpBase}}</span>
+      {{/if}}
     </label>
     {{/if}}
     {{#if labels.mdex}}

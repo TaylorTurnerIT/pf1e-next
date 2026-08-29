@@ -3957,14 +3957,10 @@ export class ActorPF extends foundry.documents.Actor {
     const attackACPPenaltySources = [];
 
     const acp = {
-      armor: { value: 0, item: null, broken: false },
-      shield: { value: 0, item: null, broken: false },
+      armor: { value: 0, item: null, get broken() { return this.item?.system.isBroken ?? false; } },
+      shield: { value: 0, item: null, get broken() { return this.item?.system.isBroken ?? false; } },
     };
-    // FIXME: Broken handling may not function correctly
-    const broken = {
-      armor: { value: 0, item: null },
-      shield: { value: 0, item: null },
-    };
+
     const maxDex = {
       armor: { value: Infinity, item: null },
       shield: { value: Infinity, item: null },
@@ -3975,31 +3971,28 @@ export class ActorPF extends foundry.documents.Actor {
       if (!item.system.equipped) continue;
 
       let eqType = item.subType;
-      // TODO: Query item datamodel instead of making assumptions about its data format
       const isShieldOrArmor = item.system.isArmor;
-      // Cast anything else to armor
-      if (!isShieldOrArmor) eqType = "armor";
+      if (!isShieldOrArmor) eqType = "armor"; // Cast anything else to armor
 
-      let itemACP = item.system.armor?.acp ?? 0;
-      if (item.system.masterwork === true && isShieldOrArmor) itemACP = Math.max(0, itemACP - 1);
+      let itemACP = item.system.armor?.acp;
 
       itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
-
-      const _acp = acp[eqType];
-      if (itemACP > _acp.value) {
-        _acp.value = itemACP;
-        _acp.item = item;
-        _acp.broken = item.system.isBroken ?? false;
-      }
-
-      try {
-        if (!item.system.getProficiency(false)) {
-          attackACPPenalty += itemACP;
-          attackACPPenaltySources.push({ value: itemACP, item });
+      if (itemACP) {
+        const _acp = acp[eqType];
+        if (itemACP > _acp.value) {
+          _acp.value = itemACP;
+          _acp.item = item;
         }
-      }
-      catch {
-        /* item does not support proficiency */
+
+        try {
+          if (!item.system.getProficiency(false)) {
+            attackACPPenalty += itemACP;
+            attackACPPenaltySources.push({ value: itemACP, item });
+          }
+        }
+        catch {
+          /* item does not support proficiency */
+        }
       }
 
       const mDex = item.system.armor.dex;
