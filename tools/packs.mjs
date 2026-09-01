@@ -443,14 +443,6 @@ function sanitizeStats(entry, keep = []) {
   if (utils.isEmpty(entry._stats)) delete entry._stats;
 }
 
-function sanitizeActiveEffects(effects) {
-  for (const ae of effects) {
-    sanitizeActiveEffect(ae);
-
-    utils.cullEmpty(ae);
-  }
-}
-
 function sanitizeFolder(folder) {
   if (!folder.description) delete folder.description;
   if (!folder.color) delete folder.color;
@@ -489,9 +481,11 @@ const ALLOWED_CORE_FIELDS = {
     "width",
   ])),
   ActiveEffect: new Set(/** @type {const} */ ([
-    "light",
-    "sight",
-    "texture",
+    "showIcon",
+    "duration",
+    "transfer",
+    "tint",
+    "statuses",
   ])),
   JournalEntry: new Set(/** @type {const} */ ([
     "pages",
@@ -629,19 +623,6 @@ function sanitizeAction(action) {
   }
 }
 
-function sanitizeActiveEffect(ae) {
-  sanitizeStats(ae);
-
-  delete ae.changes;
-  delete ae.origin;
-  delete ae.disabled;
-
-  delete ae.duration?.combat;
-  delete ae.duration?.startTime;
-
-  delete ae.description;
-}
-
 /**
  * Clean Macro document entry
  *
@@ -679,6 +660,12 @@ function sanitizeHTML(text, html = true) {
  * @returns {object} The sanitized content.
  */
 function sanitizePackEntry(entry, documentType = "", { childDocument = false, parent } = {}) {
+  // Special handling for folders
+  if (entry._key?.startsWith("!folders")) {
+    sanitizeFolder(entry);
+    return entry;
+  }
+
   const allowedCoreFields = getAllowedCoreFields(entry, documentType);
   if (allowedCoreFields) {
     for (const key of Object.keys(entry)) {
@@ -687,17 +674,6 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   }
 
   sanitizeStats(entry, childDocument ? ["compendiumSource"] : undefined);
-
-  if ("effects" in entry) {
-    if (entry.effects.length === 0) delete entry.effects;
-    else sanitizeActiveEffects(entry.effects);
-  }
-
-  // Special handling for folders
-  if (entry._key?.startsWith("!folders")) {
-    sanitizeFolder(entry);
-    return entry;
-  }
 
   // Always delete system migration marker
   delete entry.flags?.pf1?.migration;
@@ -782,6 +758,8 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
     for (const effect of entry.effects) {
       sanitizePackEntry(effect, "ActiveEffect", { childDocument: true, parent: entry });
     }
+
+    utils.cullEmpty(entry.effects);
   }
 
   switch (documentType) {

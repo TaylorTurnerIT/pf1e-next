@@ -18,8 +18,6 @@ effects:
     img: systems/pf1/icons/conditions/staggered.png
     name: Staggered
     showIcon: 2
-    sort: 0
-    start: null
     statuses:
       - staggered
     tint: '#ffffff'
