@@ -114,7 +114,7 @@ system:
       value: 15102
     description: <p>Craft Magic Arms and Armor, blade barrier, confusion</p>
   description:
-    instructions: <p>Adjust damage of blade barrier according to droped weapon.</p>
+    instructions: <p>Adjust damage of blade barrier according to dropped weapon.</p>
     unidentified: >-
       <p>The bars of this
       @UUID[Compendium.pf1.weapons-and-ammo.Item.Kn9rGMb1KReqJhc1]{nunchaku} are

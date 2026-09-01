@@ -16,7 +16,7 @@ system:
     instructions: <p>Set item level to class level.</p>
     value: >-
       <p>Triples the target's carrying capacity as per
-      @Compendium[pf1.spells.ngcx59msygjom4h2].</p>
+      @UUID[Compendium.pf1.spells.ngcx59msygjom4h2].</p>
   duration:
     end: initiative
     units: hour

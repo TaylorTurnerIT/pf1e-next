@@ -11,7 +11,7 @@ system:
     value: >-
       <p><strong>Prerequisites</strong>:
       @UUID[Compendium.pf1.class-abilities.iyYyc3rKW0cBZ1cs]{Rogue's Edge (UC)}
-      or 5 ranks in the choosen skill (see
+      or 5 ranks in the chosen skill (see
       @UUID[Compendium.pf1.feats.zOxJqI5CG4VoycmQ]{Signature Skill})</p><p>With
       sufficient ranks in
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2]{Bluff},
@@ -28,7 +28,7 @@ system:
       modifier). A creature that saves against your suggestion is immune to
       further uses of this effect for 24 hours, and whenever the suggested
       creature is specifically confronted with proof of your manipulation, it
-      receives another saving throw. This is an extraordinary mindaffecting
+      receives another saving throw. This is an extraordinary mind-affecting
       compulsion.</p>
   sources:
     - id: PZO1131

@@ -14,7 +14,7 @@ system:
     value: >-
       <p><b>Replacement Power:</b> The domain spells provided by the Insect
       domain affect vermin rather than animals, treating them as if they were
-      not immune to spells with the mindaffecting descriptor. Any such spell
+      not immune to spells with the mind-affecting descriptor. Any such spell
       that allows a Will save can instead be negated by the target vermin with a
       successful Fortitude save at the same DC.</p>
 

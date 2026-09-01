@@ -12,7 +12,7 @@ system:
       addition reduce charges when you would receive energy damage of the
       selected type.</p>
     value: >-
-      <p>Grants [[min(120, @item.level * 10)]] charges to track the amout of
+      <p>Grants [[min(120, @item.level * 10)]] charges to track the amount of
       energy damage that can be absorbed as per
       @UUID[Compendium.pf1.spells.Item.1vh2ewwvzvxunoxk].</p>
   duration:

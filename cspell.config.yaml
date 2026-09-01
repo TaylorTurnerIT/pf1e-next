@@ -20,3 +20,7 @@ ignoreRegExpList:
   - '_key: .*'
   - '^[a-zA-Z0-9]{16}:$'
   - 'actionType: .*'
+  # Enrichers
+  - '@UUID\[[a-zA-Z0-9.-]+\]'
+  - '@Compendium\[[a-zA-Z0-9.-]+\]'
+  - '@Embed\[[a-zA-Z0-9.-]+( [\w=]+)?\]'

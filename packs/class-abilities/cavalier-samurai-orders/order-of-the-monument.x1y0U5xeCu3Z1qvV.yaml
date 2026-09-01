@@ -25,7 +25,7 @@ system:
         [[if(@skills.kre.rank, max(1, floor(@class.level / 2)))]] if the check
         involves a faith with a significant presence in his chosen settlement.
   description:
-    instructions: <p>Delete the context note for the skill <strong>not</strong> choosen.</p>
+    instructions: <p>Delete the context note for the skill <strong>not</strong> chosen.</p>
     value: >-
       <p>Cavaliers who join the order of the monument dedicate themselves to the
       protection and service of a particular city or settlement and often follow

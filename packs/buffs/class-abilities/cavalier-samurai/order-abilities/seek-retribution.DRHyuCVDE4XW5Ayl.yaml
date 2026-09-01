@@ -10,7 +10,7 @@ system:
     4cLn9PwTELE9VVBT:
       target: attack
       text: >-
-        +[[@abilities.cha.mod]] on weapon damage rolls against oathbreaking
+        +[[@abilities.cha.mod]] on weapon damage rolls against oath-breaking
         creature.
   description:
     value: >-

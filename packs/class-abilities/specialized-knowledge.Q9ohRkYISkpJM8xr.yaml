@@ -22,7 +22,7 @@ system:
         +[[if(@skills.kar.rank, max(1, floor(@class.level / 2)))]] if a book,
         tome, scroll, or any other form of written knowledge is involved.
   description:
-    instructions: <p>Delete context note for the skill not choosen.</p>
+    instructions: <p>Delete context note for the skill not chosen.</p>
     value: >-
       <p>At 2nd level, an order of the tome cavalier chooses either Knowledge
       (arcana) or Knowledge (religion). He can make the chosen skill checks

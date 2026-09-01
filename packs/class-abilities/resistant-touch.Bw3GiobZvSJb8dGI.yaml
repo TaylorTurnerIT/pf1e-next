@@ -39,7 +39,7 @@ system:
       - Inquisitor
   description:
     instructions: >-
-      <p>Deactivate your choosen domain while you grant your resistance bonus to
+      <p>Deactivate your chosen domain while you grant your resistance bonus to
       someone else.</p>
     value: >-
       <p>As a standard action, you can touch an ally to grant him your
