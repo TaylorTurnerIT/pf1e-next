@@ -984,6 +984,25 @@ export class ActorPF extends foundry.documents.Actor {
         }
         break;
       }
+      case "system.attributes.acp.armorBonus.skill": {
+        const result = this._getEquipmentEffects();
+        const { item, skill, broken } = result.acp.armor;
+
+        if (skill) {
+          let label = item.name;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(skill, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            }),
+          );
+        }
+        break;
+      }
       case "system.attributes.acp.shieldBonus": {
         const result = this._getEquipmentEffects();
         const { item, value, broken } = result.acp.shield;
@@ -994,6 +1013,25 @@ export class ActorPF extends foundry.documents.Actor {
 
           sources.push(
             new pf1.components.SourceInfo(value, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            }),
+          );
+        }
+        break;
+      }
+      case "system.attributes.acp.shieldBonus.skill": {
+        const result = this._getEquipmentEffects();
+        const { item, skill, broken } = result.acp.shield;
+
+        if (skill) {
+          let label = item.name;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(skill, null, {
               name: label,
               negative: true,
               itemId: item.id,
@@ -3962,9 +4000,12 @@ export class ActorPF extends foundry.documents.Actor {
     };
 
     const maxDex = {
-      armor: { value: Infinity, item: null },
-      shield: { value: Infinity, item: null },
+      armor: { value: 0, item: null, skill: 0 },
+      shield: { value: 0, item: null, skill: 0 },
     };
+
+    const armorAcpBonus = this.system.attributes?.acp?.armorBonus ?? 0;
+    const shieldAcpBonus = this.system.attributes?.acp?.shieldBonus ?? 0;
 
     const equipment = this.itemTypes.equipment;
     for (const item of equipment) {
@@ -3973,21 +4014,24 @@ export class ActorPF extends foundry.documents.Actor {
       let eqType = item.subType;
       const isShieldOrArmor = item.system.isArmor;
       if (!isShieldOrArmor) eqType = "armor"; // Cast anything else to armor
+      const isShield = eqType === "shield";
 
-      let itemACP = item.system.armor?.acp;
+      const itemACP = item.system.armor.acp;
+      const bonusAcp = isShield ? shieldAcpBonus : armorAcpBonus;
+      const effectiveACP = Math.max(0, itemACP + bonusAcp);
 
-      itemACP = Math.max(0, itemACP + (this.system.attributes?.acp?.[`${eqType}Bonus`] ?? 0));
-      if (itemACP) {
+      if (effectiveACP) {
         const _acp = acp[eqType];
-        if (itemACP > _acp.value) {
-          _acp.value = itemACP;
+        if (effectiveACP > _acp.value) {
+          _acp.value = effectiveACP;
           _acp.item = item;
+          _acp.skill = _acp.broken ? Math.max(0, itemACP * 2 + bonusAcp) : effectiveACP;
         }
 
         try {
           if (!item.system.getProficiency(false)) {
-            attackACPPenalty += itemACP;
-            attackACPPenaltySources.push({ value: itemACP, item });
+            attackACPPenalty += effectiveACP;
+            attackACPPenaltySources.push({ value: effectiveACP, item });
           }
         }
         catch {

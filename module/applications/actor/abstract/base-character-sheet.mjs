@@ -1362,12 +1362,12 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           },
           {
             label: _loc("PF1.EquipSlots.armor"),
-            sources: actor.getSourceDetails("system.attributes.acp.armorBonus"),
+            sources: actor.getSourceDetails(isSkill ? "system.attributes.acp.armorBonus.skill" : "system.attributes.acp.armorBonus"),
             untyped: true,
           },
           {
             label: _loc("PF1.EquipSlots.shield"),
-            sources: actor.getSourceDetails("system.attributes.acp.shieldBonus"),
+            sources: actor.getSourceDetails(isSkill ? "system.attributes.acp.shieldBonus.skill" : "system.attributes.acp.shieldBonus"),
             untyped: true,
           },
         );

@@ -1,0 +1,5 @@
+{
+  "issue": "5104",
+  "type": "Bug Fixes",
+  "message": "ACP display and breakdown on skills tab did not account for skill specific effects of ACP, such as broken armor."
+}
