@@ -15,6 +15,7 @@ import { ViteLoggerPF } from "./vite-logger.mjs";
 
 import { mkdir } from "./lib.mjs";
 
+import "./shims.mjs";
 import * as systemConfig from "../module/config.mjs";
 
 const logger = new ViteLoggerPF(console);
