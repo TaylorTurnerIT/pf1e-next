@@ -90,12 +90,16 @@ const delayedCSSRebuild = debounceAsync(rebuildCSS, 200);
 export default function buildCSSFiles() {
   let config;
 
+  let isBuild = false;
+
   return {
     name: "pf1-build-css",
 
     configResolved(resolvedConfig) {
       logger = new ViteLoggerPF(resolvedConfig.logger);
       config = resolvedConfig;
+
+      isBuild = resolvedConfig.command === "build";
     },
 
     configureServer(resolvedServer) {
@@ -104,7 +108,9 @@ export default function buildCSSFiles() {
       DEV_MODE = true;
     },
 
-    async buildStart() {
+    async buildStart(...args) {
+      if (!isBuild) return;
+
       await rebuildCSS(false);
     },
 

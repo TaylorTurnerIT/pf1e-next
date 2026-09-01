@@ -25,6 +25,8 @@ export default function langCopy() {
   /** @type {import ("vite").ResolvedConfig} */
   let config;
 
+  let isBuild = false;
+
   /**
    * Communicate to server the need to hot-reload file(s)
    *
@@ -46,6 +48,8 @@ export default function langCopy() {
     configResolved(resolvedConfig) {
       logger = new ViteLoggerPF(resolvedConfig.logger);
       config = resolvedConfig;
+
+      isBuild = resolvedConfig.command === "build";
     },
 
     configureServer(resolvedServer) {
@@ -72,6 +76,8 @@ export default function langCopy() {
     },
 
     async buildStart() {
+      if (!isBuild) return;
+
       const t0 = performance.now();
       const files = await readdir("lang/");
 
