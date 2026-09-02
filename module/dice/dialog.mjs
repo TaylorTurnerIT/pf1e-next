@@ -29,7 +29,7 @@ export async function prompt(options = {}, context = {}) {
     check: true,
     messageMode,
     // TODO: Move this standard roll obfuscation to dialog handling
-    d20: d20 === pf1.dice.D20RollPF.standardRoll ? "" : d20, // Do not show standard roll in the input field
+    d20: d20 === pf1.dice.D20RollPF.STANDARD_ROLL ? "" : d20, // Do not show standard roll in the input field
     bonus: options.bonus,
     dc: options.dc,
     visibleDC,

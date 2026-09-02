@@ -1929,7 +1929,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     const roll = new pf1.dice.D20RollPF(
-      [shared.dice || pf1.dice.D20RollPF.standardRoll, ...parts.filter((p) => !!p)].join("+"),
+      [shared.dice || pf1.dice.D20RollPF.STANDARD_ROLL, ...parts.filter((p) => !!p)].join("+"),
       rollData,
       rollOptions,
     );
@@ -2595,7 +2595,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @param {number} [options.cost=null] - Cost override. Replaces charge cost or slot cost as appropriate.
    * @param {boolean} [options.skipDialog=game.settings.get("pf1", "skipActionDialogs")] - Whether to skip the dialog for this action
    * @param {boolean} [options.chatMessage=true] - Whether to send a chat message for this action
-   * @param {string} [options.dice=pf1.dice.D20RollPF.standardRoll] - The base dice to roll for this action
+   * @param {string} [options.dice=pf1.dice.D20RollPF.STANDARD_ROLL] - The base dice to roll for this action
    * @param {string} [options.messageMode] - The mode to use for the chat message
    * @param {pf1.documents.TokenDocumentPF} [options.token] - Token this action is for, if any.
    * @param {UseOptions} [options.useOptions] - Additional use options.

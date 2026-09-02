@@ -7,6 +7,11 @@ declare module "./d20roll.mjs" {
      */
     constructor: typeof D20RollPF;
 
+    /**
+     * @hidden
+     * @category Foundry API
+     */
+    terms: Array<foundry.dice.terms.DiceTerm>;
   }
 
   type D20RollContext = {

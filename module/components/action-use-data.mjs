@@ -96,7 +96,7 @@ export class ActionUseData {
    *
    * The base dice used for the action's attack rolls.
    *
-   * @defaultValue Value of {@link pf1.dice.D20RollPF.standardRoll}
+   * @defaultValue Value of {@link pf1.dice.D20RollPF.STANDARD_ROLL}
    */
   dice;
 
@@ -255,7 +255,7 @@ export class ActionUseData {
 
     this.chatMessage = chatMessage;
 
-    this.dice = useOptions.dice || pf1.dice.D20RollPF.standardRoll;
+    this.dice = useOptions.dice || pf1.dice.D20RollPF.STANDARD_ROLL;
 
     this.cost = useOptions.cost ?? null;
     this.fullAttack = useOptions.fullAttack ?? true;

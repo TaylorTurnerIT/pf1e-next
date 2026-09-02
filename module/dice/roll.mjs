@@ -57,7 +57,7 @@ export class RollPF extends Roll {
       roll = new this(formula, rollData).evaluateSync({ ...evalOpts });
     }
     catch (err) {
-      roll = new this("0", rollData).evaluateSync({ ...evalOpts });
+      roll = this.create("0", rollData).evaluateSync({ ...evalOpts });
       roll.err = err;
     }
     if (roll.warning) roll.err = new Error("This formula had a value replaced with null.");
@@ -68,10 +68,18 @@ export class RollPF extends Roll {
     return roll;
   }
 
+  /**
+   * @internal
+   * @param flavor
+   */
   static cleanFlavor(flavor) {
     return flavor.replaceAll(/\[.*?\]/g, "");
   }
 
+  /**
+   * @internal
+   * @param term
+   */
   static getTermTooltipData(term) {
     if (typeof term.total !== "number") return null; // Ignore terms that don't result in numbers
 

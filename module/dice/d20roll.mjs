@@ -4,7 +4,11 @@ import { RollPF } from "./roll.mjs";
  * A class adding additional functionality to `Roll` class for d20 based Pathfinder rolls.
  */
 export class D20RollPF extends RollPF {
-  /** @type {D20RollOptions} */
+  /**
+   * @hidden
+   * @category Foundry API
+   * @type {D20RollOptions}
+   */
   options;
 
   /**
@@ -19,7 +23,29 @@ export class D20RollPF extends RollPF {
    *
    * @readonly
    */
-  static standardRoll = "1d20";
+  static STANDARD_ROLL = "1d20";
+
+  /**
+   * @deprecated Use {@link STANDARD_ROLL} instead.
+   */
+  static set standardRoll(v) {
+    foundry.utils.logCompatibilityWarning("D20RollPF.standardRoll is deprecated in favor of D20RollPF.STANDARD_ROLL", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    this.STANDARD_ROLL = v;
+  }
+
+  /**
+   * @deprecated Use {@link STANDARD_ROLL} instead.
+   */
+  static get standardRoll() {
+    foundry.utils.logCompatibilityWarning("D20RollPF.standardRoll is deprecated in favor of D20RollPF.STANDARD_ROLL", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.STANDARD_ROLL;
+  }
 
   /**
    * @param {string} formula - The roll formula to parse
@@ -29,7 +55,7 @@ export class D20RollPF extends RollPF {
    */
   constructor(formula, data, options = {}, context = {}) {
     super(formula, data, options);
-    this.options = foundry.utils.mergeObject(this.constructor.defaultOptions, options);
+    this.options = foundry.utils.mergeObject(this.constructor.DEFAULT_OPTIONS, options, { inplace: false });
 
     // Cleanup redundant options
     if (!Number.isFinite(this.options.critical)) delete this.options.critical;
@@ -47,6 +73,8 @@ export class D20RollPF extends RollPF {
   /**
    * Reset base check
    *
+   * @hidden
+   * @internal
    * @protected
    */
   _resetCheck() {
@@ -63,6 +91,7 @@ export class D20RollPF extends RollPF {
   /**
    * Apply static roll, such as Take 10/20
    *
+   * @internal
    * @protected
    * @param {boolean} [force] - Ignore evaluated state of the roll and apply static roll config anyway.
    */
@@ -113,10 +142,22 @@ export class D20RollPF extends RollPF {
   /**
    * Default options for D20Rolls
    *
+   * @hidden
+   * @internal
+   * @protected
    * @type {Partial<D20RollOptions>}
    */
+  static DEFAULT_OPTIONS = {
+    critical: 20,
+  };
+
   static get defaultOptions() {
-    return { critical: 20 };
+    foundry.utils.logCompatibilityWarning("D20RollPF.defaultOptions is deprecated in favor of D20RollPF.DEFAULT_OPTIONS", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return foundry.utils.deepClone(this.DEFAULT_OPTIONS);
   }
 
   /**
@@ -130,10 +171,11 @@ export class D20RollPF extends RollPF {
   /**
    * The default handlebars template used to render the roll's chat message
    *
-   * @readonly
+   * @hidden
+   * @category Foundry API
    * @type {string}
    */
-  static CHAT_TEMPLATE = "systems/pf1/templates/chat/roll-ext.hbs";
+  static CHAT_TEMPLATE = /** @type {const} */ ("systems/pf1/templates/chat/roll-ext.hbs");
 
   /**
    * Static roll results
@@ -160,6 +202,8 @@ export class D20RollPF extends RollPF {
   /**
    * Is this a proper check?
    *
+   * If not, there's no base d20 roll.
+   *
    * @type {boolean}
    */
   get isCheck() {
@@ -167,7 +211,10 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Is this roll a critical success? Returns undefined if roll isn't evaluated.
+   * Is this roll a critical success?
+   *
+   * @remarks
+   * - Returns `undefined` if roll isn't evaluated.
    *
    * @type {boolean | void}
    */
@@ -178,7 +225,10 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Is this roll a natural 20? Returns undefined if roll isn't evaluated.
+   * Is this roll a natural 20?
+   *
+   * @remarks
+   * - Returns `undefined` if roll isn't evaluated.
    *
    * @type {boolean | void}
    */
@@ -188,7 +238,10 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Is this roll a natural 1? Returns undefined if roll isn't evaluated.
+   * Is this roll a natural 1?
+   *
+   * @remarks
+   * - Returns `undefined` if roll isn't evaluated.
    *
    * @type {boolean | void}
    */
@@ -210,7 +263,7 @@ export class D20RollPF extends RollPF {
    * Is this roll a success against its DC?
    *
    * @remarks
-   * - Returns undefined if no DC is known or if the roll is not evaluated yet.
+   * - Returns `undefined` if no DC is known or if the roll is not evaluated yet.
    *
    * @type {boolean | void}
    */
@@ -225,7 +278,7 @@ export class D20RollPF extends RollPF {
    * Is this roll a failure against its DC?
    *
    * @remarks
-   * - Returns undefined if no DC is known or if the roll is not evaluated yet.
+   * - Returns `undefined` if no DC is known or if the roll is not evaluated yet.
    *
    * @type {boolean | void}
    */
@@ -267,6 +320,10 @@ export class D20RollPF extends RollPF {
   /**
    * Is this roll a misfire.
    *
+   * @remarks
+   * - Requires `options.misfire` to be defined.
+   * - Returns `undefined` if roll is not yet evaluated.
+   *
    * @type {boolean | void}
    */
   get isMisfire() {
@@ -275,7 +332,10 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Natural roll value. Undefined if the roll isn't evaluated.
+   * Natural roll value.
+   *
+   * @remarks
+   * - Returns `undefined` if the roll isn't evaluated.
    *
    * @type {number | void}
    */
@@ -317,11 +377,14 @@ export class D20RollPF extends RollPF {
    * @type {boolean}
    */
   get isNormal() {
-    return this.d20.expression === this.constructor.standardRoll;
+    return this.d20.expression === this.constructor.STANDARD_ROLL;
   }
 
   /**
-   * Modifier on the roll besides natural roll. Undefined if the roll isn't evaluated.
+   * Modifier on the roll besides natural roll.
+   *
+   * @remarks
+   * - Returns `undefined` if the roll isn't evaluated.
    *
    * @type {number | void}
    */
@@ -393,20 +456,6 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * Converts form element to object
-   *
-   * @protected
-   * @param {HTMLFormElement} html
-   * @param {string} [d20] - d20 override
-   * @returns {object} - Expanded form data
-   */
-  _getFormData(html, d20) {
-    const formData = foundry.utils.expandObject(new foundry.applications.ux.FormDataExtended(html).object);
-    if (d20) formData.d20 = d20;
-    return formData;
-  }
-
-  /**
    * Process user's input from the dialog and apply it to the roll and its options.
    *
    * @protected
@@ -460,6 +509,7 @@ export class D20RollPF extends RollPF {
     // Apply action-based DC if no custom DC is present
     else if (!haveDC) this.options.dc = this.action?.evaluateDC(this.data)?.total;
 
+    /** @hidden */
     this._formula = this.constructor.getFormula(this.terms);
   }
 
@@ -516,6 +566,9 @@ export class D20RollPF extends RollPF {
    * Transform this roll into a `ChatMessage` displaying the result.
    * This function can either create a `ChatMessage` (by default) or return the data object that would be used to create one.
    *
+   * @override
+   * @hidden
+   * @category Foundry API
    * @param {object} messageData - The data object to use when creating the message
    * @param {pf1.dice.D20RollChatOptions} options - Additional options which configure how the message is created
    * @returns {Promise<pf1.documents.ChatMessagePF | object>} The created ChatMessage document, or the object of data that would be used to create one
@@ -628,14 +681,22 @@ export class D20RollPF extends RollPF {
     }
   }
 
-  /** @inheritDoc */
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   async _evaluate(options) {
     this._applyStaticRoll(true);
     await super._evaluate(options);
     return this;
   }
 
-  /** @inheritDoc */
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   _evaluateSync(options) {
     this._applyStaticRoll(true);
     super._evaluateSync(options);
@@ -643,16 +704,24 @@ export class D20RollPF extends RollPF {
   }
 
   /**
+   * @hidden
    * @internal
    * @param {string} bonus
    */
-  addBonus(bonus) {
+  _addBonus(bonus) {
     const bonusTerms = this.constructor.parse(String(bonus), this.data);
     if (bonusTerms[0].operator !== "+") bonusTerms.unshift(new foundry.dice.terms.OperatorTerm({ operator: "+" }));
     this.terms.push(...bonusTerms);
+
+    /** @hidden */
     this._formula = this.constructor.getFormula(this.terms);
   }
 
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   async getTooltip() {
     const d20 = this.d20;
     if (d20?.constructor.name === "Die") {
@@ -691,7 +760,7 @@ export async function d20Roll(options = {}) {
     noSound = false,
     flavor = "",
     parts = [],
-    dice = pf1.dice.D20RollPF.standardRoll,
+    dice = pf1.dice.D20RollPF.STANDARD_ROLL,
     rollData = {},
     subject,
     speaker,
@@ -720,7 +789,7 @@ export async function d20Roll(options = {}) {
     bonus = formData.bonus;
   }
 
-  if (bonus) roll.addBonus(bonus);
+  if (bonus) roll._addBonus(bonus);
 
   if (pf1.utils.internal.callOldHook("pf1PreD20Roll", "pf1.roll.d20.configure", true, roll, options) === false) return null;
   if (Hooks.call("pf1.roll.d20.configure", roll, options) === false) return null;
