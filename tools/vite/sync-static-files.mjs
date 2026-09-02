@@ -1,11 +1,18 @@
 /**
  * Copy static files to reduce need for full rebuild.
+ *
+ * Hot reload system.json
+ *
+ * Copy other files only on build
  */
 
+import pc from "picocolors";
 import fs from "node:fs";
 import path from "node:path/posix";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 import { copyFile, serializeError } from "../lib.mjs";
+
+const COPY_FILES = /** @type {const} */ (["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt"]);
 
 /**
  * A plugin that watches the `publicDir` for changes to system.json and other static files.
@@ -22,27 +29,33 @@ export default function syncStaticFiles() {
   /** @type {import ("vite").ViteDevServer} */
   let server;
 
+  let isBuild = false;
+
   return {
     name: "sync-static-files",
-    apply: "serve",
 
     configResolved(resolvedConfig) {
       logger = new ViteLoggerPF(resolvedConfig.logger);
       config = resolvedConfig;
+      isBuild = resolvedConfig.command === "build";
     },
 
     configureServer(resolvedServer) {
       server = resolvedServer;
     },
 
+    /**
+     * Hot reload `system.json`
+     *
+     * @param ctx
+     */
     async handleHotUpdate(ctx) {
-      // watcher = new Watcher("public", /(system|template)\.json$/i, { signal: ac.signal });
+      if (!ctx.file.endsWith("system.json")) return;
       if (!ctx.file.startsWith(config.publicDir)) return;
-      if (!/(system|template)\.json$/i.test(ctx.file)) return;
 
       try {
         JSON.parse(await fs.promises.readFile(ctx.file)); // Attempt to read and parse to detect errors
-        await copyFile(ctx.file, path.basename(ctx.file), { logger, outDir: config.build.outDir });
+        await copyFile(ctx.file, path.basename(ctx.file), { logger, outDir: config.build.outDir, verbosity: 1 });
       }
       catch (err) {
         logger.error(err);
@@ -50,7 +63,23 @@ export default function syncStaticFiles() {
       }
     },
 
-    buildEnd() {
+    /**
+     * Copy other {@link COPY_FILES} on build.
+     */
+    async writeBundle() {
+      if (!isBuild) return;
+      const t0 = performance.now();
+
+      for (const f of COPY_FILES) {
+        await copyFile(f, f, { logger, outDir: config.build.outDir, verbosity: 1 });
+      }
+
+      const t1 = performance.now();
+      const t = Math.floor((t1 - t0) * 10) / 10;
+      logger.info("Synced static files", pc.dim(`(in ${t} ms)`));
+    },
+
+    closeBundle() {
       logger = undefined;
       server = undefined;
     },

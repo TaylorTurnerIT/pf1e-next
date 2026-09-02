@@ -50,8 +50,9 @@ export class ViteLoggerPF {
    * @param {string} message - message to be logged
    * @returns {void}
    */
-  info(message) {
-    this.logger.info(`${this.constructor.prefix()} ${message}`);
+  info(...message) {
+    message.unshift(this.constructor.prefix());
+    this.logger.info(message.join(" "));
   }
 
   /**
@@ -60,8 +61,9 @@ export class ViteLoggerPF {
    * @param {string} message - message to be logged
    * @returns {void}
    */
-  warn(message) {
-    this.logger.warn(`${this.constructor.prefix(pc.yellow)} ${message}`);
+  warn(...message) {
+    message.unshift(this.constructor.prefix(pc.yellow));
+    this.logger.warn(message.join(" "));
   }
 
   /**
@@ -70,7 +72,8 @@ export class ViteLoggerPF {
    * @param {string} message - message to be logged
    * @returns {void}
    */
-  error(message) {
-    this.logger.error(`${this.constructor.prefix(pc.red)} ${message}`);
+  error(...message) {
+    message.unshift(this.constructor.prefix(pc.red));
+    this.logger.error(message.join(" "));
   }
 }

@@ -10,7 +10,7 @@ import { ViteLoggerPF } from "../vite-logger.mjs";
 import { readdir, copyFile, serializeError } from "../lib.mjs";
 
 /**
- * A plugin that watches the `publicDir` for changes to `.hbs` files, triggering a hot reload within Foundry
+ * A plugin that watches the `/lang` folder for changes in `.json` files, triggering a hot reload within Foundry.
  *
  * @returns {import("vite").Plugin}
  */
@@ -65,10 +65,10 @@ export default function langCopy() {
       const file = ctx.file.split("/lang/").pop();
       const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
 
-      logger.info(`Hot-reloading i18n: ${file}`);
+      logger.info(`Hot-reloading i18n: ${pc.dim("lang/")}${pc.bold(file)}`);
       try {
         hotReload(path.basename(file, ".json"), file, JSON.parse(content));
-        await copyFile(ctx.file, file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false });
+        await copyFile(ctx.file, file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbosity: 0 });
       }
       catch (err) {
         server.ws.send({ type: "custom", event: "hotReload:error", data: { category: "i18n", error: serializeError(err), file } });
@@ -84,13 +84,13 @@ export default function langCopy() {
       // CC to public dir since Vite serves it from there
       await Promise.all(
         files.map((file) =>
-          copyFile(path.join("lang", file), file, { logger, outDir: OUT_DIR, cc: PUBLIC_DIR, verbose: false }),
+          copyFile(path.join("lang", file), file, { logger, outDir: PUBLIC_DIR, verbosity: 0 }),
         ),
       );
 
       const t1 = performance.now();
       const t = Math.floor((t1 - t0) * 10) / 10;
-      logger.info(`Synced ${pc.bold("lang")}${pc.dim("/**")}` + pc.dim(` (${t} ms)`));
+      logger.info(`Synced ${pc.bold("lang")}${pc.dim("/**")}` + pc.dim(` (in ${t} ms)`));
     },
 
     buildEnd() {

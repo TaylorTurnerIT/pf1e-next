@@ -920,7 +920,7 @@ async function compilePacks(packs = null, { live = false, verbose = false } = {}
             throw err;
           }
 
-          task.title = `Compiled ${pc.cyan(pack)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`);
+          task.title = `Compiled ${pc.dim(dn + "/")}${pc.cyan(pack)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`);
         },
       };
     }),

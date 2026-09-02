@@ -47,6 +47,9 @@ function hotReload(_code) {
 
 let DEV_MODE = false;
 
+/**
+ * @param {boolean} [devMode=true] - Hot reload
+ */
 async function rebuildCSS(devMode = true) {
   if (!logger) return;
 
@@ -57,7 +60,7 @@ async function rebuildCSS(devMode = true) {
 
     const { css, map } = bundleCSS();
 
-    // Write to dist
+    // Write to dist and public
     await Promise.all([
       writeFile(DIST_OUT, css),
       writeFile(`${DIST_OUT}.map`, map),

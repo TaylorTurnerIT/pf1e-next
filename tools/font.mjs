@@ -108,7 +108,7 @@ try {
   await generateFont();
   const t1 = performance.now();
   const t = Math.floor((t1 - t0) * 10) / 10;
-  logger.info(`Generated ${pc.dim(FONT_DIR + "/")}${pc.bold(path.basename(FONT_FILE_NAME))}` + pc.dim(` (${t} ms)`));
+  logger.info(`Generated ${pc.dim(FONT_DIR + "/")}${pc.bold(path.basename(FONT_FILE_NAME))}` + pc.dim(` (in ${t} ms)`));
 }
 catch (error) {
   logger.error("Font generation failed!");

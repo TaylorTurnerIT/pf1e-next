@@ -120,11 +120,11 @@ export async function readdir(path, { recursive = false } = {}) {
  * @param {string} options.outDir - Target directory to copy to
  * @param {ViteLoggerPF} options.logger
  * @param {string} [options.cc] - Secondary target path to copy to
- * @param options.verbose
+ * @param {number} [options.verbosity] - 0 to 3
  */
-export async function copyFile(origin, target, { logger, outDir, cc, verbose = true } = {}) {
+export async function copyFile(origin, target, { logger, outDir, cc, verbosity = 1 } = {}) {
   const distributionFile = normalizePath(path.join(outDir, target));
-  if (verbose) logger.info(`Syncing ${pc.bold(target)} to /${outDir}`);
+  if (verbosity === 2) logger.info(`Syncing ${pc.bold(target)} to /${outDir}`);
 
   const copy = makeRetryFsFn(fsp.copyFile, logger);
   const mkdir = makeRetryFsFn(fsp.mkdir, logger);
@@ -132,6 +132,7 @@ export async function copyFile(origin, target, { logger, outDir, cc, verbose = t
   try {
     await mkdir(path.dirname(distributionFile), { recursive: true });
     await copy(origin, distributionFile);
+    if (verbosity === 1) logger.info(`Synced ${pc.bold(target)}`);
   }
   catch (err) {
     logger.error(`Failed to sync ${pc.bold(target)} to /${outDir}`);
@@ -144,6 +145,7 @@ export async function copyFile(origin, target, { logger, outDir, cc, verbose = t
       await mkdir(path.dirname(ccFile), { recursive: true });
       // logger.info(`CC ${basePath} to /${cc}`);
       await copy(origin, ccFile);
+      if (verbosity === 3) logger.info(`-> CC ${pc.bold(target)} to /${cc}`);
     }
     catch (err) {
       logger.error(`Failed to CC ${pc.bold(target)} to /${cc}`);
@@ -154,6 +156,8 @@ export async function copyFile(origin, target, { logger, outDir, cc, verbose = t
 
 export function makeRetryFsFn(fn, logger = console) {
   return async (...args) => {
+    let problemStart = null;
+
     for (let retry = 0; ; retry++) {
       try {
         await fn(...args);
@@ -164,9 +168,18 @@ export function makeRetryFsFn(fn, logger = console) {
         if (error.code === "ENOENT") throw error;
         // Problems doing file operations
         if (!["EBUSY", "EPERM"].includes(error.code) || retry >= 3) throw error;
-        logger.warn("Storage device busy, writing delayed...");
+        if (problemStart === null) {
+          logger.warn("Storage device busy, writing delayed...");
+          problemStart = performance.now();
+        }
         await sleep(200);
       }
+    }
+
+    if (Number.isFinite(problemStart)) {
+      const t0 = performance.now();
+      const t = Math.floor((t0 - problemStart) * 10) / 10;
+      logger.info("Write delay resolved", pc.dim(`(in ${t} ms)`));
     }
   };
 }

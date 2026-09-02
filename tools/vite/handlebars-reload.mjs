@@ -1,3 +1,4 @@
+import pc from "picocolors";
 import fsp from "node:fs/promises";
 import { ViteLoggerPF } from "../vite-logger.mjs";
 
@@ -43,9 +44,13 @@ export default function handlebarsReload() {
     const content = await fsp.readFile(ctx.file, { encoding: "utf8" });
     queue.set(file, content);
 
-    logger.info(`Hot-reloading HBS: ${file}`);
+    const parts = file.split("/");
+    const root = parts.shift();
+    const filepath = parts.join("/");
+
+    logger.info(`Hot-reloading HBS: ${pc.dim(root + "/")}${pc.bold(filepath)}`);
     delayedReload();
-    await copyFile(ctx.file, file, { logger, outDir: config.build.outDir, verbose: false });
+    await copyFile(ctx.file, file, { logger, outDir: config.build.outDir, verbosity: 0 });
   }
 
   return {

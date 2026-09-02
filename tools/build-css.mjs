@@ -51,5 +51,5 @@ if (import.meta.main) {
 
   const t1 = performance.now();
   const t = Math.floor((t1 - t0) * 10) / 10;
-  log.info(`Bundled ${pc.bold(FILE)}` + pc.dim(` (${t} ms)`));
+  log.info(`Bundled ${pc.bold(FILE)}` + pc.dim(` (in ${t} ms)`));
 }

@@ -1,10 +1,7 @@
-import path from "node:path/posix";
 import process from "node:process";
-import { normalizePath } from "vite";
 
 import { defineConfig } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
-import { copy } from "@guanghechen/rollup-plugin-copy";
 
 import { resolveUrl, FOUNDRY_CONFIG } from "./tools/foundry-config.mjs";
 import handlebarsReload from "./tools/vite/handlebars-reload.mjs";
@@ -12,8 +9,6 @@ import syncStaticFiles from "./tools/vite/sync-static-files.mjs";
 import restartAfterSleep from "./tools/vite/restart-after-sleep.mjs";
 import bundleCSS from "./tools/vite/bundle-css.mjs";
 import langCopy from "./tools/vite/lang-copy.mjs";
-
-const COPY_FILES = ["CREDITS.md", "LICENSE.txt", "CHANGELOG.md", "OGL.txt", "lang"];
 
 // eslint-disable-next-line no-unused-vars
 const config = defineConfig(({ command, mode }) => {
@@ -90,11 +85,10 @@ const config = defineConfig(({ command, mode }) => {
         // Run only in production builds
         apply: (config, { command, mode }) => command === "build" && mode === "production",
       },
-      copy({ targets: [{ src: COPY_FILES, dest: normalizePath(path.resolve("dist")) }], hook: "writeBundle" }),
-      langCopy(),
       bundleCSS(),
-      handlebarsReload(),
+      langCopy(),
       syncStaticFiles(),
+      handlebarsReload(),
       restartAfterSleep(),
     ],
   };
