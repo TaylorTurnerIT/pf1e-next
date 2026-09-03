@@ -291,12 +291,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const actor = this.actor,
       system = actor.system;
 
+    const editable = this.isEditable;
+
     const context = {
       ...(await super._prepareContext(options)),
       notifications: [],
-      locked: this.isLocked,
-      edit: this.isEdit,
-      play: this.isPlay,
+      locked: !editable,
+      edit: editable && this.isEdit,
+      play: editable && this.isPlay,
       actor: actor,
       document: actor,
       system,
@@ -4178,12 +4180,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   #EDIT = false;
 
   get isEdit() {
-    if (this.isLocked) return false;
+    if (!this.isEditable) return false;
     return this.#EDIT === true;
   }
 
   get isPlay() {
-    if (this.isLocked) return false;
+    if (!this.isEditable) return false;
     return this.#EDIT === false;
   }
 
@@ -4232,7 +4234,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @returns {SheetMode}
    */
   get mode() {
-    if (this.isLocked) {
+    if (!this.isEditable) {
       return "locked";
     }
     else if (this.isView) {
