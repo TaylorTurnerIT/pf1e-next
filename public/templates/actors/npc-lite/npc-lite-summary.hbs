@@ -137,7 +137,7 @@
     <div class="info-box attribute">
       <h5>{{localize "PF1.Size"}}</h5>
       <div class="value">
-        <select name="system.traits.size" class="live" {{disabled @root.play}}>
+        <select name="system.traits.size" class="live" {{disabled (not @root.edit)}}>
           {{selectOptions config.actorSizes selected=system.traits.size.base}}
         </select>
       </div>
@@ -147,7 +147,7 @@
     <div class="info-box attribute">
       <h5>{{localize "PF1.Stature.Label"}}</h5>
       <div class="value">
-        <select name="system.traits.stature" class="live" {{disabled @root.play}}>
+        <select name="system.traits.stature" class="live" {{disabled (not @root.edit)}}>
           {{selectOptions config.actorStatures selected=system.traits.stature}}
         </select>
       </div>

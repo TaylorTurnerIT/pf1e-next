@@ -17,7 +17,7 @@
     {{/if}}
   </div>
 
-  <a class="action roll {{#if @root.edit}}disabled{{/if}}" {{#if @root.play}}data-action="rollSkill"{{/if}} data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
+  <a class="action roll {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="rollSkill"{{/if}} data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
     <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
   </a>
 
@@ -31,14 +31,14 @@
   </label>
   <label class="checkbox skill-acp" data-tooltip="PF1.ACP.Label">
     <abbr>{{localize "PF1.ACP.Abbr"}}</abbr>
-    <input type="checkbox" name="system.skills.{{path}}.acp" {{disabled @root.play}} {{checked acp}}>
+    <input type="checkbox" name="system.skills.{{path}}.acp" {{disabled (not @root.edit)}} {{checked acp}}>
   </label>
   <label class="checkbox skill-rt" data-tooltip="PF1.RTTooltip">
     <abbr>{{localize "PF1.RT"}}</abbr>
-    <input type="checkbox" name="system.skills.{{path}}.rt" {{disabled @root.play}} {{checked rt}}>
+    <input type="checkbox" name="system.skills.{{path}}.rt" {{disabled (not @root.edit)}} {{checked rt}}>
   </label>
   <div class="skill-ability">
-    <select class="skill-ability" name="system.skills.{{path}}.ability" {{disabled @root.play}}>
+    <select class="skill-ability" name="system.skills.{{path}}.ability" {{disabled (not @root.edit)}}>
       {{selectOptions @root.config.abilitiesShort selected=ability blank=""}}
     </select>
   </div>

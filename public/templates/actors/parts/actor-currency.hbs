@@ -5,7 +5,10 @@
     <li class="denomination currency-{{@key}} draggable" data-denomination="{{@key}}">
       <label>{{label}}</label>
       <span class="text-box direct allow-relative" name="system.currency.{{@key}}" data-dtype="Number">{{#if value}}{{value}}{{/if}}</span>
-      <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.Currency.Convert"><i class="fa-solid fa-long-arrow-alt-left" inert></i></a>
+      <a class="convert-currency {{#unless @root.editable}}disabled{{/unless}}"
+        {{#if @root.editable}}data-action="convertCurrency"{{/if}} data-type="{{@key}}" data-category="currency" data-tooltip="PF1.Currency.Convert">
+        <i class="fa-solid fa-long-arrow-alt-left" inert></i>
+      </a>
     </li>
     {{/each}}
   </ol>
@@ -16,7 +19,11 @@
     <li class="denomination draggable currency-{{@key}} alt-currency" data-denomination="{{@key}}">
       <label>{{label}}</label>
       <span class="text-box direct allow-relative" name="system.altCurrency.{{@key}}" data-dtype="Number">{{#if alt}}{{alt}}{{/if}}</span>
-      <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="altCurrency" data-tooltip="PF1.Currency.Convert"><i class="fa-solid fa-long-arrow-alt-left" inert></i></a>
+      <a class="convert-currency {{#unless @root.editable}}disabled{{/unless}}"
+        {{#if @root.editable}}data-action="convertCurrency"{{/if}}
+        data-type="{{@key}}" data-category="altCurrency" data-tooltip="PF1.Currency.Convert">
+        <i class="fa-solid fa-long-arrow-alt-left" inert></i>
+      </a>
     </li>
     {{/each}}
   </ol>

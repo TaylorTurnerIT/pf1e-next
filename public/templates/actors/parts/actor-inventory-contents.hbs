@@ -64,7 +64,7 @@
           <div class="item-action">
             {{#unless (or (not showIdentified) disabled)}}
             {{#if hasAction}}
-            <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem" data-tooltip="PF1.Use.Item.Generic">
+            <a class="item-control item-action action roll {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="useItem"{{/if}} data-tooltip="PF1.Use.Item.Generic">
               <i class="fa-solid fa-dice-d20" inert></i>
             </a>
             {{/if}}

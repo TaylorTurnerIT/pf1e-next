@@ -294,6 +294,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const context = {
       ...(await super._prepareContext(options)),
       notifications: [],
+      locked: this.isLocked,
       edit: this.isEdit,
       play: this.isPlay,
       actor: actor,
@@ -4177,10 +4178,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   #EDIT = false;
 
   get isEdit() {
+    if (this.isLocked) return false;
     return this.#EDIT === true;
   }
 
   get isPlay() {
+    if (this.isLocked) return false;
     return this.#EDIT === false;
   }
 

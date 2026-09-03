@@ -10,7 +10,7 @@
   <div class="info-box size" data-tooltip-extended="size">
     <h5>{{localize "PF1.Size"}}</h5>
     <span class="value">
-      <select name="system.traits.size" class="live" {{disabled @root.play}}>
+      <select name="system.traits.size" class="live" {{disabled (not @root.edit)}}>
         {{selectOptions config.actorSizes selected=system.traits.size.base}}
       </select>
     </span>
@@ -19,7 +19,7 @@
   <div class="info-box stature" data-tooltip-extended="stature">
     <h5>{{localize "PF1.Stature.Label"}}</h5>
     <span class="value">
-      <select name="system.traits.stature" class="live" {{disabled @root.play}}>
+      <select name="system.traits.stature" class="live" {{disabled (not @root.edit)}}>
         {{selectOptions config.actorStatures selected=system.traits.stature}}
       </select>
     </span>
@@ -28,7 +28,7 @@
   <div class="info-box age-category" data-tooltip-extended="age-category">
     <h5>{{localize "PF1.AgeCategory.Base"}}</h5>
     <span class="value">
-      <select name="system.traits.ageCategory" class="live" {{disabled @root.play}}>
+      <select name="system.traits.ageCategory" class="live" {{disabled (not @root.edit)}}>
         {{selectOptions config.ageCategories selected=system.traits.ageCategory.base labelAttr="label"}}
       </select>
     </span>
@@ -47,7 +47,11 @@
         {{/each}}
       </ul>
     </div>
-    <a class="trait-control senses-selector" data-action="editSenses"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="controls">
+      <a class="trait-control senses-selector" {{#unless locked}}data-action="editSenses"{{/unless}}>
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+    </div>
   </li>
 
   <li class="trait aura {{#unless system.traits.aura.custom}}inactive{{/unless}}" data-tooltip-extended="aura">
@@ -82,7 +86,12 @@
       {{/each}}
       </ul>
     </div>
-    <a class="trait-control resistance-selector" data-action="editResistances" data-for="system.traits.eres" data-options="eres"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="controls">
+      <a class="trait-control resistance-selector" {{#unless locked}}data-action="editResistances"{{/unless}}
+        data-for="system.traits.eres" data-options="eres">
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+    </div>
   </li>
 
   <li class="trait damage-reduction {{#unless system.traits.dr}}inactive{{/unless}}" data-tooltip-extended="damageReduction">
@@ -96,7 +105,12 @@
         {{/each}}
       </ul>
     </div>
-    <a class="trait-control resistance-selector" data-action="editResistances" data-for="system.traits.dr" data-options="dr"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="controls">
+      <a class="trait-control resistance-selector" {{#unless locked}}data-action="editResistances"{{/unless}}
+        data-for="system.traits.dr" data-options="dr">
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+    </div>
   </li>
 
   <li class="trait damage-immunity {{traits.di.cssClass}}" data-tooltip-extended="damageImmunity">
@@ -110,7 +124,12 @@
       {{/each}}
       </ul>
     </div>
-    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.di" data-title="PF1.DamImm" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="controls">
+      <a class="trait-control trait-selector" {{#unless locked}}data-action="editTraits"{{/unless}}
+        data-for="system.traits.di" data-title="PF1.DamImm" data-options="damageTypes" data-resist="true">
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+    </div>
   </li>
 
   <li class="trait hardness {{#unless system.traits.hardness}}inactive{{/unless}}" data-tooltip-extended="hardness">
@@ -131,7 +150,12 @@
       {{/each}}
       </ul>
     </div>
-    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.dv" data-title="PF1.DamVuln" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="controls">
+      <a class="trait-control trait-selector" {{#unless locked}}data-action="editTraits"{{/unless}}
+        data-for="system.traits.dv" data-title="PF1.DamVuln" data-options="damageTypes">
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+    </div>
   </li>
 
   <li class="trait condition-resistance {{#unless system.traits.cres}}inactive{{/unless}}" data-tooltip-extended="conditionResistance">
@@ -152,7 +176,12 @@
       {{/each}}
       </ul>
     </div>
-    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.ci" data-title="PF1.ConImm" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="controls">
+      <a class="trait-control trait-selector" {{#unless locked}}data-action="editTraits"{{/unless}}
+        data-for="system.traits.ci" data-title="PF1.ConImm" data-options="conditionTypes">
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+    </div>
   </li>
 
   <li class="trait language {{traits.languages.cssClass}}" data-tooltip-extended="proficiency.language">
@@ -166,7 +195,12 @@
       {{/each}}
       </ul>
     </div>
-    <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.languages" data-title="PF1.Languages" data-options="languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <div class="controls">
+      <a class="trait-control trait-selector" {{#unless locked}}data-action="editTraits"{{/unless}} data-for="system.traits.languages"
+        data-title="PF1.Languages" data-options="languages">
+        <i class="fa-solid fa-edit fa-fw" inert></i>
+      </a>
+    </div>
   </li>
 
   {{#if hasProficiencies}}
@@ -181,7 +215,12 @@
         {{/each}}
         </ul>
       </div>
-      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.weaponProf" data-title="PF1.Proficiency.Weapon.many" data-options="weaponProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <div class="controls">
+        <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.weaponProf"
+          data-title="PF1.Proficiency.Weapon.many" data-options="weaponProficiencies">
+          <i class="fa-solid fa-edit fa-fw" inert></i>
+        </a>
+      </div>
     </li>
 
     <li class="trait armor-proficiency {{traits.armorProf.cssClass}}" data-tooltip-extended="proficiency.armor">
@@ -195,7 +234,12 @@
         {{/each}}
         </ul>
       </div>
-      <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.armorProf" data-title="PF1.Proficiency.Armor.many" data-options="armorProficiencies"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <div class="controls">
+        <a class="trait-control trait-selector" data-action="editTraits" data-for="system.traits.armorProf"
+          data-title="PF1.Proficiency.Armor.many" data-options="armorProficiencies">
+          <i class="fa-solid fa-edit fa-fw" inert></i>
+        </a>
+      </div>
     </li>
   {{/if}}
 
@@ -204,7 +248,7 @@
     <div class="trait-fields">
       <label class="checkbox">
         <input type="checkbox" name="system.attributes.quadruped"
-          class="live" {{disabled @root.play}}
+          class="live" {{disabled (not @root.edit)}}
           {{checked system.attributes.quadruped}}>
       </label>
     </div>

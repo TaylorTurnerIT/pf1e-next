@@ -31,11 +31,11 @@
     {{!-- Type --}}
     <div class="info-box type">
       <h5>{{localize "PF1.Type"}}</h5>
-      <select name="system.type" class="live" {{disabled @root.play}}>
+      <select name="system.type" class="live" {{disabled (not @root.edit)}}>
         {{selectOptions trapTypes selected=system.type}}
       </select>
       <label class="checkbox" data-tooltip="PF1.Trap.Tooltips.Technology">
-        <input type="checkbox" name="system.technology" {{checked system.technology}} {{disabled @root.play}}>
+        <input type="checkbox" name="system.technology" {{checked system.technology}} {{disabled (not @root.edit)}}>
         {{localize "PF1.Trap.Labels.Technology"}}
       </label>
     </div>
@@ -67,7 +67,7 @@
       <div class="info-box trigger">
         <h5>{{localize "PF1.Trigger"}}
           {{#if hasPerceptionTrigger}}(
-            <a class="perception-check {{#if @root.edit}}disabled{{/if}}" {{#if @root.play}}data-action="rollPerception"{{/if}}>
+            <a class="perception-check {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="rollPerception"{{/if}}>
             {{localize "PF1.Skills.per"}}
             <i class="fa-solid fa-dice-d20"></i>
             {{numberFormat perception decimals=0 sign=true}}
@@ -75,7 +75,7 @@
           ){{/if}}
         </h5>
         <div class="flexrow effect-details">
-          <select name="system.trigger.type" data-tooltip="PF1.Trap.Tooltips.Trigger.Type" class="live" {{disabled @root.play}}>
+          <select name="system.trigger.type" data-tooltip="PF1.Trap.Tooltips.Trigger.Type" class="live" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.traps.trigger selected=system.trigger.type blank=(localize "PF1.None")}}
           </select>
           <select name="system.trigger.vision" data-tooltip="PF1.Trap.Tooltips.Vision"
@@ -98,9 +98,9 @@
         <h5>{{localize "PF1.Duration"}}</h5>
         <div class="flexrow">
           <input class="{{#if (eq system.duration.units "spec")}}text-input{{else}}formula{{/if}}" type="text"
-            name="system.duration.value" value="{{system.duration.value}}" {{disabled @root.play}}
+            name="system.duration.value" value="{{system.duration.value}}" {{disabled (not @root.edit)}}
             placeholder="{{localize "PF1.Formula"}}">
-          <select name="system.duration.units" class="live" {{disabled @root.play}}>
+          <select name="system.duration.units" class="live" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.timePeriods selected=system.duration.units blank=""}}
           </select>
         </div>
@@ -111,7 +111,7 @@
         <div class="info-box reset">
           <h5>{{localize "PF1.Reset"}}</h5>
           <div class="flexrow">
-            <select name="system.reset.type" data-tooltip="PF1.Trap.Tooltips.Reset.Type" class="live" {{disabled @root.play}}>
+            <select name="system.reset.type" data-tooltip="PF1.Trap.Tooltips.Reset.Type" class="live" {{disabled (not @root.edit)}}>
               {{selectOptions config.traps.reset selected=system.reset.type blank=(localize "PF1.None")}}
             </select>
 
@@ -127,7 +127,7 @@
         {{!-- Bypass --}}
         <div class="info-box bypass">
           <h5>{{localize "PF1.Trap.Labels.Bypass"}}</h5>
-          <select name="system.bypass" data-tooltip="PF1.Trap.Tooltips.Bypass" class="live" {{disabled @root.play}}>
+          <select name="system.bypass" data-tooltip="PF1.Trap.Tooltips.Bypass" class="live" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.traps.bypass selected=system.bypass blank=(localize "PF1.None")}}
           </select>
         </div>

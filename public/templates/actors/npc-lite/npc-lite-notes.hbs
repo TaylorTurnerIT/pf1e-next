@@ -1,6 +1,6 @@
 <section class="tab notes flexcol {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
   <div class="primary-content">
-    {{formInput @root.schema.fields.details.fields.notes.fields.value value=system.details.notes.value enriched=notesHTML toggled=true}}
+    {{formInput @root.schema.fields.details.fields.notes.fields.value value=system.details.notes.value enriched=notesHTML toggled=true disabled=(not @root.editable)}}
   </div>
 
   {{#if magicItems}}

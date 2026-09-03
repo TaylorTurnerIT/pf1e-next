@@ -6,9 +6,7 @@
   </datalist>
   <ol class="entries">
     <li class="header">
-      {{#if @root.editable}}
-      <div class="drag-control"></div>
-      {{/if}}
+      <div class="drag-control">&nbsp;</div>
       <div>
         <h4>{{localize "PF1.Application.DamageResistanceSelector.DamageAmount"}}</h4>
       </div>
@@ -25,11 +23,10 @@
 
     {{#each entries}}
       <li class="resistance-entry" data-entry="{{@index}}">
-        {{#if @root.editable}}
-        <div class="drag-control draggable">
+        <div class="drag-control {{#if @root.editable}}draggable{{/if}}">
           <i class="fa-solid fa-bars" inert></i>
         </div>
-        {{/if}}
+
         <div>
           <input type="text" class="formula" data-key="formula" value="{{formula}}"
             name="entries.{{@index}}.formula" placeholder="0">

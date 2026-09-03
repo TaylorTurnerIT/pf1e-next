@@ -110,8 +110,6 @@ export class NPCLiteSheetPF extends NPCSheetPF {
   }
 
   _prepareItems(context, options) {
-    super._prepareItems(context);
-
     const attackSections = Object.values(pf1.config.sheetSections.combatlite)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);

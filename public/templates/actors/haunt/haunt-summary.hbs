@@ -70,7 +70,7 @@
         <div class="info-box">
           <h5>{{localize "PF1.Haunt.Shape"}}</h5>
           <span class="value">
-            <select name="system.details.area.type" class="area-type live" {{disabled @root.play}}>
+            <select name="system.details.area.type" class="area-type live" {{disabled (not @root.edit)}}>
               {{selectOptions choices.templateTypes selected=system.details.area.type blank="" localize=true}}
             </select>
           </span>
@@ -87,7 +87,7 @@
     {{/each}}
     </ul>
     {{#if @root.edit}}
-    <a class="trait-selector" data-action="editTraits" data-for="system.templates" data-title="PF1.Template.many" data-options="hauntTemplateLabels"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" {{#if @root.edit}}data-action="editTraits"{{/if}} data-for="system.templates" data-title="PF1.Template.many" data-options="hauntTemplateLabels"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     {{/if}}
   </div>
 
@@ -135,7 +135,7 @@
         <h5>{{localize "PF1.Reset"}}</h5>
         <div class="flexrow">
           <input class="{{#if (eq system.details.reset.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.details.reset.value" value="{{system.details.reset.value}}" placeholder="{{localize "PF1.Formula"}}">
-          <select name="system.details.reset.units" class="live" {{disabled @root.play}}>
+          <select name="system.details.reset.units" class="live" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=""}}
           </select>
         </div>

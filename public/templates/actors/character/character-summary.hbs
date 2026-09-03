@@ -5,7 +5,7 @@
     <div class="flexcol basic-info">
       <div class="flexrow name-xp">
         <h1 class="char-name">
-          <input class="blended live" name="name" type="text" value="{{actor.name}}" {{disabled @root.play}}
+          <input class="blended live" name="name" type="text" value="{{actor.name}}" {{disabled (not @root.edit)}}
             placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
         </h1>
 
@@ -16,23 +16,23 @@
       <div class="character-summary flexrow">
         <div>
           <input type="text" name="system.details.gender" value="{{system.details.gender}}" class="live"
-            placeholder="{{localize "PF1.Gender"}}" data-tooltip="PF1.Gender" {{disabled @root.play}}>
+            placeholder="{{localize "PF1.Gender"}}" data-tooltip="PF1.Gender" {{disabled (not @root.edit)}}>
         </div>
         <div>
           <input type="text" name="system.details.deity" value="{{system.details.deity}}" class="live"
-            placeholder="{{localize "PF1.Deity"}}" data-tooltip="PF1.Deity" {{disabled @root.play}}>
+            placeholder="{{localize "PF1.Deity"}}" data-tooltip="PF1.Deity" {{disabled (not @root.edit)}}>
         </div>
         <div>
           <input type="text" name="system.details.age" value="{{system.details.age}}" class="live"
-            placeholder="{{localize "PF1.Age"}}" data-tooltip="PF1.Age" {{disabled @root.play}}>
+            placeholder="{{localize "PF1.Age"}}" data-tooltip="PF1.Age" {{disabled (not @root.edit)}}>
         </div>
         <div>
           <input type="text" name="system.details.height" value="{{system.details.height}}" class="live"
-            placeholder="{{localize "PF1.Height"}}" data-tooltip="PF1.Height" {{disabled @root.play}}>
+            placeholder="{{localize "PF1.Height"}}" data-tooltip="PF1.Height" {{disabled (not @root.edit)}}>
         </div>
         <div>
           <input type="text" name="system.details.weight" value="{{system.details.weight}}" class="live"
-            placeholder="{{localize "PF1.Weight.Label"}}" data-tooltip="PF1.Weight.Label" {{disabled @root.play}}>
+            placeholder="{{localize "PF1.Weight.Label"}}" data-tooltip="PF1.Weight.Label" {{disabled (not @root.edit)}}>
         </div>
 
         {{!-- Alignment --}}
@@ -213,7 +213,7 @@
         <div class="info-box maneuverability-details" data-tooltip-extended="flyManeuverability">
           <h5>{{localize "PF1.Movement.FlyManeuverability.Abbr"}}</h5>
           <span class="value">
-            <select name="system.attributes.speed.fly.maneuverability" class="live" {{disabled @root.play}}>
+            <select name="system.attributes.speed.fly.maneuverability" class="live" {{disabled (not @root.edit)}}>
               {{selectOptions config.flyManeuverabilities selected=system.attributes.speed.fly.maneuverability}}
             </select>
           </span>

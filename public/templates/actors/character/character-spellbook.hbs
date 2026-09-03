@@ -386,8 +386,8 @@
       <div class="item-detail item-actions">
         {{#if ../valid}}
         <div class="item-action">
-          <a class="item-control item-action action roll {{#if @root.edit}}disabled{{/if}}" data-action="useItem"
-            data-tooltip-html="{{localize "PF1.Use.Item.spell"}}
+          <a class="item-control item-action action roll {{#unless @root.play}}disabled{{/unless}}"
+            {{#if @root.play}}data-action="useItem"{{/if}} data-tooltip-html="{{localize "PF1.Use.Item.spell"}}
               {{#if labels.range}}<br>{{labels.range}}{{/if}}
               {{#if labels.save}}<br>{{labels.save}}{{/if}}">
             <i class="fa-solid fa-dice-d20" inert></i>

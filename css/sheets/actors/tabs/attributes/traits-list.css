@@ -35,6 +35,10 @@
     .trait-control {
       color: var(--pf1-control-color);
       font-size: var(--font-size-14);
+
+      &:not([data-action]) {
+        color: var(--color-text-subtle);
+      }
     }
 
     .traits-list {

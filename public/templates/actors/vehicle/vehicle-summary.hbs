@@ -138,12 +138,18 @@
           <h3>{{driver.name}}</h3>
           {{#if (and @root.owner @root.edit)}}
           <div class="controls">
-            <a class="edit" data-action="editDriver" data-actor-uuid="{{driver.uuid}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-            <a class="delete" data-action="removeDriver" data-actor-uuid="{{driver.uuid}}"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+            <a class="edit {{#unless @root.editable}}disabled{{/unless}}"
+              {{#if @root.editable}}data-action="editDriver"{{/if}} data-actor-uuid="{{driver.uuid}}">
+              <i class="fa-solid fa-edit fa-fw" inert></i>
+            </a>
+            <a class="delete {{#unless @root.editable}}disabled{{/unless}}"
+              {{#if @root.editable}}data-action="removeDriver"{{/if}} data-actor-uuid="{{driver.uuid}}">
+              <i class="fa-solid fa-trash fa-fw" inert></i>
+            </a>
           </div>
           {{/if}}
         {{else}}
-          {{#if (and @root.owner @root.edit)}}
+          {{#if (and @root.owner @root.editable)}}
             <button class="select-driver" type="button" data-action="selectDriver">{{localize "PF1.Vehicles.SelectDriver"}}</button>
           {{else}}
             <p>{{localize "PF1.Vehicles.WarnNoDriver"}}</p>
@@ -151,8 +157,11 @@
         {{/if}}
       </div>
       <div class="flexcol driver-skill">
-        <label {{#if @root.play}}class="rollable" data-action="rollDriverSkill"{{/if}}>{{localize "PF1.Vehicles.DriverSkill"}} (<i class="fa-solid fa-dice-d20"></i>{{numberFormat driver.skillBonus decimals=0 sign=true}})</label>
-        <select name="system.driver.skill" class="live" {{disabled @root.play}}>
+        <label {{#if @root.play}}class="rollable" data-action="rollDriverSkill"{{/if}}>
+          {{localize "PF1.Vehicles.DriverSkill"}}
+          <span class="skill-mod">({{numberFormat driver.skillBonus decimals=0 sign=true}})</span>
+        </label>
+        <select name="system.driver.skill" class="live" {{disabled (not @root.edit)}}>
           {{selectOptions driver.skills selected=system.driver.skill blank="PF1.AbilityScores.wis.Label" localize=true}}
         </select>
       </div>

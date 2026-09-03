@@ -5,14 +5,16 @@
 
   <div class="header-details flexcol">
       <h1 class="charname">
-        <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled @root.play}}
+        <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled (not @root.edit)}}
           placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
       </h1>
       <ul class="summary options">
         {{!-- Alignment --}}
         <li data-tooltip-extended="alignment" class="alignment flexrow">
           {{#if labels.alignment}}<span>{{labels.alignment}}</span>{{else}}<span class="placeholder">{{localize "PF1.Alignment"}}</span>{{/if}}
-          <a class="control alignment" data-action="selectAlignment"><i class="fa-solid fa-cog" inert></i></a>
+          <a class="control alignment {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="selectAlignment"{{/if}}>
+            <i class="fa-solid fa-cog" inert></i>
+          </a>
         </li>
         {{!-- Aura --}}
         <li class="aura">
@@ -22,9 +24,9 @@
             <label class="aura-strength">{{labels.auraStrength}}</label>
             {{/if}}
             {{#if system.details.aura.custom}}
-            <input type="text" name="system.details.aura.school" value="{{system.details.aura.school}}" class="live" {{disabled @root.play}}>
+            <input type="text" name="system.details.aura.school" value="{{system.details.aura.school}}" class="live" {{disabled (not @root.edit)}}>
             {{else}}
-            <select name="system.details.aura.school" class="live" {{disabled @root.play}}>
+            <select name="system.details.aura.school" class="live" {{disabled (not @root.edit)}}>
               {{selectOptions config.spellSchools selected=system.details.aura.school blank=(localize "PF1.None")}}
             </select>
             {{/if}}

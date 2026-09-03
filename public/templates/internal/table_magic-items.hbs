@@ -28,12 +28,9 @@
       {{#if @root.isGM}}
       <td class="identify-dc">{{identifyDC}}</td>
       <td class="controls">
-        <a class="item-control item-identify" data-action="toggleIdentified" data-tooltip="{{#if identified}}PF1.Unidentify{{else}}PF1.Identify{{/if}}">
-          {{#if identified}}
-          <i class="fa-solid fa-check" inert></i>
-          {{else}}
-          <i class="fa-solid fa-times" inert></i>
-          {{/if}}
+        <a class="item-control item-identify {{#unless @root.editable}}disabled{{/unless}}"
+          {{#if @root.editable}}data-action="toggleIdentified"{{/if}} data-tooltip="{{#if identified}}PF1.Unidentify{{else}}PF1.Identify{{/if}}">
+          <i class="fa-solid {{#if identified}}fa-check{{else}}fa-times{{/if}}" inert></i>
         </a>
       </td>
       {{/if}}
