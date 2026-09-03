@@ -1,7 +1,7 @@
 _id: Diiwu2JPIRFZvY4o
 _key: '!items!Diiwu2JPIRFZvY4o'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.367'
 folder: z5DcLuR4zJWwBb1C
 img: icons/magic/unholy/projectile-smoke-tendril-green.webp
 name: Aether Elemental School
@@ -34,21 +34,22 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.qnSivemzKLBEKfn3
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.emYKpbvyPXpLx1kw
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.khGQDuyL6TKASqYb
-      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> - telekinetic
-      projectile</li><li><strong>1st</strong> - floating disk, magic missile,
-      unseen servant</li><li><strong>2nd</strong> - ablative barrier, blur,
-      pilfering hand, spiritual weaponlife pact, protection from arrows,
-      squeeze, web, whispering wind</li><li><strong>3rd</strong> - blink,
-      ectoplasmic snare, force punch, tiny hut</li><li><strong>4th</strong> -
-      resilient sphere, spiritual ally, telekinetic charge, telekinetic
-      maneuver</li><li><strong>5th </strong>- condensed ether, ethereal
+      inline=true]</p><h3>Spells</h3><ul><li><p><strong>0</strong> - telekinetic
+      projectile</p></li><li><p><strong>1st</strong> - floating disk, magic
+      missile, unseen servant</p></li><li><p><strong>2nd</strong> - ablative
+      barrier, blur, pilfering hand, spiritual
+      weapon</p></li><li><p><strong>3rd</strong> - blink, ectoplasmic snare,
+      force punch, tiny hut</p></li><li><p><strong>4th</strong> - resilient
+      sphere, spiritual ally, telekinetic charge, telekinetic
+      maneuver</p></li><li><p><strong>5th </strong>- condensed ether, ethereal
       envelope, interposing hand, mage's faithful hound, secret chest,
-      telekinesis, wall of ectoplasm</li><li><strong>6th</strong> - animate
-      objects, enemy hammer, forceful hand, leashed
-      shackles</li><li><strong>7th</strong> - ectoplasmic eruption, ethereal
-      jaunt, grasping hand, phase door</li><li><strong>8th</strong> - clenched
-      fist, telekinetic sphere</li><li><strong>9th</strong> - etherealness,
-      telekinetic storm</li></ul>
+      telekinesis, wall of ectoplasm</p></li><li><p><strong>6th</strong> -
+      animate objects, enemy hammer, forceful hand, leashed
+      shackles</p></li><li><p><strong>7th</strong> - ectoplasmic eruption,
+      ethereal jaunt, grasping hand, phase
+      door</p></li><li><p><strong>8th</strong> - clenched fist, telekinetic
+      sphere</p></li><li><p><strong>9th</strong> - etherealness, telekinetic
+      storm</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.gRnnwz48Oz0ohI6s

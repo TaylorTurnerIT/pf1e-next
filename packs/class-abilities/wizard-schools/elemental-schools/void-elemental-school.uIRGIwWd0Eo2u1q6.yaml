@@ -1,7 +1,7 @@
 _id: uIRGIwWd0Eo2u1q6
 _key: '!items!uIRGIwWd0Eo2u1q6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.367'
 folder: z5DcLuR4zJWwBb1C
 img: icons/creatures/eyes/void-single-black-purple.webp
 name: Void Elemental School
@@ -35,22 +35,22 @@ system:
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.hsPaehLs8BaMEmcj
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.uLPfDpPNzuyiKHKU
       inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.ROJkE2g2kWfhy6TI
-      inline=true]</p><h3>Spells</h3><ul><li><strong>0</strong> -
-      guidance</li><li><strong>1st</strong> - gravity bow, keen senses, shield,
-      true strike</li><li><strong>2nd</strong> - continual flame, haunting
-      mists, invisibility, masterwork transformation, see invisibility, share
-      memorypact, protection from arrows, squeeze, web, whispering
-      wind</li><li><strong>3rd</strong> - arcane sight,
+      inline=true]</p><h3>Spells</h3><ul><li><p><strong>0</strong> -
+      guidance</p></li><li><p><strong>1st</strong> - gravity bow, keen senses,
+      shield, true strike</p></li><li><p><strong>2nd</strong> - continual flame,
+      haunting mists, invisibility, masterwork transformation, see invisibility,
+      share memory</p></li><li><p><strong>3rd</strong> - arcane sight,
       clairaudience/clairvoyance, dispel magic, nondetection, seek thoughts,
-      tapestry's embrace, twilight knife</li><li><strong>4th</strong> - minor
-      creation, moonstruck, wandering star motes</li><li><strong>5th </strong>-
-      fabricate, major creation, mind fog, telepathic bond,
-      teleport</li><li><strong>6th</strong> - dispel magic, greater, legend
-      lore, mage's lucubration, true seeing</li><li><strong>7th</strong> -
-      simulacrum, teleport, greater, vision</li><li><strong>8th</strong> - mind
-      blank, moment of prescience, orb of the void,
-      whirlwind</li><li><strong>9th</strong> - foresight, mage's disjunction,
-      time stop</li></ul>
+      tapestry's embrace, twilight knife</p></li><li><p><strong>4th</strong> -
+      minor creation, moonstruck, wandering star
+      motes</p></li><li><p><strong>5th </strong>- fabricate, major creation,
+      mind fog, telepathic bond, teleport</p></li><li><p><strong>6th</strong> -
+      dispel magic, greater, legend lore, mage's lucubration, true
+      seeing</p></li><li><p><strong>7th</strong> - simulacrum, teleport,
+      greater, vision</p></li><li><p><strong>8th</strong> - mind blank, moment
+      of prescience, orb of the void,
+      whirlwind</p></li><li><p><strong>9th</strong> - foresight, mage's
+      disjunction, time stop</p></li></ul>
   links:
     supplements:
       - uuid: Compendium.pf1.class-abilities.Item.oE3CX55WPFERgMBF
