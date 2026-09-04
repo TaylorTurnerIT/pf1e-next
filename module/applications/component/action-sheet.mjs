@@ -463,9 +463,12 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     // Key and Default ability score
     // TODO: Should be allowed for most things eventually that can be class linked and once class key ability can be configured.
     context.hasKeyAbility = this.item?.type === "spell";
-    const book = this.item.system.getSpellbook();
-    const keyAbility = book?.ability;
-    const keyAbilityLabel = pf1.config.abilities[keyAbility];
+    let keyAbility, keyAbilityLabel;
+    if (context.hasKeyAbility) {
+      const book = this.item.system.getSpellbook();
+      keyAbility = book?.ability;
+      keyAbilityLabel = pf1.config.abilities[keyAbility];
+    }
 
     context.choices.ability = {
       _key: _loc(keyAbility ? "PF1.AbilityScore.KeyRef" : "PF1.AbilityScore.Key", {
