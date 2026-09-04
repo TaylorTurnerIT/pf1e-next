@@ -1,5 +1,5 @@
 /* Enriched link */
-enriched-content > a.pf1-enriched {
+a.pf1-enriched {
   white-space: nowrap;
   word-break: break-all;
 
@@ -43,12 +43,15 @@ enriched-content > a.pf1-enriched {
 }
 
 @scope (.theme-light) to (.themed) {
-  enriched-content > a.pf1-enriched {
+  a.pf1-enriched {
     --pf1-button-bg: #ddd;
     --pf1-button-broken-bg: #ecc;
     --pf1-button-outline: color-mix(in srgb, var(--color-light-5) 60%, transparent);
 
     &.pf1-info {
+      background-color: var(--pf1-bg-dark-0);
+      text-shadow: none;
+
       > i {
         color: var(--color-dark-6);
       }
@@ -57,7 +60,7 @@ enriched-content > a.pf1-enriched {
 }
 
 @scope (.theme-dark) to (.themed) {
-  enriched-content > a.pf1-enriched {
+  a.pf1-enriched {
     --pf1-button-bg: #2e2e2e;
     --pf1-button-broken-bg: #522;
     --pf1-button-outline: var(--color-border);

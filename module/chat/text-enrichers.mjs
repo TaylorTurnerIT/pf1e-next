@@ -244,7 +244,7 @@ function parseDuration(duration) {
  */
 export function createElement({ icon, click = false, drag = false, handler, options, broken = false, aliases } = {}) {
   const a = document.createElement("a");
-  a.classList.add("pf1-enriched");
+  a.classList.add("pf1", "pf1-enriched");
   if (click || drag) a.classList.add("pf1-link");
   else a.classList.add("pf1-info");
   if (click) a.classList.add("pf1-enriched-button");
