@@ -20,17 +20,17 @@
   <h3 class="form-header">{{localize "PF1.Spellbook.one"}}</h3>
 
   {{!-- Spellbook --}}
-  {{#if owned}}
-  <div class="form-group">
-    <label>{{localize "PF1.Spellbook.one"}}</label>
-    <div class="form-fields">
-      <select name="system.spellbook">
-        {{selectOptions spellbookChoices selected=source.spellbook}}
-      </select>
+  {{#if @root.embedded}}
+    <div class="form-group">
+      <label>{{localize "PF1.Spellbook.one"}}</label>
+      <div class="form-fields">
+        <select name="system.spellbook">
+          {{selectOptions spellbookChoices selected=source.spellbook}}
+        </select>
+      </div>
     </div>
-  </div>
   {{else}}
-  <input type="hidden" name="system.spellbook" value="">
+    <input type="hidden" name="system.spellbook" value="">
   {{/if}}
 
   {{!-- Spell Level --}}

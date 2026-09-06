@@ -77,7 +77,7 @@
 
           <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
 
-          {{#if (and @root.owner @root.edit)}}
+          {{#if @root.edit}}
           <div class="item-controls">
             {{#if interface.create}}
             <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.Create.Item.Verb" data-create="{{path}}">
@@ -141,7 +141,7 @@
             {{/if}}
           </div>
 
-          {{#if (and @root.owner @root.edit)}}
+          {{#if @root.edit}}
           <div class="item-controls">
             <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
             {{#if ../interface.create}}

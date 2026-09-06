@@ -51,7 +51,7 @@
 
           {{#if @root.edit}}
           <div class="item-controls flexcol">
-            {{#if @root.owner}}
+            {{#if @root.editable}}
             {{#if race}}
             <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
             <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash" inert></i></a>
@@ -305,7 +305,7 @@
 
           {{#if @root.edit}}
           <div class="item-controls">
-            {{#if @root.owner}}
+            {{#if @root.editable}}
             <a class="item-control item-create" data-action="createItem" data-tooltip="PF1.Create.Item.Verb" data-create="{{path}}">
               <i class="fa-solid fa-plus" inert></i>
             </a>
@@ -315,7 +315,6 @@
           {{/if}}
         </li>
 
-        {{#if items.length}}
         {{#each items}}
         <li class="item flexrow {{#unless isCharged}}uncharged{{/unless}} draggable" data-item-id="{{id}}">
           <div class="item-image" data-action="displayItemCard" style='background-image: url({{img}})' data-tooltip="PF1.DisplayInChat"></div>
@@ -323,9 +322,9 @@
             <h4>{{name}}</h4>
           </div>
 
-                  <div class="context-controls">
+          <div class="context-controls">
             {{#if (or @root.levelUp xpUnbound)}}
-            <button type="button" class="level-up" data-action="levelUp" data-item-id="{{id}}">
+            <button type="button" class="level-up" data-action="levelUp" data-item-id="{{id}}" {{disabled @root.locked}}>
               <i class="fa-solid fa-angles-up"></i>
               {{localize "PF1.LevelUp.Action"}}
             </button>
@@ -341,7 +340,7 @@
             <span>{{system.level}}</span>
           </div>
 
-          {{#if (and @root.owner @root.edit)}}
+          {{#if @root.edit}}
           <div class="item-controls">
             <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit fa-fw" inert></i></a>
             <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy fa-fw" inert></i></a>
@@ -349,12 +348,11 @@
           </div>
           {{/if}}
         </li>
-        {{/each}}
         {{else}}
         <div class="charactermancer info">
           <span>{{{@root.labels.firstClass}}}</span>
         </div>
-        {{/if}}
+        {{/each}}
       </ol>
       {{/each}}
     </ol>

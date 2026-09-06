@@ -1,7 +1,7 @@
 <section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
   {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
 
-  {{#if (and owner owned)}}
+  {{#if @root.editable}}
   <div class="utility-buttons">
     <button type="button" class="create-attack" data-action="createLinkedAttack" {{disabled (not @root.editable)}}>
       <i class="fa-regular fa-square-plus" inert></i>

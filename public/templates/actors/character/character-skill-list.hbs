@@ -71,7 +71,7 @@
   {{! Add new custom skill}}
   {{#if @root.edit}}
   <div class="controls skills">
-    {{#if owner}}
+    {{#if @root.editable}}
     <a class="control skill-create" data-action="createSkill">
       <i class="fa-solid fa-plus fa-fw" inert></i>
       {{localize 'PF1.Skill.Add'}}

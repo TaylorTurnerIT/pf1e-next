@@ -281,9 +281,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       itemType: _loc(CONFIG.Item.typeLabels[item.type]),
       rollData,
       config: pf1.config,
-      owned: !!actor,
       embedded: !!actor, // On actor
-      owner: item.isOwner,
       editable: this.isSafeEditable,
       disabled: false,
       isGM: game.user.isGM,

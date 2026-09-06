@@ -86,7 +86,7 @@
   {{#with chargeSource}}
     <img class="image" src="{{img}}" width="24" height="24">
     <label class="item-name">{{name}}</label>
-    {{#if @root.owner}}
+    {{#if @root.editable}}
     <a class="link-control delete-resource" data-action="deleteResource"
       data-tooltip="PF1.Delete.Verb"><i class="fa-solid fa-trash" inert></i></a>
     {{/if}}

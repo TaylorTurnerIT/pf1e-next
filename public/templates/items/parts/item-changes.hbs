@@ -127,7 +127,7 @@
       <li class="item-list-header change-header flexrow">
         <h3>{{localize "PF1.ContextNotes.many"}}</h3>
 
-        {{#if @root.owner}}
+        {{#if @root.editable}}
         <div class="controls basic">
           <a class="control add-note" data-action="createContextNote" data-tooltip="PF1.Add">
             <i class="fa-solid fa-plus" inert></i>
@@ -154,7 +154,7 @@
         </div>
 
         <div class="controls basic">
-          {{#if @root.owner}}
+          {{#if @root.editable}}
           <a class="control edit-note" data-action="editContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           <a class="control delete-note" data-action="deleteContextNote" data-context-note-id="{{@key}}"><i class="fa-solid fa-trash fa-fw" inert></i></a>
           {{/if}}

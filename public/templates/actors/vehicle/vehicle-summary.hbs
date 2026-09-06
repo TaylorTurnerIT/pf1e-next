@@ -136,20 +136,18 @@
         {{#if driver.uuid}}
           <img src="{{driver.img}}" title="{{driver.name}}">
           <h3>{{driver.name}}</h3>
-          {{#if (and @root.owner @root.edit)}}
+          {{#if  @root.edit}}
           <div class="controls">
-            <a class="edit {{#unless @root.editable}}disabled{{/unless}}"
-              {{#if @root.editable}}data-action="editDriver"{{/if}} data-actor-uuid="{{driver.uuid}}">
+            <a class="edit" data-action="editDriver" data-actor-uuid="{{driver.uuid}}">
               <i class="fa-solid fa-edit fa-fw" inert></i>
             </a>
-            <a class="delete {{#unless @root.editable}}disabled{{/unless}}"
-              {{#if @root.editable}}data-action="removeDriver"{{/if}} data-actor-uuid="{{driver.uuid}}">
+            <a class="delete" data-action="removeDriver" data-actor-uuid="{{driver.uuid}}">
               <i class="fa-solid fa-trash fa-fw" inert></i>
             </a>
           </div>
           {{/if}}
         {{else}}
-          {{#if (and @root.owner @root.editable)}}
+          {{#if @root.edit}}
             <button class="select-driver" type="button" data-action="selectDriver">{{localize "PF1.Vehicles.SelectDriver"}}</button>
           {{else}}
             <p>{{localize "PF1.Vehicles.WarnNoDriver"}}</p>

@@ -296,6 +296,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const context = {
       ...(await super._prepareContext(options)),
       notifications: [],
+      editable,
       locked: !editable,
       edit: editable && this.isEdit,
       play: editable && this.isPlay,
@@ -308,10 +309,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       rollData: actor.getRollData(), // TODO: Remove
       effects: actor.effects,
       options: this.options,
-      owner: isOwner,
       itemTypes: actor.itemTypes,
       limited: actor.limited,
-      editable: this.isEditable,
       cssClass: isOwner ? "editable" : "locked",
       hasHD: true,
       config: pf1.config,
