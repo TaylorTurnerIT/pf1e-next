@@ -83,7 +83,7 @@ export class SpellSheetPF extends ActionItemSheetPF {
 
     /** @type {pf1.models.actor.components.SpellbookModel | null} */
     let spellbook = null;
-    if (actor) spellbook = system.spellbook;
+    if (actor) spellbook = system.getSpellbook();
 
     context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
     context.isPreparedSpell = !context.isSpontaneousLike;
