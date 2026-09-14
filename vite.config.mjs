@@ -53,7 +53,7 @@ const config = defineConfig(({ command, mode }) => {
           evaluate: false, // build errors if enabled
         },
       },
-      target: "es2024",
+      target: "es2026",
       outDir: "dist",
       emptyOutDir: true,
       sourcemap: true,
