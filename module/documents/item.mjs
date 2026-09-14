@@ -734,12 +734,20 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @see {@link pf1.components.ActionUseData}
    * @category User
-   * @param {string} [options.actionId]
    * @param {object} options - Options passed to {@link pf1.models.components.Action.use() Action#use()}
+   * @param {string} [options.actionId]
+   * @param useOptions
    * @throws {Error} - If attempted to be used with no actions or invalid action ID
    * @returns {Promise<ActionUse | pf1.components.ActionUseData | void>} - Action use, shared data, or nothing.
    */
-  async use({ actionId, ...options } = {}) {
+  async use(useOptions = {}) {
+    // If datamodel has use function, prefer it.
+    if (typeof this.system.use === "function") {
+      return this.system.use(useOptions);
+    }
+
+    let { actionId, ...options } = useOptions;
+
     if (this.actions.size === 0) {
       ui.notifications.error("PF1.Error.NoActionUse", { localize: true, console: false });
       throw new Error("Can not use items with no actions!");
