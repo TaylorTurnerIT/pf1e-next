@@ -1,5 +1,10 @@
 # Code Contributions
 
+## General Guidelines
+
+- Avoid generative AI use. Not only is it problematic due to current AI climate, reviewer's duty should not be to clean up AI generated content.
+- If you don't understand the code yourself, don't bother.
+
 ## Good Practices
 
 Here's some guidelines for longevity of the project.
@@ -75,7 +80,7 @@ There's variety of options that have generally better options available.
 - Avoid `mergeObject()` unless you have additional needs.
   - There's likely something else simpler you can use.
     - `{ ...other, foo: true }` for example
-    - Simple assignments
+    - Simple assignments and `Object.assign()` also.
 
 ## Other Recommendations
 
