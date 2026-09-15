@@ -157,6 +157,20 @@ export class TrapModel extends BaseActorModel {
   }
 
   /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  async _preCreate(data, context, user) {
+    await super._preCreate(data, context, user);
+
+    // Set dispositon to secret if creation data doesn't say otherwise
+    if (data.prototypeToken?.disposition === undefined) {
+      this.parent.updateSource({ "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.SECRET });
+    }
+  }
+
+  /**
    * Get challenge rating.
    *
    * @param {boolean} [step] - Get step instead of actual value
