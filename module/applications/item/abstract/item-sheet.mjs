@@ -105,6 +105,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       editMaterial: this._onMaterialSelector,
       editAlignmentChange: this._onEditAlignmentChange,
 
+      // Active EFfects
+      editActiveEffect: this.#onEditActiveEffect,
+      createActiveEffect: this.#onCreateActiveEffect,
+      deleteActiveEffect: this.#onDeleteActiveEffect,
+
       // Utility & Tools
       browse: this._onCompendiumBrowser,
       help: this._onHelpBrowser,
@@ -174,7 +179,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       scrollable: [""],
     },
     advanced: {
-      template: "systems/pf1/templates/items/parts/item-advanced.hbs",
+      template: "systems/pf1/templates/items/tabs/common-advanced-tab.hbs",
+      templates: ["systems/pf1/templates/items/parts/active-effects.hbs"],
       scrollable: [""],
       identified: true,
     },
@@ -847,8 +853,36 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     context.flags.boolean = flags.boolean ?? [];
     context.flags.dictionary = flags.dictionary ?? {};
 
-    // Add script calls
     this._prepareScriptCalls(context);
+
+    this._prepareActiveEffects(context, options);
+  }
+
+  /**
+   * Prepare Active Effects
+   *
+   * @protected
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   * @param {object} options
+   */
+  _prepareActiveEffects(context, options) {
+    context.activeEffects = [];
+
+    for (const ae of this.item.effects) {
+      const isTracker = ae.type === "buff";
+
+      context.activeEffects.push({
+        id: ae.id,
+        document: ae,
+        img: ae.img,
+        name: ae.name,
+        isTracker,
+        labels: {
+          type: CONFIG.ActiveEffect.typeLabels[ae.type],
+        },
+        canDelete: !isTracker,
+      });
+    }
   }
 
   get showIdentified() {
@@ -1366,6 +1400,89 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     );
     app ??= new pf1.applications.AlignmentChangeEditor({ document: this.item });
     app.render({ force: true, focus: true });
+  }
+
+  /**
+   * Edit Active Effect
+   *
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static #onEditActiveEffect(event, target) {
+    event.preventDefault();
+
+    const { effectId } = target.closest("[data-effect-id]").dataset;
+
+    this.item.effects.get(effectId).sheet.render(true);
+  }
+
+  /**
+   * Create Active Effect
+   *
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async #onCreateActiveEffect(event, target) {
+    event.preventDefault();
+
+    const createOptions = {
+      parent: this.item,
+    };
+
+    const options = {
+      // Disallow tracker type
+      types: ActiveEffect.TYPES.filter((t) => t !== "buff"),
+    };
+
+    // Directly create new AE if only one valid type is available
+    if (options.types.length === 1) {
+      return ActiveEffect.create({
+        name: _loc("DOCUMENT.New", { type: _loc("DOCUMENT.ActiveEffect") }),
+        img: this.item.img,
+      },
+      {
+        parent: this.item,
+        renderSheet: true,
+      });
+    }
+
+    // Otherwise query user
+    ActiveEffect.createDialog(undefined, createOptions, options);
+  }
+
+  /**
+   * Delete Active Effect
+   *
+   * @this {ItemSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async #onDeleteActiveEffect(event, target) {
+    event.preventDefault();
+
+    const { effectId } = target.closest("[data-effect-id]").dataset;
+
+    const ae = this.item.effects.get(effectId);
+    if (ae.type === "buff") throw new Error("Tracker AEs not allowed to be deleted"); // Should not be possible
+
+    let confirm = true;
+    const skipConfirm = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
+    if (!skipConfirm) {
+      confirm = await foundry.applications.api.DialogV2.confirm({
+        window: {
+          title: _loc("PF1.ActiveEffect.Delete.Title", { name: ae.name }),
+          icon: "fa-solid fa-trash",
+        },
+        content: `<p>${_loc("PF1.ActiveEffect.Delete.Prompt", { item: this.item.name })}</p>`,
+        modal: true, // Prevent other interactions until this dialog is resolved,
+      });
+    }
+
+    if (confirm) return ae.delete();
   }
 
   /**

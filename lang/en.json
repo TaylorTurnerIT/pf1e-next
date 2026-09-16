@@ -4511,6 +4511,14 @@
       "Half": "Apply Half",
       "Damage": "Apply Damage",
       "Heal": "Apply Healing"
+    },
+    "ActiveEffect": {
+      "NoEffects":"No active effects.",
+      "Unsupported": "Using active effects is NOT supported; use them at your own risk.",
+      "Delete": {
+        "Title": "Delete Active Effect: {name}?",
+        "Prompt": "Are you sure you want to delete this effect from {item}?"
+      }
     }
   },
   "TOKEN": {
@@ -4546,6 +4554,9 @@
       "implant": "Implant",
       "container": "Container",
       "ammo": "Ammunition"
+    },
+    "ActiveEffect": {
+      "buff": "Buff Tracker"
     },
     "HINTS": {
       "Actor": {

@@ -1,0 +1,65 @@
+.pf1.application.item :where(.window-content) .tab.advanced .active-effects {
+  --ae-controls-width: min-content;
+
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 3px;
+
+  .active-effect-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: 24px 4fr 1fr min-content;
+    grid-template-rows: min-content;
+
+    .list-header {
+      background: var(--table-header-bg-color);
+      border: 1px groove var(--pf1-table-border);
+
+      h4 {
+        font-family: inherit;
+        font-size: var(--font-size-14);
+        line-height: inherit;
+
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+
+      line-height: 24px;
+
+      > * {
+        padding: 0 0.25rem;
+      }
+    }
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .name,
+    .type {
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .controls {
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 0.5rem;
+    }
+  }
+
+  .info.warning {
+    text-align: center;
+  }
+}

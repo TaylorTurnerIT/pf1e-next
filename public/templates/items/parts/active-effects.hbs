@@ -1,0 +1,47 @@
+<section class="active-effects">
+  <h3 class="form-header">{{localize "DOCUMENT.ActiveEffects"}}</h3>
+
+  <p class="info warning">
+    <i class="fa-solid fa-triangle-exclamation fa-fw"></i>
+    {{localize "PF1.ActiveEffect.Unsupported"}}
+  </p>
+
+  <ul class="active-effect-list striped-rows">
+    <li class="list-header">
+      <span>&nbsp;</span>
+      <h4>{{localize "PF1.Name"}}</h4>
+      <h4>{{localize "PF1.Type"}}</h4>
+      <div class="controls">
+        {{#if @root.editable}}
+        <a class="action active-effect-create" data-action="createActiveEffect" data-tooltip="PF1.Add">
+          <i class="fa-solid fa-plus" inert=""></i>
+        </a>
+        {{/if}}
+      </div>
+    </li>
+
+    {{#each activeEffects}}
+    <li class="active-effect" data-effect-id="{{id}}" >
+      <img src="{{img}}">
+
+      <label class="name">{{name}}</label>
+      <label class="type">{{localize labels.type}}</label>
+
+      <div class="controls">
+        {{#if @root.editable}}
+        <a data-action="editActiveEffect" data-tooltip="PF1.Edit.Verb">
+          <i class="fa-solid fa-pen-to-square fa-fw" inert></i>
+        </a>
+        {{#if canDelete}}
+        <a data-action="deleteActiveEffect" data-tooltip="PF1.Delete.Verb">
+          <i class="fa-solid fa-trash-can fa-fw" inert></i>
+        </a>
+        {{/if}}
+        {{/if}}
+      </div>
+    </li>
+    {{else}}
+    <p class="placeholder">{{localize "PF1.ActiveEffect.NoEffects"}}</p>
+    {{/each}}
+  </ul>
+</section>
