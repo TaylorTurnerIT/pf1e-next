@@ -225,6 +225,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       }
     }
 
+    for (const id of Object.keys(pf1.config.skillSets)) {
+      parts.skills.scrollable.push(`.skills-list.skill-set-${id}`);
+    }
+
     return parts;
   }
 
