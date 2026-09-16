@@ -2032,7 +2032,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     if (!Number.isFinite(rounds)) return;
 
-    const updateData = { "duration.seconds": rounds * CONFIG.time.roundTime };
+    const updateData = {
+      duration: {
+        value: rounds * CONFIG.time.roundTime,
+        // Foundry defaults to seconds, unnecessary to specify
+        expiry: null,
+      },
+    };
+
     if (ae) ae.update(updateData);
     else this.actor.setCondition(conditionId, updateData);
   }

@@ -2049,7 +2049,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    * Toggle Blinded, set duration for 3 rounds if it's being enabled.
    * ```js
-   * await actor.toggleCondition("blinded", { duration: { seconds: 18 } });
+   * await actor.toggleCondition("blinded", { duration: { value: 18 } });
    * ```
    *
    * @category User
@@ -2074,7 +2074,7 @@ export class ActorPF extends foundry.documents.Actor {
    * ```
    * Enable Sleep for 10 rounds
    * ```js
-   * await actor.setCondition("sleep", { duration: { seconds: 60 } });
+   * await actor.setCondition("sleep", { duration: { value: 60 } });
    * ```
    *
    * @category User
@@ -2167,7 +2167,10 @@ export class ActorPF extends foundry.documents.Actor {
           const options = { overlay: value.overlay };
           const ae = await pf1.documents.ActiveEffectPF.fromStatusEffect(conditionId, options);
 
-          ae.updateSource({ "flags.pf1.autoDelete": true });
+          ae.updateSource({
+            "duration.expiry": null,
+            "flags.pf1.autoDelete": true,
+          });
 
           if (condition.statuses?.size) {
             const statuses = [...new Set([...ae.statuses, ...condition.statuses])];
