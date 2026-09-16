@@ -1,11 +1,24 @@
 .pf1 {
-  :where(.striped-rows, .item-list, .skills-list):not(.no-stripes) {
+  :where(.striped-rows, .item-list):not(.no-stripes) {
     > * {
       &li:nth-child(odd) {
         background-color: var(--pf1-item-list-bg);
       }
 
       &li:not(.info, .item-list-header):hover {
+        background-color: var(--pf1-item-list-hover-bg);
+        color: var(--pf1-item-list-hover-text);
+      }
+    }
+  }
+
+  .striped-rows-manual {
+    .stripe {
+      &.even-entry {
+        background-color: var(--pf1-item-list-bg);
+      }
+
+      &:hover {
         background-color: var(--pf1-item-list-hover-bg);
         color: var(--pf1-item-list-hover-text);
       }

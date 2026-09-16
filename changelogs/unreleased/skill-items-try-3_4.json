@@ -1,0 +1,5 @@
+{
+  "issue": "420",
+  "type": "Changelog",
+  "message": "⚠️ `@skills` references have changed, old skill IDs are no longer supported."
+}

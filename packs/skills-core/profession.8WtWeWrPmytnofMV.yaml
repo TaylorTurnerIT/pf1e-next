@@ -1,0 +1,16 @@
+_id: 8WtWeWrPmytnofMV
+_key: '!items!8WtWeWrPmytnofMV'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620578871
+img: icons/svg/light.svg
+name: Profession
+system:
+  ability: wis
+  background: true
+  identifier: profession
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.224EaK0K72NhCeRi
+  rt: true
+  subskills: true
+type: skill

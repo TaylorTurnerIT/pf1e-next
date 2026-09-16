@@ -1,13 +1,31 @@
 _id: x175kVqUfLGPt8tC
 _key: '!journal!x175kVqUfLGPt8tC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.367'
+  createdTime: 1788713921636
+categories:
+  - _id: 4wctAiX14GfAzAyp
+    _key: '!journal.categories!x175kVqUfLGPt8tC.4wctAiX14GfAzAyp'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788713914188
+    name: Normal
+    sort: 100000
+  - _id: W13jFTpWzs3dyFM9
+    _key: '!journal.categories!x175kVqUfLGPt8tC.W13jFTpWzs3dyFM9'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788713914735
+    name: Consolidated
+    sort: 200000
 name: Skills
 pages:
   - _id: gGfJO90ZuRT4sZ9X
     _key: '!journal.pages!x175kVqUfLGPt8tC.gGfJO90ZuRT4sZ9X'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788713907162
+    category: 4wctAiX14GfAzAyp
     name: Acrobatics
     sort: 100000
     text:
@@ -24,80 +42,92 @@ pages:
         flat-footed and lose your Dexterity bonus to your AC (if any). If you
         take damage while using Acrobatics, you must immediately make another
         Acrobatics check at the same DC to avoid falling or being knocked
-        prone.</p><table><thead><tr><td>Surface Width</td><td>Base Acrobatics
-        DC</td></tr></thead><tbody><tr><td>Greater than 3 feet
-        wide</td><td>0*</td></tr><tr><td>1–3 feet
-        wide</td><td>5*</td></tr><tr><td>7–11 inches
-        wide</td><td>10</td></tr><tr><td>2–6 inches
-        wide</td><td>15</td></tr><tr><td>Less than 2 inches
-        wide</td><td>20</td></tr></tbody></table><p><sup>* No Acrobatics check
-        is needed to move across these surfaces unless the modifiers to the
-        surface (see below) increase the DC to 10 or higher.</sup></p><p>In
-        addition, you can move through a threatened square without provoking an
-        attack of opportunity from an enemy by using Acrobatics. When moving in
-        this way, you move at half speed. You can move at full speed by
-        increasing the DC of the check by 10. You cannot use Acrobatics to move
-        past foes if your speed is reduced due to carrying a medium or heavy
-        load or wearing medium or heavy armor. If an ability allows you to move
-        at full speed under such conditions, you can use Acrobatics to move past
-        foes. You can use Acrobatics in this way while prone, but doing so
-        requires a full-round action to move 5 feet, and the DC is increased by
-        5. If you attempt to move through an enemy’s space and fail the check,
-        you lose the move action and provoke an attack of
-        opportunity.</p><table><thead><tr><td>Situation</td><td>Base Acrobatics
-        DC*</td></tr></thead><tbody><tr><td>Move through a threatened
-        area</td><td>Opponent’s Combat Maneuver Defense</td></tr><tr><td>Move
-        through an enemy’s space</td><td>5 + opponent’s Combat Maneuver
-        Defense</td></tr></tbody></table><p><sup>* This DC is used to avoid an
-        attack of opportunity due to movement. This DC increases by 2 for each
-        additional opponent avoided in 1
-        round.</sup></p><table><thead><tr><td>Long Jump</td><td>Acrobatics
-        DC</td></tr></thead><tbody><tr><td>5 feet</td><td>5</td></tr><tr><td>10
-        feet</td><td>10</td></tr><tr><td>15 feet</td><td>15</td></tr><tr><td>20
-        feet</td><td>20</td></tr><tr><td>Greater than 20 feet</td><td>+5 per 5
-        feet</td></tr></tbody></table><table><thead><tr><td>High
-        Jump</td><td>Acrobatics DC</td></tr></thead><tbody><tr><td>1
-        foot</td><td>4</td></tr><tr><td>2 feet</td><td>8</td></tr><tr><td>3
-        feet</td><td>12</td></tr><tr><td>4
-        feet</td><td>16</td></tr><tr><td>Greater than 4 feet</td><td>+4 per
-        foot</td></tr></tbody></table><p>Finally, you can use the Acrobatics
-        skill to make jumps or to soften a fall. The base DC to make a jump is
-        equal to the distance to be crossed (if horizontal) or four times the
-        height to be reached (if vertical). These DCs double if you do not have
-        at least 10 feet of space to get a running start. The only Acrobatics
-        modifiers that apply are those concerning the surface you are jumping
-        from. If you fail this check by 4 or less, you can attempt a DC 20
-        Reflex save to grab hold of the other side after having missed the jump.
-        If you fail by 5 or more, you fail to make the jump and fall (or land
-        prone, in the case of a vertical jump). Creatures with a base land speed
-        above 30 feet receive a +4 racial bonus on Acrobatics checks made to
-        jump for every 10 feet of their speed above 30 feet. Creatures with a
-        base land speed below 30 feet receive a –4 racial bonus on Acrobatics
-        checks made to jump for every 10 feet of their speed below 30 feet. No
-        jump can allow you to exceed your maximum movement for the round. For a
-        running jump, the result of your Acrobatics check indicates the distance
-        traveled in the jump (and if the check fails, the distance at which you
-        actually land and fall prone). Halve this result for a standing long
-        jump to determine where you land.</p><p>When you deliberately fall any
-        distance, even as a result of a missed jump, a DC 15 Acrobatics skill
-        check allows you to ignore the first 10 feet fallen, although you still
-        end up prone if you take damage from a fall. See the falling rules for
-        further details.</p><p>Many conditions can affect your chances of
-        success with Acrobatics checks. The following modifiers to target DCs
-        apply to all Acrobatics skill checks. The modifiers stack with one
-        another, but only the most severe modifier for any one condition
-        applies.</p><table><thead><tr><td>Acrobatics Modifiers</td><td>DC
-        Modifier</td></tr></thead><tbody><tr><td>Slightly obstructed (gravel,
-        sand)</td><td>+2</td></tr><tr><td>Severely obstructed (cavern,
-        rubble)</td><td>+5</td></tr><tr><td>Slightly slippery
-        (wet)</td><td>+2</td></tr><tr><td>Severely slippery
-        (icy)</td><td>+5</td></tr><tr><td>Slightly sloped
-        (&lt;45°)</td><td>+2</td></tr><tr><td>Severely sloped
-        (&gt;45°)</td><td>+5</td></tr><tr><td>Slightly unsteady (boat in rough
-        water)</td><td>+2</td></tr><tr><td>Moderately unsteady (boat in a
-        storm)</td><td>+5</td></tr><tr><td>Severely unsteady
-        (earthquake)</td><td>+10</td></tr><tr><td>Move at full speed on narrow
-        or uneven surfaces</td><td>+5*</td></tr></tbody></table><p><sup>* This
+        prone.</p><table><thead><tr><td><p>Surface Width</p></td><td><p>Base
+        Acrobatics DC</p></td></tr></thead><tbody><tr><td><p>Greater than 3 feet
+        wide</p></td><td><p>0*</p></td></tr><tr><td><p>1–3 feet
+        wide</p></td><td><p>5*</p></td></tr><tr><td><p>7–11 inches
+        wide</p></td><td><p>10</p></td></tr><tr><td><p>2–6 inches
+        wide</p></td><td><p>15</p></td></tr><tr><td><p>Less than 2 inches
+        wide</p></td><td><p>20</p></td></tr></tbody></table><p><sup>* No
+        Acrobatics check is needed to move across these surfaces unless the
+        modifiers to the surface (see below) increase the DC to 10 or
+        higher.</sup></p><p>In addition, you can move through a threatened
+        square without provoking an attack of opportunity from an enemy by using
+        Acrobatics. When moving in this way, you move at half speed. You can
+        move at full speed by increasing the DC of the check by 10. You cannot
+        use Acrobatics to move past foes if your speed is reduced due to
+        carrying a medium or heavy load or wearing medium or heavy armor. If an
+        ability allows you to move at full speed under such conditions, you can
+        use Acrobatics to move past foes. You can use Acrobatics in this way
+        while prone, but doing so requires a full-round action to move 5 feet,
+        and the DC is increased by 5. If you attempt to move through an enemy’s
+        space and fail the check, you lose the move action and provoke an attack
+        of
+        opportunity.</p><table><thead><tr><td><p>Situation</p></td><td><p>Base
+        Acrobatics DC*</p></td></tr></thead><tbody><tr><td><p>Move through a
+        threatened area</p></td><td><p>Opponent’s Combat Maneuver
+        Defense</p></td></tr><tr><td><p>Move through an enemy’s
+        space</p></td><td><p>5 + opponent’s Combat Maneuver
+        Defense</p></td></tr></tbody></table><p><sup>* This DC is used to avoid
+        an attack of opportunity due to movement. This DC increases by 2 for
+        each additional opponent avoided in 1
+        round.</sup></p><table><thead><tr><td><p>Long
+        Jump</p></td><td><p>Acrobatics
+        DC</p></td></tr></thead><tbody><tr><td><p>5
+        feet</p></td><td><p>5</p></td></tr><tr><td><p>10
+        feet</p></td><td><p>10</p></td></tr><tr><td><p>15
+        feet</p></td><td><p>15</p></td></tr><tr><td><p>20
+        feet</p></td><td><p>20</p></td></tr><tr><td><p>Greater than 20
+        feet</p></td><td><p>+5 per 5
+        feet</p></td></tr></tbody></table><table><thead><tr><td><p>High
+        Jump</p></td><td><p>Acrobatics
+        DC</p></td></tr></thead><tbody><tr><td><p>1
+        foot</p></td><td><p>4</p></td></tr><tr><td><p>2
+        feet</p></td><td><p>8</p></td></tr><tr><td><p>3
+        feet</p></td><td><p>12</p></td></tr><tr><td><p>4
+        feet</p></td><td><p>16</p></td></tr><tr><td><p>Greater than 4
+        feet</p></td><td><p>+4 per foot</p></td></tr></tbody></table><p>Finally,
+        you can use the Acrobatics skill to make jumps or to soften a fall. The
+        base DC to make a jump is equal to the distance to be crossed (if
+        horizontal) or four times the height to be reached (if vertical). These
+        DCs double if you do not have at least 10 feet of space to get a running
+        start. The only Acrobatics modifiers that apply are those concerning the
+        surface you are jumping from. If you fail this check by 4 or less, you
+        can attempt a DC 20 Reflex save to grab hold of the other side after
+        having missed the jump. If you fail by 5 or more, you fail to make the
+        jump and fall (or land prone, in the case of a vertical jump). Creatures
+        with a base land speed above 30 feet receive a +4 racial bonus on
+        Acrobatics checks made to jump for every 10 feet of their speed above 30
+        feet. Creatures with a base land speed below 30 feet receive a –4 racial
+        bonus on Acrobatics checks made to jump for every 10 feet of their speed
+        below 30 feet. No jump can allow you to exceed your maximum movement for
+        the round. For a running jump, the result of your Acrobatics check
+        indicates the distance traveled in the jump (and if the check fails, the
+        distance at which you actually land and fall prone). Halve this result
+        for a standing long jump to determine where you land.</p><p>When you
+        deliberately fall any distance, even as a result of a missed jump, a DC
+        15 Acrobatics skill check allows you to ignore the first 10 feet fallen,
+        although you still end up prone if you take damage from a fall. See the
+        falling rules for further details.</p><p>Many conditions can affect your
+        chances of success with Acrobatics checks. The following modifiers to
+        target DCs apply to all Acrobatics skill checks. The modifiers stack
+        with one another, but only the most severe modifier for any one
+        condition applies.</p><table><thead><tr><td><p>Acrobatics
+        Modifiers</p></td><td><p>DC
+        Modifier</p></td></tr></thead><tbody><tr><td><p>Slightly obstructed
+        (gravel, sand)</p></td><td><p>+2</p></td></tr><tr><td><p>Severely
+        obstructed (cavern,
+        rubble)</p></td><td><p>+5</p></td></tr><tr><td><p>Slightly slippery
+        (wet)</p></td><td><p>+2</p></td></tr><tr><td><p>Severely slippery
+        (icy)</p></td><td><p>+5</p></td></tr><tr><td><p>Slightly sloped
+        (&lt;45°)</p></td><td><p>+2</p></td></tr><tr><td><p>Severely sloped
+        (&gt;45°)</p></td><td><p>+5</p></td></tr><tr><td><p>Slightly unsteady
+        (boat in rough
+        water)</p></td><td><p>+2</p></td></tr><tr><td><p>Moderately unsteady
+        (boat in a storm)</p></td><td><p>+5</p></td></tr><tr><td><p>Severely
+        unsteady (earthquake)</p></td><td><p>+10</p></td></tr><tr><td><p>Move at
+        full speed on narrow or uneven
+        surfaces</p></td><td><p>+5*</p></td></tr></tbody></table><p><sup>* This
         does not apply to checks made to
         jump.</sup></p><p><strong>Action:</strong> None. An Acrobatics check is
         made as part of another action or as a reaction to a
@@ -107,21 +137,21 @@ pages:
         total defense action instead of the usual +4.</p><p>If you have the
         @UUID[Compendium.pf1.feats.jCxcObXJfdDrx4WS]{Acrobatic} feat, you get a
         bonus on Acrobatics checks.</p><h1>Skill
-        Unlock</h1><p><strong>Source</strong> @Source[PZO1131;pages=82]<br
-        />With sufficient ranks in Acrobatics, you earn the
-        following.</p><p><strong>5 Ranks:</strong> You can move at normal speed
-        through a threatened square without provoking an attack of opportunity
-        by increasing the DC of the check by 5 (instead of by 10). You aren’t
-        denied your Dexterity bonus when attempting Acrobatics checks with DCs
-        of 20 or lower.</p><p><strong>10 Ranks:</strong> You can attempt an
-        Acrobatics check at a –10 penalty and use the result as your CMD against
-        trip maneuvers. You can also attempt an Acrobatics check at a –10
-        penalty in place of a Reflex save to avoid falling. You must choose to
-        use this ability before the trip attempt or Reflex save is rolled. With
-        a successful DC 20 Acrobatics check, you treat an unintentional fall as
-        10 feet shorter plus 10 feet for every 10 by which you exceed the DC,
-        and treat an intentional fall as 10 feet shorter for every 10 by which
-        you exceed the DC.</p><p><strong>15 Ranks:</strong> You do not provoke
+        Unlock</h1><p><strong>Source</strong> @Source[PZO1131;pages=82]<br>With
+        sufficient ranks in Acrobatics, you earn the following.</p><p><strong>5
+        Ranks:</strong> You can move at normal speed through a threatened square
+        without provoking an attack of opportunity by increasing the DC of the
+        check by 5 (instead of by 10). You aren’t denied your Dexterity bonus
+        when attempting Acrobatics checks with DCs of 20 or
+        lower.</p><p><strong>10 Ranks:</strong> You can attempt an Acrobatics
+        check at a –10 penalty and use the result as your CMD against trip
+        maneuvers. You can also attempt an Acrobatics check at a –10 penalty in
+        place of a Reflex save to avoid falling. You must choose to use this
+        ability before the trip attempt or Reflex save is rolled. With a
+        successful DC 20 Acrobatics check, you treat an unintentional fall as 10
+        feet shorter plus 10 feet for every 10 by which you exceed the DC, and
+        treat an intentional fall as 10 feet shorter for every 10 by which you
+        exceed the DC.</p><p><strong>15 Ranks:</strong> You do not provoke
         attacks of opportunity when standing up from prone.</p><p><strong>20
         Ranks:</strong> You double the result of any Acrobatics check when
         jumping and never fall prone at the end of a fall as long as you remain
@@ -134,7 +164,9 @@ pages:
   - _id: QGxoGsSIAOoe5dTW
     _key: '!journal.pages!x175kVqUfLGPt8tC.QGxoGsSIAOoe5dTW'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149372
+    category: 4wctAiX14GfAzAyp
     name: Appraise
     sort: 200000
     text:
@@ -226,7 +258,9 @@ pages:
   - _id: kRK5XwVBvcMi35w2
     _key: '!journal.pages!x175kVqUfLGPt8tC.kRK5XwVBvcMi35w2'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149372
+    category: 4wctAiX14GfAzAyp
     name: Bluff
     sort: 300000
     text:
@@ -320,7 +354,9 @@ pages:
   - _id: ZAwjVOTwsBpZRgw4
     _key: '!journal.pages!x175kVqUfLGPt8tC.ZAwjVOTwsBpZRgw4'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Climb
     sort: 400000
     text:
@@ -433,7 +469,9 @@ pages:
   - _id: 3E8pxbjI8MD3JbfQ
     _key: '!journal.pages!x175kVqUfLGPt8tC.3E8pxbjI8MD3JbfQ'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Craft
     sort: 500000
     text:
@@ -712,7 +750,9 @@ pages:
   - _id: uB9Fy36RUjibxqvt
     _key: '!journal.pages!x175kVqUfLGPt8tC.uB9Fy36RUjibxqvt'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Diplomacy
     sort: 600000
     text:
@@ -876,7 +916,9 @@ pages:
   - _id: cSdUATLHBFfw3v4s
     _key: '!journal.pages!x175kVqUfLGPt8tC.cSdUATLHBFfw3v4s'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Disable Device
     sort: 700000
     text:
@@ -993,7 +1035,9 @@ pages:
   - _id: xg25z3GIpS590NDW
     _key: '!journal.pages!x175kVqUfLGPt8tC.xg25z3GIpS590NDW'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Disguise
     sort: 800000
     text:
@@ -1086,7 +1130,9 @@ pages:
   - _id: DTNlXXg77s3178WJ
     _key: '!journal.pages!x175kVqUfLGPt8tC.DTNlXXg77s3178WJ'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Escape Artist
     sort: 900000
     text:
@@ -1159,7 +1205,9 @@ pages:
   - _id: iH69GIwm8BjecrPN
     _key: '!journal.pages!x175kVqUfLGPt8tC.iH69GIwm8BjecrPN'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Fly
     sort: 1000000
     text:
@@ -1260,7 +1308,9 @@ pages:
   - _id: IrVgSeMcAM8rAh2B
     _key: '!journal.pages!x175kVqUfLGPt8tC.IrVgSeMcAM8rAh2B'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149373
+    category: 4wctAiX14GfAzAyp
     name: Handle Animal
     sort: 1100000
     text:
@@ -1879,7 +1929,9 @@ pages:
   - _id: nHbYSOoe1SzqEO9w
     _key: '!journal.pages!x175kVqUfLGPt8tC.nHbYSOoe1SzqEO9w'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149374
+    category: 4wctAiX14GfAzAyp
     name: Heal
     sort: 1200000
     text:
@@ -2065,7 +2117,9 @@ pages:
   - _id: KNn8uxHu23phKC0y
     _key: '!journal.pages!x175kVqUfLGPt8tC.KNn8uxHu23phKC0y'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149374
+    category: 4wctAiX14GfAzAyp
     name: Intimidate
     sort: 1250000
     text:
@@ -2160,7 +2214,9 @@ pages:
   - _id: BWeqgXSZvUQl68vt
     _key: '!journal.pages!x175kVqUfLGPt8tC.BWeqgXSZvUQl68vt'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149374
+    category: 4wctAiX14GfAzAyp
     name: Knowledge
     sort: 1300000
     text:
@@ -2400,7 +2456,9 @@ pages:
   - _id: SqLm3Deag2FpP8ty
     _key: '!journal.pages!x175kVqUfLGPt8tC.SqLm3Deag2FpP8ty'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149374
+    category: 4wctAiX14GfAzAyp
     name: Linguistics
     sort: 1500000
     text:
@@ -2561,7 +2619,9 @@ pages:
   - _id: 2h6hz5AkTDxKPFxr
     _key: '!journal.pages!x175kVqUfLGPt8tC.2h6hz5AkTDxKPFxr'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Perception
     sort: 1600000
     text:
@@ -2731,7 +2791,9 @@ pages:
   - _id: emzBKDFNkNnC7N8u
     _key: '!journal.pages!x175kVqUfLGPt8tC.emzBKDFNkNnC7N8u'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Perform
     sort: 1700000
     text:
@@ -2820,7 +2882,9 @@ pages:
   - _id: 224EaK0K72NhCeRi
     _key: '!journal.pages!x175kVqUfLGPt8tC.224EaK0K72NhCeRi'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Profession
     sort: 1800000
     text:
@@ -2927,7 +2991,9 @@ pages:
   - _id: xQbTtefpEfEaOYo7
     _key: '!journal.pages!x175kVqUfLGPt8tC.xQbTtefpEfEaOYo7'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Ride
     sort: 1900000
     text:
@@ -3029,7 +3095,9 @@ pages:
   - _id: ka0VQGItdrWw3paO
     _key: '!journal.pages!x175kVqUfLGPt8tC.ka0VQGItdrWw3paO'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Sense Motive
     sort: 2000000
     text:
@@ -3152,7 +3220,9 @@ pages:
   - _id: joza8kAIiImrPft7
     _key: '!journal.pages!x175kVqUfLGPt8tC.joza8kAIiImrPft7'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Sleight of Hand
     sort: 2100000
     text:
@@ -3242,7 +3312,9 @@ pages:
   - _id: VRD7jxiIAxKPt6EF
     _key: '!journal.pages!x175kVqUfLGPt8tC.VRD7jxiIAxKPt6EF'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Spellcraft
     sort: 2200000
     text:
@@ -3392,7 +3464,9 @@ pages:
   - _id: wRWHk7tCUHR99PzD
     _key: '!journal.pages!x175kVqUfLGPt8tC.wRWHk7tCUHR99PzD'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Stealth
     sort: 2300000
     text:
@@ -3461,7 +3535,9 @@ pages:
   - _id: pLdYavy4nssLEoGV
     _key: '!journal.pages!x175kVqUfLGPt8tC.pLdYavy4nssLEoGV'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Survival
     sort: 2400000
     text:
@@ -3801,7 +3877,9 @@ pages:
   - _id: xhmDhOXuBbfVcD0Q
     _key: '!journal.pages!x175kVqUfLGPt8tC.xhmDhOXuBbfVcD0Q'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Swim
     sort: 2500000
     text:
@@ -3864,7 +3942,9 @@ pages:
   - _id: A8j7nF6qHwuGEC2E
     _key: '!journal.pages!x175kVqUfLGPt8tC.A8j7nF6qHwuGEC2E'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Use Magic Device
     sort: 2600000
     text:
@@ -3996,7 +4076,9 @@ pages:
   - _id: vH2PLto0QPzkG4io
     _key: '!journal.pages!x175kVqUfLGPt8tC.vH2PLto0QPzkG4io'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149375
+    category: 4wctAiX14GfAzAyp
     name: Artistry
     sort: 250000
     text:
@@ -4109,7 +4191,9 @@ pages:
   - _id: rExcBHs5GTiWLlo8
     _key: '!journal.pages!x175kVqUfLGPt8tC.rExcBHs5GTiWLlo8'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.367'
+      createdTime: 1788714149376
+    category: 4wctAiX14GfAzAyp
     name: Lore
     sort: 1550000
     text:
@@ -4171,6 +4255,1812 @@ pages:
         classes, creatures, and archetypes. This applies only to Lore skills in
         which a character is trained. In other circumstances, use the more
         relevant Knowledge skill.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: Y8hkr0gQTnCCXCUd
+    _key: '!journal.pages!x175kVqUfLGPt8tC.Y8hkr0gQTnCCXCUd'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788714245651
+    category: W13jFTpWzs3dyFM9
+    name: Acrobatics
+    sort: 2700000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=54-56]</p>
+
+        <p>You have a talent for balance and coordination, including aerial
+        maneuvers, gymnastics, and tumbling.</p>
+
+        <p><strong>Functions</strong>: Balance, escape from restraints, execute
+        flying maneuvers, ride mounts, soften falls, squeeze, tumble.</p>
+
+        <p><strong>Core Skills</strong>: Acrobatics (except jumping), Escape
+        Artist, Fly, Ride.</p>
+
+        <p><strong>Acrobatics Modifiers</strong>: The circumstances listed on
+        the table below apply modifiers to Acrobatics check DCs. Although
+        modifiers from different categories (such as slippery, sloped, etc.)
+        stack with each other, only the most severe modifier from each
+        particular category applies.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="268">
+                        <p>Acrobatics Circumstances</p>
+                    </th>
+                    <th data-colwidth="96">
+                        <p>Acrobatics DC Modifier</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Slightly obstructed (gravel, sand)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+2</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Severely obstructed (cavern, rubble)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Slightly slippery (wet)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+2</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Severely slippery (icy)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Slightly sloped (&lt;45°)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+2</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Severely sloped (&gt;45°)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Slightly unsteady (boat in rough water)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+2</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Moderately unsteady (boat in a storm)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Severely unsteady (earthquake)</p>
+                    </td>
+                    <td data-colwidth="96">
+                        <p>+10</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Special</strong>: If you have 3 or more ranks in Acrobatics,
+        you gain a +3 dodge bonus to AC when fighting defensively instead of the
+        usual +2, and a +6 dodge bonus to AC when taking the total defense
+        action instead of the usual +4.</p>
+
+        <h2>Balance</h2>
+
+        <p>You can attempt an Acrobatics check to keep your balance while
+        crossing narrow surfaces or treacherous ground. If you fail, you fall or
+        are knocked prone. You move at half speed while balancing, but you can
+        move at full speed if you increase the DC by 5. You’re considered
+        flat-footed while balancing. You need to attempt a check to balance only
+        once per round, but if you take damage, you must attempt another check
+        with the same DC. You don’t need to attempt a check if the DC is lower
+        than 10, but modifiers might raise a low DC to 10 or higher.</p>
+
+        <p><strong>Action</strong>: None.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="297">
+                        <p>Surface Width</p>
+                    </th>
+                    <th data-colwidth="109">
+                        <p>Acrobatics DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="297">
+                        <p>Greater than 3 feet wide</p>
+                    </td>
+                    <td data-colwidth="109">
+                        <p>0</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="297">
+                        <p>1-3 feet wide</p>
+                    </td>
+                    <td data-colwidth="109">
+                        <p>5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="297">
+                        <p>7-11 inches wide</p>
+                    </td>
+                    <td data-colwidth="109">
+                        <p>10</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="297">
+                        <p>2-6 inches wide</p>
+                    </td>
+                    <td data-colwidth="109">
+                        <p>15</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="297">
+                        <p>Less than 2 inches wide</p>
+                    </td>
+                    <td data-colwidth="109">
+                        <p>20</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Escape from Restraints</h2>
+
+        <p>Getting free of restraints, a grapple, or an entanglement requires an
+        Acrobatics check. You can attempt an Acrobatics check instead of a
+        combat maneuver check to escape a grapple or pin.</p>
+
+        <p><strong>Action</strong>: 1 minute for restraints, full-round action
+        for a net or a listed spell, standard action for a grapple or pin.</p>
+
+        <p><strong>Try Again</strong>: Yes. You can even take 20 if you’re not
+        being actively opposed.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="198">
+                        <p>Restraint</p>
+                    </th>
+                    <th data-colwidth="141">
+                        <p>Acrobatics DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="198">
+                        <p>Rope/bindings</p>
+                    </td>
+                    <td data-colwidth="141">
+                        <p>Binder's CMB + 20</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="198">
+                        <p>Net, <em>animate rope</em></p>
+                    </td>
+                    <td data-colwidth="141">
+                        <p>20</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="198">
+                        <p><em>Snare</em></p>
+                    </td>
+                    <td data-colwidth="141">
+                        <p>23</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="198">
+                        <p>Manacles</p>
+                    </td>
+                    <td data-colwidth="141">
+                        <p>30</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="198">
+                        <p>Masterwork manacles</p>
+                    </td>
+                    <td data-colwidth="141">
+                        <p>35</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="198">
+                        <p>Grappler</p>
+                    </td>
+                    <td data-colwidth="141">
+                        <p>Grappler's CMD</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Execute Flying Maneuvers</h2>
+
+        <p>This use of Acrobatics functions as the Fly core skill
+        (@Source[CRB;pages=96]). The skill alone doesn’t give you the ability to
+        fly.</p>
+
+        <p><strong>Action</strong>: None.</p>
+
+        <h2>Ride Mounts</h2>
+
+        <p>This use of Acrobatics functions as the Ride core skill
+        (@Source[CRB;pages=103]).</p>
+
+        <p><strong>Action</strong>: Varies. Mounting or dismounting is normally
+        a move action.</p>
+
+        <h2>Soften Falls</h2>
+
+        <p>When you deliberately fall any distance, even as a result of a missed
+        jump, you can attempt a DC 15 Acrobatics check to ignore the first 10
+        feet fallen. You still end up prone if you take damage from the
+        fall.</p>
+
+        <p><strong>Action</strong>: None.</p>
+
+        <h2>Squeeze</h2>
+
+        <p>A successful DC 30 Acrobatics check allows you to squeeze through a
+        gap through which your head fits but your shoulders don’t. You can’t fit
+        through spaces smaller than your head.</p>
+
+        <p><strong>Action</strong>: 1 minute or longer, possibly requiring
+        multiple checks.</p>
+
+        <p><strong>Try Again</strong>: Yes. You can even take 20 if you’re not
+        being actively opposed.</p>
+
+        <h2>Tumble</h2>
+
+        <p>You can attempt an Acrobatics check to avoid provoking an attack of
+        opportunity when moving through a threatened square. If you fail, your
+        movement ends and you provoke an attack of opportunity from the
+        threatening opponent. You move at half speed when you tumble, but you
+        can move at full speed if you increase the DC by 10. If you try to
+        tumble past multiple opponents in the same round, attempt an Acrobatics
+        check against each of them. The DC increases by 2 for each opponent
+        beyond the first.</p>
+
+        <p><strong>Action</strong>: None.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="244">
+                        <p>Intended Movement</p>
+                    </th>
+                    <th data-colwidth="152">
+                        <p>Acrobatics DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="244">
+                        <p>Move through a threatened area</p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>Opponent's CMD</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="244">
+                        <p>Move through an enemy's space</p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>5 + opponent's CMD</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Loads</strong>: You can’t tumble when carrying a medium or
+        heavy load or wearing medium or heavy armor unless an ability allows you
+        to move at full speed in such conditions.</p>
+
+        <p><strong>Prone</strong>: You can tumble while prone, but this is a
+        full-round action to move 5 feet, and the DC increases by 5.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: 8pe78YzMYlmNaUof
+    _key: '!journal.pages!x175kVqUfLGPt8tC.8pe78YzMYlmNaUof'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788715533195
+    category: W13jFTpWzs3dyFM9
+    name: Athletics
+    sort: 2800000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=56-57]</p><p>You are
+        skilled at deeds of physical prowess such as leaping, scaling walls, and
+        swimming. Raw lifting ability uses a Strength check rather than an
+        Athletics check.</p><p><strong>Functions</strong>: Catch, climb, jump,
+        swim.</p><p><strong>Core Skills</strong>: Acrobatics (jumping only),
+        Climb, Swim.</p><h2>Catch</h2><p>You can attempt an Athletics check to
+        catch yourself while falling along a wall or slope. The DC is equal to
+        the wall’s climb DC + 20 or the slope’s climb DC + 10 (see Climb,
+        below).</p><p>To catch another character that falls while within your
+        reach, you must succeed at a melee touch attack (the target can forgo
+        her Dexterity bonus to AC). If you hit, you then attempt an Athletics
+        check with a DC equal to the wall’s climb DC + 10. If you succeed, you
+        catch the falling character, but if her total weight (with equipment)
+        exceeds your heavy load limit, you fall. If you fail by 4 or less, you
+        don’t stop the character’s fall but don’t lose your grip. If you fail by
+        5 or more, you fail to stop her fall and you begin falling as
+        well.</p><p><strong>Action</strong>: None.</p><h2>Climb</h2><p>Using
+        Athletics, you can advance up, down, or across a slope, wall, or other
+        steep incline (or a ceiling if it has handholds). You move at
+        one-quarter your speed, though you can move at half your speed if you
+        take a –5 penalty. If you fail the check by 4 or less, you make no
+        progress. If you fail by 5 or more, you fall. A perfectly smooth
+        vertical (or inverted) surface can’t be climbed.</p><p>You need both
+        hands free to climb, but can cling with one hand while using the other
+        to cast a spell or take some other action. You can’t use a shield while
+        climbing. You lose your Dexterity bonus to AC while climbing. If you
+        take damage while climbing, you must succeed at an Athletics check
+        against the DC of the surface or fall.</p><table><thead><tr><th
+        data-colwidth="323"><p>Surface or Activity</p></th><th
+        data-colwidth="99"><p>Athletics DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="323"><p>Slope too steep to walk up</p></td><td
+        data-colwidth="99"><p>0</p></td></tr><tr><td
+        data-colwidth="323"><p>Knotted rope with a wall to brace
+        against</p></td><td data-colwidth="99"><p>0</p></td></tr><tr><td
+        data-colwidth="323"><p>Knotted rope or rope affected by <em>rope
+        trick</em></p></td><td data-colwidth="99"><p>5</p></td></tr><tr><td
+        data-colwidth="323"><p>Rope with a wall to brace against</p></td><td
+        data-colwidth="99"><p>5</p></td></tr><tr><td
+        data-colwidth="323"><p>Surface with ledges to hold on to or stand
+        on</p></td><td data-colwidth="99"><p>10</p></td></tr><tr><td
+        data-colwidth="323"><p>Pull yourself up when dangling</p></td><td
+        data-colwidth="99"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Surface with handholds and footholds</p></td><td
+        data-colwidth="99"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Unknotted rope</p></td><td
+        data-colwidth="99"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Uneven surface with handholds (dungeon
+        wall)</p></td><td data-colwidth="99"><p>20</p></td></tr><tr><td
+        data-colwidth="323"><p>Rough surface (natural rock or brick
+        wall)</p></td><td data-colwidth="99"><p>25</p></td></tr><tr><td
+        data-colwidth="323"><p>Overhang or ceiling with handholds
+        only</p></td><td
+        data-colwidth="99"><p>30</p></td></tr></tbody></table><p><strong>Climbing
+        Modifiers</strong>: The circumstances listed on the table modify
+        Athletics DCs. They stack with each other.</p><table><thead><tr><th
+        data-colwidth="306"><p>Climbing Circumstances</p></th><th
+        data-colwidth="93"><p>Athletics DC
+        Modifier</p></th></tr></thead><tbody><tr><td
+        data-colwidth="306"><p>Bracing against two opposite walls
+        (chimney)</p></td><td data-colwidth="93"><p>-10</p></td></tr><tr><td
+        data-colwidth="306"><p>Bracing against perpendicular walls
+        (corner)</p></td><td data-colwidth="93"><p>-5</p></td></tr><tr><td
+        data-colwidth="306"><p>Surface is slippery</p></td><td
+        data-colwidth="93"><p>+5</p></td></tr></tbody></table><p><strong>Action</strong>:
+        None. Each move action you take requires a separate Athletics
+        check.</p><p><strong>Making Handholds and Footholds</strong>: You can
+        pound pitons into a wall to change the wall’s base DC to 15. This takes
+        1 minute per piton, and one piton is needed per 5 feet of distance. You
+        can cut your own handholds into an ice wall for the same purpose if you
+        have a handaxe or similar implement.</p><p><strong>Climb
+        Speeds</strong>: A creature with a climb speed gains a +8 racial bonus
+        on Athletics checks to climb. See page 91 of the Core Rulebook for more
+        information on climb speeds.</p><p><strong>Hauling</strong>: You can
+        haul a character up or down on a rope by sheer strength so that
+        character doesn’t need to attempt Athletics checks. You can lift double
+        your maximum load in this manner.</p><h2>Jump</h2><p>You can make jumps
+        using Athletics. The DC is equal to the distance crossed (in feet) for a
+        long jump or four times the height to be reached (in feet) for a high
+        jump. If you don’t have a running start of at least 10 feet, double the
+        DC. If you fail an Athletics check to jump across a horizontal gap by 4
+        or less, you can attempt a DC 20 Reflex save to grab hold of the other
+        side. If you fail by 5 or more, you fall (or land prone if you were
+        attempting a high jump).</p><p>The DC for a jump uses the same modifiers
+        as the DC of an Acrobatics check (see page 54), depending on the surface
+        from which you’re jumping. For example, the DC for a jump that begins on
+        a sandy surface would increase by 2.</p><p>You can’t exceed your maximum
+        movement for a round by jumping.</p><table><thead><tr><th
+        data-colwidth="157"><p>Long Jump</p></th><th
+        data-colwidth="104"><p>Athletics DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="157"><p>5 feet</p></td><td
+        data-colwidth="104"><p>5</p></td></tr><tr><td data-colwidth="157"><p>10
+        feet</p></td><td data-colwidth="104"><p>10</p></td></tr><tr><td
+        data-colwidth="157"><p>15 feet</p></td><td
+        data-colwidth="104"><p>15</p></td></tr><tr><td
+        data-colwidth="157"><p>Greater than 15 feet</p></td><td
+        data-colwidth="104"><p>+5 per 5
+        feet</p></td></tr></tbody></table><table><thead><tr><th
+        data-colwidth="138"><p>High Jump</p></th><th
+        data-colwidth="96"><p>Athletics DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="138"><p>1 foot</p></td><td
+        data-colwidth="96"><p>4</p></td></tr><tr><td data-colwidth="138"><p>2
+        feet</p></td><td data-colwidth="96"><p>8</p></td></tr><tr><td
+        data-colwidth="138"><p>3 feet</p></td><td
+        data-colwidth="96"><p>12</p></td></tr><tr><td data-colwidth="138"><p>4
+        feet</p></td><td data-colwidth="96"><p>16</p></td></tr><tr><td
+        data-colwidth="138"><p>Greater than 4 feet</p></td><td
+        data-colwidth="96"><p>+4 per
+        foot</p></td></tr></tbody></table><p><strong>Action</strong>:
+        None.</p><p><strong>Acrobatics</strong>: You can attempt to use
+        Acrobatics instead of Athletics to jump, at a –5
+        penalty.</p><p><strong>Speed Bonus</strong>: If your base land speed is
+        40 feet or more, you gain a +4 racial bonus on Athletics checks to jump
+        for every 10 feet by which your base land speed exceeds 30 feet.
+        Likewise, you take a –4 racial penalty for every 10 feet your speed is
+        below 30 feet.</p><h2>Swim</h2><p>A successful Athletics check while
+        you’re in the water allows you to swim at either half your speed as a
+        full-round action or one-quarter your speed as a move action. If you
+        fail by 4 or less, you make no progress. If you fail by 5 or more, you
+        go underwater. Attempt one Athletics check to swim each
+        round.</p><table><thead><tr><th data-colwidth="130"><p>Water</p></th><th
+        data-colwidth="101"><p>Athletics DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="130"><p>Calm water</p></td><td
+        data-colwidth="101"><p>10</p></td></tr><tr><td
+        data-colwidth="130"><p>Rough water</p></td><td
+        data-colwidth="101"><p>15</p></td></tr><tr><td
+        data-colwidth="130"><p>Stormy water</p></td><td
+        data-colwidth="101"><p>20*</p></td></tr></tbody></table><p>* You can’t
+        take 10 on an Athletics check to swim in stormy
+        water.</p><p><strong>Action</strong>: Move action at one-quarter your
+        speed or full-round action at half your speed.</p><p><strong>Holding
+        Your Breath</strong>: When you’re underwater, you can hold your breath
+        for a number of rounds equal to twice your Constitution score. If you
+        take a standard or full-round action, reduce the duration you can
+        continue to hold your breath by 1 round. After you run out of rounds,
+        you must succeed at a DC 10 Constitution check each round or begin to
+        drown. Each round, the DC to resist drowning increases by 1. See page
+        445 of the Core Rulebook for the complete rules on
+        drowning.</p><p><strong>Extended Swimming</strong>: Each hour you swim,
+        you must succeed at a DC 20 Swim check or take 1d6 points of nonlethal
+        damage.</p><p><strong>Swim Speeds</strong>: A creature with a swim speed
+        gains a +8 racial bonus on Athletics checks to swim. See page 108 of the
+        Core Rulebook for more information on swim speeds.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: PpxF5jGWt6NVubw9
+    _key: '!journal.pages!x175kVqUfLGPt8tC.PpxF5jGWt6NVubw9'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788744171638
+    category: W13jFTpWzs3dyFM9
+    name: Finesse
+    sort: 2900000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=58]</p><p>Your deft
+        hands allow you to perform tasks that require fine
+        manipulation.</p><p><strong>Functions</strong>: Conceal objects on your
+        body, disarm traps or devices, open locks, palm objects, pilfer objects
+        from creatures.</p><p><strong>Core Skills</strong>: Disable Device,
+        Sleight of Hand.</p><h2>Conceal Objects on Your Body</h2><p>Hiding a
+        small object on your person (such as a light weapon or easily concealed
+        ranged weapon such as a dart, sling, or hand crossbow) requires a
+        Finesse check opposed by the Perception check of anyone observing or
+        frisking you (see page 61). You gain a +2 bonus on this check if you’re
+        concealing a dagger. Someone frisking you gains a +4 bonus on this
+        Perception check. The type of item you conceal and the nature of your
+        attire can modify your check. These modifiers are
+        cumulative.</p><table><thead><tr><th
+        data-colwidth="308"><p>Circumstance</p></th><th
+        data-colwidth="90"><p>Finesse DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="308"><p>Dagger</p></td><td
+        data-colwidth="90"><p>+2</p></td></tr><tr><td
+        data-colwidth="308"><p>Extraordinarily small object (coin, ring,
+        shuriken)</p></td><td data-colwidth="90"><p>+4</p></td></tr><tr><td
+        data-colwidth="308"><p>Heavy or baggy clothing</p></td><td
+        data-colwidth="90"><p>+2</p></td></tr></tbody></table><p><strong>Action</strong>:
+        Standard, or move at a –20 penalty.</p><p><strong>Try Again</strong>:
+        Yes, but a second attempt against the same target increases the DC by
+        10.</p><p><strong>Drawing Weapons</strong>: Drawing a hidden weapon is a
+        standard action that doesn’t provoke attacks of
+        opportunity.</p><h2>Disarm Traps or Devices</h2><p>The GM rolls this
+        type of Finesse check in secret so you don’t know whether you’re
+        successful. If you succeed, you disable the device. If you fail by 4 or
+        less, you don’t disable it, but can try again. If you fail to disable a
+        trap by 5 or more, the trap triggers. If you fail to sabotage a
+        different type of device by 5 or more, you think you succeeded but the
+        device actually functions normally.</p><p>You can attempt to leave no
+        trace of your tampering, but this increases the DC by 5. You can rig
+        simple devices (such as saddles and wagon wheels) to function normally
+        and break after some period of time (usually 1d4 rounds or minutes of
+        use).</p><table><thead><tr><th data-colwidth="80"><p>Device</p></th><th
+        data-colwidth="86"><p>Time</p></th><th data-colwidth="88"><p>Finesse
+        DC</p></th><th
+        data-colwidth="237"><p>Example</p></th></tr></thead><tbody><tr><td
+        data-colwidth="80"><p>Simple</p></td><td data-colwidth="86"><p>1
+        round</p></td><td data-colwidth="88"><p>10</p></td><td
+        data-colwidth="237"><p>Jam a lock</p></td></tr><tr><td
+        data-colwidth="80"><p>Tricky</p></td><td data-colwidth="86"><p>1d4
+        rounds</p></td><td data-colwidth="88"><p>15</p></td><td
+        data-colwidth="237"><p>Sabotage a wagon wheel</p></td></tr><tr><td
+        data-colwidth="80"><p>Difficult</p></td><td data-colwidth="86"><p>2d4
+        rounds</p></td><td data-colwidth="88"><p>20</p></td><td
+        data-colwidth="237"><p>Disarm or reset trap</p></td></tr><tr><td
+        data-colwidth="80"><p>Extreme</p></td><td data-colwidth="86"><p>2d4
+        rounds</p></td><td data-colwidth="88"><p>25</p></td><td
+        data-colwidth="237"><p>Disarm a complex trap, cleverly sabotage a
+        clockwork
+        device.</p></td></tr></tbody></table><p><strong>Action</strong>: Varies
+        (see table). Beginning or continuing the process of disarming is a
+        full-round action.</p><p><strong>Try Again</strong>: Yes, but only if
+        you fail by 4 or less.</p><h2>Open Locks</h2><p>The DC for opening a
+        lock depends on the lock’s quality.</p><table><thead><tr><th
+        data-colwidth="160"><p>Lock Quality</p></th><th
+        data-colwidth="88"><p>Finesse DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="160"><p>Simple</p></td><td
+        data-colwidth="88"><p>20</p></td></tr><tr><td
+        data-colwidth="160"><p>Average</p></td><td
+        data-colwidth="88"><p>25</p></td></tr><tr><td
+        data-colwidth="160"><p>Good</p></td><td
+        data-colwidth="88"><p>30</p></td></tr><tr><td
+        data-colwidth="160"><p>Superior</p></td><td
+        data-colwidth="88"><p>40</p></td></tr><tr><td
+        data-colwidth="160"><p>Lacking thieves' tools</p></td><td
+        data-colwidth="88"><p>+10</p></td></tr></tbody></table><p><strong>Action</strong>:
+        Full-round.</p><p><strong>Try Again</strong>: Yes.</p><h2>Palm
+        Objects</h2><p>Performing a minor feat of legerdemain or palming a
+        coin-sized, unattended object requires a successful DC 10 Finesse check.
+        If you’re under close observation, the observer notices your action if
+        it succeeds at an opposed Perception check against your Finesse check
+        (see page 61).</p><p><strong>Action</strong>: Standard, or move at a –20
+        penalty.</p><p><strong>Try Again</strong>: Yes, but a second attempt
+        against the same target increases the DC by 10.</p><h2>Pilfer Objects
+        from Creatures</h2><p>Surreptitiously stealing an item from a creature
+        requires a successful DC 20 Finesse check. The opponent attempts an
+        opposed Perception check against the result of your Finesse check. If
+        she succeeds, she notices your attempt regardless of whether you got the
+        item. You can’t attempt to pilfer an object during combat from a
+        creature that’s aware of your presence.</p><p><strong>Action</strong>:
+        Standard, or move at a –20 penalty.</p><p><strong>Try Again</strong>:
+        Yes, but a second attempt against the same target increases the DC by
+        10.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: yosjPtX2S3IIIAHQ
+    _key: '!journal.pages!x175kVqUfLGPt8tC.yosjPtX2S3IIIAHQ'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788745333377
+    category: W13jFTpWzs3dyFM9
+    name: Influence
+    sort: 3000000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=58-60]</p>
+
+        <p>You can manipulate other people through negotiation, deceit, or
+        intimidation.</p>
+
+        <p><strong>Functions</strong>: Change others’ attitudes, create
+        diversions, demoralize, feint in combat, gather information, intimidate,
+        lie, make requests, pass secret messages.</p>
+
+        <p><strong>Core Skills</strong>: Bluff, Diplomacy, Intimidate.</p>
+
+        <h2>Change Others’ Attitudes</h2>
+
+        <p>You can use Influence to change the attitudes of NPCs. The DC is
+        determined by the target’s starting attitude plus its Charisma modifier.
+        If you succeed, you improve the target’s attitude toward you by one
+        step, plus one more step if you beat the DC by 5 or more. You can’t
+        shift an attitude by more than two steps with a single check. If you
+        fail by 4 or less, the target’s attitude is unchanged, and if you fail
+        by 5 or more, the target’s attitude decreases by one step. An attitude
+        shift typically lasts 1d4 hours. You can use Influence to make a request
+        of a creature whose attitude toward you is indifferent or better.</p>
+
+        <p>You can’t change the attitude of a creature that doesn’t understand
+        you or that has an Intelligence score of 3 or lower. This function of
+        Influence is generally ineffective in combat.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="201">
+                        <p>Starting Attitude</p>
+                    </th>
+                    <th data-colwidth="190">
+                        <p>Influence DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="201">
+                        <p>Hostile</p>
+                    </td>
+                    <td data-colwidth="190">
+                        <p>25 + target's Cha modifier</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="201">
+                        <p>Unfriendly</p>
+                    </td>
+                    <td data-colwidth="190">
+                        <p>20 + target's Cha modifier</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="201">
+                        <p>Indifferent</p>
+                    </td>
+                    <td data-colwidth="190">
+                        <p>15 + target's Cha modifier</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="201">
+                        <p>Friendly</p>
+                    </td>
+                    <td data-colwidth="190">
+                        <p>10 + target's Cha modifier</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="201">
+                        <p>Helpful</p>
+                    </td>
+                    <td data-colwidth="190">
+                        <p>0 + target's Cha modifier</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Action</strong>: 1 minute of continuous interaction.</p>
+
+        <p><strong>Try Again</strong>: You can’t attempt to change a creature’s
+        attitude more than once per 24-hour period.</p>
+
+        <h2>Create Diversions</h2>
+
+        <p>You can create a diversion to hide. You attempt an Influence check
+        against the viewer’s opposed Perception check to sense motive. If you
+        succeed, you can attempt a Stealth check. When applicable, use the same
+        modifiers from the lie function.</p>
+
+        <p><strong>Action</strong>: Standard.</p>
+
+        <p><strong>Try Again</strong>: Yes.</p>
+
+        <h2>Demoralize</h2>
+
+        <p>You can cause an opponent to become shaken. The DC equals 10 + the
+        target’s Hit Dice + the target’s Wisdom modifier. If you succeed, the
+        target is shaken for 1 round, plus 1 round for every 5 by which you
+        exceeded the DC. Your target must be within 30 feet and able to clearly
+        see and hear you. Demoralizing the same creature again extends the
+        duration; it doesn’t cause a stronger fear condition.</p>
+
+        <p><strong>Action</strong>: Standard.</p>
+
+        <p><strong>Try Again</strong>: Yes, but each additional check against
+        the same target increases the DC by 5. This increase resets after 1
+        hour.</p>
+
+        <p><strong>Size Bonus</strong>: You gain a +4 bonus on checks to
+        demoralize creatures smaller than you and take a –4 penalty on checks to
+        demoralize creatures larger than you.</p>
+
+        <h2>Feint in Combat</h2>
+
+        <p>Feinting in combat is described on page 201 of the Core Rulebook. You
+        use Influence instead of the Bluff core skill, and your opponent uses
+        Perception instead of the Sense Motive core skill.</p>
+
+        <p><strong>Action</strong>: Standard.</p>
+
+        <p><strong>Try Again</strong>: Yes.</p>
+
+        <h2>Gather Information</h2>
+
+        <p>By canvassing people at local taverns, markets, and gathering places,
+        you can attempt to learn about a specific topic or individual. The GM
+        might rule that some topics are unknown to common folk.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="212">
+                        <p>Information Sought</p>
+                    </th>
+                    <th data-colwidth="101">
+                        <p>Influence DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="212">
+                        <p>Common facts or rumors</p>
+                    </td>
+                    <td data-colwidth="101">
+                        <p>10</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="212">
+                        <p>Obscure or secret knowledge</p>
+                    </td>
+                    <td data-colwidth="101">
+                        <p>20 or higher</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Action</strong>: 1d4 hours.</p>
+
+        <p><strong>Try Again</strong>: Yes.</p>
+
+        <h2>Intimidate</h2>
+
+        <p>You can force an opponent to act friendly toward you for 1d6 × 10
+        minutes with a successful Influence check. The DC of this check is equal
+        to 10 + the target’s Hit Dice + the target’s Wisdom modifier. If you
+        succeed, the target gives you the information you desire, takes actions
+        that don’t endanger it, and otherwise offers limited assistance. Once
+        the intimidation expires, the target becomes unfriendly and might report
+        you to the authorities. If you fail by 5 or more, the target attempts to
+        deceive you or otherwise hinder your activities.</p>
+
+        <p><strong>Action</strong>: 1 minute of conversation.</p>
+
+        <p><strong>Try Again</strong>: Yes, but each additional check increases
+        the DC by 5. This increase resets after 1 hour.</p>
+
+        <p><strong>Size Bonus</strong>: You gain a +4 bonus on checks to
+        intimidate creatures smaller than you and take a –4 penalty on checks to
+        intimidate creatures larger than you.</p>
+
+        <h2>Lie</h2>
+
+        <p>You can try to fool someone by attempting an Influence check. The DC
+        of this check is the result of your opponent’s Perception check to sense
+        motive. Apply the appropriate modifiers from the table below. These
+        modifiers stack with each other, but apply only one modifier related to
+        the believability of the lie—the more outlandish the lie, the harder it
+        is to make others believe it. The GM might rule that attempts to tell
+        extremely improbable lies automatically fail.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="188">
+                        <p>Lie Circumstances</p>
+                    </th>
+                    <th data-colwidth="173">
+                        <p>Influence Check Modifier</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="188">
+                        <p>Target wants to believe you</p>
+                    </td>
+                    <td data-colwidth="173">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="188">
+                        <p>Lie is believable</p>
+                    </td>
+                    <td data-colwidth="173">
+                        <p>+0</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="188">
+                        <p>Lie is unlikely</p>
+                    </td>
+                    <td data-colwidth="173">
+                        <p>-5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="188">
+                        <p>Lie is far-fetched</p>
+                    </td>
+                    <td data-colwidth="173">
+                        <p>-10</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="188">
+                        <p>Lie is impossible</p>
+                    </td>
+                    <td data-colwidth="173">
+                        <p>-20</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="188">
+                        <p>Target is drunk or impaired</p>
+                    </td>
+                    <td data-colwidth="173">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="188">
+                        <p>You have convincing proof</p>
+                    </td>
+                    <td data-colwidth="173">
+                        <p>Up to +10</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Action</strong>: 1 round, or longer if the lie is
+        elaborate.</p>
+
+        <p><strong>Try Again</strong>: Yes. Further checks against the same
+        target take a –10 penalty.</p>
+
+        <h2>Make Requests</h2>
+
+        <p>You can make a request of a creature if its attitude toward you is
+        indifferent or better. Use the DC from the table in the Change Attitudes
+        section, with one of the following modifiers. A creature that’s helpful
+        typically gives in to most requests without a check unless the request
+        is against its nature or puts it in serious peril. The GM might rule
+        that some requests automatically fail if they’re against a creature’s
+        values or nature.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="268">
+                        <p>Request</p>
+                    </th>
+                    <th data-colwidth="159">
+                        <p>Influence DC Modifier</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Give simple advice or directions</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>-5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Give detailed advice</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+0</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Give simple aid</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+0</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Reveal unimportant secret</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Give lengthy or complicated aid</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+5</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Give dangerous aid</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+10</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Reveal an important secret</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+10 or more</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Give aid that could result in punishment</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+15 or more</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="268">
+                        <p>Additional requests</p>
+                    </td>
+                    <td data-colwidth="159">
+                        <p>+5 per request</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Action</strong>: 1 or more rounds, depending on the
+        complexity of the request.</p>
+
+        <p><strong>Try Again</strong>: No, though you can make other requests of
+        the same target.</p>
+
+        <h2>Pass Secret Messages</h2>
+
+        <p>You can use innuendo to pass a hidden message to another character.
+        If you succeed, the target automatically understands you if you’re
+        communicating in a language it understands. If you fail by 5 or more,
+        you deliver the wrong message. Other creatures that receive the message
+        can decipher it by succeeding at opposed Perception checks to sense
+        motive (see page 62) against your result. See the discern secret message
+        function of Perception to determine when a secret message is
+        intercepted.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="130">
+                        <p>Secret Message</p>
+                    </th>
+                    <th data-colwidth="101">
+                        <p>Influence DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="130">
+                        <p>Simple message</p>
+                    </td>
+                    <td data-colwidth="101">
+                        <p>15</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="130">
+                        <p>Complex message</p>
+                    </td>
+                    <td data-colwidth="101">
+                        <p>20</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Action</strong>: Twice as long as it would take to convey the
+        message normally.</p>
+
+        <p><strong>Try Again</strong>: Yes.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: VnahSpZIMoF7zmLp
+    _key: '!journal.pages!x175kVqUfLGPt8tC.VnahSpZIMoF7zmLp'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788746758635
+    category: W13jFTpWzs3dyFM9
+    name: Nature
+    sort: 3100000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=60-61]</p><p>You know
+        a great deal about the natural world, and have the ability to command
+        and train wild creatures.</p><p><strong>Functions</strong>: Handle
+        animals, identify monsters (aberrations, animals, fey, monstrous
+        humanoids, oozes, plants, vermin), recall knowledge (about dungeons,
+        geography, or nature).</p><p><strong>Core Skills</strong>: Handle
+        Animal, Knowledge (dungeoneering), Knowledge (geography), Knowledge
+        (nature).</p><h2>Handle Animals</h2><p>This use of Nature functions as
+        the Handle Animal core skill (@Source[CRB;pages=97]), but uses
+        Intelligence instead of Charisma.</p><p><strong>Action</strong>: Varies.
+        Handling an animal is a move action, while “pushing” an animal is a
+        full-round action.</p><p><strong>Try Again</strong>: Yes, except for
+        rearing an animal.</p><h2>Identify Monsters</h2><p>Nature can be used to
+        identify monsters of the aberration, animal, fey, monstrous humanoid,
+        ooze, plant, and vermin types. See the Monster Identification
+        sidebar.</p><h2>Recall Knowledge</h2><p>Nature can be used to recall
+        knowledge on the subjects of animals, climate, plants, seasons and
+        cycles, spelunking, terrain, and weather. See the Recall Knowledge
+        sidebar on page 63 for details. Use the following DCs for certain
+        tasks.</p><table><thead><tr><th data-colwidth="323"><p>Task</p></th><th
+        data-colwidth="116"><p>Nature DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="323"><p>Identify a common plant or animal</p></td><td
+        data-colwidth="116"><p>10</p></td></tr><tr><td
+        data-colwidth="323"><p>Identify mineral, stone, or metal</p></td><td
+        data-colwidth="116"><p>10</p></td></tr><tr><td
+        data-colwidth="323"><p>Determine slope</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Identify unnatural weather phenomenon</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Recognize regional terrain features</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Identify a natural or an underground
+        hazard</p></td><td data-colwidth="116"><p>15 + hazard's
+        DC</p></td></tr><tr><td data-colwidth="323"><p>Determine the artificial
+        nature of a feature</p></td><td
+        data-colwidth="116"><p>20</p></td></tr><tr><td
+        data-colwidth="323"><p>Determine depth underground</p></td><td
+        data-colwidth="116"><p>20</p></td></tr><tr><td
+        data-colwidth="323"><p>Know the location of the nearest noteworthy
+        site</p></td><td data-colwidth="116"><p>20</p></td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: 3zwTsGFsReaQ0Ckx
+    _key: '!journal.pages!x175kVqUfLGPt8tC.3zwTsGFsReaQ0Ckx'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788747277271
+    category: W13jFTpWzs3dyFM9
+    name: Perception
+    sort: 3200000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=61-62]</p><p>The
+        acuity of your senses allows you to notice fine details, see danger
+        coming, and tell when people are lying or otherwise behaving
+        suspiciously.</p><p><strong>Functions</strong>: Discern secret messages,
+        get hunches, notice creatures and details, search locations, sense
+        enchantments, sense motives.</p><p><strong>Core Skills</strong>:
+        Perception, Sense Motive.</p><h2>Discern Secret Messages</h2><p>You can
+        use Perception to detect that a secret message is being transmitted by
+        someone using the Influence skill. Your Perception check is opposed by
+        the sender’s Influence check. You take a –2 penalty for each piece of
+        information you lack relating to the message. If you succeed by 4 or
+        less, you know there’s a hidden message but don’t know its content. If
+        you exceed the DC by 5 or more, you intercept and understand the
+        message. If you fail by 4 or less, you don’t detect any hidden
+        communication. If you fail by 5 or more, you might infer false
+        information. See the pass secret message function of Influence on page
+        60 for rules on sending a secret message.</p><p><strong>Action</strong>:
+        None. This function is included in the time spent receiving the
+        message.</p><p><strong>Try Again</strong>: No, though you can attempt a
+        check against another hidden message.</p><h2>Get Hunches</h2><p>You can
+        make a gut assessment of a social situation with a successful DC 20
+        Perception check. You get a feeling that indicates whether something is
+        wrong or if a person is generally untrustworthy, though you don’t
+        receive specific information. To attempt to determine whether a
+        particular statement is a lie, use the sense motive function (see page
+        62).</p><p><strong>Action</strong>: 1 minute.</p><h2>Notice Creatures
+        and Details</h2><p>You can detect a creature that is using Stealth if
+        you succeed at an opposed Perception check. You can also notice sights,
+        sounds, and other stimuli detectable by your senses. Use the search
+        function of Perception (see below) to find hidden objects, traps, secret
+        doors, and other things that take time to
+        detect.</p><table><thead><tr><th
+        data-colwidth="289"><p>Stimulus</p></th><th
+        data-colwidth="142"><p>Perception DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="289"><p>Hear a battle</p></td><td
+        data-colwidth="142"><p>-10</p></td></tr><tr><td
+        data-colwidth="289"><p>Smell rotting garbage</p></td><td
+        data-colwidth="142"><p>-10</p></td></tr><tr><td
+        data-colwidth="289"><p>Hear details of a conversation</p></td><td
+        data-colwidth="142"><p>0</p></td></tr><tr><td data-colwidth="289"><p>See
+        a visible creature</p></td><td
+        data-colwidth="142"><p>0</p></td></tr><tr><td
+        data-colwidth="289"><p>Smell smoke</p></td><td
+        data-colwidth="142"><p>0</p></td></tr><tr><td
+        data-colwidth="289"><p>Determine whether food is spoiled</p></td><td
+        data-colwidth="142"><p>5</p></td></tr><tr><td
+        data-colwidth="289"><p>Hear a creature walking</p></td><td
+        data-colwidth="142"><p>10</p></td></tr><tr><td
+        data-colwidth="289"><p>Hear details of a whispered
+        conversation</p></td><td data-colwidth="142"><p>15</p></td></tr><tr><td
+        data-colwidth="289"><p>Identify powers of a potion by taste</p></td><td
+        data-colwidth="142"><p>15 + potion's CL</p></td></tr><tr><td
+        data-colwidth="289"><p>Hear a key being turned in a lock</p></td><td
+        data-colwidth="142"><p>20</p></td></tr><tr><td
+        data-colwidth="289"><p>Hear a bow being drawn</p></td><td
+        data-colwidth="142"><p>25</p></td></tr><tr><td
+        data-colwidth="289"><p>Sense a burrowed creature underneath
+        you</p></td><td data-colwidth="142"><p>25</p></td></tr><tr><td
+        data-colwidth="289"><p>Notice a pickpocket</p></td><td
+        data-colwidth="142"><p>Opposed by Finesse</p></td></tr><tr><td
+        data-colwidth="289"><p>Notice a creature using Stealth</p></td><td
+        data-colwidth="142"><p>Opposed by
+        Stealth</p></td></tr></tbody></table><p>The DCs of Perception checks to
+        notice (and to search) are modified as indicated in the table
+        below.</p><table><thead><tr><th data-colwidth="292"><p>Notice
+        Modifiers</p></th><th data-colwidth="170"><p>Perception DC
+        Modifier</p></th></tr></thead><tbody><tr><td
+        data-colwidth="292"><p>Distance to the source, object, or
+        creature</p></td><td data-colwidth="170"><p>+1 per 10
+        feet</p></td></tr><tr><td data-colwidth="292"><p>Through a closed
+        door</p></td><td data-colwidth="170"><p>+5</p></td></tr><tr><td
+        data-colwidth="292"><p>Through a wall</p></td><td
+        data-colwidth="170"><p>+10 per foot of thickness</p></td></tr><tr><td
+        data-colwidth="292"><p>Favorable conditions</p></td><td
+        data-colwidth="170"><p>-2</p></td></tr><tr><td
+        data-colwidth="292"><p>Unfavorable conditions</p></td><td
+        data-colwidth="170"><p>+2</p></td></tr><tr><td
+        data-colwidth="292"><p>Terrible conditions</p></td><td
+        data-colwidth="170"><p>+5</p></td></tr><tr><td
+        data-colwidth="292"><p>Creature attempting the check is
+        distracted</p></td><td data-colwidth="170"><p>+5</p></td></tr><tr><td
+        data-colwidth="292"><p>Creature attempting the check is
+        asleep</p></td><td data-colwidth="170"><p>+10</p></td></tr><tr><td
+        data-colwidth="292"><p>Source, object, or creature is
+        invisible</p></td><td
+        data-colwidth="170"><p>+20</p></td></tr></tbody></table><p><strong>Action</strong>:
+        None. This function is largely reactive in response to observable
+        stimuli.</p><p><strong>Try Again</strong>:
+        Yes.</p><p><strong>Conditions</strong>: Favorable, unfavorable, and
+        terrible conditions depend on the sense being used. Bright light might
+        be a favorable condition if the check involves sight, while dimmer
+        conditions such as torchlight or moonlight could be unfavorable.
+        Background noise could increase the DC for a check involving hearing,
+        and competing odors could increase the DC of a scent-based check.
+        Terrible conditions could include candlelight impeding a sight check, a
+        dragon’s roar drowning out other sounds, or an overpowering stench
+        occluding a subtler smell.</p><h2>Search Locations</h2><p>You can
+        thoroughly comb an area, looking for hidden traps, doors, and the like.
+        The same modifiers that apply to Perception DCs to notice (see above)
+        also apply to Perception DCs to search.</p><table><thead><tr><th
+        data-colwidth="244"><p>Intended Movement</p></th><th
+        data-colwidth="152"><p>Perception DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="244"><p>Find an average concealed door</p></td><td
+        data-colwidth="152"><p>15</p></td></tr><tr><td
+        data-colwidth="244"><p>Find an average secret door</p></td><td
+        data-colwidth="152"><p>20</p></td></tr><tr><td
+        data-colwidth="244"><p>Find a hidden trap</p></td><td
+        data-colwidth="152"><p>Varies by
+        trap</p></td></tr></tbody></table><p><strong>Action</strong>: Move. Each
+        move action spent allows you to search a 10-foot-by-10-foot
+        area.</p><p><strong>Try Again</strong>: Yes.</p><h2>Sense
+        Enchantments</h2><p>Determining that a creature’s behavior is influenced
+        by enchantment magic requires succeeding at a DC 25 Perception check (DC
+        15 if the creature is dominated).</p><p><strong>Action</strong>: 1
+        minute.</p><h2>Sense Motives</h2><p>With an opposed Perception check,
+        you can tell when a creature is lying to you. See the lie function of
+        the @UUID[.yosjPtX2S3IIIAHQ#lie]{Influence}
+        skill.</p><p><strong>Action</strong>: None.</p><p><strong>Try
+        Again</strong>: No, though you can attempt a Perception check against
+        each lie.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: 0PKneX2YQG9l4eXR
+    _key: '!journal.pages!x175kVqUfLGPt8tC.0PKneX2YQG9l4eXR'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788748638473
+    category: W13jFTpWzs3dyFM9
+    name: Performance
+    sort: 3300000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=62-63]</p><p>You can
+        compel an emotional reaction through a musical, oratory, or physical
+        performance. Your ability to act convincingly and use stagecraft also
+        makes you better at disguising yourself. This skill applies to
+        performances of any type (unlike in the Core
+        Rulebook).</p><p><strong>Functions</strong>: Disguise yourself, impress
+        audiences.</p><p><strong>Core Skills</strong>: Disguise, Perform
+        (all).</p><h2>Disguise Yourself</h2><p>This use of Performance functions
+        as the @UUID[.xg25z3GIpS590NDW]{Disguise} core
+        skill.</p><p><strong>Action</strong>: 1d3 × 10 minutes. Using magic
+        (such as disguise self ) reduces this to the time required to cast the
+        spell or trigger the effect.</p><p><strong>Try Again</strong>: Yes,
+        though if others know a disguise was attempted, they’ll be more
+        suspicious.</p><h2>Impress Audiences</h2><p>By performing a speech,
+        song, play, or other artistic work, you can impress an audience. If
+        you’re in a prosperous city, you gain money for spending a day at this
+        task. The amount depends on the result of your Performance
+        check.</p><table><thead><tr><th data-colwidth="201"><p>Performance
+        Quality</p></th><th data-colwidth="123"><p>Performance DC</p></th><th
+        data-colwidth="109"><p>Money Earned</p></th></tr></thead><tbody><tr><td
+        data-colwidth="201"><p>Routine (akin to begging)</p></td><td
+        data-colwidth="123"><p>10</p></td><td data-colwidth="109"><p>1d10 cp per
+        day</p></td></tr><tr><td data-colwidth="201"><p>Enjoyable</p></td><td
+        data-colwidth="123"><p>15</p></td><td data-colwidth="109"><p>1d10 sp per
+        day</p></td></tr><tr><td data-colwidth="201"><p>Great</p></td><td
+        data-colwidth="123"><p>20</p></td><td data-colwidth="109"><p>3d10 sp per
+        day</p></td></tr><tr><td data-colwidth="201"><p>Memorable</p></td><td
+        data-colwidth="123"><p>25</p></td><td data-colwidth="109"><p>1d6 gp per
+        day</p></td></tr><tr><td
+        data-colwidth="201"><p>Extraordinary</p></td><td
+        data-colwidth="123"><p>30</p></td><td data-colwidth="109"><p>3d6 gp per
+        day</p></td></tr></tbody></table><p><strong>Action</strong>: Anywhere
+        between one evening and a full day.</p><p><strong>Try Again</strong>:
+        Yes, though the DC increases by 2 for each previous routine performance
+        the same audience has witnessed you make.</p><p><strong>Masterwork
+        Instrument</strong>: A masterwork instrument grants a +2 bonus on
+        Performance checks to impress an audience.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: m6mvV9tYfvzL2v1Y
+    _key: '!journal.pages!x175kVqUfLGPt8tC.m6mvV9tYfvzL2v1Y'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788749043178
+    category: W13jFTpWzs3dyFM9
+    name: Religion
+    sort: 3400000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=63]</p><p>The secrets
+        of deities, holy lore, and the extraplanar realms are open to
+        you.</p><p><strong>Functions</strong>: Identify monsters (outsiders and
+        undead), recall knowledge (about the planes or
+        religions).</p><p><strong>Core Skills</strong>: Knowledge (planes),
+        Knowledge (religion).</p><h2>Identify Monsters</h2><p>Religion can be
+        used to identify monsters of the outsider and undead types. See Monster
+        Identification on page 61.</p><h2>Recall Knowledge</h2><p>Religion can
+        be used to recall knowledge on the subjects of gods, ecclesiastic
+        tradition, holy symbols, mythic history, the planes, and planar magic.
+        See the Recall Knowledge sidebar for details. Use the following DCs for
+        certain tasks.</p><table><thead><tr><th
+        data-colwidth="323"><p>Task</p></th><th data-colwidth="116"><p>Nature
+        DC</p></th></tr></thead><tbody><tr><td data-colwidth="323"><p>Know the
+        names of the planes</p></td><td
+        data-colwidth="116"><p>10</p></td></tr><tr><td
+        data-colwidth="323"><p>Recognize a common deity's symbol or
+        clergy</p></td><td data-colwidth="116"><p>10</p></td></tr><tr><td
+        data-colwidth="323"><p>Know common mythology and tenets</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Recognize the current plane</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="323"><p>Identify a creature's planar origin</p></td><td
+        data-colwidth="116"><p>20</p></td></tr><tr><td
+        data-colwidth="323"><p>Recognize an obscure deity's symbol or
+        clergy</p></td><td
+        data-colwidth="116"><p>20</p></td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: Kly1h1cdZsNgrcjc
+    _key: '!journal.pages!x175kVqUfLGPt8tC.Kly1h1cdZsNgrcjc'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788749242354
+    category: W13jFTpWzs3dyFM9
+    name: Society
+    sort: 3500000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=63-64]</p><p>You
+        understand the people and systems that make civilization run, and you
+        know the historical events that made societies what they are today. Part
+        of this expertise includes a greater understanding of
+        languages.</p><p><strong>Functions</strong>: Create or detect forgeries,
+        decipher writing, identify monsters (humanoids), learn languages, recall
+        knowledge (about history, locales, or nobility).</p><p><strong>Core
+        Skills</strong>: Knowledge (history), Knowledge (local), Knowledge
+        (nobility), Linguistics.</p><h2>Create or Detect Forgeries</h2><p>You
+        must have the proper writing materials to create a forgery. If the
+        handwriting doesn’t need to be specific to a person, you need only to
+        have seen a similar document before, and you gain a +8 bonus on the
+        check. To forge a signature, you need an autograph of that person to
+        copy, which grants a +4 bonus on the check. You need a larger
+        handwriting sample to forge a longer document in that person’s
+        script.</p><p>The GM rolls a Society check to create a forgery secretly,
+        so you’re not sure how good your forgery is until someone examines the
+        work. The examiner attempts an opposed Society check, modified by any
+        applicable bonuses or penalties listed under the decipher writing
+        function of Society.</p><p><strong>Action</strong>: 1 minute to 1d4
+        minutes per page to create a forgery, or 1 round per page to detect a
+        forgery.</p><p><strong>Try Again</strong>: Yes, though examiners who
+        encounter forged documents will be more cautious of future
+        documents.</p><h2>Decipher Writing</h2><p>A Society check can allow you
+        to decipher writing in an unfamiliar language or a message written in an
+        incomplete or archaic form. If you succeed at your check, you understand
+        the general content of about one page worth of writing. If you fail, you
+        must succeed at a DC 5 Wisdom check or draw a false conclusion about the
+        text. Both checks are rolled by the GM in secret, so you don’t know
+        whether the conclusion you drew is true or
+        false.</p><table><thead><tr><th data-colwidth="244"><p>Unfamiliar
+        Message</p></th><th data-colwidth="92"><p>Society
+        DC</p></th></tr></thead><tbody><tr><td data-colwidth="244"><p>Simple
+        message</p></td><td data-colwidth="92"><p>20</p></td></tr><tr><td
+        data-colwidth="244"><p>Standard text</p></td><td
+        data-colwidth="92"><p>25</p></td></tr><tr><td
+        data-colwidth="244"><p>Intricate, exotic, or very old
+        writing</p></td><td
+        data-colwidth="92"><p>30</p></td></tr></tbody></table><p><strong>Action</strong>:
+        1 minute per page.</p><p><strong>Try Again</strong>:
+        Yes.</p><h2>Identify Monsters</h2><p>Society can be used to identify
+        monsters of the humanoid type. See the Monster Identification sidebar on
+        page 61.</p><h2>Learn Languages</h2><p>Each time you put a rank in
+        Society, you learn to speak and read a new language. See page 101 of the
+        Core Rulebook for a list of common
+        languages.</p><p><strong>Action</strong>: None. Unlike with other skill
+        uses, you gain this benefit at all times.</p><h2>Recall
+        Knowledge</h2><p>Society can be used to recall knowledge on the
+        inhabitants of a region, important personalities, royalty, noble
+        lineages, historical events, customs, legends, and laws. See the Recall
+        Knowledge sidebar on page 63 for details. Use the following DCs for
+        certain tasks.</p><table><thead><tr><th
+        data-colwidth="333"><p>Task</p></th><th data-colwidth="81"><p>Nature
+        DC</p></th></tr></thead><tbody><tr><td data-colwidth="333"><p>Know laws,
+        rulers, and popular locations</p></td><td
+        data-colwidth="81"><p>10</p></td></tr><tr><td
+        data-colwidth="333"><p>Know of a recent or historically significant
+        event</p></td><td data-colwidth="81"><p>10</p></td></tr><tr><td
+        data-colwidth="333"><p>Determine the approximate date of specific
+        event</p></td><td data-colwidth="81"><p>15</p></td></tr><tr><td
+        data-colwidth="333"><p>Know a common rumor or tradition</p></td><td
+        data-colwidth="81"><p>15</p></td></tr><tr><td
+        data-colwidth="333"><p>Know proper etiquette</p></td><td
+        data-colwidth="81"><p>15</p></td></tr><tr><td
+        data-colwidth="333"><p>Know hidden organization, rulers, and
+        locations</p></td><td data-colwidth="81"><p>20</p></td></tr><tr><td
+        data-colwidth="333"><p>Know a line of succession</p></td><td
+        data-colwidth="81"><p>20</p></td></tr><tr><td
+        data-colwidth="333"><p>Know an obscure or ancient historical
+        event</p></td><td data-colwidth="81"><p>20</p></td></tr></tbody></table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: QXScINvbeZpl3Q8g
+    _key: '!journal.pages!x175kVqUfLGPt8tC.QXScINvbeZpl3Q8g'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788749829998
+    category: W13jFTpWzs3dyFM9
+    name: Spellcraft
+    sort: 3600000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=64-65]</p>
+
+        <p>You know how spells and magic items work, and have picked up numerous
+        bits of magical lore. Regardless of whether you’re a spellcaster, you
+        can use magic items even if you wouldn’t normally be able to.</p>
+
+        <p><strong>Functions</strong>: Activate magic items (that you would
+        normally be unable to use), craft magic items, identify magic, identify
+        monsters (constructs, dragons, and magical beasts), learn or borrow
+        spells (from spellbooks and scrolls), recall knowledge (about
+        arcana).</p>
+
+        <p><strong>Core Skills</strong>: Knowledge (arcana), Spellcraft, Use
+        Magic Device.</p>
+
+        <p><strong>Specialist Wizards</strong>: If you’re a specialist wizard,
+        you gain a +2 bonus on Spellcraft checks to identify, learn, and prepare
+        spells from your chosen school. However, you take a –5 penalty on
+        similar checks concerning spells from your opposition schools.</p>
+
+        <h2>Activate Magic Items</h2>
+
+        <p>This use of Spellcraft functions as the @UUID[.A8j7nF6qHwuGEC2E]{Use
+        Magic Device} core skill (Core Rulebook 108), but uses Intelligence
+        instead of Charisma.</p>
+
+        <p><strong>Action</strong>: None.</p>
+
+        <p><strong>Try Again</strong>: Yes, but if you ever roll a natural 1
+        while attempting to activate an item and you fail, you can’t try to
+        activate that item again for 24 hours.</p>
+
+        <h2>Craft Magic Items</h2>
+
+        <p>You must attempt a Spellcraft check as part of the process of
+        crafting a magic item. The DC varies by the item. See page 548 of the
+        Core Rulebook for the full rules on creating magic items.</p>
+
+        <p><strong>Action</strong>: None.</p>
+
+        <h2>Identify Magic</h2>
+
+        <p>By succeeding at a Spellcraft check, you can determine specific types
+        of spells as they’re being cast or while they are in effect. You can
+        also pinpoint magical auras in this manner, or decipher the magical
+        writing on scrolls without casting read magic.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="274">
+                        <p>Task</p>
+                    </th>
+                    <th data-colwidth="152">
+                        <p>Spellcraft DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="274">
+                        <p>Identify auras while using <em>detect magic</em></p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>15 + spell level</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="274">
+                        <p>Identify properties of a magic item using <em>detect magic</em></p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>15 + item's caster level</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="274">
+                        <p>Identify a spell as it is being cast</p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>15 + spell level</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="274">
+                        <p>Decipher a scroll without using <em>read magic</em></p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>20 + spell level</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="274">
+                        <p>Identify a spell effect that is in place</p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>20 + spell level</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="274">
+                        <p>Identify a spell that just targeted you</p>
+                    </td>
+                    <td data-colwidth="152">
+                        <p>25 + spell level</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Action</strong>: None, in most cases. Deciphering a scroll is
+        a full-round action, and attempting to identify the properties of a
+        magic item takes 3 rounds per item.</p>
+
+        <p><strong>Try Again</strong>: You can retry checks to identify a spell.
+        When using detect magic and identify to learn the properties of magic
+        items, you can make only one attempt per item per day.</p>
+
+        <p><strong>Perception Penalties</strong>: Attempting to identify a spell
+        as it’s being cast incurs the same penalties as a Perception check due
+        to distance, poor conditions, and other factors (see page 61).</p>
+
+        <h2>Identify Monsters</h2>
+
+        <p>Spellcraft can be used to identify monsters of the construct, dragon,
+        and magical beast types. See the Monster Identification sidebar on page
+        61.</p>
+
+        <h2>Learn or Borrow Spells</h2>
+
+        <p>To add new spells to your spellbook, or to prepare a spell out of
+        someone else’s spellbook, you must succeed at a Spellcraft check.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="284">
+                        <p>Task</p>
+                    </th>
+                    <th data-colwidth="124">
+                        <p>Spellcraft DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="284">
+                        <p>Learn a spell from a spellbook or scroll</p>
+                    </td>
+                    <td data-colwidth="124">
+                        <p>15 + spell level</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="284">
+                        <p>Prepare a spell from a borrowed spellbook</p>
+                    </td>
+                    <td data-colwidth="124">
+                        <p>15 + spell level</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Action</strong>: Learning a spell takes 1 hour per level of
+        the spell (or 30 minutes for a 0-level spell). Preparing a borrowed
+        spell is a part of spell preparation and doesn’t add any extra time.</p>
+
+        <p><strong>Try Again</strong>: If you fail to learn a spell from a
+        spellbook, you can try again after 1 week. If you fail to prepare a
+        spell from a borrowed spellbook, you can’t try again until the next
+        day.</p>
+
+        <h2>Recall Knowledge</h2>
+
+        <p>Spellcraft can be used to recall knowledge on the subjects of ancient
+        mysteries, arcane symbols, and magic traditions. See the Recall
+        Knowledge sidebar for details. Use the following DCs for certain
+        tasks.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th data-colwidth="349">
+                        <p>Task</p>
+                    </th>
+                    <th data-colwidth="116">
+                        <p>Spellcraft DC</p>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-colwidth="349">
+                        <p>Identify spells that use a specific material component</p>
+                    </td>
+                    <td data-colwidth="116">
+                        <p>20</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td data-colwidth="349">
+                        <p>Identify material manufactured by magic</p>
+                    </td>
+                    <td data-colwidth="116">
+                        <p>20 + spell level</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: jxSvLE4e7S7Cwa6v
+    _key: '!journal.pages!x175kVqUfLGPt8tC.jxSvLE4e7S7Cwa6v'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788750414485
+    category: W13jFTpWzs3dyFM9
+    name: Stealth
+    sort: 3700000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=65]</p><p>You are
+        skilled at avoiding detection, allowing you to slip past foes or strike
+        from an unseen position. This skill covers hiding and moving
+        silently.</p><p><strong>Functions</strong>: Avoid being
+        noticed.</p><p><strong>Core Skills</strong>: Stealth.</p><h2>Avoid Being
+        Noticed</h2><p>This use of Stealth functions as the
+        @UUID[.wRWHk7tCUHR99PzD]{Stealth} core skill (Core Rulebook
+        106).</p><p><strong>Action</strong>: None, though using Stealth
+        immediately after making a ranged attack is a move action.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: AtLGjoXHZxxg5hLt
+    _key: '!journal.pages!x175kVqUfLGPt8tC.AtLGjoXHZxxg5hLt'
+    _stats:
+      coreVersion: '14.367'
+      createdTime: 1788750493071
+    category: W13jFTpWzs3dyFM9
+    name: Survival
+    sort: 3800000
+    text:
+      content: >-
+        <p><strong>Source</strong>: @Source[PZO1131;pages=65-67]</p><p>You know
+        how to survive in the wild, navigate the wilderness, and tend
+        wounds.</p><p><strong>Functions</strong>: Determine true north, follow
+        tracks, survive in the wild, tend wounds and
+        ailments.</p><p><strong>Core Skills</strong>: Heal,
+        Survival.</p><h2>Determine True North</h2><p>If you are trained in
+        Survival, you can automatically determine where true north lies in
+        relation to yourself.</p><p><strong>Action</strong>: None.</p><h2>Follow
+        Tracks</h2><p>You must succeed at a Survival check to find or follow
+        tracks for up to 1 mile. You must attempt an additional check each time
+        the tracks become difficult to follow. While following tracks, you move
+        at half your speed. You can move at your normal speed by taking a –5
+        penalty on the check, or twice your normal speed by taking a –20 penalty
+        on the check. The DC to follow tracks depends on the surface and the
+        prevailing conditions (see the Surfaces
+        sidebar).</p><table><thead><tr><th
+        data-colwidth="349"><p>Surface</p></th><th
+        data-colwidth="116"><p>Survival DC</p></th></tr></thead><tbody><tr><td
+        data-colwidth="349"><p>Very soft ground</p></td><td
+        data-colwidth="116"><p>5</p></td></tr><tr><td
+        data-colwidth="349"><p>Soft ground</p></td><td
+        data-colwidth="116"><p>10</p></td></tr><tr><td
+        data-colwidth="349"><p>Firm ground</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="349"><p>Hard ground</p></td><td
+        data-colwidth="116"><p>20</p></td></tr></tbody></table><p>Your Survival
+        check might be modified based on any of the following conditions.
+        Multiple conditions could affect the same roll, but apply only the size
+        modifier for the largest creature in a group being tracked and apply
+        only the most severe penalty for poor
+        visibility.</p><table><thead><tr><th data-colwidth="342"><p>Tracking
+        Modifiers</p></th><th data-colwidth="151"><p>Survival
+        DC</p></th></tr></thead><tbody><tr><td data-colwidth="342"><p>Multiple
+        creatures in a group</p></td><td data-colwidth="151"><p>-1 per three
+        creatures</p></td></tr><tr><td data-colwidth="342"><p>Size of creatures
+        being tracked</p></td><td data-colwidth="151"><p></p></td></tr><tr><td
+        data-colwidth="342"><p>Fine</p></td><td
+        data-colwidth="151"><p>+8</p></td></tr><tr><td
+        data-colwidth="342"><p>Diminutive</p></td><td
+        data-colwidth="151"><p>+4</p></td></tr><tr><td
+        data-colwidth="342"><p>Tiny</p></td><td
+        data-colwidth="151"><p>+2</p></td></tr><tr><td
+        data-colwidth="342"><p>Small</p></td><td
+        data-colwidth="151"><p>+1</p></td></tr><tr><td
+        data-colwidth="342"><p>Medium</p></td><td
+        data-colwidth="151"><p>+0</p></td></tr><tr><td
+        data-colwidth="342"><p>Large</p></td><td
+        data-colwidth="151"><p>-1</p></td></tr><tr><td
+        data-colwidth="342"><p>Huge</p></td><td
+        data-colwidth="151"><p>-2</p></td></tr><tr><td
+        data-colwidth="342"><p>Gargantuan</p></td><td
+        data-colwidth="151"><p>-4</p></td></tr><tr><td
+        data-colwidth="342"><p>Colossal</p></td><td
+        data-colwidth="151"><p>-8</p></td></tr><tr><td
+        data-colwidth="342"><p>Time since the tracks were made</p></td><td
+        data-colwidth="151"><p>+1 per 24 hours</p></td></tr><tr><td
+        data-colwidth="342"><p>Rain since the tracker were made</p></td><td
+        data-colwidth="151"><p>+1 per hour of rain</p></td></tr><tr><td
+        data-colwidth="342"><p>Fresh snow since the tracks were made</p></td><td
+        data-colwidth="151"><p>+10</p></td></tr><tr><td
+        data-colwidth="342"><p>Poor visibility</p></td><td
+        data-colwidth="151"><p></p></td></tr><tr><td data-colwidth="342"><p>For
+        or precipitation</p></td><td
+        data-colwidth="151"><p>+3</p></td></tr><tr><td
+        data-colwidth="342"><p>Moonlight</p></td><td
+        data-colwidth="151"><p>+3</p></td></tr><tr><td
+        data-colwidth="342"><p>Overcast or moonless night</p></td><td
+        data-colwidth="151"><p>+6</p></td></tr><tr><td
+        data-colwidth="342"><p>Tracked party hides its trail and moves at half
+        speed</p></td><td
+        data-colwidth="151"><p>+5</p></td></tr></tbody></table><p><strong>Action</strong>:
+        Full-round action or longer.</p><p><strong>Try Again</strong>: You can
+        retry a failed check after 1 hour (outdoors) or 10 minutes
+        (indoors).</p><p><strong>Untrained</strong>: You can follow tracks
+        untrained, but only if the DC is 10 or
+        lower.</p><p><strong>Perception</strong>: Detecting a footprint or
+        similar sign of a creature’s passage with the Perception skill uses the
+        same DCs as Survival checks to follow tracks, but you can’t use
+        Perception to follow tracks.</p><h2>Survive in the Wild</h2><p>You can
+        keep yourself and others fed and safe in the wilderness. Use the
+        following DCs for certain tasks.</p><table><thead><tr><th
+        data-colwidth="349"><p>Task</p></th><th data-colwidth="116"><p>Survival
+        DC</p></th></tr></thead><tbody><tr><td data-colwidth="349"><p>Get along
+        in the wild</p></td><td data-colwidth="116"><p>10</p></td></tr><tr><td
+        data-colwidth="349"><p>Endure severe weather</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="349"><p>Avoid natural hazards, such as
+        quicksand</p></td><td data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="349"><p>Keep from getting lost</p></td><td
+        data-colwidth="116"><p>15</p></td></tr><tr><td
+        data-colwidth="349"><p>Predict the weather up to 24 hours in
+        advance</p></td><td
+        data-colwidth="116"><p>15</p></td></tr></tbody></table><p>When you get
+        along in the wild, you can move up to half your overland speed while
+        hunting and foraging without needing food and water supplies. You can
+        provide food and water for one other character for every 2 points by
+        which your check exceeds 10.</p><p>When you endure severe weather, you
+        gain a +2 bonus on Fortitude saves against severe weather while moving
+        at up to half your overland speed, or a +4 bonus if you remain
+        stationary. You can grant this bonus to one other character for every 1
+        point by which your check exceeds 15.</p><p>When you predict the
+        weather, you can predict the weather for one additional day in advance
+        for every 5 points by which your check exceeds
+        15.</p><p><strong>Action</strong>: Varies. A single check could
+        represent activity over the course of hours or a full
+        day.</p><p><strong>Try Again</strong>: You can attempt a Survival check
+        only once every 24 hours to get along in the wild or endure severe
+        weather. You can attempt a check to avoid getting lost or avoid natural
+        hazards for each situation that calls for one, but you can’t retry a
+        check to avoid getting lost in a specific situation or to avoid a
+        specific natural hazard.</p><h2>Tend Wounds and Ailments</h2><p>This use
+        of Survival functions as the @UUID[.nHbYSOoe1SzqEO9w]{Heal} core skill
+        (Core Rulebook 98).</p><p><strong>Action</strong>: Providing first aid,
+        treating a wound, or treating poison is a standard action. Treating a
+        disease or tending to a creature that has been wounded by a spike growth
+        or spike stones spell requires 10 minutes of work. Treating deadly
+        wounds requires 1 hour of work. Providing long-term care requires 8
+        hours of light activity.</p><p><strong>Try Again</strong>: Varies.
+        Generally speaking, you can’t try to tend wounds and ailments without
+        witnessing proof of the original check’s failure. You can always retry a
+        check to provide first aid if the target is still alive.</p>
       format: 1
     title:
       level: 1

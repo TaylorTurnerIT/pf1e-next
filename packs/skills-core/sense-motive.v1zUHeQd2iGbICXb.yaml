@@ -1,0 +1,13 @@
+_id: v1zUHeQd2iGbICXb
+_key: '!items!v1zUHeQd2iGbICXb'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620590622
+img: icons/svg/light.svg
+name: Sense Motive
+system:
+  ability: cha
+  identifier: senseMotive
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO
+type: skill

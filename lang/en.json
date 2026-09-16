@@ -702,7 +702,7 @@
     },
     "SkillActions": {
       "Label": "Skill Actions",
-      "acr": {
+      "acrobatics": {
         "roughTerrain": {
           "Label": "Move on rough terrain"
         },
@@ -725,7 +725,7 @@
           "Label": "Deliberate fall"
         }
       },
-      "apr": {
+      "appraise": {
         "itemValue": {
           "Label": "Determine item value"
         },
@@ -733,7 +733,7 @@
           "Label": "Determine most valuable object"
         }
       },
-      "blf": {
+      "bluff": {
         "fool": {
           "Label": "Fool someone"
         },
@@ -747,7 +747,7 @@
           "Label": "Pass secret message (complex)"
         }
       },
-      "clm": {
+      "climb": {
         "fabricateHolds": {
           "Label": "Make handholds and footholds"
         },
@@ -758,7 +758,7 @@
           "Label": "Catch falling character"
         }
       },
-      "dip": {
+      "diplomacy": {
         "changeAttitude": {
           "Label": "Change initial attitude"
         },
@@ -769,17 +769,17 @@
           "Label": "Gather knowledge"
         }
       },
-      "dev": {
+      "disableDevice": {
         "rig": {
           "Label": "Rig"
         }
       },
-      "dis": {
+      "disguise": {
         "create": {
           "Label": "Create disguise"
         }
       },
-      "esc": {
+      "escapeArtist": {
         "ropes": {
           "Label": "Ropes"
         },
@@ -816,7 +816,7 @@
           "Label": "Avoid falling damage"
         }
       },
-      "han": {
+      "handleAnimal": {
         "command": {
           "Label": "Command"
         },
@@ -833,7 +833,7 @@
           "Label": "Rear a wild animal"
         }
       },
-      "hea": {
+      "heal": {
         "firstAid": {
           "Label": "First aid"
         },
@@ -853,7 +853,7 @@
           "Label": "Treat disease"
         }
       },
-      "int": {
+      "intimidate": {
         "force": {
           "Label": "Force to act friendly"
         },
@@ -878,7 +878,7 @@
           "Label": "Use a library"
         }
       },
-      "kar": {
+      "knowledge.arcana": {
         "identifyAura": {
           "Label": "Identify an aura"
         },
@@ -895,7 +895,7 @@
           "Label": "Identify spells cast using material component"
         }
       },
-      "kdu": {
+      "knowledge.dungeoneering": {
         "hazard": {
           "Label": "Identify underground hazard"
         },
@@ -909,7 +909,7 @@
           "Label": "Determine depth"
         }
       },
-      "ken": {
+      "knowledge.engineering": {
         "hazard": {
           "Label": "Identify dangerous construction"
         },
@@ -920,7 +920,7 @@
           "Label": "Determine a structure's weakness"
         }
       },
-      "kge": {
+      "knowledge.geography": {
         "ethnicity": {
           "Label": "Identify a creature's ethnicity or accent"
         },
@@ -931,12 +931,12 @@
           "Label": "Know location of nearest community or noteworthy site"
         }
       },
-      "khi": {
+      "knowledge.history": {
         "date": {
           "Label": "Determine approximate date of a specific event"
         }
       },
-      "klo": {
+      "knowledge.local": {
         "localKnowledge": {
           "Label": "Know local laws, rulers, and popular locations"
         },
@@ -947,12 +947,12 @@
           "Label": "Know hidden organizations, rulers, and locations"
         }
       },
-      "kna": {
+      "knowledge.nature": {
         "hazard": {
           "Label": "Identify natural hazard"
         }
       },
-      "kno": {
+      "knowledge.nobility": {
         "rulers": {
           "Label": "Know current rulers and their symbols"
         },
@@ -963,7 +963,7 @@
           "Label": "Know line of succession"
         }
       },
-      "kpl": {
+      "knowledge.planes": {
         "identifyCurrent": {
           "Label": "Recognize current plane"
         },
@@ -971,7 +971,7 @@
           "Label": "Identify a creature's planar origin"
         }
       },
-      "lin": {
+      "linguistics": {
         "decipher": {
           "Label": "Decipher a message"
         },
@@ -982,7 +982,7 @@
           "Label": "Detect a forgery"
         }
       },
-      "per": {
+      "perception": {
         "search": {
           "Label": "Search"
         },
@@ -990,12 +990,12 @@
           "Label": "Identify the powers of a potion through taste"
         }
       },
-      "prf": {
+      "perform": {
         "earnIncome": {
           "Label": "Earn income"
         }
       },
-      "pro": {
+      "profession": {
         "earnIncome": {
           "Label": "Earn income"
         },
@@ -1006,7 +1006,7 @@
           "Label": "Answer a complex question"
         }
       },
-      "rid": {
+      "ride": {
         "kneeGuiding": {
           "Label": "Guide with knees"
         },
@@ -1035,7 +1035,7 @@
           "Label": "Fast mount or dismount"
         }
       },
-      "sen": {
+      "senseMotive": {
         "hunch": {
           "Label": "Hunch"
         },
@@ -1046,7 +1046,7 @@
           "Label": "Discern secret message"
         }
       },
-      "slt": {
+      "sleightOfHand": {
         "palmObject": {
           "Label": "Palm a coin-sized object"
         },
@@ -1060,7 +1060,7 @@
           "Label": "Entertain an audience"
         }
       },
-      "spl": {
+      "spellcraft": {
         "identifySpell": {
           "Label": "Identify a spell being cast"
         },
@@ -1080,7 +1080,7 @@
           "Label": "Craft a magic item"
         }
       },
-      "ste": {
+      "stealth": {
         "sniping": {
           "Label": "Sniping"
         },
@@ -1088,7 +1088,7 @@
           "Label": "Create a diversion to hide"
         }
       },
-      "sur": {
+      "survival": {
         "subsist": {
           "Label": "Get along in the wild"
         },
@@ -1108,7 +1108,7 @@
           "Label": "Follow tracks"
         }
       },
-      "umd": {
+      "useMagicDevice": {
         "activateBlindly": {
           "Label": "Activate blindly"
         },
@@ -1642,6 +1642,8 @@
     },
     "Warning": {
       "NoSizeDie": "Could not determine size-appropriate die for {formula}, defaulting to rolling {fallback}",
+      "DuplicateID": "\"{id}\" identifier used multiple times",
+      "MissingParentSkill": "Parent skill \"{id}\" of \"{skill}\" not found",
       "DuplicateDFlag": "Conflicting dictionary flag \"{key}\" for item \"{item}\" (with identifier \"{tag}\") on actor \"{actor}\".",
       "DuplicateTag": "Duplicate item identifier \"{tag}\" found in item \"{item}\" on actor \"{actor}\".",
       "NoDiceAllowedInFormula": "No dice rolls are allowed in formula '{formula}' for {context}",
@@ -1740,14 +1742,6 @@
     "Undefined": "Undefined",
     "NotSpecified": "Not Specified",
     "None": "None",
-    "SkillTypeAdventure": "Adventure",
-    "SkillTypeBackground": "Background",
-    "CS": "CS",
-    "CSTooltip": "Class Skill",
-    "RT": "RT",
-    "RTTooltip": "Requires Training",
-    "SkillJournalHint": "Drag & drop journal or journal page here to link it.",
-    "SkillModTooltip": "Skill Modifier",
     "Language": {
       "aboleth": "Aboleth",
       "abyssal": "Abyssal",
@@ -3237,6 +3231,36 @@
             "manual": "Manual Rolls"
           },
           "Dismiss": "Dismiss"
+        },
+
+        "SkillPresets": {
+          "Title": "Skill Preset Configuration",
+          "Button": "Configure Skills",
+          "Hint": "Configure skill presets and related options.",
+          "Packs": "Selected Packs",
+          "AddPack": "Add Skill Pack",
+          "NoConfig": "No packs configured!",
+          "NoPacksFound": "No valid packs found.",
+          "Warning": "Changing the skill presets does not automatically alter skills on existing characters.",
+          "Presets": {
+            "Title": "Presets",
+            "core": "Core Skills",
+            "custom": "Custom"
+          },
+          "Options": {
+            "background": {
+              "Label": "Background Skills",
+              "Hint": "Characters gain more skill points and skills are split into adventure and background categories."
+            },
+            "consolidated": {
+              "Label": "Consolidated Skills",
+              "Hint": "Characters gain fewer skill points."
+            },
+            "sets": {
+              "Label": "Skill sets",
+              "Hint": "Skills are split into two or more categories."
+            }
+          }
         }
       },
       "GetNumber": {
@@ -3351,8 +3375,12 @@
       },
       "Actions": {
         "Label": "Operations",
-        "UnlockPacks": "Unlock packs for migration. Locked packs are otherwise ignored.",
-        "Reprocess": "Process all documents regardless if they've already been migrated.",
+        "UnlockPacks": "Unlock packs",
+        "UnlockPacksHint": "Locked packs are otherwise ignored.",
+        "Reprocess": "Process all documents",
+        "ReprocessHint": "Includes documents perceived to be already migrated.",
+        "Legacy": "Convert Legacy IDs",
+        "LegacyHint": "This may cause custom IDs to be mangled if they are identical to legacy IDs.",
         "MigrateWorld": "Migrate World",
         "MigrateWorldHint": "Normally migration automatically runs, if there are pertinent migrations pending, whenever PF1 update happens and GM logs in the first time.<br>Running migration manually may sometimes solve problems, such as with documents imported from unmigrated sources.",
         "MigrateModules": "Migrate Module Packs",
@@ -3649,8 +3677,6 @@
         "ArmorMultiplierToWeaponsHint": "Use armor weight and cost multipliers with weapons."
       },
       "VariantRules": {
-        "BackgroundSkills": "Background Skills",
-        "BackgroundSkillsHint": "Use the Background Skills optional ruleset",
         "FractionalBaseBonuses": "Fractional Base Bonuses",
         "FractionalBaseBonusesHint": "Use the Fractional Base Bonuses optional ruleset"
       },
@@ -3766,7 +3792,10 @@
       "macros": "Sample Macros",
       "roll-tables": "Roll Tables",
       "ultimate-equipment": "Ultimate Equipment",
-      "rules": "Pathfinder 1e Rules"
+      "rules": "Pathfinder 1e Rules",
+      "skills-core": "Core Skills",
+      "skills-background": "Background Skills",
+      "skills-consolidated": "Consolidated Skills"
     },
     "AbilityScore": {
       "Long": {
@@ -3822,6 +3851,7 @@
     "Skill": {
       "one": "Skill",
       "many": "Skills",
+      "FullIdentifier": "Full Identifier",
       "Add": "Add Skill",
       "BGUsed": "BG Used",
       "BGRanks": "BG Skill Ranks",
@@ -3831,7 +3861,41 @@
         "BonusFormula": "Bonus Rank Formula",
         "Used": "Used"
       },
-      "Transferred": "Transferred"
+      "Sets": {
+        "Label": "Sets",
+        "adventure": "Adventure",
+        "background": "Background"
+      },
+      "CS": {
+        "Label": "Class Skill",
+        "Abbr": "CS"
+      },
+      "RT": {
+        "Label": "Requires Training",
+        "Abbr": "RT"
+      },
+      "NoSets": "Must select at least one set!",
+      "Subskills": "Sub-skills",
+      "SubskillsHint": "Allow skill to have sub-skills.",
+      "SubskillLabel": "{grouping} ({skill})",
+      "Transferred": "Transferred",
+      "Background": "Background Skill",
+      "IdentifierHint": "Unique identifier, such as per or politics",
+      "Grouping": "Grouping",
+      "GroupingHint": "Grouping skill's identifier",
+      "GroupingMissing": "Grouping skill not located.",
+      "Reference": "Reference",
+      "ReferenceHint": "No journal linked. Drag & drop one here to link it.",
+      "RemoveReference": "Remove reference",
+      "NoneFound": "No skills found!",
+      "Preset": "Skill Preset",
+      "Defaults": {
+        "Init": "Initialize Default Skillset",
+        "Reset": {
+          "Title": "Reset Skilllset?",
+          "Confirm": "This action will delete existing skills as part of initializing the default set.<p>Are you sure you want to continue?"
+        }
+      }
     },
     "Skills": {
       "acr": "Acrobatics",
@@ -3848,16 +3912,16 @@
       "han": "Handle Animal",
       "hea": "Heal",
       "int": "Intimidate",
-      "kar": "Knowledge (Arcana)",
-      "kdu": "Knowledge (Dungeoneering)",
-      "ken": "Knowledge (Engineering)",
-      "kge": "Knowledge (Geography)",
-      "khi": "Knowledge (History)",
-      "klo": "Knowledge (Local)",
-      "kna": "Knowledge (Nature)",
-      "kno": "Knowledge (Nobility)",
-      "kpl": "Knowledge (Planes)",
-      "kre": "Knowledge (Religion)",
+      "kar": "Arcana",
+      "kdu": "Dungeoneering",
+      "ken": "Engineering",
+      "kge": "Geography",
+      "khi": "History",
+      "klo": "Local",
+      "kna": "Nature",
+      "kno": "Nobility",
+      "kpl": "Planes",
+      "kre": "Religion",
       "lin": "Linguistics",
       "lor": "Lore",
       "per": "Perception",
@@ -4553,7 +4617,8 @@
       "race": "Race",
       "implant": "Implant",
       "container": "Container",
-      "ammo": "Ammunition"
+      "ammo": "Ammunition",
+      "skill": "Skill"
     },
     "ActiveEffect": {
       "buff": "Buff Tracker"

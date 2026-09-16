@@ -1,0 +1,15 @@
+_id: Wz3oclMlbRJiINGi
+_key: '!items!Wz3oclMlbRJiINGi'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620544654
+img: icons/svg/light.svg
+name: Nature
+system:
+  ability: int
+  grouping: knowledge
+  identifier: nature
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+  rt: true
+type: skill

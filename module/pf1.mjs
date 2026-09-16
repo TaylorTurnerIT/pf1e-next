@@ -170,6 +170,7 @@ Hooks.once("init", function pf1Init() {
     container: pf1.models.item.ContainerModel,
     buff: pf1.models.item.BuffModel,
     ammo: pf1.models.item.AmmoModel,
+    skill: pf1.models.item.SkillModel,
   });
 
   // Active Effects
@@ -339,7 +340,8 @@ Hooks.once("init", function pf1Init() {
  * Prepare pack related data.
  */
 function preparePacks() {
-  pf1.utils.packs.generateClassIdMap();
+  pf1.utils.packs.generateClassCache();
+  pf1.utils.packs.generateSkillCache();
 }
 
 function markDeprecations() {
@@ -632,6 +634,8 @@ Hooks.once("setup", function pf1Setup() {
 Hooks.once("ready", async () => {
   // Populate `pf1.applications.compendiums`
   pf1.applications.compendiumBrowser.CompendiumBrowser.initializeBrowsers();
+
+  await pf1.migrations.settings.migrate();
 
   const { need: needMigration } = pf1.migrations.check();
   if (needMigration) await pf1.migrations.autoMigrate();

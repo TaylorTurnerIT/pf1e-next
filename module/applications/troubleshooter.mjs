@@ -42,6 +42,8 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
   // Are already migrated documents to be reprocessed?
   reprocess = false;
 
+  legacy = false;
+
   // Migration state
   migrating = { world: false, modules: false };
 
@@ -54,6 +56,7 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
       isGM: game.user.isGM,
       unlockPacks: this.unlock,
       reprocess: this.reprocess,
+      legacy: this.legacy,
       migrating: this.migrating,
       links: {
         help: `<a data-action='help'>${_loc("PF1.Troubleshooter.Steps.HelpLink")}</a>`,
@@ -82,6 +85,7 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
 
     const unlock = this.unlock ?? false;
     const fast = !this.reprocess;
+    const legacy = this.legacy ?? false;
 
     button.classList.remove("finished");
     button.disabled = true;
@@ -93,16 +97,14 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
     switch (target) {
       case "world":
         this.migrating.world = true;
-        await pf1.migrations.migrateWorld({ unlock, fast, server: !fast, dialog: { top } });
+        await pf1.migrations.world.migrate({ unlock, fast, legacy, server: !fast, dialog: { top } });
         this.migrating.world = false;
         break;
-
       case "modules":
         this.migrating.modules = true;
-        await pf1.migrations.migrateModules({ unlock, fast, server: !fast, dialog: { top } });
+        await pf1.migrations.migrateModules({ unlock, fast, legacy, server: !fast, dialog: { top } });
         this.migrating.modules = false;
         break;
-
       default:
         throw new Error(`Unrecognized migration target: "${target}"`);
     }

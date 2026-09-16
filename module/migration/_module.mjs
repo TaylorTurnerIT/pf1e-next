@@ -12,5 +12,6 @@ export * as scene from "./scene-migration.mjs";
 export * as token from "./token-migration.mjs";
 export * as pack from "./pack-migration.mjs";
 export * as world from "./world-migration.mjs";
+export * as settings from "./setting-migration.mjs";
 
 export * from "./migration.mjs";

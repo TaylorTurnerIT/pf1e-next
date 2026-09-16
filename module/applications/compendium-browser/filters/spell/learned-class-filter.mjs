@@ -14,7 +14,7 @@ export class SpellLearnedByClassFilter extends CheckboxFilter {
     const choices = this.choices;
 
     // Display human readable name instead of the class identifier
-    const configChoices = this.constructor.getChoicesFromConfig(pf1.utils.packs.classIdMap);
+    const configChoices = this.constructor.getChoicesFromConfig(pf1.utils.packs.classes);
 
     for (const choice of configChoices) {
       if (choices.has(choice.key)) {

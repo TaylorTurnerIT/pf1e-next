@@ -7,9 +7,14 @@ import { materialChanges } from "./migration-data.mjs";
  * @param {object} [options] - Additional options
  * @param {pf1.documents.ItemPF} [options.item=null] - Parent item document this action is in.
  * @param {object} options.itemData - Parent item data
+ * @param {boolean} [options.legacy]
  * @returns {object} The resulting action data.
  */
 export function migrate(actionData, options) {
+  if (actionData instanceof pf1.models.components.Action) {
+    actionData = actionData.toObject();
+  }
+
   const { itemData, item = null } = options;
   options.action = item?.actions?.get(actionData._id);
 
@@ -18,6 +23,7 @@ export function migrate(actionData, options) {
   _migrateDuration(actionData, itemData, options);
   _migrateMaterials(actionData, itemData, options);
   _migrateConditionals(actionData, itemData, options);
+  _migrateNotes(actionData, itemData, options);
 
   // Misc migrations
 
@@ -209,6 +215,33 @@ function _migrateConditionalModifier(mod) {
       if (mod.subTarget === "charges") {
         mod.target = mod.subTarget;
         delete mod.subTarget;
+      }
+    }
+  }
+}
+
+/**
+ * Migrate action notes
+ *
+ * @param {pf1.models.components.ActionData} action
+ * @param {object} itemData
+ * @param {object} [options]
+ * @param {boolean} [options.legacy]
+ * @since PF1 vNEXT
+ */
+function _migrateNotes(action, itemData, { legacy = false } = {}) {
+  if (!action.notes) return;
+  if (!legacy) return;
+
+  for (const notes of Object.values(action.notes)) {
+    if (!notes?.length) continue;
+
+    for (const [i, note] of notes.entries()) {
+      if (note.includes("@skill.")) {
+        const newText = pf1.utils.compat.replaceSkillPaths(note);
+        if (newText !== note) {
+          notes[i] = newText;
+        }
       }
     }
   }

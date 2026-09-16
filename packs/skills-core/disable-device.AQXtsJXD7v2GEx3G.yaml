@@ -1,0 +1,15 @@
+_id: AQXtsJXD7v2GEx3G
+_key: '!items!AQXtsJXD7v2GEx3G'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620437589
+img: icons/svg/light.svg
+name: Disable Device
+system:
+  ability: dex
+  acp: true
+  identifier: disableDevice
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s
+  rt: true
+type: skill

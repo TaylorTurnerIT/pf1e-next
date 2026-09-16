@@ -224,13 +224,6 @@
     "SaveNotes": "Rettungswurfnotizen",
     "CLNotes": "Zauberstufenotizen",
     "NonApplicable": "N/A",
-    "SkillTypeAdventure": "Abenteuer",
-    "SkillTypeBackground": "Hintergrund",
-    "CS": "KF",
-    "CSTooltip": "Klassenfertigkeit",
-    "RT": "NG",
-    "RTTooltip": "Nur Geübt",
-    "SkillModTooltip": "Fertigkeitsmodifikator",
     "DamageTypeCategory": {
       "misc": "Sonstiges",
       "physical": "Physikalisch",
@@ -2799,7 +2792,19 @@
         "BonusFormula": "Bonus Rang Formel",
         "Used": "Benutzt"
       },
-      "Transferred": "Übertragen"
+      "Transferred": "Übertragen",
+      "Types": {
+        "adventure": "Abenteuer",
+        "background": "Hintergrund"
+      },
+      "CS": {
+        "Label": "Klassenfertigkeit",
+        "Abbr": "KF"
+      },
+      "RT": {
+        "Label": "Nur Geübt",
+        "Abbr": "NG"
+      }
     },
     "Skills": {
       "acr": "Akrobatik",
@@ -2816,16 +2821,16 @@
       "han": "Mit Tieren umgehen",
       "hea": "Heilkunde",
       "int": "Einschüchtern",
-      "kar": "Wissen (Arkanes)",
-      "kdu": "Wissen (Gewölbekunde)",
-      "ken": "Wissen (Baukunst)",
-      "kge": "Wissen (Geographie)",
-      "khi": "Wissen (Geschichte)",
-      "klo": "Wissen (Lokales)",
-      "kna": "Wissen (Natur)",
-      "kno": "Wissen (Adel und Königshäuser)",
-      "kpl": "Wissen (Die Ebenen)",
-      "kre": "Wissen (Religion)",
+      "kar": "Arkanes",
+      "kdu": "Gewölbekunde",
+      "ken": "Baukunst",
+      "kge": "Geographie",
+      "khi": "Geschichte",
+      "klo": "Lokales",
+      "kna": "Natur",
+      "kno": "Adel und Königshäuser",
+      "kpl": "Die Ebenen",
+      "kre": "Religion",
       "lin": "Sprachenkunde",
       "lor": "Spezialwissen",
       "per": "Wahrnehmung",

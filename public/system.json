@@ -57,7 +57,14 @@
         "template-abilities",
         "monster-abilities"
       ],
-      "color": "#996300"
+      "color": "#996300",
+      "folders": [
+        {
+          "name": "Skills",
+          "color": "#336133",
+          "packs": ["skills-core", "skills-background", "skills-consolidated"]
+        }
+      ]
     },
     {
       "name": "Roll Tables",
@@ -243,6 +250,30 @@
       "ownership": {
         "PLAYER": "OBSERVER"
       }
+    },
+    {
+      "name": "skills-core",
+      "label": "Core Skills",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER"
+      }
+    },
+    {
+      "name": "skills-background",
+      "label": "Background Skills",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER"
+      }
+    },
+    {
+      "name": "skills-consolidated",
+      "label": "Consolidated Skills",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER"
+      }
     }
   ],
   "languages": [
@@ -381,7 +412,8 @@
       },
       "ammo": {
         "htmlFields": ["description.value", "description.unidentified", "description.instructions"]
-      }
+      },
+      "skill": {}
     },
     "ActiveEffect": {
       "buff": {}

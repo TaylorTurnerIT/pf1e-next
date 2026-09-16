@@ -1,0 +1,14 @@
+_id: iLD7iQ9Y6FNLpXZc
+_key: '!items!iLD7iQ9Y6FNLpXZc'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620604689
+img: icons/svg/light.svg
+name: Spellcraft
+system:
+  ability: int
+  identifier: spellcraft
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF
+  rt: true
+type: skill

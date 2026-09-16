@@ -1,0 +1,90 @@
+<section>
+  {{!-- Preset Selection --}}
+  <h3>{{localize "PF1.Application.Settings.SkillPresets.Presets.Title"}}</h3>
+  <ul class="presets">
+    {{#each presets}}
+    <li class="preset" data-preset="{{@key}}">
+      <label class="radio-choice">
+        <input type="radio" name="preset" value="{{@key}}" {{checked (eq @key @root.preset)}}>
+        {{label}}
+      </label>
+    </li>
+    {{/each}}
+    <li class="preset" data-preset="custom">
+      <label class="radio-choice">
+        <input type="radio" name="preset" value="custom" {{checked (eq "custom" @root.preset)}}>
+        {{localize "PF1.Application.Settings.SkillPresets.Presets.custom"}}
+      </label>
+    </li>
+  </ul>
+
+  {{!-- Skill Options --}}
+  <h3>{{localize "PF1.Options"}}</h3>
+  <div class="options">
+    <label class="checkbox">
+      <input type="checkbox" name="background" {{checked @root.background}} {{disabled @root.builtin}}>
+      {{localize "PF1.Application.Settings.SkillPresets.Options.background.Label"}}
+      <p class="hint">{{localize "PF1.Application.Settings.SkillPresets.Options.background.Hint"}}</p>
+    </label>
+
+    <label class="checkbox">
+      <input type="checkbox" name="consolidated" {{checked @root.consolidated}} {{disabled @root.builtin}}>
+      {{localize "PF1.Application.Settings.SkillPresets.Options.consolidated.Label"}}
+      <p class="hint">{{localize "PF1.Application.Settings.SkillPresets.Options.consolidated.Hint"}}</p>
+    </label>
+
+    <label class="checkbox">
+      <input type="checkbox" name="sets" {{checked @root.sets}} {{disabled @root.builtin}}>
+      {{localize "PF1.Application.Settings.SkillPresets.Options.sets.Label"}}
+      <p class="hint">{{localize "PF1.Application.Settings.SkillPresets.Options.sets.Hint"}}</p>
+    </label>
+  </div>
+
+  <h3>{{localize "PF1.Application.Settings.SkillPresets.Packs"}}</h3>
+  <ul class="packs">
+    <li class="header">
+      <h4 class='name'>{{localize "PF1.Name"}}</h4>
+      <h4 class='source'>{{localize "PF1.Source"}}</h4>
+      <div class='controls'>&nbsp;</div>
+    </li>
+
+    {{#each packs}}
+    <li class="pack" data-pack="{{id}}">
+      <input type='hidden' name='packs.{{@key}}' value='{{id}}'>
+
+      <label class='name'>{{label}}</label>
+      <label class='source' data-tooltip='{{packageType}}'>{{sourceLabel}}</label>
+
+      <div class="controls">
+        {{#unless @root.builtin}}
+        <a data-action="remove"><i class="fa-solid fa-trash-can fa-fw"></i></a>
+        {{/unless}}
+      </div>
+    </li>
+    {{else}}
+      <p class="warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        {{localize "PF1.Application.Settings.SkillPresets.NoConfig"}}
+      </p>
+    {{/each}}
+  </ul>
+
+  {{#unless @root.builtin}}
+  <div class="form-group">
+    <label>{{localize "PF1.Application.Settings.SkillPresets.AddPack"}}</label>
+    <div class="form-fields">
+      <select name='packs.{{packs.length}}' {{disabled (eq packOptions.length 0)}}>
+        <option>{{#unless packOptions.length}}{{localize "PF1.Application.Settings.SkillPresets.NoPacksFound"}}{{/unless}}</option>
+        {{#each packOptions}}
+        <option value="{{id}}">{{label}} ({{sourceLabel}})</option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+  {{/unless}}
+
+  <p class="warning">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    {{localize "PF1.Application.Settings.SkillPresets.Warning"}}
+  </p>
+</section>

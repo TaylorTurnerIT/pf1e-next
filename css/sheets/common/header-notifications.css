@@ -12,7 +12,9 @@
       display: flex;
       flex-flow: column nowrap;
       gap: 3px;
+    }
 
+    .notifications {
       --pf1-notification-bg: transparent;
       --pf1-notification-border: transparent;
       --pf1-notification-text: var(--color-text-primary);
@@ -71,7 +73,7 @@
   :scope.pf1 {
     &.sheet {
       :where(.window-content) {
-        .header-notifications .notification {
+        .notifications .notification {
           &.information {
             --pf1-notification-bg: #a1cfab;
             --pf1-notification-border: #414e3e;

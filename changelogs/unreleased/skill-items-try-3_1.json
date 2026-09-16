@@ -1,0 +1,5 @@
+{
+  "issue": "420",
+  "type": "API",
+  "message": "⚠️ Added dedicated `skill` item type. Actor no longer holds persistent skill data directly."
+}

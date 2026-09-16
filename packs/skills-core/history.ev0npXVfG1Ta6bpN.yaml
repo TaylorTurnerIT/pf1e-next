@@ -1,0 +1,16 @@
+_id: ev0npXVfG1Ta6bpN
+_key: '!items!ev0npXVfG1Ta6bpN'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620516112
+img: icons/svg/light.svg
+name: History
+system:
+  ability: int
+  background: true
+  grouping: knowledge
+  identifier: history
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+  rt: true
+type: skill

@@ -1,0 +1,13 @@
+_id: gnzkwhUTIwHk8SPK
+_key: '!items!gnzkwhUTIwHk8SPK'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620477557
+img: icons/svg/light.svg
+name: Heal
+system:
+  ability: wis
+  identifier: heal
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.nHbYSOoe1SzqEO9w
+type: skill

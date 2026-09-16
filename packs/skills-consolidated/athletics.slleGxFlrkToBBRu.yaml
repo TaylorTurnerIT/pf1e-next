@@ -1,0 +1,13 @@
+_id: slleGxFlrkToBBRu
+_key: '!items!slleGxFlrkToBBRu'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620665383
+img: icons/svg/light.svg
+name: Athletics
+system:
+  ability: str
+  identifier: athletics
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.8pe78YzMYlmNaUof
+type: skill

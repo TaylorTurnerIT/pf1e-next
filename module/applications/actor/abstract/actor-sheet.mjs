@@ -130,14 +130,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       // Currency
       convertCurrency: this._onConvertCurrency,
 
-      // Skills
-      rollSkill: this._onRollSkill,
-
-      createSkill: this._onCreateSkill,
-      createSubSkill: this._onCreateSubSkill,
-      editSkill: this._onEditSkill,
-      deleteSkill: this._onDeleteSkill,
-
       // Conditions
       toggleCondition: { handler: this._onToggleCondition, buttons: [0, 2] },
       editCondition: this._onEditCondition,
@@ -159,6 +151,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       manageSpellbooks: this._onManageSpellbooks,
       journal: this._onOpenJournal,
       browse: this._onCompendiumBrowser,
+
+      // Maintenance
+      migrate: this._onMigrate,
     },
   };
 
@@ -292,14 +287,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       system = actor.system;
 
     const editable = this.isEditable;
+    const safeEditable = editable && !this.isFragile;
 
     const context = {
       ...(await super._prepareContext(options)),
       notifications: [],
-      editable,
-      locked: !editable,
-      edit: editable && this.isEdit,
-      play: editable && this.isPlay,
+      editable: safeEditable,
+      locked: !safeEditable,
+      edit: safeEditable && this.isEdit,
+      play: safeEditable && this.isPlay,
       actor: actor,
       document: actor,
       system,
@@ -342,7 +338,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         id: "need-migration",
         css: "migration error",
         text: _loc("PF1.Migration.Warnings.NeedCommit"),
-        // TODO: Click handler for running migration on this document specifically?
+        button: {
+          label: "PF1.Migration.Verb",
+          icon: "fa-solid fa-screwdriver-wrench",
+          action: "migrate",
+          visible: this.isEditable,
+        },
       });
     }
 
@@ -1714,18 +1715,25 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     // Handle other indirections
-    const paths = {
-      level: "system.level",
-      casts: "system.preparation.value",
-      prepared: "system.preparation.max",
-    };
-
-    const name = paths[subject];
+    const name = this.constructor.INDIRECT_INPUT_PATHS[item.type]?.[subject];
     if (!name) throw new Error(`Invalid indirect update subject: ${subject}`);
 
     // console.debug("PF1 | Indirect update to", item.name, "at", name, value);
     return item.update({ [name]: value });
   }
+
+  static INDIRECT_INPUT_PATHS = {
+    buff: {
+      level: "system.level",
+    },
+    spell: {
+      casts: "system.preparation.value",
+      prepared: "system.preparation.max",
+    },
+    skill: {
+      rank: "system.rank",
+    },
+  };
 
   /**
    * Alter span text value before committing.
@@ -2095,7 +2103,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} target
    */
   static async _onOpenJournal(event, target) {
-    pf1.utils.openJournal(target.dataset.compendiumEntry);
+    event.preventDefault();
+
+    pf1.utils.openJournal(target.dataset.uuid);
   }
 
   /**
@@ -2242,168 +2252,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       elem.append(summary);
       await pf1.utils.dom.slideDown(summary, { animate: animation }).finished;
     }
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Create primary skill
-   *
-   * @private
-   * @this {ActorSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {Promise<void>}
-   */
-  static async _onCreateSkill(event, target) {
-    event.preventDefault();
-
-    const isBackground = target.closest(".skills-list").dataset.background === "true";
-
-    const skillData = {
-      name: _loc("DOCUMENT.New", { type: _loc("PF1.Skill.one") }),
-      ability: "int",
-      rank: 0,
-      mod: 0,
-      rt: false,
-      cs: false,
-      acp: false,
-      background: isBackground,
-      custom: true,
-    };
-
-    const baseName = skillData.name || "skill";
-    const baseTag = pf1.utils.createTag(baseName, { allowUnderScore: false });
-    let tag = baseTag;
-    let count = 1;
-    while (this.actor.system.skills[tag] != null) {
-      count++;
-      tag = baseTag + count.toString();
-    }
-
-    const updateData = {};
-    updateData[`system.skills.${tag}`] = skillData;
-    await this.actor.update(updateData);
-
-    return this._editSkill(tag);
-  }
-
-  /**
-   * Create sub-skill
-   *
-   * @private
-   * @this {ActorSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {Promise<void>}
-   */
-  static async _onCreateSubSkill(event, target) {
-    event.preventDefault();
-
-    const skillId = target.closest(".skill").dataset.skill;
-    const mainSkillData = this.actor.system.skills[skillId];
-
-    const skillData = {
-      name: _loc("DOCUMENT.New", { type: _loc("PF1.Skill.one") }),
-      ability: mainSkillData.ability,
-      rank: 0,
-      rt: mainSkillData.rt,
-      cs: mainSkillData.cs,
-      acp: mainSkillData.acp,
-    };
-
-    // Get tag
-    let count = 1;
-    let tag = `${skillId}${count}`;
-    while (mainSkillData.subSkills[tag] != null) {
-      count++;
-      tag = `${skillId}${count}`;
-    }
-
-    const updateData = {};
-    updateData[`system.skills.${skillId}.subSkills.${tag}`] = skillData;
-    await this.actor.update(updateData);
-
-    return this._editSkill(skillId, tag);
-  }
-
-  /**
-   * Opens a dialog to edit a skill.
-   *
-   * @param {string} skillId - The id of the skill in question.
-   * @param {string} [subSkillId] - The id of the subskill, if appropriate.
-   * @returns {Promise.<void>}
-   */
-  _editSkill(skillId, subSkillId) {
-    return new Promise((resolve) => {
-      const app = new pf1.applications.SkillEditor(this.actor, skillId, subSkillId);
-      app.addCallback(resolve);
-      app.render(true);
-    });
-  }
-
-  /**
-   * Edit Skill
-   *
-   * @private
-   * @this {ActorSheetPF}
-   * @param {Event} event
-   * @param {HTMLElement} target
-   * @returns {Promise<void>}
-   */
-  static _onEditSkill(event, target) {
-    event.preventDefault();
-
-    const el = target.closest(".skill[data-skill]");
-
-    const { skill: mainSkillId, subSkill: subSkillId } = el.dataset;
-
-    return this._editSkill(mainSkillId, subSkillId);
-  }
-
-  /**
-   * Delete Skill
-   *
-   * @private
-   * @this {ActorSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   */
-  static async _onDeleteSkill(event, target) {
-    event.preventDefault();
-
-    const el = target.closest(".skill[data-skill]");
-
-    const { skill: mainSkillId, subSkill: subSkillId } = el.dataset;
-
-    const skillId = subSkillId ? `${mainSkillId}.${subSkillId}` : mainSkillId;
-
-    const info = this.actor.getSkillInfo(skillId);
-
-    const deleteSkill = () => {
-      const updateData = {};
-      // Delete subskill
-      if (subSkillId) updateData[`system.skills.${mainSkillId}.subSkills.${subSkillId}`] = _del;
-      // Delete main skill
-      else updateData[`system.skills.${mainSkillId}`] = _del;
-      this.actor.update(updateData);
-    };
-
-    let confirm = true;
-
-    const effectiveSkipDialog = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
-    if (!effectiveSkipDialog) {
-      confirm = await foundry.applications.api.DialogV2.confirm({
-        window: {
-          title: _loc("PF1.Delete.Skill.Title", { name: info.fullName }),
-          icon: "fa-solid fa-trash",
-        },
-        content: `<p>${_loc("PF1.Delete.Skill.Confirm")}</p>`,
-        modal: true, // Prevent other interactions until this dialog is resolved,
-      });
-    }
-
-    if (confirm) deleteSkill();
   }
 
   /**
@@ -2895,7 +2743,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static async _onDeleteItem(event, target) {
     event.preventDefault();
 
-    const itemId = target.closest(".item[data-item-id]").dataset.itemId;
+    const itemId = target.closest("[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
     target.disabled = true;
@@ -3422,27 +3270,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
   }
 
-  /**
-   * Roll Skill
-   * Handle rolling a Skill check
-   *
-   * @private
-   * @this {ActorSheetPF}
-   * @param {PointerEvent} event - The originating click event
-   * @param {HTMLElement} target - Target element
-   */
-  static _onRollSkill(event, target) {
-    event.preventDefault();
-
-    const skill = target.dataset.skill;
-    const subSkill = target.dataset.subSkill;
-    const skillId = subSkill ? `${skill}.${subSkill}` : skill;
-
-    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
-
-    this.actor.rollSkill(skillId, { token: this.activeToken, event, skipDialog });
-  }
-
   /* -------------------------------------------- */
 
   /**
@@ -3585,6 +3412,19 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     app ??= new pf1.applications.DamageResistanceSelector({ document: this.actor, ...options });
 
     app.render({ force: true, focus: true });
+  }
+
+  /**
+   * @protected
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event   The click event which originated the selection
+   * @param {HTMLElement} target
+   */
+  static _onMigrate(event, target) {
+    event.preventDefault();
+    target.disabled = true;
+
+    pf1.migrations.actor.migrate(this.document);
   }
 
   /**
@@ -4189,6 +4029,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   }
 
   get isLocked() {
+    if (this.isFragile) return true;
     if (this.document.pack) {
       const pack = game.packs.get(this.document.pack);
       if (pack.locked) return true;
@@ -4233,7 +4074,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @returns {SheetMode}
    */
   get mode() {
-    if (!this.isEditable) {
+    if (this.isFragile || !this.isEditable) {
       return "locked";
     }
     else if (this.isView) {
@@ -4297,5 +4138,19 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   get activeToken() {
     return this.actor.token ?? this.actor.getActiveTokens(true, true)[0];
+  }
+
+  get isFragile() {
+    return !foundry.utils.isEmpty(this.document.system._pending);
+  }
+
+  /**
+   * Is editable and doing so is safe
+   *
+   * @internal
+   * @type {boolean}
+   */
+  get isSafeEditable() {
+    return this.isEditable && !this.isFragile;
   }
 }

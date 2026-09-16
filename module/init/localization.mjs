@@ -62,6 +62,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
 
   // Localize pf1.config objects once up-front
   const toLocalize = [
+    "skills",
     "abilities",
     "abilitiesShort",
     "alignments",
@@ -138,7 +139,6 @@ Hooks.once("i18nInit", function pf1i18nInit() {
 
   // Config (sub-)objects to be sorted
   const toSort = new Set([
-    "skills",
     "traitTypes",
     "racialTraitCategories",
     "conditionTypes",
@@ -219,7 +219,6 @@ Hooks.once("i18nInit", function pf1i18nInit() {
 
   // Localize labels ({label})
   const localizeLabels = [
-    "skills",
     "buffTargets",
     "buffTargetCategories",
     "contextNoteTargets",
@@ -229,6 +228,8 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     "chatNotes",
     "vehicleMaterials",
     "hitDieProgression",
+    "skillPresets",
+    "skillSets",
   ];
   for (const l of localizeLabels) {
     for (const [k, v] of Object.entries(pf1.config[l])) {

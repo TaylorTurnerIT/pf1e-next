@@ -2302,257 +2302,73 @@ export const senses = /** @type {const} */ ({
 
 /**
  * All Skills
+ *
+ * @deprecated - To be removed with PF1 vNEXT+2
+ * @readonly
  */
-export const skills = /** @type {const} */ ({
-  acr: {
-    label: "PF1.Skills.acr",
-    ability: "dex",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.gGfJO90ZuRT4sZ9X",
-    acp: true,
+export const skills = {
+  acr: "PF1.Skills.acr",
+  apr: "PF1.Skills.apr",
+  art: "PF1.Skills.art",
+  blf: "PF1.Skills.blf",
+  clm: "PF1.Skills.clm",
+  crf: "PF1.Skills.crf",
+  dip: "PF1.Skills.dip",
+  dev: "PF1.Skills.dev",
+  dis: "PF1.Skills.dis",
+  esc: "PF1.Skills.esc",
+  fly: "PF1.Skills.fly",
+  han: "PF1.Skills.han",
+  hea: "PF1.Skills.hea",
+  int: "PF1.Skills.int",
+  kar: "PF1.Skills.kar",
+  kdu: "PF1.Skills.kdu",
+  ken: "PF1.Skills.ken",
+  kge: "PF1.Skills.kge",
+  khi: "PF1.Skills.khi",
+  klo: "PF1.Skills.klo",
+  kna: "PF1.Skills.kna",
+  kno: "PF1.Skills.kno",
+  kpl: "PF1.Skills.kpl",
+  kre: "PF1.Skills.kre",
+  lin: "PF1.Skills.lin",
+  lor: "PF1.Skills.lor",
+  per: "PF1.Skills.per",
+  prf: "PF1.Skills.prf",
+  pro: "PF1.Skills.pro",
+  rid: "PF1.Skills.rid",
+  sen: "PF1.Skills.sen",
+  slt: "PF1.Skills.slt",
+  spl: "PF1.Skills.spl",
+  ste: "PF1.Skills.ste",
+  sur: "PF1.Skills.sur",
+  swm: "PF1.Skills.swm",
+  umd: "PF1.Skills.umd",
+};
+
+/**
+ * Skill sets (category)
+ */
+export const skillSets = {
+  adventure: {
+    label: "PF1.Skill.Sets.adventure",
+    background: false,
   },
-  apr: {
-    label: "PF1.Skills.apr",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.QGxoGsSIAOoe5dTW",
+  background: {
+    label: "PF1.Skill.Sets.background",
     background: true,
   },
-  art: {
-    label: "PF1.Skills.art",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.vH2PLto0QPzkG4io",
-    background: true,
-    subskills: true,
-  },
-  blf: {
-    label: "PF1.Skills.blf",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2",
-  },
-  clm: {
-    label: "PF1.Skills.clm",
-    ability: "str",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4",
-    acp: true,
-  },
-  crf: {
-    label: "PF1.Skills.crf",
-    ability: "crf",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ",
-    background: true,
-    subskills: true,
-  },
-  dip: {
-    label: "PF1.Skills.dip",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.uB9Fy36RUjibxqvt",
-  },
-  dev: {
-    label: "PF1.Skills.dev",
-    ability: "dex",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s",
-    rt: true,
-    acp: true,
-  },
-  dis: {
-    label: "PF1.Skills.dis",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW",
-  },
-  esc: {
-    label: "PF1.Skills.esc",
-    ability: "dex",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.DTNlXXg77s3178WJ",
-    acp: true,
-  },
-  fly: {
-    label: "PF1.Skills.fly",
-    ability: "dex",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN",
-    acp: true,
-  },
-  han: {
-    label: "PF1.Skills.han",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.IrVgSeMcAM8rAh2B",
-    background: true,
-    rt: true,
-  },
-  hea: {
-    label: "PF1.Skills.hea",
-    ability: "wis",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.nHbYSOoe1SzqEO9w",
-  },
-  int: {
-    label: "PF1.Skills.int",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.KNn8uxHu23phKC0y",
-  },
-  kar: {
-    label: "PF1.Skills.kar",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    rt: true,
-  },
-  kdu: {
-    label: "PF1.Skills.kdu",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    rt: true,
-  },
-  ken: {
-    label: "PF1.Skills.ken",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    background: true,
-    rt: true,
-  },
-  kge: {
-    label: "PF1.Skills.kge",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    background: true,
-    rt: true,
-  },
-  khi: {
-    label: "PF1.Skills.khi",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    background: true,
-    rt: true,
-  },
-  klo: {
-    label: "PF1.Skills.klo",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    rt: true,
-  },
-  kna: {
-    label: "PF1.Skills.kna",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    rt: true,
-  },
-  kno: {
-    label: "PF1.Skills.kno",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    background: true,
-    rt: true,
-  },
-  kpl: {
-    label: "PF1.Skills.kpl",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    rt: true,
-  },
-  kre: {
-    label: "PF1.Skills.kre",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt",
-    rt: true,
-  },
-  lin: {
-    label: "PF1.Skills.lin",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.SqLm3Deag2FpP8ty",
-    background: true,
-    rt: true,
-  },
-  lor: {
-    label: "PF1.Skills.lor",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.rExcBHs5GTiWLlo8",
-    background: true,
-    subskills: true,
-    rt: true,
-  },
-  per: {
-    label: "PF1.Skills.per",
-    ability: "wis",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr",
-  },
-  prf: {
-    label: "PF1.Skills.prf",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u",
-    background: true,
-    subskills: true,
-  },
-  pro: {
-    label: "PF1.Skills.pro",
-    ability: "wis",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.224EaK0K72NhCeRi",
-    background: true,
-    subskills: true,
-    rt: true,
-  },
-  rid: {
-    label: "PF1.Skills.rid",
-    ability: "dex",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xQbTtefpEfEaOYo7",
-    acp: true,
-  },
-  sen: {
-    label: "PF1.Skills.sen",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO",
-  },
-  slt: {
-    label: "PF1.Skills.slt",
-    ability: "dex",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.joza8kAIiImrPft7",
-    background: true,
-    rt: true,
-    acp: true,
-  },
-  spl: {
-    label: "PF1.Skills.spl",
-    ability: "int",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF",
-    rt: true,
-  },
-  ste: {
-    label: "PF1.Skills.ste",
-    ability: "dex",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD",
-    acp: true,
-  },
-  sur: {
-    label: "PF1.Skills.sur",
-    ability: "wis",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.pLdYavy4nssLEoGV",
-  },
-  swm: {
-    label: "PF1.Skills.swm",
-    ability: "str",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q",
-    acp: true,
-  },
-  umd: {
-    label: "PF1.Skills.umd",
-    ability: "cha",
-    journal: "Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E",
-  },
-});
+};
+
+/**
+ * Default set in {@link skillSets}
+ */
+export const defaultSkillSet = "adventure";
 
 /**
  * Skills relating to movement
  */
-export const movementSkills = new Set(/** @type {const} */ (["acr", "swm", "clm", "fly"]));
-
-/**
- * Skill to movement mode mapping.
- */
-export const movementSkillMap = /** @type {const} */ ({
-  swm: "swim",
-  clm: "climb",
-  fly: "fly",
-});
-
-/**
- * Array of skills that are only shown with background skills optional rule enabled.
- */
-export const backgroundOnlySkills = new Set(/** @type {const} */ (["lor", "art"]));
+export const movementSkills = new Set(/** @type {const} */ (["acrobatics", "athletics", "swim", "climb", "fly"]));
 
 /**
  * Number of background skills per level gained from valid classes.
@@ -2565,6 +2381,33 @@ export const backgroundSkillsPerLevel = 2;
  * Valid class types to grant background skills.
  */
 export const backgroundSkillClasses = new Set(/** @type {const} */ (["base", "prestige"]));
+
+/**
+ * Skill set presets
+ *
+ * Each preset defined a label and list of pack IDs to use.
+ *
+ * Optionally they enable `background` and `consolidated` rules.
+ *
+ * Final option these incluse is `sets` which enables use of {@link skillSets}
+ */
+export const skillPresets = {
+  core: {
+    label: "PF1.Application.Settings.SkillPresets.Presets.core",
+    packs: ["pf1.skills-core"],
+  },
+  background: {
+    label: "PF1.Application.Settings.SkillPresets.Options.background.Label",
+    packs: ["pf1.skills-core", "pf1.skills-background"],
+    background: true,
+    sets: true,
+  },
+  consolidated: {
+    label: "PF1.Application.Settings.SkillPresets.Options.consolidated.Label",
+    packs: ["pf1.skills-consolidated"],
+    consolidated: true,
+  },
+};
 
 /**
  * Valid class types to grant favored class bonuses.
@@ -2584,6 +2427,24 @@ export const favoredClassTypes = new Set(/** @type {const} */ (["base", "prestig
  * @type {number}
  */
 export const classSkillBonus = 3;
+
+/**
+ * Consolidated skill mapping to core skills
+ */
+export const consolidatedSkillConversion = /** @type {const} */ ({
+  acrobatics: ["acrobatics", "escapeArtist", "fly", "ride"], // Acrobatics for all but jumping
+  athletics: ["acrobatics", "climb", "swim"], // Acrobatics only for jumping
+  finesse: ["disableDevice", "sleightOfHand"],
+  influence: ["bluff", "diplomacy", "intimidate"],
+  nature: ["knowledge.nature", "handleAnimal", "knowledge.dungeoneering", "knowledge.geography"],
+  perception: ["perception", "senseMotive"],
+  performance: ["disguise", "perform"],
+  religion: ["knowledge.religion", "knowledge.planes"],
+  society: ["knowledge.history", "knowledge.local", "knowledge.nobility", "linguistics"],
+  spellcraft: ["spellcraft", "knowledge.arcana", "useMagicDevice"],
+  stealth: ["stealth"],
+  survival: ["heal", "survival"],
+});
 
 /**
  * Hit Die Progressions
@@ -3245,12 +3106,6 @@ export const buffTargets = /** @type {const} */ ({
     category: "skills",
     sort: 80_600,
     deferred: true,
-    types: { ...baseTypeFilters() },
-  },
-  "skill.knowledge": {
-    label: "PF1.Skills.knowledge",
-    category: "skill",
-    sort: 80_000,
     types: { ...baseTypeFilters() },
   },
   // Ability checks
@@ -4133,6 +3988,7 @@ export const defaultIcons = /** @type {const} */ ({
     race: "icons/svg/wing.svg",
     spell: "icons/svg/daze.svg",
     weapon: "icons/svg/sword.svg",
+    skill: "icons/svg/light.svg",
   },
   actors: {
     character: "icons/svg/mystery-man.svg",

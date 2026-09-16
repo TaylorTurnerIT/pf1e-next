@@ -31,6 +31,7 @@ function getBatchDocumentCount(updates) {
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.unlock=false] - If false, locked compendium will be ignored.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
+ * @param {boolean} [options.legacy]
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @param {boolean} [options.marker=true] - Add migration marker to migrated documents.
  * @param {boolean} [options.server=false] - Call server-side migration. Developers only.
@@ -41,7 +42,7 @@ function getBatchDocumentCount(updates) {
  */
 export async function migrate(
   pack,
-  { unlock = false, fast = true, server = false, prune = false, marker = true, noHooks = false, _tracker } = {},
+  { unlock = false, fast = true, legacy = false, server = false, prune = false, marker = true, noHooks = false, _tracker } = {},
 ) {
   const t0 = performance.now();
   if (typeof pack === "string") {
@@ -179,13 +180,13 @@ export async function migrate(
       let updateData;
       switch (docType) {
         case "Item":
-          updateData = await pf1.migrations.item.migrate(document, { commit: false, prune, marker });
+          updateData = await pf1.migrations.item.migrate(document, { fast, legacy, commit: false, prune, marker });
           break;
         case "Actor":
-          updateData = await pf1.migrations.actor.migrate(document, { commit: false, prune, marker });
+          updateData = await pf1.migrations.actor.migrate(document, { fast, legacy, commit: false, prune, marker });
           break;
         case "Scene":
-          await pf1.migrations.scene.migrate(document);
+          await pf1.migrations.scene.migrate(document, { fast, legacy });
           break;
       }
 

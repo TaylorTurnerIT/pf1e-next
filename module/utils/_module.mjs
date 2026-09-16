@@ -14,5 +14,6 @@ export * as internal from "./internal.mjs";
 export * as dom from "./dom.mjs";
 export * as dev from "./dev.mjs";
 export * as container from "./containers.mjs";
+export * as compat from "./compatibility.mjs";
 
 export * from "./lib.mjs";

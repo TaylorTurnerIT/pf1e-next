@@ -1,5 +1,7 @@
 /**
  * Formula Field
+ *
+ * @hideconstructor
  */
 export class FormulaField extends foundry.data.fields.StringField {
   constructor(options = {}, context) {
@@ -7,13 +9,19 @@ export class FormulaField extends foundry.data.fields.StringField {
     super(options, context);
   }
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   static get _defaults() {
     return Object.assign(super._defaults, { required: false, blank: true, initial: undefined });
   }
 
   /**
    * @override
+   * @hidden
+   * @category Foundry API
    * @param {object} config
    * @returns {HTMLInputElement}
    */

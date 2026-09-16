@@ -2,11 +2,10 @@
  * Migrate Active Effect data
  *
  * @param {pf1.documents.ActiveEffectPF | object} ae - Active Effect or its data
- * @param {object} [options] - Additional options
- * @param {boolean} [options.commit] - Commit changes to the backend database
+ * @param {pf1.migrations.MigrationDatabaseOptions} [options] - Additional options
  * @returns {Promise<ReturnType<pf1.documents.ActiveEffectPF["update"]> | object | null>} - Update data or null if no update is needed.
  */
-export async function migrate(ae, { commit = true } = {}) {
+export async function migrate(ae, { legacy = false, commit = true } = {}) {
   if (commit && !(ae instanceof pf1.documents.ActiveEffectPF)) throw new Error("Can not commit raw AE data to backend database.");
 
   const updateData = {};

@@ -1,0 +1,106 @@
+.pf1.application.skill-preset-config {
+  :where(.window-content) {
+    > section {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5em;
+    }
+
+    h3,
+    h4 {
+      margin: 0;
+      padding: 0;
+    }
+
+    h4 {
+      border: none;
+    }
+
+    .packs,
+    .presets {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3em;
+    }
+
+    .controls {
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: center;
+    }
+
+    .packs {
+      display: grid;
+      grid-template-columns: 3fr 1fr min-content;
+      gap: 1px;
+
+      > li {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-column: 1 / -1;
+
+        &.header {
+          background-color: rgba(0, 0, 0, 0.1);
+
+          > h4 {
+            font-weight: bold;
+          }
+        }
+
+        > .name,
+        > .source {
+          padding: 0.2em 0.3em;
+        }
+
+        > .name {
+          flex: 1 16em;
+        }
+
+        > .source {
+          flex: 0 16em;
+        }
+
+        > .controls {
+          flex: 0 4em;
+          display: inline-flex;
+          justify-content: center;
+        }
+
+        &:hover {
+          background-color: var(--pf1-item-list-hover-bg);
+        }
+      }
+    }
+
+    .radio-choice {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .options {
+      .checkbox {
+        flex-flow: row wrap;
+
+        .hint {
+          flex: 1 100%;
+        }
+      }
+    }
+
+    .warning {
+      text-align: center;
+      grid-column: 1/-1;
+    }
+
+    i {
+      pointer-events: none;
+    }
+  }
+}

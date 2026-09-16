@@ -6,6 +6,15 @@ import { ActorSheetPF } from "./actor-sheet.mjs";
  * @hideconstructor
  */
 export class BaseCharacterSheetPF extends ActorSheetPF {
+  /**
+   * Setting cache
+   *
+   * @hidden
+   */
+  _settings = Object.freeze({
+    skills: game.settings.get("pf1", "skills"),
+  });
+
   static DEFAULT_OPTIONS = {
     window: {
       controls: [
@@ -22,6 +31,12 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           ownership: "OBSERVER",
         },
       ],
+    },
+    actions: {
+      // Skills
+      rollSkill: this._onRollSkill,
+      createSkill: this.#onCreateSkill,
+      initSkills: this.#onInitSkills,
     },
   };
 
@@ -77,8 +92,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       scrollable: [".item-groups-list"],
     },
     skills: {
-      template: "systems/pf1/templates/actors/character/character-skills.hbs",
-      templates: ["systems/pf1/templates/actors/character/character-skill-list.hbs"],
+      template: "systems/pf1/templates/actors/character/character-skills-tab.hbs",
+      templates: [
+        "systems/pf1/templates/actors/character/character-skill.hbs",
+        "systems/pf1/templates/actors/character/character-skill-list.hbs",
+      ],
       scrollable: [".skills-list.adventure", ".skills-list.background"],
     },
     spells: {
@@ -163,17 +181,13 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         config.initial = best?.id;
         break;
       }
-      case "skills": {
-        const useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
-        if (useBGSkills) {
-          config.initial = "adventure";
-          config.tabs = [
-            { id: "adventure", label: "PF1.SkillTypeAdventure" },
-            { id: "background", label: "PF1.SkillTypeBackground" },
-          ];
+      case "skills":
+        config.initial = pf1.config.defaultSkillSet;
+        for (const [id, set] of Object.entries(pf1.config.skillSets)) {
+          if (this._settings.skills.background === false && set.background) continue;
+          config.tabs.push({ id, label: set.label });
         }
         break;
-      }
     }
 
     return config;
@@ -746,39 +760,56 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
   /* --- SKILLS --- */
 
-  /**
-   * Prepare adventure/background skill distinction if needed.
-   *
-   * @internal
-   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
-   */
-  _prepareSkillsets(context) {
-    const { skills } = context;
+  #prepareSkill(skl) {
+    /** @type {pf1.models.item.SkillModel} */
+    const system = skl.item.system;
 
-    const sets = {
-      all: { skills: {} },
-      adventure: { skills: {} },
-      background: { skills: {} },
-    };
+    const actor = this.actor;
 
-    const collator = pf1.utils.i18n.sortCollator;
-
-    // Sort skills by label
-    const keys = Object.keys(skills).sort((a, b) => {
-      if (skills[a].custom && !skills[b].custom) return 1;
-      if (!skills[a].custom && skills[b].custom) return -1;
-      return collator.compare(skills[a].label, skills[b].label);
+    Object.assign(skl, {
+      ...system.getInfo(),
+      labels: {
+        ability: pf1.config.abilitiesShort[system.ability] || "—",
+      },
+      icons: [],
     });
 
-    for (const skillId of keys) {
-      const skl = skills[skillId];
-      // Include all but Lore and Artistry in all
-      if (!pf1.config.backgroundOnlySkills.has(skillId)) sets.all.skills[skillId] = skl;
-      if (skl.background) sets.background.skills[skillId] = skl;
-      else sets.adventure.skills[skillId] = skl;
-    }
+    Object.defineProperties(skl, {
+      even: {
+        value: false,
+        enumerable: false,
+        writable: true,
+      },
+      _css: {
+        value: null,
+        enumerable: false,
+        writable: true,
+      },
+      css: {
+        get() {
+          if (!this._css) {
+            const css = new Set();
+            if (this.broken || !this.identifier) css.add("broken");
+            if (this.untrained) css.add("untrained");
+            if (this.grouping && actor.skills.has(this.grouping)) css.add("sub-skill");
+            if (this.subskills) css.add("skill-group");
+            if (this.reference) css.add("compendium");
+            if (this.rt) css.add("rt");
+            if (this.acp) css.add("acp");
+            css.add(this.even ? "even-entry" : "odd-entry");
+            this._css = [...css].join(" ");
+          }
+          return this._css;
+        },
+        enumerable: true,
+      },
+    });
 
-    context.skillsets = sets;
+    if (skl.children?.length) {
+      for (const subSkl of skl.children) {
+        this.#prepareSkill(subSkl);
+      }
+    }
   }
 
   /**
@@ -788,34 +819,25 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareSkills(context) {
-    // Update skill labels
-    context.skills = foundry.utils.deepClone(context.system.skills);
-    for (const [skillId, skill] of Object.entries(context.skills)) {
-      const sklConfig = pf1.config.skills[skillId];
+    context.skills = {
+      groups: Object.keys(context.tabs.skills).length,
+      sets: this.document.getSkillTree({ sort: true, sets: true }),
+      background: this._settings.skills.background,
+      consolidated: this._settings.skills.consolidated,
+      notifications: [],
+    };
 
-      skill.key = skillId;
-      skill.path = skillId;
-      skill.skillId = skillId;
-      skill.label = sklConfig?.label || skill.name || skillId;
-      skill.arbitrary = sklConfig?.subskills ?? false;
-      skill.compendiumEntry = sklConfig?.journal || skill.journal || null;
-      skill.untrained = skill.rt === true && skill.rank <= 0;
+    let skillCount = 0;
 
-      if (skill.subSkills != null) {
-        for (const [subSkillId, subSkill] of Object.entries(skill.subSkills)) {
-          subSkill.key = `${skillId}.${subSkillId}`;
-          subSkill.path = `${skillId}.subSkills.${subSkillId}`;
-          subSkill.skillId = skillId;
-          subSkill.subSkillId = subSkillId;
-          subSkill.label ||= subSkill.name;
-          subSkill.compendiumEntry = subSkill.journal || null;
-          subSkill.untrained = subSkill.rt === true && subSkill.rank <= 0;
-          subSkill.custom = true; // All subskills are custom
-        }
+    for (const set of Object.values(context.skills.sets)) {
+      skillCount += set.skills.length;
+      set.set = set.id;
+      for (const skl of set.skills) {
+        this.#prepareSkill(skl, context);
       }
     }
 
-    context.useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
+    context.noSkills = skillCount === 0;
 
     const abilities = context.system.abilities;
 
@@ -823,26 +845,19 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const intMod = isMindless ? 0 : (abilities?.int?.mod ?? 0);
 
     // Rank counting
-    const skillRanks = { allowed: 0, used: 0, bgAllowed: 0, bgUsed: 0, sentToBG: 0 };
+    const ranks = { allowed: 0, used: 0, bg: { allowed: 0, used: 0 }, transferred: 0 };
 
     // Count used skill ranks
-    for (const skl of Object.values(context.rollData.skills)) {
-      if (context.useBGSkills && skl.background) {
-        skillRanks.bgUsed += skl.rank;
+    for (const skl of this.document.itemTypes.skill) {
+      if (context.skills.background && skl.system.background) {
+        ranks.bg.used += skl.system.rank;
       }
       else {
-        skillRanks.used += skl.rank;
-      }
-
-      for (const subSkl of Object.values(skl.subSkills ?? {})) {
-        if (context.useBGSkills && skl.background) {
-          skillRanks.bgUsed += subSkl.rank;
-        }
-        else {
-          skillRanks.used += subSkl.rank;
-        }
+        ranks.used += skl.system.rank;
       }
     }
+
+    const { consolidated } = this._settings.skills;
 
     // Allowed skill ranks from HD, classes, intelligence, FCB, etc.
     const classes = this.actor.itemTypes.class.filter((cls) => cls.system.subType !== "mythic");
@@ -850,7 +865,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     for (const cls of classes) {
       // Favoured Class Bonus
       if (pf1.config.favoredClassTypes.has(cls.subType)) {
-        skillRanks.allowed += cls.system.fc?.skill?.value || 0;
+        ranks.allowed += cls.system.fc?.skill?.value || 0;
       }
 
       // Mindless get nothing else
@@ -862,28 +877,108 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       const perLevel = cls.system.skillsPerLevel || 0;
 
       // Int from HD still applies even if skills per level is zero.
-      skillRanks.allowed += Math.max(1, perLevel + intMod) * hd;
+      if (consolidated)
+        // Consolidated rule halves skill gains
+        ranks.allowed += Math.max(1, Math.floor(perLevel / 2) + Math.floor(intMod / 2)) * hd;
+      else
+        ranks.allowed += Math.max(1, perLevel + intMod) * hd;
 
       // Background skills
-      if (context.useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
-        const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
-        if (bgranks > 0) skillRanks.bgAllowed += bgranks;
+      if (this._settings.skills.background && pf1.config.backgroundSkillClasses.has(cls.subType)) {
+        let bgranks = hd * pf1.config.backgroundSkillsPerLevel;
+        if (bgranks > 0) {
+          if (consolidated) bgranks = Math.floor(bgranks / 2); // Imaginary house rule
+          ranks.bg.allowed += bgranks;
+        }
       }
     }
 
     // Calculate from changes
-    skillRanks.allowed += this.actor.system.details?.skills?.bonus || 0;
+    ranks.allowed += this.actor.system.details?.skills?.bonus || 0;
 
     // Adventure skills transferred to background skills
-    if (context.useBGSkills && skillRanks.bgUsed > skillRanks.bgAllowed) {
-      skillRanks.sentToBG = skillRanks.bgUsed - skillRanks.bgAllowed;
-      skillRanks.allowed -= skillRanks.sentToBG;
-      skillRanks.bgAllowed += skillRanks.sentToBG;
+    const transferred = ranks.bg.used - ranks.bg.allowed;
+    if (this._settings.skills.background && transferred > 0) {
+      ranks.transferred = transferred;
+      ranks.allowed -= ranks.transferred;
+      ranks.bg.allowed += ranks.transferred;
     }
 
-    context.skillRanks = skillRanks;
+    context.skills.ranks = ranks;
 
-    this._prepareSkillsets(context);
+    // Apply striping
+    // Order must NOT change after this
+    for (const set of Object.values(context.skills.sets)) {
+      let i = 0;
+      for (const skill of set.skills) {
+        skill._index = i;
+        skill.even = (i++ % 2) === 0;
+
+        for (const sskill of skill.children) {
+          sskill._index = i;
+          sskill.even = (i++ % 2) === 0;
+        }
+      }
+    }
+
+    this._handleSkillErrors(context);
+  }
+
+  _handleSkillErrors(context) {
+    // Missing grouping skill
+    for (const set of Object.values(context.skills.sets)) {
+      for (const skl of set.skills) {
+        if (skl.grouping && !this.actor.skills.has(skl.grouping)) {
+          const text = _loc("PF1.Warning.MissingParentSkill", { id: skl.grouping, skill: skl.name });
+
+          context.skills.notifications.push({ text, type: "error", css: "warning", icon: "fa-solid fa-triangle-exclamation" });
+          skl.icons.unshift({
+            icon: "fa-solid fa-triangle-exclamation",
+            text,
+            type: "error",
+          });
+          skl.broken = true;
+        }
+      }
+    }
+
+    // Skill ID conflicts
+    if (this.actor.skills.size === this.actor.itemTypes.skill.length)
+      return;
+
+    const seen = new Set(), reported = new Set();
+
+    for (const skl of this.actor.itemTypes.skill) {
+      const id = skl.system.fullIdentifier;
+      if (seen.has(id) && !reported.has(id)) {
+        const text = _loc("PF1.Warning.DuplicateID", { id });
+        context.skills.notifications.push({ text, type: "error", css: "warning", icon: "fa-solid fa-triangle-exclamation" });
+        reported.add(id);
+
+        for (const set of Object.values(context.skills.sets)) {
+          for (const skill of set.skills) {
+            if (skill.id === id) {
+              skill.icons.unshift({
+                icon: "fa-solid fa-triangle-exclamation",
+                text,
+                type: "error",
+              });
+              skill.broken = true;
+            }
+
+            for (const skl of skill.children) {
+              if (skl.id === id) {
+                skill.icons.unshift({
+                  icon: "fa-solid fa-triangle-exclamation",
+                  text,
+                });
+              }
+            }
+          }
+        }
+      }
+      seen.add(id);
+    }
   }
 
   /* INVENTORY */
@@ -1632,7 +1727,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         break;
       }
       case "skills": {
-        const useBGSkills = game.settings.get("pf1", "allowBackgroundSkills");
+        const background = this._settings.skills.background;
+        const consolidated = this._settings.skills.consolidated;
         const isMindless = system.abilities?.int?.value === null;
 
         const skillSources = [];
@@ -1648,7 +1744,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
             const fcSkills = cls.system.fc?.skill?.value || 0;
             if (fcSkills > 0 && !isBG) {
               skillSources.push({
-                name: _loc("PF1.SourceInfo.Class.FCB", { class: cls.name }),
+                name: _loc("PF1.Sources.Class.FCB", { class: cls.name }),
                 value: fcSkills,
                 builtIn: true,
               });
@@ -1662,12 +1758,12 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           if (hd === 0) continue;
 
           // Background skills
-          if (useBGSkills && pf1.config.backgroundSkillClasses.has(cls.subType)) {
+          if (background && pf1.config.backgroundSkillClasses.has(cls.subType)) {
             const bgranks = hd * pf1.config.backgroundSkillsPerLevel;
             bgAllowed += bgranks;
             if (bgranks > 0 && isBG) {
               skillSources.push({
-                name: _loc("PF1.SourceInfo.Class.Base", { class: cls.name }),
+                name: _loc("PF1.Sources.Class.Base", { class: cls.name }),
                 value: bgranks,
                 builtIn: true,
               });
@@ -1675,9 +1771,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           }
 
           if (!isBG) {
-            const perLevel = cls.system.skillsPerLevel || 0;
+            let perLevel = cls.system.skillsPerLevel || 0;
+            if (consolidated) perLevel = Math.floor(perLevel / 2);
             skillSources.push({
-              name: _loc("PF1.SourceInfo.Class.Base", { class: cls.name }),
+              name: _loc("PF1.Sources.Class.Base", { class: cls.name }),
               value: perLevel * hd,
               builtIn: true,
             });
@@ -1686,17 +1783,18 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
         // Ability ability score
         if (!isBG && !isMindless) {
-          const intMod = system.abilities?.int?.mod;
+          let intMod = system.abilities.int?.mod;
+          if (consolidated) intMod = Math.floor(intMod / 2);
           if (intMod !== 0) {
             skillSources.push({
               name: _loc("PF1.AbilityScores.int.Label"),
-              value: intMod * system.attributes?.hd?.total,
+              value: intMod * system.attributes.hd.total,
             });
           }
         }
 
         // Count transfers for background skills
-        if (useBGSkills) {
+        if (background) {
           let bgUsed = 0;
 
           // Count used skill ranks
@@ -1738,15 +1836,15 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       case "skill": {
         rollData = actor.getRollData();
 
-        const fullSkillId = detail,
-          skillIdParts = fullSkillId.split("."),
-          mainId = skillIdParts.shift(),
-          subSkillId = skillIdParts.pop(),
-          skill = this.actor.getSkillInfo(fullSkillId, { rollData });
+        const skillId = detail,
+          skillParts = skillId.split(".", 2),
+          mainId = skillParts.pop(),
+          grouping = skillParts.pop(),
+          skill = this.actor.getSkillInfo(skillId, { rollData });
 
-        header = `<code>${skill.id}</code>`;
+        header = `<code>${skillId}</code>`;
 
-        const path = subSkillId ? `${mainId}.subSkills.${subSkillId}` : mainId;
+        const path = grouping ? `${grouping}.subSkills.${mainId}` : mainId;
 
         paths.push(
           { path: `@skills.${path}.mod`, value: skill.mod },
@@ -1755,8 +1853,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
         sources.push({ sources: actor.getSourceDetails(`system.skills.${path}.mod`) });
 
-        notes = await getNotes(`skill.${fullSkillId}`);
-        if (subSkillId) notes.push(...(await getNotes(`skill.${mainId}`, false)));
+        notes = await getNotes(`skill.${skillId}`);
+        if (grouping) notes.push(...(await getNotes(`skill.${grouping}`, false)));
         break;
       }
       case "spellbook": {
@@ -1970,5 +2068,115 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       sources,
       notes: notes ?? [],
     });
+  }
+
+  /**
+   * Initialize default skill set
+   *
+   * @private
+   * @this {BaseCharacterSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async #onInitSkills(event, target) {
+    event.preventDefault();
+
+    target.disabled = true;
+
+    if (!this.isEditable) throw new Error("Actor is not editable!");
+    if (!this.isSafeEditable) throw new Error("Actor is not safe to edit!");
+
+    const operations = [];
+
+    if (this.actor.itemTypes.skill.length > 0) {
+      // TODO: Recognize differences and offer a dialog to choose what to take?
+
+      const content = document.createElement("div");
+      content.innerHTML = _loc("PF1.Skill.Defaults.Reset.Confirm");
+
+      const confirm = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "PF1.Skill.Defaults.Reset.Title" },
+        content,
+      });
+
+      if (confirm !== true) return; // Cancelled
+
+      operations.push({
+        action: "delete",
+        ids: this.actor.itemTypes.skill.map((i) => i.id),
+        documentName: "Item",
+        parent: this.actor,
+      });
+    }
+
+    const skills = await pf1.utils.internal.getSkillSet();
+
+    const importOptions = { clearOwnership: true, clearSort: true, clearFolder: true };
+    operations.push({
+      action: "create",
+      data: skills.map((skl) => game.items.fromCompendium(skl, importOptions)),
+      documentName: "Item",
+      parent: this.actor,
+    });
+
+    return foundry.documents.modifyBatch(operations);
+  }
+
+  /**
+   * Roll Skill
+   * Handle rolling a Skill check
+   *
+   * @private
+   * @this {ActorSheetPF}
+   * @param {PointerEvent} event - The originating click event
+   * @param {HTMLElement} target - Target element
+   */
+  static _onRollSkill(event, target) {
+    event.preventDefault();
+
+    if (!this.actor.isOwner) {
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.actor.name } });
+    }
+
+    const { skill: skillId } = target.dataset;
+
+    return this.actor.rollSkill(skillId, { token: this.activeToken, event });
+  }
+
+  /**
+   * Create Skill
+   *
+   * @this {BaseCharacterSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static #onCreateSkill(event, target) {
+    event.preventDefault();
+
+    const { grouping, set } = target.dataset;
+
+    if (!set) throw new Error("Skill set not defined!");
+
+    const parentSkill = grouping ? this.actor.itemTypes.skill.find((i) => i.system.fullIdentifier === grouping && !i.system.grouping) : undefined;
+    if (grouping && !parentSkill)
+      throw new Error(`Parent skill "${grouping}" not found!`);
+
+    const { ability, acp, rt, reference } = parentSkill?.system ?? {};
+
+    Item.create({
+      name: _loc("DOCUMENT.New", { type: parentSkill ? parentSkill.name : _loc(CONFIG.Item.typeLabels.skill) }),
+      type: "skill",
+      system: {
+        grouping,
+        custom: true,
+        identifier: "",
+        ability,
+        acp,
+        rt,
+        sets: [set],
+        reference,
+      },
+    }, { parent: this.actor, renderSheet: true });
   }
 }

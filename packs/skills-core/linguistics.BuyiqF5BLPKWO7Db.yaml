@@ -1,0 +1,15 @@
+_id: BuyiqF5BLPKWO7Db
+_key: '!items!BuyiqF5BLPKWO7Db'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620568653
+img: icons/svg/light.svg
+name: Linguistics
+system:
+  ability: int
+  background: true
+  identifier: linguistics
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.SqLm3Deag2FpP8ty
+  rt: true
+type: skill

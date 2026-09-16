@@ -1,31 +1,45 @@
 /**
  * Class ID to label mapping.
  *
- * This is generated on world load by {@link pf1.utils.packs.generateClassIdMap()}
+ * This is generated on world load by {@link pf1.utils.packs.generateClassCache()}
  *
  * If early access is desired, call the generator function instead.
  *
  * @type {Record<string,string>}
  */
-export let classIdMap; // eslint-disable-line no-unassigned-vars
+export let classes;
+
+/**
+ * Skill ID to label mapping
+ *
+ * This is generated on world load by {@link pf1.utils.packs.generateSkillCache()}
+ *
+ * If early access is desired, call the generator function instead.
+ *
+ * @type {Record<string,{label:string,reference:string}>}
+ */
+export let skills;
+
+let classPromise, skillPromise;
 
 /**
  * Generate class ID map
  *
- * @deprecated - Use {@link pf1.utils.packs.classIdMap} and {@link pf1.utils.packs.generateClassIdMap()}. To be removed with PF1 vNEXT+1.
+ * @deprecated - Use {@link pf1.utils.packs.classes} and {@link pf1.utils.packs.generateClassCache()}. To be removed with PF1 vNEXT+1.
+ * @internal
  * @category Deprecated
- * @returns {ReturnType<typeof pf1.utils.packs.generateClassIdMap>}
+ * @returns {ReturnType<typeof pf1.utils.packs.generateClassCache>}
  */
 export async function getClassIDMap() {
   foundry.utils.logCompatibilityWarning(
-    "pf1.utils.packs.getClassIDMap() is deprecated in favor of pf1.utils.packs.classIdMap and pf1.utils.packs.generateClassIdMap()",
+    "pf1.utils.packs.getClassIDMap() is deprecated in favor of pf1.utils.packs.classes and pf1.utils.packs.generateClassCache()",
     {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     },
   );
 
-  return pf1.utils.packs.generateClassIdMap();
+  return pf1.utils.packs.generateClassCache();
 }
 
 /**
@@ -33,16 +47,17 @@ export async function getClassIDMap() {
  *
  * Pre-loads and caches class ID map for better UX
  *
- * The result is cached in {@link pf1.utils.packs.classIdMap}
+ * The result is cached in {@link pf1.utils.packs.classes}
  *
+ * @internal
  * @returns {Promise<Record<string,string>>}
  */
-export async function generateClassIdMap() {
-  if (classIdMap) return pf1.utils.packs.classIdMap;
-  if (this.promise) return this.promise;
+export async function generateClassCache() {
+  if (pf1.utils.packs.classes) return pf1.utils.packs.classes;
+  if (classPromise) return classPromise;
 
   const { promise, resolve } = Promise.withResolvers();
-  this.promise = promise;
+  classPromise = promise;
 
   const packTypePriority = {
     world: 4_000,
@@ -112,12 +127,64 @@ export async function generateClassIdMap() {
     entries.length = 0;
   }
 
-  pf1.utils.packs.classIdMap = classes;
+  pf1.utils.packs.classes = classes;
   resolve(classes);
 
   return classes;
 }
 
+/**
+ * Fetch mapping for skill identifier to name.
+ *
+ * Pre-loads and caches skill ID map for better UX
+ *
+ * The result is cached in {@link pf1.utils.packs.skills}
+ *
+ * @internal
+ * @returns {Promise<Record<string,string>>}
+ */
+export async function generateSkillCache() {
+  if (pf1.utils.packs.skills) return pf1.utils.packs.skills;
+  if (skillPromise) return skillPromise;
+
+  const { promise, resolve } = Promise.withResolvers();
+  skillPromise = promise;
+
+  const skills = {};
+  let { packs } = game.settings.get("pf1", "skills");
+  packs = packs.map((pid) => game.packs.get(pid));
+
+  await Promise.all(packs.map((pack) => pack.getIndex({ fields: ["system.identifier", "system.grouping", "system.reference"] })));
+
+  for (const pack of packs) {
+    for (const entry of pack.index) {
+      const { identifier, grouping, reference } = entry.system ?? {};
+      const id = grouping ? `${grouping}.${identifier}` : identifier;
+      skills[id] = { label: entry.name, reference, grouping, identifier };
+    }
+  }
+
+  for (const skill of Object.values(skills)) {
+    if (skill.grouping) {
+      const grouping = skills[skill.grouping]?.label ?? skill.grouping;
+      skill.fullName = _loc("PF1.Skill.SubskillLabel", { grouping, skill: skill.label });
+    }
+    else {
+      skill.fullName = skill.label;
+    }
+  }
+
+  pf1.utils.packs.skills = skills;
+  resolve(skills);
+  return skills;
+}
+
+/**
+ * Regenerate cache used by compendium browser for given document.
+ *
+ * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} doc
+ * @returns {Promise<void>}
+ */
 export async function regenerateCache(doc) {
   let packCache;
   if (this.pack) {

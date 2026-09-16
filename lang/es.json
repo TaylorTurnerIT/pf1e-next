@@ -137,13 +137,6 @@
     "SaveNotes": "Notas de Salvaciones",
     "CLNotes": "Notas de Nivel de Lanzador",
     "NonApplicable": "N/A",
-    "SkillTypeAdventure": "Aventura",
-    "SkillTypeBackground": "Trasfondo",
-    "CS": "HC",
-    "CSTooltip": "Habilidad de Clase",
-    "RT": "RE",
-    "RTTooltip": "Requiere Entrenamiento",
-    "SkillModTooltip": "Modificador de Habilidad",
     "All": "Todo",
     "AddEffect": "Agregar Efecto",
     "AddConditional": "Agregar Condicional",
@@ -3731,7 +3724,19 @@
         "BonusFormula": "Fórmula de Rangos Adicionales",
         "Used": "Usados"
       },
-      "Transferred": "Transferido"
+      "Transferred": "Transferido",
+      "Types": {
+        "adventure": "Aventura",
+        "background": "Trasfondo"
+      },
+      "CS":{
+        "Label": "Habilidad de Clase",
+        "Abbr": "HC"
+      },
+      "RT":{
+        "Label": "Requiere Entrenamiento",
+        "Abbr": "RE"
+      }
     },
     "Skills": {
       "acr": "Acrobacias",
@@ -3748,16 +3753,16 @@
       "han": "Trato con Animales",
       "hea": "Curar",
       "int": "Intimidar",
-      "kar": "Saber (Arcano)",
-      "kdu": "Saber (Dungeons)",
-      "ken": "Saber (Ingeniería)",
-      "kge": "Saber (Geografía)",
-      "khi": "Saber (Historia)",
-      "klo": "Saber (Local)",
-      "kna": "Saber (Naturaleza)",
-      "kno": "Saber (Nobleza)",
-      "kpl": "Saber (Planos)",
-      "kre": "Saber (Religión)",
+      "kar": "Arcano",
+      "kdu": "Dungeons",
+      "ken": "Ingeniería",
+      "kge": "Geografía",
+      "khi": "Historia",
+      "klo": "Local",
+      "kna": "Naturaleza",
+      "kno": "Nobleza",
+      "kpl": "Planos",
+      "kre": "Religión",
       "lin": "Lingüística",
       "lor": "Sabiduría popular (Lore)",
       "per": "Percepción",

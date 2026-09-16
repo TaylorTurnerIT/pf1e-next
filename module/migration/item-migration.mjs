@@ -1,21 +1,15 @@
-import * as ae from "./ae-migration.mjs";
 import { contextMarker, setMigratedVersion } from "./migration-utils.mjs";
-import { materialChanges } from "./migration-data.mjs";
-import * as actionMigration from "./action-migration.mjs";
+import { materialChanges, OLD_SKILL_DATA } from "./migration-data.mjs";
+import * as _action from "./action-migration.mjs";
 
 /**
  * Migrate singular item document.
  *
  * @param {pf1.documents.ItemPF} item - Item document to update.
- * @param {object} [options] - Additional options
- * @param {boolean} [options.commit=true] - Commit migrations to the backend database.
- * @param {boolean} [options.prune=false] - Should update prune data. This causes a larger update.
- * @param {boolean} [options.marker=true] - Should migration marker be added.
- * @param {Set<string>} [options.reservedIds] - Reserved IDs that item creation can not occupy
- * @param {boolean} [options._dryRun=true] - Internal use. Perform dry run even when not committing.
+ * @param {pf1.migrations.MigrationOptions & pf1.migrations.MigrationDatabaseOptions & ItemMigrationOptions} [options] - Additional options
  * @returns {Promise<ReturnType<foundry.documents.modifyBatch> | Array<object> | null>} - Promise to updated documents, array of update operations, or null if no update was to be performed.
  */
-export async function migrate(item, { commit = true, prune = false, marker = true, reservedIds, _dryRun = false } = {}) {
+export async function migrate(item, { commit = true, legacy, prune = false, marker = true, reservedIds, _dryRun = false } = {}) {
   const updates = [];
 
   const isRealDocument = item instanceof Item && !!item.id;
@@ -25,14 +19,14 @@ export async function migrate(item, { commit = true, prune = false, marker = tru
     commit = false;
   }
 
-  const updateData = await _migrateData(item, { marker, prune });
+  const updateData = await _migrateData(item, { marker, legacy, prune });
   if (updateData === null) return;
 
   const { document: itemUpdate, effects: effectUpdates } = updateData;
 
   // Containers can be migrated only if they're real
   if (item.type === "container") {
-    const containerUpdates = await _migrateContainer(item, { reservedIds });
+    const containerUpdates = await _migrateContainer(item, { legacy, reservedIds });
 
     if (containerUpdates) {
       // Force system update on current item to clear container data
@@ -102,13 +96,10 @@ export async function migrate(item, { commit = true, prune = false, marker = tru
  * Migrate a single Item document to incorporate latest data model changes
  *
  * @param {pf1.documents.ItemPF} item - The item data to derive an update from
- * @param {object} [options] - Additional options
- * @param {boolean} [options.marker=true] - Add migration marker
- * @param {boolean} [options.prune=false] - Should data be pruned
- * @param {boolean} [options.mutate=false] - Should the data be mutated directly. Best for temporary documents. Can not handle container unfolding.
+ * @param {pf1.migrations.MigrationOptions & MutableMigrationOptions} [options] - Additional options
  * @returns {ItemMigrateDataResult | pf1.documents.ItemPF | null} - The update data to apply, the document itself if it was mutated directly, or null if nothing was changed.
  */
-async function _migrateData(item, { marker = true, prune = false, mutate = false } = {}) {
+async function _migrateData(item, { marker = true, legacy = false, prune = false, mutate = false } = {}) {
   // Ignore module types
   if (!game.system.documentTypes.Item[item.type]) return null;
 
@@ -139,8 +130,9 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
   _migrateLimitedUses(itemData, systemUpdate);
   _migrateMaterials(itemData, systemUpdate);
   _migrateDefaultAmmo(itemData, systemUpdate, updateData);
-  _migrateChanges(itemData, systemUpdate);
-  _migrateContextNotes(itemData, systemUpdate);
+  _migrateChanges(itemData, systemUpdate, { legacy });
+  _migrateContextNotes(itemData, systemUpdate, { legacy });
+  _migrateNotes(itemData, systemUpdate, { legacy });
   _migrateProficiencies(itemData, systemUpdate);
 
   if (item.type === "loot" && item.system.subType === "ammo") {
@@ -153,12 +145,12 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
 
   // Migrate actions
   if (!foundry.utils.isEmpty(itemData.system.actions)) {
-    const state = { itemData, item };
+    const actionOptions = { itemData, item, legacy };
 
     // TODO: Avoid migrating actions just because they exist
     const actionUpdates = {};
     for (const [actionId, actionData] of Object.entries(itemData.system.actions)) {
-      const newData = actionMigration.migrate(actionData, state);
+      const newData = _action.migrate(actionData, actionOptions);
       if (actionData._id !== actionId) newData._id = actionId; // Fix ID drift. Shouldn't be needed, but just in case.
       actionUpdates[actionId] = newData;
     }
@@ -215,14 +207,14 @@ async function _migrateData(item, { marker = true, prune = false, mutate = false
  *
  * @internal
  * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} container - Container document
- * @param {object} [options] - Additional options
+ * @param {Pick<pf1.migrations.MigrationOptions, "prune">} [options] - Additional options
  * @param {pf1.documents.ActorPF} [options.actor] - Parent actor
  * @param {string} [options.pack] - Pack ID
  * @param {Set<string>} [options.reservedIds] - Reserved IDs contained item creation can not use.
  * @returns {object | null} - Update data, or null if no update is needed
  * @since v10 & heavily revised with v12
  */
-export async function _migrateContainer(container, { actor, pack, reservedIds = new Set() } = {}) {
+async function _migrateContainer(container, { legacy, actor, pack, reservedIds = new Set() } = {}) {
   if (container.type !== "container") throw new Error("Invalid item");
 
   const ids = reservedIds;
@@ -249,7 +241,7 @@ export async function _migrateContainer(container, { actor, pack, reservedIds = 
     const context = { parent: container.parent, pack: container.pack };
     const embedded = new Item.implementation(oldItemData, context);
 
-    await _migrateData(embedded, { prune: true, mutate: true });
+    await _migrateData(embedded, { prune: true, legacy, mutate: true });
     const newItemData = embedded.toObject();
 
     // Clear pending migration for items in newly created items
@@ -505,9 +497,11 @@ function _migrateDefaultAmmo(itemData, systemUpdate, itemUpdate) {
  *
  * @param {object} itemData
  * @param {object} systemUpdate
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.legacy]
  * @since PF1 vNEXT
  */
-function _migrateChanges(itemData, systemUpdate) {
+function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
   if (!itemData.system.changes) return;
 
   const operatorMap = { "+": "add", "=": "set", script: "add" };
@@ -516,6 +510,8 @@ function _migrateChanges(itemData, systemUpdate) {
     if (change.operator in operatorMap) {
       foundry.utils.setProperty(systemUpdate, `changes.${key}.operator`, operatorMap[change.operator]);
     }
+
+    let target = change.target;
 
     // concn.bookId -> concentration.book.bookId
     if (change.target?.startsWith("concn.")) {
@@ -528,6 +524,30 @@ function _migrateChanges(itemData, systemUpdate) {
     else if (change.target?.includes(".subSkills.")) {
       const newTarget = change.target.replace(".subSkills.", ".");
       foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, newTarget);
+      target = newTarget;
+    }
+
+    // Legacy skill ID conversion
+    if (legacy) {
+      // Target ID
+      // e.g. skill.per => skill.perception
+      if (target.startsWith("skill.")) {
+        const [prefix, ...parts] = target.split(".");
+        const oldId = parts.join(".");
+        const newId = pf1.utils.compat.getSkillId(oldId, { warn: false });
+        if (oldId !== newId) {
+          foundry.utils.setProperty(systemUpdate, `changes.${key}.target`, [prefix, newId].join("."));
+        }
+      }
+
+      // Formula usage of legacy IDs
+      // e.g. @skill.kpl.mod => @skill.knowledge.subSkills.planes.mod
+      if (change.formula?.includes("@skill.")) {
+        const newFormula = pf1.utils.compat.replaceSkillPaths(change.formula);
+        if (newFormula !== change.formula) {
+          foundry.utils.setProperty(systemUpdate, `changes.${key}.formula`, newFormula);
+        }
+      }
     }
 
     // Remove use of penalty modifier type
@@ -579,17 +599,66 @@ function _migrateProficiencies(itemData, systemUpdate) {
  *
  * @param {object & { system: { contextNotes: Record<string, pf1.models.components.ContextNoteData> } } } itemData
  * @param {object} systemUpdate
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.legacy]
  * @since PF1 v10
  */
-function _migrateContextNotes(itemData, systemUpdate) {
+function _migrateContextNotes(itemData, systemUpdate, { legacy = false } = {}) {
   if (!itemData.system?.contextNotes) return;
 
   for (const [key, note] of Object.entries(itemData.system.contextNotes)) {
     if (!note.target) continue;
 
-    if (/^skill\..+\.subSkills\..+$/.test(note.target)) {
-      const newTarget = note.target.replace(".subSkills.", ".");
-      foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.target`, newTarget);
+    let target = note.target;
+
+    if (target.startsWith("skill.")) {
+      if (note.target.includes(".subSkills.")) {
+        const newTarget = note.target.replace(".subSkills.", ".");
+        foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.target`, newTarget);
+        target = newTarget;
+      }
+
+      // Legacy skill ID conversion
+      if (legacy) {
+        const [prefix, ...parts] = target.split(".");
+        const oldId = parts.join(".");
+        const newId = pf1.utils.compat.getSkillId(oldId, { warn: false });
+        if (oldId !== newId) {
+          foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.target`, [prefix, newId].join("."));
+        }
+      }
+    }
+
+    // Legacy ID mentions in context note text
+    if (legacy && note.text?.includes("@skill.")) {
+      const newText = pf1.utils.compat.replaceSkillPaths(note.text);
+      if (newText !== note.text) {
+        foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.text`, newText);
+      }
+    }
+  }
+}
+
+/**
+ * Migrate item notes (item.system.notes)
+ *
+ * @param {object  & { system: { notes: Record<string, pf1.models.item.abstract.NoteEntry> } }} itemData
+ * @param {object} systemUpdate
+ * @param {object} [options]
+ * @param {boolean} [options.legacy]
+ * @since PF1 vNEXT
+ */
+function _migrateNotes(itemData, systemUpdate, { legacy = false } = {}) {
+  if (!itemData.system.notes) return;
+
+  for (const [key, note] of Object.entries(itemData.system.notes)) {
+    // Legacy ID conversion
+    // @since PF1 vNEXT
+    if (legacy && note.text?.includes("@skill.")) {
+      const newText = pf1.utils.compat.replaceSkillPaths(note.text);
+      if (newText !== note.text) {
+        foundry.utils.setProperty(systemUpdate, `notes.${key}.text`, newText);
+      }
     }
   }
 }

@@ -431,13 +431,6 @@
     "SpellResistanceNotes": "Notas de Resistência a Magia",
     "ACNotes": "Notas de CA",
     "CLNotes": "Notas de Nível de Conjurador",
-    "SkillTypeAdventure": "Aventura",
-    "SkillTypeBackground": "Biografia",
-    "CS": "PdC",
-    "CSTooltip": "Perícia de Classe",
-    "RT": "RT",
-    "RTTooltip": "Requer Treinamento",
-    "SkillModTooltip": "Modificador de Perícia",
     "ConRes": "Resistências de condição",
     "DamVuln": "Vulnerabilidades de Danos",
     "ImmunityPlural": "Imunidades",
@@ -1568,6 +1561,18 @@
         "many": "Graduação de Perícia",
         "BonusFormula": "Fórmula Bônus de Graduação",
         "Used": "Usado"
+      },
+      "Types": {
+        "adventure": "Aventura",
+        "background": "Biografia"
+      },
+      "CS": {
+        "Label": "Perícia de Classe",
+        "Abbr": "PdC"
+      },
+      "RT": {
+        "Label": "Requer Treinamento",
+        "Abbr": "RT"
       }
     },
     "Skills": {
@@ -1585,16 +1590,16 @@
       "han": "Adestrar Animais",
       "hea": "Cura",
       "int": "Intimidação",
-      "kar": "Conhecimento (Arcano)",
-      "kdu": "Conhecimento (Exploração)",
-      "ken": "Conhecimento (Engenharia)",
-      "kge": "Conhecimento (Geografia)",
-      "khi": "Conhecimento (História)",
-      "klo": "Conhecimento (Local)",
-      "kna": "Conhecimento (Natureza)",
-      "kno": "Conhecimento (Nobreza)",
-      "kpl": "Conhecimento (Planos)",
-      "kre": "Conhecimento (Religião)",
+      "kar": "Arcano",
+      "kdu": "Exploração",
+      "ken": "Engenharia",
+      "kge": "Geografia",
+      "khi": "História",
+      "klo": "Local",
+      "kna": "Natureza",
+      "kno": "Nobreza",
+      "kpl": "Planos",
+      "kre": "Religião",
       "lin": "Linguística",
       "lor": "Saber",
       "per": "Percepção",

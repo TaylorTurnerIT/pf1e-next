@@ -24,7 +24,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
     optional: {
       revisedActionEconomy: false,
       fractionalBaseBonuses: false,
-      backgroundSkills: false,
+      skills: "core",
     },
     options: {
       obfuscateDCs: false,
@@ -131,6 +131,10 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
         imperial: "PF1.SETTINGS.Units.Imperial",
         metric: "PF1.SETTINGS.Units.Metric",
       },
+      skillsets: Object.entries(pf1.config.skillPresets).map(([id, preset]) => ({
+        value: id,
+        label: preset.label,
+      })),
     };
 
     delete context.choices.experience.custom; // Custom XP not available here
@@ -222,20 +226,25 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
 
     const pAE = game.settings.set("pf1", "unchainedActionEconomy", formData.optional.revisedActionEconomy);
     const pFBB = game.settings.set("pf1", "useFractionalBaseBonuses", formData.optional.fractionalBaseBonuses);
-    const pBS = game.settings.set("pf1", "allowBackgroundSkills", formData.optional.backgroundSkills);
+
+    const skPreset = pf1.config.skillPresets[formData.optional.skills];
+    const skillConfig = {
+      packs: [...skPreset.packs],
+      background: skPreset.background ?? false,
+      consolidated: skPreset.consolidated ?? false,
+      sets: skPreset.sets ?? false,
+    };
+    const pSP = game.settings.set("pf1", "skills", skillConfig);
 
     const pU = game.settings.set("pf1", "units", formData.systemOfUnits);
     const pOIR = game.settings.set("pf1", "obscureInlineRolls", formData.options.obfuscateRolls);
     const pODC = game.settings.set("pf1", "obscureSaveDCs", formData.options.obfuscateDCs);
 
-    let pCW;
-    if (formData.weightlessCurrency) {
-      pCW = game.settings.set("pf1", "coinWeight", 0);
-    }
+    const pCW = game.settings.set("pf1", "coinWeight", formData.weightlessCurrency ? 0 : game.settings.settings.get("pf1.coinWeight").default);
 
-    await Promise.all([pHP, pXP, pAE, pFBB, pBS, pU, pOIR, pODC, pCW]);
+    await Promise.all([pHP, pXP, pAE, pFBB, pSP, pU, pOIR, pODC, pCW]);
 
-    await this._onSave(formData);
+    await this._doEvent(this._onSave, { async: true, handlerArgs: [formData], eventName: "save" });
 
     await game.settings.set("pf1", "firstLaunch", false);
 

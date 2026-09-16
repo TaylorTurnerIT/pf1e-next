@@ -1,5 +1,8 @@
 .pf1.sheet :where(.window-content) {
   .sheet-header {
+    display: flex;
+    flex-flow: row nowrap;
+
     --input-height: 1em;
 
     flex: 0 0 var(--pf1-header-height);
@@ -36,7 +39,6 @@
       height: var(--pf1-header-height);
       object-fit: contain;
       border: none;
-      border-right: 1px solid var(--color-border);
     }
 
     .summary-text {
@@ -55,6 +57,7 @@
       }
 
       display: flex;
+      flex-flow: row wrap;
       flex: 0 100%;
 
       margin: 0;

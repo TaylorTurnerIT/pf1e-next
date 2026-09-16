@@ -6,7 +6,9 @@ import { isMigrated, initializeStateAndDialog } from "./migration-utils.mjs";
  *
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.unlock=false] - If false, locked compendiums are ignored.
+ * @param {boolean} [options.legacy=false] - Allow legacy conversions that may interfere with new content.
  * @param {boolean} [options.systemPacks=false] - Migrate system packs.
+ * @param {string} [options.from] - Migrate as if coming from this version
  * @param {object} [options.dialog={}] - Progress dialog options. Set to falsy to disable the dialog.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @param {boolean} [options.server=false] - Perform server-side migration of packs.
@@ -16,8 +18,10 @@ import { isMigrated, initializeStateAndDialog } from "./migration-utils.mjs";
 export async function migrate({
   unlock = false,
   fast = true,
+  legacy,
   server = false,
   systemPacks = false,
+  from,
   dialog = {},
   _state,
 } = {}) {
@@ -25,6 +29,10 @@ export async function migrate({
   const isActiveGM = activeGM?.isSelf ?? false;
 
   const { need: needMigration } = pf1.migrations.check();
+
+  if (from && !foundry.utils.isNewerVersion(from, "11.11")) {
+    legacy ??= true;
+  }
 
   // Deny migration if migration is in progress and there's an active GM,
   // otherwise assume it's an error and allow migration to start anew.
@@ -63,17 +71,17 @@ export async function migrate({
   }
 
   // Migrate World Actors
-  const actorMigration = pf1.migrations.world.migrateActors({ _state, fast, noHooks: true });
+  const actorMigration = pf1.migrations.world.migrateActors({ _state, fast, legacy, noHooks: true });
 
   // Migrate World Items
-  const itemMigration = pf1.migrations.world.migrateItems({ _state, fast, noHooks: true });
+  const itemMigration = pf1.migrations.world.migrateItems({ _state, fast, legacy, noHooks: true });
 
   let packMigration = Promise.resolve(),
     chatMigration = Promise.resolve();
 
   if (isActiveGM) {
     // Migrate chat messages
-    chatMigration = pf1.migrations.chat.migrate({ _state, fast, noHooks: true });
+    chatMigration = pf1.migrations.chat.migrate({ _state, fast, legacy, noHooks: true });
 
     // Migrate Compendium Packs
     const packs = game.packs.filter((p) => {
@@ -86,15 +94,12 @@ export async function migrate({
       return ["Actor", "Item", "Scene"].includes(p.metadata.type);
     });
 
-    packMigration = pf1.migrations.migrateCompendiums(packs, { unlock, fast, server, _state, noHooks: true });
+    packMigration = pf1.migrations.migrateCompendiums(packs, { unlock, fast, legacy, server, _state, noHooks: true });
   }
-
-  // TODO/HACK: Prevent scene migration if base actors received any updates.
-  // Re-run automatic migration on refresh to allow synthetic actors to.
 
   // Migrate Unlinked Actors
   await actorMigration; // Base actors must be migrated before unlinked actors are migrated
-  const sceneMigration = pf1.migrations.world.migrateScenes({ _state, fast, noHooks: true });
+  const sceneMigration = pf1.migrations.world.migrateScenes({ _state, fast, legacy, noHooks: true });
 
   // Wait for migrations to finish
   await Promise.allSettled([itemMigration, packMigration, sceneMigration, chatMigration]);
@@ -121,13 +126,14 @@ export async function migrate({
  *
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.fast] - If true, skip already migrated documents.
+ * @param {boolean} [options.legacy]
  * @param {boolean} [options.marker] - Add migration markers.
  * @param {MigrationState} [options._state] - Internal use only. State tracker.
  * @param {object} [options.dialog=null] - Dialog configuration.
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @returns {Promise<void>}
  */
-export async function migrateActors({ fast, marker, _state, dialog = null, noHooks = false } = {}) {
+export async function migrateActors({ fast, legacy, marker, _state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "actors" });
     Hooks.callAll("pf1.migration.start", { scope: "actors" });
@@ -159,7 +165,7 @@ export async function migrateActors({ fast, marker, _state, dialog = null, noHoo
     _tracker.startEntry(actor);
 
     try {
-      const updates = await pf1.migrations.actor.migrate(actor, { marker, commit: false });
+      const updates = await pf1.migrations.actor.migrate(actor, { legacy, marker, commit: false });
       if (updates?.length) {
         console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
         await foundry.documents.modifyBatch(updates);
@@ -188,12 +194,13 @@ export async function migrateActors({ fast, marker, _state, dialog = null, noHoo
  *
  * @param {object} [options={}] - Additional options
  * @param {boolean} [options.fast=true] - Ignore already migrated documents.
+ * @param {boolean} [options.legacy]
  * @param {MigrationState} [options._state] - Internal use only.
  * @param {object} [options.dialog=null] - Dialog configuration.
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @returns {Promise<void>}
  */
-export async function migrateItems({ fast = true, _state, dialog = null, noHooks = false } = {}) {
+export async function migrateItems({ fast = true, legacy = false, _state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "items" });
     Hooks.callAll("pf1.migration.start", { scope: "items" });
@@ -227,7 +234,7 @@ export async function migrateItems({ fast = true, _state, dialog = null, noHooks
     _tracker.startEntry(worldItem);
 
     try {
-      const updates = await pf1.migrations.item.migrate(worldItem, { item: worldItem, reservedIds, commit: false });
+      const updates = await pf1.migrations.item.migrate(worldItem, { item: worldItem, legacy, reservedIds, commit: false });
       if (updates?.length) {
         console.debug(`PF1 | Migration | Item: ${worldItem.name} [${worldItem.uuid}] | Applying updates...`);
         await foundry.documents.modifyBatch(updates);

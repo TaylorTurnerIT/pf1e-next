@@ -25,3 +25,50 @@ export interface UpdateData {
   type: ItemTypes;
   system?: SystemData;
 }
+
+declare module "./migration.mjs" {
+  type MigrationOptions = Partial<{
+    /**
+     * Add migration marker.
+     *
+     * Found in `flags.pf1.migrated`
+     *
+     * @defaultValue `true`
+     */
+    marker: boolean;
+    /**
+     * Do potentially harmful legacy conversions.
+     *
+     * @defaultValue `false`
+     */
+    legacy: boolean;
+    /**
+     * Prune data, removing excess default values or empty values.
+     *
+     * This causes a larger update with hopes of reducing redundant backend data.
+     *
+     * @defaultValue `false`
+     */
+    prune: boolean;
+
+  }>;
+
+  type MigrationDatabaseOptions = Partial<{
+    /**
+     * Commit the changes to backend database.
+     *
+     * If false, update data is returned instead of updated documents.
+     *
+     * @defaultValue `true`
+     */
+    commit: boolean;
+    /**
+     * Do a dry run update test before proceeding.
+     *
+     * @internal
+     *
+     * @defaultValue `false` - Disabled due to upstream bugs.
+     */
+    _dryRun: boolean;
+  }>;
+}

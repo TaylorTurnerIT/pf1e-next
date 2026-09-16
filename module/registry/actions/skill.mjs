@@ -24,10 +24,9 @@ export class SkillAction extends SubAction {
         // Validating the format is `<skill>.<action>`
         validate: (value) => {
           const parts = value.split(".");
-          if (parts.length !== 2) return false;
-          const [skillId, actionId] = parts;
-          if (!(skillId in pf1.config.skills)) return false;
-          return /^\w+$/.test(actionId);
+          const actionId = parts.pop();
+          const skillId = parts.join(".");
+          return /^\w+$/i.test(actionId) && /^[a-zA-Z]+(\.[a-zA-Z]+)?$/.test(skillId);
         },
       }),
       name: new fields.StringField({
@@ -41,7 +40,9 @@ export class SkillAction extends SubAction {
   prepareData() {
     super.prepareData();
 
-    const [skillId, actionId] = this._id.split(".");
+    const parts = this._id.split(".");
+    const actionId = parts.pop();
+    const skillId = parts.join(".");
 
     Object.defineProperties(this, {
       skillId: {
@@ -143,16 +144,16 @@ export class Skill extends Registry {
    * @hidden
    */
   static _defaultData = /** @type {const} */ ({
-    "acr.roughTerrain": {},
-    "acr.catchFall": {},
-    "acr.passThreatened": {},
-    "acr.passThrough": {},
-    "acr.longJump": {},
-    "acr.highJump": {},
-    "acr.deliberateFall": {
+    "acrobatics.roughTerrain": {},
+    "acrobatics.catchFall": {},
+    "acrobatics.passThreatened": {},
+    "acrobatics.passThrough": {},
+    "acrobatics.longJump": {},
+    "acrobatics.highJump": {},
+    "acrobatics.deliberateFall": {
       baseDC: 15,
     },
-    "apr.itemValue": {
+    "appraise.itemValue": {
       baseDC: 20,
       activation: {
         cost: 1,
@@ -163,7 +164,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "apr.mostValuable": {
+    "appraise.mostValuable": {
       baseDC: 20,
       activation: {
         cost: 1,
@@ -174,7 +175,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "blf.fool": {
+    "bluff.fool": {
       activation: {
         cost: 1,
         type: "round",
@@ -184,7 +185,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "blf.feint": {
+    "bluff.feint": {
       activation: {
         cost: 1,
         type: "standard",
@@ -194,13 +195,13 @@ export class Skill extends Registry {
         },
       },
     },
-    "blf.simpleMessage": {
+    "bluff.simpleMessage": {
       baseDC: 15,
     },
-    "blf.complexMessage": {
+    "bluff.complexMessage": {
       baseDC: 20,
     },
-    "clm.fabricateHolds": {
+    "climb.fabricateHolds": {
       activation: {
         cost: 1,
         type: "minute",
@@ -210,8 +211,8 @@ export class Skill extends Registry {
         },
       },
     },
-    "clm.catchFall": {},
-    "clm.catchOther": {
+    "climb.catchFall": {},
+    "climb.catchOther": {
       activation: {
         type: "attack",
         unchained: {
@@ -219,7 +220,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "dip.changeAttitude": {
+    "diplomacy.changeAttitude": {
       activation: {
         cost: 1,
         type: "minute",
@@ -229,7 +230,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "dip.makeRequest": {
+    "diplomacy.makeRequest": {
       activation: {
         cost: 1,
         type: "round",
@@ -239,7 +240,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "dip.gatherKnowledge": {
+    "diplomacy.gatherKnowledge": {
       activation: {
         type: "special",
         unchained: {
@@ -247,7 +248,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "dev.rig": {
+    "disableDevice.rig": {
       baseDC: 10,
       activation: {
         cost: 1,
@@ -258,7 +259,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "dis.create": {
+    "disguise.create": {
       activation: {
         type: "special",
         unchained: {
@@ -266,7 +267,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "esc.ropes": {
+    "escapeArtist.ropes": {
       activation: {
         cost: 1,
         type: "minute",
@@ -276,7 +277,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "esc.tightSpace": {
+    "escapeArtist.tightSpace": {
       baseDC: 30,
       activation: {
         cost: 1,
@@ -287,7 +288,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "esc.grappler": {
+    "escapeArtist.grappler": {
       activation: {
         cost: 1,
         type: "standard",
@@ -321,7 +322,7 @@ export class Skill extends Registry {
     "fly.softFall": {
       baseDC: 10,
     },
-    "han.command": {
+    "handleAnimal.command": {
       baseDC: 10,
       activation: {
         cost: 1,
@@ -332,7 +333,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "han.push": {
+    "handleAnimal.push": {
       baseDC: 15,
       activation: {
         cost: 1,
@@ -343,10 +344,10 @@ export class Skill extends Registry {
         },
       },
     },
-    "han.teachTrick": {},
-    "han.train": {},
-    "han.rearWild": {},
-    "hea.firstAid": {
+    "handleAnimal.teachTrick": {},
+    "handleAnimal.train": {},
+    "handleAnimal.rearWild": {},
+    "heal.firstAid": {
       baseDC: 15,
       activation: {
         cost: 1,
@@ -357,7 +358,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "hea.longTerm": {
+    "heal.longTerm": {
       baseDC: 15,
       activation: {
         cost: 8,
@@ -368,7 +369,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "hea.spikes": {
+    "heal.spikes": {
       baseDC: 15,
       activation: {
         cost: 10,
@@ -379,7 +380,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "hea.deadly": {
+    "heal.deadly": {
       baseDC: 20,
       activation: {
         cost: 1,
@@ -390,9 +391,9 @@ export class Skill extends Registry {
         },
       },
     },
-    "hea.poison": {},
-    "hea.disease": {},
-    "int.force": {
+    "heal.poison": {},
+    "heal.disease": {},
+    "intimidate.force": {
       activation: {
         cost: 1,
         type: "minute",
@@ -402,7 +403,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "int.demoralize": {
+    "intimidate.demoralize": {
       activation: {
         cost: 1,
         type: "standard",
@@ -412,80 +413,80 @@ export class Skill extends Registry {
         },
       },
     },
-    ...this.createKnowledgeDefaultData("kar"),
-    "kar.identifyAura": {},
-    "kar.identifySpell": {},
-    "kar.material": {},
-    "kar.identifyTargeted": {},
-    "kar.spellMaterial": {
+    ...this.createKnowledgeDefaultData("knowledge.arcana"),
+    "knowledge.arcana.identifyAura": {},
+    "knowledge.arcana.identifySpell": {},
+    "knowledge.arcana.material": {},
+    "knowledge.arcana.identifyTargeted": {},
+    "knowledge.arcana.spellMaterial": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("kdu"),
-    "kdu.hazard": {},
-    "kdu.material": {
+    ...this.createKnowledgeDefaultData("knowledge.dungeoneering"),
+    "knowledge.dungeoneering.hazard": {},
+    "knowledge.dungeoneering.material": {
       baseDC: 10,
     },
-    "kdu.slope": {
+    "knowledge.dungeoneering.slope": {
       baseDC: 15,
     },
-    "kdu.depth": {
+    "knowledge.dungeoneering.depth": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("ken"),
-    "ken.hazard": {
+    ...this.createKnowledgeDefaultData("knowledge.engineering"),
+    "knowledge.engineering.hazard": {
       baseDC: 10,
     },
-    "ken.style": {
+    "knowledge.engineering.style": {
       baseDC: 20,
     },
-    "ken.weakness": {
+    "knowledge.engineering.weakness": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("kge"),
-    "kge.ethnicity": {
+    ...this.createKnowledgeDefaultData("knowledge.geography"),
+    "knowledge.geography.ethnicity": {
       baseDC: 10,
     },
-    "kge.region": {
+    "knowledge.geography.region": {
       baseDC: 15,
     },
-    "kge.nearest": {
+    "knowledge.geography.nearest": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("khi"),
-    "khi.date": {
+    ...this.createKnowledgeDefaultData("knowledge.history"),
+    "knowledge.history.date": {
       baseDC: 15,
     },
-    ...this.createKnowledgeDefaultData("klo"),
-    "klo.localKnowledge": {
+    ...this.createKnowledgeDefaultData("knowledge.local"),
+    "knowledge.local.localKnowledge": {
       baseDC: 10,
     },
-    "klo.commonRumor": {
+    "knowledge.local.commonRumor": {
       baseDC: 15,
     },
-    "klo.secret": {
+    "knowledge.local.secret": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("kna"),
-    "kna.hazard": {},
-    ...this.createKnowledgeDefaultData("kno"),
-    "kno.rulers": {
+    ...this.createKnowledgeDefaultData("knowledge.arcana"),
+    "knowledge.arcana.hazard": {},
+    ...this.createKnowledgeDefaultData("knowledge.nobility"),
+    "knowledge.nobility.rulers": {
       baseDC: 10,
     },
-    "kno.etiquette": {
+    "knowledge.nobility.etiquette": {
       baseDC: 15,
     },
-    "kno.succession": {
+    "knowledge.nobility.succession": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("kpl"),
-    "kpl.identifyCurrent": {
+    "knowledge.planes.identifyCurrent": {
       baseDC: 15,
     },
-    "kpl.creatureOrigin": {
+    "knowledge.planes.creatureOrigin": {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("kre"),
-    "lin.decipher": {
+    "linguistics.decipher": {
       activation: {
         cost: 1,
         type: "minute",
@@ -495,7 +496,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "lin.createForgery": {
+    "linguistics.createForgery": {
       activation: {
         type: "special",
         unchained: {
@@ -503,7 +504,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "lin.detectForgery": {
+    "linguistics.detectForgery": {
       activation: {
         type: "special",
         unchained: {
@@ -511,8 +512,8 @@ export class Skill extends Registry {
         },
       },
     },
-    ...this.createKnowledgeDefaultData("lor"),
-    "per.search": {
+    ...this.createKnowledgeDefaultData("lore"),
+    "perception.search": {
       activation: {
         type: "move",
         unchained: {
@@ -521,9 +522,9 @@ export class Skill extends Registry {
         },
       },
     },
-    "per.tastePotion": {},
-    "prf.earnIncome": {},
-    "pro.earnIncome": {
+    "perception.tastePotion": {},
+    "perform.earnIncome": {},
+    "profession.earnIncome": {
       activation: {
         type: "special",
         unchained: {
@@ -531,31 +532,31 @@ export class Skill extends Registry {
         },
       },
     },
-    "pro.answerBasic": {
+    "profession.answerBasic": {
       baseDC: 10,
     },
-    "pro.answerComplex": {
+    "profession.answerComplex": {
       baseDC: 15,
     },
-    "rid.kneeGuiding": {
+    "ride.kneeGuiding": {
       baseDC: 5,
     },
-    "rid.staySaddle": {
+    "ride.staySaddle": {
       baseDC: 5,
     },
-    "rid.attack": {
+    "ride.attack": {
       baseDC: 10,
     },
-    "rid.cover": {
+    "ride.cover": {
       baseDC: 15,
     },
-    "rid.softFall": {
+    "ride.softFall": {
       baseDC: 15,
     },
-    "rid.leap": {
+    "ride.leap": {
       baseDC: 15,
     },
-    "rid.spurMount": {
+    "ride.spurMount": {
       baseDC: 15,
       activation: {
         type: "move",
@@ -565,7 +566,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "rid.battleControl": {
+    "ride.battleControl": {
       baseDC: 20,
       activation: {
         type: "move",
@@ -575,7 +576,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "rid.fastMount": {
+    "ride.fastMount": {
       baseDC: 20,
       activation: {
         type: "free",
@@ -584,12 +585,12 @@ export class Skill extends Registry {
         },
       },
     },
-    "sen.hunch": {
+    "senseMotive.hunch": {
       baseDC: 20,
     },
-    "sen.senseEnchantment": {},
-    "sen.discernMessage": {},
-    "slt.palmObject": {
+    "senseMotive.senseEnchantment": {},
+    "senseMotive.discernMessage": {},
+    "sleightOfHand.palmObject": {
       baseDC: 10,
       activation: {
         type: "standard",
@@ -599,7 +600,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "slt.hideObject": {
+    "sleightOfHand.hideObject": {
       activation: {
         type: "standard",
         unchained: {
@@ -608,7 +609,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "slt.steal": {
+    "sleightOfHand.steal": {
       baseDC: 20,
       activation: {
         type: "standard",
@@ -618,13 +619,13 @@ export class Skill extends Registry {
         },
       },
     },
-    "slt.entertain": {},
-    "spl.identifySpell": {},
-    "spl.learnSpell": {},
-    "spl.prepareBorrowed": {},
-    "spl.identifyProperties": {},
-    "spl.decipherScroll": {},
-    "spl.craft": {},
+    "sleightOfHand.entertain": {},
+    "spellcraft.identifySpell": {},
+    "spellcraft.learnSpell": {},
+    "spellcraft.prepareBorrowed": {},
+    "spellcraft.identifyProperties": {},
+    "spellcraft.decipherScroll": {},
+    "spellcraft.craft": {},
     "ste.sniping": {
       activation: {
         type: "move",
@@ -635,22 +636,22 @@ export class Skill extends Registry {
       },
     },
     "ste.diversion": {},
-    "sur.subsist": {
+    "survival.subsist": {
       baseDC: 10,
     },
-    "sur.resistWeather": {
+    "survival.resistWeather": {
       baseDC: 15,
     },
-    "sur.wayfind": {
+    "survival.wayfind": {
       baseDC: 15,
     },
-    "sur.avoidHazard": {
+    "survival.avoidHazard": {
       baseDC: 15,
     },
-    "sur.predictWeather": {
+    "survival.predictWeather": {
       baseDC: 15,
     },
-    "sur.track": {
+    "survival.track": {
       activation: {
         cost: 1,
         type: "full",

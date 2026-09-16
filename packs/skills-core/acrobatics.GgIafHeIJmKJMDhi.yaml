@@ -1,0 +1,14 @@
+_id: GgIafHeIJmKJMDhi
+_key: '!items!GgIafHeIJmKJMDhi'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788615115434
+img: icons/svg/light.svg
+name: Acrobatics
+system:
+  ability: dex
+  acp: true
+  identifier: acrobatics
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.gGfJO90ZuRT4sZ9X
+type: skill

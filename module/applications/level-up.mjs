@@ -137,7 +137,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
   };
 
-  #useBackgroundSkills = game.settings.get("pf1", "allowBackgroundSkills");
+  #useBackgroundSkills = game.settings.get("pf1", "skills").background;
 
   /**
    * @internal

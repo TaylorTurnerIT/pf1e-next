@@ -47,8 +47,6 @@
     "ByBonus": "Per Bonus",
     "ByLevel": "Per Livello",
     "CLNotes": "Note Livello Incantatore",
-    "CS": "AdC",
-    "CSTooltip": "Abilità di Classe",
     "Carried": "Trasportato",
     "CarryLabelKg": "Sta trasportando {kg} kg",
     "CasterLevelNotes": "Note Livello Incantatore",
@@ -381,8 +379,6 @@
     "Quadruped": "Quadrupede",
     "Quantity": "Quantità",
     "QuickActions": "Azioni Rapide",
-    "RT": "RA",
-    "RTTooltip": "Richiede Addestramento",
     "Race": "Razza",
     "RaceSubtypePlural": "Sottotipi",
     "RangeNote": "Gittata: {distance} {units}",
@@ -401,9 +397,6 @@
     "SingleAttack": "Attacco Singolo",
     "SituationalBonus": "Bonus Situazionali",
     "Size": "Taglia",
-    "SkillModTooltip": "Modificatore di Abilità",
-    "SkillTypeAdventure": "Avventura",
-    "SkillTypeBackground": "Background",
     "Slot": "Slot",
     "SoundEffect": "Effetto Sonoro",
     "Source": "Fonte",
@@ -3612,7 +3605,19 @@
         "BonusFormula": "Formula per Gradi Bonus",
         "Used": "Utilizzati"
       },
-      "Transferred": "Trasferito"
+      "Transferred": "Trasferito",
+      "RT": {
+        "Label": "Richiede Addestramento",
+        "Abbr": "RA"
+      },
+      "CS": {
+        "Label": "Abilità di Classe",
+        "Abbr": "AdC"
+      },
+      "Types": {
+        "adventure": "Avventura",
+        "background": "Background"
+      }
     },
     "Skills": {
       "acr": "Acrobazia",
@@ -3629,16 +3634,16 @@
       "han": "Addestrare Animali",
       "hea": "Guarire",
       "int": "Intimidire",
-      "kar": "Conoscenze (Arcane)",
-      "kdu": "Conoscenze (Dungeon)",
-      "ken": "Conoscenze (Ingegneria)",
-      "kge": "Conoscenze (Geografia)",
-      "khi": "Conoscenze (Storia)",
-      "klo": "Conoscenze (Locali)",
-      "kna": "Conoscenze (Natura)",
-      "kno": "Conoscenze (Nobiltà)",
-      "kpl": "Conoscenze (Piani)",
-      "kre": "Conoscenze (Religioni)",
+      "kar": "Arcane",
+      "kdu": "Dungeon",
+      "ken": "Ingegneria",
+      "kge": "Geografia",
+      "khi": "Storia",
+      "klo": "Locali",
+      "kna": "Natura",
+      "kno": "Nobiltà",
+      "kpl": "Piani",
+      "kre": "Religioni",
       "lin": "Linguistica",
       "lor": "Sapienza",
       "per": "Percezione",

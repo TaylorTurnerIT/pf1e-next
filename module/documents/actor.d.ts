@@ -9,46 +9,6 @@ interface RechargeActorItemsOptions
 }
 
 /**
- * Raw skill data saved in actor.system.skills
- */
-interface SkillData {
-  ability: AbilityId;
-
-  /** Whether Armor Check Penalty applies */
-  acp: boolean;
-
-  /** Whether or not this a background skill for the optional Background Skills rule */
-  background?: boolean;
-
-  /** Whether or not this is a class skill */
-  cs: boolean;
-
-  /** Whether or not this is a custom skill */
-  custom?: boolean;
-
-  /** Compendium UUID */
-  journal?: string;
-
-  /** Modifier */
-  mod: number;
-
-  /**
-   * Name
-   *
-   * @remarks
-   * - If not present, name is looked up from {@link pf1.config.skills}
-   */
-  name?: string;
-
-  rank: number;
-
-  /** Requires training */
-  rt: boolean;
-
-  subSkills?: Record<string, SkillData>;
-}
-
-/**
  * SkillInfo returned by actor.getSkillInfo()
  *
  * @inheritdoc
@@ -410,6 +370,8 @@ declare module "./actor.mjs" {
      */
     type: ActorTypes;
 
+    actions: foundry.utils.Collection<string, pf1.models.components.Action>;
+    skills: foundry.utils.Collection<string, pf1.documents.ItemPF<pf1.models.item.SkillModel>>;
     classes: Record<string, ClassInfo>;
 
     /**

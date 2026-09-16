@@ -2,14 +2,14 @@
  * Primary migration handling
  */
 
-import { initializeStateAndDialog } from "./migration-utils.mjs";
+import { isMigrated, initializeStateAndDialog } from "./migration-utils.mjs";
 
 /** @import {SystemData,UpdateData,ItemData} from "./migration" */
 
-const PRIMARY_ACTORS = ["character", "npc"];
-const SECONDARY_ACTORS = ["vehicle", "haunt", "trap"];
-const PHYSICAL_ITEMS = ["weapon", "equipment", "loot", "implant", "container", "consumable"];
-const ACTION_ITEMS = ["attack", "feat", "spell", "weapon", "equipment", "loot", "implant", "consumable"];
+const PRIMARY_ACTORS = /** @type {const} */ (["character", "npc"]);
+const SECONDARY_ACTORS = /** @type {const} */ (["vehicle", "haunt", "trap"]);
+const PHYSICAL_ITEMS = /** @type {const} */ (["weapon", "equipment", "loot", "implant", "container", "consumable"]);
+const ACTION_ITEMS = /** @type {const} */ (["attack", "feat", "spell", "weapon", "equipment", "loot", "implant", "consumable"]);
 
 /** @returns {string[]} - Known system item type IDs */
 function getItemTypes() {
@@ -60,6 +60,7 @@ export const isMigrating = false;
  * @param {Array<string | WorldCollection> | null} [packs=null] - Array of pack IDs or packs to migrate. If null, all packs will be migrated.
  * @param {object} [options={}] - Additional options to pass along.
  * @param {boolean} [options.unlock=false] - If false, locked compendiums are ignored.
+ * @param {boolean} [options.legacy]
  * @param {boolean} [options.noHooks=false] - If true, no migration hooks will be fired.
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @param {boolean} [options.server=false] - Perform server-side migration
@@ -71,7 +72,7 @@ export const isMigrating = false;
  */
 export async function migrateCompendiums(
   packs = null,
-  { unlock = false, fast = true, _state, server = false, prune = false, noHooks = false, dialog = null } = {},
+  { unlock = false, fast = true, legacy = false, _state, server = false, prune = false, noHooks = false, dialog = null } = {},
 ) {
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "packs", packs: foundry.utils.deepClone(packs) });
@@ -108,7 +109,7 @@ export async function migrateCompendiums(
     _tracker?.startEntry(pack);
 
     try {
-      const done = await pf1.migrations.pack.migrate(pack, { unlock, fast, server, prune, noHooks: true, _tracker });
+      const done = await pf1.migrations.pack.migrate(pack, { unlock, fast, legacy, server, prune, noHooks: true, _tracker });
       if (done === false) {
         _tracker?.ignoreEntry(pack);
         continue;
@@ -148,7 +149,7 @@ let migrateSystem;
  * @param {MigrationState} [options._state] - Internal only. State tracker.
  * @returns {Promise<void>}
  */
-export async function _migrateSystem({
+async function _migrateSystem({
   unlock = true,
   fast = false,
   server = true,
@@ -168,7 +169,7 @@ export async function _migrateSystem({
   /** @type {foundry.documents.collections.CompendiumCollection[]} */
   const packs = [...game.packs.system];
 
-  await migrateCompendiums(packs, { unlock, fast, server, prune, _state, dialog: false, noHooks: true });
+  await migrateCompendiums(packs, { unlock, fast, legacy: true, server, prune, _state, dialog: false, noHooks: true });
 
   console.debug("PF1 | Migration | System migration complete!");
   _state.finish();
@@ -197,11 +198,12 @@ export { migrateSystem };
  * @param {boolean} [options.unlock] - Unlock compendiums
  * @param {boolean} [options.fast=true] - Skip documents marked as migrated for current version.
  * @param {boolean} [options.server=true] - Call server-side migration. Developers only.
+ * @param {boolean} [options.legacy] - Apply legacy ID conversions.
  * @param {object} [options.dialog={}] - Dialog options. Falsy disables the dialog.
  * @param {MigrationState} [options._state] - Internal only. State tracker instance.
  * @returns {Promise<void>}
  */
-export async function migrateModules({ unlock = true, server = true, fast = true, _state, dialog = {} } = {}) {
+export async function migrateModules({ unlock = true, server = true, fast = true, legacy = false, _state, dialog = {} } = {}) {
   pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "modules" });
   Hooks.callAll("pf.migration.start", { scope: "modules" });
 
@@ -213,7 +215,7 @@ export async function migrateModules({ unlock = true, server = true, fast = true
   console.debug("PF1 | Migration | Module pack migration starting...");
 
   const packs = game.packs.filter((p) => p.metadata.packageType === "module");
-  await migrateCompendiums(packs, { unlock, fast, server, _state, noHooks: true });
+  await migrateCompendiums(packs, { unlock, fast, legacy, server, _state, noHooks: true });
 
   console.debug("PF1 | Migration | Module pack migration complete!");
   _state.finish();
@@ -269,7 +271,7 @@ export async function autoMigrate() {
     return;
   }
 
-  const options = {};
+  const options = { from };
   // Omit dialog for new worlds with presumably nothing to migrate
   if (from === "0.0.0") options.dialog = false;
   else {
@@ -281,7 +283,7 @@ export async function autoMigrate() {
     console.debug("PF1 | Migration |", from, "to", game.system.version);
   }
 
-  await pf1.migrations.migrateWorld(options);
+  await pf1.migrations.world.migrate(options);
 
   // TODO: Reload clients
 }
@@ -372,4 +374,82 @@ export async function migrateToken(token, options) {
     until: "PF1 vNEXT+1",
   });
   return pf1.migrations.token.migrate(token, options);
+}
+
+/**
+ * Migrate tokens in a single scene.
+ *
+ * @deprecated - Use {@link pf1.migrations.scene.migrate()} instead. To be removed with PF1 vNEXT+1.
+ * @category Deprecated
+ * @param {Scene} scene - The Scene to Update
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.fast=true] - Ignore already migrated documents.
+ * @param {MigrationState} [options._state=null] - Internal use only.
+ * @param {MigrationCategory} [options._tracker=null] - Internal use only.
+ */
+export async function migrateSceneTokens(scene, { fast = true, _state = null, _tracker = null } = {}) {
+  foundry.utils.logCompatibilityWarning(
+    "pf1.migrations.migrateSceneTokens() is deprecated in favor of pf1.migrations.scene.migrate()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    },
+  );
+
+  for (const token of scene.tokens) {
+    if (!token.isOwner) continue;
+
+    if (fast && isMigrated(token)) continue;
+
+    try {
+      await pf1.migrations.token.migrate(token);
+    }
+    catch (err) {
+      _tracker?.recordError(token, err);
+      console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${token.uuid}\nError:\n`, err);
+    }
+  }
+}
+
+/**
+ * Migrate unlinked actors on a single scene.
+ *
+ * @deprecated - Use {@link pf1.migrations.scene.migrate()} instead. To be removed with PF1 vNEXT+1.
+ * @category Deprecated
+ * @param {Scene} scene - Scene to migrate actors in.
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.fast=true] - Ignore already migrated documents.
+ * @param {boolean} [options.marker=true] - Add migration marker
+ * @param {MigrationState} [options._state=null] - Internal use only.
+ * @param {MigrationCategory} [options._tracker=null] - Internal use only.
+ * @returns {Promise<void>}
+ */
+export async function migrateSceneActors(scene, { fast = true, marker = true, _state = null, _tracker = null } = {}) {
+  foundry.utils.logCompatibilityWarning(
+    "pf1.migrations.migrateSceneActors() is deprecated in favor of pf1.migrations.scene.migrate()",
+    {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    },
+  );
+
+  for (const token of scene.tokens) {
+    if (token.isLinked) continue;
+    const actor = token.actor;
+    if (!actor?.isOwner) continue;
+
+    if (fast && isMigrated(actor)) continue;
+
+    try {
+      const updates = await pf1.migrations.actor.migrate(actor, { marker, commit: false });
+      if (updates?.length) {
+        console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying updates...`);
+        await foundry.documents.modifyBatch(updates);
+      }
+    }
+    catch (err) {
+      _tracker?.recordError(token, err);
+      console.error(`PF1 | Migration | Scene: ${scene.name} | Token: ${token.uuid}\nError:\n`, err);
+    }
+  }
 }

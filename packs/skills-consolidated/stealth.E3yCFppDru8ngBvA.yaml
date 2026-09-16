@@ -1,0 +1,14 @@
+_id: E3yCFppDru8ngBvA
+_key: '!items!E3yCFppDru8ngBvA'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620695124
+img: icons/svg/light.svg
+name: Stealth
+system:
+  ability: dex
+  acp: true
+  identifier: stealth
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.jxSvLE4e7S7Cwa6v
+type: skill

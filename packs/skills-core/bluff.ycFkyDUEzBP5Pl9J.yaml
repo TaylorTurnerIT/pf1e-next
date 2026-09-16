@@ -1,0 +1,13 @@
+_id: ycFkyDUEzBP5Pl9J
+_key: '!items!ycFkyDUEzBP5Pl9J'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788614958464
+img: icons/svg/light.svg
+name: Bluff
+system:
+  ability: cha
+  identifier: bluff
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2
+type: skill

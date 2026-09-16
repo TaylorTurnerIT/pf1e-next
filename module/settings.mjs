@@ -11,6 +11,8 @@ import {
   SourcesConfigModel,
   UserExperienceConfig,
   RulesConfig,
+  SkillPresetConfig,
+  SkillPresetConfigModel,
 } from "@app/settings/_module.mjs";
 
 /**
@@ -150,12 +152,34 @@ export function registerSystemSettings() {
     type: ExperienceConfig,
     restricted: true,
   });
+
   game.settings.register("pf1", "experienceConfig", {
     scope: "world",
     default: new ExperienceConfigModel(),
     type: ExperienceConfigModel,
     config: false,
     onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
+  });
+
+  game.settings.register("pf1", "skills", {
+    type: SkillPresetConfigModel,
+    default: new SkillPresetConfigModel(),
+    config: false,
+    onChange: () => {
+      // Regenerate cache; restart preferable
+      pf1.utils.packs.skills = null;
+      pf1.utils.packs.generateSkillCache();
+    },
+    scope: "world",
+  });
+
+  game.settings.registerMenu("pf1", "skills", {
+    name: "PF1.Application.Settings.SkillPresets.Title",
+    label: "PF1.Application.Settings.SkillPresets.Button",
+    hint: "PF1.Application.Settings.SkillPresets.Hint",
+    icon: "fas fa-book",
+    type: SkillPresetConfig,
+    restricted: false,
   });
 
   game.settings.registerMenu("pf1", "ux", {
@@ -477,18 +501,6 @@ export function registerSystemSettings() {
   });
 
   // OPTIONAL RULES
-
-  /**
-   * Option to allow the background skills optional ruleset.
-   */
-  game.settings.register("pf1", "allowBackgroundSkills", {
-    name: "PF1.SETTINGS.VariantRules.BackgroundSkills",
-    hint: "PF1.SETTINGS.VariantRules.BackgroundSkillsHint",
-    scope: "world",
-    type: new fields.BooleanField({ initial: false }),
-    config: false, // in rules config
-    onChange: () => pf1.utils.refreshActors({ renderOnly: true }),
-  });
 
   /**
    * Option to use the Fractional Base Bonuses optional ruleset.

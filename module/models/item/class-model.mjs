@@ -516,12 +516,22 @@ export class ClassModel extends BaseItemModel {
     if (context.isMythic) context.health = this.hd;
     else context.hitDie = _loc("PF1.DieSize", { size: this.hd });
 
-    const collator = pf1.utils.i18n.sortCollator;
+    const actor = this.parent.actor;
+
+    let skillNames;
+    if (actor) {
+      skillNames = actor.itemTypes.skill.map((skl) => [skl.system.fullIdentifier, skl.system.fullName]);
+    }
+    else {
+      skillNames = Object.entries(pf1.utils.packs.skills).map(([id, si]) => [id, si.label]);
+    }
+    skillNames = Object.fromEntries(skillNames);
 
     // Class skills
+    const collator = pf1.utils.i18n.sortCollator;
     context.classSkills = [...this.classSkills]
       .map((key) => {
-        const skill = this.actor?.getSkillInfo(key) ?? { name: pf1.config.skills[key]?.label || key };
+        const skill = actor?.getSkillInfo(key) ?? { name: skillNames[key] || key };
         return {
           ...skill,
           key,

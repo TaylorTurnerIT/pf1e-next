@@ -38,7 +38,6 @@ export { PointBuyCalculator } from "./point-buy-calculator.mjs";
 export * from "./spellbook-manager.mjs";
 export { ScriptEditor } from "./script-editor.mjs";
 export { SensesSelector } from "./senses-selector.mjs";
-export { SkillEditor } from "./skill-editor.mjs";
 export { ContentSourceEditor } from "./content-source-editor.mjs";
 export { TraitSelector } from "./trait-selector.mjs";
 export { FlagSelector } from "./flag-selector.mjs";

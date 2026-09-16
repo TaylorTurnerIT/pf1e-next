@@ -198,6 +198,7 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
   async renderHTML(options) {
     // Load additional templates needed for rendering
     await foundry.applications.handlebars.loadTemplates(this.constructor.TEMPLATES);
+    await pf1.utils.packs.generateSkillCache();
 
     const html = await super.renderHTML(options);
 

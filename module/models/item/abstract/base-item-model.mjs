@@ -124,6 +124,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
        * Data is lost if these are not committed before alteration.
        */
       _pending: new fields.ObjectField({
+        required: false,
         initial: undefined,
       }),
     };

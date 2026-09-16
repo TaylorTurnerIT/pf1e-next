@@ -384,6 +384,11 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
+    this.skills.clear();
+    for (const skl of this.itemTypes.skill) {
+      this.skills.set(skl.system.fullIdentifier, skl);
+    }
+
     // Establish resource structure
     this.system._prepareResources?.();
 
@@ -430,8 +435,8 @@ export class ActorPF extends foundry.documents.Actor {
     // From embedded items
     for (const item of this.items) {
       if (item.isActive) {
-        item.system._prepareChanges();
-        if (item.changes.size) {
+        item.system._prepareChanges?.();
+        if (item.changes?.size) {
           changes.push(...item.changes);
         }
       }
@@ -559,7 +564,88 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {Array<string>} - Skill target array
    */
   get _skillTargets() {
-    return this.system._skillTargets ?? [];
+    const skills = [];
+
+    for (const skl of this.itemTypes.skill) {
+      const fid = skl.system.fullIdentifier;
+      // Affects this and sub-skills
+      skills.push(`skill.${fid}`);
+      // Special extra target that does not affect sub-skills
+      if (!skl.system.grouping) skills.push(`skill.~${fid}`);
+    }
+
+    return skills;
+  }
+
+  /**
+   * Get skill tree
+   *
+   * @param {object} [options]
+   * @param {boolean} [options.sort]
+   * @param {boolean} [options.sets]
+   * @returns {Record<string,object[]>}
+   */
+  getSkillTree({ sort = false, sets = true } = {}) {
+    const skills = [], subSkills = [];
+
+    const collator = pf1.utils.i18n.sortCollator;
+    const items = this.itemTypes.skill;
+    if (sort) items.sort((a, b) => collator.compare(a.name, b.name));
+
+    for (const skl of items) {
+      const fid = skl.system.fullIdentifier;
+      const grp = skl.system.grouping;
+      if (grp && this.skills.has(grp)) subSkills.push(skl);
+      else skills.push({
+        id: fid,
+        item: skl,
+        children: [],
+      });
+    }
+
+    for (const skl of subSkills) {
+      const parent = skills.find((i) => i.id === skl.system.grouping);
+      if (parent) {
+        parent.children.push({ id: skl.system.fullIdentifier, item: skl });
+      }
+    }
+
+    if (sets === false) return skills;
+
+    const skillSets = {
+      [pf1.config.defaultSkillSet]: { skills: [], background: false, id: pf1.config.defaultSkillSet },
+    };
+
+    const settings = game.settings.get("pf1", "skills");
+
+    // Create sets
+    if (settings.sets) {
+      for (const [sid, setInfo] of Object.entries(pf1.config.skillSets)) {
+        skillSets[sid] ??= { skills: [], background: setInfo.background, id: sid };
+      }
+    }
+
+    for (const skl of skills) {
+      let missingSet = true;
+      for (const setId of skl.item.system.sets) {
+        const set = skillSets[setId];
+        if (set) {
+          set.skills.push({ ...skl, children: skl.children.filter((s) => s.item.system.sets.has(setId)) });
+          missingSet = false;
+        }
+      }
+
+      // Push to default set if none of the defined sets was found
+      if (missingSet) {
+        if (settings.sets) {
+          console.warn("PF1 | Target skill set not found for", skl.item.name, "; tried", [...skl.item.system.sets], "against", Object.keys(skillSets));
+        }
+        const setId = pf1.config.defaultSkillSet;
+        skillSets[setId].skills.push({ ...skl, children: skl.children.filter((s) => s.item.system.sets.has(setId)) });
+      }
+    }
+
+    return skillSets;
   }
 
   /**
@@ -1518,6 +1604,12 @@ export class ActorPF extends foundry.documents.Actor {
         writable: true,
         configurable: true,
       },
+      skills: {
+        value: new Collection(),
+        enumerable: false,
+        writable: true,
+        configurable: true,
+      },
     });
 
     const hookId = "pf1.actor.prepareBaseData";
@@ -1795,23 +1887,11 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * All skill IDs relevant to this actor
    *
-   * @todo Move most functionality to base character datamodel
-   *
    * @category User
    * @type {Array<string>}
    */
   get allSkills() {
-    const result = [];
-
-    for (const [key, skillData] of Object.entries(this.system.skills)) {
-      result.push(key);
-
-      for (const subKey of Object.keys(skillData.subSkills ?? {})) {
-        result.push(`${key}.${subKey}`);
-      }
-    }
-
-    return result;
+    return this.itemTypes.skill.map((i) => i.system.fullIdentifier);
   }
 
   #VISION_SHEET;
@@ -2867,13 +2947,18 @@ export class ActorPF extends foundry.documents.Actor {
       case "skill": {
         const skillKey = parts.shift();
         const skill = this.getSkillInfo(skillKey);
-        const ability = skill.ability;
-        for (const noteSource of result) {
-          noteSource.notes = noteSource.notes
-            .filter((n) => [context, `${ability}Skills`].includes(n.target) || (all && n.target === "skills"))
-            .map((n) => n.text);
+
+        const targets = [context];
+        if (all) {
+          if (skill?.ability) targets.push(`${skill.ability}Skills`);
+          targets.push("skills");
         }
 
+        for (const noteSource of result) {
+          noteSource.notes = noteSource.notes
+            .filter((n) => targets.includes(n.target))
+            .map((n) => n.text);
+        }
         return result;
       }
       // savingThrow.*
@@ -2969,7 +3054,6 @@ export class ActorPF extends foundry.documents.Actor {
     await this.enrichContextNotes(noteObjects, rollData, { roll });
 
     const notes = [];
-
     for (const noteObj of noteObjects) {
       notes.push(...noteObj.enriched.map((text) => ({ text, source: noteObj.item?.name })));
     }
@@ -2989,20 +3073,14 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async enrichContextNotes(notes, rollData, { roll = true } = {}) {
     rollData ??= this.getRollData();
-    for (const noteObj of notes) {
-      rollData.item = {};
-      if (noteObj.item) rollData = noteObj.item.getRollData();
 
-      const enriched = [];
-      for (const note of noteObj.notes) {
-        enriched.push(
-          ...note
-            .split(/[\n\r]+/)
-            .map((subnote) =>
-              CONFIG.ux.TextEditor.enrichHTML(subnote, { rollData, rolls: true, relativeTo: this, evaluate: !roll }),
-            ),
-        );
-      }
+    for (const noteObj of notes) {
+      delete rollData.item;
+      let _rollData = rollData;
+      if (noteObj.item) _rollData = noteObj.item.getRollData();
+
+      const enriched = noteObj.notes
+        .map((note) => CONFIG.ux.TextEditor.enrichHTML(note, { rollData: _rollData, rolls: true, relativeTo: this, evaluate: !roll }));
 
       noteObj.enriched = await Promise.all(enriched);
     }
@@ -3137,6 +3215,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @todo Move most functionality to datamodels
    *
+   * @remarks
    * @param {string} skillId - The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
    * @param {pf1.documents.ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
@@ -3146,146 +3225,10 @@ export class ActorPF extends foundry.documents.Actor {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
     }
 
-    const skillIdParts = skillId.split(".");
-    const mainSkillId = skillIdParts[0],
-      subSkillId = skillIdParts.length > 1 ? skillIdParts.at(-1) : null;
-    // Reconstruct skill ID to ensure it is valid for everything else.
-    skillId = subSkillId ? `${mainSkillId}.${subSkillId}` : mainSkillId;
+    const skl = this._getSkill(skillId);
+    if (!skl) throw new Error(`Skill "${skillId}" not found!`);
 
-    const skl = this.getSkillInfo(skillId);
-    const haveParentSkill = !!subSkillId;
-
-    // Add context notes
-    const rollData = this.getRollData();
-    const genericNotes = await this.getContextNotesParsed(`skill.${skillId}`, { rollData });
-    if (haveParentSkill)
-      genericNotes.push(...(await this.getContextNotesParsed(`skill.${mainSkillId}`, { rollData, all: false })));
-
-    // Add untrained note
-    if (skl.rt && !skl.rank) {
-      genericNotes.push({ text: _loc("PF1.Untrained") });
-    }
-
-    // Add parts
-    const parts = [];
-
-    // Ability damage and penalty
-    // HACK: They're not part of the change system properly and are already applied to the ability score,
-    // which causes problems here, so we add them only as notes.
-    const details = this.getSourceDetails(`system.abilities.${skl.ability}.mod`);
-    for (const { value, name } of details) {
-      // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
-      // parts.push(`${value}[${name}]`);
-      genericNotes.push({ text: `${value} ${name}` });
-    }
-
-    // Add Wound Thresholds info
-    if (rollData.attributes.woundThresholds?.penalty > 0) {
-      const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
-      genericNotes.push({ text: label });
-      parts.push(`- @attributes.woundThresholds.penalty[${label}]`);
-    }
-
-    // Get relevant conditions if any
-    const conds = this._getContextConditions(`skill.${skillId}`);
-    for (const cond of conds) genericNotes.push({ text: cond.name });
-
-    /** @type {pf1.dice.D20RollChatOptions["notes"]} */
-    const notes = {
-      generic: genericNotes,
-    };
-
-    const token = options.token ?? this.token;
-
-    // Add metadata about the skill
-    const metadata = { rank: skl.rank ?? 0 };
-    if (pf1.config.movementSkills.has(skillId)) {
-      const speeds = this.system.attributes?.speed ?? {};
-      metadata.speed = { base: speeds.land?.total ?? 0 };
-      const movement = pf1.config.movementSkillMap[skillId];
-      if (movement) metadata.speed[movement] = speeds[movement]?.total ?? 0;
-    }
-
-    const rollOptions = {
-      ...options,
-      parts,
-      rollData,
-      flavor: _loc("PF1.Check", { type: skl.fullName }),
-      notes,
-      compendium: { entry: pf1.config.skills[skillId]?.journal ?? skl.journal, type: "JournalEntry" },
-      subject: { skill: skillId },
-      actions: skl.actions,
-      speaker: ChatMessage.getSpeaker({ actor: this, token }),
-      messageData: {
-        system: {
-          subject: { skill: skillId },
-          config: metadata,
-        },
-      },
-    };
-
-    if (pf1.utils.internal.callOldHook("pf1PreActorRollSkill", "pf1.roll.skill.configure", true, this, rollOptions, skillId) === false) return;
-    if (Hooks.call("pf1.roll.skill.configure", this, skillId, rollOptions) === false) return;
-
-    if (!rollOptions.skipDialog) {
-      const formData = await pf1.dice.dialog.prompt({
-        ...rollOptions,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
-        rollTermFormula: rollOptions.dice,
-      });
-
-      if (formData === null) return;
-      rollOptions.formData = formData;
-    }
-
-    // Gather Skill Actions Context notes
-    // If the dialog is skipped our source of truth is the given options not the formData
-    const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
-    if (actionId) {
-      const action = pf1.registry.actions.skill.get(`${skillId}.${actionId}`);
-      if (action) {
-        notes.push({
-          id: "action",
-          value: await this.getContextNotesParsed(`skillAction.${skillId}.${actionId}`, { rollData }),
-        });
-      }
-    }
-
-    // Gather changes
-    const skillDataPathPart = subSkillId ? `${mainSkillId}.subSkills.${subSkillId}` : mainSkillId;
-
-    const validChanges = this.changes.filter((c) => {
-      const targets = c.getTargets(this);
-      return (
-        targets.includes(`system.skills.${skillDataPathPart}.mod`)
-        // Gather Skill Actions Changes
-        || targets.includes(`system.skills.${skillId}.actions.${actionId}`)
-      );
-    });
-    const changes = getHighestChanges(validChanges);
-
-    // Add changes
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      }
-      else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
-
-    const result = await pf1.dice.d20Roll(rollOptions);
-
-    if (result) {
-      pf1.utils.internal.callOldHook("pf1ActorRollSkill", "pf1.roll.skill", false, this, result.message, skillId);
-      Hooks.callAll("pf1.roll.skill", this, skillId, result);
-    }
-
-    return result;
+    return skl.system.use(options);
   }
 
   /**
@@ -4522,70 +4465,50 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @example
    * ```js
-   * actor.getSkillInfo("per"); // Perception skill info
-   * actor.getSkillInfo("crf.alchemy"); // Craft (Alchemy) subskill info
+   * actor.getSkillInfo("perception"); // Perception skill info
+   * actor.getSkillInfo("craft.alchemy"); // Craft (Alchemy) subskill info
    * ```
    *
-   * @todo Move most functionality to base character model
+   * @remarks
+   * - Calls {@link pf1.models.item.SkillModel["getInfo"]}
    *
-   * @param {string} skillId - Skill ID
-   * @param {object} [options] - Additional options
-   * @param {{skills: Record<string, SkillData>}} [options.rollData] - Roll data instance to use.
-   * @returns {SkillInfo | null} - Skill information or null if the skill was not found
+   * @param {string} identifier - Full skill identifier
+   * @returns {ReturnType<pf1.models.item.SkillModel["getInfo"]> | null} - Skill information or null if the skill was not found
    */
-  getSkillInfo(skillId, { rollData } = {}) {
-    const skillIdParts = skillId.split(".");
-    // @deprecated Remove .subSkills middle part
-    if (skillIdParts.length > 2) {
-      const [removed] = skillIdParts.splice(1, 1);
-      if (removed === "subSkills" && skillIdParts.length === 2) {
-        foundry.utils.logCompatibilityWarning(
-          `Skill ID "${skillId}" is deprecated in favor of "${skillIdParts.join(".")}"`,
-          {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
-          },
-        );
+  getSkillInfo(identifier) {
+    return this._getSkill(identifier)?.system.getInfo() ?? null;
+  }
+
+  /**
+   * Retrieve skill item for given skill ID
+   *
+   * @internal
+   * @param {string} skillId
+   * @returns {pf1.documents.ItemPF<pf1.models.item.SkillModel> | null}
+   */
+  _getSkill(skillId) {
+    let skill = this.skills.get(skillId);
+
+    // Backwards compatibility
+    // Only after normal search in case the old ID was used for new skill
+    if (!skill) {
+      skillId = pf1.utils.compat.getSkillId(skillId);
+      skill = this.skills.get(skillId);
+    }
+
+    // If still no skill matches, check consolidated skill equivalency
+    if (!skill && game.settings.get("pf1", "skills").consolidated) {
+      const [mainId] = skillId.split(".", 1);
+
+      for (const [sklId, coreSkills] of Object.entries(pf1.config.consolidatedSkillConversion)) {
+        if (coreSkills.includes(skillId) || coreSkills.includes(mainId)) {
+          skill = this.skills.get(sklId);
+          break;
+        }
       }
-      else {
-        throw new Error(`Invalid skill ID "${skillId}"`);
-      }
     }
 
-    const mainSkillId = skillIdParts.shift(),
-      subSkillId = skillIdParts.pop(),
-      isSubSkill = !!subSkillId;
-
-    // Reconstruct skillId with new shorter version to ensure format
-    skillId = [mainSkillId, subSkillId].filterJoin(".");
-
-    rollData ??= this.getRollData();
-    const parentSkill = isSubSkill ? this.getSkillInfo(mainSkillId, { rollData }) : null;
-
-    /** @type {SkillInfo} */
-    const skill = subSkillId
-      ? parentSkill.subSkills?.[subSkillId]
-      : foundry.utils.deepClone(rollData.skills[mainSkillId]);
-
-    if (!skill) return null;
-
-    const sklConfig = pf1.config.skills[mainSkillId];
-
-    skill.journal ||= sklConfig?.journal;
-    skill.name ||= sklConfig?.label || skillId;
-    skill.id = skillId;
-
-    if (isSubSkill) {
-      skill.fullName = `${parentSkill.name} (${skill.name})`;
-      skill.parentSkill = parentSkill;
-    }
-    else {
-      skill.fullName = skill.name;
-    }
-
-    skill.actions = Object.values(pf1.registry.actions.skill.getSkill(skillId));
-
-    return skill;
+    return skill ?? null;
   }
 
   /**

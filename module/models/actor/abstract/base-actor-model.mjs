@@ -12,9 +12,8 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   static defineSchema() {
     return {
       _pending: new foundry.data.fields.ObjectField({
-        readonly: true,
+        required: false,
         initial: undefined,
-        persisted: false,
       }),
     };
   }
@@ -23,10 +22,10 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @override
    * @hidden
    * @category Foundry API
-   * @param {*} changed
-   * @param {*} context
-   * @param {*} user
-   * @returns
+   * @param {object} changed
+   * @param {object} context
+   * @param {foundry.documents.User} user
+   * @returns {boolean | void}
    */
   async _preUpdate(changed, context, user) {
     const result = await super._preUpdate(changed, context, user);

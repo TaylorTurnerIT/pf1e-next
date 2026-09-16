@@ -151,13 +151,6 @@
     "SaveNotes": "Notes sur les Jets de sauvegarde",
     "CLNotes": "Notes NLS",
     "NonApplicable": "N/A",
-    "SkillTypeAdventure": "Compétences d'aventure",
-    "SkillTypeBackground": "Compétences contextuelles",
-    "CS": "CC",
-    "CSTooltip": "Compétence de classe",
-    "RT": "FN",
-    "RTTooltip": "Formation nécessaire",
-    "SkillModTooltip": "Modificateur total",
     "DamageTypeCategory": {
       "misc": "Divers",
       "physical": "Physique",
@@ -3326,7 +3319,19 @@
         "BonusFormula": "Formule de Rangs supplémentaires",
         "Used": "Utilisé"
       },
-      "Transferred": "Transféré"
+      "Transferred": "Transféré",
+      "Types": {
+        "adventure": "Compétences d'aventure",
+        "background": "Compétences contextuelles"
+      },
+      "CS": {
+        "Label": "Compétence de classe",
+        "Abbr": "CC"
+      },
+      "RT": {
+        "Label": "Formation nécessaire",
+        "Abbr": "FN"
+      }
     },
     "Skills": {
       "acr": "Acrobaties",
@@ -3343,16 +3348,16 @@
       "han": "Dressage",
       "hea": "Premiers secours",
       "int": "Intimidation",
-      "kar": "Connaissances (mystères)",
-      "kdu": "Connaissances (exploration souterraine)",
-      "ken": "Connaissances (ingénierie)",
-      "kge": "Connaissances (géographie)",
-      "khi": "Connaissances (histoire)",
-      "klo": "Connaissances (folklore local)",
-      "kna": "Connaissances (nature)",
-      "kno": "Connaissances (noblesse)",
-      "kpl": "Connaissances (plans)",
-      "kre": "Connaissances (religion)",
+      "kar": "Mystères",
+      "kdu": "Exploration souterraine",
+      "ken": "Ingénierie",
+      "kge": "Géographie",
+      "khi": "Histoire",
+      "klo": "Folklore local",
+      "kna": "Nature",
+      "kno": "Noblesse",
+      "kpl": "Plans",
+      "kre": "Religion",
       "lin": "Linguistique",
       "lor": "Savoir",
       "per": "Perception",

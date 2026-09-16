@@ -1,0 +1,15 @@
+_id: 6JwgxxV2kK12ZN1j
+_key: '!items!6JwgxxV2kK12ZN1j'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620557527
+img: icons/svg/light.svg
+name: Knowledge
+system:
+  ability: int
+  identifier: knowledge
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+  rt: true
+  subskills: true
+type: skill

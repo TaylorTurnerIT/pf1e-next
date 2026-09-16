@@ -1,0 +1,14 @@
+_id: BNCJ1x1byAlursIe
+_key: '!items!BNCJ1x1byAlursIe'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620460758
+img: icons/svg/light.svg
+name: Escape Artist
+system:
+  ability: dex
+  acp: true
+  identifier: escapeArtist
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.DTNlXXg77s3178WJ
+type: skill

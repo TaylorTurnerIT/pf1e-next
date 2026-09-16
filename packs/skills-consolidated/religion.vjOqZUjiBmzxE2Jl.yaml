@@ -1,0 +1,14 @@
+_id: vjOqZUjiBmzxE2Jl
+_key: '!items!vjOqZUjiBmzxE2Jl'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620684416
+img: icons/svg/light.svg
+name: Religion
+system:
+  ability: int
+  identifier: religion
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.m6mvV9tYfvzL2v1Y
+  rt: true
+type: skill

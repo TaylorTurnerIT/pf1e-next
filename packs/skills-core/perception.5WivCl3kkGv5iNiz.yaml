@@ -1,0 +1,13 @@
+_id: 5WivCl3kkGv5iNiz
+_key: '!items!5WivCl3kkGv5iNiz'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620540036
+img: icons/svg/light.svg
+name: Perception
+system:
+  ability: wis
+  identifier: perception
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr
+type: skill

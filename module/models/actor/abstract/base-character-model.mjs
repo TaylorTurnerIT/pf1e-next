@@ -1,6 +1,5 @@
 import { BaseActorModel } from "./base-actor-model.mjs";
 import { SpellbookModel } from "../components/spellbook-model.mjs";
-import { SkillModel } from "../components/skill-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 /**
@@ -221,20 +220,6 @@ export class BaseCharacterModel extends BaseActorModel {
           },
           { ...optional },
         ),
-      }),
-      skills: new fields.TypedObjectField(new fields.EmbeddedDataField(SkillModel), {
-        initial: () => {
-          const skills = {};
-          for (const key of Object.keys(pf1.config.skills)) {
-            skills[key] = {};
-          }
-          return skills;
-        },
-        validateKey: (key) => {
-          if (!/^[a-z][a-z0-9]+$/i.test(key)) {
-            throw new Error("Skill ID can only have alphanumeric symbols.");
-          }
-        },
       }),
       traits: new fields.SchemaField({
         size: new fields.StringField({
@@ -629,7 +614,35 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
+    // Move .skills to items
+    // @since PF1 vNEXT
+    if (source.skills) {
+      foundry.utils.setProperty(source, "_pending.skills", source.skills);
+    }
+
     return super.migrateData(source, options, ...args);
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @param {object} changed
+   * @param {object} context
+   * @param {User} user
+   */
+  async _preCreate(data, context, user) {
+    const isFragile = !foundry.utils.isEmpty(this._pending);
+    if (isFragile) return;
+
+    const noSkills = this.parent.itemTypes.skill.length === 0;
+    if (noSkills) {
+      const skills = await pf1.utils.internal.getSkillSet();
+
+      const importOptions = { clearOwnership: true, clearSort: true, clearFolder: true };
+      const skillData = skills.map((skl) => game.items.fromCompendium(skl, importOptions));
+
+      this.parent.updateSource({ items: skillData });
+    }
   }
 
   /**
@@ -880,7 +893,6 @@ export class BaseCharacterModel extends BaseActorModel {
     this._prepareTraits();
     this._prepareSenses();
 
-    this._prepareSkills();
     this._prepareBooks();
 
     this.asf = {
@@ -1121,35 +1133,6 @@ export class BaseCharacterModel extends BaseActorModel {
       penaltyBase: 0,
       penalty: 0,
     };
-
-    for (const skill of Object.values(this.skills)) {
-      skill.mod = 0;
-      if (!skill.subSkills) continue;
-      for (const subSkill of Object.values(skill.subSkills)) {
-        subSkill.mod = 0;
-      }
-    }
-  }
-
-  /**
-   * Prepare Skills
-   */
-  _prepareSkills() {
-    for (const [sklId, skl] of Object.entries(this.skills)) {
-      skl.custom = !(sklId in pf1.config.skills);
-      skl.hasSubskills = pf1.config.skills[sklId]?.subskills === true;
-    }
-
-    // Soft add possibly missing configurations
-    for (const [key, config] of Object.entries(pf1.config.skills)) {
-      // But only if they haven't been deleted
-      if (key in this.skills) {
-        const skl = this.skills[key];
-        skl.ability ??= config.ability;
-        skl.rt ??= config.rt;
-        if (config.subskills) skl.subskills = {};
-      }
-    }
   }
 
   /**
@@ -1196,7 +1179,31 @@ export class BaseCharacterModel extends BaseActorModel {
     const carriedWeight = Math.max(0, this.parent.getCarriedWeight());
     this.attributes.encumbrance.carriedWeight = pf1.utils.limitPrecision(carriedWeight, 1);
 
+    // Skills
     this._setSkillFlags();
+
+    this.skills = {};
+    for (const skl of this.parent.itemTypes.skill) {
+      const { grouping, identifier } = skl.system;
+
+      let target;
+      if (grouping) {
+        this.skills[grouping] ??= {};
+        this.skills[grouping].subSkills ??= {};
+        this.skills[grouping].subSkills[identifier] ??= {};
+        target = this.skills[grouping].subSkills[identifier];
+      }
+      else {
+        this.skills[identifier] ??= {};
+        target = this.skills[identifier];
+      }
+
+      Object.assign(target, {
+        rank: skl.system.rank,
+        ability: skl.system.ability,
+        mod: 0,
+      });
+    }
 
     // Update total level and mythic tier
     const classes = this.parent.itemTypes.class;
@@ -1324,8 +1331,8 @@ export class BaseCharacterModel extends BaseActorModel {
    * @protected
    */
   _setSkillFlags() {
-    /** @type {Record<string,SkillData>} */
     const skillSet = new Set();
+
     for (const csItem of this.parent.items) {
       if (!csItem.system.classSkills?.size) continue;
 
@@ -1334,25 +1341,7 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
-    // TODO: Prebuild this set and cache it
-    const background = new Set(
-      Object.entries(pf1.config.skills)
-        .filter(([, s]) => s.background)
-        .map(([k]) => k),
-    );
-
-    for (const [skId, skill] of Object.entries(this.skills)) {
-      const isCS = skillSet.has(skId);
-      const isBg = background.has(skId);
-
-      skill.cs = isCS;
-      skill.background = isBg;
-
-      for (const subSkill of Object.values(skill.subSkills ?? {})) {
-        subSkill.cs = isCS;
-        subSkill.background = isBg;
-      }
-    }
+    this.classSkills = skillSet;
   }
 
   /**
@@ -1493,31 +1482,6 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     return foundry.utils.expandObject(updateData);
-  }
-
-  /**
-   * Retrieve valid skill change targets for this actor.
-   *
-   * @internal
-   * @returns {Array<string>} - Skill target array
-   */
-  get _skillTargets() {
-    const skills = [];
-
-    for (const [sklKey, skl] of Object.entries(this.skills)) {
-      if (skl == null) continue;
-      // Add main skill
-      skills.push(
-        `skill.${sklKey}`, // Affects this and sub-skills
-        `skill.~${sklKey}`, // Special extra target that does not affect sub-skills
-      );
-      // Add subskills if present
-      for (const subSklKey of Object.keys(skl.subSkills ?? [])) {
-        skills.push(`skill.${sklKey}.${subSklKey}`);
-      }
-    }
-
-    return skills;
   }
 
   /** ̣{@inheritDoc pf1.documents.ActorPF} */
@@ -1813,27 +1777,33 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add skill changes
     /**
-     * @param {object} skill
+     * @param {pf1.documents.ItemPF<pf1.models.item.SkillModel>} skill
      * @param {string} target
      */
-    const addSKillChanges = (skill, target) => {
-      if (skill.rank > 0) {
+    const addSkillChanges = (skill) => {
+      const fid = skill.system.fullIdentifier;
+
+      // Primary skills should omit subskills
+      const target = skill.system.grouping ? `skill.${fid}` : `skill.~${fid}`;
+
+      const { rank, ability } = skill.system;
+      if (rank > 0) {
         changes.push(
           new pf1.models.components.MetaChange({
-            formula: skill.rank,
-            value: skill.rank,
-            target: `skill.~${target}`,
+            formula: rank,
+            value: rank,
+            target,
             type: "base",
             operator: "add",
             flavor: _loc("PF1.Skill.Rank.many"),
           }),
         );
-        if (skill.cs) {
+        if (skill.system.cs) {
           changes.push(
             new pf1.models.components.MetaChange({
               formula: pf1.config.classSkillBonus,
               value: pf1.config.classSkillBonus,
-              target: `skill.~${target}`,
+              target,
               type: "untyped",
               operator: "add",
               flavor: _loc("PF1.CSTooltip"),
@@ -1843,14 +1813,14 @@ export class BaseCharacterModel extends BaseActorModel {
       }
 
       // Add ability modifier
-      if (skill.ability) {
+      if (ability) {
         changes.push(
           new pf1.models.components.MetaChange({
-            formula: `@abilities.${skill.ability}.mod`,
-            target: `skill.~${target}`,
+            formula: `@abilities.${ability}.mod`,
+            target,
             operator: "add",
             type: "untyped",
-            flavor: pf1.config.abilities[skill.ability] || skill.ability,
+            flavor: pf1.config.abilities[ability] || ability,
             builtIn: true,
             priority: -10, // Stat buffing items don't work correctly without this
           }),
@@ -1858,11 +1828,11 @@ export class BaseCharacterModel extends BaseActorModel {
       }
 
       // Add Armor Check Penalty
-      if (skill.acp) {
+      if (skill.system.acp) {
         changes.push(
           new pf1.models.components.MetaChange({
             formula: "-@attributes.acp.skill",
-            target: `skill.~${target}`,
+            target,
             type: "untyped",
             operator: "add",
             flavor: _loc("PF1.ACP.Label"),
@@ -1871,13 +1841,8 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     };
 
-    const skills = this.skills;
-    for (const [skillId, skill] of Object.entries(skills)) {
-      addSKillChanges(skill, skillId);
-
-      for (const [subSkillId, subSkill] of Object.entries(skill.subSkills || {})) {
-        addSKillChanges(subSkill, `${skillId}.${subSkillId}`);
-      }
+    for (const skill of this.parent.itemTypes.skill) {
+      addSkillChanges(skill);
     }
 
     // Add movement speed(s)

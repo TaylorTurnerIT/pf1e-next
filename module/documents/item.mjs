@@ -60,7 +60,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [_renderOptions] - Unused. Only passed to core createDialog() when reverting to it
    * @returns {Promise<pf1.documents.ItemPF | null>}
    */
-  static async createDialog(
+  static async _createDialog(
     data = {},
     createOptions = {},
     { folders, types, template, context, ...dialogOptions } = {},
@@ -1042,7 +1042,6 @@ export class ItemPF extends foundry.documents.Item {
       /** @type {foundry.utils.Collection<string, pf1.models.components.Action>} */
       this.actions = this._refreshCollection(this.actions, this.system.actions, pf1.models.components.Action);
     }
-    this.system._finalizeData();
   }
 
   /**
@@ -1759,8 +1758,10 @@ export class ItemPF extends foundry.documents.Item {
       header = false,
     } = config;
 
-    // Ensure class ID map is generated (needed by spells and consumables with embedded spell description)
-    if (!pf1.utils.packs.classIdMap) await pf1.utils.packs.generateClassIdMap();
+    // Ensure class cache is generated (needed by spells and consumables with embedded spell description)
+    // Same for skill cache, needed by enrichers
+    if (!pf1.utils.packs.classes) await pf1.utils.packs.generateClassCache();
+    if (!pf1.utils.packs.skills) await pf1.utils.packs.generateSkillCache();
 
     const rollData = options.rollData;
 
@@ -1907,22 +1908,19 @@ export class ItemPF extends foundry.documents.Item {
     const result = {};
     // Add specific skills
     if (target === "skill") {
+      // Get actor skill tree
       if (this.actor) {
-        const skills = this.actor.allSkills;
-        for (const skillId of skills) {
-          const skl = this.actor.getSkillInfo(skillId);
-          if (skl.subSkills) {
-            for (const [subSklId, subSkl] of Object.entries(skl.subSkills)) {
-              result[`skill.${skillId}.${subSklId}`] = `${skl.name} (${subSkl.name})`;
-            }
-          }
-          else {
-            result[`skill.${skillId}`] = skl.name || pf1.config.skills[skillId]?.label || skillId;
+        const tree = this.actor.getSkillTree({ sort: true, sets: false });
+        for (const skill of tree) {
+          result[`skill.${skill.id}`] = skill.item.system.fullName;
+          for (const subskill of skill.children) {
+            result[`skill.${subskill.id}`] = subskill.item.system.fullName;
           }
         }
       }
+      // Get skill cache
       else {
-        for (const [sklId, skl] of Object.entries(pf1.config.skills)) {
+        for (const [sklId, skl] of Object.entries(pf1.utils.packs.skills)) {
           result[`skill.${sklId}`] = skl.label;
         }
       }

@@ -1,36 +1,28 @@
 import * as _items from "./item-migration.mjs";
 import * as _aes from "./ae-migration.mjs";
 import { contextMarker, setMigratedVersion } from "./migration-utils.mjs";
-import { SHEET_RENAMES } from "./migration-data.mjs";
+import { SHEET_RENAMES, OLD_SKILL_DATA } from "./migration-data.mjs";
 
 /**
  * Migrate singular actor document.
  *
  * @param {pf1.documents.ActorPF} actor - Actor to migrate.
- * @param {object} [options] - Additional options
- * @param {boolean} [options.commit=true] - Commit changes to database
- * @param {boolean} [options.prune] - Prune data
- * @param {boolean} [options.marker] - Add migration marker
- * @param {boolean} [options._dryRun]
+ * @param {pf1.migrations.MigrationOptions & pf1.migrations.MigrationDatabaseOptions} [options] - Additional options
  * @returns {Promise<Array<object> | null>} - Array of update data, array of updated documents, or null if no updates were needed
  */
-export async function migrate(actor, { commit = true, prune = false, marker = true, _dryRun = false } = {}) {
+export async function migrate(actor, { commit = true, legacy, prune = false, marker = true, _dryRun = false } = {}) {
   if (commit) console.debug("PF1 | Migration | Starting |", actor.name, actor.uuid);
 
-  let actorUpdate, itemUpdates, aeUpdates;
-  const updateData = await _migrateData(actor, { prune, marker });
-  if (!foundry.utils.isEmpty(updateData)) {
-    actorUpdate = updateData.document;
-    itemUpdates = updateData.items;
-    aeUpdates = updateData.effects;
-  }
+  /** @type {Array<foundry.abstract.types.DatabaseUpdateOperation>} */
+  const operations = await _migrateData(actor, { prune, legacy, marker });
 
+  // TODO: Move to _migrateData()
   // Cross item updates
   const resourceUpdates = await _migrateResourceLinkedItems(actor);
 
   // Merge resource updates into item updates
   if (resourceUpdates?.length) {
-    const _itemUpdates = itemUpdates.find((op) => op.operator === "update");
+    const _itemUpdates = operations.find((op) => op.operator === "update" && op.documentName === "Item");
 
     for (const resUpdate of resourceUpdates) {
       const op = _itemUpdates.find((e) => e._id === resUpdate._id);
@@ -38,55 +30,26 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
         foundry.utils.mergeObject(op, resUpdate);
       }
       else {
-        itemUpdates.push(resUpdate);
+        _itemUpdates.push(resUpdate);
       }
     }
     // Merge to item updates
     // await actor.updateEmbeddedDocuments("Item", resourceUpdateData, contextMarker());
   }
 
-  /** @type {Array<foundry.abstract.types.DatabaseUpdateOperation>} */
-  const updates = [];
-  // Actor itself
-  if (actorUpdate) {
-    actorUpdate._id = actor.id;
-
-    updates.push({
-      action: "update",
-      documentName: "Actor",
-      updates: [actorUpdate],
-      parent: actor.parent,
-      pack: actor.pack,
-      ...contextMarker(),
-    });
-  }
-
-  // Embedded Active Effects
-  if (aeUpdates?.length) {
-    updates.push({
-      action: "update",
-      documentName: "ActiveEffect",
-      updates: aeUpdates,
-      parent: actor,
-      ...contextMarker(),
-    });
-  }
-
-  if (itemUpdates.length) updates.push(...itemUpdates);
-
-  if (updates.length === 0) return null;
+  if (operations.length === 0) return null;
 
   if (commit) {
     console.log(`PF1 | Migration | Actor | ${actor.uuid} | Applying updates...`);
   }
   else if (_dryRun) {
     // Do dry run if commit is disabled
-    for (const op of updates) op.dryRun = true;
+    for (const op of operations) op.dryRun = true;
   }
 
   let res;
   if (commit || _dryRun) {
-    res = await foundry.documents.modifyBatch(updates);
+    res = await foundry.documents.modifyBatch(operations);
   }
 
   if (commit) {
@@ -94,8 +57,8 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
     return res;
   }
   else {
-    for (const op of updates) delete op.dryRun;
-    return updates;
+    for (const op of operations) delete op.dryRun;
+    return operations;
   }
 }
 
@@ -105,11 +68,12 @@ export async function migrate(actor, { commit = true, prune = false, marker = tr
  *
  * @param {pf1.documents.ActorPF} actor - The actor
  * @param {object} [options] - Additional options
+ * @param {boolean} [options.legacy]
  * @param {boolean} [options.marker=true] - Add migration marker
  * @param {boolean} [options.prune=false] - Should data be pruned
  * @returns {ActorMigrateDataResult | null} - The updateData to apply
  */
-async function _migrateData(actor, { prune = false, marker = true } = {}) {
+async function _migrateData(actor, { prune = false, legacy = false, marker = true } = {}) {
   // Ignore module types
   if (!game.system.documentTypes.Actor[actor.type]) return null;
 
@@ -138,17 +102,17 @@ async function _migrateData(actor, { prune = false, marker = true } = {}) {
   _migrateSensesFromToken(actor, updateData);
 
   // Migrate Owned Items
-  let itemUpdates = [];
+  let itemOps = [];
 
   const reservedIds = new Set(actorData.items?.map((i) => i._id));
 
   for (const item of actor.items) {
     // Migrate the Owned Item
     try {
-      const oItemUpdates = await _items.migrate(item, { commit: false, prune, reservedIds, _dryRun: false });
+      const _itemOps = await _items.migrate(item, { commit: false, legacy, prune, reservedIds, _dryRun: false });
 
-      if (oItemUpdates?.length) {
-        itemUpdates.push(...oItemUpdates);
+      if (_itemOps?.length) {
+        itemOps.push(..._itemOps);
       }
     }
     catch (err) {
@@ -161,8 +125,11 @@ async function _migrateData(actor, { prune = false, marker = true } = {}) {
     }
   }
 
-  // Active Effects
-  const aeUpdates = await _migrateActiveEffects(actorData);
+  await _migrateSkills(actor, actorData, itemOps);
+
+  if (actorData.system._pending) {
+    foundry.utils.setProperty(updateData, "system._pending", _del);
+  }
 
   if (foundry.utils.isEmpty(updateData.system)) delete updateData.system;
 
@@ -171,23 +138,154 @@ async function _migrateData(actor, { prune = false, marker = true } = {}) {
 
   // Merge item updates (only "update" operations, others will be left alone)
   // Should not actually be necessary!
-  if (itemUpdates.length) {
+  if (itemOps.length) {
     // Actual item updates
-    const _itemUpdates = itemUpdates.filter((e) => e.action === "update");
+    const _itemUpdates = itemOps.filter((e) => e.action === "update");
     const firstUpdate = _itemUpdates.shift();
     if (firstUpdate) {
       for (const e of _itemUpdates) {
         firstUpdate.updates.push(...e.updates);
       }
       // Remove merged updates but preserve the first upon which all others were merged to
-      itemUpdates = itemUpdates.filter((e) => e.action !== "update" || e === firstUpdate);
+      itemOps = itemOps.filter((e) => e.action !== "update" || e === firstUpdate);
     }
   }
 
+  const operations = [];
+
+  // Actor itself
+  if (!foundry.utils.isEmpty(updateData)) {
+    updateData._id = actor.id;
+
+    operations.push({
+      action: "update",
+      documentName: "Actor",
+      updates: [updateData],
+      parent: actor.parent,
+      pack: actor.pack,
+      ...contextMarker(),
+    });
+  }
+
+  if (itemOps.length) {
+    operations.push(...itemOps);
+  }
+
+  // Embedded Active Effects
+  const aeOp = await _migrateActiveEffects(actor, actorData);
+  if (aeOp) operations.push(aeOp);
+
+  return operations;
+}
+
+/**
+ * Migrate .system.skills to distinct item documents
+ *
+ * @param {pf1.documents.ActorPF} actor
+ * @param {object} actorData
+ * @param {object[]} itemOps
+ * @since PF1 vNEXT
+ */
+async function _migrateSkills(actor, actorData, itemOps) {
+  const skills = actor.system._pending?.skills;
+  if (foundry.utils.isEmpty(skills)) return;
+
+  const newItems = [];
+
+  itemOps.push({
+    action: "create",
+    documentName: "Item",
+    data: newItems,
+    parent: actor,
+  });
+
+  const idents = new Set();
+  const groups = new Set();
+
+  const addItem = (skillId, skill, parent) => {
+    const itemData = _createItemFromSkill(actor, skillId, skill, parent);
+    if (!itemData) return;
+
+    const { identifier, grouping } = itemData.system;
+    const fullIdent = grouping ? `${grouping}.${identifier}` : identifier;
+    idents.add(fullIdent);
+    if (grouping) groups.add(grouping);
+
+    newItems.push(itemData);
+  };
+
+  for (const [skillId, skill] of Object.entries(skills)) {
+    if (!skill) continue; // null was previously allowed
+
+    addItem(skillId, skill);
+
+    for (const [subSkillId, subSkill] of Object.entries(skill.subSkills ?? {})) {
+      if (!subSkill) continue;
+
+      addItem(`${skillId}.${subSkillId}`, subSkill, skill);
+    }
+  }
+
+  // Add knowledge parent skill, the only grouped skill which doesn't have it inbuilt
+  if (groups.has("knowledge") && !idents.has("knowledge")) {
+    const knSkl = await fromUuid("Compendium.pf1.skills-core.Item.6JwgxxV2kK12ZN1j");
+    const importOptions = { clearOwnership: true, clearSort: true, clearFolder: true };
+    const knData = game.items.fromCompendium(knSkl, importOptions);
+    newItems.push(knData);
+  }
+}
+
+/**
+ * Construct skill item from actor data
+ *
+ * @param {pf1.documents.ActorPF<pf1.models.actor.CharacterModel>} actor
+ * @param {string} skillId
+ * @param {object} skill - Skill data
+ * @param {object} [parent] - Parent skill
+ * @returns {object | void}
+ */
+function _createItemFromSkill(actor, skillId, skill, parent) {
+  const info = _reconstructOldSkill(skillId, skill, parent);
+
+  const skillIdParts = pf1.utils.compat.getSkillId(skillId, { warn: false }).split(".", 2);
+  const identifier = skillIdParts.pop();
+  const grouping = skillIdParts.pop();
+
+  const itemData = {
+    name: info.name || skillId,
+    type: "skill",
+    img: pf1.config.defaultIcons.items.skill,
+    system: {
+      rank: info.rank || 0,
+      identifier,
+      grouping,
+      reference: info.journal,
+      ability: info.ability,
+      acp: info.acp,
+      rt: info.rt,
+      sets: [info.background ? "background" : "adventure"],
+      custom: info.custom || !(skillId in OLD_SKILL_DATA),
+      subskills: info.subskills,
+    },
+  };
+
+  return itemData;
+}
+
+function _reconstructOldSkill(id, skill, parent) {
+  const info = OLD_SKILL_DATA[id];
+
   return {
-    document: updateData,
-    items: itemUpdates,
-    effects: aeUpdates,
+    id,
+    name: skill.name || _loc(info?.label) || id,
+    journal: skill.journal || parent?.journal || info?.journal,
+    rank: skill.rank || 0,
+    acp: skill.acp ?? parent?.acp ?? info?.acp ?? false,
+    rt: skill.rt ?? parent?.rt ?? info?.rt ?? false,
+    subskills: parent ? false : (skill.subskills ?? info?.subskills ?? false),
+    background: skill.background ?? parent?.background ?? info?.background ?? false,
+    ability: skill.ability || parent?.ability || info?.ability, // FIXME: Test only skill.ability for release
+    custom: skill.custom || parent?.custom || false,
   };
 }
 
@@ -377,10 +475,10 @@ function _migrateSheetSelection(actorData, updateData) {
  *
  * Added with PF1 v10
  *
+ * @param {pf1.documents.ActorPF} actor
  * @param {object} actorData - Actor data
- * @returns {Array<object>} - Array of update data
  */
-async function _migrateActiveEffects(actorData) {
+async function _migrateActiveEffects(actor, actorData) {
   const updates = [];
 
   for (const ae of actorData.effects ?? []) {
@@ -391,7 +489,15 @@ async function _migrateActiveEffects(actorData) {
     }
   }
 
-  return updates;
+  if (updates.length) {
+    return {
+      action: "update",
+      documentName: "ActiveEffect",
+      updates: updates,
+      parent: actor,
+      ...contextMarker(),
+    };
+  }
 }
 
 /**

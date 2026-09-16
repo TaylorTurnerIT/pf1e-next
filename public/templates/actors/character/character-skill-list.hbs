@@ -1,82 +1,30 @@
-{{#*inline "skill"}}
-<li class="skill draggable {{#if arbitrary}}arbitrary{{else}}{{#if untrained}}untrained{{/if}}{{/if}} {{#if subSkillId}}sub-skill{{/if}} {{#if compendiumEntry}}compendium{{/if}}" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
-  <div class="skill-name" data-tooltip-extended="skill.{{key}}">
-    {{#if arbitrary}}
-    <a class="control skill-create {{#if @root.play}}disabled{{/if}}" {{#if @root.edit}}data-action="createSubSkill" data-tooltip="PF1.Skill.Add"{{/if}}>
-      <i class="fa-solid fa-plus fa-fw" inert></i>
-    </a>
-    {{/if}}
-    <h4>{{#if custom}}{{name}}{{else}}{{label}}{{/if}}</h4>
-  </div>
-
-  <div class="controls">
-    {{#if compendiumEntry}}
-    <a class="compendium-entry" data-action="journal" data-compendium-entry="{{compendiumEntry}}" data-document-type="JournalEntry">
-      <i class="fa-solid fa-book compendium-icon" inert></i>
-    </a>
-    {{/if}}
-  </div>
-
-  <a class="action roll {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="rollSkill"{{/if}} data-tooltip="PF1.RollSkill" data-sub-skill="{{subSkillId}}" data-skill="{{skillId}}">
-    <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
-  </a>
-
-  <span class="text-box skill-mod readonly" data-tooltip="PF1.SkillModTooltip">{{numberFormat mod decimals=0 sign=true}}</span>
-
-  {{#unless arbitrary}}
-  <span class="skill-rank {{#if @root.edit}}text-box direct allow-relative{{else}}disabled{{/if}}" name="system.skills.{{path}}.rank" data-min="0" data-step="1" data-dtype="Number" data-tooltip="PF1.Skill.Rank.many">{{rank}}</span>
-  <label class="checkbox skill-cs" data-tooltip="PF1.CSTooltip">
-    <abbr>{{localize "PF1.CS"}}</abbr>
-    <input type="checkbox" disabled {{checked cs}}>
-  </label>
-  <label class="checkbox skill-acp" data-tooltip="PF1.ACP.Label">
-    <abbr>{{localize "PF1.ACP.Abbr"}}</abbr>
-    <input type="checkbox" name="system.skills.{{path}}.acp" {{disabled (not @root.edit)}} {{checked acp}}>
-  </label>
-  <label class="checkbox skill-rt" data-tooltip="PF1.RTTooltip">
-    <abbr>{{localize "PF1.RT"}}</abbr>
-    <input type="checkbox" name="system.skills.{{path}}.rt" {{disabled (not @root.edit)}} {{checked rt}}>
-  </label>
-  <div class="skill-ability">
-    <select class="skill-ability" name="system.skills.{{path}}.ability" {{disabled (not @root.edit)}}>
-      {{selectOptions @root.config.abilitiesShort selected=ability blank=""}}
-    </select>
-  </div>
-  <div class="controls">
-    {{#if @root.edit}}
-      <a class="control skill-edit" data-action="editSkill" data-tooltip="PF1.Edit.Skill"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-      {{#if custom}}
-        <a class="control skill-delete" data-action="deleteSkill" data-tooltip="PF1.Delete.Skill.Verb"><i class="fa-solid fa-trash" inert></i></a>
-      {{/if}}
-      {{#if arbitrary}}
-        <a class="control skill-create {{#if @root.play}}disabled{{/if}}" {{#if @root.edit}}data-action="createSubSkill" data-tooltip="PF1.Skill.Add"{{/if}}>
-          <i class="fa-solid fa-plus fa-fw" inert></i>
-        </a>
-      {{/if}}
-      {{/if}}
-  </div>
-  {{/unless}}
-</li>
-{{#each subSkills}}
-{{> "skill"}}
-{{/each}}
-{{/inline}}
-
 {{!-- Skills --}}
-<ul class="skills-list {{skillGroup}}" data-background="{{isBackgroundSkills}}">
-  {{#each skillset}}
-  {{> "skill"}}
+<ol class="skills-list striped-rows-manual skill-set-{{category}}" data-set="{{category}}">
+  {{#each skills}}
+  {{> "systems/pf1/templates/actors/character/character-skill.hbs" set=../set}}
+  {{else}}
+  <p class="warning">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    {{localize "PF1.Skill.NoneFound"}}
+  </p>
   {{/each}}
 
   {{! Add new custom skill}}
   {{#if @root.edit}}
   <div class="controls skills">
-    {{#if @root.editable}}
-    <a class="control skill-create" data-action="createSkill">
+    <a class="control skill-create" data-action="createSkill" data-set="{{id}}">
       <i class="fa-solid fa-plus fa-fw" inert></i>
       {{localize 'PF1.Skill.Add'}}
     </a>
-    {{/if}}
   </div>
   {{/if}}
-</ul>
+
+  {{#if (and @root.noSkills @root.editable)}}
+  <div class="functions">
+    <button data-action="initSkills">
+      <i class="fa-solid fa-screwdriver-wrench" inert></i>
+      {{localize "PF1.Skill.Defaults.Init"}}
+    </button>
+  </div>
+  {{/if}}
+</ol>

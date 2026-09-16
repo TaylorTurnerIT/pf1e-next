@@ -16,28 +16,28 @@
       <div class="info-box-joined adventure" data-tooltip-extended="skills.adventure">
         <div class="info-box available">
           <h5>{{localize "PF1.Skill.Rank.many"}}</h5>
-          <span class="value">{{skillRanks.allowed}}</span>
+          <span class="value">{{skills.ranks.allowed}}</span>
         </div>
         <div class="info-box used">
           <h5>{{localize "PF1.Skill.Rank.Used"}}</h5>
-          <span class="value">{{skillRanks.used}}</span>
+          <span class="value">{{skills.ranks.used}}</span>
         </div>
       </div>
 
-      {{#if useBGSkills}}
+      {{#if skills.background}}
       <div class="info-box transferred">
         <h5>{{localize "PF1.Skill.Transferred"}}</h5>
-        <span class="value">{{skillRanks.sentToBG}}</span>
+        <span class="value">{{skills.ranks.transferred}}</span>
       </div>
 
       <div class="info-box-joined background" data-tooltip-extended="skills.background">
         <div class="info-box available">
           <h5>{{localize "PF1.Skill.BGRanks"}}</h5>
-          <span class="value">{{skillRanks.bgAllowed}}</span>
+          <span class="value">{{skills.ranks.bg.allowed}}</span>
         </div>
         <div class="info-box used">
           <h5>{{localize "PF1.Skill.BGUsed"}}</h5>
-          <span class="value">{{skillRanks.bgUsed}}</span>
+          <span class="value">{{skills.ranks.bg.used}}</span>
         </div>
       </div>
       {{/if}}
@@ -49,32 +49,30 @@
     </div>
   </header>
 
-  {{#if useBGSkills}}
-  {{! Background Skills }}
-  <nav class="sheet-navigation tabs" data-group="skillset">
-    {{#each @root.tabs.skills}}
-      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skillset" data-action="tab">{{localize label}}</a>
-    {{/each}}
-  </nav>
+  <section class="navigation">
+    {{#if skills.notifications}}
+    <ul class="notifications">
+      {{#each skills.notifications}}
+        <li class="notification {{type}}">
+          <div class="notification-content">{{text}}</div>
+        </li>
+      {{/each}}
+    </ul>
+    {{/if}}
 
-  <section class="skillset-body">
-    {{! Adventure Skills }}
-    <div class="tab skillset {{@root.tabs.skills.adventure.cssClass}}" data-group="skillset" data-tab="adventure">
-      {{> "systems/pf1/templates/actors/character/character-skill-list.hbs" skillset=skillsets.adventure.skills isBackgroundSkills="false" skillGroup="adventure"}}
-    </div>
-
+    {{#if (gt @root.skills.groups 1)}}
     {{! Background Skills }}
-    <div class="tab skillset {{@root.tabs.skills.background.cssClass}}" data-group="skillset" data-tab="background">
-      {{> "systems/pf1/templates/actors/character/character-skill-list.hbs" skillset=skillsets.background.skills isBackgroundSkills="true" skillGroup="background"}}
-    </div>
+    <nav class="sheet-navigation tabs" data-group="skillset">
+      {{#each @root.tabs.skills}}
+        <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skillset" data-action="tab">{{localize label}}</a>
+      {{/each}}
+    </nav>
+    {{/if}}
   </section>
-  {{else}}
-  {{! Normal Skills }}
-  <section class="skillset-body">
-    {{! All Skills }}
-    <div class="tab skillset active" data-group="skillset" data-tab="all">
-      {{> "systems/pf1/templates/actors/character/character-skill-list.hbs" skillset=skillsets.all.skills isBackgroundSkills="false" skillGroup="adventure"}}
-    </div>
+
+  {{#each @root.tabs.skills}}
+  <section class="tab skillset {{cssClass}}" data-group="skillset" data-tab="{{@key}}">
+    {{> "systems/pf1/templates/actors/character/character-skill-list.hbs" (lookup @root.skills.sets @key) set=@key}}
   </section>
-  {{/if}}
+  {{/each}}
 </section>

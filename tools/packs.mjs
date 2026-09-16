@@ -433,10 +433,10 @@ async function extractPack(packName, options = {}, processFile) {
 function sanitizeStats(entry, keep = []) {
   if (!entry._stats) return;
 
-  keep.push("coreVersion"); // Ensure Foundry migration plays nice
+  keep.push("coreVersion", "createdTime"); // Ensure Foundry migration plays nice
 
-  for (const key of Object.keys(entry._stats)) {
-    if (keep.includes(key)) continue;
+  for (const [key, value] of Object.entries(entry._stats)) {
+    if (keep.includes(key) && value !== null) continue;
     delete entry._stats[key];
   }
 
@@ -490,11 +490,16 @@ const ALLOWED_CORE_FIELDS = {
   JournalEntry: new Set(/** @type {const} */ ([
     "pages",
     "sort",
+    "categories",
   ])),
   JournalEntryPage: new Set(/** @type {const} */ ([
     "sort",
     "text",
     "title",
+    "category",
+  ])),
+  JournalEntryCategory: new Set(/** @type {const} */ ([
+    "sort",
   ])),
 };
 
@@ -537,7 +542,19 @@ function sanitizeItem(entry) {
     }
   }
 
+  switch (entry.type) {
+    case "skill":
+      _sanitizeItemSkill(entry);
+      break;
+  }
+
   utils.cullEmpty(entry);
+}
+
+function _sanitizeItemSkill(entry) {
+  for (const [key, value] of Object.entries(entry.system)) {
+    if (!value) delete entry.system[key];
+  }
 }
 
 function sanitizeActor(entry) {
@@ -716,6 +733,11 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
           sanitizePackEntry(page, "JournalEntryPage", { childDocument: true, parent: entry });
         }
       }
+      if (entry.categories?.length > 0) {
+        for (const category of entry.categories) {
+          sanitizePackEntry(category, "JournalEntryCategory", { childDocument: true, parent: entry });
+        }
+      }
       if (!entry.categories?.length) delete entry.categories;
       utils.cullEmpty(entry);
       break;
@@ -728,6 +750,9 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       if (!entry.category) delete entry.category;
 
       delete entry.video; // System doesn't include video
+      utils.cullEmpty(entry);
+      break;
+    case "JournalEntryCategory":
       utils.cullEmpty(entry);
       break;
     case "RollTable":

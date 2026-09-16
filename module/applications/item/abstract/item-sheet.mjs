@@ -680,7 +680,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Add skill list to items that support them
     if (system.classSkills?.size) {
       context.classSkills = [...system.classSkills]
-        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.config.skills[s]?.label || s)
+        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.utils.packs.skills[s]?.label || s)
         .sort((a, b) => collator.compare(a, b));
     }
 
@@ -2195,15 +2195,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     }
     else if (optionsId === "classSkills") {
       if (this.item.actor) {
-        options.choices = Object.fromEntries(
-          this.item.actor.allSkills
-            .map((skill) => [skill, this.item.actor.getSkillInfo(skill).fullName])
-            .sort(([_0, a], [_1, b]) => collator.compare(a, b)),
-        );
+        options.choices = this.item.actor.itemTypes.skill
+          .map((skill) => ({ value: skill.system.fullIdentifier, label: skill.system.fullName }));
       }
       else {
-        options.choices = Object.fromEntries(Object.entries(pf1.config.skills).map(([key, info]) => [key, info.label]));
+        options.choices = Object.entries(pf1.utils.packs.skills)
+          .map(([key, { label }]) => ({ value: key, label }));
       }
+      options.choices.sort((a, b) => collator.compare(a.label, b.label));
     }
 
     // Preserve abnormal entries

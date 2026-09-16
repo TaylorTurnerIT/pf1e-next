@@ -35,9 +35,10 @@ if (import.meta.hot) {
     const pack = game.packs.get(doc.pack);
     if (pack?.metadata.packageType !== "system") return;
 
-    console.debug("PF1 | Pruning %s", doc.name);
-
     const model = CONFIG[doc.documentName].dataModels[doc.type];
+    if (typeof model.pruneData !== "function") return;
+
+    console.debug("PF1 | Pruning %s", doc.name);
     const replacementData = doc.system.toObject();
     model.pruneData(replacementData);
 

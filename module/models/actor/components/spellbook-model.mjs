@@ -14,8 +14,6 @@ class SpellRanges {
   }
 }
 
-// cSpell:ignore concn
-
 /**
  * Spellbook Model
  */

@@ -1345,7 +1345,7 @@ export class SpellModel extends ActionItemModel {
 
     // Set information about when the spell is learned
     result.learnedAt = {};
-    const classNames = pf1.utils.packs.classIdMap;
+    const classNames = pf1.utils.packs.classes;
     for (const category of ["class", "domain", "subDomain", "elementalSchool", "bloodline"]) {
       const learnedAt = this.learnedAt[category];
       if (!learnedAt) continue;

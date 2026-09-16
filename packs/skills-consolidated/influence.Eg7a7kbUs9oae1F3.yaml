@@ -1,0 +1,13 @@
+_id: Eg7a7kbUs9oae1F3
+_key: '!items!Eg7a7kbUs9oae1F3'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620670364
+img: icons/svg/light.svg
+name: Influence
+system:
+  ability: cha
+  identifier: influence
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.yosjPtX2S3IIIAHQ
+type: skill

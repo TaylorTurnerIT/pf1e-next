@@ -1,0 +1,14 @@
+_id: AGrCZyOwda8TKDKb
+_key: '!items!AGrCZyOwda8TKDKb'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620466510
+img: icons/svg/light.svg
+name: Fly
+system:
+  ability: dex
+  acp: true
+  identifier: fly
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN
+type: skill

@@ -138,7 +138,7 @@ export class SpellSheetPF extends ActionItemSheetPF {
 
     if (context.system.learnedAt) {
       const labelSource = {
-        class: pf1.utils.packs.classIdMap,
+        class: pf1.utils.packs.classes,
       };
 
       for (const [type, learned] of Object.entries(context.system.learnedAt)) {

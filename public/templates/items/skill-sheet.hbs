@@ -1,0 +1,116 @@
+<section class="{{cssClass}} flexcol">
+  {{!-- Header --}}
+  <header class="sheet-header" data-application-part="header">
+    <img class="profile" src="{{item.img}}" data-action="editImage" data-edit="img">
+
+    <div class="header-details">
+      <div class="item-name">
+        <h1>
+          <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'PF1.ItemName'}}" required>
+        </h1>
+      </div>
+
+      <ul class="summary">
+        <li class="full-identifier">
+          <label>{{localize "PF1.Skill.FullIdentifier"}}</label>
+          <input type="text" value="{{system.fullIdentifier}}" readonly>
+        </li>
+        {{#if embedded}}
+        <li class="rank">
+          <label>{{localize "PF1.Skill.Rank.one"}}</label>
+          <input type="number" name="system.rank" min="0" step="1" value="{{system.rank}}" placeholder="0">
+        </li>
+        <li class="modifier">
+          <label>{{localize "PF1.Modifier.one"}}</label>
+          <span class="value">{{numberFormat system.modifier sign=true}}</span>
+        </li>
+        {{else}}
+        <input type="hidden" name="system.rank" value="">
+        {{/if}}
+      </ul>
+    </div>
+  </header>
+
+  {{!-- Sidepanel --}}
+  <section class="sidebar" data-application-part="sidebar">
+    <h3 class="item-type">{{localize labels.itemType}}</h3>
+
+    <label class="descriptor checkbox">
+      {{formInput fields.cs value=isClassSkill disabled=true}}
+      <span class="label">{{localize "PF1.Skill.CS.Label"}}</span>
+    </label>
+
+    <label class="descriptor checkbox">
+      {{formInput fields.rt value=system.rt}}
+      <span class="label">{{localize "PF1.Skill.RT.Label"}}</span>
+    </label>
+
+    <label class="descriptor checkbox">
+      {{formInput fields.acp value=system.acp}}
+      <span class="label">{{localize "PF1.ACP.Label"}}</span>
+    </label>
+  </section>
+
+
+  {{!-- Body --}}
+  <section class="primary-body standard-form" data-application-part="content">
+    {{formGroup fields.identifier value=system.identifier localize=true placeholder=(localize "PF1.Skill.IdentifierHint") required=true classes="identifier" rootId=id}}
+
+    <div class="form-group grouping">
+      <label for="{{concat id "-grouping"}}" >{{localize "PF1.Skill.Grouping"}}</label>
+      <div class="form-fields">
+        {{formInput fields.grouping value=system.grouping placeholder=(localize "PF1.Skill.GroupingHint") id=(concat id "-grouping")}}
+      </div>
+
+      {{#if system.grouping}}
+      <div class="source">
+        <span class="spacer"></span>
+        {{#if grouping}}
+        <span class="name">{{grouping.name}}</span>
+        {{else if actor}}
+        <p class="info">{{localize "PF1.Skill.GroupingMissing"}}</p>
+        {{/if}}
+      </div>
+      {{/if}}
+    </div>
+
+    {{formGroup fields.ability value=source.ability choices=config.abilities localize=true blank=(localize "PF1.NonApplicable") rootId=id}}
+
+    {{formGroup fields.sets value=source.sets options=choices.sets localize=true rootId=id type="checkboxes"}}
+    {{#unless source.sets}}
+    <p class="warning">
+      <i class="fa-solid fa-triangle-exclamation fa-fw" inert></i>
+      {{localize "PF1.Skill.NoSets"}}
+    </p>
+    {{/unless}}
+
+    {{formGroup fields.subskills value=source.subskills localize=true rootId=id classes="slim" disabled=disable.subskills}}
+
+    <div class="form-group reference">
+      <label>{{localize "PF1.Skill.Reference"}}</label>
+
+      <div class="form-fields">
+        {{#if reference}}
+          <a class="link" data-action="journal" data-uuid="{{reference.uuid}}">
+            <i class="fas fa-file-lines"></i>
+            {{reference.name}}
+          </a>
+
+          <div class="controls">
+            <a data-action="deleteReference" data-target="reference" data-tooltip="PF1.Skill.RemoveReference">
+              <i class="fa-solid fa-trash-can fa-fw"></i>
+            </a>
+          </div>
+        {{else}}
+          <span class="placeholder">{{localize "PF1.NonApplicable"}}</span>
+        {{/if}}
+      </div>
+      {{#unless reference}}
+        <p class="hint info">
+          <i class="fa-solid fa-circle-info" inert></i>
+          {{localize "PF1.Skill.ReferenceHint"}}
+        </p>
+      {{/unless}}
+    </div>
+  </section>
+</section>

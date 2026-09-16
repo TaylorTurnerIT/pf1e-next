@@ -1,0 +1,14 @@
+_id: AihuO12FpILo3RXh
+_key: '!items!AihuO12FpILo3RXh'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620618638
+img: icons/svg/light.svg
+name: Swim
+system:
+  ability: str
+  acp: true
+  identifier: swim
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q
+type: skill

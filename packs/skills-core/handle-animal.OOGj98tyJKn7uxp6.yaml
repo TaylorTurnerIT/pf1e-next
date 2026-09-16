@@ -1,0 +1,15 @@
+_id: OOGj98tyJKn7uxp6
+_key: '!items!OOGj98tyJKn7uxp6'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620472941
+img: icons/svg/light.svg
+name: Handle Animal
+system:
+  ability: cha
+  background: true
+  identifier: handleAnimal
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.IrVgSeMcAM8rAh2B
+  rt: true
+type: skill

@@ -79,13 +79,6 @@
     "SaveNotes": "豁免备注",
     "CLNotes": "施法者等级备注",
     "NonApplicable": "N/A",
-    "SkillTypeAdventure": "冒险技能",
-    "SkillTypeBackground": "背景技能",
-    "CS": "CS",
-    "CSTooltip": "本职技能",
-    "RT": "RT",
-    "RTTooltip": "需受训",
-    "SkillModTooltip": "技能调整值",
     "All": "全部",
     "AddEffect": "添加效果",
     "AddConditional": "添加情况",
@@ -422,6 +415,18 @@
         "many": "技能等级",
         "BonusFormula": "加值等级公式",
         "Used": "已使用"
+      },
+      "Types": {
+        "adventure": "冒险技能",
+        "background": "背景技能"
+      },
+      "CS": {
+        "Label": "本职技能",
+        "Abbr": "CS"
+      },
+      "RT": {
+        "Label": "需受训",
+        "Abbr":"RT"
       }
     },
     "Skills": {
@@ -439,16 +444,17 @@
       "han": "驯养动物",
       "hea": "医疗",
       "int": "威吓",
-      "kar": "知识 (奥秘)",
-      "kdu": "知识 (地城)",
-      "ken": "知识 (工程)",
-      "kge": "知识 (地理)",
-      "khi": "知识 (历史)",
-      "klo": "知识 (地方)",
-      "kna": "知识 (自然)",
-      "kno": "知识 (贵族)",
-      "kpl": "知识 (位面)",
-      "kre": "知识 (宗教)",
+      "kar": "奥秘",
+      "kdu": "地城",
+      "ken": "工程",
+      "kge": "地理",
+      "khi": "历史",
+      "klo": "地方",
+      "kna": "自然",
+      "kno": "贵族",
+      "kpl": "位面",
+      "kre": "宗教",
+      "knowledge": "知识",
       "lin": "语言学",
       "lor": "学识",
       "per": "察觉",

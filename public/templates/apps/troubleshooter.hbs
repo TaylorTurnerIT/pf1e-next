@@ -28,11 +28,18 @@
   <div class="options">
     <label class="checkbox">
       <input type="checkbox" name="unlock" {{checked unlockPacks}} {{disabled (not isGM)}}>
-      {{localize "PF1.Troubleshooter.Actions.UnlockPacks"}}
+      <span>{{localize "PF1.Troubleshooter.Actions.UnlockPacks"}}</span>
+      <p class="hint">{{localize "PF1.Troubleshooter.Actions.UnlockPacksHint"}}</p>
     </label>
     <label class="checkbox">
       <input type="checkbox" name="reprocess" {{checked reprocess}}>
-      {{localize "PF1.Troubleshooter.Actions.Reprocess"}}
+      <span>{{localize "PF1.Troubleshooter.Actions.Reprocess"}}</span>
+      <p class="hint">{{localize "PF1.Troubleshooter.Actions.ReprocessHint"}}</p>
+    </label>
+    <label class="checkbox">
+      <input type="checkbox" name="legacy" {{checked reprocess}}>
+      <span>{{localize "PF1.Troubleshooter.Actions.Legacy"}}</span>
+      <p class="hint">{{localize "PF1.Troubleshooter.Actions.LegacyHint"}}</p>
     </label>
   </div>
 

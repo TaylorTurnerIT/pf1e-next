@@ -476,7 +476,7 @@ function messageContentVisibility(cm, html) {
  * Replace this with proper functionality once Foundry supports it.
  * Ref: https://github.com/foundryvtt/foundryvtt/issues/12602
  *
- * @todo - Move handling to ChatMessage.systme.renderHTML()
+ * @todo - Move handling to ChatMessage.system.renderHTML()
  *
  * @param {pf1.documents.ChatMessagePF} msg
  * @param {HTMLElement} html

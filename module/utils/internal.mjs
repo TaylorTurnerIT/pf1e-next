@@ -71,6 +71,19 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
   };
 }
 
+function _addSkillActionTargets(skillId, skillName, result, actor, item) {
+  const allowSkillActions = isValidChangeTarget(pf1.config.buffTargetCategories.skillAction, { actor, item }).valid;
+
+  const actions = pf1.registry.actions.skill.getSkill(skillId);
+  for (const actionId in actions) {
+    result[`skillAction.${skillId}.${actionId}`] = {
+      label: `${skillName} — ${actions[actionId].name}`,
+      category: "skillAction",
+      valid: allowSkillActions,
+    };
+  }
+}
+
 /**
  * Assembles an array of all possible buff targets.
  *
@@ -114,40 +127,19 @@ export function getBuffTargets(type, { actor, item } = {}) {
 
   // Append individual skills to buff targets
   const allowSkills = isValidChangeTarget(pf1.config.buffTargetCategories.skills, { actor, item }).valid;
-  const allowSkillActions = isValidChangeTarget(pf1.config.buffTargetCategories.skillAction, { actor, item }).valid;
 
   if (actor) {
-    const skillTargets = actor._skillTargets;
-    for (const s of skillTargets) {
-      const skillId = s.split(".").slice(1).join(".");
-      if (skillId.startsWith("~")) continue; // Skip secondary targets that affect only the parent skill
-      const skill = actor.getSkillInfo(skillId);
-      buffTargets[s] = { label: skill.fullName, category: "skill", valid: allowSkills };
-
-      // Append skill actions targets
-      const actions = pf1.registry.actions.skill.getSkill(skillId);
-      for (const actionId in actions) {
-        buffTargets[`skillAction.${skillId}.${actionId}`] = {
-          label: `${skill.name} — ${actions[actionId].name}`,
-          category: "skillAction",
-          valid: allowSkillActions,
-        };
-      }
+    for (const skill of actor.itemTypes.skill) {
+      const id = skill.system.fullIdentifier;
+      buffTargets[id] = { label: skill.system.fullName, category: "skill", valid: allowSkills };
+      _addSkillActionTargets(id, skill.system.fullName, buffTargets, actor, item);
     }
   }
   else {
-    for (const [key, { label }] of Object.entries(pf1.config.skills)) {
-      buffTargets[`skill.${key}`] = { label, category: "skill", valid: allowSkills };
+    for (const [id, { fullName }] of Object.entries(pf1.utils.packs.skills)) {
+      buffTargets[`skill.${id}`] = { label: fullName, category: "skill", valid: allowSkills };
 
-      // TODO (#4520): refactor so the logic is not repeated twice
-      const actions = pf1.registry.actions.skill.getSkill(key);
-      for (const actionId in actions) {
-        buffTargets[`skillAction.${key}.${actionId}`] = {
-          label: `${label} — ${actions[actionId].name}`,
-          category: "skillAction",
-          valid: allowSkillActions,
-        };
-      }
+      _addSkillActionTargets(id, fullName, buffTargets, actor, item);
     }
   }
 
@@ -675,4 +667,32 @@ export function callHook(hookId, ...args) {
   if (!Hooks.events[hookId]?.length) return;
 
   Hooks.callAll(hookId, ...args);
+}
+
+/**
+ * @typedef {pf1.documents.ItemPF<pf1.models.item.SkillModel>} SkillItem
+ */
+
+/**
+ * Fetch skill documents for currently configured skillset
+ *
+ * This function also serves as effective pre-fetch.
+ *
+ * @internal
+ * @returns {SkillItem[]}
+ */
+export async function getSkillSet() {
+  const { packs } = game.settings.get("pf1", "skills");
+
+  const t0 = performance.now();
+
+  /** @type {Array<SkillItem[]>} */
+  let skills = await Promise.all([...packs].map((p) => game.packs.get(p).getDocuments()));
+  skills = skills.flat();
+
+  const t1 = performance.now();
+  const tt = t1 - t0;
+  if (tt > 250) console.debug("PF1 | Fetched", skills.length, "skills in", Math.floor(tt), "ms");
+
+  return skills;
 }

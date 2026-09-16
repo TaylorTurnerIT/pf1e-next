@@ -1,0 +1,13 @@
+_id: G3OMib3cLIRGk4rb
+_key: '!items!G3OMib3cLIRGk4rb'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620687482
+img: icons/svg/light.svg
+name: Society
+system:
+  ability: int
+  identifier: society
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.Kly1h1cdZsNgrcjc
+type: skill

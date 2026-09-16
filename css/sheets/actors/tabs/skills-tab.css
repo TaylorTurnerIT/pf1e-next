@@ -1,7 +1,27 @@
 .pf1.sheet.actor .tab.skills {
-  overflow: hidden;
+  &.active {
+    display: grid;
+  }
 
-  .skillset-body {
+  grid:
+    "header" min-content
+    "navigation" min-content
+    "content" 1fr
+    / 1fr;
+
+  .warning {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .functions {
+    grid-column: 1 / -1;
+    place-items: center;
+  }
+
+  > section {
+    grid-area: content;
+
     overflow: hidden;
 
     > .tab.skillset {
@@ -9,9 +29,35 @@
     }
   }
 
+  .notifications {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    .warning {
+      text-align: left;
+    }
+  }
+
+  > header {
+    grid-area: header;
+  }
+
+  > .navigation {
+    grid-area: navigation;
+  }
+
   abbr,
   .control.skill-create {
     color: var(--color-text-secondary);
+
+    &.disabled {
+      color: var(--color-text-subtle);
+    }
+  }
+
+  .faded {
+    color: var(--color-text-subtle);
   }
 
   header {
@@ -72,7 +118,13 @@
     }
   }
 
-  ul.skills-list {
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ol.skills-list {
     --grid-name-width: auto;
     --grid-roll-width: 24px;
     --grid-mod-width: 3em;
@@ -80,7 +132,7 @@
     --grid-cs-width: 4em;
     --grid-acp-width: 4em;
     --grid-rt-width: 4em;
-    --grid-ability-width: 4em;
+    --grid-ability-width: 3em;
     --grid-controls-width: min-content;
 
     display: grid;
@@ -95,16 +147,26 @@
     gap: 1px 3px;
 
     overflow-x: hidden;
-    list-style: none;
-    margin: 0;
-    padding: 0;
 
     .skill {
       padding-left: 0.3em;
 
-      &.sub-skill {
-        padding-left: 2em;
+      .sub-skill {
+        padding-left: 1.75em;
       }
+
+      &.broken {
+        .skill-name,
+        .controls {
+          text-shadow: 0 0 8px red;
+        }
+      }
+    }
+
+    ol.subskills {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
     }
 
     li {
@@ -120,7 +182,6 @@
       &.skill {
         display: grid;
         grid-template-columns: subgrid;
-        grid-template-rows: subgrid;
         grid-column: 1 / -1;
 
         height: var(--input-height);
@@ -135,57 +196,21 @@
           margin: 0 0.3em;
         }
 
-        &.untrained {
-          .skill-name {
-            color: var(--color-text-subtle);
-            h4 {
-              color: inherit;
-            }
-          }
-
-          .action.roll {
-            > i {
-              opacity: 60%;
-
-              &:hover {
-                animation: 0;
-              }
-            }
-          }
+        .compendium-entry {
+          opacity: 0.2;
+          transition: opacity 0.2s;
         }
 
         .skill-name {
           display: inline-flex;
           font-size: var(--font-size-13);
           align-items: center;
-          gap: 0;
+          gap: 0.25rem;
 
-          h4,
-          input[type="text"] {
-            display: inline-block;
-            margin: 0;
-            white-space: nowrap;
-            overflow: hidden;
-          }
-
-          h4 {
-            flex: 1;
-
-            font: inherit;
-
-            /* Remove inherited borders */
-            border: unset;
-          }
-        }
-
-        .compendium-entry {
-          opacity: 0.2;
-          transition: opacity 0.2s;
-        }
-
-        &:hover {
-          .compendium-entry {
-            opacity: 1;
+          .icons {
+            .error {
+              color: var(--color-text-primary);
+            }
           }
         }
 
@@ -202,6 +227,7 @@
         }
 
         .skill-ability {
+          text-align: center;
           &:disabled {
             color: var(--color-text-secondary);
             text-align: center;
@@ -221,9 +247,48 @@
           border: 1px dotted var(--color-light-6);
         }
 
-        &.arbitrary {
-          .skill-mod {
-            opacity: 60%;
+        > .skill-entry {
+          display: grid;
+          grid-template-columns: subgrid;
+          grid-column: 1/-1;
+
+          &.rt {
+            .skill-name {
+              font-style: italic;
+            }
+          }
+
+          .untrained {
+            .skill-name {
+              color: var(--color-text-subtle);
+              label {
+                color: inherit;
+              }
+            }
+
+            .action.roll {
+              > i {
+                opacity: 60%;
+
+                &:hover {
+                  animation: 0;
+                }
+              }
+            }
+          }
+
+          &:hover {
+            > .controls .compendium-entry {
+              opacity: 1;
+            }
+          }
+        }
+
+        &.subskills {
+          &.untrained {
+            .skill-mod {
+              opacity: 0.6;
+            }
           }
         }
 
@@ -246,7 +311,7 @@
 
       /* Special case */
       .control.skill-create {
-        width: 1.5em;
+        width: 1rem;
         text-align: center;
       }
     }

@@ -1,0 +1,13 @@
+_id: 4uPjCHsndlOj4pZP
+_key: '!items!4uPjCHsndlOj4pZP'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620668080
+img: icons/svg/light.svg
+name: Finesse
+system:
+  ability: dex
+  identifier: finesse
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.PpxF5jGWt6NVubw9
+type: skill

@@ -28,6 +28,11 @@
   <fieldset class="optional">
     <legend>{{localize "PF1.Application.Settings.Campaign.Optional"}}</legend>
 
+    <!-- Skill Rules -->
+    {{formGroup fields.string name="optional.skills" options=choices.skillsets rootId=rootId blank=false
+      value=optional.skills label="PF1.Skill.Preset" localize=true classes="slim"}}
+
+
     <!-- Revised Action Economy -->
     {{formGroup fields.boolean name="optional.revisedActionEconomy" classes="slim" rootId=rootId
       value=config.optional.revisedActionEconomy
@@ -37,11 +42,6 @@
     {{formGroup fields.boolean name="optional.fractionalBaseBonuses" classes="slim" rootId=rootId
       value=config.optional.fractionalBaseBonuses
       label="PF1.SETTINGS.VariantRules.FractionalBaseBonuses" localize=true}}
-
-    <!-- Background Skills -->
-    {{formGroup fields.boolean name="optional.backgroundSkills" classes="slim" rootId=rootId
-      value=optional.backgroundSkills
-      label="PF1.SETTINGS.VariantRules.BackgroundSkills" localize=true}}
 
     <!-- Wound Thresholds -->
     {{formGroup fields.boolean name="health.woundThresholds" classes="slim" rootId=rootId

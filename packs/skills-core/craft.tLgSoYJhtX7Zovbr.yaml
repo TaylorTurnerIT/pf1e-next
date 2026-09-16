@@ -1,0 +1,15 @@
+_id: tLgSoYJhtX7Zovbr
+_key: '!items!tLgSoYJhtX7Zovbr'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620431406
+img: icons/svg/light.svg
+name: Craft
+system:
+  ability: int
+  background: true
+  identifier: craft
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ
+  subskills: true
+type: skill

@@ -1,0 +1,15 @@
+_id: az8CVJgEw3BFJpgG
+_key: '!items!az8CVJgEw3BFJpgG'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620491608
+img: icons/svg/light.svg
+name: Arcana
+system:
+  ability: int
+  grouping: knowledge
+  identifier: arcana
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+  rt: true
+type: skill

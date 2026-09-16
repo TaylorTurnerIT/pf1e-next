@@ -340,124 +340,60 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push("system.attributes.savingThrows.save.total");
       break;
     case "skills":
-      if (!("skills" in system)) return [];
-
-      for (const [skillId, skl] of Object.entries(system.skills)) {
-        result.push(`system.skills.${skillId}.mod`);
-        if (!skl.subSkills) continue;
-
-        for (const subSkillId of Object.keys(skl.subSkills)) {
-          result.push(`system.skills.${skillId}.subSkills.${subSkillId}.mod`);
-        }
+      for (const skl of actor.skills.values()) {
+        result.push(`system.skills.${skl.system.path}.mod`);
       }
       break;
     case "unskills":
-      if (!("skills" in system)) return [];
-      // Untrained skills
-      for (const [skillId, skill] of Object.entries(system.skills)) {
-        if (skill == null) continue;
-        for (const [subSkillId, subskill] of Object.entries(skill.subSkills ?? {})) {
-          if (subskill.rank > 0) continue;
-          result.push(`system.skills.${skillId}.subSkills.${subSkillId}.mod`);
+      for (const skl of actor.skills.values()) {
+        if (skl.system.untrained) {
+          result.push(`system.skills.${skl.system.path}.mod`);
         }
-        if (skill.rank > 0) continue;
-        result.push(`system.skills.${skillId}.mod`);
       }
-      break;
-    case "skill.knowledge":
-      if (!("skills" in system)) return [];
-      result.push(
-        "system.skills.kar.mod",
-        "system.skills.kdu.mod",
-        "system.skills.ken.mod",
-        "system.skills.kge.mod",
-        "system.skills.khi.mod",
-        "system.skills.klo.mod",
-        "system.skills.kna.mod",
-        "system.skills.kno.mod",
-        "system.skills.kpl.mod",
-        "system.skills.kre.mod",
-      );
       break;
     case "reach":
       // Natural reach
       result.push("system.traits.reach.total.melee", "system.traits.reach.total.reach");
       break;
     case "strSkills":
-      if (!("skills" in system)) return [];
-      for (const [a, skl] of Object.entries(system.skills)) {
-        if (skl == null) continue;
-        if (skl.ability === "str") result.push(`system.skills.${a}.mod`);
-
-        if (skl.subSkills != null) {
-          for (const [b, subSkl] of Object.entries(skl.subSkills)) {
-            if (subSkl != null && subSkl.ability === "str") result.push(`system.skills.${a}.subSkills.${b}.mod`);
-          }
+      for (const skl of actor.skills.values()) {
+        if (skl.system.ability === "str") {
+          result.push(`system.skills.${skl.system.path}.mod`);
         }
       }
       break;
     case "dexSkills":
-      if (!("skills" in system)) return [];
-      for (const [a, skl] of Object.entries(system.skills)) {
-        if (skl == null) continue;
-        if (skl.ability === "dex") result.push(`system.skills.${a}.mod`);
-
-        if (skl.subSkills != null) {
-          for (const [b, subSkl] of Object.entries(skl.subSkills)) {
-            if (subSkl != null && subSkl.ability === "dex") result.push(`system.skills.${a}.subSkills.${b}.mod`);
-          }
+      for (const skl of actor.skills.values()) {
+        if (skl.system.ability === "dex") {
+          result.push(`system.skills.${skl.system.path}.mod`);
         }
       }
       break;
     case "conSkills":
-      if (!("skills" in system)) return [];
-      for (const [a, skl] of Object.entries(system.skills)) {
-        if (skl == null) continue;
-        if (skl.ability === "con") result.push(`system.skills.${a}.mod`);
-
-        if (skl.subSkills != null) {
-          for (const [b, subSkl] of Object.entries(skl.subSkills)) {
-            if (subSkl != null && subSkl.ability === "con") result.push(`system.skills.${a}.subSkills.${b}.mod`);
-          }
+      for (const skl of actor.skills.values()) {
+        if (skl.system.ability === "con") {
+          result.push(`system.skills.${skl.system.path}.mod`);
         }
       }
       break;
     case "intSkills":
-      if (!("skills" in system)) return [];
-      for (const [a, skl] of Object.entries(system.skills)) {
-        if (skl == null) continue;
-        if (skl.ability === "int") result.push(`system.skills.${a}.mod`);
-
-        if (skl.subSkills != null) {
-          for (const [b, subSkl] of Object.entries(skl.subSkills)) {
-            if (subSkl != null && subSkl.ability === "int") result.push(`system.skills.${a}.subSkills.${b}.mod`);
-          }
+      for (const skl of actor.skills.values()) {
+        if (skl.system.ability === "int") {
+          result.push(`system.skills.${skl.system.path}.mod`);
         }
       }
       break;
     case "wisSkills":
-      if (!("skills" in system)) return [];
-      for (const [a, skl] of Object.entries(system.skills)) {
-        if (skl == null) continue;
-        if (skl.ability === "wis") result.push(`system.skills.${a}.mod`);
-
-        if (skl.subSkills != null) {
-          for (const [b, subSkl] of Object.entries(skl.subSkills)) {
-            if (subSkl != null && subSkl.ability === "wis") result.push(`system.skills.${a}.subSkills.${b}.mod`);
-          }
+      for (const skl of actor.skills.values()) {
+        if (skl.system.ability === "wis") {
+          result.push(`system.skills.${skl.system.path}.mod`);
         }
       }
       break;
     case "chaSkills":
-      if (!("skills" in system)) return [];
-      for (const [a, skl] of Object.entries(system.skills)) {
-        if (skl == null) continue;
-        if (skl.ability === "cha") result.push(`system.skills.${a}.mod`);
-
-        if (skl.subSkills != null) {
-          for (const [b, subSkl] of Object.entries(skl.subSkills)) {
-            if (subSkl != null && subSkl.ability === "cha") result.push(`system.skills.${a}.subSkills.${b}.mod`);
-          }
+      for (const skl of actor.skills.values()) {
+        if (skl.system.ability === "cha") {
+          result.push(`system.skills.${skl.system.path}.mod`);
         }
       }
       break;
@@ -702,33 +638,33 @@ export function getChangeFlat(actor, target, modifierType, value) {
       }
       break;
     }
+    // Specific skill
+    // Format: skill.mainID[.subskillID]
     case "skill": {
       if (!("skills" in system)) return [];
 
-      // Format: skill.mainID[.subskillID]
-      let sklKey = parts.shift();
-      let spread = true; // Affects subskills also?
-      if (sklKey[0] === "~") {
-        spread = false;
-        sklKey = sklKey.slice(1); // Remove prefix
-      }
+      let [sklKey, subSkillId] = parts;
 
-      const skillData = system.skills[sklKey];
-      if (!skillData) break;
+      if (subSkillId) {
+        // TODO: Warn?
+        if (sklKey[0] === "~") sklKey = sklKey.slice(1);
 
-      const subSklKey = parts.pop();
-
-      if (subSklKey) {
-        // Apply to all skills in this tree, including parent
-        if (skillData.subSkills?.[subSklKey]) {
-          result.push(`system.skills.${sklKey}.subSkills.${subSklKey}.mod`);
-        }
+        result.push(`system.skills.${sklKey}.subSkills.${subSkillId}.mod`);
       }
       else {
+        let includeSubskills = true;
+        if (sklKey[0] === "~") {
+          includeSubskills = false;
+          sklKey = sklKey.slice(1);
+        }
+
         result.push(`system.skills.${sklKey}.mod`);
-        if (spread) {
-          for (const subSklKey of Object.keys(skillData.subSkills ?? {})) {
-            result.push(`system.skills.${sklKey}.subSkills.${subSklKey}.mod`);
+
+        if (includeSubskills) {
+          for (const skl of actor.skills) {
+            if (skl.system.grouping === sklKey) {
+              result.push(`system.skills.${skl.system.path}.mod`);
+            }
           }
         }
       }

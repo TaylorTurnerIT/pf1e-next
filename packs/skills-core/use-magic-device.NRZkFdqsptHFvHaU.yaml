@@ -1,0 +1,13 @@
+_id: NRZkFdqsptHFvHaU
+_key: '!items!NRZkFdqsptHFvHaU'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620613772
+img: icons/svg/light.svg
+name: Use Magic Device
+system:
+  ability: cha
+  identifier: umd
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E
+type: skill

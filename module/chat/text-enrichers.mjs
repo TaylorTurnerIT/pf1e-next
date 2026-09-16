@@ -331,12 +331,14 @@ function getSheet(target) {
  *
  * @param {HTMLElement} button - Clicked element.
  * @param {boolean} required - Error if no actors are found.
+ * @param root0
+ * @param root0.as
  * @returns {Set<pf1.documents.ActorPF>} - Relevant actors
  */
-export function getRelevantActors(button, required = true) {
+export function getRelevantActors(button, required = true, { as } = {}) {
   const actors = [];
 
-  const as = button.dataset.as || (button.dataset.speaker ? "speaker" : null);
+  as = as || button.dataset.as || (button.dataset.speaker ? "speaker" : null);
   const asSpeaker = as === "speaker";
   const asSheet = as === "sheet";
   const auto = ["auto", "context"].includes(as);
@@ -502,9 +504,13 @@ export function onSkill(event, target) {
   if (!skill) throw new Error("No skill key defined");
 
   if (info) {
-    const journal = pf1.config.skills[skill]?.journal;
-    if (!journal) throw new Error(`Journal entry not found for skill "${skill}"`);
-    return void pf1.utils.openJournal(journal);
+    let uuid;
+    const skill = _getContextSkill(target, skill);
+    if (skill instanceof pf1.documents.ItemPF) uuid = skill.system.reference;
+    else uuid = skill?.reference;
+
+    if (!uuid) throw new Error(`Journal entry not found for skill "${skill}"`);
+    return void pf1.utils.openJournal(uuid);
   }
 
   if (action) options.action = action;
@@ -526,10 +532,31 @@ export function onSkill(event, target) {
  * @type {EventHandler}
  */
 export function onSkillContextMenu(event, target) {
-  const { skill } = target.dataset;
-  const journal = pf1.config.skills[skill]?.journal;
-  if (!journal) throw new Error(`Journal entry not found for skill "${skill}"`);
-  return pf1.utils.openJournal(journal);
+  const { skill: skillId } = target.dataset;
+
+  const skill = _getContextSkill(target, skillId);
+
+  let uuid;
+  if (skill instanceof pf1.documents.ItemPF) uuid = skillId.system.reference;
+  else uuid = skill?.reference;
+
+  if (!uuid) throw new Error(`Journal entry not found for skill "${skillId}"`);
+  return pf1.utils.openJournal(uuid);
+}
+
+/**
+ * Retrieve skill based on context
+ *
+ * @param {HTMLElement} target
+ * @param {string} skill
+ * @returns {pf1.documents.ItemPF<pf1.models.item.SkillModel> | object}
+ */
+function _getContextSkill(target, skill) {
+  const actor = getRelevantActors(target, false, { as: "context" }).first();
+
+  if (actor) return actor.skills.get(skill);
+
+  return pf1.utils.packs.skills[skill];
 }
 
 /**
@@ -1204,23 +1231,33 @@ export const enrichers = [
     "skill",
     /@Skill\[(?<skill>\w+)(?:#(?<action>\w*?))?(;(?<options>.*?))?](?:\{(?<label>.*?)})?/g,
     (match, { rollData }) => {
-      const { skill, action, label, options } = match.groups;
+      const { action, label, options } = match.groups;
+      let { skill: skillId } = match.groups;
+
+      // TODO: Support skills on actors?
+      let skl = pf1.utils.packs.skills[skillId];
+      if (!skl) {
+        skillId = pf1.utils.compat.getSkillId(skillId, { warn: false });
+        skl = pf1.utils.packs.skills[skillId];
+      }
 
       let act;
       if (action) {
-        const [mainId] = skill.split(".");
-        const actionId = `${mainId}.${action}`;
-        act = pf1.registry.actions.skill.get(actionId);
+        act = pf1.registry.actions.skill.get(`${skillId}.${action}`);
+        if (!act) {
+          const [mainId] = skillId.split(".", 1);
+          act = pf1.registry.actions.skill.get(`${mainId}.${action}`);
+        }
         if (!act) return;
       }
 
       const a = createElement({ click: true, handler: "skill", options });
-      let name = pf1.config.skills[skill]?.label ?? skill;
-      a.dataset.skill = skill;
+      let name = skl?.label ?? skillId;
+      a.dataset.skill = skillId;
       if (action) a.dataset.action = action;
 
       if (a.dataset.info) {
-        const compendium = pf1.config.skills[skill]?.journal;
+        const compendium = skl?.reference;
         if (!compendium) return;
         setIcon(a, "fa-solid fa-book");
       }

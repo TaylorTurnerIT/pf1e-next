@@ -1,13 +1,36 @@
 .pf1.application.troubleshooter {
-  .form-body {
-    &.migrating {
-      > * {
-        pointer-events: none;
+  &.migrating {
+    > * {
+      pointer-events: none;
+    }
+  }
+
+  :where(.window-content) {
+    label {
+      cursor: pointer;
+    }
+
+    .checkbox {
+      flex-flow: row wrap;
+
+      .hint {
+        margin: 0;
+        flex: 1 100%;
+        text-indent: 1.2rem;
       }
     }
 
-    label {
-      cursor: pointer;
+    [data-action="help"] {
+      color: var(--color-text-accent);
+      text-decoration: underline;
+    }
+
+    ul {
+      margin: 0;
+    }
+
+    ol > li {
+      margin-bottom: var(--spacer-4);
     }
 
     button {

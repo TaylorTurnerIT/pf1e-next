@@ -3,16 +3,16 @@
   gap: unset; /* Only adds spacing between app header and the content */
 
   :where(.window-content) {
-    gap: 0.3rem; /* Space between main content elements: header, sidebar, etc. */
+    /* Space between main content elements: header, sidebar, etc. */
+    gap: var(--spacer-4);
   }
 }
 
-.pf1.application :where(.window-content).standard-form {
-  gap: 0.3rem;
-}
-
 .pf1.application.standard-form,
-.pf1.application :where(.window-content).standard-form {
+.pf1.application :where(.window-content).standard-form,
+.pf1.application :where(.window-content) .standard-form {
+  gap: var(--spacer-4);
+
   fieldset {
     gap: var(--spacer-4);
   }

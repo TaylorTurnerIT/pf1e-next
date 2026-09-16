@@ -48,11 +48,12 @@ const RA_ICON_MAP = /** @type {const} */ ({
  *
  * @param {object} options - Additional options
  * @param {boolean} [options.fast=true] - Skip already migrated documents.
+ * @param {boolean} [options.legacy]
  * @param {object | null} [options.dialog=null] - Dialog configuration.
  * @param {boolean} [options.noHooks=false] - Emit hooks
  * @param {MigrationState} [options._state] - Internal only. State tracker.
  */
-export async function migrate({ fast, _state, dialog = null, noHooks = false } = {}) {
+export async function migrate({ fast, legacy = false, _state, dialog = null, noHooks = false } = {}) {
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationStarted", "pf1.migration.start", false, { scope: "chat" });
     Hooks.callAll("pf.migration.start", { scope: "chat" });
@@ -104,7 +105,7 @@ export async function migrate({ fast, _state, dialog = null, noHooks = false } =
 
     tracker.startEntry(msg);
     try {
-      const updateData = await _migrateMessage(msg, { commit: false });
+      const updateData = await _migrateMessage(msg, { legacy, commit: false });
       if (!foundry.utils.isEmpty(updateData)) {
         updateData._id = msg.id;
         updates.push(updateData);
@@ -144,12 +145,13 @@ export async function migrate({ fast, _state, dialog = null, noHooks = false } =
  * @internal
  * @param {pf1.documents.ChatMessagePF} cm - Chat Message document
  * @param {object} [options] - Additional options
+ * @param {boolean} [options.legacy]
  * @param {boolean} [options.commit=true] - If false, no update is performed. Returns update data instead.
  * @param {MigrationState} [options._state] - State tracker. Internal use only.
  * @returns {Promise<pf1.documents.ChatMessagePF | object | null>} - Returns null if no update is needed, promise if commit is true, object otherwise.
  */
-export async function _migrateMessage(cm, { commit = true, _state } = {}) {
-  const updateData = _migrateMessageData(cm.toObject());
+async function _migrateMessage(cm, { legacy = false, commit = true, _state } = {}) {
+  const updateData = _migrateMessageData(cm.toObject(), { legacy });
 
   if (updateData.type && updateData.type !== cm.type) {
     if (_state) {
@@ -174,9 +176,11 @@ export async function _migrateMessage(cm, { commit = true, _state } = {}) {
  * Migrate Chat Message data
  *
  * @param {object} cmData - Chat message data (such as result of message.toObject())
+ * @param {object} [options]
+ * @param {boolean} [options.legacy]
  * @returns {object} - Update data
  */
-function _migrateMessageData(cmData) {
+function _migrateMessageData(cmData, { legacy = false } = {}) {
   const updateData = {};
 
   const flags = cmData.flags?.pf1;

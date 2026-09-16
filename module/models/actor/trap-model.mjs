@@ -288,52 +288,11 @@ export class TrapModel extends BaseActorModel {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
     }
 
-    const rollData = actor.getRollData();
-    const token = options.token ?? actor.token;
+    // Use temporary skill document to roll
+    const template = await fromUuid("Compendium.pf1.skills-core.Item.5WivCl3kkGv5iNiz");
+    const skl = new Item.implementation(template.toObject(), { parent: actor });
 
-    // FIXME: Missing notes
-
-    // Add metadata about the skill
-    const metadata = { rank: 0 };
-
-    const rollOptions = {
-      ...options,
-      parts: [`(${this.getPerceptionModifier()})[${_loc("PF1.Skills.per")}]`],
-      rollData,
-      flavor: _loc("PF1.Check", { type: pf1.config.skills.per.label }),
-      compendium: { entry: pf1.config.skills.per.journal, type: "JournalEntry" },
-      subject: { skill: "per" },
-      speaker: ChatMessage.getSpeaker({ actor, token }),
-      messageData: {
-        system: {
-          subject: { skill: "per" },
-          config: metadata,
-        },
-      },
-    };
-
-    if (pf1.utils.internal.callOldHook("pf1PreActorRollPerception", "pf1.roll.skill", true, this, rollOptions, "per") === false) return;
-    if (Hooks.call("pf1.roll.skill.configure", this, "per", rollOptions) === false) return;
-
-    if (!rollOptions.skipDialog) {
-      const formData = await pf1.dice.dialog.prompt({
-        ...rollOptions,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
-        rollTermFormula: rollOptions.dice,
-      });
-
-      if (formData === null) return;
-      rollOptions.formData = formData;
-    }
-
-    const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) {
-      pf1.utils.internal.callOldHook("pf1ActorRollSkill", "pf1.roll.skill", false, this, result.message, "per");
-      Hooks.callAll("pf1.roll.skill", this, "per", result);
-    }
-
-    return result;
+    return skl.use(options);
   }
 
   /**

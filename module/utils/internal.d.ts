@@ -106,4 +106,11 @@ declare module "./internal.mjs" {
      */
     valid: boolean;
   };
+
+  type SkillInfo = {
+    label: string;
+    grouping: string;
+    identifier: string;
+    fullIdentifier: string;
+  };
 }

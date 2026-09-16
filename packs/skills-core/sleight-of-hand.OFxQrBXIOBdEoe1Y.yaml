@@ -1,0 +1,16 @@
+_id: OFxQrBXIOBdEoe1Y
+_key: '!items!OFxQrBXIOBdEoe1Y'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620598829
+img: icons/svg/light.svg
+name: Sleight of Hand
+system:
+  ability: dex
+  acp: true
+  background: true
+  identifier: sleightOfHand
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.joza8kAIiImrPft7
+  rt: true
+type: skill

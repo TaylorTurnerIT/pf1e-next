@@ -7,22 +7,6 @@ if (import.meta.hot) {
 
   const actionBuiltIns = new Set(["tab", "close", "toggleControls"]);
 
-  Hooks.on("renderApplication", (app, html) => {
-    if (html.find) html = html[0]; // jQuery
-
-    if (!app.element[0]?.classList.contains("pf1")) return;
-
-    const actions = app.ACTIONS;
-
-    // Highlight data-action usage without associated action
-    for (const actionEl of html.querySelectorAll("[data-action]")) {
-      const { action } = actionEl.dataset;
-      if (!actions[action] && !actionBuiltIns.has(action)) {
-        actionEl.classList.add("pf1-dev", "invalid-action");
-      }
-    }
-  });
-
   Hooks.on("renderApplicationV2", (app, html) => {
     if (!app.element.classList.contains("pf1")) return;
 

@@ -1,0 +1,15 @@
+_id: Z5HNY2Nj1b0VIRUi
+_key: '!items!Z5HNY2Nj1b0VIRUi'
+_stats:
+  coreVersion: '14.367'
+  createdTime: 1788620649363
+img: icons/svg/light.svg
+name: Artistry
+system:
+  ability: int
+  background: true
+  identifier: artistry
+  reference: >-
+    Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.vH2PLto0QPzkG4io
+  subskills: true
+type: skill

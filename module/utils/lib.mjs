@@ -19,6 +19,9 @@ const YIELD_FREQUENCY = 32;
  * pf1.utils.createTag("d'Artagnan", {allowUpperCase:true}); // => dArtagnan
  * ```
  *
+ * @remarks
+ * - Does not work well if at all with non-latin alphabet graphemes.
+ *
  * @param {string} str - String to convert
  * @param {object} [options] - Additional options
  * @param {boolean} [options.allowUpperCase=false] - Do not forcibly lowercase everything.
@@ -38,25 +41,46 @@ export function createTag(
     allowUnderScore = true,
   } = {},
 ) {
-  if (!str) return "";
+  if (typeof str !== "string") return ""; // FIXME: Should throw instead?
+
+  str = str.normalize("NFD");
+  if (!allowUnderScore) str = str.replaceAll("_", " ");
 
   str = str
-    .normalize("NFD") // Normalize
     .replaceAll(/\p{Diacritic}/gu, "") // Remove diacritics
     .replaceAll(/[^a-zA-Z0-9_\s]/g, replacement) // Replace remaining non-latin letters
-    // Camel case and such
+    .trim();
+
+  if (!allowInitialNumbers) str = str.replace(/^\d+/, "");
+
+  if (!str) return "";
+
+  // Do not transform casing if it looks like a slug already
+  // Allows createTag(createTag(str)) === createTag(str)
+  if (camelCase) {
+    if (/^[a-z][A-Za-z0-9_]+$/.test(str)) return str;
+  }
+  else {
+    if (allowUpperCase) {
+      if (/^[a-zA-Z0-9_]+$/.test(str)) return str;
+    }
+    else {
+      if (/^[a-z0-9_]+$/.test(str)) return str;
+    }
+  }
+
+  // Camel case and such, remove spaces
+  str = str
     .split(/\s+/)
     .map((s, a) => {
       if (!allowUpperCase) s = s.toLowerCase();
-      if (a > 0 && camelCase) s = s.slice(0, 1).toUpperCase() + s.slice(1);
+      if (camelCase) {
+        if (a > 0) s = s.slice(0, 1).toUpperCase() + s.slice(1);
+        else s = s.slice(0, 1).toLowerCase() + s.slice(1);
+      }
       return s;
     })
     .join("");
-
-  if (!allowUnderScore) str = str.replaceAll("_", "");
-
-  // Remove number prefix
-  if (!allowInitialNumbers) str = str.replace(/^\d+/, "");
 
   return str;
 }
