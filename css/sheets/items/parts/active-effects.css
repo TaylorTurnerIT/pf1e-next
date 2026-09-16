@@ -62,4 +62,9 @@
   .info.warning {
     text-align: center;
   }
+
+  .info.placeholder {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
 }

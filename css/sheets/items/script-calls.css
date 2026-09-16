@@ -1,21 +1,21 @@
-.pf1.sheet.item {
-  :where(.window-content) {
-    .script-calls {
-      .form-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+.pf1.sheet.item :where(.window-content) .script-calls {
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-        .action {
-          font-size: var(--font-size-16);
-        }
-      }
-
-      .item-list {
-        .item-controls {
-          flex: 0 60px;
-        }
-      }
+    .action {
+      font-size: var(--font-size-16);
     }
+  }
+
+  .item-list {
+    .item-controls {
+      flex: 0 60px;
+    }
+  }
+
+  .info.placeholder {
+    text-align: center;
   }
 }
