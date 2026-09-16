@@ -197,6 +197,27 @@ export class ActionUseData {
   templateCount = 0;
 
   /**
+   * Maximum distance between targets.
+   *
+   * @defaultValue `0`
+   */
+  targetSpacing = 0;
+
+  /**
+   * Maximum number of targets, or `0` for no limit.
+   *
+   * @defaultValue `0`
+   */
+  maxTargets = 0;
+
+  /**
+   * Problems the target selector reported for the selected targets.
+   *
+   * @type {Array<{uuid: string, type: string, distance: number|null, name: string|undefined}>}
+   */
+  targetProblems = [];
+
+  /**
    * The template to be used for the creation of the chat message.
    */
   chatTemplate = "systems/pf1/templates/chat/attack-roll.hbs";

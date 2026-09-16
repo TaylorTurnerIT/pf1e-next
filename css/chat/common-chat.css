@@ -201,6 +201,8 @@
   }
 
   .attack-targets {
+    --pf1-target-stat-width: 40px;
+
     h2 {
       flex: 1 100%;
       margin: 0;
@@ -220,16 +222,32 @@
       outline: 1px solid black; /* Outline doesn't use space unlike border */
       padding: 2px 0;
       align-items: center;
+      position: relative;
 
       .icon-pf {
         height: 16px;
+      }
+
+      /* Target the selector took issue with. Only ever rendered for the GM. */
+      &.flagged {
+        outline-color: var(--color-level-error-border);
+      }
+
+      /* Overlaid on the portrait, so flagged targets take no more space than regular ones and the
+         list keeps fitting two targets per row. */
+      .target-flag {
+        position: absolute;
+        top: 2px;
+        right: var(--pf1-target-stat-width);
+        color: var(--color-level-error);
+        text-shadow: 0 0 3px white; /* Legibility over dark token art */
       }
 
       .saving-throws {
         display: flex;
         flex-flow: column nowrap;
         justify-content: space-evenly;
-        min-width: 40px;
+        min-width: var(--pf1-target-stat-width);
 
         > div {
           display: flex;
@@ -275,7 +293,7 @@
         display: flex;
         flex-flow: column nowrap;
         justify-content: space-evenly;
-        min-width: 40px;
+        min-width: var(--pf1-target-stat-width);
 
         &:hover {
           box-shadow: 0 0 10px red;

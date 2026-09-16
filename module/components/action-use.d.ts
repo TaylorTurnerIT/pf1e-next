@@ -54,6 +54,11 @@ declare module "./action-use.mjs" {
     clCheck: boolean;
 
     areaTemplate: boolean;
+
+    /**
+     * Maximum distance between targets
+     */
+    targetSpacing: number | null;
   };
 
   export type AttackAmmo = {

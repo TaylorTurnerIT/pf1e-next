@@ -171,21 +171,35 @@ export class TokenPF extends foundry.canvas.placeables.Token {
    *
    * Result is modified result of `TokenDocument#getOccupiedGridSpaceOffsets()`.
    *
+   * Since Foundry v14 the offsets are three-dimensional; the elevation axis is collapsed unless
+   * `elevated` is set.
+   *
    * @param {object} [options={}] - Additional options
    * @param {boolean} [options.center=false] - Return cell centers instead of origins
-   * @returns {Point[]} - Occupied cell coordinates.
+   * @param {boolean} [options.elevated=false] - Return every elevation layer instead of collapsing them
+   * @returns {Array<GridOffset3D & Point>} - Occupied cell coordinates.
    */
-  getOccupiedCells({ center = false } = {}) {
+  getOccupiedCells({ center = false, elevated = false } = {}) {
     const grid = this.scene.grid;
     const positions = this.document.getOccupiedGridSpaceOffsets();
 
+    const cells = [];
+    const seen = elevated ? null : new Set();
     for (const pos of positions) {
+      if (seen) {
+        const key = `${pos.i},${pos.j}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+      }
+
       const point = center ? grid.getCenterPoint(pos) : grid.getTopLeftPoint(pos);
       pos.x = point.x;
       pos.y = point.y;
+      pos.elevation = point.elevation;
+      cells.push(pos);
     }
 
-    return positions;
+    return cells;
   }
 
   /**
@@ -207,5 +221,20 @@ export class TokenPF extends foundry.canvas.placeables.Token {
         canvas.perception.update({ refreshVision: true });
         break;
     }
+  }
+
+  /**
+   * Flip the shift modifier while a target selector is active - enables multiple selections without
+   * holding shift.
+   *
+   * @override
+   * @param {PIXI.FederatedEvent} event - The originating click event
+   */
+  _onClickLeft(event) {
+    if (game.activeTool === "target" && pf1.applications.TargetSelector.active) {
+      event.stopPropagation();
+      return this.setTarget(!this.isTargeted, { releaseOthers: event.shiftKey });
+    }
+    return super._onClickLeft(event);
   }
 }

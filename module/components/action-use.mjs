@@ -141,6 +141,7 @@ export class ActionUse {
       slOffset: "0",
       // Misc
       areaTemplate: this.action.hasTemplate,
+      targetSpacing: useOptions.targetSpacing,
       messageMode: useOptions.messageMode || game.settings.get("core", "messageMode"),
     };
 
@@ -1152,6 +1153,52 @@ export class ActionUse {
   }
 
   /**
+   * Prompts the user to select targets on the canvas.
+   *
+   * @returns {Promise<TargetSelectorResponse|boolean>} Selected targets, true if there is no canvas to select on,
+   *   or null if the selection was cancelled.
+   */
+  async promptTargetSelector() {
+    if (!canvas.scene) return true;
+
+    const source = this.shared.token;
+    if (!source) ui.notifications.warn("PF1.Error.NoTokenForTargetSelection", { localize: true });
+
+    const { item, action, actor } = this;
+
+    const subject = action?.name && action.name !== item.name
+      ? _loc("PF1.Application.TargetSelector.Subject", { action: action.name, item: item.name })
+      : item.name;
+
+    const title = actor
+      ? _loc("PF1.Application.TargetSelector.TitleOwned", { subject, actor: actor.name })
+      : _loc("PF1.Application.TargetSelector.TitleIsolated", { subject });
+
+    const result = await pf1.applications.TargetSelector.wait({
+      source,
+      // Max range, not a single increment. `null` when the action has no range units.
+      range: this.action.maxRange ?? Infinity,
+      // `0` is the action data's "no limit".
+      maxTargets: this.shared.maxTargets || Infinity,
+      spacing: pf1.utils.convertDistance(this.shared.targetSpacing)[0],
+      window: { title },
+    });
+
+    if (result) {
+      this.shared.targetProblems = result.problems
+        .map(({ targetId, sourceId, problem, distance }) => ({
+          uuid: canvas.tokens.get(targetId)?.document.uuid,
+          type: problem,
+          distance,
+          name: sourceId ? canvas.tokens.get(sourceId)?.name : undefined,
+        }))
+        .filter((problem) => problem.uuid);
+    }
+
+    return result;
+  }
+
+  /**
    * Prompts the user to place area templates
    *
    * @returns {Promise<boolean>} True if the placement process was skipped or successful, false if cancelled.
@@ -1920,6 +1967,7 @@ export class ActionUse {
         attacks: [],
       },
       targets: this.shared.targets?.map((t) => t.document.uuid) || [],
+      targetProblems: this.shared.targetProblems.length ? this.shared.targetProblems : undefined,
       config: {
         critMult: this.shared.rollData.critMult,
         material: undefined,
@@ -2106,31 +2154,29 @@ export class ActionUse {
     }
 
     // Filter by target limit and prompt dialog if exceeded
-    if (this.action.targets?.limit) {
-      const limit = RollPF.safeRollSync(this.action.targets.limit, this.rollData).total;
-      if (limit && targets.size > limit) {
-        /** @type {pf1.documents.TokenDocumentPF[]} */
-        let selectedTargets = await pf1.utils.dialog.getToken(
-          {
-            reference: this.token,
-            tokens: targets
-              .map((t) => t.document)
-              .filter((t) => t.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET || game.user.isGM),
-            multiple: true,
-            maximum: limit,
-            // We select the first occurrences from the set as default selected targets
-            selected: [...targets].slice(0, limit).map((t) => t.id),
-          },
-          // Ignore both neutral and secret
-          [CONST.TOKEN_DISPOSITIONS.NEUTRAL, CONST.TOKEN_DISPOSITIONS.SECRET],
-        );
+    const limit = this.shared.maxTargets;
+    if (limit && targets.size > limit) {
+      /** @type {pf1.documents.TokenDocumentPF[]} */
+      let selectedTargets = await pf1.utils.dialog.getToken(
+        {
+          reference: this.token,
+          tokens: targets
+            .map((t) => t.document)
+            .filter((t) => t.disposition !== CONST.TOKEN_DISPOSITIONS.SECRET || game.user.isGM),
+          multiple: true,
+          maximum: limit,
+          // We select the first occurrences from the set as default selected targets
+          selected: [...targets].slice(0, limit).map((t) => t.id),
+        },
+        // Ignore both neutral and secret
+        [CONST.TOKEN_DISPOSITIONS.NEUTRAL, CONST.TOKEN_DISPOSITIONS.SECRET],
+      );
 
-        // If the user cancels (return `null`) we don't modify the targets
-        if (selectedTargets) {
-          // `multiple: true` should always ensure an array is returned but just in case
-          if (!Array.isArray(selectedTargets)) selectedTargets = [selectedTargets];
-          targets = new Set(selectedTargets.map((t) => t.object).filter(Boolean));
-        }
+      // If the user cancels (return `null`) we don't modify the targets
+      if (selectedTargets) {
+        // `multiple: true` should always ensure an array is returned but just in case
+        if (!Array.isArray(selectedTargets)) selectedTargets = [selectedTargets];
+        targets = new Set(selectedTargets.map((t) => t.object).filter(Boolean));
       }
     }
 
@@ -2222,6 +2268,9 @@ export class ActionUse {
     const rollData = this.rollData;
 
     shared.config.templateCount = action.areaTemplate.count?.length ? RollPF.safeRollSync(action.areaTemplate.count, this.rollData).total : 1;
+    shared.targetSpacing
+      = shared.config.targetSpacing ?? RollPF.safeRollSync(action.targets.spacing || "0", this.rollData).total;
+    shared.maxTargets = RollPF.safeRollSync(action.targets?.limit || "0", this.rollData).total;
 
     // let modules modify the ActionUse before attacks are rolled
     pf1.utils.internal.callOldHook("pf1CreateActionUse", "pf1.action.init", false, this);
@@ -2313,6 +2362,17 @@ export class ActionUse {
     if (!measureResult) {
       console.debug('PF1 | Action "%s (%s)" cancelled during template placement.', this.item.name, this.action.name);
       return; // Action was cancelled
+    }
+
+    // Prompt target selection when no area is placed
+    if (!shared.config.areaTemplate && shared.targetSpacing) {
+      const targetSelectResult = await this.promptTargetSelector();
+      if (!targetSelectResult) {
+        console.debug('PF1 | Action "%s (%s)" cancelled during target selection.', this.item.name, this.action.name);
+        return; // Action was cancelled
+      }
+      // `true` means the selector never ran.
+      if (targetSelectResult !== true) shared.useTargets = true;
     }
 
     shared.useTargets ??= this.action.hasTargets;

@@ -42,13 +42,50 @@ function getIdentifiedBlock({ item, action } = {}) {
   });
 }
 
+/**
+ * Mark the targets the target selector reported problems for when the action was used.
+ *
+ * @param {object} metadata - Chat message system metadata.
+ * @param {HTMLElement} html - Chat message content.
+ * @returns {void}
+ */
+function markFlaggedTargets(metadata, html) {
+  const problems = metadata.targetProblems;
+  if (!problems?.length) return;
+
+  const byTarget = new Map();
+  for (const problem of problems) {
+    if (!byTarget.has(problem.uuid)) byTarget.set(problem.uuid, []);
+    byTarget.get(problem.uuid).push(problem);
+  }
+
+  for (const [uuid, targetProblems] of byTarget) {
+    const elem = html.querySelector(`.attack-targets .target[data-uuid="${CSS.escape(uuid)}"]`);
+    // Target was dropped by the action's own filtering, or target display is disabled
+    if (!elem) continue;
+
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-triangle-exclamation target-flag";
+    icon.dataset.tooltipText = targetProblems
+      .map((problem) => pf1.applications.TargetSelector.getProblemLabel(problem))
+      .join("; ");
+
+    elem.classList.add("flagged");
+    elem.append(icon);
+  }
+}
+
 export async function addExtraGMInfo(cm, html) {
   if (!game.user.isGM) return;
 
   if (!["item", "action"].includes(cm.type)) return;
 
-  // Show identified info box for GM if item was unidentified when rolled
   const metadata = cm.system;
+
+  // Flag targets the target selector took issue with
+  markFlaggedTargets(metadata, html);
+
+  // Show identified info box for GM if item was unidentified when rolled
   const { identified, id: itemId } = metadata.item;
 
   if (identified === false && itemId) {

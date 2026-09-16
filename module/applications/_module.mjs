@@ -55,6 +55,7 @@ export { Troubleshooter } from "./troubleshooter.mjs";
 export { ActorSelector } from "./actor-selector.mjs";
 export { SplitStack } from "./split-stack.mjs";
 export { HTMLEditor } from "./html-editor.mjs";
+export * from "./target-selector.mjs";
 
 export { ApplyDamage } from "./apply-damage.mjs";
 

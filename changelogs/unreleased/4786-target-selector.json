@@ -1,0 +1,5 @@
+{
+  "issue": "4786",
+  "type": "Changelog",
+  "message": "Actions now support distance between targets formula, prompting a target selector on use."
+}

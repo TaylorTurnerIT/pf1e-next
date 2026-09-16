@@ -1621,6 +1621,7 @@
       "NoSave": "Failed to roll saving throw. Actor does not support it?",
       "ItemNoOwner": "This item has no owner",
       "NoSelfContainment": "Can not place item inside itself.",
+      "NoTokenForTargetSelection": "No token on the current scene to measure from; range and line of sight will not be checked.",
       "SpellbookExists": "Spellbook \"{book}\" already exists",
       "InvalidIdentifier": "Identifier \"{id}\" is not valid.",
       "UUIDNotFound": "UUID \"{uuid}\" did not resolve to anything relevant.",
@@ -2863,6 +2864,11 @@
           "limit": {
             "Label": "Maximum Formula",
             "Hint": "Maximum number of targets affected."
+          },
+          "spacing": {
+            "Label": "Max. distance between targets",
+            "Hint": "If provided, all targets must be within this distance of each other.",
+            "NotUsable": "This option will not have an effect if the action has a configured template."
           }
         }
       },
@@ -3008,6 +3014,35 @@
       "EntrySelector": {
         "TitleIsolated": "{item} – {title}",
         "TitleOwned": "{item} – {actor} – {title}"
+      },
+      "TargetSelector": {
+        "Title": "Select Targets",
+        "TitleIsolated": "Select Targets: {subject}",
+        "TitleOwned": "Select Targets: {subject} – {actor}",
+        "Subject": "{action} ({item})",
+        "Hint": {
+          "WithMax": "Select up to <strong>{max} targets</strong> within <strong>{range} {gridUnits}</strong> of <strong>{name}</strong>. Targets must be within <strong>{spacing} {gridUnits}</strong> of each other.",
+          "NoMax": "Select targets within <strong>{range} {gridUnits}</strong> of <strong>{name}</strong>. Targets must be within <strong>{spacing} {gridUnits}</strong> of each other.",
+          "NoSourceWithMax": "Select up to <strong>{max} targets</strong>. Targets must be within <strong>{spacing} {gridUnits}</strong> of each other.",
+          "NoSourceNoMax": "Select targets. Targets must be within <strong>{spacing} {gridUnits}</strong> of each other."
+        },
+        "Help": "Click targets on the canvas to (de)select. Hold shift to replace current targets with new target.",
+        "Superseded": "The previous target selection was cancelled.",
+        "Submit": {
+          "WithMax": "Confirm {count}/{max} target(s)",
+          "NoMax": "Confirm {count} target(s)"
+        },
+        "Error": {
+          "distance": "{count} target(s) too far away from the other targets",
+          "count": "{count} target(s) too many",
+          "sight": "{count} target(s) out of sight",
+          "range": "{count} target(s) out of range"
+        },
+        "Problem": {
+          "distance": "Too far from {name} ({distance} {gridUnits})",
+          "sight": "Not in visible area.",
+          "range": "Out of range ({distance} {gridUnits})"
+        }
       },
       "TraitSelector": {
         "NoCustomEntries": "No custom entries.",

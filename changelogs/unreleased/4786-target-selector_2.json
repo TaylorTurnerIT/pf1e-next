@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "Added `elevated` option to `TokenPF#getOccupiedCells()` to include relevant cells at different elevations."
+}

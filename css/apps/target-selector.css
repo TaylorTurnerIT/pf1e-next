@@ -1,0 +1,68 @@
+.application.pf1.target-selector :where(.window-content) {
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hint {
+    margin: 0;
+  }
+
+  .target-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    .target {
+      display: flex;
+      border: 1px solid var(--pf1-border-color);
+
+      img {
+        padding: 0.25rem;
+      }
+
+      &.error {
+        border-color: var(--color-level-error-border);
+      }
+
+      .problems {
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+        gap: 0.25rem;
+        color: var(--color-light-2);
+        background: var(--color-level-error-bg);
+        margin: 0;
+        padding: 0.25rem 0.15rem;
+      }
+    }
+  }
+
+  .errors {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.25rem;
+    display: flex;
+    flex-direction: column;
+
+    .error {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      color: var(--color-light-2);
+      background: var(--color-level-error-bg);
+      border: 1px solid var(--color-level-error-border);
+      border-radius: var(--pf1-border-radius);
+
+      > i {
+        color: var(--color-level-error);
+      }
+    }
+  }
+}

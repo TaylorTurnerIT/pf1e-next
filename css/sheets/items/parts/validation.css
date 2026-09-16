@@ -10,7 +10,8 @@
 
     input[type="text"] {
       &.formula {
-        &:invalid {
+        &:invalid,
+        &.invalid {
           border: var(--pf1-invalid-input-border);
           background: var(--icon-warning) no-repeat 99% 50% var(--pf1-bg-dark-0);
           background-size: contain;
@@ -20,7 +21,8 @@
 
     select,
     input[type="text"] {
-      &:invalid {
+      &:invalid,
+      &.invalid {
         background-image: var(--icon-warning);
         background-repeat: no-repeat;
         background-position: right 0.5rem center;

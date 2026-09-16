@@ -278,6 +278,13 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         disableOrigin: !action.areaTemplate.type || (action.areaTemplate.origin.self && action.areaTemplate.type === "circle"),
       },
       settings: {},
+      targetSpacing: {
+        visible: !action.areaTemplate?.type || action.targets?.spacing,
+        classes: action.areaTemplate?.type ? "invalid" : "",
+        dataset: action.areaTemplate?.type
+          ? { tooltip: "PF1.Application.Action.Targets.spacing.NotUsable" }
+          : {},
+      },
     };
 
     // Remove redundant choice

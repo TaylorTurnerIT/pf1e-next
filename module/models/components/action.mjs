@@ -290,6 +290,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           enabled: new fields.BooleanField({ ...optional }),
           disposition: new fields.StringField({ ...optional }),
           limit: new FormulaField(),
+          spacing: new FormulaField(),
         },
         { ...optional },
       ),
@@ -1049,7 +1050,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     rollData ??= this.getRollData();
     const singleIncrementRange = pf1.utils.calculateRange(range, rangeType, rollData)[0];
 
-    if (type === "max") singleIncrementRange * this.range.maxIncrements;
+    if (type === "max") return singleIncrementRange * this.range.maxIncrements;
 
     return singleIncrementRange;
   }

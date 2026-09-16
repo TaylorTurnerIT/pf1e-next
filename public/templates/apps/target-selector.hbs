@@ -1,0 +1,49 @@
+<section data-tooltip-class="pf1">
+  <div class="hint">
+    {{{hint}}}
+  </div>
+
+  {{#if (or targets.valid.length targets.invalid.length)}}
+  <ul class="target-list">
+    {{#each targets.valid}}
+    <li class="target">
+      <img class="image" src="{{document.texture.src}}" alt="{{name}}" height="48" loading="lazy"
+        data-tooltip="{{name}}">
+    </li>
+    {{/each}}
+    {{#each targets.invalid}}
+    <li class="target error">
+      <img class="image" src="{{target.document.texture.src}}" alt="{{target.name}}" height="48"
+        loading="lazy" data-tooltip="{{target.name}}">
+      <ul class="problems">
+        {{#each problems}}
+        <li class="problem">
+          {{#if (eq type "distance")}}
+          <i class="fa-solid fa-people-arrows" data-tooltip="{{label}}"></i>
+          {{else if (eq type "sight")}}
+          <i class="fa-solid fa-eye-slash" data-tooltip="{{label}}"></i>
+          {{else if (eq type "range")}}
+          <i class="fa-solid fa-ruler" data-tooltip="{{label}}"></i>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if errors.length}}
+  <ul class="errors">
+    {{#each errors}}
+    <li class="error">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      {{localize (concat "PF1.Application.TargetSelector.Error." type) count=count}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+  <div class="hint help">
+    {{localize "PF1.Application.TargetSelector.Help"}}
+  </div>
+</section>

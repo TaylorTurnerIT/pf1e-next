@@ -19,6 +19,20 @@
   </div>
 </div>
 
+{{!-- Limit Distance Between Targets --}}
+{{#if @root.targetSpacing.visible}}
+<div class="form-group">
+  <label data-tooltip="PF1.Application.Action.Targets.spacing.Hint">
+    {{localize "PF1.Application.Action.Targets.spacing.Label"}}
+  </label>
+  <div class="form-fields">
+    {{formInput fields.targets.fields.spacing value=source.targets.spacing placeholder=(localize "PF1.Formula")
+      classes=@root.targetSpacing.classes dataset=@root.targetSpacing.dataset}}
+  </div>
+  <p class="hint">{{localize "PF1.Application.Action.Targets.spacing.Hint"}}</p>
+</div>
+{{/if}}
+
 {{!-- Limit to the number of targets --}}
 <div class="form-group">
   <label data-tooltip="PF1.Application.Action.Targets.limit.Hint">

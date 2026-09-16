@@ -23,6 +23,16 @@ export class ActionMessageModel extends ItemMessageModel {
       }),
       rolls: new fields.ObjectField(),
       targets: new fields.ArrayField(new fields.StringField({ ...nonEmpty })),
+      // Array rather than keyed by UUID: UUIDs contain dots, which break flatten/expand.
+      targetProblems: new fields.ArrayField(
+        new fields.SchemaField({
+          uuid: new fields.StringField({ ...nonEmpty, required: true }),
+          type: new fields.StringField({ ...nonEmpty, required: true }),
+          distance: new fields.NumberField({ initial: undefined, required: false, nullable: true }),
+          name: new fields.StringField({ initial: undefined, required: false }),
+        }),
+        { required: false, initial: undefined },
+      ),
       action: new fields.SchemaField({
         id: new fields.StringField(), // Action ID
         name: new fields.StringField(),
@@ -74,6 +84,7 @@ export class ActionMessageModel extends ItemMessageModel {
     }
 
     if (!source.targets?.length) delete source.targets;
+    if (!source.targetProblems?.length) delete source.targetProblems;
 
     if (source.config?.nonlethal === false) delete source.config?.nonlethal;
     if (!Number.isFinite(source.config?.sl)) delete source.config?.sl;
