@@ -3943,6 +3943,7 @@
       "SelectCategory": "Select Category",
       "MacroOrigin": "Origin macro",
       "MacroHint": "You're editing linked macro. Only above values alter the item specific info. Editing code below edits the original macro.",
+      "NoScripts": "No scripts.",
       "Control": {
         "Create": "Create script call",
         "Delete": "Delete script call",
