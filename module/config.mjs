@@ -3064,7 +3064,7 @@ export const buffTargets = /** @type {const} */ ({
     filters: { ...baseActorFilters() },
     types: { ...baseTypeFilters() },
   },
-  skill: { internal: true, sort: 75_020 },
+  skill: { internal: true, sort: 75_020, deferred: true },
   // Ability skills
   strSkills: {
     label: "PF1.Changes.Target.Ability.str.Skill",

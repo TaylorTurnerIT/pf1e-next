@@ -131,7 +131,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
   if (actor) {
     for (const skill of actor.itemTypes.skill) {
       const id = skill.system.fullIdentifier;
-      buffTargets[id] = { label: skill.system.fullName, category: "skill", valid: allowSkills };
+      buffTargets[`skill.${id}`] = { label: skill.system.fullName, category: "skill", valid: allowSkills };
       _addSkillActionTargets(id, skill.system.fullName, buffTargets, actor, item);
     }
   }

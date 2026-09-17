@@ -257,8 +257,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const targetData = pf1.config.buffTargets[this.target];
     if (targetData) return targetData.deferred ?? false;
 
-    // Also any per-skill change is deferred
-    return /^skill\./.test(this.target);
+    return pf1.config.buffTargets[this.category]?.deferred ?? false;
   }
 
   /**
@@ -283,7 +282,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
   /** @type {keyof typeof pf1.config.buffTargets} */
   get category() {
-    return this.target.split(".", 1)[0];
+    return this.target.split(".", 1)[0]; // TODO: Cache
   }
 
   getSourceInfoTargets(actor) {
