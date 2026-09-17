@@ -1,7 +1,8 @@
 _id: f7gaaxcschrg2r0q
 _key: '!items!f7gaaxcschrg2r0q'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789624816989
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/lightning/projectile-tendrils-teal.webp
 name: Stormbolts

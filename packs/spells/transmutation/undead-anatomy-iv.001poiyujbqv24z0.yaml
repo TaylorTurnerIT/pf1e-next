@@ -1,7 +1,8 @@
 _id: 001poiyujbqv24z0
 _key: '!items!001poiyujbqv24z0'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.368'
+  createdTime: 1789624816664
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Undead Anatomy IV
@@ -46,8 +47,8 @@ system:
       creature has immunity or resistance to any energy types, you gain
       resistance 30 to those energy types. If the creature has vulnerability to
       an energy type, you gain that vulnerability.</p><p>In this form, you gain
-      a +8 bonus on saves against mind-affecting effects, disease, poison, sleep,
-      and stunning. If the form has a vulnerability to an attack (such as
+      a +8 bonus on saves against mind-affecting effects, disease, poison,
+      sleep, and stunning. If the form has a vulnerability to an attack (such as
       sunlight), you gain that vulnerability.</p><p><em>Tiny</em> undead: If the
       form you take is that of a <em>Tiny</em> undead, you gain a -2 penalty to
       your Strength, a +8 size bonus to your Dexterity, and a +3 natural armor

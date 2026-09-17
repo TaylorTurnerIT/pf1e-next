@@ -1,7 +1,8 @@
 _id: 5eg2f7nek9cjmv0n
 _key: '!items!5eg2f7nek9cjmv0n'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624816778
 folder: 5817mpDMdZrVJXp7
 img: icons/magic/control/control-influence-puppet.webp
 name: Memory Lapse

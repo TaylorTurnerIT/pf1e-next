@@ -1,7 +1,8 @@
 _id: 9kqq7i49ujvq8n5z
 _key: '!items!9kqq7i49ujvq8n5z'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.368'
+  createdTime: 1789624816861
 folder: EmIafjKl7hvbinLh
 img: icons/magic/defensive/armor-stone-skin.webp
 name: Charge Object
@@ -35,9 +36,9 @@ system:
       <p>You charge an item with minor psychic energy. The item can be detected
       by the <i>detect psychic significance</i> spell. If you wish, you can
       imprint the item with your ownership history. Spells such as <i>object
-      reading</i> and uses of the psychometry occult skill unlock (see
-      page 196) can reveal any information about yourself you impart into the
-      object, including your name, alignment, profession, and a summary of your
+      reading</i> and uses of the psychometry occult skill unlock (see page 196)
+      can reveal any information about yourself you impart into the object,
+      including your name, alignment, profession, and a summary of your
       experiences with the item. You can't impart false information into the
       object, but you can omit any details you'd prefer not to divulge. If the
       target object is already psychically charged, you can add more information

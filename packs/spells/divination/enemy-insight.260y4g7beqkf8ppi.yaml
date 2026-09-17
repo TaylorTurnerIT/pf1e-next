@@ -1,7 +1,8 @@
 _id: 260y4g7beqkf8ppi
 _key: '!items!260y4g7beqkf8ppi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624816717
 folder: eZeI98zuA6EzppaG
 img: icons/magic/perception/eye-ringed-green.webp
 name: Enemy Insight

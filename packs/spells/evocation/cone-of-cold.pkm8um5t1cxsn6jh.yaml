@@ -1,7 +1,8 @@
 _id: pkm8um5t1cxsn6jh
 _key: '!items!pkm8um5t1cxsn6jh'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789624817205
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/water/projectiles-ice-explosion.webp
 name: Cone of Cold

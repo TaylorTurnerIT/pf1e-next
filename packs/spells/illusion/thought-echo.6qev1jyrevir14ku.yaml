@@ -1,7 +1,8 @@
 _id: 6qev1jyrevir14ku
 _key: '!items!6qev1jyrevir14ku'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.368'
+  createdTime: 1789624816805
 folder: gb3ao0esijDaJx1q
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Thought Echo
@@ -42,8 +43,8 @@ system:
       when casting this spell upon yourself, you can change the echoed thoughts
       by taking a standard action and concentrating.  Each time you change the
       words echoed by the spell in this way, you reduce the spell's remaining
-      duration by 1 minute. <i>Thought echo</i> does not interfere with telepathy
-      or mind reading effects that are capable of reaching thoughts
+      duration by 1 minute. <i>Thought echo</i> does not interfere with
+      telepathy or mind reading effects that are capable of reaching thoughts
       deeper than surface thoughts.</p>
   learnedAt:
     class:

@@ -1,7 +1,8 @@
 _id: sbp5rh42pqlsmzxn
 _key: '!items!sbp5rh42pqlsmzxn'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789624817252
 folder: NE0tEwSvcr71GnPC
 img: icons/magic/fire/projectile-fireball-sparks-orange.webp
 name: Controlled Fireball
