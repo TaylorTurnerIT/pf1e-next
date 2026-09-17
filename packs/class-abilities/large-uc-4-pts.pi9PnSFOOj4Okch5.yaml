@@ -1,7 +1,8 @@
 _id: pi9PnSFOOj4Okch5
 _key: '!items!pi9PnSFOOj4Okch5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104887
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Large (UC) (4 pts)
 system:
@@ -23,7 +24,7 @@ system:
     awt5qw48:
       _id: awt5qw48
       formula: '-4'
-      target: skill.ste
+      target: skill.stealth
       type: untyped
     cvo1m7v6:
       _id: cvo1m7v6

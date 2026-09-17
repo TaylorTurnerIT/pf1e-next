@@ -1,7 +1,8 @@
 _id: UJPlPj3RUKLvmKzM
 _key: '!items!UJPlPj3RUKLvmKzM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104567
 img: systems/pf1/icons/skills/emerald_05.jpg
 name: Nature Sense
 system:
@@ -13,12 +14,12 @@ system:
     02pgkjh1:
       _id: 02pgkjh1
       formula: '2'
-      target: skill.sur
+      target: skill.survival
       type: untyped
     ghuk6l76:
       _id: ghuk6l76
       formula: '2'
-      target: skill.kna
+      target: skill.knowledge.nature
       type: untyped
   description:
     value: >-

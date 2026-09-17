@@ -1,7 +1,8 @@
 _id: qnSivemzKLBEKfn3
 _key: '!items!qnSivemzKLBEKfn3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104908
 img: icons/magic/unholy/hand-grasping-green.webp
 name: Aether Supremacy
 system:
@@ -13,7 +14,7 @@ system:
     OiVwIcqB:
       _id: OiVwIcqB
       formula: 2 + floor(@class.unlevel / 5)
-      target: skill.slt
+      target: skill.sleightOfHand
       type: untyped
   description:
     value: >-

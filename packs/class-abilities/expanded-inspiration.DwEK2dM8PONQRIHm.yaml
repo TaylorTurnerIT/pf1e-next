@@ -1,7 +1,8 @@
 _id: DwEK2dM8PONQRIHm
 _key: '!items!DwEK2dM8PONQRIHm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104309
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Expanded Inspiration
 system:
@@ -13,27 +14,27 @@ system:
     9i0VaZix:
       _id: 9i0VaZix
       formula: if(@skills.kar.rank, 1d6)
-      target: skill.pro
+      target: skill.profession
       type: untyped
     fU102pmk:
       _id: fU102pmk
       formula: if(@skills.kar.rank, 1d6)
-      target: skill.per
+      target: skill.perception
       type: untyped
     hrPkdK8Z:
       _id: hrPkdK8Z
       formula: if(@skills.kar.rank, 1d6)
-      target: skill.hea
+      target: skill.heal
       type: untyped
     irGMce2e:
       _id: irGMce2e
       formula: if(@skills.kar.rank, 1d6)
-      target: skill.dip
+      target: skill.diplomacy
       type: untyped
     voEzeWoH:
       _id: voEzeWoH
       formula: if(@skills.kar.rank, 1d6)
-      target: skill.sen
+      target: skill.senseMotive
       type: untyped
   description:
     value: >-

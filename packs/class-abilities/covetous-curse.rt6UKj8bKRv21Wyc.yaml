@@ -1,7 +1,8 @@
 _id: rt6UKj8bKRv21Wyc
 _key: '!items!rt6UKj8bKRv21Wyc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104927
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Covetous Curse
 system:
@@ -12,17 +13,17 @@ system:
     bqupe4f7:
       _id: bqupe4f7
       formula: if(gte(@class.unlevel, 5), 4)
-      target: skill.apr
+      target: skill.appraise
       type: insight
     s22762hv:
       _id: s22762hv
       formula: if(gte(@class.unlevel, 5), 4)
-      target: skill.spl
+      target: skill.spellcraft
       type: insight
     w05jp0uv:
       _id: w05jp0uv
       formula: if(gte(@class.unlevel, 5), 4)
-      target: skill.umd
+      target: skill.useMagicDevice
       type: insight
   description:
     value: >-

@@ -1,7 +1,8 @@
 _id: OVgKFw1tfetZhvM7
 _key: '!items!OVgKFw1tfetZhvM7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104478
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Inspired Rhetoric
 system:
@@ -13,17 +14,17 @@ system:
     5it01gar:
       _id: 5it01gar
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.dip
+      target: skill.diplomacy
       type: untyped
     aly8lmvw:
       _id: aly8lmvw
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.int
+      target: skill.intimidate
       type: untyped
     pr9rznkf:
       _id: pr9rznkf
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.prf
+      target: skill.perform
       type: untyped
   description:
     value: >-

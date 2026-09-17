@@ -1,7 +1,8 @@
 _id: q64PA4PuEGaqqdPM
 _key: '!items!q64PA4PuEGaqqdPM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104896
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Leap and Bound
 system:
@@ -13,7 +14,7 @@ system:
     gei58eqa:
       _id: gei58eqa
       formula: '@abilities.str.mod'
-      target: skill.acr
+      target: skill.acrobatics
       type: untyped
   description:
     value: >-

@@ -1,7 +1,8 @@
 _id: HGkzeHj4l5WGcaPV
 _key: '!items!HGkzeHj4l5WGcaPV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104364
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Charm of Wisdom
 system:
@@ -13,17 +14,17 @@ system:
     d9bhmqq4:
       _id: d9bhmqq4
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.blf
+      target: skill.bluff
       type: untyped
     kr0ejrtm:
       _id: kr0ejrtm
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.int
+      target: skill.intimidate
       type: untyped
     u3k6i3nk:
       _id: u3k6i3nk
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.dip
+      target: skill.diplomacy
       type: untyped
   description:
     value: >-

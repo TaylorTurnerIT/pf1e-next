@@ -1,7 +1,8 @@
 _id: CVyecjW52RuSAD1p
 _key: '!items!CVyecjW52RuSAD1p'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104288
 img: systems/pf1/icons/feats/alertness.jpg
 name: Eyes of the Hawk
 system:
@@ -13,7 +14,7 @@ system:
     3uyly9yt:
       _id: 3uyly9yt
       formula: max(1, floor(@class.unlevel / 2))
-      target: skill.per
+      target: skill.perception
       type: racial
   description:
     value: >-

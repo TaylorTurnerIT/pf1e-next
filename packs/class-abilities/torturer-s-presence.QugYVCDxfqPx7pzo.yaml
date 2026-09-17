@@ -1,7 +1,8 @@
 _id: QugYVCDxfqPx7pzo
 _key: '!items!QugYVCDxfqPx7pzo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104514
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Torturer's Presence
 system:
@@ -13,7 +14,7 @@ system:
     m7qcs1nc:
       _id: m7qcs1nc
       formula: '2'
-      target: skill.int
+      target: skill.intimidate
       type: untyped
   description:
     value: >-

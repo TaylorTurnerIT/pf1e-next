@@ -1,7 +1,8 @@
 _id: pR0MLt0XLQpBePa3
 _key: '!items!pR0MLt0XLQpBePa3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104883
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Underworld Inspiration
 system:
@@ -13,27 +14,27 @@ system:
     CmcY6IUl:
       _id: CmcY6IUl
       formula: if(@skills.dev.rank, 1d6)
-      target: skill.dev
+      target: skill.disableDevice
       type: untyped
     D2RhOJ0p:
       _id: D2RhOJ0p
       formula: if(@skills.blf.rank, 1d6)
-      target: skill.blf
+      target: skill.bluff
       type: untyped
     aUjwSwp4:
       _id: aUjwSwp4
       formula: if(@skills.dis.rank, 1d6)
-      target: skill.dis
+      target: skill.disguise
       type: untyped
     ftdtLUJL:
       _id: ftdtLUJL
       formula: if(@skills.int.rank, 1d6)
-      target: skill.int
+      target: skill.intimidate
       type: untyped
     wUem5ciP:
       _id: wUem5ciP
       formula: if(@skills.slt.rank, 1d6)
-      target: skill.slt
+      target: skill.sleightOfHand
       type: untyped
   description:
     value: >-

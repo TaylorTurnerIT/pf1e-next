@@ -1,7 +1,8 @@
 _id: t8IFQ5we8VFQNNsi
 _key: '!items!t8IFQ5we8VFQNNsi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104945
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Healer's Touch
 system:
@@ -29,7 +30,7 @@ system:
     k44fvj22:
       _id: k44fvj22
       formula: '4'
-      target: skill.hea
+      target: skill.heal
       type: untyped
   description:
     value: >-

@@ -1,7 +1,8 @@
 _id: saThiFWHXa3ag6rn
 _key: '!items!saThiFWHXa3ag6rn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104938
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Monkey's Paws
 system:
@@ -13,7 +14,7 @@ system:
     ljqr5lsn:
       _id: ljqr5lsn
       formula: '4'
-      target: skill.esc
+      target: skill.escapeArtist
       type: competence
     qr4fdp29:
       _id: qr4fdp29

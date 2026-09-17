@@ -1,7 +1,8 @@
 _id: YXHy6atHdR2fH6aE
 _key: '!items!YXHy6atHdR2fH6aE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104629
 img: icons/magic/water/barrier-ice-wall-snow.webp
 name: Water Supremacy
 system:
@@ -18,7 +19,7 @@ system:
     RVa7BO1Z:
       _id: RVa7BO1Z
       formula: 2 + floor(@class.unlevel / 5)
-      target: skill.swm
+      target: skill.swim
       type: enh
   description:
     value: >-

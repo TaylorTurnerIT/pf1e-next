@@ -1,7 +1,8 @@
 _id: wnb7IxOCmhk4SXzR
 _key: '!items!wnb7IxOCmhk4SXzR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104998
 img: systems/pf1/icons/skills/light_07.jpg
 name: Enchanting Smile
 system:
@@ -13,17 +14,17 @@ system:
     0szwiif8:
       _id: 0szwiif8
       formula: 2 + floor(@class.unlevel / 5)
-      target: skill.int
+      target: skill.intimidate
       type: untyped
     88fd5nrn:
       _id: 88fd5nrn
       formula: 2 + floor(@class.unlevel / 5)
-      target: skill.dip
+      target: skill.diplomacy
       type: untyped
     m2d5u906:
       _id: m2d5u906
       formula: 2 + floor(@class.unlevel / 5)
-      target: skill.blf
+      target: skill.bluff
       type: untyped
   description:
     value: >-

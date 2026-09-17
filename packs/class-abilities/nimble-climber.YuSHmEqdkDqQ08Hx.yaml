@@ -1,7 +1,8 @@
 _id: YuSHmEqdkDqQ08Hx
 _key: '!items!YuSHmEqdkDqQ08Hx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104637
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Nimble Climber
 system:
@@ -15,7 +16,7 @@ system:
     pfhlvl82:
       _id: pfhlvl82
       formula: '4'
-      target: skill.clm
+      target: skill.climb
       type: untyped
   description:
     value: >-

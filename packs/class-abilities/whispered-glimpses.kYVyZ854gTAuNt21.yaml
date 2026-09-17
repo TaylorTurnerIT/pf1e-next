@@ -1,7 +1,8 @@
 _id: kYVyZ854gTAuNt21
 _key: '!items!kYVyZ854gTAuNt21'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104813
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Whispered Glimpses
 system:
@@ -13,12 +14,12 @@ system:
     5q4616nq:
       _id: 5q4616nq
       formula: '@abilities.cha.mod - @abilities.wis.mod'
-      target: skill.per
+      target: skill.perception
       type: untyped
     wqkq7q2s:
       _id: wqkq7q2s
       formula: '@abilities.cha.mod - @abilities.wis.mod'
-      target: skill.sen
+      target: skill.senseMotive
       type: untyped
   description:
     value: >-

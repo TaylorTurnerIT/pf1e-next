@@ -1,7 +1,8 @@
 _id: nKbyztRQCU5XMbbs
 _key: '!items!nKbyztRQCU5XMbbs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104851
 img: systems/pf1/icons/skills/emerald_11.jpg
 name: Inspiration
 system:
@@ -48,62 +49,62 @@ system:
     6vxSdcuQ:
       _id: 6vxSdcuQ
       formula: if(@skills.spl.rank, 1d6)
-      target: skill.spl
+      target: skill.spellcraft
       type: untyped
     8MAsOuP7:
       _id: 8MAsOuP7
       formula: if(@skills.khi.rank, 1d6)
-      target: skill.khi
+      target: skill.knowledge.history
       type: untyped
     8V2JLhE6:
       _id: 8V2JLhE6
       formula: if(@skills.kno.rank, 1d6)
-      target: skill.kno
+      target: skill.knowledge.nobility
       type: untyped
     ALRqdayt:
       _id: ALRqdayt
       formula: if(@skills.kar.rank, 1d6)
-      target: skill.kar
+      target: skill.knowledge.arcana
       type: untyped
     HdU6YkDU:
       _id: HdU6YkDU
       formula: if(@skills.kge.rank, 1d6)
-      target: skill.kge
+      target: skill.knowledge.geography
       type: untyped
     KZWyOldy:
       _id: KZWyOldy
       formula: if(@skills.lin.rank, 1d6)
-      target: skill.lin
+      target: skill.linguistics
       type: untyped
     MB6RG3tA:
       _id: MB6RG3tA
       formula: if(@skills.kdu.rank, 1d6)
-      target: skill.kdu
+      target: skill.knowledge.dungeoneering
       type: untyped
     epxW1jw3:
       _id: epxW1jw3
       formula: if(@skills.kpl.rank, 1d6)
-      target: skill.kpl
+      target: skill.knowledge.planes
       type: untyped
     gpsQFsQ2:
       _id: gpsQFsQ2
       formula: if(@skills.klo.rank, 1d6)
-      target: skill.klo
+      target: skill.knowledge.local
       type: untyped
     hfYpzKTH:
       _id: hfYpzKTH
       formula: if(@skills.ken.rank, 1d6)
-      target: skill.ken
+      target: skill.knowledge.engineering
       type: untyped
     ly6sSoJw:
       _id: ly6sSoJw
       formula: if(@skills.kna.rank, 1d6)
-      target: skill.kna
+      target: skill.knowledge.nature
       type: untyped
     seMCylrB:
       _id: seMCylrB
       formula: if(@skills.kre.rank, 1d6)
-      target: skill.kre
+      target: skill.knowledge.religion
       type: untyped
   description:
     value: >-

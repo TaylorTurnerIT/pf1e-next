@@ -1,7 +1,8 @@
 _id: ou85mTXBHWjreUYw
 _key: '!items!ou85mTXBHWjreUYw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104873
 img: systems/pf1/icons/skills/light_07.jpg
 name: Consummate Liar
 system:
@@ -12,7 +13,7 @@ system:
     8v5u4pi6:
       _id: 8v5u4pi6
       formula: max(1, floor(@class.unlevel / 2))
-      target: skill.blf
+      target: skill.bluff
       type: untyped
   description:
     value: >-

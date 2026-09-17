@@ -1,7 +1,8 @@
 _id: hwcRSJ1KAX1boUNv
 _key: '!items!hwcRSJ1KAX1boUNv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104771
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Device Talent
 system:
@@ -13,7 +14,7 @@ system:
     EeJUDCV6:
       _id: EeJUDCV6
       formula: if(@skills.umd.rank, 1d6)
-      target: skill.umd
+      target: skill.useMagicDevice
       type: untyped
   description:
     value: >-

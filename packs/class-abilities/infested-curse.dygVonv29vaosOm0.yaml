@@ -1,7 +1,8 @@
 _id: dygVonv29vaosOm0
 _key: '!items!dygVonv29vaosOm0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104713
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Infested Curse
 system:
@@ -12,7 +13,7 @@ system:
     3oazjzuy:
       _id: 3oazjzuy
       formula: '-4'
-      target: skill.dip
+      target: skill.diplomacy
       type: untyped
   description:
     value: >-

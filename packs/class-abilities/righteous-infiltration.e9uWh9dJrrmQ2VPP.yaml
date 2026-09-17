@@ -1,7 +1,8 @@
 _id: e9uWh9dJrrmQ2VPP
 _key: '!items!e9uWh9dJrrmQ2VPP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104716
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Righteous Infiltration
 system:
@@ -13,12 +14,12 @@ system:
     5csj2oc2:
       _id: 5csj2oc2
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.int
+      target: skill.intimidate
       type: untyped
     hg0esutt:
       _id: hg0esutt
       formula: '@abilities.wis.mod - @abilities.cha.mod'
-      target: skill.blf
+      target: skill.bluff
       type: untyped
   description:
     value: >-

@@ -1,7 +1,8 @@
 _id: 783ZlVJfCgXAvAAl
 _key: '!items!783ZlVJfCgXAvAAl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104204
 folder: EYQ8xKjMHzQ1JfWe
 img: systems/pf1/icons/items/inventory/banner-green.jpg
 name: Order of the Flame
@@ -25,7 +26,7 @@ system:
       formula: >-
         if(gte(@attributes.hp.value + @attribtues.hp.temp, @attributes.hp.max),
         max(1, floor(@class.level / 2)))
-      target: skill.int
+      target: skill.intimidate
       type: untyped
   classSkills:
     - klo

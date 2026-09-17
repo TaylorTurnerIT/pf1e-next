@@ -1,7 +1,8 @@
 _id: ZFkrafAaQF4395q4
 _key: '!items!ZFkrafAaQF4395q4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104643
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Pheromones
 system:
@@ -13,17 +14,17 @@ system:
     7exsikbi:
       _id: 7exsikbi
       formula: '3'
-      target: skill.dip
+      target: skill.diplomacy
       type: competence
     d06xgjr8:
       _id: d06xgjr8
       formula: '3'
-      target: skill.int
+      target: skill.intimidate
       type: competence
     gp1x00is:
       _id: gp1x00is
       formula: '3'
-      target: skill.blf
+      target: skill.bluff
       type: competence
   description:
     value: >-

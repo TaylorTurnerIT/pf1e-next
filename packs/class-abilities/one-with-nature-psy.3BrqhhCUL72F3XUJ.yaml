@@ -1,7 +1,8 @@
 _id: 3BrqhhCUL72F3XUJ
 _key: '!items!3BrqhhCUL72F3XUJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104141
 img: icons/magic/nature/leaf-glow-maple-teal.webp
 name: One with Nature (PSY)
 system:
@@ -13,7 +14,7 @@ system:
     I3ikLYUm:
       _id: I3ikLYUm
       formula: '2'
-      target: skill.kna
+      target: skill.knowledge.nature
       type: insight
   contextNotes:
     pZvYD2wyttVJXF42:

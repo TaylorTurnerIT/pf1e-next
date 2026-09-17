@@ -1,7 +1,8 @@
 _id: CzEGD1Fv60Sa4UXe
 _key: '!items!CzEGD1Fv60Sa4UXe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104293
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Stern Gaze
 system:
@@ -13,12 +14,12 @@ system:
     9vo63x5i:
       _id: 9vo63x5i
       formula: max(1, floor(@class.unlevel / 2))
-      target: skill.int
+      target: skill.intimidate
       type: morale
     cvwe4abv:
       _id: cvwe4abv
       formula: max(1, floor(@class.unlevel / 2))
-      target: skill.sen
+      target: skill.senseMotive
       type: morale
   description:
     value: >-

@@ -1,7 +1,8 @@
 _id: ynT9mGB2KXDGEyWl
 _key: '!items!ynT9mGB2KXDGEyWl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105035
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Perfect Knowledge
 system:
@@ -18,7 +19,7 @@ system:
     ymqf93p5:
       _id: ymqf93p5
       formula: '-10'
-      target: skill.apr
+      target: skill.appraise
       type: untyped
   description:
     value: >-

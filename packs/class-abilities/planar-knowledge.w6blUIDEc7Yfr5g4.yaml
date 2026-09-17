@@ -1,7 +1,8 @@
 _id: w6blUIDEc7Yfr5g4
 _key: '!items!w6blUIDEc7Yfr5g4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104988
 img: systems/pf1/icons/spells/protect-magenta-2.jpg
 name: Planar Knowledge
 system:
@@ -13,7 +14,7 @@ system:
     36sr2mrb:
       _id: 36sr2mrb
       formula: '3'
-      target: skill.kpl
+      target: skill.knowledge.planes
       type: untyped
   description:
     value: >-

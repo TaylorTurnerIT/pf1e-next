@@ -1,7 +1,8 @@
 _id: M1IAApjVI4RUfi16
 _key: '!items!M1IAApjVI4RUfi16'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104437
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Demonic Curse
 system:
@@ -12,12 +13,12 @@ system:
     31j8jccm:
       _id: 31j8jccm
       formula: '2'
-      target: skill.blf
+      target: skill.bluff
       type: untyped
     5kfetqef:
       _id: 5kfetqef
       formula: '2'
-      target: skill.int
+      target: skill.intimidate
       type: untyped
   description:
     value: >-

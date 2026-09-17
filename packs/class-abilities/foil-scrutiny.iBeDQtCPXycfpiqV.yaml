@@ -1,7 +1,8 @@
 _id: iBeDQtCPXycfpiqV
 _key: '!items!iBeDQtCPXycfpiqV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104774
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Foil Scrutiny
 system:
@@ -13,12 +14,12 @@ system:
     c4s34q3f:
       _id: c4s34q3f
       formula: '2'
-      target: skill.dis
+      target: skill.disguise
       type: untyped
     rqb8uxvs:
       _id: rqb8uxvs
       formula: '2'
-      target: skill.blf
+      target: skill.bluff
       type: untyped
   contextNotes:
     uhvuUz4gKSA9vcaM:

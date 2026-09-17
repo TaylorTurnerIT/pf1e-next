@@ -1,7 +1,8 @@
 _id: NTfhSmNoNuQ5mBNs
 _key: '!items!NTfhSmNoNuQ5mBNs'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104463
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Flight Hex
 system:
@@ -55,7 +56,7 @@ system:
     3tAIY0re:
       _id: 3tAIY0re
       formula: '4'
-      target: skill.swm
+      target: skill.swim
       type: racial
   description:
     value: >-

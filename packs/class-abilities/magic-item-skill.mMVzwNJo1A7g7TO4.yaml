@@ -1,7 +1,8 @@
 _id: mMVzwNJo1A7g7TO4
 _key: '!items!mMVzwNJo1A7g7TO4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104837
 img: systems/pf1/icons/items/equipment/belt-gems.jpg
 name: Magic Item Skill
 system:
@@ -13,7 +14,7 @@ system:
     4zwj3q9h:
       _id: 4zwj3q9h
       formula: floor(@class.unlevel / 2)
-      target: skill.umd
+      target: skill.useMagicDevice
       type: untyped
   description:
     value: >-
