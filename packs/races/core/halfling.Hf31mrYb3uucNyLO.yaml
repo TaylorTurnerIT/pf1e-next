@@ -1,7 +1,8 @@
 _id: Hf31mrYb3uucNyLO
 _key: '!items!Hf31mrYb3uucNyLO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102546
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/halfling.png
 name: Halfling
@@ -15,12 +16,12 @@ system:
     6mozrq07:
       _id: 6mozrq07
       formula: '2'
-      target: skill.acr
+      target: skill.acrobatics
       type: racial
     6nb88ge9:
       _id: 6nb88ge9
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     6qmpu6j7:
       _id: 6qmpu6j7
@@ -30,7 +31,7 @@ system:
     86l4gjk2:
       _id: 86l4gjk2
       formula: '2'
-      target: skill.clm
+      target: skill.climb
       type: racial
     b17x28cb:
       _id: b17x28cb

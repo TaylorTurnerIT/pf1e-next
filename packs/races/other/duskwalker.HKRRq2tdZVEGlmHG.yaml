@@ -1,7 +1,8 @@
 _id: HKRRq2tdZVEGlmHG
 _key: '!items!HKRRq2tdZVEGlmHG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102546
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/unholy/silhouette-light-fire-blue.webp
 name: Duskwalker
@@ -20,7 +21,7 @@ system:
     ekugc8zo:
       _id: ekugc8zo
       formula: '2'
-      target: skill.hea
+      target: skill.heal
       type: racial
     wahtpdue:
       _id: wahtpdue
@@ -30,7 +31,7 @@ system:
     zkucmlpj:
       _id: zkucmlpj
       formula: '2'
-      target: skill.kre
+      target: skill.knowledge.religion
       type: racial
   contextNotes:
     mYu0M38jxVr7rsoY:

@@ -1,7 +1,8 @@
 _id: Vaf5bV3wpk24pVt2
 _key: '!items!Vaf5bV3wpk24pVt2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102554
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/magical/spirit-poison-smoke-green.webp
 name: Wayang
@@ -10,7 +11,7 @@ system:
     a3l1q806:
       _id: a3l1q806
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     dnn8w6nf:
       _id: dnn8w6nf
@@ -25,7 +26,7 @@ system:
     kz22ktho:
       _id: kz22ktho
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     vuwuhqxe:
       _id: vuwuhqxe

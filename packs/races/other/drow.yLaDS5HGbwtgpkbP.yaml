@@ -1,7 +1,8 @@
 _id: yLaDS5HGbwtgpkbP
 _key: '!items!yLaDS5HGbwtgpkbP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102567
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/control/mouth-smile-deception-purple.webp
 name: Drow
@@ -10,7 +11,7 @@ system:
     bxulps2r:
       _id: bxulps2r
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     ehmqmvuj:
       _id: ehmqmvuj

@@ -1,7 +1,8 @@
 _id: QKrRHanuWwD4pu8Q
 _key: '!items!QKrRHanuWwD4pu8Q'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102552
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/abilities/tail-swipe-green.webp
 name: Ganzi
@@ -20,7 +21,7 @@ system:
     fd8wyhkr:
       _id: fd8wyhkr
       formula: '2'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     lndm8a6h:
       _id: lndm8a6h
@@ -30,7 +31,7 @@ system:
     ozblcz4r:
       _id: ozblcz4r
       formula: '2'
-      target: skill.sur
+      target: skill.survival
       type: racial
   creatureSubtypes:
     - native

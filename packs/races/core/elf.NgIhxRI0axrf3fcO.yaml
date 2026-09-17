@@ -1,7 +1,8 @@
 _id: NgIhxRI0axrf3fcO
 _key: '!items!NgIhxRI0axrf3fcO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102551
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/elf.png
 name: Elf
@@ -20,7 +21,7 @@ system:
     lnd988z2:
       _id: lnd988z2
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     p8v0lhdq:
       _id: p8v0lhdq

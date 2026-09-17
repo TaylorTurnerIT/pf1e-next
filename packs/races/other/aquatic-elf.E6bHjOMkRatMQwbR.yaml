@@ -1,7 +1,8 @@
 _id: E6bHjOMkRatMQwbR
 _key: '!items!E6bHjOMkRatMQwbR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102544
 folder: CWHsfTdEmZohUkw1
 img: icons/equipment/neck/necklace-shells-blue.webp
 name: Aquatic Elf
@@ -20,7 +21,7 @@ system:
     o7kdiuy3:
       _id: o7kdiuy3
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     obj2d77u:
       _id: obj2d77u

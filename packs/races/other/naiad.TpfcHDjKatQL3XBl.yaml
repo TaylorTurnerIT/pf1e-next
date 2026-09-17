@@ -1,7 +1,8 @@
 _id: TpfcHDjKatQL3XBl
 _key: '!items!TpfcHDjKatQL3XBl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102553
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/undine.png
 name: Naiad
@@ -20,7 +21,7 @@ system:
     gqwxa482:
       _id: gqwxa482
       formula: '2'
-      target: skill.kna
+      target: skill.knowledge.nature
       type: racial
     i9kvjysr:
       _id: i9kvjysr
@@ -30,7 +31,7 @@ system:
     kzstkfv6:
       _id: kzstkfv6
       formula: '2'
-      target: skill.han
+      target: skill.handleAnimal
       type: racial
   classSkills:
     - swm

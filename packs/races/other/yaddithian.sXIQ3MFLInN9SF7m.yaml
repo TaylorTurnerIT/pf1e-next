@@ -1,7 +1,8 @@
 _id: sXIQ3MFLInN9SF7m
 _key: '!items!sXIQ3MFLInN9SF7m'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102566
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/lizard-single-slit-pink.webp
 name: Yaddithian
@@ -10,7 +11,7 @@ system:
     49umhs7d:
       _id: 49umhs7d
       formula: '2'
-      target: skill.spl
+      target: skill.spellcraft
       type: racial
     6099nxwc:
       _id: 6099nxwc

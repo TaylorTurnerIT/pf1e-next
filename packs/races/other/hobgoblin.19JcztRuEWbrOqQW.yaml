@@ -1,7 +1,8 @@
 _id: 19JcztRuEWbrOqQW
 _key: '!items!19JcztRuEWbrOqQW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102540
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/hobgoblin.png
 name: Hobgoblin
@@ -15,7 +16,7 @@ system:
     dagzjjxj:
       _id: dagzjjxj
       formula: '4'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     z86txpa0:
       _id: z86txpa0

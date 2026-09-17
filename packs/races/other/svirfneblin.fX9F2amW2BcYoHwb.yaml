@@ -1,7 +1,8 @@
 _id: fX9F2amW2BcYoHwb
 _key: '!items!fX9F2amW2BcYoHwb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102561
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/defensive/illusion-evasion-echo-purple.webp
 name: Svirfneblin
@@ -30,7 +31,7 @@ system:
     lh8ng90w:
       _id: lh8ng90w
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     lmlhmhnf:
       _id: lmlhmhnf
@@ -40,7 +41,7 @@ system:
     mdq62a5v:
       _id: mdq62a5v
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     mps9kvp4:
       _id: mps9kvp4
@@ -50,7 +51,7 @@ system:
     x6v17a68:
       _id: x6v17a68
       formula: '2'
-      target: skill.crf
+      target: skill.craft
       type: racial
   contextNotes:
     4iFw5YUoeTZycth2:

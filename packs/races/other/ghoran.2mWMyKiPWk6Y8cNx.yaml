@@ -1,7 +1,8 @@
 _id: 2mWMyKiPWk6Y8cNx
 _key: '!items!2mWMyKiPWk6Y8cNx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102540
 folder: CWHsfTdEmZohUkw1
 img: icons/equipment/head/mask-wooden-feathered-blue.webp
 name: Ghoran
@@ -15,7 +16,7 @@ system:
     ltl3eis4:
       _id: ltl3eis4
       formula: '-2'
-      target: skill.esc
+      target: skill.escapeArtist
       type: untyped
     pl925bl1:
       _id: pl925bl1

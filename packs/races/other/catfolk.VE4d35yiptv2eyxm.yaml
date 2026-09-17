@@ -1,7 +1,8 @@
 _id: VE4d35yiptv2eyxm
 _key: '!items!VE4d35yiptv2eyxm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102553
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/catfolk.png
 name: Catfolk
@@ -10,12 +11,12 @@ system:
     0bql08qy:
       _id: 0bql08qy
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     7iaauwn5:
       _id: 7iaauwn5
       formula: '2'
-      target: skill.sur
+      target: skill.survival
       type: racial
     m51krrlr:
       _id: m51krrlr
@@ -35,7 +36,7 @@ system:
     ws2l9scc:
       _id: ws2l9scc
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
   creatureSubtypes:
     - catfolk

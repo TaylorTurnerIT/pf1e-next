@@ -1,7 +1,8 @@
 _id: Yder5QR51sDl5X0n
 _key: '!items!Yder5QR51sDl5X0n'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102555
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/death/skull-poison-green.webp
 name: Vishkanya
@@ -20,7 +21,7 @@ system:
     9iowpafm:
       _id: 9iowpafm
       formula: '2'
-      target: skill.esc
+      target: skill.escapeArtist
       type: racial
     c3y75ote:
       _id: c3y75ote
@@ -30,12 +31,12 @@ system:
     j0tktahs:
       _id: j0tktahs
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     pnymvcvo:
       _id: pnymvcvo
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
   contextNotes:
     0jbsRe20xOksk9E3:

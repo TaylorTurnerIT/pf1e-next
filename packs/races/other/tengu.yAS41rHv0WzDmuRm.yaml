@@ -1,7 +1,8 @@
 _id: yAS41rHv0WzDmuRm
 _key: '!items!yAS41rHv0WzDmuRm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102566
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/tengu.png
 name: Tengu
@@ -10,17 +11,17 @@ system:
     93w1k7bi:
       _id: 93w1k7bi
       formula: '4'
-      target: skill.lin
+      target: skill.linguistics
       type: racial
     f1djrvlm:
       _id: f1djrvlm
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     gkm4n4er:
       _id: gkm4n4er
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     i834vuey:
       _id: i834vuey

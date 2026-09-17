@@ -1,7 +1,8 @@
 _id: puKk997wHX3kIRkR
 _key: '!items!puKk997wHX3kIRkR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102564
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/death/mouth-bite-fangs-vampire.webp
 name: Dhampir
@@ -25,12 +26,12 @@ system:
     rdnznait:
       _id: rdnznait
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     wscus995:
       _id: wscus995
       formula: '2'
-      target: skill.blf
+      target: skill.bluff
       type: racial
   creatureSubtypes:
     - Dhampir

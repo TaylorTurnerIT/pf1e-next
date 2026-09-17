@@ -1,7 +1,8 @@
 _id: Lt4ZP5GCinGvTfnF
 _key: '!items!Lt4ZP5GCinGvTfnF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102549
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/ice_14.jpg
 name: Grindylow
@@ -30,7 +31,7 @@ system:
     qjb8ge5v:
       _id: qjb8ge5v
       formula: '4'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     xwm8tpf0:
       _id: xwm8tpf0

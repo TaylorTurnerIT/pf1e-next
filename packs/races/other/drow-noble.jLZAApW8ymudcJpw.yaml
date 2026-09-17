@@ -1,7 +1,8 @@
 _id: jLZAApW8ymudcJpw
 _key: '!items!jLZAApW8ymudcJpw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102562
 folder: CWHsfTdEmZohUkw1
 img: icons/equipment/finger/ring-crown-silver-blue.webp
 name: Drow Noble
@@ -41,7 +42,7 @@ system:
     x6at6cfs:
       _id: x6at6cfs
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
   contextNotes:
     mkW6YNkvh8tP5pjG:

@@ -1,7 +1,8 @@
 _id: rAKaCt6BW3rVv2kN
 _key: '!items!rAKaCt6BW3rVv2kN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102565
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/ratfolk.png
 name: Ratfolk
@@ -20,7 +21,7 @@ system:
     mzep19d6:
       _id: mzep19d6
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     sxncfc1l:
       _id: sxncfc1l
@@ -30,7 +31,7 @@ system:
     vicbo7b0:
       _id: vicbo7b0
       formula: '2'
-      target: skill.umd
+      target: skill.useMagicDevice
       type: racial
   contextNotes:
     uRn6axOUD4eREzjV:

@@ -1,7 +1,8 @@
 _id: bOv30pyHB1gFbSTj
 _key: '!items!bOv30pyHB1gFbSTj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102558
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/goblin.png
 name: Goblin
@@ -10,7 +11,7 @@ system:
     14eh0np3:
       _id: 14eh0np3
       formula: '4'
-      target: skill.rid
+      target: skill.ride
       type: racial
     63pz2x98:
       _id: 63pz2x98
@@ -25,7 +26,7 @@ system:
     j4ihktq6:
       _id: j4ihktq6
       formula: '4'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     vsuh90d7:
       _id: vsuh90d7

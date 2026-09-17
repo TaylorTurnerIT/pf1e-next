@@ -1,7 +1,8 @@
 _id: 9Fe6mDt0oP52m6Jl
 _key: '!items!9Fe6mDt0oP52m6Jl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102544
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/android.png
 name: Android
@@ -10,7 +11,7 @@ system:
     0jdv2k33:
       _id: 0jdv2k33
       formula: '-4'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     3pg0ijk0:
       _id: 3pg0ijk0
@@ -30,7 +31,7 @@ system:
     ivu3rr3d:
       _id: ivu3rr3d
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
   contextNotes:
     TzgS8YcwakYLzjg2:

@@ -1,7 +1,8 @@
 _id: aCyDEyMB5PKJAuTi
 _key: '!items!aCyDEyMB5PKJAuTi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102557
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/affliction_24.jpg
 name: Monkey Goblin
@@ -20,7 +21,7 @@ system:
     82s9ccrc:
       _id: 82s9ccrc
       formula: '2'
-      target: skill.acr
+      target: skill.acrobatics
       type: racial
     fazi52ji:
       _id: fazi52ji
@@ -30,7 +31,7 @@ system:
     ib43m387:
       _id: ib43m387
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
   contextNotes:
     iIhj5qBeWEGum4OA:

@@ -1,7 +1,8 @@
 _id: FHY3oIk5zSOFncJH
 _key: '!items!FHY3oIk5zSOFncJH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102545
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/aasimar.png
 name: Aasimar
@@ -15,7 +16,7 @@ system:
     9nqnt98u:
       _id: 9nqnt98u
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     9znnwx5o:
       _id: 9znnwx5o
@@ -25,7 +26,7 @@ system:
     z8dsccn8:
       _id: z8dsccn8
       formula: '2'
-      target: skill.dip
+      target: skill.diplomacy
       type: racial
   creatureSubtypes:
     - native

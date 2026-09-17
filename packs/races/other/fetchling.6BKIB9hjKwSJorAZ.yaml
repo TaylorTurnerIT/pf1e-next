@@ -1,7 +1,8 @@
 _id: 6BKIB9hjKwSJorAZ
 _key: '!items!6BKIB9hjKwSJorAZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102542
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/humanoid-single-yellow.webp
 name: Fetchling
@@ -25,12 +26,12 @@ system:
     l2mufbwp:
       _id: l2mufbwp
       formula: '2'
-      target: skill.kpl
+      target: skill.knowledge.planes
       type: racial
     yvqkfcm7:
       _id: yvqkfcm7
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
   creatureSubtypes:
     - native

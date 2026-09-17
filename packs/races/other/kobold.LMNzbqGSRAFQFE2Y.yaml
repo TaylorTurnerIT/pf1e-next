@@ -1,7 +1,8 @@
 _id: LMNzbqGSRAFQFE2Y
 _key: '!items!LMNzbqGSRAFQFE2Y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102548
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/abilities/dragon-breath-purple.webp
 name: Kobold
@@ -20,7 +21,7 @@ system:
     fga20oov:
       _id: fga20oov
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     i9wnlal9:
       _id: i9wnlal9

@@ -1,7 +1,8 @@
 _id: cCepRrfH5SalFfT4
 _key: '!items!cCepRrfH5SalFfT4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102559
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/half-elf.png
 name: Half-Elf
@@ -10,7 +11,7 @@ system:
     wjk0uteq:
       _id: wjk0uteq
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     zrxwn12v:
       _id: zrxwn12v

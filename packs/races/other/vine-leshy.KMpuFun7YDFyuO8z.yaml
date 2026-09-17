@@ -1,7 +1,8 @@
 _id: KMpuFun7YDFyuO8z
 _key: '!items!KMpuFun7YDFyuO8z'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102548
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/nature/root-vine-hand-strike.webp
 name: Vine Leshy
@@ -20,7 +21,7 @@ system:
     wn3kbi6a:
       _id: wn3kbi6a
       formula: '2'
-      target: skill.clm
+      target: skill.climb
       type: racial
     xw6taysh:
       _id: xw6taysh

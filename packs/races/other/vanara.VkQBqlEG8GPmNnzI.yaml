@@ -1,7 +1,8 @@
 _id: VkQBqlEG8GPmNnzI
 _key: '!items!VkQBqlEG8GPmNnzI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102554
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/vanara.png
 name: Vanara
@@ -15,7 +16,7 @@ system:
     7q8uzkbe:
       _id: 7q8uzkbe
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     84gehggt:
       _id: 84gehggt
@@ -25,7 +26,7 @@ system:
     cmax7suv:
       _id: cmax7suv
       formula: '2'
-      target: skill.acr
+      target: skill.acrobatics
       type: racial
     v9u9lwzn:
       _id: v9u9lwzn

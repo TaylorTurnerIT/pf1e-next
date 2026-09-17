@@ -1,7 +1,8 @@
 _id: efwHEwjvL9Z94MJI
 _key: '!items!efwHEwjvL9Z94MJI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102560
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/gnome.png
 name: Gnome
@@ -15,7 +16,7 @@ system:
     cssv57sq:
       _id: cssv57sq
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     kezkn3k4:
       _id: kezkn3k4

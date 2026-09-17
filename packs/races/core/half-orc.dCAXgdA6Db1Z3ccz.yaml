@@ -1,7 +1,8 @@
 _id: dCAXgdA6Db1Z3ccz
 _key: '!items!dCAXgdA6Db1Z3ccz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102559
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/half-orc.png
 name: Half-Orc
@@ -10,7 +11,7 @@ system:
     iez8nkey:
       _id: iez8nkey
       formula: '2'
-      target: skill.int
+      target: skill.intimidate
       type: racial
   creatureSubtypes:
     - human
