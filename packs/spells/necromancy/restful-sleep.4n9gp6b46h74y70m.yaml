@@ -17,9 +17,6 @@ system:
         unchained:
           cost: 10
           type: minute
-      areaTemplate:
-        size: '15'
-        type: circle
       duration:
         units: spec
         value: 8 hours or 24 hours; see text
@@ -33,6 +30,9 @@ system:
       sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     material: true
     somatic: true

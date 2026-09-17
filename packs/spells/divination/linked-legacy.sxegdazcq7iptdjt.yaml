@@ -26,6 +26,9 @@ system:
         value: >-
           two willing creatures plus another creature per 6 levels, no two of
           which can be more than 30 feet apart
+      targets:
+        limit: 2 + floor(@cl / 6)
+        spacing: '30'
   components:
     somatic: true
     verbal: true

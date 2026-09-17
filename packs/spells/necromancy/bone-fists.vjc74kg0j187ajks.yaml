@@ -26,6 +26,9 @@ system:
       sort: 0
       target:
         value: 1 creature/level, no two of which can be more than 30 feet apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     material: true
     somatic: true

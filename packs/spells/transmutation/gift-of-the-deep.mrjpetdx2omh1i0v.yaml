@@ -32,6 +32,9 @@ system:
         value: >-
           one non-mutated sahuagin/level, no two of which can be more than 30
           ft. apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     divineFocus: 1
     somatic: true

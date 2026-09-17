@@ -15,14 +15,25 @@ system:
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: 3d10
+            types:
+              - sonic
       duration:
         units: inst
       name: Use
+      notes:
+        effect:
+          - '@Condition[deaf;duration=1d6]'
       range:
         units: close
       sort: 0
       target:
         value: up to 3 creatures, no two of which can be more than 30 ft. apart
+      targets:
+        limit: '3'
+        spacing: '30'
   components:
     somatic: true
     verbal: true

@@ -28,6 +28,8 @@ system:
       sort: 0
       target:
         value: One or more creatures, no two of which can be more than 30 ft. apart
+      targets:
+        spacing: '30'
   components:
     verbal: true
   description:

@@ -8,6 +8,34 @@ img: icons/magic/control/silhouette-hold-beam-blue.webp
 name: Martyr's Last Blessing
 system:
   actions:
+    3yHJ0WFcspiFSPku:
+      _id: 3yHJ0WFcspiFSPku
+      actionType: heal
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      alwaysUsable: true
+      damage:
+        parts:
+          - formula: 1d8 + min(25, @cl)
+            types:
+              - positive
+      duration:
+        units: inst
+      name: Eruption
+      range:
+        units: personal
+      save:
+        harmless: true
+      sort: 100000
+      targets:
+        disposition: friendly
+        limit: '@cl'
+        spacing: '30'
+      uses:
+        cost: '0'
+        spellPointCost: '0'
     n5856v8lz6nn5hwd:
       _id: n5856v8lz6nn5hwd
       actionType: heal
@@ -30,6 +58,10 @@ system:
         value: >-
           you and one ally/level, no two of which can be more than 30 ft. apart
           (see text)
+      targets:
+        enabled: false
+        limit: '@cl'
+        spacing: '30'
   components:
     divineFocus: 1
     somatic: true
@@ -40,10 +72,11 @@ system:
       <p>You charge your body with healing energy, which erupts from you if you
       are dying or are killed before 1 hour per level has passed. If you're
       brought below 0 hit points or killed (including by effects that kill
-      without dealing damage, such as <i>phantasmal killer</i> and <i>power
-      word</i> kill), the eruption of healing energy acts as <i>mass cure light
-      wounds</i> on allies (other than you). Allies with the fewest Hit Dice are
-      affected first. Among allies with equal HD, those closest to you are
+      without dealing damage, such as <em>phantasmal killer</em> and <em>power
+      word</em> kill), the eruption of healing energy acts as
+      <em>@UUID[Compendium.pf1.spells.Item.ejk08uk2e3h5eg3a]{mass cure light
+      wounds}</em> on allies (other than you). Allies with the fewest Hit Dice
+      are affected first. Among allies with equal HD, those closest to you are
       affected first. If the duration ends, the stored healing energy dissipates
       with no effect.</p>
   learnedAt:

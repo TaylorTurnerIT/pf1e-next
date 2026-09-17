@@ -62,6 +62,8 @@ system:
       sort: 0
       target:
         value: living creatures, no two of which can be more than 60 ft. apart
+      targets:
+        spacing: '60'
   components:
     divineFocus: 2
     material: true

@@ -29,6 +29,8 @@ system:
         value: >-
           one or more extraplanar creatures, no two of which can be more than 30
           ft. apart
+      targets:
+        spacing: '30'
   components:
     focus: true
     somatic: true

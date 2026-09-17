@@ -26,6 +26,8 @@ system:
       sort: 0
       target:
         value: one creature/level, no two of which can be more than 20 ft. apart
+      targets:
+        spacing: '20'
   components:
     somatic: true
     verbal: true

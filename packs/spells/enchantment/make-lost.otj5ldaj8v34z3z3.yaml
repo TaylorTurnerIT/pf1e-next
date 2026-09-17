@@ -16,9 +16,6 @@ system:
         unchained:
           cost: 3
           type: action
-      areaTemplate:
-        size: '15'
-        type: circle
       duration:
         units: inst
       name: Use
@@ -30,6 +27,9 @@ system:
       sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     somatic: true
     verbal: true
@@ -37,9 +37,9 @@ system:
     summary: Make the targets become lost.
     value: >-
       <p>You strip the targets of their senses of direction and recent memories
-      of travel. They immediately forget the route they  took in the last hour
+      of travel. They immediately forget the route they took in the last hour
       (but not details of encounters along the way) and become lost
-      (<i>Pathfinder RPG Core Rulebook</i> 424).</p>
+      (@Source[CRB;pages=424]).</p>
   descriptors:
     - mindAffecting
   learnedAt:

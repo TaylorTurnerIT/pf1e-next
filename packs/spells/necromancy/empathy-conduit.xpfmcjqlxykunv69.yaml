@@ -30,6 +30,9 @@ system:
         value: >-
           an animal companion, familiar, or other bonded creature and its master
           (which may be no more than 30 ft. apart)
+      targets:
+        limit: '2'
+        spacing: '30'
   components:
     focus: true
     somatic: true

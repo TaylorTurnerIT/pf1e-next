@@ -29,6 +29,9 @@ system:
         value: >-
           one Medium creatures or smaller drowning creature/level, no two of
           which can be more than 20 ft. apart
+      targets:
+        limit: '@cl'
+        spacing: '20'
   components:
     verbal: true
   description:

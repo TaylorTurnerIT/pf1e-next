@@ -39,6 +39,9 @@ system:
       sort: 0
       target:
         value: up to five creatures, no two of which can be more than 15 ft. apart
+      targets:
+        limit: min(ceil(@cl / 2), 5)
+        spacing: '15'
   components:
     somatic: true
     verbal: true

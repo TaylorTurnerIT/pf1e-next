@@ -30,6 +30,8 @@ system:
         value: >-
           multiple objects totaling up to 1 cubic ft./level, no two of which can
           be more than 30 ft. apart
+      targets:
+        spacing: '30'
   components:
     material: true
     verbal: true

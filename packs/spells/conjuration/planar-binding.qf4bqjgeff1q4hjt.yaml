@@ -30,6 +30,9 @@ system:
         value: >-
           up to three elementals or outsiders, totaling no more than 12 HD, no
           two of which can be more than 30 ft. apart when they appear
+      targets:
+        limit: '3'
+        spacing: '30'
   components:
     somatic: true
     verbal: true

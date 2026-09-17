@@ -30,6 +30,8 @@ system:
         value: >-
           up to 2 HD/level of undead creatures, no two of which can be more than
           30 ft. apart
+      targets:
+        spacing: '30'
   components:
     material: true
     somatic: true

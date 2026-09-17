@@ -30,6 +30,9 @@ system:
         value: >-
           one mindless undead creature/level, no two of which can be more than
           30 ft. apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     somatic: true
     verbal: true

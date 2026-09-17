@@ -29,6 +29,9 @@ system:
       sort: 0
       target:
         value: one creature/4 levels, no two of which can be more than 30 ft. apart
+      targets:
+        limit: floor(@cl / 4)
+        spacing: '30'
   components:
     somatic: true
     verbal: true

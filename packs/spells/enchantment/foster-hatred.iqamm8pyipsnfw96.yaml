@@ -31,6 +31,8 @@ system:
         value: >-
           any number of living creatures, no two of which can be more than 30
           ft. apart
+      targets:
+        spacing: '30'
   components:
     divineFocus: 1
     somatic: true

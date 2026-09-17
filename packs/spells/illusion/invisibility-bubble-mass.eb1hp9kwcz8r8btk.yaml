@@ -17,12 +17,6 @@ system:
           cost: 2
           type: action
       area: 10-ft.-radius emanation centered on the touched creature's space
-      areaTemplate:
-        expansion: emanation
-        origin:
-          center: true
-        size: '90'
-        type: circle
       duration:
         dismiss: true
         units: minute
@@ -39,6 +33,8 @@ system:
         value: >-
           any number of creatures, no two of which can be more than 180 ft.
           apart
+      targets:
+        spacing: '180'
   components:
     material: true
     somatic: true

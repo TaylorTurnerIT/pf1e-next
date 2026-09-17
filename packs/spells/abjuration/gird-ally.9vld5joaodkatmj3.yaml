@@ -27,6 +27,10 @@ system:
         value: >-
           one summoned creature you control/level, no two of which can be more
           than 30 ft. apart
+      targets:
+        disposition: friendly
+        limit: '@cl'
+        spacing: '30'
   components:
     somatic: true
     verbal: true

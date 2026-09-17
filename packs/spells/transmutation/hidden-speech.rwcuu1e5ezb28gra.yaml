@@ -32,6 +32,9 @@ system:
         value: >-
           you plus one creature/level, no two of which can be more than 30 ft.
           apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     divineFocus: 2
     material: true

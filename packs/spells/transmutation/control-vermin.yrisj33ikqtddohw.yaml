@@ -30,6 +30,8 @@ system:
         value: >-
           up to 1 HD/level of vermin, no two of which can be more than 30 ft.
           apart
+      targets:
+        spacing: '30'
   components:
     divineFocus: 2
     material: true

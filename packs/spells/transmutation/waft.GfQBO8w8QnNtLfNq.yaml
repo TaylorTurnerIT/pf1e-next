@@ -30,6 +30,9 @@ system:
         value: >-
           up to one creature per 2 levels, no two of which can be more than 30
           ft. apart
+      targets:
+        limit: floor(@cl / 2)
+        spacing: '30'
   components:
     material: true
     somatic: true

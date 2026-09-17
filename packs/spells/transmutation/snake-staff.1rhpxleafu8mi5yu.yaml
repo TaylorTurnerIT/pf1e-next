@@ -30,6 +30,9 @@ system:
         value: >-
           1 or more pieces of wood, no two of which can be more than 30 ft.
           apart
+      targets:
+        enabled: false
+        spacing: '30'
   components:
     material: true
     somatic: true

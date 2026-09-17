@@ -30,6 +30,9 @@ system:
         value: >-
           one Medium or smaller freefalling object or creature/level, no two of
           which may be more than 20 ft. apart
+      targets:
+        limit: '@cl'
+        spacing: '20'
   components:
     verbal: true
   description:

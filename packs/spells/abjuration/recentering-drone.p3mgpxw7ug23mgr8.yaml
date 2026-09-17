@@ -30,6 +30,9 @@ system:
       sort: 0
       target:
         value: one creature/2 levels (no two of which may be more than 30 ft. apart)
+      targets:
+        limit: floor(@cl / 2)
+        spacing: '30'
   components:
     divineFocus: 1
     somatic: true

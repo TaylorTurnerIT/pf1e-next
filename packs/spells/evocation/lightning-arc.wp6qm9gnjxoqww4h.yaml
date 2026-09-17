@@ -27,6 +27,9 @@ system:
       sort: 0
       target:
         value: two creatures or objects which must be no more than 60 ft. apart
+      targets:
+        limit: '2'
+        spacing: '60'
   components:
     material: true
     somatic: true

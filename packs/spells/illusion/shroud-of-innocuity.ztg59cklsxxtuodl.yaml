@@ -30,6 +30,9 @@ system:
         value: >-
           one willing creature plus one/2 caster levels, no two of which can be
           more than 30 ft. apart
+      targets:
+        limit: 1 + floor(@cl / 2)
+        spacing: '30'
   components:
     somatic: true
     verbal: true

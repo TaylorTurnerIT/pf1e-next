@@ -30,6 +30,9 @@ system:
         value: >-
           1 or more living creatures/level, no two of which may be more than 30
           feet apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     somatic: true
     verbal: true

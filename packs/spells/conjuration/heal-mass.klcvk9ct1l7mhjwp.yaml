@@ -16,9 +16,6 @@ system:
         unchained:
           cost: 2
           type: action
-      areaTemplate:
-        size: '30'
-        type: circle
       damage:
         parts:
           - formula: min(250, @cl * 10)
@@ -36,6 +33,8 @@ system:
       sort: 0
       target:
         value: one or more creatures, no two of which can be more than 30 ft. apart
+      targets:
+        spacing: '30'
   components:
     somatic: true
     verbal: true

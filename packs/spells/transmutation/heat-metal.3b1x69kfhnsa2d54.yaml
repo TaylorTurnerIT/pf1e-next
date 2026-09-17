@@ -31,6 +31,9 @@ system:
           metal equipment of one creature per two levels, no two of which can be
           more than 30 ft. apart; or 25 lbs. of metal/level, all of which must
           be within a 30-ft. circle
+      targets:
+        limit: floor(@cl / 2)
+        spacing: '30'
   components:
     divineFocus: 1
     somatic: true

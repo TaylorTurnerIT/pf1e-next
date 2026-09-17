@@ -26,6 +26,9 @@ system:
         value: >-
           one willing living creature per three levels, no two of which may be
           more than 30 ft. apart.
+      targets:
+        limit: floor(@cl / 3)
+        spacing: '30'
   components:
     material: true
     somatic: true

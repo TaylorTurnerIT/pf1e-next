@@ -30,6 +30,9 @@ system:
         value: >-
           one creature and her animal companion, familiar, or other bonded
           creature (which may be no more than 30 ft. apart)
+      targets:
+        limit: '2'
+        spacing: '30'
   components:
     somatic: true
     verbal: true

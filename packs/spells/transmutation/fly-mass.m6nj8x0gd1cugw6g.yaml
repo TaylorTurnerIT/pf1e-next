@@ -16,9 +16,6 @@ system:
         unchained:
           cost: 2
           type: action
-      areaTemplate:
-        size: '15'
-        type: circle
       duration:
         units: minute
         value: 10 * @cl
@@ -32,6 +29,9 @@ system:
       sort: 0
       target:
         value: one creature/level, no two of which can be more than 30 ft. apart
+      targets:
+        limit: '@cl'
+        spacing: '30'
   components:
     focus: true
     somatic: true

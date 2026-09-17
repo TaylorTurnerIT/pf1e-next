@@ -29,6 +29,8 @@ system:
       sort: 0
       target:
         value: one weapon/level, no two of which can be more than 20 ft. apart
+      targets:
+        spacing: '20'
   components:
     divineFocus: 1
     verbal: true

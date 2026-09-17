@@ -26,6 +26,9 @@ system:
         value: >-
           you plus one willing creature/3 levels, no two of which can be more
           than 30 ft. apart
+      targets:
+        limit: floor(@cl / 3)
+        spacing: '30'
   components:
     divineFocus: 1
     somatic: true
