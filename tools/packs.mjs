@@ -507,6 +507,9 @@ const ALLOWED_CORE_FIELDS = {
     "displayRoll",
     "formula",
   ])),
+  Macro: new Set(/** @type {const} */ ([
+    "command",
+  ])),
 };
 
 function getAllowedCoreFields(entry, documentName) {
