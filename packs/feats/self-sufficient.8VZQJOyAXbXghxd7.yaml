@@ -1,7 +1,8 @@
 _id: 8VZQJOyAXbXghxd7
 _key: '!items!8VZQJOyAXbXghxd7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300230
 img: systems/pf1/icons/skills/green_32.jpg
 name: Self-Sufficient
 system:
@@ -9,12 +10,12 @@ system:
     itrf3f4h:
       _id: itrf3f4h
       formula: 2 + if(gte(@skills.hea.ranks, 10), 2)
-      target: skill.hea
+      target: skill.heal
       type: untyped
     ph7lqkbj:
       _id: ph7lqkbj
       formula: 2 + if(gte(@skills.sur.ranks, 10), 2)
-      target: skill.sur
+      target: skill.survival
       type: untyped
   description:
     summary: +2 bonus on Heal and Survival checks

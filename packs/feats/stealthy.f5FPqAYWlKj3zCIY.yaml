@@ -1,7 +1,8 @@
 _id: f5FPqAYWlKj3zCIY
 _key: '!items!f5FPqAYWlKj3zCIY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300276
 img: systems/pf1/icons/feats/stealthy.jpg
 name: Stealthy
 system:
@@ -9,12 +10,12 @@ system:
     r8iwxuq0:
       _id: r8iwxuq0
       formula: 2 + if(gte(@skills.esc.rank, 10), 2)
-      target: skill.esc
+      target: skill.escapeArtist
       type: untyped
     sij49210:
       _id: sij49210
       formula: 2 + if(gte(@skills.ste.rank, 10), 2)
-      target: skill.ste
+      target: skill.stealth
       type: untyped
   description:
     summary: +2 bonus on Escape Artist and Stealth checks

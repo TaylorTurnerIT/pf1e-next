@@ -1,7 +1,8 @@
 _id: CLSsMyNmdcNAOUKC
 _key: '!items!CLSsMyNmdcNAOUKC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300236
 img: systems/pf1/icons/feats/magical-aptitude.jpg
 name: Magical Aptitude
 system:
@@ -9,12 +10,12 @@ system:
     6inqws2o:
       _id: 6inqws2o
       formula: 2 + if(gte(@skills.umd.rank, 10), 2)
-      target: skill.umd
+      target: skill.useMagicDevice
       type: untyped
     eo8ln916:
       _id: eo8ln916
       formula: 2 + if(gte(@skills.spl.rank, 10), 2)
-      target: skill.spl
+      target: skill.spellcraft
       type: untyped
   description:
     summary: +2 bonus on Spellcraft and Use Magic Device checks

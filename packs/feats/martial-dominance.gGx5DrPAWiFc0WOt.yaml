@@ -1,7 +1,8 @@
 _id: gGx5DrPAWiFc0WOt
 _key: '!items!gGx5DrPAWiFc0WOt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300278
 img: systems/pf1/icons/feats/iron-will.jpg
 name: Martial Dominance
 system:
@@ -17,8 +18,8 @@ system:
   changes:
     r62xJKCs:
       _id: r62xJKCs
-      formula: max(@attributes.bab.total - @skill.int.rank, 0)
-      target: skill.int
+      formula: max(@attributes.bab.total - @skill.intimidate.rank, 0)
+      target: skill.intimidate
       type: untyped
   contextNotes:
     SpBHRTz1GxRwDZx5:

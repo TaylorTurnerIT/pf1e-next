@@ -1,7 +1,8 @@
 _id: jCxcObXJfdDrx4WS
 _key: '!items!jCxcObXJfdDrx4WS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300281
 img: systems/pf1/icons/feats/acrobatic.jpg
 name: Acrobatic
 system:
@@ -14,7 +15,7 @@ system:
     90jgn1dn:
       _id: 90jgn1dn
       formula: 2 + if(gte(@skills.acr.rank, 10), 2)
-      target: skill.acr
+      target: skill.acrobatics
       type: untyped
   description:
     summary: 2 bonus on Acrobatics and Fly checks

@@ -1,7 +1,8 @@
 _id: SUACufUXl12sUvnQ
 _key: '!items!SUACufUXl12sUvnQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300261
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Deceitful
 system:
@@ -9,12 +10,12 @@ system:
     d6rirc2a:
       _id: d6rirc2a
       formula: 2 + if(gte(@skills.blf.rank, 10), 2)
-      target: skill.blf
+      target: skill.bluff
       type: untyped
     u9gcikyo:
       _id: u9gcikyo
       formula: 2 + if(gte(@skills.dis.rank, 10), 2)
-      target: skill.dis
+      target: skill.disguise
       type: untyped
   description:
     summary: +2 bonus on Bluff and Disguise checks

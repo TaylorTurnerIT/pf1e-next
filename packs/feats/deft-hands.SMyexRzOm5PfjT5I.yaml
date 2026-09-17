@@ -1,7 +1,8 @@
 _id: SMyexRzOm5PfjT5I
 _key: '!items!SMyexRzOm5PfjT5I'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300260
 img: systems/pf1/icons/feats/deft-hands.PNG
 name: Deft Hands
 system:
@@ -9,12 +10,12 @@ system:
     mst1c6vi:
       _id: mst1c6vi
       formula: 2 + if(gte(@skills.slt.rank, 10), 2)
-      target: skill.slt
+      target: skill.sleightOfHand
       type: untyped
     znpaklyl:
       _id: znpaklyl
       formula: 2 + if(gte(@skills.dev.rank, 10), 2)
-      target: skill.dev
+      target: skill.disableDevice
       type: untyped
   description:
     summary: +2 bonus on Disable Device and Sleight of Hand checks

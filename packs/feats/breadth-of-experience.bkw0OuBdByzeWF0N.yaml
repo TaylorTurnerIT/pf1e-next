@@ -1,7 +1,8 @@
 _id: bkw0OuBdByzeWF0N
 _key: '!items!bkw0OuBdByzeWF0N'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300273
 img: icons/sundries/documents/document-bound-white.webp
 name: Breadth of Experience
 system:
@@ -14,7 +15,7 @@ system:
     cd2aQha5:
       _id: cd2aQha5
       formula: '2'
-      target: skill.pro
+      target: skill.profession
       type: untyped
   description:
     summary: +2 bonus on all Knowledge and Profession checks
