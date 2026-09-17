@@ -11,7 +11,7 @@ system:
   description:
     instructions: >-
       <p>Change the given <strong>ER</strong> on the <strong>Changes
-      tab</strong> to the selected one. Change it two <strong>20</strong> if
+      tab</strong> to the selected one. Change it to <strong>20</strong> if
       needed.</p>
     value: >-
       <p>The mutant has resistance 10 to a single energy type. This special
