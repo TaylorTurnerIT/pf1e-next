@@ -1,7 +1,8 @@
 _id: sFoAenfeqwUBbc67
 _key: '!items!sFoAenfeqwUBbc67'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875484
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Deep Creature (Quick)
 system:
@@ -14,7 +15,7 @@ system:
     6u0vi6v1:
       _id: 6u0vi6v1
       formula: '8'
-      target: skill.swm
+      target: skill.swim
       type: untyped
     bt91n5q2:
       _id: bt91n5q2

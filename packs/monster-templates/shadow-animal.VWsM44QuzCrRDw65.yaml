@@ -1,7 +1,8 @@
 _id: VWsM44QuzCrRDw65
 _key: '!items!VWsM44QuzCrRDw65'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875468
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Shadow Animal
 system:
@@ -9,7 +10,7 @@ system:
     a5fn9oes:
       _id: a5fn9oes
       formula: '4'
-      target: skill.int
+      target: skill.intimidate
       type: racial
     ar65ur0o:
       _id: ar65ur0o
@@ -19,7 +20,7 @@ system:
     hefcltvz:
       _id: hefcltvz
       formula: '4'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     hxki93vt:
       _id: hxki93vt

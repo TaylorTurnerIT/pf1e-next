@@ -1,7 +1,8 @@
 _id: PyRquowxdB6eSxmI
 _key: '!items!PyRquowxdB6eSxmI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875462
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Psychic Vampire
 system:
@@ -19,12 +20,12 @@ system:
     hl043glm:
       _id: hl043glm
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
     i7e6cnrd:
       _id: i7e6cnrd
       formula: '8'
-      target: skill.blf
+      target: skill.bluff
       type: racial
     ng9yfgaj:
       _id: ng9yfgaj
@@ -34,12 +35,12 @@ system:
     pqef05a6:
       _id: pqef05a6
       formula: '8'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     r8nro0c7:
       _id: r8nro0c7
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     tosteyjy:
       _id: tosteyjy

@@ -1,7 +1,8 @@
 _id: 7I686h03hecJF9T4
 _key: '!items!7I686h03hecJF9T4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875441
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Dream Eater
 system:
@@ -9,12 +10,12 @@ system:
     1l5f93ch:
       _id: 1l5f93ch
       formula: '8'
-      target: skill.kpl
+      target: skill.knowledge.planes
       type: racial
     a852zcwe:
       _id: a852zcwe
       formula: '4'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     c3g1aym8:
       _id: c3g1aym8
@@ -24,7 +25,7 @@ system:
     jkthl9w9:
       _id: jkthl9w9
       formula: '4'
-      target: skill.per
+      target: skill.perception
       type: racial
     k8unhuiu:
       _id: k8unhuiu
@@ -49,7 +50,7 @@ system:
     tkkwji0o:
       _id: tkkwji0o
       formula: '8'
-      target: skill.kre
+      target: skill.knowledge.religion
       type: racial
     yaaelrp6:
       _id: yaaelrp6

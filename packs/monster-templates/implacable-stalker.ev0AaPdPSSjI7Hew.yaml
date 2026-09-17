@@ -1,7 +1,8 @@
 _id: ev0AaPdPSSjI7Hew
 _key: '!items!ev0AaPdPSSjI7Hew'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875475
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Implacable Stalker
 system:
@@ -14,7 +15,7 @@ system:
     hygy4djc:
       _id: hygy4djc
       formula: '8'
-      target: skill.int
+      target: skill.intimidate
       type: racial
     i5s0w1mw:
       _id: i5s0w1mw
@@ -29,7 +30,7 @@ system:
     ug91xofv:
       _id: ug91xofv
       formula: '6'
-      target: skill.ste
+      target: skill.stealth
       type: racial
   contextNotes:
     6yAuUbSqaLxKrp1b:

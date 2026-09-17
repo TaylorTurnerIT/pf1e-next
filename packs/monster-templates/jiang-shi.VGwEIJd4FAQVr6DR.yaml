@@ -1,7 +1,8 @@
 _id: VGwEIJd4FAQVr6DR
 _key: '!items!VGwEIJd4FAQVr6DR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875467
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Jiang-Shi
 system:
@@ -16,7 +17,7 @@ system:
     3h1z21r2:
       _id: 3h1z21r2
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
     3mysq0ke:
       _id: 3mysq0ke
@@ -44,12 +45,12 @@ system:
     m0v9m9kf:
       _id: m0v9m9kf
       formula: '8'
-      target: skill.acr
+      target: skill.acrobatics
       type: racial
     mutayl7n:
       _id: mutayl7n
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     pnogplep:
       _id: pnogplep

@@ -1,7 +1,8 @@
 _id: 9ARmxRrYxvt0MJTo
 _key: '!items!9ARmxRrYxvt0MJTo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875444
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Child of Yog-Sothoth
 system:
@@ -14,12 +15,12 @@ system:
     6e5dr8pv:
       _id: 6e5dr8pv
       formula: '4'
-      target: skill.spl
+      target: skill.spellcraft
       type: untyped
     769tyzqm:
       _id: 769tyzqm
       formula: '4'
-      target: skill.kar
+      target: skill.knowledge.arcana
       type: untyped
     e4qjyr2p:
       _id: e4qjyr2p

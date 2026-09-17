@@ -1,7 +1,8 @@
 _id: 718KMxAaTejfY2co
 _key: '!items!718KMxAaTejfY2co'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875440
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ghost
 system:
@@ -24,7 +25,7 @@ system:
     Tbu6aTiC:
       _id: Tbu6aTiC
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     hQmBGFTl:
       _id: hQmBGFTl
@@ -45,7 +46,7 @@ system:
     pt7io8qj:
       _id: pt7io8qj
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
   classSkills:
     - clm

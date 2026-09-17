@@ -1,7 +1,8 @@
 _id: AqTrfwmoBJUsVnNq
 _key: '!items!AqTrfwmoBJUsVnNq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875446
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Juju Zombie
 system:
@@ -36,7 +37,7 @@ system:
     vc04sz3r:
       _id: vc04sz3r
       formula: '8'
-      target: skill.clm
+      target: skill.climb
       type: racial
   crOffset: '1'
   creatureTypes:

@@ -1,7 +1,8 @@
 _id: lLsRXE3PooNQvEBX
 _key: '!items!lLsRXE3PooNQvEBX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875480
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummified Creature
 system:
@@ -26,7 +27,7 @@ system:
     7et4dqnx:
       _id: 7et4dqnx
       formula: '4'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     F7NMXwin:
       _id: F7NMXwin

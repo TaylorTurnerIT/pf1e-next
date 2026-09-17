@@ -1,7 +1,8 @@
 _id: 3N4wtjtVH8MFA5aI
 _key: '!items!3N4wtjtVH8MFA5aI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875437
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Penanggalen
 system:
@@ -15,7 +16,7 @@ system:
     1iwrjpl5:
       _id: 1iwrjpl5
       formula: '8'
-      target: skill.blf
+      target: skill.bluff
       type: racial
     6r836utv:
       _id: 6r836utv
@@ -25,12 +26,12 @@ system:
     6t7plg4u:
       _id: 6t7plg4u
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
     8ughhjxo:
       _id: 8ughhjxo
       formula: '8'
-      target: skill.kar
+      target: skill.knowledge.arcana
       type: racial
     98nskk8w:
       _id: 98nskk8w
@@ -40,7 +41,7 @@ system:
     cp4q4d79:
       _id: cp4q4d79
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     omry38fu:
       _id: omry38fu
@@ -70,7 +71,7 @@ system:
     y6ym4nyj:
       _id: y6ym4nyj
       formula: '8'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
   crOffset: '1'
   creatureSubtypes:

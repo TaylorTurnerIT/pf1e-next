@@ -1,7 +1,8 @@
 _id: 2FTfKnrHp20G4j8l
 _key: '!items!2FTfKnrHp20G4j8l'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875434
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Siabrae
 system:
@@ -24,17 +25,17 @@ system:
     diibrc1u:
       _id: diibrc1u
       formula: '8'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     etrqx19t:
       _id: etrqx19t
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     hdne6e5c:
       _id: hdne6e5c
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
     yz53naur:
       _id: yz53naur

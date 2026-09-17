@@ -1,7 +1,8 @@
 _id: AE4zG8c0mrTDrsv4
 _key: '!items!AE4zG8c0mrTDrsv4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875445
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Alebrije
 system:
@@ -24,7 +25,7 @@ system:
     ajqzybs1:
       _id: ajqzybs1
       formula: '8'
-      target: skill.kar
+      target: skill.knowledge.arcana
       type: untyped
     dkyjpxdm:
       _id: dkyjpxdm
@@ -54,7 +55,7 @@ system:
     pw22ygfy:
       _id: pw22ygfy
       formula: '8'
-      target: skill.kpl
+      target: skill.knowledge.planes
       type: untyped
     udsiao2d:
       _id: udsiao2d

@@ -1,7 +1,8 @@
 _id: IGBwcBQf8DBC7CtG
 _key: '!items!IGBwcBQf8DBC7CtG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875454
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Divine Guardian
 system:
@@ -15,7 +16,7 @@ system:
     585jzhn9:
       _id: 585jzhn9
       formula: '5'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     8o4lv241:
       _id: 8o4lv241
@@ -25,7 +26,7 @@ system:
     v9mn6iws:
       _id: v9mn6iws
       formula: '5'
-      target: skill.per
+      target: skill.perception
       type: racial
     yk1zk643:
       _id: yk1zk643

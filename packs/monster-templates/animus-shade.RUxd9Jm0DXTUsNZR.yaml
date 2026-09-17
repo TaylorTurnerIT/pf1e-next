@@ -1,7 +1,8 @@
 _id: RUxd9Jm0DXTUsNZR
 _key: '!items!RUxd9Jm0DXTUsNZR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875465
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Animus Shade
 system:
@@ -17,7 +18,7 @@ system:
     019g9izf:
       _id: 019g9izf
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: untyped
     1e7gm9uk:
       _id: 1e7gm9uk
@@ -56,7 +57,7 @@ system:
     gonae9gj:
       _id: gonae9gj
       formula: '8'
-      target: skill.int
+      target: skill.intimidate
       type: untyped
     pObi7VFr:
       _id: pObi7VFr

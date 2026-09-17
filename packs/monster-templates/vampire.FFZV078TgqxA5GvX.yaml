@@ -1,7 +1,8 @@
 _id: FFZV078TgqxA5GvX
 _key: '!items!FFZV078TgqxA5GvX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875452
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vampire
 system:
@@ -10,12 +11,12 @@ system:
     2cf5grha:
       _id: 2cf5grha
       formula: '8'
-      target: skill.blf
+      target: skill.bluff
       type: racial
     2zfil8s6:
       _id: 2zfil8s6
       formula: '8'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     5ggpjtw9:
       _id: 5ggpjtw9
@@ -50,7 +51,7 @@ system:
     mogsy21m:
       _id: mogsy21m
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     nhh1p0jz:
       _id: nhh1p0jz
@@ -60,7 +61,7 @@ system:
     rf9jak1s:
       _id: rf9jak1s
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
   crOffset: '2'
   creatureTypes:

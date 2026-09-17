@@ -1,7 +1,8 @@
 _id: u9sTYTt9G8qyWbAg
 _key: '!items!u9sTYTt9G8qyWbAg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875486
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Ravener
 system:
@@ -16,7 +17,7 @@ system:
     6hpqpwg4:
       _id: 6hpqpwg4
       formula: '8'
-      target: skill.int
+      target: skill.intimidate
       type: racial
     kem72dqu:
       _id: kem72dqu
@@ -26,7 +27,7 @@ system:
     nl0cgkra:
       _id: nl0cgkra
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
     pxtfhxte:
       _id: pxtfhxte
@@ -51,7 +52,7 @@ system:
     wl2oeh93:
       _id: wl2oeh93
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
   crOffset: '2'
   creatureTypes:

@@ -1,7 +1,8 @@
 _id: 29X7GiKNBgbc5cxT
 _key: '!items!29X7GiKNBgbc5cxT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875433
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Blighted Fey
 system:
@@ -23,12 +24,12 @@ system:
     8hvxr882:
       _id: 8hvxr882
       formula: '2'
-      target: skill.kna
+      target: skill.knowledge.nature
       type: racial
     9bx9alkp:
       _id: 9bx9alkp
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: racial
     CUa1drft:
       _id: CUa1drft
@@ -43,7 +44,7 @@ system:
     gftmoy63:
       _id: gftmoy63
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     i6sipaz2:
       _id: i6sipaz2

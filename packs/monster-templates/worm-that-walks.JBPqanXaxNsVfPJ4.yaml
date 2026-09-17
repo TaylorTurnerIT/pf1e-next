@@ -1,7 +1,8 @@
 _id: JBPqanXaxNsVfPJ4
 _key: '!items!JBPqanXaxNsVfPJ4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875455
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Worm that Walks
 system:
@@ -19,7 +20,7 @@ system:
     1cynlds5:
       _id: 1cynlds5
       formula: '8'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     5xvtt9hz:
       _id: 5xvtt9hz
@@ -40,7 +41,7 @@ system:
     ebvyjqng:
       _id: ebvyjqng
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
     g4z89mhi:
       _id: g4z89mhi
@@ -50,7 +51,7 @@ system:
     teu2h6vj:
       _id: teu2h6vj
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
   crOffset: '2'
   creatureSubtypes:

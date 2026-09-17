@@ -1,7 +1,8 @@
 _id: GSHBFW0jtaRf5Kjv
 _key: '!items!GSHBFW0jtaRf5Kjv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875452
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Mummy Lord
 system:
@@ -16,12 +17,12 @@ system:
     0er0ufjf:
       _id: 0er0ufjf
       formula: '8'
-      target: skill.sen
+      target: skill.senseMotive
       type: untyped
     40glq5d9:
       _id: 40glq5d9
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: untyped
     4qvp061g:
       _id: 4qvp061g
@@ -48,7 +49,7 @@ system:
     t61bmvar:
       _id: t61bmvar
       formula: '8'
-      target: skill.int
+      target: skill.intimidate
       type: untyped
   classSkills:
     - clm

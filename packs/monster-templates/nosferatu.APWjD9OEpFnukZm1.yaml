@@ -1,7 +1,8 @@
 _id: APWjD9OEpFnukZm1
 _key: '!items!APWjD9OEpFnukZm1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875446
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Nosferatu
 system:
@@ -26,12 +27,12 @@ system:
     kmwsb1np:
       _id: kmwsb1np
       formula: '8'
-      target: skill.ste
+      target: skill.stealth
       type: racial
     n016oult:
       _id: n016oult
       formula: '8'
-      target: skill.per
+      target: skill.perception
       type: racial
     r9laonzt:
       _id: r9laonzt
@@ -56,7 +57,7 @@ system:
     xa3bldxb:
       _id: xa3bldxb
       formula: '8'
-      target: skill.sen
+      target: skill.senseMotive
       type: racial
     zFV09wn9:
       _id: zFV09wn9
