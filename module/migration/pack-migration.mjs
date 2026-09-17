@@ -147,8 +147,9 @@ export async function migrate(
 
   console.debug(`PF1 | Migration | Pack: ${pack.collection} | Building update data...`);
 
-  // Collect updates
+  // Collect update operations
   const updates = [];
+  let pendingUpdates = 0;
 
   async function applyUpdates() {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Applying update(s) to ${updates.length} document(s)`);
@@ -164,7 +165,8 @@ export async function migrate(
       _tracker?.recordError({ name: _loc(pack.metadata.label), uuid: pack.metadata.id }, err);
     }
 
-    await updateProgressBar(updates.length);
+    await updateProgressBar(pendingUpdates);
+    pendingUpdates = 0;
 
     updates.length = 0; // Clear update array
   }
@@ -192,6 +194,7 @@ export async function migrate(
 
       if (updateData && !foundry.utils.isEmpty(updateData)) {
         updates.push(...updateData);
+        pendingUpdates += 1;
       }
       else {
         noUpdates += 1;
