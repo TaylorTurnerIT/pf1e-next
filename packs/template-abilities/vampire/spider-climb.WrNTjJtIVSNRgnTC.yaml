@@ -1,7 +1,8 @@
 _id: WrNTjJtIVSNRgnTC
 _key: '!items!WrNTjJtIVSNRgnTC'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.368'
+  createdTime: 1789626881008
 folder: 2abEDB7ist37KRS0
 img: icons/creatures/invertebrates/spider-pink-purple.webp
 name: Spider Climb
@@ -11,7 +12,7 @@ system:
     Pa3BNhiA:
       _id: Pa3BNhiA
       formula: '8'
-      target: skill.clm
+      target: skill.climb
       type: racial
     RxVDKb4U:
       _id: RxVDKb4U

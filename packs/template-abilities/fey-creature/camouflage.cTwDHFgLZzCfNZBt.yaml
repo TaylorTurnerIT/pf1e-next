@@ -1,7 +1,8 @@
 _id: cTwDHFgLZzCfNZBt
 _key: '!items!cTwDHFgLZzCfNZBt'
 _stats:
-  coreVersion: '13.351'
+  coreVersion: '14.368'
+  createdTime: 1789626881015
 folder: H9kFScKWLIy0UayE
 img: icons/magic/nature/stealth-hide-eyes-pink.webp
 name: Camouflage
@@ -23,7 +24,7 @@ system:
     E7dVab39:
       _id: E7dVab39
       formula: '4'
-      target: skill.ste
+      target: skill.stealth
       type: racial
   description:
     value: >-
