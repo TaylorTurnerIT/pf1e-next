@@ -1,14 +1,15 @@
 _id: 8IyK1f6bMFA7AKJR
 _key: '!items!8IyK1f6bMFA7AKJR'
 _stats:
-  coreVersion: '14.367'
+  coreVersion: '14.368'
   createdTime: 1788620415707
 img: icons/svg/light.svg
 name: Appraise
 system:
   ability: int
-  background: true
   identifier: appraise
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.QGxoGsSIAOoe5dTW
+  sets:
+    - background
 type: skill

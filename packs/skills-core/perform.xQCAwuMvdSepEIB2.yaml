@@ -1,15 +1,16 @@
 _id: xQCAwuMvdSepEIB2
 _key: '!items!xQCAwuMvdSepEIB2'
 _stats:
-  coreVersion: '14.367'
+  coreVersion: '14.368'
   createdTime: 1788620573470
 img: icons/svg/light.svg
 name: Perform
 system:
   ability: cha
-  background: true
   identifier: perform
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u
+  sets:
+    - background
   subskills: true
 type: skill

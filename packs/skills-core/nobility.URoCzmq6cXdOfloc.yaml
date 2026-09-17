@@ -1,16 +1,17 @@
 _id: URoCzmq6cXdOfloc
 _key: '!items!URoCzmq6cXdOfloc'
 _stats:
-  coreVersion: '14.367'
+  coreVersion: '14.368'
   createdTime: 1788620549937
 img: icons/svg/light.svg
 name: Nobility
 system:
   ability: int
-  background: true
   grouping: knowledge
   identifier: nobility
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
   rt: true
+  sets:
+    - background
 type: skill
