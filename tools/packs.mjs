@@ -502,6 +502,7 @@ const ALLOWED_CORE_FIELDS = {
     "sort",
   ])),
   RollTable: new Set(/** @type {const} */ ([
+    "description",
     "replacement",
     "results",
     "displayRoll",
