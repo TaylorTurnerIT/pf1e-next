@@ -232,13 +232,7 @@
   }
 
   .wrap-value {
-    display: flex;
-    flex-flow: row wrap;
-    gap: 0 0.3em;
-
-    label {
-      white-space: nowrap;
-    }
+    display: block;
   }
 
   :is(.contents, .details, .weight-reduction) {
