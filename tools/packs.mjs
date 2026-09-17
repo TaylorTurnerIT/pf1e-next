@@ -501,6 +501,12 @@ const ALLOWED_CORE_FIELDS = {
   JournalEntryCategory: new Set(/** @type {const} */ ([
     "sort",
   ])),
+  RollTable: new Set(/** @type {const} */ ([
+    "replacement",
+    "results",
+    "displayRoll",
+    "formula",
+  ])),
 };
 
 function getAllowedCoreFields(entry, documentName) {
