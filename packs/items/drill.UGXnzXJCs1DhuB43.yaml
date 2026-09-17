@@ -1,7 +1,8 @@
 _id: UGXnzXJCs1DhuB43
 _key: '!items!UGXnzXJCs1DhuB43'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310354
 img: icons/tools/hand/drill-steel-brown-grey.webp
 name: Drill
 system:

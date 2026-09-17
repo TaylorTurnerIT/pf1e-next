@@ -1,7 +1,8 @@
 _id: yjdzhwrqxldpdftn
 _key: '!items!yjdzhwrqxldpdftn'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310592
 img: icons/tools/laboratory/bowl-liquid-black.webp
 name: Tar Bomb
 system:

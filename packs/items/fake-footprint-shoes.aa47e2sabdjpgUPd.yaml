@@ -1,7 +1,8 @@
 _id: aa47e2sabdjpgUPd
 _key: '!items!aa47e2sabdjpgUPd'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310381
 img: icons/equipment/feet/shoes-leather-simple-brown.webp
 name: Fake footprint shoes
 system:

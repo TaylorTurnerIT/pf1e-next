@@ -1,7 +1,8 @@
 _id: odYSsefhV1v1TXdQ
 _key: '!items!odYSsefhV1v1TXdQ'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310507
 img: icons/tools/hand/needle-grey.webp
 name: Sewing needle
 system:

@@ -1,7 +1,8 @@
 _id: vdzdvyrkhcwcrdxr
 _key: '!items!vdzdvyrkhcwcrdxr'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310569
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Whiskey, Dragon Punch
 system:

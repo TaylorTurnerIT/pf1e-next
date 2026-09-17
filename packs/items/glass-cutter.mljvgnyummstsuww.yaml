@@ -1,7 +1,8 @@
 _id: mljvgnyummstsuww
 _key: '!items!mljvgnyummstsuww'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310492
 img: icons/tools/scribal/pen-steel-grey-brown.webp
 name: Glass Cutter
 system:

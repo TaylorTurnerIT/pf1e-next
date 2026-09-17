@@ -1,7 +1,8 @@
 _id: 6o2RX6Z3T3IHkM9Y
 _key: '!items!6o2RX6Z3T3IHkM9Y'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310242
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Thieves' tool extenders, mithral
 system:

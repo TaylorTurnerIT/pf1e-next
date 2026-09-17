@@ -1,7 +1,8 @@
 _id: lspjlvfhawcdqqtp
 _key: '!items!lspjlvfhawcdqqtp'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310485
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Powder, Normal
 system:

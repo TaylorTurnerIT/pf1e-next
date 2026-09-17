@@ -1,7 +1,8 @@
 _id: DGFs2jVxtanZnxQB
 _key: '!items!DGFs2jVxtanZnxQB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310281
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Comb
 system:

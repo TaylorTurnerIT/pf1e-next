@@ -1,7 +1,8 @@
 _id: MOoBkOynV1fgrGtr
 _key: '!items!MOoBkOynV1fgrGtr'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310322
 img: icons/sundries/books/book-worn-red.webp
 name: Footprint book
 system:

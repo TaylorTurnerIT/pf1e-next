@@ -1,7 +1,8 @@
 _id: ZmaLPQybtz8YEdF0
 _key: '!items!ZmaLPQybtz8YEdF0'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310378
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Flaming sumac
 system:

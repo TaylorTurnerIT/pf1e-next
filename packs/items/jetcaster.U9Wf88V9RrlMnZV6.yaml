@@ -1,7 +1,8 @@
 _id: U9Wf88V9RrlMnZV6
 _key: '!items!U9Wf88V9RrlMnZV6'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310353
 img: icons/commodities/tech/sensor-brown.webp
 name: Jetcaster
 system:

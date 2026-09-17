@@ -1,7 +1,8 @@
 _id: jjmnnryrmjuilbfw
 _key: '!items!jjmnnryrmjuilbfw'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310465
 img: icons/tools/navigation/map-marked-gold.webp
 name: Lure, Fake Area Map
 system:

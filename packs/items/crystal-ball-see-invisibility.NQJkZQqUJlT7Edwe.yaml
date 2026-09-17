@@ -1,7 +1,8 @@
 _id: NQJkZQqUJlT7Edwe
 _key: '!items!NQJkZQqUJlT7Edwe'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310327
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (See Invisibility)
 system:

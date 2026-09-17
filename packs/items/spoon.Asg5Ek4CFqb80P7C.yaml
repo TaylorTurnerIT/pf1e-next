@@ -1,7 +1,8 @@
 _id: Asg5Ek4CFqb80P7C
 _key: '!items!Asg5Ek4CFqb80P7C'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310266
 img: icons/tools/cooking/soup-ladle.webp
 name: Spoon
 system:

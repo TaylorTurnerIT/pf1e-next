@@ -1,7 +1,8 @@
 _id: uryaeoqcupvwdpcq
 _key: '!items!uryaeoqcupvwdpcq'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310563
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Poppy Tears
 system:

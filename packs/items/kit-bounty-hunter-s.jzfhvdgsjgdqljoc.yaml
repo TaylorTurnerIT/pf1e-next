@@ -1,7 +1,8 @@
 _id: jzfhvdgsjgdqljoc
 _key: '!items!jzfhvdgsjgdqljoc'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310469
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Bounty Hunter's
 system:

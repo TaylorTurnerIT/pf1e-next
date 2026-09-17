@@ -1,7 +1,8 @@
 _id: bosoyirljrelcyuc
 _key: '!items!bosoyirljrelcyuc'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310396
 img: icons/sundries/books/book-embossed-blue.webp
 name: Blue Book
 system:

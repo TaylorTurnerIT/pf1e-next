@@ -1,7 +1,8 @@
 _id: nvunxxlzfyxidarr
 _key: '!items!nvunxxlzfyxidarr'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310501
 img: icons/sundries/books/book-worn-purple.webp
 name: Tome of Epics
 system:

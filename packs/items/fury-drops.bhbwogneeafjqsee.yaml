@@ -1,7 +1,8 @@
 _id: bhbwogneeafjqsee
 _key: '!items!bhbwogneeafjqsee'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310394
 img: systems/pf1/icons/items/potions/unique-7.jpg
 name: Fury Drops
 system:

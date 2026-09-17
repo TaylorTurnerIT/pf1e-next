@@ -1,7 +1,8 @@
 _id: rohumljcegubpudf
 _key: '!items!rohumljcegubpudf'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310539
 img: icons/consumables/potions/potion-flask-corked-yellow.webp
 name: Oil
 system:

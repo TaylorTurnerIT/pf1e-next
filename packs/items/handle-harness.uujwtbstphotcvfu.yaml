@@ -1,7 +1,8 @@
 _id: uujwtbstphotcvfu
 _key: '!items!uujwtbstphotcvfu'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310564
 img: icons/commodities/leather/leather-buckle-clip-steel.webp
 name: Handle Harness
 system:

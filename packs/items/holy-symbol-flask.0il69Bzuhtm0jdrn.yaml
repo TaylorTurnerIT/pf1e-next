@@ -1,7 +1,8 @@
 _id: 0il69Bzuhtm0jdrn
 _key: '!items!0il69Bzuhtm0jdrn'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310215
 img: icons/equipment/neck/amulet-carved-stone-bottle.webp
 name: Holy symbol (Flask)
 system:

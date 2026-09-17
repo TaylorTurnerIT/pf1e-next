@@ -1,7 +1,8 @@
 _id: 8PWtgJdFdNMT1HOl
 _key: '!items!8PWtgJdFdNMT1HOl'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310253
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Holy flask (Compartment)
 system:

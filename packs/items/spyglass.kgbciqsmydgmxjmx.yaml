@@ -1,7 +1,8 @@
 _id: kgbciqsmydgmxjmx
 _key: '!items!kgbciqsmydgmxjmx'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310473
 img: icons/tools/navigation/spyglass-telescope-brass.webp
 name: Spyglass
 system:

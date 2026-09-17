@@ -1,7 +1,8 @@
 _id: I9IPRFE4DBooAKoy
 _key: '!items!I9IPRFE4DBooAKoy'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310300
 img: icons/sundries/documents/document-symbol-person-brown.webp
 name: Kikuya's Sensu
 system:

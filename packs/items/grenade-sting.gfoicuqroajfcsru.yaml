@@ -1,7 +1,8 @@
 _id: gfoicuqroajfcsru
 _key: '!items!gfoicuqroajfcsru'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310439
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Grenade, Sting
 system:

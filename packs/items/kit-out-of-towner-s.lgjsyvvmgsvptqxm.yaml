@@ -1,7 +1,8 @@
 _id: lgjsyvvmgsvptqxm
 _key: '!items!lgjsyvvmgsvptqxm'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310482
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Out-of-Towner's
 system:

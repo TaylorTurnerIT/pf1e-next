@@ -1,7 +1,8 @@
 _id: fmryzxhtejdnzllx
 _key: '!items!fmryzxhtejdnzllx'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310430
 img: icons/commodities/treasure/trinket-totem-bone-green.webp
 name: Dissipating Fan
 system:

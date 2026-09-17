@@ -1,7 +1,8 @@
 _id: toezlwgbygnsakwh
 _key: '!items!toezlwgbygnsakwh'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310556
 img: icons/sundries/books/book-worn-green.webp
 name: Traveler's Dictionary
 system:

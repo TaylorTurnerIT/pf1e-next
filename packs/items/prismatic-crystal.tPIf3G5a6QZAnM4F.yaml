@@ -1,7 +1,8 @@
 _id: tPIf3G5a6QZAnM4F
 _key: '!items!tPIf3G5a6QZAnM4F'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310552
 img: icons/commodities/gems/gem-rough-pendeloque-blue.webp
 name: Prismatic Crystal
 system:

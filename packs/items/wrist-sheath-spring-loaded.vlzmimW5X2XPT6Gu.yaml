@@ -1,7 +1,8 @@
 _id: vlzmimW5X2XPT6Gu
 _key: '!items!vlzmimW5X2XPT6Gu'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310572
 img: icons/equipment/wrist/bracer-shadow.webp
 name: Wrist sheath (Spring loaded)
 system:

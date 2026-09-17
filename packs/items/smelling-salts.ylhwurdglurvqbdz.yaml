@@ -1,7 +1,8 @@
 _id: ylhwurdglurvqbdz
 _key: '!items!ylhwurdglurvqbdz'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310593
 img: systems/pf1/icons/items/potions/minor-empty.jpg
 name: Smelling Salts
 system:

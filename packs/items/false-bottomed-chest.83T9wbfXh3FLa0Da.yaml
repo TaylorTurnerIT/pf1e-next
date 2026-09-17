@@ -1,7 +1,8 @@
 _id: 83T9wbfXh3FLa0Da
 _key: '!items!83T9wbfXh3FLa0Da'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310251
 img: icons/containers/chest/chest-reinforced-box-brown.webp
 name: False-bottomed chest
 system:

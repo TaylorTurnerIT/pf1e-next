@@ -1,7 +1,8 @@
 _id: xqckrcaldqvoxpyx
 _key: '!items!xqckrcaldqvoxpyx'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310587
 img: icons/sundries/books/book-tooled-gold-brown.webp
 name: Book of Puzzles
 system:

@@ -1,7 +1,8 @@
 _id: kzjopnqwektidpkk
 _key: '!items!kzjopnqwektidpkk'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310477
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Forger's
 system:

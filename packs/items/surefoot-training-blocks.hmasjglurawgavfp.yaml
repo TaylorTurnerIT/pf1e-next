@@ -1,7 +1,8 @@
 _id: hmasjglurawgavfp
 _key: '!items!hmasjglurawgavfp'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310449
 img: icons/commodities/wood/blocks-cut-brown.webp
 name: Surefoot Training Blocks
 system:

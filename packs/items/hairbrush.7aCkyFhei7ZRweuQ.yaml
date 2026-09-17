@@ -1,7 +1,8 @@
 _id: 7aCkyFhei7ZRweuQ
 _key: '!items!7aCkyFhei7ZRweuQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310247
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Hairbrush
 system:

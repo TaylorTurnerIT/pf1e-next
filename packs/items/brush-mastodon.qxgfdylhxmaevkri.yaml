@@ -1,7 +1,8 @@
 _id: qxgfdylhxmaevkri
 _key: '!items!qxgfdylhxmaevkri'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310531
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Brush, Mastodon
 system:

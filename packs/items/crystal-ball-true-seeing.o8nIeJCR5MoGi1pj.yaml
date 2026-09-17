@@ -1,7 +1,8 @@
 _id: o8nIeJCR5MoGi1pj
 _key: '!items!o8nIeJCR5MoGi1pj'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310503
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (True Seeing)
 system:

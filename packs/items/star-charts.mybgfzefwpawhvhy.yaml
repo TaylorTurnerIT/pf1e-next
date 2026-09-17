@@ -1,7 +1,8 @@
 _id: mybgfzefwpawhvhy
 _key: '!items!mybgfzefwpawhvhy'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310495
 img: icons/sundries/documents/document-symbol-circle-brown.webp
 name: Star Charts
 system:

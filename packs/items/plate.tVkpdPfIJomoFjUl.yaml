@@ -1,7 +1,8 @@
 _id: tVkpdPfIJomoFjUl
 _key: '!items!tVkpdPfIJomoFjUl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310554
 img: icons/consumables/meat/plate-hock-bone-pink.webp
 name: Plate
 system:

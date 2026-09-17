@@ -1,7 +1,8 @@
 _id: uxvxpbqkdwuddrmj
 _key: '!items!uxvxpbqkdwuddrmj'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310565
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Fishing
 system:

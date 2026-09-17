@@ -1,7 +1,8 @@
 _id: fASUzJozDXZldwNT
 _key: '!items!fASUzJozDXZldwNT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310427
 img: icons/containers/kitchenware/bowl-clay-brown.webp
 name: Bowl
 system:

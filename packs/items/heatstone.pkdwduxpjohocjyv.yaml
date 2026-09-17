@@ -1,7 +1,8 @@
 _id: pkdwduxpjohocjyv
 _key: '!items!pkdwduxpjohocjyv'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310517
 img: icons/commodities/stone/ore-chunk-magma-brown.webp
 name: Heatstone
 system:

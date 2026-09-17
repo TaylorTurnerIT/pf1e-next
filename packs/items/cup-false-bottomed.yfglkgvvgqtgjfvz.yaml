@@ -1,7 +1,8 @@
 _id: yfglkgvvgqtgjfvz
 _key: '!items!yfglkgvvgqtgjfvz'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310592
 img: icons/containers/kitchenware/mug-simple-wooden-brown.webp
 name: Cup, False-Bottomed
 system:

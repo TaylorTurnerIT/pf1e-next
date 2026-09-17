@@ -1,7 +1,8 @@
 _id: 6yfwD4QhSsmXaCUX
 _key: '!items!6yfwD4QhSsmXaCUX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310243
 img: icons/containers/chest/chest-simple-box-blue.webp
 name: Grooming Kit
 system:

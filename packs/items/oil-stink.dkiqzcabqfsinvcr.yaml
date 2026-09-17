@@ -1,7 +1,8 @@
 _id: dkiqzcabqfsinvcr
 _key: '!items!dkiqzcabqfsinvcr'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310412
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Oil, Stink
 system:

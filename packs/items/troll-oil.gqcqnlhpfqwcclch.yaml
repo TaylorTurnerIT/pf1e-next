@@ -1,7 +1,8 @@
 _id: gqcqnlhpfqwcclch
 _key: '!items!gqcqnlhpfqwcclch'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310441
 img: icons/consumables/potions/potion-flask-stopped-red.webp
 name: Troll Oil
 system:

@@ -1,7 +1,8 @@
 _id: cK51QG96kIE1lSFr
 _key: '!items!cK51QG96kIE1lSFr'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310402
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Caltrops (Vicious)
 system:

@@ -1,7 +1,8 @@
 _id: ytzbgxovjovhwasq
 _key: '!items!ytzbgxovjovhwasq'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310594
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Powder, Rusting
 system:

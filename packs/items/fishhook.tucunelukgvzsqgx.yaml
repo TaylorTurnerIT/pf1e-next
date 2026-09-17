@@ -1,7 +1,8 @@
 _id: tucunelukgvzsqgx
 _key: '!items!tucunelukgvzsqgx'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310557
 img: icons/tools/fishing/hook-barbed-steel-brown.webp
 name: Fishhook
 system:

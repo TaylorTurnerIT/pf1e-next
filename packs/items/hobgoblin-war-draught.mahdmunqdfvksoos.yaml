@@ -1,7 +1,8 @@
 _id: mahdmunqdfvksoos
 _key: '!items!mahdmunqdfvksoos'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310489
 img: systems/pf1/icons/items/potions/major-red.jpg
 name: Hobgoblin War Draught
 system:

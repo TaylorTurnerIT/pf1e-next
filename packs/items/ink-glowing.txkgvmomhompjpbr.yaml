@@ -1,7 +1,8 @@
 _id: txkgvmomhompjpbr
 _key: '!items!txkgvmomhompjpbr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310558
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ink, Glowing
 system:

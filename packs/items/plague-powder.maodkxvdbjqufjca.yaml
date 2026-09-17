@@ -1,7 +1,8 @@
 _id: maodkxvdbjqufjca
 _key: '!items!maodkxvdbjqufjca'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310490
 img: icons/commodities/materials/bowl-powder-teal.webp
 name: Plague Powder
 system:

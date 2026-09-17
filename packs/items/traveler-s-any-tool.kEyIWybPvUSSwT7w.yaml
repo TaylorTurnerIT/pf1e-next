@@ -1,7 +1,8 @@
 _id: kEyIWybPvUSSwT7w
 _key: '!items!kEyIWybPvUSSwT7w'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310471
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Traveler's any-tool
 system:

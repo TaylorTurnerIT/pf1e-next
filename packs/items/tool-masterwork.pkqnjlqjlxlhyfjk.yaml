@@ -1,7 +1,8 @@
 _id: pkqnjlqjlxlhyfjk
 _key: '!items!pkqnjlqjlxlhyfjk'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310518
 img: icons/tools/hand/hammer-backing-steel.webp
 name: Tool, masterwork
 system:

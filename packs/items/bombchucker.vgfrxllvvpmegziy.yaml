@@ -1,7 +1,8 @@
 _id: vgfrxllvvpmegziy
 _key: '!items!vgfrxllvvpmegziy'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310570
 img: icons/tools/fishing/net-gold.webp
 name: Bombchucker
 system:

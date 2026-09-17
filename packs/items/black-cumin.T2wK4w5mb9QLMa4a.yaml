@@ -1,7 +1,8 @@
 _id: T2wK4w5mb9QLMa4a
 _key: '!items!T2wK4w5mb9QLMa4a'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310348
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Black Cumin
 system:

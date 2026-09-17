@@ -1,7 +1,8 @@
 _id: towjvfazznprlghe
 _key: '!items!towjvfazznprlghe'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310556
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Tonic, Medicinal
 system:

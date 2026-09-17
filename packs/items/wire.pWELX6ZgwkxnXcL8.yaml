@@ -1,7 +1,8 @@
 _id: pWELX6ZgwkxnXcL8
 _key: '!items!pWELX6ZgwkxnXcL8'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310514
 img: icons/commodities/tech/wire-red.webp
 name: Wire
 system:

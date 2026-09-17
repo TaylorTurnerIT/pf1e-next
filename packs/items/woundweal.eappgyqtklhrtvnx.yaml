@@ -1,7 +1,8 @@
 _id: eappgyqtklhrtvnx
 _key: '!items!eappgyqtklhrtvnx'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310419
 img: systems/pf1/icons/items/potions/unique-9.jpg
 name: Woundweal
 system:

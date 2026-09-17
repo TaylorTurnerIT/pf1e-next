@@ -1,7 +1,8 @@
 _id: fxgeulrqgtnwymgn
 _key: '!items!fxgeulrqgtnwymgn'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310432
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Satchel, Familiar
 system:

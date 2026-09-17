@@ -1,7 +1,8 @@
 _id: cprbtuufkhcnfwhv
 _key: '!items!cprbtuufkhcnfwhv'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310406
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Pitcher, Clay
 system:

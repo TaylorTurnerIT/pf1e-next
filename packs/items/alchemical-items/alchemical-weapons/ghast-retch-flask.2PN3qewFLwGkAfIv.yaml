@@ -1,7 +1,8 @@
 _id: 2PN3qewFLwGkAfIv
 _key: '!items!2PN3qewFLwGkAfIv'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310221
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-jug-corked-skull-poison-brown-green.webp
 name: Ghast retch flask

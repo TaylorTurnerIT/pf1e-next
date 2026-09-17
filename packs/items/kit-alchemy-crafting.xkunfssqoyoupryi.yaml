@@ -1,7 +1,8 @@
 _id: xkunfssqoyoupryi
 _key: '!items!xkunfssqoyoupryi'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310586
 img: systems/pf1/icons/items/inventory/chest-stone.jpg
 name: Kit, Alchemy Crafting
 system:

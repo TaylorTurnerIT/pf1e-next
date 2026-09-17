@@ -1,7 +1,8 @@
 _id: xyxrjmrhsdeshjpc
 _key: '!items!xyxrjmrhsdeshjpc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310588
 img: systems/pf1/icons/items/inventory/book-grey.jpg
 name: Book of Letters
 system:

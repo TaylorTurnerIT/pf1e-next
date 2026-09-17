@@ -1,7 +1,8 @@
 _id: JFt3CfOysONkqB6X
 _key: '!items!JFt3CfOysONkqB6X'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310307
 img: icons/commodities/wood/kindling-sticks-brown.webp
 name: Chewing Stick
 system:

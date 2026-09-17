@@ -1,7 +1,8 @@
 _id: vpmksklkqlcvsjbs
 _key: '!items!vpmksklkqlcvsjbs'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310573
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Veterinarian's
 system:

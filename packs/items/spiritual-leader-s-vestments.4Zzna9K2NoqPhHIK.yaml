@@ -1,7 +1,8 @@
 _id: 4Zzna9K2NoqPhHIK
 _key: '!items!4Zzna9K2NoqPhHIK'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310231
 img: icons/equipment/chest/robe-layered-purple.webp
 name: Spiritual leader's vestments
 system:
