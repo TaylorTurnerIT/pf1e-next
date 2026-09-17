@@ -1,7 +1,8 @@
 _id: dxoaodiakqybbbyc
 _key: '!items!dxoaodiakqybbbyc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310417
 folder: BzkdxtDgGZ96mdwR
 img: icons/equipment/head/goggles-leather-grey.webp
 name: Smoked Goggles
@@ -10,7 +11,7 @@ system:
     61pbtwrm:
       _id: 61pbtwrm
       formula: '-4'
-      target: skill.per
+      target: skill.perception
       type: untyped
   contextNotes:
     FmTmnHtUytU51xyW:

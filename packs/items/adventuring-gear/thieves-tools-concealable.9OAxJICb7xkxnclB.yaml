@@ -1,7 +1,8 @@
 _id: 9OAxJICb7xkxnclB
 _key: '!items!9OAxJICb7xkxnclB'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310258
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Thieves' Tools, concealable
@@ -10,7 +11,7 @@ system:
     l8afzshe:
       _id: l8afzshe
       formula: '2'
-      target: skill.dev
+      target: skill.disableDevice
       type: circumstance
   contextNotes:
     3rxs9QnsvD0aToPp:

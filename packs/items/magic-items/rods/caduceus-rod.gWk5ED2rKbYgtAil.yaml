@@ -1,7 +1,8 @@
 _id: gWk5ED2rKbYgtAil
 _key: '!items!gWk5ED2rKbYgtAil'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310436
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-orb-steel-red.webp
 name: Caduceus Rod
@@ -102,7 +103,7 @@ system:
     xTQ5C0Yu:
       _id: xTQ5C0Yu
       formula: '5'
-      target: skill.crf.alchemy
+      target: skill.craft.alchemy
       type: insight
   cl: 12
   contextNotes:

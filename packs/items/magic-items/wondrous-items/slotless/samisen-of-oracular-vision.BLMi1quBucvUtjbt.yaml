@@ -1,7 +1,8 @@
 _id: BLMi1quBucvUtjbt
 _key: '!items!BLMi1quBucvUtjbt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310269
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/instruments/lute-gold-brown.webp
 name: Samisen of Oracular Vision
@@ -66,7 +67,7 @@ system:
     2RqWXyyY:
       _id: 2RqWXyyY
       formula: '2'
-      target: skill.prf
+      target: skill.perform
       type: circumstance
   cl: 10
   creation:

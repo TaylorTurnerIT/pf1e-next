@@ -1,7 +1,8 @@
 _id: XtmYhaZmWOzQkAXd
 _key: '!items!XtmYhaZmWOzQkAXd'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310371
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-tooled-leather-brown.webp
 name: Wrangler's gloves
@@ -10,7 +11,7 @@ system:
     VxQ69EK3:
       _id: VxQ69EK3
       formula: '-2'
-      target: skill.dev
+      target: skill.disableDevice
       type: untyped
   contextNotes:
     Nj6QUhxmum17PElI:

@@ -1,7 +1,8 @@
 _id: 5WTK5HUkSZVClehk
 _key: '!items!5WTK5HUkSZVClehk'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310235
 folder: hN7XSgK640IpD3iM
 img: icons/tools/hand/hammer-and-nail.webp
 name: Artisan's Tools, masterwork
@@ -10,7 +11,7 @@ system:
     g2dR73hw:
       _id: g2dR73hw
       formula: '2'
-      target: skill.crf
+      target: skill.craft
       type: circumstance
   description:
     unidentified: >-

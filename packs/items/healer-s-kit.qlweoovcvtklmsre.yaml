@@ -1,7 +1,8 @@
 _id: qlweoovcvtklmsre
 _key: '!items!qlweoovcvtklmsre'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310527
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Healer's Kit
 system:
@@ -20,7 +21,7 @@ system:
     LN3UE5on:
       _id: LN3UE5on
       formula: '2'
-      target: skill.hea
+      target: skill.heal
       type: circumstance
   description:
     unidentified: >-

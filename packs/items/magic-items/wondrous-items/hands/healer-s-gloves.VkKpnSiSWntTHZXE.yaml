@@ -1,7 +1,8 @@
 _id: VkKpnSiSWntTHZXE
 _key: '!items!VkKpnSiSWntTHZXE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310360
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/glove-simple-cloth-white.webp
 name: Healer's Gloves
@@ -12,7 +13,7 @@ system:
     BzcI6YMW:
       _id: BzcI6YMW
       formula: '5'
-      target: skill.hea
+      target: skill.heal
       type: competence
   cl: 5
   creation:

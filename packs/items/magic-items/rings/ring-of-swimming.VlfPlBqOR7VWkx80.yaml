@@ -1,7 +1,8 @@
 _id: VlfPlBqOR7VWkx80
 _key: '!items!VlfPlBqOR7VWkx80'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310360
 folder: U5q4LhZ06bCIZWVh
 img: icons/equipment/finger/ring-fish-silver.webp
 name: Ring of Swimming
@@ -12,7 +13,7 @@ system:
     P4uOCQRZ:
       _id: P4uOCQRZ
       formula: '5'
-      target: skill.swm
+      target: skill.swim
       type: competence
   cl: 2
   creation:

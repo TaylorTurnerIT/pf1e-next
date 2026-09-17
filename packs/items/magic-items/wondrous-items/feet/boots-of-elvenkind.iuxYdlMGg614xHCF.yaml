@@ -1,7 +1,8 @@
 _id: iuxYdlMGg614xHCF
 _key: '!items!iuxYdlMGg614xHCF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625310459
 folder: JxiJNCFWKCIuIgGJ
 img: icons/equipment/feet/shoes-simple-leaf-green.webp
 name: Boots of Elvenkind
@@ -12,7 +13,7 @@ system:
     YQYaWXGa:
       _id: YQYaWXGa
       formula: '5'
-      target: skill.acr
+      target: skill.acrobatics
       type: competence
   cl: 5
   creation:

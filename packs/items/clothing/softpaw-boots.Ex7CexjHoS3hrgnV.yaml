@@ -1,7 +1,8 @@
 _id: Ex7CexjHoS3hrgnV
 _key: '!items!Ex7CexjHoS3hrgnV'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310287
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/feet/wrappings-simple-grey.webp
 name: Softpaw boots
@@ -10,7 +11,7 @@ system:
     ES28Cjzg:
       _id: ES28Cjzg
       formula: '1'
-      target: skill.ste
+      target: skill.stealth
       type: circumstance
   contextNotes:
     9Md6S7OWVDO96ICb:

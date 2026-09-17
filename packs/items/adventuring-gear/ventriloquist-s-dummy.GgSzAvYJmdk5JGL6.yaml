@@ -1,7 +1,8 @@
 _id: GgSzAvYJmdk5JGL6
 _key: '!items!GgSzAvYJmdk5JGL6'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310295
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/treasure/doll-mummy.webp
 name: Ventriloquist's Dummy
@@ -10,7 +11,7 @@ system:
     VySkdlYO:
       _id: VySkdlYO
       formula: '2'
-      target: skill.prf
+      target: skill.perform
       type: circumstance
   description:
     instructions: >-

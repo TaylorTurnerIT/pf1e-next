@@ -1,7 +1,8 @@
 _id: bqdgdzahtubuuxmn
 _key: '!items!bqdgdzahtubuuxmn'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310396
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Disguise Kit
 system:
@@ -18,7 +19,7 @@ system:
     cl9ar24j:
       _id: cl9ar24j
       formula: '2'
-      target: skill.dis
+      target: skill.disguise
       type: circumstance
   description:
     unidentified: >-

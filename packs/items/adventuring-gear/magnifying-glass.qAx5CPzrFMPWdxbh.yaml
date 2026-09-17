@@ -1,7 +1,8 @@
 _id: qAx5CPzrFMPWdxbh
 _key: '!items!qAx5CPzrFMPWdxbh'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310522
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/scribal/magnifying-glass.webp
 name: Magnifying glass
@@ -10,7 +11,7 @@ system:
     GZGvR8oI:
       _id: GZGvR8oI
       formula: '2'
-      target: skill.apr
+      target: skill.appraise
       type: circumstance
   description:
     unidentified: >-

@@ -1,7 +1,8 @@
 _id: cubhtyskecferwpv
 _key: '!items!cubhtyskecferwpv'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310407
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/vials-blue-pink.webp
 name: Portable Alchemist's Lab
@@ -10,7 +11,7 @@ system:
     y4afj0c7:
       _id: y4afj0c7
       formula: '1'
-      target: skill.crf.alchemy
+      target: skill.craft.alchemy
       type: circumstance
   description:
     instructions: >-

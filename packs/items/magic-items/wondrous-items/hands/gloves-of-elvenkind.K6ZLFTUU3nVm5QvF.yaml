@@ -1,7 +1,8 @@
 _id: K6ZLFTUU3nVm5QvF
 _key: '!items!K6ZLFTUU3nVm5QvF'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625310311
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/glove-belted-leather-blue.webp
 name: Gloves of Elvenkind
@@ -12,7 +13,7 @@ system:
     1m1EyAg7:
       _id: 1m1EyAg7
       formula: '5'
-      target: skill.spl
+      target: skill.spellcraft
       type: competence
   cl: 8
   contextNotes:
