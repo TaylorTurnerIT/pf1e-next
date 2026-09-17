@@ -1,7 +1,8 @@
 _id: VwjRtVmRcfForvE7
 _key: '!items!VwjRtVmRcfForvE7'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095752
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-claws.webp
 name: Arms of the Iron God
@@ -38,7 +39,7 @@ system:
     gNRu5rgf:
       _id: gNRu5rgf
       formula: '5'
-      target: skill.clm
+      target: skill.climb
       type: circumstance
   contextNotes:
     Inb8i8eDI6adkxWx:

@@ -1,7 +1,8 @@
 _id: gviHOerMR8dq7GLG
 _key: '!items!gviHOerMR8dq7GLG'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095766
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/biological/eye-lizard-green.webp
 name: Cybernetic Eye
@@ -10,7 +11,7 @@ system:
     aj4V5bPE:
       _id: aj4V5bPE
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: circumstance
   contextNotes:
     rUUd0zUxE2WS95tx:

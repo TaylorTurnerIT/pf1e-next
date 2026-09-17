@@ -1,7 +1,8 @@
 _id: PYDaaCLRWqEJDgo8
 _key: '!items!PYDaaCLRWqEJDgo8'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095749
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/sensor-brown.webp
 name: Cybernetic Ear
@@ -10,7 +11,7 @@ system:
     4zZ50jho:
       _id: 4zZ50jho
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: circumstance
   contextNotes:
     CqizRp7BJ8hAks80:

@@ -1,7 +1,8 @@
 _id: g7Wvpwb0UlisNcdv
 _key: '!items!g7Wvpwb0UlisNcdv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626095764
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
 name: Memory Facet (Compassion)
@@ -28,7 +29,7 @@ system:
     Mt4xrmYm:
       _id: Mt4xrmYm
       formula: '4'
-      target: skill.sen
+      target: skill.senseMotive
       type: untyped
     WyCsq2Se:
       _id: WyCsq2Se
@@ -38,7 +39,7 @@ system:
     h4uPVXjN:
       _id: h4uPVXjN
       formula: '4'
-      target: skill.dip
+      target: skill.diplomacy
       type: untyped
   description:
     unidentified: >-

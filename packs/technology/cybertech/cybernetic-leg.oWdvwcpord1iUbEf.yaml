@@ -1,7 +1,8 @@
 _id: oWdvwcpord1iUbEf
 _key: '!items!oWdvwcpord1iUbEf'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095772
 folder: F4gjjlRdF1zLmV9R
 img: icons/equipment/feet/boots-armored-red.webp
 name: Cybernetic Leg
@@ -10,7 +11,7 @@ system:
     qqC3yJJV:
       _id: qqC3yJJV
       formula: '5'
-      target: skill.acr
+      target: skill.acrobatics
       type: circumstance
     vlnBzuY3:
       _id: vlnBzuY3
