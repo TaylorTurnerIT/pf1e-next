@@ -1,7 +1,8 @@
 _id: R58RSCpPHbpmtQhU
 _key: '!tables!R58RSCpPHbpmtQhU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883722
 description: >-
   <p>As per the @UUID[Compendium.pf1.spells.Item.3w1ozzzf8hk0gdzm]{reincarnate}
   spell.</p>
@@ -192,4 +193,3 @@ results:
       - 100
     type: text
     weight: 1
-sort: 100000

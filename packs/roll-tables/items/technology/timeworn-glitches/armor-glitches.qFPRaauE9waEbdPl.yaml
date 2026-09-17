@@ -1,7 +1,8 @@
 _id: qFPRaauE9waEbdPl
 _key: '!tables!qFPRaauE9waEbdPl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883726
 description: >-
   <p>Glitching armor that loses its ability to function still provides the
   normal armor bonus to AC, but any charged abilities are suppressed.</p><p>*
@@ -143,4 +144,3 @@ results:
       - 100
     type: text
     weight: 2
-sort: 100000

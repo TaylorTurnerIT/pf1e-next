@@ -1,7 +1,8 @@
 _id: DvTUMvi8KRERLBNb
 _key: '!tables!DvTUMvi8KRERLBNb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883720
 displayRoll: true
 formula: 1d100
 img: systems/pf1/icons/races/aasimar.png
@@ -1312,4 +1313,3 @@ results:
       - 100
     type: text
     weight: 1
-sort: 0

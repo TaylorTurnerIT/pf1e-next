@@ -1,7 +1,8 @@
 _id: 22MUNz9Ll4VJVuMt
 _key: '!tables!22MUNz9Ll4VJVuMt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883718
 description: <p>50% miss chance</p>
 displayRoll: true
 formula: 1d100
@@ -33,4 +34,3 @@ results:
       - 100
     type: text
     weight: 50
-sort: 0

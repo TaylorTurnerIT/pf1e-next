@@ -1,7 +1,8 @@
 _id: cboLYlfWofhCdHqz
 _key: '!tables!cboLYlfWofhCdHqz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883725
 description: <p>20% miss chance</p>
 displayRoll: true
 formula: 1d100
@@ -33,4 +34,3 @@ results:
       - 100
     type: text
     weight: 80
-sort: 0

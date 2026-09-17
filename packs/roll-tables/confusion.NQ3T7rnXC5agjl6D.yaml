@@ -1,7 +1,8 @@
 _id: NQ3T7rnXC5agjl6D
 _key: '!tables!NQ3T7rnXC5agjl6D'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883721
 description: >-
   <p>Behaviour as per
   @UUID[Compendium.pf1.spells.Item.n0bsyxchnigkkuqo]{Confusion} spell.</p>
@@ -63,4 +64,3 @@ results:
       - 100
     type: text
     weight: 25
-sort: 0

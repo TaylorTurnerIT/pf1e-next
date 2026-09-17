@@ -1,7 +1,8 @@
 _id: sjDiypG4nEZ5fM1H
 _key: '!tables!sjDiypG4nEZ5fM1H'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883726
 description: >-
   <p><strong>Source</strong>: GameMastery Guide pg. 250</p><p>When a creature
   goes insane, roll on the following table to determine what form of insanity
@@ -84,4 +85,3 @@ results:
       - 100
     type: text
     weight: 16
-sort: 0

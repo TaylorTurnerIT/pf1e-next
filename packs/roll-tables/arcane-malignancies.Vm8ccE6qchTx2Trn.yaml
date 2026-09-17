@@ -1,7 +1,8 @@
 _id: Vm8ccE6qchTx2Trn
 _key: '!tables!Vm8ccE6qchTx2Trn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883722
 displayRoll: true
 formula: 1d100
 img: icons/magic/unholy/hand-marked-pink.webp
@@ -619,4 +620,3 @@ results:
       - 100
     type: text
     weight: 1
-sort: 0

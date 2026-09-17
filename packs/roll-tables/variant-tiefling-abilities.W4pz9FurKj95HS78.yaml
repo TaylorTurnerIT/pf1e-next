@@ -1,7 +1,8 @@
 _id: W4pz9FurKj95HS78
 _key: '!tables!W4pz9FurKj95HS78'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883723
 displayRoll: true
 formula: 1d100
 img: systems/pf1/icons/races/tiefling.png
@@ -1309,4 +1310,3 @@ results:
       - 100
     type: text
     weight: 1
-sort: 0

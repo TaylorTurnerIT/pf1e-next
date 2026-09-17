@@ -1,7 +1,8 @@
 _id: 2Owc2EPYCdet4iOv
 _key: '!tables!2Owc2EPYCdet4iOv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883719
 description: >-
   <p><strong>Source</strong>: @Source[PZO9280;pages=193]</p><p>Subtable used by
   the @UUID[Compendium.pf1.roll-tables.RollTable.lqzmLsAwXh7k2iPt]{Core
@@ -433,4 +434,3 @@ results:
       - 100
     type: text
     weight: 1
-sort: 200000

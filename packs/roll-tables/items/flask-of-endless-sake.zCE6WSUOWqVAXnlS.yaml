@@ -1,7 +1,8 @@
 _id: zCE6WSUOWqVAXnlS
 _key: '!tables!zCE6WSUOWqVAXnlS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883727
 description: >-
   <p>Roll Table for @UUID[Compendium.pf1.items.Item.Jnk0HMr9Z3Aboy4T]{Flask of
   Endless Sake}</p>
@@ -84,4 +85,3 @@ results:
       - 6
     type: document
     weight: 1
-sort: 0
