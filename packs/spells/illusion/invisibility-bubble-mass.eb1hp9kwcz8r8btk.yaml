@@ -16,7 +16,7 @@ system:
         unchained:
           cost: 2
           type: action
-      area: 10-ft.-radius emanation centered on the touched creature's space
+      area: touched creature's space, up to one 5-foot-cube
       duration:
         dismiss: true
         units: minute
@@ -34,6 +34,7 @@ system:
           any number of creatures, no two of which can be more than 180 ft.
           apart
       targets:
+        enabled: true
         spacing: '180'
   components:
     material: true
