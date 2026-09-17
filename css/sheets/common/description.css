@@ -1,15 +1,28 @@
 .pf1.application {
   .description-body {
-    flex: 1;
+    flex: 0;
 
     .description-controls {
       display: none;
-      float: right;
+      position: absolute;
+      right: 0.3rem;
     }
 
     &:hover {
       .description-controls {
         display: block;
+      }
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  :scope.pf1,
+  .pf1 {
+    &.application .description-body .description-controls {
+      /* Fix Foundry overlay button */
+      button:not(:hover) {
+        --button-background-color: rgba(200 200 200 / 60%);
       }
     }
   }
