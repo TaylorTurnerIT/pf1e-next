@@ -1,14 +1,16 @@
 _id: c70OjHyAAlq4eUGI
 _key: '!actors!c70OjHyAAlq4eUGI'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789624798452
 img: icons/skills/melee/shield-block-bash-yellow.webp
 items:
   - _id: rfa7VBu7rvMxoBbp
     _key: '!actors.items!c70OjHyAAlq4eUGI.rfa7VBu7rvMxoBbp'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.e6IaBxKgMxy1yKlr
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807764
     img: systems/pf1/icons/races/human.jpg
     name: Human
     system:
@@ -78,7 +80,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.WtrJ9GzvaIipQIbo'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.w3wjj6s3N69BsMc3
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807764
     flags:
       pf1:
         links:
@@ -208,7 +211,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.Cb29tfY0Ac29loI0'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.XmALhWqXdN9yOmtd
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807764
     img: systems/pf1/icons/skills/blood_13.jpg
     name: Favored Enemy (Animals +2)
     system:
@@ -284,7 +288,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.FXKTIOFxhplU4YQZ'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.r8wPs0bB3WhOLxbX
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     img: systems/pf1/icons/skills/beast_01.jpg
     name: Track
     system:
@@ -320,7 +325,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.8f8nFAmTlHDOQ9fh'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.Yr8dfM2d8JEWoYkr
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     img: systems/pf1/icons/skills/green_13.jpg
     name: Wild Empathy
     system:
@@ -361,7 +367,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.4lqUqpQs3hzepv28'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.BO7BEFHDcf6qBaYV
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     img: systems/pf1/icons/feats/double-slice.jpg
     name: Combat Style Feat
     system:
@@ -420,7 +427,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.P50oTd8UH66AvuHD'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.U2YBSx1s8cT8iDq1
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     img: systems/pf1/icons/skills/green_18.jpg
     name: Favored Terrain (Forest)
     system:
@@ -559,7 +567,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.GnOpm40SWT0CULqU'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     img: systems/pf1/icons/feats/athletic.jpg
     name: Endurance
     system:
@@ -592,7 +601,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.pArjESwJZPnsG80o'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.ehqx8txNRGMaNOPt
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     flags:
       pf1:
         source: Compendium.pf1.class-abilities.Item.E0skJEqlJOvB5CoA
@@ -625,7 +635,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.CuOazwfXj8nSMSal'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.AU5RcfC63ZBOFIx8
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     img: icons/skills/melee/weapons-crossed-swords-yellow.webp
     name: Two-Weapon Combat
     system:
@@ -662,7 +673,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.mpaldKBQamjvjs5b'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.Ee7JHADKEK37tTHs
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807765
     img: systems/pf1/icons/feats/two-weapon-fighting.jpg
     name: Two-Weapon Fighting
     system:
@@ -695,7 +707,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.TbXud31s1Aj3X51C'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.qYv70Ch9RQfi1LQQ
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807766
     img: systems/pf1/icons/feats/improved-shield-bash.jpg
     name: Improved Shield Bash
     system:
@@ -721,7 +734,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.RV9DxrPhxC9c9Zfg'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.WKIVfdosc5SqYzmP
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807766
     img: systems/pf1/icons/feats/quick-draw.jpg
     name: Quick Draw
     system:
@@ -751,7 +765,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.nCW8bq4d5wiZyGTJ'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.n250dFlbykAIAg5Z
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807766
     img: systems/pf1/icons/feats/weapon-focus.jpg
     name: Weapon Focus (Handaxe)
     system:
@@ -778,7 +793,8 @@ items:
   - _id: npX0vIJf6QDAMmKg
     _key: '!actors.items!c70OjHyAAlq4eUGI.npX0vIJf6QDAMmKg'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807766
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Bull's Strength
     system:
@@ -849,7 +865,8 @@ items:
   - _id: ulNAIdfxOD0OTRF0
     _key: '!actors.items!c70OjHyAAlq4eUGI.ulNAIdfxOD0OTRF0'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807766
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
     system:
@@ -928,7 +945,8 @@ items:
   - _id: 9U5Pzifs2lRldzBg
     _key: '!actors.items!c70OjHyAAlq4eUGI.9U5Pzifs2lRldzBg'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807766
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Hide from Animals
     system:
@@ -1004,7 +1022,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.K5KpXkzZnZ8I9sNT'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.xeuREriTfdZR1yCD
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807766
     img: systems/pf1/icons/items/armor/studded-leather.PNG
     name: Masterwork Studded Leather Armor
     system:
@@ -1047,7 +1066,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.9UXIV703QJ7fwA9C'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.vqF4kshibBDN624D
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     name: Masterwork Heavy Crossbow
     system:
@@ -1124,7 +1144,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.YbzEaDiXWTCHs6EK'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Crossbow Bolt
     system:
@@ -1161,7 +1182,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.JcCUyz3AiXTlRCv7'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.F9GR4mUpehjkNdMj
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/items/weapons/handaxe.png
     name: Masterwork Handaxe
     system:
@@ -1232,7 +1254,8 @@ items:
     _key: '!actors.items!c70OjHyAAlq4eUGI.oB7kiRyssSQlFlmk'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.l1qNkx4xGXelq6yY
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/items/armor/shield-light-wood.png
     name: Masterwork Light Wooden Shield
     system:
@@ -1294,7 +1317,8 @@ items:
   - _id: TqE51y3eOTHy1HGF
     _key: '!actors.items!c70OjHyAAlq4eUGI.TqE51y3eOTHy1HGF'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
     name: Heavy Crossbow
     system:
@@ -1344,7 +1368,8 @@ items:
   - _id: gKzHOuvCdu2s1jb8
     _key: '!actors.items!c70OjHyAAlq4eUGI.gKzHOuvCdu2s1jb8'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/items/weapons/handaxe.png
     name: Handaxe
     system:
@@ -1404,7 +1429,8 @@ items:
   - _id: GUt4Fm4TeoiTSLAi
     _key: '!actors.items!c70OjHyAAlq4eUGI.GUt4Fm4TeoiTSLAi'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/races/human.jpg
     name: Skilled
     system:
@@ -1428,7 +1454,8 @@ items:
   - _id: 7MU08fodOVmjW1uQ
     _key: '!actors.items!c70OjHyAAlq4eUGI.7MU08fodOVmjW1uQ'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807767
     img: systems/pf1/icons/races/human.jpg
     name: Bonus Feat
     system:
@@ -1449,7 +1476,8 @@ items:
   - _id: OT7Wr1w1T8Zkux2M
     _key: '!actors.items!c70OjHyAAlq4eUGI.OT7Wr1w1T8Zkux2M'
     _stats:
-      coreVersion: '14.366'
+      coreVersion: '14.368'
+      createdTime: 1789624807768
     img: icons/skills/melee/shield-block-bash-yellow.webp
     name: Shield Bash
     system:
@@ -1501,10 +1529,635 @@ items:
         - close
         - tribal
     type: attack
+  - _id: poNO0kv4BgkmIoWS
+    _key: '!actors.items!c70OjHyAAlq4eUGI.poNO0kv4BgkmIoWS'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807776
+    img: icons/svg/light.svg
+    name: Acrobatics
+    system:
+      ability: dex
+      acp: true
+      identifier: acrobatics
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.gGfJO90ZuRT4sZ9X
+      sets:
+        - adventure
+    type: skill
+  - _id: aqKvFJ5M4sKZwOWX
+    _key: '!actors.items!c70OjHyAAlq4eUGI.aqKvFJ5M4sKZwOWX'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807776
+    img: icons/svg/light.svg
+    name: Appraise
+    system:
+      ability: int
+      identifier: appraise
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.QGxoGsSIAOoe5dTW
+      sets:
+        - background
+    type: skill
+  - _id: 1fGeUMjBsimRJh6w
+    _key: '!actors.items!c70OjHyAAlq4eUGI.1fGeUMjBsimRJh6w'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807776
+    img: icons/svg/light.svg
+    name: Artistry
+    system:
+      ability: int
+      identifier: artistry
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.vH2PLto0QPzkG4io
+      sets:
+        - background
+      subskills: true
+    type: skill
+  - _id: TbP2HEsxX3tPlJxs
+    _key: '!actors.items!c70OjHyAAlq4eUGI.TbP2HEsxX3tPlJxs'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807776
+    img: icons/svg/light.svg
+    name: Bluff
+    system:
+      ability: cha
+      identifier: bluff
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2
+      sets:
+        - adventure
+    type: skill
+  - _id: AEhVLZt1Zwt8x31U
+    _key: '!actors.items!c70OjHyAAlq4eUGI.AEhVLZt1Zwt8x31U'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807776
+    img: icons/svg/light.svg
+    name: Climb
+    system:
+      ability: str
+      acp: true
+      identifier: climb
+      rank: 3
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4
+      sets:
+        - adventure
+    type: skill
+  - _id: 9GfjtaymU2L5dudL
+    _key: '!actors.items!c70OjHyAAlq4eUGI.9GfjtaymU2L5dudL'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Craft
+    system:
+      ability: int
+      identifier: craft
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.3E8pxbjI8MD3JbfQ
+      sets:
+        - background
+      subskills: true
+    type: skill
+  - _id: 9khjZjsLpvMVLTJu
+    _key: '!actors.items!c70OjHyAAlq4eUGI.9khjZjsLpvMVLTJu'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Disable Device
+    system:
+      ability: dex
+      acp: true
+      identifier: disableDevice
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.cSdUATLHBFfw3v4s
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: 650X5FnIEyLZ8Qzj
+    _key: '!actors.items!c70OjHyAAlq4eUGI.650X5FnIEyLZ8Qzj'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Diplomacy
+    system:
+      ability: cha
+      identifier: diplomacy
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.uB9Fy36RUjibxqvt
+      sets:
+        - adventure
+    type: skill
+  - _id: tebMhIB3qSbvzISw
+    _key: '!actors.items!c70OjHyAAlq4eUGI.tebMhIB3qSbvzISw'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Disguise
+    system:
+      ability: cha
+      identifier: disguise
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW
+      sets:
+        - adventure
+    type: skill
+  - _id: ryFO5UG2s7GG0DVL
+    _key: '!actors.items!c70OjHyAAlq4eUGI.ryFO5UG2s7GG0DVL'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Escape Artist
+    system:
+      ability: dex
+      acp: true
+      identifier: escapeArtist
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.DTNlXXg77s3178WJ
+      sets:
+        - adventure
+    type: skill
+  - _id: cKog5OS2u2cNNaqb
+    _key: '!actors.items!c70OjHyAAlq4eUGI.cKog5OS2u2cNNaqb'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Fly
+    system:
+      ability: dex
+      acp: true
+      identifier: fly
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN
+      sets:
+        - adventure
+    type: skill
+  - _id: Isq0LG6rsNySqAtJ
+    _key: '!actors.items!c70OjHyAAlq4eUGI.Isq0LG6rsNySqAtJ'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Handle Animal
+    system:
+      ability: cha
+      identifier: handleAnimal
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.IrVgSeMcAM8rAh2B
+      rt: true
+      sets:
+        - background
+    type: skill
+  - _id: 7bxQU6r05AZZUkHK
+    _key: '!actors.items!c70OjHyAAlq4eUGI.7bxQU6r05AZZUkHK'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Heal
+    system:
+      ability: wis
+      identifier: heal
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.nHbYSOoe1SzqEO9w
+      sets:
+        - adventure
+    type: skill
+  - _id: 4RdMd8nJisXXZfkM
+    _key: '!actors.items!c70OjHyAAlq4eUGI.4RdMd8nJisXXZfkM'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Intimidate
+    system:
+      ability: cha
+      identifier: intimidate
+      rank: 2
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.KNn8uxHu23phKC0y
+      sets:
+        - adventure
+    type: skill
+  - _id: pGVas5cv0Mx7Jj0j
+    _key: '!actors.items!c70OjHyAAlq4eUGI.pGVas5cv0Mx7Jj0j'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807777
+    img: icons/svg/light.svg
+    name: Arcana
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: arcana
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: F86fMkfqUqsgmXAB
+    _key: '!actors.items!c70OjHyAAlq4eUGI.F86fMkfqUqsgmXAB'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Dungeoneering
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: dungeoneering
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: 4XGQPl683CTEDNeN
+    _key: '!actors.items!c70OjHyAAlq4eUGI.4XGQPl683CTEDNeN'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Geography
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: geography
+      rank: 2
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - background
+    type: skill
+  - _id: hcnNIgi5bbAiCPwI
+    _key: '!actors.items!c70OjHyAAlq4eUGI.hcnNIgi5bbAiCPwI'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Engineering
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: engineering
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - background
+    type: skill
+  - _id: NCNWm8t0EPZy6SJl
+    _key: '!actors.items!c70OjHyAAlq4eUGI.NCNWm8t0EPZy6SJl'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: History
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: history
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - background
+    type: skill
+  - _id: kjT7rIe35GbvTk2R
+    _key: '!actors.items!c70OjHyAAlq4eUGI.kjT7rIe35GbvTk2R'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Local
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: local
+      rank: 2
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: bXGHtARUGywBF8Jb
+    _key: '!actors.items!c70OjHyAAlq4eUGI.bXGHtARUGywBF8Jb'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Nature
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: nature
+      rank: 3
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: vEWm4aJnqD47US6I
+    _key: '!actors.items!c70OjHyAAlq4eUGI.vEWm4aJnqD47US6I'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Nobility
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: nobility
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - background
+    type: skill
+  - _id: 7xSNYk6pyYZH247f
+    _key: '!actors.items!c70OjHyAAlq4eUGI.7xSNYk6pyYZH247f'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Planes
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: planes
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: 79ubNQ4UB4Of7hMj
+    _key: '!actors.items!c70OjHyAAlq4eUGI.79ubNQ4UB4Of7hMj'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Religion
+    system:
+      ability: int
+      grouping: knowledge
+      identifier: religion
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: dFGJlXyMUdHdVm93
+    _key: '!actors.items!c70OjHyAAlq4eUGI.dFGJlXyMUdHdVm93'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807778
+    img: icons/svg/light.svg
+    name: Linguistics
+    system:
+      ability: int
+      identifier: linguistics
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.SqLm3Deag2FpP8ty
+      rt: true
+      sets:
+        - background
+    type: skill
+  - _id: 9cJg8gdWECpRS9Th
+    _key: '!actors.items!c70OjHyAAlq4eUGI.9cJg8gdWECpRS9Th'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Lore
+    system:
+      ability: int
+      identifier: lore
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.rExcBHs5GTiWLlo8
+      rt: true
+      sets:
+        - background
+      subskills: true
+    type: skill
+  - _id: cecNUbhx10xmCd5r
+    _key: '!actors.items!c70OjHyAAlq4eUGI.cecNUbhx10xmCd5r'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Perception
+    system:
+      ability: wis
+      identifier: perception
+      rank: 3
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr
+      sets:
+        - adventure
+    type: skill
+  - _id: Psa92RC66Y1q2kDV
+    _key: '!actors.items!c70OjHyAAlq4eUGI.Psa92RC66Y1q2kDV'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Perform
+    system:
+      ability: cha
+      identifier: perform
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.emzBKDFNkNnC7N8u
+      sets:
+        - background
+      subskills: true
+    type: skill
+  - _id: z8j1orMtYZNAbQBG
+    _key: '!actors.items!c70OjHyAAlq4eUGI.z8j1orMtYZNAbQBG'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Profession
+    system:
+      ability: wis
+      identifier: profession
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.224EaK0K72NhCeRi
+      rt: true
+      sets:
+        - background
+      subskills: true
+    type: skill
+  - _id: EZv8zJ99PWChPNwJ
+    _key: '!actors.items!c70OjHyAAlq4eUGI.EZv8zJ99PWChPNwJ'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Ride
+    system:
+      ability: dex
+      acp: true
+      identifier: ride
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xQbTtefpEfEaOYo7
+      sets:
+        - adventure
+    type: skill
+  - _id: oMl9oyHcgS6mdwTy
+    _key: '!actors.items!c70OjHyAAlq4eUGI.oMl9oyHcgS6mdwTy'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Sense Motive
+    system:
+      ability: wis
+      identifier: senseMotive
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO
+      sets:
+        - adventure
+    type: skill
+  - _id: 9MTUtpE918wqOurI
+    _key: '!actors.items!c70OjHyAAlq4eUGI.9MTUtpE918wqOurI'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Sleight of Hand
+    system:
+      ability: dex
+      acp: true
+      identifier: sleightOfHand
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.joza8kAIiImrPft7
+      rt: true
+      sets:
+        - background
+    type: skill
+  - _id: 8hS3vmnDHjVgSoU6
+    _key: '!actors.items!c70OjHyAAlq4eUGI.8hS3vmnDHjVgSoU6'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Spellcraft
+    system:
+      ability: int
+      identifier: spellcraft
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.VRD7jxiIAxKPt6EF
+      rt: true
+      sets:
+        - adventure
+    type: skill
+  - _id: YWHRZvK2b3vprMDc
+    _key: '!actors.items!c70OjHyAAlq4eUGI.YWHRZvK2b3vprMDc'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Stealth
+    system:
+      ability: dex
+      acp: true
+      identifier: stealth
+      rank: 3
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD
+      sets:
+        - adventure
+    type: skill
+  - _id: XtJP4mtMrTnfWzcz
+    _key: '!actors.items!c70OjHyAAlq4eUGI.XtJP4mtMrTnfWzcz'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807779
+    img: icons/svg/light.svg
+    name: Survival
+    system:
+      ability: wis
+      identifier: survival
+      rank: 3
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.pLdYavy4nssLEoGV
+      sets:
+        - adventure
+    type: skill
+  - _id: 4gamLTzgHJknXSqB
+    _key: '!actors.items!c70OjHyAAlq4eUGI.4gamLTzgHJknXSqB'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807780
+    img: icons/svg/light.svg
+    name: Swim
+    system:
+      ability: str
+      acp: true
+      identifier: swim
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q
+      sets:
+        - adventure
+    type: skill
+  - _id: FHmzCY3u3UjPcRtZ
+    _key: '!actors.items!c70OjHyAAlq4eUGI.FHmzCY3u3UjPcRtZ'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1789624807780
+    img: icons/svg/light.svg
+    name: Use Magic Device
+    system:
+      ability: cha
+      identifier: useMagicDevice
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E
+      sets:
+        - adventure
+    type: skill
+  - _id: uU6K1pBjlcztul22
+    _key: '!actors.items!c70OjHyAAlq4eUGI.uU6K1pBjlcztul22'
+    _stats:
+      compendiumSource: Compendium.pf1.skills-core.Item.6JwgxxV2kK12ZN1j
+      coreVersion: '14.368'
+      createdTime: 1789624807780
+    img: icons/svg/light.svg
+    name: Knowledge
+    system:
+      ability: int
+      identifier: knowledge
+      reference: >-
+        Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
+      rt: true
+      subskills: true
+    type: skill
 name: Poacher
 prototypeToken:
+  height: 1
+  name: Poacher
   texture:
+    scaleX: 1
+    scaleY: 1
     src: icons/skills/melee/shield-block-bash-yellow.webp
+  width: 1
 system:
   abilities:
     cha:
@@ -1545,52 +2198,6 @@ system:
         @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull’s strength}.</p>
     xp:
       value: 0
-  skills:
-    acr: {}
-    apr: {}
-    art: {}
-    blf: {}
-    clm:
-      rank: 3
-    crf: {}
-    dev: {}
-    dip: {}
-    dis: {}
-    esc: {}
-    fly: {}
-    han: {}
-    hea: {}
-    int:
-      rank: 2
-    kar: {}
-    kdu: {}
-    ken: {}
-    kge:
-      rank: 2
-    khi: {}
-    klo:
-      rank: 2
-    kna:
-      rank: 3
-    kno: {}
-    kpl: {}
-    kre: {}
-    lin: {}
-    lor: {}
-    per:
-      rank: 3
-    prf: {}
-    pro: {}
-    rid: {}
-    sen: {}
-    slt: {}
-    spl: {}
-    ste:
-      rank: 3
-    sur:
-      rank: 3
-    swm: {}
-    umd: {}
   spells:
     ranger:
       ability: wis
