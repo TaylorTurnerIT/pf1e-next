@@ -209,8 +209,9 @@ new Listr(
             await git.raw(["restore", ...discards]);
           }
 
+          const pending = discardQueue.size; // Ignore pending discards for kept
           discarded += discards.length;
-          const kept = processed - discarded;
+          const kept = processed - discarded - pending;
           task.title = `Discarded ${pc.yellow(discarded)} of ${pc.magenta(discardTotal)} ` + pc.dim(`(${pct2(discarded / processed)})`) + `; Kept ${pc.bold(pc.green(kept))} ` + pc.dim(`(${pct(kept / processed)})`);
 
           if (!paths.at(-1)) break; // So stupid
