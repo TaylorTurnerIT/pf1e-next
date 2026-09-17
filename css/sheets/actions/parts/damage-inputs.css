@@ -1,0 +1,7 @@
+.pf1.application.action :where(.window-content) {
+  .tab.details {
+    .damage-header {
+      font-weight: bold;
+    }
+  }
+}

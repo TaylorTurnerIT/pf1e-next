@@ -127,6 +127,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     },
     details: {
       template: "systems/pf1/templates/apps/action/tabs/action-details.hbs",
+      templates: ["systems/pf1/templates/apps/action/parts/damage.hbs"],
       scrollable: [""],
     },
     misc: {

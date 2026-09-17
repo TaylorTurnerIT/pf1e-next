@@ -82,7 +82,7 @@
         margin: 0;
         padding: 0;
         line-height: var(--input-height);
-        color: var(--pf1-olive);
+        color: var(--color-text-secondary);
         border: unset;
       }
       h4.attack-header {
@@ -99,7 +99,7 @@
         flex: 0 0 20px;
         line-height: var(--input-height);
         text-align: right;
-        color: var(--pf1-tan);
+        color: var(--color-text-secondary);
       }
 
       .add-attack,
@@ -109,7 +109,7 @@
       .add-conditional-modifier {
         flex: 0 0 auto;
         line-height: var(--input-height);
-        color: var(--pf1-tan);
+        color: var(--color-text-secondary);
         margin-left: 2px;
       }
 

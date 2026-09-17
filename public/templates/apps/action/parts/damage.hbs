@@ -1,0 +1,48 @@
+{{#*inline "damageEntry"}}
+<li class="damage-part flexrow" data-index="{{@index}}">
+  <input class="damage-formula formula" type="text" placeholder="{{localize "PF1.Damage.Hint"}}"
+    name="damage.{{partKey}}.{{@index}}.formula" value="{{formula}}">
+
+  <button type="button" class="damage-edit-button" data-name="{{concat "damage." partKey "." @key ".types"}}" data-action="selectDamageType">
+    {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=entry edit=true}}
+  </button>
+
+  <a class="damage-control delete-damage" data-action="removeDamagePart">
+    <i class="fa-solid fa-trash" inert></i>
+  </a>
+</li>
+{{/inline}}
+
+{{#*inline "damageCategory"}}
+<div class="damage" data-key="damage.{{partKey}}">
+  <label class="damage-header">
+    {{localize label}}
+  </label>
+
+  <ol class="damage-parts">
+    {{#each parts}}
+      {{> "damageEntry" entry=this partKey=../partKey}}
+    {{/each}}
+
+  </ol>
+
+  <a class="damage-control add-damage" data-action="addDamagePart">
+    <i class="fa-solid fa-plus" inert></i>
+    {{localize addLabel}}
+  </a>
+</div>
+{{/inline}}
+
+{{! Base Damage }}
+{{> "damageCategory" parts=action.damage.parts partKey="parts" label="PF1.BaseFormula" addLabel="PF1.AddBaseInstance"}}
+
+{{#unless isCombatManeuver}}
+  {{! Critical Damage Bonus Formula }}
+  {{#if hasCritDamage}}
+  {{> "damageCategory" parts=action.damage.critParts partKey="critParts" label="PF1.OnCritBonusFormula" addLabel="PF1.AddOnCritInstance"}}
+  {{/if}}
+  {{! Non-critical Damage Bonus Formula }}
+  {{#if hasNonCritDamage}}
+  {{> "damageCategory" parts=action.damage.nonCritParts partKey="nonCritParts" label="PF1.NonMultBonusFormula" addLabel="PF1.AddNonMultInstance"}}
+  {{/if}}
+{{/unless}}
