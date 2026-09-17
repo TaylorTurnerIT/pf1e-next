@@ -1,7 +1,8 @@
 _id: PMtNVoVaICF8hgaf
 _key: '!tables!PMtNVoVaICF8hgaf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884498
 displayRoll: true
 formula: 1d90
 img: icons/svg/d20-black.svg
@@ -74,4 +75,3 @@ results:
       - 90
     type: text
     weight: 20
-sort: 0

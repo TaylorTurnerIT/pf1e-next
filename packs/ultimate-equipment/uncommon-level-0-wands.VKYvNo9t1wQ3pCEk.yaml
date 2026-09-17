@@ -1,7 +1,8 @@
 _id: VKYvNo9t1wQ3pCEk
 _key: '!tables!VKYvNo9t1wQ3pCEk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884513
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -164,4 +165,3 @@ results:
       - 100
     type: text
     weight: 6
-sort: 0

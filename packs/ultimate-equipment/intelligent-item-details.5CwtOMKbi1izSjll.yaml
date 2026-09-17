@@ -1,7 +1,8 @@
 _id: 5CwtOMKbi1izSjll
 _key: '!tables!5CwtOMKbi1izSjll'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884464
 displayRoll: true
 formula: 1d1
 img: icons/svg/d20-black.svg
@@ -68,4 +69,3 @@ results:
       - 1
     type: document
     weight: 1
-sort: 0

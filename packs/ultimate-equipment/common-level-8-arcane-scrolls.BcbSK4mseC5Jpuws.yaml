@@ -1,7 +1,8 @@
 _id: BcbSK4mseC5Jpuws
 _key: '!tables!BcbSK4mseC5Jpuws'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884474
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -262,4 +263,3 @@ results:
       - 100
     type: text
     weight: 3
-sort: 0

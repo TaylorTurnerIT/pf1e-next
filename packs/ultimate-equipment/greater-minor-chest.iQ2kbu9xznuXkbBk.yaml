@@ -1,7 +1,8 @@
 _id: iQ2kbu9xznuXkbBk
 _key: '!tables!iQ2kbu9xznuXkbBk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884547
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -118,4 +119,3 @@ results:
       - 100
     type: text
     weight: 10
-sort: 0

@@ -1,8 +1,8 @@
 _id: 2lRwNJn8KGLWurZd
 _key: '!tables!2lRwNJn8KGLWurZd'
 _stats:
-  coreVersion: '14.365'
-description: <p>AVERAGE VALUE 100 GP</p>
+  coreVersion: '14.368'
+  createdTime: 1789626884461
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -339,4 +339,3 @@ results:
       - 100
     type: text
     weight: 3
-sort: 0

@@ -1,7 +1,8 @@
 _id: zoLdpdkFQbmOIAkO
 _key: '!tables!zoLdpdkFQbmOIAkO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884585
 displayRoll: true
 formula: 1d201
 img: icons/svg/d20-black.svg
@@ -224,4 +225,3 @@ results:
       - 201
     type: text
     weight: 8
-sort: 0

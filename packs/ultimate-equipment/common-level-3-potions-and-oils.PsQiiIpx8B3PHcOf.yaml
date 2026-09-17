@@ -1,7 +1,8 @@
 _id: PsQiiIpx8B3PHcOf
 _key: '!tables!PsQiiIpx8B3PHcOf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884498
 displayRoll: true
 formula: 1d203
 img: icons/svg/d20-black.svg
@@ -308,4 +309,3 @@ results:
       - 100
     type: text
     weight: 4
-sort: 0

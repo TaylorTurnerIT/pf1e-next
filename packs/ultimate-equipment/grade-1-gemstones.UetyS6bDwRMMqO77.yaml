@@ -1,8 +1,8 @@
 _id: UetyS6bDwRMMqO77
 _key: '!tables!UetyS6bDwRMMqO77'
 _stats:
-  coreVersion: '14.365'
-description: <p>LEAST SEMI-PRECIOUS STONES (CRAFT DC 10)</p>
+  coreVersion: '14.368'
+  createdTime: 1789626884511
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -317,4 +317,3 @@ results:
       - 100
     type: text
     weight: 4
-sort: 0

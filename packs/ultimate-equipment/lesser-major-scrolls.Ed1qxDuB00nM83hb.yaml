@@ -1,7 +1,8 @@
 _id: Ed1qxDuB00nM83hb
 _key: '!tables!Ed1qxDuB00nM83hb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884482
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -56,4 +57,3 @@ results:
       - 100
     type: document
     weight: 10
-sort: 0

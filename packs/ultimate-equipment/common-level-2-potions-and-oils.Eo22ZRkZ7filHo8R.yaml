@@ -1,7 +1,8 @@
 _id: Eo22ZRkZ7filHo8R
 _key: '!tables!Eo22ZRkZ7filHo8R'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884482
 displayRoll: true
 formula: 1d201
 img: icons/svg/d20-black.svg
@@ -296,4 +297,3 @@ results:
       - 100
     type: text
     weight: 2
-sort: 0

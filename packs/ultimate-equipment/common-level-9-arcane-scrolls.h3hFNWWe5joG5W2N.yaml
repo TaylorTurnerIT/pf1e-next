@@ -1,7 +1,8 @@
 _id: h3hFNWWe5joG5W2N
 _key: '!tables!h3hFNWWe5joG5W2N'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884541
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -212,4 +213,3 @@ results:
       - 100
     type: text
     weight: 4
-sort: 0

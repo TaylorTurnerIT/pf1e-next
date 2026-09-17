@@ -1,7 +1,8 @@
 _id: wKfZAs85tvd6gN0b
 _key: '!tables!wKfZAs85tvd6gN0b'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884576
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -284,4 +285,3 @@ results:
       - 100
     type: text
     weight: 8
-sort: 0

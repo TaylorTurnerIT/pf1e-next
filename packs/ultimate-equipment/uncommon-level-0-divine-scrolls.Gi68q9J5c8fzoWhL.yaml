@@ -1,7 +1,8 @@
 _id: Gi68q9J5c8fzoWhL
 _key: '!tables!Gi68q9J5c8fzoWhL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884485
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -80,4 +81,3 @@ results:
       - 100
     type: text
     weight: 15
-sort: 0

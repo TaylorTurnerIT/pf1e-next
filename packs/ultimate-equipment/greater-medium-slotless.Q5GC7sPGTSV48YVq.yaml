@@ -1,7 +1,8 @@
 _id: Q5GC7sPGTSV48YVq
 _key: '!tables!Q5GC7sPGTSV48YVq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884499
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -351,4 +352,3 @@ results:
       - 100
     type: text
     weight: 4
-sort: 0

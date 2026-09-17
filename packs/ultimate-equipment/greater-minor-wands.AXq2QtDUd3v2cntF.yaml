@@ -1,7 +1,8 @@
 _id: AXq2QtDUd3v2cntF
 _key: '!tables!AXq2QtDUd3v2cntF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884470
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -32,4 +33,3 @@ results:
       - 100
     type: document
     weight: 20
-sort: 0

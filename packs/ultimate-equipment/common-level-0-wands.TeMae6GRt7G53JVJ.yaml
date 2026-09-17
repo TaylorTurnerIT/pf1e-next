@@ -1,7 +1,8 @@
 _id: TeMae6GRt7G53JVJ
 _key: '!tables!TeMae6GRt7G53JVJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884509
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -188,4 +189,3 @@ results:
       - 100
     type: text
     weight: 5
-sort: 0

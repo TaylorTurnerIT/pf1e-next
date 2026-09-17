@@ -1,7 +1,8 @@
 _id: LY9Ap4G4sZB0GtOB
 _key: '!tables!LY9Ap4G4sZB0GtOB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884491
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -107,4 +108,3 @@ results:
       - 100
     type: text
     weight: 10
-sort: 0

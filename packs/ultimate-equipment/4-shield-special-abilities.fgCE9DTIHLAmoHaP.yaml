@@ -1,7 +1,8 @@
 _id: fgCE9DTIHLAmoHaP
 _key: '!tables!fgCE9DTIHLAmoHaP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884535
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -30,4 +31,3 @@ results:
       - 100
     type: text
     weight: 50
-sort: 0

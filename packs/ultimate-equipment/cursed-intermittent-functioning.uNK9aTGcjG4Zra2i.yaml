@@ -1,11 +1,8 @@
 _id: uNK9aTGcjG4Zra2i
 _key: '!tables!uNK9aTGcjG4Zra2i'
 _stats:
-  coreVersion: '14.365'
-description: >-
-  <p>The three varieties of intermittent functioning items all function
-  perfectly as intended - at least some of the time. The three varieties are
-  unreliable, dependent, and uncontrolled items.</p>
+  coreVersion: '14.368'
+  createdTime: 1789626884569
 displayRoll: true
 formula: 1d3
 img: icons/svg/d20-black.svg
@@ -75,4 +72,3 @@ results:
       - 1
     type: text
     weight: 1
-sort: 0

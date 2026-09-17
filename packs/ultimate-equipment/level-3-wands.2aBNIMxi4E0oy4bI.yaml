@@ -1,7 +1,8 @@
 _id: 2aBNIMxi4E0oy4bI
 _key: '!tables!2aBNIMxi4E0oy4bI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884460
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -32,4 +33,3 @@ results:
       - 100
     type: document
     weight: 25
-sort: 0

@@ -1,7 +1,8 @@
 _id: 0PVubenbyMwawXb4
 _key: '!tables!0PVubenbyMwawXb4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884456
 displayRoll: true
 formula: 1d99
 img: icons/svg/d20-black.svg
@@ -199,4 +200,3 @@ results:
       - 80
     type: document
     weight: 80
-sort: 0

@@ -1,7 +1,8 @@
 _id: v5dyjmWDFjr71B0s
 _key: '!tables!v5dyjmWDFjr71B0s'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626884571
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg
@@ -42,4 +43,3 @@ results:
       - 100
     type: document
     weight: 55
-sort: 0
