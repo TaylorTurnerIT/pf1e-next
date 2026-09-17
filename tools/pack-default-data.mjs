@@ -31,26 +31,13 @@ const action = {
   uses: {
     perAttack: false,
   },
-  damage: {
-    parts: [],
-    critParts: [],
-    nonCritParts: [],
-  },
-  extraAttacks: {
-    manual: [],
-  },
   ability: {
-    critRange: 20,
-    critMult: 2,
+    critRange: KEEP,
+    critMult: KEEP,
   },
   save: {
     harmless: false,
   },
-  notes: {
-    effect: [],
-    footer: [],
-  },
-  soundEffect: "",
   powerAttack: {
     damageBonus: 2,
     critMultiplier: 1,
@@ -95,20 +82,44 @@ const change = {
  */
 const token = {
   actorLink: false,
-  disposition: -1,
-  height: 1,
-  width: 1,
+  disposition: KEEP,
+  height: KEEP,
+  width: KEEP,
   sight: {
+    angle: DELETE,
+    attenuation: DELETE,
     enabled: false,
+    brightness: DELETE,
+    contrast: DELETE,
+    range: DELETE,
+    saturation: DELETE,
+    visionMode: DELETE,
   },
   light: {
-    dim: 0,
+    alpha: DELETE,
+    angle: DELETE,
+    animation: DELETE,
+    attenuation: DELETE,
     bright: 0,
     color: null,
+    coloration: 1,
+    contrast: 0,
+    darkness: DELETE,
+    dim: 0,
+    luminosity: 0.5,
+    negative: DELETE,
+    priority: DELETE,
+    saturation: 0,
+    shadows: 0,
   },
   texture: {
     offsetX: DELETE,
     offsetY: DELETE,
+    anchorX: DELETE,
+    anchorY: DELETE,
+    fit: DELETE,
+    alphaThreshold: DELETE,
+    tint: DELETE,
     rotation: DELETE,
     scaleY: KEEP,
     scaleX: KEEP,
@@ -132,6 +143,18 @@ const character = {
       cha: { value: KEEP },
     },
     attributes: {
+      hp: {
+        nonlethal: 0,
+        offset: 0,
+        temp: 0,
+      },
+      vigor: {
+        offset: 0,
+        temp: 0,
+      },
+      wounds: {
+        offset: 0,
+      },
       savingThrows: {
         fort: {
           ability: "con",

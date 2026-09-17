@@ -826,51 +826,34 @@ function enforceTemplate(entry, options = {}) {
   // Do not enforce templates on documents which do not have them
   if (!entry || !template || !["Actor", "Item", "Token", "pf1Action", "pf1Change"].includes(options.documentName)) return entry;
 
-  // Create a diff of the object and template to remove all default values
-  const diff = utils.diffObject(template, entry);
-  const flattened = utils.flattenObject(diff);
-
-  // eslint-disable-next-line unicorn/prefer-object-iterable-methods
-  for (const path of Object.keys(flattened)) {
-    const inTemplate = utils.hasProperty(template, path);
-
-    if (inTemplate) {
-      const templateValue = utils.getProperty(template, path);
-
-      // Explicit data storage symbols
-      if (templateValue === KEEP) continue;
-      if (templateValue === DELETE) {
-        utils.unsetProperty(entry, path);
-        continue;
-      }
-
-      const entryValue = utils.getProperty(entry, path);
-
-      // Delete null values if template has empty string, zero, or array
-      if (entryValue === null && (templateValue === "" || templateValue === 0 || Array.isArray(templateValue)))
-        utils.unsetProperty(entry, path);
-
-      // Delete empty strings in general if they don't default to something more specific
-      if (entryValue === "" && typeof templateValue === "string" && templateValue.length === 0)
-        utils.unsetProperty(entry, path);
-
-      // Delete empty arrys
-      if (Array.isArray(entryValue) && entryValue.length === 0) {
-        utils.unsetProperty(entry, path);
-      }
+  // Apply template cleanup
+  const flatTemplate = utils.flattenObject(template);
+  for (const [path, value] of Object.entries(flatTemplate)) {
+    if (value === DELETE) {
+      utils.unsetProperty(entry, path);
     }
-    // Generic removal for data not in the template stub
-    else {
-      const value = flattened[path];
-
-      if (value === "" || value === null) {
-        utils.unsetProperty(entry, path);
-      }
-      else if (Array.isArray(value) && value.length === 0) {
-        utils.unsetProperty(entry, path);
-      }
+    else if (value === utils.getProperty(entry, path)) {
+      utils.unsetProperty(entry, path);
     }
   }
+
+  // Delete some basic empty values
+  const flattened = utils.flattenObject(entry);
+  for (const [path, value] of Object.entries(flattened)) {
+    const templateValue = utils.getProperty(template, path);
+
+    if (templateValue === KEEP) continue; // Keep value even if it would be deleted by following
+
+    if (value === null || value === "") {
+      utils.unsetProperty(entry, path);
+    }
+    else if (Array.isArray(value) && value.length === 0) {
+      utils.unsetProperty(entry, path);
+    }
+  }
+
+  // Remove empty objects and arrays
+  utils.cullEmpty(entry);
 }
 
 /**
