@@ -16,7 +16,7 @@ import { Listr } from "listr2";
 import * as utils from "./utils.mjs";
 
 // Data paths to delete from diff to determine if anything changed
-const UNWANTED_CHANGES = ["_stats.coreVersion"];
+const UNWANTED_CHANGES = ["_stats.coreVersion", "_stats.createdTime"];
 
 // Maximum number of files to discard at the same time
 // May suffer from per OS or other limitations?
@@ -30,6 +30,7 @@ const MAX_DISCARD = 50;
 const CONCURRENCY = 8;
 
 const pct = (n) => `${(Math.floor(n * 1_000) / 10).toFixed(1)}%`;
+const pct2 = (n) => `${(Math.ceil(n * 1_000) / 10).toFixed(1)}%`;
 
 const git = simpleGit();
 
@@ -210,7 +211,7 @@ new Listr(
 
           discarded += discards.length;
           const kept = processed - discarded;
-          task.title = `Discarded ${pc.yellow(discarded)} of ${pc.magenta(discardTotal)} ` + pc.dim(`(${pct(discarded / processed)})`) + `; Kept ${pc.bold(pc.green(kept))} ` + pc.dim(`(${pct(kept / processed)})`);
+          task.title = `Discarded ${pc.yellow(discarded)} of ${pc.magenta(discardTotal)} ` + pc.dim(`(${pct2(discarded / processed)})`) + `; Kept ${pc.bold(pc.green(kept))} ` + pc.dim(`(${pct(kept / processed)})`);
 
           if (!paths.at(-1)) break; // So stupid
         }
