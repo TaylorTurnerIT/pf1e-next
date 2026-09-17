@@ -1,7 +1,8 @@
 _id: 3tJMY2yN1wqO2unK
 _key: '!items!3tJMY2yN1wqO2unK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875438
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Devilbound (Imp)
 system:

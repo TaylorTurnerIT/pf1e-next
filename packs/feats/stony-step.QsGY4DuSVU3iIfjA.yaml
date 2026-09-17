@@ -1,7 +1,8 @@
 _id: QsGY4DuSVU3iIfjA
 _key: '!items!QsGY4DuSVU3iIfjA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300256
 img: systems/pf1/icons/races/oread.png
 name: Stony Step
 system:

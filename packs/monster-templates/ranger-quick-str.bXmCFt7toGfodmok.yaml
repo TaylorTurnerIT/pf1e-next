@@ -1,7 +1,8 @@
 _id: bXmCFt7toGfodmok
 _key: '!items!bXmCFt7toGfodmok'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875472
 img: icons/weapons/bows/shortbow-recurve-blue.webp
 name: Ranger (Quick, Str)
 system:

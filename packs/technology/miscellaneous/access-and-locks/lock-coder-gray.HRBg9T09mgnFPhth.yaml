@@ -1,7 +1,8 @@
 _id: HRBg9T09mgnFPhth
 _key: '!items!HRBg9T09mgnFPhth'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095740
 folder: J04fmdLYZ0rufV2c
 img: systems/pf1/icons/items/inventory/lock.jpg
 name: Lock coder (gray)

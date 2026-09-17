@@ -1,7 +1,8 @@
 _id: 6GjOjO6r3R06fLwE
 _key: '!items!6GjOjO6r3R06fLwE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813208
 img: systems/pf1/icons/items/inventory/lute.jpg
 name: Bard
 system:

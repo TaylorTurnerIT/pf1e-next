@@ -1,7 +1,8 @@
 _id: pyyYB527dUcwvK66
 _key: '!items!pyyYB527dUcwvK66'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300289
 img: systems/pf1/icons/items/inventory/lockpick.jpg
 name: Signature Skill (Disable Device)
 system:

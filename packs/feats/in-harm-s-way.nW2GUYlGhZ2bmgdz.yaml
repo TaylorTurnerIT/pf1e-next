@@ -1,7 +1,8 @@
 _id: nW2GUYlGhZ2bmgdz
 _key: '!items!nW2GUYlGhZ2bmgdz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300286
 img: systems/pf1/icons/feats/shield-master.jpg
 name: In Harm’s Way
 system:

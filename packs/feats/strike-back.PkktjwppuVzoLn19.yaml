@@ -1,7 +1,8 @@
 _id: PkktjwppuVzoLn19
 _key: '!items!PkktjwppuVzoLn19'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300253
 img: systems/pf1/icons/feats/strike-back.jpg
 name: Strike Back
 system:

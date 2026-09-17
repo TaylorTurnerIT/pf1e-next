@@ -1,7 +1,8 @@
 _id: LUOETW7Fm0oPKKWj
 _key: '!items!LUOETW7Fm0oPKKWj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300249
 img: icons/skills/wounds/injury-eyes-blood-red-pink.webp
 name: Improved Dirty Trick
 system:

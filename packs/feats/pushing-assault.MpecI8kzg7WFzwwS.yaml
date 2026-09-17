@@ -1,7 +1,8 @@
 _id: MpecI8kzg7WFzwwS
 _key: '!items!MpecI8kzg7WFzwwS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300250
 img: systems/pf1/icons/skills/gray_08.jpg
 name: Pushing Assault
 system:

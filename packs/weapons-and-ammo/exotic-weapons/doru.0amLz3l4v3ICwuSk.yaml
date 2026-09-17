@@ -1,7 +1,8 @@
 _id: 0amLz3l4v3ICwuSk
 _key: '!items!0amLz3l4v3ICwuSk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626081224
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/polearms/pike-flared-brown.webp
 name: Doru
@@ -66,8 +67,8 @@ system:
     unidentified: >-
       <p>Balanced by a metal butt, this large spear is weighted so that it can
       be used in one hand by a proficient wielder. You can use a doru two-handed
-      as a simple weapon. You can also use a doru as a one-handed martial weapon,
-      but its critical hit multiplier decreases to x2.</p>
+      as a simple weapon. You can also use a doru as a one-handed martial
+      weapon, but its critical hit multiplier decreases to x2.</p>
   hardness: 10
   hp:
     base: 5

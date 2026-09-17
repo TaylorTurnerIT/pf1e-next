@@ -1,7 +1,8 @@
 _id: yW1RFRSh4Ma2uYc9
 _key: '!items!yW1RFRSh4Ma2uYc9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300297
 img: icons/weapons/daggers/dagger-twin-curved-black.webp
 name: Paired Opportunists
 system:

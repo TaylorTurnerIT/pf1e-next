@@ -1,7 +1,8 @@
 _id: pgRX4VpFemwv9R0E
 _key: '!items!pgRX4VpFemwv9R0E'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300288
 img: systems/pf1/icons/feats/extra-channel.jpg
 name: Extra Channel
 system:

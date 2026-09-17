@@ -1,7 +1,8 @@
 _id: 6Qttn4c2JAddxXP4
 _key: '!items!6Qttn4c2JAddxXP4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300226
 img: icons/magic/control/mouth-smile-deception-purple.webp
 name: Signature Skill (Bluff)
 system:

@@ -1,7 +1,8 @@
 _id: TN4EcG5WwQQPzl51
 _key: '!items!TN4EcG5WwQQPzl51'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300262
 img: icons/skills/melee/hand-grip-staff-teal.webp
 name: Extra Focus Power
 system:

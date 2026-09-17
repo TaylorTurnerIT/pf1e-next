@@ -1,7 +1,8 @@
 _id: 5X0iLon184CkZ1sI
 _key: '!items!5X0iLon184CkZ1sI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300225
 img: systems/pf1/icons/skills/emerald_01.jpg
 name: Aquadynamic Shot
 system:

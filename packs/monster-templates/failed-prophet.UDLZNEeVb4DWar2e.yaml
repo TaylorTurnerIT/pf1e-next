@@ -1,7 +1,8 @@
 _id: UDLZNEeVb4DWar2e
 _key: '!items!UDLZNEeVb4DWar2e'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875466
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Failed Prophet
 system:

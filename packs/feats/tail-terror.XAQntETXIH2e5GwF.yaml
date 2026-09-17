@@ -1,7 +1,8 @@
 _id: XAQntETXIH2e5GwF
 _key: '!items!XAQntETXIH2e5GwF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300269
 img: icons/creatures/eyes/lizard-single-slit-blue.webp
 name: Tail Terror
 system:

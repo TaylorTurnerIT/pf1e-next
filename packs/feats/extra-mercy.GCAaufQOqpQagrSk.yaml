@@ -1,7 +1,8 @@
 _id: GCAaufQOqpQagrSk
 _key: '!items!GCAaufQOqpQagrSk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300241
 img: systems/pf1/icons/feats/extra-mercy.jpg
 name: Extra Mercy
 system:

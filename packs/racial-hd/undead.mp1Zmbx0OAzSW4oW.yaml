@@ -1,7 +1,8 @@
 _id: mp1Zmbx0OAzSW4oW
 _key: '!items!mp1Zmbx0OAzSW4oW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102405
 img: systems/pf1/icons/skills/affliction_07.jpg
 name: Undead
 system:

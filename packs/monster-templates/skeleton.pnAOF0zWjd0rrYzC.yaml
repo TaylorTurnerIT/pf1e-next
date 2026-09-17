@@ -1,7 +1,8 @@
 _id: pnAOF0zWjd0rrYzC
 _key: '!items!pnAOF0zWjd0rrYzC'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875482
 img: icons/magic/death/undead-skeleton-fire-green.webp
 name: Skeleton
 system:

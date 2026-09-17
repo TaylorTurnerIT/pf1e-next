@@ -1,7 +1,8 @@
 _id: 5bPBXJUejJWDpy8J
 _key: '!items!5bPBXJUejJWDpy8J'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626101930
 folder: ks1gs7KC2CO3U9hN
 img: icons/magic/light/beam-explosion-orange.webp
 name: Light Sensitivity

@@ -1,7 +1,8 @@
 _id: NFxHebU1XhEs5WJh
 _key: '!items!NFxHebU1XhEs5WJh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300251
 img: systems/pf1/icons/feats/combat-expertise.jpg
 name: Combat Expertise
 system:

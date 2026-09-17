@@ -1,7 +1,8 @@
 _id: WoUopEGAWb3pGp6I
 _key: '!items!WoUopEGAWb3pGp6I'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300268
 img: icons/skills/wounds/injury-face-impact-orange.webp
 name: Shake It Off
 system:

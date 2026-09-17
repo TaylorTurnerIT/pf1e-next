@@ -1,7 +1,8 @@
 _id: lgMKavJ4ePylzlqA
 _key: '!items!lgMKavJ4ePylzlqA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300284
 img: systems/pf1/icons/feats/stunning-critical.jpg
 name: Stunning Critical
 system:

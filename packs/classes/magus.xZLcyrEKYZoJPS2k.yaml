@@ -1,7 +1,8 @@
 _id: xZLcyrEKYZoJPS2k
 _key: '!items!xZLcyrEKYZoJPS2k'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813218
 img: systems/pf1/icons/spells/enchant-magenta-3.jpg
 name: Magus
 system:

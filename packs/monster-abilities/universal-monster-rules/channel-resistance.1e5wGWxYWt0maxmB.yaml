@@ -1,7 +1,8 @@
 _id: 1e5wGWxYWt0maxmB
 _key: '!items!1e5wGWxYWt0maxmB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626101928
 folder: ks1gs7KC2CO3U9hN
 img: icons/magic/defensive/shield-barrier-flaming-diamond-magenta.webp
 name: Channel Resistance

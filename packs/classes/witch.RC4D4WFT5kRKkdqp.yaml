@@ -1,7 +1,8 @@
 _id: RC4D4WFT5kRKkdqp
 _key: '!items!RC4D4WFT5kRKkdqp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813212
 img: systems/pf1/icons/skills/affliction_21.jpg
 name: Witch
 system:

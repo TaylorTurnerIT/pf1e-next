@@ -1,7 +1,8 @@
 _id: qAh5A72Ufgl2U8Gg
 _key: '!items!qAh5A72Ufgl2U8Gg'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875483
 img: icons/magic/light/beam-rays-magenta-large.webp
 name: Wizard (Rebuild)
 system:

@@ -1,7 +1,8 @@
 _id: BbZIN6lmkZDry3ml
 _key: '!items!BbZIN6lmkZDry3ml'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300236
 img: icons/magic/perception/shadow-stealth-eyes-purple.webp
 name: Signature Skill (Stealth)
 system:

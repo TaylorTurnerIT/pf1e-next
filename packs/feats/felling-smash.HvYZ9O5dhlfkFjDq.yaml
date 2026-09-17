@@ -1,7 +1,8 @@
 _id: HvYZ9O5dhlfkFjDq
 _key: '!items!HvYZ9O5dhlfkFjDq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300243
 img: systems/pf1/icons/skills/yellow_26.jpg
 name: Felling Smash
 system:

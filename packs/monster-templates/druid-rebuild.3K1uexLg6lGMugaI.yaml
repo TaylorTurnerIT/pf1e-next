@@ -1,7 +1,8 @@
 _id: 3K1uexLg6lGMugaI
 _key: '!items!3K1uexLg6lGMugaI'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875436
 img: icons/magic/nature/leaf-glow-maple-teal.webp
 name: Druid (Rebuild)
 system:

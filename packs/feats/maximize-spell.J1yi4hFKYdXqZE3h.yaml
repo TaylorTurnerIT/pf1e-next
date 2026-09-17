@@ -1,7 +1,8 @@
 _id: J1yi4hFKYdXqZE3h
 _key: '!items!J1yi4hFKYdXqZE3h'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300245
 img: systems/pf1/icons/feats/maximize-spell.jpg
 name: Maximize Spell
 system:

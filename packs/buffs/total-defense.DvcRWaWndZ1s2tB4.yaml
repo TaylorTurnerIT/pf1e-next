@@ -1,7 +1,8 @@
 _id: DvcRWaWndZ1s2tB4
 _key: '!items!DvcRWaWndZ1s2tB4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813955
 img: icons/svg/combat.svg
 name: Total Defense
 system:

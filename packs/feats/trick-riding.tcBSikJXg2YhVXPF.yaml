@@ -1,7 +1,8 @@
 _id: tcBSikJXg2YhVXPF
 _key: '!items!tcBSikJXg2YhVXPF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300292
 img: systems/pf1/icons/feats/animal-affinity.jpg
 name: Trick Riding
 system:

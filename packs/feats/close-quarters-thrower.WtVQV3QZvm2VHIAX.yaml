@@ -1,7 +1,8 @@
 _id: WtVQV3QZvm2VHIAX
 _key: '!items!WtVQV3QZvm2VHIAX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300268
 img: systems/pf1/icons/skills/weapon_40.jpg
 name: Close-Quarters Thrower
 system:

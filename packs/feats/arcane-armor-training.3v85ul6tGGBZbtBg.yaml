@@ -1,7 +1,8 @@
 _id: 3v85ul6tGGBZbtBg
 _key: '!items!3v85ul6tGGBZbtBg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300222
 img: systems/pf1/icons/feats/arcane-armor-training.jpg
 name: Arcane Armor Training
 system:

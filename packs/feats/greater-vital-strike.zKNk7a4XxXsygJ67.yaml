@@ -1,7 +1,8 @@
 _id: zKNk7a4XxXsygJ67
 _key: '!items!zKNk7a4XxXsygJ67'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300298
 img: systems/pf1/icons/feats/greater-vital-strike.jpg
 name: Greater Vital Strike
 system:

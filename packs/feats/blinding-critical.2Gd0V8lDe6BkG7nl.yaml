@@ -1,7 +1,8 @@
 _id: 2Gd0V8lDe6BkG7nl
 _key: '!items!2Gd0V8lDe6BkG7nl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300219
 img: systems/pf1/icons/skills/light_01.jpg
 name: Blinding Critical
 system:

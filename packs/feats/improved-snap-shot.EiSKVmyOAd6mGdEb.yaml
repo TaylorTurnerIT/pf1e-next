@@ -1,7 +1,8 @@
 _id: EiSKVmyOAd6mGdEb
 _key: '!items!EiSKVmyOAd6mGdEb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300239
 img: systems/pf1/icons/skills/arrow_11.jpg
 name: Improved Snap Shot
 system:

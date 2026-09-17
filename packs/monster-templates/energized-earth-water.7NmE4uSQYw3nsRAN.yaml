@@ -1,7 +1,8 @@
 _id: 7NmE4uSQYw3nsRAN
 _key: '!items!7NmE4uSQYw3nsRAN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875441
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Energized (Earth, Water)
 system:

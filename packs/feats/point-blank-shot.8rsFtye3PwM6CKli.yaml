@@ -1,7 +1,8 @@
 _id: 8rsFtye3PwM6CKli
 _key: '!items!8rsFtye3PwM6CKli'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300231
 img: systems/pf1/icons/feats/point-blank-shot.jpg
 name: Point-Blank Shot
 system:

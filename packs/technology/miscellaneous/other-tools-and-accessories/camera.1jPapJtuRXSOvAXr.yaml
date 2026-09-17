@@ -1,7 +1,8 @@
 _id: 1jPapJtuRXSOvAXr
 _key: '!items!1jPapJtuRXSOvAXr'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095727
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/sensor-yellow.webp
 name: Camera

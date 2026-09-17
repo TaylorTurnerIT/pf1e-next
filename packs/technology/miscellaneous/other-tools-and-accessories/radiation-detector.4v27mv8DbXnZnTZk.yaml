@@ -1,7 +1,8 @@
 _id: 4v27mv8DbXnZnTZk
 _key: '!items!4v27mv8DbXnZnTZk'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095731
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/detonator-timer.webp
 name: Radiation detector

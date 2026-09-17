@@ -3,6 +3,14 @@ _key: '!tables!LhSRGuQyKLUY9AGp'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626884492
+description: >-
+  <p>Items with drawbacks are usually still beneficial to the possessor, but
+  carry some negative aspect. Although sometimes drawbacks occur only when the
+  item is used (or held, in the case of some weapons), usually the drawback
+  remains with the character for as long as she has the item. Unless otherwise
+  indicated, drawbacks remain in effect as long as the item is possessed. The DC
+  to save against any of these effects is usually equal to 10 + the item’s
+  caster level.</p>
 displayRoll: true
 formula: 1d100
 img: icons/svg/d20-black.svg

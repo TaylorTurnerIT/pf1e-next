@@ -1,7 +1,8 @@
 _id: JYp3KC5jVI9sgsSL
 _key: '!items!JYp3KC5jVI9sgsSL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300246
 img: icons/equipment/feet/boots-armored-grey.webp
 name: Pin Down
 system:

@@ -1,7 +1,8 @@
 _id: f8BDCG8XvJlfGfFG
 _key: '!items!f8BDCG8XvJlfGfFG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300276
 img: systems/pf1/icons/feats/quick-draw.jpg
 name: Quick Steal
 system:

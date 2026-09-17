@@ -1,7 +1,8 @@
 _id: 4hNO4OAWYF5vXphH
 _key: '!items!4hNO4OAWYF5vXphH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300224
 img: systems/pf1/icons/feats/craft-magic-arms-and-armor.jpg
 name: Craft Magic Arms and Armor
 system:

@@ -1,7 +1,8 @@
 _id: dn2KgHFQRbuoNRx0
 _key: '!items!dn2KgHFQRbuoNRx0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300275
 img: systems/pf1/icons/feats/improved-bull-rush.jpg
 name: Improved Bull Rush
 system:

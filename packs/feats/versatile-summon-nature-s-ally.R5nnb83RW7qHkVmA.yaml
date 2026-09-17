@@ -1,7 +1,8 @@
 _id: R5nnb83RW7qHkVmA
 _key: '!items!R5nnb83RW7qHkVmA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300258
 img: icons/creatures/magical/humanoid-silhouette-green.webp
 name: Versatile Summon Nature's Ally
 system:

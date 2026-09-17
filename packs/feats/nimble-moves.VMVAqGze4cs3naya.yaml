@@ -1,7 +1,8 @@
 _id: VMVAqGze4cs3naya
 _key: '!items!VMVAqGze4cs3naya'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300265
 img: systems/pf1/icons/feats/nimble-moves.png
 name: Nimble Moves
 system:

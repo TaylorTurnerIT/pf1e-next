@@ -1,7 +1,8 @@
 _id: D990b7fgSno1y1sA
 _key: '!items!D990b7fgSno1y1sA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875449
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Hellbound Creature (Rebuild)
 system:

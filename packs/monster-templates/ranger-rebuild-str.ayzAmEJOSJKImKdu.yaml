@@ -1,7 +1,8 @@
 _id: ayzAmEJOSJKImKdu
 _key: '!items!ayzAmEJOSJKImKdu'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875471
 img: icons/weapons/bows/shortbow-recurve-blue.webp
 name: Ranger (Rebuild, Str)
 system:

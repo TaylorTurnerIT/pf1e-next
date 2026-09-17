@@ -1,7 +1,8 @@
 _id: sOCyCmNxe2MBbEaI
 _key: '!items!sOCyCmNxe2MBbEaI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300291
 img: systems/pf1/icons/feats/medusas-wrath.jpg
 name: Medusa's Wrath
 system:

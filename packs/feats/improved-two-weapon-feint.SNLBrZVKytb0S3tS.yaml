@@ -1,7 +1,8 @@
 _id: SNLBrZVKytb0S3tS
 _key: '!items!SNLBrZVKytb0S3tS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300260
 img: systems/pf1/icons/feats/improved-two-weapon-fighting.jpg
 name: Improved Two-Weapon Feint
 system:

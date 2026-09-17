@@ -1,7 +1,8 @@
 _id: Bl0fVCqJaXS7tXvn
 _key: '!items!Bl0fVCqJaXS7tXvn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300236
 img: icons/magic/water/projectile-ice-impact-stone.webp
 name: Pressure Adept
 system:

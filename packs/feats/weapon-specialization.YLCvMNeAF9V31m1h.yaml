@@ -1,7 +1,8 @@
 _id: YLCvMNeAF9V31m1h
 _key: '!items!YLCvMNeAF9V31m1h'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300271
 img: systems/pf1/icons/feats/weapon-specialization.jpg
 name: Weapon Specialization
 system:

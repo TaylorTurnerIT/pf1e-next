@@ -1,7 +1,8 @@
 _id: 77gXSucrxfrE9yWk
 _key: '!items!77gXSucrxfrE9yWk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300228
 img: systems/pf1/icons/feats/empower-spell.jpg
 name: Empower Spell
 system:

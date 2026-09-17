@@ -1,7 +1,8 @@
 _id: tFWADj9sdIRLjdOY
 _key: '!items!tFWADj9sdIRLjdOY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300292
 img: icons/creatures/fish/fish-shark-swimming.webp
 name: Dolphin Style
 system:

@@ -1,7 +1,8 @@
 _id: kCnCPAaNfB0HPheV
 _key: '!items!kCnCPAaNfB0HPheV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875478
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vahana
 system:

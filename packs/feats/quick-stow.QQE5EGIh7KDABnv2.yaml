@@ -1,7 +1,8 @@
 _id: QQE5EGIh7KDABnv2
 _key: '!items!QQE5EGIh7KDABnv2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300255
 img: systems/pf1/icons/skills/gray_08.jpg
 name: Quick Stow
 system:

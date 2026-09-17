@@ -1,7 +1,8 @@
 _id: aZeRFZvgLbgW3vO0
 _key: '!items!aZeRFZvgLbgW3vO0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875471
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Vampiric Creature
 system:

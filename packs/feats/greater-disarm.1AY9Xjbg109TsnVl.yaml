@@ -1,7 +1,8 @@
 _id: 1AY9Xjbg109TsnVl
 _key: '!items!1AY9Xjbg109TsnVl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300218
 img: systems/pf1/icons/feats/greater-disarm.jpg
 name: Greater Disarm
 system:

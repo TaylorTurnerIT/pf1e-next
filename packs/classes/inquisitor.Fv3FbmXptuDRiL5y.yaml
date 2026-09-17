@@ -1,7 +1,8 @@
 _id: Fv3FbmXptuDRiL5y
 _key: '!items!Fv3FbmXptuDRiL5y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813209
 img: systems/pf1/icons/items/inventory/book-red.jpg
 name: Inquisitor
 system:

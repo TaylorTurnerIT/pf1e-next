@@ -1,7 +1,8 @@
 _id: 3fNdl7eIUJ5d5fwg
 _key: '!items!3fNdl7eIUJ5d5fwg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300221
 img: systems/pf1/icons/feats/improved-two-weapon-fighting.jpg
 name: Improved Two-Weapon Fighting
 system:

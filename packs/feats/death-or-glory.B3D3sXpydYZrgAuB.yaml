@@ -1,7 +1,8 @@
 _id: B3D3sXpydYZrgAuB
 _key: '!items!B3D3sXpydYZrgAuB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300235
 img: systems/pf1/icons/skills/affliction_07.jpg
 name: Death or Glory
 system:

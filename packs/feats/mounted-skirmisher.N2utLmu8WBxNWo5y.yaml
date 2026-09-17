@@ -1,7 +1,8 @@
 _id: N2utLmu8WBxNWo5y
 _key: '!items!N2utLmu8WBxNWo5y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300250
 img: systems/pf1/icons/feats/spirited-charge.jpg
 name: Mounted Skirmisher
 system:

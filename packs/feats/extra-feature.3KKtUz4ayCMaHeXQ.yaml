@@ -1,7 +1,8 @@
 _id: 3KKtUz4ayCMaHeXQ
 _key: '!items!3KKtUz4ayCMaHeXQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300220
 img: icons/creatures/claws/claw-straight-brown.webp
 name: Extra Feature
 system:

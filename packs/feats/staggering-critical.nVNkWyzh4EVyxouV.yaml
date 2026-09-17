@@ -1,7 +1,8 @@
 _id: nVNkWyzh4EVyxouV
 _key: '!items!nVNkWyzh4EVyxouV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300286
 img: systems/pf1/icons/feats/staggering-critical.jpg
 name: Staggering Critical
 system:

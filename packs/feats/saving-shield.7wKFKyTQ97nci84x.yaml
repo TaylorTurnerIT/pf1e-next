@@ -1,7 +1,8 @@
 _id: 7wKFKyTQ97nci84x
 _key: '!items!7wKFKyTQ97nci84x'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300229
 img: systems/pf1/icons/feats/shield-slam.jpg
 name: Saving Shield
 system:

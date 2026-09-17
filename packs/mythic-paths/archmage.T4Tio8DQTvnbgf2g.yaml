@@ -1,7 +1,8 @@
 _id: T4Tio8DQTvnbgf2g
 _key: '!items!T4Tio8DQTvnbgf2g'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813844
 img: systems/pf1/icons/spells/beam-magenta-3.jpg
 name: Archmage
 system:

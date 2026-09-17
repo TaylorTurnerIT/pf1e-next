@@ -1,7 +1,8 @@
 _id: bPu6oC4wfuadvMOp
 _key: '!items!bPu6oC4wfuadvMOp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300272
 img: icons/magic/control/buff-flight-wings-runes-purple-orange.webp
 name: Extra Evolution
 system:

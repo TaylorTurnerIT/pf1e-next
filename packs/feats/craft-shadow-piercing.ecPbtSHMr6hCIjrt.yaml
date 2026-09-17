@@ -1,7 +1,8 @@
 _id: ecPbtSHMr6hCIjrt
 _key: '!items!ecPbtSHMr6hCIjrt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300275
 img: icons/equipment/finger/ring-ball-purple.webp
 name: Craft Shadow Piercing
 system:

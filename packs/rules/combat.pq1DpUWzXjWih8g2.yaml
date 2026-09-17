@@ -1,7 +1,8 @@
 _id: pq1DpUWzXjWih8g2
 _key: '!journal!pq1DpUWzXjWih8g2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626886194
 name: Combat
 pages:
   - _id: BCVeQKP4LwBz6rCq
@@ -700,8 +701,8 @@ pages:
         acts, which can be split up over time. In both cases, any roll attempted
         to determine whether an advanced action is successful is attempted after
         the appropriate number of acts are committed to that advanced action by
-        the creature committing the final act. If an advanced action doesn’t
-        say whether it requires consecutive or nonconsecutive acts, all its acts
+        the creature committing the final act. If an advanced action doesn’t say
+        whether it requires consecutive or nonconsecutive acts, all its acts
         must be consecutive.</p><p>Some actions and reactions have one or more
         of the following subtypes. The subtypes are thematic, sometimes affect
         other actions taken later in the turn, and are used to determine whether
@@ -952,8 +953,8 @@ pages:
         grapple as a reaction, and gains a +4 bonus on that
         attempt.</p><p><strong>Damage</strong>: If you decide to damage your
         opponent, you deal an amount of damage equal to that of your unarmed
-        strike, natural attack, armor spikes, or a light or one-handed weapon you
-        are holding. You can choose to make this damage either lethal or
+        strike, natural attack, armor spikes, or a light or one-handed weapon
+        you are holding. You can choose to make this damage either lethal or
         nonlethal.</p><p><strong>Pin</strong>: If you decide to pin your target,
         the target gains the pinned condition. You continue to have the grappled
         condition, but lose your Dexterity bonus to AC until you are no longer

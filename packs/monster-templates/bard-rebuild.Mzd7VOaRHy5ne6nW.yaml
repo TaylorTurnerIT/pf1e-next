@@ -1,7 +1,8 @@
 _id: Mzd7VOaRHy5ne6nW
 _key: '!items!Mzd7VOaRHy5ne6nW'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875458
 img: icons/tools/instruments/lute-gold-brown.webp
 name: Bard (Rebuild)
 system:

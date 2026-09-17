@@ -1,7 +1,8 @@
 _id: TF9tm6ls38bkwqij
 _key: '!items!TF9tm6ls38bkwqij'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300261
 img: icons/creatures/fish/fish-shark-swimming.webp
 name: Dolphin Circle
 system:

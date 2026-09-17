@@ -1,7 +1,8 @@
 _id: zN9kRaSjKJ1qsfDE
 _key: '!items!zN9kRaSjKJ1qsfDE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300299
 img: icons/skills/trades/smithing-tongs-metal-red.webp
 name: Signature Skill (Craft)
 system:

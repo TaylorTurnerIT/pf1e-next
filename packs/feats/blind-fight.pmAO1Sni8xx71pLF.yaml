@@ -1,7 +1,8 @@
 _id: pmAO1Sni8xx71pLF
 _key: '!items!pmAO1Sni8xx71pLF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300288
 img: systems/pf1/icons/feats/blind-fight.jpg
 name: Blind-Fight
 system:

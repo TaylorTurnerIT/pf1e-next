@@ -1,7 +1,8 @@
 _id: ztV5oURW9cFsLdXT
 _key: '!items!ztV5oURW9cFsLdXT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300299
 img: systems/pf1/icons/feats/pinpoint-targeting.jpg
 name: Pinpoint Targeting
 system:

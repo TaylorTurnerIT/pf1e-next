@@ -1,7 +1,8 @@
 _id: zrxZvMHYH2QHKH8f
 _key: '!items!zrxZvMHYH2QHKH8f'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300299
 img: systems/pf1/icons/feats/ride-by-attack.jpg
 name: Mounted Shield
 system:

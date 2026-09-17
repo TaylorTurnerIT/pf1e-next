@@ -1,7 +1,8 @@
 _id: TGmNCGtnHf0icozK
 _key: '!items!TGmNCGtnHf0icozK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300262
 img: systems/pf1/icons/feats/penetrating-strike.jpg
 name: Penetrating Strike
 system:

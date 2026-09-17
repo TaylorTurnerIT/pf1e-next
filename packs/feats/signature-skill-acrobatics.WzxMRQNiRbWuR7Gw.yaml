@@ -1,7 +1,8 @@
 _id: WzxMRQNiRbWuR7Gw
 _key: '!items!WzxMRQNiRbWuR7Gw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300269
 img: icons/skills/movement/feet-winged-boots-brown.webp
 name: Signature Skill (Acrobatics)
 system:

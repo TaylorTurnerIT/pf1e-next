@@ -1,7 +1,8 @@
 _id: NABgOSBRECIREaha
 _key: '!items!NABgOSBRECIREaha'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300251
 img: systems/pf1/icons/feats/rapid-shot.jpg
 name: Rapid Shot
 system:

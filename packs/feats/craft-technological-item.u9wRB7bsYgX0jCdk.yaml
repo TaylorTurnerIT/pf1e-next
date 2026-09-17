@@ -1,7 +1,8 @@
 _id: u9wRB7bsYgX0jCdk
 _key: '!items!u9wRB7bsYgX0jCdk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300293
 img: icons/commodities/tech/wire-red.webp
 name: Craft Technological Item
 system:

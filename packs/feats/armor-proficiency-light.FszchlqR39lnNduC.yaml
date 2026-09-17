@@ -1,7 +1,8 @@
 _id: FszchlqR39lnNduC
 _key: '!items!FszchlqR39lnNduC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300241
 img: systems/pf1/icons/feats/armor-proficiency-light.png
 name: Armor Proficiency, Light
 system:

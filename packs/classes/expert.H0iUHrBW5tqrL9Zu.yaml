@@ -1,7 +1,8 @@
 _id: H0iUHrBW5tqrL9Zu
 _key: '!items!H0iUHrBW5tqrL9Zu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813210
 img: systems/pf1/icons/items/inventory/hammer.jpg
 name: Expert
 system:

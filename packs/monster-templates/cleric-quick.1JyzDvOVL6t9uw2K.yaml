@@ -1,7 +1,8 @@
 _id: 1JyzDvOVL6t9uw2K
 _key: '!items!1JyzDvOVL6t9uw2K'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875433
 img: icons/commodities/treasure/token-cross-gem-yellow.webp
 name: Cleric (Quick)
 system:

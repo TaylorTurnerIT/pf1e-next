@@ -1,7 +1,8 @@
 _id: F9mKy0SmRo4bTdni
 _key: '!items!F9mKy0SmRo4bTdni'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300240
 img: systems/pf1/icons/feats/defensive-combat-training.jpg
 name: Defensive Combat Training
 system:

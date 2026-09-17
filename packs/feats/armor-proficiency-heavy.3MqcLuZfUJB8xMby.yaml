@@ -1,7 +1,8 @@
 _id: 3MqcLuZfUJB8xMby
 _key: '!items!3MqcLuZfUJB8xMby'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300221
 img: systems/pf1/icons/feats/armor-proficiency-heavy.png
 name: Armor Proficiency, Heavy
 system:

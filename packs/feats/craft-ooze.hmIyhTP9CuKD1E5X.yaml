@@ -1,7 +1,8 @@
 _id: hmIyhTP9CuKD1E5X
 _key: '!items!hmIyhTP9CuKD1E5X'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300279
 img: icons/creatures/slimes/slime-bubble-green.webp
 name: Craft Ooze
 system:

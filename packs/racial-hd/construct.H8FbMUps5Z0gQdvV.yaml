@@ -1,7 +1,8 @@
 _id: H8FbMUps5Z0gQdvV
 _key: '!items!H8FbMUps5Z0gQdvV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626102403
 img: systems/pf1/icons/skills/mech_7.jpg
 name: Construct
 system:

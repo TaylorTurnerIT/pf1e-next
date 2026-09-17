@@ -1,7 +1,8 @@
 _id: PjyRS3MdzvsVPyN8
 _key: '!items!PjyRS3MdzvsVPyN8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300253
 img: systems/pf1/icons/skills/fire_13.jpg
 name: Crushing Impact
 system:

@@ -1,7 +1,8 @@
 _id: 8snLqsJN4LLL00Nq
 _key: '!items!8snLqsJN4LLL00Nq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300231
 img: systems/pf1/icons/feats/toughness.jpg
 name: Toughness
 system:

@@ -1,7 +1,8 @@
 _id: rhqQSn51sbKynq7Z
 _key: '!items!rhqQSn51sbKynq7Z'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875484
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Recycled Construct
 system:

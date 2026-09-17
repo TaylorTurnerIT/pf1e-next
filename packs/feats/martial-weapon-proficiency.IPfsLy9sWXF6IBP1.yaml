@@ -1,7 +1,8 @@
 _id: IPfsLy9sWXF6IBP1
 _key: '!items!IPfsLy9sWXF6IBP1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300244
 img: systems/pf1/icons/feats/martial-weapon-proficiency.jpg
 name: Martial Weapon Proficiency
 system:

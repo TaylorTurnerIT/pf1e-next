@@ -1,7 +1,8 @@
 _id: RmhtvELGu73iR8yh
 _key: '!items!RmhtvELGu73iR8yh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300260
 img: systems/pf1/icons/skills/red_31.jpg
 name: Multiattack
 system:

@@ -1,7 +1,8 @@
 _id: KSc5UH9Os4iqzK3M
 _key: '!items!KSc5UH9Os4iqzK3M'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300247
 img: icons/skills/ranged/projectile-strike-egg-blue.webp
 name: Dirty Fighting
 system:

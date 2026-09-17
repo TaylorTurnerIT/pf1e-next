@@ -1,7 +1,8 @@
 _id: vWiTqHC4Y3Xn1Pme
 _key: '!items!vWiTqHC4Y3Xn1Pme'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300294
 img: systems/pf1/icons/feats/weapon-finesse.jpg
 name: Weapon Finesse
 system:

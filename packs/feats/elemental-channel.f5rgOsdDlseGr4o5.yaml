@@ -1,7 +1,8 @@
 _id: f5rgOsdDlseGr4o5
 _key: '!items!f5rgOsdDlseGr4o5'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789625300276
 img: systems/pf1/icons/feats/elemental-channel.jpg
 name: Elemental Channel
 system:

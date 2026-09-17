@@ -1,7 +1,8 @@
 _id: zfZ7M3PGgvWeolOz
 _key: '!items!zfZ7M3PGgvWeolOz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626875491
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Degenerate (Quick)
 system:

@@ -1,7 +1,8 @@
 _id: mL9k7wUzzFbj1NmY
 _key: '!macros!mL9k7wUzzFbj1NmY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883646
 command: >-
   /**
    * Prompt for Skill to roll.

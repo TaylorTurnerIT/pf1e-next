@@ -1,7 +1,8 @@
 _id: qQCgBVieojhmMuHL
 _key: '!items!qQCgBVieojhmMuHL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300289
 img: systems/pf1/icons/feats/armor-proficiency-medium.png
 name: Armor Proficiency, Medium
 system:

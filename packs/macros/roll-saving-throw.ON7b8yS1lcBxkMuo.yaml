@@ -1,7 +1,8 @@
 _id: ON7b8yS1lcBxkMuo
 _key: '!macros!ON7b8yS1lcBxkMuo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626883646
 command: >-
   /**
    * Prompt for Saving Throw to roll.

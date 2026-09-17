@@ -1,7 +1,8 @@
 _id: zR9feutoDO3reTkH
 _key: '!items!zR9feutoDO3reTkH'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095784
 folder: AbsmFRkZuPUQXDbF
 img: icons/tools/smithing/furnace-fire-metal-orange.webp
 name: Laser torch

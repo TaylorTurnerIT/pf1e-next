@@ -1,7 +1,8 @@
 _id: U7WoBCEG5FBftSnI
 _key: '!items!U7WoBCEG5FBftSnI'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626875466
 img: systems/pf1/icons/skills/violet_07.jpg
 name: Enlightened Construct
 system:

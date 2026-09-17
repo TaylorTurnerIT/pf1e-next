@@ -1,7 +1,8 @@
 _id: WKIVfdosc5SqYzmP
 _key: '!items!WKIVfdosc5SqYzmP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300267
 img: systems/pf1/icons/feats/quick-draw.jpg
 name: Quick Draw
 system:

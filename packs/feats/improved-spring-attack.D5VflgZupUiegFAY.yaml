@@ -1,7 +1,8 @@
 _id: D5VflgZupUiegFAY
 _key: '!items!D5VflgZupUiegFAY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300237
 img: icons/skills/melee/blade-tips-double-blue.webp
 name: Improved Spring Attack
 system:

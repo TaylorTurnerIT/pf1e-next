@@ -1,7 +1,8 @@
 _id: iAbIGhm7T2OK9Brt
 _key: '!items!iAbIGhm7T2OK9Brt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300280
 img: systems/pf1/icons/feats/iron-will.jpg
 name: Iron Will
 system:

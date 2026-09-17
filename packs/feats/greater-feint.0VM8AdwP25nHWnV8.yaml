@@ -1,7 +1,8 @@
 _id: 0VM8AdwP25nHWnV8
 _key: '!items!0VM8AdwP25nHWnV8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300216
 img: systems/pf1/icons/feats/greater-feint.png
 name: Greater Feint
 system:

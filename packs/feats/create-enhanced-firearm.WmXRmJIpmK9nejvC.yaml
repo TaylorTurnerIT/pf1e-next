@@ -1,7 +1,8 @@
 _id: WmXRmJIpmK9nejvC
 _key: '!items!WmXRmJIpmK9nejvC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300268
 img: icons/weapons/guns/gun-wood.webp
 name: Create Enhanced Firearm
 system:

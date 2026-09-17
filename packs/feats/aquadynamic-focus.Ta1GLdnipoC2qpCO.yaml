@@ -1,7 +1,8 @@
 _id: Ta1GLdnipoC2qpCO
 _key: '!items!Ta1GLdnipoC2qpCO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300262
 img: systems/pf1/icons/skills/blue_36.jpg
 name: Aquadynamic Focus
 system:

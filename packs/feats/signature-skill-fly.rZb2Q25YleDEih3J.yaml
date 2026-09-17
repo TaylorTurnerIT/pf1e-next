@@ -1,7 +1,8 @@
 _id: rZb2Q25YleDEih3J
 _key: '!items!rZb2Q25YleDEih3J'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300290
 img: icons/creatures/abilities/wing-batlike-white-blue.webp
 name: Signature Skill (Fly)
 system:

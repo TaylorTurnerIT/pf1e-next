@@ -1,7 +1,8 @@
 _id: SHWfLwmWwTLsj7B1
 _key: '!items!SHWfLwmWwTLsj7B1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626101933
 folder: ks1gs7KC2CO3U9hN
 img: icons/magic/control/encase-creature-humanoid-hold.webp
 name: Engulf

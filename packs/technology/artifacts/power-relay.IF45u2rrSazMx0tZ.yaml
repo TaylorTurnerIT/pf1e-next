@@ -1,7 +1,8 @@
 _id: IF45u2rrSazMx0tZ
 _key: '!items!IF45u2rrSazMx0tZ'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626095741
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/sensor-yellow.webp
 name: Power Relay

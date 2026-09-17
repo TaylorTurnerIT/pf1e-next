@@ -1,7 +1,8 @@
 _id: QlfQpoqFeSTC9AAT
 _key: '!items!QlfQpoqFeSTC9AAT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300256
 img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
 name: Extra Cantrips or Orisons
 system:

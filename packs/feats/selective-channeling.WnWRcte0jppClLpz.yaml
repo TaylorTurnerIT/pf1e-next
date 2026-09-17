@@ -1,7 +1,8 @@
 _id: WnWRcte0jppClLpz
 _key: '!items!WnWRcte0jppClLpz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300268
 img: systems/pf1/icons/feats/selective-channeling.jpg
 name: Selective Channeling
 system:

@@ -1,7 +1,8 @@
 _id: jVFjMIyQD6TOAsmj
 _key: '!items!jVFjMIyQD6TOAsmj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789625300282
 img: systems/pf1/icons/feats/still-spell.jpg
 name: Still Spell
 system:
