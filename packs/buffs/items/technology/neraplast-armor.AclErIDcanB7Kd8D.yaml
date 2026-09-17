@@ -1,7 +1,8 @@
 _id: AclErIDcanB7Kd8D
 _key: '!items!AclErIDcanB7Kd8D'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813952
 folder: HKTsCi1OUug346MZ
 img: icons/equipment/chest/breastplate-sculpted-green.webp
 name: Neraplast Armor
@@ -10,7 +11,7 @@ system:
     Hg4XfD3Z:
       _id: Hg4XfD3Z
       formula: '3'
-      target: skill.ste
+      target: skill.stealth
       type: competence
   description:
     value: >-

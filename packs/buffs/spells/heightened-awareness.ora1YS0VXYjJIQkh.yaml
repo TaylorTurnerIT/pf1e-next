@@ -1,7 +1,8 @@
 _id: ora1YS0VXYjJIQkh
 _key: '!items!ora1YS0VXYjJIQkh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813982
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/skills/light_02.jpg
 name: Heightened Awareness
@@ -20,57 +21,57 @@ system:
     4xLXahpx:
       _id: 4xLXahpx
       formula: if(@skills.kno.rank, 2)
-      target: skill.kno
+      target: skill.knowledge.nobility
       type: competence
     813ykVoS:
       _id: 813ykVoS
       formula: if(@skills.kge.rank, 2)
-      target: skill.kge
+      target: skill.knowledge.geography
       type: competence
     HD5gMUYZ:
       _id: HD5gMUYZ
       formula: if(@skills.kpl.rank, 2)
-      target: skill.kpl
+      target: skill.knowledge.planes
       type: competence
     KtJ60jVd:
       _id: KtJ60jVd
       formula: if(@skills.klo.rank, 2)
-      target: skill.klo
+      target: skill.knowledge.local
       type: competence
     MNCoYESP:
       _id: MNCoYESP
       formula: if(@skills.kna.rank, 2)
-      target: skill.kna
+      target: skill.knowledge.nature
       type: competence
     UhFlHI9d:
       _id: UhFlHI9d
       formula: '2'
-      target: skill.per
+      target: skill.perception
       type: competence
     VdeaL5KZ:
       _id: VdeaL5KZ
       formula: if(@skills.kdu.rank, 2)
-      target: skill.kdu
+      target: skill.knowledge.dungeoneering
       type: competence
     WFA32hHc:
       _id: WFA32hHc
       formula: if(@skills.kar.rank, 2)
-      target: skill.kar
+      target: skill.knowledge.arcana
       type: competence
     XHEAhxg3:
       _id: XHEAhxg3
       formula: if(@skills.kre.rank, 2)
-      target: skill.kre
+      target: skill.knowledge.religion
       type: competence
     iMma2UNY:
       _id: iMma2UNY
       formula: if(@skills.khi.rank, 2)
-      target: skill.khi
+      target: skill.knowledge.history
       type: competence
     nhzkeNXW:
       _id: nhzkeNXW
       formula: if(@skills.ken.rank, 2)
-      target: skill.ken
+      target: skill.knowledge.engineering
       type: competence
   description:
     instructions: <p>Set item level to caster level.</p>

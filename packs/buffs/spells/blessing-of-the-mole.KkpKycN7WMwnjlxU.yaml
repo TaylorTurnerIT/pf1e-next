@@ -1,7 +1,8 @@
 _id: KkpKycN7WMwnjlxU
 _key: '!items!KkpKycN7WMwnjlxU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813960
 folder: abSp08elNrsecBYc
 img: icons/magic/perception/silhouette-stealth-shadow.webp
 name: Blessing of the Mole
@@ -16,7 +17,7 @@ system:
     ZRTFGWPS:
       _id: ZRTFGWPS
       formula: '2'
-      target: skill.ste
+      target: skill.stealth
       type: competence
   description:
     instructions: <p>Set item level to caster level.</p>

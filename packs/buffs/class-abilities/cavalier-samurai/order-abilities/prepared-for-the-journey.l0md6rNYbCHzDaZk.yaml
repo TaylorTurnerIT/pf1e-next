@@ -1,7 +1,8 @@
 _id: l0md6rNYbCHzDaZk
 _key: '!items!l0md6rNYbCHzDaZk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813977
 folder: lacW0cStFUR5cp5M
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Prepared for the Journey
@@ -10,12 +11,12 @@ system:
     5S9YJV57:
       _id: 5S9YJV57
       formula: 2 + max(0, floor((@item.level - 2) / 6))
-      target: skill.sur
+      target: skill.survival
       type: untyped
     K0bh8rpC:
       _id: K0bh8rpC
       formula: 2 + max(0, floor((@item.level - 2) / 6))
-      target: skill.per
+      target: skill.perception
       type: untyped
     WDdu3sZF:
       _id: WDdu3sZF
@@ -25,12 +26,12 @@ system:
     ZOJrdpGv:
       _id: ZOJrdpGv
       formula: 2 + max(0, floor((@item.level - 2) / 6))
-      target: skill.ste
+      target: skill.stealth
       type: untyped
     tCEt9liE:
       _id: tCEt9liE
       formula: 2 + max(0, floor((@item.level - 2) / 6))
-      target: skill.kge
+      target: skill.knowledge.geography
       type: untyped
   description:
     instructions: <p>Set item level to cavalier/samurai level.</p>

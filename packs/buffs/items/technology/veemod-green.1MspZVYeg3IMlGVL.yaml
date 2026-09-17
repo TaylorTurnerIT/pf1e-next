@@ -1,7 +1,8 @@
 _id: 1MspZVYeg3IMlGVL
 _key: '!items!1MspZVYeg3IMlGVL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813945
 folder: HKTsCi1OUug346MZ
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
 name: Veemod (Green)
@@ -10,7 +11,7 @@ system:
     eA8BYlpw:
       _id: eA8BYlpw
       formula: '10'
-      target: skill.per
+      target: skill.perception
       type: competence
   description:
     value: >-

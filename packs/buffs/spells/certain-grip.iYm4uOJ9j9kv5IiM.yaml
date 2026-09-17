@@ -1,7 +1,8 @@
 _id: iYm4uOJ9j9kv5IiM
 _key: '!items!iYm4uOJ9j9kv5IiM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813976
 folder: abSp08elNrsecBYc
 img: icons/equipment/hand/gauntlet-simple-leather-brown-gold.webp
 name: Certain Grip
@@ -10,7 +11,7 @@ system:
     rqnwzaal:
       _id: rqnwzaal
       formula: '4'
-      target: skill.clm
+      target: skill.climb
       type: competence
   contextNotes:
     1nLAAjzRZFe2aXsO:

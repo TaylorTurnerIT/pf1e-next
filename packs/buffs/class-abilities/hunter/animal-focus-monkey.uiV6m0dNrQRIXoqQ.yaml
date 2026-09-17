@@ -1,7 +1,8 @@
 _id: uiV6m0dNrQRIXoqQ
 _key: '!items!uiV6m0dNrQRIXoqQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813986
 folder: Ssw2Wao6TwJ300vb
 img: systems/pf1/icons/feats/quick-draw.jpg
 name: Animal Focus (Monkey)
@@ -10,7 +11,7 @@ system:
     3wkniywy:
       _id: 3wkniywy
       formula: 4 + floor((@item.level - 1) / 7) * 2
-      target: skill.clm
+      target: skill.climb
       type: competence
   description:
     instructions: <p>Set item level to class level.</p>

@@ -1,7 +1,8 @@
 _id: 2nOppbBQqZPcwXx5
 _key: '!items!2nOppbBQqZPcwXx5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813946
 folder: lacW0cStFUR5cp5M
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Terrain Training
@@ -10,7 +11,7 @@ system:
     K0bh8rpC:
       _id: K0bh8rpC
       formula: '@item.level'
-      target: skill.per
+      target: skill.perception
       type: competence
     WDdu3sZF:
       _id: WDdu3sZF
@@ -20,12 +21,12 @@ system:
     ZOJrdpGv:
       _id: ZOJrdpGv
       formula: '@item.level'
-      target: skill.sur
+      target: skill.survival
       type: competence
     tCEt9liE:
       _id: tCEt9liE
       formula: '@item.level'
-      target: skill.kge
+      target: skill.knowledge.geography
       type: competence
   description:
     instructions: >-

@@ -1,7 +1,8 @@
 _id: LR64SMLpzgyMNNcm
 _key: '!items!LR64SMLpzgyMNNcm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813961
 folder: Ssw2Wao6TwJ300vb
 img: systems/pf1/icons/feats/wind-stance.jpg
 name: Animal Focus (Owl)
@@ -10,7 +11,7 @@ system:
     nu9twpp0:
       _id: nu9twpp0
       formula: 4 + floor((@item.level - 1) / 7) * 2
-      target: skill.ste
+      target: skill.stealth
       type: competence
   description:
     instructions: <p>Set item level to class level.</p>

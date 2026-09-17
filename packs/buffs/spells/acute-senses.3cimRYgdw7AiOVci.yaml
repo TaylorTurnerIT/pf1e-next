@@ -1,7 +1,8 @@
 _id: 3cimRYgdw7AiOVci
 _key: '!items!3cimRYgdw7AiOVci'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813948
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/feats/alertness.jpg
 name: Acute Senses
@@ -10,7 +11,7 @@ system:
     e62ic0bi:
       _id: e62ic0bi
       formula: min(30, (10 + (floor(@item.level / 8) * 10)))
-      target: skill.per
+      target: skill.perception
       type: enh
   description:
     instructions: <p>Set item level to caster level.</p>

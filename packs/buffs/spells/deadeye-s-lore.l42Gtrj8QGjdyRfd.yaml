@@ -1,7 +1,8 @@
 _id: l42Gtrj8QGjdyRfd
 _key: '!items!l42Gtrj8QGjdyRfd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813978
 folder: abSp08elNrsecBYc
 img: systems/pf1/icons/feats/blinding-critical.jpg
 name: Deadeye's Lore
@@ -10,7 +11,7 @@ system:
     6yfob60p:
       _id: 6yfob60p
       formula: '4'
-      target: skill.sur
+      target: skill.survival
       type: sacred
   contextNotes:
     fLtdPVBZWRY6kWxA:

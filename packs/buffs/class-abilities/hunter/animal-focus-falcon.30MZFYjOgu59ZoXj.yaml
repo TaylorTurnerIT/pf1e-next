@@ -1,7 +1,8 @@
 _id: 30MZFYjOgu59ZoXj
 _key: '!items!30MZFYjOgu59ZoXj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789624813947
 folder: Ssw2Wao6TwJ300vb
 img: systems/pf1/icons/skills/violet_18.jpg
 name: Animal Focus (Falcon)
@@ -10,7 +11,7 @@ system:
     epoeqz9y:
       _id: epoeqz9y
       formula: 4 + floor((@item.level - 1) / 7) * 2
-      target: skill.per
+      target: skill.perception
       type: competence
   description:
     instructions: <p>Set item level to class level.</p>
