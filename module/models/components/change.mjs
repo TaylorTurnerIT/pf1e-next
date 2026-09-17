@@ -282,7 +282,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
   /** @type {keyof typeof pf1.config.buffTargets} */
   get category() {
-    return this.target.split(".", 1)[0]; // TODO: Cache
+    return this.target?.split(".", 1)[0]; // TODO: Cache
   }
 
   getSourceInfoTargets(actor) {
