@@ -1,7 +1,8 @@
 _id: QQWbSRa9bd3hNR0O
 _key: '!items!QQWbSRa9bd3hNR0O'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104505
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Malignant Poison
 system:

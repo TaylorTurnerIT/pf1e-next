@@ -1,7 +1,8 @@
 _id: QOTAu9uRTMQ5E4a6
 _key: '!items!QOTAu9uRTMQ5E4a6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104504
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Terrain Mastery
 system:

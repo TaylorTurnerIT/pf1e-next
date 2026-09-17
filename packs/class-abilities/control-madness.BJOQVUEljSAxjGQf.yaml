@@ -1,7 +1,8 @@
 _id: BJOQVUEljSAxjGQf
 _key: '!items!BJOQVUEljSAxjGQf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104265
 img: systems/pf1/icons/spells/horror-acid-3.jpg
 name: Control Madness
 system:

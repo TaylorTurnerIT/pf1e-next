@@ -1,7 +1,8 @@
 _id: nOcu7VNOHPX8HAKY
 _key: '!items!nOcu7VNOHPX8HAKY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104854
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Improved Shadow's Chill
 system:

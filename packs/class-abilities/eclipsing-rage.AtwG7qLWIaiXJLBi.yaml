@@ -1,7 +1,8 @@
 _id: AtwG7qLWIaiXJLBi
 _key: '!items!AtwG7qLWIaiXJLBi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104260
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Eclipsing Rage
 system:

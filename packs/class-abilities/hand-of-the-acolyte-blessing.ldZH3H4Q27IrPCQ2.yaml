@@ -1,7 +1,8 @@
 _id: ldZH3H4Q27IrPCQ2
 _key: '!items!ldZH3H4Q27IrPCQ2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104828
 img: systems/pf1/icons/spells/protect-blue-2.jpg
 name: Hand of the Acolyte (Blessing)
 system:

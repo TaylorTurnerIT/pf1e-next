@@ -1,7 +1,8 @@
 _id: dMtxCqoMLtD9nEjU
 _key: '!items!dMtxCqoMLtD9nEjU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104701
 img: systems/pf1/icons/skills/light_06.jpg
 name: Domain (INQ)
 system:

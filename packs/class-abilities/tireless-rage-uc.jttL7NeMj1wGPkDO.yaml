@@ -1,7 +1,8 @@
 _id: jttL7NeMj1wGPkDO
 _key: '!items!jttL7NeMj1wGPkDO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104804
 img: systems/pf1/icons/feats/stunning-fist.jpg
 name: Tireless Rage (UC)
 system:

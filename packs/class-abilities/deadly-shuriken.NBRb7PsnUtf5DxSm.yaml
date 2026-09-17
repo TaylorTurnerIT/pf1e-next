@@ -1,7 +1,8 @@
 _id: NBRb7PsnUtf5DxSm
 _key: '!items!NBRb7PsnUtf5DxSm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104458
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Deadly Shuriken
 system:

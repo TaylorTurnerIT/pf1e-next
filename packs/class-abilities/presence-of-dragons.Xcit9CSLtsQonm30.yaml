@@ -1,7 +1,8 @@
 _id: Xcit9CSLtsQonm30
 _key: '!items!Xcit9CSLtsQonm30'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104616
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Presence of Dragons
 system:

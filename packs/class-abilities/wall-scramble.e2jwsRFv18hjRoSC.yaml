@@ -1,7 +1,8 @@
 _id: e2jwsRFv18hjRoSC
 _key: '!items!e2jwsRFv18hjRoSC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104714
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Wall Scramble
 system:

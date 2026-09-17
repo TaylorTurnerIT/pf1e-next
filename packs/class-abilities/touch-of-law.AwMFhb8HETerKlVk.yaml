@@ -1,7 +1,8 @@
 _id: AwMFhb8HETerKlVk
 _key: '!items!AwMFhb8HETerKlVk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104261
 img: systems/pf1/icons/skills/ice_16.jpg
 name: Touch of Law
 system:

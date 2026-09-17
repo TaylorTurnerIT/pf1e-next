@@ -1,7 +1,8 @@
 _id: iBTrvPtn3jczInbn
 _key: '!items!iBTrvPtn3jczInbn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104774
 img: systems/pf1/icons/feats/acrobatic.jpg
 name: Rogue Talents
 system:

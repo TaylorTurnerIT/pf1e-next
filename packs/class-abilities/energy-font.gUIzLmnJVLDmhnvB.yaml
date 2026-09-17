@@ -1,7 +1,8 @@
 _id: gUIzLmnJVLDmhnvB
 _key: '!items!gUIzLmnJVLDmhnvB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104751
 img: systems/pf1/icons/skills/light_04.jpg
 name: Energy Font
 system:

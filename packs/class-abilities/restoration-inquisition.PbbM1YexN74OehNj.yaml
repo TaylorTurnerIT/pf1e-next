@@ -1,7 +1,8 @@
 _id: PbbM1YexN74OehNj
 _key: '!items!PbbM1YexN74OehNj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104492
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Restoration Inquisition
 system:

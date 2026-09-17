@@ -1,7 +1,8 @@
 _id: zKI9eBAI2SQUnREO
 _key: '!items!zKI9eBAI2SQUnREO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105043
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Retribution
 system:

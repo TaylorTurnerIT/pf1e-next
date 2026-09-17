@@ -1,7 +1,8 @@
 _id: o4FeJzhEdocIO4mY
 _key: '!items!o4FeJzhEdocIO4mY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104865
 img: systems/pf1/icons/skills/shadow_17.jpg
 name: Vigilante Talent
 system:

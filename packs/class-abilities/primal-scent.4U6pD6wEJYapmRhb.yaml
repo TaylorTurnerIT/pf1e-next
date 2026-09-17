@@ -1,7 +1,8 @@
 _id: 4U6pD6wEJYapmRhb
 _key: '!items!4U6pD6wEJYapmRhb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104163
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Primal Scent
 system:

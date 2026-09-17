@@ -1,7 +1,8 @@
 _id: KNEf55faW16QriNb
 _key: '!items!KNEf55faW16QriNb'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104411
 img: systems/pf1/icons/skills/red_05.jpg
 name: Agony's Embrace
 system:

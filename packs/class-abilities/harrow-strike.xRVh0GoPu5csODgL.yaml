@@ -1,7 +1,8 @@
 _id: xRVh0GoPu5csODgL
 _key: '!items!xRVh0GoPu5csODgL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105011
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Harrow Strike
 system:

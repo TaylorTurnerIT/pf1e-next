@@ -1,7 +1,8 @@
 _id: XyEVbTc4iLgc6cob
 _key: '!items!XyEVbTc4iLgc6cob'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104620
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Energy Absorption
 system:

@@ -1,7 +1,8 @@
 _id: fOzc11pOhbqZLHUa
 _key: '!items!fOzc11pOhbqZLHUa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104736
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Disease (UC) (4 pts)
 system:

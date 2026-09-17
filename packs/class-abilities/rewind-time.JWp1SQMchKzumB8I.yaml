@@ -1,7 +1,8 @@
 _id: JWp1SQMchKzumB8I
 _key: '!items!JWp1SQMchKzumB8I'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104398
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Rewind Time
 system:

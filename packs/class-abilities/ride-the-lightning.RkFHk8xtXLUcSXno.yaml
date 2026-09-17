@@ -1,7 +1,8 @@
 _id: RkFHk8xtXLUcSXno
 _key: '!items!RkFHk8xtXLUcSXno'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104529
 img: systems/pf1/icons/spells/lighting-eerie-2.jpg
 name: Ride the Lightning
 system:

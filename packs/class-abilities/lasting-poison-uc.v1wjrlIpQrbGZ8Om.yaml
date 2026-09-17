@@ -1,7 +1,8 @@
 _id: v1wjrlIpQrbGZ8Om
 _key: '!items!v1wjrlIpQrbGZ8Om'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104975
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Lasting Poison (UC)
 system:

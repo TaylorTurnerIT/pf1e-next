@@ -1,7 +1,8 @@
 _id: lAfdHXEzpd9ADoe4
 _key: '!items!lAfdHXEzpd9ADoe4'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104821
 img: icons/magic/acid/dissolve-bone-skull.webp
 name: Poisoned Explosive
 system:

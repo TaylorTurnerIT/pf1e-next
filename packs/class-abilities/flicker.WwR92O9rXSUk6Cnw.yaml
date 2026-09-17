@@ -1,7 +1,8 @@
 _id: WwR92O9rXSUk6Cnw
 _key: '!items!WwR92O9rXSUk6Cnw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104607
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Flicker
 system:

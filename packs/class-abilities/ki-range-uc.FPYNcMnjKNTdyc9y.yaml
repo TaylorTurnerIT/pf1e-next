@@ -1,7 +1,8 @@
 _id: FPYNcMnjKNTdyc9y
 _key: '!items!FPYNcMnjKNTdyc9y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104332
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Ki Range (UC)
 system:

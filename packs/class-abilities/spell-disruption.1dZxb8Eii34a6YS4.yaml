@@ -1,7 +1,8 @@
 _id: 1dZxb8Eii34a6YS4
 _key: '!items!1dZxb8Eii34a6YS4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104113
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Spell Disruption
 system:

@@ -1,7 +1,8 @@
 _id: X1x6gUALY07XDXH8
 _key: '!items!X1x6gUALY07XDXH8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104608
 img: systems/pf1/icons/feats/stunning-critical.jpg
 name: Warlord Reborn
 system:

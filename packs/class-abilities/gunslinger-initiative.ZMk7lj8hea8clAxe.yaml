@@ -1,7 +1,8 @@
 _id: ZMk7lj8hea8clAxe
 _key: '!items!ZMk7lj8hea8clAxe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104644
 img: systems/pf1/icons/feats/improved-initiative.jpg
 name: Gunslinger Initiative
 system:

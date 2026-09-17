@@ -1,7 +1,8 @@
 _id: riAeYUkUCjmurfmL
 _key: '!items!riAeYUkUCjmurfmL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104923
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Survivalist
 system:

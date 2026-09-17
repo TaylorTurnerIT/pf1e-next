@@ -1,7 +1,8 @@
 _id: S4VHXq1asXBwaRwo
 _key: '!items!S4VHXq1asXBwaRwo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104533
 img: icons/skills/trades/music-singing-voice-blue.webp
 name: Bard Spells
 system:

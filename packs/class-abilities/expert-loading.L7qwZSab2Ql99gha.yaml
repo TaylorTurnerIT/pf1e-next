@@ -1,7 +1,8 @@
 _id: L7qwZSab2Ql99gha
 _key: '!items!L7qwZSab2Ql99gha'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104422
 img: systems/pf1/icons/skills/mech_7.jpg
 name: Expert Loading
 system:

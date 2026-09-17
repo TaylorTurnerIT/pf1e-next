@@ -1,7 +1,8 @@
 _id: SN7F01DuEjrDeeis
 _key: '!items!SN7F01DuEjrDeeis'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104538
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Wrecking Mysticism Curse
 system:

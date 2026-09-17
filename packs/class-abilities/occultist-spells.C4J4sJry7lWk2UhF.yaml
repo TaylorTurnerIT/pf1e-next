@@ -1,7 +1,8 @@
 _id: C4J4sJry7lWk2UhF
 _key: '!items!C4J4sJry7lWk2UhF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104280
 img: icons/magic/unholy/hands-cloud-light-pink.webp
 name: Occultist Spells
 system:

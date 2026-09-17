@@ -1,7 +1,8 @@
 _id: 9txI8TwNCtQq45Ov
 _key: '!items!9txI8TwNCtQq45Ov'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104247
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Staggering Assault
 system:

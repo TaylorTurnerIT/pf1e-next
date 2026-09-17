@@ -1,7 +1,8 @@
 _id: aPV8b5DEOfJLtwLx
 _key: '!items!aPV8b5DEOfJLtwLx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104660
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Item Crafting
 system:

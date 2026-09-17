@@ -1,7 +1,8 @@
 _id: FHaDsiXYuUKP7ZrL
 _key: '!items!FHaDsiXYuUKP7ZrL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104331
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Shadow Projection
 system:

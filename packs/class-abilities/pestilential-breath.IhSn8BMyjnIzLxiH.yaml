@@ -1,7 +1,8 @@
 _id: IhSn8BMyjnIzLxiH
 _key: '!items!IhSn8BMyjnIzLxiH'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104387
 img: systems/pf1/icons/skills/green_21.jpg
 name: Pestilential Breath
 system:

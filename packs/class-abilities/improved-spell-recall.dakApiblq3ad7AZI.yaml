@@ -1,7 +1,8 @@
 _id: dakApiblq3ad7AZI
 _key: '!items!dakApiblq3ad7AZI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104706
 img: systems/pf1/icons/feats/extra-lay-on-hands.jpg
 name: Improved Spell Recall
 system:

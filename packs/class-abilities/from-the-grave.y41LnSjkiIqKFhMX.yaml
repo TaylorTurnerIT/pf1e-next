@@ -1,7 +1,8 @@
 _id: y41LnSjkiIqKFhMX
 _key: '!items!y41LnSjkiIqKFhMX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105021
 img: icons/magic/death/skull-horned-worn-fire-blue.webp
 name: From the Grave
 system:

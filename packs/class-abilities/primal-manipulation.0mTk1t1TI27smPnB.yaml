@@ -1,7 +1,8 @@
 _id: 0mTk1t1TI27smPnB
 _key: '!items!0mTk1t1TI27smPnB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104100
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Primal Manipulation
 system:

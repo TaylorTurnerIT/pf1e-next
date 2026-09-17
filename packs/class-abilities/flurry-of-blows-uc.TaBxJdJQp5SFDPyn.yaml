@@ -1,7 +1,8 @@
 _id: TaBxJdJQp5SFDPyn
 _key: '!items!TaBxJdJQp5SFDPyn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104553
 img: systems/pf1/icons/items/weapons/cestus.png
 name: Flurry of Blows (UC)
 system:

@@ -1,7 +1,8 @@
 _id: 4ZmqvCFf0WNH15Ud
 _key: '!items!4ZmqvCFf0WNH15Ud'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104165
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Trample (UC) (2 pts)
 system:

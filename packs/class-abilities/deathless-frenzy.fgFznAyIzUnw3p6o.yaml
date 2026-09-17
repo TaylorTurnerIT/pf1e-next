@@ -1,7 +1,8 @@
 _id: fgFznAyIzUnw3p6o
 _key: '!items!fgFznAyIzUnw3p6o'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104740
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Deathless Frenzy
 system:

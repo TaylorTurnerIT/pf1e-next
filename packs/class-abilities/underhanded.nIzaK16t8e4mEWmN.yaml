@@ -1,7 +1,8 @@
 _id: nIzaK16t8e4mEWmN
 _key: '!items!nIzaK16t8e4mEWmN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104851
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Underhanded
 system:

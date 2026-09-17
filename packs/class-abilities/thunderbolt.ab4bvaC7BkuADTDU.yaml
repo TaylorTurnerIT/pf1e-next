@@ -1,7 +1,8 @@
 _id: ab4bvaC7BkuADTDU
 _key: '!items!ab4bvaC7BkuADTDU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104663
 img: systems/pf1/icons/spells/lighting-eerie-1.jpg
 name: Thunderbolt
 system:

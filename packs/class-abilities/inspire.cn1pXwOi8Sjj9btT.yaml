@@ -1,7 +1,8 @@
 _id: cn1pXwOi8Sjj9btT
 _key: '!items!cn1pXwOi8Sjj9btT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104695
 img: systems/pf1/icons/skills/blood_11.jpg
 name: Inspire
 system:

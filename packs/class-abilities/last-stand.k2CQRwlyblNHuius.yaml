@@ -1,7 +1,8 @@
 _id: k2CQRwlyblNHuius
 _key: '!items!k2CQRwlyblNHuius'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104806
 img: systems/pf1/icons/skills/red_10.jpg
 name: Last Stand
 system:

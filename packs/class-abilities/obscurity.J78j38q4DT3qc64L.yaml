@@ -1,7 +1,8 @@
 _id: J78j38q4DT3qc64L
 _key: '!items!J78j38q4DT3qc64L'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104394
 img: systems/pf1/icons/skills/light_07.jpg
 name: Obscurity
 system:

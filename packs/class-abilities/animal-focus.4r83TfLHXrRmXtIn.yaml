@@ -1,7 +1,8 @@
 _id: 4r83TfLHXrRmXtIn
 _key: '!items!4r83TfLHXrRmXtIn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104170
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Animal Focus
 system:

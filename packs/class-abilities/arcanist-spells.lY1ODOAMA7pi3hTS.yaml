@@ -1,7 +1,8 @@
 _id: lY1ODOAMA7pi3hTS
 _key: '!items!lY1ODOAMA7pi3hTS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104827
 img: icons/magic/light/hand-sparks-smoke-teal.webp
 name: Arcanist Spells
 system:

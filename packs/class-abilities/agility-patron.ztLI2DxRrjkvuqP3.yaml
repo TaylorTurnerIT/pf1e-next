@@ -1,7 +1,8 @@
 _id: ztLI2DxRrjkvuqP3
 _key: '!items!ztLI2DxRrjkvuqP3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105051
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Agility Patron
 system:

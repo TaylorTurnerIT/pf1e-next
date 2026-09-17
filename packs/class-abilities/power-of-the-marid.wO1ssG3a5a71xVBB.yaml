@@ -1,7 +1,8 @@
 _id: wO1ssG3a5a71xVBB
 _key: '!items!wO1ssG3a5a71xVBB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104993
 img: systems/pf1/icons/skills/blue_25.jpg
 name: Power of the Marid
 system:

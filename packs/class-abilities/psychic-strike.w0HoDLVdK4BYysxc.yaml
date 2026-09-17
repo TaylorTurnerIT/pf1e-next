@@ -1,7 +1,8 @@
 _id: w0HoDLVdK4BYysxc
 _key: '!items!w0HoDLVdK4BYysxc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104987
 img: systems/pf1/icons/skills/violet_04.jpg
 name: Psychic Strike
 system:

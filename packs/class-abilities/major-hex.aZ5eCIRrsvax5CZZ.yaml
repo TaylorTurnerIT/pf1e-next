@@ -1,7 +1,8 @@
 _id: aZ5eCIRrsvax5CZZ
 _key: '!items!aZ5eCIRrsvax5CZZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104662
 img: systems/pf1/icons/skills/affliction_11.jpg
 name: Major Hex
 system:

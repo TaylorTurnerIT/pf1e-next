@@ -1,7 +1,8 @@
 _id: AkNCupA62JMYJZVn
 _key: '!items!AkNCupA62JMYJZVn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104259
 img: systems/pf1/icons/skills/red_05.jpg
 name: Abnormal Anatomy
 system:

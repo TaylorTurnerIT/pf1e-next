@@ -1,7 +1,8 @@
 _id: rlg9Zh5OL8QcTnoQ
 _key: '!items!rlg9Zh5OL8QcTnoQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104925
 img: systems/pf1/icons/skills/shadow_19.jpg
 name: Swift as Shadow
 system:

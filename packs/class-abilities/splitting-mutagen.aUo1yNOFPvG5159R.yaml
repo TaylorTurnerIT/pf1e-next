@@ -1,7 +1,8 @@
 _id: aUo1yNOFPvG5159R
 _key: '!items!aUo1yNOFPvG5159R'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104661
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Splitting Mutagen
 system:

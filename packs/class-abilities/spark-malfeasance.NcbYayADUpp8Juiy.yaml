@@ -1,7 +1,8 @@
 _id: NcbYayADUpp8Juiy
 _key: '!items!NcbYayADUpp8Juiy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104466
 img: systems/pf1/icons/skills/affliction_13.jpg
 name: Spark Malfeasance
 system:

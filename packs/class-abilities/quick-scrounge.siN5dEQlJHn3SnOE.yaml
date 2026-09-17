@@ -1,7 +1,8 @@
 _id: siN5dEQlJHn3SnOE
 _key: '!items!siN5dEQlJHn3SnOE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104939
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Quick Scrounge
 system:

@@ -1,7 +1,8 @@
 _id: A35UaFJLexqzgXKR
 _key: '!items!A35UaFJLexqzgXKR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104250
 img: systems/pf1/icons/spells/runes-magenta-3.jpg
 name: Legendary Archmage
 system:

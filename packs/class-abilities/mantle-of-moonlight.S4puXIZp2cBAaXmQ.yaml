@@ -1,7 +1,8 @@
 _id: S4puXIZp2cBAaXmQ
 _key: '!items!S4puXIZp2cBAaXmQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104533
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Mantle of Moonlight
 system:

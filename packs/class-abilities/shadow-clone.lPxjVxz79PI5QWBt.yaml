@@ -1,7 +1,8 @@
 _id: lPxjVxz79PI5QWBt
 _key: '!items!lPxjVxz79PI5QWBt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104825
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Shadow Clone
 system:

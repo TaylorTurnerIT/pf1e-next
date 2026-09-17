@@ -1,7 +1,8 @@
 _id: XjLcCIhCBES0J3Oj
 _key: '!items!XjLcCIhCBES0J3Oj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104617
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Shell of Succor
 system:

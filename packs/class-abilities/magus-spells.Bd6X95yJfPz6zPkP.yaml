@@ -1,7 +1,8 @@
 _id: Bd6X95yJfPz6zPkP
 _key: '!items!Bd6X95yJfPz6zPkP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104270
 img: icons/magic/lightning/claws-unarmed-strike-teal.webp
 name: Magus Spells
 system:

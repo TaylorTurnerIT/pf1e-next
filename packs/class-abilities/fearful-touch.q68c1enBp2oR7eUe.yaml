@@ -1,7 +1,8 @@
 _id: q68c1enBp2oR7eUe
 _key: '!items!q68c1enBp2oR7eUe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104896
 img: systems/pf1/icons/skills/blue_34.jpg
 name: Fearful Touch
 system:

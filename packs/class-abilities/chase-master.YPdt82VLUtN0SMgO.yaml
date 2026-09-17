@@ -1,7 +1,8 @@
 _id: YPdt82VLUtN0SMgO
 _key: '!items!YPdt82VLUtN0SMgO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104627
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Chase Master
 system:

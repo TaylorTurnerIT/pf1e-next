@@ -1,7 +1,8 @@
 _id: ROJkE2g2kWfhy6TI
 _key: '!items!ROJkE2g2kWfhy6TI'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104523
 img: icons/magic/unholy/barrier-shield-glowing-pink.webp
 name: Aura of Prescience
 system:

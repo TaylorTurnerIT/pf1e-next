@@ -1,7 +1,8 @@
 _id: 3JVlCaM9bCNgyerV
 _key: '!items!3JVlCaM9bCNgyerV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104142
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Furious Draw
 system:

@@ -1,7 +1,8 @@
 _id: bhma1oIN9I9hTi19
 _key: '!items!bhma1oIN9I9hTi19'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104680
 img: icons/creatures/slimes/slime-movement-splashing-yellow.webp
 name: Hindering Muck
 system:

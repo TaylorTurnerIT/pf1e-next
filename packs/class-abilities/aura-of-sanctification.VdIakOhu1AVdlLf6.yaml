@@ -1,7 +1,8 @@
 _id: VdIakOhu1AVdlLf6
 _key: '!items!VdIakOhu1AVdlLf6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104586
 img: systems/pf1/icons/spells/runes-orange-3.jpg
 name: Aura of Sanctification
 system:

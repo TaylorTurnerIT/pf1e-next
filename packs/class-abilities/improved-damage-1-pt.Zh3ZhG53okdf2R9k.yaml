@@ -1,7 +1,8 @@
 _id: Zh3ZhG53okdf2R9k
 _key: '!items!Zh3ZhG53okdf2R9k'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104648
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Improved Damage (1 pt)
 system:

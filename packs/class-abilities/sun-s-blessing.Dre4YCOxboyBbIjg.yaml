@@ -1,7 +1,8 @@
 _id: Dre4YCOxboyBbIjg
 _key: '!items!Dre4YCOxboyBbIjg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104307
 img: systems/pf1/icons/spells/light-sky-2.jpg
 name: Sun's Blessing
 system:

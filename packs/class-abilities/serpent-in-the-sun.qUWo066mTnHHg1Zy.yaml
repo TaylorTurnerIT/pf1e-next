@@ -1,7 +1,8 @@
 _id: qUWo066mTnHHg1Zy
 _key: '!items!qUWo066mTnHHg1Zy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104904
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Serpent in the Sun
 system:

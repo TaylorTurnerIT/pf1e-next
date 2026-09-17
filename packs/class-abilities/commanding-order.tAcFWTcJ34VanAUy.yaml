@@ -1,7 +1,8 @@
 _id: tAcFWTcJ34VanAUy
 _key: '!items!tAcFWTcJ34VanAUy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104946
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Commanding Order
 system:

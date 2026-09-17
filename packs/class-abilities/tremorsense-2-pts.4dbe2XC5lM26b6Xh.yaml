@@ -1,7 +1,8 @@
 _id: 4dbe2XC5lM26b6Xh
 _key: '!items!4dbe2XC5lM26b6Xh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104166
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Tremorsense (2 pts)
 system:

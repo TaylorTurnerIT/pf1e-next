@@ -1,7 +1,8 @@
 _id: 2PdDTBiOuBlZ1YgE
 _key: '!items!2PdDTBiOuBlZ1YgE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104124
 img: systems/pf1/icons/spells/horror-acid-2.jpg
 name: Terror
 system:

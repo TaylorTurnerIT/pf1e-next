@@ -1,7 +1,8 @@
 _id: vEoPg08w2QIYnMua
 _key: '!items!vEoPg08w2QIYnMua'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104978
 img: systems/pf1/icons/skills/affliction_15.jpg
 name: Ghoulish Claws
 system:

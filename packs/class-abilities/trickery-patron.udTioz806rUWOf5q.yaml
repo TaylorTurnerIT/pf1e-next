@@ -1,7 +1,8 @@
 _id: udTioz806rUWOf5q
 _key: '!items!udTioz806rUWOf5q'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104968
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Trickery Patron
 system:

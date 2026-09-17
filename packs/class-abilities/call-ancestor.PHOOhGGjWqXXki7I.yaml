@@ -1,7 +1,8 @@
 _id: PHOOhGGjWqXXki7I
 _key: '!items!PHOOhGGjWqXXki7I'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104489
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Call Ancestor
 system:

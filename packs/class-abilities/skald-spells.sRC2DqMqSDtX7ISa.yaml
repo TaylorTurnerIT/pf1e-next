@@ -1,7 +1,8 @@
 _id: sRC2DqMqSDtX7ISa
 _key: '!items!sRC2DqMqSDtX7ISa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104935
 img: icons/tools/instruments/drum-brown-red.webp
 name: Skald Spells
 system:

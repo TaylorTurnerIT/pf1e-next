@@ -1,7 +1,8 @@
 _id: gxNLi0faH5Jg4EHw
 _key: '!items!gxNLi0faH5Jg4EHw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104756
 img: icons/creatures/magical/spirit-undead-winged-ghost.webp
 name: Spirit Animal
 system:

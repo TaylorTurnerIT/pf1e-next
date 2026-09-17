@@ -1,7 +1,8 @@
 _id: 65vrvWCBGkJVorXD
 _key: '!items!65vrvWCBGkJVorXD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104189
 img: systems/pf1/icons/skills/violet_26.jpg
 name: Reflect Fear
 system:

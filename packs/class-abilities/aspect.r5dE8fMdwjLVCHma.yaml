@@ -1,7 +1,8 @@
 _id: r5dE8fMdwjLVCHma
 _key: '!items!r5dE8fMdwjLVCHma'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104914
 img: systems/pf1/icons/skills/beast_01.jpg
 name: Aspect
 system:

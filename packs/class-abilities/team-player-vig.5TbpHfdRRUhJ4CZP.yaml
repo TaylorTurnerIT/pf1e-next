@@ -1,7 +1,8 @@
 _id: 5TbpHfdRRUhJ4CZP
 _key: '!items!5TbpHfdRRUhJ4CZP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104180
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Team Player (VIG)
 system:

@@ -1,7 +1,8 @@
 _id: Z5JiBMcrm3V0YW90
 _key: '!items!Z5JiBMcrm3V0YW90'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104641
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Pierce the Veil
 system:

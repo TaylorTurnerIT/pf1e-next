@@ -1,7 +1,8 @@
 _id: mpzbOLRpKxaKqwzH
 _key: '!items!mpzbOLRpKxaKqwzH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104843
 img: systems/pf1/icons/skills/blue_10.jpg
 name: Decisive Strike
 system:

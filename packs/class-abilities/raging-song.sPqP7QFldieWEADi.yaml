@@ -1,7 +1,8 @@
 _id: sPqP7QFldieWEADi
 _key: '!items!sPqP7QFldieWEADi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104935
 img: systems/pf1/icons/skills/affliction_24.jpg
 name: Raging Song
 system:

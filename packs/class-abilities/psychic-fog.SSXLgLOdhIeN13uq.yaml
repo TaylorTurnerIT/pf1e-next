@@ -1,7 +1,8 @@
 _id: SSXLgLOdhIeN13uq
 _key: '!items!SSXLgLOdhIeN13uq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104539
 img: systems/pf1/icons/items/inventory/lantern.jpg
 name: Psychic Fog
 system:

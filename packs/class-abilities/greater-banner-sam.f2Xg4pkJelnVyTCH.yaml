@@ -1,7 +1,8 @@
 _id: f2Xg4pkJelnVyTCH
 _key: '!items!f2Xg4pkJelnVyTCH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104730
 img: systems/pf1/icons/items/inventory/tabard-green.jpg
 name: Greater Banner (SAM)
 system:

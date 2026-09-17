@@ -1,7 +1,8 @@
 _id: BO7BEFHDcf6qBaYV
 _key: '!items!BO7BEFHDcf6qBaYV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104266
 img: systems/pf1/icons/feats/double-slice.jpg
 name: Combat Style Feat
 system:

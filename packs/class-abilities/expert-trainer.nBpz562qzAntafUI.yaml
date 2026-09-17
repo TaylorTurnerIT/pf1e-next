@@ -1,7 +1,8 @@
 _id: nBpz562qzAntafUI
 _key: '!items!nBpz562qzAntafUI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104849
 img: systems/pf1/icons/feats/stand-still.jpg
 name: Expert Trainer
 system:

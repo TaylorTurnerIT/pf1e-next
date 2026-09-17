@@ -1,7 +1,8 @@
 _id: AOasku7u72NB0q3J
 _key: '!items!AOasku7u72NB0q3J'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104255
 img: systems/pf1/icons/skills/gray_08.jpg
 name: Challenge (SAM)
 system:

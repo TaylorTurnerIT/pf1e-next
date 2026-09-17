@@ -1,7 +1,8 @@
 _id: W6Vz2UcCcQ3arN8T
 _key: '!items!W6Vz2UcCcQ3arN8T'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104593
 img: systems/pf1/icons/items/inventory/lantern.jpg
 name: Flesh Mend
 system:

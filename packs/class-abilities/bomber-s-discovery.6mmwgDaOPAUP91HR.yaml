@@ -1,7 +1,8 @@
 _id: 6mmwgDaOPAUP91HR
 _key: '!items!6mmwgDaOPAUP91HR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104198
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Bomber's Discovery
 system:

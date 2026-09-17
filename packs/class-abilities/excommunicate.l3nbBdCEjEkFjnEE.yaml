@@ -1,7 +1,8 @@
 _id: l3nbBdCEjEkFjnEE
 _key: '!items!l3nbBdCEjEkFjnEE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104819
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Excommunicate
 system:

@@ -1,7 +1,8 @@
 _id: PuzO5wjdtfds1znM
 _key: '!items!PuzO5wjdtfds1znM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104496
 img: systems/pf1/icons/spells/horror-acid-2.jpg
 name: Madness Supremacy
 system:

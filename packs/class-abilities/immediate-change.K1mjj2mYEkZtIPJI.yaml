@@ -1,7 +1,8 @@
 _id: K1mjj2mYEkZtIPJI
 _key: '!items!K1mjj2mYEkZtIPJI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104406
 img: systems/pf1/icons/skills/light_07.jpg
 name: Immediate Change
 system:

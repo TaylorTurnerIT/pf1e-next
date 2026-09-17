@@ -1,7 +1,8 @@
 _id: WMi33nd76D9zC4LH
 _key: '!items!WMi33nd76D9zC4LH'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104596
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Spray of Shooting Stars
 system:

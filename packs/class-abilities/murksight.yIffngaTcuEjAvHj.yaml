@@ -1,7 +1,8 @@
 _id: yIffngaTcuEjAvHj
 _key: '!items!yIffngaTcuEjAvHj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105026
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Murksight
 system:

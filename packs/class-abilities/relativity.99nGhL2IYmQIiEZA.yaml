@@ -1,7 +1,8 @@
 _id: 99nGhL2IYmQIiEZA
 _key: '!items!99nGhL2IYmQIiEZA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104234
 img: systems/pf1/icons/spells/leaf-orange-2.jpg
 name: Relativity
 system:

@@ -1,7 +1,8 @@
 _id: 1NB0g29D60AeZlf7
 _key: '!items!1NB0g29D60AeZlf7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104108
 img: systems/pf1/icons/skills/red_05.jpg
 name: Demonic Aura
 system:

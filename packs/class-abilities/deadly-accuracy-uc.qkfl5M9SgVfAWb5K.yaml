@@ -1,7 +1,8 @@
 _id: qkfl5M9SgVfAWb5K
 _key: '!items!qkfl5M9SgVfAWb5K'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104907
 img: icons/skills/social/intimidation-impressing.webp
 name: Deadly Accuracy (UC)
 system:

@@ -1,7 +1,8 @@
 _id: ikVwT8b9zfj701k1
 _key: '!items!ikVwT8b9zfj701k1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104786
 img: systems/pf1/icons/items/inventory/scroll-druid.jpg
 name: Greater Tactician
 system:

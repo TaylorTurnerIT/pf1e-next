@@ -1,7 +1,8 @@
 _id: 5ESgaDnlPIEg5LQ7
 _key: '!items!5ESgaDnlPIEg5LQ7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104176
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Another Day (VIG)
 system:

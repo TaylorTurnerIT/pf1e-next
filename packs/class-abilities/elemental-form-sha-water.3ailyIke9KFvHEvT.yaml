@@ -1,7 +1,8 @@
 _id: 3ailyIke9KFvHEvT
 _key: '!items!3ailyIke9KFvHEvT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104146
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Elemental Form (SHA) (Water)
 system:

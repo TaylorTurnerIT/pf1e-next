@@ -1,7 +1,8 @@
 _id: YOanbBgt7VuD5QDt
 _key: '!items!YOanbBgt7VuD5QDt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104626
 img: systems/pf1/icons/spells/link-eerie-1.jpg
 name: Maker's Call (UC)
 system:

@@ -1,7 +1,8 @@
 _id: dxRGdxINH1msURhZ
 _key: '!items!dxRGdxINH1msURhZ'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104712
 img: systems/pf1/icons/feats/intimidating-prowess.jpg
 name: Intimidating Display
 system:

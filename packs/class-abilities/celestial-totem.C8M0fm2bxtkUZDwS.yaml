@@ -1,7 +1,8 @@
 _id: C8M0fm2bxtkUZDwS
 _key: '!items!C8M0fm2bxtkUZDwS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104281
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Celestial Totem
 system:

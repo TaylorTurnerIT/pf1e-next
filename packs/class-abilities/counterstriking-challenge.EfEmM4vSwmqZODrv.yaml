@@ -1,7 +1,8 @@
 _id: EfEmM4vSwmqZODrv
 _key: '!items!EfEmM4vSwmqZODrv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104322
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Counterstriking Challenge
 system:

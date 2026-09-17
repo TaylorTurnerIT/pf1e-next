@@ -1,7 +1,8 @@
 _id: NYCJPKxtOT6baDxb
 _key: '!items!NYCJPKxtOT6baDxb'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104464
 img: icons/magic/air/fog-gas-smoke-dense-pink.webp
 name: Plague Bomb
 system:

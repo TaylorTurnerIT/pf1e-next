@@ -1,7 +1,8 @@
 _id: 5JFfSqLMCpbRmERa
 _key: '!items!5JFfSqLMCpbRmERa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104177
 img: systems/pf1/icons/items/armor/field-plate.png
 name: Armor Training
 system:

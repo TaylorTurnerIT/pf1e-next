@@ -1,7 +1,8 @@
 _id: xc1rCVaQNyX5baqa
 _key: '!items!xc1rCVaQNyX5baqa'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105015
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Ranger Combat Style
 system:

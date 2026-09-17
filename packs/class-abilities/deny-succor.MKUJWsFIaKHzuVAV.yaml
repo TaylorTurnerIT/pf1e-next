@@ -1,7 +1,8 @@
 _id: MKUJWsFIaKHzuVAV
 _key: '!items!MKUJWsFIaKHzuVAV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104441
 img: systems/pf1/icons/skills/green_03.jpg
 name: Deny Succor
 system:

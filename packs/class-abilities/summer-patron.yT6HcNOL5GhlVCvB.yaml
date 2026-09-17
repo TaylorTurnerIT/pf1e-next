@@ -1,7 +1,8 @@
 _id: yT6HcNOL5GhlVCvB
 _key: '!items!yT6HcNOL5GhlVCvB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105028
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Summer Patron
 system:

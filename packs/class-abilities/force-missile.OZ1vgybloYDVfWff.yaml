@@ -1,7 +1,8 @@
 _id: OZ1vgybloYDVfWff
 _key: '!items!OZ1vgybloYDVfWff'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104479
 img: systems/pf1/icons/spells/fireball-eerie-1.jpg
 name: Force Missile
 system:

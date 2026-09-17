@@ -1,7 +1,8 @@
 _id: LeeRVglZKLpW5b4e
 _key: '!items!LeeRVglZKLpW5b4e'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104432
 img: icons/magic/death/hand-undead-skeleton-fire-green.webp
 name: Death's Touch (Blessing)
 system:

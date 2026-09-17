@@ -1,7 +1,8 @@
 _id: VH05vtasBdGaUaju
 _key: '!items!VH05vtasBdGaUaju'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104581
 img: systems/pf1/icons/spells/fireball-red-3.jpg
 name: Breath Weapon
 system:

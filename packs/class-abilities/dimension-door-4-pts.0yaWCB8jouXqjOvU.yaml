@@ -1,7 +1,8 @@
 _id: 0yaWCB8jouXqjOvU
 _key: '!items!0yaWCB8jouXqjOvU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104103
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Dimension Door (4 pts)
 system:

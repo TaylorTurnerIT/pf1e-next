@@ -1,7 +1,8 @@
 _id: HLd4skGtB4uTjuwU
 _key: '!items!HLd4skGtB4uTjuwU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104366
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Resiliency (Talent)
 system:

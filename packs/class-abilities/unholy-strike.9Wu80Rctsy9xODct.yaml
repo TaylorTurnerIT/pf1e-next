@@ -1,7 +1,8 @@
 _id: 9Wu80Rctsy9xODct
 _key: '!items!9Wu80Rctsy9xODct'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104242
 img: systems/pf1/icons/spells/enchant-red-2.jpg
 name: Unholy Strike
 system:

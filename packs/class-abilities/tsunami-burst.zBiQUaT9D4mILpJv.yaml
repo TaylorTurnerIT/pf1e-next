@@ -1,7 +1,8 @@
 _id: zBiQUaT9D4mILpJv
 _key: '!items!zBiQUaT9D4mILpJv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105040
 img: systems/pf1/icons/spells/beam-blue-3.jpg
 name: Tsunami Burst
 system:

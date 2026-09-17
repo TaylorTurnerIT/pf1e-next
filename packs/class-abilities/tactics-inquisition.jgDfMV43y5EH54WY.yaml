@@ -1,7 +1,8 @@
 _id: jgDfMV43y5EH54WY
 _key: '!items!jgDfMV43y5EH54WY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104799
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Tactics Inquisition
 system:

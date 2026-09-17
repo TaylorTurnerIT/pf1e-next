@@ -1,7 +1,8 @@
 _id: xL9hKDNovQU3kJiR
 _key: '!items!xL9hKDNovQU3kJiR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105010
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Recovery Inquisition
 system:

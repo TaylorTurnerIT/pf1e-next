@@ -1,7 +1,8 @@
 _id: CZrFfvYMX3HK03lC
 _key: '!items!CZrFfvYMX3HK03lC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104288
 img: systems/pf1/icons/skills/yellow_13.jpg
 name: True Resolve
 system:

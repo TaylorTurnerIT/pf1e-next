@@ -1,7 +1,8 @@
 _id: oW9NTOJR3gjQMZxq
 _key: '!items!oW9NTOJR3gjQMZxq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104870
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Scrying Familiarity
 system:

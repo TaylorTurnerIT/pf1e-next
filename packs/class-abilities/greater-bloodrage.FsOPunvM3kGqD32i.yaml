@@ -1,7 +1,8 @@
 _id: FsOPunvM3kGqD32i
 _key: '!items!FsOPunvM3kGqD32i'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104338
 img: systems/pf1/icons/skills/red_19.jpg
 name: Greater Bloodrage
 system:

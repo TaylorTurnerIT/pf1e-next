@@ -1,7 +1,8 @@
 _id: zoAzpadyLkDaOwDL
 _key: '!items!zoAzpadyLkDaOwDL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105050
 img: systems/pf1/icons/skills/weapon_42.jpg
 name: Master's Yoke
 system:

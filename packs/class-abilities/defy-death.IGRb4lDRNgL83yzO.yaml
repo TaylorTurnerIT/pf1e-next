@@ -1,7 +1,8 @@
 _id: IGRb4lDRNgL83yzO
 _key: '!items!IGRb4lDRNgL83yzO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104380
 img: systems/pf1/icons/skills/red_05.jpg
 name: Defy Death
 system:

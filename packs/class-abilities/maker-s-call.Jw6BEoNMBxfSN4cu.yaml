@@ -1,7 +1,8 @@
 _id: Jw6BEoNMBxfSN4cu
 _key: '!items!Jw6BEoNMBxfSN4cu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104406
 img: systems/pf1/icons/spells/link-eerie-1.jpg
 name: Maker's Call
 system:

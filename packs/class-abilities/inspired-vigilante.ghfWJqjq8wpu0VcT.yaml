@@ -1,7 +1,8 @@
 _id: ghfWJqjq8wpu0VcT
 _key: '!items!ghfWJqjq8wpu0VcT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104752
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Inspired Vigilante
 system:

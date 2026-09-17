@@ -1,7 +1,8 @@
 _id: vcu4o0Csin1xN98E
 _key: '!items!vcu4o0Csin1xN98E'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104983
 img: systems/pf1/icons/skills/blue_29.jpg
 name: Peafowl Aspect
 system:

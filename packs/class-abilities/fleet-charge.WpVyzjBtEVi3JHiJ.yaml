@@ -1,7 +1,8 @@
 _id: WpVyzjBtEVi3JHiJ
 _key: '!items!WpVyzjBtEVi3JHiJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104605
 img: systems/pf1/icons/skills/yellow_37.jpg
 name: Fleet Charge
 system:

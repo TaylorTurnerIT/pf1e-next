@@ -1,7 +1,8 @@
 _id: i9Jwvqs0A7dUPYKd
 _key: '!items!i9Jwvqs0A7dUPYKd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104773
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Damnation Susurrus
 system:

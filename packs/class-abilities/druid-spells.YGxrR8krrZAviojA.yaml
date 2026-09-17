@@ -1,7 +1,8 @@
 _id: YGxrR8krrZAviojA
 _key: '!items!YGxrR8krrZAviojA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104625
 img: icons/magic/nature/plant-seed-hands-glow-yellow.webp
 name: Druid Spells
 system:

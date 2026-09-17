@@ -1,7 +1,8 @@
 _id: UwcsrKHgN6mEo8Bd
 _key: '!items!UwcsrKHgN6mEo8Bd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104576
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Brawler's Flurry
 system:

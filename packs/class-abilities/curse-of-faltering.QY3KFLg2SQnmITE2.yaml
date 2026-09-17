@@ -1,7 +1,8 @@
 _id: QY3KFLg2SQnmITE2
 _key: '!items!QY3KFLg2SQnmITE2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104507
 img: systems/pf1/icons/skills/green_03.jpg
 name: Curse of Faltering
 system:

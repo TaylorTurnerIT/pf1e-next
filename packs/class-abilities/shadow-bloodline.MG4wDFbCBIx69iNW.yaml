@@ -1,7 +1,8 @@
 _id: MG4wDFbCBIx69iNW
 _key: '!items!MG4wDFbCBIx69iNW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104440
 img: systems/pf1/icons/skills/shadow_17.jpg
 name: Shadow Bloodline
 system:

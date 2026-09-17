@@ -1,7 +1,8 @@
 _id: Nq0fTEqWL237nmz8
 _key: '!items!Nq0fTEqWL237nmz8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104469
 img: systems/pf1/icons/items/inventory/element-air.jpg
 name: Djinni Bloodline
 system:

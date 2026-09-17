@@ -1,7 +1,8 @@
 _id: lJNsUQjIH3OxKP2Q
 _key: '!items!lJNsUQjIH3OxKP2Q'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104823
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Bardic Pretender
 system:

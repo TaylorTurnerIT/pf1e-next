@@ -1,7 +1,8 @@
 _id: 6OZN2TVs4TqfyqYr
 _key: '!items!6OZN2TVs4TqfyqYr'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104192
 img: icons/magic/death/blood-corruption-vomit-red.webp
 name: Plague Vector
 system:

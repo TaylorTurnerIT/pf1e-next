@@ -1,7 +1,8 @@
 _id: d98FdUBXU4Gimizx
 _key: '!items!d98FdUBXU4Gimizx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104699
 img: systems/pf1/icons/skills/mech_8.jpg
 name: Quick Clear
 system:

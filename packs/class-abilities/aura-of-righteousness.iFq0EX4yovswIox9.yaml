@@ -1,7 +1,8 @@
 _id: iFq0EX4yovswIox9
 _key: '!items!iFq0EX4yovswIox9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104775
 img: systems/pf1/icons/feats/spellbreaker.jpg
 name: Aura of Righteousness
 system:

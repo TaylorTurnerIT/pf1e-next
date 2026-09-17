@@ -1,7 +1,8 @@
 _id: EkwKzbYNAWVzoea0
 _key: '!items!EkwKzbYNAWVzoea0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104323
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Flat of the Blade
 system:

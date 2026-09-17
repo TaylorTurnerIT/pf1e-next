@@ -1,7 +1,8 @@
 _id: sO5cLMTyyJARtKto
 _key: '!items!sO5cLMTyyJARtKto'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104934
 img: systems/pf1/icons/skills/blue_13.jpg
 name: Dual Bond
 system:

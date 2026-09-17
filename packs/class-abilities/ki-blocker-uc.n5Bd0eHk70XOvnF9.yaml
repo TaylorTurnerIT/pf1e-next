@@ -1,7 +1,8 @@
 _id: n5Bd0eHk70XOvnF9
 _key: '!items!n5Bd0eHk70XOvnF9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104847
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Ki Blocker (UC)
 system:

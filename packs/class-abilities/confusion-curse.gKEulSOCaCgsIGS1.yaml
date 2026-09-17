@@ -1,7 +1,8 @@
 _id: gKEulSOCaCgsIGS1
 _key: '!items!gKEulSOCaCgsIGS1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104749
 img: systems/pf1/icons/skills/green_03.jpg
 name: Confusion Curse
 system:

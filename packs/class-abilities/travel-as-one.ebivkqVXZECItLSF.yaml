@@ -1,7 +1,8 @@
 _id: ebivkqVXZECItLSF
 _key: '!items!ebivkqVXZECItLSF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104722
 img: systems/pf1/icons/spells/air-burst-sky-3.jpg
 name: Travel as One
 system:

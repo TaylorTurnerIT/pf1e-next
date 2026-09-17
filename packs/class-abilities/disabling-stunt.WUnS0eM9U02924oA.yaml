@@ -1,7 +1,8 @@
 _id: WUnS0eM9U02924oA
 _key: '!items!WUnS0eM9U02924oA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104598
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Disabling Stunt
 system:

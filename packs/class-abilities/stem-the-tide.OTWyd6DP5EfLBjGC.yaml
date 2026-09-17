@@ -1,7 +1,8 @@
 _id: OTWyd6DP5EfLBjGC
 _key: '!items!OTWyd6DP5EfLBjGC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104478
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Stem the Tide
 system:

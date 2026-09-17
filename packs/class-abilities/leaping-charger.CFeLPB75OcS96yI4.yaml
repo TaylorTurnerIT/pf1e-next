@@ -1,7 +1,8 @@
 _id: CFeLPB75OcS96yI4
 _key: '!items!CFeLPB75OcS96yI4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104283
 img: systems/pf1/icons/skills/red_05.jpg
 name: Leaping Charger
 system:

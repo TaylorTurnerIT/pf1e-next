@@ -1,7 +1,8 @@
 _id: djeTXdRxFBlCysCU
 _key: '!items!djeTXdRxFBlCysCU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104707
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Expert Leaper (UC)
 system:

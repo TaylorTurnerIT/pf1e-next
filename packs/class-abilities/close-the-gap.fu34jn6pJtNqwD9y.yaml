@@ -1,7 +1,8 @@
 _id: fu34jn6pJtNqwD9y
 _key: '!items!fu34jn6pJtNqwD9y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104743
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Close the Gap
 system:

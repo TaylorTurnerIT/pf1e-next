@@ -1,7 +1,8 @@
 _id: XmRtUuWv5FbbNbnZ
 _key: '!items!XmRtUuWv5FbbNbnZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104619
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Spiritual Companion
 system:

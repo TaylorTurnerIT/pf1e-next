@@ -1,7 +1,8 @@
 _id: 31CVgcirb74C3ieQ
 _key: '!items!31CVgcirb74C3ieQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104139
 img: systems/pf1/icons/skills/affliction_03.jpg
 name: Aura of Despair (APA)
 system:

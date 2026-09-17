@@ -1,7 +1,8 @@
 _id: pa6pLOfHpubnwnB0
 _key: '!items!pa6pLOfHpubnwnB0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104885
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Aboleth Curse
 system:

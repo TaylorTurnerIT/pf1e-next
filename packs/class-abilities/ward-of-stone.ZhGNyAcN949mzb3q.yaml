@@ -1,7 +1,8 @@
 _id: ZhGNyAcN949mzb3q
 _key: '!items!ZhGNyAcN949mzb3q'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104648
 img: systems/pf1/icons/skills/green_03.jpg
 name: Ward of Stone
 system:

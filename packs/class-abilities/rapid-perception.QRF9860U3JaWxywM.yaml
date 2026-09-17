@@ -1,7 +1,8 @@
 _id: QRF9860U3JaWxywM
 _key: '!items!QRF9860U3JaWxywM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104506
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Rapid Perception
 system:

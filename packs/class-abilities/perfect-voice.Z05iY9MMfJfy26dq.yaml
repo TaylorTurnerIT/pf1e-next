@@ -1,7 +1,8 @@
 _id: Z05iY9MMfJfy26dq
 _key: '!items!Z05iY9MMfJfy26dq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104639
 img: systems/pf1/icons/skills/affliction_24.jpg
 name: Perfect Voice
 system:

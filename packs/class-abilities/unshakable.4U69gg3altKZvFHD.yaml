@@ -1,7 +1,8 @@
 _id: 4U69gg3altKZvFHD
 _key: '!items!4U69gg3altKZvFHD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104163
 img: systems/pf1/icons/skills/blue_27.jpg
 name: Unshakable
 system:

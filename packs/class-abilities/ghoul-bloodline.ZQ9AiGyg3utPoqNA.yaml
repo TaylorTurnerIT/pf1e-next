@@ -1,7 +1,8 @@
 _id: ZQ9AiGyg3utPoqNA
 _key: '!items!ZQ9AiGyg3utPoqNA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104645
 img: systems/pf1/icons/skills/affliction_21.jpg
 name: Ghoul Bloodline
 system:

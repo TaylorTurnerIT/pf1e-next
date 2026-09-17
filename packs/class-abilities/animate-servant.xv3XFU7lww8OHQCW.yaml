@@ -1,7 +1,8 @@
 _id: xv3XFU7lww8OHQCW
 _key: '!items!xv3XFU7lww8OHQCW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105019
 img: systems/pf1/icons/skills/blue_32.jpg
 name: Animate Servant
 system:

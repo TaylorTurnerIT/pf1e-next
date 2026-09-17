@@ -1,7 +1,8 @@
 _id: TORqMF1tKapqJ3Se
 _key: '!items!TORqMF1tKapqJ3Se'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104550
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Knockback
 system:

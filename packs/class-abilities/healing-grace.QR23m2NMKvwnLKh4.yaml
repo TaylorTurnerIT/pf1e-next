@@ -1,7 +1,8 @@
 _id: QR23m2NMKvwnLKh4
 _key: '!items!QR23m2NMKvwnLKh4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104506
 img: systems/pf1/icons/skills/nature_07.jpg
 name: Healing Grace
 system:

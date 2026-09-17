@@ -1,7 +1,8 @@
 _id: szRzBgTW01Vov922
 _key: '!items!szRzBgTW01Vov922'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104944
 img: systems/pf1/icons/skills/green_21.jpg
 name: Serpent Companion
 system:

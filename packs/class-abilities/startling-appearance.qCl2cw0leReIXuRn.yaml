@@ -1,7 +1,8 @@
 _id: qCl2cw0leReIXuRn
 _key: '!items!qCl2cw0leReIXuRn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104899
 img: systems/pf1/icons/skills/blood_13.jpg
 name: Startling Appearance
 system:

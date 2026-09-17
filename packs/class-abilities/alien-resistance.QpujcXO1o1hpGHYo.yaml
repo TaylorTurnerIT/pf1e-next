@@ -1,7 +1,8 @@
 _id: QpujcXO1o1hpGHYo
 _key: '!items!QpujcXO1o1hpGHYo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104512
 img: systems/pf1/icons/skills/ice_13.jpg
 name: Alien Resistance
 system:

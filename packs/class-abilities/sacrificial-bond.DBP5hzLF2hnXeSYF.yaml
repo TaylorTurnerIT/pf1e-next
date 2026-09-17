@@ -1,7 +1,8 @@
 _id: DBP5hzLF2hnXeSYF
 _key: '!items!DBP5hzLF2hnXeSYF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104296
 img: systems/pf1/icons/skills/red_13.jpg
 name: Sacrificial Bond
 system:

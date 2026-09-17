@@ -1,7 +1,8 @@
 _id: dW1cX5yWBOBRrEWO
 _key: '!items!dW1cX5yWBOBRrEWO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104703
 img: systems/pf1/icons/feats/sickening-critical.jpg
 name: Corrupting Aura
 system:

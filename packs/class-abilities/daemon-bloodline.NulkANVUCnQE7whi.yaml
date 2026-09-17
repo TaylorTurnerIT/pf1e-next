@@ -1,7 +1,8 @@
 _id: NulkANVUCnQE7whi
 _key: '!items!NulkANVUCnQE7whi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104471
 img: systems/pf1/icons/skills/blood_07.jpg
 name: Daemon Bloodline
 system:

@@ -1,7 +1,8 @@
 _id: MNpMzduTwovuKPQo
 _key: '!items!MNpMzduTwovuKPQo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104442
 img: systems/pf1/icons/skills/affliction_08.jpg
 name: Necromancy Resonant School
 system:

@@ -1,7 +1,8 @@
 _id: Z5urT0Y7k5SUqOeJ
 _key: '!items!Z5urT0Y7k5SUqOeJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104641
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Aspect of Innocence
 system:

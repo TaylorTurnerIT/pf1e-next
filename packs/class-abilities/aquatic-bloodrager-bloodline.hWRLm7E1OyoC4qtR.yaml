@@ -1,7 +1,8 @@
 _id: hWRLm7E1OyoC4qtR
 _key: '!items!hWRLm7E1OyoC4qtR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104765
 img: systems/pf1/icons/skills/red_13.jpg
 name: Aquatic Bloodrager Bloodline
 system:

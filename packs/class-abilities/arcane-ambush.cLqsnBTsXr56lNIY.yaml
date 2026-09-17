@@ -1,7 +1,8 @@
 _id: cLqsnBTsXr56lNIY
 _key: '!items!cLqsnBTsXr56lNIY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104688
 img: systems/pf1/icons/spells/enchant-orange-2.jpg
 name: Arcane Ambush
 system:

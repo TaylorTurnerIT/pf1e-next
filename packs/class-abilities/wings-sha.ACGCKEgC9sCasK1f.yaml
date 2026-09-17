@@ -1,7 +1,8 @@
 _id: ACGCKEgC9sCasK1f
 _key: '!items!ACGCKEgC9sCasK1f'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104252
 img: icons/creatures/abilities/wing-batlike-purple-blue.webp
 name: Wings (SHA)
 system:

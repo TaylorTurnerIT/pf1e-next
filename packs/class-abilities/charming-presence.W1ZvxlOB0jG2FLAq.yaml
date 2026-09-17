@@ -1,7 +1,8 @@
 _id: W1ZvxlOB0jG2FLAq
 _key: '!items!W1ZvxlOB0jG2FLAq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104591
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
 name: Charming Presence
 system:

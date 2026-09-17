@@ -1,7 +1,8 @@
 _id: 6REnPM6M54jLKcpq
 _key: '!items!6REnPM6M54jLKcpq'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104193
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Hive Totem Resilience
 system:

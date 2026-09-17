@@ -1,7 +1,8 @@
 _id: xFI3cCUwmvgCe96o
 _key: '!items!xFI3cCUwmvgCe96o'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105007
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Accurate Poisoner
 system:

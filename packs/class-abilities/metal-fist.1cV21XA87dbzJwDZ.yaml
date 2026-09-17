@@ -1,7 +1,8 @@
 _id: 1cV21XA87dbzJwDZ
 _key: '!items!1cV21XA87dbzJwDZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104113
 img: systems/pf1/icons/skills/ice_10.jpg
 name: Metal Fist
 system:

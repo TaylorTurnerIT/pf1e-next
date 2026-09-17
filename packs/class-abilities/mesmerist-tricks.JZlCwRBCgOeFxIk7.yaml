@@ -1,7 +1,8 @@
 _id: JZlCwRBCgOeFxIk7
 _key: '!items!JZlCwRBCgOeFxIk7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104399
 img: systems/pf1/icons/skills/ice_12.jpg
 name: Mesmerist Tricks
 system:

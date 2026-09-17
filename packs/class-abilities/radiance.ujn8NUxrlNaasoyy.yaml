@@ -1,7 +1,8 @@
 _id: ujn8NUxrlNaasoyy
 _key: '!items!ujn8NUxrlNaasoyy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104970
 img: systems/pf1/icons/items/weapons/lantern-staff.png
 name: Radiance
 system:

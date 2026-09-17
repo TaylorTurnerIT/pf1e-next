@@ -1,7 +1,8 @@
 _id: 6KxjtKuhun7fDuWx
 _key: '!items!6KxjtKuhun7fDuWx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104191
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Magic Attacks (1 pt)
 system:

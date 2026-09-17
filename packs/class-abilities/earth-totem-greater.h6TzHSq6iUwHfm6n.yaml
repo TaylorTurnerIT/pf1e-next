@@ -1,7 +1,8 @@
 _id: h6TzHSq6iUwHfm6n
 _key: '!items!h6TzHSq6iUwHfm6n'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104759
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Earth Totem, Greater
 system:

@@ -1,7 +1,8 @@
 _id: BpWKqeBybsuPbO05
 _key: '!items!BpWKqeBybsuPbO05'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104275
 img: systems/pf1/icons/skills/violet_26.jpg
 name: Shadow Blend
 system:

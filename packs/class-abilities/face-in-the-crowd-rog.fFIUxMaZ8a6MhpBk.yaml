@@ -1,7 +1,8 @@
 _id: fFIUxMaZ8a6MhpBk
 _key: '!items!fFIUxMaZ8a6MhpBk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104733
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Face in the Crowd (ROG)
 system:

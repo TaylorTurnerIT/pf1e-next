@@ -1,7 +1,8 @@
 _id: mrLvjFOeZOIlM5mW
 _key: '!items!mrLvjFOeZOIlM5mW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104844
 img: systems/pf1/icons/skills/red_05.jpg
 name: Abnormal Reach
 system:

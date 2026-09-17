@@ -1,7 +1,8 @@
 _id: pT7c2VLJk8Pq4YgK
 _key: '!items!pT7c2VLJk8Pq4YgK'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104883
 img: icons/magic/air/fog-gas-smoke-swirling-gray.webp
 name: Smoke Bomb
 system:

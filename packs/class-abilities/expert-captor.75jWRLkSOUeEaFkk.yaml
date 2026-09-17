@@ -1,7 +1,8 @@
 _id: 75jWRLkSOUeEaFkk
 _key: '!items!75jWRLkSOUeEaFkk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104204
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Expert Captor
 system:

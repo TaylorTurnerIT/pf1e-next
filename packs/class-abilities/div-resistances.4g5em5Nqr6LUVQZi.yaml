@@ -1,7 +1,8 @@
 _id: 4g5em5Nqr6LUVQZi
 _key: '!items!4g5em5Nqr6LUVQZi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104167
 img: systems/pf1/icons/feats/heighten-spell.jpg
 name: Div Resistances
 system:

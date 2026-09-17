@@ -1,7 +1,8 @@
 _id: UmMT57HYbdF3qJep
 _key: '!items!UmMT57HYbdF3qJep'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104573
 img: systems/pf1/icons/skills/blood_04.jpg
 name: Life Bond (UC)
 system:

@@ -1,7 +1,8 @@
 _id: qzCj0dGiKmIMw4wf
 _key: '!items!qzCj0dGiKmIMw4wf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104911
 img: systems/pf1/icons/feats/stand-still.jpg
 name: Perfection of Self
 system:

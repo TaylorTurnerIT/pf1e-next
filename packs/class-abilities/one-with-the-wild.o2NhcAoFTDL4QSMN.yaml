@@ -1,7 +1,8 @@
 _id: o2NhcAoFTDL4QSMN
 _key: '!items!o2NhcAoFTDL4QSMN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104864
 img: icons/magic/nature/stealth-hide-eyes-pink.webp
 name: One with the wild
 system:

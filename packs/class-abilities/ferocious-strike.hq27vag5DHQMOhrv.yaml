@@ -1,7 +1,8 @@
 _id: hq27vag5DHQMOhrv
 _key: '!items!hq27vag5DHQMOhrv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104769
 img: systems/pf1/icons/feats/greater-weapon-focus.jpg
 name: Ferocious Strike
 system:

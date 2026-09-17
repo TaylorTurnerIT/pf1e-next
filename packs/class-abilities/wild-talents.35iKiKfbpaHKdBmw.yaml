@@ -1,7 +1,8 @@
 _id: 35iKiKfbpaHKdBmw
 _key: '!items!35iKiKfbpaHKdBmw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104140
 img: systems/pf1/icons/skills/blue_38.jpg
 name: Wild Talents
 system:

@@ -1,7 +1,8 @@
 _id: lL0KGiZiD5wUsc4U
 _key: '!items!lL0KGiZiD5wUsc4U'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104824
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Redirect Poison
 system:

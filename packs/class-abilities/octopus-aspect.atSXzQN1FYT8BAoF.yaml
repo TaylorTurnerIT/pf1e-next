@@ -1,7 +1,8 @@
 _id: atSXzQN1FYT8BAoF
 _key: '!items!atSXzQN1FYT8BAoF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104668
 img: systems/pf1/icons/skills/blue_29.jpg
 name: Octopus Aspect
 system:

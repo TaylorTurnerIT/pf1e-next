@@ -1,7 +1,8 @@
 _id: ASAFHgjc476tb5ta
 _key: '!items!ASAFHgjc476tb5ta'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104256
 img: systems/pf1/icons/skills/red_05.jpg
 name: Serpent Fangs
 system:

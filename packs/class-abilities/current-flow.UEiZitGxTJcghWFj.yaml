@@ -1,7 +1,8 @@
 _id: UEiZitGxTJcghWFj
 _key: '!items!UEiZitGxTJcghWFj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104565
 img: systems/pf1/icons/skills/blue_20.jpg
 name: Current Flow
 system:

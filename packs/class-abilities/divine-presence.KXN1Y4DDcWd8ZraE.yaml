@@ -1,7 +1,8 @@
 _id: KXN1Y4DDcWd8ZraE
 _key: '!items!KXN1Y4DDcWd8ZraE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104415
 img: systems/pf1/icons/skills/yellow_10.jpg
 name: Divine Presence
 system:

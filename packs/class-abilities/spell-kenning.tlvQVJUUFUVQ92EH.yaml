@@ -1,7 +1,8 @@
 _id: tlvQVJUUFUVQ92EH
 _key: '!items!tlvQVJUUFUVQ92EH'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104956
 img: systems/pf1/icons/feats/extra-lay-on-hands.jpg
 name: Spell Kenning
 system:

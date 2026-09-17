@@ -1,7 +1,8 @@
 _id: UMubqclakAoILgtR
 _key: '!items!UMubqclakAoILgtR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104568
 img: systems/pf1/icons/spells/shielding-spirit-2.jpg
 name: Intense Focus (PSY)
 system:

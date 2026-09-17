@@ -1,7 +1,8 @@
 _id: nUu6eTPvNS69gv8E
 _key: '!items!nUu6eTPvNS69gv8E'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104856
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Stony Skin
 system:

@@ -1,7 +1,8 @@
 _id: F3ESN1IqxO9bncN0
 _key: '!items!F3ESN1IqxO9bncN0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104328
 img: icons/skills/wounds/injury-pain-body-orange.webp
 name: Confusing Strike
 system:

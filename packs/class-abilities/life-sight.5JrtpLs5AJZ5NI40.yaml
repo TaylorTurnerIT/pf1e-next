@@ -1,7 +1,8 @@
 _id: 5JrtpLs5AJZ5NI40
 _key: '!items!5JrtpLs5AJZ5NI40'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104178
 img: systems/pf1/icons/skills/affliction_03.jpg
 name: Life Sight
 system:

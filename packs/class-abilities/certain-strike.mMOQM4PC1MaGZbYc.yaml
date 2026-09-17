@@ -1,7 +1,8 @@
 _id: mMOQM4PC1MaGZbYc
 _key: '!items!mMOQM4PC1MaGZbYc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104837
 img: systems/pf1/icons/skills/red_05.jpg
 name: Certain Strike
 system:

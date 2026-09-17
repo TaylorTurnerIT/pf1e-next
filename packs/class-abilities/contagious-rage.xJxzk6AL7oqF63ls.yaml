@@ -1,7 +1,8 @@
 _id: xJxzk6AL7oqF63ls
 _key: '!items!xJxzk6AL7oqF63ls'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105008
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Contagious Rage
 system:

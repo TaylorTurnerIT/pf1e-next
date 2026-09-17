@@ -1,7 +1,8 @@
 _id: fHVOgugpvFGc87hk
 _key: '!items!fHVOgugpvFGc87hk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104734
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Spirit Walk
 system:

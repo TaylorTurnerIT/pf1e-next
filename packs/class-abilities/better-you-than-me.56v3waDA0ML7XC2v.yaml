@@ -1,7 +1,8 @@
 _id: 56v3waDA0ML7XC2v
 _key: '!items!56v3waDA0ML7XC2v'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104174
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Better You Than me
 system:

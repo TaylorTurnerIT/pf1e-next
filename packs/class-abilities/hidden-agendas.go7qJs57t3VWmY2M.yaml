@@ -1,7 +1,8 @@
 _id: go7qJs57t3VWmY2M
 _key: '!items!go7qJs57t3VWmY2M'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104754
 img: systems/pf1/icons/items/weapons/sword-cane.png
 name: Hidden Agendas
 system:

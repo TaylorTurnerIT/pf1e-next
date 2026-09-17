@@ -1,7 +1,8 @@
 _id: Nsr7D25PXNbpZpO1
 _key: '!items!Nsr7D25PXNbpZpO1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104470
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Focusing Attack
 system:

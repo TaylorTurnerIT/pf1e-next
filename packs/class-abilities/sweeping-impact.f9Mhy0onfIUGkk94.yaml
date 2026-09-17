@@ -1,7 +1,8 @@
 _id: f9Mhy0onfIUGkk94
 _key: '!items!f9Mhy0onfIUGkk94'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104731
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Sweeping Impact
 system:

@@ -1,7 +1,8 @@
 _id: 42Rz4MW2nCxio8j2
 _key: '!items!42Rz4MW2nCxio8j2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104154
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Living Shadow
 system:

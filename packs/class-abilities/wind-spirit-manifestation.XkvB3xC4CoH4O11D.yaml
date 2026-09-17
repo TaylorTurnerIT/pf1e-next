@@ -1,7 +1,8 @@
 _id: XkvB3xC4CoH4O11D
 _key: '!items!XkvB3xC4CoH4O11D'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104618
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Wind Spirit Manifestation
 system:

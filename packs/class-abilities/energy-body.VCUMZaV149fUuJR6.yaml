@@ -1,7 +1,8 @@
 _id: VCUMZaV149fUuJR6
 _key: '!items!VCUMZaV149fUuJR6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104581
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Energy Body
 system:

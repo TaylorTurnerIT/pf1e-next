@@ -1,7 +1,8 @@
 _id: ecaBwckdxXf22eSg
 _key: '!items!ecaBwckdxXf22eSg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104723
 img: systems/pf1/icons/spells/protect-royal-1.jpg
 name: Elemental Defense
 system:

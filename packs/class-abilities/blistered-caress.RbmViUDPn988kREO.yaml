@@ -1,7 +1,8 @@
 _id: RbmViUDPn988kREO
 _key: '!items!RbmViUDPn988kREO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104526
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Blistered Caress
 system:

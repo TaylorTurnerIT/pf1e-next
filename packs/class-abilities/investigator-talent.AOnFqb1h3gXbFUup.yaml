@@ -1,7 +1,8 @@
 _id: AOnFqb1h3gXbFUup
 _key: '!items!AOnFqb1h3gXbFUup'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104255
 img: systems/pf1/icons/skills/gray_04.jpg
 name: Investigator Talent
 system:

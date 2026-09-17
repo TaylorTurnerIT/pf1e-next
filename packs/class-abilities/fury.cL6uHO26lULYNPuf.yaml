@@ -1,7 +1,8 @@
 _id: cL6uHO26lULYNPuf
 _key: '!items!cL6uHO26lULYNPuf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104688
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Fury
 system:

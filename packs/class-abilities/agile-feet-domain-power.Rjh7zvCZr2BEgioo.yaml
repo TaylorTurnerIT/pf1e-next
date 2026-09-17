@@ -1,7 +1,8 @@
 _id: Rjh7zvCZr2BEgioo
 _key: '!items!Rjh7zvCZr2BEgioo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104529
 img: systems/pf1/icons/spells/wind-grasp-magenta-1.jpg
 name: Agile Feet (Domain Power)
 system:

@@ -1,7 +1,8 @@
 _id: gQ5ALLQWJ83osKcy
 _key: '!items!gQ5ALLQWJ83osKcy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104750
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Thoughtful Reexamining
 system:

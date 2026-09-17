@@ -1,7 +1,8 @@
 _id: FdHj40C0bGxdfx3A
 _key: '!items!FdHj40C0bGxdfx3A'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104335
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Maximized Magic
 system:

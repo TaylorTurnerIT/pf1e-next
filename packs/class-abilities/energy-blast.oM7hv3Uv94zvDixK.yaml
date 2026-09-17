@@ -1,7 +1,8 @@
 _id: oM7hv3Uv94zvDixK
 _key: '!items!oM7hv3Uv94zvDixK'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104868
 img: systems/pf1/icons/items/weapons/lantern-staff.png
 name: Energy Blast
 system:

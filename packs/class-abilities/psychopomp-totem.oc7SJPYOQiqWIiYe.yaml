@@ -1,7 +1,8 @@
 _id: oc7SJPYOQiqWIiYe
 _key: '!items!oc7SJPYOQiqWIiYe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104871
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Psychopomp Totem
 system:

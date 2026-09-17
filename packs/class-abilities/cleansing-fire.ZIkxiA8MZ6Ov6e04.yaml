@@ -1,7 +1,8 @@
 _id: ZIkxiA8MZ6Ov6e04
 _key: '!items!ZIkxiA8MZ6Ov6e04'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104643
 img: systems/pf1/icons/spells/light-air-fire-3.jpg
 name: Cleansing Fire
 system:

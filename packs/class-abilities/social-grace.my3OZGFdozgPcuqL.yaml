@@ -1,7 +1,8 @@
 _id: my3OZGFdozgPcuqL
 _key: '!items!my3OZGFdozgPcuqL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104846
 img: systems/pf1/icons/skills/light_07.jpg
 name: Social Grace
 system:

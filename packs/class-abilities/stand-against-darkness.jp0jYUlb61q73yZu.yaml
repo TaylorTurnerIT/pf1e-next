@@ -1,7 +1,8 @@
 _id: jp0jYUlb61q73yZu
 _key: '!items!jp0jYUlb61q73yZu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104802
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Stand Against Darkness
 system:

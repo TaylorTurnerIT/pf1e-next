@@ -1,7 +1,8 @@
 _id: QZJtfwamnWW0mHjJ
 _key: '!items!QZJtfwamnWW0mHjJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104508
 img: systems/pf1/icons/spells/light-royal-2.jpg
 name: Nimbus of Light
 system:

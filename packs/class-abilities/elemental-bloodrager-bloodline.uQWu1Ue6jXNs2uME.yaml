@@ -1,7 +1,8 @@
 _id: uQWu1Ue6jXNs2uME
 _key: '!items!uQWu1Ue6jXNs2uME'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104966
 img: systems/pf1/icons/skills/red_13.jpg
 name: Elemental Bloodrager Bloodline
 system:

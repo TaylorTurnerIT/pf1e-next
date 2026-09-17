@@ -1,7 +1,8 @@
 _id: fCaw2ldaQlkktvsB
 _key: '!items!fCaw2ldaQlkktvsB'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104732
 img: systems/pf1/icons/skills/affliction_18.jpg
 name: Stunning Appearance
 system:

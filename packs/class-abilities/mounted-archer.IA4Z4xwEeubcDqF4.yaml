@@ -1,7 +1,8 @@
 _id: IA4Z4xwEeubcDqF4
 _key: '!items!IA4Z4xwEeubcDqF4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104378
 img: systems/pf1/icons/skills/arrow_07.jpg
 name: Mounted Archer
 system:

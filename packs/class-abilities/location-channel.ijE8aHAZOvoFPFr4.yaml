@@ -1,7 +1,8 @@
 _id: ijE8aHAZOvoFPFr4
 _key: '!items!ijE8aHAZOvoFPFr4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104782
 img: systems/pf1/icons/skills/blue_38.jpg
 name: Location Channel
 system:

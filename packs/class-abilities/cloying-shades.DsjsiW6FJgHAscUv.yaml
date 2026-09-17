@@ -1,7 +1,8 @@
 _id: DsjsiW6FJgHAscUv
 _key: '!items!DsjsiW6FJgHAscUv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104308
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Cloying Shades
 system:

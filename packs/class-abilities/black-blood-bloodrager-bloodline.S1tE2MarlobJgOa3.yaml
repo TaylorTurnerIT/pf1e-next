@@ -1,7 +1,8 @@
 _id: S1tE2MarlobJgOa3
 _key: '!items!S1tE2MarlobJgOa3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104532
 img: systems/pf1/icons/skills/red_13.jpg
 name: Black Blood Bloodrager Bloodline
 system:

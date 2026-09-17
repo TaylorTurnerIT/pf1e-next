@@ -1,7 +1,8 @@
 _id: cCV4HaClyE3bDb6N
 _key: '!items!cCV4HaClyE3bDb6N'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104685
 img: systems/pf1/icons/skills/affliction_08.jpg
 name: Aggressive Possession
 system:

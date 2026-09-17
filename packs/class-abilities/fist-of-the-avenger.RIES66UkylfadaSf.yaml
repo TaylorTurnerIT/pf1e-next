@@ -1,7 +1,8 @@
 _id: RIES66UkylfadaSf
 _key: '!items!RIES66UkylfadaSf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104521
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Fist of the Avenger
 system:

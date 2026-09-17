@@ -1,7 +1,8 @@
 _id: Bv4TWEti93H40Qbf
 _key: '!items!Bv4TWEti93H40Qbf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104277
 img: systems/pf1/icons/spells/haste-sky-3.jpg
 name: Astral Bloodline
 system:

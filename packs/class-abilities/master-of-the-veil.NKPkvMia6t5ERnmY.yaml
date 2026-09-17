@@ -1,7 +1,8 @@
 _id: NKPkvMia6t5ERnmY
 _key: '!items!NKPkvMia6t5ERnmY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104460
 img: systems/pf1/icons/feats/blinding-critical.jpg
 name: Master of the Veil
 system:

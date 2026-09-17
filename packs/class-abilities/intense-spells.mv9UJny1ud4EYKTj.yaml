@@ -1,7 +1,8 @@
 _id: mv9UJny1ud4EYKTj
 _key: '!items!mv9UJny1ud4EYKTj'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104845
 img: systems/pf1/icons/spells/fire-arrows-jade-2.jpg
 name: Intense Spells
 system:

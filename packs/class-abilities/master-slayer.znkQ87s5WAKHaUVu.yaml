@@ -1,7 +1,8 @@
 _id: znkQ87s5WAKHaUVu
 _key: '!items!znkQ87s5WAKHaUVu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105049
 img: systems/pf1/icons/feats/cleave.jpg
 name: Master Slayer
 system:

@@ -1,7 +1,8 @@
 _id: VtiYY27yIG8ctrE8
 _key: '!items!VtiYY27yIG8ctrE8'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104589
 img: icons/magic/air/fog-gas-smoke-swirling-orange.webp
 name: Inferno Bomb
 system:

@@ -1,7 +1,8 @@
 _id: jGpMrid5nQOXB7tl
 _key: '!items!jGpMrid5nQOXB7tl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104794
 img: systems/pf1/icons/races/aphorite.png
 name: Harrow Bloodline
 system:

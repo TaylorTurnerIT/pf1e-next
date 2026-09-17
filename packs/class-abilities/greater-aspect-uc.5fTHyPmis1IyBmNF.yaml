@@ -1,7 +1,8 @@
 _id: 5fTHyPmis1IyBmNF
 _key: '!items!5fTHyPmis1IyBmNF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104182
 img: systems/pf1/icons/skills/blue_34.jpg
 name: Greater Aspect (UC)
 system:

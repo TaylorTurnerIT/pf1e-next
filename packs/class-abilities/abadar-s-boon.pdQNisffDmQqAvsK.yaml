@@ -1,7 +1,8 @@
 _id: pdQNisffDmQqAvsK
 _key: '!items!pdQNisffDmQqAvsK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104887
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Abadar's Boon
 system:

@@ -1,7 +1,8 @@
 _id: IMsKesltS2DScHt8
 _key: '!items!IMsKesltS2DScHt8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104382
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Ghost Rager
 system:

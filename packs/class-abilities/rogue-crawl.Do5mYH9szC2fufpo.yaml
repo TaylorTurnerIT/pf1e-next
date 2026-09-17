@@ -1,7 +1,8 @@
 _id: Do5mYH9szC2fufpo
 _key: '!items!Do5mYH9szC2fufpo'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104306
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Rogue Crawl
 system:

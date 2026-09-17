@@ -1,7 +1,8 @@
 _id: KmVwFz2ajNtvgvbp
 _key: '!items!KmVwFz2ajNtvgvbp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104419
 img: systems/pf1/icons/feats/greater-vital-strike.jpg
 name: Master Strike
 system:

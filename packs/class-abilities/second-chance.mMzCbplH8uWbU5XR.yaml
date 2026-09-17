@@ -1,7 +1,8 @@
 _id: mMzCbplH8uWbU5XR
 _key: '!items!mMzCbplH8uWbU5XR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104838
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Second Chance
 system:

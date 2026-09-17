@@ -1,7 +1,8 @@
 _id: B88ezy1DOXZ03vam
 _key: '!items!B88ezy1DOXZ03vam'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104264
 img: systems/pf1/icons/skills/green_23.jpg
 name: Sudden Sting
 system:

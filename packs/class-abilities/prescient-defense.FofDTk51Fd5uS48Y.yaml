@@ -1,7 +1,8 @@
 _id: FofDTk51Fd5uS48Y
 _key: '!items!FofDTk51Fd5uS48Y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104338
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Prescient Defense
 system:

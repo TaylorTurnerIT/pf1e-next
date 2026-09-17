@@ -1,7 +1,8 @@
 _id: AI8Zbo80aNX26Gzi
 _key: '!items!AI8Zbo80aNX26Gzi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104255
 img: systems/pf1/icons/skills/blue_26.jpg
 name: UItimate Magic (4 pts)
 system:

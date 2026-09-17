@@ -1,7 +1,8 @@
 _id: K8t4QuJhu4yXPgGJ
 _key: '!items!K8t4QuJhu4yXPgGJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104409
 img: systems/pf1/icons/skills/blood_06.jpg
 name: Abyssal Claws
 system:

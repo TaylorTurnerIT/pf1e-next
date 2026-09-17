@@ -1,7 +1,8 @@
 _id: UWpRwOiI32tm20mh
 _key: '!items!UWpRwOiI32tm20mh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104569
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Steely Resolve
 system:

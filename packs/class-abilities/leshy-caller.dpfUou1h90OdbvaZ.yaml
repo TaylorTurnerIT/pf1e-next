@@ -1,7 +1,8 @@
 _id: dpfUou1h90OdbvaZ
 _key: '!items!dpfUou1h90OdbvaZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104709
 img: systems/pf1/icons/skills/green_04.jpg
 name: Leshy Caller
 system:

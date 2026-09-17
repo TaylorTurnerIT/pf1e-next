@@ -1,7 +1,8 @@
 _id: 6PL8a7p7UI9VQZnP
 _key: '!items!6PL8a7p7UI9VQZnP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104192
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Conversion Inquisition
 system:

@@ -1,7 +1,8 @@
 _id: p2rH72Rek1VmtJ4X
 _key: '!items!p2rH72Rek1VmtJ4X'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104875
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Sun Totem, Lesser
 system:

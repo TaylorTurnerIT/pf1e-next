@@ -1,7 +1,8 @@
 _id: w4Oc5jzEpwpjPOp0
 _key: '!items!w4Oc5jzEpwpjPOp0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104987
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Abundant Step (UC)
 system:

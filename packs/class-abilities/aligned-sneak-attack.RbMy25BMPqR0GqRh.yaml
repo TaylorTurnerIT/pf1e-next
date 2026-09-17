@@ -1,7 +1,8 @@
 _id: RbMy25BMPqR0GqRh
 _key: '!items!RbMy25BMPqR0GqRh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104526
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Aligned Sneak Attack
 system:

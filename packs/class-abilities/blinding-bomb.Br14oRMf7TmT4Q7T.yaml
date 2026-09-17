@@ -1,7 +1,8 @@
 _id: Br14oRMf7TmT4Q7T
 _key: '!items!Br14oRMf7TmT4Q7T'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104275
 img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Blinding Bomb
 system:

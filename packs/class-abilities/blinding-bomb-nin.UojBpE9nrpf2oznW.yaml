@@ -1,7 +1,8 @@
 _id: UojBpE9nrpf2oznW
 _key: '!items!UojBpE9nrpf2oznW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104574
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Blinding Bomb (NIN)
 system:

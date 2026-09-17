@@ -1,7 +1,8 @@
 _id: 8AJT0T9xGWRxxj5i
 _key: '!items!8AJT0T9xGWRxxj5i'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104220
 img: systems/pf1/icons/skills/emerald_05.jpg
 name: Aquatic Adaptation
 system:

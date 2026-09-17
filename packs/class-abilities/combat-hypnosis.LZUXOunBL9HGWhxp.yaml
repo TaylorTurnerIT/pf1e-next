@@ -1,7 +1,8 @@
 _id: LZUXOunBL9HGWhxp
 _key: '!items!LZUXOunBL9HGWhxp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104430
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Combat Hypnosis
 system:

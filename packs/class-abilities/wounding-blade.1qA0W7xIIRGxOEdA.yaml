@@ -1,7 +1,8 @@
 _id: 1qA0W7xIIRGxOEdA
 _key: '!items!1qA0W7xIIRGxOEdA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104117
 img: systems/pf1/icons/skills/red_13.jpg
 name: Wounding Blade
 system:

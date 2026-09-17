@@ -1,7 +1,8 @@
 _id: qqfc9I2awuSdfCxf
 _key: '!items!qqfc9I2awuSdfCxf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104909
 img: systems/pf1/icons/skills/green_20.jpg
 name: Nature Training
 system:

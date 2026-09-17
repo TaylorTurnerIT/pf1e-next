@@ -1,7 +1,8 @@
 _id: noJYEHpD1zSCfJ7W
 _key: '!items!noJYEHpD1zSCfJ7W'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104859
 img: icons/magic/fire/flame-burning-building.webp
 name: Siege Bomb
 system:

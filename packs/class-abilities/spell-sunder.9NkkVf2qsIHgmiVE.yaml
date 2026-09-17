@@ -1,7 +1,8 @@
 _id: 9NkkVf2qsIHgmiVE
 _key: '!items!9NkkVf2qsIHgmiVE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104241
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Spell Sunder
 system:

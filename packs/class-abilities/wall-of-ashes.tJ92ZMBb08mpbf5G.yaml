@@ -1,7 +1,8 @@
 _id: tJ92ZMBb08mpbf5G
 _key: '!items!tJ92ZMBb08mpbf5G'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104948
 img: systems/pf1/icons/spells/fog-water-air-2.jpg
 name: Wall of Ashes
 system:

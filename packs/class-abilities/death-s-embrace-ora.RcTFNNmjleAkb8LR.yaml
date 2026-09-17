@@ -1,7 +1,8 @@
 _id: RcTFNNmjleAkb8LR
 _key: '!items!RcTFNNmjleAkb8LR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104527
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Death's Embrace (ORA)
 system:

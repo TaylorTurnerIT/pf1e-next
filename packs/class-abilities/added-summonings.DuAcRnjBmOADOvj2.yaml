@@ -1,7 +1,8 @@
 _id: DuAcRnjBmOADOvj2
 _key: '!items!DuAcRnjBmOADOvj2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104308
 img: systems/pf1/icons/skills/violet_22.jpg
 name: Added Summonings
 system:

@@ -1,7 +1,8 @@
 _id: 4bHhPe7eo3JU3RYX
 _key: '!items!4bHhPe7eo3JU3RYX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104166
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Greater Rasugen
 system:
@@ -12,8 +13,8 @@ system:
     value: >-
       <p>The alchemist’s rasugen now grants a +4 alchemical bonus on all saving
       throws, 3 temporary hit points per alchemist level, and immunity to
-      mind-affecting effects. The alchemist takes a –4 penalty to Intelligence as
-      long as the greater rasugen persists.</p>
+      mind-affecting effects. The alchemist takes a –4 penalty to Intelligence
+      as long as the greater rasugen persists.</p>
 
       <p>An alchemist must be at least 12th level and able to brew a rasugen
       before selecting this discovery.</p>

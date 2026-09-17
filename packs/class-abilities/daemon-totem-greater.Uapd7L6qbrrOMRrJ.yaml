@@ -1,7 +1,8 @@
 _id: Uapd7L6qbrrOMRrJ
 _key: '!items!Uapd7L6qbrrOMRrJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104571
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Daemon Totem, Greater
 system:

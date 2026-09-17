@@ -1,7 +1,8 @@
 _id: QVO7xPakMJ85x5bg
 _key: '!items!QVO7xPakMJ85x5bg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104507
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Heart's Desire
 system:

@@ -1,7 +1,8 @@
 _id: XJtvco1XWggmr5LU
 _key: '!items!XJtvco1XWggmr5LU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104612
 img: systems/pf1/icons/spells/protect-blue-2.jpg
 name: Abundant Step
 system:

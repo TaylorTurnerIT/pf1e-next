@@ -1,7 +1,8 @@
 _id: H13C5vWmFxF6NRdZ
 _key: '!items!H13C5vWmFxF6NRdZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104358
 img: systems/pf1/icons/skills/shadow_12.jpg
 name: Detect Thoughts
 system:

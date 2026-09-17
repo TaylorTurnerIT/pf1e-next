@@ -1,7 +1,8 @@
 _id: jeUsQWO39LRmFbaI
 _key: '!items!jeUsQWO39LRmFbaI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104799
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: For the Faith
 system:

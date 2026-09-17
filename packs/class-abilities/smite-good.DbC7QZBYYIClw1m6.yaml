@@ -1,7 +1,8 @@
 _id: DbC7QZBYYIClw1m6
 _key: '!items!DbC7QZBYYIClw1m6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104303
 img: systems/pf1/icons/skills/red_16.jpg
 name: Smite Good
 system:

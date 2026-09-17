@@ -1,7 +1,8 @@
 _id: crFYRQunvrXQNYFX
 _key: '!items!crFYRQunvrXQNYFX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104696
 img: systems/pf1/icons/spells/fog-sky-2.jpg
 name: Cloud of Smoke
 system:

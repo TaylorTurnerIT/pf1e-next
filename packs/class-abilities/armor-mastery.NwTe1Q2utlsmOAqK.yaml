@@ -1,7 +1,8 @@
 _id: NwTe1Q2utlsmOAqK
 _key: '!items!NwTe1Q2utlsmOAqK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104471
 img: systems/pf1/icons/items/armor/parade-armor.png
 name: Armor Mastery
 system:

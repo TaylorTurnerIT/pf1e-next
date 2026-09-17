@@ -1,7 +1,8 @@
 _id: OkCDOBum0Or5rHFO
 _key: '!items!OkCDOBum0Or5rHFO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104481
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Animals Patron
 system:

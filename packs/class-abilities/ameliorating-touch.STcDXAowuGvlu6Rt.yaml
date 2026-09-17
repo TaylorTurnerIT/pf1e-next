@@ -1,7 +1,8 @@
 _id: STcDXAowuGvlu6Rt
 _key: '!items!STcDXAowuGvlu6Rt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104539
 img: icons/magic/life/heart-hand-gold-green.webp
 name: Ameliorating Touch
 system:

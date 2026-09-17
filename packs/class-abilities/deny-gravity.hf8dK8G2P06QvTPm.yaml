@@ -1,7 +1,8 @@
 _id: hf8dK8G2P06QvTPm
 _key: '!items!hf8dK8G2P06QvTPm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104767
 img: systems/pf1/icons/spells/rip-sky-2.jpg
 name: Deny Gravity
 system:

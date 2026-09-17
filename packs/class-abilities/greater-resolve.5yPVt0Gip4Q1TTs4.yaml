@@ -1,7 +1,8 @@
 _id: 5yPVt0Gip4Q1TTs4
 _key: '!items!5yPVt0Gip4Q1TTs4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104187
 img: systems/pf1/icons/skills/red_05.jpg
 name: Greater Resolve
 system:

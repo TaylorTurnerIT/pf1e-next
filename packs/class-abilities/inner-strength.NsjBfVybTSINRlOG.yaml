@@ -1,7 +1,8 @@
 _id: NsjBfVybTSINRlOG
 _key: '!items!NsjBfVybTSINRlOG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104470
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Inner Strength
 system:

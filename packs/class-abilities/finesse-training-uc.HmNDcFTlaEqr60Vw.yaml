@@ -1,7 +1,8 @@
 _id: HmNDcFTlaEqr60Vw
 _key: '!items!HmNDcFTlaEqr60Vw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104374
 img: systems/pf1/icons/feats/spellbreaker.jpg
 name: Finesse Training (UC)
 system:

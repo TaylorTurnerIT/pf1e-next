@@ -1,7 +1,8 @@
 _id: zaywNbVm5ayrzFkT
 _key: '!items!zaywNbVm5ayrzFkT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105046
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Fleet
 system:

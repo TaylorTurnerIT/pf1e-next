@@ -1,7 +1,8 @@
 _id: 6xRCEzFhje8h3fb6
 _key: '!items!6xRCEzFhje8h3fb6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104201
 img: systems/pf1/icons/skills/light_07.jpg
 name: Renown
 system:

@@ -1,7 +1,8 @@
 _id: KKGYpoGUDT4wkglu
 _key: '!items!KKGYpoGUDT4wkglu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104411
 img: icons/weapons/bows/shortbow-recurve-blue.webp
 name: Archery
 system:

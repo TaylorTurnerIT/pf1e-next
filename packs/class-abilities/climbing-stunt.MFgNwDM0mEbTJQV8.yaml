@@ -1,7 +1,8 @@
 _id: MFgNwDM0mEbTJQV8
 _key: '!items!MFgNwDM0mEbTJQV8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104440
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Climbing Stunt
 system:

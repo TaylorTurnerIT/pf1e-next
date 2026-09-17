@@ -1,7 +1,8 @@
 _id: LIFTbzT5WDcsDn0O
 _key: '!items!LIFTbzT5WDcsDn0O'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104425
 img: systems/pf1/icons/feats/athletic.jpg
 name: Inspire Heroics
 system:

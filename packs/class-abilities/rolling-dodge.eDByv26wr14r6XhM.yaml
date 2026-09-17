@@ -1,7 +1,8 @@
 _id: eDByv26wr14r6XhM
 _key: '!items!eDByv26wr14r6XhM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104717
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Rolling Dodge
 system:

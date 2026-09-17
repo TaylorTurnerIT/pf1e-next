@@ -1,7 +1,8 @@
 _id: Ba5ZM3i1csfOo4on
 _key: '!items!Ba5ZM3i1csfOo4on'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104269
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Pure Whimsy
 system:

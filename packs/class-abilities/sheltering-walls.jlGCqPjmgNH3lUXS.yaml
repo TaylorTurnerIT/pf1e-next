@@ -1,7 +1,8 @@
 _id: jlGCqPjmgNH3lUXS
 _key: '!items!jlGCqPjmgNH3lUXS'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104801
 img: icons/commodities/stone/paver-tile-orange.webp
 name: Sheltering Walls
 system:

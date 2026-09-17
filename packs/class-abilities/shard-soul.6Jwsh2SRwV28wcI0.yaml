@@ -1,7 +1,8 @@
 _id: 6Jwsh2SRwV28wcI0
 _key: '!items!6Jwsh2SRwV28wcI0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104191
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Shard Soul
 system:

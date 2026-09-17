@@ -1,7 +1,8 @@
 _id: dfTaltqK6RlSaLVt
 _key: '!items!dfTaltqK6RlSaLVt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104706
 img: systems/pf1/icons/skills/weapon_31.jpg
 name: Swashbuckler Weapon Training
 system:

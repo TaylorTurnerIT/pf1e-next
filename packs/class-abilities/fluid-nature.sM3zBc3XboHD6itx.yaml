@@ -1,7 +1,8 @@
 _id: sM3zBc3XboHD6itx
 _key: '!items!sM3zBc3XboHD6itx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104933
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Fluid Nature
 system:

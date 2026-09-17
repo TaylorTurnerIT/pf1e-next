@@ -1,7 +1,8 @@
 _id: bdfzuVTHxV8fXHaC
 _key: '!items!bdfzuVTHxV8fXHaC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104680
 img: systems/pf1/icons/skills/light_04.jpg
 name: Divine Surge
 system:

@@ -1,7 +1,8 @@
 _id: jz0LkAoq9lgyZXGM
 _key: '!items!jz0LkAoq9lgyZXGM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104805
 img: systems/pf1/icons/skills/affliction_03.jpg
 name: Plague Bringer
 system:

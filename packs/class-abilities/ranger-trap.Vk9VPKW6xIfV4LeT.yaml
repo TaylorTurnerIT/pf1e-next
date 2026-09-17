@@ -1,7 +1,8 @@
 _id: Vk9VPKW6xIfV4LeT
 _key: '!items!Vk9VPKW6xIfV4LeT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104587
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Ranger Trap
 system:

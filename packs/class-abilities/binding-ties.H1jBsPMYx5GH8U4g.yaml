@@ -1,7 +1,8 @@
 _id: H1jBsPMYx5GH8U4g
 _key: '!items!H1jBsPMYx5GH8U4g'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104359
 img: systems/pf1/icons/skills/blue_05.jpg
 name: Binding Ties
 system:

@@ -1,7 +1,8 @@
 _id: tSIuECioWMY2o4Bi
 _key: '!items!tSIuECioWMY2o4Bi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104950
 img: icons/magic/light/explosion-beam-impact-silhouette.webp
 name: Warpriest Spells
 system:

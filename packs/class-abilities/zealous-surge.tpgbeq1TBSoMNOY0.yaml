@@ -1,7 +1,8 @@
 _id: tpgbeq1TBSoMNOY0
 _key: '!items!tpgbeq1TBSoMNOY0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104957
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Zealous Surge
 system:

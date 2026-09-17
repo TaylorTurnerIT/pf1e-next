@@ -1,7 +1,8 @@
 _id: nc0L3jGiAicAGChP
 _key: '!items!nc0L3jGiAicAGChP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104857
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Sleight of Hand Stunt
 system:

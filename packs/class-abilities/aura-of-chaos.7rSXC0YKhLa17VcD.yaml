@@ -1,7 +1,8 @@
 _id: 7rSXC0YKhLa17VcD
 _key: '!items!7rSXC0YKhLa17VcD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104215
 img: systems/pf1/icons/spells/enchant-eerie-1.jpg
 name: Aura of Chaos
 system:

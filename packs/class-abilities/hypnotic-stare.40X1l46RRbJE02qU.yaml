@@ -1,7 +1,8 @@
 _id: 40X1l46RRbJE02qU
 _key: '!items!40X1l46RRbJE02qU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104153
 img: systems/pf1/icons/skills/shadow_12.jpg
 name: Hypnotic Stare
 system:

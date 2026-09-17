@@ -1,7 +1,8 @@
 _id: LkbGAZaa2KDrnS89
 _key: '!items!LkbGAZaa2KDrnS89'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104433
 img: systems/pf1/icons/spells/horror-red-1.jpg
 name: Aura of Depravity
 system:

@@ -1,7 +1,8 @@
 _id: lbd5V0DTLBgCOeU2
 _key: '!items!lbd5V0DTLBgCOeU2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104828
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Verdant Familiar
 system:

@@ -1,7 +1,8 @@
 _id: cG1caN4JFG4TxASJ
 _key: '!items!cG1caN4JFG4TxASJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104686
 img: systems/pf1/icons/skills/red_05.jpg
 name: Ancestral Champion
 system:

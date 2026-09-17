@@ -1,7 +1,8 @@
 _id: BsEeCbBpNaZ2V0kv
 _key: '!items!BsEeCbBpNaZ2V0kv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104276
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Strength Surge (Rage Power)
 system:

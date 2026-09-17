@@ -1,7 +1,8 @@
 _id: JY6oVW3h4Q7hUOrl
 _key: '!items!JY6oVW3h4Q7hUOrl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104399
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Grant the Initiative
 system:

@@ -1,7 +1,8 @@
 _id: 6RjEZNSpcKr7LxkE
 _key: '!items!6RjEZNSpcKr7LxkE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104193
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Peacebond
 system:

@@ -1,7 +1,8 @@
 _id: C9akVrvxNxZV7xY9
 _key: '!items!C9akVrvxNxZV7xY9'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104281
 img: icons/magic/symbols/runes-star-orange-purple.webp
 name: Dispelling Bomb
 system:

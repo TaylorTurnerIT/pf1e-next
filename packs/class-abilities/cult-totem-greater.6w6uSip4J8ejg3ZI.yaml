@@ -1,7 +1,8 @@
 _id: 6w6uSip4J8ejg3ZI
 _key: '!items!6w6uSip4J8ejg3ZI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104200
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Cult Totem, Greater
 system:

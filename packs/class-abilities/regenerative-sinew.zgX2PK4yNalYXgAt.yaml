@@ -1,7 +1,8 @@
 _id: zgX2PK4yNalYXgAt
 _key: '!items!zgX2PK4yNalYXgAt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105048
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Regenerative Sinew
 system:

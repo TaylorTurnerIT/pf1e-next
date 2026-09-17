@@ -1,7 +1,8 @@
 _id: r8wPs0bB3WhOLxbX
 _key: '!items!r8wPs0bB3WhOLxbX'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104915
 img: systems/pf1/icons/skills/beast_01.jpg
 name: Track
 system:

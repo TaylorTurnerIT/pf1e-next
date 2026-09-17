@@ -1,7 +1,8 @@
 _id: GO8UFCvveERbDZoG
 _key: '!items!GO8UFCvveERbDZoG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104349
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Elemental Blood, Lesser
 system:

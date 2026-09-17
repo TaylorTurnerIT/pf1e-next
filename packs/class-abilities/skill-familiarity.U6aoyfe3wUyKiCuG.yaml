@@ -1,7 +1,8 @@
 _id: U6aoyfe3wUyKiCuG
 _key: '!items!U6aoyfe3wUyKiCuG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104561
 img: systems/pf1/icons/skills/light_07.jpg
 name: Skill Familiarity
 system:

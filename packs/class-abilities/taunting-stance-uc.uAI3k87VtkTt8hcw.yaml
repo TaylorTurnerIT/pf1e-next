@@ -1,7 +1,8 @@
 _id: uAI3k87VtkTt8hcw
 _key: '!items!uAI3k87VtkTt8hcw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104962
 img: icons/skills/melee/maneuver-greatsword-yellow.webp
 name: Taunting Stance (UC)
 system:

@@ -1,7 +1,8 @@
 _id: 90fPIygcwXW5Efb8
 _key: '!items!90fPIygcwXW5Efb8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104231
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Touch of the Grave
 system:

@@ -1,7 +1,8 @@
 _id: OIOiP5hlHKdVnWXe
 _key: '!items!OIOiP5hlHKdVnWXe'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104476
 img: icons/magic/acid/dissolve-arm-flesh.webp
 name: Flesh-Eating Bomb
 system:

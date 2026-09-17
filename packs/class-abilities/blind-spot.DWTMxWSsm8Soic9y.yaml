@@ -1,7 +1,8 @@
 _id: DWTMxWSsm8Soic9y
 _key: '!items!DWTMxWSsm8Soic9y'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104302
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Blind Spot
 system:

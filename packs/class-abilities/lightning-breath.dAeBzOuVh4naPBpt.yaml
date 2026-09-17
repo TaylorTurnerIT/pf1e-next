@@ -1,7 +1,8 @@
 _id: dAeBzOuVh4naPBpt
 _key: '!items!dAeBzOuVh4naPBpt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104699
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Lightning Breath
 system:

@@ -1,7 +1,8 @@
 _id: IMhG1JjaWP6p9ORe
 _key: '!items!IMhG1JjaWP6p9ORe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104382
 img: systems/pf1/icons/skills/affliction_05.jpg
 name: Grand Hex
 system:

@@ -1,7 +1,8 @@
 _id: 3qFmAobC6GigC4bE
 _key: '!items!3qFmAobC6GigC4bE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104152
 img: systems/pf1/icons/races/orc.png
 name: Orc Bloodline
 system:

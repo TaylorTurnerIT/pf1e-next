@@ -1,7 +1,8 @@
 _id: Xko4IAyi99g3ED4R
 _key: '!items!Xko4IAyi99g3ED4R'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104618
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Elemental Rage, Lesser
 system:

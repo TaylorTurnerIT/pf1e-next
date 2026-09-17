@@ -1,7 +1,8 @@
 _id: jLg2G4wpQgL2zyI5
 _key: '!items!jLg2G4wpQgL2zyI5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104795
 img: systems/pf1/icons/feats/athletic.jpg
 name: Strength of the Beast
 system:

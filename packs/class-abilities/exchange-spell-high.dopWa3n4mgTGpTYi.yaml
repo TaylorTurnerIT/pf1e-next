@@ -1,7 +1,8 @@
 _id: dopWa3n4mgTGpTYi
 _key: '!items!dopWa3n4mgTGpTYi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104709
 img: icons/magic/time/arrows-circling-pink.webp
 name: Exchange Spell (High)
 system:

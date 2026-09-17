@@ -1,7 +1,8 @@
 _id: RdW4OSKXyQLlgb0K
 _key: '!items!RdW4OSKXyQLlgb0K'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104527
 img: systems/pf1/icons/skills/green_03.jpg
 name: Curse of Suffering
 system:

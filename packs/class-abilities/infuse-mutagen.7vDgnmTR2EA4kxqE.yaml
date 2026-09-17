@@ -1,7 +1,8 @@
 _id: 7vDgnmTR2EA4kxqE
 _key: '!items!7vDgnmTR2EA4kxqE'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104217
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Infuse Mutagen
 system:

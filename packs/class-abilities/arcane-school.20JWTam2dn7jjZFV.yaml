@@ -1,7 +1,8 @@
 _id: 20JWTam2dn7jjZFV
 _key: '!items!20JWTam2dn7jjZFV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104119
 img: systems/pf1/icons/items/inventory/book-folder.jpg
 name: Arcane School
 system:

@@ -1,7 +1,8 @@
 _id: GwibxB2gQYnySYxk
 _key: '!items!GwibxB2gQYnySYxk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104358
 img: systems/pf1/icons/skills/red_05.jpg
 name: Self-Resurrection
 system:

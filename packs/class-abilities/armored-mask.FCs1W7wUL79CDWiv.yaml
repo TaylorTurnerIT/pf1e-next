@@ -1,7 +1,8 @@
 _id: FCs1W7wUL79CDWiv
 _key: '!items!FCs1W7wUL79CDWiv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104330
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Armored Mask
 system:

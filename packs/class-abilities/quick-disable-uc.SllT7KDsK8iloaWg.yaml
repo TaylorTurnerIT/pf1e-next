@@ -1,7 +1,8 @@
 _id: SllT7KDsK8iloaWg
 _key: '!items!SllT7KDsK8iloaWg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104543
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Quick Disable (UC)
 system:

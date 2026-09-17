@@ -1,7 +1,8 @@
 _id: aNTZXUUBQlh5VDTv
 _key: '!items!aNTZXUUBQlh5VDTv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104659
 img: systems/pf1/icons/feats/greater-weapon-focus.jpg
 name: Advanced Talents (SLA)
 system:

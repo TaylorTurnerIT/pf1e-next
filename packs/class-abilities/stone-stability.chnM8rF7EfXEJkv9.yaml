@@ -1,7 +1,8 @@
 _id: chnM8rF7EfXEJkv9
 _key: '!items!chnM8rF7EfXEJkv9'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104694
 img: systems/pf1/icons/skills/green_03.jpg
 name: Stone Stability
 system:

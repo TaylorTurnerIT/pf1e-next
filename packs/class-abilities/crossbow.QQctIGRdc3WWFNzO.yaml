@@ -1,7 +1,8 @@
 _id: QQctIGRdc3WWFNzO
 _key: '!items!QQctIGRdc3WWFNzO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104505
 img: icons/weapons/crossbows/crossbow-ornamental-winged.webp
 name: Crossbow
 system:

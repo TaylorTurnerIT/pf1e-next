@@ -1,7 +1,8 @@
 _id: SDe1qkWV2217wSao
 _key: '!items!SDe1qkWV2217wSao'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104536
 img: systems/pf1/icons/skills/weapon_23.jpg
 name: Weapon Expertise
 system:

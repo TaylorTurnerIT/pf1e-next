@@ -1,7 +1,8 @@
 _id: L5jrgNDA43dMH1wm
 _key: '!items!L5jrgNDA43dMH1wm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104422
 img: systems/pf1/icons/spells/beam-acid-1.jpg
 name: Acid Dart
 system:

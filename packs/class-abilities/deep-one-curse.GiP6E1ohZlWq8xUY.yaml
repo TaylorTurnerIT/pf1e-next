@@ -1,7 +1,8 @@
 _id: GiP6E1ohZlWq8xUY
 _key: '!items!GiP6E1ohZlWq8xUY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104353
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Deep One Curse
 system:

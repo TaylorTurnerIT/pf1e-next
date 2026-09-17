@@ -1,7 +1,8 @@
 _id: U4BzHGlI1zKYB8mp
 _key: '!items!U4BzHGlI1zKYB8mp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104560
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Throat Jab
 system:

@@ -1,7 +1,8 @@
 _id: S6YvE7H7ChJIl839
 _key: '!items!S6YvE7H7ChJIl839'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104534
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Finesse Rogue
 system:

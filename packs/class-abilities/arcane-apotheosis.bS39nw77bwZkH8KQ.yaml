@@ -1,7 +1,8 @@
 _id: bS39nw77bwZkH8KQ
 _key: '!items!bS39nw77bwZkH8KQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104677
 img: systems/pf1/icons/spells/protect-jade-3.jpg
 name: Arcane Apotheosis
 system:

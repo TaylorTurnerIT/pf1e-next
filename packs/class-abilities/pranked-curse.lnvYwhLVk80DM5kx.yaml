@@ -1,7 +1,8 @@
 _id: lnvYwhLVk80DM5kx
 _key: '!items!lnvYwhLVk80DM5kx'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104831
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Pranked Curse
 system:

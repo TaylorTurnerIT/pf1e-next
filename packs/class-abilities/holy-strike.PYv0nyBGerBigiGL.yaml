@@ -1,7 +1,8 @@
 _id: PYv0nyBGerBigiGL
 _key: '!items!PYv0nyBGerBigiGL'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104492
 img: systems/pf1/icons/spells/beam-sky-2.jpg
 name: Holy Strike
 system:

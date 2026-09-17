@@ -1,7 +1,8 @@
 _id: wTxv8tB8blm4WdVT
 _key: '!items!wTxv8tB8blm4WdVT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104995
 img: systems/pf1/icons/skills/blue_35.jpg
 name: Divine Demand
 system:

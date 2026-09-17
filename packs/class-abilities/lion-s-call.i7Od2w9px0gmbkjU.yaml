@@ -1,7 +1,8 @@
 _id: i7Od2w9px0gmbkjU
 _key: '!items!i7Od2w9px0gmbkjU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104773
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Lion's Call
 system:

@@ -1,7 +1,8 @@
 _id: Jh28JnIA7utHUYKF
 _key: '!items!Jh28JnIA7utHUYKF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104401
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Atavism Totem, Lesser
 system:

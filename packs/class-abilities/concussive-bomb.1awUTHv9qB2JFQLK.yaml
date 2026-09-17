@@ -1,7 +1,8 @@
 _id: 1awUTHv9qB2JFQLK
 _key: '!items!1awUTHv9qB2JFQLK'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104112
 img: icons/magic/sonic/explosion-shock-wave-teal.webp
 name: Concussive Bomb
 system:

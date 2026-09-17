@@ -1,7 +1,8 @@
 _id: J4BXQyrUH1GCVN0v
 _key: '!items!J4BXQyrUH1GCVN0v'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104393
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Morphic Weaponry
 system:

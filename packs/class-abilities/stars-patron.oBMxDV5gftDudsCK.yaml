@@ -1,7 +1,8 @@
 _id: oBMxDV5gftDudsCK
 _key: '!items!oBMxDV5gftDudsCK'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104866
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Stars Patron
 system:

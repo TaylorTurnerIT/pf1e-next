@@ -1,7 +1,8 @@
 _id: WRs8xxGAs4OY1LzZ
 _key: '!items!WRs8xxGAs4OY1LzZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104597
 img: systems/pf1/icons/feats/improved-familiar.jpg
 name: Water Patron
 system:

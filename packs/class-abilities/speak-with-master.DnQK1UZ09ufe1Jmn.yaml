@@ -1,7 +1,8 @@
 _id: DnQK1UZ09ufe1Jmn
 _key: '!items!DnQK1UZ09ufe1Jmn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104306
 img: systems/pf1/icons/spells/wild-orange-1.jpg
 name: Speak with Master
 system:

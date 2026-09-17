@@ -1,7 +1,8 @@
 _id: ZuGC98Ov3wZOIOhY
 _key: '!items!ZuGC98Ov3wZOIOhY'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104652
 img: icons/creatures/magical/spirit-mischief-fire-ice-blue.webp
 name: Ectoplasmic Bomb
 system:

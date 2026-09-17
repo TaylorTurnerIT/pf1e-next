@@ -1,7 +1,8 @@
 _id: JfD0rLUPsqEOjQqT
 _key: '!items!JfD0rLUPsqEOjQqT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104401
 img: icons/magic/control/hypnosis-mesmerism-eye.webp
 name: Mesmerist Spells
 system:

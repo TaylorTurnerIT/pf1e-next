@@ -1,7 +1,8 @@
 _id: tPnQOky1T8jX38WU
 _key: '!items!tPnQOky1T8jX38WU'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104950
 img: systems/pf1/icons/spells/light-magenta-2.jpg
 name: Wind Mystery
 system:

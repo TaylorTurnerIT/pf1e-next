@@ -1,7 +1,8 @@
 _id: ZnsVy1qx87EjvYYz
 _key: '!items!ZnsVy1qx87EjvYYz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104650
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Extinguishing Strike
 system:

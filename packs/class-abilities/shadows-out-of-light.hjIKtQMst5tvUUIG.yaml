@@ -1,7 +1,8 @@
 _id: hjIKtQMst5tvUUIG
 _key: '!items!hjIKtQMst5tvUUIG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104768
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Shadows out of Light
 system:

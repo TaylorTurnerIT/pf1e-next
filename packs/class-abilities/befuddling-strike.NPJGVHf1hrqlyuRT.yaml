@@ -1,7 +1,8 @@
 _id: NPJGVHf1hrqlyuRT
 _key: '!items!NPJGVHf1hrqlyuRT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104462
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Befuddling Strike
 system:

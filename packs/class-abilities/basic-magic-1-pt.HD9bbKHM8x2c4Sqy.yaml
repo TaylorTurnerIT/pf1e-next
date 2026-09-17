@@ -1,7 +1,8 @@
 _id: HD9bbKHM8x2c4Sqy
 _key: '!items!HD9bbKHM8x2c4Sqy'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104363
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Basic Magic (1 pt)
 system:

@@ -1,7 +1,8 @@
 _id: An77ZbKHexO7P0UC
 _key: '!items!An77ZbKHexO7P0UC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104260
 img: icons/magic/defensive/shield-barrier-flaming-diamond-acid.webp
 name: Acid Resistance
 system:

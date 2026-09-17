@@ -1,7 +1,8 @@
 _id: LBlv1S3iE6Xw1RhI
 _key: '!items!LBlv1S3iE6Xw1RhI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104423
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Breath Weapon (4 pts)
 system:

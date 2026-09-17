@@ -1,7 +1,8 @@
 _id: RaFl9SpbAlXqhsDk
 _key: '!items!RaFl9SpbAlXqhsDk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104525
 img: icons/magic/holy/prayer-hands-glowing-yellow.webp
 name: Orisons
 system:

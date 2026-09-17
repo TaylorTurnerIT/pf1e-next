@@ -1,7 +1,8 @@
 _id: c1DXh24tF5vQFLaI
 _key: '!items!c1DXh24tF5vQFLaI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104684
 img: systems/pf1/icons/skills/weapon_44.jpg
 name: Bonus Feats (GUN)
 system:

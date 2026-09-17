@@ -1,7 +1,8 @@
 _id: NSCubDQIfGePRJtc
 _key: '!items!NSCubDQIfGePRJtc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104462
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Agent of Fate
 system:

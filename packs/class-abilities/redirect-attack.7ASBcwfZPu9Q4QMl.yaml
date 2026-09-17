@@ -1,7 +1,8 @@
 _id: 7ASBcwfZPu9Q4QMl
 _key: '!items!7ASBcwfZPu9Q4QMl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104205
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Redirect Attack
 system:

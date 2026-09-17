@@ -1,7 +1,8 @@
 _id: WqVgN3PovYXZWB7A
 _key: '!items!WqVgN3PovYXZWB7A'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104605
 img: systems/pf1/icons/feats/improved-disarm.png
 name: Powerful Bond
 system:

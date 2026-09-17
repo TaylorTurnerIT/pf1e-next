@@ -1,7 +1,8 @@
 _id: TkulrlH2WgE3TrIc
 _key: '!items!TkulrlH2WgE3TrIc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104556
 img: systems/pf1/icons/skills/green_15.jpg
 name: Touch of Virulence
 system:

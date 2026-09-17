@@ -1,7 +1,8 @@
 _id: iGo5EQHzwfFmyJ0w
 _key: '!items!iGo5EQHzwfFmyJ0w'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104775
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Bleeding Attack
 system:

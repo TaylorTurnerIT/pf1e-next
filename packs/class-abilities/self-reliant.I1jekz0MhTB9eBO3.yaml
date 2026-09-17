@@ -1,7 +1,8 @@
 _id: I1jekz0MhTB9eBO3
 _key: '!items!I1jekz0MhTB9eBO3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104376
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Self Reliant
 system:

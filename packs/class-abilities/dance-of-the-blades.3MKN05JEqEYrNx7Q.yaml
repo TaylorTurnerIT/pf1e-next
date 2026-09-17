@@ -1,7 +1,8 @@
 _id: 3MKN05JEqEYrNx7Q
 _key: '!items!3MKN05JEqEYrNx7Q'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104143
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Dance of the Blades
 system:

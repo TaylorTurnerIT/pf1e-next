@@ -1,7 +1,8 @@
 _id: XhpyFMIbhL5ogMVe
 _key: '!items!XhpyFMIbhL5ogMVe'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104617
 img: systems/pf1/icons/spells/rip-acid-2.jpg
 name: Part the Veil
 system:

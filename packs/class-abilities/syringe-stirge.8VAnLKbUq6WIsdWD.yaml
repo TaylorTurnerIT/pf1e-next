@@ -1,7 +1,8 @@
 _id: 8VAnLKbUq6WIsdWD
 _key: '!items!8VAnLKbUq6WIsdWD'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104224
 img: icons/creatures/invertebrates/fly-wasp-mosquito-green.webp
 name: Syringe Stirge
 system:

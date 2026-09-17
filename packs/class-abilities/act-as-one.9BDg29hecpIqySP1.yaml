@@ -1,7 +1,8 @@
 _id: 9BDg29hecpIqySP1
 _key: '!items!9BDg29hecpIqySP1'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104235
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Act as One
 system:

@@ -1,7 +1,8 @@
 _id: z4NJaCcj9VZpBv7d
 _key: '!items!z4NJaCcj9VZpBv7d'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105039
 img: icons/environment/creatures/horse-tan.webp
 name: Divine Bond
 system:

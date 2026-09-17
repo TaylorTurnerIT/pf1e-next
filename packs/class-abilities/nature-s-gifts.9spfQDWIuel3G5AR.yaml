@@ -1,7 +1,8 @@
 _id: 9spfQDWIuel3G5AR
 _key: '!items!9spfQDWIuel3G5AR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104247
 img: systems/pf1/icons/skills/green_03.jpg
 name: Nature's Gifts
 system:

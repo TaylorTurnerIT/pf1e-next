@@ -1,7 +1,8 @@
 _id: qsxK0qOQ3kB8eKlP
 _key: '!items!qsxK0qOQ3kB8eKlP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104909
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Mind Eye
 system:

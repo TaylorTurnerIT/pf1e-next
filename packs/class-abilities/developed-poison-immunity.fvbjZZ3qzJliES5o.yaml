@@ -1,7 +1,8 @@
 _id: fvbjZZ3qzJliES5o
 _key: '!items!fvbjZZ3qzJliES5o'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104744
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Developed Poison Immunity
 system:

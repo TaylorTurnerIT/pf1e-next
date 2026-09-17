@@ -1,7 +1,8 @@
 _id: amePB6RcwYdNpflz
 _key: '!items!amePB6RcwYdNpflz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104666
 img: systems/pf1/icons/items/weapons/razor-drow.PNG
 name: Slippery Mind (UC)
 system:

@@ -1,7 +1,8 @@
 _id: YZWpaLuHXG33IHVC
 _key: '!items!YZWpaLuHXG33IHVC'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104629
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Arcane Backfire
 system:

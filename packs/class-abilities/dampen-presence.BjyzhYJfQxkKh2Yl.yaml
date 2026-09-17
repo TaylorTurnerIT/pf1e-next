@@ -1,7 +1,8 @@
 _id: BjyzhYJfQxkKh2Yl
 _key: '!items!BjyzhYJfQxkKh2Yl'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104273
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Dampen Presence
 system:

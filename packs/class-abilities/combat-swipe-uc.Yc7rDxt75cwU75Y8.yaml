@@ -1,7 +1,8 @@
 _id: Yc7rDxt75cwU75Y8
 _key: '!items!Yc7rDxt75cwU75Y8'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104631
 img: systems/pf1/icons/items/weapons/hunga-munga.PNG
 name: Combat Swipe (UC)
 system:

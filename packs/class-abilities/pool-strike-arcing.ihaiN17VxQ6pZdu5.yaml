@@ -1,7 +1,8 @@
 _id: ihaiN17VxQ6pZdu5
 _key: '!items!ihaiN17VxQ6pZdu5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104782
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Pool Strike, Arcing
 system:

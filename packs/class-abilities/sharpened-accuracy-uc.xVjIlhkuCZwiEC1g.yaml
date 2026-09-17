@@ -1,7 +1,8 @@
 _id: xVjIlhkuCZwiEC1g
 _key: '!items!xVjIlhkuCZwiEC1g'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105013
 img: icons/skills/social/intimidation-impressing.webp
 name: Sharpened Accuracy (UC)
 system:

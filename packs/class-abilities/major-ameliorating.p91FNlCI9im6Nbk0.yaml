@@ -1,7 +1,8 @@
 _id: p91FNlCI9im6Nbk0
 _key: '!items!p91FNlCI9im6Nbk0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104878
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Major Ameliorating
 system:

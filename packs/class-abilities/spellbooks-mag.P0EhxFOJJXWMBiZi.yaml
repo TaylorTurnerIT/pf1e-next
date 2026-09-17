@@ -1,7 +1,8 @@
 _id: P0EhxFOJJXWMBiZi
 _key: '!items!P0EhxFOJJXWMBiZi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104486
 img: icons/sundries/books/book-stack.webp
 name: Spellbooks (MAG)
 system:

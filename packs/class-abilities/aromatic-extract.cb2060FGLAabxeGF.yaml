@@ -1,7 +1,8 @@
 _id: cb2060FGLAabxeGF
 _key: '!items!cb2060FGLAabxeGF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104692
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Aromatic Extract
 system:

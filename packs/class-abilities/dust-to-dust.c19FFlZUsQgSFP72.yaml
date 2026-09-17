@@ -1,7 +1,8 @@
 _id: c19FFlZUsQgSFP72
 _key: '!items!c19FFlZUsQgSFP72'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104684
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Dust to Dust
 system:

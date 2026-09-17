@@ -1,7 +1,8 @@
 _id: 4q6qSlABP0VrtEGd
 _key: '!items!4q6qSlABP0VrtEGd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104169
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Another Day (ROG)
 system:

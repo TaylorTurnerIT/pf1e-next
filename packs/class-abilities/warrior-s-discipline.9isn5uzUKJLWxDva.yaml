@@ -1,7 +1,8 @@
 _id: 9isn5uzUKJLWxDva
 _key: '!items!9isn5uzUKJLWxDva'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104245
 img: systems/pf1/icons/skills/red_05.jpg
 name: Warrior's Discipline
 system:

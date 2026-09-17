@@ -1,7 +1,8 @@
 _id: PqoiACPGSlODC4U7
 _key: '!items!PqoiACPGSlODC4U7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104495
 img: systems/pf1/icons/skills/violet_20.jpg
 name: Wood Spirit Manifestation
 system:

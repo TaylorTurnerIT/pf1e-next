@@ -1,7 +1,8 @@
 _id: HAqAsb5H56C6cZm3
 _key: '!items!HAqAsb5H56C6cZm3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104362
 img: systems/pf1/icons/feats/persuasive.jpg
 name: Versatile Performance
 system:

@@ -1,7 +1,8 @@
 _id: 9wfFpfkQZxaob2lw
 _key: '!items!9wfFpfkQZxaob2lw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104248
 img: systems/pf1/icons/skills/affliction_24.jpg
 name: Hateful Aura
 system:

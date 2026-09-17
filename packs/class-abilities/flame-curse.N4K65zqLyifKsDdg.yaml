@@ -1,7 +1,8 @@
 _id: N4K65zqLyifKsDdg
 _key: '!items!N4K65zqLyifKsDdg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104454
 img: systems/pf1/icons/skills/green_03.jpg
 name: Flame Curse
 system:

@@ -1,7 +1,8 @@
 _id: agVFqf3mfxf0l8oT
 _key: '!items!agVFqf3mfxf0l8oT'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104665
 img: systems/pf1/icons/skills/blue_23.jpg
 name: Martial Training
 system:

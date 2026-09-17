@@ -1,7 +1,8 @@
 _id: n4SWyKVcdmZK4t7d
 _key: '!items!n4SWyKVcdmZK4t7d'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104847
 img: systems/pf1/icons/feats/combat-casting.jpg
 name: Quivering Palm
 system:

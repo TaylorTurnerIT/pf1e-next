@@ -1,7 +1,8 @@
 _id: pZaZcT8gMPQGX9Ur
 _key: '!items!pZaZcT8gMPQGX9Ur'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104885
 img: systems/pf1/icons/feats/spirited-charge.jpg
 name: Supreme Charge
 system:

@@ -1,7 +1,8 @@
 _id: XWgx2P8BeLQLWsKt
 _key: '!items!XWgx2P8BeLQLWsKt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104615
 img: systems/pf1/icons/skills/blood_12.jpg
 name: Death's Kiss
 system:

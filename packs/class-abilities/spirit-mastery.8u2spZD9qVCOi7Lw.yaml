@@ -1,7 +1,8 @@
 _id: 8u2spZD9qVCOi7Lw
 _key: '!items!8u2spZD9qVCOi7Lw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104229
 img: systems/pf1/icons/skills/red_01.jpg
 name: Spirit Mastery
 system:

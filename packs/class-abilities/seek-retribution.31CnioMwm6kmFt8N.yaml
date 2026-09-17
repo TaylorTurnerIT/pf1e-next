@@ -1,7 +1,8 @@
 _id: 31CnioMwm6kmFt8N
 _key: '!items!31CnioMwm6kmFt8N'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104139
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Seek Retribution
 system:

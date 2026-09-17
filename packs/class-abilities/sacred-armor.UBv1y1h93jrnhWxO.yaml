@@ -1,7 +1,8 @@
 _id: UBv1y1h93jrnhWxO
 _key: '!items!UBv1y1h93jrnhWxO'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104562
 img: systems/pf1/icons/feats/arcane-armor-mastery.jpg
 name: Sacred Armor
 system:

@@ -1,7 +1,8 @@
 _id: 5JlthJkVGEHPZypG
 _key: '!items!5JlthJkVGEHPZypG'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104178
 img: systems/pf1/icons/skills/green_15.jpg
 name: Timeless Body
 system:

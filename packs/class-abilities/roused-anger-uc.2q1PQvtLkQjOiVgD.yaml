@@ -1,7 +1,8 @@
 _id: 2q1PQvtLkQjOiVgD
 _key: '!items!2q1PQvtLkQjOiVgD'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104132
 img: icons/skills/social/intimidation-impressing.webp
 name: Roused Anger (UC)
 system:

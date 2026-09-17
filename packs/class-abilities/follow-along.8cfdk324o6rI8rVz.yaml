@@ -1,7 +1,8 @@
 _id: 8cfdk324o6rI8rVz
 _key: '!items!8cfdk324o6rI8rVz'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104226
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Follow Along
 system:

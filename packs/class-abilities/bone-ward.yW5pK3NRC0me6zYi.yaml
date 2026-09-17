@@ -1,7 +1,8 @@
 _id: yW5pK3NRC0me6zYi
 _key: '!items!yW5pK3NRC0me6zYi'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105030
 img: systems/pf1/icons/skills/green_03.jpg
 name: Bone Ward
 system:

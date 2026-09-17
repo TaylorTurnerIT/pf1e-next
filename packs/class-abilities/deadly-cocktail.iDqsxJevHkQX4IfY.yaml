@@ -1,7 +1,8 @@
 _id: iDqsxJevHkQX4IfY
 _key: '!items!iDqsxJevHkQX4IfY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104774
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Deadly Cocktail
 system:

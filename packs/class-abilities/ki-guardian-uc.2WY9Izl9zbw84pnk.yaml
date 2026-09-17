@@ -1,7 +1,8 @@
 _id: 2WY9Izl9zbw84pnk
 _key: '!items!2WY9Izl9zbw84pnk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104126
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Ki Guardian (UC)
 system:

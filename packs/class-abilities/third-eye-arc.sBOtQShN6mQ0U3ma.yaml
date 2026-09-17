@@ -1,7 +1,8 @@
 _id: sBOtQShN6mQ0U3ma
 _key: '!items!sBOtQShN6mQ0U3ma'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104931
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Third Eye (ARC)
 system:

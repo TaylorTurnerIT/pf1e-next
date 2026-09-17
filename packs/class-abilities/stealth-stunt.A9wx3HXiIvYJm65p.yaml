@@ -1,7 +1,8 @@
 _id: A9wx3HXiIvYJm65p
 _key: '!items!A9wx3HXiIvYJm65p'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104252
 img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Stealth Stunt
 system:

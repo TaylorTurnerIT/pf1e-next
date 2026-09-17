@@ -1,7 +1,8 @@
 _id: yVfmXGxtJteZbQkd
 _key: '!items!yVfmXGxtJteZbQkd'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105029
 img: systems/pf1/icons/skills/green_03.jpg
 name: Maddening Whispers
 system:

@@ -1,7 +1,8 @@
 _id: acpzCCqbc3ATGl6i
 _key: '!items!acpzCCqbc3ATGl6i'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104664
 img: systems/pf1/icons/items/inventory/banner-red.jpg
 name: Explore the Seas
 system:

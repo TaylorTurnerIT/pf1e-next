@@ -1,7 +1,8 @@
 _id: imqKi1O6uqoov6QN
 _key: '!items!imqKi1O6uqoov6QN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104787
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Slippery (1 pt)
 system:

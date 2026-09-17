@@ -1,7 +1,8 @@
 _id: wa9VINqzFWWOnS6g
 _key: '!items!wa9VINqzFWWOnS6g'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104996
 img: systems/pf1/icons/skills/light_08.jpg
 name: Beguiling Touch
 system:

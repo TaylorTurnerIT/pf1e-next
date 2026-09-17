@@ -1,7 +1,8 @@
 _id: t4yHQ5xc4wtBfKjW
 _key: '!items!t4yHQ5xc4wtBfKjW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104945
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Improved Damage (UC) (1 pt)
 system:

@@ -1,7 +1,8 @@
 _id: gFddoXISoGKCvpD2
 _key: '!items!gFddoXISoGKCvpD2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104748
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Bite (UC) (1 pt)
 system:

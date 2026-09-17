@@ -1,7 +1,8 @@
 _id: 1SnLu7RJAq1hJzYg
 _key: '!items!1SnLu7RJAq1hJzYg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104109
 img: systems/pf1/icons/skills/yellow_38.jpg
 name: True Judgment
 system:

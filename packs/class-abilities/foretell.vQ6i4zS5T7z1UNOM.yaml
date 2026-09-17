@@ -1,7 +1,8 @@
 _id: vQ6i4zS5T7z1UNOM
 _key: '!items!vQ6i4zS5T7z1UNOM'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104980
 img: systems/pf1/icons/spells/evil-eye-eerie-2.jpg
 name: Foretell
 system:

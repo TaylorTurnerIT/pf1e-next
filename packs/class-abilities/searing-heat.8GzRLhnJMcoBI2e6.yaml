@@ -1,7 +1,8 @@
 _id: 8GzRLhnJMcoBI2e6
 _key: '!items!8GzRLhnJMcoBI2e6'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104221
 img: systems/pf1/icons/skills/fire_10.jpg
 name: Searing Heat
 system:

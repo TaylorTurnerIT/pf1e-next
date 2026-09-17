@@ -1,7 +1,8 @@
 _id: w69uusu7hums7w6H
 _key: '!items!w69uusu7hums7w6H'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104988
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Disappear
 system:

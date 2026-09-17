@@ -1,7 +1,8 @@
 _id: WTa2ReRBiF6meIzM
 _key: '!items!WTa2ReRBiF6meIzM'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104598
 img: systems/pf1/icons/skills/blue_22.jpg
 name: Force of Will
 system:

@@ -1,7 +1,8 @@
 _id: JJqoLGcu8c5thD6D
 _key: '!items!JJqoLGcu8c5thD6D'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104396
 img: systems/pf1/icons/skills/green_03.jpg
 name: Primal Speaker
 system:

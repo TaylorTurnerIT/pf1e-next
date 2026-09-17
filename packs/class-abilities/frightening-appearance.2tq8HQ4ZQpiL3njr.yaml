@@ -1,7 +1,8 @@
 _id: 2tq8HQ4ZQpiL3njr
 _key: '!items!2tq8HQ4ZQpiL3njr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104134
 img: systems/pf1/icons/skills/red_02.jpg
 name: Frightening Appearance
 system:

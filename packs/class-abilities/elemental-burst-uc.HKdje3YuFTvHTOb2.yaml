@@ -1,7 +1,8 @@
 _id: HKdje3YuFTvHTOb2
 _key: '!items!HKdje3YuFTvHTOb2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104365
 img: systems/pf1/icons/skills/fire_07.jpg
 name: Elemental Burst (UC)
 system:

@@ -1,7 +1,8 @@
 _id: ftbs2zmoNGadFMMw
 _key: '!items!ftbs2zmoNGadFMMw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104743
 img: icons/skills/wounds/injury-pain-body-orange.webp
 name: Stealing Strike
 system:

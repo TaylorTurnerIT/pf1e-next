@@ -1,7 +1,8 @@
 _id: caNEmbCtoHA7NYtZ
 _key: '!items!caNEmbCtoHA7NYtZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104692
 img: systems/pf1/icons/spells/runes-magenta-3.jpg
 name: Summon Monster
 system:

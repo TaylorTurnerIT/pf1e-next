@@ -1,7 +1,8 @@
 _id: 52vhE9asxPlXIr39
 _key: '!items!52vhE9asxPlXIr39'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104173
 img: systems/pf1/icons/spells/beam-red-3.jpg
 name: Elemental Wall
 system:

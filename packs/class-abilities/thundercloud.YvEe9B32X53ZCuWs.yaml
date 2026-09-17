@@ -1,7 +1,8 @@
 _id: YvEe9B32X53ZCuWs
 _key: '!items!YvEe9B32X53ZCuWs'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104637
 img: systems/pf1/icons/spells/fog-blue-2.jpg
 name: Thundercloud
 system:

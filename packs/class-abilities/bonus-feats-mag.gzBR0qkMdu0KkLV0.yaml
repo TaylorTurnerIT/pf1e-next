@@ -1,7 +1,8 @@
 _id: gzBR0qkMdu0KkLV0
 _key: '!items!gzBR0qkMdu0KkLV0'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104756
 img: systems/pf1/icons/feats/combat-expertise.jpg
 name: Bonus Feats (MAG)
 system:

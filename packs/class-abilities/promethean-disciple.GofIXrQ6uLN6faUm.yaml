@@ -1,7 +1,8 @@
 _id: GofIXrQ6uLN6faUm
 _key: '!items!GofIXrQ6uLN6faUm'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104356
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Promethean Disciple
 system:

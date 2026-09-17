@@ -1,7 +1,8 @@
 _id: Yr8dfM2d8JEWoYkr
 _key: '!items!Yr8dfM2d8JEWoYkr'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104635
 img: systems/pf1/icons/skills/green_13.jpg
 name: Wild Empathy
 system:

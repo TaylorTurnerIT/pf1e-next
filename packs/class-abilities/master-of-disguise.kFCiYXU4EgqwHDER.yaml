@@ -1,7 +1,8 @@
 _id: kFCiYXU4EgqwHDER
 _key: '!items!kFCiYXU4EgqwHDER'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104809
 img: systems/pf1/icons/items/weapons/butterfly-knife.PNG
 name: Master of Disguise
 system:

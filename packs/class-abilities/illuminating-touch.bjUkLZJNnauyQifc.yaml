@@ -1,7 +1,8 @@
 _id: bjUkLZJNnauyQifc
 _key: '!items!bjUkLZJNnauyQifc'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104681
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Illuminating Touch
 system:

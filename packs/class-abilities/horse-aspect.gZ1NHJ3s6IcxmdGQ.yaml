@@ -1,7 +1,8 @@
 _id: gZ1NHJ3s6IcxmdGQ
 _key: '!items!gZ1NHJ3s6IcxmdGQ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104751
 img: systems/pf1/icons/skills/blue_29.jpg
 name: Horse Aspect
 system:

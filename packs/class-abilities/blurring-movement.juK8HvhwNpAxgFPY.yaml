@@ -1,7 +1,8 @@
 _id: juK8HvhwNpAxgFPY
 _key: '!items!juK8HvhwNpAxgFPY'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104804
 img: systems/pf1/icons/skills/red_05.jpg
 name: Blurring Movement
 system:

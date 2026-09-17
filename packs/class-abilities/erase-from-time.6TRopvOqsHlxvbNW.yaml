@@ -1,7 +1,8 @@
 _id: 6TRopvOqsHlxvbNW
 _key: '!items!6TRopvOqsHlxvbNW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104194
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Erase from Time
 system:

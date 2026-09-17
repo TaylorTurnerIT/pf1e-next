@@ -1,7 +1,8 @@
 _id: ruCZJqrb4ldsojzv
 _key: '!items!ruCZJqrb4ldsojzv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104927
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Throwing Magus
 system:

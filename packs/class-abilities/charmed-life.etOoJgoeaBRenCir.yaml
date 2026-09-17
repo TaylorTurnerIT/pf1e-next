@@ -1,7 +1,8 @@
 _id: etOoJgoeaBRenCir
 _key: '!items!etOoJgoeaBRenCir'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104728
 img: systems/pf1/icons/skills/light_07.jpg
 name: Charmed Life
 system:

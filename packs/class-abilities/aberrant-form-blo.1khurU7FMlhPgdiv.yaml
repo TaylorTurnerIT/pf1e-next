@@ -1,7 +1,8 @@
 _id: 1khurU7FMlhPgdiv
 _key: '!items!1khurU7FMlhPgdiv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104115
 img: systems/pf1/icons/skills/red_05.jpg
 name: Aberrant Form (BLO)
 system:

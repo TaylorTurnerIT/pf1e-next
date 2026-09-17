@@ -1,7 +1,8 @@
 _id: 1QHWLASLsNmKgAke
 _key: '!items!1QHWLASLsNmKgAke'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104109
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Deadly Excretions
 system:

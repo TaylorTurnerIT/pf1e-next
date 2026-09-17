@@ -1,7 +1,8 @@
 _id: VUVN93WJ0fl76Cem
 _key: '!items!VUVN93WJ0fl76Cem'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104584
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Fantastic Stride
 system:

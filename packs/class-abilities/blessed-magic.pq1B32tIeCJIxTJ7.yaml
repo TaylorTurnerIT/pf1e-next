@@ -1,7 +1,8 @@
 _id: pq1B32tIeCJIxTJ7
 _key: '!items!pq1B32tIeCJIxTJ7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104890
 img: systems/pf1/icons/spells/protect-blue-3.jpg
 name: Blessed Magic
 system:

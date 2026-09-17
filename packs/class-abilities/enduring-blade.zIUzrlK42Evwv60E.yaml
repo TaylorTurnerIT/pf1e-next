@@ -1,7 +1,8 @@
 _id: zIUzrlK42Evwv60E
 _key: '!items!zIUzrlK42Evwv60E'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105042
 img: systems/pf1/icons/spells/enchant-red-3.jpg
 name: Enduring Blade
 system:

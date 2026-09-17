@@ -1,7 +1,8 @@
 _id: xYuyemfGIFp0a97P
 _key: '!items!xYuyemfGIFp0a97P'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105014
 img: systems/pf1/icons/spells/link-blue-3.jpg
 name: Life Link
 system:

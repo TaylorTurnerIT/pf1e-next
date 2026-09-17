@@ -1,7 +1,8 @@
 _id: zeJUX4m5t8lnpwlh
 _key: '!items!zeJUX4m5t8lnpwlh'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105047
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Word of Anathema
 system:

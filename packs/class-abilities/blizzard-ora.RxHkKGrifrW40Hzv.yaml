@@ -1,7 +1,8 @@
 _id: RxHkKGrifrW40Hzv
 _key: '!items!RxHkKGrifrW40Hzv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104531
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Blizzard (ORA)
 system:

@@ -1,7 +1,8 @@
 _id: 0XlsirEXbAF3AFSZ
 _key: '!items!0XlsirEXbAF3AFSZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104097
 img: systems/pf1/icons/spells/horror-eerie-1.jpg
 name: Hive Curse
 system:

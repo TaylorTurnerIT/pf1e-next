@@ -1,7 +1,8 @@
 _id: u5LefrXZxQgLqmyJ
 _key: '!items!u5LefrXZxQgLqmyJ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104961
 img: systems/pf1/icons/skills/blood_03.jpg
 name: Bleeding Touch
 system:

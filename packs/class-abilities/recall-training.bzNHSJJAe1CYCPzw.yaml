@@ -1,7 +1,8 @@
 _id: bzNHSJJAe1CYCPzw
 _key: '!items!bzNHSJJAe1CYCPzw'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104683
 img: systems/pf1/icons/items/weapons/rhoka.PNG
 name: Recall Training
 system:

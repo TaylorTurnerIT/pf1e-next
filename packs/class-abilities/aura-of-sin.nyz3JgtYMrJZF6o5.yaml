@@ -1,7 +1,8 @@
 _id: nyz3JgtYMrJZF6o5
 _key: '!items!nyz3JgtYMrJZF6o5'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104862
 img: systems/pf1/icons/spells/enchant-red-1.jpg
 name: Aura of Sin
 system:

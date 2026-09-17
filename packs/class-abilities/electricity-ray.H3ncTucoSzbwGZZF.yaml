@@ -1,7 +1,8 @@
 _id: H3ncTucoSzbwGZZF
 _key: '!items!H3ncTucoSzbwGZZF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104360
 img: systems/pf1/icons/spells/lightning-orange-1.jpg
 name: Electricity Ray
 system:

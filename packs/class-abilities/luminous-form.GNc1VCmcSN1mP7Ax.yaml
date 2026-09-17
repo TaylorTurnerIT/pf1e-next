@@ -1,7 +1,8 @@
 _id: GNc1VCmcSN1mP7Ax
 _key: '!items!GNc1VCmcSN1mP7Ax'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104346
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Luminous Form
 system:

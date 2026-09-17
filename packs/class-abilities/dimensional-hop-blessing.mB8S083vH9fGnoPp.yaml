@@ -1,7 +1,8 @@
 _id: mB8S083vH9fGnoPp
 _key: '!items!mB8S083vH9fGnoPp'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104835
 img: systems/pf1/icons/spells/wind-grasp-eerie-2.jpg
 name: Dimensional Hop (Blessing)
 system:

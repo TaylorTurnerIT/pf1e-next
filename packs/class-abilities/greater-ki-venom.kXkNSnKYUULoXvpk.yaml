@@ -1,7 +1,8 @@
 _id: kXkNSnKYUULoXvpk
 _key: '!items!kXkNSnKYUULoXvpk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104813
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Greater Ki Venom
 system:

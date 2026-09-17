@@ -1,7 +1,8 @@
 _id: RBqdu8Y8kwC4mJaf
 _key: '!items!RBqdu8Y8kwC4mJaf'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104518
 img: systems/pf1/icons/items/weapons/kunai.png
 name: Shadow Split
 system:

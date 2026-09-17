@@ -1,7 +1,8 @@
 _id: bCdFkzKiVg52ufhu
 _key: '!items!bCdFkzKiVg52ufhu'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104674
 img: systems/pf1/icons/spells/ice-blue-1.jpg
 name: Diamond Soul
 system:

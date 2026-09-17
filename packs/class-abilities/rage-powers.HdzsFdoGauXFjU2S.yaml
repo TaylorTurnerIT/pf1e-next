@@ -1,7 +1,8 @@
 _id: HdzsFdoGauXFjU2S
 _key: '!items!HdzsFdoGauXFjU2S'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104371
 img: systems/pf1/icons/feats/intimidating-prowess.jpg
 name: Rage Powers
 system:

@@ -1,7 +1,8 @@
 _id: XjKxLLPZti50w6Se
 _key: '!items!XjKxLLPZti50w6Se'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104617
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Fey Blood, Lesser
 system:

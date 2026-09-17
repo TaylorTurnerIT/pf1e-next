@@ -1,7 +1,8 @@
 _id: bQIHXFmVTfQv6rD3
 _key: '!items!bQIHXFmVTfQv6rD3'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104677
 img: systems/pf1/icons/spells/runes-blue-2.jpg
 name: Quick Study (ARC)
 system:

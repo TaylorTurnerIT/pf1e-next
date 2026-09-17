@@ -1,7 +1,8 @@
 _id: dZ299512ZVUMWudN
 _key: '!items!dZ299512ZVUMWudN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104705
 img: icons/skills/social/intimidation-impressing.webp
 name: Unexpected Strike (UC)
 system:

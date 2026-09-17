@@ -1,7 +1,8 @@
 _id: WlcpPjvN7Zj8QY3k
 _key: '!items!WlcpPjvN7Zj8QY3k'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104603
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Punitive Transformation
 system:

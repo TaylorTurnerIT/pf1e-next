@@ -1,7 +1,8 @@
 _id: EsXkEqj8BGrAPrDN
 _key: '!items!EsXkEqj8BGrAPrDN'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104326
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Rider Bond (2 pts)
 system:

@@ -1,7 +1,8 @@
 _id: 7sfwID27M8Gg22E7
 _key: '!items!7sfwID27M8Gg22E7'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104216
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Self-Control
 system:

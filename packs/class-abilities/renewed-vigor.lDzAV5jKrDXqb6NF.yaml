@@ -1,7 +1,8 @@
 _id: lDzAV5jKrDXqb6NF
 _key: '!items!lDzAV5jKrDXqb6NF'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104822
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Renewed Vigor
 system:

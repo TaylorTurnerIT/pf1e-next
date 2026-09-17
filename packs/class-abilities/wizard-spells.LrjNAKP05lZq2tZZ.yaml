@@ -1,7 +1,8 @@
 _id: LrjNAKP05lZq2tZZ
 _key: '!items!LrjNAKP05lZq2tZZ'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104435
 img: icons/magic/lightning/bolt-strike-explosion-blue.webp
 name: Wizard Spells
 system:

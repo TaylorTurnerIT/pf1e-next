@@ -1,7 +1,8 @@
 _id: 5cDvbhGK7Y2uNILG
 _key: '!items!5cDvbhGK7Y2uNILG'
 _stats:
-  coreVersion: '14.366'
+  coreVersion: '14.368'
+  createdTime: 1789626104181
 img: icons/magic/control/fear-fright-monster-grin-purple-blue.webp
 name: Madness Bomb
 system:

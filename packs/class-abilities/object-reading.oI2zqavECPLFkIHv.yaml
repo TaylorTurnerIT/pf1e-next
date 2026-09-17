@@ -1,7 +1,8 @@
 _id: oI2zqavECPLFkIHv
 _key: '!items!oI2zqavECPLFkIHv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104867
 img: systems/pf1/icons/items/inventory/rune-purple.jpg
 name: Object Reading
 system:

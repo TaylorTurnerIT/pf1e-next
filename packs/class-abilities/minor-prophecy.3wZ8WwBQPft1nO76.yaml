@@ -1,7 +1,8 @@
 _id: 3wZ8WwBQPft1nO76
 _key: '!items!3wZ8WwBQPft1nO76'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104153
 img: systems/pf1/icons/skills/violet_02.jpg
 name: Minor Prophecy
 system:

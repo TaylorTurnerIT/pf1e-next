@@ -1,7 +1,8 @@
 _id: LJS6zAg24v5Y925N
 _key: '!items!LJS6zAg24v5Y925N'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104425
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Fight Response
 system:

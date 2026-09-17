@@ -1,7 +1,8 @@
 _id: 9In48zoAtKtiAVsW
 _key: '!items!9In48zoAtKtiAVsW'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104237
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Augury
 system:

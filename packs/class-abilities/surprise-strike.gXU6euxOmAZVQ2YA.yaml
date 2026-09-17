@@ -1,7 +1,8 @@
 _id: gXU6euxOmAZVQ2YA
 _key: '!items!gXU6euxOmAZVQ2YA'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104751
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Surprise Strike
 system:

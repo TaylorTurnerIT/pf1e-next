@@ -1,7 +1,8 @@
 _id: H695b3E78ZKN4qat
 _key: '!items!H695b3E78ZKN4qat'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104361
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Flight (UC) (2 pts)
 system:

@@ -1,7 +1,8 @@
 _id: eF2WDwa3qbtJhUYg
 _key: '!items!eF2WDwa3qbtJhUYg'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104718
 img: systems/pf1/icons/spells/light-royal-1.jpg
 name: Time Sight
 system:

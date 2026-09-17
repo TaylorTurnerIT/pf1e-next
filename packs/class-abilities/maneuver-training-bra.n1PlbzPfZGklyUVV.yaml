@@ -1,7 +1,8 @@
 _id: n1PlbzPfZGklyUVV
 _key: '!items!n1PlbzPfZGklyUVV'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104846
 img: systems/pf1/icons/feats/greater-sunder.jpg
 name: Maneuver Training (BRA)
 system:

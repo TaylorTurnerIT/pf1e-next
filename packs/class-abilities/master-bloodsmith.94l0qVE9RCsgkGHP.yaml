@@ -1,7 +1,8 @@
 _id: 94l0qVE9RCsgkGHP
 _key: '!items!94l0qVE9RCsgkGHP'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104232
 img: systems/pf1/icons/skills/red_05.jpg
 name: Master Bloodsmith
 system:

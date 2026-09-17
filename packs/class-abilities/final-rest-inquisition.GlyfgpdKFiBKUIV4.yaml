@@ -1,7 +1,8 @@
 _id: GlyfgpdKFiBKUIV4
 _key: '!items!GlyfgpdKFiBKUIV4'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104355
 img: systems/pf1/icons/items/inventory/badge-cross.jpg
 name: Final Rest Inquisition
 system:

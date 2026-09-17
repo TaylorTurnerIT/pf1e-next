@@ -1,7 +1,8 @@
 _id: v4jZpne8wrbWAJE2
 _key: '!items!v4jZpne8wrbWAJE2'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104976
 img: systems/pf1/icons/feats/deceitful.jpg
 name: Deceitful Trick
 system:

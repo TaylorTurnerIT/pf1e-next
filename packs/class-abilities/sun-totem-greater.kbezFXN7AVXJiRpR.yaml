@@ -1,7 +1,8 @@
 _id: kbezFXN7AVXJiRpR
 _key: '!items!kbezFXN7AVXJiRpR'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104815
 img: systems/pf1/icons/feats/deafening-critical.jpg
 name: Sun Totem, Greater
 system:

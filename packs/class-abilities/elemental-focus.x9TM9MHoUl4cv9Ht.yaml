@@ -1,7 +1,8 @@
 _id: x9TM9MHoUl4cv9Ht
 _key: '!items!x9TM9MHoUl4cv9Ht'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105003
 img: systems/pf1/icons/skills/blue_09.jpg
 name: Elemental Focus
 system:

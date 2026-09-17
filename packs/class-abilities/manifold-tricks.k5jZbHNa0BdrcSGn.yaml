@@ -1,7 +1,8 @@
 _id: k5jZbHNa0BdrcSGn
 _key: '!items!k5jZbHNa0BdrcSGn'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104807
 img: systems/pf1/icons/skills/mech_12.jpg
 name: Manifold Tricks
 system:

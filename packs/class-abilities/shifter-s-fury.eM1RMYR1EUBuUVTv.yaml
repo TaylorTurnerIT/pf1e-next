@@ -1,7 +1,8 @@
 _id: eM1RMYR1EUBuUVTv
 _key: '!items!eM1RMYR1EUBuUVTv'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104719
 img: systems/pf1/icons/skills/blood_06.jpg
 name: Shifter's Fury
 system:

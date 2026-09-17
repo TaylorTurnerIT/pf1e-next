@@ -1,7 +1,8 @@
 _id: x3rLN8tIWCw8pnpI
 _key: '!items!x3rLN8tIWCw8pnpI'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626105002
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Spell Resistance (UC) (4 pts)
 system:

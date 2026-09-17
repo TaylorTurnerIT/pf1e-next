@@ -1,7 +1,8 @@
 _id: qDrBNfrwhZfQroLt
 _key: '!items!qDrBNfrwhZfQroLt'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104899
 img: systems/pf1/icons/items/potions/unique-3.jpg
 name: Explosive Missile
 system:

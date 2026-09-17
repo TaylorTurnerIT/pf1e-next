@@ -1,7 +1,8 @@
 _id: abQB4j4GdDkiQuOk
 _key: '!items!abQB4j4GdDkiQuOk'
 _stats:
-  coreVersion: '14.365'
+  coreVersion: '14.368'
+  createdTime: 1789626104663
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Undead Appearance (2 pts)
 system:
