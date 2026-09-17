@@ -13,6 +13,7 @@ if (import.meta.hot) {
     // Avoid update loops
     if (context.diff === false || context.recursive === false) return;
     if (changes.system instanceof foundry.data.operators.ForcedReplacement) return;
+    if (context.pf1?.action === "migration") return;
 
     pruneDocument(item, context);
   });
