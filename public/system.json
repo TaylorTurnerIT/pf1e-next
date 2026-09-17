@@ -430,7 +430,7 @@
     }
   },
   "compatibility": {
-    "minimum": "14.366",
+    "minimum": "14.368",
     "verified": "14",
     "maximum": "14"
   },
