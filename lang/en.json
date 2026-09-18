@@ -1679,8 +1679,8 @@
       },
       "footer": {
         "Hint": "Notes printed at the bottom of a chat card only.",
-        "one": "Foot Note",
-        "many": "Foot Notes"
+        "one": "Footnote",
+        "many": "Footnotes"
       },
       "Delete": {
         "Title": "Delete Card Note",
