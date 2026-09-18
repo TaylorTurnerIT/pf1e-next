@@ -3785,11 +3785,11 @@
         "adventure": "Aventura",
         "background": "Trasfondo"
       },
-      "CS":{
+      "CS": {
         "Label": "Habilidad de Clase",
         "Abbr": "HC"
       },
-      "RT":{
+      "RT": {
         "Label": "Requiere Entrenamiento",
         "Abbr": "RE"
       }
