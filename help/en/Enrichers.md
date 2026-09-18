@@ -14,8 +14,8 @@ Roll data is drawn from the card speaker by default.
 | :-------- | :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `speaker` | `@Use[Cure Light Wounds;speaker]`         | Limit activation to card speaker. Alias of `as=speaker`.                                                                                                                                                      |
 | `as`      | `@Use[Cure Light Wounds;as=speaker]`      | Limit or guide activation.<br>`speaker`, `sheet`, and `auto` are the only valid options for now. Speaker is for chat cards, sheet is for sheets, and auto tries to automatically choose either of the former. |
-| `bonus`   | `@Skill[per;bonus=15]`                    | Bonus to the roll.                                                                                                                                                                                            |
-| `roll`    | `@Skill[dip;roll=10]`                     | Roll replacement, e.g. for Take 10 or fortune effect.                                                                                                                                                         |
+| `bonus`   | `@Skill[perception;bonus=15]`             | Bonus to the roll.                                                                                                                                                                                            |
+| `roll`    | `@Skill[diplomacy;roll=10]`               | Roll replacement, e.g. for Take 10 or fortune effect.                                                                                                                                                         |
 | `vars`    | `@Heal[@attributes.hd.total;vars=target]` | Roll data is pulled from something else than speaker.<br>`target` is only valid option for now.                                                                                                               |
 
 ## Button Enrichers
@@ -251,18 +251,18 @@ Roll skill or link skill information.
 
 #### Examples
 
-| Input                                   | Explanation                                                                                  |
-| :-------------------------------------- | :------------------------------------------------------------------------------------------- |
-| `@Skill[acr]`                           | Roll acrobatics with any valid actor.                                                        |
-| `@Skill[int#demoralize;dc=15]`          | Roll DC 15 Intimidate (Demoralize) check.                                                    |
-| `@Skill[acr;bonus=15;roll=10]{Take 10}` | Roll acrobatics with Take 10, +15 bonus, and with extra Take 10 label, with any valid actor. |
-| `@Skill[acr;speaker]`                   | Roll acrobatics as card's speaker.                                                           |
-| `@Skill[per;info]`                      | Link to perception's compendium entry.                                                       |
-| `@Skill[hea;dc=15]`                     | Roll Heal, display DC 15 threshold.                                                          |
+| Input                                          | Explanation                                                                                  |
+| :--------------------------------------------- | :------------------------------------------------------------------------------------------- |
+| `@Skill[acrobatics]`                           | Roll acrobatics with any valid actor.                                                        |
+| `@Skill[intimidate#demoralize;dc=15]`          | Roll DC 15 Intimidate (Demoralize) check.                                                    |
+| `@Skill[acrobatics;bonus=15;roll=10]{Take 10}` | Roll acrobatics with Take 10, +15 bonus, and with extra Take 10 label, with any valid actor. |
+| `@Skill[acrobatics;speaker]`                   | Roll acrobatics as card's speaker.                                                           |
+| `@Skill[perception;info]`                      | Link to perception's compendium entry.                                                       |
+| `@Skill[heal;dc=15]`                           | Roll Heal, display DC 15 threshold.                                                          |
 
 #### Special Options
 
-- `info` - Button instead links to the compendium entry as configured in `pf1.config.skillCompendiumEntries`
+- `info` - Button instead links to the compendium entry
 - `dc` - Defines DC for the roll. Only used for display.
 
 #### Limitations
