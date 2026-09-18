@@ -8,7 +8,8 @@ pages:
   - _id: BfKeMBHQruwqyUXX
     _key: '!journal.pages!GnZ4SFsgV11ab8Vz.BfKeMBHQruwqyUXX'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789740819323
     name: Ability Modifiers and Bonus Spells
     sort: 200000
     text:
@@ -41,7 +42,8 @@ pages:
   - _id: 8HNFlPoMR5NxGMzD
     _key: '!journal.pages!GnZ4SFsgV11ab8Vz.8HNFlPoMR5NxGMzD'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789740819325
     name: Class Features & Progression
     sort: 300000
     text:

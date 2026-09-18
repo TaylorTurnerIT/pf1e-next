@@ -8,12 +8,15 @@ pages:
   - _id: oYXZvJqBQgvIdKUO
     _key: '!journal.pages!LLIvEvZp2mWlJi72.oYXZvJqBQgvIdKUO'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720515385
     name: Haunts
     sort: 100000
     text:
       content: >-
-        <p>The distinction between a trap and an undead creature blurs when you
+        <p><strong>Source</strong>: @Source[PZO1114;pages=242-243],
+        @Source[OA;pages=228-232], @Source[PZO1135;pages=172-181]</p><p>The
+        distinction between a trap and an undead creature blurs when you
         introduce a haunt—a hazardous region created by unquiet spirits that
         react violently to the presence of the living. The exact conditions that
         cause a haunt to manifest vary from case to case—but haunts always arise
@@ -37,15 +40,17 @@ pages:
   - _id: WHKY9yvkhGta3TOZ
     _key: '!journal.pages!LLIvEvZp2mWlJi72.WHKY9yvkhGta3TOZ'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720981591
     name: Haunt Rules
     sort: 200000
     text:
       content: >-
-        <p>Although haunts function like traps, they are difficult to detect
-        since they cannot be easily observed until the round in which they
-        manifest. @UUID[Compendium.pf1.spells.Item.aa0w7tk852iqn3ni]{Detect
-        undead} or detect alignment spells of the appropriate type (like
+        <p><strong>Source</strong>:&nbsp;@Source[PZO1114;pages=242]</p><p>Although
+        haunts function like traps, they are difficult to detect since they
+        cannot be easily observed until the round in which they manifest.
+        @UUID[Compendium.pf1.spells.Item.aa0w7tk852iqn3ni]{Detect undead} or
+        detect alignment spells of the appropriate type (like
         @UUID[Compendium.pf1.spells.Item.tr7m97npkbgm4wp7]{Detect Evil}) allow
         an observer a chance to notice a haunt even before it manifests
         (allowing that character the appropriate check to notice the haunt, but
@@ -101,26 +106,27 @@ pages:
   - _id: Wf2ais9rkJieufdu
     _key: '!journal.pages!LLIvEvZp2mWlJi72.Wf2ais9rkJieufdu'
     _stats:
-      coreVersion: '13.346'
-    name: Haunt Statistics
+      coreVersion: '14.368'
+      createdTime: 1789720921117
+    name: Elements of a Haunt
     sort: 300000
     text:
       content: >-
-        <p>Haunts are presented in the following format.</p><p><strong>Haunt
-        Name</strong>: The haunt’s name is followed by its
-        CR.</p><p><strong>XP</strong>: This is the amount of XP to award the PCs
-        for surviving the haunt, as determined by its
-        CR.</p><p><strong>Alignment and Area</strong>: This line gives the
-        haunt’s alignment and the dimensions of the area it infuses (up to 5
-        feet per CR). If a haunt is persistent, this is noted here as
-        well.</p><p><strong>Caster Level</strong>: This is the haunt’s effective
-        caster level for the purposes of dispelling any ongoing effects with
-        dispel magic, and for determining the results of spell effects it
-        creates.</p><p><strong>Notice</strong>: This indicates the skill check
-        and DC required to notice the haunt in the surprise round before it
-        manifests. The sensory input for what a successful check notices— such
-        as a faint ghostly wailing, a smell of burning flesh, or fresh blood
-        oozing from the walls—is listed in parentheses after the
+        <p><strong>Source</strong>: @Source[PZO1114;pages=243]</p><p>Haunts are
+        presented in the following format.</p><p><strong>Haunt Name</strong>:
+        The haunt’s name is followed by its CR.</p><p><strong>XP</strong>: This
+        is the amount of XP to award the PCs for surviving the haunt, as
+        determined by its CR.</p><p><strong>Alignment and Area</strong>: This
+        line gives the haunt’s alignment and the dimensions of the area it
+        infuses (up to 5 feet per CR). If a haunt is persistent, this is noted
+        here as well.</p><p><strong>Caster Level</strong>: This is the haunt’s
+        effective caster level for the purposes of dispelling any ongoing
+        effects with dispel magic, and for determining the results of spell
+        effects it creates.</p><p><strong>Notice</strong>: This indicates the
+        skill check and DC required to notice the haunt in the surprise round
+        before it manifests. The sensory input for what a successful check
+        notices— such as a faint ghostly wailing, a smell of burning flesh, or
+        fresh blood oozing from the walls—is listed in parentheses after the
         DC.</p><p><strong>hp</strong>: This lists the haunt’s effective hit
         points for the purposes of resolving positive energy damage. A haunt’s
         hit points are equal to twice its CR, except in the case of a persistent
@@ -150,22 +156,23 @@ pages:
   - _id: rrA11eyrC0HPrgwr
     _key: '!journal.pages!LLIvEvZp2mWlJi72.rrA11eyrC0HPrgwr'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789721020223
     name: Creating a Haunt
     sort: 400000
     text:
       content: >-
-        <p>To make a haunt like the example below, follow these
-        steps.</p><p><strong>Step 1—Determine Base CR</strong>: A haunt’s base
-        CR is equal to 1 + the level of the spell it
-        duplicates.</p><p><strong>Step 2—Determine Actual CR</strong>: Select
-        the elements you want the haunt to have and add up the adjustments to
-        its CR to arrive at the haunt’s final CR (see CR Modifiers for
-        Haunts).</p><p><strong>Step 3—Determine Caster Level</strong>: A haunt’s
-        caster level is equal to its actual CR score.</p><p><strong>Step
-        4—Determine Hit Points</strong>: A haunt’s hit points are equal to twice
-        its CR (or equal to its CR × 4.5 if the haunt is
-        persistent).</p><p><strong>Step 5—Calculate Attacks and Save
+        <p><strong>Source</strong>: @Source[PZO1114;pages=243]</p><p>To make a
+        haunt like the example below, follow these steps.</p><p><strong>Step
+        1—Determine Base CR</strong>: A haunt’s base CR is equal to 1 + the
+        level of the spell it duplicates.</p><p><strong>Step 2—Determine Actual
+        CR</strong>: Select the elements you want the haunt to have and add up
+        the adjustments to its CR to arrive at the haunt’s final CR (see CR
+        Modifiers for Haunts).</p><p><strong>Step 3—Determine Caster
+        Level</strong>: A haunt’s caster level is equal to its actual CR
+        score.</p><p><strong>Step 4—Determine Hit Points</strong>: A haunt’s hit
+        points are equal to twice its CR (or equal to its CR × 4.5 if the haunt
+        is persistent).</p><p><strong>Step 5—Calculate Attacks and Save
         DCs</strong>: A haunt’s attack modifier (if one is needed) is equal to
         its CR. If a haunt’s spell effect allows a saving throw to resist or
         negate the effect, the save DC is equal to 10 + the level of the spell +
@@ -179,12 +186,15 @@ pages:
   - _id: wFG8C4cGgb0WYwIh
     _key: '!journal.pages!LLIvEvZp2mWlJi72.wFG8C4cGgb0WYwIh'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789721141410
     name: CR Modifiers for Haunts
     sort: 500000
     text:
       content: >-
-        <h2>CR Modifiers of Haunts</h2><table><tbody><tr><td><p><strong>Feature
+        <p><strong>Source</strong>: @Source[GMG;pages=243],
+        @Source[OA;pages=231], @Source[PZO1135;pages=172]</p><h2>CR Modifiers of
+        Haunts</h2><table><tbody><tr><td><p><strong>Feature
         Type</strong></p></td><td><p><strong>CR
         Modifier</strong></p></td></tr><tr><td><p>Persistent</p></td><td><p>+2</p></td></tr><tr><td><p><strong>Notice
         DC</strong></p></td><td><p><strong>CR
@@ -208,11 +218,11 @@ pages:
         by Stealth*</p></td><td><p>-3</p></td></tr><tr><td><p>Triggered by
         touch</p></td><td><p>-2</p></td></tr></tbody></table><p>* The haunt
         makes a caster level check instead of a Perception check to notice
-        someone using Stealth.</p><hr /><p>While haunts can be complex
+        someone using Stealth.</p><hr><p>While haunts can be complex
         antagonists, they are versatile tools that are well suited to portray
         the drama and atmosphere of occult games. This section presents new
-        haunt rules and clarifications on previous rules. <br
-        /></p><h2>Additional Haunt
+        haunt rules and clarifications on previous rules. <br></p><h2>Additional
+        Haunt
         Elements</h2><table><tbody><tr><td><p><strong>Type</strong></p></td><td><p><strong>CR
         Modifier</strong></p></td></tr><tr><td><p>Belligerent (hit points equal
         to CR × 6 )</p></td><td><p>+3</p></td></tr><tr><td><p>Item-bound (bound
@@ -237,31 +247,37 @@ pages:
   - _id: ViD7x7D2AEIUp2dQ
     _key: '!journal.pages!LLIvEvZp2mWlJi72.ViD7x7D2AEIUp2dQ'
     _stats:
-      coreVersion: '13.346'
-    name: Beligerent
+      coreVersion: '14.368'
+      createdTime: 1789720278796
+    name: Belligerent
     sort: 700000
     text:
-      content: <div><p>The haunt's HP is equal to 6 x CR.</p></div>
+      content: >-
+        <div><p><strong>Source</strong>: @Source[OA;pages=231]</p><p>The haunt's
+        HP is equal to 6 x CR.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: GgK76mqrJm8iPitI
     _key: '!journal.pages!LLIvEvZp2mWlJi72.GgK76mqrJm8iPitI'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720329485
     name: Item-Bound
     sort: 800000
     text:
       content: >-
-        <div><p>This haunt is bound to an item.</p><p>Some haunts are tied to
-        special objects or creatures. Such haunts take normal damage from
-        positive energy, and follow the normal reset rules for haunts of their
-        type. @UUID[Compendium.pf1.spells.Item.sg3eq6xpsum65fgm]{Dispel evil}
-        can eject a haunting presence if the spell is cast quickly; the caster
-        must succeed at a caster level check with a DC equal to 10 + the haunt’s
-        CR + 1 for each month that the creature or object has been
+        <div><p><strong>Source</strong>:
+        @Source[OA;pages=228-229,231]</p><p>This haunt is bound to an
+        item.</p><p>Some haunts are tied to special objects or creatures. Such
+        haunts take normal damage from positive energy, and follow the normal
+        reset rules for haunts of their type.
+        @UUID[Compendium.pf1.spells.Item.sg3eq6xpsum65fgm]{Dispel evil} can
+        eject a haunting presence if the spell is cast quickly; the caster must
+        succeed at a caster level check with a DC equal to 10 + the haunt’s CR +
+        1 for each month that the creature or object has been
         possessed.</p><p>Bound haunts possess items when created, and gain
         mobility at the cost of having their tragic fates tied to physical
         objects that are more easily destroyed. These haunts spontaneously
@@ -275,151 +291,166 @@ pages:
         hardness and hit points.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: xRk4w3d0k9a3XfoR
     _key: '!journal.pages!LLIvEvZp2mWlJi72.xRk4w3d0k9a3XfoR'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720336055
     name: Chained
     sort: 900000
     text:
       content: >-
-        <div><p>This haunt is bound to a ghost.</p><p>Some haunts are
-        intrinsically connected with incorporeal undead entities (most commonly
-        ghosts) and manifest as displays of the associated creatures’ fractured
-        psyches. Chained haunts can be destroyed only by bringing final rest to
-        their connected entities. Chained haunts can be used to illustrate and
-        emphasize a ghost’s tragic story. For example, a series of chained
-        haunts could be spread across the site of a ruined mansion: while the
-        linked creature—a ghost— dwells in the attic where it was murdered, a
-        downstairs bedroom might manifest a bleeding walls haunt to emphasize
-        the scene of a tragic loss pertinent to the ghost’s history; a demanding
-        dead haunt might cause a trespasser to dig up a shallow grave in the
-        garden where the ghost’s corpse is buried; and the murder weapon might
-        roam the halls of the mansion, manifesting as a malignant weapon
-        haunt.</p></div>
+        <div><p><strong>Source</strong>:
+        @Source[OA;pages=229-230,231]</p><p>This haunt is bound to a
+        ghost.</p><p>Some haunts are intrinsically connected with incorporeal
+        undead entities (most commonly ghosts) and manifest as displays of the
+        associated creatures’ fractured psyches. Chained haunts can be destroyed
+        only by bringing final rest to their connected entities. Chained haunts
+        can be used to illustrate and emphasize a ghost’s tragic story. For
+        example, a series of chained haunts could be spread across the site of a
+        ruined mansion: while the linked creature—a ghost— dwells in the attic
+        where it was murdered, a downstairs bedroom might manifest a bleeding
+        walls haunt to emphasize the scene of a tragic loss pertinent to the
+        ghost’s history; a demanding dead haunt might cause a trespasser to dig
+        up a shallow grave in the garden where the ghost’s corpse is buried; and
+        the murder weapon might roam the halls of the mansion, manifesting as a
+        malignant weapon haunt.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: FeZDtjPSyxxqtvSP
     _key: '!journal.pages!LLIvEvZp2mWlJi72.FeZDtjPSyxxqtvSP'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720411364
     name: Elusive
     sort: 1000000
     text:
       content: >-
-        <div><p><span id="MainContent_DetailedOutput">A typical haunt can be
-        harmed within the area of its manifestation, but an elusive haunt’s
-        source is in a separate location. An elusive haunt can be damaged only
-        at its source, and can manifest far away from that source, up to 100
-        feet per point of CR. The elusive element typically increases a haunt’s
-        CR by 1. If the haunt is also persistent, the elusive property increases
-        the haunt’s CR by 2.</span></p></div>
+        <div><p><strong>Source</strong>: @Source[PZO1135;pages=172]</p><p><span
+        id="MainContent_DetailedOutput">A typical haunt can be harmed within the
+        area of its manifestation, but an elusive haunt’s source is in a
+        separate location. An elusive haunt can be damaged only at its source,
+        and can manifest far away from that source, up to 100 feet per point of
+        CR. The elusive element typically increases a haunt’s CR by 1. If the
+        haunt is also persistent, the elusive property increases the haunt’s CR
+        by 2.</span></p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: gOUBR4eNOqKZrQbe
     _key: '!journal.pages!LLIvEvZp2mWlJi72.gOUBR4eNOqKZrQbe'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720402699
     name: Fast
     sort: 1100000
     text:
       content: >-
-        <div><p>This haunt manifests at initiative rank 20, instead of
-        10.</p></div>
+        <div><p><strong>Source</strong>: @Source[OA;pages=231]</p><p>This haunt
+        manifests at initiative rank 20, instead of 10.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 70TeCwEEWNTqet9j
     _key: '!journal.pages!LLIvEvZp2mWlJi72.70TeCwEEWNTqet9j'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720398331
     name: Free-roaming
     sort: 1200000
     text:
       content: >-
-        <div><p>This haunt gains the ability to move with a fly speed of 10 feet
-        and good maneuverability.</p></div>
+        <div><p><strong>Source</strong>: @Source[OA;pages=231]</p><p>This haunt
+        gains the ability to move with a fly speed of 10 feet and good
+        maneuverability.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: 7bujYFyTIngbWcC7
     _key: '!journal.pages!LLIvEvZp2mWlJi72.7bujYFyTIngbWcC7'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720394085
     name: Increased Area
     sort: 1300000
     text:
       content: >-
-        <div><p>The haunt's area doubles, normally becoming up to 10 feet per
-        CR.</p></div>
+        <div><p><strong>Source</strong>: @Source[OA;pages=231]</p><p>The haunt's
+        area doubles, normally becoming up to 10 feet per CR.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: LBvgVviZKigP49TT
     _key: '!journal.pages!LLIvEvZp2mWlJi72.LBvgVviZKigP49TT'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720389744
     name: Latent
     sort: 1400000
     text:
       content: >-
-        <div><p><span id="MainContent_DetailedOutput">A latent haunt’s effects
-        are subtle and come into effect only if a creature who fails a save
-        against the haunt fulfills a particular condition, such as visiting a
-        certain location or performing a specific action. For example, a latent
-        haunt may rest among the graves of victims of a serial killer, and only
-        demonstrate its effects if the affected creature enters the killer’s
-        manor. Latent haunts affecting a creature treat that creature as their
-        source, and can be detected and damaged by any means that would detect
-        or damage the haunt. A latent haunt works best if the DC of the skill
-        check to notice it is unusually high for its CR.</span></p></div>
+        <div><p><strong>Source</strong>: @Source[PZO1135;pages=172]</p><p><span
+        id="MainContent_DetailedOutput">A latent haunt’s effects are subtle and
+        come into effect only if a creature who fails a save against the haunt
+        fulfills a particular condition, such as visiting a certain location or
+        performing a specific action. For example, a latent haunt may rest among
+        the graves of victims of a serial killer, and only demonstrate its
+        effects if the affected creature enters the killer’s manor. Latent
+        haunts affecting a creature treat that creature as their source, and can
+        be detected and damaged by any means that would detect or damage the
+        haunt. A latent haunt works best if the DC of the skill check to notice
+        it is unusually high for its CR.</span></p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: UJplPnsAXORwc0wG
     _key: '!journal.pages!LLIvEvZp2mWlJi72.UJplPnsAXORwc0wG'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720385382
     name: Persistent
     sort: 1500000
     text:
       content: >-
-        <div><p><span id="MainContent_DetailedOutput">Some haunts are
-        persistent, and their immediate effects continue beyond the surprise
-        round into actual full rounds. Persistent haunts continue to trigger
-        their haunt effects once per round on their initiative rank until
-        destroyed or they no longer have a target.</span></p></div>
+        <p><strong>Source</strong>: @Source[GMG;pages=242,243]</p><p><span
+        id="MainContent_DetailedOutput">Some haunts are persistent, and their
+        immediate effects continue beyond the surprise round into actual full
+        rounds. Persistent haunts continue to trigger their haunt effects once
+        per round on their initiative rank until destroyed or they no longer
+        have a target.</span></p><p>Persistent haunt hit points are equal to
+        it's CR × 4.5 (round fractions down)</p>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: POoYy22lWnkNtlrG
     _key: '!journal.pages!LLIvEvZp2mWlJi72.POoYy22lWnkNtlrG'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720380958
     name: Possessing
     sort: 1600000
     text:
       content: >-
-        <div><p>This haunt is bound to a creature.</p><p><span
+        <div><p><strong>Source</strong>: @Source[OA;pages=228,231]</p><p>This
+        haunt is bound to a creature.</p><p><span
         id="MainContent_DetailedOutput">Malevolent spirits may similarly haunt
         creatures rather than items, following the subjects wherever they go and
         causing strange occurrences and poltergeist-like activity around the
@@ -437,88 +468,98 @@ pages:
         appropriate for the haunt.</span></p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: bt61t3hOagcnoXzF
     _key: '!journal.pages!LLIvEvZp2mWlJi72.bt61t3hOagcnoXzF'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720371585
     name: Spiteful
     sort: 1700000
     text:
-      content: <div><p>The haunt's caster level and save DCs increase by 2.</p></div>
+      content: >-
+        <div><p><strong>Source</strong>: @Source[OA;pages=231]</p><p>The haunt's
+        caster level and save DCs increase by 2.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: NQsW2HGccyOeVFt0
     _key: '!journal.pages!LLIvEvZp2mWlJi72.NQsW2HGccyOeVFt0'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720366797
     name: Tenacious
     sort: 1800000
     text:
       content: >-
-        <div><p><span id="MainContent_DetailedOutput">A tenacious haunt clings
-        desperately to its existence. When the haunt is required to attempt a
-        saving throw, instead of automatically failing, it can attempt a saving
-        throw with a bonus equal to 2 + its CR.</span></p></div>
+        <div><p><strong>Source</strong>: @Source[PZO1135;pages=172]</p><p><span
+        id="MainContent_DetailedOutput">A tenacious haunt clings desperately to
+        its existence. When the haunt is required to attempt a saving throw,
+        instead of automatically failing, it can attempt a saving throw with a
+        bonus equal to 2 + its CR.</span></p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: F9mLugVUBaIUtU0g
     _key: '!journal.pages!LLIvEvZp2mWlJi72.F9mLugVUBaIUtU0g'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720362301
     name: Unyielding
     sort: 1900000
     text:
       content: >-
-        <div><p><span id="MainContent_DetailedOutput">An unyielding haunt has
-        all of the properties of a tenacious haunt, except when it succeeds at a
-        saving throw against a spell or effect that would normally deal it
-        damage, it instead takes no damage.</span></p></div>
+        <div><p><strong>Source</strong>: @Source[PZO1135;pages=172]</p><p><span
+        id="MainContent_DetailedOutput">An unyielding haunt has all of the
+        properties of a tenacious haunt, except when it succeeds at a saving
+        throw against a spell or effect that would normally deal it damage, it
+        instead takes no damage.</span></p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: eEur8JYjiDBCcpv6
     _key: '!journal.pages!LLIvEvZp2mWlJi72.eEur8JYjiDBCcpv6'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720358513
     name: Vaporous
     sort: 2000000
     text:
       content: >-
-        <div><p>The haunt's AC becomes 10 + its CR, and it gains the incorporeal
-        quality.</p></div>
+        <div><p><strong>Source</strong>: @Source[OA;pages=231]</p><p>The haunt's
+        AC becomes 10 + its CR, and it gains the incorporeal quality.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
   - _id: wo4WlQIj0hd4zYgn
     _key: '!journal.pages!LLIvEvZp2mWlJi72.wo4WlQIj0hd4zYgn'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789720353994
     name: Variant
     sort: 2100000
     text:
       content: >-
-        <div><p>Haunts that are not tied to undeath are not vulnerable to
-        positive energy, and cannot be detected with spells such as
+        <div><p><strong>Source</strong>: @Source[PZO1135;pages=172]</p><p>Haunts
+        that are not tied to undeath are not vulnerable to positive energy, and
+        cannot be detected with spells such as
         @UUID[Compendium.pf1.spells.Item.aa0w7tk852iqn3ni]{detect undead} or
         evaded with spells such as
         @UUID[Compendium.pf1.spells.Item.rekl0ikgnorz60jc]{hide from undead}.
         They have their own sets of vulnerabilities and defenses.</p></div>
       format: 1
     title:
-      level: 1
+      level: 2
       show: true
     type: text
 sort: 0

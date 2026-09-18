@@ -8,7 +8,8 @@ pages:
   - _id: mTkj156p3HIRVBEd
     _key: '!journal.pages!rZv6gghP92T1cEDy.mTkj156p3HIRVBEd'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789740828430
     name: Technological Hazards
     sort: 100000
     text:
@@ -142,7 +143,8 @@ pages:
   - _id: 605z6x691P00ERMn
     _key: '!journal.pages!rZv6gghP92T1cEDy.605z6x691P00ERMn'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789740828433
     name: Technological Equipment
     sort: 400000
     text:
@@ -340,7 +342,8 @@ pages:
   - _id: rBQLN2IKx8quRrOw
     _key: '!journal.pages!rZv6gghP92T1cEDy.rBQLN2IKx8quRrOw'
     _stats:
-      coreVersion: '13.346'
+      coreVersion: '14.368'
+      createdTime: 1789740828436
     name: Artificial Intelligences
     sort: 500000
     text:
