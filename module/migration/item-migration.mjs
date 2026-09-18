@@ -134,6 +134,7 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   _migrateContextNotes(itemData, systemUpdate, { legacy });
   _migrateNotes(itemData, systemUpdate, { legacy });
   _migrateProficiencies(itemData, systemUpdate);
+  if (legacy) _migrateLegacyIds(itemData, systemUpdate);
 
   if (item.type === "loot" && item.system.subType === "ammo") {
     _migrateLootToAmmo(itemData, updateData, systemUpdate);
@@ -589,6 +590,29 @@ function _migrateProficiencies(itemData, systemUpdate) {
       "system.weaponProf",
       wprof.map((p) => wprofmap[p] || p),
     );
+  }
+}
+
+/**
+ * Migrate class skills and other misc legacy ID holders.
+ *
+ * @param itemData
+ * @param systemUpdate
+ * @since PF1 vNEXT
+ */
+function _migrateLegacyIds(itemData, systemUpdate) {
+  if (!itemData.system.classSkills?.length) return;
+
+  let updatedCS = false;
+  const newClassSkills = [];
+  for (const cs of itemData.system.classSkills) {
+    const newCS = pf1.utils.compat.getSkillId(cs, { warn: false });
+    if (newCS !== cs) updatedCS = true;
+    newClassSkills.push(newCS);
+  }
+
+  if (updatedCS) {
+    systemUpdate.classSkills = newClassSkills;
   }
 }
 
