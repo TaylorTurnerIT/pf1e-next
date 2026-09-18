@@ -16,7 +16,8 @@
       "Expansion": {
         "burst": "Esplosione",
         "emanation": "Emanazione",
-        "spread": "Propagazione"
+        "spread": "Propagazione",
+        "Label": "Espansione"
       },
       "Origin": {
         "Label": "Origine",
@@ -33,6 +34,14 @@
       "Custom": {
         "Color": "Colore Personalizzato",
         "Texture": "Texture Personalizzata"
+      },
+      "Shape": "Forma",
+      "Types": {
+        "circle": "Cerchio",
+        "cone": "Cono",
+        "rectangle": "Rettangolo",
+        "ray": "Raggio",
+        "line": "Linea"
       }
     },
     "AttackRollBonus": "Bonus al Tiro per Colpire",
@@ -553,7 +562,9 @@
       "NewFeatures": "Nuovi Privilegi di Classe"
     },
     "Info": {
-      "NotFunctioning": "Il sistema (al momento) non usa questa funzionalità"
+      "NotFunctioning": "Il sistema (al momento) non usa questa funzionalità",
+      "NonfunctionalTemplateTexture": "Foundry non supporta più template texturizzati.",
+      "PartialFunction": "Il sistema non sfrutta appieno questa funzionalità."
     },
     "Defense": "Difesa",
     "Application": {
@@ -636,8 +647,8 @@
             "nearest": "Più vicino"
           },
           "Continuity": {
-            "Label": "Continuità Salute",
-            "Hint": "La salute può essere calcolata in modo discreto o continuo. La salute discreta viene arrotondata a ogni livello, il che significa che le creature riceveranno una quantità stabile di salute per ogni DV. La salute continua viene arrotondata dopo che ogni fonte di DV è stata valutata, il che significa che le creature riceveranno una quantità fluttuante di salute per ogni DV.",
+            "Label": "Continuo",
+            "Hint": "La salute viene arrotondata dopo che ogni fonte di dado vita è stata valutata nel suo complesso, il che significa che le creature riceveranno una quantità di salute variabile per ogni dado vita. Se disabilitato, la salute viene arrotondata singolarmente a ogni livello, il che significa che le creature riceveranno una quantità di salute stabile per ogni dado vita.",
             "continuous": "Continua",
             "discrete": "Discreta"
           },
@@ -645,7 +656,8 @@
             "Label": "Calcola",
             "auto": "Auto",
             "manual": "Manuale"
-          }
+          },
+          "AdditionalConfig": "Opzioni aggiuntive salute"
         },
         "Performance": {
           "Title": "Configurazione delle prestazioni",
@@ -654,7 +666,7 @@
           "Options": {
             "reachLimit": {
               "Label": "Limite evidenziazione Portata",
-              "Hint": "LViene disegnata la portata massima in quadrati evidenziati. Il valore predefinito è 60 (300 piedi). Il primo incremento è visualizzato completamente indipendentemente da questa impostazione. I valori inferiori a 10 disattivano completamente l'evidenziazione della portata."
+              "Hint": "Viene disegnata la portata massima in quadrati evidenziati. Il valore predefinito è 60 (300 piedi). Il primo incremento è visualizzato completamente indipendentemente da questa impostazione. I valori inferiori a 10 disattivano completamente l'evidenziazione della portata."
             }
           }
         },
@@ -663,9 +675,49 @@
           "Hint": "Configura il filtro sorgente predefinito per il browser del compendio.",
           "Reset": "Salva le modifiche per confermare il ripristino.",
           "Title": "Configurazione della sorgente",
-          "ToggleAll": "Attiva/disattiva tutto"
+          "ToggleAll": "Attiva/disattiva tutto",
+          "NoMatches": "La ricerca non ha trovato corrispondenze.",
+          "DefaultHint": "Senza filtri definiti, tutte le sorgenti sono consentite."
         },
-        "ResetConfirm": "Ripristina i valori predefiniti di {title}, salva per confermare."
+        "ResetConfirm": "Salva le modifiche per confermare reset.",
+        "UX": {
+          "Title": "Esperienza d'uso",
+          "Button": "Esperienza d'uso",
+          "Hint": "Regola le impostazioni dell'esperienza utente.",
+          "Groups": {
+            "actions": "Azioni",
+            "prompts": "Prompts",
+            "chat": "Chat",
+            "misc": "Miscellanea"
+          }
+        },
+        "Rules": {
+          "Title": "Regole",
+          "Button": "Regole",
+          "Hint": "Modifica le regole applicate.",
+          "Groups": {
+            "optional": "Azioni",
+            "interpretations": "Interpretazioni",
+            "homebrew": "Homebrew"
+          }
+        },
+        "Campaign": {
+          "Title": "Configurazione di Pathfinder",
+          "PostSetup": "Sono disponibili più opzioni e alcune con maggiore granulosità di controllo e descrizioni più dettagliate tramite le impostazioni di sistema.",
+          "Description": "Configurazione rapida del primo lancio del sistema.",
+          "Basics": "Configurazioni di Base",
+          "Optional": "Regole Opzionali",
+          "Transparency": "Trasparenza",
+          "HouseRules": "Regole della Casa",
+          "Health": {
+            "PC": "Salute PG",
+            "NPC": "Salute PNG",
+            "max": "Massimizzato",
+            "avg": "Media",
+            "manual": "Lanci Manuali"
+          },
+          "Dismiss": "Scarta"
+        }
       },
       "Changelog": {
         "DontShowAgain": "Non mostrare il changelog dopo gli aggiornamenti di sistema",
@@ -681,11 +733,15 @@
         "DRTitle": "Selezione della Riduzione Danno",
         "ERTitle": "Selezione Resistenza Energia",
         "DamageAmount": "Quantità",
-        "Bypassed": "Bypassato da"
+        "Bypassed": "Bypassato da",
+        "NoTypes": "Nessun Tipo",
+        "TypePlaceholder": "Inserisci Tipo",
+        "DRHint": "Tipi di danno individuali che superano questa riduzione",
+        "CustomHint": "Tipo Personalizzato"
       },
       "PartyRest": {
         "Watches": {
-          "NoneHint": "Nessuno sta facendo la guardia.",
+          "NoneHint": "Nessuno fa la guardia.",
           "PerShift": "Ore per turno",
           "None": "No guardie",
           "Length": "Durata turno di guardia",
@@ -808,7 +864,8 @@
       },
       "DocumentSelector": {
         "Title": "Selettore Documento",
-        "None": "Nessuno"
+        "None": "Nessuno",
+        "SelectedCount": "{count} di {max} selezioni."
       },
       "Damage": {
         "Instances": "Istanze",
@@ -880,6 +937,55 @@
           "AnyActor": "Generico (qualsiasi attore)",
           "SelectedTokens": "Tutti i selezionati"
         }
+      },
+      "ContextNoteEditor": {
+        "Label": "Editor Note Contestuali"
+      },
+      "AlignmentChangeEditor": {
+        "Title": "Modifica cambio di allineamento",
+        "Type": {
+          "Label": "Tipo",
+          "Options": {
+            "none": "Nessun Cambiamento",
+            "absolute": "Assoluto",
+            "relative": "Relativo"
+          }
+        },
+        "NewAlignment": {
+          "Label": "Nuovo Allineamneto"
+        },
+        "StepSize": {
+          "Label": "Dimensione Passo",
+          "Options": {
+            "1": "Un Passo",
+            "2": "Due Passi"
+          }
+        },
+        "Towards": {
+          "Label": "Verso"
+        },
+        "ShiftedBy": {
+          "1": "1 Passo verso {value}",
+          "2": "2 Passi verso {value}"
+        }
+      },
+      "SpellbookManager": {
+        "Title": "Gestore Libri degli Incantesimi",
+        "SpellCount": "{count} incantesimo(i)",
+        "DeleteBook": "Elimina Libro: {name}",
+        "DeleteConfirm": "Sei sicuro di voler cancellare questo libro degli incantesimi?",
+        "DeleteSideEffects": "Questo eliminerà anche {count} incantesimo(i).",
+        "NoSpellbooks": "Nessun Libro degli Incantesimi."
+      },
+      "TokenSelector": {
+        "Title": "Selettore Token",
+        "Section": {
+          "Allies": "Alleati",
+          "Enemies": "Nemici",
+          "Neutral": "Neutrali",
+          "Secret": "Segreti",
+          "Other": "Altri"
+        }
       }
     },
     "Bright": "Intensa",
@@ -934,7 +1040,7 @@
         "Message": "Messaggio"
       },
       "Compendium": {
-        "Progress": "Migrazione Compendi: <b>{pack}</b> [{count} document(s)]",
+        "Progress": "Migrazione Compendi: <b>{pack}</b> [{processed} / {count} documento(i)]",
         "Server": "Chiamata di migrazione lato server <b>{pack}</b> [{count} document(s)]",
         "Fetching": "Recupero del contenuto del compendio: <b>{pack}</b> [{count} document(s)]"
       },
@@ -945,6 +1051,10 @@
       },
       "Scene": {
         "Tokens": "Migrazione della scena: <b>{scene}</b> [{count} tokens]"
+      },
+      "Verb": "Migrazione",
+      "Warnings": {
+        "NeedCommit": "Serve la migrazione! Rilevate migrazioni soft fragili, esegui la migrazione corretta per effettuarle il compilamento."
       }
     },
     "StaticSize": "Statistiche Taglia",
@@ -1124,7 +1234,7 @@
     "TakeX": "Prendi {number}",
     "ModifierOnly": "Solo Modificatore",
     "DeleteChildLinks": "Anche i seguenti elementi verranno eliminati a causa dei collegamenti figlio o altre associazioni",
-    "TotalItemValue": "Valore Tot. Oggetti: {gp} mo, {sp} ma, {cp} mr",
+    "TotalItemValue": "Valore Tot. Oggetti: {currencies}",
     "Subtypes": {
       "Item": {
         "attack": {
@@ -1257,7 +1367,7 @@
           },
           "misc": {
             "one": "Altro",
-            "many": "Altri"
+            "many": "Vari"
           }
         },
         "class": {
@@ -1416,8 +1526,8 @@
         "Value": "Valore del Contenuto",
         "Take": "Prendi dal Contenitore"
       },
-      "TotalValue": "Valore Tot.: {gp} mo, {sp} ma, {cp} mr",
-      "SellValue": "Val. Vendita: {gp} mo, {sp} ma, {cp} mr"
+      "TotalValue": "Valore Tot.: {currencies}",
+      "SellValue": "Val. Vendita: {currencies}"
     },
     "StartingWealth": "Ricchezza Iniziale",
     "DamageTypeCategory": {
@@ -1486,7 +1596,8 @@
           "Label": "Permanente"
         },
         "combat": {
-          "Short": "Fine del combattimento"
+          "Short": "Combattimento",
+          "Label": "Fine del Combattimento"
         }
       },
       "Format": "{value} {unit}",
@@ -1562,7 +1673,21 @@
       "Filter": {
         "ActorType": "Tipo Attore"
       },
-      "Title": "Browser Compendio: {type}"
+      "Title": "Browser Compendio: {type}",
+      "Browse": "Sfoglia",
+      "Cache": {
+        "LockedTitle": "Compendi bloccati",
+        "LockedPrompt": "Alcuni pacchetti sono bloccati; Sbloccarli automaticamente?",
+        "Regenerate": "Rigenerazione della cache",
+        "Collecting": "Raccolta dati della cache da {count} pacchetto(i)...",
+        "Recording": "Registrazione della cache del compendio...",
+        "NoCache": "Generazione della cache abortita, niente da registrare.",
+        "Complete": "Generazione della cache per sfogliare {compendium} completata!"
+      },
+      "Settings": {
+        "ViewMode": "Visualizzazione Browser del Compendio",
+        "ViewModeHint": "Modalità di visualizzazione predefinita per i browser compendium."
+      }
     },
     "WeaponProperty": {
       "Thrown": "Da Lancio",
@@ -1619,7 +1744,12 @@
       "haste": "Velocità",
       "pointBlankShot": "Tiro Ravvicinato",
       "rapidShot": "Tiro Rapido",
-      "manyshot": "Tiro Multiplo"
+      "manyshot": "Tiro Multiplo",
+      "weaponFinesse": "Arma Accurata",
+      "doubleSlice": "Doppio Taglio",
+      "powerAttack": "Attacco Poderoso",
+      "piranhaStrike": "Colpo del Piranha",
+      "deadlyAim": "Mira Letale"
     },
     "Error": {
       "NoInitOnDuplicateCombatant": "Non è stato possibile determinare per quale combattente lanciare l'iniziativa.",
@@ -1628,7 +1758,7 @@
       "NoItemPermission": "Non sei autorizzato a modificare questo elemento.",
       "TooManyConditionSources": "Troppe fonti di condizioni da modificare.",
       "ItemNoOwner": "Questo elemento non ha proprietari",
-      "SpellbookExists": "Libro di incantesimi già esistente",
+      "SpellbookExists": "Libro Incantesimi\"{book}\" già esistente",
       "CommandParse": "Impossibile eseguire il comando chat.",
       "NoMacroID": "Non è stata trovata alcuna macro con id '{id}'",
       "EmptySkillTag": "Tag dell'Abilità non può essere vuoto",
@@ -1646,14 +1776,16 @@
       "NoSave": "Tiro salvezza fallito. L'attore non lo supporta?",
       "UUIDNotFound": "UUID \"{uuid}\" non ha portato a nulla di rilevante.",
       "InvalidIdentifier": "L'identificativo \"{id}\" non è valido.",
-      "InvalidTextDrop": "Nessun contenuto valido nei dati di rilascio."
+      "InvalidTextDrop": "Nessun contenuto valido nei dati di rilascio.",
+      "NoActionUse": "Non si possono usare oggetti senza azioni!",
+      "NoSelfContainment": "Non si può inserire un oggetto dentro se stesso."
     },
     "Activation": {
       "Label": "Attivazione",
       "Types": {
         "passive": {
           "one": "Passiva",
-          "many": "Passive"
+          "many": "Passiva"
         },
         "free": {
           "one": "Gratuita",
@@ -1748,7 +1880,7 @@
       "NoItemOnActor": "L'attore \"{actor}\" non ha alcun elemento \"{item}\"",
       "NoActionInItem": "L'elemento \"{item}\" non ha alcuna azione \"{action}\"",
       "ImmuneToCondition": "{name} è immune alla condizione {condition}.",
-      "CannotCreateChargeLink2": "Impossibile far sì che {target} erediti Cariche da {source}, perché {target} sta già ereditando da {deeptarget}",
+      "CannotCreateChargeLink2": "Impossibile far ereditare le cariche da {source} a {target}, perché {source} eredita da {deeptarget}",
       "LinkOwnerMismatch": "Impossibile creare un collegamento su un elemento con un proprietario diverso.",
       "LinkOnlyUnowned": "Non è possibile collegare gli elementi posseduti.",
       "NoMultiLink": "Non è possibile collegare lo stesso elemento più volte.",
@@ -1764,7 +1896,9 @@
       "SortIntoItself": "Non può ordinarsi in se stesso.",
       "InvalidSort": "Impossibile determinare la posizione di ordinamento.",
       "CannotSelfLink": "Impossibile collegare l'elemento a se stesso.",
-      "InvalidFormula": "Formula non valida"
+      "InvalidFormula": "Formula non valida",
+      "BrokenChargeLink": "Collegamento di carica a \"{resource}\" rotto.",
+      "PartialContainedItemData": "Attendere che vengano recuperate le informazioni complete sull'oggetto..."
     },
     "Sense": {
       "tremorsense": "Percezione Tellurica",
@@ -1787,7 +1921,7 @@
       "Implantation": "Impianti",
       "Install": "Installa CD",
       "Slots": {
-        "none": "Nessuno",
+        "none": "Senza Slot",
         "arm": "Braccia",
         "body": "Corpo",
         "brain": "Cervello",
@@ -1860,7 +1994,9 @@
         "SpellPoints": "Usa Punti Incantesimo",
         "DomainSlots": "Slot di Dominio/Scuola",
         "DomainSlotsHint": "Numero di slot bonus che gli incantesimi di Dominio/Scuola hanno per ciascun livello di incantesimo.",
-        "AbilityBonus": "Slot Incantesimi Bonus"
+        "AbilityBonus": "Slot Incantesimi Bonus",
+        "CustomAllLevels": "Bonus Personalizzato (Tutti i livelli)",
+        "RestrictedSchools": "Scuole Riservate"
       }
     },
     "LoadingItemsFromIndexes": "Caricamento di {items} elementi da {indexes} indici…",
@@ -1945,7 +2081,7 @@
       "vegepygmy": "Vegepygmy",
       "vudrani": "Vudrani",
       "yaddithian": "Yaddithian",
-      "reptoid": "Rettile",
+      "reptoid": "Rettiloide",
       "shadowtongue": "Lingua Ombra",
       "boggard": "Boggard",
       "polyglot": "Poliglotta",
@@ -2047,14 +2183,18 @@
         "fireForgedSteel": "Acciaio Forgiato per il Fuoco",
         "mithral": "Mithral",
         "frostForgedSteel": "Acciaio Forgiato per il Ghiaccio",
-        "glass": "Vetro"
+        "glass": "Vetro",
+        "blightburn": "Blightburn",
+        "pyreSteel": "Acciaio Pira"
       },
       "Label": "Materiali",
       "Base": "Materiale Base",
       "NormalOverride": "Sostituzione Materiale",
       "Addon": "Componenti Aggiuntivi",
       "AddonOverride": "Sostituzione Componenti Aggiuntivi",
-      "Normal": "Materiale"
+      "Normal": "Materiale",
+      "NoAddons": "Add-ons non disponibili.",
+      "CountsAs": "Conta come"
     },
     "Movement": {
       "Mode": {
@@ -2103,11 +2243,11 @@
       "venerable": "Venerabile"
     },
     "StackDetails": {
-      "Total": "Totale: {value}",
-      "Contents": "Contenuto: {value}",
-      "Base": "Base: {value}",
-      "Stack": "Pila: {value}",
-      "PerItem": "Per oggetto: {value}"
+      "Total": "Totale",
+      "Contents": "Contenuto",
+      "Base": "Base",
+      "Stack": "Pila",
+      "PerItem": "Per elemento"
     },
     "Precision": "Precisione",
     "Tiebreaker": "Spareggio",
@@ -2386,7 +2526,7 @@
     "Cursed": "Maledetto",
     "SecondaryAttackModifier": "Modificatore Attacco Secondario",
     "BaseTypes": {
-      "Description": "Per talenti che funzionano su un tipo specifico come Arma Focalizzata o Competenza in un'arma specifica (come competenze nelle armi esotiche), oppure quando il nome dell'oggetto si discosta dalla sua base.<p>Ad esempio, la Lama del Fato ha tipo base Pugnale.",
+      "Description": "<p>Per talenti che funzionano su un tipo specifico come Arma Focalizzata o Competenza in un'arma specifica (come competenze nelle armi esotiche), oppure quando il nome dell'oggetto si discosta dalla sua base.<p>Ad esempio, la Lama del Fato ha tipo base Pugnale.",
       "Label": "Tipi Equipaggiamento Base"
     },
     "SETTINGS": {
@@ -2415,9 +2555,9 @@
       },
       "NoManeuvers": "Nessuna Manovra",
       "VariantRules": {
-        "BackgroundSkills": "Usa Abilità di Background",
+        "BackgroundSkills": "Abilità di Background",
         "BackgroundSkillsHint": "Utilizzare il set di regole opzionale Abilità di Background",
-        "FractionalBaseBonuses": "Usa Bonus Base Frazionari",
+        "FractionalBaseBonuses": "Bonus Base Frazionari",
         "FractionalBaseBonusesHint": "Utilizzare il set di regole opzionale Bonus Base Frazionari"
       },
       "Token": {
@@ -2446,11 +2586,13 @@
         "AltReachHint": "Nasconde gli angoli esterni dalle misurazioni della portata di 10 piedi",
         "NPCProficiencies": "Competenze PNG",
         "NPCProficienciesHint": "Anche gli attori PNG usano le competenze. Con questa funzione disabilitata (default), sono considerati competenti in tutto ciò che hanno, come da RAW.",
-        "SpellPointCostHint": "Il costo predefinito dei punti magia impostato sugli incantesimi, se non configurati sui singoli incantesimo."
+        "SpellPointCostHint": "Il costo predefinito dei punti magia impostato sugli incantesimi, se non configurati sui singoli incantesimo.",
+        "EitR": "Elefante nella Stanza",
+        "EitRHint": "Conferisce determinati talenti, come Attacco Poderoso, Arma Accurata e altri, a tutti i personaggi senza l'uso di talenti."
       },
       "Chat": {
         "ObscureInlineRolls": "Offusca Tiri",
-        "ObscureSaveDCs": "Oscura le CD",
+        "ObscureSaveDCs": "Offusca le CD",
         "ObscureSaveDCsHint": "Nascondi i valori di CD dalle schede chat dei giocatori.",
         "AutoCollapse": "Comprimi le schede degli oggetti nella chat",
         "HideButtons": "Nascondi i Bottoni delle schede Chat",
@@ -2460,7 +2602,9 @@
         "ClearTargetsHint": "Determina se rimuovere tutti i target dopo un tiro di attacco.",
         "ObscureInlineRollsHint": "Nascondi i bonus e i dettagli del tiro a coloro che non hanno almeno il permesso di osservatore.",
         "HideButtonsHint": "determina se nascondere i pulsanti delle schede chat, come quelli che si trovano sui tiri di attacco.",
-        "AutoCollapseHint": "Riduci automaticamente le descrizioni degli oggetti nella chat"
+        "AutoCollapseHint": "Comprimi automaticamente le descrizioni delle schede degli oggetti nella chat.",
+        "KeepHeader": "Mantieni l'intestazione dell'elemento",
+        "KeepHeaderHint": "Se abilitata, le schede della chat mantengono l'intestazione quando vengono compresse. Se disabilitata, tutto viene rimosso quando vengono compresse."
       },
       "Units": {
         "System": "Sistema di unità",
@@ -2483,7 +2627,7 @@
         "AnyPermission": "Qualsiasi, Trasparenza Piena"
       },
       "DualHealDefault": "Doppia Cura per impostazione predefinita",
-      "DualHealDefaultHint": "Cura sia i punti ferita che i danni non letali quando si curano i punti ferita, come da regola per cui la magia e le abilità curano entrambi quando vengono curati i punti ferita normali (e pertanto il riposo non è influenzato).",
+      "DualHealDefaultHint": "Quando si curano i punti ferita, vengono ripristinati sia i punti ferita che i danni non letali, secondo la regola che prevede che magia e caratteristiche curino entrambi quando vengono curati i punti ferita normali (e pertanto il riposo non ne risente).",
       "OverlandVariant": {
         "Hint": "Variante del calcolo della velocità via terra con distanze metriche.",
         "Label": "Variante di velocità sulla terra",
@@ -2503,6 +2647,20 @@
       "RevisedActionEconomy": {
         "Name": "Gestione Azioni Rivisitata",
         "Hint": "Determina se utilizzare il set di regole opzionale della Gestione Riveduta delle Azioni (Unchained Action Economy)."
+      },
+      "RulesAsInterpreted": {
+        "ArmorMultiplierToWeapons": "Moltiplicatore dell'armatura per le armi",
+        "ArmorMultiplierToWeaponsHint": "Utilizza moltiplicatori di peso e costo dell'armatura con le armi."
+      },
+      "SkipDialogs": {
+        "Action": "Salta le richieste di azione",
+        "ActionHint": "Salta le richieste di azione. Maiusc+clic inverte sempre questo comportamento.",
+        "Roll": "Salta le richieste di Prove",
+        "RollHint": "Salta le richieste di Prove (caratteristica, tiri salvezza, iniziativa, ecc.). Maiusc+clic inverte sempre questo comportamento.",
+        "ApplyDamage": "Salta le richieste di applicazione del danno",
+        "ApplyDamageHint": "Salta la finestra di dialogo di configurazione dei danni, applicando il valore così com'è. Maiusc+clic inverte sempre questo comportamento.",
+        "Destructive": "Salta i prompt Distruzione",
+        "DestructiveHint": "Salta le richieste di conferma distruzione (come quelle relative alla rimozione di elementi). Maiusc+clic inverte sempre questo comportamento."
       }
     },
     "MaxAbilityHint": "Modificatore massimo del punteggio di caratteristica consentito. Limite applicato prima del moltiplicatore. Illimitato se non definito.",
@@ -2626,7 +2784,7 @@
         },
         "ItemsDetails": {
           "Title": "Dettagli e Opzioni Elemento",
-          "Content": "Puoi passare il mouse su ciascuna icona nell'intestazione del gruppo (<i class='icon-pf text-icon icon-inventory-slot'></i>, <i class='icon-pf text-icon icon-gears'></i>, <i class='icon-pf text-icon icon-weight'></i>, <i class='icon-pf text-icon icon-magnifying-glass'></i>, ...) per trovare maggiori informazioni sul loro significato."
+          "Content": "È possibile posizionare il cursore del mouse su ciascuna delle icone nell'intestazione del gruppo (<i class='pf-icon text-icon pf-inventory-slot'></i>, <i class='pf-icon text-icon pf-gears'></i>, <i class='pf-icon text-icon pf-weight'></i>, <i class='pf-icon text-icon pf-magnifying-glass'></i>, ...) per trovare maggiori informazioni sul loro significato."
         },
         "SkillsTab": {
           "Title": "Scheda Abilità",
@@ -2664,7 +2822,7 @@
     "AddOnCritInstance": "Aggiungi Istanza Critica",
     "AddBaseInstance": "Aggiungi Istanza Base",
     "AddNonMultInstance": "Aggiungi Istanza Non moltiplicativa",
-    "QuickCombatHint": "Includi questo elemento anche nella scheda combattimento.",
+    "QuickCombatHint": "Includi nella scheda di combattimento.",
     "ChargeCostItemFormulaHint": "Quante cariche (o lanci, punti incantesimo, ecc.) questo oggetto consuma di default. I valori negativi ripristineranno invece le cariche.",
     "AutoBroken": "Si interrompe automaticamente a causa della salute residua.",
     "HealBonusHint": "es. 1d6 + 6[Curatore Incredibile]",
@@ -2683,7 +2841,7 @@
     "NoOverride": "Non Sovrascrivere",
     "Finish": "Fine",
     "Quickbar": "Quickbar",
-    "QuickbarHint": "Visualizza nell'HUD del token e nel riepilogo delle azioni rapide.",
+    "QuickbarHint": "Includi nell'HUD del token e nelle azioni rapide di riepilogo.",
     "QuickCombat": "Scheda Combattimento",
     "Reset": "Reset",
     "Offsets": "Offset",
@@ -2796,8 +2954,10 @@
       },
       "NewEntry": "Nuova Fonte",
       "Warnings": {
-        "UnorderedPages": "Le pagine sono fuori servizio."
-      }
+        "UnorderedPages": "Le pagine sono fuori servizio.",
+        "OutOfRangePages": "Le pagine sono fuori dall'intervallo valido."
+      },
+      "URL": "URL"
     },
     "StaticSizeHint": "Se abilitata, le dimensioni e la scala del token non vengono regolate automaticamente per adattarsi alle dimensioni del carattere.",
     "CustomVisionRules": {
@@ -2831,6 +2991,11 @@
       "DuplicateLink": {
         "Confirm": "Sei sicuro di voler includere un link duplicato?",
         "Title": "Link Duplicato"
+      },
+      "ReplaceItem": {
+        "Title": "Sostituire l'elemento?",
+        "Content": "Vuoi sostituire <strong>{name}</strong> esistente?",
+        "ContentWithNames": "Vuoi sostituire <strong>{old}</strong> con <strong>{new}</strong>?"
       }
     },
     "EnrichedText": {
@@ -2871,7 +3036,9 @@
       "Buttons": {
         "Save": "{type} CD {dc}",
         "SaveMasked": "T.S. {save}"
-      }
+      },
+      "SummaryReplacement": "Mostra solo riassunto in chat",
+      "SummaryReplacementHint": "Visualizza solo il riassunto in chat quando viene usata l'azione invece dell'intera descrizione."
     },
     "Success": "Successo",
     "Failure": "Fallimento",
@@ -3476,7 +3643,8 @@
         "thirst": {
           "Label": "Sete"
         }
-      }
+      },
+      "Label": "Azioni caratterista"
     },
     "CardNotes": {
       "effect": {
@@ -3540,7 +3708,11 @@
       "Edit": "Modifica",
       "EditHint": "In modalità Modifica<br>Fai clic per passare alla modalità Riproduzione.",
       "Play": "Riproduci",
-      "PlayHint": "In modalità Riproduzione<br>Fai clic per passare alla modalità modifica."
+      "PlayHint": "In modalità Riproduzione<br>Fai clic per passare alla modalità modifica.",
+      "Lock": "Bloccato",
+      "LockHint": "In modalità bloccata<br>Accesso bloccato oppure l'attore è nel compendio bloccato.",
+      "View": "Vista",
+      "ViewHint": "In Modalità Visualizzazione<br> Hai permessi insufficienti per giocare o modificare."
     },
     "AbilityScore": {
       "Long": {
@@ -3684,8 +3856,8 @@
     },
     "ScriptCalls": {
       "use": {
-        "Name": "Utilizzo",
-        "Info": "Richiamato quando l'elemento viene 'usato' (attacco, bere pozione, ecc.). Prevede la variabile array <code>attacks</code>, che contiene i tiri per colpire dell'azione, se disponibile."
+        "Name": "Uso",
+        "Info": "Si chiama quando l'oggetto è stato \"utilizzato\" (attacco, bere pozione, ecc.)."
       },
       "equip": {
         "Name": "Equipaggiato",
@@ -3804,7 +3976,7 @@
       "protean": "Protean",
       "rakshasa": "Rakshasa",
       "ratfolk": "Rattoide",
-      "reptilian": "Rettile",
+      "reptilian": "Rettiliano",
       "robot": "Robot",
       "samsaran": "Samsaran",
       "sasquatch": "Sasquatch",
@@ -4007,7 +4179,7 @@
     "Range": {
       "Label": "Gittata",
       "Min": "Gittata Minima",
-      "Format": "Prova {type}",
+      "Format": "{distance} {units}",
       "Penalty": "Penalità Gittata",
       "Increment": "Incremento di Gittata",
       "MinFormat": "{distance} {units} min.",
@@ -4053,7 +4225,9 @@
         "HealthPerTier": "Salute per livello"
       },
       "spell": {
-        "SlotCost": "Costo Slot Incantesimi"
+        "SlotCost": "Costo Slot Incantesimi",
+        "Restricted": "Limitato",
+        "RestrictedHint": "Scuola di opposizione o restrizione simile."
       }
     },
     "NaturalAttack": {
@@ -4114,7 +4288,11 @@
     "Sources": {
       "From": "Provenienti da",
       "Mythic": "Da Mitico",
-      "Levels": "Dai Livelli"
+      "Levels": "Dai Livelli",
+      "Class": {
+        "Base": "{class} (Base)",
+        "FCB": "{class} (Classe Preferita)"
+      }
     },
     "Usage": {
       "Label": "Utilizzo"
@@ -4162,7 +4340,8 @@
       "Short": "Max Bonus Des",
       "Armor": "Bonus Destrezza Max (Armatura)",
       "Shield": "Bonus Destrezza Max (Scudo)",
-      "Mod": "Modificatore Destrezza Massimo"
+      "Mod": "Modificatore Destrezza Massimo",
+      "Abbr": "Des Max"
     },
     "Encumbrance": {
       "Label": "Ingombro",
@@ -4279,7 +4458,7 @@
         "Label": "Azione"
       },
       "Label": "Tira",
-      "Mode": "Modalità Tiro"
+      "Mode": "Modalità Messaggio"
     },
     "Heal": {
       "Label": "Cura",
@@ -4290,11 +4469,48 @@
       "Half": "Applica Metà",
       "Damage": "Applica Danno",
       "Heal": "Applica Cura"
-    }
+    },
+    "Adept": "Adepto",
+    "Modification": {
+      "one": "Modifica",
+      "many": "Modifiche",
+      "Empty": "Nessuna Modifica",
+      "Create": "Crea Modifica",
+      "Edit": "Cambia Modifica",
+      "Delete": {
+        "Title": "Elimina Modifica",
+        "Confirm": "Sei sicuro di voler eliminare la modifica \"{name}\"?"
+      },
+      "Types": {
+        "basic": {
+          "Label": "Modifica di base"
+        },
+        "magic": {
+          "Label": "Qualità Magica"
+        },
+        "armor": {
+          "Label": "Modifica Armatura"
+        },
+        "weapon": {
+          "Label": "Modifica Arma"
+        }
+      }
+    },
+    "NotSpecified": "Non specificato",
+    "NoNotes": "Nessuna nota.",
+    "PerPound": "Per libbra",
+    "TimewornDepleted": "Consumato dal tempo (Esaurito)"
   },
   "TOKEN": {
     "VisionLowLight": "Visione Crepuscolare",
-    "VisionLowLightMultiplier": "Moltiplicatore Vis.Crepuscolare"
+    "VisionLowLightMultiplier": "Moltiplicatore Vis.Crepuscolare",
+    "MOVEMENT": {
+      "ACTIONS": {
+        "forced": {
+          "label": "Forzato"
+        }
+      }
+    }
   },
   "TYPES": {
     "Item": {
@@ -4309,7 +4525,8 @@
       "attack": "Attacco",
       "race": "Razza",
       "container": "Contenitore",
-      "implant": "Impianto"
+      "implant": "Impianto",
+      "ammo": "Munizione"
     },
     "Actor": {
       "character": "(PG) Personaggio Giocante",
@@ -4317,9 +4534,24 @@
       "trap": "Trappola",
       "vehicle": "Veicolo",
       "npc": "(PNG) Personaggio Non Giocante"
+    },
+    "HINTS": {
+      "Actor": {
+        "npc": "Mostri e altri PNG. Include una scheda informativa per i tesori."
+      },
+      "Item": {
+        "buff": "Potenziamenti, depotenziamenti e altre condizioni ed effetti temporanei o permanenti.",
+        "class": "Classi base, classi di prestigio, percorsi mitici e classi PNG.",
+        "consumable": "Pozioni, veleni, droghe, pergamene, ecc.",
+        "equipment": "Armature, scudi, oggetti meravigliosi, ecc.",
+        "feat": "Talenti, privilegi di classe, tratti, ecc.",
+        "implant": "Cybertecnologia",
+        "loot": "Oggetti vari: tesori, merci da scambio, attrezzature, cibo, strumenti, ecc."
+      }
     }
   },
   "EFFECT": {
-    "StatusSwim": "Nuotare"
+    "StatusSwim": "Nuotare",
+    "StatusClimb": "Scalare"
   }
 }
