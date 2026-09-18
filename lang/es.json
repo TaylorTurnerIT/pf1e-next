@@ -368,7 +368,8 @@
       "Expansion": {
         "burst": "Explosión",
         "emanation": "Emanación",
-        "spread": "Expansión"
+        "spread": "Expansión",
+        "Label": "Expansión"
       },
       "Origin": {
         "Label": "Origen",
@@ -377,7 +378,7 @@
         "center": "Centro de la casilla"
       },
       "TemplateType": "Tipo de Área",
-      "Template": "Área de Medida",
+      "Template": "Plantilla de área",
       "SizeFormula": "Formula del tamaño (ft)",
       "SizeFormulaHint": "Define la distancia del rayo y el cono, así como el lado del rectángulo.",
       "CountFormula": "Fórmula de conteo",
@@ -385,6 +386,14 @@
       "Custom": {
         "Color": "Color Personalizado",
         "Texture": "Textura Personalizada"
+      },
+      "Shape": "Forma",
+      "Types": {
+        "circle": "Círculo",
+        "cone": "Cono",
+        "rectangle": "Rectángulo",
+        "ray": "Rayo",
+        "line": "Línea"
       }
     },
     "Melee": "Cuerpo a Cuerpo",
@@ -684,7 +693,7 @@
         "Message": "Mensaje"
       },
       "Compendium": {
-        "Progress": "Migrando compendio: <b>{pack}</b> [{count} documento(s)]",
+        "Progress": "Migrando compendio: <b>{pack}</b> [{proccessed} / {count} documento(s)]",
         "Server": "Llamando a la migración del lado del servidor: <b>{pack}</b> [{count} documento(s)]",
         "Fetching": "Obtención del contenido del compendio: <b>{pack}</b> [{count} documento(s)]"
       },
@@ -695,6 +704,10 @@
       "Unsupported": "¡NO se admite la migración desde PF1 {version}!",
       "Mitigation": {
         "InProgress": "Por favor, espere. Consolidando datos para prevenir su corrupción..."
+      },
+      "Verb": "Migrar",
+      "Warnings": {
+        "NeedCommit": "¡Necesita migración! Se han detectado migraciones provisionales frágiles; por favor, ejecuta la migración adecuada para consolidarlas."
       }
     },
     "Application": {
@@ -936,7 +949,7 @@
           "NoMatches": "La búsqueda no encontró resultados.",
           "DefaultHint": "Sin filtros definidos, todas las fuentes están permitidas."
         },
-        "ResetConfirm": "Restablecer {title} a los valores por defecto, guardar para confirmar.",
+        "ResetConfirm": "Guardar cambios para confirmar el restablecimiento.",
         "Campaign": {
           "Title": "Configuración de Pathfinder",
           "PostSetup": "Más opciones y algunas con mayor precisión de ajuste y descripciones más detalladas están disponibles a través de los ajustes del sistema.",
@@ -953,6 +966,27 @@
             "manual": "Tiradas manuales"
           },
           "Dismiss": "Descartar"
+        },
+        "UX": {
+          "Title": "Experiencia de usuario",
+          "Button": "Experiencia de usuario",
+          "Hint": "Ajustar la configuración de experiencia de usuario.",
+          "Groups": {
+            "actions": "Acciones",
+            "prompts": "Entradas/Diálogos",
+            "chat": "Chat",
+            "misc": "Misceláneo"
+          }
+        },
+        "Rules": {
+          "Title": "Reglas",
+          "Button": "Reglas",
+          "Hint": "Ajustar las reglas aplicadas.",
+          "Groups": {
+            "optional": "Acciones",
+            "interpretations": "Interpretaciones",
+            "homebrew": "Reglas de la casa (Homebrew)"
+          }
         }
       },
       "Damage": {
@@ -1098,7 +1132,9 @@
       }
     },
     "Info": {
-      "NotFunctioning": "El sistema (actualmente) no utiliza esta función"
+      "NotFunctioning": "El sistema (actualmente) no utiliza esta función",
+      "NonfunctionalTemplateTexture": "Foundry ya no soporta plantillas con textura.",
+      "PartialFunction": "El sistema no usa esta característica enteramente."
     },
     "Help": {
       "Label": "Documentación",
@@ -1265,7 +1301,16 @@
       "Filter": {
         "ActorType": "Tipo de actor"
       },
-      "Title": "Navegadores de Compendio: {type}"
+      "Title": "Navegadores de Compendio: {type}",
+      "Cache": {
+        "LockedTitle": "Compendios bloqueados",
+        "LockedPrompt": "Algunos compendios están bloqueados, ¿desbloquearlos automáticamente?",
+        "Regenerate": "Regenerar caché",
+        "Collecting": "Recolectando datos de la caché de {count} compendio(s)...",
+        "Recording": "Grabando cache de compendio...",
+        "NoCache": "Generación de caché abortada. Nada que grabar.",
+        "Complete": "¡Generación de caché del buscador {compendium} completada!"
+      }
     },
     "FilterBooleanOperatorHint": "Cambie entre requerir que un elemento coincida con todos los filtros o con uno solo.",
     "LoadingItemsFromIndexes": "Cargando {items} elementos de {indexes} indices…",
@@ -1928,7 +1973,8 @@
           "Label": "Permanente"
         },
         "combat": {
-          "Short": "Fin del combate"
+          "Short": "Combate",
+          "Label": "Fin del combate"
         }
       },
       "Turn": {
@@ -2212,7 +2258,9 @@
       "InvalidSort": "No se puede determinar la posición de orden.",
       "SameSourceCopy": "No se permite copiar desde la misma fuente.",
       "CannotSelfLink": "No puedes enlazar un elemento a sí mismo.",
-      "InvalidFormula": "Fórmula inválida"
+      "InvalidFormula": "Fórmula inválida",
+      "BrokenChargeLink": "El enlace de carga a \"{resource}\" está roto.",
+      "PartialContainedItemData": "Por favor espere mientras se obtiene la información completa del artículo..."
     },
     "SkillJournalHint": "Arrastra y suelta los diarios o las páginas del diario aquí para enlazarlos.",
     "Language": {
@@ -2433,8 +2481,11 @@
         "wood": "Madera",
         "magic": "Mágica",
         "paueliel": "Paueliel",
-        "pyreSteel": "Acero de pira"
-      }
+        "pyreSteel": "Acero de pira",
+        "blightburn": "Blightburn"
+      },
+      "NoAddons": "No hay añadidos disponibles.",
+      "CountsAs": "Cuenta como"
     },
     "NaturalArmor": "Armadura natural",
     "DefenseDC": "CD de defensa",
@@ -2558,8 +2609,10 @@
         "InvalidSource": "ID de fuente no encontrado en el Registry."
       },
       "Warnings": {
-        "UnorderedPages": "Las páginas están desordenadas."
-      }
+        "UnorderedPages": "Las páginas están desordenadas.",
+        "OutOfRangePages": "Las páginas están fuera de un rango válido."
+      },
+      "URL": "URL"
     },
     "EnrichedText": {
       "Add": "Añadir {value}",
@@ -2656,7 +2709,9 @@
         "AltReach": "Regla de alcance alternativa",
         "AltReachHint": "Oculta las esquinas exteriores de las medidas de alcance de 10 pies.",
         "NPCProficiencies": "Competencias de PNJ",
-        "NPCProficienciesHint": "Los actores NPC también usan competencias. Con esta configuración deshabilitada (predeterminada), se consideran competentes con todo lo que tienen, como se establece en las reglas."
+        "NPCProficienciesHint": "Los actores NPC también usan competencias. Con esta configuración deshabilitada (predeterminada), se consideran competentes con todo lo que tienen, como se establece en las reglas.",
+        "EitR": "Elefante en la habitación",
+        "EitRHint": "Da ciertas dotes; Ataque Poderoso, Sutileza con las armas, y otras tantas a todos los personajes sin la necesidad de las dotes."
       },
       "Chat": {
         "ObscureInlineRolls": "Ofuscar las tiradas",
@@ -2674,7 +2729,8 @@
         "AutoCollapseExpanded": "Mantener todo",
         "AutoCollapseCompacted": "Mantener cabecera",
         "AutoCollapseCollapsed": "Contraer todo",
-        "KeepHeader": "Mantener encabezado del artículo"
+        "KeepHeader": "Mantener encabezado del artículo",
+        "KeepHeaderHint": "Si está activo; la tarjeta del chat mantiene el encabezado aunque se colapse. Si está inactivo; todo es borrado al colapsar."
       },
       "Units": {
         "System": "Sistema de unidades",
@@ -3829,6 +3885,10 @@
       "quantity": {
         "Name": "Cambiar Cantidad",
         "Info": "Llamada cuando la cantidad del objeto se ha cambiado. Tiene las variables numéricas extras <code>quantity.previous</code> y <code>quantity.new</code>."
+      },
+      "changeQuantity": {
+        "Name": "Cambiar cantidad",
+        "Info": "Se llama cuando la cantidad de un artículo ha sido cambiada. Tiene las variables numéricas adicionales; <code>quantity.previous</code> y <code>quantity.new</code>."
       }
     },
     "Carry": {
@@ -4287,7 +4347,8 @@
       "Short": "Bonificador por Des. Máx.",
       "Armor": "Bono de Des. Máxima (Armadura)",
       "Shield": "Bono de Des. Máxima (Escudo)",
-      "Mod": "Modificador de Destreza Max."
+      "Mod": "Modificador de Destreza Max.",
+      "Abbr": "Des. máx."
     },
     "Encumbrance": {
       "Label": "Impedimenta",
@@ -4404,7 +4465,7 @@
         "Label": "Acción"
       },
       "Label": "Lanza",
-      "Mode": "Modo de Tirada"
+      "Mode": "Modo de mensaje"
     },
     "Heal": {
       "Label": "Curación",
@@ -4416,7 +4477,36 @@
       "Damage": "Aplicar Daño",
       "Heal": "Aplicar Curación"
     },
-    "NotSpecified": "Sin especificar"
+    "NotSpecified": "Sin especificar",
+    "Modification": {
+      "many": "Modificaciones",
+      "one": "Modificación",
+      "Empty": "Sin modificaciones",
+      "Create": "Crear modificación",
+      "Edit": "Editar modificación",
+      "Delete": {
+        "Title": "Borrar modificación",
+        "Confirm": "¿Estás seguro de que quieres borrar la modificación \"{name}\"?"
+      },
+      "Types": {
+        "basic": {
+          "Label": "Modificación básica"
+        },
+        "magic": {
+          "Label": "Propiedad mágica"
+        },
+        "armor": {
+          "Label": "Modificación de armadura"
+        },
+        "weapon": {
+          "Label": "Modificación de arma"
+        }
+      }
+    },
+    "NoNotes": "Sin notas.",
+    "PerPound": "Por libra",
+    "TimewornDepleted": "Gastado por el tiempo (Agotado)",
+    "Adept": "Adepto"
   },
   "TOKEN": {
     "VisionLowLight": "Visión en la Penumbra",
@@ -4451,6 +4541,20 @@
       "implant": "Implante",
       "container": "Contenedor, Mochila, Kit, etc.",
       "ammo": "Munición"
+    },
+    "HINTS": {
+      "Actor": {
+        "npc": "Monstruos y otros PNJs. Incluye una hoja utilitaria para acumulación de botín."
+      },
+      "Item": {
+        "buff": "Potenc. (buffs), penaliz. (debuffs) y otros efectos y estados temporales o permanentes.",
+        "class": "Clases base, clases prestigio, sendas míticas y clases de PNJ.",
+        "consumable": "Pociones, venenos, fármacos, drogas, pergaminos, etc.",
+        "equipment": "Armaduras, escudos, objetos maravillosos, etc.",
+        "feat": "Dotes, aptitudes de clase, rasgos, etc.",
+        "implant": "Cibertecnología",
+        "loot": "Cosas misceláneas; tesoro, mercancías, equipo, comida, herramientas, etc."
+      }
     }
   },
   "EFFECT": {
