@@ -1697,8 +1697,11 @@ export const enrichers = [
 
     if (source) {
       a.append(source.name);
-      const pages = a.dataset.pages;
-      if (pages) a.append(" ", _loc("PF1.ContentSource.Pages", { pages }));
+      let pages = a.dataset.pages;
+      if (pages) {
+        pages = pages.replaceAll(/,\s*/g, ", "); // Uniform comma spacing
+        a.append(" ", _loc("PF1.ContentSource.Pages", { pages }));
+      }
 
       // Tooltip
       const tips = [_loc("PF1.ContentSource.Info.ID") + ": " + source.id];
