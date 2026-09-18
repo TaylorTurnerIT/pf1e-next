@@ -1,12 +1,14 @@
 <section class="form-body" data-tooltip-class="pf1">
   <h2>{{localize "PF1.ChooseAnAction"}}</h2>
 
-  <div class="actions">
-    {{#each actions}}
-      <div class="action" data-action="click" data-id="{{id}}">
-        <img src="{{img}}" alt="{{name}}">
-        <span class="name">{{name}}</span>
-      </div>
-    {{/each}}
-  </div>
+  <ul class="actions">
+  {{#each actions}}
+    <li class="action {{#if isDefault}}default{{/if}} {{#if disabled}}disabled{{/if}}"
+      {{#if text}}data-tooltip-html="{{text}}"{{/if}}
+      {{#unless disabled}}data-action="selectAction"{{/unless}} data-action-id="{{id}}">
+      <img src="{{img}}" alt="{{name}}">
+      <span class="name">{{name}}</span>
+    </li>
+  {{/each}}
+  </ul>
 </section>

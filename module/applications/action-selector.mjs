@@ -6,6 +6,11 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * @hideconstructor
  */
 export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
+  #resolvers = Promise.withResolvers();
+  get promise() {
+    return this.#resolvers.promise;
+  }
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     classes: ["pf1", "action-selector"],
@@ -15,12 +20,13 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
       resizable: false,
     },
     actions: {
-      click: ActionSelector._onClickAction,
+      selectAction: this._onSelectAction,
     },
     position: {
       width: 390,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */
@@ -38,6 +44,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   get title() {
     const item = this.item,
@@ -50,34 +57,95 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   }
 
   /**
+   * Override to remove copyUuid and import options
+   *
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
+
+    return buttons.filter((b) => !["copyUuid", "importDocument"].includes(b.action));
+  }
+
+  /**
+   * Override to remove attach/detach options
+   *
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+
+    return controls.filter((c) => !["attach", "detach"].includes(c.action));
+  }
+
+  /**
    * @override
    * @hidden
    */
   async _prepareContext(options) {
-    return {
-      actions: this.item.actions,
+    const defaultAction = this.item.defaultAction;
+
+    const item = this.item,
+      actor = item.actor;
+
+    const enrichHTMLOptions = {
+      secrets: actor?.isOwner ?? game.user.isGM,
+      rollData: item.getRollData(),
+      relativeTo: actor,
+      evaluate: false,
     };
+
+    const context = {
+      actions: this.item.actions.map((action) => {
+        const { name, id, img } = action;
+        const isDefault = action === defaultAction;
+
+        return {
+          name,
+          id,
+          img,
+          isDefault,
+          action,
+          disabled: false,
+          text: null,
+        };
+      }),
+    };
+
+    for (const entry of Object.values(context.actions)) {
+      if (entry.action.description) {
+        entry.text = await CONFIG.ux.TextEditor.enrichHTML(entry.action.description, enrichHTMLOptions);
+      }
+    }
+
+    return context;
   }
 
   /**
    * @hidden
+   * @this {ActionSelector}
    * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  static _onClickAction(event) {
+  static _onSelectAction(event, target) {
     event.preventDefault();
 
-    const target = event.target.closest("[data-action]");
-    this.resolve(target.dataset?.id);
+    this.#resolvers.resolve(target.dataset.actionId);
     this.close();
   }
 
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   _onClose(...args) {
     super._onClose(...args);
-    this.resolve(null);
+    this.#resolvers.resolve(null);
   }
 
   /**
@@ -86,10 +154,8 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    * @returns {Promise<pf1.documents.ChatMessagePF | object | void>} - Result of ItemPF.use() for selected action
    */
   static async open(options) {
-    return new Promise((resolve) => {
-      const selector = new this(options);
-      selector.resolve = resolve;
-      selector.render(true);
-    });
+    const app = new this(options);
+    app.render(true);
+    return app.promise;
   }
 }

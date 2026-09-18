@@ -1,8 +1,16 @@
-.pf1.application.action-selector {
+.pf1.application.action-selector :where(.window-content) {
+  text-align: center;
+
   .actions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
     display: flex;
     flex-flow: row wrap;
-    gap: 0.25rem;
+    gap: var(--spacer-4);
+
+    justify-content: center;
 
     .action {
       padding: 0.25rem;
@@ -12,6 +20,10 @@
       align-items: center;
       border: 1px solid transparent;
       gap: 0.25rem;
+
+      &.default {
+        border-color: var(--color-border);
+      }
 
       &:hover {
         border-color: var(--color-warm-2);
