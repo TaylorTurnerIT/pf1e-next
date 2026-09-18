@@ -3941,13 +3941,13 @@ export class ActorPF extends foundry.documents.Actor {
     const attackACPPenaltySources = [];
 
     const acp = {
-      armor: { value: 0, item: null, get broken() { return this.item?.system.isBroken ?? false; } },
-      shield: { value: 0, item: null, get broken() { return this.item?.system.isBroken ?? false; } },
+      armor: { value: 0, skill: 0, item: null, get broken() { return this.item?.system.isBroken ?? false; } },
+      shield: { value: 0, skill: 0, item: null, get broken() { return this.item?.system.isBroken ?? false; } },
     };
 
     const maxDex = {
-      armor: { value: 0, item: null, skill: 0 },
-      shield: { value: 0, item: null, skill: 0 },
+      armor: { value: Infinity, item: null },
+      shield: { value: Infinity, item: null },
     };
 
     const armorAcpBonus = this.system.attributes?.acp?.armorBonus ?? 0;
