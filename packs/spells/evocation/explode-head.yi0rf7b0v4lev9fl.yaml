@@ -15,6 +15,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      alwaysUsable: true
       areaTemplate:
         expansion: burst
         origin:
@@ -31,6 +32,9 @@ system:
         description: Reflex negates
         type: ref
       sort: 100000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
     qwmgc1tm3nfqwe1q:
       _id: qwmgc1tm3nfqwe1q
       actionType: spellsave
@@ -60,6 +64,7 @@ system:
         type: nonaction
         unchained:
           type: nonaction
+      alwaysUsable: true
       damage:
         parts:
           - formula: (min(@cl, 20))d6
@@ -71,6 +76,9 @@ system:
         description: Fortitude half
         type: fort
       sort: 200000
+      uses:
+        cost: '0'
+        spellPointCost: '0'
   components:
     somatic: true
     verbal: true
