@@ -3364,27 +3364,27 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _onTraitSelector(event, target) {
     event.preventDefault();
 
-    const collator = pf1.utils.i18n.sortCollator;
-    const sortTuple = (arr) => arr.sort(([, a], [, b]) => collator.compare(a, b));
+    const { options: optionId } = target.dataset;
 
     let choices;
-    if (target.dataset.options in pf1.registry) {
-      let entries = pf1.registry[target.dataset.options];
+    if (optionId in pf1.registry) {
+      let entries = pf1.registry[optionId];
       if (target.dataset.resist) entries = entries.filter((e) => e.resist);
-      choices = entries.map((e) => [e.id, e.name]);
-      sortTuple(choices);
-      choices = Object.fromEntries(choices);
+      choices = entries.map((e) => ({ value: e.id, label: e.name }));
     }
     else {
-      choices = pf1.config[target.dataset.options];
+      choices = Object.entries(pf1.config[optionId]).map(([k, v]) => ({ value: k, label: v }));
     }
+
+    const collator = pf1.utils.i18n.sortCollator;
+    choices.sort((a, b) => collator.compare(a.label, b.label));
 
     const path = target.dataset.for;
 
     const options = {
       name: path,
       title: _loc(target.dataset.title),
-      subject: target.dataset.options,
+      subject: optionId,
       hasCustom: target.dataset.hasCustom !== "false",
       choices,
     };

@@ -680,7 +680,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Add skill list to items that support them
     if (system.classSkills?.size) {
       context.classSkills = [...system.classSkills]
-        .map((s) => this.actor?.getSkillInfo(s)?.name || pf1.utils.packs.skills[s]?.label || s)
+        .map((s) => this.actor?.getSkillInfo(s)?.fullName || pf1.utils.packs.skills[s]?.fullName || s)
         .sort((a, b) => collator.compare(a, b));
     }
 
@@ -2168,30 +2168,20 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       hasCustom: target.dataset.hasCustom !== "false",
     };
 
-    const collator = pf1.utils.i18n.sortCollator;
-    const sortTuple = (arr) => arr.sort(([_0, a], [_1, b]) => collator.compare(a, b));
-
     const { options: optionsId } = target.dataset;
 
-    let choices;
     if (target.dataset.options in pf1.registry) {
       let entries = pf1.registry[optionsId];
       if (target.dataset.resist) entries = entries.filter((e) => e.resist);
-      choices = entries.map((e) => [e.id, e.name]);
-      sortTuple(choices);
-      options.choices = Object.fromEntries(choices);
+      options.choices = entries.map((e) => ({ value: e.id, label: e.name }));
     }
     else if (optionsId in pf1.config) {
-      options.choices = pf1.config[optionsId];
+      options.choices = Object.entries(pf1.config[optionsId]).map(([k, v]) => ({ value: k, label: v }));
     }
     else if (optionsId === "subschool") {
       const school = target.dataset.school;
       const subs = new Set([...pf1.config.spellSubschoolsMap[school], ...this.item.system.subschool.base]);
-      const choices = {};
-      for (const key of subs) {
-        choices[key] = pf1.config.spellSubschools[key] ?? key;
-      }
-      options.choices = choices;
+      options.choices = subs.map((key) => ({ value: key, label: pf1.config.spellSubschools[key] ?? key, custom: !(key in pf1.config.spellSubschools) }));
     }
     else if (optionsId === "classSkills") {
       if (this.item.actor) {
@@ -2202,14 +2192,19 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         options.choices = Object.entries(pf1.utils.packs.skills)
           .map(([key, { label }]) => ({ value: key, label }));
       }
-      options.choices.sort((a, b) => collator.compare(a.label, b.label));
     }
+
+    const collator = pf1.utils.i18n.sortCollator;
+    options.choices.sort((a, b) => collator.compare(a.label, b.label));
 
     // Preserve abnormal entries
     for (const key of this.item.system._source[optionsId] ?? []) {
-      options.choices[key] ??= key;
+      if (options.choices.every((k) => k.value === key)) {
+        options.choices.push({ value: key, label: key, custom: true });
+      }
     }
 
+    // TODO: Better singleton handling
     let app = Object.values(this.item.apps).find(
       (o) => o instanceof pf1.applications.TraitSelector && o.options.name === options.name,
     );
@@ -2271,7 +2266,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onMigrate(event, target) {
     this._toggleDisabled(true);
 
-    await pf1.migrations.item.migrate(this.item, { prune: true });
+    // TODO: Prompt for Legacy ID conversion
+    await pf1.migrations.item.migrate(this.item, { prune: true, fast: false });
+
     ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
   }
 

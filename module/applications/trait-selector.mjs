@@ -84,10 +84,28 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     // Enrich dialog identity
     options.classes.push(options.subject);
 
+    if (Array.isArray(options.choices))
+      options.choices = foundry.utils.deepClone(options.choices);
+    else
+      options.choices = Object.fromEntries(options.choices).map(([key, label]) => ({ value: key, label }));
+
     // Ensure uniqueness to target for trait selector
     options.uniqueId = `${options.document.uuid.replaceAll(".", "-")}-${options.subject}`;
 
     return options;
+  }
+
+  /**
+   * Override to remove copyUuid and import options
+   *
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
+
+    return buttons.filter((b) => !["copyUuid", "importDocument"].includes(b.action));
   }
 
   /**
@@ -105,8 +123,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     if (Array.isArray(keys)) {
       for (const key of keys) {
-        if (this.options.choices[key]) this._trait.standard.add(key);
-        else this._trait.custom.add(key);
+        if (this.options.choices.some((e) => e.value === key && e.custom !== true))
+          this._trait.standard.add(key);
+        else
+          this._trait.custom.add(key);
       }
     }
   }
@@ -114,10 +134,10 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   _createSearchIndex() {
     const searchIndex = new Map();
 
-    for (const [id, label] of Object.entries(this.options.choices)) {
-      searchIndex.set(id, {
-        id: id,
-        __id: fuzzysort.prepare(id.normalize("NFKD")),
+    for (const { value, label } of this.options.choices) {
+      searchIndex.set(value, {
+        id: value,
+        __id: fuzzysort.prepare(value.normalize("NFKD")),
         name: label,
         __name: fuzzysort.prepare(label.normalize("NFKD")),
       });
@@ -149,12 +169,9 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
         const { standard, custom } = this._trait;
 
         // Populate choices
-        const choices = foundry.utils.deepClone(this.options.choices);
-        for (const [k, v] of Object.entries(choices)) {
-          choices[k] = {
-            label: v,
-            selected: standard.has(k),
-          };
+        const choices = this.options.choices;
+        for (const e of choices) {
+          e.selected = standard.has(e.value);
         }
 
         return {
