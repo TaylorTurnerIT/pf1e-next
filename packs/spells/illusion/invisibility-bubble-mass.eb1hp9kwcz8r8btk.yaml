@@ -34,7 +34,6 @@ system:
           any number of creatures, no two of which can be more than 180 ft.
           apart
       targets:
-        enabled: true
         spacing: '180'
   components:
     material: true

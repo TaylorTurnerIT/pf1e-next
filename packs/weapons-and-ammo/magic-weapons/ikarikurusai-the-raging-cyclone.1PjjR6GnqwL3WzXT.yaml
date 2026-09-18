@@ -12,7 +12,6 @@ system:
       _id: NWMzHleC58d1pEdY
       actionType: spellsave
       activation:
-        cost: 1
         type: nonaction
         unchained:
           type: nonaction
@@ -23,8 +22,6 @@ system:
               - electric
       description: <p>@Embed[Compendium.pf1.spells.Item.wp6qm9gnjxoqww4h inline=true]</p>
       duration:
-        concentration: false
-        dismiss: false
         units: inst
       img: icons/magic/lightning/bolt-beam-strike-blue.webp
       name: Arc Lightning (on crit)
@@ -41,7 +38,6 @@ system:
       target:
         value: two creatures or objects which must be no more than 60 ft. apart
       targets:
-        enabled: true
         limit: '2'
         spacing: '60'
     xM01hWbWUmSYSHmU:
