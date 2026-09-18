@@ -8,6 +8,29 @@ img: icons/magic/light/beam-rays-blue.webp
 name: Explode Head
 system:
   actions:
+    F1MDnRz64Rip2ddd:
+      _id: F1MDnRz64Rip2ddd
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      areaTemplate:
+        expansion: burst
+        origin:
+          center: true
+        size: '10'
+        type: circle
+      damage:
+        parts:
+          - formula: 2d6
+            types:
+              - slashing
+      name: Explosion
+      save:
+        description: Reflex negates
+        type: ref
+      sort: 100000
     qwmgc1tm3nfqwe1q:
       _id: qwmgc1tm3nfqwe1q
       actionType: spellsave
@@ -19,6 +42,10 @@ system:
       duration:
         units: inst
       name: Use
+      notes:
+        footer:
+          - '@Action[Explosion] if target has 20 HP or less; no save'
+          - '@Action[Primary Damage] otherwise'
       range:
         units: close
       save:
@@ -26,6 +53,24 @@ system:
       sort: 0
       target:
         value: one living corporeal creature
+    zHbXwWRBZeuTV1ZE:
+      _id: zHbXwWRBZeuTV1ZE
+      actionType: spellsave
+      activation:
+        type: nonaction
+        unchained:
+          type: nonaction
+      damage:
+        parts:
+          - formula: (min(@cl, 20))d6
+            types:
+              - slashing
+      description: <p>Primary target has more than 20 hit points.</p>
+      name: Primary Damage
+      save:
+        description: Fortitude half
+        type: fort
+      sort: 200000
   components:
     somatic: true
     verbal: true
@@ -39,7 +84,11 @@ system:
       head. The spell kills any such target that has 20 hit points or fewer,
       exploding its head and spreading debris in a 10-foot radius. Each creature
       in the area must succeed at a Reflex saving throw or take 2d6 points of
-      slashing damage from the flying debris.</p>
+      slashing damage from the flying debris.</p><p>A target with more than 20
+      hit points takes 1d6 points of damage per caster level (maximum 20d6), but
+      can attempt a Fortitude save to take only half damage. If this damage
+      would cause the target to become disabled or dying, the target dies and
+      its head explodes as described above.</p>
   learnedAt:
     class:
       arcanist: 6
