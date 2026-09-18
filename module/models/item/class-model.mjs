@@ -523,21 +523,15 @@ export class ClassModel extends BaseItemModel {
       skillNames = actor.itemTypes.skill.map((skl) => [skl.system.fullIdentifier, skl.system.fullName]);
     }
     else {
-      skillNames = Object.entries(pf1.utils.packs.skills).map(([id, si]) => [id, si.label]);
+      skillNames = Object.entries(pf1.utils.packs.skills).map(([id, si]) => [id, si.fullName]);
     }
     skillNames = Object.fromEntries(skillNames);
 
     // Class skills
     const collator = pf1.utils.i18n.sortCollator;
     context.classSkills = [...this.classSkills]
-      .map((key) => {
-        const skill = actor?.getSkillInfo(key) ?? { name: skillNames[key] || key };
-        return {
-          ...skill,
-          key,
-        };
-      })
-      .sort((a, b) => collator.compare(a.name, b.name));
+      .map((id) => ({ id, label: actor?.getSkillInfo(id)?.fullName || skillNames[id] || id }))
+      .sort((a, b) => collator.compare(a.label, b.label));
 
     // Wealth
     if (this.wealth) {

@@ -21,7 +21,7 @@
   <ul class="class-skills">
     <h4>{{localize "PF1.ClassSkills"}}</h4>
     {{#each classSkills}}
-    <li><span class="name">{{name}}</span></li>
+    <li data-skill-id="{{id}}"><span class="name">{{label}}</span></li>
     {{/each}}
   </ul>
   {{/if}}
