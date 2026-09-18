@@ -1,5 +1,8 @@
 .journal-sheet {
-  .pf1.page-nesting {
+  .pf1.breadcrumbs {
+    line-height: 1.5;
     color: var(--color-text-subtle);
+
+    .breadcrumb-separator {}
   }
 }

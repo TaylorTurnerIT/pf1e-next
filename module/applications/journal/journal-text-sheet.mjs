@@ -6,7 +6,7 @@
  *
  * @hideconstructor
  */
-export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal.JournalEntryPageProseMirrorSheet {
+export class JournalTextPageSheetPF extends foundry.applications.sheets.journal.JournalEntryPageProseMirrorSheet {
   /**
    * @override
    * @hidden
@@ -26,6 +26,10 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
   async _prepareContentContext(context, options) {
     await super._prepareContentContext(context, options);
 
+    this._getBreadcrumbs(context, options);
+  }
+
+  _getBreadcrumbs(context, options) {
     // Add special header data
     /** @type {JournalEntryPage} */
     const page = this.document;
@@ -34,11 +38,41 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
     const journal = page.parent;
     if (!(journal instanceof JournalEntry)) return;
 
-    const headers = [];
+    const breadcrumbs = [];
     const category = journal.categories.get(page.category);
-    context.pf1 = { category, headers };
+    context.pf1 = { category, breadcrumbs };
 
-    if (category) headers.push(category);
+    this._getHeadingBreadcrumbs(context, options);
+
+    // Set category crumb
+    if (category) {
+      breadcrumbs.unshift({
+        name: category.name,
+        id: category.id,
+        document: category,
+        isCategory: true,
+        action: "goToCategory",
+        dataset: {
+          "category-id": category.id,
+        },
+      });
+    }
+    else if (journal.categories.size > 0) {
+      breadcrumbs.unshift({
+        name: _loc("JOURNAL.Uncategorized"),
+        placeholder: true,
+      });
+    }
+  }
+
+  _getHeadingBreadcrumbs(context, options) {
+    /** @type {JournalEntryPage} */
+    const page = this.document;
+
+    /** @type {JournalEntry} */
+    const journal = page.parent;
+
+    const { category, breadcrumbs } = context.pf1;
 
     // Find parent pages if deeper than level 1 heading
     let maxLevel = page.title.level - 1;
@@ -58,12 +92,17 @@ export class JournalTextPageSheetPF1 extends foundry.applications.sheets.journal
       const nlevel = npage.title.level;
       if (nlevel <= maxLevel) {
         maxLevel = nlevel - 1;
-        headers[maxLevel] = npage;
+        breadcrumbs[maxLevel] = {
+          name: npage.name,
+          document: npage,
+          action: "goToHeading",
+          dataset: {
+            "page-id": npage.id,
+          },
+          isPage: true,
+        };
         if (maxLevel < 1) break;
       }
     }
-
-    // Restore category at front
-    if (category) headers.unshift(category);
   }
 }

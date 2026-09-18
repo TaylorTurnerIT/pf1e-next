@@ -1,18 +1,24 @@
-<div class='journal-page-content'>
+<section class='journal-page-content'>
   {{#if title.show}}
-  {{#if pf1.headers.length}}
-  <span class='pf1 page-nesting'>
-    {{#each pf1.headers}}
-      <span class='parent h{{@key}}'>{{name}}</span>
-      {{#if (not @last)}}<span class='page-nesting-separator'>&gt;</span>{{/if}}
-    {{/each}}
-  </span>
+    {{#if pf1.breadcrumbs.length}}
+    <span class='pf1 breadcrumbs'>
+      {{#each pf1.breadcrumbs}}
+        <a class='parent h{{@key}}'
+          {{#if action}}data-action="{{action}}"{{/if}}
+          {{#each dataset}}data-{{@key}}="{{this}}"{{/each}}>
+          {{name}}
+        </a>
+        {{#if (not @last)}}<span class='breadcrumb-separator'>&gt;</span>{{/if}}
+      {{/each}}
+    </span>
+    {{/if}}
+
+    <header class="journal-page-header pf1">
+      <h{{title.level}}>{{name}}</h{{title.level}}>
+    </header>
   {{/if}}
-  <header class="journal-page-header pf1">
-    <h{{title.level}}>{{name}}</h{{title.level}}>
-  </header>
-  {{/if}}
+
   <section class="journal-page-content pf1">
     {{{text.enriched}}}
   </section>
-</div>
+</section>

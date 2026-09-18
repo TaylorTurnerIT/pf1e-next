@@ -254,9 +254,14 @@ Hooks.once("init", function pf1Init() {
     DocumentSheetConfig.registerSheet(Item, "pf1", app, { ...app.SHEET_CONFIG, label });
   }
 
-  DocumentSheetConfig.registerSheet(JournalEntryPage, "pf1", applications.journal.JournalTextPageSheetPF1, {
+  DocumentSheetConfig.registerSheet(JournalEntry, "pf1", applications.journal.JournalEntrySheetPF, {
+    types: ["base"],
+    makeDefault: true,
+    label: "PF1.Sheet.Journal",
+  });
+  DocumentSheetConfig.registerSheet(JournalEntryPage, "pf1", applications.journal.JournalTextPageSheetPF, {
     types: ["text"],
-    makeDefault: false,
+    makeDefault: true,
     label: "PF1.Sheet.TextPage",
   });
 
