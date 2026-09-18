@@ -14,8 +14,8 @@ system:
       - Ninja
   classSkills:
     - fly
-    - han
-    - rid
+    - handleAnimal
+    - ride
   description:
     value: >-
       <p>A character with this talent adds Fly, Handle Animal, and Ride to her

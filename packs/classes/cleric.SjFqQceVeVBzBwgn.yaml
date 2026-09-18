@@ -19,19 +19,19 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    - apr
-    - dip
-    - hea
-    - kar
-    - khi
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - pro
-    - sen
-    - spl
+    - appraise
+    - diplomacy
+    - heal
+    - knowledge.arcana
+    - knowledge.history
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - profession
+    - senseMotive
+    - spellcraft
   description:
     summary: >-
       A devout follower of a deity, the cleric can heal wounds, raise the dead,

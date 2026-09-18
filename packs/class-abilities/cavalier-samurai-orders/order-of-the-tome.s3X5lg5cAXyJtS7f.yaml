@@ -18,9 +18,9 @@ system:
       target: skill.linguistics
       type: untyped
   classSkills:
-    - kar
-    - kre
-    - lin
+    - knowledge.arcana
+    - knowledge.religion
+    - linguistics
   description:
     value: >-
       <p>Knowledge is the stepping stone of both truth and power. The members of

@@ -8,16 +8,16 @@ name: Undead
 system:
   bab: med
   classSkills:
-    - clm
-    - dis
+    - climb
+    - disguise
     - fly
-    - int
-    - kar
-    - kre
-    - per
-    - sen
-    - spl
-    - ste
+    - intimidate
+    - knowledge.arcana
+    - knowledge.religion
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
   description:
     value: >-
       <p>Undead are once-living creatures animated by spiritual or supernatural

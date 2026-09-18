@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - dis
-    - int
-    - kar
-    - ste
+    - disguise
+    - intimidate
+    - knowledge.arcana
+    - stealth
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the dark tapestry mystery adds

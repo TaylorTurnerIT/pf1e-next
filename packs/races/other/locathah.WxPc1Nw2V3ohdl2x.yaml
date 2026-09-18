@@ -29,7 +29,7 @@ system:
       target: nac
       type: base
   classSkills:
-    - swm
+    - swim
   creatureSubtypes:
     - aquatic
   creatureTypes:

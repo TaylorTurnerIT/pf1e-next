@@ -12,16 +12,16 @@ system:
       - Cleric
       - Inquisitor
   classSkills:
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
   description:
     value: >-
       <p><strong>Granted Powers:</strong> You are a scholar and a sage of

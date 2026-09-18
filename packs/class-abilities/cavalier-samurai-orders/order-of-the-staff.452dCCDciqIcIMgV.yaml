@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - kar
-    - kna
+    - knowledge.arcana
+    - knowledge.nature
   contextNotes:
     ZRGPviTkljFHrKDD:
       target: skill.kar

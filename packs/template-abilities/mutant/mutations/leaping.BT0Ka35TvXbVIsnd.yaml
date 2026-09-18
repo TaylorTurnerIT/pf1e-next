@@ -9,7 +9,7 @@ name: Leaping
 system:
   abilityType: ex
   classSkills:
-    - acr
+    - acrobatics
   contextNotes:
     U23hndNQxZskWGKn:
       target: skill.acr

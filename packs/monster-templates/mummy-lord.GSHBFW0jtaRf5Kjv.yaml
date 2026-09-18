@@ -52,16 +52,16 @@ system:
       target: skill.intimidate
       type: untyped
   classSkills:
-    - clm
-    - dis
+    - climb
+    - disguise
     - fly
-    - int
-    - kar
-    - kre
-    - per
-    - sen
-    - spl
-    - ste
+    - intimidate
+    - knowledge.arcana
+    - knowledge.religion
+    - perception
+    - senseMotive
+    - spellcraft
+    - stealth
   crOffset: '2'
   creatureSubtypes:
     - augmented

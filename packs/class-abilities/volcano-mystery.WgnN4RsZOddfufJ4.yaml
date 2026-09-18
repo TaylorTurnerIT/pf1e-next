@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - clm
-    - int
-    - kge
-    - sur
+    - climb
+    - intimidate
+    - knowledge.geography
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the volcano mystery adds Climb,

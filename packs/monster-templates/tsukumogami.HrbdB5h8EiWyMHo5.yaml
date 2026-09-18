@@ -51,9 +51,9 @@ system:
     - petrify
     - polymorph
   classSkills:
-    - dis
-    - khi
-    - slt
+    - disguise
+    - knowledge.history
+    - sleightOfHand
   crOffset: '2'
   description:
     instructions: >-

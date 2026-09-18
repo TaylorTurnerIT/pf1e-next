@@ -22,18 +22,18 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    - art
-    - crf
-    - dip
-    - han
-    - hea
-    - kno
-    - kre
-    - lor
-    - pro
-    - rid
-    - sen
-    - spl
+    - artistry
+    - craft
+    - diplomacy
+    - handleAnimal
+    - heal
+    - knowledge.nobility
+    - knowledge.religion
+    - lore
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
   description:
     summary: >-
       The paladin is the knight in shining armor, a devoted follower of law and

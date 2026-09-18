@@ -24,8 +24,8 @@ system:
       target: dex
       type: racial
   classSkills:
-    - per
-    - ste
+    - perception
+    - stealth
   creatureSubtypes:
     - kasatha
   creatureTypes:

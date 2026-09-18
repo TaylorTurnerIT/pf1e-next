@@ -17,20 +17,20 @@ system:
     spells: arcane
     type: prepared
   classSkills:
-    - art
-    - clm
-    - crf
+    - artistry
+    - climb
+    - craft
     - fly
-    - int
-    - kar
-    - kdu
-    - kpl
-    - lor
-    - pro
-    - rid
-    - spl
-    - swm
-    - umd
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.planes
+    - lore
+    - profession
+    - ride
+    - spellcraft
+    - swim
+    - useMagicDevice
   description:
     summary: >-
       The magus blends both the mage’s arts and the warrior’s arms with

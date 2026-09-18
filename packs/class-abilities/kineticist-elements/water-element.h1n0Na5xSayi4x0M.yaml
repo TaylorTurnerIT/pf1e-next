@@ -11,8 +11,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    - kna
-    - swm
+    - knowledge.nature
+    - swim
   description:
     value: >-
       <p>Kineticists who focus on the element of water are called

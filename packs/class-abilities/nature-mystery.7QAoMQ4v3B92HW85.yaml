@@ -10,12 +10,12 @@ system:
     classes:
       - Oracle
   classSkills:
-    - clm
+    - climb
     - fly
-    - kna
-    - rid
-    - sur
-    - swm
+    - knowledge.nature
+    - ride
+    - survival
+    - swim
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the nature mystery adds Climb, Fly,

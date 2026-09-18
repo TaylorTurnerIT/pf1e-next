@@ -11,9 +11,9 @@ system:
       - Oracle
   classSkills:
     - fly
-    - int
-    - kar
-    - per
+    - intimidate
+    - knowledge.arcana
+    - perception
   description:
     value: >-
       <p>Upon selecting this mystery, the oracle must select an energy type

@@ -11,7 +11,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    - kpl
+    - knowledge.planes
   description:
     value: >-
       <p><em>The power of the elements resides in you, and at times you can

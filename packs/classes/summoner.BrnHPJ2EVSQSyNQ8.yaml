@@ -17,26 +17,26 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    - art
-    - crf
+    - artistry
+    - craft
     - fly
-    - han
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - pro
-    - rid
-    - spl
-    - umd
+    - handleAnimal
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - profession
+    - ride
+    - spellcraft
+    - useMagicDevice
   description:
     summary: >-
       Bonded to a mysterious creature called an eidolon, the summoner focuses

@@ -11,8 +11,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    - esc
-    - kna
+    - escapeArtist
+    - knowledge.nature
   description:
     value: >-
       <p><em>Kineticists who focus on the element of fire are called

@@ -10,29 +10,29 @@ system:
     - lgt
   bab: med
   classSkills:
-    - acr
-    - apr
-    - art
-    - blf
-    - clm
-    - crf
-    - dev
-    - dip
-    - dis
-    - esc
-    - int
-    - kdu
-    - klo
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - sen
-    - slt
-    - ste
-    - swm
-    - umd
+    - acrobatics
+    - appraise
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - disableDevice
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - intimidate
+    - knowledge.dungeoneering
+    - knowledge.local
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - stealth
+    - swim
+    - useMagicDevice
   description:
     summary: >-
       The rogue is a thief and a scout, an opportunist capable of delivering

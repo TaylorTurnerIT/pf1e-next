@@ -29,12 +29,12 @@ system:
       target: str
       type: untyped
   classSkills:
-    - clm
-    - int
-    - per
-    - sen
-    - sur
-    - swm
+    - climb
+    - intimidate
+    - perception
+    - senseMotive
+    - survival
+    - swim
   crOffset: '1'
   creatureSubtypes:
     - augmented

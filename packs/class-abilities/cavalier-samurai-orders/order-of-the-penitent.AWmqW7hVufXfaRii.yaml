@@ -18,8 +18,8 @@ system:
       target: skill.escapeArtist
       type: untyped
   classSkills:
-    - esc
-    - sen
+    - escapeArtist
+    - senseMotive
   description:
     value: >-
       <p>Not all knights begin their careers as nobles’ children or as squires.

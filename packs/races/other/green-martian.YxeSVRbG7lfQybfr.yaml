@@ -24,7 +24,7 @@ system:
       target: wis
       type: racial
   classSkills:
-    - sur
+    - survival
   contextNotes:
     yCvz9Ybf42EW361b:
       target: allSavingThrows

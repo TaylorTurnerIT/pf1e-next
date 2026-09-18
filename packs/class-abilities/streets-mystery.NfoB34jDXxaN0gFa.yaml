@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - klo
-    - per
-    - ste
+    - bluff
+    - knowledge.local
+    - perception
+    - stealth
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the streets mystery adds Bluff,

@@ -103,15 +103,15 @@ items:
         - twr
       bab: high
       classSkills:
-        - art
-        - clm
-        - crf
-        - han
-        - int
-        - lor
-        - pro
-        - rid
-        - swm
+        - artistry
+        - climb
+        - craft
+        - handleAnimal
+        - intimidate
+        - lore
+        - profession
+        - ride
+        - swim
       description:
         value: >-
           <h2>Class Skills</h2><p>The warrior’s class skills (and the key

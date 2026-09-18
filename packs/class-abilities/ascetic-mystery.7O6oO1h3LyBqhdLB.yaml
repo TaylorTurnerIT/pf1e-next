@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - acr
-    - clm
-    - esc
-    - swm
+    - acrobatics
+    - climb
+    - escapeArtist
+    - swim
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the ascetic mystery adds Acrobatics

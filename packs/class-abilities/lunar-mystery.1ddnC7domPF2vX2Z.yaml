@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - acr
-    - kna
-    - per
-    - sur
+    - acrobatics
+    - knowledge.nature
+    - perception
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the lunar mystery adds Acrobatics,

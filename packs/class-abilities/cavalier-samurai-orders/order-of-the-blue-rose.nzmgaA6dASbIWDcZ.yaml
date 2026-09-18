@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - khi
-    - kno
+    - knowledge.history
+    - knowledge.nobility
   contextNotes:
     VPWjBx0Uor2sn5Gt:
       target: skill.dip

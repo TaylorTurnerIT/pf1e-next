@@ -19,28 +19,28 @@ system:
     spells: divine
     type: spontaneous
   classSkills:
-    - art
-    - blf
-    - clm
-    - crf
-    - dip
-    - dis
-    - hea
-    - int
-    - kar
-    - kdu
-    - kna
-    - kpl
-    - kre
-    - lor
-    - per
-    - pro
-    - rid
-    - sen
-    - spl
-    - ste
-    - sur
-    - swm
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - diplomacy
+    - disguise
+    - heal
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.nature
+    - knowledge.planes
+    - knowledge.religion
+    - lore
+    - perception
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
+    - stealth
+    - survival
+    - swim
   description:
     summary: >-
       Scourge of the unfaithful and hunter of horrors, the inquisitor roots out

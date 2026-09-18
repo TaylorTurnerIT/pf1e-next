@@ -8,12 +8,12 @@ name: Animal
 system:
   bab: med
   classSkills:
-    - acr
-    - clm
+    - acrobatics
+    - climb
     - fly
-    - per
-    - ste
-    - swm
+    - perception
+    - stealth
+    - swim
   description:
     value: >-
       <p>An animal is a living, nonhuman creature, usually a vertebrate with no

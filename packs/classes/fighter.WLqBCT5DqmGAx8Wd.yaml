@@ -14,18 +14,18 @@ system:
     - twr
   bab: high
   classSkills:
-    - art
-    - clm
-    - crf
-    - han
-    - int
-    - kdu
-    - ken
-    - lor
-    - pro
-    - rid
-    - sur
-    - swm
+    - artistry
+    - climb
+    - craft
+    - handleAnimal
+    - intimidate
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - lore
+    - profession
+    - ride
+    - survival
+    - swim
   description:
     summary: >-
       Brave and stalwart, the fighter is a master of all manner of arms and

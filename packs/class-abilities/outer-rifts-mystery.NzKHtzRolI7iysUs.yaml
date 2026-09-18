@@ -11,9 +11,9 @@ system:
       - Oracle
   classSkills:
     - fly
-    - int
-    - kar
-    - sur
+    - intimidate
+    - knowledge.arcana
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the Outer Rifts mystery adds Fly,

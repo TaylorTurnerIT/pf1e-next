@@ -11,8 +11,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    - ken
-    - slt
+    - knowledge.engineering
+    - sleightOfHand
   description:
     value: >-
       <p><em>Kineticists who focus on the element of aether-a rare substance

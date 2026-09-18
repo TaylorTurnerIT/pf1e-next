@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - klo
-    - kno
+    - knowledge.local
+    - knowledge.nobility
   contextNotes:
     ZF1Y9cdBaTKFAGOo:
       target: skill.int

@@ -12,9 +12,9 @@ system:
       - Cleric
       - Inquisitor
   classSkills:
-    - blf
-    - dis
-    - ste
+    - bluff
+    - disguise
+    - stealth
   description:
     value: >-
       <p><strong>Granted Powers:</strong> You are a master of illusions and

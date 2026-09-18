@@ -11,7 +11,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    - per
+    - perception
   description:
     value: >-
       <p><em>At some point in your family’s history, a dragon interbred with

@@ -21,21 +21,21 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    - art
-    - clm
-    - crf
+    - artistry
+    - climb
+    - craft
     - fly
-    - han
-    - hea
-    - kge
-    - kna
-    - lor
-    - per
-    - pro
-    - rid
-    - spl
-    - sur
-    - swm
+    - handleAnimal
+    - heal
+    - knowledge.geography
+    - knowledge.nature
+    - lore
+    - perception
+    - profession
+    - ride
+    - spellcraft
+    - survival
+    - swim
   description:
     summary: >-
       The druid is a worshiper of all things natural – a spellcaster, a friend

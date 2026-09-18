@@ -17,38 +17,38 @@ system:
     spells: alchemy
     type: prepared
   classSkills:
-    - acr
-    - apr
-    - art
-    - blf
-    - clm
-    - crf
-    - dev
-    - dip
-    - dis
-    - esc
-    - hea
-    - int
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - sen
-    - slt
-    - spl
-    - ste
-    - umd
+    - acrobatics
+    - appraise
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - disableDevice
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - heal
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - spellcraft
+    - stealth
+    - useMagicDevice
   description:
     summary: >-
       Mixing the alchemist’s arcane insight with the shrewdness of a rogue, the

@@ -47,8 +47,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - acr
-    - klo
+    - acrobatics
+    - knowledge.local
   contextNotes:
     C2mQAHGaRxUPu9Ly:
       target: skill.acr

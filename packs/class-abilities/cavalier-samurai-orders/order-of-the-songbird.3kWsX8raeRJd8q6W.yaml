@@ -17,8 +17,8 @@ system:
       target: skill.craft
       type: untyped
   classSkills:
-    - kre
-    - prf
+    - knowledge.religion
+    - perform
   description:
     instructions: >-
       <p>Duplicate change for profession (gardener) once added to the

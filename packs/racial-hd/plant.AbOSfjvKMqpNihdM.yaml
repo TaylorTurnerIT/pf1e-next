@@ -8,8 +8,8 @@ name: Plant
 system:
   bab: med
   classSkills:
-    - per
-    - ste
+    - perception
+    - stealth
   description:
     value: >-
       <p>This type comprises vegetable creatures. Note that regular plants, such

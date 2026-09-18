@@ -11,8 +11,8 @@ system:
     classes:
       - Samurai
   classSkills:
-    - per
-    - sur
+    - perception
+    - survival
   contextNotes:
     ftFdndP76gJIQRHG:
       target: skill.per

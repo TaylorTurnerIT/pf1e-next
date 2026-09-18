@@ -11,9 +11,9 @@ system:
       - Oracle
   classSkills:
     - fly
-    - kge
-    - lin
-    - sur
+    - knowledge.geography
+    - linguistics
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with this mystery adds Fly, Knowledge

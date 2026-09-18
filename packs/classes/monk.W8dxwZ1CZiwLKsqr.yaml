@@ -9,22 +9,22 @@ system:
   alignment: Any lawful.
   bab: med
   classSkills:
-    - acr
-    - art
-    - clm
-    - crf
-    - esc
-    - int
-    - khi
-    - kre
-    - lor
-    - per
-    - prf
-    - pro
-    - rid
-    - sen
-    - ste
-    - swm
+    - acrobatics
+    - artistry
+    - climb
+    - craft
+    - escapeArtist
+    - intimidate
+    - knowledge.history
+    - knowledge.religion
+    - lore
+    - perception
+    - perform
+    - profession
+    - ride
+    - senseMotive
+    - stealth
+    - swim
   description:
     summary: >-
       A student of martial arts, the monk trains his body to be his greatest

@@ -11,24 +11,24 @@ system:
     - Buckler
   bab: high
   classSkills:
-    - acr
-    - art
-    - blf
-    - clm
-    - crf
-    - dip
-    - esc
-    - int
-    - klo
-    - kno
-    - lor
-    - per
-    - prf
-    - pro
-    - rid
-    - sen
-    - slt
-    - swm
+    - acrobatics
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - diplomacy
+    - escapeArtist
+    - intimidate
+    - knowledge.local
+    - knowledge.nobility
+    - lore
+    - perception
+    - perform
+    - profession
+    - ride
+    - senseMotive
+    - sleightOfHand
+    - swim
   description:
     summary: >-
       Bringing together the martial mastery of the fighter and the style of the

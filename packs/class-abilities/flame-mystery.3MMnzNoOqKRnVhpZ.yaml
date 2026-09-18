@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - acr
-    - clm
-    - int
-    - prf
+    - acrobatics
+    - climb
+    - intimidate
+    - perform
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the flame mystery adds Acrobatics,

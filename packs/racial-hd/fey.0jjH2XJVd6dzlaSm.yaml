@@ -8,24 +8,24 @@ name: Fey
 system:
   bab: low
   classSkills:
-    - acr
-    - blf
-    - clm
-    - crf
-    - dip
-    - dis
-    - esc
+    - acrobatics
+    - bluff
+    - climb
+    - craft
+    - diplomacy
+    - disguise
+    - escapeArtist
     - fly
-    - kge
-    - klo
-    - kna
-    - per
-    - prf
-    - sen
-    - slt
-    - ste
-    - swm
-    - umd
+    - knowledge.geography
+    - knowledge.local
+    - knowledge.nature
+    - perception
+    - perform
+    - senseMotive
+    - sleightOfHand
+    - stealth
+    - swim
+    - useMagicDevice
   description:
     value: >-
       <p>A fey is a creature with supernatural abilities and connections to

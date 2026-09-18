@@ -12,32 +12,32 @@ system:
     - shl
   bab: med
   classSkills:
-    - acr
-    - apr
-    - art
-    - blf
-    - clm
-    - crf
-    - dev
-    - dip
-    - dis
-    - esc
-    - int
-    - kdu
-    - ken
-    - klo
-    - kno
-    - lor
-    - per
-    - prf
-    - pro
-    - rid
-    - sen
-    - slt
-    - ste
-    - sur
-    - swm
-    - umd
+    - acrobatics
+    - appraise
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - disableDevice
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - intimidate
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.local
+    - knowledge.nobility
+    - lore
+    - perception
+    - perform
+    - profession
+    - ride
+    - senseMotive
+    - sleightOfHand
+    - stealth
+    - survival
+    - swim
+    - useMagicDevice
   description:
     summary: >-
       By day, the vigilante maneuvers through society, dealing with other nobles

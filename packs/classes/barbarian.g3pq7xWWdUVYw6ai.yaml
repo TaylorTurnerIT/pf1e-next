@@ -13,18 +13,18 @@ system:
     - shl
   bab: high
   classSkills:
-    - acr
-    - art
-    - clm
-    - crf
-    - han
-    - int
-    - kna
-    - lor
-    - per
-    - rid
-    - sur
-    - swm
+    - acrobatics
+    - artistry
+    - climb
+    - craft
+    - handleAnimal
+    - intimidate
+    - knowledge.nature
+    - lore
+    - perception
+    - ride
+    - survival
+    - swim
   description:
     summary: >-
       The barbarian is a brutal berserker from beyond the edge of civilized

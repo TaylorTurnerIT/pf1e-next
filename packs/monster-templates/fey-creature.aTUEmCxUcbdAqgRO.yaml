@@ -49,10 +49,10 @@ system:
       target: cha
       type: untyped
   classSkills:
-    - acr
-    - blf
+    - acrobatics
+    - bluff
     - fly
-    - ste
+    - stealth
   contextNotes:
     N6EfiR03V5D9VECv:
       target: allSavingThrows

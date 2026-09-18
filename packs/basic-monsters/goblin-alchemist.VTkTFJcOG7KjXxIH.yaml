@@ -140,21 +140,21 @@ items:
           target: skill.craft.crf1
           type: untyped
       classSkills:
-        - apr
-        - art
-        - crf
-        - dev
+        - appraise
+        - artistry
+        - craft
+        - disableDevice
         - fly
-        - hea
-        - kar
-        - kna
-        - lor
-        - per
-        - pro
-        - slt
-        - spl
-        - sur
-        - umd
+        - heal
+        - knowledge.arcana
+        - knowledge.nature
+        - lore
+        - perception
+        - profession
+        - sleightOfHand
+        - spellcraft
+        - survival
+        - useMagicDevice
       description:
         value: >-
           <p>Whether secreted away in a smoky basement laboratory or gleefully

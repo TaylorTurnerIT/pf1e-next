@@ -18,8 +18,8 @@ system:
       target: skill.knowledge.nobility
       type: untyped
   classSkills:
-    - kge
-    - per
+    - knowledge.geography
+    - perception
   description:
     value: >-
       <p>Cavaliers who join the order of the guard dedicate themselves to the

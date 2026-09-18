@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - klo
-    - sur
+    - knowledge.local
+    - survival
   contextNotes:
     KLRg775cNd54itFO:
       target: skill.sur

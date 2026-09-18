@@ -10,23 +10,23 @@ system:
     - lgt
   bab: high
   classSkills:
-    - acr
-    - art
-    - blf
-    - clm
-    - crf
-    - han
-    - hea
-    - int
-    - ken
-    - klo
-    - lor
-    - per
-    - pro
-    - rid
-    - slt
-    - sur
-    - swm
+    - acrobatics
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - handleAnimal
+    - heal
+    - intimidate
+    - knowledge.engineering
+    - knowledge.local
+    - lore
+    - perception
+    - profession
+    - ride
+    - sleightOfHand
+    - survival
+    - swim
   description:
     summary: >-
       A rare warrior who forgoes blades and bows in favor of the mysterious art

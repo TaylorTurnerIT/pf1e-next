@@ -10,11 +10,11 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - int
-    - kna
-    - prf
-    - sur
+    - bluff
+    - intimidate
+    - knowledge.nature
+    - perform
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the juju mystery adds Bluff,

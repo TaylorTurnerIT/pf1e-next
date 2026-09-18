@@ -16,12 +16,12 @@ items:
     system:
       bab: high
       classSkills:
-        - acr
-        - clm
+        - acrobatics
+        - climb
         - fly
-        - per
-        - ste
-        - swm
+        - perception
+        - stealth
+        - swim
       description:
         value: >-
           <p>Magical beasts are similar to animals but can have

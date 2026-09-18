@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - dis
-    - ste
-    - sur
+    - bluff
+    - disguise
+    - stealth
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the apocalypse mystery adds Bluff,

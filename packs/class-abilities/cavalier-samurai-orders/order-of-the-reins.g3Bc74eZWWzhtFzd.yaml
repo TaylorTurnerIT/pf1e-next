@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - apr
-    - per
+    - appraise
+    - perception
   description:
     value: >-
       <p>The cavaliers of the order of the reins hold a strong rapport not just

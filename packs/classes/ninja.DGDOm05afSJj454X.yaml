@@ -10,29 +10,29 @@ system:
     - lgt
   bab: med
   classSkills:
-    - acr
-    - apr
-    - art
-    - blf
-    - clm
-    - crf
-    - dev
-    - dip
-    - dis
-    - esc
-    - int
-    - klo
-    - kno
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - sen
-    - slt
-    - ste
-    - swm
-    - umd
+    - acrobatics
+    - appraise
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - disableDevice
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - intimidate
+    - knowledge.local
+    - knowledge.nobility
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - stealth
+    - swim
+    - useMagicDevice
   description:
     summary: >-
       The ninja is an alternate class version of the rogue, one whose mystical

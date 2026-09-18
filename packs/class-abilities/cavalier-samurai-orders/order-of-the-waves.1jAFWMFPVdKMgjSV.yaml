@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - kge
-    - per
+    - knowledge.geography
+    - perception
   contextNotes:
     TnBRtfhcQMfbtmUK:
       target: skill.kge

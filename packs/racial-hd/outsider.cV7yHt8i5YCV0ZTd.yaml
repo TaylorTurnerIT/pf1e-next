@@ -8,12 +8,12 @@ name: Outsider
 system:
   bab: high
   classSkills:
-    - blf
-    - crf
-    - kpl
-    - per
-    - sen
-    - ste
+    - bluff
+    - craft
+    - knowledge.planes
+    - perception
+    - senseMotive
+    - stealth
   description:
     instructions: >-
       <p>Set up weak and strong saving throws in details tab and add 4 more

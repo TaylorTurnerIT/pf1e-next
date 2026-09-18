@@ -15,19 +15,19 @@ system:
     spells: arcane
     type: prepared
   classSkills:
-    - art
-    - crf
+    - artistry
+    - craft
     - fly
-    - hea
-    - int
-    - kar
-    - khi
-    - kna
-    - kpl
-    - lor
-    - pro
-    - spl
-    - umd
+    - heal
+    - intimidate
+    - knowledge.arcana
+    - knowledge.history
+    - knowledge.nature
+    - knowledge.planes
+    - lore
+    - profession
+    - spellcraft
+    - useMagicDevice
   description:
     summary: >-
       Lurking on the fringe of civilization, the witch makes a powerful

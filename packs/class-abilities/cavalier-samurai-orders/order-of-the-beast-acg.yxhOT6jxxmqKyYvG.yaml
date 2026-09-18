@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - kna
-    - sur
+    - knowledge.nature
+    - survival
   contextNotes:
     5RVtxHd0Kk3RlkW5:
       target: skill.sur

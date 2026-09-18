@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - dis
-    - kar
-    - umd
+    - bluff
+    - disguise
+    - knowledge.arcana
+    - useMagicDevice
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the occult mystery adds Bluff,

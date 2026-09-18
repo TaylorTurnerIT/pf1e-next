@@ -10,16 +10,16 @@ system:
     - lgt
   bab: med
   classSkills:
-    - acr
-    - art
-    - crf
-    - hea
-    - int
-    - lor
-    - per
-    - pro
-    - ste
-    - umd
+    - acrobatics
+    - artistry
+    - craft
+    - heal
+    - intimidate
+    - lore
+    - perception
+    - profession
+    - stealth
+    - useMagicDevice
   description:
     summary: >-
       With a connection to the elements, a kineticist can bring forth energy in

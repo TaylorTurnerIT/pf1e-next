@@ -10,9 +10,9 @@ system:
     classes:
       - Oracle
   classSkills:
-    - han
-    - kna
-    - sur
+    - handleAnimal
+    - knowledge.nature
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the life mystery adds Handle

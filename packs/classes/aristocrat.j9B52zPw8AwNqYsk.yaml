@@ -14,33 +14,33 @@ system:
     - twr
   bab: med
   classSkills:
-    - apr
-    - art
-    - blf
-    - crf
-    - dip
-    - dis
-    - han
-    - int
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - rid
-    - sen
-    - sur
-    - swm
+    - appraise
+    - artistry
+    - bluff
+    - craft
+    - diplomacy
+    - disguise
+    - handleAnimal
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - ride
+    - senseMotive
+    - survival
+    - swim
   hd: 8
   level: 1
   savingThrows:

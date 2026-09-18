@@ -11,8 +11,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    - esc
-    - kdu
+    - escapeArtist
+    - knowledge.dungeoneering
   description:
     value: >-
       <p>Like aether, void forms where elemental energy meets another material,

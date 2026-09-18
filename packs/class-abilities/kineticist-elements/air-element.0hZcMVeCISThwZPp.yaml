@@ -12,7 +12,7 @@ system:
       - Kineticist
   classSkills:
     - fly
-    - kna
+    - knowledge.nature
   description:
     value: >-
       <p><em>Kineticists who focus on the element of air are called

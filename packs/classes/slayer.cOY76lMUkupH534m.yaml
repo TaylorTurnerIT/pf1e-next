@@ -12,25 +12,25 @@ system:
     - shl
   bab: high
   classSkills:
-    - acr
-    - art
-    - blf
-    - clm
-    - crf
-    - dis
-    - hea
-    - int
-    - kdu
-    - kge
-    - klo
-    - lor
-    - per
-    - pro
-    - rid
-    - sen
-    - ste
-    - sur
-    - swm
+    - acrobatics
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - disguise
+    - heal
+    - intimidate
+    - knowledge.dungeoneering
+    - knowledge.geography
+    - knowledge.local
+    - lore
+    - perception
+    - profession
+    - ride
+    - senseMotive
+    - stealth
+    - survival
+    - swim
   description:
     summary: >-
       Deft stalkers of the most dangerous prey, slayers merge the ranger’s

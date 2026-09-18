@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - hea
-    - kre
+    - heal
+    - knowledge.religion
   contextNotes:
     hT8HuSNC6EVAbW7L:
       target: skill.kre

@@ -11,8 +11,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    - clm
-    - kdu
+    - climb
+    - knowledge.dungeoneering
   description:
     value: >-
       <p><em>Kineticists who focus on the element of earth are called

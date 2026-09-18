@@ -14,15 +14,15 @@ system:
     - twr
   bab: high
   classSkills:
-    - art
-    - clm
-    - crf
-    - han
-    - int
-    - lor
-    - pro
-    - rid
-    - swm
+    - artistry
+    - climb
+    - craft
+    - handleAnimal
+    - intimidate
+    - lore
+    - profession
+    - ride
+    - swim
   hd: 10
   hp: 10
   level: 1

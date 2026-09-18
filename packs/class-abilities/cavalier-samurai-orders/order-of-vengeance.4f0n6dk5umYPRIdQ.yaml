@@ -11,8 +11,8 @@ system:
     classes:
       - Cavalier
   classSkills:
-    - klo
-    - kno
+    - knowledge.local
+    - knowledge.nobility
   description:
     value: >-
       <p>Often affiliated with the church of Calistria, those ex-Galtan

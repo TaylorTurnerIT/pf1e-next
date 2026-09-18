@@ -15,17 +15,17 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    - apr
-    - art
-    - blf
-    - crf
+    - appraise
+    - artistry
+    - bluff
+    - craft
     - fly
-    - int
-    - kar
-    - lor
-    - pro
-    - spl
-    - umd
+    - intimidate
+    - knowledge.arcana
+    - lore
+    - profession
+    - spellcraft
+    - useMagicDevice
   description:
     summary: >-
       The spellcasting sorcerer is born with aninnate knack for magic and has

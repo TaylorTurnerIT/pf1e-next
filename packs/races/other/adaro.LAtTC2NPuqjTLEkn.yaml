@@ -34,7 +34,7 @@ system:
       target: int
       type: racial
   classSkills:
-    - swm
+    - swim
   creatureSubtypes:
     - aquatic
   creatureTypes:

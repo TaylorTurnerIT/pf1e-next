@@ -16,12 +16,12 @@ items:
     system:
       bab: med
       classSkills:
-        - acr
-        - clm
+        - acrobatics
+        - climb
         - fly
-        - per
-        - ste
-        - swm
+        - perception
+        - stealth
+        - swim
       contextNotes:
         B6VFoDNTPUdZ7vBU:
           target: skill.sur

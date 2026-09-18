@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - acr
-    - esc
+    - acrobatics
+    - escapeArtist
     - fly
-    - ste
+    - stealth
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the wind mystery adds Acrobatics,

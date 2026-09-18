@@ -9,7 +9,7 @@ name: Amphibious
 system:
   abilityType: ex
   classSkills:
-    - swm
+    - swim
   creatureSubtypes:
     - aquatic
   description:

@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - dis
-    - kdu
-    - ste
+    - bluff
+    - disguise
+    - knowledge.dungeoneering
+    - stealth
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with this mystery adds Bluff, Disguise,

@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - klo
-    - per
+    - knowledge.local
+    - perception
   contextNotes:
     lCXjFxYdVPtkG01o:
       target: skill.dip

@@ -11,7 +11,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    - hea
+    - heal
   description:
     value: >-
       <p><em>Your bloodline is blessed by a celestial power, either from a

@@ -18,8 +18,8 @@ system:
       target: bonusFeats
       type: untyped
   classSkills:
-    - kar
-    - kpl
+    - knowledge.arcana
+    - knowledge.planes
   description:
     value: >-
       <p>This cavalier order exists to keep dangerous secrets hidden from the

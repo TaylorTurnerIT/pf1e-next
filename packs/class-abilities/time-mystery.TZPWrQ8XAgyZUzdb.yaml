@@ -11,9 +11,9 @@ system:
       - Oracle
   classSkills:
     - fly
-    - kar
-    - per
-    - umd
+    - knowledge.arcana
+    - perception
+    - useMagicDevice
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the time mystery adds Fly,

@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - acr
-    - esc
-    - kna
-    - swm
+    - acrobatics
+    - escapeArtist
+    - knowledge.nature
+    - swim
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the waves mystery adds Acrobatics,

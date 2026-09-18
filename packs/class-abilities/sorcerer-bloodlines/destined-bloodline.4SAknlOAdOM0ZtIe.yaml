@@ -11,7 +11,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    - khi
+    - knowledge.history
   description:
     value: >-
       <p><em>Your family is destined for greatness in some way. Your birth could

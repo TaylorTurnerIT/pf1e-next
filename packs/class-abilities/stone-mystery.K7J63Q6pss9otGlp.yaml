@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - apr
-    - clm
-    - int
-    - sur
+    - appraise
+    - climb
+    - intimidate
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the stone mystery adds Appraise,

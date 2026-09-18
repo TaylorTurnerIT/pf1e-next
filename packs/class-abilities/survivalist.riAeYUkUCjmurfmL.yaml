@@ -11,8 +11,8 @@ system:
       - Rogue
       - Rogue (Unchained)
   classSkills:
-    - hea
-    - sur
+    - heal
+    - survival
   description:
     value: >-
       <p>A rogue with this talent adds Heal and Survival to her list of class

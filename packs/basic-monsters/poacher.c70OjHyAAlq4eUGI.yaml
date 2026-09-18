@@ -110,23 +110,23 @@ items:
         spells: divine
         type: prepared
       classSkills:
-        - art
-        - clm
-        - crf
-        - han
-        - hea
-        - int
-        - kdu
-        - kge
-        - kna
-        - lor
-        - per
-        - pro
-        - rid
-        - spl
-        - ste
-        - sur
-        - swm
+        - artistry
+        - climb
+        - craft
+        - handleAnimal
+        - heal
+        - intimidate
+        - knowledge.dungeoneering
+        - knowledge.geography
+        - knowledge.nature
+        - lore
+        - perception
+        - profession
+        - ride
+        - spellcraft
+        - stealth
+        - survival
+        - swim
       description:
         value: >-
           <p>For those who relish the thrill of the hunt, there are only

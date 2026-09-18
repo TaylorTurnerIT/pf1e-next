@@ -8,15 +8,15 @@ name: Monstrous Humanoid
 system:
   bab: high
   classSkills:
-    - clm
-    - crf
+    - climb
+    - craft
     - fly
-    - int
-    - per
-    - rid
-    - ste
-    - sur
-    - swm
+    - intimidate
+    - perception
+    - ride
+    - stealth
+    - survival
+    - swim
   description:
     value: >-
       <p>Monstrous humanoids are similar to humanoids, but with monstrous or

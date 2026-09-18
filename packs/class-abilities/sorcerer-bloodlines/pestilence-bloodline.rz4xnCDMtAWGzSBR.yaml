@@ -11,7 +11,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    - hea
+    - heal
   description:
     value: >-
       <p><em>You were born during the height of a great magical plague, to a

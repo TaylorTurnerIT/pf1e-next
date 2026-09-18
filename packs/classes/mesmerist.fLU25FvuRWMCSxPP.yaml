@@ -17,30 +17,30 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    - apr
-    - art
-    - blf
-    - crf
-    - dip
-    - dis
-    - esc
-    - int
-    - kar
-    - kdu
-    - khi
-    - klo
-    - kno
-    - kre
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - sen
-    - slt
-    - spl
-    - ste
-    - umd
+    - appraise
+    - artistry
+    - bluff
+    - craft
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nobility
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - spellcraft
+    - stealth
+    - useMagicDevice
   description:
     summary: >-
       A mesmerist’s piercing stare lets him insinuate himself into other

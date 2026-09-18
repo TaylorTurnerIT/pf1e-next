@@ -12,8 +12,8 @@ system:
       - Samurai
       - Cavalier
   classSkills:
-    - klo
-    - sur
+    - knowledge.local
+    - survival
   description:
     value: >-
       <p>While most samurai belong to the order of the warrior, dedicating their

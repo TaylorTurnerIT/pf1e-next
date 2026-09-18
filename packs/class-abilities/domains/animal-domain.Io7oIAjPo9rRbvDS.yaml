@@ -13,7 +13,7 @@ system:
       - Druid
       - Inquisitor
   classSkills:
-    - kna
+    - knowledge.nature
   description:
     value: >-
       <p><strong>Granted Powers:</strong> You can speak with and befriend

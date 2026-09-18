@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - int
-    - klo
-    - per
+    - bluff
+    - intimidate
+    - knowledge.local
+    - perception
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the Godclaw mystery adds Bluff,

@@ -19,17 +19,17 @@ system:
     spells: divine
     type: spontaneous
   classSkills:
-    - art
-    - crf
-    - dip
-    - hea
-    - khi
-    - kpl
-    - kre
-    - lor
-    - pro
-    - sen
-    - spl
+    - artistry
+    - craft
+    - diplomacy
+    - heal
+    - knowledge.history
+    - knowledge.planes
+    - knowledge.religion
+    - lore
+    - profession
+    - senseMotive
+    - spellcraft
   description:
     summary: >-
       Drawing upon divine mysteries, the oracle channels divine power through

@@ -19,26 +19,26 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    - apr
-    - art
-    - crf
-    - dev
-    - dip
-    - dis
+    - appraise
+    - artistry
+    - craft
+    - disableDevice
+    - diplomacy
+    - disguise
     - fly
-    - kar
-    - ken
-    - khi
-    - kpl
-    - kre
-    - lin
-    - lor
-    - per
-    - pro
-    - sen
-    - slt
-    - spl
-    - umd
+    - knowledge.arcana
+    - knowledge.engineering
+    - knowledge.history
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - spellcraft
+    - useMagicDevice
   description:
     summary: >-
       To make use of his powers, an occultist channels psychic energy into a

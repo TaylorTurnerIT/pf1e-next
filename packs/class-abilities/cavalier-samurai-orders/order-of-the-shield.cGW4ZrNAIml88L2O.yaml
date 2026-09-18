@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - hea
-    - klo
+    - heal
+    - knowledge.local
   contextNotes:
     pXPs1z6cFxU5B0jl:
       target: skill.hea

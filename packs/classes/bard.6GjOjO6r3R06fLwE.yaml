@@ -18,36 +18,36 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    - acr
-    - apr
-    - art
-    - blf
-    - clm
-    - crf
-    - dip
-    - dis
-    - esc
-    - int
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - sen
-    - slt
-    - spl
-    - ste
-    - umd
+    - acrobatics
+    - appraise
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - diplomacy
+    - disguise
+    - escapeArtist
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - sleightOfHand
+    - spellcraft
+    - stealth
+    - useMagicDevice
   description:
     summary: >-
       The bard uses skill and spell alike to bolster his allies, confound his

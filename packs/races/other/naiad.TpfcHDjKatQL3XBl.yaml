@@ -34,7 +34,7 @@ system:
       target: skill.handleAnimal
       type: racial
   classSkills:
-    - swm
+    - swim
   creatureSubtypes:
     - water
   creatureTypes:

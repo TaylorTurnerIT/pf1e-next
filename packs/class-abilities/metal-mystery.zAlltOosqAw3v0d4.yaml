@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - apr
-    - blf
-    - dev
-    - int
+    - appraise
+    - bluff
+    - disableDevice
+    - intimidate
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the metal mystery adds Appraise,

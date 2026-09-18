@@ -17,21 +17,21 @@ system:
     spells: alchemy
     type: prepared
   classSkills:
-    - apr
-    - art
-    - crf
-    - dev
+    - appraise
+    - artistry
+    - craft
+    - disableDevice
     - fly
-    - hea
-    - kar
-    - kna
-    - lor
-    - per
-    - pro
-    - slt
-    - spl
-    - sur
-    - umd
+    - heal
+    - knowledge.arcana
+    - knowledge.nature
+    - lore
+    - perception
+    - profession
+    - sleightOfHand
+    - spellcraft
+    - survival
+    - useMagicDevice
   description:
     summary: >-
       The alchemist is the master of alchemy, using extracts to grant him great

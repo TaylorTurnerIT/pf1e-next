@@ -22,19 +22,19 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    - art
-    - blf
-    - crf
-    - dis
-    - han
-    - int
-    - kre
-    - lor
-    - pro
-    - rid
-    - sen
-    - spl
-    - ste
+    - artistry
+    - bluff
+    - craft
+    - disguise
+    - handleAnimal
+    - intimidate
+    - knowledge.religion
+    - lore
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
+    - stealth
   description:
     summary: >-
       Although it is a rare occurrence, paladins do sometimes stray from the

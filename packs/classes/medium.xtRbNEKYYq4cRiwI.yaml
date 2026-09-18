@@ -18,24 +18,24 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    - art
-    - blf
-    - crf
-    - dip
+    - artistry
+    - bluff
+    - craft
+    - diplomacy
     - fly
-    - hea
-    - int
-    - kar
-    - kpl
-    - kre
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - sen
-    - spl
-    - umd
+    - heal
+    - intimidate
+    - knowledge.arcana
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - senseMotive
+    - spellcraft
+    - useMagicDevice
   description:
     summary: >-
       By contacting spirits in places of power, the medium allows the

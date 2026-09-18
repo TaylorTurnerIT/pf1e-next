@@ -14,24 +14,24 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    - art
-    - crf
-    - han
-    - hea
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lor
-    - pro
-    - spl
-    - sur
+    - artistry
+    - craft
+    - handleAnimal
+    - heal
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - lore
+    - profession
+    - spellcraft
+    - survival
   hd: 6
   hp: 6
   level: 1

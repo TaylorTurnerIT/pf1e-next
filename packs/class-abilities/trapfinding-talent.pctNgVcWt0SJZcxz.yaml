@@ -11,7 +11,7 @@ system:
     classes:
       - Slayer
   classSkills:
-    - dev
+    - disableDevice
   description:
     value: >-
       <p>The slayer gains Disable Device as a class skill. The slayer also gains

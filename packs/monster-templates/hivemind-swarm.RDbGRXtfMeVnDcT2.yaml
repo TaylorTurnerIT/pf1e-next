@@ -19,17 +19,17 @@ system:
       target: cha
       type: untyped
   classSkills:
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - spl
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - spellcraft
   description:
     instructions: >-
       <p>Adjust <strong>CR Offset</strong> depending of the creature's

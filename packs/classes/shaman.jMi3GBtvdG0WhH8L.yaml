@@ -18,20 +18,20 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    - art
-    - crf
-    - dip
+    - artistry
+    - craft
+    - diplomacy
     - fly
-    - han
-    - hea
-    - kna
-    - kpl
-    - kre
-    - lor
-    - pro
-    - rid
-    - spl
-    - sur
+    - handleAnimal
+    - heal
+    - knowledge.nature
+    - knowledge.planes
+    - knowledge.religion
+    - lore
+    - profession
+    - ride
+    - spellcraft
+    - survival
   description:
     summary: >-
       The occult mysteries of the oracle and witch combine in the shaman, an

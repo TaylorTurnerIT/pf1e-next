@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - apr
-    - prf
+    - appraise
+    - perform
   description:
     value: >-
       <p>A cavalier who belongs to this order serves only himself, working to

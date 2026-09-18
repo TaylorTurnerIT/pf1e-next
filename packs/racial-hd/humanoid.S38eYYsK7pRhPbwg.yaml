@@ -8,13 +8,13 @@ name: Humanoid
 system:
   bab: med
   classSkills:
-    - clm
-    - crf
-    - han
-    - hea
-    - pro
-    - rid
-    - sur
+    - climb
+    - craft
+    - handleAnimal
+    - heal
+    - profession
+    - ride
+    - survival
   description:
     value: >-
       <p>A humanoid usually has two arms, two legs, and one head, or a

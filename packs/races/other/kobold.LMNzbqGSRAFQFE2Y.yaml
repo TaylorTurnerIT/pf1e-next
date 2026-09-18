@@ -34,7 +34,7 @@ system:
       target: con
       type: racial
   classSkills:
-    - ste
+    - stealth
   creatureSubtypes:
     - Reptillian
   creatureTypes:

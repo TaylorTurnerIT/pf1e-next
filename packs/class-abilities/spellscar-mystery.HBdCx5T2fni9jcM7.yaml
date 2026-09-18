@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - kar
-    - kna
-    - sur
-    - umd
+    - knowledge.arcana
+    - knowledge.nature
+    - survival
+    - useMagicDevice
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the spellscar mystery adds

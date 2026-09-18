@@ -15,25 +15,25 @@ system:
     spells: arcane
     type: hybrid
   classSkills:
-    - apr
-    - art
-    - crf
+    - appraise
+    - artistry
+    - craft
     - fly
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - pro
-    - spl
-    - umd
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - profession
+    - spellcraft
+    - useMagicDevice
   description:
     summary: >-
       A melding of sorcerer and wizard, the arcanist is an arcane tinkerer and

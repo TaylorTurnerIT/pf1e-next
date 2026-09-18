@@ -8,16 +8,16 @@ name: Aberration
 system:
   bab: med
   classSkills:
-    - acr
-    - clm
-    - esc
+    - acrobatics
+    - climb
+    - escapeArtist
     - fly
-    - int
-    - per
-    - spl
-    - ste
-    - sur
-    - swm
+    - intimidate
+    - perception
+    - spellcraft
+    - stealth
+    - survival
+    - swim
   description:
     value: >-
       <p>An aberration has a bizarre anatomy, strange abilities, an alien

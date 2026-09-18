@@ -20,12 +20,12 @@ system:
       target: nac
       type: untyped
   classSkills:
-    - acr
-    - clm
+    - acrobatics
+    - climb
     - fly
-    - per
-    - ste
-    - swm
+    - perception
+    - stealth
+    - swim
   description:
     value: >-
       <p>A familiar is an animal chosen by a spellcaster to aid him in his study

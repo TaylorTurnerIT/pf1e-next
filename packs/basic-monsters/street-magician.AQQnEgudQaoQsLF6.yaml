@@ -162,24 +162,24 @@ items:
         spells: arcane
         type: prepared
       classSkills:
-        - apr
-        - art
-        - crf
+        - appraise
+        - artistry
+        - craft
         - fly
-        - kar
-        - kdu
-        - ken
-        - kge
-        - khi
-        - klo
-        - kna
-        - kno
-        - kpl
-        - kre
-        - lin
-        - lor
-        - pro
-        - spl
+        - knowledge.arcana
+        - knowledge.dungeoneering
+        - knowledge.engineering
+        - knowledge.geography
+        - knowledge.history
+        - knowledge.local
+        - knowledge.nature
+        - knowledge.nobility
+        - knowledge.planes
+        - knowledge.religion
+        - linguistics
+        - lore
+        - profession
+        - spellcraft
       description:
         value: >-
           <p>Beyond the veil of the mundane hide the secrets of absolute power.

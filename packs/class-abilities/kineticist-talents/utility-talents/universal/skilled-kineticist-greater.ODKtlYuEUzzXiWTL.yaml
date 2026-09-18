@@ -12,7 +12,7 @@ system:
     classes:
       - Kineticist
   classSkills:
-    - kpl
+    - knowledge.planes
   description:
     value: >-
       <p><strong>Element</strong> universal; <strong>Type</strong> utility (Su);

@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - dis
-    - slt
-    - ste
+    - bluff
+    - disguise
+    - sleightOfHand
+    - stealth
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the intrigue mystery adds Bluff,

@@ -19,36 +19,36 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    - acr
-    - apr
-    - art
-    - blf
-    - clm
-    - crf
-    - dip
-    - esc
-    - han
-    - int
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - per
-    - prf
-    - pro
-    - rid
-    - sen
-    - spl
-    - swm
-    - umd
+    - acrobatics
+    - appraise
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - diplomacy
+    - escapeArtist
+    - handleAnimal
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - perform
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
+    - swim
+    - useMagicDevice
   description:
     instructions: >-
       <p>Add Perform (oratory, percussion, sing, string, and wind) skills to

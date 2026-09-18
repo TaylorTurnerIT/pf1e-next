@@ -8,15 +8,15 @@ name: Commoner
 system:
   bab: low
   classSkills:
-    - art
-    - clm
-    - crf
-    - han
-    - lor
-    - per
-    - pro
-    - rid
-    - swm
+    - artistry
+    - climb
+    - craft
+    - handleAnimal
+    - lore
+    - perception
+    - profession
+    - ride
+    - swim
   hd: 6
   hp: 6
   level: 1

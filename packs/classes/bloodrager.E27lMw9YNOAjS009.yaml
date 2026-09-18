@@ -19,19 +19,19 @@ system:
     spells: arcane
     type: spontaneous
   classSkills:
-    - acr
-    - art
-    - clm
-    - crf
-    - han
-    - int
-    - kar
-    - lor
-    - per
-    - rid
-    - spl
-    - sur
-    - swm
+    - acrobatics
+    - artistry
+    - climb
+    - craft
+    - handleAnimal
+    - intimidate
+    - knowledge.arcana
+    - lore
+    - perception
+    - ride
+    - spellcraft
+    - survival
+    - swim
   description:
     summary: >-
       Blending the wrath of the barbarian with the innate magic of the sorcerer,

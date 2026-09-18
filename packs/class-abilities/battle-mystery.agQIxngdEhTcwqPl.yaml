@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - int
-    - ken
-    - per
-    - rid
+    - intimidate
+    - knowledge.engineering
+    - perception
+    - ride
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the battle mystery adds Intimidate,

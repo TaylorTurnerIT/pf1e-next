@@ -11,8 +11,8 @@ system:
     classes:
       - Kineticist
   classSkills:
-    - han
-    - kna
+    - handleAnimal
+    - knowledge.nature
   description:
     value: >-
       <p><em>Kineticists who focus on the concept of wood as an element are

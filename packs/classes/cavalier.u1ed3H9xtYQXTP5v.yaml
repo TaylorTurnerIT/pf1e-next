@@ -13,18 +13,18 @@ system:
     - shl
   bab: high
   classSkills:
-    - art
-    - blf
-    - clm
-    - crf
-    - dip
-    - han
-    - int
-    - lor
-    - pro
-    - rid
-    - sen
-    - swm
+    - artistry
+    - bluff
+    - climb
+    - craft
+    - diplomacy
+    - handleAnimal
+    - intimidate
+    - lore
+    - profession
+    - ride
+    - senseMotive
+    - swim
   description:
     summary: >-
       Mounted upon his mighty steed, the cavalier is a brave warrior, using his

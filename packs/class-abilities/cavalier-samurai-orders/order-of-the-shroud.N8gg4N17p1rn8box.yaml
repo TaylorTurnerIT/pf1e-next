@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - klo
-    - kre
+    - knowledge.local
+    - knowledge.religion
   contextNotes:
     WK7Ic6oRmiFLxQAc:
       target: skill.kre

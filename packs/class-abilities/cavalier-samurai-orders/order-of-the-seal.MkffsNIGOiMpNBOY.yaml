@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - dev
-    - lin
+    - disableDevice
+    - linguistics
   contextNotes:
     NJlMzEa7DxlE2BCB:
       target: skill.blf

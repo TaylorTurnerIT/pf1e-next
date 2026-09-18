@@ -29,8 +29,8 @@ system:
       target: skill.intimidate
       type: untyped
   classSkills:
-    - klo
-    - sur
+    - knowledge.local
+    - survival
   description:
     value: >-
       <p>A cavalier of the order of the flame devotes his life to the pursuit of

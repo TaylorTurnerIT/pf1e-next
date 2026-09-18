@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - kno
-    - kre
+    - knowledge.nobility
+    - knowledge.religion
   contextNotes:
     PlbIDDeAmd1WrOEb:
       target: skill.sen

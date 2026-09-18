@@ -15,28 +15,28 @@ system:
     spells: psychic
     type: spontaneous
   classSkills:
-    - art
-    - blf
-    - crf
-    - dip
+    - artistry
+    - bluff
+    - craft
+    - diplomacy
     - fly
-    - int
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
-    - lin
-    - lor
-    - per
-    - pro
-    - sen
-    - spl
+    - intimidate
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
+    - linguistics
+    - lore
+    - perception
+    - profession
+    - senseMotive
+    - spellcraft
   description:
     summary: >-
       With her incredibly potent mind, the psychic can cast spells that are more

@@ -10,7 +10,7 @@ system:
     classes:
       - Sorcerer
   classSkills:
-    - ste
+    - stealth
   contextNotes:
     1m1DWCeaXhojHuIV:
       target: meleeSpell

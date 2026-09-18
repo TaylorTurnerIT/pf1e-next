@@ -20,22 +20,22 @@ system:
     spells: divine
     type: prepared
   classSkills:
-    - art
-    - clm
-    - crf
-    - dip
-    - han
-    - hea
-    - int
-    - ken
-    - kre
-    - lor
-    - pro
-    - rid
-    - sen
-    - spl
-    - sur
-    - swm
+    - artistry
+    - climb
+    - craft
+    - diplomacy
+    - handleAnimal
+    - heal
+    - intimidate
+    - knowledge.engineering
+    - knowledge.religion
+    - lore
+    - profession
+    - ride
+    - senseMotive
+    - spellcraft
+    - survival
+    - swim
   description:
     summary: >-
       Adding a fighter’s physical might to the force of a cleric’s convictions,

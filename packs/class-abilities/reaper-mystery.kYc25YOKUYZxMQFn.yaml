@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - int
-    - per
-    - ste
-    - sur
+    - intimidate
+    - perception
+    - stealth
+    - survival
   description:
     value: >-
       <p><strong>Class Skills:</strong> An oracle with this mystery adds

@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - acr
-    - clm
-    - ste
-    - swm
+    - acrobatics
+    - climb
+    - stealth
+    - swim
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the elemental mystery adds

@@ -14,20 +14,20 @@ system:
     - No Metal Armor
   bab: high
   classSkills:
-    - acr
-    - art
-    - clm
-    - crf
+    - acrobatics
+    - artistry
+    - climb
+    - craft
     - fly
-    - han
-    - kna
-    - lor
-    - per
-    - pro
-    - rid
-    - ste
-    - sur
-    - swm
+    - handleAnimal
+    - knowledge.nature
+    - lore
+    - perception
+    - profession
+    - ride
+    - stealth
+    - survival
+    - swim
   description:
     summary: >-
       Whether riding on the wind as a falcon or hiding in some fetid bog waiting

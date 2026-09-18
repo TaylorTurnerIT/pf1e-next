@@ -10,17 +10,17 @@ system:
     classes:
       - Oracle
   classSkills:
-    - apr
-    - kar
-    - kdu
-    - ken
-    - kge
-    - khi
-    - klo
-    - kna
-    - kno
-    - kpl
-    - kre
+    - appraise
+    - knowledge.arcana
+    - knowledge.dungeoneering
+    - knowledge.engineering
+    - knowledge.geography
+    - knowledge.history
+    - knowledge.local
+    - knowledge.nature
+    - knowledge.nobility
+    - knowledge.planes
+    - knowledge.religion
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the lore mystery adds Appraise and

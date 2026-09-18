@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - int
-    - kna
-    - ste
-    - sur
+    - intimidate
+    - knowledge.nature
+    - stealth
+    - survival
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with the winter mystery adds Intimidate,

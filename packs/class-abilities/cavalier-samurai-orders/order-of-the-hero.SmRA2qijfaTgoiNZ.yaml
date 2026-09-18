@@ -11,8 +11,8 @@ system:
     classes:
       - Cavalier
   classSkills:
-    - kar
-    - kna
+    - knowledge.arcana
+    - knowledge.nature
   contextNotes:
     4ABy3QIlypTcruCb:
       target: skill.kpl

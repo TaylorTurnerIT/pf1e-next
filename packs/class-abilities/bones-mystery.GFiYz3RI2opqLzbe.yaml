@@ -10,10 +10,10 @@ system:
     classes:
       - Oracle
   classSkills:
-    - blf
-    - dis
-    - int
-    - ste
+    - bluff
+    - disguise
+    - intimidate
+    - stealth
   description:
     value: >-
       <p><b>Class Skills:</b> An oracle with a bones mystery adds Bluff,

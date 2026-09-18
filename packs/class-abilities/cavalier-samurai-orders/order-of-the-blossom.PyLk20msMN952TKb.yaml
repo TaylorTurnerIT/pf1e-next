@@ -12,8 +12,8 @@ system:
       - Cavalier
       - Samurai
   classSkills:
-    - dis
-    - kna
+    - disguise
+    - knowledge.nature
   contextNotes:
     ZXtspRvUAjFVvehT:
       target: skill.blf
