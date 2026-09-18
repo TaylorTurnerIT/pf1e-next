@@ -40,10 +40,13 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
    * @hidden
    */
   get title() {
-    return _loc("PF1.Application.ActionSelector.Title", {
-      actor: this.item.actor.name,
-      item: this.item.name,
-    });
+    const item = this.item,
+      actor = item.actor;
+
+    if (actor)
+      return _loc("PF1.Application.ActionSelector.Title.Default", { item: item.name, actor: actor.name });
+    else
+      return _loc("PF1.Application.ActionSelector.Title.NoActor", { item: item.name });
   }
 
   /**

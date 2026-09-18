@@ -2943,7 +2943,10 @@
         }
       },
       "ActionSelector": {
-        "Title": "{actor} using {item}"
+        "Title": {
+          "Default": "Select Action for {item} on {actor}",
+          "NoActor": "Select Action for {item}"
+        }
       },
       "AlignmentChangeEditor": {
         "Title": "Edit alignment change",
