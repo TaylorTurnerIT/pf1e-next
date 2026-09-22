@@ -2461,6 +2461,34 @@ items:
       rt: true
       subskills: true
     type: skill
+  - _id: lEgJ13MN8viAPg3A
+    _key: '!actors.items!z9jpxa14KvsDkQrx.lEgJ13MN8viAPg3A'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1790093570218
+    img: systems/pf1/icons/items/inventory/badge-cross.jpg
+    name: Cleric
+    system:
+      ability: wis
+      asf:
+        enabled: false
+      cantrips:
+        enabled: true
+      class: cleric
+      identifier: cleric
+      kind: divine
+      scale: high
+      slots:
+        ability:
+          auto: true
+        auto: true
+        domain:
+          formula: 1
+      spellPoints:
+        enabled: false
+        offset: 0
+      type: prepared
+    type: spellcasting
 name: Acolyte
 prototypeToken:
   height: 1
@@ -2516,18 +2544,6 @@ system:
         (Acolyte)</em></p>
     xp:
       value: 0
-  spells:
-    cleric:
-      ability: wis
-      abilityScoreBonusSlots: true
-      asf: false
-      autoSlots: true
-      casterType: high
-      class: cleric
-      domainSlotValue: 1
-      hasCantrips: true
-      kind: divine
-      mode: prepared
   traits:
     ageCategory: adult
     size: med
