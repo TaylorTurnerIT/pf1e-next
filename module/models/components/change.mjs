@@ -218,8 +218,6 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     const itemUpdate = { system: { changes: { [this.id]: _del } } };
 
-    console.log(foundry.utils.deepClone(itemUpdate));
-
     return item.update(itemUpdate, context);
   }
 

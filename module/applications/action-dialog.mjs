@@ -305,7 +305,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const { fields } = foundry.data;
 
     const context = {
-      id: this.id,
+      rootId: this.id,
       data: rollData,
       item,
       action,
@@ -483,21 +483,21 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       misc.push({
         id: "flanking",
         label: "PF1.Flanking",
-        name: "flags.flanking",
+        name: "config.flanking",
         value: features.flanking.value,
         css: "flag",
       },
       {
         id: "charge",
         label: "PF1.Charge.one",
-        name: "flags.charge",
+        name: "config.charge",
         value: features.charge.value,
         css: "flag",
       },
       {
         id: "highGround",
         label: "PF1.HighGround",
-        name: "flags.highGround",
+        name: "config.highGround",
         value: features.highGround.value,
         css: "flag",
       });
@@ -507,7 +507,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       misc.push({
         id: "haste",
         label: "PF1.ChangeFlags.haste",
-        name: "flags.haste",
+        name: "config.haste",
         value: features.haste.value,
         css: "flag",
       });
@@ -517,7 +517,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       misc.push({
         id: "touch",
         label: "PF1.TouchAttackShort",
-        name: "flags.touch",
+        name: "config.touch",
         value: context.draft.touch,
         css: "flag",
       });
@@ -527,7 +527,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       misc.push({
         id: "primaryAttack",
         label: "PF1.NaturalAttack.Primary",
-        name: "flags.primaryAttack",
+        name: "config.primaryAttack",
         value: context.draft.primaryAttack,
         css: "flag",
       });
@@ -541,7 +541,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         feats.push({
           id: "powerAttack",
           label: "PF1.ChangeFlags.powerAttack",
-          name: "flags.powerAttack",
+          name: "config.powerAttack",
           value: features.powerAttack.value,
           css: "flag",
         });
@@ -550,7 +550,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         feats.push({
           id: "piranhaStrike",
           label: "PF1.ChangeFlags.piranhaStrike",
-          name: "flags.piranhaStrike",
+          name: "config.piranhaStrike",
           value: features.piranhaStrike.value,
           css: "flag",
         });
@@ -562,7 +562,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         feats.push({
           id: "deadlyAim",
           label: "PF1.ChangeFlags.deadlyAim",
-          name: "flags.deadlyAim",
+          name: "config.deadlyAim",
           value: features.deadlyAim.value,
           css: "flag",
         });
@@ -571,7 +571,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         feats.push({
           id: "manyshot",
           label: "PF1.ChangeFlags.manyshot",
-          name: "flags.manyshot",
+          name: "config.manyshot",
           value: features.manyshot.value,
           css: "flag",
         });
@@ -580,7 +580,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         feats.push({
           id: "rapidShot",
           label: "PF1.ChangeFlags.rapidShot",
-          name: "flags.rapidShot",
+          name: "config.rapidShot",
           value: features.rapidShot.value,
           css: "flag",
         });
@@ -589,7 +589,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         feats.push({
           id: "pointBlankShot",
           label: "PF1.ChangeFlags.pointBlankShot",
-          name: "flags.pointBlankShot",
+          name: "config.pointBlankShot",
           value: features.pointBlankShot.value,
           disabled: features.pointBlankShot.disabled,
           css: "flag",
@@ -782,7 +782,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _onToggleFlag(event, target) {
     event.preventDefault();
 
-    const flagId = target.dataset.id;
+    const [scope, flagId] = target.name.split(".", 2);
+    if (scope !== "config") throw new Error(`Invalid scope: "#${scope}"`);
 
     // Disallow toggling flags for unowned features
     if (pf1.config.attackFlags.has(flagId) && !this.features.has(flagId)) {
@@ -822,6 +823,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       switch (type) {
         case "rapidShot":
           types.delete("haste"); // Rapid shot can be in front of haste
+        // eslint-disable-next-line no-fallthrough
         case "haste":
           // Push place backwards with haste and rapidshot if other choices are present
           while (types.has(this.attacks[place]?.type)) place++;
@@ -847,7 +849,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _onToggleConditional(event, target) {
     event.preventDefault();
 
-    this.conditionals[target.dataset.id].enabled = target.checked === true;
+    const [scope, conditionalId] = target.name.split(".", 2);
+    if (scope !== "conditionals") throw new Error(`Invalid scope: "${scope}"`);
+
+    this.conditionals[conditionalId].enabled = target.checked === true;
 
     // TODO: Apply conditionals to attack bonuses
     // this.render();

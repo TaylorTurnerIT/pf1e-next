@@ -1,27 +1,27 @@
 <section data-tooltip-class="pf1">
   {{#if hasAttack}}
   <div class="form-group">
-    <label>{{localize "PF1.Roll.Check.Override"}}</label>
+    <label for="{{rootId}}-dice">{{localize "PF1.Roll.Check.Override"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
-      <input class="attribute" type="text" name="dice"
+      <input id="{{rootId}}-dice" class="attribute" type="text" name="dice"
         value="{{draft.dice}}" placeholder="{{localize "PF1.Roll.Check.OverrideHint"}}">
     </div>
   </div>
   <div class="form-group">
-    <label>{{localize "PF1.Roll.Check.Bonus"}}</label>
+    <label for="{{rootId}}-attackBonus">{{localize "PF1.Roll.Check.Bonus"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-plus-minus fa-fw" inert></i>
-      <input class="attribute" type="text" name="attackBonus"
+      <input id="{{rootId}}-attackBonus" class="attribute" type="text" name="attackBonus"
         value="{{draft.attackBonus}}" placeholder="{{localize "PF1.Roll.Check.BonusHint"}}" autofocus>
     </div>
   </div>
   {{#if canMultiAttack}}
   <div class="form-group">
-    <label>{{localize "PF1.StartingAttack"}}</label>
+    <label for="{{rootId}}-skipAttacks">{{localize "PF1.StartingAttack"}}</label>
     <div class="form-fields">
       <i class="pf-icon pf-daggers" inert></i>
-      <select name="skipAttacks" data-dtype="Number" {{disabled (eq attacks.length 1)}}>
+      <select id="{{rootId}}-skipAttacks" name="skipAttacks" data-dtype="Number" {{disabled (eq attacks.length 1)}}>
         {{selectOptions attackChoices selected=draft.skipAttacks}}
       </select>
     </div>
@@ -30,14 +30,14 @@
   {{/if}}
   {{#if hasDamage}}
   <div class="form-group">
-    <label>{{#if isHealing}}{{localize "PF1.Heal.Bonus"}}{{else}}{{localize "PF1.Damage.Bonus"}}{{/if}}</label>
+    <label for="{{rootId}}-damageBonus">{{#if isHealing}}{{localize "PF1.Heal.Bonus"}}{{else}}{{localize "PF1.Damage.Bonus"}}{{/if}}</label>
     <div class="form-fields">
       {{#if isHealing}}
       <i class="fa-solid fa-heart-pulse fa-fw" inert></i>
       {{else}}
       <i class="fa-solid fa-heart-crack fa-fw" inert></i>
       {{/if}}
-      <input class="attribute" type="text" name="damageBonus"
+      <input id="{{rootId}}-damageBonus" class="attribute" type="text" name="damageBonus"
         value="{{draft.damageBonus}}" placeholder="{{#if isHealing}}{{localize "PF1.HealBonusHint"}}{{else}}{{localize "PF1.Damage.BonusHint"}}{{/if}}">
     </div>
   </div>
@@ -45,10 +45,10 @@
 
   {{#if (gt maxIncrement 1)}}
   <div class="form-group range-increment">
-    <label>{{localize "PF1.Range.Increment"}}</label>
+    <label for="{{rootId}}-rangeIncrement">{{localize "PF1.Range.Increment"}}</label>
     <div class="form-fields">
       <i class="pf-icon pf-archer" inert></i>
-      {{formInput fields.number name="rangeIncrement" value=draft.rangeIncrement min=1 max=maxIncrement step=1}}
+      {{formInput fields.number name="rangeIncrement" value=draft.rangeIncrement min=1 max=maxIncrement step=1 rootId=rootId}}
       <label>{{localize "PF1.Penalty"}}</label>
       <input class="attribute range-penalty" type="number" name="rangePenalty" placeholder="{{rangePenaltyPlaceholder}}"
         value="{{rangePenalty}}" min="0" step="1">
@@ -65,7 +65,7 @@
         <div class="form-group stacked flags">
           {{#each entries}}
             <label class="checkbox">
-              <input type="checkbox" class="{{css}}" name="{{name}}" data-id="{{id}}" {{checked value}} {{disabled disabled}}>
+              <input type="checkbox" class="{{css}}" name="{{name}}" {{checked value}} {{disabled disabled}}>
               {{localize label}}
             </label>
           {{/each}}
@@ -77,10 +77,10 @@
 
   {{#if hasDamageAbility}}
   <div class="form-group select">
-    <label>{{localize "PF1.DamageAbility"}}</label>
+    <label for="{{rootId}}-damageAbilityMultiplier">{{localize "PF1.DamageAbility"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-explosion fa-fw" inert></i>
-      <select name="damageAbilityMultiplier" data-dtype="Number">
+      <select id="{{rootId}}-damageAbilityMultiplier" name="damageAbilityMultiplier" data-dtype="Number">
         {{#if @root.held.inheritable}}
         <option value="">{{localize "PF1.Held.Multiplier" mult=@root.held.mult}}</option>
         {{/if}}
@@ -92,10 +92,10 @@
 
   {{#if @root.held.configurable}}
   <div class="form-group select">
-    <label>{{localize "PF1.Held.Label"}}</label>
+    <label for="{{rootId}}-held">{{localize "PF1.Held.Label"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-hands fa-fw" inert></i>
-      <select name="held">
+      <select id="{{rootId}}-held" name="held">
         {{#if @root.held.inheritable}}
           <option value="">{{localize "PF1.InheritAs" inherited=@root.held.inherit}}</option>
         {{/if}}
@@ -107,30 +107,34 @@
 
   {{#if isSpell}}
   <div class="form-group">
-    <label>{{localize "PF1.CasterLevel.Offset"}}</label>
+    <label for="{{rootId}}-config.clOffset">{{localize "PF1.CasterLevel.Offset"}}</label>
     <div class="form-fields">
-      <input class="attribute" type="number" value="{{draft.clOffset}}" name="clOffset" step="1">
+      <i class="fa-solid fa-hand-sparkles fa-fw" inert></i>
+      <input id="{{rootId}}-config.clOffset" class="attribute" type="number" value="{{draft.clOffset}}" name="config.clOffset" step="1">
     </div>
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.SpellLevelOffset"}}</label>
+    <label for="{{rootId}}-config.slOffset">{{localize "PF1.SpellLevelOffset"}}</label>
     <div class="form-fields">
-      <input class="attribute" type="number" value="{{draft.slOffset}}" name="slOffset" step="1">
+      <i class="fa-solid fa-arrows-up-down fa-fw"></i>
+      <input id="{{rootId}}-config.slOffset" class="attribute" type="number" value="{{draft.slOffset}}" name="config.slOffset" step="1">
     </div>
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.Concentration.Check.Label"}}</label>
+    <label for="{{rootId}}-config.concentration">{{localize "PF1.Concentration.Check.Label"}}</label>
     <div class="form-fields">
-      <input type="checkbox" class="flag" name="concentration" {{checked draft.concentration}}>
+      <input id="{{rootId}}-config.concentration" type="checkbox" class="flag"
+        name="config.concentration" {{checked draft.concentration}}>
     </div>
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.CasterLevel.Check"}}</label>
+    <label for="{{rootId}}-config.clCheck">{{localize "PF1.CasterLevel.Check"}}</label>
     <div class="form-fields">
-      <input type="checkbox" class="flag" name="clCheck" {{checked draft.clCheck}}>
+      <input id="{{rootId}}-config.clCheck" type="checkbox" class="flag"
+        name="config.clCheck" {{checked draft.clCheck}}>
     </div>
   </div>
   {{/if}}
@@ -195,17 +199,17 @@
   <div class="form-group stacked">
     {{#if hasTemplate}}
     <label class="checkbox">
-      <input type="checkbox" class="flag" name="areaTemplate" {{checked draft.areaTemplate}}>
+      <input type="checkbox" class="flag" name="config.areaTemplate" {{checked draft.areaTemplate}}>
       {{localize "PF1.Area.Template"}} ({{draft.templateCount}})
     </label>
     {{/if}}
   </div>
 
   <div class="form-group">
-    <label>{{localize "PF1.Roll.Mode"}}</label>
+    <label for="{{rootId}}-messageMode">{{localize "PF1.Roll.Mode"}}</label>
     <div class="form-fields">
       <i class="fa-solid fa-eye-low-vision fa-fw" inert></i>
-      <select name="messageMode">
+      <select id="{{rootId}}-messageMode" name="messageMode">
         {{selectOptions choices.messageModes selected=draft.messageMode localize=true}}
       </select>
     </div>

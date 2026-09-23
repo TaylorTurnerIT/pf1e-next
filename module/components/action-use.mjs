@@ -748,9 +748,9 @@ export class ActionUse {
 
       const tag = pf1.utils.createTag(conditional.name);
       for (const [modKey, modifier] of conditional.modifiers.entries()) {
-        // Ignore modifiers with nonexisting formula or formulas that equal to zero
-        if (modifier.formula.length === 0 || modifier.formula === "0") {
-          console.warn("Ignored ineffective conditional modifier", { modifier, actionUse: this });
+        // Ignore poorly configured modifiers
+        if (!modifier.target || !modifier.formula?.length || modifier.formula === "0") {
+          console.debug("PF1 | Ignored unconfigured conditional modifier:", modifier.uuid);
           continue;
         }
 
@@ -1925,7 +1925,7 @@ export class ActionUse {
     // Add conditional names to tags
     for (const condId of this.shared.conditionals) {
       const cond = this.action.conditionals.get(condId);
-      properties.push(cond.name || _loc("PF1.Undefined"));
+      properties.push(cond.name || cond.id);
     }
 
     // Add Wound Thresholds info

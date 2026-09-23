@@ -1119,8 +1119,20 @@ export class ItemPF extends foundry.documents.Item {
    * @category Foundry API
    */
   getRollData(options = {}) {
-    const actor = this.actor;
-    const result = this.system.getRollData?.(options) ?? actor?.getRollData(options) ?? {};
+    let result;
+    if (typeof this.system.getRollData === "function") {
+      result = this.system.getRollData(options);
+    }
+    else if (this.actor) {
+      result = this.actor.getRollData(options);
+    }
+    else {
+      // TODO: Error instead?
+      // console.debug("PF1 | No item.system.getRollData() and no actor to retrieve roll data from");
+      result = {
+        item: pf1.utils.deepClone(this.system),
+      };
+    }
 
     const hookId = "pf1.rollData";
     pf1.utils.internal.callOldHook("pf1GetRollData", hookId, this, result);

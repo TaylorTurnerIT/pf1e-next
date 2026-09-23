@@ -3068,9 +3068,11 @@ export class ActorPF extends foundry.documents.Actor {
     rollData ??= this.getRollData();
 
     for (const noteObj of notes) {
-      delete rollData.item;
-      let _rollData = rollData;
-      if (noteObj.item) _rollData = noteObj.item.getRollData();
+      const _rollData = { ...rollData };
+      if (noteObj.item)
+        _rollData.item = noteObj.item.getRollData()?.item;
+      else
+        _rollData.item = undefined;
 
       const enriched = noteObj.notes
         .map((note) => CONFIG.ux.TextEditor.enrichHTML(note, { rollData: _rollData, rolls: true, relativeTo: this, evaluate: !roll }));

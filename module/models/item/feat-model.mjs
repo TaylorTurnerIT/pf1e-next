@@ -311,7 +311,7 @@ export class FeatModel extends ActionItemModel {
 
   /** @inheritDoc */
   async _getDescriptionData(options = {}) {
-    const defaultAction = this.defaultAction;
+    const defaultAction = this.parent.defaultAction;
 
     options.rollData ??= defaultAction?.getRollData() ?? this.parent.getRollData();
     const context = await super._getDescriptionData(options);

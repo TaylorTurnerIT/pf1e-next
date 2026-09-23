@@ -1476,7 +1476,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     header = true,
     footer = true,
   } = {}) {
-    const action = actionId ? this.parent.actions.get(actionId) : this.defaultAction;
+    const action = actionId ? this.parent.actions.get(actionId) : this.parent.defaultAction;
 
     rollData ??= action ? action.getRollData() : this.parent.getRollData();
     const actionData = rollData.action ?? action ?? {};
