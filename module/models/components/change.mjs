@@ -471,16 +471,17 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     for (const t of targets) {
       const operator = this.operator;
-      const overrideGroup = allOverrides[t]?.[operator];
+      const overrideTarget = allOverrides[t];
+      const overrideOpSet = overrideTarget?.[operator];
 
       // HACK: Data prep change application creates overrides; only changes meant for manual comparison lack them,
       // and those do not have to be applied to the actor.
       // This hack enables calling applyChange on Changes that are not meant to be applied, but require a call to
       // determine effective operator and/or value.
-      if (!overrideGroup) continue;
+      if (!overrideOpSet) continue;
       if (!t) continue;
 
-      const current = overrideGroup[this.type];
+      const current = overrideOpSet[this.type];
 
       switch (operator) {
         case "add": {
@@ -517,6 +518,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             }
             current.value ??= 0;
             current.value += value;
+            overrideTarget.value = newValue;
           }
           else {
             // Use higher value only
@@ -529,6 +531,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
             foundry.utils.setProperty(actor, t, newValue);
             current.value = Math.max(current.value ?? 0, value);
+            overrideTarget.value = newValue;
           }
           break;
         }
@@ -539,6 +542,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
           foundry.utils.setProperty(actor, t, value);
           current.value = value;
+          overrideTarget.value = value;
           break;
       }
 
