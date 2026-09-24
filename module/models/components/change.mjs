@@ -1,4 +1,3 @@
-import { getChangeFlat } from "@root/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 import { DocumentLikeModel } from "../abstract/document-like-model.mjs";
@@ -283,7 +282,12 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     return this.target?.split(".", 1)[0]; // TODO: Cache
   }
 
+  /**
+   * @param {pf1.documents.ActorPF} actor
+   */
   getSourceInfoTargets(actor) {
+    if (this.isEmpty) return;
+
     switch (this.target) {
       case "aac":
       case "sac":
@@ -292,7 +296,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // Return default targets
-    return getChangeFlat(actor, this.target, this.type);
+    return actor.getChangeTargets(this.target, this.type);
   }
 
   /**
@@ -571,13 +575,13 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @see {@link getChangeFlat}
+   * @see {@link pf.documents.ActorPF#getChangeTargets}
    * @param {pf1.documents.ActorPF} actor - Actor instance
    * @returns {Array<string>} - Valid targets for this change on specified actor
    */
   getTargets(actor) {
     // TODO: Cache the result. It's not going to change
-    return getChangeFlat(actor, this.target, this.type, this.value);
+    return actor.getChangeTargets(this.target, this.type, this.value);
   }
 
   /**

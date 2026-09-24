@@ -3239,28 +3239,563 @@ export class BaseCharacterModel extends BaseActorModel {
 
   /* ----- Change System ----- */
 
-  /**
-   * Get additional change targets
-   *
-   * @protected
-   * @type {Array<string>}
-   */
-  getChangeTargets() {
-    const spellTargets = [];
+  /** @inheritDoc */
+  static getChangeTargetOptions(targets, options) {
+    super.getChangeTargetOptions(targets, options);
 
-    // Add caster level and concentration to targets
-    // @todo move to spellcasting model
-    for (const profile of this.parent.itemTypes.spellcasting) {
-      const profileId = profile.system.identifier;
+    const { actor } = options;
 
-      spellTargets.push(
-        `cl.profile.${profileId}`,
-        `concentration.profile.${profileId}`,
-        `asf.${profileId}`,
-      );
+    const _addSkillActionTargets = (skillId, skillName, result) => {
+      const actions = pf1.registry.actions.skill.getSkill(skillId);
+      for (const actionId in actions) {
+        result[`skillAction.${skillId}.${actionId}`] = {
+          label: `${skillName} — ${actions[actionId].name}`,
+          category: "skillAction",
+          valid: true,
+        };
+      }
+    };
+
+    // Skills
+    if (actor) {
+      for (const skill of actor.itemTypes.skill) {
+        const id = skill.system.fullIdentifier;
+        targets[`skill.${id}`] = { label: skill.system.fullName, category: "skill", valid: true };
+        _addSkillActionTargets(id, skill.system.fullName, targets);
+      }
+    }
+    else {
+      for (const [id, { fullName }] of Object.entries(pf1.utils.packs.skills)) {
+        targets[`skill.${id}`] = { label: fullName, category: "skill", valid: true };
+        _addSkillActionTargets(id, fullName, targets);
+      }
     }
 
-    return spellTargets;
+    // Spellcasting
+    if (actor) {
+      for (const profile of actor.itemTypes.spellcasting) {
+        const { identifier: profileId } = profile.system;
+
+        targets[`cl.profile.${profileId}`] = {
+          label: `${_loc("PF1.CasterLevel.Label")} (${profile.name})`,
+          category: "spell",
+          valid: true,
+          untyped: true,
+        };
+        targets[`concentration.profile.${profileId}`] = {
+          label: `${_loc("PF1.Concentration.Label")} (${profile.name})`,
+          category: "spell",
+          valid: true,
+          untyped: false,
+        };
+        targets[`asf.${profileId}`] = {
+          label: `${_loc("PF1.ASF.Label")} (${profile.name})`,
+          category: "spell",
+          valid: true,
+          untyped: true,
+        };
+      }
+    }
+
+    // Spell school DCs and CLs
+    for (const [schoolId, label] of Object.entries(pf1.config.spellSchools)) {
+      const dcId = `dc.school.${schoolId}`;
+      const clId = `cl.school.${schoolId}`;
+      targets[dcId] = {
+        label: `${_loc("PF1.DC.Abbr")} (${label})`,
+        category: "spell",
+        valid: true,
+        untyped: true,
+      };
+      targets[clId] = {
+        label: `${_loc("PF1.CasterLevel.Abbr")} (${label})`,
+        category: "spell",
+        valid: true,
+        untyped: true,
+      };
+    }
+
+    // Concentration actions
+    for (const [key, label] of Object.entries(pf1.registry.actions.concentration.getLabels())) {
+      targets[`concentration.action.${key}`] = {
+        label: `${_loc("PF1.Concentration.Label")} — ${label}`,
+        category: "spell",
+        valid: true,
+      };
+    }
+
+    return targets;
+  }
+
+  /** @inheritDoc */
+  getChangeTargets(target, type, value) {
+    const result = super.getChangeTargets(target, type, value);
+
+    switch (target) {
+      case "mhp":
+        result.push("system.attributes.hp.max");
+        break;
+      case "wounds":
+        result.push("system.attributes.wounds.max");
+        break;
+      case "woundThreshold":
+        result.push("system.attributes.wounds.threshold");
+        break;
+      case "vigor":
+        result.push("system.attributes.vigor.max");
+        break;
+      case "str":
+      case "dex":
+      case "con":
+      case "int":
+      case "wis":
+      case "cha":
+        if (["base", "untypedPerm"].includes(type)) {
+          result.push(`system.abilities.${target}.base`);
+        }
+        result.push(`system.abilities.${target}.total`, `system.abilities.${target}.undrained`);
+        break;
+      case "~strDrain":
+      case "~dexDrain":
+      case "~conDrain":
+      case "~intDrain":
+      case "~wisDrain":
+      case "~chaDrain": {
+      // Ability drain
+        const ablKey = target.slice(1, -5);
+        result.push(`system.abilities.${ablKey}.base`, `system.abilities.${ablKey}.total`);
+        break;
+      }
+      case "strPen":
+      case "dexPen":
+      case "conPen":
+      case "intPen":
+      case "wisPen":
+      case "chaPen": {
+        const ablKey = target.slice(0, -3);
+        result.push(`system.abilities.${ablKey}.penalty`);
+        break;
+      }
+      case "strMod":
+      case "dexMod":
+      case "conMod":
+      case "intMod":
+      case "wisMod":
+      case "chaMod":
+        result.push(`system.abilities.${target.slice(0, 3)}.mod`);
+        break;
+      case "allChecks":
+        result.push(
+          "system.abilities.str.checkMod",
+          "system.abilities.dex.checkMod",
+          "system.abilities.con.checkMod",
+          "system.abilities.int.checkMod",
+          "system.abilities.wis.checkMod",
+          "system.abilities.cha.checkMod",
+          ...(this.attributes.init.ability ? ["system.attributes.init.total"] : []),
+        );
+        break;
+      case "strChecks":
+        result.push(
+          "system.abilities.str.checkMod",
+          ...(this.attributes.init.ability === "str" ? ["system.attributes.init.total"] : []),
+        );
+        break;
+      case "dexChecks":
+        result.push(
+          "system.abilities.dex.checkMod",
+          ...(this.attributes.init.ability === "dex" ? ["system.attributes.init.total"] : []),
+        );
+        break;
+      case "conChecks":
+        result.push(
+          "system.abilities.con.checkMod",
+          ...(this.attributes.init.ability === "con" ? ["system.attributes.init.total"] : []),
+        );
+        break;
+      case "intChecks":
+        result.push(
+          "system.abilities.int.checkMod",
+          ...(this.attributes.init.ability === "int" ? ["system.attributes.init.total"] : []),
+        );
+        break;
+      case "wisChecks":
+        result.push(
+          "system.abilities.wis.checkMod",
+          ...(this.attributes.init.ability === "wis" ? ["system.attributes.init.total"] : []),
+        );
+        break;
+      case "chaChecks":
+        result.push(
+          "system.abilities.cha.checkMod",
+          ...(this.attributes.init.ability === "cha" ? ["system.attributes.init.total"] : []),
+        );
+        break;
+      case "carryStr":
+        result.push("system.details.carryCapacity.bonus.total");
+        break;
+      case "carryMult":
+        result.push("system.details.carryCapacity.multiplier.total");
+        break;
+      case "ageCategory":
+        result.push(
+          "system.traits.ageCategory.value",
+          "system.traits.ageCategory.mental",
+          "system.traits.ageCategory.physical",
+        );
+        break;
+      case "ageCategoryMental":
+        result.push("system.traits.ageCategory.mental");
+        break;
+      case "ageCategoryPhysical":
+        result.push("system.traits.ageCategory.physical");
+        break;
+      case "fort":
+        result.push("system.attributes.savingThrows.fort.total");
+        break;
+      case "ref":
+        result.push("system.attributes.savingThrows.ref.total");
+        break;
+      case "will":
+        result.push("system.attributes.savingThrows.will.total");
+        break;
+      case "allSavingThrows":
+        result.push(
+          "system.attributes.savingThrows.fort.total",
+          "system.attributes.savingThrows.ref.total",
+          "system.attributes.savingThrows.will.total",
+        );
+        break;
+      case "skills":
+        for (const skl of this.parent.skills.values()) {
+          result.push(`system.skills.${skl.system.path}.mod`);
+        }
+        break;
+      case "unskills":
+        for (const skl of this.parent.skills.values()) {
+          if (skl.system.untrained) {
+            result.push(`system.skills.${skl.system.path}.mod`);
+          }
+        }
+        break;
+      case "strSkills":
+        for (const skl of this.parent.skills.values()) {
+          if (skl.system.ability === "str") {
+            result.push(`system.skills.${skl.system.path}.mod`);
+          }
+        }
+        break;
+      case "dexSkills":
+        for (const skl of this.parent.skills.values()) {
+          if (skl.system.ability === "dex") {
+            result.push(`system.skills.${skl.system.path}.mod`);
+          }
+        }
+        break;
+      case "conSkills":
+        for (const skl of this.parent.skills.values()) {
+          if (skl.system.ability === "con") {
+            result.push(`system.skills.${skl.system.path}.mod`);
+          }
+        }
+        break;
+      case "intSkills":
+        for (const skl of this.parent.skills.values()) {
+          if (skl.system.ability === "int") {
+            result.push(`system.skills.${skl.system.path}.mod`);
+          }
+        }
+        break;
+      case "wisSkills":
+        for (const skl of this.parent.skills.values()) {
+          if (skl.system.ability === "wis") {
+            result.push(`system.skills.${skl.system.path}.mod`);
+          }
+        }
+        break;
+      case "chaSkills":
+        for (const skl of this.parent.skills.values()) {
+          if (skl.system.ability === "cha") {
+            result.push(`system.skills.${skl.system.path}.mod`);
+          }
+        }
+        break;
+      case "bonusFeats":
+        result.push("system.details.feats.bonus");
+        break;
+      case "bonusSkillRanks":
+        result.push("system.details.skills.bonus");
+        break;
+      case "asf":
+        result.push("system.asf.base");
+        for (const profileId in this.spells) {
+          result.push(`system.spells.${profileId}.asf.total`);
+        }
+        break;
+      case "cl":
+        for (const profileId in this.spells) {
+          result.push(`system.spells.${profileId}.cl.total`);
+        }
+        break;
+      case "dc":
+        result.push("system.magic.school.all.dc");
+        break;
+      case "concentration":
+        for (const profileId in this.spells) {
+          result.push(`system.spells.${profileId}.concentration.total`);
+        }
+        break;
+      case "ac":
+        result.push("system.attributes.ac.normal.total", "system.attributes.ac.touch.total");
+
+        switch (type) {
+          case "dodge":
+          case "haste":
+            result.push("system.attributes.cmd.total");
+            break;
+          case "deflection":
+          case "circumstance":
+          case "insight":
+          case "luck":
+          case "morale":
+          case "profane":
+          case "sacred":
+            result.push(
+              "system.attributes.ac.flatFooted.total",
+              "system.attributes.cmd.total",
+              "system.attributes.cmd.flatFootedTotal",
+            );
+            break;
+          case undefined:
+            result.push(
+              "system.attributes.ac.flatFooted.total",
+              "system.attributes.cmd.total",
+              "system.attributes.cmd.flatFootedTotal",
+            );
+            break;
+          default:
+            result.push("system.attributes.ac.flatFooted.total");
+            // Other penalties also apply to CMD, but not bonuses
+            if (value < 0) {
+              result.push("system.attributes.cmd.total", "system.attributes.cmd.flatFootedTotal");
+            }
+            break;
+        }
+        break;
+      case "aac": {
+        const targets = ["system.ac.normal.total"];
+        switch (type) {
+          case "base":
+            targets.push("system.ac.normal.base");
+            break;
+          case "enh":
+            targets.push("system.ac.normal.enh");
+            break;
+          case undefined:
+            targets.push("system.ac.normal.base", "system.ac.normal.enh", "system.ac.normal.misc");
+            break;
+          default:
+            targets.push("system.ac.normal.misc");
+            break;
+        }
+        result.push(...targets);
+        break;
+      }
+      case "sac": {
+        const targets = ["system.ac.shield.total"];
+        switch (type) {
+          case "base":
+            targets.push("system.ac.shield.base");
+            break;
+          case "enh":
+            targets.push("system.ac.shield.enh");
+            break;
+          case undefined:
+            targets.push("system.ac.shield.base", "system.ac.shield.enh", "system.ac.shield.misc");
+            break;
+          default:
+            targets.push("system.ac.shield.misc");
+            break;
+        }
+        result.push(...targets);
+        break;
+      }
+      case "nac": {
+        const targets = ["system.ac.natural.total"];
+        switch (type) {
+          case "base":
+            targets.push("system.ac.natural.base");
+            break;
+          case "enh":
+            targets.push("system.ac.natural.enh");
+            break;
+          case undefined:
+            targets.push("system.ac.natural.base", "system.ac.natural.enh", "system.ac.natural.misc");
+            break;
+          default:
+            targets.push("system.ac.natural.misc");
+            break;
+        }
+        result.push(...targets);
+        break;
+      }
+      case "tac":
+        result.push("system.attributes.ac.touch.total");
+        break;
+      case "ffac":
+        result.push("system.attributes.ac.flatFooted.total");
+        break;
+      case "ffcmd":
+        result.push("system.attributes.cmd.flatFootedTotal");
+        break;
+      case "cmd":
+        if (["dodge", "haste"].includes(type)) {
+          result.push("system.attributes.cmd.total");
+          break;
+        }
+        result.push("system.attributes.cmd.total", "system.attributes.cmd.flatFootedTotal");
+        break;
+      case "acpA":
+        result.push("system.attributes.acp.armorBonus");
+        break;
+      case "acpS":
+        result.push("system.attributes.acp.shieldBonus");
+        break;
+      case "mDexA":
+        result.push("system.attributes.mDex.armorBonus");
+        break;
+      case "mDexS":
+        result.push("system.attributes.mDex.shieldBonus");
+        break;
+      case "senselv":
+        result.push("system.traits.senses.lv.total");
+        break;
+      case "sensedv":
+        result.push("system.traits.senses.dv.total");
+        break;
+      case "sensets":
+        result.push("system.traits.senses.ts.total");
+        break;
+      case "sensebse":
+        result.push("system.traits.senses.bse.total");
+        break;
+      case "sensebs":
+        result.push("system.traits.senses.bs.total");
+        break;
+      case "sensels":
+        result.push("system.traits.senses.ls.total");
+        break;
+      case "sensetr":
+        result.push("system.traits.senses.tr.total");
+        break;
+      case "sensesc":
+        result.push("system.traits.senses.sc.total");
+        break;
+      case "senseths":
+        result.push("system.traits.senses.ths.total");
+        break;
+    }
+
+    // Complex targets
+    const [category, ...parts] = target.split(".");
+
+    switch (category) {
+      case "dc":
+      // Per school DC target
+      // Format: dc.school.ID
+        if (parts[0] === "school") {
+          const schoolId = parts[1];
+          if (schoolId) result.push(`system.magic.school.${schoolId}.dc`);
+        }
+        break;
+      case "cl":
+      // Per school CL target
+      // Format: cl.school.ID
+        if (parts[0] === "school") {
+          const schoolId = parts[1];
+          if (schoolId) result.push(`system.magic.school.${schoolId}.cl`);
+        }
+        // Per book caster level target
+        // Format: cl.profile.ID
+        else if (parts[0] === "profile") {
+          const profileId = parts[1];
+          if (profileId) result.push(`system.spells.${profileId}.cl.total`);
+        }
+        break;
+      case "concentration":
+        switch (parts[0]) {
+          case "action": {
+          // Concentration action for all spells
+            const actionId = parts[1];
+            if (actionId) result.push(`system.magic.concentration.${actionId}`);
+            break;
+          }
+          case "profile": {
+          // Per book concentration target
+          // Format: concentration.profile.ID
+            const profileId = parts[1];
+            if (profileId) result.push(`system.spells.${profileId}.concentration.total`);
+            break;
+          }
+        }
+        break;
+      case "asf": {
+      // Per book arcane spell failure target
+      // Format: asf.ID
+        const profileId = parts[0];
+        if (profileId in this.spells) {
+          result.push(`system.spells.${profileId}.asf.total`);
+        }
+        break;
+      }
+      // Specific skill
+      // Format: skill.mainID[.subskillID]
+      case "skill": {
+        let [sklKey, subSkillId] = parts;
+
+        if (subSkillId) {
+        // TODO: Warn?
+          if (sklKey[0] === "~") sklKey = sklKey.slice(1);
+
+          result.push(`system.skills.${sklKey}.subSkills.${subSkillId}.mod`);
+        }
+        else {
+          let includeSubskills = true;
+          if (sklKey[0] === "~") {
+            includeSubskills = false;
+            sklKey = sklKey.slice(1);
+          }
+
+          result.push(`system.skills.${sklKey}.mod`);
+
+          if (includeSubskills) {
+            for (const skl of this.parent.skills) {
+              if (skl.system.grouping === sklKey) {
+                result.push(`system.skills.${skl.system.path}.mod`);
+              }
+            }
+          }
+        }
+        break;
+      }
+      case "cmb": {
+        const maneuverId = parts[0];
+        if (maneuverId) result.push(`system.attributes.cmb.${maneuverId}`);
+        break;
+      }
+      case "skillAction": {
+        const [skillId, actionId] = parts;
+        result.push(`system.skills.${skillId}.actions.${actionId}`);
+        break;
+      }
+      case "abilityAction": {
+        const [abilityId, actionId] = parts;
+        result.push(`system.abilities.${abilityId}.${actionId}`);
+        break;
+      }
+    }
+
+    return result;
   }
 
   /** @inheritDoc */
@@ -3439,7 +3974,7 @@ export class BaseCharacterModel extends BaseActorModel {
       if (wtData.valid) {
         const penalty = -wtData.penalty;
         for (const fk of pf1.config.woundThresholdChangeTargets) {
-          const paths = pf1.utils.changes.getChangeFlat(this, fk, "untyped", penalty);
+          const paths = this.getChangeTargets(fk, "untyped", penalty);
           if (paths.includes(path)) {
             sources.push({
               name: pf1.config.woundThresholdConditions[wtData.level],

@@ -161,9 +161,24 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    *
    * @abstract
    * @category Extension API
+   * @param {Reccord<string, pf1.models.components.ChangeTarget>} targets
+   * @param {object} [options]
+   */
+  static getChangeTargetOptions(targets, options) {}
+
+  /**
+   * Get target data paths for given ID
+   *
+   * @protected
+   * @category Extension API
+   * @param {string} target - Target ID
+   * @param {ModifierType} [type] - Limit based on type
+   * @param {number} [value] - Limit based on value
    * @returns {Array<string>}
    */
-  getChangeTargets() {}
+  getChangeTargets(target, type, value) {
+    return pf1.utils.changes.getChangeFlat(this.parent, target, type, value);
+  }
 
   /**
    * Initiative rolling options

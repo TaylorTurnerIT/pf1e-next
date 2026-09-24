@@ -1,0 +1,5 @@
+{
+  "issue": "4855",
+  "type": "API",
+  "message": "⚠️ Added `actor.system.getChangeTargets()` and `actor.system.getChangeTargetOptions()` for actor specific change handling. Generic handling for many change targets was removed as result."
+}

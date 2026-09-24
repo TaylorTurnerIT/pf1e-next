@@ -1,5 +1,5 @@
 import { RollPF } from "@dice/roll.mjs";
-import { getChangeFlat, getHighestChanges } from "@root/utils/apply-changes.mjs";
+import { getHighestChanges } from "@root/utils/apply-changes.mjs";
 
 /**
  * Actor Document
@@ -492,7 +492,7 @@ export class ActorPF extends foundry.documents.Actor {
     const validTargets = pf1.utils.internal.getBuffTargets("buffs", { actor: this });
     for (const [buffTarget, targetInfo] of Object.entries(validTargets)) {
       if (targetInfo.internal) continue;
-      const flats = pf1.utils.changes.getChangeFlat(this, buffTarget);
+      const flats = this.system.getChangeTargets?.(buffTarget) ?? [];
       for (const f of flats) {
         allOverrides[f] = createOverride();
       }
@@ -524,6 +524,31 @@ export class ActorPF extends foundry.documents.Actor {
         this.alignment.change(alignmentChange);
       }
     }
+  }
+
+  /**
+   * Get change target paths for given target ID
+   *
+   * @see {@link pf1.models.actor.abstract.BaseActorModel.getChangeTargets()}
+   * @category Changes
+   * @param {string} target
+   * @param type
+   * @param value
+   * @returns {string[]}
+   */
+  getChangeTargets(target, type, value) {
+    const results = this.system.getChangeTargets?.(target, type, value) ?? [];
+
+    // Call hooks to enable modules to add or adjust the result array
+    const hookId = "pf1.change.targets";
+    pf1.utils.internal.callOldHook("pf1GetChangeFlat", hookId, false, results, target, type, value, this);
+    pf1.utils.internal.callHook(hookId, target, results, {
+      type,
+      value,
+      actor: this,
+    });
+
+    return results;
   }
 
   /**
@@ -750,7 +775,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     const addSource = (ch) => {
       const targets = ch.getSourceInfoTargets(this);
-      if (!targets.includes(path)) return false;
+      if (!targets?.includes(path)) return false;
 
       const group = ch.value >= 0 ? positive : negative;
 
@@ -3194,7 +3219,7 @@ export class ActorPF extends foundry.documents.Actor {
       const changeFlatKeys = pf1.config.woundThresholdChangeTargets;
       for (const fk of changeFlatKeys) {
         if (fk === "cl") continue; // HACK: Handle CL change in spellcasting
-        const flats = getChangeFlat(this, fk, "untyped", -penalty);
+        const flats = this.getChangeTargets(fk, "untyped", -penalty);
         for (const k of flats) {
           if (!k) continue;
           const curValue = foundry.utils.getProperty(this, k) ?? 0;

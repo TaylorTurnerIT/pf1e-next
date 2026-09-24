@@ -311,6 +311,22 @@ export class VehicleModel extends BaseActorModel {
     this._prepareOverlandSpeeds();
   }
 
+  /** @inheritDoc */
+  getChangeTargets(target, type, value) {
+    const result = super.getChangeTargets(target, type, value);
+
+    switch (target) {
+      case "vehicleSave":
+        result.push("system.attributes.savingThrows.save.total");
+        break;
+      case "ac":
+        result.push("system.attributes.ac.normal.total", "system.attributes.ac.touch.total");
+        break;
+    }
+
+    return result;
+  }
+
   /**
    * @override
    */
