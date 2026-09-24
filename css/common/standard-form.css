@@ -1,19 +1,23 @@
-/* Styling to correct Foundry's standard-form */
-.pf1.application.standard-form {
-  gap: unset; /* Only adds spacing between app header and the content */
-
-  :where(.window-content) {
-    /* Space between main content elements: header, sidebar, etc. */
-    gap: var(--spacer-4);
-  }
+:is(.pf1.standard-form, .pf1 .standard-form) {
+  gap: var(--spacer-8);
 }
 
-.pf1.application.standard-form,
+.pf1.application.standard-form {
+  gap: none; /* Otherwise adds excessive spacing between app header and the content */
+}
+
+.pf1.application.standard-form :where(.window-content),
 .pf1.application :where(.window-content).standard-form,
 .pf1.application :where(.window-content) .standard-form {
+  /* Space between main content elements: header, sidebar, etc. */
   gap: var(--spacer-4);
 
   fieldset {
     gap: var(--spacer-4);
   }
+}
+
+/* Special case for dialog */
+.pf1.application.dialog .dialog-form.standard-form {
+  gap: var(--spacer-16);
 }

@@ -1,7 +1,5 @@
 .application.dialog.pf1 {
-  .dialog-content.standard-form {
-    gap: 0.3rem;
-
+  .dialog-form.standard-form {
     .form-fields {
       > i {
         flex: 0 1.25rem;
