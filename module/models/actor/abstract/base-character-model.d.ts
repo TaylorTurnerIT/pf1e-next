@@ -10,6 +10,7 @@ type AbilityInfo = {
   damage: number;
   drain: number;
   userPenalty: number;
+  penalty: number;
   undrained: number;
   checkMod: number;
 };

@@ -1460,22 +1460,14 @@ export class BaseCharacterModel extends BaseActorModel {
   _refreshDerivedData() {
     // Refresh ability scores
     for (const ability of Object.values(this.abilities)) {
-      const value = ability.value;
-      if (value === null) {
+      if (ability.value === null) {
         ability.total = null;
         ability.base = null;
         ability.undrained = null;
       }
       else {
-        // ability.undrained = value;
-        // ability.total = value;
-        ability.penalty -= ability.userPenalty;
-        // ability.base = ability.total;
-
         // Refresh modifier
-        const penalty = ability.penalty || 0;
-        const damage = ability.damage || 0;
-        ability.mod = pf1.utils.getAbilityModifier(ability.total, { penalty, damage });
+        ability.mod = pf1.utils.getAbilityModifier(ability.total, ability);
       }
     }
 
@@ -1655,6 +1647,14 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untyped",
           flavor: _loc("PF1.AbilityScore.Drain"),
           priority: -750,
+        }),
+        // Ability penalty
+        new pf1.models.components.MetaChange({
+          formula: `@abilities.${a}.userPenalty`,
+          target: `${a}Pen`,
+          type: "untyped",
+          flavor: _loc("PF1.AbilityScore.Penalty"),
+          priority: 0,
         }),
       );
     }
