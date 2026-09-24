@@ -5,13 +5,28 @@ _stats:
   createdTime: 1789626883644
 command: >-
   /**
-   * Calculate Spellbook Total Value
+   * Calculate Spellbook Total Value & Page Count
    *
-   * If token is selected, allows pulling spell distribution from one of their spellbooks instead.
+   * If token is selected or user has configured character,
+   * allows pulling spell distribution from one of their spellcasting profiles instead.
    */
 
-  const BASEVALUES = {
-    basePrice: 15,
+  /**
+   * Text strings that don't have translations available
+   */
+  const TEXT = {
+    title: "Calculate Spellbook Value & Page Count",
+    pageLimitHint: "Selected spellbook can only hold {pages} pages.",
+    costPerSpell: "{price} gp each",
+    pagesPerSpell: "{pages} page(s) each",
+    spellbook: "Spellbook",
+    pageLimit: "Page Limit",
+    baseCost: "Base Cost"
+  }
+
+
+  const BASE_VALUES = {
+    defaultBook: "standard",
     levels: {
       0: { price: 5, pages: 1 },
       1: { price: 10, pages: 1 },
@@ -27,20 +42,78 @@ command: >-
   };
 
 
+  const SPELLBOOKS = {
+    standard: {
+      label: "Spellbook",
+      pages: 100,
+      price: 15,
+    },
+    compact: {
+      label: "Compact Spellbook",
+      pages: 70,
+      price: 50,
+    },
+    travel: {
+      label: "Traveling Spellbook",
+      price: 10,
+      pages: 50,
+    },
+  }
+
+
+  for (let [level, info] of Object.entries(BASE_VALUES.levels)) {
+    info.perSpellCostLabel = TEXT.costPerSpell.replace("{price}", pf1.utils.i18n.numberFormat(info.price));
+    info.perSpellPagesLabel = TEXT.pagesPerSpell.replace("{pages}", info.pages);
+  }
+
+
+  for (let book of Object.values(SPELLBOOKS)) {
+    book.priceLabel = pf1.utils.i18n.numberFormat(book.price);
+    book.pageLabel = pf1.utils.i18n.numberFormat(book.pages);
+  }
+
+
   const hbsTemplate = `
 
-  {{#if (and actor spellbooks)}}
+  {{#if (and actor profiles)}}
 
-  <div class="form-group stacked">
-    {{actor.name}}'s Spellbook:
-    <select name="bookId">
-      {{selectOptions spellbooks selected=bookId blank=(localize "PF1.None")}}
-    </select>
+  <h4 style="margin:0">{{actor.name}}</h4>
+
+  <div class="form-group">
+    <label>{{localize "PF1.Spellcasting.Label"}}</label>
+    <div class="form-fields">
+      <select name="profileId">
+        {{selectOptions profiles selected=profileId blank=(localize "PF1.None")}}
+      </select>
+    </div>
   </div>
 
   {{/if}}
 
-  <table style="margin:0;">
+  <div class="form-group">
+    <label>{{text.spellbook}}</label>
+    <div class="form-fields">
+      <select name="spellbook">
+        {{selectOptions spellbooks selected=bookType blank=false}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{text.baseCost}}</label>
+    <div class="form-fields">
+      <label class="base-cost">{{spellbook.priceLabel}}</label>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{text.pageLimit}}</label>
+    <div class="form-fields">
+      <label class="page-limit">{{spellbook.pageLabel}}</label>
+    </div>
+  </div>
+
+  <table style="margin:0; --input-height:1.5rem; border: none;">
     <thead>
       <tr>
         <th>Level</th>
@@ -52,12 +125,12 @@ command: >-
     <tbody>
     {{#each levels}}
       <tr>
-        <td>{{lookup @root.config.spellLevels @key}}</td>
-        <td>
-          <input class="spell-input" type="number" data-level="{{@key}}" name="level-{{@key}}" value="0" size="4" style="width:4rem;">
+        <td style="padding: 0.2rem 0.3rem">{{lookup @root.config.spellLevels @key}}</td>
+        <td style="padding: 0.2rem 0.3rem">
+          <input class="spell-input" type="number" data-level="{{@key}}" name="level.{{@key}}" value="0" min="0" step="1" size="4" style="width:4rem;">
         </td>
-        <td class="level-pages" data-tooltip-text="{{pages}} page(s) each">0</td>
-        <td class="level-value" style="white-space:nowrap;" data-tooltip-text="{{price}} gp each">{{localize "PF1.Currency.Inline.gp" value=0}}</td>
+        <td style="padding: 0.2rem 0.3rem" class="level-pages" data-tooltip-text="{{perSpellPagesLabel}}">0</td>
+        <td class="level-value" style="white-space:nowrap; padding: 0.2rem 0.3rem;" data-tooltip-text="{{perSpellCostLabel}}">{{localize "PF1.Currency.Inline.gp" value=0}}</td>
       </tr>
     {{/each}}
     </tbody>
@@ -68,19 +141,12 @@ command: >-
     </thead>
     <tbody>
       <tr style="font-weight:bold;">
-        <td></td>
-        <td></td>
+        <td colspan="2"></td>
         <td class="total-pages" style="user-select: text;">0</td>
         <td class="total-value" style="white-space: nowrap; user-select: text;">{{localize "PF1.Currency.Inline.gp" value=price}}</td>
       </tr>
     </tbody>
   </table>
-
-
-  <div class="help-text">
-    <i class="fa-solid fa-circle-info"></i>
-    Typical spellbooks can only hold 100 pages.
-  </div>
 
   `;
 
@@ -88,24 +154,37 @@ command: >-
   const hbsPartial = Handlebars.compile(hbsTemplate);
 
 
-  // Change handler
-
-  function _onChange(event, html) {
-    console.log(event.currentTarget.name);
-
+  /**
+   * Form change handler
+   * 
+   * @param {Event} event
+   * @param {HTMLFormElement} form
+   */
+  function _onChange(event, form) {
     let totalPages = 0;
-    let totalPrice = BASEVALUES.basePrice;
+    let totalPrice = 0; 
 
-    const form = html.querySelector("form");
+    const bookInfo = SPELLBOOKS[form.spellbook.value];
+    totalPrice += bookInfo.price;
+    if (event.target.name == "spellbook") {
+      form.querySelector(".base-cost").textContent = bookInfo.priceLabel;
+      form.querySelector(".page-limit").textContent = bookInfo.pageLabel;
+    }
 
-    // If spellbook is selected, calculate its contents instead
-    const bookId = form.querySelector("select[name='bookId']")?.value;
-    const VALUES = foundry.utils.deepClone(BASEVALUES.levels);
-    if (bookId) {
-      const spells = actor.itemTypes.spell.filter(i => i.system.spellbook === bookId);
+    // If profile is selected, calculate its contents instead
+    const profileId = form.profileId?.value;
+    const VALUES = foundry.utils.deepClone(BASE_VALUES.levels);
+
+    // Reset
+    for (let level of Object.values(VALUES)) {
+      level.amount = 0;
+    }
+
+    // Count spels
+    if (profileId) {
+      const spells = actor.itemTypes.spell.filter(i => i.system.profile === profileId);
       for (let spell of spells) {
         const levelData = VALUES[spell.system.level];
-        levelData.amount ??= 0;
         levelData.amount += 1;
       }
     }
@@ -114,52 +193,76 @@ command: >-
       const level = Number(el.dataset.level)
       const levelData = VALUES[level];
 
-      // Get amount from spellbook or from the form
-      const amount = levelData.amount ?? (Number(el.value) || 0);
-      el.value = amount;
-      el.disabled = !!bookId;
+      let count = 0;
+      el.disabled = !!profileId;
+      if (el.disabled) {
+        count = levelData.amount || 0;
+        el.value = count;
+      }
+      else {
+        count = el.valueAsNumber || 0;
+        el.value = count;
+      }
 
-      const levelPrice = levelData.price * amount;
-      const levelPages = levelData.pages * amount;
+      const levelPrice = levelData.price * count;
+      const levelPages = levelData.pages * count;
 
       totalPrice += levelPrice;
       totalPages += levelPages;
 
       const row = el.closest("tr");
       row.querySelector(".level-pages").textContent = levelPages;
-      row.querySelector(".level-value").textContent = game.i18n.format("PF1.Currency.Inline.gp", { value:levelPrice });
+      row.querySelector(".level-value").textContent = game.i18n.format("PF1.Currency.Inline.gp", { value:  pf1.utils.i18n.numberFormat(levelPrice) });
     }
 
     form.querySelector(".total-pages").textContent = totalPages;
-    form.querySelector(".total-value").textContent = game.i18n.format("PF1.Currency.Inline.gp", { value:totalPrice });
+    form.querySelector(".total-value").textContent = game.i18n.format("PF1.Currency.Inline.gp", { value:  pf1.utils.i18n.numberFormat(totalPrice) });
   };
 
 
-  let spellbooks = {};
-
-  if (actor) {
-    for (let [bookId, book] of Object.entries(actor.system.attributes.spells.spellbooks)) {
-      spellbooks[bookId] = book.label;
-    }
-  }
+  const character = actor ?? game.user.character;
 
 
-  const templateData = { ...BASEVALUES, price: BASEVALUES.basePrice, config:
-  pf1.config, actor, spellbooks, bookId: null };
+  const profiles = character?.itemTypes.spellcasting.map(scp => ({ value:
+  scp.system.identifier, label: scp.name }));
+
+
+  const templateData = {
+    ...BASE_VALUES,
+    config: pf1.config,
+    actor: character,
+    profiles,
+    profileId: null,
+    bookType: BASE_VALUES.defaultBook,
+    spellbook: SPELLBOOKS[BASE_VALUES.defaultBook],
+    price: pf1.utils.i18n.numberFormat(SPELLBOOKS[BASE_VALUES.defaultBook].price),
+    spellbooks: Object.entries(SPELLBOOKS).map(([key, sb]) => ({ value: key, label: sb.label })),
+    text: TEXT
+  };
 
 
   // Render dialog
 
-  foundry.applications.api.DialogV2.wait({
-    window: { title: "Calculate Spellbook Value" },
+  foundry.applications.api.DialogV2.prompt({
+    window: {
+      title: TEXT.title,
+      icon: "fa-solid fa-book",
+    },
+    id: "calculate-spellbook-value-{id}",
+    //classes: ["pf1"],
     position: { width: "auto" },
     content: hbsPartial(templateData),
-    render: (event, html) => html.querySelector("form").addEventListener("change", ev => _onChange(ev, html)),
+    render: (event, dialog) => {
+      const content = dialog.window.content.querySelector(".dialog-content");
+      content.style.setProperty("gap", "0.2rem");
+      
+      const form = dialog.window.content.querySelector("form");
+      form.addEventListener("change", ev => _onChange(ev, form));
+    },
+    ok: {
+      label: "APPLICATION.ACTIONS.Close",
+    },
     close: () => null,
-    buttons: [{
-      label: game.i18n.localize("Close"),
-      action: "nah",
-    }],
   });
 img: icons/sundries/books/book-embossed-jewel-gold-purple.webp
 name: Calculate Spellbook Price
