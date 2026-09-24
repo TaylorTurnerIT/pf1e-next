@@ -7,6 +7,9 @@ import { getHighestChanges } from "@root/utils/apply-changes.mjs";
  * @hideconstructor
  */
 export class SkillModel extends foundry.abstract.TypeDataModel {
+  /** @type {null | Record<string, SkillModel>} */
+  subSkills = null;
+
   /**
    * @internal
    * @category Document
@@ -48,6 +51,8 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
       custom: new fields.BooleanField({ required: false, initial: false, label: "PF1.Custom" }),
       // Can have sub-skills?
       subskills: new fields.BooleanField({ required: false, initial: false, label: "PF1.Skill.Subskills", hint: "PF1.Skill.SubskillsHint" }),
+      // Modifier
+      mod: new fields.NumberField({ persisted: false, integer: true, initial: 0 }),
     };
   }
 
@@ -95,8 +100,6 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    // this.mod = this.rank;
-
     this.rank ||= 0;
     this.sets ??= new Set();
     if (this.sets.size === 0) this.sets.add(pf1.config.defaultSkillSet);
@@ -104,15 +107,15 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     if (this.grouping) {
       this.subskills = false;
     }
+
+    if (this.subskills) {
+      this.subSkills = Object.create(null);
+    }
   }
 
   /** @inheritDoc */
   _prepareDependentData() {
     this.cs = this.isClassSkill;
-
-    if (this.cs) {
-      this.modifier += pf1.config.classSkillBonus;
-    }
   }
 
   /** @type {string} Full display name. */
@@ -137,12 +140,8 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
 
   /** @type {boolean} Is class skill? */
   get isClassSkill() {
-    return this.actor?.classSkills?.has(this.fullIdentifier) ?? false;
-  }
-
-  /** @type {boolean} Can have subskills? */
-  get haveSubskills() {
-    return this.system.subSkills ?? false;
+    const actor = this.parent.parent;
+    return actor?.system.classSkills?.has(this.fullIdentifier) ?? false;
   }
 
   /**
@@ -316,42 +315,13 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     if (source.custom === false) delete source.custom;
   }
 
-  /**
-   * Retrieve info for ActorPF#getSkillInfo()
-   *
-   * @returns {object}
-   */
-  getInfo() {
-    const id = this.fullIdentifier;
-
-    let mod = 0;
-
-    // Fetch data from actor (changes)
-    const actor = this.parent.actor;
-    if (actor) {
-      mod = foundry.utils.getProperty(actor.system.skills, this.path)?.mod;
-    }
-
-    const info = {
-      __proto__: null,
-      ...this,
-      id,
-      name: this.parent.name,
-      get journal() {
-        return this.reference;
-      },
-      fullName: this.fullName,
-      get actions() {
-        return Object.values(pf1.registry.actions.skill.getSkill(this.id));
-      },
-      untrained: this.untrained,
-      mod,
-    };
-
-    return info;
+  /** @type {string} */
+  get name() {
+    return this.parent.name;
   }
 
   #identifier;
+  /** @type {string} */
   get fullIdentifier() {
     if (!this.#identifier) {
       if (this.grouping)
@@ -363,6 +333,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
   }
 
   #path;
+  /** @type {string} */
   get path() {
     if (!this.#path) {
       this.#path = this.grouping ? `${this.grouping}.subSkills.${this.identifier}` : this.identifier;
@@ -386,6 +357,25 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
 
   get untrained() {
     return this.rank === 0;
+  }
+
+  /**
+   * @deprecated Use {@link reference} instead
+   */
+  get journal() {
+    foundry.utils.logCompatibilityWarning("skill.journal is deprecated in favor of skill.reference", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.reference;
+  }
+
+  get actions() {
+    return Object.values(pf1.registry.actions.skill.getSkill(this.fullIdentifier));
+  }
+
+  get isBackground() {
+    return this.sets.some((setId) => pf1.config.skillSets[setId]?.background);
   }
 
   /** @inheritDoc */

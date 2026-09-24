@@ -902,6 +902,27 @@ export class BaseCharacterModel extends BaseActorModel {
     for (const spell of this.parent.itemTypes.spellcasting) {
       this.spells[spell.system.identifier] = spell.system;
     }
+
+    this._setClassSkills();
+  }
+
+  /**
+   * Collect class skill info
+   *
+   * @protected
+   */
+  _setClassSkills() {
+    const classSkills = new Set();
+
+    for (const csItem of this.parent.items) {
+      if (!csItem.system.classSkills?.size) continue;
+
+      for (const cs of csItem.system.classSkills) {
+        classSkills.add(cs);
+      }
+    }
+
+    this.classSkills = classSkills;
   }
 
   /**
@@ -1159,30 +1180,48 @@ export class BaseCharacterModel extends BaseActorModel {
     const carriedWeight = Math.max(0, this.parent.getCarriedWeight());
     this.attributes.encumbrance.carriedWeight = pf1.utils.limitPrecision(carriedWeight, 1);
 
-    // Skills
-    this._setSkillFlags();
+    const skills = this.parent.itemTypes.skill;
+    const subskills = [];
 
     this.skills = {};
-    for (const skl of this.parent.itemTypes.skill) {
-      const { grouping, identifier } = skl.system;
 
-      let target;
+    for (const skl of skills) {
+      const { grouping, identifier } = skl.system;
       if (grouping) {
-        this.skills[grouping] ??= {};
-        this.skills[grouping].subSkills ??= {};
-        this.skills[grouping].subSkills[identifier] ??= {};
-        target = this.skills[grouping].subSkills[identifier];
+        subskills.push(skl);
+        continue;
+      }
+
+      if (identifier) {
+        if (identifier in this.skills) {
+          console.warn(`PF1 | Skill "${skl.system.fullName}" has identical identifier with "${this.skills[identifier].fullName}"\nUUID:`, skl.uuid);
+        }
+        else {
+          this.skills[identifier] = skl.system;
+        }
       }
       else {
-        this.skills[identifier] ??= {};
-        target = this.skills[identifier];
+        console.warn(`PF1 | Skill "${skl.name}" lacks an identifier\nUUID:`, skl.uuid);
       }
+    }
 
-      Object.assign(target, {
-        rank: skl.system.rank,
-        ability: skl.system.ability,
-        mod: 0,
-      });
+    for (const skl of subskills) {
+      const { grouping, identifier } = skl.system;
+      const parent = this.skills[grouping];
+      if (!identifier) {
+        console.warn(`PF1 | Skill "${skl.name}" lacks an identifier\nUUID:`, skl.uuid);
+      }
+      else if (parent && parent.subskills) {
+        if (identifier in parent.subSkills) {
+          console.warn(`PF1 | Skill "${skl.system.fullName}" has identical identifier with "${parent.subSkills[identifier].fullName}"\nUUID:`, skl.uuid);
+        }
+        else {
+          parent.subSkills[identifier] = skl.system;
+        }
+      }
+      else {
+        console.warn(`PF1 | Skill "${skl.system.fullIdentifier}" has invalid or missing parent.\nUUID:`, skl.uuid);
+      }
     }
 
     // Update total level and mythic tier
@@ -1275,25 +1314,6 @@ export class BaseCharacterModel extends BaseActorModel {
         }
       }
     }
-  }
-
-  /**
-   * Reset class skills & background skills.
-   *
-   * @protected
-   */
-  _setSkillFlags() {
-    const skillSet = new Set();
-
-    for (const csItem of this.parent.items) {
-      if (!csItem.system.classSkills?.size) continue;
-
-      for (const cs of csItem.system.classSkills) {
-        skillSet.add(cs);
-      }
-    }
-
-    this.classSkills = skillSet;
   }
 
   /**
@@ -1779,7 +1799,7 @@ export class BaseCharacterModel extends BaseActorModel {
               target,
               type: "untyped",
               operator: "add",
-              flavor: _loc("PF1.CSTooltip"),
+              flavor: _loc("PF1.Skill.CS.Label"),
             }),
           );
         }

@@ -1,15 +1,15 @@
-<li class="skill {{#if identifier}}draggable{{/if}}"
-  data-skill="{{id}}" {{#if grouping}}data-grouping="{{grouping}}"{{/if}}>
+<li class="skill {{#if system.identifier}}draggable{{/if}}"
+  data-skill="{{system.fullIdentifier}}" {{#if system.grouping}}data-grouping="{{system.grouping}}"{{/if}}>
   <div class="skill-entry stripe {{css}}">
-    <div class="skill-name" {{#if identifier}}data-tooltip-extended="skill.{{id}}"{{/if}}>
-      {{#if subskills}}
+    <div class="skill-name" {{#if system.identifier}}data-tooltip-extended="skill.{{system.fullIdentifier}}"{{/if}}>
+      {{#if system.subskills}}
       <a class="control skill-create {{#if @root.play}}disabled{{/if}}"
-        {{#if @root.edit}}data-action="createSkill" data-grouping="{{id}}" data-set="{{set}}" data-tooltip="PF1.Skill.Add"{{/if}}>
+        {{#if @root.edit}}data-action="createSkill" data-grouping="{{system.identifier}}" data-set="{{set}}" data-tooltip="PF1.Skill.Add"{{/if}}>
         <i class="fa-solid fa-plus fa-fw" inert></i>
       </a>
       {{/if}}
 
-      <label>{{name}}</label>
+      <label>{{item.name}}</label>
 
       <div class="icons">
         {{#each icons}}
@@ -19,43 +19,43 @@
     </div>
 
     <div class="controls">
-      {{#if reference}}
-      <a class="compendium-entry" data-action="journal" data-uuid="{{reference}}">
+      {{#if system.reference}}
+      <a class="compendium-entry" data-action="journal" data-uuid="{{system.reference}}">
         <i class="fa-solid fa-book fa-fw" inert></i>
       </a>
       {{/if}}
     </div>
 
     <a class="action roll {{#unless @root.play}}disabled{{/unless}}" data-tooltip="PF1.RollSkill"
-      data-skill="{{id}}" {{#if @root.play}}data-action="rollSkill"{{/if}}>
+      data-skill="{{system.fullIdentifier}}" {{#if @root.play}}data-action="rollSkill"{{/if}}>
       <i class="fa-solid fa-dice-d20 fa-fw" inert></i>
     </a>
 
     <span class="text-box skill-mod readonly" data-tooltip="PF1.Modifier.one">
-      {{numberFormat mod decimals=0 sign=true}}
+      {{numberFormat system.mod decimals=0 sign=true}}
     </span>
 
     {{#unless subskills}}
-    <span class="skill-rank {{#if @root.edit}}text-box direct allow-relative{{else}}disabled{{/if}}" data-dtype="Number"
+    <span class="skill-rank  {{#if @root.edit}}text-box direct allow-relative{{else}}disabled{{/if}}" data-dtype="Number"
       data-for="item.{{item.id}}.rank" data-min="0" data-step="1" data-dtype="Number" data-tooltip="PF1.Skill.Rank.many">
-      {{rank}}
+      {{system.rank}}
     </span>
     {{else}}
     <div class="empty-cell"></div>
     {{/unless}}
 
-    <label class="checkbox skill-cs {{#unless cs}}faded{{/unless}}" {{#unless cs}}aria-hidden="true"{{/unless}} data-tooltip="PF1.Skill.CS.Label">
-      <i class="pf1-icon {{#if cs}}checked{{else}}unchecked{{/if}}" inert></i>
+    <label class="checkbox skill-cs {{#unless system.cs}}faded{{/unless}}" {{#unless system.cs}}aria-hidden="true"{{/unless}} data-tooltip="PF1.Skill.CS.Label">
+      <i class="pf1-icon {{#if system.cs}}checked{{else}}unchecked{{/if}}" inert></i>
       <abbr>{{localize "PF1.Skill.CS.Abbr"}}</abbr>
     </label>
 
-    <label class="checkbox skill-acp {{#unless acp}}faded{{/unless}}" {{#unless acp}}aria-hidden="true"{{/unless}} data-tooltip="PF1.ACP.Label">
-      <i class="pf1-icon {{#if acp}}checked{{else}}unchecked{{/if}}" inert></i>
+    <label class="checkbox skill-acp {{#unless system.acp}}faded{{/unless}}" {{#unless system.acp}}aria-hidden="true"{{/unless}} data-tooltip="PF1.ACP.Label">
+      <i class="pf1-icon {{#if system.acp}}checked{{else}}unchecked{{/if}}" inert></i>
       <abbr>{{localize "PF1.ACP.Abbr"}}</abbr>
     </label>
 
-    <label class="checkbox skill-rt {{#unless rt}}faded{{/unless}}" {{#unless rt}}aria-hidden="true"{{/unless}} data-tooltip="PF1.Skill.RT.Label">
-      <i class="pf1-icon {{#if rt}}checked{{else}}unchecked{{/if}}" inert></i>
+    <label class="checkbox skill-rt {{#unless system.rt}}faded{{/unless}}" {{#unless system.rt}}aria-hidden="true"{{/unless}} data-tooltip="PF1.Skill.RT.Label">
+      <i class="pf1-icon {{#if system.rt}}checked{{else}}unchecked{{/if}}" inert></i>
       <abbr>{{localize "PF1.Skill.RT.Abbr"}}</abbr>
     </label>
 

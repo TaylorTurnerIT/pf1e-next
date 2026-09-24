@@ -582,7 +582,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {object} [options]
    * @param {boolean} [options.sort]
    * @param {boolean} [options.sets]
-   * @returns {Record<string,object[]>}
+   * @returns {Record<string, SkillSetInfo>}
    */
   getSkillTree({ sort = false, sets = true } = {}) {
     const skills = [], subSkills = [];
@@ -607,6 +607,9 @@ export class ActorPF extends foundry.documents.Actor {
       if (parent) {
         parent.children.push({ id: skl.system.fullIdentifier, item: skl });
       }
+      else {
+        console.warn(`PF1 | Parent skill "${skl.system.grouping}" not found for ${skl.system.fullIdentifier}`);
+      }
     }
 
     if (sets === false) return skills;
@@ -623,24 +626,38 @@ export class ActorPF extends foundry.documents.Actor {
         skillSets[sid] ??= { skills: [], background: setInfo.background, id: sid };
       }
     }
+    else {
+      /*
+      skillSets[pf1.config.defaultSkillSet].skills = skills;
+      return skillSets;
+      */
+    }
 
+    const setIds = new Set(Object.keys(skillSets));
+
+    // Put primary skells to each set they're in
     for (const skl of skills) {
-      let missingSet = true;
-      for (const setId of skl.item.system.sets) {
-        const set = skillSets[setId];
-        if (set) {
-          set.skills.push({ ...skl, children: skl.children.filter((s) => s.item.system.sets.has(setId)) });
-          missingSet = false;
+      const currentSets = skl.item.system.sets;
+      const targetSets = new Set(currentSets);
+
+      for (const sskl of skl.children) {
+        for (const setId of sskl.item.system.sets) {
+          targetSets.add(setId);
         }
       }
 
-      // Push to default set if none of the defined sets was found
-      if (missingSet) {
-        if (settings.sets) {
-          console.warn("PF1 | Target skill set not found for", skl.item.name, "; tried", [...skl.item.system.sets], "against", Object.keys(skillSets));
+      // Exists at least in one valid set, add to that
+      if (currentSets.intersects(setIds)) {
+        for (const setId of targetSets) {
+          const set = skillSets[setId];
+          if (set) {
+            set.skills.push({ ...skl, children: skl.children.filter((s) => s.item.system.sets.has(setId)).map((s) => ({ ...s })) });
+          }
         }
-        const setId = pf1.config.defaultSkillSet;
-        skillSets[setId].skills.push({ ...skl, children: skl.children.filter((s) => s.item.system.sets.has(setId)) });
+      }
+      // Otherwise push to default set
+      else {
+        skillSets[pf1.config.defaultSkillSet].skills.push({ ...skl });
       }
     }
 
@@ -4277,7 +4294,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {ReturnType<pf1.models.item.SkillModel["getInfo"]> | null} - Skill information or null if the skill was not found
    */
   getSkillInfo(identifier) {
-    return this._getSkill(identifier)?.system.getInfo() ?? null;
+    return this._getSkill(identifier)?.system ?? null;
   }
 
   /**

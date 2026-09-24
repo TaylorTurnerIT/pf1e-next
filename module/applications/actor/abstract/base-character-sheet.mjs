@@ -205,12 +205,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   _prepareTabs(group) {
     const tabs = super._prepareTabs(group);
 
-    if (group === "primary") {
-      // Re-activeate summary tab if previously active tab has gone missing
-      if (Object.values(tabs).every((tab) => !tab.active)) {
-        tabs.summary.active = true;
-        tabs.summary.cssClass = [tabs.summary.cssClass, "active"].filterJoin(" ");
-      }
+    // Re-activeate first tab if previously active tab has gone missing
+    if (Object.values(tabs).every((tab) => !tab.active)) {
+      const tabId = Object.keys(tabs)[0];
+      tabs[tabId].active = true;
+      tabs[tabId].cssClass = [tabs[tabId].cssClass, "active"].filterJoin(" ");
     }
 
     return tabs;
@@ -712,14 +711,16 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
   /* --- SKILLS --- */
 
+  /**
+   * @param {pf1.documents.SkillSetEntry} skl
+   */
   #prepareSkill(skl) {
-    /** @type {pf1.models.item.SkillModel} */
     const system = skl.item.system;
 
     const actor = this.actor;
 
     Object.assign(skl, {
-      ...system.getInfo(),
+      system,
       labels: {
         ability: pf1.config.abilitiesShort[system.ability] || "—",
       },
@@ -741,13 +742,13 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         get() {
           if (!this._css) {
             const css = new Set();
-            if (this.broken || !this.identifier) css.add("broken");
-            if (this.untrained) css.add("untrained");
-            if (this.grouping && actor.skills.has(this.grouping)) css.add("sub-skill");
-            if (this.subskills) css.add("skill-group");
-            if (this.reference) css.add("compendium");
-            if (this.rt) css.add("rt");
-            if (this.acp) css.add("acp");
+            if (this.broken || !this.system.identifier) css.add("broken");
+            if (this.system.untrained) css.add("untrained");
+            if (this.system.grouping && actor.skills.has(this.system.grouping)) css.add("sub-skill");
+            if (this.system.subskills) css.add("skill-group");
+            if (this.system.reference) css.add("compendium");
+            if (this.system.rt) css.add("rt");
+            if (this.system.acp) css.add("acp");
             css.add(this.even ? "even-entry" : "odd-entry");
             this._css = [...css].join(" ");
           }
@@ -801,7 +802,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     // Count used skill ranks
     for (const skl of this.document.itemTypes.skill) {
-      if (context.skills.background && skl.system.background) {
+      if (context.skills.background && skl.system.isBackground) {
         ranks.bg.used += skl.system.rank;
       }
       else {
