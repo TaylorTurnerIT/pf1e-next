@@ -896,6 +896,7 @@ export class BaseCharacterModel extends BaseActorModel {
     });
   }
 
+  /** @inheritDoc */
   _prepareDependentData() {
     super._prepareDependentData();
 
@@ -903,7 +904,83 @@ export class BaseCharacterModel extends BaseActorModel {
       this.spells[spell.system.identifier] = spell.system;
     }
 
+    // Update total level and mythic tier
+    // TODO: Convert into change targets
+    const classes = this.parent.itemTypes.class;
+
+    let hd = 0,
+      mythic = 0,
+      level = 0;
+    for (const cls of classes) {
+      hd += cls.system.hitDice || 0;
+      if (!pf1.config.xpUnboundClasses.has(cls.subType)) {
+        level += cls.system.level || 0;
+      }
+      mythic += cls.system.mythicTier || 0;
+    }
+
+    this.attributes.hd.total = hd;
+    this.details.level.value = level;
+    this.details.mythicTier = mythic;
+
+    // Reset BAB
+    let babTotal = 0;
+    for (const cls of classes) {
+      babTotal += cls.system.babBase;
+    }
+    this.attributes.bab.total = Math.floor(babTotal);
+
     this._setClassSkills();
+    this._prepareSkills();
+  }
+
+  /**
+   * @internal
+   */
+  _prepareSkills() {
+    const skills = this.parent.itemTypes.skill;
+    const subskills = [];
+
+    this.skills = {};
+
+    for (const skl of skills) {
+      const { grouping, identifier } = skl.system;
+      if (grouping) {
+        subskills.push(skl);
+        continue;
+      }
+
+      if (identifier) {
+        if (identifier in this.skills) {
+          console.warn(`PF1 | Skill "${skl.system.fullName}" has identical identifier with "${this.skills[identifier].fullName}"\nUUID:`, skl.uuid);
+        }
+        else {
+          this.skills[identifier] = skl.system;
+        }
+      }
+      else {
+        console.warn(`PF1 | Skill "${skl.name}" lacks an identifier\nUUID:`, skl.uuid);
+      }
+    }
+
+    for (const skl of subskills) {
+      const { grouping, identifier } = skl.system;
+      const parent = this.skills[grouping];
+      if (!identifier) {
+        console.warn(`PF1 | Skill "${skl.name}" lacks an identifier\nUUID:`, skl.uuid);
+      }
+      else if (parent && parent.subskills) {
+        if (identifier in parent.subSkills) {
+          console.warn(`PF1 | Skill "${skl.system.fullName}" has identical identifier with "${parent.subSkills[identifier].fullName}"\nUUID:`, skl.uuid);
+        }
+        else {
+          parent.subSkills[identifier] = skl.system;
+        }
+      }
+      else {
+        console.warn(`PF1 | Skill "${skl.system.fullIdentifier}" has invalid or missing parent.\nUUID:`, skl.uuid);
+      }
+    }
   }
 
   /**
@@ -1176,78 +1253,9 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /** @inheritDoc */
-  _preparePostEmbedded() {
+  _prepareIntermediateData() {
     const carriedWeight = Math.max(0, this.parent.getCarriedWeight());
     this.attributes.encumbrance.carriedWeight = pf1.utils.limitPrecision(carriedWeight, 1);
-
-    const skills = this.parent.itemTypes.skill;
-    const subskills = [];
-
-    this.skills = {};
-
-    for (const skl of skills) {
-      const { grouping, identifier } = skl.system;
-      if (grouping) {
-        subskills.push(skl);
-        continue;
-      }
-
-      if (identifier) {
-        if (identifier in this.skills) {
-          console.warn(`PF1 | Skill "${skl.system.fullName}" has identical identifier with "${this.skills[identifier].fullName}"\nUUID:`, skl.uuid);
-        }
-        else {
-          this.skills[identifier] = skl.system;
-        }
-      }
-      else {
-        console.warn(`PF1 | Skill "${skl.name}" lacks an identifier\nUUID:`, skl.uuid);
-      }
-    }
-
-    for (const skl of subskills) {
-      const { grouping, identifier } = skl.system;
-      const parent = this.skills[grouping];
-      if (!identifier) {
-        console.warn(`PF1 | Skill "${skl.name}" lacks an identifier\nUUID:`, skl.uuid);
-      }
-      else if (parent && parent.subskills) {
-        if (identifier in parent.subSkills) {
-          console.warn(`PF1 | Skill "${skl.system.fullName}" has identical identifier with "${parent.subSkills[identifier].fullName}"\nUUID:`, skl.uuid);
-        }
-        else {
-          parent.subSkills[identifier] = skl.system;
-        }
-      }
-      else {
-        console.warn(`PF1 | Skill "${skl.system.fullIdentifier}" has invalid or missing parent.\nUUID:`, skl.uuid);
-      }
-    }
-
-    // Update total level and mythic tier
-    const classes = this.parent.itemTypes.class;
-
-    let hd = 0,
-      mythic = 0,
-      level = 0;
-    for (const cls of classes) {
-      hd += cls.system.hitDice || 0;
-      if (!pf1.config.xpUnboundClasses.has(cls.subType)) {
-        level += cls.system.level || 0;
-      }
-      mythic += cls.system.mythicTier || 0;
-    }
-
-    this.attributes.hd.total = hd;
-    this.details.level.value = level;
-    this.details.mythicTier = mythic;
-
-    // Reset BAB
-    let babTotal = 0;
-    for (const cls of classes) {
-      babTotal += cls.system.babBase;
-    }
-    this.attributes.bab.total = Math.floor(babTotal);
   }
 
   /** @override */

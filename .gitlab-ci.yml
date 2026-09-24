@@ -95,7 +95,7 @@ pages:
     - npx typedoc --version
     - npm run build:docs
     - mv public moved-public
-    - mv docs/api public
+    - mv docs/typedoc public
   artifacts:
     paths:
       - public

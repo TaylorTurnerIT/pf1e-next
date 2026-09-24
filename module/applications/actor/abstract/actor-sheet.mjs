@@ -1232,7 +1232,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         );
 
         sources.push({
-          sources: actor.alignmentChanges.map((alignmentChange) => ({
+          sources: actor.alignment.sources.map((alignmentChange) => ({
             name: alignmentChange.item.name,
             value: pf1.utils.internal.formatAlignmentChange(alignmentChange),
           })),

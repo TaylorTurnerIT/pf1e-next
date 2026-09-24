@@ -29,6 +29,10 @@ Some conventions are inherited from _Foundry_, such as application click actions
 
 Never ever import any of the system JS files.
 
+### Document Subtypes
+
+See [Subtypes](Subtypes).
+
 ### Type Inheritance
 
 Module developers may want to setup type inheritance. Easiest way to do that is with following:

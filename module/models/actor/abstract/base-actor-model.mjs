@@ -53,7 +53,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    *
    * Called after embedded data is ready but before any other preparation is done to them.
    *
-   * Called before {@link _preparePostEmbedded}
+   * Called before {@link _prepareIntermediateData}
    *
    * @experimental
    * @internal
@@ -78,7 +78,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @abstract
    * @category Extension API
    */
-  _preparePostEmbedded() {}
+  _prepareIntermediateData() {}
 
   /**
    * @hidden

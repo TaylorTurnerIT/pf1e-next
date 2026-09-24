@@ -468,9 +468,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     //
   }
 
-  /**
-   * Prepare data dependent on other items.
-   */
+  /** @inheritDoc */
   _prepareDependentData() {
     const actor = this.parent.parent; // traverse to type model and to actor
 

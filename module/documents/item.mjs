@@ -1002,8 +1002,6 @@ export class ItemPF extends foundry.documents.Item {
    * @param {boolean} final
    */
   _prepareDependentData() {
-    this.system._prepareDependentData?.();
-
     // Update changes
     if ("changes" in this.system.schema.fields) {
       this.changes = this._refreshCollection(this.changes, this.system.changes, pf1.models.components.Change);
@@ -1021,6 +1019,8 @@ export class ItemPF extends foundry.documents.Item {
       this.system._updateMaxUses?.();
       this.system._updateChargeLinking?.();
     }
+
+    this.system._prepareDependentData?.();
 
     // Prepare DR/ER entries
     this._updateProtectionsAndWeaknesses();

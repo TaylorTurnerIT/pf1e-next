@@ -1,6 +1,6 @@
 {
   "$schema": "https://typedoc.org/schema.json",
-  "out": "docs/api/",
+  "out": "docs/typedoc/",
   "tsconfig": "tsconfig.typedoc.json",
   "name": "Pathfinder 1e for Foundry VTT",
   "logLevel": "Error",
@@ -13,6 +13,7 @@
   "categoryOrder": ["User", "Advanced", "General", "Internal", "Document", "Foundry API"],
   "internalModule": "<types>",
   "readme": "docs/API.md",
+  "projectDocuments": ["docs/api/*.md"],
   "entryPoints": ["module/hooks.d.ts", "module/pf1.mjs"],
   "plugin": ["typedoc-plugin-missing-exports", "./tools/typedoc/translations.mjs", "./tools/typedoc/next-version.mjs"],
   "compilerOptions": {

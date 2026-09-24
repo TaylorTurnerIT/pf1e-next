@@ -401,15 +401,10 @@ export class ActorPF extends foundry.documents.Actor {
     // Example: `@skills.hea.rank >= 10 ? 6 : 3` doesn't work well without this
     this._rollData = null;
 
-    this.system._preparePostEmbedded?.();
+    this.system._prepareIntermediateData?.();
 
-    this._prepareChangeFlags();
-
-    // Prepare data for system data models to use
-    this._prepareItemFlags();
-
-    // Prepare changes
     this._prepareChanges();
+    this._setAlignment();
 
     // Partial change application
     // Why does the simple set exist?
@@ -419,12 +414,39 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
+   * @internal
+   */
+  _setAlignment() {
+    this.alignment = pf1.utils.Alignment.parse(this.system.alignment);
+
+    this.alignment.sources = [];
+    for (const item of this.items) {
+      if (!item.isActive) continue;
+
+      if (item.system.alignmentChange) {
+        this.alignment.sources.push({
+          ...item.system.alignmentChange,
+          item,
+        });
+      }
+    }
+
+    this.alignment.sources.sort((a, b) => a.priority - b.priority);
+    for (const alignmentChange of this.alignment.sources) {
+      this.alignment.change(alignmentChange);
+    }
+  }
+
+  /**
    * Prepare {@link changes} and {@link changeOverrides}
    *
    * @internal
    * @category Internal
    */
   _prepareChanges() {
+    this._prepareChangeFlags();
+    this._prepareItemFlags();
+
     /** @type {pf1.models.components.Change[]} */
     const changes = [];
 
@@ -504,26 +526,6 @@ export class ActorPF extends foundry.documents.Actor {
       writable: false,
       configurable: true,
     });
-
-    // Alignment
-    this.alignment = pf1.utils.Alignment.parse(this.system.alignment);
-    if (this.alignment !== null) {
-      this.alignmentChanges = [];
-      for (const item of this.items) {
-        if (!item.isActive) continue;
-
-        if (item.system.alignmentChange) {
-          this.alignmentChanges.push({
-            ...item.system.alignmentChange,
-            item,
-          });
-        }
-      }
-      this.alignmentChanges.sort((a, b) => a.priority - b.priority);
-      for (const alignmentChange of this.alignmentChanges) {
-        this.alignment.change(alignmentChange);
-      }
-    }
   }
 
   /**
