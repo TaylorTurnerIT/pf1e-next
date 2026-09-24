@@ -1488,7 +1488,7 @@ export class BaseCharacterModel extends BaseActorModel {
     const { encumbrance } = this.attributes;
 
     // Apply armor penalties
-    const gear = this.parent._applyArmorPenalties();
+    const gear = this._applyArmorPenalties();
 
     // Set armor check penalty
     this.attributes.acp.encumbrance = encumbrance.acp;
@@ -1502,6 +1502,21 @@ export class BaseCharacterModel extends BaseActorModel {
       this.attributes.maxDexBonus = Math.min(encumbrance.maxDex ?? Infinity, gear.maxDex.total ?? Infinity);
       this.abilities.dex.maxBonus = Math.min(this.abilities.dex.maxBonus, this.attributes.maxDexBonus);
     }
+  }
+
+  /**
+   * Computes armor penalties for this actor.
+   *
+   * @internal
+   * @returns {MobilityPenaltyResult} The resulting penalties from armor.
+   */
+  _applyArmorPenalties() {
+    const result = this.parent._getEquipmentEffects();
+
+    this.attributes.acp.gear = result.acp.total;
+    this.attributes.acp.attackPenalty = result.acp.attack.total;
+
+    return result;
   }
 
   /**

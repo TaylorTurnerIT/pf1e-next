@@ -4204,26 +4204,6 @@ export class ActorPF extends foundry.documents.Actor {
     return pf1.models.item.SpellcastingModel.getAbilitySlotMod(mod, level);
   }
 
-  /* ----- MUST REFACTOR: This category must not survive to release  ----- */
-
-  /**
-   * Computes armor penalties for this actor.
-   *
-   * @todo Move to base character model
-   *
-   * @internal
-   * @category REFACTOR ME
-   * @returns {MobilityPenaltyResult} The resulting penalties from armor.
-   */
-  _applyArmorPenalties() {
-    const result = this._getEquipmentEffects();
-
-    this.system.attributes.acp.gear = result.acp.total;
-    this.system.attributes.acp.attackPenalty = result.acp.attack.total;
-
-    return result;
-  }
-
   /**
    * Enable and configure a new spellcasting profile.
    *
