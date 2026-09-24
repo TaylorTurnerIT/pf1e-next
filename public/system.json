@@ -57,7 +57,7 @@
         "template-abilities",
         "monster-abilities"
       ],
-      "color": "#996300",
+      "color": "#996000",
       "folders": [
         {
           "name": "Skills",
@@ -67,19 +67,24 @@
       ]
     },
     {
+      "name":"Spells",
+      "packs": ["spells"],
+      "color": "#6729b3"
+    },
+    {
       "name": "Roll Tables",
       "packs": ["roll-tables", "ultimate-equipment"],
-      "color": "#005755"
+      "color": "#005A55"
     },
     {
       "name": "Conditions",
       "packs": ["buffs"],
-      "color": "#792291"
+      "color": "#795bcd"
     },
     {
       "name": "Macros",
       "packs": ["macros"],
-      "color": "#60747b"
+      "color": "#60757B"
     }
   ],
   "packs": [
