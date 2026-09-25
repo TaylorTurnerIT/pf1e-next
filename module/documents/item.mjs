@@ -2343,7 +2343,7 @@ export class ItemPF extends foundry.documents.Item {
 
     const links = this.toObject().system.links?.[type] ?? [];
 
-    const uuid = this.actor ? foundry.utils.buildRelativeUuid(item, this.ator) : item.uuid;
+    const uuid = this.actor ? foundry.utils.buildRelativeUuid(item, this.actor) : item.uuid;
 
     const linkData = this._generateLinkData(type, item, uuid);
     if (extraData) foundry.utils.mergeObject(linkData, extraData);
