@@ -163,13 +163,12 @@ export class ClassSheetPF extends ItemSheetPF {
 
     if (!this.actor) throw new Error(_loc("PF1.Error.ItemNoOwner"));
 
-    const item = this.item,
-      system = item.system;
+    const item = this.item;
 
     const profiles = this.actor.itemTypes.spellcasting;
     const existingIds = new Set(profiles.map((i) => i.system.identifier));
 
-    const itemData = pf1.models.item.SpellcastingModel.fromClassData({ ...system.casting, class: system.tag }, existingIds);
+    const itemData = pf1.models.item.SpellcastingModel.fromClassData(item, existingIds);
 
     const profile = itemData.system.class
       ? profiles.find((book) => book.system.class === itemData.system.class)

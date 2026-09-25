@@ -1102,20 +1102,20 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
   }
 
   /**
-   * @param {pf1.models.item.ClassModel["casting"] & {name:string}} casting
+   * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel> | object} cls - Class or its data
    * @param {Array<string>|Set<string>} existingIds - Existing profile IDs for ID generation
    * @returns {object} - Item data
    */
-  static fromClassData(casting = {}, existingIds = new Set()) {
+  static fromClassData(cls, existingIds = new Set()) {
     if (Array.isArray(existingIds)) existingIds = new Set(existingIds);
 
-    // Clone to avoid mutation of source data
-    casting = foundry.utils.deepClone(casting);
+    let casting;
+    if (cls instanceof Item) casting = cls.system.toObject().casting;
+    else casting = foundry.utils.deepClone(cls.system.casting);
 
     // Add defaults when unconfigured
-    // `class` causes problems if destructured, hence why it is here.
     casting.type ??= "prepared";
-    casting.class ??= "_hd";
+    casting.class ??= cls.system.tag || "_hd";
     casting.scale ??= casting.progression || "high";
     casting.spells ??= "arcane";
     casting.ability ??= "int";
@@ -1139,8 +1139,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
         casting.name = _loc("PF1.Spellbooks.spelllike");
       }
       else {
-        const cls = this.itemTypes.class.find((c) => c.system.tag === casting.class);
-        if (cls) casting.name = cls.name;
+        casting.name = cls.name;
       }
     }
 
@@ -1149,7 +1148,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     const itemData = {
       name: casting.name,
       type: "spellcasting",
-      img: casting.img,
+      img: casting.img || cls.img,
       system: {
         identifier: profileId,
         kind: casting.spells,

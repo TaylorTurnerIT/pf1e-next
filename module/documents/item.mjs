@@ -291,9 +291,8 @@ export class ItemPF extends foundry.documents.Item {
         case "class": {
           // Create spellcasting entry if the class has spellcasting defined
           if (item.system.casting?.type) {
-            const castingData = { ...item.system.casting, class: item.system.tag, img: item.img };
             const existingIds = actor.itemTypes.spellcasting.map((sc) => sc.system.identifier);
-            const itemData = pf1.models.item.SpellcastingModel.fromClassData(castingData, existingIds);
+            const itemData = pf1.models.item.SpellcastingModel.fromClassData(item, existingIds);
             const p = Item.create(itemData, { parent: actor, renderSheet: false });
             promises.push(p);
           }

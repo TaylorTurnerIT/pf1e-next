@@ -4273,7 +4273,7 @@ export class ActorPF extends foundry.documents.Actor {
     const profiles = this.actor.itemTypes.spellcasting;
     const existingIds = new Set(profiles.map((i) => i.system.identifier));
 
-    const itemData = pf1.models.item.SpellcastingModel.fromClassData({ ...casting }, existingIds);
+    const itemData = pf1.models.item.SpellcastingModel.fromClassData({ system: { ...casting } }, existingIds);
 
     const profile = itemData.system.class
       ? profiles.find((book) => book.system.class === itemData.system.class)
