@@ -241,7 +241,7 @@
       <div class="info-box attribute attack cmb draggable {{#if @root.edit}}disabled{{/if}}"
         data-attribute="attack" data-type="cmb" data-range="melee"
         {{#unless system.config.noManeuvers}}data-tooltip-extended="cmb" {{#if @root.play}}data-action="useGenericAttack"{{/if}} data-type="cmb" data-range="melee"{{/unless}}>
-        <h5 class="{{#if (or system.config.noManeuvers @root.edit)}}disabled{{else}}rollable{{/if}}">{{localize "PF1.CMB.Abbr"}}</h5>
+        <h5 class="{{#if (or system.config.noManeuvers @root.play)}}rollable{{else}}disabled{{/if}}">{{localize "PF1.CMB.Abbr"}}</h5>
         <span class="value">
           {{#if system.config.noManeuvers}}
           <i class="fa-solid fa-minus" inert></i>
