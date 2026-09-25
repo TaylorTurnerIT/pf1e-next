@@ -206,7 +206,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const tabs = super._prepareTabs(group);
 
     // Re-activeate first tab if previously active tab has gone missing
-    if (Object.values(tabs).every((tab) => !tab.active)) {
+    const _tabs = Object.values(tabs);
+    if (_tabs.length && _tabs.every((tab) => !tab.active)) {
       const tabId = Object.keys(tabs)[0];
       tabs[tabId].active = true;
       tabs[tabId].cssClass = [tabs[tabId].cssClass, "active"].filterJoin(" ");
