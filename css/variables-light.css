@@ -9,8 +9,7 @@
 
     /** Text **/
     --pf1-text-success: #26b231;
-    --pf1-text-warning: #ac5c00;
-    --pf1-text-warning-shadow: 0 0 0.3px orangered;
+    --pf1-text-warning: #9e3203;
 
     /** Form **/
     --range-track-color: var(--pf1-border-input);
