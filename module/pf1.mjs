@@ -17,6 +17,7 @@ if (import.meta.env.DEV) {
 import "./dev/hot-reload.mjs";
 import "./dev/html-validation.mjs";
 import "./dev/data-pruning.mjs";
+import "./dev/model-validation.mjs";
 
 // Import Modules
 import { moduleToObject } from "./utils/internal.mjs";
@@ -171,6 +172,7 @@ Hooks.once("init", function pf1Init() {
     buff: pf1.models.item.BuffModel,
     ammo: pf1.models.item.AmmoModel,
     skill: pf1.models.item.SkillModel,
+    spellcasting: pf1.models.item.SpellcastingModel,
   });
 
   // Active Effects

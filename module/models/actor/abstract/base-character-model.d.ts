@@ -1,16 +1,18 @@
 import { SkillModel } from "../components/skill-model.mjs";
-import { SpellbookModel } from "../components/spellbook-model.mjs";
 import { Trait } from "@root/components/trait.mjs";
 
 export {};
 
-type AbilityData = {
+type AbilityInfo = {
   value: number;
   mod: number;
   total: number;
   damage: number;
   drain: number;
   userPenalty: number;
+  penalty: number;
+  undrained: number;
+  checkMod: number;
 };
 
 type SaveData = {
@@ -25,7 +27,7 @@ declare module "./base-character-model.mjs" {
      */
     constructor: typeof BaseCharacterModel;
 
-    abilities: Record<AbilityId, AbilityData>;
+    abilities: Record<AbilityId, AbilityInfo>;
     attributes: {
       hd: {
         total: number;
@@ -129,7 +131,7 @@ declare module "./base-character-model.mjs" {
         };
       };
     };
-    spells: Record<string, SpellbookModel>;
+    spells: Record<string, pf1.models.item.SpellcastingModel>;
     details: {
       notes: {
         value: HTML;

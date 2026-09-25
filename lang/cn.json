@@ -301,18 +301,6 @@
     "Help": {
       "Label": "Help"
     },
-    "Spellcasting": {
-      "Type": {
-        "Label": "法术类型",
-        "Arcane": "奥术",
-        "Divine": "神术",
-        "Psychic": "灵能",
-        "Alchemy": "炼金"
-      },
-      "Progression": {
-        "Label": "进度"
-      }
-    },
     "TakeX": "取{number}",
     "DamageTypeCategory": {
       "misc": "其他",
@@ -678,17 +666,32 @@
         "Hint": "输入公式，例如：floor(@item.level / 2)"
       }
     },
-    "Spellbook": {
+    "Spellcasting": {
+      "Label": "施展法术",
+      "Class": "施法职业",
+      "Ability": "施法属性",
+      "Kind": {
+        "Label": "法术类型",
+        "arcane": "奥术",
+        "divine": "神术",
+        "psychic": "灵能",
+        "alchemy": "炼金"
+      },
       "one": "法术书",
       "Name": "法术书名称",
       "Usage": "使用的法术书",
       "Config": {
+        "Scale": {
+          "Label": "进度"
+        },
         "AbilitySlots": "自动法术位",
         "Cantrips": "拥有戏法/祷念",
         "Auto": "自动计算法术位",
         "SpellPoints": "使用法术点",
-        "DomainSlots": "领域/学派法术位",
-        "DomainSlotsHint": "领域/学派法术每环提供多少额外法术位?",
+        "DomainSlots": {
+          "Label": "领域/学派法术位",
+          "Hint": "领域/学派法术每环提供多少额外法术位?"
+        },
         "AbilityBonus": "法术位属性加值"
       }
     },
@@ -783,11 +786,6 @@
         "short": "(7.5米+1.5米/2等级)",
         "medium": "(30米+3米/等级)"
       }
-    },
-    "SpellCasting": {
-      "Label": "施展法术",
-      "Class": "施法职业",
-      "Ability": "施法属性"
     },
     "ASF": {
       "Label": "奥术失败率",

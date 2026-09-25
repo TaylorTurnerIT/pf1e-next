@@ -61,7 +61,7 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
           const msg = getMessage(html);
           const item = msg.itemSource;
           const actor = item?.actor;
-          actor.rollConcentration(item.system.spellbook, { messageId: msg.id, reference: msg.uuid, event });
+          actor.rollConcentration(item.system.profile, { messageId: msg.id, reference: msg.uuid, event });
         },
       },
       {
@@ -73,7 +73,7 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
           const msg = getMessage(html);
           const item = msg.itemSource;
           const actor = item?.actor;
-          actor.rollCL(item.system.spellbook, { messageId: msg.id, reference: msg.uuid });
+          actor.rollCL(item.system.profile, { messageId: msg.id, reference: msg.uuid });
         },
       },
       // TODO: Roll ASF option

@@ -60,7 +60,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {object} [_renderOptions] - Unused. Only passed to core createDialog() when reverting to it
    * @returns {Promise<pf1.documents.ItemPF | null>}
    */
-  static async _createDialog(
+  static async createDialog(
     data = {},
     createOptions = {},
     { folders, types, template, context, ...dialogOptions } = {},
@@ -130,7 +130,7 @@ export class ItemPF extends foundry.documents.Item {
       // Let datamodel determine default name for itself
       /** @type {pf1.models.item.abstract.BaseItemModel} */
       const model = CONFIG.Item.dataModels[type];
-      const name = model.defaultName({ type, subType });
+      const name = model.defaultName?.({ type, subType });
       if (name?.length && game.i18n.has(name)) typeNameKey = name;
 
       // Fall back to basic type names from core
@@ -279,7 +279,6 @@ export class ItemPF extends foundry.documents.Item {
     const actor = operation.parent?.syntheticActor ?? operation.parent;
     if (!(actor instanceof Actor)) return;
 
-    // Create spellbook if the class has spellcasting defined
     const promises = [];
 
     for (const item of documents) {
@@ -290,11 +289,11 @@ export class ItemPF extends foundry.documents.Item {
       // Class added
       switch (item.type) {
         case "class": {
-          // Has casting
+          // Create spellcasting entry if the class has spellcasting defined
           if (item.system.casting?.type) {
-            // Create spellbook entry
-            const bookData = { ...item.system.casting, class: item.system.tag };
-            const p = actor.createSpellbook(bookData);
+            const existingIds = actor.itemTypes.spellcasting.map((sc) => sc.system.identifier);
+            const itemData = pf1.models.item.SpellcastingModel.fromClassData(item, existingIds);
+            const p = Item.create(itemData, { parent: actor, renderSheet: false });
             promises.push(p);
           }
 
@@ -520,17 +519,15 @@ export class ItemPF extends foundry.documents.Item {
             promises.push(p);
           }
 
-          // Remove spellbook associated with this class, if it has spellcasting defined
+          // Remove spellcasting entry associated with this class, if it has casting defined
           const tag = item.system.tag;
           if (!tag || !item.system.casting?.type) continue;
 
-          const books = actor.system.spells ?? {};
-          const usedBook = Object.entries(books).find(([_, book]) => !!book.class && book.class === tag);
-          const [bookId] = usedBook ?? [];
-          if (!bookId) continue;
-
-          const p = actor.update({ [`system.spells.${bookId}`]: _del });
-          promises.push(p);
+          const profiles = actor.itemTypes.spellcasting.filter((sb) => sb.system.class === tag);
+          if (profiles.length) {
+            const p = actor.deleteEmbeddedDocuments("Item", profiles.map((b) => b.id));
+            promises.push(p);
+          }
           break;
         }
         case "race":
@@ -1004,8 +1001,6 @@ export class ItemPF extends foundry.documents.Item {
    * @param {boolean} final
    */
   _prepareDependentData() {
-    this.system._prepareDependentData?.();
-
     // Update changes
     if ("changes" in this.system.schema.fields) {
       this.changes = this._refreshCollection(this.changes, this.system.changes, pf1.models.components.Change);
@@ -1023,6 +1018,8 @@ export class ItemPF extends foundry.documents.Item {
       this.system._updateMaxUses?.();
       this.system._updateChargeLinking?.();
     }
+
+    this.system._prepareDependentData?.();
 
     // Prepare DR/ER entries
     this._updateProtectionsAndWeaknesses();
@@ -1121,8 +1118,20 @@ export class ItemPF extends foundry.documents.Item {
    * @category Foundry API
    */
   getRollData(options = {}) {
-    const actor = this.actor;
-    const result = this.system.getRollData?.(options) ?? actor?.getRollData(options) ?? {};
+    let result;
+    if (typeof this.system.getRollData === "function") {
+      result = this.system.getRollData(options);
+    }
+    else if (this.actor) {
+      result = this.actor.getRollData(options);
+    }
+    else {
+      // TODO: Error instead?
+      // console.debug("PF1 | No item.system.getRollData() and no actor to retrieve roll data from");
+      result = {
+        item: pf1.utils.deepClone(this.system),
+      };
+    }
 
     const hookId = "pf1.rollData";
     pf1.utils.internal.callOldHook("pf1GetRollData", hookId, this, result);
@@ -2334,7 +2343,7 @@ export class ItemPF extends foundry.documents.Item {
 
     const links = this.toObject().system.links?.[type] ?? [];
 
-    const uuid = this.actor ? foundry.utils.buildRelativeUuid(item, this.ator) : item.uuid;
+    const uuid = this.actor ? foundry.utils.buildRelativeUuid(item, this.actor) : item.uuid;
 
     const linkData = this._generateLinkData(type, item, uuid);
     if (extraData) foundry.utils.mergeObject(linkData, extraData);
@@ -2781,16 +2790,16 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Linked spellbook
    *
-   * @deprecated - Use {@link pf1.models.item.SpellModel#spellbook} instead. To be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.item.SpellModel#getProfile()} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @type {object | void}
    */
   get spellbook() {
-    foundry.utils.logCompatibilityWarning("ItemSpellPF#spellbook is deprecated in favor of SpellModel#getSpellbook()", {
+    foundry.utils.logCompatibilityWarning("ItemSpellPF#spellbook is deprecated in favor of SpellModel#getProfile()", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
-    return this.system.getSpellbook();
+    return this.system.getProfile()?.system;
   }
 
   /**

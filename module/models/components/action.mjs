@@ -667,10 +667,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     else this.ammo.cost = 0; // Force zero if no type defined
 
     if (item.type === "spell") {
-      // Early transform key ability reference to spellbook ability
+      // Early transform key ability reference to spellcasting ability
       // TODO: Support key ability via class-association
-      const book = item.system.getSpellbook();
-      const keyAbility = book?.ability;
+      const profile = item.system.getProfile()?.system;
+      const keyAbility = profile?.ability;
       if (keyAbility) {
         if (this.ability?.damage === "_key") {
           this.ability.damage = keyAbility;
@@ -1223,10 +1223,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       /** @type {pf1.models.item.SpellModel} */
       const spell = this.item.system;
 
-      const spellbook = spell.spellbook;
-      if (spellbook) {
+      const profile = spell.getProfile()?.system;
+      if (profile) {
         /** @type {string} */
-        let formula = spellbook.baseDCFormula || "10 + @sl + @ablMod";
+        let formula = profile.dc.formula || "10 + @sl + @ablMod";
 
         /** @type {object} - Item action "data" */
         const data = rollData.action;

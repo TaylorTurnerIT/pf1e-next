@@ -3132,6 +3132,34 @@ items:
       rt: true
       subskills: true
     type: skill
+  - _id: veSgJWVjFLaf7DmN
+    _key: '!actors.items!oD0nCSr4SCXk09r1.veSgJWVjFLaf7DmN'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1790093569726
+    img: systems/pf1/icons/spells/beam-magenta-3.jpg
+    name: Wizard
+    system:
+      ability: int
+      asf:
+        enabled: true
+      cantrips:
+        enabled: true
+      class: wizard
+      identifier: wizard
+      kind: arcane
+      scale: high
+      slots:
+        ability:
+          auto: true
+        auto: true
+        domain:
+          formula: 0
+      spellPoints:
+        enabled: false
+        offset: 0
+      type: prepared
+    type: spellcasting
 name: Battle Mage
 prototypeToken:
   height: 1
@@ -3189,18 +3217,6 @@ system:
         wizard's statistics are AC 12, touch 12, flat-footed 10.</p>
     xp:
       value: 0
-  spells:
-    wizard:
-      ability: int
-      abilityScoreBonusSlots: true
-      asf: true
-      autoSlots: true
-      casterType: high
-      class: wizard
-      domainSlotValue: 0
-      hasCantrips: true
-      kind: arcane
-      mode: prepared
   traits:
     ageCategory: adult
     ci:

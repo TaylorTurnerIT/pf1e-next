@@ -237,7 +237,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   _prepareContents(context, options) {
     const system = this.item.system;
 
-    // Categorize items as inventory, spellbook, features, and classes
     const inventory = Object.values(pf1.config.sheetSections.inventory)
       .map((data) => ({ ...data }))
       .sort((a, b) => a.sort - b.sort);

@@ -81,27 +81,25 @@ export class SpellSheetPF extends ActionItemSheetPF {
     const item = this.item;
     const system = item.system;
 
-    /** @type {pf1.models.actor.components.SpellbookModel | null} */
-    let spellbook = null;
-    if (actor) spellbook = system.getSpellbook();
+    let sbItem;
+    if (actor) sbItem = system.getProfile();
+    const scc = sbItem?.system;
 
-    context.isSpontaneousLike = spellbook?.spontaneous || spellbook?.spellPoints?.useSystem || false;
+    context.isSpontaneousLike = scc?.spontaneous || scc?.spellPoints?.enabled || false;
     context.isPreparedSpell = !context.isSpontaneousLike;
-    context.usesSpellpoints = spellbook?.spellPoints.useSystem ?? false;
+    context.usesSpellpoints = scc?.spellPoints.enabled ?? false;
     context.standardSlots = !context.usesSpellpoints;
     if (!actor) {
       // Pretend this uses everything when not on an actor
       context.usesSpellpoints = true;
       context.standardSlots = true;
     }
-    context.unlimitedCantrips = spellbook?.unlimitedCantrips === true && system.level === 0;
+    context.unlimitedCantrips = scc?.unlimitedCantrips === true && system.level === 0;
     context.isAtWill = system.atWill;
-    context.spellbooks = actor?.system.spells ?? {};
-    context.spellbookChoices = Object.fromEntries(
-      Object.entries(context.spellbooks)
-        .map(([key, { label }]) => [key, label])
-        .sort(([_0, n0], [_1, n1]) => collator.compare(n0, n1)),
-    );
+
+    context.choices.castingProfiles = actor?.itemTypes.spellcasting
+      .map((book) => ({ value: book.system.identifier, label: book.name }))
+      .sort((a, b) => collator.compare(a.name, b.name)) ?? [];
 
     // Reverse mapping of pf1.config.divineFocus for readability
     const dfVariants = { DF: 1, MDF: 2, FDF: 3 };
@@ -111,11 +109,11 @@ export class SpellSheetPF extends ActionItemSheetPF {
     if (df === dfVariants.MDF) system.components.material = true;
     if (df === dfVariants.FDF) system.components.focus = true;
 
-    // Generate component list according to spellbook
+    // Generate component list according to spellcasting profile
     const c = { ...system.components };
     context.components = c;
-    if (spellbook) {
-      const isDivine = spellbook.kind === "divine";
+    if (scc) {
+      const isDivine = scc.kind === "divine";
       if (isDivine) {
         if (df === dfVariants.FDF) c.focus = false;
         if (df === dfVariants.MDF) c.material = false;

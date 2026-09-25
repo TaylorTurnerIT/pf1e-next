@@ -39,9 +39,6 @@ function validateKey(key) {
  * @hideconstructor
  */
 export class SpellModel extends ActionItemModel {
-  /** @type {string} */
-  spellbookId;
-
   /**
    * @internal
    * @category Document
@@ -128,7 +125,7 @@ export class SpellModel extends ActionItemModel {
         },
         { ...optional },
       ),
-      spellbook: new fields.StringField({ ...optional }),
+      profile: new fields.StringField({ ...optional }),
       preparation: new fields.SchemaField(
         {
           value: new fields.NumberField({ integer: true, min: 0, nullable: false, ...optional }),
@@ -176,10 +173,9 @@ export class SpellModel extends ActionItemModel {
     // Following is only if the item is added on actor
     if (!this.parent.actor) return;
 
-    if (!(this.spellbook instanceof pf1.models.actor.components.SpellbookModel)) return;
-
+    const profile = this.getProfile()?.system;
     // Swap non-psychic components for psychic ones
-    if (this.spellbook.kind === "psychic") {
+    if (profile?.kind === "psychic") {
       if (this.components.verbal === true) {
         data.system.components.verbal = false;
         data.system.components.thought = true;
@@ -194,25 +190,27 @@ export class SpellModel extends ActionItemModel {
   }
 
   /** @inheritDoc */
-  static _adjustNewItem(item, data, override = false) {
+  static _adjustNewItem(item, itemData, override = false) {
     if (!item.actor) return;
 
+    /** @type {pf1.models.item.SpellcastingModel} */
+    const profile = item.system.getProfile()?.system;
+
     // Assign level if undefined
-    if (override || !Number.isFinite(data.system?.level)) {
-      const cls = this.spellbook?.class;
-      const level = item.system.learnedAt?.class?.[cls];
+    if (override || !Number.isFinite(itemData.system?.level)) {
+      const level = item.system.learnedAt?.class?.[profile?.class];
       if (Number.isFinite(level)) {
-        data.system.level = Math.clamp(level, 0, 9);
+        itemData.system.level = Math.clamp(level, 0, 9);
       }
     }
 
     // Prepare if undefined
-    if (override || !Number.isFinite(data.system?.preparation?.value)) {
+    if (override || !Number.isFinite(itemData.system?.preparation?.value)) {
       // Only spontaneous casters auto-prepare new spells
-      if (item.spellbook?.mode === "spontaneous") {
-        data.system.preparation ??= {};
-        data.system.preparation.value = 1;
-        data.system.preparation.max = 1;
+      if (["spontaneous"].includes(profile?.type)) {
+        itemData.system.preparation ??= {};
+        itemData.system.preparation.value = 1;
+        itemData.system.preparation.max = 1;
       }
     }
   }
@@ -248,7 +246,6 @@ export class SpellModel extends ActionItemModel {
     const current = this.preparation;
     const max = prep.max ?? current.max ?? 0;
     const left = prep.value ?? current.value ?? 0;
-
     // Constrain left and max to sane values
     if (left > max) {
       if (prep.max !== undefined) {
@@ -259,8 +256,9 @@ export class SpellModel extends ActionItemModel {
       }
     }
     else {
+      const sb = this.getProfile();
       // Reset max to zero also when marking spell not known/prepared for spontaneous
-      if (left < max && this.spellbook?.spontaneous) {
+      if (left < max && sb?.system.spontaneous) {
         prep.max = 0;
       }
     }
@@ -364,6 +362,10 @@ export class SpellModel extends ActionItemModel {
       }
     }
 
+    if (source.spellbook) {
+      source.profile ||= source.spellbook;
+    }
+
     return super.migrateData(source, ...args);
   }
 
@@ -408,41 +410,38 @@ export class SpellModel extends ActionItemModel {
   prepareDerivedData() {
     super.prepareDerivedData();
 
-    // Linked spellbook
-    if (this.spellbook?.length) {
-      const book = this.getSpellbook();
-      if (!book) return;
+    const profile = this.getProfile()?.system;
+    if (!profile) {
+      this.spellPoints.enabled = false;
+      return;
+    }
 
-      this.spellPoints.enabled = book.spellPoints.useSystem;
+    this.spellPoints.enabled = profile.spellPoints.enabled;
 
-      // Restricted schools
-      if (book.restrictions.size) {
-        this.restricted
-          = book.restrictions.has(this.school)
-            || this.subschool.standard.intersects(book.restrictions)
-            || this.descriptors.standard.intersects(book.restrictions);
+    // Restricted schools
+    if (profile.restrictions.size) {
+      this.restricted
+        = profile.restrictions.has(this.school)
+          || this.subschool.standard.intersects(profile.restrictions)
+          || this.descriptors.standard.intersects(profile.restrictions);
 
-        // Adjust slot cost only if it has not been explicitly set
-        if (this.restricted && typeof this._source.slotCost !== "number") {
-          this.slotCost *= pf1.config.restrictedSpellSlotMultiplier;
-        }
-      }
-
-      // Soft set cantrips to zero default cost if parent spellbook has unlimited cantrips
-      if (this.level === 0 && book.unlimitedCantrips) {
-        this.uses.cost = "0";
-        if (this.preparation.max > 1) this.preparation.max = 1;
-        if (this.preparation.value > 1) this.preparation.value = 1;
+      // Adjust slot cost only if it has not been explicitly set
+      if (this.restricted && typeof this._source.slotCost !== "number") {
+        this.slotCost *= pf1.config.restrictedSpellSlotMultiplier;
       }
     }
-    else {
-      this.spellPoints.enabled = false;
+
+    // Soft set cantrips to zero default cost if spellcasting has unlimited cantrips
+    if (this.level === 0 && profile?.cantrips.limited === false) {
+      this.uses.cost = "0";
+      if (this.preparation.max > 1) this.preparation.max = 1;
+      if (this.preparation.value > 1) this.preparation.value = 1;
     }
   }
 
   /** @inheritDoc */
   static pruneData(source) {
-    if (!source.spellbook) delete source.spellbook;
+    if (!source.profile) delete source.profile;
     if (source.domain === false) delete source.domain;
 
     if (source.atWill === false) delete source.atWill;
@@ -521,7 +520,8 @@ export class SpellModel extends ActionItemModel {
 
   /** @type {boolean} */
   get usesSpellPoints() {
-    return this.spellbook?.spellPoints?.useSystem ?? false;
+    const profile = this.getProfile();
+    return profile?.system.spellPoints.enabled ?? false;
   }
 
   /**
@@ -557,21 +557,26 @@ export class SpellModel extends ActionItemModel {
    * @type {number | null}
    */
   get casterLevel() {
-    const spellbook = this.getSpellbook();
-    if (!spellbook) return null;
+    const profile = this.getProfile()?.system;
+    if (!profile) return null;
 
-    return spellbook.cl.total + (this.clOffset || 0);
+    return profile.cl.total + (this.clOffset || 0);
   }
 
   // FUNCTIONS
 
   /**
-   * Retrieve associated spellbook
+   * Retrieve associated spellcasting profile
    *
-   * @returns {pf1.models.actor.components.SpellbookModel | void} - Spellbook
+   * @returns {pf1.documents.ItemPF<pf1.models.item.SpellcastingModel> | null} - Spellbook
    */
-  getSpellbook() {
-    return this.parent.actor?.system.spells?.[this.spellbook];
+  getProfile() {
+    if (!this.profile) return null;
+
+    return this.parent.actor
+      ?.itemTypes.spellcasting
+      .find((sb) => sb.system.identifier === this.profile)
+      ?? null;
   }
 
   /**
@@ -583,10 +588,9 @@ export class SpellModel extends ActionItemModel {
   getUses(max = false) {
     if (this.atWill) return Infinity;
 
-    /** @type {pf1.models.actor.components.SpellbookModel} */
-    const spellbook = this.spellbook;
+    const profile = this.getProfile()?.system;
 
-    const isSpontaneous = spellbook?.spontaneous ?? false,
+    const isSpontaneous = profile?.spontaneous ?? false,
       spellLevel = this.level;
 
     const maxPrepared = this.preparation?.max ?? 0,
@@ -594,13 +598,13 @@ export class SpellModel extends ActionItemModel {
 
     if (this.usesSpellPoints) {
       if (prepared > 0) {
-        if (max) return Math.max(spellbook.spellPoints?.max ?? 0, prepared);
-        return spellbook.spellPoints?.value ?? 0;
+        if (max) return Math.max(profile.spellPoints?.max ?? 0, prepared);
+        return profile.spellPoints?.value ?? 0;
       }
     }
     else if (isSpontaneous) {
       if (prepared > 0) {
-        const levelData = spellbook.levels[spellLevel];
+        const levelData = profile.levels[spellLevel];
         if (max) return Math.max(levelData?.max || 0, prepared);
         return levelData?.value || 0;
       }
@@ -639,7 +643,9 @@ export class SpellModel extends ActionItemModel {
       srcComponents = this.components,
       srcMaterials = this.materials;
 
-    const kind = this.spellbook?.kind,
+    const profile = this.getProfile()?.system;
+
+    const kind = profile?.kind,
       // isArcane = kind === "arcane",
       // isPsychic = kind === "psychic",
       // isAlchemical = kind === "alchemy",
@@ -703,13 +709,16 @@ export class SpellModel extends ActionItemModel {
     let sl = 9;
     let cl = 20;
 
+    const tables = pf1.config.casterProgression.spellsPreparedPerDay.prepared;
+    const fallback = Object.keys(tables).at(-1);
+
     for (const [classId, level] of learnedAt) {
       sl = Math.min(sl, level);
 
-      const pt = pf1.config.classCasterType[classId] || "high";
+      const pt = pf1.config.classCasterType[classId] || fallback;
 
       // Use caster progression table to support alterations
-      const table = pf1.config.casterProgression.spellsPreparedPerDay.prepared[pt];
+      const table = tables[pt];
       const ncl = (table?.findIndex((ls) => ls.length === level + 1) ?? Infinity) + 1;
 
       cl = Math.min(cl, ncl ?? Infinity);
@@ -927,7 +936,7 @@ export class SpellModel extends ActionItemModel {
       // Set save
       if (action.save?.type) {
         const oldSaveDC = action.save.dc;
-        action.save.dc = `10 + ${sl}[${_loc("PF1.SpellLevel")}] + ${Math.floor(sl / 2)}[${_loc("PF1.SpellCasting.Ability")}]`;
+        action.save.dc = `10 + ${sl}[${_loc("PF1.SpellLevel")}] + ${Math.floor(sl / 2)}[${_loc("PF1.Spellcasting.Ability")}]`;
         // Add DC offset
         if (oldSaveDC?.length) action.save.dc += ` + (${oldSaveDC})[${_loc("PF1.DC.Offset")}]`;
       }
@@ -1072,34 +1081,18 @@ export class SpellModel extends ActionItemModel {
 
     result.sl = this.effectiveLevel || 0;
 
-    const spellbook = this.spellbook;
-    if (spellbook && this.parent.actor) {
-      const spellAbility = spellbook.ability;
-      let ablMod = "";
-      if (spellAbility !== "") ablMod = result.abilities?.[spellAbility]?.mod;
-      result.ablMod = ablMod;
-
-      result.cl = this.casterLevel || 0;
-
-      // Add @class shortcut to @classes[classTag]
-      if (spellbook.class === "_hd")
-        result.class = { level: result.attributes.hd?.total ?? result.details?.level?.value ?? 0 };
-      else result.class = result.classes?.[spellbook.class] ?? {};
-
-      // Add @spellbook shortcut to @spells[bookId]
-      result.spellbook = result.spells[this.spellbook];
-
-      if (this.spellPoints.enabled) {
-        result.sp = result.spellbook.spellPoints;
-      }
-    }
-    else {
+    const profile = this.getProfile()?.system;
+    if (!profile) {
       const [sl, cl] = this.constructor.getMinCLFromData(this.parent);
-
       result.sl = sl;
       result.cl = cl;
       result.ablMod = Math.floor(sl / 2);
+      return result;
     }
+
+    profile.augmentRollData(result);
+
+    result.cl = this.casterLevel || 0;
 
     return result;
   }
@@ -1117,34 +1110,36 @@ export class SpellModel extends ActionItemModel {
     if (this.atWill) return;
     if (!this.parent.actor) return;
 
-    /** @type {pf1.models.actor.components.SpellbookModel} */
-    const spellbook = this.spellbook;
-    if (!spellbook) return;
+    const profileId = this.profile;
+    if (!profileId) throw new Error(`Spell "${this.parent.name}" lacks associated casting profile.`);
 
-    const bookId = this.spellbook;
-    if (!bookId) throw new Error(`Spell "${this.parent.name}" lacks associated spellbook.`);
+    const profile = this.getProfile();
 
-    if (this.usesSpellPoints) {
+    const useSP = profile?.system.spellPoints.enabled ?? false;
+
+    // Spell points
+    if (useSP) {
       const oldValue = this.getUses();
       const newValue = Math.max(0, oldValue + value);
-
-      const key = `system.spells.${bookId}.spellPoints.value`;
-      return this.parent.actor.update({ [key]: newValue });
+      // Tracked on spellcasting profile
+      return profile.update({ "system.spellPoints.value": newValue });
     }
     // Normal
     else {
-      const { spontaneous: isSpontaneous } = spellbook;
+      const { spontaneous: isSpontaneous } = profile.system;
       const { level } = this;
 
       let oldValue;
-      if (isSpontaneous) oldValue = spellbook.levels[level].value;
+      if (isSpontaneous) oldValue = profile.system.levels[level].value;
       else oldValue = this.preparation.value;
       const newValue = Math.max(0, oldValue + value);
 
+      // Spontaneous per-level casts
       if (isSpontaneous) {
-        const key = `system.spells.${bookId}.levels.${level}.value`;
-        return this.parent.actor.update({ [key]: newValue });
+        const key = `system.levels.${level}.value`;
+        return profile?.update({ [key]: newValue });
       }
+      // Preparation in item itself
       else {
         return this.parent.update({ "system.preparation.value": newValue });
       }
@@ -1202,24 +1197,12 @@ export class SpellModel extends ActionItemModel {
     }
   }
 
-  /**
-   * @inheritDoc
-   * @remarks
-   * - Recharging individual spells for spell point, spontaneous, or hybrid spellbooks has no effect.
-   * @override
-   */
-  async recharge(options = {}) {
-    const updateData = {};
+  /** @inheritDoc */
+  async _recharge(updateData, options) {
+    await super._recharge(updateData, options);
 
-    const { period, exact, rollData } = options;
-    updateData.actions = this._rechargeActions({ period, exact, rollData })?.actions;
-
-    updateData.preparation = this._rechargePreparation(options)?.preparation;
-
-    const { commit = true, context } = options;
-
-    if (commit) return this.parent.update({ system: updateData }, context);
-    return { system: updateData };
+    const prepUpdates = this._rechargePreparation(options)?.preparation;
+    if (!foundry.utils.isEmpty(prepUpdates)) updateData.preparation = prepUpdates;
   }
 
   /**
@@ -1234,14 +1217,14 @@ export class SpellModel extends ActionItemModel {
     const { exact = false } = options;
     let { value, period, maximize = true } = options;
 
-    const spellbook = this.spellbook,
-      mode = spellbook?.mode || "prepared";
+    const profile = this.getProfile()?.system,
+      mode = profile?.type || "prepared";
 
-    // Can not recharge non-prepared spellbooks
+    // Can not recharge non-prepared profiles
     if (mode !== "prepared") return;
 
     // Spellpoints are not on spells
-    if (spellbook?.spellPoints?.useSystem ?? false) return;
+    if (profile?.spellPoints?.enabled ?? false) return;
 
     if (exact && period !== "day") return;
 
@@ -1402,5 +1385,17 @@ export class SpellModel extends ActionItemModel {
     // Relabel for spellpoints
     if (this.usesSpellPoints) charges.label = _loc("PF1.SpellPoints.Cost");
     else charges.disabled = true; // Non-spellpoint spells do not use charges
+  }
+
+  /**
+   * @deprecated
+   * @type {string}
+   */
+  get spellbook() {
+    foundry.utils.logCompatibilityWarning("spell.system.spellbook is deprecated in favor of spell.system.profile", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.profile;
   }
 }

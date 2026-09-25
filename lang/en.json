@@ -165,7 +165,8 @@
           "NewFeats": "You have {newValue} new feats to choose"
         }
       },
-      "NewFeatures": "New Class Features"
+      "NewFeatures": "New Class Features",
+      "NewOtherFeatures": "New Other Features"
     },
     "General": "General",
     "TakeX": "Take {number}",
@@ -1226,44 +1227,56 @@
     "Adept": "Adept",
     "Psychic": "Psychic",
     "Spellcasting": {
-      "Progression": {
-        "Label": "Progression",
-        "Hint": "High goes up to level 9.<br>Medium goes up to level 6.<br>Low goes up to level 4."
+      "Label": "Spellcasting",
+      "Class": "Spellcasting Class",
+      "Ability": "Spellcasting Ability",
+      "Kind": {
+        "Label": "Spell Kind",
+        "arcane": "Arcane",
+        "divine": "Divine",
+        "psychic": "Psychic",
+        "alchemy": "Alchemical"
       },
-      "Type": {
-        "Label": "Spell Type",
-        "Arcane": "Arcane",
-        "Divine": "Divine",
-        "Psychic": "Psychic",
-        "Alchemy": "Alchemical"
-      },
-      "EmbeddedNote": "Spell casting is configured in the spells tab when class has already been added to a character. This only covers initial setup when the class is added to a character."
-    },
-    "AutoSpellClassLevelOffset": {
-      "Formula": "Class Level Modification",
-      "InfoBox": "If you have a prestige class that alters your class level, add that here (e.g. @classes.mysticTheurge.level)"
-    },
-    "Spellbook": {
       "Known": "Known",
       "OpenSlots": "Open Slots",
-      "LimitedCantrips": "Limited Cantrips",
       "InsufficientAbility": "Insufficient Ability Score",
       "InsufficientLevel": "Insufficient Level",
-      "one": "Spellbook",
-      "Name": "Spellbook Name",
-      "Usage": "Spellbook Usage",
       "Config": {
+        "CLOffsetHint": "Caster level offset, primarily used by tertiary casters like Paladin and Ranger, adjusting CL only but not slots or other features.",
+        "EmbeddedNote": "Spell casting is configured in the spellcasting profile class has already been added to a character. This part of class sheet only covers setup when the class is initially added to a character.",
         "AbilitySlots": "Ability Score Bonus Slots",
         "AutoSlotsConflict": "Requires auto spell slots to be disabled.",
+        "LimitedCantrips": {
+          "Label": "Limited Cantrips",
+          "Hint": "Cantrips can not be cast infinite number of times."
+        },
+        "Scale": {
+          "Label": "Scale",
+          "Hint": "High goes up to level 9 (e.g. wizard, cleric), medium goes up to level 6 (e.g. bard, hunter), and low goes up to level 4 (e.g. paladin, ranger)."
+        },
         "Cantrips": "Has Cantrips/Orisons",
+        "Slots": "Spell Slots",
+        "SlotsPerLevel": "Slots per Level",
         "Auto": "Auto Calculate Spell Slots",
-        "NoAbilityLimit": "Ignore Ability Limit",
+        "NoAbilityLimit": {
+          "Label": "Ignore Ability Limit",
+          "Hint": "Casting ability score does not limit maximum allowed spell level."
+        },
         "SpellPoints": "Use Spell Points",
-        "DomainSlots": "Domain/School Slots",
-        "DomainSlotsHint": "Number of bonus spell slots Domain/School spells have for each spell level.",
+        "DomainSlots": {
+          "Label": "Domain/School Slots",
+          "Hint": "Number of bonus spell slots Domain/School spells have for each spell level."
+        },
         "CustomAllLevels": "Custom Bonus (All Levels)",
         "RestrictedSchools": "Restricted Schools",
-        "AbilityBonus": "Spell Slot Ability Bonus"
+        "AbilityBonus": {
+          "Label": "Spell Slot Ability Bonus",
+          "Hint": "Modifier to ability score for determining bonus slots from ability score."
+        },
+        "ClassLevelOffset": {
+          "Label": "Class Level Offset",
+          "Hint": "If you have a prestige class that alters your class level, add that here (e.g. @classes.mysticTheurge.level)"
+        }
       }
     },
     "CompendiumBrowser": {
@@ -1623,7 +1636,7 @@
       "ItemNoOwner": "This item has no owner",
       "NoSelfContainment": "Can not place item inside itself.",
       "NoTokenForTargetSelection": "No token on the current scene to measure from; range and line of sight will not be checked.",
-      "SpellbookExists": "Spellbook \"{book}\" already exists",
+      "IdentifierTaken": "Identifier \"{id}\" already exists",
       "InvalidIdentifier": "Identifier \"{id}\" is not valid.",
       "UUIDNotFound": "UUID \"{uuid}\" did not resolve to anything relevant.",
       "NoInitOnDuplicateCombatant": "Could not determine which combatant to roll initiative for.",
@@ -1637,7 +1650,6 @@
       "CantIdentify": "You are not allowed to identify items",
       "FeatDisabled": "This feat is disabled",
       "CommandParse": "Failed to parse chat command.",
-      "NoMacroID": "No macro with id '{id}' was found",
       "EmptySkillTag": "Skill tag cannot be empty",
       "SkillTagAlreadyExists": "Skill tag '{tag}' already exists"
     },
@@ -2652,11 +2664,11 @@
     "SellValue": "Sell Value",
     "Filter": {
       "component": {
-        "verbal": "Filter by excluding verbal component.",
-        "somatic": "Filter by excluding somatic component.",
-        "material": "Filter by excluding material component.",
-        "emotion": "Filter by excluding emotion component.",
-        "thought": "Filter by excluding thought component."
+        "verbal": "Exclude spells with verbal component.",
+        "somatic": "Exclude spells with somatic component.",
+        "material": "Exclude spells with material component.",
+        "emotion": "Exclude spells with emotion component.",
+        "thought": "Exclude spells with thought component."
       },
       "Empty": "Filter out empty sections.",
       "Prepared": "Filter out unprepared.",
@@ -2795,6 +2807,9 @@
       },
       "Warnings": {
         "NeedCommit": "Need Migration! Fragile soft migrations detected, please run proper migration to commit them."
+      },
+      "Extracted": {
+        "Casting": "Casting Information"
       }
     },
     "ContentSource": {
@@ -2903,8 +2918,8 @@
           "skill": "Roll {skill}",
           "defenses": "Display Defenses",
           "cmb": "Roll Combat Maneuver Bonus",
-          "cl": "Roll Caster Level ({book})",
-          "concentration": "Roll Concentration ({book})",
+          "cl": "Roll Caster Level ({profile})",
+          "concentration": "Roll Concentration ({profile})",
           "bab": "Roll BAB",
           "save": "Roll {type} Save",
           "initiative": "Roll Initiative",
@@ -3271,13 +3286,13 @@
         "Title": "Input number",
         "Confirm": "Confirm"
       },
-      "SpellbookManager": {
-        "Title": "Spellbook Manager",
+      "SpellcastingManager": {
+        "Title": "Spellcasting Profile Manager",
         "SpellCount": "{count} spell(s)",
-        "DeleteBook": "Delete Book: {name}",
-        "DeleteConfirm": "Are you sure you want to delete this spellbook?",
+        "DeleteProfile": "Delete Profile: {name}",
+        "DeleteConfirm": "Are you sure you want to delete this profile?",
         "DeleteSideEffects": "This will also delete {count} spell(s).",
-        "NoSpellbooks": "No spellbooks."
+        "NoProfiles": "No spellcasting profiles."
       },
       "PointBuy": {
         "Title": "Point Buy Calculator",
@@ -3413,11 +3428,11 @@
         },
         "RollButtons": {
           "Title": "Roll buttons",
-          "Content": "Keep in mind the icons <i class='fas fa-dice-d20'></i> and <i class='fas fa-dice'></i>.<br>They are all over the sheet and you can click on them to roll saves, attacks, display defenses, etc..."
+          "Content": "Keep in mind the icons <i class='fa-solid fa-dice-d20'></i> and <i class='fa-solid fa-dice'></i>.<br>They are all over the sheet and you can click on them to roll saves, attacks, display defenses, etc..."
         },
         "OtherCommonButtons": {
           "Title": "Other common buttons",
-          "Content": "Also keep an eye for the following buttons, since they all share common <em>item</em> (race, class, weapon, feat, class ability...) functionality across the sheet. If you are not a GM you won't be able see these icons in <strong>this specific sheet</strong>.<br><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Search for an <em>item</em> in the <code>CompendiumBrowser</code>.</li><li><i class='fas fa-edit'></i> Edit an <em>item</em>.</li><li><i class='fas fa-trash'></i> Delete an <em>item</em>.</li><li><i class='fas fa-copy'></i> Clone the <em>item</em>.</li><li><i class='fas fa-plus'></i> Add an <em>item</em> from scratch.</li></ul>"
+          "Content": "Also keep an eye for the following buttons, since they all share common <em>item</em> (race, class, weapon, feat, class ability...) functionality across the sheet. If you are not a GM you won't be able see these icons in <strong>this specific sheet</strong>.<br><ul class='pf1-tour'><li><i class='fa-solid fa-folder-plus'></i> Search for an <em>item</em> in the <code>CompendiumBrowser</code>.</li><li><i class='fa-solid fa-edit'></i> Edit an <em>item</em>.</li><li><i class='fa-solid fa-trash'></i> Delete an <em>item</em>.</li><li><i class='fa-solid fa-copy'></i> Clone the <em>item</em>.</li><li><i class='fa-solid fa-plus'></i> Add an <em>item</em> from scratch.</li></ul>"
         },
         "SheetTabs": {
           "Title": "Sheet tabs",
@@ -3431,13 +3446,13 @@
           "Title": "Hit Dice, CR and Experience",
           "Content": "This is only for <strong>NPC sheets</strong>. For <strong>PC sheets</strong> it will display instead a experience bar if enabled (as per default).<br><br>The hit dice and the experience this NPC gives it's calculated automatically. The hit dice is base on the classes section while the experience in based on the CR.<br><br>The GM can manually edit the CR."
         },
-        "RestButton": {
-          "Title": "Rest",
-          "Content": "The rest button will automatically fill all the charges for the daily abilities and items.<br>It will also add the hit points for resting based on the hours rested."
+        "ExtraControls": {
+          "Title": "Additional Controls",
+          "Content": "More functions can be found via the header controls menu, such as Rest and Display Defense Card."
         },
         "Race": {
           "Title": "Race",
-          "Content": "Here's the display of the race.<br>When the actor doesn't have a race yet you'll be able to select one from the <code>CompendiumBrowser</code> by clicking on <i class='fas fa-folder-plus'></i> or create a custom one by clicking <i class='fas fa-plus'></i>.<br><br>Additionally you can edit the race and add the missing bits if needed (such as Human's +2 to any ability score) by clicking on <i class='fas fa-edit'></i> or delete it by clicking on <i class='fas fa-trash'></i>."
+          "Content": "Here's the display of the race.<br>When the actor doesn't have a race yet you'll be able to select one from the <code>CompendiumBrowser</code> by clicking on <i class='fa-solid fa-folder-plus'></i> or create a custom one by clicking <i class='fa-solid fa-plus'></i>.<br><br>Additionally you can edit the race and add the missing bits if needed (such as Human's +2 to any ability score) by clicking on <i class='fa-solid fa-edit'></i> or delete it by clicking on <i class='fa-solid fa-trash'></i>."
         },
         "HitPointsAndSpeed": {
           "Title": "Hit Points and Speed",
@@ -3445,11 +3460,11 @@
         },
         "QuickActionsInSummary": {
           "Title": "Quick Actions and Rolls",
-          "Content": "You can roll from here everything with <i class='fas fa-dice'></i> icon by clicking it, as well as any of the quick actions."
+          "Content": "You can roll from here everything with <i class='fa-solid fa-dice'></i> icon by clicking it, as well as any of the quick actions."
         },
         "Classes": {
           "Title": "Classes",
-          "Content": "In the same way as Race you can click on <i class='fas fa-folder-plus'></i> to add a class from the <code>CompendiumBrowser</code>, click on <i class='fas fa-edit'></i> to edit the class or delete it by clicking on <i class='fas fa-trash'></i>.<br><br>Whenever a class is added or an existing class is leveled up, a Wizard Level Up dialog will pop up to help you configure the changes.<br><br>Additionally you can clone an existing class by clicking on <i class='fas fa-copy'></i>."
+          "Content": "In the same way as Race you can click on <i class='fa-solid fa-folder-plus'></i> to add a class from the <code>CompendiumBrowser</code>, click on <i class='fa-solid fa-edit'></i> to edit the class or delete it by clicking on <i class='fa-solid fa-trash'></i>.<br><br>Whenever a class is added or an existing class is leveled up, a Wizard Level Up dialog will pop up to help you configure the changes.<br><br>Additionally you can clone an existing class by clicking on <i class='fa-solid fa-copy'></i>."
         },
         "AttributesTab": {
           "Title": "Attributes tab",
@@ -3461,15 +3476,15 @@
         },
         "TraitsSection": {
           "Title": "Traits",
-          "Content": "Size, Senses, Resistances Immunities... all the entries here are editable by clicking on <i class='fas fa-edit'></i>, directly typing in the input or selecting from a dropdown.<br><br>Senses work automatically with Foundry light system except for those that are not supported and marked as such (<code>*</code>)."
+          "Content": "Size, Senses, Resistances Immunities... all the entries here are editable by clicking on <i class='fa-solid fa-edit'></i>, directly typing in the input or selecting from a dropdown.<br><br>Senses work automatically with Foundry light system except for those that are not supported and marked as such (<code>*</code>)."
         },
         "ResistancesAndImmunitiesDialog": {
           "Title": "Resistances and Immunities dialog",
-          "Content": "Whenever you are about to apply damage you can use <code>Shift+Click</code> to display your resistances and immunities and reduce damage from such."
+          "Content": "Whenever you are about to apply damage you can use <kbd>Shift+Click</kbd> to display your resistances and immunities and reduce damage from such."
         },
         "CombatTab": {
           "Title": "Combat tab",
-          "Content": "Here you'll find all the shortcuts you might need for an encounter. As you can see the items are grouped by type.<br><br>You can edit the entries by clicking on <i class='fas fa-edit'></i>, delete them by clicking on <i class='fas fa-trash'></i> or clone them by clicking on <i class='fas fa-copy'></i>.<br>Aditionally you can add an item from scratch by clicking on <code><i class='fas fa-plus'></i>Add</code>."
+          "Content": "Here you'll find all the shortcuts you might need for an encounter. As you can see the items are grouped by type.<br><br>You can edit the entries by clicking on <i class='fa-solid fa-edit'></i>, delete them by clicking on <i class='fa-solid fa-trash'></i> or clone them by clicking on <i class='fa-solid fa-copy'></i>.<br>Aditionally you can add an item from scratch by clicking on <code><i class='fa-solid fa-plus'></i>Add</code>."
         },
         "FilterOptions": {
           "Title": "Filter options",
@@ -3477,7 +3492,7 @@
         },
         "InventoryTab": {
           "Title": "Inventory tab",
-          "Content": "Here you'll be able to see all the items you have in your inventory.<br>Same as with the <em>Combat tab</em> the entries are grouped by type.<br><br>You can add items from the <code>CompendiumBrowser</code> by clicking on <i class='fas fa-folder-plus'></i>.<br>You also have the <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options."
+          "Content": "Here you'll be able to see all the items you have in your inventory.<br>Same as with the <em>Combat tab</em> the entries are grouped by type.<br><br>You can add items from the <em>Compendium Browser</em> by clicking on <i class='fa-solid fa-folder-plus'></i>.<br>You also have the <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options."
         },
         "ItemsDetails": {
           "Title": "Item details and options",
@@ -3485,27 +3500,27 @@
         },
         "FeaturesTab": {
           "Title": "Feats & Class Abilities tab",
-          "Content": "Everything related to feats or abilities granted by class, race die or other effects can be found here.<br><br>As before, you'll find the filter on top as well as the <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options.<br><br>You can also hover the icons for information."
+          "Content": "Everything related to feats or abilities granted by class, race die or other effects can be found here.<br><br>As before, you'll find the filter on top as well as the <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options.<br><br>You can also hover the icons for information."
         },
         "Charges": {
           "Title": "Charges",
-          "Content": "This is the amount of charges an item has (<strong>not the amount of uses left</strong>; for example 4 remaining <em>Lay on hands</em> don't mean 4 remaining <em>Channel positive energy</em>). Followed by the maximum amount.<br><br>You can manually edit the charges by typing in the input or clicking on <i class='fas fa-edit'></i>.<br><br>You can also edit charge cost by clicking on <i class='fas fa-edit'></i>."
+          "Content": "This is the amount of charges an item has (<strong>not the amount of uses left</strong>; for example 4 remaining <em>Lay on hands</em> don't mean 4 remaining <em>Channel positive energy</em>). Followed by the maximum amount.<br><br>You can manually edit the charges by typing in the input or clicking on <i class='fa-solid fa-edit'></i>.<br><br>You can also edit charge cost by clicking on <i class='fa-solid fa-edit'></i>."
         },
         "SkillsTab": {
           "Title": "Skills tab",
-          "Content": "Here lays all the Pathfinder skills.<br>If you hover over any of the it will show a <i class='fas fa-book'></i> icon that will open the compendium entry for the skill.<br><br>Additionally you can add custom skills by clicking on <code><i class='fas fa-plus'></i> Add skill</code> at the bottom of the list."
+          "Content": "Here lays all the Pathfinder skills.<br>If you hover over any of the it will show a <i class='fa-solid fa-book'></i> icon that will open the compendium entry for the skill.<br><br>Additionally you can add custom skills by clicking on <code><i class='fa-solid fa-plus'></i> Add skill</code> at the bottom of the list."
         },
-        "UnlockSkills": {
-          "Title": "Unlock skills for edit",
-          "Content": "You can unlock the skills for editing by clicking on <i class='fas fa-lock'></i>.<br>After that you'll see the <i class='fas fa-edit'></i> icon. You can also lock the skills again by clicking on <i class='fas fa-lock-open'></i>."
+        "SheetMode": {
+          "Title": "Sheet Mode",
+          "Content": "Actor sheets can be in <strong>Play</strong>, <strong>Edit</strong> or <strong>Locked</strong> mode as you can see with this example.<br><br>Clicking here cycles the mode if available.<br><br><strong>Play</strong> is used for rolling and general play.<br><strong>Edit</strong> is for making modifications that are not expected often during play.<br><strong>Locked</strong> is for uneditable actors and the mode can't be changed."
         },
         "AddSubskill": {
           "Title": "Add subskill",
-          "Content": "You can add a subskill from an skill (such as <em>Alchemy</em> for <em>Craft</em>) by clicking on <i class='fas fa-plus'></i> for the skill."
+          "Content": "You can add a subskill from an skill (such as <em>Alchemy</em> for <em>Craft</em>) by clicking on <i class='fa-solid fa-plus'></i> for the skill."
         },
         "BuffsTab": {
           "Title": "Buffs & Conditons tab",
-          "Content": "All the conditions and buffs can be found here.<br>Once a buff is added you'll see <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options. You can also create one with the <i class='fas fa-folder-plus'></i> and <i class='fas fa-plus'></i> options.<br><br>Most of the Pathfinder 1e conditions are displayed above, if not you can search for them in the <code>CompendiumBrowser</code>."
+          "Content": "All the conditions and buffs can be found here.<br>Once a buff is added you'll see <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options. You can also create one with the <i class='fa-solid fa-folder-plus'></i> and <i class='fa-solid fa-plus'></i> options.<br><br>Most of the Pathfinder 1e conditions are displayed above, if not you can search for them in the <em>Compendium Browser</em>."
         },
         "ConditionDuration": {
           "Title": "Condition duration",
@@ -3513,19 +3528,19 @@
         },
         "SpellsTab": {
           "Title": "Spells tab",
-          "Content": "If your class is a caster or you have configured Spell-like abilities they will be shown here.<br>As usual you can find the <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> and <i class='fas fa-copy'></i> options."
+          "Content": "If your class is a caster or you have configured Spell-like abilities they will be shown here.<br>As usual you can find the <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options."
         },
-        "SpellbooksTab": {
-          "Title": "Spellbooks",
-          "Content": "Depending on where do your spells come from or how have you configured the spellbooks you'll see multiple tabs in here. You can switch between them in order to add/modify/delete spells."
+        "SpellcastingTab": {
+          "Title": "Spellcasting Profiles",
+          "Content": "Depending on where do your spells come from or how have you configured the casting profiles you'll see multiple tabs in here. You can switch between them in order to interact with and manage related spells."
         },
-        "SpellbooksConfiguration": {
-          "Title": "Spellbooks configuration",
-          "Content": "You can configure the spellbooks here by clicking on the <i class='fas fa-cogs'></i> icon. Here you'll be able to tweak at need the many options of the spellbooks.<br><br>If your spellbook comes from caster from the <code>CompendiumBrowser</code> it's already configured except for some minor tweaks (such as extra spells for Sorcerer)."
+        "SpellcastingConfiguration": {
+          "Title": "Spellcasting configuration",
+          "Content": "You can configure the casting profiles here by clicking on the <i class='fa-solid fa-cogs'></i> icon when in <emEdit</em> mode. Here you'll be able to tweak the many options of the profile.<br><br>If your profile comes from caster from the <em>Compendium Browser</em> it's already configured except for some minor tweaks (such as bloodline spells for Sorcerer).<br><br>Spellcasting profiles can also be configured from the settings tab in <em>Edit</em> mode."
         },
         "BiographyTab": {
           "Title": "Biography tab",
-          "Content": "This is a free text field that you can use to write your character's biography, perks, etc.<br><br>The only thing to keep in mind is that the text here is <strong>visible to everyone with <code>Limited</code> permission</strong>."
+          "Content": "This is a free text field that you can use to write your character's biography, perks, etc.<br><br>The only thing to keep in mind is that the text here is <strong>visible to everyone with <em>Limited</em> permission</strong>."
         },
         "NotesTab": {
           "Title": "Notes tab",
@@ -3537,7 +3552,7 @@
         },
         "SettingsTab": {
           "Title": "Settings",
-          "Content": "Here you'll be able to configure which abilities to use for specific calculations (for example <em>Charisma</em> instead of <em>Constitution</em> for Undead) as well as the spellbooks.<br><br>Additionally you can make use of the <code>Point Buy Calculator</code> at any time, not only on character creation."
+          "Content": "Settings tab is available only in Edit mode.<br><br>There you'll be able to configure which abilities to use for specific calculations (for example <em>Charisma</em> instead of <em>Constitution</em> for Undead) as well as the spellcasting profiles.<br><br>Additionally you can make use of the <em>Point Buy Calculator</em> at any time, not only on character creation."
         }
       }
     },
@@ -4165,8 +4180,8 @@
       "Attack": {
         "Verb": "Create Attack"
       },
-      "Spellbook": {
-        "Verb": "Create Spellbook"
+      "spellcasting": {
+        "Verb": "Create Spellcasting Profile"
       }
     },
     "Delete": {
@@ -4319,11 +4334,6 @@
         "medium": "30 m + 3 m/level"
       }
     },
-    "SpellCasting": {
-      "Label": "Spell Casting",
-      "Class": "Spellcasting Class",
-      "Ability": "Spellcasting Ability"
-    },
     "ASF": {
       "Label": "Arcane Spell Failure",
       "Abbr": "ASF"
@@ -4423,7 +4433,8 @@
       "Max": "Maximum Spell Points",
       "MaxFormula": "Maximum Formula",
       "Cost": "Spell Point Cost",
-      "Restore": "Restored on Rest"
+      "Restore": "Restored on Rest",
+      "RestoreHint": "Spell points are set to the value this formula resolves to."
     },
     "Rest": {
       "Verb": "Rest",
@@ -4486,10 +4497,8 @@
       "Abbr": "CR",
       "Offset": "Challenge Rating Offset"
     },
-    "Mac": {
-      "Label": "Maximum"
-    },
     "Max": {
+      "Label": "Maximum",
       "Short": "Max"
     },
     "XP": {
@@ -4616,6 +4625,7 @@
       "loot": "Loot",
       "class": "Class",
       "spell": "Spell",
+      "spellcasting": "Spellcasting Profile",
       "feat": "Feature",
       "buff": "Buff",
       "attack": "Attack",

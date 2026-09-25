@@ -54,6 +54,8 @@ declare global {
       container: pf1.models.item.ContainerModel,
       buff: pf1.models.item.BuffModel,
       ammo: pf1.models.item.AmmoModel,
+      skill: pf1.models.item.SkillModel,
+      spellcasting: pf1.models.item.SpellcastingModel,
     },
 
     MESSAGE: {

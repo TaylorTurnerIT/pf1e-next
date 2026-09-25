@@ -36,7 +36,8 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
     if (context.pf1?.action === "migration") return;
 
     if (changed.system && !foundry.utils.isEmpty(this._pending)) {
-      if (!(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
+      // Disallow update if _pending exists and either it's not being deleted, or system isn't being force replaced
+      if (!(changed.system._pending instanceof foundry.data.operators.ForcedDeletion) && !(changed.system instanceof foundry.data.operators.ForcedReplacement)) {
         console.error(
           "%s [%s] update prevented due to pending fragile migrations.",
           this.parent.name,
@@ -48,15 +49,17 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
-   * Prepare resource structure.
+   * Prepare data dependent on items being ready.
    *
    * Called after embedded data is ready but before any other preparation is done to them.
+   *
+   * Called before {@link _prepareIntermediateData}
    *
    * @experimental
    * @internal
    * @category Extension API
    */
-  _prepareResources() {
+  _prepareDependentData() {
     this.resources = Object.create(null);
 
     for (const item of this.parent.items) {
@@ -67,15 +70,15 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
-   * Prepare data post embedded documents have been prepared.
+   * Prepare data after item dependent data is prepared.
    *
-   * This is before changes and before prepareDerivedData()
+   * This is before changes are applied and before prepareDerivedData()
    *
    * @experimental
    * @abstract
    * @category Extension API
    */
-  _preparePostEmbedded() {}
+  _prepareIntermediateData() {}
 
   /**
    * @hidden
@@ -158,9 +161,24 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    *
    * @abstract
    * @category Extension API
+   * @param {Reccord<string, pf1.models.components.ChangeTarget>} targets
+   * @param {object} [options]
+   */
+  static getChangeTargetOptions(targets, options) {}
+
+  /**
+   * Get target data paths for given ID
+   *
+   * @protected
+   * @category Extension API
+   * @param {string} target - Target ID
+   * @param {ModifierType} [type] - Limit based on type
+   * @param {number} [value] - Limit based on value
    * @returns {Array<string>}
    */
-  getChangeTargets() {}
+  getChangeTargets(target, type, value) {
+    return pf1.utils.changes.getChangeFlat(this.parent, target, type, value);
+  }
 
   /**
    * Initiative rolling options

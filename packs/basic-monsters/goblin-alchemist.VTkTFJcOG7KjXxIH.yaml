@@ -2498,6 +2498,34 @@ items:
       rt: true
       subskills: true
     type: skill
+  - _id: G352Xf5XWsQFVzql
+    _key: '!actors.items!VTkTFJcOG7KjXxIH.G352Xf5XWsQFVzql'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1790093569034
+    img: systems/pf1/icons/items/potions/grand-yellow.jpg
+    name: Alchemist
+    system:
+      ability: int
+      asf:
+        enabled: false
+      cantrips:
+        enabled: true
+      class: alchemist
+      identifier: alchemist
+      kind: alchemy
+      scale: med
+      slots:
+        ability:
+          auto: true
+        auto: true
+        domain:
+          formula: 0
+      spellPoints:
+        enabled: false
+        offset: 0
+      type: prepared
+    type: spellcasting
 name: Goblin Alchemist
 prototypeToken:
   height: 1
@@ -2539,18 +2567,6 @@ system:
         Levels.</p>
     xp:
       value: 0
-  spells:
-    alchemist:
-      ability: int
-      abilityScoreBonusSlots: true
-      asf: false
-      autoSlots: true
-      casterType: med
-      class: alchemist
-      domainSlotValue: 0
-      hasCantrips: false
-      kind: alchemy
-      mode: prepared
   traits:
     ageCategory: adult
     languages:

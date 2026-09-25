@@ -1,4 +1,3 @@
-import { getChangeFlat } from "@root/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
 import { DocumentLikeModel } from "../abstract/document-like-model.mjs";
@@ -218,8 +217,6 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     const itemUpdate = { system: { changes: { [this.id]: _del } } };
 
-    console.log(foundry.utils.deepClone(itemUpdate));
-
     return item.update(itemUpdate, context);
   }
 
@@ -285,7 +282,12 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     return this.target?.split(".", 1)[0]; // TODO: Cache
   }
 
+  /**
+   * @param {pf1.documents.ActorPF} actor
+   */
   getSourceInfoTargets(actor) {
+    if (this.isEmpty) return;
+
     switch (this.target) {
       case "aac":
       case "sac":
@@ -294,7 +296,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // Return default targets
-    return getChangeFlat(actor, this.target, this.type);
+    return actor.getChangeTargets(this.target, this.type);
   }
 
   /**
@@ -473,16 +475,17 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     for (const t of targets) {
       const operator = this.operator;
-      const overrideGroup = allOverrides[t]?.[operator];
+      const overrideTarget = allOverrides[t];
+      const overrideOpSet = overrideTarget?.[operator];
 
       // HACK: Data prep change application creates overrides; only changes meant for manual comparison lack them,
       // and those do not have to be applied to the actor.
       // This hack enables calling applyChange on Changes that are not meant to be applied, but require a call to
       // determine effective operator and/or value.
-      if (!overrideGroup) continue;
+      if (!overrideOpSet) continue;
       if (!t) continue;
 
-      const current = overrideGroup[this.type];
+      const current = overrideOpSet[this.type];
 
       switch (operator) {
         case "add": {
@@ -510,9 +513,16 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
               newValue = Math.clamp(newValue, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
             }
 
-            foundry.utils.setProperty(actor, t, newValue);
+            try {
+              foundry.utils.setProperty(actor, t, newValue);
+            }
+            catch (err) {
+              console.error("PF1 | Error |", t, newValue);
+              throw err;
+            }
             current.value ??= 0;
             current.value += value;
+            overrideTarget.value = newValue;
           }
           else {
             // Use higher value only
@@ -525,6 +535,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
             foundry.utils.setProperty(actor, t, newValue);
             current.value = Math.max(current.value ?? 0, value);
+            overrideTarget.value = newValue;
           }
           break;
         }
@@ -535,6 +546,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
           foundry.utils.setProperty(actor, t, value);
           current.value = value;
+          overrideTarget.value = value;
           break;
       }
 
@@ -563,13 +575,13 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @see {@link getChangeFlat}
+   * @see {@link pf.documents.ActorPF#getChangeTargets}
    * @param {pf1.documents.ActorPF} actor - Actor instance
    * @returns {Array<string>} - Valid targets for this change on specified actor
    */
   getTargets(actor) {
     // TODO: Cache the result. It's not going to change
-    return getChangeFlat(actor, this.target, this.type, this.value);
+    return actor.getChangeTargets(this.target, this.type, this.value);
   }
 
   /**

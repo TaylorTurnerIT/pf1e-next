@@ -2,13 +2,13 @@
 <section class="spell-notifications">
   {{#if lowLevel}}
     <div class="notification-box warning">
-      <h5>{{localize "PF1.Spellbook.InsufficientLevel"}}</h5>
+      <h5>{{localize "PF1.Spellcasting.InsufficientLevel"}}</h5>
     </div>
   {{/if}}
 
   {{#if ability.insufficient}}
     <div class="notification-box warning">
-      <h5>{{localize "PF1.Spellbook.InsufficientAbility"}}</h5>
+      <h5>{{localize "PF1.Spellcasting.InsufficientAbility"}}</h5>
       <span class="value">{{ability.total}}</span>
       <span class="label">{{ability.label}}</span>
     </div>
@@ -18,7 +18,7 @@
     {{#if ../spontaneous}}
       {{#if known.mismatch}}
       <div class="notification-box{{#if known.excess}} warning{{/if}}">
-        <h5>{{localize "PF1.Spellbook.Known"}}</h5>
+        <h5>{{localize "PF1.Spellcasting.Known"}}</h5>
         <span class="value">{{numberFormat known.mismatch sign=true}}</span>
       </div>
       {{/if}}
@@ -28,7 +28,7 @@
       {{! Slot Issues }}
       {{#if slots.mismatch}}
         <div class="notification-box{{#if slots.excess}} warning{{/if}}">
-          <h5>{{localize "PF1.Spellbook.OpenSlots"}}</h5>
+          <h5>{{localize "PF1.Spellcasting.OpenSlots"}}</h5>
           <span class="value">
             {{numberFormat slots.mismatch sign=true}}
           </span>
@@ -39,7 +39,7 @@
     {{! Available Domain slots }}
     {{#if domain.missing}}
       <div class="notification-box">
-        <h5>{{#unless ../prepared}}{{localize "PF1.Spellbook.Known"}}{{else}}{{localize "PF1.Spellbook.OpenSlots"}}{{/unless}}</h5>
+        <h5>{{#unless ../prepared}}{{localize "PF1.Spellcasting.Known"}}{{else}}{{localize "PF1.Spellcasting.OpenSlots"}}{{/unless}}</h5>
         <span class="value">{{numberFormat domain.missing sign=true}}</span>
         <span class="label">
           {{#if ../isSchool}}

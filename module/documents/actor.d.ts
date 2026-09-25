@@ -635,4 +635,16 @@ declare module "./actor.mjs" {
      */
     sl?: number;
   }
+
+  type SkillSetInfo = {
+    id: string;
+    background: boolean;
+    skills: Array<SkillSetEntry>;
+  };
+
+  type SkillSetEntry = {
+    id: string;
+    item: pf1.documents.ItemPF<pf1.models.item.SkillModel>;
+    children: Array<Omit<SkillSetInfo, "children">>;
+  };
 }

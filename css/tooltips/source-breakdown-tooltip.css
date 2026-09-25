@@ -63,6 +63,10 @@ aside[role="tooltip"].pf1.source-breakdown {
     user-select: text;
   }
 
+  code {
+    user-select: all;
+  }
+
   > .value {
     color: gold;
     text-align: right;

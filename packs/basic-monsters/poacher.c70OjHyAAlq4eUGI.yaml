@@ -2149,6 +2149,35 @@ items:
       rt: true
       subskills: true
     type: skill
+  - _id: H3kJuAuxeMFmMfcD
+    _key: '!actors.items!c70OjHyAAlq4eUGI.H3kJuAuxeMFmMfcD'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1790093569432
+    img: systems/pf1/icons/items/weapons/longbow.PNG
+    name: Ranger
+    system:
+      ability: wis
+      asf:
+        enabled: false
+      cantrips:
+        enabled: true
+      class: ranger
+      classOffset: '-3'
+      identifier: ranger
+      kind: divine
+      scale: low
+      slots:
+        ability:
+          auto: true
+        auto: true
+        domain:
+          formula: 0
+      spellPoints:
+        enabled: false
+        offset: 0
+      type: prepared
+    type: spellcasting
 name: Poacher
 prototypeToken:
   height: 1
@@ -2198,20 +2227,6 @@ system:
         @UUID[Compendium.pf1.spells.Item.05i5rxwim12hwktu]{bull’s strength}.</p>
     xp:
       value: 0
-  spells:
-    ranger:
-      ability: wis
-      abilityScoreBonusSlots: true
-      asf: false
-      autoSlots: true
-      casterType: low
-      cl:
-        offsetFormula: '-3'
-      class: ranger
-      domainSlotValue: 0
-      hasCantrips: false
-      kind: divine
-      mode: prepared
   traits:
     ageCategory: adult
     size: med

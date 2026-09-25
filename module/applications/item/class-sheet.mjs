@@ -18,7 +18,7 @@ export class ClassSheetPF extends ItemSheetPF {
       icon: "fa-solid fa-graduation-cap",
     },
     actions: {
-      createSpellbook: this._onCreateSpellbook,
+      createProfile: this._onCreateProfile,
     },
   };
 
@@ -86,21 +86,11 @@ export class ClassSheetPF extends ItemSheetPF {
     context.isClass = true;
 
     // Add spellcasting configuration
-    context.casting = {
-      types: pf1.config.spellcasting.type,
-      spells: pf1.config.spellcasting.spells,
-      progression: {
-        high: "PF1.High",
-        med: "PF1.Medium",
-        low: "PF1.Low",
-      },
+    context.choices.casting = {
+      types: Object.entries(pf1.config.spellcasting.type).map(([key, { label }]) => ({ value: key, label })),
+      spells: Object.entries(pf1.config.spellcasting.kind).map(([key, { label }]) => ({ value: key, label })),
+      scale: Object.entries(pf1.config.spellcasting.scale).map(([key, { label }]) => ({ value: key, label })),
     };
-
-    if (actor && system.casting.type) {
-      context.missingSpellbook = !Object.values(actor.system.spells ?? {}).some(
-        (book) => book.class?.length && book.class === system.tag,
-      );
-    }
 
     // Add hit die size options for classes
     context.hitDieSizes = {};
@@ -151,6 +141,12 @@ export class ClassSheetPF extends ItemSheetPF {
     context.healthConfig = actor ? healthConfig.getClassHD(item, actor.type) : null;
     context.actorHealthConfig = healthConfig.getActorConfig(actor);
 
+    context.spellcasting = actor?.itemTypes.spellcasting.find((scp) => scp.system.class === item.system.tag);
+    if (actor && system.casting.type) {
+      const profile = actor.itemTypes.spellcasting.find((s) => s.system.class === system.tag);
+      context.allowCreateProfile = !profile;
+    }
+
     return context;
   }
 
@@ -160,19 +156,26 @@ export class ClassSheetPF extends ItemSheetPF {
    * @param {HTMLElement} target
    * @returns {void}
    */
-  static async _onCreateSpellbook(event, target) {
+  static async _onCreateProfile(event, target) {
     // Disable button.
     // No need to re-enable as the sheet should refresh on successful update.
     target.disabled = true;
 
     if (!this.actor) throw new Error(_loc("PF1.Error.ItemNoOwner"));
 
-    const item = this.item,
-      system = item.system;
+    const item = this.item;
 
-    const bookData = { ...system.casting, class: system.tag };
+    const profiles = this.actor.itemTypes.spellcasting;
+    const existingIds = new Set(profiles.map((i) => i.system.identifier));
 
-    await item.actor.createSpellbook(bookData);
+    const itemData = pf1.models.item.SpellcastingModel.fromClassData(item, existingIds);
+
+    const profile = itemData.system.class
+      ? profiles.find((book) => book.system.class === itemData.system.class)
+      : null;
+
+    if (profile) return profile;
+    else await Item.create(itemData, { parent: this.actor, renderSheet: true });
 
     // HACK: The above does not re-render this item sheet for some reason
     this.render();

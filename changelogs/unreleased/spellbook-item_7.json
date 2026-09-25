@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Known Issues",
+  "message": "Spellcasting entry migration to distinct items causes remaining _spell points_ to be reset to maximum."
+}

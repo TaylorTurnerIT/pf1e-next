@@ -98,7 +98,8 @@
       color: var(--pf1-color-secondary);
     }
 
-    h3 {
+    h3,
+    h4 {
       color: var(--pf1-color-tertiary);
     }
   }

@@ -748,9 +748,9 @@ export class ActionUse {
 
       const tag = pf1.utils.createTag(conditional.name);
       for (const [modKey, modifier] of conditional.modifiers.entries()) {
-        // Ignore modifiers with nonexisting formula or formulas that equal to zero
-        if (modifier.formula.length === 0 || modifier.formula === "0") {
-          console.warn("Ignored ineffective conditional modifier", { modifier, actionUse: this });
+        // Ignore poorly configured modifiers
+        if (!modifier.target || !modifier.formula?.length || modifier.formula === "0") {
+          console.debug("PF1 | Ignored unconfigured conditional modifier:", modifier.uuid);
           continue;
         }
 
@@ -863,8 +863,8 @@ export class ActionUse {
     if (cost > 0 && !this.action.alwaysUsable) {
       const uses = this.item.charges;
       if (isSpell) {
-        const book = this.item.system.getSpellbook();
-        if (book?.spontaneous && !this.item.system.preparation?.value) {
+        const profile = this.item.system.getProfile()?.system;
+        if (profile?.spontaneous && !this.item.system.preparation?.value) {
           cost = Infinity;
         }
       }
@@ -1643,7 +1643,7 @@ export class ActionUse {
 
     // Add CL notes
     if (this.item.type === "spell" && actor) {
-      const clNotes = await actor.getContextNotesParsed(`spell.cl.${this.item.system.spellbook}`, { rollData });
+      const clNotes = await actor.getContextNotesParsed(`spell.cl.${this.item.system.profile}`, { rollData });
 
       if (clNotes.length) {
         properties.push({
@@ -1749,14 +1749,14 @@ export class ActionUse {
     if (this.item.type === "spell" && actor) {
       // Spell failure
       if (this.item.system.components.somatic) {
-        /** @type {pf1.models.actor.components.SpellbookModel} */
-        const book = this.item.system.getSpellbook();
-        if (book?.asf?.enabled && book?.asf?.total > 0) {
+        /** @type {pf1.documents.ItemPF<pf1.models.item.SpellcastingModel>} */
+        const profile = this.item.system.getProfile()?.system;
+        if (profile?.asf?.enabled && profile?.asf?.total > 0) {
           const roll = await RollPF.safeRoll("1d100");
           templateData.spellFailureRate = actor.spellFailure;
           templateData.spellFailure = roll.total;
           templateData.spellFailureRoll = roll;
-          templateData.spellFailureSuccess = roll.total > book.asf.total;
+          templateData.spellFailureSuccess = roll.total > profile.asf.total;
         }
       }
       // Caster Level Check
@@ -1925,7 +1925,7 @@ export class ActionUse {
     // Add conditional names to tags
     for (const condId of this.shared.conditionals) {
       const cond = this.action.conditionals.get(condId);
-      properties.push(cond.name || _loc("PF1.Undefined"));
+      properties.push(cond.name || cond.id);
     }
 
     // Add Wound Thresholds info

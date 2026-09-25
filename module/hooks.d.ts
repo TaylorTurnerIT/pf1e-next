@@ -670,13 +670,13 @@ export type Events = {
    * @remarks Called by {@link Hooks.call}
    * @group Actor Rolls
    * @param actor - The actor rolling a caster level check
-   * @param spellbook - The key of the spellbook whose caster level is rolled
+   * @param profile - The key of the spellbook whose caster level is rolled
    * @param options - Additional options for the roll
    * @returns Explicitly return `false` to prevent the actor from rolling the caster level check.
    */
   "pf1.roll.cl.configure": (
     actor: pf1.documents.ActorPF,
-    spellbook: string,
+    profile: string,
     options: pf1.dice.D20RollOptions,
   ) => boolean;
 
@@ -688,12 +688,12 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Actor Rolls
    * @param actor - The actor who rolled a caster level check
-   * @param spellbook - The key of the spellbook whose caster level was rolled
+   * @param profile - The key of the spellbook whose caster level was rolled
    * @param result - Result from {@link pf1.dice.d20Roll()}.
    */
   "pf1.roll.cl": (
     actor: pf1.documents.ActorPF,
-    spellbook: string,
+    profile: string,
     result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
   ) => void;
 
@@ -707,13 +707,13 @@ export type Events = {
    * @remarks Called by {@link Hooks.call}
    * @group Actor Rolls
    * @param actor - The actor rolling a concentration check
+   * @param profile - The key of the spellbook whose concentration is rolled
    * @param options - Additional options for the roll
-   * @param spellbook - The key of the spellbook whose concentration is rolled
    * @returns Explicitly return `false` to prevent the actor from rolling the concentration check.
    */
   "pf1.roll.concentration.configure": (
     actor: pf1.documents.ActorPF,
-    spellbook: string,
+    profile: string,
     options: pf1.dice.D20RollOptions,
   ) => boolean;
 
@@ -727,12 +727,12 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Actor Rolls
    * @param actor - The actor who rolled a concentration check
+   * @param profile - The key of the spellbook whose concentration was rolled
    * @param result - Result from {@link pf1.dice.d20Roll()}.
-   * @param spellbook - The key of the spellbook whose concentration was rolled
    */
   "pf1.roll.concentration": (
     actor: pf1.documents.ActorPF,
-    spellbook: string,
+    profile: string,
     result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
   ) => void;
 

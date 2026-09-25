@@ -149,9 +149,9 @@ type SpellSubschool = keyof typeof pf1.config.spellSubschools;
  */
 type SpellDescriptor = keyof typeof pf1.config.spellDescriptors;
 
-type SpellKind = keyof typeof pf1.config.spellcasting.spells;
+type SpellKind = keyof typeof pf1.config.spellcasting.kind;
 
-type CasterType = keyof typeof pf1.config.caster.type;
+type CasterType = keyof typeof pf1.config.spellcasting.type;
 
 type FlyManeuverability = keyof typeof pf1.config.flyManeuverabilities;
 

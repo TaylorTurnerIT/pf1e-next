@@ -62,16 +62,16 @@
 
     {{#if (gt @root.skills.groups 1)}}
     {{! Background Skills }}
-    <nav class="sheet-navigation tabs" data-group="skillset">
+    <nav class="sheet-navigation tabs" data-group="skills">
       {{#each @root.tabs.skills}}
-        <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skillset" data-action="tab">{{localize label}}</a>
+        <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skills" data-action="tab">{{localize label}}</a>
       {{/each}}
     </nav>
     {{/if}}
   </section>
 
   {{#each @root.tabs.skills}}
-  <section class="tab skillset {{cssClass}}" data-group="skillset" data-tab="{{@key}}">
+  <section class="tab skillset {{cssClass}}" data-group="skills" data-tab="{{@key}}">
     {{> "systems/pf1/templates/actors/character/character-skill-list.hbs" (lookup @root.skills.sets @key) set=@key}}
   </section>
   {{/each}}

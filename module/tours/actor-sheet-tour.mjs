@@ -14,22 +14,15 @@ export class PF1ActorSheetTour extends PF1Tour {
    * @returns {Promise<pf1.applications.actor.abstract.ActorSheetPF>} The opened sheet.
    */
   async openSheet(options = {}) {
-    const comp = game.packs.get(this.config.compendiumId, { strict: true });
+    console.debug(`PF1 | Tour | ${this._preStep.name} | Opening character sheet for overview`);
 
-    /** @type {pf1.documents.ActorPF | undefined} */
-    const actor = await comp.getDocument(this.config.actorId);
-    if (!actor) {
-      throw new Error(`Actor with ID ${this.config.actorId} not found in compendium ${this.config.compendiumId}`);
-    }
+    /** @type {pf1.documents.ActorPF} */
+    const actor = await fromUuid(this.config.actor);
+    if (!actor) throw new Error(`Actor "${this.config.actor}" not found!`);
 
     /** @type {foundry.applications.sheets.ActorSheet | undefined} */
     const sheet = actor.sheet;
-    if (sheet instanceof foundry.applications.api.ApplicationV2) {
-      await sheet.render({ ...options, force: true, focus: true });
-    }
-    else {
-      await sheet._render(true, { focus: true, ...options });
-    }
+    await sheet.render({ ...options, force: true, focus: true });
 
     this.activeSheet = sheet;
 
@@ -39,31 +32,14 @@ export class PF1ActorSheetTour extends PF1Tour {
   }
 
   /** @override */
-  async start() {
-    ui.sidebar.changeTab("compendium", "primary");
-
-    await super.start();
-  }
-
-  /** @override */
   async previous() {
-    switch (this.previousStep?.id) {
-      // Returning to the Compendium tab after opening the compendium
-      case this.StepsEnum.GO_TO_BASIC_MONSTERS:
-        this._debug("(previous) Closing Basic Monsters compendium to return to the compendium tab");
-        await this.closeCompendium();
-        // FIXME: Tear down sticky instructions. Seems like a Foundry bug.
-        await this._postStep();
-        break;
-      case this.StepsEnum.HIGHLIGHT_STREET_MAGICIAN_IN_COMPENDIUM:
-        this._debug("(previous) Closing sheet to return to the compendium");
+    const rollback = this.currentStep?.rollback;
+    if (rollback) {
+      if (rollback?.closeSheet)
         await this.activeSheet?.close();
-        break;
-      default:
-        if (!this.previousStep) {
-          this._warn(`(previous) The previous step to ${this.currentStep?.id} doesn't seem exist.`);
-        }
-        break;
+
+      if (rollback?.closeCompendium)
+        await this.closeCompendium(this.config.pack);
     }
 
     await super.previous();
@@ -71,50 +47,30 @@ export class PF1ActorSheetTour extends PF1Tour {
 
   /** @override */
   async _preStep() {
+    if (this.currentStep.sidebar) {
+      const { tab, group } = this.currentStep.sidebar;
+      ui.sidebar.changeTab(tab, group);
+    }
+
     // Based on the current step index we'll know if the character sheet needs to be opened
     // From HIGHLIGHT_SHEET onwards we'll be overseeing the character sheet
-    if (this.stepIndex >= this.getStepIndexById(this.StepsEnum.HIGHLIGHT_SHEET)) {
-      this._debug(`(${this._preStep.name}) Opening character sheet for overview`);
-      await this.openSheet(this.config.actorId);
+    if (this.stepIndex >= this.steps.findIndex((step) => step.openSheet)) {
+      await this.openSheet();
     }
 
-    if (this.currentStep.tabs) {
+    if (this.currentStep?.openSheet)
+      await this.openSheet();
+
+    if (this.currentStep?.openCompendium) await this.openCompendium(this.config.pack);
+    if (this.currentStep?.openFolder) this.expandCompendiumFolder(this.config.pack);
+
+    if (this.currentStep.tabs && this.activeSheet) {
       let tabs = this.currentStep.tabs;
-      if (!Array.isArray(this.currentStep.tabs)) tabs = [tabs];
-      const sheet = this.activeSheet;
-      if (sheet) {
-        for (const tab of tabs) {
-          if (tab.setting && !game.settings.get("pf1", tab.setting)) continue;
-          this._debug(`(_preStep) Activating ${tab.id} (${tab.group}) tab`);
-          sheet.changeTab(tab.id, tab.group);
-        }
+      if (!Array.isArray(tabs)) tabs = [tabs];
+      for (const tab of tabs) {
+        console.debug(`PF1 | Tour | _preStep | Activating tab: ${tab.id} (${tab.group})`);
+        this.activeSheet.changeTab(tab.id, tab.group);
       }
-    }
-
-    // Actions for *specific* steps
-    switch (this.currentStep?.id) {
-      case this.StepsEnum.GO_TO_BASIC_MONSTERS:
-        // We need to expand the Actors folder for the selector of this step to work
-        this._debug("(_preStep) Expanding Actors folder");
-        this.expandCompendiumFolder(this.config.compendiumId);
-        break;
-      case this.StepsEnum.HIGHLIGHT_STREET_MAGICIAN_IN_COMPENDIUM:
-        // We need to open the Basic Monsters compendium
-        this._debug("(_preStep) Rendering Basic Monsters compendium");
-        await this.openCompendium(this.config.compendiumId);
-        break;
-      case this.StepsEnum.SPELLBOOKS_CONFIGURATION:
-        // Expand the Configuration section
-        this._debug("(_preStep) Opening primary spellbook configuration");
-        // At this point we don't have a targetElement so we need to find it by selector
-        document.querySelector(this.currentStep?.selector)?.click();
-        break;
-      default:
-        if (!this.currentStep?.id) {
-          this._warn("(_preStep) The current step doesn't seem to have an ID.");
-          return;
-        }
-        break;
     }
 
     await super._preStep();
@@ -124,22 +80,6 @@ export class PF1ActorSheetTour extends PF1Tour {
   async _postStep() {
     await super._postStep();
 
-    switch (this.currentStep?.id) {
-      // After highlighting the entry in the compendium, we need to open the sheet
-      case this.StepsEnum.HIGHLIGHT_STREET_MAGICIAN_IN_COMPENDIUM:
-        this._debug("(_postStep) Closing Basic Monsters compendium");
-        this.closeCompendium(); // TODO: Make this more general and controlled by base tours
-        break;
-      case this.StepsEnum.SPELLBOOKS_CONFIGURATION:
-        this._debug("(_postStep) Closing primary spellbook configuration");
-        this.targetElement?.click();
-        break;
-      default:
-        if (!this.currentStep?.id) {
-          this._warn("(_postStep) The current step doesn't seem to have an ID.");
-          return;
-        }
-        break;
-    }
+    if (this.currentStep?.closeCompendium) await this.closeCompendium(this.config.pack);
   }
 }

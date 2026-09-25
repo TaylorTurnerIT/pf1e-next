@@ -472,8 +472,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     context.hasKeyAbility = this.item?.type === "spell";
     let keyAbility, keyAbilityLabel;
     if (context.hasKeyAbility) {
-      const book = this.item.system.getSpellbook();
-      keyAbility = book?.ability;
+      const profile = this.item.system.getProfile()?.system;
+      keyAbility = profile?.ability;
       keyAbilityLabel = pf1.config.abilities[keyAbility];
     }
 

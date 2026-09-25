@@ -23,7 +23,7 @@ css/icon-font.css
 # Misc
 stats.html
 foundryconfig.json
-/docs/api/
+/docs/typedoc/
 
 # Local configuration
 .env.local

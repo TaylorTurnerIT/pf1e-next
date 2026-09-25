@@ -71,21 +71,31 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
   };
 }
 
-function _addSkillActionTargets(skillId, skillName, result, actor, item) {
-  const allowSkillActions = isValidChangeTarget(pf1.config.buffTargetCategories.skillAction, { actor, item }).valid;
+function getActorTargets(data) {
+  let types = new Set(Actor.TYPES);
+  types.delete("base");
 
-  const actions = pf1.registry.actions.skill.getSkill(skillId);
-  for (const actionId in actions) {
-    result[`skillAction.${skillId}.${actionId}`] = {
-      label: `${skillName} — ${actions[actionId].name}`,
-      category: "skillAction",
-      valid: allowSkillActions,
-    };
+  if (!data.filters?.actor) return types;
+
+  const { include, exclude } = data.filters.actor;
+  if (exclude?.length) {
+    for (const type of exclude) {
+      types.delete(type);
+    }
   }
+  else if (include?.length) {
+    types = new Set(include);
+  }
+
+  return types;
+}
+
+function getItemSources(data) {
+
 }
 
 /**
- * Assembles an array of all possible buff targets.
+ * Assembles an array of all possible change targets.
  *
  * @internal
  * @param {"buffs" | "contextNotes"} type - Type of targets to fetch
@@ -125,76 +135,15 @@ export function getBuffTargets(type, { actor, item } = {}) {
     ),
   );
 
-  // Append individual skills to buff targets
-  const allowSkills = isValidChangeTarget(pf1.config.buffTargetCategories.skills, { actor, item }).valid;
-
+  // Get actor specific targets
   if (actor) {
-    for (const skill of actor.itemTypes.skill) {
-      const id = skill.system.fullIdentifier;
-      buffTargets[`skill.${id}`] = { label: skill.system.fullName, category: "skill", valid: allowSkills };
-      _addSkillActionTargets(id, skill.system.fullName, buffTargets, actor, item);
-    }
+    actor?.system.constructor.getChangeTargetOptions?.(buffTargets, { type, item, actor });
   }
   else {
-    for (const [id, { fullName }] of Object.entries(pf1.utils.packs.skills)) {
-      buffTargets[`skill.${id}`] = { label: fullName, category: "skill", valid: allowSkills };
-
-      _addSkillActionTargets(id, fullName, buffTargets, actor, item);
+    // No explicit actor, fetch targets for all actor types
+    for (const model of Object.values(CONFIG.Actor.dataModels)) {
+      model.getChangeTargets?.(buffTargets, { type, item, actor });
     }
-  }
-
-  // Append spell targets
-  const allowSpells = isValidChangeTarget(pf1.config.buffTargetCategories.spell, { actor, item }).valid;
-
-  // Get actor specific spell targets
-  const spellTargets = actor?._spellbookTargets ?? [];
-
-  // Add spell school DCs and CLs
-  for (const schoolId of Object.keys(pf1.config.spellSchools)) {
-    spellTargets.push(`dc.school.${schoolId}`, `cl.school.${schoolId}`);
-  }
-
-  const books = actor?.system.spells ?? {};
-
-  for (const s of spellTargets) {
-    const re = /^(?<key>\w+)(?:\.(?<category>\w+))?\.(?<subKey>\w+)$/.exec(s);
-    if (!re) continue;
-    const { key, category, subKey } = re.groups;
-
-    let subLabel;
-    if (category === "school") subLabel = pf1.config.spellSchools[subKey];
-    else if (category === "action") {
-      subLabel = pf1.registry.actions.concentration.get(subKey)?.name ?? subKey;
-    }
-    else subLabel = books[subKey]?.label || subKey;
-
-    const fullKey = category ? `${key}.${category}` : key;
-    const mainLabel = _loc(
-      {
-        "dc.school": "PF1.DC.Abbr",
-        "concentration.book": "PF1.Concentration.Label",
-        "concentration.action": "PF1.Concentration.Label",
-        "cl.book": "PF1.CasterLevel.Label",
-        "cl.school": "PF1.CasterLevel.Abbr",
-        asf: "PF1.ASF.Label",
-      }[fullKey],
-    );
-
-    buffTargets[s] = {
-      label: `${mainLabel} (${subLabel})`,
-      category: "spell",
-      valid: allowSpells,
-      untyped: key !== "concentration",
-    };
-  }
-
-  // Concentration Actions Targets
-  for (const [key, label] of Object.entries(pf1.registry.actions.concentration.getLabels())) {
-    buffTargets[`concentration.action.${key}`] = {
-      label: `${_loc("PF1.Concentration.Label")} — ${label}`,
-      category: "spell",
-      valid: allowSpells,
-    };
   }
 
   // Append Combat Maneuver targets

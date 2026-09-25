@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `spell.system.spellbook` is now `spell.system.profile`"
+}

@@ -16,6 +16,11 @@ system:
         unchained:
           cost: 2
           type: action
+      damage:
+        parts:
+          - formula: 1d6
+            types:
+              - cold
       duration:
         units: spec
         value: 10 minutes/level; see text
@@ -35,11 +40,11 @@ system:
     summary: Target is afflicted with severe cold.
     value: >-
       <p>The target is filled with an unshakable chill for the duration of the
-      spell, and suffers from the effects of severe cold (<i>Core Rulebook</i>
-      442). Severe cold means if the initial saving throw fails, the target
-      takes 1d6 points of nonlethal cold damage and must save every 10 minutes
-      (using the DC of severe cold instead of this spell's DC) or take
-      additional damage.</p>
+      spell, and suffers from the effects of severe cold
+      (@Source[CRB;pages=442]). Severe cold means if the initial saving throw
+      fails, the target takes 1d6 points of nonlethal cold damage and must save
+      every 10 minutes (using the DC of severe cold instead of this spell's DC)
+      or take additional damage.</p>
   descriptors:
     - cold
   learnedAt:

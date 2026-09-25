@@ -84,4 +84,11 @@ declare module "./change.mjs" {
         "formula" | "operator" | "target" | "type" | "priority" | "value" | "flavor" | "continuous" | "builtIn"
     >
   >;
+
+  type ChangeTarget = {
+    label: string;
+    untyped: boolean;
+    valid: boolean;
+    category: keyof typeof pf1.config.buffTargetCategories;
+  };
 }

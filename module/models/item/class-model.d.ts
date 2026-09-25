@@ -52,7 +52,7 @@ declare module "./class-model.mjs" {
     };
     casting: {
       type: CasterType;
-      progression: keyof typeof pf1.config.caster.progression;
+      progression: keyof typeof pf1.config.spellcasting.scale;
       ability: AbilityId;
       spells: SpellKind;
       domain: number;

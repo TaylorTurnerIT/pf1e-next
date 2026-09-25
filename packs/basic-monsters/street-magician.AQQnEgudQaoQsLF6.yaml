@@ -3257,6 +3257,67 @@ items:
       rt: true
       subskills: true
     type: skill
+  - _id: 4UjJHPdPAa8e8FWs
+    _key: '!actors.items!AQQnEgudQaoQsLF6.4UjJHPdPAa8e8FWs'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1790093568266
+    img: icons/svg/book.svg
+    name: Spell-like
+    system:
+      ability: int
+      asf:
+        enabled: true
+      cantrips:
+        enabled: true
+      class: _hd
+      identifier: sl
+      kind: arcane
+      levels:
+        '0':
+          base: 3
+        '1':
+          base: 1
+      scale: low
+      slots:
+        ability:
+          auto: false
+        auto: true
+        domain:
+          formula: 0
+      spellPoints:
+        enabled: false
+        offset: 0
+      type: prepared
+    type: spellcasting
+  - _id: o0B5RjD7jUizmRsQ
+    _key: '!actors.items!AQQnEgudQaoQsLF6.o0B5RjD7jUizmRsQ'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1790093568266
+    img: systems/pf1/icons/spells/beam-magenta-3.jpg
+    name: Wizard
+    system:
+      ability: int
+      asf:
+        enabled: true
+      cantrips:
+        enabled: true
+      class: wizard
+      identifier: wizard
+      kind: arcane
+      scale: high
+      slots:
+        ability:
+          auto: true
+        auto: true
+        domain:
+          formula: 0
+      spellPoints:
+        enabled: false
+        offset: 0
+      type: prepared
+    type: spellcasting
 name: Street Magician
 prototypeToken:
   height: 1
@@ -3307,38 +3368,6 @@ system:
         @UUID[Compendium.pf1.class-abilities.Item.ZuFI7iaKeWv3n5pA]{necromancy}.</p>
     xp:
       value: 0
-  spells:
-    sl:
-      ability: int
-      abilityScoreBonusSlots: false
-      asf: true
-      autoSlots: false
-      casterType: low
-      class: _hd
-      domainSlotValue: 0
-      hasCantrips: true
-      kind: arcane
-      levels:
-        '0':
-          base: 3
-        '1':
-          base: 1
-      mode: prepared
-      name: Spell-like
-      spellPoints:
-        useSystem: false
-        value: 0
-    wizard:
-      ability: int
-      abilityScoreBonusSlots: true
-      asf: true
-      autoSlots: true
-      casterType: high
-      class: wizard
-      domainSlotValue: 0
-      hasCantrips: true
-      kind: arcane
-      mode: prepared
   traits:
     ageCategory: adult
     languages:

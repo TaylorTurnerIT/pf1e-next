@@ -923,8 +923,8 @@
           "skill": "Prova {skill}",
           "defenses": "Mostra Difese",
           "cmb": "Bonus Prova BMC",
-          "cl": "Prova LI ({book})",
-          "concentration": "Prova Concentrazione ({book})",
+          "cl": "Prova LI ({profile})",
+          "concentration": "Prova Concentrazione ({profile})",
           "bab": "Prova BAB",
           "save": "Tiro Salvezza {type}",
           "initiative": "Prova Iniziativa",
@@ -1760,7 +1760,6 @@
       "ItemNoOwner": "Questo elemento non ha proprietari",
       "SpellbookExists": "Libro Incantesimi\"{book}\" già esistente",
       "CommandParse": "Impossibile eseguire il comando chat.",
-      "NoMacroID": "Non è stata trovata alcuna macro con id '{id}'",
       "EmptySkillTag": "Tag dell'Abilità non può essere vuoto",
       "SkillTagAlreadyExists": "Tag abilità '{tag}' esiste già",
       "NoActorPermissionAlt": "Non sei autorizzato a controllare \"{name}\"",
@@ -1962,20 +1961,16 @@
     },
     "Implanted": "Impiantato",
     "Spellcasting": {
-      "Progression": {
-        "Label": "Progressione",
-        "Hint": "Alto arriva fino al livello 9.<br>Medio arriva fino al livello 6.<br>Basso arriva fino al livello 4."
-      },
-      "Type": {
+      "Label": "Lancio Incantesimi",
+      "Class": "Classe da Incantatore",
+      "Ability": "Caratteristica Incantatore",
+      "Kind": {
         "Label": "Tipo Incantesimo",
-        "Arcane": "Arcano",
-        "Divine": "Divino",
-        "Psychic": "Parapsichico",
-        "Alchemy": "Alchemico"
+        "arcane": "Arcano",
+        "divine": "Divino",
+        "psychic": "Parapsichico",
+        "alchemy": "Alchemico"
       },
-      "EmbeddedNote": "Il lancio degli incantesimi viene configurato nella scheda Incantesimi quando la classe è già stata aggiunta a un personaggio. Questa sezione riguarda solo la configurazione iniziale quando la classe viene aggiunta a un personaggio."
-    },
-    "Spellbook": {
       "OpenSlots": "Slot Liberi",
       "InsufficientAbility": "Punteggio di Caratteristica Insufficiente",
       "InsufficientLevel": "Livello Insufficiente",
@@ -1985,18 +1980,29 @@
       "Name": "Nome Libro Incantesimi",
       "Usage": "Uso Libro degli Incantesimi",
       "Config": {
+        "Scale": {
+          "Label": "Progressione",
+          "Hint": "Alto arriva fino al livello 9.<br>Medio arriva fino al livello 6.<br>Basso arriva fino al livello 4."
+        },
+        "EmbeddedNote": "Il lancio degli incantesimi viene configurato nella scheda Incantesimi quando la classe è già stata aggiunta a un personaggio. Questa sezione riguarda solo la configurazione iniziale quando la classe viene aggiunta a un personaggio.",
         "AbilitySlots": "Slot Incantesimo Automatici",
         "AutoSlotsRequired": "Richiede l'abilitazione degli slot incantesimi automatici.",
         "AutoSlotsConflict": "Richiede la disattivazione degli slot incantesimi automatici.",
         "Cantrips": "Ha Trucchetti/Orazioni",
         "Auto": "calcolo Automatico Slot Incantesimi",
-        "NoAbilityLimit": "Ignora Limite Caratteristica",
+        "NoAbilityLimit": {
+          "Label": "Ignora Limite Caratteristica"
+        },
         "SpellPoints": "Usa Punti Incantesimo",
-        "DomainSlots": "Slot di Dominio/Scuola",
-        "DomainSlotsHint": "Numero di slot bonus che gli incantesimi di Dominio/Scuola hanno per ciascun livello di incantesimo.",
-        "AbilityBonus": "Slot Incantesimi Bonus",
         "CustomAllLevels": "Bonus Personalizzato (Tutti i livelli)",
-        "RestrictedSchools": "Scuole Riservate"
+        "RestrictedSchools": "Scuole Riservate",
+        "DomainSlots": {
+          "Label": "Slot di Dominio/Scuola",
+          "Hint": "Numero di slot bonus che gli incantesimi di Dominio/Scuola hanno per ciascun livello di incantesimo."
+        },
+        "AbilityBonus": {
+          "Label": "Slot Incantesimi Bonus"
+        }
       }
     },
     "LoadingItemsFromIndexes": "Caricamento di {items} elementi da {indexes} indici…",
@@ -2762,7 +2768,7 @@
           "Content": "Questa è la quantità di cariche di un oggetto (<strong>non la quantità di utilizzi rimanenti</strong>; ad esempio 4 <em>Imposizione delle mani</em> rimanenti non significano 4 <em>Incanalamento di energia positiva</em> rimanenti). Seguito dalla quantità massima.<br><br>Puoi modificare manualmente le cariche digitando nell'input o cliccando su <i class='fas fa-edit'></i>.<br><br>Puoi anche modificare il costo della carica cliccando su <i class='fas fa-edit'></i>.",
           "Title": "Cariche"
         },
-        "SpellbooksConfiguration": {
+        "SpellcastingConfiguration": {
           "Content": "Puoi configurare i libri degli incantesimi qui cliccando sull'icona <i class='fas fa-cogs'></i>. Qui potrai modificare a tuo piacimento le numerose opzioni dei libri degli incantesimi.<br><br>Se il tuo libro degli incantesimi proviene da un incantatore del <code>CompendiumBrowser</code>, è già configurato, fatta eccezione per alcune piccole modifiche (come incantesimi extra per lo Stregone).",
           "Title": "Configurazione Libri degli Incantesimi"
         },
@@ -2802,7 +2808,7 @@
           "Title": "Durata Condizioni",
           "Content": "Come previsto, puoi attivare/disattivare la condizione cliccando sull'icona.<br><br>Puoi anche impostare una durata per la condizione cliccandoci sopra con il <em>tasto destro</em> del mouse."
         },
-        "SpellbooksTab": {
+        "SpellcastingTab": {
           "Title": "Libri degli Incantesimi",
           "Content": "A seconda di dove provengono i tuoi incantesimi o di come hai configurato i libri degli incantesimi, vedrai più schede qui. Puoi passare da una all'altra per aggiungere/modificare/eliminare incantesimi."
         },
@@ -4207,11 +4213,6 @@
         "short": "7.5 m + 1.5 m/2 livelli",
         "medium": "30 m + 3 m/livello"
       }
-    },
-    "SpellCasting": {
-      "Label": "Lancio Incantesimi",
-      "Class": "Classe da Incantatore",
-      "Ability": "Caratteristica Incantatore"
     },
     "ASF": {
       "Label": "Fallimento Incantesimi Arcani",

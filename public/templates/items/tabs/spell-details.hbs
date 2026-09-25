@@ -17,20 +17,20 @@
   {{!-- Descriptors --}}
   {{> "systems/pf1/templates/items/parts/spell-descriptors.hbs"}}
 
-  <h3 class="form-header">{{localize "PF1.Spellbook.one"}}</h3>
+  <h3 class="form-header">{{localize "TYPES.Item.spellcasting"}}</h3>
 
-  {{!-- Spellbook --}}
+  {{!-- Spellcasting Profile --}}
   {{#if @root.embedded}}
     <div class="form-group">
-      <label>{{localize "PF1.Spellbook.one"}}</label>
+      <label>{{localize "TYPES.Item.spellcasting"}}</label>
       <div class="form-fields">
-        <select name="system.spellbook">
-          {{selectOptions spellbookChoices selected=source.spellbook}}
+        <select name="system.profile">
+          {{selectOptions choices.castingProfiles selected=source.profile}}
         </select>
       </div>
     </div>
   {{else}}
-    <input type="hidden" name="system.spellbook" value="">
+    <input type="hidden" name="system.profile" value="">
   {{/if}}
 
   {{!-- Spell Level --}}

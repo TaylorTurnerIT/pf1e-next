@@ -23,16 +23,15 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @internal
    * @type {pf1.documents.ActorPF}
    */
-  #actor;
   get actor() {
-    return this.#actor;
+    return this.options.actor;
   }
 
   /***
    * @internal
    * @type {pf1.documents.ItemPF<pf1.models.item.ClassModel>}
    */
-  #item;
+  #item = this.options.item;
 
   get item() {
     return this.#item;
@@ -105,6 +104,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         return this.new - this.used;
       },
     },
+    newFeatures: {},
   };
 
   /**
@@ -139,26 +139,77 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
   #useBackgroundSkills = game.settings.get("pf1", "skills").background;
 
+  /** @hidden */
+  static DEFAULT_OPTIONS = {
+    tag: "form",
+    id: "level-up-{id}",
+    classes: ["pf1", "level-up"],
+    position: {
+      width: 820,
+    },
+    window: {
+      icon: "fa-solid fa-arrow-up-right-dots",
+      minimizable: false,
+      resizable: false,
+    },
+    form: {
+      handler: this._onFormUpdate,
+      submitOnChange: true,
+      closeOnSubmit: false,
+    },
+    actions: {
+      adjustAbility: this._onClickAbilityScoreOperator,
+      openSheet: { handler: this._openItemSheet, buttons: [0, 2] },
+      commit: this._onCommit,
+      skip: this._onSkip,
+    },
+  };
+
+  /** @hidden */
+  static PARTS = {
+    form: {
+      root: true,
+      template: "systems/pf1/templates/apps/level-up.hbs",
+    },
+    summary: {
+      template: "systems/pf1/templates/apps/level-up/summary.hbs",
+    },
+    health: {
+      template: "systems/pf1/templates/apps/level-up/health.hbs",
+    },
+    fcb: {
+      template: "systems/pf1/templates/apps/level-up/fcb.hbs",
+    },
+    abilities: {
+      template: "systems/pf1/templates/apps/level-up/ability-score.hbs",
+    },
+    footer: {
+      template: "systems/pf1/templates/apps/level-up/footer.hbs",
+    },
+  };
+
   /**
-   * @internal
-   * @param {object} options
-   * @param {pf1.documents.ActorPF} options.actor
-   * @param {pf1.documents.TokenDocumentPF} options.token
-   * @param {pf1.documents.ItemPF} options.item
+   * @override
+   * @hidden
    */
-  constructor(options) {
-    super(options);
+  _initializeApplicationOptions(options) {
+    options = super._initializeApplicationOptions(options);
 
-    const { actor, item, token } = options;
+    let { actor, item } = options;
+    actor ??= item.actor;
 
-    this.#actor = actor ?? item?.actor;
-    this.item = item;
+    if (!(actor instanceof Actor)) throw new Error("LevelUpForm needs an actor");
+    if (!["character", "npc"].includes(actor.type))
+      throw new Error(`LevelUpForm only supports character and npc actors, received "${actor.type}"`);
 
-    if (!(this.actor instanceof Actor)) throw new Error("LevelUpForm needs an actor");
-    if (!["character", "npc"].includes(this.actor.type))
-      throw new Error(`LevelUpForm only supports character and npc actors, received "${this.actor.type}"`);
+    options.actor ??= actor;
+    options.token ??= actor?.token;
 
-    this.#token = token ?? this.actor?.token;
+    const parent = actor.uuid.replaceAll(".", "-");
+    const tag = item.system.tag || pf1.utils.createTag(item.name);
+    options.uniqueId = `${parent}-class-${tag}`;
+
+    return options;
   }
 
   async #setup() {
@@ -332,72 +383,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     this.#resolvers.resolve(null);
   }
 
-  /** @hidden */
-  static DEFAULT_OPTIONS = {
-    tag: "form",
-    id: "level-up-{id}",
-    classes: ["pf1", "level-up"],
-    position: {
-      width: 820,
-    },
-    window: {
-      icon: "fa-solid fa-arrow-up-right-dots",
-      minimizable: false,
-      resizable: false,
-    },
-    form: {
-      handler: this._onFormUpdate,
-      submitOnChange: true,
-      closeOnSubmit: false,
-    },
-    actions: {
-      adjustAbility: this._onClickAbilityScoreOperator,
-      openSheet: this._openItemSheet,
-      commit: this._onCommit,
-      skip: this._onSkip,
-    },
-  };
-
-  /** @hidden */
-  static PARTS = {
-    form: {
-      root: true,
-      template: "systems/pf1/templates/apps/level-up.hbs",
-    },
-    summary: {
-      template: "systems/pf1/templates/apps/level-up/summary.hbs",
-    },
-    health: {
-      template: "systems/pf1/templates/apps/level-up/health.hbs",
-    },
-    fcb: {
-      template: "systems/pf1/templates/apps/level-up/fcb.hbs",
-    },
-    abilities: {
-      template: "systems/pf1/templates/apps/level-up/ability-score.hbs",
-    },
-    footer: {
-      template: "systems/pf1/templates/apps/level-up/footer.hbs",
-    },
-  };
-
-  /**
-   * @override
-   * @hidden
-   */
-  _initializeApplicationOptions(options) {
-    options = super._initializeApplicationOptions(options);
-
-    let { actor, item } = options;
-    actor ??= item.actor;
-
-    const parent = actor.uuid.replaceAll(".", "-");
-    const tag = item.system.tag || pf1.utils.createTag(item.name);
-    options.uniqueId = `${parent}-class-${tag}`;
-
-    return options;
-  }
-
   /**
    * @override
    * @hidden
@@ -464,60 +449,95 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     /** @type {number} */
     const newLevel = this.levelUp.level.new;
 
-    const classAssocs = [];
-
     const filterFunc = (/** @type {pf1.models.components.LinkModel} */ a) => (a.level ?? 1) === newLevel;
+    const rootFilterFunc = (/** @type {pf1.models.components.LinkModel} */ a) => a.level === newLevel;
+
+    const visited = new Set();
+
+    const makeEntry = (item, parent) => ({
+      name: item.name,
+      img: item.img,
+      item,
+      uuid: item.uuid,
+      parent,
+      depth: (parent?.depth ?? -1) + 1,
+      children: [],
+    });
+
+    const addEntry = async (entry) => {
+      entry.parent?.children.push(entry);
+
+      let supplements = entry.item.system.links?.supplements ?? [];
+      if (filterFunc) supplements = supplements.filter(filterFunc);
+      for (const supplement of supplements) {
+        await addItemAssociations(supplement, entry);
+      }
+    };
 
     /**
      * Gets all supplements from a given item and returns them as an object with `uuid` and result
      * from `fromUuid`.
      *
-     * @param {pf1.documents.ItemPF} item - The item from where to retrieve the supplements and flat it.
+     * @param {pf1.documents.ItemPF | pf1.models.components.LinkModel} item - The item from where to retrieve the supplements and flat it.
      * @param {(a: pf1.models.components.LinkModel) => boolean} [filterFunc] - An optional filter function to filter supplements.
-     * @param {string} [parentItem] - The parent item uuid, used for recursion on display.
+     * @param {object} [parent] - The parent entry
      */
-    const addItemAssociations = async (item, filterFunc, parentItem) => {
-      /** @type {pf1.documents.ItemPF} */
-      const currentItem = { ...(await fromUuid(item.uuid)), uuid: item.uuid, parent: parentItem };
-      classAssocs.push(currentItem);
+    const addItemAssociations = async (item, parent) => {
+      const uuid = pf1.utils.internal.uniformUuid(item.uuid);
+      if (visited.has(uuid)) return;
+      visited.add(uuid);
 
-      if (currentItem.system.links?.supplements?.length) {
-        let supplements = currentItem.system.links.supplements;
-        if (filterFunc) supplements = supplements.filter(filterFunc);
-        for (const supplement of supplements) {
-          await addItemAssociations(supplement, filterFunc, currentItem.uuid);
-        }
-      }
+      if (!(item instanceof Item)) item = await fromUuid(item.uuid);
+
+      addEntry(makeEntry(item, parent));
     };
 
     // We add the supplements gained at this level from the class
+    const classEntry = makeEntry(this.item);
+    classEntry.main = true;
+    classEntry.depth = -1; // Not shown
+
     await Promise.all(
       this.item.system.links?.supplements
         ?.filter(filterFunc)
-        ?.map((supplement) => addItemAssociations(supplement, filterFunc)) ?? [],
+        ?.map((supplement) => addItemAssociations(supplement, classEntry)) ?? [],
     );
 
     /**
+     * Other items adding entries at levels
      * Returns the item associations for the new level.
      * For example: Force Missile from Evocation School
      *
      * @see {@link pf1.models.item.abstract.BaseItemModel.metadata.supplementLevel}
      */
-    await Promise.all(
-      this.actor.items
-        .filter(
-          (i) =>
-            // Only items that allow supplement levels
-            i.system.constructor.metadata?.supplementLevel
-            // Only items associated with this class
-            && i.system.class === this.item.system.tag
-            // Only items with at least one supplement gained at current level
-            && i.system.links?.supplements?.some(filterFunc),
-        )
-        .map((i) => addItemAssociations(i, filterFunc)),
-    );
+    const otherItems = this.actor.items
+      .filter(
+        (i) =>
+          i.type !== "class"
+          // Only items that allow supplement levels
+          && i.system.constructor.metadata?.supplementLevel
+          // Only items associated with this class
+          && i.system.class === this.item.system.tag
+          // Only items with at least one supplement gained at current level
+          && i.system.links?.supplements?.some(rootFilterFunc),
+      );
 
-    this.levelUp.associations = classAssocs;
+    const newOtherFeatures = [];
+    const p = [];
+    for (const item of otherItems) {
+      if (visited.has(item.uuid)) return;
+      visited.add(item.uuid);
+
+      const entry = makeEntry(item);
+      newOtherFeatures.push(entry);
+      const ap = addEntry(entry);
+      p.push(ap);
+    }
+    await Promise.all(p);
+
+    // TODO: Items with no associated class
+    this.levelUp.newFeatures.class = classEntry.children;
+    this.levelUp.newFeatures.other = newOtherFeatures;
   }
 
   /**
@@ -576,7 +596,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
         context.abilityScore.next = this._getNextAbilityScoreLandmark();
         break;
       case "fcb":
-        return this._prepareFCBPart(context);
+        this._prepareFCBPart(context);
+        break;
     }
 
     return context;
@@ -587,8 +608,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     fcb.hp = context.item.system.fc?.hp?.value || 0;
     fcb.skill = context.item.system.fc?.skill?.value || 0;
     fcb.alt = context.item.system.fc?.alt?.value || 0;
-
-    return context;
   }
 
   /**

@@ -152,7 +152,7 @@
       padding-left: 0.3em;
 
       .sub-skill {
-        padding-left: 1.75em;
+        padding-left: 1.25em;
       }
 
       &.broken {
@@ -294,6 +294,7 @@
 
         .skill-rank {
           text-align: center;
+          font-weight: bold;
 
           &:not(.disabled) {
             border-bottom: 1px solid var(--color-border);
@@ -301,6 +302,12 @@
 
           &.placeholder {
             opacity: 0.6;
+          }
+        }
+
+        .untrained {
+          .skill-rank {
+            color: var(--color-text-subtle);
           }
         }
 

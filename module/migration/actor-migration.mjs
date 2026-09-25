@@ -126,6 +126,7 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   }
 
   await _migrateSkills(actor, actorData, itemOps);
+  _migrateSpellcastingProfiles(actor, actorData, itemOps);
 
   if (actorData.system._pending) {
     foundry.utils.setProperty(updateData, "system._pending", _del);
@@ -233,6 +234,25 @@ async function _migrateSkills(actor, actorData, itemOps) {
     const knData = game.items.fromCompendium(knSkl, importOptions);
     newItems.push(knData);
   }
+}
+
+function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
+  const spellcasting = actorData.system._pending?.spells;
+  if (!spellcasting) return;
+
+  const newItems = [];
+
+  for (const [profileId, profileData] of Object.entries(spellcasting)) {
+    const items = pf1.models.item.SpellcastingModel.fromActorData(profileId, profileData, actor);
+    newItems.push(...items);
+  }
+
+  itemOps.push({
+    action: "create",
+    documentName: "Item",
+    data: newItems,
+    parent: actor,
+  });
 }
 
 /**
@@ -527,81 +547,5 @@ function _migrateSensesFromToken(actor, actorUpdate) {
   if (llvBright !== undefined) {
     foundry.utils.setProperty(actorUpdate, "system.traits.senses.ll.multiplier.bright", llvBright);
     foundry.utils.setProperty(actorUpdate, "prototypeToken.flags.pf1.lowLightVisionMultiplierBright", _del);
-  }
-}
-
-/**
- * Called from Actor.migrateData()
- *
- * @internal
- * @param {object} source
- * @since PF1 vNEXT
- */
-export function _softMigrate(source) {
-  _migrateSpellItems(source);
-}
-
-/**
- * Migrate actor spells
- *
- * Requires data from actor for successful migration.
- *
- * Called by {@link _softMigrate}
- *
- * @param {object} source
- */
-function _migrateSpellItems(source) {
-  if (!source._id) return;
-  if (foundry.utils.isNewerVersion(source.flags?.pf1?.migration || "0", "11.8")) return;
-
-  const spells = source.items?.filter((i) => i.type === "spell") ?? [];
-
-  for (const spell of spells) {
-    _migrateSpellPreparation(spell, source);
-  }
-}
-
-/**
- * Migrate spell preparation
- *
- * Added with PF1 v10
- *
- * @param {object} itemData
- * @param {object} actorData
- */
-function _migrateSpellPreparation(itemData, actorData) {
-  if (itemData.type !== "spell") return;
-  if (!itemData.system?.preparation) return;
-
-  /** @type {pf1.models.actor.components.SpellbookData} */
-  const spellbook = actorData.system.spells?.[itemData.spellbook];
-  if (!spellbook) return;
-
-  const prepMode = spellbook?.mode || "prepared";
-  const usesSpellPoints = spellbook?.spellPoints?.useSystem ?? false;
-  const isPrepared = usesSpellPoints ? false : prepMode === "prepared";
-
-  const prep = itemData.system.preparation;
-  if (prep.maxAmount !== undefined) {
-    if (!(prep.max > 0)) {
-      // Migrate even older non number max amount
-      if (typeof prep.maxAmount !== "number") prep.maxAmount = 0;
-      prep.max = prep.maxAmount ?? 0;
-      foundry.utils.setProperty(itemData, "system._pending.preparation", true);
-    }
-  }
-
-  if (prep.spontaneousPrepared !== undefined) {
-    if (!(prep.value > 0) && !isPrepared) {
-      prep.value = prep.spontaneousPrepared ? 1 : 0;
-      foundry.utils.setProperty(itemData, "system._pending.preparation", true);
-    }
-  }
-
-  if (prep.preparedAmount !== undefined) {
-    if (!(prep.value > 0) && isPrepared) {
-      prep.value = Math.max(prep.preparedAmount, prep.value || 0);
-      foundry.utils.setProperty(itemData, "system._pending.preparation", true);
-    }
   }
 }

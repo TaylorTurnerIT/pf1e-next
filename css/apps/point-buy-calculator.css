@@ -5,7 +5,6 @@
 
       &.invalid {
         color: var(--pf1-text-warning);
-        text-shadow: var(--pf1-text-warning-shadow);
       }
     }
 

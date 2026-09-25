@@ -611,29 +611,6 @@ function _sanitizeCharacter(entry) {
     }
   }
 
-  if (entry.system.spells) {
-    for (const book of Object.values(entry.system.spells)) {
-      // TODO: Remove spellbooks with no spells?
-
-      // Remove empty spell levels data
-      const levels = Object.values(book.levels ?? {});
-      if (levels.every((lvl) => utils.isEmpty(lvl))) {
-        delete book.levels;
-      }
-    }
-  }
-
-  // Remove spellbooks with no spells and no associated class
-  for (const [bookId, book] of Object.entries(entry.system.spells ?? {})) {
-    if (book.class !== "_hd") {
-      const ccls = entry.items?.find((i) => i.type === "class" && i.system.tag === book.class) ?? [];
-      if (ccls) continue;
-    }
-
-    const spells = entry.items?.filter((i) => i.type === "spell" && i.system.spellbook === bookId) ?? [];
-    if (spells.length === 0) delete entry.system.spells[bookId];
-  }
-
   utils.cullEmpty(entry, [["system", "skills"]]);
 }
 
