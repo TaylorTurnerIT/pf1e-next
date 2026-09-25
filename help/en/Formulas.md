@@ -264,17 +264,86 @@ Resulting in 1 to 4 range from level being 1 to 7 or higher with 7 or higher giv
 
 These return one (`1`) if the comparison is true, and zero (`0`) if not, allowing simple math logic.
 
-| Function              | Name  | Math | Example                                                         | Example Explanation                                                   |
-| :-------------------- | :---- | :--- | :-------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| Equal                 | `eq`  | `=`  | `eq(@attributes.hd.total, 5)`                                   | HD equal to 5                                                         |
-| Not equal             | `ne`  | `!=` | `ne(@attributes.hd.total, 5)`                                   | HD not equal to 5                                                     |
-| Less than             | `lt`  | `<`  | `lt(@class.level, 5)`                                           | Class level is less than 5                                            |
-| Less or equal than    | `lte` | `<=` | `lte(@class.level, 9)`                                          | Class level is 9 or less                                              |
-| Greater than          | `gt`  | `>`  | `gt(@class.level, 5)`                                           | Class level is greater than 5                                         |
-| Greater or equal than | `gte` | `>=` | `gte(@class.level, 9)`                                          | Class level is 9 or greater                                           |
-| And                   | `and` |      | `and(lt(@attributes.encumbrance.level, 2), lt(@armor.type, 3))` | Encumbrance level is lesser than 2 and worn armor type is less than 3 |
-| Or                    | `or`  |      | `or(@armor.type, @shield.type)`                                 | Is equipped with any armor or shield (types is non-zero)              |
-| Exclusive or          | `xor` |      | `xor(@armor.type, @shield.type)`                                | Is wearing armor or shield, but not both.                             |
-| Not                   | `not` |      | `not(@armor.type)`                                              | Is not wearing armor (armor type is non-zero)                         |
+🛈 Note! `And`, `Or`, and `Exclusive Or` functions allow any number of parameters.
 
-🛈 Note! And, Or, and Exclusive Or functions allow any number of parameters.
+#### Equal (`eq`)
+
+Equivalent math symbol: `=`
+
+| Example     |                               |
+| :---------- | :---------------------------- |
+| Formula     | `eq(@attributes.hd.total, 5)` |
+| Explanation | HD equal to 5                 |
+
+#### Not Equeal (`ne`)
+
+Equivalent math symbol: `!=`
+
+| Example     |                               |
+| :---------- | :---------------------------- |
+| Formula     | `ne(@attributes.hd.total, 5)` |
+| Explanation | HD not equal to 5             |
+
+#### Less Than (`lt`)
+
+Equivalent math symbol: `<`
+
+| Example     |                            |
+| :---------- | :------------------------- |
+| Formula     | `lt(@class.level, 5)`      |
+| Explanation | Class level is less than 5 |
+
+#### Less or Equal Than (`lte`)
+
+Equivalent math symbol: `<=`
+
+| Example     |                          |
+| :---------- | :----------------------- |
+| Formula     | `lte(@class.level, 9)`   |
+| Explanation | Class level is 9 or less |
+
+#### Greater Than (`gt`)
+
+Equivalent math symbol: `>`
+
+| Example     |                               |
+| :---------- | :---------------------------- |
+| Formula     | `gt(@class.level, 5)`         |
+| Explanation | Class level is greater than 5 |
+
+#### Greater or Equal Than (`gte`)
+
+Equivalent math symbol: `>=`
+
+| Example     |                             |
+| :---------- | :-------------------------- |
+| Formula     | `gte(@class.level, 9)`      |
+| Explanation | Class level is 9 or greater |
+
+#### And (`and`)
+
+| Example     |                                                                       |
+| :---------- | :-------------------------------------------------------------------- |
+| Formula     | `and(lt(@attributes.encumbrance.level, 2), lt(@armor.type, 3))`       |
+| Explanation | Encumbrance level is lesser than 2 and worn armor type is less than 3 |
+
+#### Or (`or`)
+
+| Example     |                                                          |
+| :---------- | :------------------------------------------------------- |
+| Example     | `or(@armor.type, @shield.type)`                          |
+| Explanation | Is equipped with any armor or shield (types is non-zero) |
+
+#### Exclusive Or (`xor`)
+
+| Example     |                                           |
+| :---------- | :---------------------------------------- |
+| Formula     | `xor(@armor.type, @shield.type)`          |
+| Explanation | Is wearing armor or shield, but not both. |
+
+#### Not (`not`)
+
+| Example     |                                               |
+| :---------- | :-------------------------------------------- |
+| Formula     | `not(@armor.type)`                            |
+| Explanation | Is not wearing armor (armor type is non-zero) |

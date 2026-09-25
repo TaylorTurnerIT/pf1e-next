@@ -4,9 +4,15 @@
 
 ### Background Skills
 
-Enabled in system settings.
+Enabled in system skill set settings.
 
 [Rules reference](https://www.aonprd.com/Rules.aspx?ID=1732)
+
+### Consolidated Skills
+
+Enabled in system skill set settings.
+
+[Rules reference](https://www.aonprd.com/Rules.aspx?ID=1745)
 
 ### Fractional Base Bonuses
 
@@ -49,12 +55,6 @@ Enabled in health settings in system settings.
 Requires manual work.
 
 [Rules reference](https://www.aonprd.com/Rules.aspx?ID=1950)
-
-### Consolidated Skills
-
-No easy workarounds.
-
-[Rules reference](https://www.aonprd.com/Rules.aspx?ID=1745)
 
 ### Corruption
 

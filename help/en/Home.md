@@ -23,7 +23,7 @@
 - [Consumables](Help/Items/Consumables)
 - [Containers](Help/Items/Containers)
 - [Equipment](Help/Items/Equipment)
-- [Loot](/Help/Items/Loot)
+- [Loot](Help/Items/Loot)
 - [Weapons](Help/Items/Weapons)
 
 ### Concepts

@@ -17,8 +17,7 @@
 
 ## Concepts
 
-- [Description](Help/Items/Description)
-- [Changes](Help/Items/Changes)
 - [Actions](Help/Items/Actions)
+- [Changes Tab](Help/Items/Changes)
 - [Flags](Help/Items/Flags)
 - [Script Calls](Help/Items/Script-Calls)

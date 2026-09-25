@@ -1,8 +1,10 @@
-# Changes
+# Changes Tab
 
-![Changes examples](systems/pf1/help/item-changes.webp)
+## Enabled Flags
 
-## Flags
+These are great variety of toggles, some are specific to very particular item, others more generic. Some of these grant features, others remove them, it's a bit of a mixed back.
+
+**Some example flags**:
 
 - **Unaffected by Heavy Encumbrance**: While an item with this change is active, its actor will not be slowed down by being in a medium load.
 - **Unaffected by Heavy Encumbrance**: While an item with this change is active, its actor will not be slowed down by being in a heavy load.
@@ -14,19 +16,19 @@
 
 This is a list of changes which affect the actor owning the item directly.
 
-From left to right:
-
-- **Operator**: The operators are '±' (relative) or '=' (absolute). Relative values add to an attribute, while absolute values set the attribute to the result of the formula.
+- **Operator**: The operators are Adjust or Set. Adjust adds to a value, while Set override the value to the result of the formula.
 - **Target**: The attribute or attribute set to alter with this change.
-- **Type**: The bonus type of this change.
-- **Priority**: The priority of this change. Changes with lower priorities will be processed later. In rare cases, a lower priority is necessary.
-- **Formula**: The formula by which to affect this particular change. The way this alters an actor's attribute depends on the operator (see next). See this page for more details.
+- **Type**: The bonus type of this change, relevant for rules regarding stacking and geting the greatest bonus.
+- **Priority**: The priority of this change. Changes with lower priorities will be processed later. In rare cases, a lower priority is necessary. Usually this is best left untouched.
+- **Formula**: The formula by which to affect this particular change. The way this alters an actor's attribute depends on the operator.
 
 ## Context Notes
 
 This a list of contextual notes, which are shown in appropriate situations.
 
-From left to right:
-
-- **Text**: The text to show in appropriate situations. Every newline adds a new note block to the same target without needing to multiply notes for same target. The contents are enriched so inline rolls and enrichers work in these.
+- **Text**: The text to show in appropriate situations. The contents are enriched so inline rolls and enrichers work in these.
 - **Target**: The context in which the text is to be provided in.
+
+## Granted Traits
+
+These are various traits the item grants to the character.

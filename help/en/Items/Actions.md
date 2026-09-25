@@ -1,18 +1,18 @@
 # Actions
 
+Actions are found at top of the Details tab of most items.
+
 Each action defines singular way to use an item. Although most usable items have only one action associated with them, some may have more, such as a dagger might have stab and throw actions.
 
 ## Usage Tab
 
 Usage tab defines how the action is used, action cost, charge cost, its targeting, range, duration, area, ammunition usage and similar information. Anything that is needed to know _before_ you can resolve the effects of the action.
 
-## Action Tab
+## Details Tab
 
 Here you define the actual effects of the action.
 
-### Attack
-
-Attack Roll Bonus is used to define any modifiers specific to this attack, such as two-weapon fighting penalty
+- `Attack Roll Bonus` is used to define any modifiers specific to this attack, such as two-weapon fighting penalty
 
 ### Extra Attacks
 
