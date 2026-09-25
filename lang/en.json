@@ -165,7 +165,8 @@
           "NewFeats": "You have {newValue} new feats to choose"
         }
       },
-      "NewFeatures": "New Class Features"
+      "NewFeatures": "New Class Features",
+      "NewOtherFeatures": "New Other Features"
     },
     "General": "General",
     "TakeX": "Take {number}",
