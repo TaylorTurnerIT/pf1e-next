@@ -1,14 +1,15 @@
-<section>
-  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
-
+<section class="limited">
   <header class="sheet-header">
+    <img class="sheet-profile" src="{{actor.img}}">
+
     <h1 class="char-name">{{actor.name}}</h1>
   </header>
 
-  <section class="sheet-body tab">
-    <img class="sheet-profile" src="{{actor.img}}">
-    <div class="tab biography">
-      {{{biographyHTML}}}
-    </div>
-  </section>
+  <blockquote class="biography">
+    {{#if biographyHTML}}
+    {{{biographyHTML}}}
+    {{else}}
+    <p class="placeholder">{{localize "PF1.NoDescription"}}</p>
+    {{/if}}
+  </blockquote>
 </section>

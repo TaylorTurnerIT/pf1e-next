@@ -172,6 +172,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
+    if (options.document.limited) {
+      options.classes.push("limited");
+    }
+
     options.uniqueId = `${this.constructor.name}-${options.document.uuid.replaceAll(".", "-")}`;
 
     return options;
@@ -197,6 +201,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     return config;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  async _preRender(context, options) {
+    await super._preRender(context, options);
+
+    if (!options.isFirstRender) {
+      if (this.actor.limited !== this.element.classList.contains("limited")) {
+        this.window.content.replaceChildren();
+      }
+    }
   }
 
   _configureRenderOptions(options) {
@@ -4081,6 +4100,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   async _renderFrame(options) {
     const frame = await super._renderFrame(options);
@@ -4088,6 +4108,17 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this.#addModeToggle();
 
     return frame;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _updateFrame(options) {
+    this.element.classList.toggle("limited", this.actor.limited);
+
+    return super._updateFrame(options);
   }
 
   /**

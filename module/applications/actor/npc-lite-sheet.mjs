@@ -65,20 +65,6 @@ export class NPCLiteSheetPF extends NPCSheetPF {
    * @override
    * @hidden
    */
-  _configureRenderParts(options) {
-    const parts = super._configureRenderParts(options);
-
-    if (this.actor.limited) {
-      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
-    }
-
-    return parts;
-  }
-
-  /**
-   * @override
-   * @hidden
-   */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
 

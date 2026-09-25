@@ -1,0 +1,5 @@
+{
+  "issue": "1821",
+  "type": "Changelog",
+  "message": "Improved _Limited_ permission view of `character` and `npc` actors."
+}

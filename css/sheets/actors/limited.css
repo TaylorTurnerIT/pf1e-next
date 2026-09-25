@@ -1,0 +1,47 @@
+.pf1.actor.sheet.limited {
+  &.lite,
+  &.vehicle,
+  &.haunt,
+  &.trap,
+  &.loot,
+  :scope {
+    &:not(.minimizing, .minimized, .maximizing, .maximized) {
+      min-width: 480px;
+      min-height: 400px;
+    }
+  }
+
+  .window-header {
+    .pf1.toggle-mode {
+      display: none;
+    }
+  }
+
+  :where(.window-content) {
+    > .limited[data-application-part="limited"] {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 0.5rem;
+
+      overflow: hidden;
+
+      header {
+        height: unset;
+        flex: 0;
+
+        img {
+          width: 64px;
+          height: 64px;
+        }
+      }
+
+      .biography {
+        overflow: hidden scroll;
+
+        font-style: normal;
+
+        border: 1px solid var(--color-border);
+      }
+    }
+  }
+}

@@ -221,6 +221,15 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @hidden
    */
   _configureRenderParts(options) {
+    if (this.actor.limited) {
+      return {
+        limited: {
+          template: "systems/pf1/templates/actors/limited-sheet.hbs",
+          scrollable: [".biography"],
+        },
+      };
+    }
+
     const parts = super._configureRenderParts(options);
 
     if (parts.spells) {
@@ -229,11 +238,30 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       }
     }
 
-    for (const id of Object.keys(pf1.config.skillSets)) {
-      parts.skills.scrollable.push(`.skills-list.skill-set-${id}`);
+    if (parts.skills) {
+      for (const id of Object.keys(pf1.config.skillSets)) {
+        parts.skills.scrollable.push(`.skills-list.skill-set-${id}`);
+      }
     }
 
     return parts;
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _configureRenderOptions(options) {
+    if (this.actor.limited) {
+      options.position ??= {};
+      Object.assign(options.position, {
+        width: 480,
+        height: "auto",
+      });
+    }
+
+    return super._configureRenderOptions(options);
   }
 
   /**
@@ -313,6 +341,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         break;
       case "spells":
         this._prepareSpells(context);
+        break;
+      case "limited":
+        await this._prepareLimited(context);
         break;
     }
 
@@ -504,6 +535,15 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       const key = `spellcasting-${profileId}`;
       this._applyItemSectionFilters(key, sb.sections);
     }
+  }
+
+  /**
+   * Prepare limited permission part
+   *
+   * @param context
+   */
+  async _prepareLimited(context) {
+    await this._prepareBiography(context);
   }
 
   /**

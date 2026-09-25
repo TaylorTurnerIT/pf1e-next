@@ -92,15 +92,36 @@ export class VehicleSheetPF extends ActorSheetPF {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   _configureRenderParts(options) {
-    const parts = super._configureRenderParts(options);
-
     if (this.actor.limited) {
-      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
+      return {
+        limited: {
+          // TODO: Custom limited sheet
+          template: "systems/pf1/templates/actors/limited-sheet.hbs",
+        },
+      };
     }
 
-    return parts;
+    return super._configureRenderParts(options);
+  }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _configureRenderOptions(options) {
+    if (this.actor.limited) {
+      options.position ??= {};
+      Object.assign(options.position, {
+        width: 480,
+        height: "auto",
+      });
+    }
+
+    return super._configureRenderOptions(options);
   }
 
   /**

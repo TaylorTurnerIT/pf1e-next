@@ -34,20 +34,6 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
     },
   };
 
-  /**
-   * @override
-   * @hidden
-   */
-  _configureRenderParts(options) {
-    const parts = super._configureRenderParts(options);
-
-    if (this.actor.limited) {
-      parts.main.template = "systems/pf1/templates/actors/limited-sheet.hbs";
-    }
-
-    return parts;
-  }
-
   /* --- RENDERING --- */
 
   /**

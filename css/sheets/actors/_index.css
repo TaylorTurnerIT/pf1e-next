@@ -2,6 +2,9 @@
 
 @import "character.css";
 @import "npc.css";
+
+@import "limited.css";
+
 @import "npc-lite.css";
 @import "haunt.css";
 @import "trap.css";
