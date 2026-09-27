@@ -711,7 +711,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         preparation: levelData.preparation,
         domain: levelData.domain,
         isSchool: profile.isSchool,
-        unlimitedCasts: levelData.casts.max === Infinity,
+        unlimitedCasts: levelData.casts?.max === Infinity,
         problems: null,
       };
 
