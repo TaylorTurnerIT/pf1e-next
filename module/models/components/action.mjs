@@ -426,11 +426,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (Array.isArray(source.conditionals)) {
       const conditionals = {};
       for (const cond of source.conditionals) {
-        cond._id ??= foundry.utils.randomID(8);
-        while (cond._id in conditionals) {
-          cond._id = foundry.utils.randomID(8);
-        }
-        conditionals[cond._id] = cond;
+        cond._id = pf1.utils.internal.addWithUniqueId(conditionals, cond);
       }
       source.conditionals = conditionals;
     }
@@ -797,6 +793,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Find sorting position
     let sort = Math.max(0, ...parent.actions.map((a) => a.sort || 0));
 
+    const createIds = new Set();
+
     for (const d of data) {
       // Ensure new actions are at the end
       if (typeof d.sort !== "number") {
@@ -805,10 +803,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
 
       // Ensure unique ID
-      d._id ??= foundry.utils.randomID();
-      while (parent.actions.has(d._id)) {
-        d._id = foundry.utils.randomID();
-      }
+      d._id = pf1.utils.internal.getUniqueId(parent.actions, d._id, createIds);
+      createIds.add(d._id);
     }
 
     // Update parent

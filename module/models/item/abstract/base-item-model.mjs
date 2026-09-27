@@ -402,9 +402,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (Array.isArray(source.contextNotes)) {
       const notes = {};
       for (const note of source.contextNotes) {
-        let id = foundry.utils.randomID();
-        while (id in notes) id = foundry.utils.randomID();
-        notes[id] = note;
+        pf1.utils.internal.addWithUniqueId(notes, note, 8);
       }
       source.contextNotes = notes;
       foundry.utils.setProperty(source, "_pending.contextNotes", true);
@@ -415,9 +413,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (Array.isArray(source.scriptCalls)) {
       const scripts = {};
       for (const script of source.scriptCalls) {
-        let id = foundry.utils.randomID();
-        while (id in scripts) id = foundry.utils.randomID();
-        scripts[id] = script;
+        pf1.utils.internal.addWithUniqueId(scripts, script);
       }
       source.scriptCalls = scripts;
       foundry.utils.setProperty(source, "_pending.scripts", true);
@@ -428,11 +424,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     if (Array.isArray(source.changes)) {
       const changes = {};
       for (const ch of source.changes) {
-        let id = ch._id || foundry.utils.randomID();
-        while (id in changes) id = foundry.utils.randomID();
-
-        ch._id = id;
-        changes[id] = ch;
+        ch._id = pf1.utils.internal.addWithUniqueId(changes, ch);
       }
       source.changes = changes;
       foundry.utils.setProperty(source, "_pending.changes", true);

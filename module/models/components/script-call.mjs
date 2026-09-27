@@ -138,12 +138,12 @@ export class ScriptCall extends CompactingMixin(ReplaceableSourceMixin(DocumentL
 
     // Prepare data
     data = data.map((dataObj) => ScriptCall.cleanData(dataObj));
+    const createIds = new Set();
 
     // Ensure unique IDs
     for (const sc of data) {
-      while (sc._id in parent.system.scriptCalls) {
-        sc._id = foundry.utils.randomID();
-      }
+      sc._id = pf1.utils.internal.getUniqueId(parent.system.scriptCalls, sc._id, createIds, 8);
+      createIds.add(sc._id);
     }
 
     // Update parent

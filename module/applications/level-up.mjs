@@ -1415,6 +1415,8 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // If a level up ability score feature already exists, update it
     if (item) {
       const changes = {};
+      const oldIds = new Set(item.changes?.keys());
+
       for (const [target, value] of Object.entries(choices)) {
         const change = item.changes.find((o) => o.target === target);
 
@@ -1431,11 +1433,9 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
             type: "untypedPerm",
           }).toObject();
 
-          let id = change._id;
-          while (id in changes || item.changes.has(id)) id = foundry.utils.randomID();
-          change._id = id;
+          change._id = pf1.utils.internal.getUniqueId(item, undefined, oldIds);
 
-          changes[id] = change;
+          changes[change._id] = change;
         }
       }
 
@@ -1447,8 +1447,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       const changes = {};
       for (const [target, formula] of Object.entries(choices)) {
-        let id = foundry.utils.randomID();
-        while (id in changes) id = foundry.utils.randomID();
+        const id = pf1.utils.internal.getUniqueId(changes);
 
         changes[id] = new pf1.models.components.Change({
           target,

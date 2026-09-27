@@ -154,12 +154,12 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     // Prepare data
     data = data.map((dataObj) => new this(dataObj).toObject());
 
+    const createIds = new Set();
+
     // Ensure unique IDs
     for (const d of data) {
-      d._id ??= foundry.utils.randomID();
-      while (parent.changes.has(d._id)) {
-        d._id = foundry.utils.randomID();
-      }
+      d._id = pf1.utils.internal.getUniqueId(parent.changes, d._id, createIds);
+      createIds.add(d._id);
     }
 
     // Update parent

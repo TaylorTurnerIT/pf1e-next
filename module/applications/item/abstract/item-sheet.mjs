@@ -2772,13 +2772,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (!this.isSafeEditable) return;
 
     const item = this.item;
-    const notes = item.system.contextNotes;
+    const notes = item.system._source.contextNotes ?? {};
 
     // Ensure ID uniqueness so this does not arbitrarily overwrite existing notes ever
-    let noteId;
-    do {
-      noteId = foundry.utils.randomID();
-    } while (noteId in notes);
+    const noteId = pf1.utils.internal.getUniqueId(notes);
 
     // Create note
     await this.item.update({ "system.contextNotes": { [noteId]: { text: "" } } });
@@ -2888,13 +2885,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!result) return;
 
-    const mods = this.item.system.mods;
+    const mods = this.item.system._source.mods ?? {};
     const ids = new Set(Object.keys(mods));
 
-    // Get unique ID
-    let id;
-    do id = foundry.utils.randomID();
-    while (ids.has(id));
+    const id = pf1.utils.internal.getUniqueId(ids);
 
     const updateData = { system: { mods: { [id]: result } } };
     this.item.update(updateData);
@@ -2989,17 +2983,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     this.changeTab("details", "primary", { event });
     // TODO: Scroll to mods
 
-    const mods = this.item.system.mods;
+    const mods = this.item.system._source.mods ?? {};
     const ids = new Set(Object.keys(mods));
 
-    // Get unique ID
-    let id;
-    do id = foundry.utils.randomID();
-    while (ids.has(id));
+    const id = pf1.utils.internal.getUniqueId(ids);
 
-    const mod = dropData.data;
-
-    this.item.update({ system: { mods: { [id]: mod } } });
+    this.item.update({ system: { mods: { [id]: dropData.data } } });
   }
 
   /**

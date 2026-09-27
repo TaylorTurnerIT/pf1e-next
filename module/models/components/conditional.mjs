@@ -42,12 +42,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
     if (Array.isArray(source.modifiers)) {
       const modifiers = {};
       for (const mod of source.modifiers) {
-        let id = mod._id;
-        while (id in modifiers) {
-          id = foundry.utils.randomID(8);
-        }
-        mod._id = id;
-        modifiers[id] = mod;
+        mod._id = pf1.utils.internal.addWithUniqueId(modifiers, mod, 8);
       }
       source.modifiers = modifiers;
     }
@@ -173,11 +168,11 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
     const existing = new Set(parent.conditionals.keys());
 
     const createData = {};
+    const createIds = new Set();
+
     for (const entry of data) {
-      entry._id ??= foundry.utils.randomID(8);
-      while (existing.has(entry._id)) {
-        entry._id = foundry.utils.randomID(8);
-      }
+      entry._id = pf1.utils.internal.getUniqueId(existing, entry._id, createIds);
+      createIds.add(entry._id);
       createData[entry._id] = entry;
     }
 

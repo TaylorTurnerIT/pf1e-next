@@ -481,19 +481,42 @@ export function getSkipDialog(key, reverse = false) {
  *
  * For generating an ID viable for Keep ID.
  *
- * @param {foundry.documents.abstract.DocumentCollection} collection
+ * @param {foundry.documents.abstract.DocumentCollection | object} collection
  * @param {string} [id] - Starting ID
  * @param {Set<string>} [ids] - Disallowed IDs
+ * @param length
  * @returns {string} - Unique ID
  */
-export function getUniqueId(collection, id = foundry.utils.randomID(), ids = new Set()) {
+export function getUniqueId(collection, id = foundry.utils.randomID(), ids = new Set(), length) {
   // Use index for compendium collections
   if (collection instanceof foundry.documents.collections.CompendiumCollection) {
     collection = collection.index;
   }
+  else if (collection instanceof Map || collection instanceof Set) {
+    // Map/Collection/Set has .has()
+  }
+  else {
+    collection = new Set(Object.keys(collection));
+  }
 
   while (collection.has(id) || ids.has(id)) id = foundry.utils.randomID();
   return id;
+}
+
+/**
+ * Assigns data to parent object with unique ID
+ *
+ * @internal
+ * @param {object} parent - Parent object
+ * @param {object} data - Value to add
+ * @param {number} [length] - Key length for randomID()
+ * @param {Set} [ignore] - Set of keys to ignore
+ * @returns {string} - Selected ID
+ */
+export function addWithUniqueId(parent, data, length, ignore) {
+  const newId = getUniqueId(parent, undefined, ignore, length);
+  parent[newId] = data;
+  return newId;
 }
 
 export function toInfinity(n) {

@@ -149,11 +149,11 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
     const existing = new Set(Object.keys(parent.toObject().modifiers ?? {}));
 
     const createData = {};
+    const createIds = new Set();
+
     for (const entry of data) {
-      entry._id ??= foundry.utils.randomID(8);
-      while (existing.has(entry._id)) {
-        entry._id = foundry.utils.randomID(8);
-      }
+      entry._id = pf1.utils.internal.getUniqueId(existing, entry._id, createIds, 8);
+      createIds.add(entry._id);
       createData[entry._id] = entry;
     }
 

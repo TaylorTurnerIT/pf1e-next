@@ -41,14 +41,14 @@ export class ActionItemModel extends BaseItemModel {
   static migrateData(source, ...args) {
     // Added with PF1 vNEXT
     // attackNotes & effectNotes to singular notes record
-    if ((source.notes === undefined && source.attackNotes?.length) || source.effectNotes?.length) {
+    if (source.notes === undefined && (source.attackNotes?.length || source.effectNotes?.length)) {
       source.notes = {};
 
       for (const text of source.attackNotes ?? []) {
-        source.notes[foundry.utils.randomID()] = { text, type: "footer" };
+        pf1.utils.internal.addWithUniqueId(source.notes, { text, type: "footer" });
       }
       for (const text of source.effectNotes ?? []) {
-        source.notes[foundry.utils.randomID()] = { text, type: "effect" };
+        pf1.utils.internal.addWithUniqueId(source.notes, { text, type: "effect" });
       }
 
       foundry.utils.setProperty(source, "_pending.notes", true);
@@ -62,11 +62,8 @@ export class ActionItemModel extends BaseItemModel {
       for (const action of source.actions) {
         action.sort = sort;
         sort += CONST.SORT_INTEGER_DENSITY;
-        action._id ??= foundry.utils.randomID(8);
-        while (action._id in actions) {
-          action._id = foundry.utils.randomID(8);
-        }
-        actions[action._id] = action;
+
+        action._id = pf1.utils.internal.addWithUniqueId(actions, action, 8);
       }
       source.actions = actions;
       foundry.utils.setProperty(source, "_pending.actions", true);
