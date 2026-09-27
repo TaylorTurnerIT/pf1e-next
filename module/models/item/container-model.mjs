@@ -87,6 +87,15 @@ export class ContainerModel extends PhysicalItemModel {
       // TODO: Modify datamodel instead?
       changed.system.quantity = Math.clamp(changed.system.quantity, 0, 1);
     }
+
+    // Prevent adding outdated data that results in _pending migration
+    // @since PF1 vNEXT
+    for (const key of ["items", "inventoryItems"]) {
+      if (key in changed.system) {
+        delete changed.system[key];
+        console.warn("PF1 | Update adding obsolete contained items data prevented");
+      }
+    }
   }
 
   _onDelete(context, userId) {
