@@ -1,7 +1,7 @@
 .pf1.sheet :where(.window-content) {
   .sheet-header {
     display: flex;
-    flex-flow: row nowrap;
+    flex-flow: row wrap;
 
     --input-height: 1em;
 
