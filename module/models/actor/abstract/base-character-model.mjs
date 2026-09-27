@@ -596,6 +596,9 @@ export class BaseCharacterModel extends BaseActorModel {
 
         const selections = pf1.migrations.model._migrateAnyTrait(trait);
         if (selections) source.traits[key] = selections;
+
+        // Prevent undefined and empty strings as values from olrder data
+        source.traits[key] = source.traits[key].filter((e) => e?.length > 0);
       }
     }
 

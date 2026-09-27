@@ -399,11 +399,11 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       source.naturalAttack.primary = source.naturalAttack?.primaryAttack;
     }
 
-    if (source.effectNotes && !source.notes.effect?.length) {
+    if (source.effectNotes && !source.notes?.effect?.length) {
       source.notes ??= {};
       source.notes.effect = source.effectNotes;
     }
-    if (source.attackNotes && !source.notes.footer?.length) {
+    if (source.attackNotes && !source.notes?.footer?.length) {
       source.notes ??= {};
       source.notes.footer = source.attackNotes;
     }
