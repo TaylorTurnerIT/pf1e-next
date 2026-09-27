@@ -61,12 +61,12 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
    * @hidden
    * @category Foundry API
    */
-  static migrateData(source) {
+  static migrateData(source, ...args) {
     if (typeof source.background === "boolean") {
       source.sets = [source.background ? "background" : "adventure"];
     }
 
-    return super.migrateData(source);
+    return super.migrateData(source, ...args);
   }
 
   /**

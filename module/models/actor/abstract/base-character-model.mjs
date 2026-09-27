@@ -359,8 +359,9 @@ export class BaseCharacterModel extends BaseActorModel {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
-  static migrateData(source, options, ...args) {
+  static migrateData(source, ...args) {
     // Boolean & Dictionary flags
     if (source.flags) {
       // TODO: Convert bFlags to Set
@@ -618,7 +619,7 @@ export class BaseCharacterModel extends BaseActorModel {
       foundry.utils.setProperty(source, "_pending.skills", source.skills);
     }
 
-    return super.migrateData(source, options, ...args);
+    return super.migrateData(source, ...args);
   }
 
   /**
