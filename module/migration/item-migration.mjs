@@ -176,6 +176,11 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
     delete systemUpdate._pending?.scripts;
     delete systemUpdate._pending?.preparation;
     delete systemUpdate._pending?.price;
+    delete systemUpdate._pending?.ammo;
+    delete systemUpdate._pending?.recoverChance;
+    delete systemUpdate._pending?.subType;
+    delete systemUpdate._pending?.notes;
+
     if (foundry.utils.isEmpty(systemUpdate._pending)) {
       delete systemUpdate._pending;
     }
