@@ -33,8 +33,6 @@ export async function migrate(actor, { commit = true, legacy, prune = false, mar
         _itemUpdates.push(resUpdate);
       }
     }
-    // Merge to item updates
-    // await actor.updateEmbeddedDocuments("Item", resourceUpdateData, contextMarker());
   }
 
   if (operations.length === 0) return null;
