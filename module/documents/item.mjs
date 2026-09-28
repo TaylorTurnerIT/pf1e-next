@@ -2190,8 +2190,8 @@ export class ItemPF extends foundry.documents.Item {
     shared.actor ??= this.actor;
     shared.category = category;
 
-    try {
-      for (const s of scripts) {
+    for (const s of scripts) {
+      try {
         await s.execute(shared, extraParams);
         if (categoryInfo.cancelable && shared.reject) {
           console.debug(
@@ -2200,11 +2200,11 @@ export class ItemPF extends foundry.documents.Item {
           break;
         }
       }
-    }
-    catch (error) {
-      console.error("Script call execution failed\n", error, this);
-      // Rethrow to ensure everything cancels
-      throw new Error("Error occurred while executing a script call", { cause: error });
+      catch (error) {
+        console.error(`Script call execution failed for "${category}" in ${this.name} [${this.uuid}]\n`, error, s);
+        // Rethrow to ensure everything cancels
+        throw new Error("Error occurred while executing a script call", { cause: error });
+      }
     }
 
     return shared;
