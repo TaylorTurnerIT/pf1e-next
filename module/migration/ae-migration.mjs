@@ -17,8 +17,8 @@ export async function migrate(ae, { legacy = false, commit = true } = {}) {
 
   // Convert visibility toggle
   if (ae.flags?.pf1?.show !== undefined) {
-    if (ae.flags?.pf1?.show) updateData.showIcon = CONST.CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS;
-    else updateData.showIcon = CONST.CONST.ACTIVE_EFFECT_SHOW_ICON.CONDITIONAL;
+    if (ae.flags?.pf1?.show) updateData.showIcon = CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS;
+    else updateData.showIcon = CONST.ACTIVE_EFFECT_SHOW_ICON.CONDITIONAL;
     foundry.utils.setProperty(updateData, "flags.pf1.show", _del);
   }
 
