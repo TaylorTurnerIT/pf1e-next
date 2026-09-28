@@ -205,7 +205,7 @@ export class SkillSheetPF extends foundry.applications.api.HandlebarsApplication
       case "delete":
         if (el.dataset.target === "reference") {
           // TODO: CONFIRM
-          this.document.update({ "system.-=reference": null });
+          this.document.update({ "system.reference": _del });
         }
         break;
       case "open":
