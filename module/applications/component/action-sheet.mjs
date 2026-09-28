@@ -581,6 +581,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     this.#controllers.content?.abort();
     this.#controllers.content = new AbortController();
+
+    if (!this.isEditable) this._toggleDisabled(true);
   }
 
   /**
@@ -1215,5 +1217,29 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
       if (pack.locked) editable = false;
     }
     return editable;
+  }
+
+  /**
+   * Copy of document sheet's function
+   *
+   * @protected
+   * @param {boolean} disabled - Should inputs be disabled?
+   */
+  _toggleDisabled(disabled) {
+    for (const el of this.element.querySelectorAll("secret-block"))
+      el.revealable = !disabled;
+
+    if (!this.form) return;
+    const framed = this.options.window.frame;
+    for (const element of this.form.elements) {
+      if (!framed || element.closest(".window-content")) element.disabled = disabled;
+    }
+    const contentEl = framed ? this.form.querySelector(".window-content") : this.form;
+    for (const input of contentEl.querySelectorAll("input[type=image]")) {
+      input.disabled = disabled; // By specification, these are not included in a HTMLFormControlsCollection
+    }
+    for (const img of contentEl.querySelectorAll("img[data-edit]")) {
+      img.classList.toggle("disabled", disabled);
+    }
   }
 }
