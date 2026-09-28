@@ -216,6 +216,8 @@ export class ActorPF extends foundry.documents.Actor {
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
+    if (game.user.id !== userId) return;
+
     pf1.utils.packs.regenerateCache(this);
   }
 
