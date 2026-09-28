@@ -2111,7 +2111,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const importOptions = { clearOwnership: true, clearSort: true, clearFolder: true };
     operations.push({
       action: "create",
-      data: skills.map((skl) => game.items.fromCompendium(skl, importOptions)),
+      data: skills.map(
+        (skl) => skl.inCompendium
+          ? game.items.fromCompendium(skl, importOptions)
+          : skl.clone({}, { addSource: true }).toObject(),
+      ),
       documentName: "Item",
       parent: this.actor,
     });

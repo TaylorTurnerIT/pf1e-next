@@ -3529,10 +3529,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
     }
 
-    const itemData = game.items.fromCompendium(sourceItem, {
-      clearFolder: true,
-      clearSort: !sameSource,
-    });
+    const itemData = sourceItem.inCompendium
+      ? game.items.fromCompendium(sourceItem, {
+          clearFolder: true,
+          clearSort: !sameSource,
+        })
+      : sourceItem.clone({}, { addSource: true }).toObject();
 
     // No matter where it is from, container must not persist
     delete itemData.flags?.pf1?.container;

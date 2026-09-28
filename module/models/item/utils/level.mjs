@@ -23,19 +23,21 @@ export async function addItems(model, actor, curLevel = 0, newLevel = 0, { assoc
   const newItems = [];
   for (const link of newAssociations) {
     /** @type {pf1.documents.ItemPF | undefined} */
-    const item = await fromUuid(link.uuid);
-    if (!item) {
+    const sourceItem = await fromUuid(link.uuid);
+    if (!sourceItem) {
       const msg = `Could not find class association: ${link.uuid}`;
       console.warn(link.uuid, msg, this);
       ui.notifications?.warn(msg, { console: false });
       continue;
     }
 
-    sources.set(item.uuid, link);
+    sources.set(sourceItem.uuid, link);
 
     // Apply Foundry's transformations for importing (automatically calls .toObject())
     // This adds _stats.compendiumSource, removes extraneous permissions, resets sorting, etc.
-    const itemData = game.items.fromCompendium(item, { clearFolder: true });
+    const itemData = sourceItem.inCompendium
+      ? game.items.fromCompendium(sourceItem, { clearFolder: true })
+      : sourceItem.clone({ folder: null }, { addSource: true }).toObject();
 
     // Set associated class
     if (associatedClass) itemData.system.class = associatedClass;

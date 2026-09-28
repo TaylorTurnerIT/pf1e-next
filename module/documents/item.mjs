@@ -610,7 +610,10 @@ export class ItemPF extends foundry.documents.Item {
           continue;
         }
 
-        const itemData = game.items.fromCompendium(extraItem, { clearFolder: true });
+        const itemData = extraItem.inCompendium
+          ? game.items.fromCompendium(extraItem, { clearFolder: true })
+          : extraItem.clone({}, { addSource: true }).toObject();
+
         foundry.utils.setProperty(itemData, "flags.pf1.source", uuid);
 
         const old = allSupplements.get(uuid);

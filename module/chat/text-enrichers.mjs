@@ -941,22 +941,27 @@ export async function onApply(event, target) {
   const actors = getRelevantActors(target);
   if (actors.length === 0) return;
 
-  const item = await fromUuid(uuid);
-  if (!item) {
+  /** @type {pf1.documents.ItemPF} */
+  const sourceItem = await fromUuid(uuid);
+
+  if (!sourceItem || !(sourceItem instanceof Item)) {
     const warn = _loc("PF1.EnrichedText.Errors.ItemNotFound");
     ui.notifications.warn(warn, { console: false });
     return void console.error("PF1 | @Apply |", warn, uuid);
   }
 
   // TODO: Support more types (race, class, and few others should never be here)
-  if (item.type !== "buff") {
+  if (sourceItem.type !== "buff") {
     return void ui.notifications.error(
-      _loc("PF1.EnrichedText.Errors.UnsupportedItemType", { type: item.type }),
+      _loc("PF1.EnrichedText.Errors.UnsupportedItemType", { type: sourceItem.type }),
     );
   }
 
   // Prepare item
-  const itemData = game.items.fromCompendium(item, { clearFolder: true });
+  const itemData = sourceItem.inCompendium
+    ? game.items.fromCompendium(sourceItem, { clearFolder: true })
+    : sourceItem.clone({}, { addSource: true }).toObject();
+
   itemData.system.active = true;
 
   if (!itemData._stats?.compendiumSource) {
@@ -983,7 +988,7 @@ export async function onApply(event, target) {
     }
 
     // Activate existing item with same source
-    const old = actor.itemTypes[item.type].find(
+    const old = actor.itemTypes[sourceItem.type].find(
       (i) => i._stats?.compendiumSource === uuid || i._stats?.duplicateSource === uuid,
     );
 

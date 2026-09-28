@@ -122,19 +122,21 @@ export async function getImportData(item, collection, importOptions = {}, { igno
  * @param {number} [_depth]
  */
 async function _getLeafUpdates(leaf, collection, updates, ids, importOptions, parentId, _depth = 0) {
-  let item = leaf.entry;
-  if (!(item instanceof Item)) item = await fromUuid(item.uuid);
+  let sourceItem = leaf.entry;
+  if (!(sourceItem instanceof Item)) sourceItem = await fromUuid(sourceItem.uuid);
 
   // Basic data setup
-  const itemData = game.items.fromCompendium(item, { ...importOptions, clearFolder: true, clearSort: !parentId });
+  const itemData = sourceItem.inCompendium
+    ? game.items.fromCompendium(sourceItem, { ...importOptions, clearFolder: true, clearSort: !parentId })
+    : sourceItem.clone({}, { addSource: true });
 
   // Keep ID for root item if requested
   if (importOptions.keepId && !parentId) {
-    itemData._id = item.id;
+    itemData._id = sourceItem.id;
   }
   // Ensure we have unique ID for keepId to function and for container relations to persist
   else {
-    itemData._id = pf1.utils.internal.getUniqueId(collection, item.id, ids);
+    itemData._id = pf1.utils.internal.getUniqueId(collection, sourceItem.id, ids);
   }
   ids.add(itemData._id);
 
@@ -360,8 +362,7 @@ export async function duplicate(container) {
     if (old.entry instanceof Item) { /* NOP */ }
     else old.entry = await fromUuid(old.entry.uuid);
 
-    const newItem = await old.entry.clone(undefined, { save: false, addSource: true });
-    e.entry = newItem.toObject();
+    e.entry = old.entry.clone({}, { save: false, addSource: true }).toObject();
 
     e.entry.folder = container._source.folder; // Force same folder
 

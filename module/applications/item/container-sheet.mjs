@@ -783,7 +783,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel | pf1.models.item.SpellModel>} */
     const droppedItem = await Item.implementation.fromDropData(data);
-    const sameSource = droppedItem.collection === this.item.collection;
+    if (!droppedItem.isPhysical) return false;
 
     // Handle container drops
     if (droppedItem.type === "container") {
@@ -799,10 +799,14 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       return this._onContainerDrop(event, droppedItem);
     }
 
-    const itemData = game.items.fromCompendium(droppedItem, {
-      clearFolder: true,
-      clearSort: !sameSource,
-    });
+    const sameSource = droppedItem.collection === this.item.collection;
+
+    const itemData = droppedItem.inCompendium
+      ? game.items.fromCompendium(droppedItem, {
+          clearFolder: true,
+          clearSort: !sameSource,
+        })
+      : droppedItem.clone({}, { addSource: true }).toObject();
 
     // Create consumable from spell
     if (itemData.type === "spell") {
@@ -814,8 +818,6 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       if (resultData) return this._onCreateContainedItem(resultData);
       else return false;
     }
-
-    if (!droppedItem.isPhysical) return false;
 
     // Sort item when dropped into the same container
     if (sameSource && droppedItem.container === this.item) {
@@ -911,8 +913,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       docs[0].sheet.render(true);
     }
     else {
-      const newItem = await item.clone({ addSource: true });
-      const itemData = newItem.toObject();
+      const itemData = item.clone({}, { addSource: true }).toObject();
 
       delete itemData.system?.links?.children;
       delete itemData.system?.links?.charges;

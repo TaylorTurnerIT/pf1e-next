@@ -638,7 +638,11 @@ export class BaseCharacterModel extends BaseActorModel {
       const skills = await pf1.utils.internal.getSkillSet();
 
       const importOptions = { clearOwnership: true, clearSort: true, clearFolder: true };
-      const skillData = skills.map((skl) => game.items.fromCompendium(skl, importOptions));
+      const skillData = skills.map(
+        (skl) => skl.inCompendium
+          ? game.items.fromCompendium(skl, importOptions)
+          : skl.clone({}, { addSource: true }).toObject(),
+      );
 
       this.parent.updateSource({ items: skillData });
     }
