@@ -1780,7 +1780,7 @@ export class ActorPF extends foundry.documents.Actor {
         for (const link of group) {
           // HACK: fromUuid[Sync]() causes recursive synth actor initialization at world launch, so we do this instead
           if (!link.uuid) {
-            console.warn(`"${item.name}" on "${this.name}" has invalid link in "${type}"`, { link, item });
+            // console.warn(`"${item.name}" on "${this.name}" has invalid link in "${type}"`, { link, item });
             continue;
           }
 
