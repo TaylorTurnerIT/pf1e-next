@@ -140,6 +140,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
+    const isMigration = context.pf1?.action === "migration";
+    if (isMigration) return;
+
     // TODO: Make this use metadata
     if (this.isActive && game.user.id === userId) {
       // Simulate toggling a feature or buff on

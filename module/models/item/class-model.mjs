@@ -138,6 +138,9 @@ export class ClassModel extends BaseItemModel {
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
+    const isMigration = context.pf1?.action === "migration";
+    if (isMigration) return;
+
     const oldLevel = context.pf1?.item?.[this.parent.id]?.level;
     if (oldLevel !== undefined && oldLevel !== this.level) {
       const level = {

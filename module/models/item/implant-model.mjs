@@ -53,6 +53,9 @@ export class ImplantModel extends PhysicalItemModel {
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
+    const isMigration = context.pf1?.action === "migration";
+    if (isMigration) return;
+
     // Simulate equipping items    {
     if (this.implanted === true && game.user.id === userId) {
       this.parent._executeScriptCalls("implant", { implanted: true });
@@ -68,6 +71,9 @@ export class ImplantModel extends PhysicalItemModel {
   _onDelete(context, userId) {
     super._onDelete(context, userId);
 
+    const isMigration = context.pf1?.action === "migration";
+    if (isMigration) return;
+
     if (this.implanted === true && game.user.id === userId) {
       this.parent._executeScriptCalls("implant", { implanted: false });
     }
@@ -82,6 +88,9 @@ export class ImplantModel extends PhysicalItemModel {
    */
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
+
+    const isMigration = context.pf1?.action === "migration";
+    if (isMigration) return;
 
     // Call 'implant' script calls
     const implanted = changed.system?.implanted;

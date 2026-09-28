@@ -93,6 +93,9 @@ export class BuffModel extends ActionItemModel {
     const actor = this.parent.actor;
     if (!actor) return;
 
+    const isMigration = context.pf1?.action === "migration";
+    if (isMigration) return;
+
     // Toggle buff hook
     const isActive = changed.system?.active;
     if (isActive !== undefined) {

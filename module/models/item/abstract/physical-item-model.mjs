@@ -150,6 +150,9 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (game.user.id !== userId) return;
 
+    const isMigration = context.pf1?.action === "migration";
+    if (isMigration) return;
+
     // Simulate equipping items    {
     if (this.equipped === true) {
       this.parent._executeScriptCalls("equip", { equipped: true });
@@ -172,7 +175,9 @@ export class PhysicalItemModel extends ActionItemModel {
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
-    if (game.user.id === userId) {
+    const isMigration = context.pf1?.action === "migration";
+
+    if (game.user.id === userId && !isMigration) {
       // Call 'equip' script calls
       const equipped = changed.system?.equipped;
       if (equipped !== undefined) {

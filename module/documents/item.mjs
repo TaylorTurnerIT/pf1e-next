@@ -193,6 +193,8 @@ export class ItemPF extends foundry.documents.Item {
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
+    const isMigration = context.pf1?.action === "migration";
+
     // Reset container
     // HACK: only for owner, allow going slightly out of sync for others?
     if (this.isOwner) {
@@ -212,13 +214,14 @@ export class ItemPF extends foundry.documents.Item {
     if (!foundry.utils.isEmpty(this.system._pending)) {
       // TODO: Finalize soft migration
       console.warn("PF1 | Pending migration for %s [%s]", this.name, this.uuid, this.system._pending);
+      return;
     }
 
     // Call 'toggle' script calls
     let state = null;
     if (this.type === "buff") state = changed.system?.active;
     else if (this.type === "feat" && changed.system?.disabled !== undefined) state = changed.system.disabled !== true;
-    if (state != null) {
+    if (state != null && !isMigration) {
       const startTime = this.effect?.duration.startTime ?? game.time.worldTime;
       this._executeScriptCalls("toggle", { state, startTime });
     }
