@@ -102,7 +102,7 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   _migrateSensesFromToken(actor, updateData);
 
   // Migrate Owned Items
-  let itemOps = [];
+  const itemOps = [];
 
   const reservedIds = new Set(actorData.items?.map((i) => i._id));
 
@@ -136,21 +136,6 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
 
   // Record migrated version
   if (marker) setMigratedVersion(updateData);
-
-  // Merge item updates (only "update" operations, others will be left alone)
-  // Should not actually be necessary!
-  if (itemOps.length) {
-    // Actual item updates
-    const _itemUpdates = itemOps.filter((e) => e.action === "update");
-    const firstUpdate = _itemUpdates.shift();
-    if (firstUpdate) {
-      for (const e of _itemUpdates) {
-        firstUpdate.updates.push(...e.updates);
-      }
-      // Remove merged updates but preserve the first upon which all others were merged to
-      itemOps = itemOps.filter((e) => e.action !== "update" || e === firstUpdate);
-    }
-  }
 
   const operations = [];
 
@@ -513,7 +498,7 @@ async function _migrateActiveEffects(actor, actorData) {
     return {
       action: "update",
       documentName: "ActiveEffect",
-      updates: updates,
+      updates,
       parent: actor,
       ...contextMarker(),
     };
