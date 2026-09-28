@@ -141,28 +141,28 @@ export async function migrateActors({ fast, legacy, marker, _state, dialog = nul
 
   // Locally generated state tracker
   const localState = !_state;
-  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Actors", dialog);
+  _state = dialog ? await initializeStateAndDialog(_state, "PF1.Migration.Category.Actors", dialog) : null;
 
-  if (localState) _state.start();
+  if (localState) _state?.start();
 
-  const _tracker = _state.createCategory("actors", "PF1.Migration.Category.Actors", true);
+  const _tracker = _state?.createCategory("actors", "PF1.Migration.Category.Actors", true);
 
   console.log("PF1 | Migration | Actors directory starting...");
-  _tracker.start();
+  _tracker?.start();
 
-  _tracker.setTotal(game.actors.size);
-  _tracker.setInvalid(game.actors.invalidDocumentIds.size);
+  _tracker?.setTotal(game.actors.size);
+  _tracker?.setInvalid(game.actors.invalidDocumentIds.size);
 
   // HACK: Yield thread for smooth dialog experience. Without this the dialog seems to hitch.
   if (dialog) await pf1.utils.yieldRender();
 
   for (const actor of game.actors) {
     if (!actor.isOwner || (fast && isMigrated(actor))) {
-      _tracker.ignoreEntry(actor);
+      _tracker?.ignoreEntry(actor);
       continue;
     }
 
-    _tracker.startEntry(actor);
+    _tracker?.startEntry(actor);
 
     try {
       const updates = await pf1.migrations.actor.migrate(actor, { legacy, marker, commit: false });
@@ -175,16 +175,16 @@ export async function migrateActors({ fast, legacy, marker, _state, dialog = nul
       }
     }
     catch (err) {
-      _tracker.recordError(actor, err);
+      _tracker?.recordError(actor, err);
       console.error(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}]\nError:\n`, err);
     }
 
-    _tracker.finishEntry(actor);
+    _tracker?.finishEntry(actor);
   }
 
   console.log("PF1 | Migration | Actors directory complete!");
-  _tracker.finish();
-  if (localState) _state.finish();
+  _tracker?.finish();
+  if (localState) _state?.finish();
 
   if (!noHooks) {
     pf1.utils.internal.callOldHook("pf1MigrationFinished", "pf1.migation.finished", false, { scope: "actors" });
