@@ -40,7 +40,8 @@ export async function migrate(actor, { commit = true, legacy, prune = false, mar
   if (operations.length === 0) return null;
 
   if (commit) {
-    console.log(`PF1 | Migration | Actor | ${actor.uuid} | Applying updates...`);
+    const updateCount = operations.reduce((total, cur) => total + (cur.data?.length || cur.updates?.length), 0);
+    console.log(`PF1 | Migration | Actor | ${actor.name} [${actor.uuid}] | Applying ${updateCount} update(s)...`);
   }
   else if (_dryRun) {
     // Do dry run if commit is disabled

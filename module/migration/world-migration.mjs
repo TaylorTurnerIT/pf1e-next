@@ -169,7 +169,7 @@ export async function migrateActors({ fast, legacy, marker, _state, dialog = nul
 
       if (updates?.length) {
         const updateCount = updates.reduce((total, cur) => total + (cur.data?.length || cur.updates?.length), 0);
-        console.debug(`PF1 | Migration | Actor: ${actor.name} [${actor.uuid}] | Applying ${updateCount} updates...`);
+        console.debug(`PF1 | Migration | Actor | ${actor.name} [${actor.uuid}] | Applying ${updateCount} updates...`);
         await foundry.documents.modifyBatch(updates);
       }
     }
