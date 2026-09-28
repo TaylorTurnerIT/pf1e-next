@@ -954,7 +954,10 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @abstract
    * @param {object} options - Options
    */
-  getRollData(options) {
+  getRollData(options = {}) {
+    options.cache ??= true;
+    options.refresh ??= false;
+
     const result = this.parent.actor?.getRollData(options) ?? {};
 
     if (options.refresh)

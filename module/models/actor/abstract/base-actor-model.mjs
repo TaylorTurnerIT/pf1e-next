@@ -216,7 +216,10 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @param {boolean} options.cache - Use cache. If set to false, new fresh copy is returned without caching it.
    * @returns {object} - Roll data object
    */
-  getRollData(options) {
+  getRollData(options = {}) {
+    options.cache ??= true;
+    options.refresh ??= false;
+
     const cache = this.parent._rollData?.deref();
 
     // Return cached data, if applicable

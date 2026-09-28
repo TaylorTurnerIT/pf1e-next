@@ -3825,7 +3825,10 @@ export class BaseCharacterModel extends BaseActorModel {
   /* ----- Roll Data ----- */
 
   /** @inheritDoc */
-  getRollData(options) {
+  getRollData(options = {}) {
+    options.cache ??= true;
+    options.refresh ??= false;
+
     const result = super.getRollData(options);
 
     // Return cached data, if applicable
