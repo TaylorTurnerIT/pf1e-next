@@ -1202,6 +1202,9 @@
         "day": {
           "Label": "Days"
         },
+        "week": {
+          "Label": "Weeks"
+        },
         "month": {
           "Label": "Months"
         },

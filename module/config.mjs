@@ -1769,6 +1769,7 @@ export const timePeriods = /** @type {const} */ ({
   minute: "PF1.Time.Period.minute.Label",
   hour: "PF1.Time.Period.hour.Label",
   day: "PF1.Time.Period.day.Label",
+  week: "PF1.Time.Period.week.Label",
   month: "PF1.Time.Period.month.Label",
   year: "PF1.Time.Period.year.Label",
   perm: "PF1.Time.Period.perm.Label",

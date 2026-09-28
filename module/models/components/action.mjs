@@ -1566,6 +1566,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       case "minute":
       case "hour":
       case "day":
+      case "week":
       case "month":
       case "year":
         if (duration.value) {
