@@ -517,13 +517,16 @@ export class BaseCharacterModel extends BaseActorModel {
 
         const newRes = [];
         for (const e of res) {
-          const { amount, types } = e;
+          let { amount, formula, types } = e;
+          formula ||= String(amount);
+
           const isAND = e.operator === false;
+
           if (isAND && e.types?.length > 1) {
-            newRes.push({ formula: String(amount), types: [types[0]] }, { formula: String(e.amount), types: [types[1]] });
+            newRes.push({ formula, types: [types[0]] }, { formula: String(e.amount), types: [types[1]] });
           }
           else {
-            newRes.push({ formula: String(amount), types });
+            newRes.push({ formula, types });
           }
         }
         return newRes;
