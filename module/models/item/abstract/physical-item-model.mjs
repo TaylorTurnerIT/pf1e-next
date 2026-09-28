@@ -217,7 +217,7 @@ export class PhysicalItemModel extends ActionItemModel {
       }
     }
 
-    pf1.utils.container.refresh(this.parent);
+    pf1.utils.container.refresh(this.parent, context);
   }
 
   /** @inheritDoc */

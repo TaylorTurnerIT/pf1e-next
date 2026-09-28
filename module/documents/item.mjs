@@ -193,18 +193,6 @@ export class ItemPF extends foundry.documents.Item {
   _onUpdate(changed, context, userId) {
     super._onUpdate(changed, context, userId);
 
-    const isMigration = context.pf1?.action === "migration";
-
-    // Reset container
-    // HACK: only for owner, allow going slightly out of sync for others?
-    if (this.isOwner) {
-      this.container?._refresh?.();
-
-      if (context.pf1?.action === "takeItem") {
-        fromUuid(context.pf1.container).then((container) => container?._refresh());
-      }
-    }
-
     if (userId !== game.user.id) return;
 
     if (changed.folder && this.type === "container") {
@@ -216,6 +204,8 @@ export class ItemPF extends foundry.documents.Item {
       console.warn("PF1 | Pending migration for %s [%s]", this.name, this.uuid, this.system._pending);
       return;
     }
+
+    const isMigration = context.pf1?.action === "migration";
 
     // Call 'toggle' script calls
     let state = null;
