@@ -2601,11 +2601,17 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = this.actor.items.get(itemId);
 
-    const itemData = item.toObject();
+    if (item.type === "container") {
+      const docs = await pf1.utils.container.duplicate(item);
+      docs[0].sheet.render(true);
+    }
+    else {
+      const itemData = item.toObject();
 
-    this._prepareDuplicateItem(itemData, { original: item });
+      this._prepareDuplicateItem(itemData, { original: item });
 
-    await Item.implementation.create(itemData, { parent: this.actor, renderSheet: true });
+      await Item.implementation.create(itemData, { parent: this.actor, renderSheet: true });
+    }
   }
 
   /**

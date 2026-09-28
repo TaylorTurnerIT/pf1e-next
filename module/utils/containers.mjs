@@ -11,9 +11,9 @@
  *
  * @experimental
  * @param {pf1.documents.ItemPF | object} item - Root item
- * @param {foundry.documents.abstract.DocumentCollection} collection - Collection the root item is in
+ * @param {foundry.documents.abstract.DocumentCollection} [collection] - Collection the root item is in
  * @param {pf1.documents.ItemPF[] | object[]} [items] - Items to limit searching nested items from
- * @returns {object}
+ * @returns {ContainerTreeEntry}
  */
 export function getTreeSync(item, collection, items) {
   collection ??= item.collection;
@@ -36,7 +36,7 @@ export function getTreeSync(item, collection, items) {
  * @param {Set<string>} [_ids] - Internal use
  * @param {Set<string>} [_visited] - Internal use
  * @param {number} [_depth] - Internal use
- * @returns {object}
+ * @returns {ContainerTreeEntry}
  */
 function _getTreeSync(parent, items, _ids, _visited, _depth = 0) {
   if (_visited.has(parent.uuid)) throw new Error(`PF1 | Circular containment ${parent.name} [${parent.uuid}]`);
@@ -47,6 +47,9 @@ function _getTreeSync(parent, items, _ids, _visited, _depth = 0) {
     name: parent.name,
     entry: parent,
     children: [],
+    get flat() {
+      return this.children.concat(this.children.map((c) => c.flatten).flat());
+    },
   };
 
   _ids.add(tree.id);
@@ -139,6 +142,7 @@ async function _getLeafUpdates(leaf, collection, updates, ids, importOptions, pa
   if (parentId) foundry.utils.setProperty(itemData, "flags.pf1.container", parentId);
   else foundry.utils.deleteProperty(itemData, "flags.pf1.container");
   delete itemData.system?.links?.children;
+  delete itemData.system?.links?.charges;
 
   updates.push(itemData);
 
@@ -327,4 +331,92 @@ export async function isDeepContained(item, relative, _visited = new Set()) {
 
   const container = await relative.getContainer();
   return isDeepContained(item, container, _visited);
+}
+
+/**
+ * Duplicate container and its contents
+ *
+ * @todo Generalize
+ *
+ * @internal
+ * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} container
+ * @returns {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} - Duplicated item
+ */
+export async function duplicate(container) {
+  const t0 = performance.now();
+
+  const collection = container.collection;
+  const tree = getTreeSync(container);
+
+  const itemCount = tree.flat.length;
+  console.debug("PF1 | Duplicating", container.uuid, "with", itemCount, "contained item(s)");
+
+  const newItems = [];
+
+  // Duplicate all item data and do some processing
+  async function handleLeaf(old, parentId) {
+    const e = { ...old, children: [], entry: null };
+
+    if (old.entry instanceof Item) { /* NOP */ }
+    else old.entry = await fromUuid(old.entry.uuid);
+
+    const newItem = await old.entry.clone(undefined, { save: false, addSource: true });
+    e.entry = newItem.toObject();
+
+    e.entry.folder = container._source.folder; // Force same folder
+
+    // Regenerate ID
+    const itemId = pf1.utils.internal.getUniqueId(collection);
+    e.id = e.entry._id = itemId;
+    e.parentId = parentId;
+    if (parentId) {
+      foundry.utils.setProperty(e.entry, "flags.pf1.container", parentId);
+    }
+
+    delete e.entry.system?.links?.children;
+    delete e.entry.system?.links?.charges;
+
+    newItems.push(e.entry);
+
+    e.children = await Promise.all(old.children.map((ce) => handleLeaf(ce, itemId)));
+
+    return e;
+  }
+
+  const newTree = await handleLeaf(tree);
+
+  const t1 = performance.now();
+  const td = t1 - t0;
+  if (td > 500) console.debug("PF1 | Information collected from", itemCount, "child item(s) for container duplication in", Math.floor(td), "ms");
+
+  const operation = {
+    action: "create",
+    documentName: "Item",
+    data: newItems,
+    parent: container.parent,
+    pack: container.pack,
+    keepId: true,
+  };
+
+  const newContainer = operation.data[0];
+
+  // Rename new container
+  const unIdName = foundry.utils.getProperty(container._source, "system.unidentified.name");
+  if (container.system.identified || !unIdName) {
+    newContainer.name = _loc("DOCUMENT.CopyOf", { name: container.name });
+  }
+  else {
+    foundry.utils.setProperty(newContainer, "system.unidentified.name", _loc("DOCUMENT.CopyOf", { name: unIdName }));
+  }
+
+  // Push new container after the old
+  newContainer.sort = container.sort + 1_000;
+
+  // Commit
+  const [docs] = await foundry.documents.modifyBatch([operation]);
+
+  const t2 = performance.now();
+  console.debug("PF1 | Duplicated", container.uuid, "in", Math.floor(t2 - t0), "ms");
+
+  return docs;
 }

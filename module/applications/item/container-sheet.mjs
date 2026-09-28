@@ -491,11 +491,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       },
     });
 
-    // Actor
     if (container.actor) context.parent = container.actor;
-    // Compendium
     else if (container.pack) context.pack = container.pack;
-    // Items directory works as is
 
     return Item.create(newItem.toObject(), context);
   }
@@ -909,21 +906,26 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const item = await this.item.system.getItem(itemId);
 
-    const itemData = item.toObject();
-
-    delete itemData.system?.links?.children;
-    delete itemData.system?.links?.charges;
-
-    itemData._stats ??= {};
-    itemData._stats.duplicateSource ||= item.uuid;
-
-    delete itemData._id;
-    itemData.name = `${itemData.name} (${_loc("PF1.Copy")})`;
-    if (!item.system.identified) {
-      itemData.system.unidentified.name = `${item.system.unidentified.name} (${_loc("PF1.Copy")})`;
+    if (item.type === "container") {
+      const docs = await pf1.utils.container.duplicate(item);
+      docs[0].sheet.render(true);
     }
+    else {
+      const newItem = await item.clone({ addSource: true });
+      const itemData = newItem.toObject();
 
-    return this._onCreateContainedItem(itemData);
+      delete itemData.system?.links?.children;
+      delete itemData.system?.links?.charges;
+      delete itemData._id;
+
+      itemData.name = _loc("DOCUMENT.CopyOf", { name: itemData.name });
+      const unIdName = foundry.utils.getProperty(itemData, "system.unidentified.name");
+      if (!item.system.identified && unIdName) {
+        itemData.system.unidentified.name = _loc("DOCUMENT.CopyOf", { name: unIdName });
+      }
+
+      return this._onCreateContainedItem(itemData);
+    }
   }
 
   /**

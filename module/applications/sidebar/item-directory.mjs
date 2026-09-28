@@ -6,6 +6,20 @@
  * Extends `CONFIG.ui.items`
  */
 export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirectory {
+  _getEntryContextOptions() {
+    const options = super._getEntryContextOptions();
+
+    const dupeEntry = options.find((e) => e.label === "SIDEBAR.Duplicate");
+    if (dupeEntry) {
+      dupeEntry.onClick = this.constructor._onDuplicateItem.bind(this);
+    }
+    else {
+      console.error("PF1 | Could not find duplicate item entry for item directory context options");
+    }
+
+    return options;
+  }
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     renderUpdateKeys: ["system.unidentified.name", "system.identified", "flags.pf1.container"],
@@ -159,5 +173,24 @@ export class ItemDirectoryPF extends foundry.applications.sidebar.tabs.ItemDirec
 
       pf1.utils.container.refreshTree(item);
     }
+  }
+
+  /**
+   * @this {ItemDirectoryPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @returns {Promise<void>}
+   */
+  static async _onDuplicateItem(event, target) {
+    const original = this.collection.get(target.closest("[data-entry-id]").dataset.entryId);
+
+    if (original.type === "container") {
+      const docs = await pf1.utils.container.duplicate(original);
+      return docs[0].sheet.render(true);
+    }
+
+    // Copy of Foundry's handling for non-containers
+    return original.clone(this._prepareDuplicateData(original), { save: true, addSource: true,
+      discardInvalidEmbedded: true });
   }
 }
