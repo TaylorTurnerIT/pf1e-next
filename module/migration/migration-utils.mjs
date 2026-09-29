@@ -57,3 +57,15 @@ export function registerRedirects() {
 export function setMigratedVersion(updateData) {
   foundry.utils.setProperty(updateData, "flags.pf1.migration", game.system.version);
 }
+
+/**
+ * Clear empty values from object
+ *
+ * @param {object} obj
+ */
+export function clearEmptyValues(obj) {
+  for (const [key, value] of Object.entries(obj)) {
+    if (value === null || value === "" || value?.length === 0)
+      delete obj[key];
+  }
+}

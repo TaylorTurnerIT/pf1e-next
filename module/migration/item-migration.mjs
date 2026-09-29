@@ -10,7 +10,7 @@ import * as _action from "./action-migration.mjs";
  * @returns {Promise<ReturnType<foundry.documents.modifyBatch> | Array<object> | null>} - Promise to updated documents, array of update operations, or null if no update was to be performed.
  */
 export async function migrate(item, { commit = true, legacy, prune = false, marker = true, reservedIds, _dryRun = false } = {}) {
-  const updates = [];
+  const operations = [];
 
   const isRealDocument = item instanceof Item && !!item.id;
 
@@ -40,7 +40,7 @@ export async function migrate(item, { commit = true, legacy, prune = false, mark
 
       // Empty update would indicate need for cleanup without actual items in the container
       if (containerUpdates.data.length > 0) {
-        updates.push(containerUpdates);
+        operations.push(containerUpdates);
       }
     }
   }
@@ -49,7 +49,7 @@ export async function migrate(item, { commit = true, legacy, prune = false, mark
     itemUpdate._id = item.id;
     if (marker) setMigratedVersion(itemUpdate);
 
-    updates.unshift({
+    operations.unshift({
       action: "update",
       documentName: "Item",
       updates: [itemUpdate],
@@ -60,7 +60,7 @@ export async function migrate(item, { commit = true, legacy, prune = false, mark
   }
 
   if (effectUpdates.length) {
-    updates.push({
+    operations.push({
       action: "update",
       documentName: "ActiveEffect",
       parent: item,
@@ -69,24 +69,24 @@ export async function migrate(item, { commit = true, legacy, prune = false, mark
     });
   }
 
-  if (updates.length === 0) return null;
+  if (operations.length === 0) return null;
 
   // Do dry run if commit is disabled
   if (commit === false && _dryRun) {
-    for (const op of updates) op.dryRun = true;
+    for (const op of operations) op.dryRun = true;
   }
 
   let res;
   if (commit || _dryRun) {
-    res = await foundry.documents.modifyBatch(updates);
+    res = await foundry.documents.modifyBatch(operations);
   }
 
   if (commit) {
     return res;
   }
   else {
-    for (const op of updates) delete op.dryRun;
-    return updates;
+    for (const op of operations) delete op.dryRun;
+    return operations;
   }
 }
 

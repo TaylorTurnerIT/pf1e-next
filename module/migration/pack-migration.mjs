@@ -148,17 +148,17 @@ export async function migrate(
   console.debug(`PF1 | Migration | Pack: ${pack.collection} | Building update data...`);
 
   // Collect update operations
-  const updates = [];
+  const operations = [];
   let pendingUpdates = 0;
 
   async function applyUpdates() {
-    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Applying update(s) to ${updates.length} document(s)`);
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Applying update(s) to ${operations.length} document(s)`);
 
     if (pack.locked) await pack.configure({ locked: false });
 
     // Commit updates
     try {
-      await foundry.documents.modifyBatch(updates);
+      await foundry.documents.modifyBatch(operations);
     }
     catch (err) {
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
@@ -168,7 +168,7 @@ export async function migrate(
     await updateProgressBar(pendingUpdates);
     pendingUpdates = 0;
 
-    updates.length = 0; // Clear update array
+    operations.length = 0; // Clear update array
   }
 
   let processed = 0;
@@ -193,7 +193,7 @@ export async function migrate(
       }
 
       if (updateData && !foundry.utils.isEmpty(updateData)) {
-        updates.push(...updateData);
+        operations.push(...updateData);
         pendingUpdates += 1;
       }
       else {
@@ -205,7 +205,7 @@ export async function migrate(
       console.error(`PF1 | Migration | Pack: ${pack.collection}\nError:\n`, err);
     }
 
-    if (getBatchDocumentCount(updates) >= pf1.migrations.UPDATE_CHUNK_SIZE) {
+    if (getBatchDocumentCount(operations) >= pf1.migrations.UPDATE_CHUNK_SIZE) {
       updateProgressBarLabel(processed);
       await applyUpdates();
     }
@@ -218,7 +218,7 @@ export async function migrate(
     }
   }
 
-  if (updates.length > 0) {
+  if (operations.length > 0) {
     await applyUpdates();
   }
   else {

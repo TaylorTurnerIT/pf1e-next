@@ -275,6 +275,15 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
         contextNotes: {},
         changes: {},
       },
+      flags: {
+        pf1: {
+          migratedFor: {
+            type: "spellcasting",
+            class: itemData.system.class,
+            identifier: itemData.system.identifier,
+          },
+        },
+      },
     };
 
     if (source.clNotes) {

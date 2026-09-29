@@ -1,6 +1,6 @@
 import * as _items from "./item-migration.mjs";
 import * as _aes from "./ae-migration.mjs";
-import { contextMarker, setMigratedVersion } from "./migration-utils.mjs";
+import { contextMarker, setMigratedVersion, clearEmptyValues } from "./migration-utils.mjs";
 import { SHEET_RENAMES, OLD_SKILL_DATA } from "./migration-data.mjs";
 
 /**
@@ -176,18 +176,12 @@ async function _migrateSkills(actor, actorData, itemOps) {
   if (foundry.utils.isEmpty(skills)) return;
 
   const newItems = [];
-
-  itemOps.push({
-    action: "create",
-    documentName: "Item",
-    data: newItems,
-    parent: actor,
-  });
+  const itemUpdates = [];
 
   const idents = new Set();
   const groups = new Set();
 
-  const addItem = (skillId, skill, parent) => {
+  const addSkillItem = (skillId, skill, parent) => {
     const itemData = _createItemFromSkill(actor, skillId, skill, parent);
     if (!itemData) return;
 
@@ -196,18 +190,36 @@ async function _migrateSkills(actor, actorData, itemOps) {
     idents.add(fullIdent);
     if (grouping) groups.add(grouping);
 
-    newItems.push(itemData);
+    // Already exists, assume this is unlinked actor that inherited base actor migration
+    // Update existing skill item with data
+    if (actor.skills.has(fullIdent)) {
+      const old = actor.skills.get(fullIdent);
+      itemData._id = old._id;
+
+      // Reduce overrides
+      delete itemData.name;
+      delete itemData.type;
+      delete itemData.system.sets;
+      delete itemData.system.custom;
+      delete itemData.system.subskills;
+      clearEmptyValues(itemData.system);
+
+      itemUpdates.push(itemData);
+    }
+    else {
+      newItems.push(itemData);
+    }
   };
 
   for (const [skillId, skill] of Object.entries(skills)) {
     if (!skill) continue; // null was previously allowed
 
-    addItem(skillId, skill);
+    addSkillItem(skillId, skill);
 
     for (const [subSkillId, subSkill] of Object.entries(skill.subSkills ?? {})) {
       if (!subSkill) continue;
 
-      addItem(`${skillId}.${subSkillId}`, subSkill, skill);
+      addSkillItem(`${skillId}.${subSkillId}`, subSkill, skill);
     }
   }
 
@@ -218,6 +230,26 @@ async function _migrateSkills(actor, actorData, itemOps) {
     const knData = game.items.fromCompendium(knSkl, importOptions);
     newItems.push(knData);
   }
+
+  if (newItems.length) {
+    itemOps.push({
+      action: "create",
+      documentName: "Item",
+      data: newItems,
+      parent: actor,
+      pf1: { subject: "extractSkills" },
+    });
+  }
+
+  if (itemUpdates.length) {
+    itemOps.push({
+      action: "update",
+      documentName: "Item",
+      updates: itemUpdates,
+      parent: actor,
+      pf1: { subject: "extractSkills" },
+    });
+  }
 }
 
 function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
@@ -225,18 +257,79 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
   if (!spellcasting) return;
 
   const newItems = [];
+  const itemUpdates = [];
+
+  const existing = actor.itemTypes.spellcasting;
+
+  function getOldProfile(id, cls) {
+    cls ||= "";
+    return existing.find((sc) => sc.system.identifier === id && (sc.system.class || "") === cls);
+  }
 
   for (const [profileId, profileData] of Object.entries(spellcasting)) {
     const items = pf1.models.item.SpellcastingModel.fromActorData(profileId, profileData, actor);
-    newItems.push(...items);
+
+    const old = getOldProfile(profileId, profileData.class);
+
+    // Spellcasting entry exists already on unlinked actor
+    if (actor.token && old) {
+      // Merge unlinked actor data with the existing item
+      for (const item of items) {
+        switch (item.type) {
+          case "spellcasting":
+            item._id = old._id;
+            itemUpdates.push(item);
+            break;
+          case "feat": {
+            const oldf = actor.itemTypes.feat.find((feat) => {
+              const f = feat.getFlag("pf1", "migratedFor");
+              if ((f.class || "") !== (profileData.class || "")) return false;
+              return f.identifier === profileId;
+            });
+            if (oldf) {
+              item._id = oldf._id;
+
+              // Reduce overrides
+              delete item.name;
+              delete item.type;
+              delete item.system.identifier;
+              clearEmptyValues(item.system);
+
+              itemUpdates.push(item);
+            }
+            else {
+              newItems.push(item);
+            }
+            break;
+          }
+        }
+      }
+    }
+    // Create new items otherwise
+    else {
+      newItems.push(...items);
+    }
   }
 
-  itemOps.push({
-    action: "create",
-    documentName: "Item",
-    data: newItems,
-    parent: actor,
-  });
+  if (newItems.length) {
+    itemOps.push({
+      action: "create",
+      documentName: "Item",
+      data: newItems,
+      parent: actor,
+      pf1: { subject: "extractSpellcasting" },
+    });
+  }
+
+  if (itemUpdates.length) {
+    itemOps.push({
+      action: "update",
+      documentName: "Item",
+      updates: itemUpdates,
+      parent: actor,
+      pf1: { subject: "extractSpellcasting" },
+    });
+  }
 }
 
 /**
