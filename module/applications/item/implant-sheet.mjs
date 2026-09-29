@@ -15,7 +15,7 @@ export class ImplantSheetPF extends PhysicalItemSheetPF {
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     window: {
-      icon: "fa-solid fa-robot", // FIXME: Something more along the lines of tattoo, prosthetics, grafts, etc.
+      icon: "fa-solid fa-dna",
     },
   };
 
