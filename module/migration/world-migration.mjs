@@ -141,7 +141,7 @@ export async function migrateActors({ fast, legacy, marker, _state, dialog = nul
 
   // Locally generated state tracker
   const localState = !_state;
-  _state = dialog ? await initializeStateAndDialog(_state, "PF1.Migration.Category.Actors", dialog) : null;
+  _state = await initializeStateAndDialog(_state, "PF1.Migration.Category.Actors", dialog);
 
   if (localState) _state?.start();
 
