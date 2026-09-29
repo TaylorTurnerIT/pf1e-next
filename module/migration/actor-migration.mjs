@@ -94,7 +94,6 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   }
 
   // Do other less important migrations
-  _migrateSkillJournals(actorData, updateData);
   _migrateFlags(actorData, updateData);
 
   _migrateSheetSelection(actorData, updateData);
@@ -252,6 +251,60 @@ async function _migrateSkills(actor, actorData, itemOps) {
   }
 }
 
+/**
+ * Construct skill item from actor data
+ *
+ * @param {pf1.documents.ActorPF<pf1.models.actor.CharacterModel>} actor
+ * @param {string} skillId
+ * @param {object} skill - Skill data
+ * @param {object} [parent] - Parent skill
+ * @returns {object | void}
+ */
+function _createItemFromSkill(actor, skillId, skill, parent) {
+  const info = _reconstructOldSkill(skillId, skill, parent);
+
+  const skillIdParts = pf1.utils.compat.getSkillId(skillId, { warn: false }).split(".", 2);
+  const identifier = skillIdParts.pop();
+  const grouping = skillIdParts.pop();
+
+  const itemData = {
+    name: info.name || skillId,
+    type: "skill",
+    img: pf1.config.defaultIcons.items.skill,
+    system: {
+      rank: info.rank || 0,
+      identifier,
+      grouping,
+      reference: info.journal,
+      ability: info.ability,
+      acp: info.acp,
+      rt: info.rt,
+      sets: [info.background ? "background" : "adventure"],
+      custom: info.custom || !(skillId in OLD_SKILL_DATA),
+      subskills: info.subskills,
+    },
+  };
+
+  return itemData;
+}
+
+function _reconstructOldSkill(id, skill, parent) {
+  const info = OLD_SKILL_DATA[id];
+
+  return {
+    id,
+    name: skill.name || _loc(info?.label) || id,
+    journal: skill.journal || parent?.journal || info?.journal,
+    rank: skill.rank || 0,
+    acp: skill.acp ?? parent?.acp ?? info?.acp ?? false,
+    rt: skill.rt ?? parent?.rt ?? info?.rt ?? false,
+    subskills: parent ? false : (skill.subskills ?? info?.subskills ?? false),
+    background: skill.background ?? parent?.background ?? info?.background ?? false,
+    ability: skill.ability ?? parent?.ability,
+    custom: skill.custom || parent?.custom || false,
+  };
+}
+
 function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
   const spellcasting = actorData.system._pending?.spells;
   if (!spellcasting) return;
@@ -333,60 +386,6 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
 }
 
 /**
- * Construct skill item from actor data
- *
- * @param {pf1.documents.ActorPF<pf1.models.actor.CharacterModel>} actor
- * @param {string} skillId
- * @param {object} skill - Skill data
- * @param {object} [parent] - Parent skill
- * @returns {object | void}
- */
-function _createItemFromSkill(actor, skillId, skill, parent) {
-  const info = _reconstructOldSkill(skillId, skill, parent);
-
-  const skillIdParts = pf1.utils.compat.getSkillId(skillId, { warn: false }).split(".", 2);
-  const identifier = skillIdParts.pop();
-  const grouping = skillIdParts.pop();
-
-  const itemData = {
-    name: info.name || skillId,
-    type: "skill",
-    img: pf1.config.defaultIcons.items.skill,
-    system: {
-      rank: info.rank || 0,
-      identifier,
-      grouping,
-      reference: info.journal,
-      ability: info.ability,
-      acp: info.acp,
-      rt: info.rt,
-      sets: [info.background ? "background" : "adventure"],
-      custom: info.custom || !(skillId in OLD_SKILL_DATA),
-      subskills: info.subskills,
-    },
-  };
-
-  return itemData;
-}
-
-function _reconstructOldSkill(id, skill, parent) {
-  const info = OLD_SKILL_DATA[id];
-
-  return {
-    id,
-    name: skill.name || _loc(info?.label) || id,
-    journal: skill.journal || parent?.journal || info?.journal,
-    rank: skill.rank || 0,
-    acp: skill.acp ?? parent?.acp ?? info?.acp ?? false,
-    rt: skill.rt ?? parent?.rt ?? info?.rt ?? false,
-    subskills: parent ? false : (skill.subskills ?? info?.subskills ?? false),
-    background: skill.background ?? parent?.background ?? info?.background ?? false,
-    ability: skill.ability || parent?.ability || info?.ability, // FIXME: Test only skill.ability for release
-    custom: skill.custom || parent?.custom || false,
-  };
-}
-
-/**
  * Migrate linked resource items to invert their charge-sharing relationship.
  * This means that the child will now track the changes.
  *
@@ -417,30 +416,6 @@ async function _migrateResourceLinkedItems(actor) {
   }
 
   return itemUpdates;
-}
-
-function _migrateSkillJournals(actorData, updateData) {
-  // Adapt updates to existing update data
-  const systemUpdate = updateData.system;
-
-  const reOldJournalFormat = /^[a-zA-Z0-9]+$/;
-  for (const [skillKey, sklData] of Object.entries(actorData.system.skills ?? {})) {
-    if (!sklData) continue;
-    for (const [subSkillKey, subSklData] of Object.entries(sklData.subSkills ?? {})) {
-      if (!subSklData) continue;
-      if (subSklData.journal?.match(reOldJournalFormat)) {
-        foundry.utils.setProperty(
-          systemUpdate,
-          `skills.${skillKey}.subSkills.${subSkillKey}.journal`,
-          `JournalEntry.${subSklData.journal}`,
-        );
-      }
-    }
-
-    if (sklData.journal?.match(reOldJournalFormat)) {
-      foundry.utils.setProperty(systemUpdate, `skills.${skillKey}.journal`, `JournalEntry.${sklData.journal}`);
-    }
-  }
 }
 
 /**

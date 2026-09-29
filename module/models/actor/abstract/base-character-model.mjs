@@ -608,12 +608,8 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Move .attributes.spells.spellbooks to items
     // @since PF1 vNEXT
-    // BUG: This causes bad state until `==` update is run since server doesn't know any of this.
     if (source.attributes?.spells?.spellbooks) {
       foundry.utils.setProperty(source, "_pending.spells", source.attributes?.spells?.spellbooks);
-    }
-    else if (source.spells) {
-      foundry.utils.setProperty(source, "_pending.spells", source.spells);
     }
 
     // Move .skills to items
@@ -671,12 +667,12 @@ export class BaseCharacterModel extends BaseActorModel {
     // These mitigate corrupt _pending update data generation
     // @deprecated - Deny old spell location updates
     if (system.attributes?.spells) {
-      console.warn("PF1 | system.attributes.spells update denied");
+      console.warn("PF1 | system.attributes.spells update denied; target data does not exist");
       delete system.attributes.spells;
     }
     // @deprecated - Deny old skill location updates
     if (system.skills) {
-      console.warn("PF1 | system.skills update denied");
+      console.warn("PF1 | system.skills update denied; target data does not exist");
       delete system.skills;
     }
 
@@ -2642,16 +2638,6 @@ export class BaseCharacterModel extends BaseActorModel {
     // Ensure reach never becomes negative value
     if (natReach.melee < 0) natReach.melee = 0;
     if (natReach.reach < 0) natReach.reach = 0;
-  }
-
-  /**
-   * @todo - REMOVE BEFORE NEXT RELEASE
-   * @deprecated - This is for conversion compatibility and is not meant to work.
-   * @category Deprecated
-   * @throws {Error}
-   */
-  get sourceInfo() {
-    throw new Error("actor.system.sourceInfo no longer exists");
   }
 
   /** @inheritDoc */

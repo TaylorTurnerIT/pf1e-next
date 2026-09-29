@@ -1048,18 +1048,13 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
   }
 
   /**
-   * @deprecated - Use .identifier instead
-   */
-  get id() {
-    console.warn("spellcasting.id is NOT valid data, use spellcasting.identifier instead");
-    return this.identifier;
-  }
-
-  /**
    * @deprecated - Use .type instead
    */
   get mode() {
-    console.warn("spellcasting.mode is spellcasting.type");
+    foundry.utils.logCompatibilityWarning("spellcasting.mode is deprecated in favor of spellcasting.type", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
     return this.type;
   }
 
@@ -1067,7 +1062,10 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    * @deprecated - Use .scale instead
    */
   get casterType() {
-    console.warn("spellcasting.casterType is spellcasting.scale");
+    foundry.utils.logCompatibilityWarning("spellcasting.casterType is deprecated in favor of spellcasting.scale", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
     return this.scale;
   }
 

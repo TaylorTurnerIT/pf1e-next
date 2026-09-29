@@ -134,6 +134,7 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   _migrateContextNotes(itemData, systemUpdate, { legacy });
   _migrateNotes(itemData, systemUpdate, { legacy });
   _migrateProficiencies(itemData, systemUpdate);
+  _migrateSkillJournals(itemData, systemUpdate);
   if (legacy) _migrateLegacyIds(itemData, systemUpdate);
 
   if (item.type === "loot" && item.system.subType === "ammo") {
@@ -607,6 +608,16 @@ function _migrateProficiencies(itemData, systemUpdate) {
       "system.weaponProf",
       wprof.map((p) => wprofmap[p] || p),
     );
+  }
+}
+
+function _migrateSkillJournals(itemData, systemUpdate) {
+  if (itemData.type !== "skill") return;
+
+  const reOldJournalFormat = /^[a-zA-Z0-9]{16}$/; // Pure ID
+
+  if (itemData.system.reference?.match(reOldJournalFormat)) {
+    systemUpdate.reference = `JournalEntry.${itemData.system.reference}`;
   }
 }
 

@@ -316,16 +316,6 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   _onItemReady(item) {}
 
   /**
-   * @todo REMOVE BEFORE RELEASE
-   * @deprecated - REMOVE BEFORE RELEASE
-   * @returns {this}
-   */
-  get system() {
-    console.error("INVALID SYSTEM ACCESS IN TYPEDATAMODEL");
-    return this;
-  }
-
-  /**
    *
    * @abstract
    * @param {*} path

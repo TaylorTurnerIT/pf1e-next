@@ -28,7 +28,7 @@ function getActorTypes() {
 const MUST_COMMIT = /** @type {const} */ ({
   11.5: { Actor: [...SECONDARY_ACTORS] },
   "12.0": {
-    // .attributes.spells.spellbooks -> .spells & other changes
+    // .attributes.spells.spellbooks to items & other changes
     Actor: [...PRIMARY_ACTORS],
     // .links.classAssociations -> .links.supplements
     // .effectNotes & .attackNotes -> .notes

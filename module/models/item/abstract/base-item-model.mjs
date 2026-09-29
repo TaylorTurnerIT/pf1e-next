@@ -1328,17 +1328,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     return 4;
   }
 
-  /**
-   * @todo REMOVE BEFORE RELEASE
-   *
-   * @deprecated
-   * @returns {this}
-   */
-  get system() {
-    console.error("INVALID SYSTEM ACCESS IN TYPEDATAMODEL");
-    return this;
-  }
-
   /* ----- Description ----- */
 
   /**
