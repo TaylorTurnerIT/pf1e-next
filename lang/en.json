@@ -3158,7 +3158,7 @@
           "Button": "Rules",
           "Hint": "Adjust applied rules.",
           "Groups": {
-            "optional": "Actions",
+            "optional": "Optional Rules",
             "interpretations": "Interpretations",
             "homebrew": "Homebrew"
           }

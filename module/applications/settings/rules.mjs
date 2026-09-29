@@ -7,7 +7,6 @@ export class RulesConfig extends ConfigWrapper {
     {
       id: "optional",
       keys: [
-        "allowBackgroundSkills",
         "unchainedActionEconomy",
         "useFractionalBaseBonuses",
         "critConfirm",
