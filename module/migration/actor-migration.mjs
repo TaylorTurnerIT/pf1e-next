@@ -531,9 +531,10 @@ function _migrateFlags(actorData, updateData) {
  */
 function _migrateSheetSelection(actorData, updateData) {
   const forcedSheet = actorData.flags?.core?.sheetClass;
-  if (!forcedSheet?.startsWith("pf1.")) return;
+  if (!forcedSheet) return;
 
-  const sheetName = forcedSheet.split(".").pop();
+  const [scope, sheetName] = forcedSheet.split(".", 2);
+  if (scope !== "pf1") return;
 
   const newName = SHEET_RENAMES[sheetName];
   if (!newName) return;
