@@ -221,7 +221,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     const rollOptions = {
       ...options,
       parts,
-      flavor: _loc("PF1.Check", { type: item.name }),
+      flavor: _loc("PF1.Check", { type: this.fullName }),
       notes,
       compendium: { entry: this.reference, type: "JournalEntry" },
       subject: { skill: fid },
