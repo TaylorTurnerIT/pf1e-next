@@ -2278,7 +2278,14 @@ export class ActionUse {
     await this.generateAttacks(true);
 
     // Show attack dialog, if appropriate
-    if (this.shared.useOptions.skipDialog !== true) {
+    let skipDialog = this.shared.useOptions.skipDialog;
+    // No override
+    if (skipDialog === undefined) {
+      skipDialog = game.settings.get("pf1", "skipActionDialogs");
+      if (this.shared.event?.shiftKey) skipDialog = !skipDialog;
+    }
+
+    if (skipDialog !== true) {
       const result = await this.promptUse();
       if (result === false) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
