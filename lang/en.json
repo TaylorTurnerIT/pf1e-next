@@ -3879,7 +3879,7 @@
       "BGRanks": "BG Skill Ranks",
       "Rank": {
         "one": "Rank",
-        "many": "Skill Ranks",
+        "many": "Ranks",
         "BonusFormula": "Bonus Rank Formula",
         "Used": "Used"
       },
