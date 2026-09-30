@@ -13,6 +13,7 @@ declare module "./skill-model.mjs" {
     rt: boolean;
     reference: string;
     custom: boolean;
+    parent: pf1.documents.ItemPF<SkillModel>;
   }
 
   /**
