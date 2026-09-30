@@ -580,6 +580,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @returns {Array<string>} - Valid targets for this change on specified actor
    */
   getTargets(actor) {
+    if (this.isEmpty) return [];
+
     // TODO: Cache the result. It's not going to change
     return actor.getChangeTargets(this.target, this.type, this.value);
   }
