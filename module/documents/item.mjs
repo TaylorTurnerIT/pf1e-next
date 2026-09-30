@@ -2795,7 +2795,8 @@ export class ItemPF extends foundry.documents.Item {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
-    return this.system.getProfile()?.system;
+
+    return this.system.getProfile?.()?.system;
   }
 
   /**
