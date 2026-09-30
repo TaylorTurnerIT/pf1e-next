@@ -271,7 +271,12 @@ export class ActionUseData {
     this.#EVENT = event ?? null;
     this.#TOKEN = token ? new WeakRef(token) : null;
 
-    this.useOptions = useOptions;
+    this.useOptions = useOptions ?? {};
+    if (this.useOptions.skipDialog === undefined) {
+      this.useOptions.skipDialog = game.settings.get("pf1", "skipActionDialogs");
+      if (event?.shiftKey) this.useOptions.skipDialog = !this.useOptions.skipDialog;
+    }
+
     this.useTargets = action.hasTargets;
 
     this.chatMessage = chatMessage;

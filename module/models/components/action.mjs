@@ -2604,7 +2604,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   async use({
     ev = null,
     event = null,
-    skipDialog = game.settings.get("pf1", "skipActionDialogs"),
     chatMessage = true,
     token = this.actor?.token,
     ...useOptions
@@ -2641,15 +2640,13 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       event ??= ev;
     }
 
-    if (event?.shiftKey) skipDialog = !skipDialog;
-
     token ??= this.actor?.getActiveTokens(true, true)[0];
 
     // Prepare variables
     const shared = new pf1.components.ActionUseData(this, useOptions, { event, token, chatMessage });
     await shared._prepare();
 
-    return new pf1.components.ActionUse(shared).process({ skipDialog });
+    return new pf1.components.ActionUse(shared).process();
   }
 
   /**

@@ -2240,11 +2240,9 @@ export class ActionUse {
   /**
    * Process everything
    *
-   * @param {object} [options] - Additional options
-   * @param {boolean} [options.skipDialog=false] - Skip dialog
    * @returns {Promise<ActionUse | pf1.components.ActionUseData | void>}
    */
-  async process({ skipDialog = false } = {}) {
+  async process() {
     const shared = this.shared;
 
     const action = this.action,
@@ -2280,7 +2278,7 @@ export class ActionUse {
     await this.generateAttacks(true);
 
     // Show attack dialog, if appropriate
-    if (!skipDialog) {
+    if (this.shared.useOptions.skipDialog !== true) {
       const result = await this.promptUse();
       if (result === false) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
