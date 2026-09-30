@@ -2643,7 +2643,9 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     token ??= this.actor?.getActiveTokens(true, true)[0];
 
     // Prepare variables
-    const shared = new pf1.components.ActionUseData(this, useOptions, { event, token, chatMessage });
+    const options = { event, token, chatMessage };
+    Hooks.call("pf1.action.shared.init", this, useOptions, options); // @experimental
+    const shared = new pf1.components.ActionUseData(this, useOptions, options);
     await shared._prepare();
 
     return new pf1.components.ActionUse(shared).process();
