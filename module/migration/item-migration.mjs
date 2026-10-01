@@ -550,7 +550,7 @@ function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
     if (legacy) {
       // Target ID
       // e.g. skill.per => skill.perception
-      if (target.startsWith("skill.")) {
+      if (target?.startsWith("skill.")) {
         const [prefix, ...parts] = target.split(".");
         const oldId = parts.join(".");
         const newId = pf1.utils.compat.getSkillId(oldId, { warn: false });
