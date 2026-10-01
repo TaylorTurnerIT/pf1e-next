@@ -140,6 +140,9 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
       case "reprocess":
         this.reprocess = target.checked;
         break;
+      case "legacy":
+        this.legacy = target.checked;
+        break;
     }
   }
 
