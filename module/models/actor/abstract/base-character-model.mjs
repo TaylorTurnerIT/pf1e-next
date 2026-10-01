@@ -711,6 +711,13 @@ export class BaseCharacterModel extends BaseActorModel {
       // Null if setting quadruped to same as race (no override)
       if (quad === quadRace) changed.system.attributes.quadruped = null;
     }
+
+    const xp = changed.system?.details?.xp;
+    if (xp && "value" in xp) {
+      context.pf1 ??= {};
+      context.pf1.original ??= {};
+      context.pf1.original.xp = this.details.xp.value;
+    }
   }
 
   /** @inheritDoc */
@@ -761,7 +768,7 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     if (Object.keys(deltas).length > 0) {
-      context.pf1 ??= Object.create(null);
+      context.pf1 ??= {};
       context.pf1.deltas = deltas;
     }
   }
