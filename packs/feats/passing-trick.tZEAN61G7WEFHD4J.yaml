@@ -19,7 +19,7 @@ system:
         value: One opponent
   contextNotes:
     eFlOOBiUTqOFcVhH:
-      target: skill.acr
+      target: skill.acrobatics
       text: >-
         @Skill[blf#feint] opponent as swift action if moving through their space
         successfully with acrobatics via @Use[Passing Trick;speaker]

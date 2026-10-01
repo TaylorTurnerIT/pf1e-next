@@ -16,7 +16,7 @@ system:
     - survival
   contextNotes:
     Gn1KLtENIe1mu2Uk:
-      target: skill.sur
+      target: skill.survival
       text: Can track with mount speed
   description:
     value: >-

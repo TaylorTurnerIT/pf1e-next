@@ -20,7 +20,7 @@ system:
       type: untyped
   contextNotes:
     eUhkfCGlW9q8EiRC:
-      target: skill.per
+      target: skill.perception
       text: +[[max(1, floor(@class.unlevel / 2))]] vs Traps
   description:
     value: >-

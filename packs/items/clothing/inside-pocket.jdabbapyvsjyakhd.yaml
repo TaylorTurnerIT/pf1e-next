@@ -9,7 +9,7 @@ name: Inside pocket
 system:
   contextNotes:
     8pqmfUclfAhREOKg:
-      target: skill.slt
+      target: skill.sleightOfHand
       text: +[[2]] circumstance to conceal an item in the pocket.
   description:
     unidentified: >-

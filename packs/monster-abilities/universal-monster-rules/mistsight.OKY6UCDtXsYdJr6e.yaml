@@ -10,7 +10,7 @@ system:
   abilityType: ex
   contextNotes:
     4rC99a0M9fNle6vx:
-      target: skill.per
+      target: skill.perception
       text: >-
         Can see through fog, mist, murky water, and smoke as if they were
         perfectly clear.

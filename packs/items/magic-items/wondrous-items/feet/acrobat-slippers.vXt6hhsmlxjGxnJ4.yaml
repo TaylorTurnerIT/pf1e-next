@@ -17,13 +17,13 @@ system:
         +[[2]] competence bonus on Reflex saves to avoid falling (including
         falling prone).
     7j4zRHQy8OuQlEfb:
-      target: skill.clm
+      target: skill.climb
       text: Retains his Dexterity bonus to AC when climbing.
     cHg8JzVOf8ZYfRGL:
       target: cmd
       text: +[[2]] competence bonus to CMD against trip maneuvers.
     uKB32lz0iUYETCWF:
-      target: skill.acr
+      target: skill.acrobatics
       text: >-
         Retains Dexterity bonus to AC when move on narrow surfaces or uneven
         ground without falling.

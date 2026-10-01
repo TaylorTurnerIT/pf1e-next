@@ -13,12 +13,12 @@ system:
       - Samurai
   contextNotes:
     Kal7tdINOXU5vuzD:
-      target: skill.kre
+      target: skill.knowledge.religion
       text: >-
         +[[if(@skills.kre.rank, max(1, floor(@class.level / 2)))]] if a book,
         tome, scroll, or any other form of written knowledge is involved.
     zfFqrw88tuAZmSxy:
-      target: skill.kar
+      target: skill.knowledge.arcana
       text: >-
         +[[if(@skills.kar.rank, max(1, floor(@class.level / 2)))]] if a book,
         tome, scroll, or any other form of written knowledge is involved.

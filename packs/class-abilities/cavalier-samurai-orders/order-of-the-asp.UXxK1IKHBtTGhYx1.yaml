@@ -16,7 +16,7 @@ system:
     - sleightOfHand
   contextNotes:
     ns16xwuD9qlQYsRN:
-      target: skill.klo
+      target: skill.knowledge.local
       text: >-
         +[[max(1, floor(@class.level / 2)]] if her patron or organization is
         involved.

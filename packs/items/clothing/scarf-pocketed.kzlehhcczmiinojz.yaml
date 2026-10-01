@@ -9,7 +9,7 @@ name: Scarf, Pocketed
 system:
   contextNotes:
     JTLVF0BXluHAPIQ3:
-      target: skill.slt
+      target: skill.sleightOfHand
       text: +[[4]] to hide objects on your body
   description:
     unidentified: >-

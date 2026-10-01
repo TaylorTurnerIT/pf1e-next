@@ -15,7 +15,7 @@ system:
       type: competence
   contextNotes:
     1nLAAjzRZFe2aXsO:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[4]] Competence to Balance.
     z3lSfFBM8D9B20YJ:
       target: cmd

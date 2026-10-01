@@ -450,7 +450,7 @@ items:
             +[[2]] Racial vs Enchantment Effects
             Immune to Magic Sleep
         n9MVO5WVZltVxfBr:
-          target: skill.spl
+          target: skill.spellcraft
           text: +[[2]] to Identify Magic Items
         tz6qOC1E2GKs6udU:
           target: cl
@@ -1761,12 +1761,12 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: ill
       showInCombat: true
       sources:
         - id: PZO1110
           pages: '314'
-      spellbook: wizard
       sr: false
       subschool:
         - figment
@@ -1841,13 +1841,13 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: evo
       showInCombat: true
       showInQuickbar: true
       sources:
         - id: PZO1110
           pages: '337'
-      spellbook: wizard
     type: spell
   - _id: snNUEeTUFybc0a80
     _key: '!actors.items!oD0nCSr4SCXk09r1.snNUEeTUFybc0a80'
@@ -1923,12 +1923,12 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: evo
       showInCombat: true
       sources:
         - id: PZO1110
           pages: '309'
-      spellbook: wizard
     type: spell
   - _id: urVFoxDdeq4w2ZUB
     _key: '!actors.items!oD0nCSr4SCXk09r1.urVFoxDdeq4w2ZUB'
@@ -1989,12 +1989,12 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: abj
       showInCombat: true
       sources:
         - id: PZO1110
           pages: '342'
-      spellbook: wizard
       sr: false
     type: spell
   - _id: CoaI7PGuJFeX27pu
@@ -2059,13 +2059,13 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: evo
       showInCombat: true
       showInQuickbar: true
       sources:
         - id: PZO1110
           pages: '343'
-      spellbook: wizard
     type: spell
   - _id: 44Dh2PqfE9g3Mh3J
     _key: '!actors.items!oD0nCSr4SCXk09r1.44Dh2PqfE9g3Mh3J'
@@ -2134,11 +2134,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: enc
       sources:
         - id: PZO1110
           pages: '264'
-      spellbook: wizard
       subschool:
         - compulsion
       uses:
@@ -2248,11 +2248,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: div
       sources:
         - id: PZO1110
           pages: '267'
-      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2333,11 +2333,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: evo
       sources:
         - id: PZO1110
           pages: '304'
-      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2412,11 +2412,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: abj
       sources:
         - id: PZO1110
           pages: '334'
-      spellbook: wizard
       uses:
         cost: '0'
     type: spell

@@ -61,12 +61,12 @@ system:
   cl: 3
   contextNotes:
     I6mZjWRPATdTMI4Z:
-      target: skill.acr
+      target: skill.acrobatics
       text: >-
         +[[2]] competence when using hands to aid movement and no penalty for
         icy surface
     SfKhQGAv4bWTGHw6:
-      target: skill.clm
+      target: skill.climb
       text: >-
         +[[2]] competence when using hands to aid movement and no penalty for
         icy surface

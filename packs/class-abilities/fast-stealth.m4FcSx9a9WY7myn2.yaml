@@ -16,7 +16,7 @@ system:
       - Investigator
   contextNotes:
     4kXjh2Hrd8vW0uUl:
-      target: skill.ste
+      target: skill.stealth
       text: Fast stealth
   description:
     value: >-

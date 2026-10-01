@@ -18,7 +18,7 @@ system:
       sort: 0
   contextNotes:
     s0KCBfcL6LY9zGQC:
-      target: skill.per
+      target: skill.perception
       text: >-
         +[[4]] Circumstance bonus to discern celestial bodies and on Knowledge
         (geography) checks to learn about the planets when used at night.

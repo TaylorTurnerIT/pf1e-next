@@ -16,7 +16,7 @@ system:
     - survival
   contextNotes:
     WeFWC3WSXLjYdlPE:
-      target: skill.sur
+      target: skill.survival
       text: >-
         +[[max(1, floor(@class.level / 2))]] to provide food and water for his
         allies or to protect his allies from harsh weather.

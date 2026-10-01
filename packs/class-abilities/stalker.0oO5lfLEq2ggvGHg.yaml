@@ -12,13 +12,13 @@ system:
       - Slayer
   contextNotes:
     IVu6LpbO2XdCA9Mx:
-      target: skill.int
+      target: skill.intimidate
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     S1v2TEFQPJjpS90P:
-      target: skill.dis
+      target: skill.disguise
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     YT1zRt1oBWuZ9EDj:
-      target: skill.ste
+      target: skill.stealth
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
   description:
     value: >-

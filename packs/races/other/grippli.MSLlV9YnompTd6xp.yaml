@@ -25,7 +25,7 @@ system:
       type: racial
   contextNotes:
     SM8NNtI9Lfx1BIEZ:
-      target: skill.ste
+      target: skill.stealth
       text: +[[4]] Racial in Marshes and Forested Areas
   creatureSubtypes:
     - grippli

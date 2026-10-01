@@ -33,7 +33,7 @@ system:
       target: cmd
       text: +[[4]] Racial vs Bull Rush and Trip while on ground
     BAj8jQXCtB3gNCU6:
-      target: skill.per
+      target: skill.perception
       text: +[[2]] to Notice Unusual Stonework
     LBOVVWY8qz6eVGAr:
       target: ac
@@ -42,7 +42,7 @@ system:
       target: allSavingThrows
       text: +[[2]] Racial vs Poisons, Spells and Spell-likes
     XMQBz3IGsOaspAFk:
-      target: skill.apr
+      target: skill.appraise
       text: +[[2]] Racial to Appraise Items with Gems
     nlCoxtfbNtT1eQti:
       target: attack

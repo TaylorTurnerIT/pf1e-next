@@ -12,13 +12,13 @@ system:
       - Oracle
   contextNotes:
     Fh0MVzrZ6BrOrg06:
-      target: skill.sur
+      target: skill.survival
       text: +[[2]] bonus against fey.
     GH4ZbsKXrFc9XeYG:
-      target: skill.per
+      target: skill.perception
       text: +[[2]] bonus against fey.
     NIqf9NPiTS0IsnzL:
-      target: skill.sen
+      target: skill.senseMotive
       text: +[[2]] bonus against fey.
   description:
     value: >-

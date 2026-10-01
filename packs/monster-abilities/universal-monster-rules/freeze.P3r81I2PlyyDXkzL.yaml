@@ -10,7 +10,7 @@ system:
   abilityType: ex
   contextNotes:
     djRCgsQuqVeUJ8js:
-      target: skill.ste
+      target: skill.stealth
       text: Can take 20 to hide in plain sight as this kind of inanimate object.
   description:
     value: >-

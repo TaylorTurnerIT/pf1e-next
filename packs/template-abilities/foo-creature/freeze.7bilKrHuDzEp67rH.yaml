@@ -10,7 +10,7 @@ system:
   abilityType: ex
   contextNotes:
     PFeFAw4LDb70Kezj:
-      target: skill.ste
+      target: skill.stealth
       text: Can take 10 to hide in plain sight as a stone statue.
   description:
     value: >-

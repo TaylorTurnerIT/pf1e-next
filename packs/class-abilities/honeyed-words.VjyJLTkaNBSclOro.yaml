@@ -23,7 +23,7 @@ system:
       - Ninja
   contextNotes:
     kE9J5ZbtShWQkoZf:
-      target: skill.blf
+      target: skill.bluff
       text: 'Honeyed Words: roll two dice and take the better result.'
   description:
     value: >-

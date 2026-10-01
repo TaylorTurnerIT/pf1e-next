@@ -12,10 +12,10 @@ system:
       - Ninja
   contextNotes:
     JIJFTN1LaKXkLJGl:
-      target: skill.ste
+      target: skill.stealth
       text: No Trace +[[floor(@class.unlevel / 3)]]
     tTTXl8RYv8CTnJuO:
-      target: skill.dis
+      target: skill.disguise
       text: No Trace +[[floor(@class.unlevel / 3)]]
   description:
     value: >-

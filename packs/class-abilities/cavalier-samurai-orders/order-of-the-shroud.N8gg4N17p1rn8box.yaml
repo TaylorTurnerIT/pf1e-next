@@ -16,7 +16,7 @@ system:
     - knowledge.religion
   contextNotes:
     WK7Ic6oRmiFLxQAc:
-      target: skill.kre
+      target: skill.knowledge.religion
       text: >-
         [[if(@skills.klo.rank, max(1, floor(@class.level / 2)))]] haunts or
         undeads are involved.

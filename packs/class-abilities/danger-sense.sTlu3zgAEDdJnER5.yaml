@@ -19,7 +19,7 @@ system:
       target: ref
       text: +[[max(1, floor(@class.unlevel / 3))]] vs Traps
     hXKSwDCYMzKzvDwa:
-      target: skill.per
+      target: skill.perception
       text: +[[max(1, floor(@class.unlevel / 3))]] to avoid being surprised by a foe
   description:
     value: >-

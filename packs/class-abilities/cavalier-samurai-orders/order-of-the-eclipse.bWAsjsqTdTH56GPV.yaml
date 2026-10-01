@@ -15,7 +15,7 @@ system:
     - survival
   contextNotes:
     ftFdndP76gJIQRHG:
-      target: skill.per
+      target: skill.perception
       text: >-
         +[[max(1, floor(@class.level / 2)]] to detect invisible creatures or
         objects.

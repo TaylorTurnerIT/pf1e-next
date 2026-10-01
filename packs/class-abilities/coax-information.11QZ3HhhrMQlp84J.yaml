@@ -14,12 +14,12 @@ system:
       - Ninja
   contextNotes:
     dIxlpJN8Kx3cfyGk:
-      target: skill.dip
+      target: skill.diplomacy
       text: >-
         Coax Information: Diplomacy in place of Intimidate to force an opponent
         to act friendly toward her.
     wnzAf2fwvx4uQPE1:
-      target: skill.blf
+      target: skill.bluff
       text: >-
         Coax Information: Bluff in place of Intimidate to force an opponent to
         act friendly toward her.

@@ -1697,11 +1697,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: enc
       sources:
         - id: PZO1110
           pages: '254'
-      spellbook: wizard
       subschool:
         - charm
     type: spell
@@ -1771,12 +1771,12 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: ill
       showInCombat: true
       sources:
         - id: PZO1110
           pages: '256'
-      spellbook: wizard
       subschool:
         - pattern
     type: spell
@@ -1856,12 +1856,12 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: con
       showInCombat: true
       sources:
         - id: PZO1110
           pages: '291'
-      spellbook: wizard
       sr: false
       subschool:
         - creation
@@ -1938,12 +1938,12 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: enc
       showInCombat: true
       sources:
         - id: PZO1110
           pages: '344'
-      spellbook: wizard
       subschool:
         - compulsion
     type: spell
@@ -2011,11 +2011,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: evo
       sources:
         - id: PZO1110
           pages: '263'
-      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2090,11 +2090,11 @@ items:
       preparation:
         max: 2
         value: 2
+      profile: wizard
       school: ill
       sources:
         - id: PZO1110
           pages: '289'
-      spellbook: wizard
       sr: false
       subschool:
         - figment
@@ -2156,11 +2156,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: wizard
       school: trs
       sources:
         - id: PZO1110
           pages: '306'
-      spellbook: wizard
       sr: false
       uses:
         cost: '0'
@@ -2213,11 +2213,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: sl
       school: div
       sources:
         - id: PZO1110
           pages: '346'
-      spellbook: sl
       sr: false
     type: spell
   - _id: wrs2T5woLqRrFqeq
@@ -2284,11 +2284,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: sl
       school: evo
       sources:
         - id: PZO1110
           pages: '263'
-      spellbook: sl
       sr: false
     type: spell
   - _id: 1ounRIkcVkRe54w4
@@ -2361,11 +2361,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: sl
       school: ill
       sources:
         - id: PZO1110
           pages: '289'
-      spellbook: sl
       sr: false
       subschool:
         - figment
@@ -2435,11 +2435,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: sl
       school: uni
       sources:
         - id: PZO1110
           pages: '325'
-      spellbook: sl
       sr: false
     type: spell
   - _id: rRt3SxkzaVCVepWJ

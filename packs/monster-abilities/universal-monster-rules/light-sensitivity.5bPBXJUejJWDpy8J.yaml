@@ -10,7 +10,7 @@ system:
   abilityType: ex
   contextNotes:
     1dtrECo1aaR3YXp8:
-      target: skill.per
+      target: skill.perception
       text: '@Condition[dazzled] in bright sunlight'
     Vx1Okiv71ncW0YUo:
       target: attack

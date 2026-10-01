@@ -16,7 +16,7 @@ system:
       type: racial
   contextNotes:
     QMZvCWUiMJUu39Iq:
-      target: skill.swm
+      target: skill.swim
       text: Can Take 10 even if distracted or endangered.
   description:
     instructions: <p>Set item level to caster level.</p>

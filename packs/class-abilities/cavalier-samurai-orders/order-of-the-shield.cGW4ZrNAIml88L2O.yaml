@@ -16,7 +16,7 @@ system:
     - knowledge.local
   contextNotes:
     pXPs1z6cFxU5B0jl:
-      target: skill.hea
+      target: skill.heal
       text: +[[max(1, floor(@class.level / 2)]] when used on other creatures.
   description:
     value: >-

@@ -8,7 +8,7 @@ name: Run
 system:
   contextNotes:
     TJupP8BOKm9NaPJJ:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[4]] to jump after a running start
   description:
     summary: Run at 5 times your normal speed

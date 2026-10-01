@@ -12,7 +12,7 @@ name: Hypnotist’s locket (locket)
 system:
   contextNotes:
     mw80UC9GG3GpBXuq:
-      target: skill.dip
+      target: skill.diplomacy
       text: +2 circumstance bonus for the hypnotism occult skill unlock.
   description:
     unidentified: >-

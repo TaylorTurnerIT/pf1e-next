@@ -9,7 +9,7 @@ name: Wading boots
 system:
   contextNotes:
     SEm88FCng1LmH8bQ:
-      target: skill.pro
+      target: skill.profession
       text: +[[1]] circumstance bonus while fishing in shallow water.
   description:
     unidentified: >-

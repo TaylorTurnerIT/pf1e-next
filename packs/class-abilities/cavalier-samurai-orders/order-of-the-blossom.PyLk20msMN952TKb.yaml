@@ -16,7 +16,7 @@ system:
     - knowledge.nature
   contextNotes:
     ZXtspRvUAjFVvehT:
-      target: skill.blf
+      target: skill.bluff
       text: +[[max(1, floor(@class.level / 2))]] to feint in combat
   description:
     value: >-

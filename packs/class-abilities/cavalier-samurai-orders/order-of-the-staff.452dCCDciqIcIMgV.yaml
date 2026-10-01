@@ -16,12 +16,12 @@ system:
     - knowledge.nature
   contextNotes:
     ZRGPviTkljFHrKDD:
-      target: skill.kar
+      target: skill.knowledge.arcana
       text: >-
         +[[max(1, floor(@class.level / 2)]] to identify spells cast by arcane
         spellcasters
     xnggYwhWwUIIv7CY:
-      target: skill.kna
+      target: skill.knowledge.nature
       text: >-
         +[[max(1, floor(@class.level / 2)]] to identify spells cast by divine
         spellcasters

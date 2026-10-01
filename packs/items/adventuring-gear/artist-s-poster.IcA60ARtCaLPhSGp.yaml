@@ -9,7 +9,7 @@ name: Artist's Poster
 system:
   contextNotes:
     J3vxpzVKTd0i2x6a:
-      target: skill.dip
+      target: skill.diplomacy
       text: +[[1]] Circumstance to gather information about the poster's subject
   description:
     unidentified: >-

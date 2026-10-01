@@ -30,7 +30,7 @@ system:
       type: racial
   contextNotes:
     zfJXjKCa3gDbkcYP:
-      target: skill.ste
+      target: skill.stealth
       text: +[[4]] Racial in Forests
   creatureSubtypes:
     - leshy

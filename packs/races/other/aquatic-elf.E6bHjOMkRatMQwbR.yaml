@@ -32,7 +32,7 @@ system:
     - swim
   contextNotes:
     Gf39fCSGLBKXFP1Z:
-      target: skill.spl
+      target: skill.spellcraft
       text: +[[2]] to Identify Magic Items
     Yr9hmiatyqsci5iY:
       target: allSavingThrows

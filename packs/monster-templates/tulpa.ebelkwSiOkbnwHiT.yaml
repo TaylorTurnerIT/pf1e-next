@@ -29,19 +29,19 @@ system:
       type: untyped
   contextNotes:
     EiM4vxxLIwIGEnhC:
-      target: skill.sen
+      target: skill.senseMotive
       text: +[[8]] racial vs their creator
     I0ZH9gjfMrJzZT4o:
-      target: skill.int
+      target: skill.intimidate
       text: +[[8]] racial vs their creator
     cm5h1XR9qinESpxt:
-      target: skill.dip
+      target: skill.diplomacy
       text: +[[8]] racial vs their creator
     mjjwYnj80QXCp9y1:
       target: allSavingThrows
       text: +[[4]] to resist mind-affecting effects
     yqCxe42xbuFcwgsw:
-      target: skill.blf
+      target: skill.bluff
       text: +[[8]] racial vs their creator
   crOffset: '2'
   creatureSubtypes:

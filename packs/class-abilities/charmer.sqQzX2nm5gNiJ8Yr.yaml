@@ -23,7 +23,7 @@ system:
       - Ninja
   contextNotes:
     Co1DLsNBiQochhR4:
-      target: skill.dip
+      target: skill.diplomacy
       text: 'Charmer: roll two dice and take the better result.'
   description:
     value: >-

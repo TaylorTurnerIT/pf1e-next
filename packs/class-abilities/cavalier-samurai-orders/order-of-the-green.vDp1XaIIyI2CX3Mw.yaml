@@ -16,7 +16,7 @@ system:
     - survival
   contextNotes:
     FzZAxGlM7Bm7p2Hm:
-      target: skill.sur
+      target: skill.survival
       text: >-
         +[[max(1, floor(@class.level / 2)]] to track foes of the aberration or
         undead type

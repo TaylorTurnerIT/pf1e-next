@@ -16,7 +16,7 @@ system:
     - perception
   contextNotes:
     tzntmL9spey91KMa:
-      target: skill.sur
+      target: skill.survival
       text: >-
         +[[max(1, floor(@class.level / 2))]] to find food and water for herself
         and her mount.

@@ -13,7 +13,7 @@ system:
       - Samurai
   contextNotes:
     vPlEA1eH7nqbQZth:
-      target: skill.int
+      target: skill.intimidate
       text: +[[floor(@class.level / 2)]] to demoralize
   description:
     value: >-

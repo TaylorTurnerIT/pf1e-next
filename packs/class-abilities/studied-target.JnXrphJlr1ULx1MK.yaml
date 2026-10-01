@@ -29,7 +29,7 @@ system:
       target: skill.knowledge
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     P9gsBWMyeOf4sj9A:
-      target: skill.sur
+      target: skill.survival
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     QvFROFOZwUFTDHM1:
       target: rangedWeapon
@@ -37,10 +37,10 @@ system:
         +[[floor(@class.unlevel / 5) + 1]] to attack and damage against studied
         target
     o2F4S0QVnhOz1r4N:
-      target: skill.blf
+      target: skill.bluff
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
     p2XhHQBSZtCA9XwX:
-      target: skill.per
+      target: skill.perception
       text: +[[floor(@class.unlevel / 5) + 1]] against studied target
   description:
     value: >-

@@ -15,7 +15,7 @@ system:
       type: sacred
   contextNotes:
     fLtdPVBZWRY6kWxA:
-      target: skill.sur
+      target: skill.survival
       text: Full speed while traveling through the wilderness or while tracking.
   description:
     instructions: <p>Set item level to caster level.</p>

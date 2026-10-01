@@ -9,7 +9,7 @@ name: Hypnotist’s locket (pocket watch)
 system:
   contextNotes:
     Ab93wJFnAJehYLc9:
-      target: skill.dip
+      target: skill.diplomacy
       text: +2 circumstance bonus for the hypnotism occult skill unlock.
   description:
     unidentified: >-

@@ -20,7 +20,7 @@ system:
       target: allSavingThrows
       text: Immune to effects that impedes movement.
     z7IjFIPc83E3PGeq:
-      target: skill.esc
+      target: skill.escapeArtist
       text: Automatically succeeds to escape a grapple or pin.
   description:
     instructions: <p>Set item level to caster level.</p>

@@ -1418,11 +1418,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: cleric
       school: enc
       sources:
         - id: PZO1110
           pages: '249'
-      spellbook: cleric
       subschool:
         - compulsion
     type: spell
@@ -1501,11 +1501,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: cleric
       school: enc
       sources:
         - id: PZO1110
           pages: '256'
-      spellbook: cleric
       subschool:
         - compulsion
     type: spell
@@ -1613,11 +1613,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: cleric
       school: con
       sources:
         - id: PZO1110
           pages: '263'
-      spellbook: cleric
       subschool:
         - healing
     type: spell
@@ -1681,11 +1681,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: cleric
       school: div
       sources:
         - id: PZO1110
           pages: '292'
-      spellbook: cleric
       uses:
         cost: '0'
     type: spell
@@ -1759,11 +1759,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: cleric
       school: abj
       sources:
         - id: PZO1110
           pages: '334'
-      spellbook: cleric
       uses:
         cost: '0'
     type: spell
@@ -1818,11 +1818,11 @@ items:
       preparation:
         max: 1
         value: 1
+      profile: cleric
       school: trs
       sources:
         - id: PZO1110
           pages: '365'
-      spellbook: cleric
       uses:
         cost: '0'
     type: spell

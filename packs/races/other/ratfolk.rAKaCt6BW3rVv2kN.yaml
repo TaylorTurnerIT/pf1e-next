@@ -35,7 +35,7 @@ system:
       type: racial
   contextNotes:
     uRn6axOUD4eREzjV:
-      target: skill.han
+      target: skill.handleAnimal
       text: +[[4]] to Influence Rodents
   creatureSubtypes:
     - ratfolk

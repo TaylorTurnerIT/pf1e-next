@@ -16,7 +16,7 @@ system:
     - knowledge.nobility
   contextNotes:
     VPWjBx0Uor2sn5Gt:
-      target: skill.dip
+      target: skill.diplomacy
       text: >-
         +[[max(1, floor(@class.level / 2))]] to mediate a dispute between two
         parties that do not include him

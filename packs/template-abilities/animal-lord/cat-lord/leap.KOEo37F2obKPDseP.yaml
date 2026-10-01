@@ -10,10 +10,10 @@ system:
   abilityType: ex
   contextNotes:
     1hD3O5y8wEvTvXho:
-      target: skill.acr
+      target: skill.acrobatics
       text: Always treated as if had a running start when jumping.
     7WaQCIRTKFuHebNV:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[floor(@attributes.hd.total / 2)]] to jump.
   description:
     value: >-

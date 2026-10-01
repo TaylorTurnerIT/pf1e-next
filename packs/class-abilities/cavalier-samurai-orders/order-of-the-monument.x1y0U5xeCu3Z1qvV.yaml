@@ -16,12 +16,12 @@ system:
     - knowledge.religion
   contextNotes:
     J1EPj2ilytfKMVhB:
-      target: skill.klo
+      target: skill.knowledge.local
       text: >-
         [[if(@skills.klo.rank, max(1, floor(@class.level / 2)))]] the check
         involves his chosen settlement
     ktawDeAaWK8y0mDx:
-      target: skill.kre
+      target: skill.knowledge.religion
       text: >-
         [[if(@skills.kre.rank, max(1, floor(@class.level / 2)))]] if the check
         involves a faith with a significant presence in his chosen settlement.

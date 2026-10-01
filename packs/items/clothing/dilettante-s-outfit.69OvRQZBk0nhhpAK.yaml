@@ -15,7 +15,7 @@ system:
         value: leather
   contextNotes:
     7f3t3jE4EIwqVbO6:
-      target: skill.slt
+      target: skill.sleightOfHand
       text: +[[2]] circumstance to conceal a small object on your body
   description:
     unidentified: >-

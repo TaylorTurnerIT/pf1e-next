@@ -16,7 +16,7 @@ system:
     - perception
   contextNotes:
     TnBRtfhcQMfbtmUK:
-      target: skill.kge
+      target: skill.knowledge.geography
       text: >-
         +[[max(1, floor(@class.level / 2)]] if check involves finding an
         underwater location

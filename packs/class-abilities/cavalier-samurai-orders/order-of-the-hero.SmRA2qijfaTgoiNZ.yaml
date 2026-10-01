@@ -15,34 +15,34 @@ system:
     - knowledge.nature
   contextNotes:
     4ABy3QIlypTcruCb:
-      target: skill.kpl
+      target: skill.knowledge.planes
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     DhaTbfIGopDzyHga:
-      target: skill.ken
+      target: skill.knowledge.engineering
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     EOpCsZDsLqPhiWp3:
-      target: skill.kna
+      target: skill.knowledge.nature
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     G9PR8SNczH9gk4OQ:
-      target: skill.kge
+      target: skill.knowledge.geography
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     H3Zw57fCYm9jgUlG:
-      target: skill.kre
+      target: skill.knowledge.religion
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     JjyTkZOOT8IeS6qY:
-      target: skill.khi
+      target: skill.knowledge.history
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     bYeSNbYe3q6XYaA9:
-      target: skill.klo
+      target: skill.knowledge.local
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     dTrq8D93p8fhWeEM:
-      target: skill.kar
+      target: skill.knowledge.arcana
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     iTZgdVL4tjVkbNxe:
-      target: skill.kdu
+      target: skill.knowledge.dungeoneering
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
     jv5nRuea3RD4jD58:
-      target: skill.kno
+      target: skill.knowledge.nobility
       text: +[[max(1, floor(@class.level / 2)]] to identify a monster
   description:
     value: >-

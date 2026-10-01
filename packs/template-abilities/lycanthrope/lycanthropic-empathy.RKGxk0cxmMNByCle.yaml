@@ -9,12 +9,12 @@ name: Lycanthropic Empathy
 system:
   contextNotes:
     aIxijXAlsieYHDC2:
-      target: skill.dip
+      target: skill.diplomacy
       text: >-
         +[[4]] to alter animal's attitude when afflicted and in animal or hybrid
         form.
     jntFDt2rc8MtXeaD:
-      target: skill.dip
+      target: skill.diplomacy
       text: +[[4]] to alter animal's attitude when not afflicted.
   description:
     value: >-

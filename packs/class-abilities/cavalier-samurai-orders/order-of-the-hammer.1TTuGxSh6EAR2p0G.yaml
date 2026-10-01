@@ -51,7 +51,7 @@ system:
     - knowledge.local
   contextNotes:
     C2mQAHGaRxUPu9Ly:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[@abilities.str.mod + max(1, floor(@class.level / 2)]] to jump
   description:
     value: >-

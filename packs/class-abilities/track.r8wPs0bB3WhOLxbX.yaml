@@ -16,7 +16,7 @@ system:
       - Slayer
   contextNotes:
     Qw42GVgB5ETwjSiM:
-      target: skill.sur
+      target: skill.survival
       text: +[[max(1, floor(@class.unlevel / 2))]] to follow tracks
   description:
     value: >-

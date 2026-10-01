@@ -10,7 +10,7 @@ system:
   abilityType: ex
   contextNotes:
     RwTJEwzCDhMphD07:
-      target: skill.dip
+      target: skill.diplomacy
       text: >-
         +[[4]] racial bonus to alter creature attitude if the vermin form is
         related.

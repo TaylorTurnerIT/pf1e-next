@@ -15,7 +15,7 @@ system:
         value: leather
   contextNotes:
     V0bz1VZSAQVsngC1:
-      target: skill.slt
+      target: skill.sleightOfHand
       text: +[[2]] to hide small items on your body.
   description:
     unidentified: >-

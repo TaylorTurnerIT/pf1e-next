@@ -18,7 +18,7 @@ system:
       type: untyped
   contextNotes:
     UDhPnCvNq5BYV2AB:
-      target: skill.spl
+      target: skill.spellcraft
       text: +4 insight bonus to identify magic items permanently
   description:
     value: >-

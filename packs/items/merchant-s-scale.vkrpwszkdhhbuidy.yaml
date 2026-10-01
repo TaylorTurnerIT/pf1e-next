@@ -8,7 +8,7 @@ name: Merchant's Scale
 system:
   contextNotes:
     L4YZTFb9j0PhmIoH:
-      target: skill.apr
+      target: skill.appraise
       text: +2 circumstance bonus involving items that are valued by weight.
   description:
     unidentified: >-

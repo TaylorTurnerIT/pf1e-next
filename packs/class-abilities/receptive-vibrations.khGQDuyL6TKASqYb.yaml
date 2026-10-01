@@ -12,7 +12,7 @@ system:
       - Wizard
   contextNotes:
     Eaze34vwsGyLeWBq:
-      target: skill.per
+      target: skill.perception
       text: +[[floor(@class.unlevel / 2)]] bonus to avoid being surprised.
   description:
     value: >-

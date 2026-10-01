@@ -12,12 +12,12 @@ system:
       - Oracle
   contextNotes:
     cS1KWSvlLg6ndpa6:
-      target: skill.sen
+      target: skill.senseMotive
       text: >-
         +[[2 + if(gte(@class.unlevel, 10), 2)]] against spirit creatures, such
         as outsiders, fey, and incorporeal undead.
     vngXirMPNzAM1qKB:
-      target: skill.per
+      target: skill.perception
       text: >-
         +[[2 + if(gte(@class.unlevel, 10), 2)]] against spirit creatures, such
         as outsiders, fey, and incorporeal undead.

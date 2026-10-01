@@ -15,7 +15,7 @@ system:
       type: competence
   contextNotes:
     7Gp3ueeojTYEBVxi:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[4 + floor((@item.level - 1) / 7) * 2]] to jump
   description:
     instructions: <p>Set item level to class level.</p>

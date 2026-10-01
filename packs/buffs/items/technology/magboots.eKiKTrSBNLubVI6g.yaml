@@ -9,7 +9,7 @@ name: Magboots
 system:
   contextNotes:
     fD2xKIkVxWfROxrC:
-      target: skill.clm
+      target: skill.climb
       text: +[[10]] circumstance bonus while climbing scaling metal surfaces.
   description:
     value: >-

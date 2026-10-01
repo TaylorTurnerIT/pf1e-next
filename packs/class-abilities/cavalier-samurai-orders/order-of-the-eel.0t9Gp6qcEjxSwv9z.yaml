@@ -16,7 +16,7 @@ system:
     - perception
   contextNotes:
     lCXjFxYdVPtkG01o:
-      target: skill.dip
+      target: skill.diplomacy
       text: >-
         +[[max(1, floor(@class.level / 2)]] to negotiate the terms of an
         agreement.

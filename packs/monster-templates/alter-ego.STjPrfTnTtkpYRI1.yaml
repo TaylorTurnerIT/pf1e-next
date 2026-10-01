@@ -27,7 +27,7 @@ system:
       type: untyped
   contextNotes:
     Mek6NsPlriekFcQm:
-      target: skill.dis
+      target: skill.disguise
       text: +[[4]] to appear as its progenitor
   creatureTypes:
     - construct

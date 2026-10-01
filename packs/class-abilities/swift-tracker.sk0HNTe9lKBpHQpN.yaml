@@ -14,7 +14,7 @@ system:
       - Slayer
   contextNotes:
     tNcSl3otF51sWLhE:
-      target: skill.sur
+      target: skill.survival
       text: >-
         No penalty to following tracks at your base speed and only -10 when
         using up to twice your normal speed.

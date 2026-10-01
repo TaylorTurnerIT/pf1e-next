@@ -21,7 +21,7 @@ system:
       type: untyped
   contextNotes:
     eI6IuDTJmkBD72Py:
-      target: skill.blf
+      target: skill.bluff
       text: >-
         When the AI attempts a Sense Motive check to see through a Bluff, it
         rolls twice and takes the higher result

@@ -22,10 +22,10 @@ system:
     - fly
   contextNotes:
     2LykE8uRFZ1Y6tMj:
-      target: skill.per
+      target: skill.perception
       text: +[[2]] Racial at Night
     B7cqHZQ2Nv6Eyg2O:
-      target: skill.ste
+      target: skill.stealth
       text: +[[2]] Racial at Night
     n6ge1afwJH3spBLH:
       target: allSavingThrows

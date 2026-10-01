@@ -19,7 +19,7 @@ system:
       type: untyped
   contextNotes:
     P7PRWSVKUwZV7tP5:
-      target: skill.per
+      target: skill.perception
       text: +[[2]] morale bonus when exploring a new location underwater
     V1E0cnlnIU391xjY:
       target: init

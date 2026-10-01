@@ -16,7 +16,7 @@ system:
     - knowledge.religion
   contextNotes:
     PlbIDDeAmd1WrOEb:
-      target: skill.sen
+      target: skill.senseMotive
       text: +[[max(1, floor(@class.level / 2)]] competence to oppose a Bluff checks
   description:
     value: >-

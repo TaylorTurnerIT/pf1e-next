@@ -16,7 +16,7 @@ system:
     - linguistics
   contextNotes:
     NJlMzEa7DxlE2BCB:
-      target: skill.blf
+      target: skill.bluff
       text: >-
         +[[max(1, floor(@class.level / 2)]] competence to conceal information
         about his sworn charge

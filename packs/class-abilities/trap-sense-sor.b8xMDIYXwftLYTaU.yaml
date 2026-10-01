@@ -14,7 +14,7 @@ system:
       target: ac
       text: +[[min(5, 1 + floor((@class.level - 3) / 4))]] dodge vs traps
     RGbQqXdSobtbsxwG:
-      target: skill.per
+      target: skill.perception
       text: +[[2]] to notice traps
     tY8DdmWzdhBdMPk7:
       target: ref

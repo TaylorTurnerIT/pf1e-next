@@ -16,7 +16,7 @@ system:
     - knowledge.nobility
   contextNotes:
     KQteMwUzOH3GiIgX:
-      target: skill.kno
+      target: skill.knowledge.nobility
       text: >-
         [[if(@skills.kno.rank, max(1, floor(@class.level / 2)))]] if the check
         involves his sovereign.

@@ -12,13 +12,13 @@ system:
       - Vigilante
   contextNotes:
     C27ehT7lXuoddbTi:
-      target: skill.sur
+      target: skill.survival
       text: +4 compentence bonus in in environmental weapon terrain
     TyHUFiyKTxCU7xge:
-      target: skill.per
+      target: skill.perception
       text: +4 compentence bonus in in environmental weapon terrain
     aVYKl2LaOGYoMKBa:
-      target: skill.ste
+      target: skill.stealth
       text: +4 compentence bonus in in environmental weapon terrain
   description:
     value: >-

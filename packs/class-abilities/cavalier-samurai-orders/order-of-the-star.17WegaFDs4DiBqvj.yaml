@@ -16,7 +16,7 @@ system:
     - knowledge.religion
   contextNotes:
     hT8HuSNC6EVAbW7L:
-      target: skill.kre
+      target: skill.knowledge.religion
       text: +[[max(1, floor(@class.level / 2)]] if check involves his chosen faith
   description:
     value: >-

@@ -9,7 +9,7 @@ name: Jump
 system:
   contextNotes:
     K2QfG4KuJBShLjtc:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[clamp((floor((@item.level + 3) / 4) * 10), 10, 30)]] to Jump.
   description:
     instructions: <p>Set item level to caster level.</p>

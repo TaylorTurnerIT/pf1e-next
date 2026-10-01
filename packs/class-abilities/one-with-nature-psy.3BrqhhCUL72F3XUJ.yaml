@@ -18,7 +18,7 @@ system:
       type: insight
   contextNotes:
     pZvYD2wyttVJXF42:
-      target: skill.kna
+      target: skill.knowledge.nature
       text: >-
         +2 to identify a matching animal or plant creature within the area of
         effect of detect animals or plants

@@ -27,7 +27,7 @@ system:
     - Armored Coat
   contextNotes:
     jGkU1Ptcg6F2BZhK:
-      target: skill.ste
+      target: skill.stealth
       text: +[[2]] in snowy environments
   description:
     unidentified: >-

@@ -25,10 +25,10 @@ system:
       target: allSavingThrows
       text: +[[2]] Racial vs. Illusions
     ERXvLChReekGPIcC:
-      target: skill.ste
+      target: skill.stealth
       text: +[[2]] Racial to Stealth in Dim Light or Darkness
     hv5NuQfTjO5ahry6:
-      target: skill.per
+      target: skill.perception
       text: +[[2]] Racial to Perception in Dim Light or Darkness
   creatureSubtypes:
     - Strix

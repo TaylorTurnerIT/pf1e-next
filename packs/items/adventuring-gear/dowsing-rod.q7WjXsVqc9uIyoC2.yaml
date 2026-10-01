@@ -9,7 +9,7 @@ name: Dowsing Rod
 system:
   contextNotes:
     5uMJ8pFKlVCTM487:
-      target: skill.sur
+      target: skill.survival
       text: +[[2]] Circumstance on Occult Skill Unlocks
   description:
     unidentified: >-

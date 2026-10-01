@@ -15,7 +15,7 @@ system:
       target: attack
       text: Enemies count as concealed (20% miss chance)
     tOgsNr7WX5Rv6Rto:
-      target: skill.per
+      target: skill.perception
       text: -[[4]] penalty on vision-based checks.
   description:
     unidentified: >-

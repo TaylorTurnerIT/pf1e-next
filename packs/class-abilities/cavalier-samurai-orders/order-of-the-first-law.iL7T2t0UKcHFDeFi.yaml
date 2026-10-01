@@ -16,7 +16,7 @@ system:
     - knowledge.religion
   contextNotes:
     fkAYuxxKrTTqCpJo:
-      target: skill.kre
+      target: skill.knowledge.religion
       text: >-
         [[if(@skills.kre.rank, max(1, floor(@class.level / 2)))]] when making
         checks to identify members of religious faiths or religious

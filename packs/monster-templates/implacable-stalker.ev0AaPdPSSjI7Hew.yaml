@@ -34,7 +34,7 @@ system:
       type: racial
   contextNotes:
     6yAuUbSqaLxKrp1b:
-      target: skill.sur
+      target: skill.survival
       text: +[[6]] Racial to Follow Tracks
   crOffset: '2'
   description:

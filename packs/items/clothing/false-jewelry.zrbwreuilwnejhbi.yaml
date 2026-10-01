@@ -9,7 +9,7 @@ name: False Jewelry
 system:
   contextNotes:
     n8TZlAAQ5PeJr8dw:
-      target: skill.slt
+      target: skill.sleightOfHand
       text: +[[8]] to hide a tiny object on your person
   description:
     unidentified: >-

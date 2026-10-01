@@ -24,7 +24,7 @@ items:
         - swim
       contextNotes:
         B6VFoDNTPUdZ7vBU:
-          target: skill.sur
+          target: skill.survival
           text: +[[4]] when tracking by scent.
       description:
         value: >-

@@ -12,10 +12,10 @@ system:
     - acrobatics
   contextNotes:
     U23hndNQxZskWGKn:
-      target: skill.acr
+      target: skill.acrobatics
       text: Always count as running.
     a8mdpWIY69sdBaPh:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[10]] when jumping.
   description:
     value: >-

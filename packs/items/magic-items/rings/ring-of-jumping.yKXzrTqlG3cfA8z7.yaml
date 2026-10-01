@@ -12,7 +12,7 @@ system:
   cl: 2
   contextNotes:
     sXn8q8lsdffDp3V9:
-      target: skill.acr
+      target: skill.acrobatics
       text: +[[5]] competence bonus on checks to make high or long jumps
   creation:
     cost:

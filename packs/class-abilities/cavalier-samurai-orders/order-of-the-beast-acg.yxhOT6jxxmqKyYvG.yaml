@@ -16,7 +16,7 @@ system:
     - survival
   contextNotes:
     5RVtxHd0Kk3RlkW5:
-      target: skill.sur
+      target: skill.survival
       text: +[[max(1, floor(@class.level / 2))]] to follow tracks
   description:
     value: >-
