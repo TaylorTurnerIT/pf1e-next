@@ -108,9 +108,22 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
     // Migrate the Owned Item
     try {
       const _itemOps = await _items.migrate(item, { commit: false, legacy, prune, reservedIds, _dryRun: false });
+      if (!_itemOps?.length) continue;
 
-      if (_itemOps?.length) {
-        itemOps.push(..._itemOps);
+      // Merge updates into single op if possible
+      for (const op of _itemOps) {
+        const prev = itemOps
+          .findLast((pop) => pop.action === op.action && pop.documentName === op.documentName && pop.parent === op.parent && pop.pack === op.pack);
+
+        if (prev && ["update", "create"].includes(prev.action)) {
+          const { action, documentName, pack, parent, updates, data, ...rest } = op;
+          if (updates) prev.updates.push(...updates);
+          if (data) prev.data.push(...data);
+          foundry.utils.mergeObject(prev, rest);
+        }
+        else {
+          itemOps.push(op);
+        }
       }
     }
     catch (err) {
