@@ -198,12 +198,16 @@ function _migrateConditionals(action, updateData, options) {
   if (foundry.utils.isEmpty(action.conditionals)) return;
 
   for (const [condId, cond] of Object.entries(action.conditionals)) {
-    foundry.utils.setProperty(updateData, `conditionals.${condId}._id`, condId);
+    if (cond._id !== condId) {
+      foundry.utils.setProperty(updateData, `conditionals.${condId}._id`, condId);
+    }
 
     if (!cond.modifiers) continue;
 
     for (const [modId, mod] of Object.entries(cond.modifiers)) {
-      foundry.utils.setProperty(updateData, `conditionals.${condId}.modifiers.${modId}._id`, modId);
+      if (modId !== mod._id) {
+        foundry.utils.setProperty(updateData, `conditionals.${condId}.modifiers.${modId}._id`, modId);
+      }
 
       const modUpdate = _migrateConditionalModifier(mod);
       if (modUpdate) {
