@@ -1350,6 +1350,8 @@ export class ActionUse {
 
     // Determine size (in feet)
     let distance = RollPF.safeRollSync(mt.size, this.rollData).total;
+    if (distance <= 0) throw new Error(`Area template size is invalid: ${distance}`);
+
     // Apply system of units conversion and convert to pixels
     distance = pf1.utils.convertDistance(distance)[0] * canvas.dimensions.distancePixels;
 
