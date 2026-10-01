@@ -785,26 +785,42 @@ export async function onHealth(event, target) {
 
   // Generate card
   if (card) {
+    const makeMessage = (roll) => {
+      return {
+        speaker: speakerData,
+        type: "damage",
+        rolls: [roll],
+        // TODO: Make card flavor better
+        sound: CONFIG.sounds.dice,
+        system: {
+          healing: command === "heal",
+        },
+      };
+    };
+
+    const msgs = [];
+
     // For speaker
     if (actors.size === 0) {
-      // TODO: Make card flavor better
-      pf1.chat.command(command, formula, undefined, {
-        rollData,
-        speaker: speakerData,
-      });
+      const roll = await new pf1.dice.DamageRoll(formula, rollData).evaluate();
+      const msg = makeMessage(roll);
+      msgs.push(msg);
     }
     // For selected actors
     else {
       for (const actor of actors) {
-        // Roll card
+        const _rollData = targetRollData ? actor.getRollData() : rollData;
+        const roll = await new pf1.dice.DamageRoll(formula, _rollData).evaluate();
+
+        const msg = makeMessage(roll);
+
         const tname = actor.token?.name ?? actor.name;
-        pf1.chat.command(command, formula, _loc("PF1.EnrichedText.Subject", { name: tname }), {
-          rollData: targetRollData ? actor.getRollData() : rollData,
-          speaker: speakerData,
-        });
+        msg.flavor = _loc("PF1.EnrichedText.Subject", { name: tname });
+
+        msgs.push(msg);
       }
     }
-    return;
+    return ChatMessage.create(msgs);
   }
 
   const isHeal = command === "heal";
