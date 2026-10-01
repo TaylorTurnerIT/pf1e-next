@@ -205,13 +205,13 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       system: {
         identifier: key,
         class: source.class,
-        classOffset: source.autoSpellLevelCalculationFormula ?? source.cl?.offsetFormula, // TODO: Remove second part, it's temporary refactor data
+        classOffset: source.autoSpellLevelCalculationFormula,
         scale: source.casterType,
         ability: source.ability,
         kind: source.kind,
-        type: source.spellPreparationMode ?? source.mode, // TODO: remove source.mode
+        type: source.spellPreparationMode,
         asf: {
-          enabled: source.arcaneSpellFailure ?? source.asf ?? true, // TODO: remove source.asf
+          enabled: source.arcaneSpellFailure ?? true,
         },
         cantrips: {
           enabled: source.hasCantrips ?? true,
@@ -230,7 +230,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
         slots: {
           auto: source.autoSpellLevelCalculation ?? true,
           ability: {
-            auto: source.autoSpellLevels ?? source.abilityScoreBonusSlots ?? true, // TODO: Remove source.abilityScoreBonusSlots
+            auto: source.autoSpellLevels ?? true,
             formula: source.spellSlotAbilityBonusFormula,
           },
           domain: {
@@ -246,17 +246,15 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
           maxFormula: source.spellPoints?.maxFormula,
           restore: source.spellPoints?.restoreFormula,
         },
-        levels: source.spells
-          ? Object.fromEntries(Object.entries(source.spells)
-              .map(([key, levelData]) => {
-                return [parseInt(/\d+/.exec(key)[0]), {
-                  ...levelData,
-                  castsFormula: levelData?.castPerDayOffsetFormula,
-                  preparedFormula: levelData?.preparedOffsetFormula,
-                }];
-              }),
-            )
-          : source.levels, // TODO: Remove source.levels,
+        levels: Object.fromEntries(Object.entries(source.spells ?? {})
+          .map(([key, levelData]) => {
+            return [parseInt(/\d+/.exec(key)[0]), {
+              ...levelData,
+              castsFormula: levelData?.castPerDayOffsetFormula,
+              preparedFormula: levelData?.preparedOffsetFormula,
+            }];
+          }),
+        ),
       },
     };
 
