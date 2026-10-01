@@ -459,10 +459,10 @@ function _migrateMaterials(itemData, systemUpdate) {
       // Since PF1 v10.3
       if (addons.includes(tg)) {
         addons = addons.filter((ma) => ma !== tg);
-        foundry.utils.setProperty(systemUpdate, `system.${materialPath}.addon`, addons);
+        foundry.utils.setProperty(systemUpdate, `${materialPath}.addon`, addons);
 
         if (!itemData.system.material?.normal?.value) {
-          foundry.utils.setProperty(systemUpdate, `system.${materialPath}.normal.value`, tg);
+          foundry.utils.setProperty(systemUpdate, `${materialPath}.normal.value`, tg);
         }
       }
     }
@@ -499,7 +499,7 @@ function _migrateDefaultAmmo(itemData, systemUpdate, itemUpdate) {
   if (ammoId === undefined) return;
 
   if (!itemData.system?.ammo?.default) {
-    foundry.utils.setProperty(systemUpdate, "system.ammo.default", ammoId);
+    foundry.utils.setProperty(systemUpdate, "ammo.default", ammoId);
   }
   foundry.utils.setProperty(itemUpdate, "flags.pf1.defaultAmmo", _del);
 }
@@ -611,11 +611,7 @@ function _migrateProficiencies(itemData, systemUpdate) {
 
   const oldKeys = new Set(Object.keys(wprofmap));
   if (wprof.some((p) => oldKeys.has(p))) {
-    foundry.utils.setProperty(
-      systemUpdate,
-      "system.weaponProf",
-      wprof.map((p) => wprofmap[p] || p),
-    );
+    foundry.utils.setProperty(systemUpdate, "weaponProf", wprof.map((p) => wprofmap[p] || p));
   }
 }
 
@@ -674,7 +670,7 @@ function _migrateContextNotes(itemData, systemUpdate, { legacy = false } = {}) {
     if (target.startsWith("skill.")) {
       if (note.target.includes(".subSkills.")) {
         const newTarget = note.target.replace(".subSkills.", ".");
-        foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.target`, newTarget);
+        foundry.utils.setProperty(systemUpdate, `contextNotes.${key}.target`, newTarget);
         target = newTarget;
       }
 
@@ -684,7 +680,7 @@ function _migrateContextNotes(itemData, systemUpdate, { legacy = false } = {}) {
         const oldId = parts.join(".");
         const newId = pf1.utils.compat.getSkillId(oldId, { warn: false });
         if (oldId !== newId) {
-          foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.target`, [prefix, newId].join("."));
+          foundry.utils.setProperty(systemUpdate, `contextNotes.${key}.target`, [prefix, newId].join("."));
         }
       }
     }
@@ -693,7 +689,7 @@ function _migrateContextNotes(itemData, systemUpdate, { legacy = false } = {}) {
     if (legacy && note.text?.includes("@skill.")) {
       const newText = pf1.utils.compat.replaceSkillPaths(note.text);
       if (newText !== note.text) {
-        foundry.utils.setProperty(systemUpdate, `system.contextNotes.${key}.text`, newText);
+        foundry.utils.setProperty(systemUpdate, `contextNotes.${key}.text`, newText);
       }
     }
   }

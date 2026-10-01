@@ -273,8 +273,6 @@ export class ClassModel extends BaseItemModel {
 
     this.tags ??= [];
     this.sources ??= [];
-    this.contextNotes ??= [];
-    this.scriptCalls ??= [];
     this.changes ??= [];
     this.languages ??= [];
     this.weaponProf ??= [];
