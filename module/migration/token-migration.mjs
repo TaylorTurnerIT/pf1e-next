@@ -56,7 +56,7 @@ export async function migrate(token, { marker = true } = {}) {
 
   if (foundry.utils.isEmpty(updateData)) return null;
 
-  if (marker) setMigratedVersion(updateData);
+  if (marker && token.flags?.pf1?.migration !== game.system.version) setMigratedVersion(updateData);
 
   return token.update(updateData, contextMarker());
 }

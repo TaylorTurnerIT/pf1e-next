@@ -47,7 +47,7 @@ export async function migrate(item, { commit = true, legacy, prune = false, mark
 
   if (!foundry.utils.isEmpty(itemUpdate)) {
     itemUpdate._id = item.id;
-    if (marker) setMigratedVersion(itemUpdate);
+    if (marker && item.flags?.pf1?.migration !== game.system.version) setMigratedVersion(updateData);
 
     operations.unshift({
       action: "update",
@@ -152,12 +152,18 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
     // TODO: Avoid migrating actions just because they exist
     const actionUpdates = {};
     for (const [actionId, actionData] of Object.entries(itemData.system.actions)) {
-      const newData = _action.migrate(actionData, actionOptions);
-      if (actionData._id !== actionId) newData._id = actionId; // Fix ID drift. Shouldn't be needed, but just in case.
-      actionUpdates[actionId] = newData;
+      let newData = _action.migrate(actionData, actionOptions);
+      if (actionData._id !== actionId) {
+        newData ??= {};
+        newData._id = actionId; // Fix ID drift. Shouldn't be needed, but just in case.
+      }
+      if (!foundry.utils.isEmpty(newData)) {
+        actionUpdates[actionId] = newData;
+      }
     }
 
-    systemUpdate.actions = actionUpdates;
+    if (!foundry.utils.isEmpty(actionUpdates))
+      systemUpdate.actions = actionUpdates;
   }
 
   const effectUpdates = _migrateActiveEffects(itemData, { mutate });
@@ -189,6 +195,8 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
     // Actual replacement
     updateData.system = _replace(systemUpdate);
   }
+
+  if (foundry.utils.isEmpty(updateData.system)) delete updateData.system;
 
   if (mutate) {
     item.updateSource(updateData);

@@ -15,45 +15,46 @@ export function migrate(actionData, options) {
     actionData = actionData.toObject();
   }
 
-  const { itemData, item = null } = options;
-  options.action = item?.actions?.get(actionData._id);
+  const updateData = {};
 
-  _migrateLimitedUses(actionData, itemData, options);
-  _migrateExtraAttacks(actionData, itemData, options);
-  _migrateDuration(actionData, itemData, options);
-  _migrateMaterials(actionData, itemData, options);
-  _migrateConditionals(actionData, itemData, options);
-  _migrateNotes(actionData, itemData, options);
+  const { item = null } = options;
+  options.action ??= item?.actions.get(actionData._id);
+
+  _migrateLimitedUses(actionData, updateData, options);
+  _migrateExtraAttacks(actionData, updateData, options);
+  _migrateDuration(actionData, updateData, options);
+  _migrateMaterials(actionData, updateData, options);
+  _migrateConditionals(actionData, updateData, options);
+  _migrateNotes(actionData, updateData, options);
 
   // Misc migrations
 
   // Inconsistent held option (PF1 v11)
-  if (actionData.held === "normal") actionData.held = "1h";
+  if (actionData.held === "normal") updateData.held = "1h";
 
   // Migrate unlimited to empty selection, as the two are identical in meaning
   if (actionData.uses?.self?.per === "unlimited") {
-    actionData.uses.self.per = "";
+    foundry.utils.setProperty(updateData, "uses.self.per", _del);
   }
 
   // @since v10
   if (actionData.duration.value === "null") {
-    actionData.duration.value = "";
+    foundry.utils.setProperty(updateData, "duration.value", _del);
   }
 
-  // Migrated update data
-  return actionData;
+  return updateData;
 }
 
 // Added with PF1 v10
-function _migrateLimitedUses(action, itemData, options) {
+function _migrateLimitedUses(action, updateData, options) {
   // Only physical items can be single use
-  const model = CONFIG.Item.dataModels[itemData.type];
+  const model = CONFIG.Item.dataModels[options.itemData.type];
   const isPhysical = model?.metadata?.isPhysical ?? false;
 
   if (!isPhysical) {
     if (action.uses?.self?.per === "single") {
-      action.uses.self.per = "charges";
-      action.uses.self.maxFormula = "1";
+      foundry.utils.setProperty(updateData, "uses.self.per", "charges");
+      foundry.utils.setProperty(updateData, "uses.self.maxFormula", "1");
     }
   }
 }
@@ -63,9 +64,10 @@ function _migrateLimitedUses(action, itemData, options) {
  *
  * @param {object} action
  * @param {object} itemData
+ * @param updateData
  * @param {object} options
  */
-function _migrateExtraAttacks(action, itemData, options) {
+function _migrateExtraAttacks(action, updateData, options) {
   if (!action.extraAttacks) return;
 
   if (!action.extraAttacks.type) {
@@ -74,21 +76,27 @@ function _migrateExtraAttacks(action, itemData, options) {
       action.extraAttacks.formula?.count === "min(3, ceil(@attributes.bab.total / 5) - 1)"
       && action.extraAttacks.formula?.bonus === "@formulaicAttack * -5"
     ) {
-      action.extraAttacks.type = "standard";
-      delete action.extraAttacks.formula.count;
-      delete action.extraAttacks.formula.bonus;
-      delete action.extraAttacks.formula.label;
+      foundry.utils.mergeObject(updateData, {
+        extraAttacks: {
+          type: "standard",
+          formula: {
+            count: _del,
+            bonus: _del,
+            label: _del,
+          },
+        },
+      });
 
       if (action.extraAttacks.manual?.length) {
-        action.extraAttacks.type = "advanced";
+        foundry.utils.setProperty(updateData, "extraAttacks.type", "advanced");
       }
       else {
-        delete action.extraAttacks.manual;
+        foundry.utils.setProperty(updateData, "extraAttacks.manual", _del);
       }
     }
     else {
       if (action.extraAttacks.formula?.count?.length || action.extraAttacks.manual?.length) {
-        action.extraAttacks.type = "custom";
+        foundry.utils.setProperty(updateData, "extraAttacks.type", "custom");
       }
     }
   }
@@ -96,115 +104,134 @@ function _migrateExtraAttacks(action, itemData, options) {
 
 // Action duration
 // Added with PF1 v10
-function _migrateDuration(action, itemData, options) {
+function _migrateDuration(action, updateData, options) {
   action.duration ??= {};
 
   // Convert easy special values to actual duration info
   if (action.duration.units === "spec") {
     const value = action.duration.value || "";
 
+    let _value, _unit;
+
     switch (value) {
       case "1 round":
       case "1 full round":
-        action.duration.value = "1";
-        action.duration.units = "round";
+        _value = "1";
+        _unit = "round";
         break;
       case "1 min.":
       case "1 minute":
-        action.duration.value = "1";
-        action.duration.units = "minute";
+        _value = "1";
+        _unit = "minute";
         break;
       case "1 hour":
-        action.duration.value = "1";
-        action.duration.units = "hour";
+        _value = "1";
+        _unit = "hour";
         break;
       case "8 hours":
-        action.duration.value = "8";
-        action.duration.units = "hour";
+        _value = "8";
+        _unit = "hour";
         break;
       case "24 hours":
-        action.duration.value = "24";
-        action.duration.units = "hour";
+        _value = "24";
+        _unit = "hour";
         break;
       case "1 day":
-        action.duration.value = "1";
-        action.duration.units = "day";
+        _value = "1";
+        _unit = "day";
         break;
       case "permanent":
-        delete action.duration.value;
-        action.duration.units = "perm";
+        _value = _del;
+        _unit = "perm";
         break;
       case "see below":
       case "see text":
-        delete action.duration.value;
-        action.duration.units = "seeText";
+        _value = _del;
+        _unit = "seeText";
         break;
     }
+
+    if (_value) foundry.utils.setProperty(updateData, "duration.value", _value);
+    if (_unit) foundry.utils.setProperty(updateData, "duration.units", _unit);
   }
 }
 
-function _migrateMaterials(action, itemData, options) {
+function _migrateMaterials(action, updateData, options) {
   if (!action.material) return;
 
   let addons = action.material.addon;
+  let material = action.material?.normal?.value;
+
   if (addons) {
     // Since PF1 v10.5
     if (addons.some((ma) => !!materialChanges[ma])) {
-      action.material.addon = action.material.addon.map((ma) => materialChanges[ma] || ma);
-      addons = action.material.addon; // Ensure following code gets updated addons
+      addons = action.material.addon.map((ma) => materialChanges[ma] || ma);
+      foundry.utils.setProperty(updateData, "material.addon", addons);
     }
 
     // Convert Throneglass into non-addon material
     // Since PF1 v10.3
     const tg = "throneglass";
     if (addons.includes(tg)) {
-      action.material.addon = action.material.addon.filter((ma) => ma !== tg);
-      action.material.normal ??= {};
-      action.material.normal.value ||= tg;
+      addons = addons.filter((ma) => ma !== tg);
+      foundry.utils.setProperty(updateData, "material.addon", addons);
+      if (!action.material?.normal?.value) {
+        foundry.utils.setProperty(updateData, "material.normal.value", tg);
+        material = tg;
+      }
     }
   }
 
   // Since PF1 v10.5
-  const newMat = materialChanges[action.material.normal?.value];
-  if (newMat) {
-    action.material.normal ??= {};
-    action.material.normal.value = newMat;
-  }
+  const newMat = materialChanges[material];
+  if (newMat) foundry.utils.setProperty(updateData, "material.normal.value", newMat);
 }
 
 /**
  *
  * @param {pf1.models.components.ActionData} action
  * @param {object} itemData
+ * @param {object} updateData
  * @param {object} options
  */
-function _migrateConditionals(action, itemData, options) {
+function _migrateConditionals(action, updateData, options) {
   if (foundry.utils.isEmpty(action.conditionals)) return;
 
   for (const [condId, cond] of Object.entries(action.conditionals)) {
-    cond._id = condId;
+    foundry.utils.setProperty(updateData, `conditionals.${condId}._id`, condId);
 
     if (!cond.modifiers) continue;
+
     for (const [modId, mod] of Object.entries(cond.modifiers)) {
-      mod._id = modId;
-      _migrateConditionalModifier(mod);
+      foundry.utils.setProperty(updateData, `conditionals.${condId}.modifiers.${modId}._id`, modId);
+
+      const modUpdate = _migrateConditionalModifier(mod);
+      if (modUpdate) {
+        foundry.utils.mergeObject(updateData, {
+          [`conditionals.${condId}.modifiers.${modId}`]: modUpdate,
+        });
+      }
     }
   }
 }
 
 function _migrateConditionalModifier(mod) {
+  const modUpdate = {};
+
   if (mod.subtTarget?.length) {
     // Convert subtarget
     const reResult = /^attack\.(?<iter>\d+)/.exec(mod.subTarget);
-    if (reResult) mod.subTarget = `attack_${reResult.groups.iter}`;
+    if (reResult) {
+      modUpdate.subTarget = `attack_${reResult.groups.iter}`;
+    }
   }
 
   if (mod.target) {
     // Move effect.dc and effect.cl to dc and cl
     if (mod.target === "effect") {
       if (["dc", "cl"].includes(mod.subTarget)) {
-        mod.target = mod.subTarget;
-        delete mod.subTarget;
+        modUpdate.target = mod.subTarget;
+        modUpdate.subTarget = _del;
       }
     }
 
@@ -213,36 +240,51 @@ function _migrateConditionalModifier(mod) {
     // Move misc.charges to charges
     if (mod.target === "misc") {
       if (mod.subTarget === "charges") {
-        mod.target = mod.subTarget;
-        delete mod.subTarget;
+        modUpdate.target = mod.subTarget;
+        modUpdate.subTarget = _del;
       }
     }
   }
+
+  if (foundry.utils.isEmpty(modUpdate)) return null;
+  return modUpdate;
 }
 
 /**
  * Migrate action notes
  *
  * @param {pf1.models.components.ActionData} action
- * @param {object} itemData
+ * @param {object} updateData
  * @param {object} [options]
+ * @param {object} options.itemData
  * @param {boolean} [options.legacy]
  * @since PF1 vNEXT
  */
-function _migrateNotes(action, itemData, { legacy = false } = {}) {
+function _migrateNotes(action, updateData, { legacy = false } = {}) {
   if (!action.notes) return;
   if (!legacy) return;
 
-  for (const notes of Object.values(action.notes)) {
+  for (const [key, notes] of Object.entries(action.notes)) {
     if (!notes?.length) continue;
+
+    const newNotes = [];
+    let updated = false;
 
     for (const [i, note] of notes.entries()) {
       if (note.includes("@skill.")) {
         const newText = pf1.utils.compat.replaceSkillPaths(note);
         if (newText !== note) {
-          notes[i] = newText;
+          newNotes.push(newText);
+          updated = true;
+          continue;
         }
       }
+
+      newNotes.push(note);
+    }
+
+    if (updated) {
+      foundry.utils.setProperty(updateData, `notes.${key}`, newNotes);
     }
   }
 }

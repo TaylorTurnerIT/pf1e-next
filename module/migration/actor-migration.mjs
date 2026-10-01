@@ -146,7 +146,7 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   if (foundry.utils.isEmpty(updateData.system)) delete updateData.system;
 
   // Record migrated version
-  if (marker) setMigratedVersion(updateData);
+  if (marker && actor.flags?.pf1?.migration !== game.system.version) setMigratedVersion(updateData);
 
   const operations = [];
 
