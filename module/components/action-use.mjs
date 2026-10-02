@@ -1468,6 +1468,7 @@ export class ActionUse {
 
     // Shift held, signal premature end for placement.
     if (endEarly) return false;
+    if (!result) throw new Error("Region placement failed");
 
     // Normal workflow cancellation
     if (result.shapes.length === 0) return null;
