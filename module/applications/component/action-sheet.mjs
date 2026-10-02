@@ -370,7 +370,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
 
     context.isSelfCharged = action.isSelfCharged;
 
-    context.canInputDuration = !["", "turn", "inst", "perm", "seeText"].includes(action.duration?.units || "");
+    context.canInputDuration = !["", "turn", "inst", "perm", "seeText"].includes(action.duration.units);
 
     context.activation = action.activation;
     context.costlessActivation = !context.activation.type || pf1.config.costlessActivation.has(context.activation.type);

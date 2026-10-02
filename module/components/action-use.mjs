@@ -1413,8 +1413,10 @@ export class ActionUse {
       levels: [canvas.level.id], // TODO: Support templates ignoring levels?
       flags: {
         pf1: {
+          created: game.time.worldTime,
           combat: undefined,
           round: undefined,
+          duration: undefined,
           origin: {
             uuid: this.action.uuid,
           },
@@ -1439,7 +1441,12 @@ export class ActionUse {
       templateData.flags.pf1.combat = combat.id;
       templateData.flags.pf1.round = combat.round;
       templateData.flags.pf1.initiative = combat.initiative;
-      // _stats includes creation time which covers seconds, tho it might be good idea to have reduncancy
+    }
+
+    if (this.action.duration.units) {
+      const duration = await this.action.getDuration({ rollData: this.rollData });
+      if (duration !== null)
+        templateData.flags.pf1.duration = duration;
     }
 
     let endEarly = false;

@@ -551,6 +551,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     this.activation.cost ??= 1;
     this.activation.unchained.cost ??= 1;
     this.duration ??= {};
+    this.duration.units ||= "";
     this.duration.dismiss ??= false;
     this.duration.concentration ??= false;
     this.uses ??= {};
@@ -2927,5 +2928,65 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     for (const app of Object.values(this.apps)) {
       app.close({ pf1: { action: "delete" }, submit: false, force: true });
     }
+  }
+
+  /**
+   * Duration in seconds
+   *
+   * @internal
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.interactive=false] - Directly triggered from user interaction
+   * @param {object} [options.rollData] - Roll data
+   * @returns {Promise<number | null>} Duration in seconds or null if if it has no (known) duration.
+   */
+  async getDuration({ rollData, interactive = false } = {}) {
+    const { units, value: formula } = this.duration;
+    if (!units) return null;
+
+    switch (units) {
+      case "turn":
+      case "inst":
+        return 0;
+      case "spec":
+      case "perm":
+      case "seeText":
+        return null;
+    }
+
+    if (!formula) return null;
+
+    rollData ??= this.getRollData();
+
+    // Add total duration in seconds
+    let seconds = 0;
+
+    const droll = await RollPF.safeRoll(formula, rollData, undefined, undefined, { allowInteractive: interactive });
+    const duration = droll.total;
+
+    switch (units) {
+      case "round":
+        seconds = duration * CONFIG.time.roundTime;
+        break;
+      case "minute":
+        seconds = duration * 60;
+        break;
+      case "hour":
+        seconds = duration * 3_600; // * 60 * 60
+        break;
+      case "day":
+        seconds = duration * 24 * 3_600; // * 86_400
+        break;
+      case "week":
+        seconds = duration * 7 * 86_400;
+        break;
+      case "month":
+        seconds = duration * 30 * 86_400;
+        break;
+      case "year":
+        seconds = duration * 365 * 86_400;
+        break;
+    }
+
+    return seconds;
   }
 }
