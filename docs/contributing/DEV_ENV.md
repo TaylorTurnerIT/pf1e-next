@@ -4,7 +4,7 @@ For setting up development environment to do merge requests, for code submission
 
 ## Setup
 
-This project uses [Node.js](https://nodejs.org/en) & [Bun](https://bun.sh/) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [Vite](https://vitejs.dev/) to bundle JS and build all other files, [Lightning CSS](https://lightningcss.dev/) to bundle CSS, and [ESLint](https://eslint.org/), as well as [dprint](https://dprint.dev/) to lint and format data files.
+This project uses [Node.js](https://nodejs.org/en) for tool scripting, [npm](https://www.npmjs.com/) as its package manager, [Vite](https://vitejs.dev/) to bundle JS and build all other files, [Lightning CSS](https://lightningcss.dev/) to bundle CSS, and [ESLint](https://eslint.org/), as well as [dprint](https://dprint.dev/) to lint and format data files.
 
 Only Node.js needs to be manually installed of the above before you can start.
 
@@ -25,6 +25,8 @@ To create a development setup:
     "openBrowser": true // Open a web browser when running `npm run build:serve`; defaults to false
   }
   ```
+
+- If you entered a `dataPath` in your `foundryconfig.json` and want to create a symlink from Foundry's `Data/systems/pf1` directory to the generated `dist` directory, run `npm run link dist`.
 
 ### Foundry API
 
@@ -60,9 +62,7 @@ To build the system, you now have multiple options:
 ### Continued Development
 
 After the system has been built at least once, you can also run `npm run serve` to directly start the development server.
-This will not trigger a build and therefore not mirror any changes to compendium, language, or help files, handlebars template files, or any other static content stored in `public`, but does allow rapidly starting an environment to test JavaScript changes.
-
-If you entered a `dataPath` in your `foundryconfig.json` and want to create a symlink from Foundry's `Data/systems/pf1` directory to the generated `dist` directory, run `npm run link dist`.
+This will not trigger a build and therefore not mirror any external changes to compendiums, but does allow rapidly starting an environment to test JavaScript changes.
 
 If `serve` is used in any way and the appropriate proxy address is used, most files are hot reloaded, requiring usually only a simple refresh (F5) or returning to setup screen and relaunching a world to take effect.
 
