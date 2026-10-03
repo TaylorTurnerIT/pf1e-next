@@ -82,6 +82,6 @@ export class AEBaseModel extends foundry.data.ActiveEffectTypeDataModel {
    */
   get isSuppressed() {
     const item = this.parent.parent;
-    if (item instanceof pf1.documents.ItemPF) item.isActive === false;
+    if (item instanceof pf1.documents.ItemPF) return item.isActive === false;
   }
 }
