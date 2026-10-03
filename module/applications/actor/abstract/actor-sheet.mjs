@@ -2276,8 +2276,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static async _onPointBuyCalculator(event, target) {
     event.preventDefault();
 
-    let app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.PointBuyCalculator);
-    app ??= new pf1.applications.PointBuyCalculator({ document: this.actor });
+    const app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.PointBuyCalculator)
+      ?? new pf1.applications.PointBuyCalculator({ document: this.actor });
+
     app.render({ force: true, focus: true });
   }
 
@@ -2290,7 +2291,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   static _onManageSpellcasting(event, target) {
     event.preventDefault();
 
-    const app = new pf1.applications.SpellcastingManager({ document: this.actor });
+    const app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.SpellcastingManager)
+      ?? new pf1.applications.SpellcastingManager({ document: this.actor });
+
     app.render(true);
   }
 
