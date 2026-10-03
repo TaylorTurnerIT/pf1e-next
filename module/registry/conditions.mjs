@@ -733,7 +733,6 @@ export class Conditions extends Registry {
       statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.sleep",
       texture: "icons/svg/sleep.svg",
-      journal: null,
       mechanics: {
         changes: [
           {
@@ -747,6 +746,7 @@ export class Conditions extends Registry {
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.8WJ7eUHgBhiOZLIg",
     },
     squeezing: {
       aliases: ["squeeze"],
@@ -845,30 +845,35 @@ export class Conditions extends Registry {
       name: "EFFECT.StatusBurrow",
       texture: "icons/svg/mole.svg",
       track: "movement",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.DpysdR3S7YQD8Lzy",
     },
     fly: {
       aliases: ["flying"],
       name: "EFFECT.StatusFlying",
       texture: "icons/svg/wing.svg",
       track: "movement",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.np5y7oZK1ojqmHwc",
     },
     hover: {
       aliases: ["hovering"],
       name: "EFFECT.StatusHover",
       texture: "icons/svg/wingfoot.svg",
       track: "movement",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.BSbKuJXRppWCAFTb",
     },
     swim: {
       aliases: ["swimming"],
       name: "EFFECT.StatusSwim",
       texture: "systems/pf1/icons/actions/swim.svg",
       track: "movement",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.NHbjE1V0EOtLMPmc",
     },
     climb: {
       aliases: ["climbing"],
       name: "EFFECT.StatusClimb",
       texture: "systems/pf1/icons/conditions/climbing.svg",
       track: "movement",
+      journal: "Compendium.pf1.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.vqjnSkwkwgMSfbwB",
     },
   });
 

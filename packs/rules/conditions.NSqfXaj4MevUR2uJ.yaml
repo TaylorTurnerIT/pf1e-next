@@ -3,6 +3,21 @@ _key: '!journal!NSqfXaj4MevUR2uJ'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626886190
+categories:
+  - _id: yqSp997qB7JNM6Wl
+    _key: '!journal.categories!NSqfXaj4MevUR2uJ.yqSp997qB7JNM6Wl'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791023936148
+    name: Core Conditions
+    sort: 100000
+  - _id: LBUzgC3pAaU81Ch2
+    _key: '!journal.categories!NSqfXaj4MevUR2uJ.LBUzgC3pAaU81Ch2'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791023944756
+    name: Auxiliary
+    sort: 200000
 name: Conditions
 pages:
   - _id: L6DTocj1PbOtuspU
@@ -10,6 +25,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819464
+    category: yqSp997qB7JNM6Wl
     name: Bleed
     sort: 100000
     text:
@@ -37,6 +53,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819472
+    category: yqSp997qB7JNM6Wl
     name: Blinded
     sort: 200000
     text:
@@ -64,6 +81,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819481
+    category: yqSp997qB7JNM6Wl
     name: Broken
     sort: 300000
     text:
@@ -117,6 +135,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819488
+    category: yqSp997qB7JNM6Wl
     name: Confused
     sort: 400000
     text:
@@ -155,6 +174,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819496
+    category: yqSp997qB7JNM6Wl
     name: Cowering
     sort: 500000
     text:
@@ -172,6 +192,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819504
+    category: yqSp997qB7JNM6Wl
     name: Dazed
     sort: 600000
     text:
@@ -189,6 +210,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819513
+    category: yqSp997qB7JNM6Wl
     name: Dazzled
     sort: 700000
     text:
@@ -208,6 +230,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819520
+    category: yqSp997qB7JNM6Wl
     name: Dead
     sort: 800000
     text:
@@ -233,6 +256,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819528
+    category: yqSp997qB7JNM6Wl
     name: Deafened
     sort: 900000
     text:
@@ -256,6 +280,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819536
+    category: yqSp997qB7JNM6Wl
     name: Disabled
     sort: 1000000
     text:
@@ -295,6 +320,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819543
+    category: yqSp997qB7JNM6Wl
     name: Dying
     sort: 1100000
     text:
@@ -326,6 +352,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819552
+    category: yqSp997qB7JNM6Wl
     name: Energy Drained
     sort: 1200000
     text:
@@ -384,6 +411,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819559
+    category: yqSp997qB7JNM6Wl
     name: Entangled
     sort: 1300000
     text:
@@ -406,6 +434,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819567
+    category: yqSp997qB7JNM6Wl
     name: Exhausted
     sort: 1400000
     text:
@@ -426,6 +455,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819574
+    category: yqSp997qB7JNM6Wl
     name: Fascinated
     sort: 1500000
     text:
@@ -451,6 +481,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819583
+    category: yqSp997qB7JNM6Wl
     name: Fatigued
     sort: 1600000
     text:
@@ -472,6 +503,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819598
+    category: yqSp997qB7JNM6Wl
     name: Flat-Footed
     sort: 1700000
     text:
@@ -497,6 +529,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819609
+    category: yqSp997qB7JNM6Wl
     name: Frightened
     sort: 1800000
     text:
@@ -520,6 +553,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819624
+    category: yqSp997qB7JNM6Wl
     name: Grappled
     sort: 1900000
     text:
@@ -558,6 +592,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819634
+    category: yqSp997qB7JNM6Wl
     name: Helpless
     sort: 2000000
     text:
@@ -593,6 +628,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819642
+    category: yqSp997qB7JNM6Wl
     name: Incorporeal
     sort: 2100000
     text:
@@ -615,6 +651,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819652
+    category: yqSp997qB7JNM6Wl
     name: Invisible
     sort: 2200000
     text:
@@ -633,6 +670,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819659
+    category: yqSp997qB7JNM6Wl
     name: Nauseated
     sort: 2300000
     text:
@@ -651,6 +689,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819668
+    category: yqSp997qB7JNM6Wl
     name: Panicked
     sort: 2400000
     text:
@@ -677,6 +716,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819676
+    category: yqSp997qB7JNM6Wl
     name: Paralyzed
     sort: 2500000
     text:
@@ -701,6 +741,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819684
+    category: yqSp997qB7JNM6Wl
     name: Petrified
     sort: 2600000
     text:
@@ -722,6 +763,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819691
+    category: yqSp997qB7JNM6Wl
     name: Pinned
     sort: 2700000
     text:
@@ -755,6 +797,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819699
+    category: yqSp997qB7JNM6Wl
     name: Prone
     sort: 2950000
     text:
@@ -775,6 +818,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819707
+    category: yqSp997qB7JNM6Wl
     name: Shaken
     sort: 2900000
     text:
@@ -795,6 +839,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819716
+    category: yqSp997qB7JNM6Wl
     name: Sickened
     sort: 3000000
     text:
@@ -811,6 +856,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819724
+    category: yqSp997qB7JNM6Wl
     name: Sinking
     sort: 3100000
     text:
@@ -838,6 +884,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819734
+    category: yqSp997qB7JNM6Wl
     name: Stable
     sort: 3300000
     text:
@@ -873,6 +920,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819741
+    category: yqSp997qB7JNM6Wl
     name: Staggered
     sort: 3400000
     text:
@@ -893,6 +941,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819749
+    category: yqSp997qB7JNM6Wl
     name: Stunned
     sort: 3500000
     text:
@@ -911,6 +960,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819756
+    category: yqSp997qB7JNM6Wl
     name: Unconscious
     sort: 3600000
     text:
@@ -930,6 +980,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819765
+    category: yqSp997qB7JNM6Wl
     name: Squeezing
     sort: 3200000
     text:
@@ -959,6 +1010,7 @@ pages:
     _stats:
       coreVersion: '14.368'
       createdTime: 1789740819772
+    category: yqSp997qB7JNM6Wl
     name: Burning
     sort: 350000
     text:
@@ -980,6 +1032,125 @@ pages:
         whose clothes or equipment catch fire must make DC 15 Reflex saves for
         each item. Flammable items that fail take the same amount of damage as
         the character.</p>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: BSbKuJXRppWCAFTb
+    _key: '!journal.pages!NSqfXaj4MevUR2uJ.BSbKuJXRppWCAFTb'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791024032554
+    category: LBUzgC3pAaU81Ch2
+    name: Hovering
+    sort: 3693750
+    text:
+      content: >-
+        <blockquote><p>Editor's Note: Not a proper condition, but behaves like
+        one. Does NOT refer to hovering rules of flying.</p><p>This is for
+        non-flight hovering effects that separate you from the ground (such as
+        for interaction with tremorsense and pressure plates), but doesn't grant
+        true flight. Meant for things like Lure of the Heavens ability of
+        Heavens Oracle mystery.</p><p></p></blockquote>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: np5y7oZK1ojqmHwc
+    _key: '!journal.pages!NSqfXaj4MevUR2uJ.np5y7oZK1ojqmHwc'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791024065080
+    category: LBUzgC3pAaU81Ch2
+    name: Flying
+    sort: 3687500
+    text:
+      content: >-
+        <blockquote><p>Editor's Note: See the
+        @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN]{Fly}
+        skill for details on flight.</p><p>Environmental rules for weather also
+        affect this greatly. And many spells and abilities interact with flying
+        creatures differently.</p></blockquote>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: 8WJ7eUHgBhiOZLIg
+    _key: '!journal.pages!NSqfXaj4MevUR2uJ.8WJ7eUHgBhiOZLIg'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791024076680
+    category: LBUzgC3pAaU81Ch2
+    name: Sleeping
+    sort: 3700000
+    text:
+      content: >-
+        <blockquote><p>Editor's Note: Sleeping is not a proper per-rules
+        condition but behaves as one. The rules relating to it are scattered
+        around with no singular reference.</p><p>For example,
+        @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
+        skill implies you can wake up from sleeping with successful check with
+        some penalties. Without waking, the perception check would have no
+        effect.</p></blockquote>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: NHbjE1V0EOtLMPmc
+    _key: '!journal.pages!NSqfXaj4MevUR2uJ.NHbjE1V0EOtLMPmc'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791024085410
+    category: LBUzgC3pAaU81Ch2
+    name: Swimming
+    sort: 4100000
+    text:
+      content: >-
+        <blockquote><p>Editor's Note: Not a true condition, but the act of
+        climbing causes various condition-like effects.</p><p>See
+        @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q]{Swimming}
+        skill for details.</p></blockquote>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: DpysdR3S7YQD8Lzy
+    _key: '!journal.pages!NSqfXaj4MevUR2uJ.DpysdR3S7YQD8Lzy'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791024100093
+    category: LBUzgC3pAaU81Ch2
+    name: Burrowing
+    sort: 3650000
+    text:
+      content: >-
+        <blockquote><p>Editor's Note: Paizo has not provided proper rules for
+        burrowing, but burrowing state functions in condition-like
+        manner.</p></blockquote>
+      format: 1
+    title:
+      level: 1
+      show: true
+    type: text
+  - _id: vqjnSkwkwgMSfbwB
+    _key: '!journal.pages!NSqfXaj4MevUR2uJ.vqjnSkwkwgMSfbwB'
+    _stats:
+      coreVersion: '14.368'
+      createdTime: 1791024115610
+    category: LBUzgC3pAaU81Ch2
+    name: Climbing
+    sort: 3675000
+    text:
+      content: >-
+        <blockquote><p>Editor's Note: Not a true condition, but the act of
+        climbing causes various condition-like effects.</p><p>See
+        @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4]{Climbing}
+        skill for details.</p></blockquote>
       format: 1
     title:
       level: 1
