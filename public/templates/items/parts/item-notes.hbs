@@ -20,6 +20,8 @@
         <a class="delete-entry" data-action="deleteCardNote" data-key="{{@key}}" data-tooltip="PF1.Delete.Verb"><i class="fa-solid fa-minus fa-fw" inert></i></a>
       </div>
     </li>
+  {{else}}
+    <p class="info placeholder">{{localize "PF1.NoNotes"}}</p>
   {{/each}}
   </ul>
 </ul>
