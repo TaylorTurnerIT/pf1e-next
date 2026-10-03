@@ -11,7 +11,7 @@
     padding: 0;
 
     display: grid;
-    grid-template-columns: 24px 4fr 1fr min-content;
+    grid-template-columns: 24px 4fr min-content 1fr min-content;
     grid-template-rows: min-content;
 
     .list-header {
@@ -24,7 +24,7 @@
         line-height: inherit;
 
         margin: 0;
-        padding: 0;
+        padding: 0 0.25rem;
         border: none;
       }
     }
@@ -36,8 +36,15 @@
 
       line-height: 24px;
 
-      > * {
+      .name,
+      .type,
+      .enabled,
+      .controls {
         padding: 0 0.25rem;
+      }
+
+      .enabled {
+        text-align: center;
       }
     }
 

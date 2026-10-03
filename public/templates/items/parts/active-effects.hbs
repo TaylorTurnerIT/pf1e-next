@@ -10,6 +10,7 @@
     <li class="list-header">
       <span>&nbsp;</span>
       <h4>{{localize "PF1.Name"}}</h4>
+      <h4>{{localize "PF1.Enabled"}}</h4>
       <h4>{{localize "PF1.Type"}}</h4>
       <div class="controls">
         {{#if @root.editable}}
@@ -21,10 +22,19 @@
     </li>
 
     {{#each activeEffects}}
-    <li class="active-effect" data-effect-id="{{id}}" >
+    <li class="active-effect draggable" data-effect-id="{{id}}" >
       <img src="{{img}}">
 
       <label class="name">{{name}}</label>
+
+      <span class="enabled">
+        {{#if disabled}}
+        <i class="fa-solid fa-times fa-fw" data-tooltip="PF1.Disabled"></i>
+        {{else}}
+        <i class="fa-solid fa-check fa-fw" data-tooltip="PF1.Enabled"></i>
+        {{/if}}
+      </span>
+
       <label class="type">{{localize labels.type}}</label>
 
       <div class="controls">
