@@ -354,7 +354,11 @@ async function extractPack(packName, options = {}, processFile) {
       return sanitizePackEntry(entry, packData?.type);
     },
     transformName: (entry, { folder }) => {
-      const filename = `${utils.sluggify(entry.name)}.${entry._id}.yaml`;
+      let filename = `${utils.sluggify(entry.name)}.${entry._id}.yaml`;
+
+      // Prefix folders with underscore
+      if (entry._key.startsWith("!folder"))
+        filename = `_${filename}`;
 
       // Abuse the callback to avoid having to read and parse the file later
       let file;
