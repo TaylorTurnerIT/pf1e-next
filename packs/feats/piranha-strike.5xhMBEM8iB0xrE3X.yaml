@@ -24,5 +24,8 @@ system:
       The bonus damage does not apply to touch attacks or effects that do not
       deal hit point damage. This feat cannot be used in conjunction with the
       Power Attack feat.</p>
+  sources:
+    - id: PZO9412
+      pages: '24'
   subType: feat
 type: feat
