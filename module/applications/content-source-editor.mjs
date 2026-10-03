@@ -258,8 +258,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
                 const lastPage = registry.pages ?? 0;
                 if (lastPage) {
                   valid = pages.every((p) => p >= 0 && p <= lastPage);
-                  console.warn(`Page numbers are not in valid range 0–${lastPage}`);
-                  message ||= "PF1.ContentSource.Warnings.OutOfRangePages";
+                  if (!valid) {
+                    console.warn(`Page numbers are not in valid range 0–${lastPage}`);
+                    message ||= "PF1.ContentSource.Warnings.OutOfRangePages";
+                  }
                 }
 
                 // Test if it's all incremental
