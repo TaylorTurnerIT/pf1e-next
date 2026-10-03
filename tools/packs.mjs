@@ -478,6 +478,7 @@ function sanitizeStats(entry, keep = []) {
   if (!entry._stats) return;
 
   keep.push("coreVersion", "createdTime"); // Ensure Foundry migration plays nice
+  if (entry.flags?.pf1?.container) keep.push("compendiumSource");
 
   for (const [key, value] of Object.entries(entry._stats)) {
     if (keep.includes(key) && value !== null) continue;
