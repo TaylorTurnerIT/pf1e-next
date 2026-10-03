@@ -66,7 +66,7 @@
     <div class="controls">
       {{#if @root.edit}}
         <a class="control skill-edit" data-action="editItem" data-item-id="{{item.id}}" data-tooltip="PF1.Edit.Skill"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-        {{#if custom}}
+        {{#if system.custom}}
           <a class="control skill-delete" data-action="deleteItem" data-item-id="{{item.id}}" data-tooltip="PF1.Delete.Skill.Verb"><i class="fa-solid fa-trash" inert></i></a>
         {{/if}}
       {{/if}}
