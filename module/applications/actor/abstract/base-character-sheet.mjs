@@ -2096,7 +2096,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         content,
       });
 
-      if (confirm !== true) return; // Cancelled
+      // Cancelled
+      if (confirm !== true) {
+        target.disabled = false;
+        return;
+      }
 
       operations.push({
         action: "delete",
