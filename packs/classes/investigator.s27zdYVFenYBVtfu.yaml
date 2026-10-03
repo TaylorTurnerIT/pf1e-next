@@ -23,22 +23,13 @@ system:
     - bluff
     - climb
     - craft
-    - disableDevice
     - diplomacy
+    - disableDevice
     - disguise
     - escapeArtist
     - heal
     - intimidate
-    - knowledge.arcana
-    - knowledge.dungeoneering
-    - knowledge.engineering
-    - knowledge.geography
-    - knowledge.history
-    - knowledge.local
-    - knowledge.nature
-    - knowledge.nobility
-    - knowledge.planes
-    - knowledge.religion
+    - knowledge
     - linguistics
     - lore
     - perception

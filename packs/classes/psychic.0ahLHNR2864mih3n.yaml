@@ -21,16 +21,7 @@ system:
     - diplomacy
     - fly
     - intimidate
-    - knowledge.arcana
-    - knowledge.dungeoneering
-    - knowledge.engineering
-    - knowledge.geography
-    - knowledge.history
-    - knowledge.local
-    - knowledge.nature
-    - knowledge.nobility
-    - knowledge.planes
-    - knowledge.religion
+    - knowledge
     - linguistics
     - lore
     - perception
