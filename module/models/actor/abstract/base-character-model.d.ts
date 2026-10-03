@@ -241,6 +241,8 @@ declare module "./base-character-model.mjs" {
       noManeuvers: boolean;
     };
 
+    classSkills: Set<string>;
+
     parent: pf1.documents.ActorPF<BaseCharacterModel>;
   }
 }

@@ -1003,6 +1003,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * @protected
    */
   _setClassSkills() {
+    /** @type {Set<string>} */
     const classSkills = new Set();
 
     for (const csItem of this.parent.items) {

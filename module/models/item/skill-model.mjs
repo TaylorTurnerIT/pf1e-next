@@ -140,8 +140,12 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
 
   /** @type {boolean} Is class skill? */
   get isClassSkill() {
-    const actor = this.parent.parent;
-    return actor?.system.classSkills?.has(this.fullIdentifier) ?? false;
+    /** @type {pf1.documents.ActorPF<pf1.models.actor.abstract.BaseCharacterModel>} */
+    const actor = this.parent.actor;
+    const cs = actor?.system.classSkills;
+    if (!cs) return false;
+    if (this.grouping && cs.has(this.grouping)) return true;
+    return cs.has(this.fullIdentifier);
   }
 
   /**
