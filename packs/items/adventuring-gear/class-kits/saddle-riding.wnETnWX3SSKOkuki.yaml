@@ -23,6 +23,7 @@ system:
   price:
     base: 10
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '81'

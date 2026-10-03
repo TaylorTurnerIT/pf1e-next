@@ -11,12 +11,12 @@ folder: 1uDzTmqE6tgpIano
 img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
 name: Cup
 system:
-  equipped: false
   hp:
     base: 10
   price:
     base: 0
     unit: gp
+  quantity: 1
   subType: tradeGoods
   tags:
     - Mundane

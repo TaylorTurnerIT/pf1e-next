@@ -21,6 +21,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 158, 161

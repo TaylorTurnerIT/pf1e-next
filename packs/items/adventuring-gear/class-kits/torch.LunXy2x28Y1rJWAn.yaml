@@ -4,6 +4,41 @@ _stats:
   compendiumSource: Compendium.pf1.items.Item.snfogneawzopfzzl
   coreVersion: '14.368'
   createdTime: 1789625310319
+effects:
+  - _id: CZqtVD5pU35HRk97
+    _key: '!items.effects!LunXy2x28Y1rJWAn.CZqtVD5pU35HRk97'
+    _stats:
+      compendiumSource: Compendium.pf1.effects.ActiveEffect.ORqDB6BKFZ3dDxcj
+      coreVersion: '14.368'
+      createdTime: 1791069337747
+    img: systems/pf1/icons/items/inventory/torch.jpg
+    name: Torch Light
+    showIcon: 2
+    system:
+      changes:
+        - key: token.light.dim
+          type: upgrade
+          value: 40
+        - key: token.light.bright
+          type: upgrade
+          value: 20
+        - key: token.light.color
+          type: override
+          value: '#fcba03'
+        - key: token.light.alpha
+          type: override
+          value: 0.3
+        - key: token.light.animation.type
+          type: override
+          value: flame
+        - key: token.light.animation.speed
+          type: override
+          value: 2
+        - key: token.light.animation.intensity
+          type: override
+          value: 1
+    transfer: true
+    type: base
 flags:
   pf1:
     container: qYM1rGPtKbKo5Yqw
@@ -26,6 +61,8 @@ system:
       _id: KNOoanyFVJlRjrdg
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
         damageMult: 1
       actionType: mwak
@@ -73,32 +110,6 @@ system:
     base: 1
     unit: cp
   quantity: 10
-  scriptCalls:
-    4vEEZ9ISgXmwGq5f:
-      _id: B7q2csNBZkQnLMYQ
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn off light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "extinguish") return;
-
-        // Lights off as it comes from Foundry default
-        const light = new foundry.data.LightData().toObject();
-        token.document.update({ light });
-    YjidRlQIoZn7hfyc:
-      _id: X6fUtOgays06HuzF
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "ignite") return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, range: 40 }));
   sources:
     - id: PZO1123
       pages: 58, 74

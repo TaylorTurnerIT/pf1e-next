@@ -4,6 +4,38 @@ _stats:
   compendiumSource: Compendium.pf1.items.Item.jewqhqesccxrvivd
   coreVersion: '14.368'
   createdTime: 1789625310345
+effects:
+  - _id: QIVp01UtkNa500A1
+    _key: '!items.effects!SUZ4qPo7ZYCGMu5k.QIVp01UtkNa500A1'
+    _stats:
+      compendiumSource: Compendium.pf1.effects.ActiveEffect.GBT8G55UN6sovXbJ
+      coreVersion: '14.368'
+      createdTime: 1791069343980
+    img: systems/pf1/icons/items/inventory/candle.jpg
+    name: Candle Light
+    showIcon: 2
+    system:
+      changes:
+        - key: token.light.dim
+          type: upgrade
+          value: 5
+        - key: token.light.color
+          type: override
+          value: '#fcba03'
+        - key: token.light.alpha
+          type: override
+          value: 0.3
+        - key: token.light.animation.type
+          type: override
+          value: flame
+        - key: token.light.animation.speed
+          type: override
+          value: 2
+        - key: token.light.animation.intensity
+          type: override
+          value: 1
+    transfer: true
+    type: base
 flags:
   pf1:
     container: 9NkBjZfztOP8qgsY
@@ -48,32 +80,6 @@ system:
     base: 1
     unit: cp
   quantity: 10
-  scriptCalls:
-    JboqJofElpbVsJcv:
-      _id: 2Ru4FFdAZ4vzHqM2
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn off light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "extinguish") return;
-
-        // Lights off as it comes from Foundry default
-        const light = new foundry.data.LightData().toObject();
-        token.document.update({ light });
-    bcfN8GjZvWfDmbsm:
-      _id: H62XLSB8fS11kyM9
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "ignite") return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, range: 5 }));
   sources:
     - id: PZO1123
       pages: 56, 61

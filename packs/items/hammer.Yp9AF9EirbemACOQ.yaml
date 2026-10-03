@@ -15,6 +15,8 @@ system:
       _id: otQ1Ww3XKlKVywfm
       ability:
         attack: str
+        critMult: 2
+        critRange: 20
         damage: str
       actionType: mwak
       activation:
@@ -44,6 +46,7 @@ system:
   price:
     base: 5
     unit: sp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 156, 158

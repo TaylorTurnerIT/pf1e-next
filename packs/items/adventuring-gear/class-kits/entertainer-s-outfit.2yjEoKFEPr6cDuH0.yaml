@@ -28,6 +28,7 @@ system:
   price:
     base: 3
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO1110

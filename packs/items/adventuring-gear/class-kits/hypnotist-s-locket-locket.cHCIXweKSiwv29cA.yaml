@@ -12,7 +12,7 @@ img: icons/magic/control/hypnosis-mesmerism-pendulum.webp
 name: Hypnotist’s locket (locket)
 system:
   contextNotes:
-    mw80UC9GG3GpBXuq:
+    UVhSR0SnpRuzfjTs:
       target: skill.diplomacy
       text: +2 circumstance bonus for the hypnotism occult skill unlock.
   description:
@@ -26,6 +26,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1132
       pages: '249'

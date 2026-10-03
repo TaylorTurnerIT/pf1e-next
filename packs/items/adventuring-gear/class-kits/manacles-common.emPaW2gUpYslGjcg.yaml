@@ -61,6 +61,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9293
       pages: '15'

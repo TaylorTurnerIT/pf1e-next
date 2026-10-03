@@ -26,5 +26,6 @@ system:
   price:
     base: 250
     unit: gp
+  quantity: 1
   subType: gear
 type: loot

@@ -16,6 +16,8 @@ system:
       _id: kmbG4nQaCbemtUlp
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack
@@ -39,6 +41,8 @@ system:
       touch: true
   baseTypes:
     - Ectoplasmic Residue
+  creation:
+    dc: 25
   description:
     unidentified: >-
       <p>This flask is filled with the detritus of minor ectoplasmic phantoms
@@ -48,8 +52,7 @@ system:
       succeed at a DC 13 Will save or be shaken for 1d4 rounds. Every creature
       within 5 feet of the point where the flask hits must succeed at a DC 13
       Will save or be shaken for 1 round. This is a mind-affecting fear
-      effect.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-      25</p>
+      effect.</p>
   equipped: false
   hp:
     base: 10
@@ -60,6 +63,7 @@ system:
     base: 20
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO1132
       pages: '251'

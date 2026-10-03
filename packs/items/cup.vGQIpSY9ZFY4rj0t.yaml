@@ -15,6 +15,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   subType: tradeGoods
   tags:
     - Mundane

@@ -18,6 +18,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
   subType: adventuring

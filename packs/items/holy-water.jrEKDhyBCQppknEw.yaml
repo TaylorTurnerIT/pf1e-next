@@ -15,6 +15,8 @@ system:
       _id: Fw0IRIgJPiqt3Ozf
       ability:
         attack: dex
+        critMult: 2
+        critRange: 20
       actionType: twak
       activation:
         type: attack
@@ -66,6 +68,7 @@ system:
     base: 25
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '107'
