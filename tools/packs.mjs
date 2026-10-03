@@ -190,6 +190,8 @@ async function extractPacks(packNames = [], options = {}) {
   logger.info("Extracting packs...");
   const t0 = performance.now();
 
+  const issues = {};
+
   const entries = await fsp.readdir(resolveDist(), { withFileTypes: true });
   // Only include directories
   const packDirs = entries.filter((packDir) => packDir.isDirectory());
@@ -243,33 +245,33 @@ async function extractPacks(packNames = [], options = {}) {
 
           const yellowSign = pc.yellow("\u{26a0}");
           const redSign = pc.red("\u{26a0}");
-          const notifications = [];
+          const packIssues = [];
 
           const { addedFiles, removedFiles, conflicts } = packResult;
 
           if (addedFiles.length > 0) {
-            notifications.push(`${pc.green("\u{26a0}")} Added ${pc.bold(addedFiles.length)} files:`);
+            packIssues.push(`${pc.green("\u{26a0}")} Added ${pc.bold(addedFiles.length)} files:`);
             const addedFilesMsg = addedFiles.map((f) => path.basename(f)).join(", ");
-            notifications.push(pc.dim(addedFilesMsg));
+            packIssues.push(pc.dim(addedFilesMsg));
           }
 
           if (removedFiles.size > 0 && !options.filters?.length && !options.required?.length) {
             if (options.reset) {
-              notifications.push(`${yellowSign} Removed ${pc.bold(removedFiles.size)} files without DB entry:`);
+              packIssues.push(`${yellowSign} Removed ${pc.bold(removedFiles.size)} files without DB entry:`);
             }
             else {
-              notifications.push(`${yellowSign} Found ${pc.bold(removedFiles.size)} files without DB entry:`);
+              packIssues.push(`${yellowSign} Found ${pc.bold(removedFiles.size)} files without DB entry:`);
             }
             /** @type {string} */
             const removeFilesMsg = removedFiles.map((f) => path.basename(f)).join(", ");
-            notifications.push(pc.dim(removeFilesMsg));
+            packIssues.push(pc.dim(removeFilesMsg));
           }
 
           const conflictCount = Object.keys(conflicts).length;
           if (conflictCount) {
-            notifications.push(`${redSign} Found ${pc.bold(conflictCount)} ID conflicts:`);
+            packIssues.push(`${redSign} Found ${pc.bold(conflictCount)} ID conflicts:`);
             for (const [id, { files }] of Object.entries(conflicts)) {
-              notifications.push(pc.dim(`${id} in ${pc.dim([...files].map((f) => f).join(", "))}`));
+              packIssues.push(`${pc.yellow(id)} found in...\n${[...files].map((f) => pc.dim(`- ${f}`)).join("\n")}`);
             }
           }
 
@@ -278,12 +280,12 @@ async function extractPacks(packNames = [], options = {}) {
             await formatPack(packDir.name);
           }
 
-          if (notifications.length > 0) {
-            task.title = `Extracted ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`) + ` with notifications:\n${notifications.join("\n")}`;
-          }
-          else {
+          issues[packDir.name] = packIssues;
+
+          if (packIssues.length)
+            task.title = `Extracted ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries) with ${pc.yellow(packIssues.length)} issue(s)`);
+          else
             task.title = `Extracted ${pc.cyan(packDir.name)} ` + pc.dim(`(${pc.greenBright(entries)} entries)`);
-          }
         },
       };
     }),
@@ -296,6 +298,42 @@ async function extractPacks(packNames = [], options = {}) {
   const t1 = performance.now();
   const s = Math.floor((t1 - t0) / 10) / 100;
   logger.info("Pack extraction complete" + pc.dim(` (in ${s} s)`));
+
+  _printIssues(issues);
+}
+
+function _printIssues(issues) {
+  const totalIssues = Object.values(issues).reduce((total, cur) => total + cur.length, 0);
+  console.log(totalIssues);
+  if (totalIssues === 0) return;
+
+  console.log("[ISSUES]");
+
+  let displayedIssues = 0;
+  for (const [packId, packIssues] of Object.entries(issues)) {
+    const subset = packIssues.slice(0, 20);
+    displayedIssues += subset.length;
+    console.log(`Pack: ${pc.yellow(packId)}\n` + subset.join("\n"));
+    if (displayedIssues >= 20) break;
+  }
+
+  if (displayedIssues > 20 && displayedIssues !== totalIssues) {
+    const fileName = "pack-extract.log";
+    console.log(`Too many issues to show in console, dumping into ${pc.yellow(fileName)}`);
+
+    const issueDump = [`Pack extraction issues ${new Date().toLocaleString()}`, ""];
+    for (const [packId, packIssues] of Object.entries(issues)) {
+      if (packIssues.length === 0) continue;
+      issueDump.push(
+        `## Pack: ${packId}`,
+        ...packIssues,
+        "",
+      );
+    }
+
+    fs.writeFileSync(fileName, issueDump.join("\n"), { flag: "w" });
+  }
+  console.log(totalIssues, displayedIssues);
 }
 
 /**
