@@ -3,6 +3,41 @@ _key: '!items!zylvLcc5P4EPkxzu'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789625310604
+effects:
+  - _id: o8mGFNQe5dgnlauk
+    _key: '!items.effects!zylvLcc5P4EPkxzu.o8mGFNQe5dgnlauk'
+    _stats:
+      compendiumSource: Compendium.pf1.effects.ActiveEffect.CEd1piFEohvqwwKf
+      coreVersion: '14.368'
+      createdTime: 1791061456208
+    img: icons/sundries/lights/lantern-iron-lit-yellow.webp
+    name: Lantern Light
+    showIcon: 2
+    system:
+      changes:
+        - key: token.light.dim
+          type: upgrade
+          value: 60
+        - key: token.light.bright
+          type: upgrade
+          value: 30
+        - key: token.light.color
+          type: override
+          value: '#fcba03'
+        - key: token.light.alpha
+          type: override
+          value: 0.3
+        - key: token.light.animation.type
+          type: override
+          value: flame
+        - key: token.light.animation.speed
+          type: override
+          value: 2
+        - key: token.light.animation.intensity
+          type: override
+          value: 1
+    transfer: true
+    type: base
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/lantern-iron-lit-yellow.webp
 name: Hooded lantern
@@ -37,36 +72,12 @@ system:
       lantern does not increase the light level in normal light or bright light.
       A lantern burns for 6 hours on 1 pint of oil. You can carry a lantern in
       one hand. </p>
+  equipped: false
   hp:
     base: 10
   price:
     base: 7
     unit: gp
-  scriptCalls:
-    PbSpkgd35q8QDeF6:
-      _id: zbKfZe8I9eRgJYCF
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn off light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "extinguish") return;
-
-        const light = new foundry.data.LightData().toObject();
-        token.document.update({ light });
-    oleWUU43uuJlCgK1:
-      _id: 0IWRRMjQRcllMcG3
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "ignite") return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, range: 60 }));
   sources:
     - id: PZO1110
       pages: 156, 158

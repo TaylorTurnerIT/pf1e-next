@@ -78,7 +78,7 @@
     },
     {
       "name": "Conditions",
-      "packs": ["buffs"],
+      "packs": ["buffs","effects"],
       "color": "#795bcd"
     },
     {
@@ -124,6 +124,14 @@
       "name": "buffs",
       "label": "PF1.PACKS.buffs",
       "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER"
+      }
+    },
+    {
+      "name": "effects",
+      "label": "PF1.PACKS.effects",
+      "type": "ActiveEffect",
       "ownership": {
         "PLAYER": "OBSERVER"
       }

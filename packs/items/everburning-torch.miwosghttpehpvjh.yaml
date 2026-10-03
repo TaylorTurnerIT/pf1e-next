@@ -3,6 +3,41 @@ _key: '!items!miwosghttpehpvjh'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789625310492
+effects:
+  - _id: 7EONa57kyu2pXi9p
+    _key: '!items.effects!miwosghttpehpvjh.7EONa57kyu2pXi9p'
+    _stats:
+      compendiumSource: Compendium.pf1.effects.ActiveEffect.ORqDB6BKFZ3dDxcj
+      coreVersion: '14.368'
+      createdTime: 1791062913110
+    img: systems/pf1/icons/items/inventory/torch.jpg
+    name: Torch Light
+    showIcon: 2
+    system:
+      changes:
+        - key: token.light.dim
+          type: upgrade
+          value: 40
+        - key: token.light.bright
+          type: upgrade
+          value: 20
+        - key: token.light.color
+          type: override
+          value: '#fcba03'
+        - key: token.light.alpha
+          type: override
+          value: 0.3
+        - key: token.light.animation.type
+          type: override
+          value: flame
+        - key: token.light.animation.speed
+          type: override
+          value: 2
+        - key: token.light.animation.intensity
+          type: override
+          value: 1
+    transfer: true
+    type: base
 img: systems/pf1/icons/items/inventory/torch.jpg
 name: Everburning torch
 system:
@@ -45,32 +80,6 @@ system:
   price:
     base: 110
     unit: gp
-  scriptCalls:
-    FlaYhEcWMAvTDCqH:
-      _id: dqXoJ4di6mBdiYw0
-      category: equip
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn off light
-      value: |-
-        if (!token) return;
-        if (equipped) return;
-
-        // Lights off as it comes from Foundry default
-        const light = new foundry.data.LightData().toObject();
-        token.document.update({ light });
-    Mii9fL69UocP3Ngy:
-      _id: W08BUriKQTZ6gTqH
-      category: equip
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (!equipped) return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, range: 40 }));
   sources:
     - id: PZO1110
       pages: 158, 160

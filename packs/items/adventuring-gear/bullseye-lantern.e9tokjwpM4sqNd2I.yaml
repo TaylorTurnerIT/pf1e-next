@@ -3,6 +3,44 @@ _key: '!items!e9tokjwpM4sqNd2I'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789625310418
+effects:
+  - _id: k492wPwicKORtnMS
+    _key: '!items.effects!e9tokjwpM4sqNd2I.k492wPwicKORtnMS'
+    _stats:
+      compendiumSource: Compendium.pf1.effects.ActiveEffect.CEd1piFEohvqwwKf
+      coreVersion: '14.368'
+      createdTime: 1791061531360
+    img: icons/sundries/lights/lantern-iron-lit-yellow.webp
+    name: Lantern Light (Cone)
+    showIcon: 2
+    system:
+      changes:
+        - key: token.light.dim
+          type: upgrade
+          value: 120
+        - key: token.light.bright
+          type: upgrade
+          value: 60
+        - key: token.light.color
+          type: override
+          value: '#fcba03'
+        - key: token.light.alpha
+          type: override
+          value: 0.3
+        - key: token.light.animation.type
+          type: override
+          value: flame
+        - key: token.light.animation.speed
+          type: override
+          value: 2
+        - key: token.light.animation.intensity
+          type: override
+          value: 1
+        - key: token.light.angle
+          type: override
+          value: 90
+    transfer: true
+    type: base
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/lantern-bullseye-signal-copper.webp
 name: Bullseye lantern
@@ -37,37 +75,12 @@ system:
       light). A bullseye lantern does not increase the light level in normal
       light or bright light. A lantern burns for 6 hours on 1 pint of oil. You
       can carry a lantern in one hand. </p>
+  equipped: false
   hp:
     base: 10
   price:
     base: 12
     unit: gp
-  scriptCalls:
-    Vxj3AiL1B9yE2N1q:
-      _id: ouQuauCUPl7MGcDX
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "ignite") return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, range: 120, angle: 45 }));
-    wwjszwd43oW49I1U:
-      _id: KnRHEbsiXHFLDfcg
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn off light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "extinguish") return;
-
-        // Lights off as it comes from Foundry default
-        const light = new foundry.data.LightData().toObject();
-        token.document.update({ light });
   sources:
     - id: PZO1110
       pages: 156, 158

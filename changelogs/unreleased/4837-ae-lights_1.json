@@ -1,0 +1,5 @@
+{
+  "issue": "4837",
+  "type": "Compendium",
+  "message": "Light granting items now use AEs instead of script calls for light."
+}

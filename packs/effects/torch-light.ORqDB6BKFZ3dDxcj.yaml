@@ -1,0 +1,33 @@
+_id: ORqDB6BKFZ3dDxcj
+_key: '!effects!ORqDB6BKFZ3dDxcj'
+_stats:
+  coreVersion: '14.368'
+  createdTime: 1791055140058
+img: systems/pf1/icons/items/inventory/torch.jpg
+name: Torch Light
+showIcon: 2
+system:
+  changes:
+    - key: token.light.dim
+      type: upgrade
+      value: 40
+    - key: token.light.bright
+      type: upgrade
+      value: 20
+    - key: token.light.color
+      type: override
+      value: '#fcba03'
+    - key: token.light.alpha
+      type: override
+      value: 0.3
+    - key: token.light.animation.type
+      type: override
+      value: flame
+    - key: token.light.animation.speed
+      type: override
+      value: 2
+    - key: token.light.animation.intensity
+      type: override
+      value: 1
+transfer: true
+type: base
