@@ -387,7 +387,11 @@ async function extractPack(packName, options = {}, processFile) {
         const isMatch = paths.some((path) => options.required.some((f) => testFilter(f, path)));
         if (!isMatch) return false;
       }
-      return sanitizePackEntry(entry, packData?.type);
+
+      let type = packData?.type;
+      if (entry._key.startsWith("!folder")) type = "Folder";
+
+      return sanitizePackEntry(entry, type);
     },
     transformName: (entry, { folder }) => {
       let filename = `${utils.sluggify(entry.name)}.${entry._id}.yaml`;
@@ -678,6 +682,22 @@ function sanitizeMacro(macro) {
   delete macro.sort; // Content is not manually sorted
 }
 
+function sanitizeActiveEffect(entry) {
+  if (!entry.statuses?.length) delete entry.statuses;
+  if (entry.duration?.value === null) delete entry.duration;
+
+  if (entry.system.changes) {
+    for (const ch of entry.system.changes) {
+      if (ch.priority === null) delete ch.priority;
+      if (ch.phase === "initial") delete ch.phase;
+    }
+  }
+
+  if (entry.transfer === false) delete entry.transfer;
+
+  if (entry.tint === "#ffffff") delete entry.tint;
+}
+
 /**
  * Sanitize HTML
  *
@@ -800,6 +820,9 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
       break;
     case "Macro":
       sanitizeMacro(entry);
+      break;
+    case "ActiveEffect":
+      sanitizeActiveEffect(entry);
       break;
   }
 
