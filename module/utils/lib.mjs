@@ -1390,3 +1390,47 @@ export async function yieldRender() {
 export async function sleep(ms = 0) {
   return new Promise((resolve) => setTimeout(() => resolve(), ms));
 }
+
+/**
+ * Get full potential skill list
+ *
+ * @param {pf1.documents.ActorPF} [actor] - For specific actor
+ */
+export function getSkills(actor) {
+  const choices = {};
+
+  if (actor) {
+    for (const skl of actor.itemTypes.skill) {
+      const id = skl.system.fullIdentifier;
+      choices[id] = {
+        id,
+        label: skl.name,
+        fullName: skl.system.fullName,
+        actor: true,
+      };
+    }
+  }
+
+  for (const [key, info] of Object.entries(pf1.utils.packs.skills)) {
+    choices[key] ??= {
+      ...info,
+      id: key,
+      disabled: info.extra,
+      actor: false,
+    };
+  }
+
+  for (const [grouping, group] of Object.entries(pf1.config.auxSkills)) {
+    for (const [id, label] of Object.entries(group)) {
+      const fullId = `${grouping}.${id}`;
+      choices[fullId] ??= {
+        label,
+        fullName: `${choices[grouping]?.label || grouping} (${label})`,
+        extra: true,
+        actor: false,
+      };
+    }
+  }
+
+  return choices;
+}

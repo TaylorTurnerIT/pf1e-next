@@ -42,7 +42,11 @@ system:
     - linguistics
     - lore
     - perception
-    - perform
+    - perform.oratory
+    - perform.percussion
+    - perform.sing
+    - perform.string
+    - perform.wind
     - profession
     - ride
     - senseMotive

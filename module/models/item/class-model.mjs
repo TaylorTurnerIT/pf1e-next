@@ -519,20 +519,26 @@ export class ClassModel extends BaseItemModel {
 
     const actor = this.parent.actor;
 
-    let skillNames;
-    if (actor) {
-      skillNames = actor.itemTypes.skill.map((skl) => [skl.system.fullIdentifier, skl.system.fullName]);
-    }
-    else {
-      skillNames = Object.entries(pf1.utils.packs.skills).map(([id, si]) => [id, si.fullName]);
-    }
-    skillNames = Object.fromEntries(skillNames);
-
     // Class skills
     const collator = pf1.utils.i18n.sortCollator;
+
     context.classSkills = [...this.classSkills]
-      .map((id) => ({ id, label: actor?.getSkillInfo(id)?.fullName || skillNames[id] || id }))
-      .sort((a, b) => collator.compare(a.label, b.label));
+      .map((sklId) => ({
+        id: sklId,
+        label: actor?.getSkillInfo(sklId)?.fullName || pf1.utils.packs.skills[sklId]?.fullName || sklId,
+      }));
+
+    const noLabelSkills = context.classSkills.filter((skl) => skl.id === skl.label);
+    if (noLabelSkills.length) {
+      const allSkills = pf1.utils.getSkills(actor);
+      for (const skl of noLabelSkills) {
+        if (skl.id in allSkills) {
+          skl.label = allSkills[skl.id].fullName;
+        }
+      }
+    }
+
+    context.classSkills.sort((a, b) => collator.compare(a.label, b.label));
 
     // Wealth
     if (this.wealth) {

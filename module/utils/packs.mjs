@@ -152,11 +152,16 @@ export async function generateSkillCache() {
 
   const skills = {};
   let { packs } = game.settings.get("pf1", "skills");
+  const configPacks = new Set(packs);
   packs = new Set(packs);
+
   // Ensure all standard skill names can be found
   packs.add("pf1.skills-core");
   packs.add("pf1.skills-background");
   packs.add("pf1.skills-consolidated");
+
+  const extraPacks = configPacks.symmetricDifference(packs);
+
   packs = packs.map((pid) => game.packs.get(pid));
 
   await Promise.all(packs.map((pack) => pack.getIndex({ fields: ["system.identifier", "system.grouping", "system.reference"] })));
@@ -165,7 +170,14 @@ export async function generateSkillCache() {
     for (const entry of pack.index) {
       const { identifier, grouping, reference } = entry.system ?? {};
       const id = grouping ? `${grouping}.${identifier}` : identifier;
-      skills[id] ??= { label: entry.name, reference, grouping, identifier };
+      skills[id] ??= {
+        label: entry.name,
+        reference,
+        grouping,
+        identifier,
+        pack: pack.metadata.id,
+        extra: extraPacks.has(pack.metadata.id),
+      };
     }
   }
 
@@ -176,6 +188,10 @@ export async function generateSkillCache() {
     }
     else {
       skill.fullName = skill.label;
+    }
+
+    if (skill.extra) {
+      skill.fullName += ` [${game.packs.get(skill.pack).metadata.label}]`;
     }
   }
 

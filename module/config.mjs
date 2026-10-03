@@ -2409,6 +2409,19 @@ export const defaultSkillSet = "adventure";
 export const movementSkills = new Set(/** @type {const} */ (["acrobatics", "athletics", "swim", "climb", "fly"]));
 
 /**
+ * Auxillary skills
+ */
+export const auxSkills = {
+  perform: {
+    oratory: "PF1.AuxSkills.perform.oratory",
+    percussion: "PF1.AuxSkills.perform.percussion",
+    sing: "PF1.AuxSkills.perform.sing",
+    string: "PF1.AuxSkills.perform.string",
+    wind: "PF1.AuxSkills.perform.wind",
+  },
+};
+
+/**
  * Number of background skills per level gained from valid classes.
  *
  * @type {number}

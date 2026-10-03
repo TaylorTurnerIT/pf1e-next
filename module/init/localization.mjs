@@ -65,6 +65,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
   // Localize pf1.config objects once up-front
   const toLocalize = [
     "skills",
+    "auxSkills",
     "abilities",
     "abilitiesShort",
     "alignments",

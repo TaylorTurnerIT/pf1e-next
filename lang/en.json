@@ -3959,6 +3959,15 @@
       "umd": "Use Magic Device",
       "knowledge": "Knowledge"
     },
+    "AuxSkills": {
+      "perform": {
+        "oratory": "Oratory",
+        "percussion": "Percussion",
+        "sing": "Sing",
+        "string": "String",
+        "wind": "Wind"
+      }
+    },
     "ScriptCall": {
       "NewName": "New Script Call",
       "Category": "Category",

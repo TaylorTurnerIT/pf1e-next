@@ -679,8 +679,22 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     // Add skill list to items that support them
     if (system.classSkills?.size) {
       context.classSkills = [...system.classSkills]
-        .map((s) => this.actor?.getSkillInfo(s)?.fullName || pf1.utils.packs.skills[s]?.fullName || s)
-        .sort((a, b) => collator.compare(a, b));
+        .map((sklId) => ({
+          id: sklId,
+          label: this.actor?.getSkillInfo(sklId)?.fullName || pf1.utils.packs.skills[sklId]?.fullName || sklId,
+        }));
+
+      const noLabelSkills = context.classSkills.filter((skl) => skl.id === skl.label);
+      if (noLabelSkills.length) {
+        const allSkills = pf1.utils.getSkills(actor);
+        for (const skl of noLabelSkills) {
+          if (skl.id in allSkills) {
+            skl.label = allSkills[skl.id].fullName;
+          }
+        }
+      }
+
+      context.classSkills.sort((a, b) => collator.compare(a.label, b.label));
     }
 
     // Prepare change flags
@@ -2183,14 +2197,13 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       options.choices = subs.map((key) => ({ value: key, label: pf1.config.spellSubschools[key] ?? key, custom: !(key in pf1.config.spellSubschools) }));
     }
     else if (optionsId === "classSkills") {
-      if (this.item.actor) {
-        options.choices = this.item.actor.itemTypes.skill
-          .map((skill) => ({ value: skill.system.fullIdentifier, label: skill.system.fullName }));
-      }
-      else {
-        options.choices = Object.entries(pf1.utils.packs.skills)
-          .map(([key, { label }]) => ({ value: key, label }));
-      }
+      const choices = pf1.utils.getSkills(this.actor);
+
+      options.choices = Object.entries(choices).map(([id, info]) => ({
+        ...info,
+        value: id,
+        label: info.fullName,
+      }));
     }
 
     const collator = pf1.utils.i18n.sortCollator;
