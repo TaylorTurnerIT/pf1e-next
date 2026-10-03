@@ -93,4 +93,28 @@ export class ActiveEffectPF extends foundry.documents.ActiveEffect {
     // Otherwise end when time is out
     return remaining <= 0;
   }
+
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  static applyChangeField(targetDoc, change, options) {
+    // Convert light distance from imperial to metric
+    // TODO: Consider if this is better in prepareBaseData
+    if (pf1.utils.getDistanceSystem() === "metric") {
+      switch (change.key) {
+        case "light.bright":
+        case "light.dim":
+          if (typeof change.value === "number") {
+            // Without copy the below modification is applied multiple times under certain circumstances
+            change = { ...change };
+            change.value = pf1.utils.convertDistance(change.value, "ft")[0];
+          }
+          break;
+      }
+    }
+
+    return super.applyChangeField(targetDoc, change, options);
+  }
 }
