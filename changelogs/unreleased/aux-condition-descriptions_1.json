@@ -1,0 +1,5 @@
+{
+  "issue": "4039",
+  "type": "Changelog",
+  "message": "Auxiliary conditions (sleeping, hovering, burrowing, etc.) now have basic descriptions available."
+}
