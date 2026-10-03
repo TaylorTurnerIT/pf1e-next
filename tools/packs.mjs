@@ -304,7 +304,6 @@ async function extractPacks(packNames = [], options = {}) {
 
 function _printIssues(issues) {
   const totalIssues = Object.values(issues).reduce((total, cur) => total + cur.length, 0);
-  console.log(totalIssues);
   if (totalIssues === 0) return;
 
   console.log("[ISSUES]");
@@ -333,7 +332,6 @@ function _printIssues(issues) {
 
     fs.writeFileSync(fileName, issueDump.join("\n"), { flag: "w" });
   }
-  console.log(totalIssues, displayedIssues);
 }
 
 /**
