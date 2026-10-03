@@ -1062,8 +1062,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @override
    * @hidden
    */
-  _onRender(context, options) {
-    super._onRender(context, options);
+  async _onRender(context, options) {
+    await super._onRender(context, options);
 
     const editable = this.isSafeEditable;
 
@@ -1073,19 +1073,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     this.#controller = new AbortController();
 
     const html = this.window.content;
-
-    new foundry.applications.ux.DragDrop.implementation({
-      dragSelector: ".draggable",
-      permissions: {
-        dragstart: this._canDragStart.bind(this),
-        drop: this._canDragDrop.bind(this),
-      },
-      callbacks: {
-        dragstart: this._onDragStart.bind(this),
-        // dragover: this._onDragOver.bind(this),
-        drop: this._onDrop.bind(this),
-      },
-    }).bind(this.element);
 
     // Apply root element details
     html.dataset.tooltipClass = "pf1";
@@ -1865,6 +1852,14 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       return;
     }
 
+    // Active Effect
+    if (elem.dataset.effectId) {
+      const effect = this.item.effects.get(elem.dataset.effectId);
+      const dragData = effect?.toDragData();
+      if (dragData) event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
+      return;
+    }
+
     // Drag link
     if (elem.matches(".links-item .item-name")) {
       const el = elem.closest("[data-uuid]");
@@ -1927,6 +1922,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    * @param {DragEvent} event
    */
   async _onDrop(event) {
@@ -1952,84 +1948,31 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     if (!type) return void console.warn("PF1 | Unrecognized drop data received"); // Weird drop, just bail out on it
 
-    const item = this.item;
+    const documentClass = foundry.utils.getDocumentClass(dropData.type);
+    if (documentClass) {
+      const doc = await documentClass.fromDropData(dropData);
+      return this._onDropDocument(event, dropData, doc);
+    }
 
-    const srcDoc = uuid ? await fromUuid(uuid) : null;
+    this._onDropComponent(event, dropData);
+  }
 
-    switch (type) {
-      // Handle actions
-      case pf1.const.dragTypes.action: {
-        const actionData = srcDoc.toObject();
-
-        /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
-        const parentItem = srcDoc.item;
-
-        const actionId = actionData._id || dropData.actionId;
-
-        this.changeTab("details", "primary", { event });
-
-        // Re-order
-        if (parentItem === item) {
-          const targetActionId = event.target.closest(".item[data-action-id]")?.dataset.actionId;
-          const target = this.item.actions.get(targetActionId);
-          if (!target) return void console.debug("Action dropped at an indeterminate location; ignoring");
-
-          // Dropped onto self, ignore.
-          if (targetActionId === actionId) return void console.debug(`Action [${uuid}] dropped onto itself; ignoring`);
-
-          /** @type {pf1.models.components.Action[]} */
-          const siblings = item.actions.filter((a) => a.id !== srcDoc.id);
-
-          const sortResults = foundry.utils.performIntegerSort(srcDoc, { target, siblings });
-
-          const sortUpdates = {};
-          for (const sr of sortResults) {
-            sr.update._name = sr.target.name;
-            sortUpdates[sr.target.id] = sr.update;
-          }
-
-          await this.item.update({ "system.actions": sortUpdates });
-        }
-        // Add to another item
-        else {
-          delete actionData._id;
-          return pf1.models.components.Action.create([actionData], { parent: this.item });
-        }
-        break;
-      }
-      case pf1.const.dragTypes.change:
-        return this._onDropChange(event, dropData);
-      case pf1.const.dragTypes.modification:
-        return this._onDropModification(event, dropData);
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  async _onDropDocument(event, dropData, srcDoc) {
+    switch (dropData.type) {
+      case "ActiveEffect":
+        this.changeTab("advanced", "primary");
+        return this._onDropActiveEffect(event, srcDoc);
       case "Item":
         return this._onDropItem(event, srcDoc, dropData);
-      case pf1.const.dragTypes.source: {
-        const src = dropData.data;
-        const origin = await fromUuid(dropData.uuid);
-        if (!origin) return;
-        if (origin === this.item) return; // From same item
-
-        const sources = this.item.toObject().system.sources ?? [];
-
-        // Disallow same ID source copy
-        if (src.id && sources.some((osrc) => (src.id ? osrc.id === src.id : osrc.title === src.title))) {
-          ui.notifications.warn("PF1.ContentSource.Errors.DuplicateID", { localize: true });
-          return;
-        }
-
-        sources.push(src);
-        await this.item.update({ "system.sources": sources });
-        if (!event.shiftKey) {
-          pf1.applications.ContentSourceEditor.open(this.item);
-          // TODO: Activate desired tab.
-        }
-        break;
-      }
       case "Macro": {
-        if (!uuid) return;
         const categories = pf1.registry.scriptCalls.filter((category) => category.itemTypes.has(this.item.type));
         if (categories.length === 0) {
-          ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type } });
+          ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type: dropData.type } });
           return;
         }
 
@@ -2068,7 +2011,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
           [
             {
               type: "macro",
-              value: uuid,
+              value: dropData.uuid,
               priority,
               category,
             },
@@ -2081,8 +2024,82 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         this.changeTab("advanced", "primary", { event });
         break;
       }
+    }
+  }
+
+  async _onDropComponent(event, dropData) {
+    const item = this.item;
+    const srcDoc = dropData.uuid ? await fromUuid(dropData.uuid) : null;
+
+    switch (dropData.type) {
+      // Handle actions
+      case pf1.const.dragTypes.action: {
+        const actionData = srcDoc.toObject();
+
+        /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+        const parentItem = srcDoc.item;
+
+        const actionId = actionData._id || dropData.actionId;
+
+        this.changeTab("details", "primary", { event });
+
+        // Re-order
+        if (parentItem === item) {
+          const targetActionId = event.target.closest(".item[data-action-id]")?.dataset.actionId;
+          const target = this.item.actions.get(targetActionId);
+          if (!target) return void console.debug("Action dropped at an indeterminate location; ignoring");
+
+          // Dropped onto self, ignore.
+          if (targetActionId === actionId) return void console.debug(`Action [${dropData.uuid}] dropped onto itself; ignoring`);
+
+          /** @type {pf1.models.components.Action[]} */
+          const siblings = item.actions.filter((a) => a.id !== srcDoc.id);
+
+          const sortResults = foundry.utils.performIntegerSort(srcDoc, { target, siblings });
+
+          const sortUpdates = {};
+          for (const sr of sortResults) {
+            sr.update._name = sr.target.name;
+            sortUpdates[sr.target.id] = sr.update;
+          }
+
+          await this.item.update({ "system.actions": sortUpdates });
+        }
+        // Add to another item
+        else {
+          delete actionData._id;
+          return pf1.models.components.Action.create([actionData], { parent: this.item });
+        }
+        break;
+      }
+      case pf1.const.dragTypes.change:
+        return this._onDropChange(event, dropData);
+      case pf1.const.dragTypes.modification:
+        return this._onDropModification(event, dropData);
+      case pf1.const.dragTypes.source: {
+        const src = dropData.data;
+        const origin = await fromUuid(dropData.uuid);
+        if (!origin) return;
+        if (origin === this.item) return; // From same item
+
+        const sources = this.item.toObject().system.sources ?? [];
+
+        // Disallow same ID source copy
+        if (src.id && sources.some((osrc) => (src.id ? osrc.id === src.id : osrc.title === src.title))) {
+          ui.notifications.warn("PF1.ContentSource.Errors.DuplicateID", { localize: true });
+          return;
+        }
+
+        sources.push(src);
+        await this.item.update({ "system.sources": sources });
+        if (!event.shiftKey) {
+          pf1.applications.ContentSourceEditor.open(this.item);
+          // TODO: Activate desired tab.
+        }
+        break;
+      }
       default:
-        ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type } });
+        ui.notifications.warn("PF1.Warning.InvalidItemSheetDrop", { format: { type: dropData.type } });
         break;
     }
   }
