@@ -245,7 +245,6 @@ function _migrateMessageData(cmData, { legacy = false } = {}) {
     let updated = false;
     const newRolls = [];
     for (let roll of cmData.rolls) {
-      if (typeof roll !== "string") break; // Fail if the data is not in expected format
       roll = JSON.parse(roll);
       const newRoll = _migrateRollData(roll);
       if (newRoll) {
