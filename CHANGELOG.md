@@ -2613,6 +2613,11 @@ Due to core Foundry VTT updates, some previously supported formula syntax will n
 
 ## 0.80.20 - 2022-5-7
 
+### Bug Fixes
+
+- Class update handling.
+- Spellbook name rendering.
+
 ## 0.80.19 - 2022-5-7
 
 ### Bug Fixes
