@@ -25,11 +25,13 @@
       {{/if}}
     </header>
 
+    {{#if vi.nav}}
     <nav class="section-navigation">
       {{#each vi.nav}}
       <a class="tab {{cssClass}}" data-section-id="{{id}}" data-action="scrollTo">{{label}}</a>
       {{/each}}
     </nav>
+    {{/if}}
 
     <div class="content">
       {{{vi.content}}}
