@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626081301
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sword-dueling.png
-name: Aldori dueling sword
+name: Aldori Dueling Sword
 system:
   actions:
     8qctu0vskqck35o6:
@@ -41,15 +41,18 @@ system:
       <p><em>These slightly curved swords measure just over 3 feet in
       length.</em></p>
           <p>An <em>dueling sword</em> can be used as a martial weapon (in which case it functions as a @UUID[Compendium.pf1.weapons-and-ammo.zWRlna42PMJVX6un]{longsword}), but if you have the feat @UUID[Compendium.pf1.feats.BJBC4lbo7xGWPsKJ]{Exotic Weapon Proficiency (dueling sword)}, you can use the @UUID[Compendium.pf1.feats.vWiTqHC4Y3Xn1Pme]{Weapon Finesse} feat to apply your <em>Dexterity</em> modifier instead of your <em>Strength</em> modifier to <em>attack rolls</em> with a <em>dueling sword</em> sized for you, even though it isn't a light weapon. You can also wield a <em>dueling sword</em> in two hands to apply 1-1/2 times your <em>Strength</em> bonus to damage rolls.</p>
+  equipped: false
   hardness: 10
   hp:
-    base: 5
+    base: 10
   material:
     base:
       value: steel
   price:
     base: 20
     unit: gp
+  properties:
+    - fin
   sources:
     - id: PZO1138
       pages: '24'
