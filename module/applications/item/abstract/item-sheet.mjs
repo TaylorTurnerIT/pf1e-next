@@ -2214,13 +2214,19 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       options.choices = subs.map((key) => ({ value: key, label: pf1.config.spellSubschools[key] ?? key, custom: !(key in pf1.config.spellSubschools) }));
     }
     else if (optionsId === "classSkills") {
-      const choices = pf1.utils.getSkills(this.actor);
+      options.choices = [];
+      const actor = this.actor;
 
-      options.choices = Object.entries(choices).map(([id, info]) => ({
-        ...info,
-        value: id,
-        label: info.fullName,
-      }));
+      const choices = pf1.utils.getSkills(this.actor);
+      for (const [id, info] of Object.entries(choices)) {
+        if (actor && info.actor === false) continue; // Skip extra entries
+
+        options.choices.push({
+          ...info,
+          value: id,
+          label: info.fullName,
+        });
+      }
     }
 
     const collator = pf1.utils.i18n.sortCollator;
