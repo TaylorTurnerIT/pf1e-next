@@ -559,7 +559,8 @@
         "Label": "Riepilogo"
       },
       "NoHDGain": "Nessun dado vita ottenuto.",
-      "NewFeatures": "Nuovi Privilegi di Classe"
+      "NewFeatures": "Nuovi Privilegi di Classe",
+      "NewOtherFeatures": "Nuovi Privilegi Addizionali"
     },
     "Info": {
       "NotFunctioning": "Il sistema (al momento) non usa questa funzionalità",
@@ -1078,7 +1079,8 @@
       "Haunt": "Infestazione",
       "Trap": "Trappola",
       "Vehicle": "Veicolo",
-      "TextPage": "Pagina Testo (PF1)"
+      "TextPage": "Pagina Testo (PF1)",
+      "Journal": "Diario (PF1)"
     },
     "SpellDescriptors": {
       "acid": "acido",
@@ -3615,7 +3617,52 @@
           "Label": "Emulare un Allineamento"
         }
       },
-      "Label": "Azioni Abilità"
+      "Label": "Azioni Abilità",
+      "acrobatics": {
+        "roughTerrain": {
+          "Label": "Muoversi su terreno difficoltoso"
+        },
+        "catchFall": {
+          "Label": "Evitare di cadere prono"
+        },
+        "passThreatened": {
+          "Label": "Muoversi attraverso un quadretto minacciato"
+        },
+        "passThrough": {
+          "Label": "Muoversi attraverso lo spazio occupato da un avversario"
+        },
+        "longJump": {
+          "Label": "Salto in lungo"
+        },
+        "highJump": {
+          "Label": "Salto in alto"
+        },
+        "deliberateFall": {
+          "Label": "Cadere deliberatamente"
+        }
+      },
+      "appraise": {
+        "itemValue": {
+          "Label": "Valutare un oggetto"
+        },
+        "mostValuable": {
+          "Label": "Determinare l'oggetto di maggior valore"
+        }
+      },
+      "bluff": {
+        "fool": {
+          "Label": "Ingannare qualcuno"
+        },
+        "feint": {
+          "Label": "Fintare"
+        },
+        "simpleMessage": {
+          "Label": "Trasmettere un messaggio segreto (semplice)"
+        },
+        "complexMessage": {
+          "Label": "Trasmettere un messaggio segreto (complesso)"
+        }
+      }
     },
     "ActionUsage": "Attivazione",
     "NaturalVision": "Visione Naturale",
