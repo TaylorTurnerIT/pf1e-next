@@ -1196,7 +1196,7 @@
       "Config": {
         "Scale": {
           "Label": "Progressão"
-        } ,
+        },
         "AbilitySlots": "Espaços Bônus de Ponto de Atributo",
         "Cantrips": "Tem Truques/Orações",
         "Auto": "Cálculo Automático de Espaços de Magia",
