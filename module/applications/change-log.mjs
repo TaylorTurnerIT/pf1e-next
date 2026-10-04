@@ -7,6 +7,7 @@ const LOG_TYPES = new Set([
   "Compendium",
   "Localization",
   "API",
+  "Known Issues",
 ]);
 
 /**
@@ -182,6 +183,8 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
 
   #converter = new showdown.Converter();
 
+  #controller;
+
   #loading = true;
 
   /** @hidden */
@@ -200,8 +203,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
     actions: {
       toggleGroup: this._onToggleVersionGroup,
       toggleUpdateDisplay: this._toggleUpdateDisplay,
-      nextVersion: this._onNextVersion,
-      prevVersion: this._onPrevVersion,
+      scrollTo: this._onScrollTo,
     },
   };
 
@@ -429,8 +431,39 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
 
         const vi = this._versions.get(context.version);
         if (vi) {
+          // Enrich content
           context.vi = vi;
-          vi.content ??= this.#converter.makeHtml(vi.lines.join("\n").trim());
+          if (!vi.content) {
+            vi.content = this.#converter.makeHtml(vi.lines.join("\n").trim());
+
+            const dom = document.createElement("div");
+            dom.innerHTML = vi.content;
+
+            // Create navigation
+            vi.nav = [];
+
+            for (const el of dom.querySelectorAll("h3")) {
+              const label = el.textContent.split(":", 1)[0].trim();
+              const slug = pf1.utils.createTag(label, { replacement: "-" });
+              vi.nav.push({
+                id: slug,
+                label,
+                cssClass: "",
+              });
+              el.dataset.sectionId = slug;
+              el.dataset.action = "scrollTo";
+            }
+
+            vi.content = dom.innerHTML;
+          }
+
+          // Reset nav
+          for (const n of vi.nav) {
+            n.cssClass = "";
+          }
+
+          // Set first one active
+          vi.nav[0].cssClass = "active";
         }
         else {
           context.error = this._error;
@@ -517,16 +550,6 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
   }
 
   /**
-   * @override
-   * @hidden
-   */
-  _onClose(options) {
-    super._onClose(options);
-
-    this.#converter = undefined;
-  }
-
-  /**
    * Toggle the display of the update notification in the changelog.
    *
    * @param {Event} _event - The event that triggered the action.
@@ -534,6 +557,62 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
    */
   static async _toggleUpdateDisplay(_event) {
     game.settings.set("pf1", "dontShowChangelog", !game.settings.get("pf1", "dontShowChangelog"));
+  }
+
+  /**
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onScrollTo(event, target) {
+    const { sectionId } = target.dataset;
+
+    this.window.content
+      .querySelector(`h3[data-section-id="${sectionId}"]`)
+      .scrollIntoView();
+  }
+
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+
+    const nav = this.window.content.querySelectorAll("nav.section-navigation a");
+    const content = this.window.content.querySelector(".content");
+    const headers = content.querySelectorAll("h3");
+
+    content.addEventListener("scroll", () => {
+      const pos = content.scrollTop + 200;
+
+      let sectionId = headers[0].dataset.sectionId;
+      for (const h of headers) {
+        if (h.offsetTop <= pos)
+          sectionId = h.dataset.sectionId;
+      }
+
+      for (const navEntry of nav) {
+        navEntry.classList.toggle("active", navEntry.dataset.sectionId === sectionId);
+      }
+    },
+    {
+      passive: true,
+      signal: this.#controller.signal,
+    });
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  _onClose(options) {
+    super._onClose(options);
+
+    this._versions.clear();
+
+    this.#converter = null;
+
+    this.#controller?.abort();
+    this.#controller = null;
   }
 
   static open() {

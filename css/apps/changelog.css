@@ -16,6 +16,38 @@
       grid-area: header;
     }
 
+    nav.section-navigation {
+      font-size: var(--font-size-16);
+
+      display: flex;
+      flex-flow: row nowrap;
+      gap: var(--spacer-4);
+      overflow: hidden;
+
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+
+      a {
+        flex: 1 min-content;
+
+        border-radius: 0.5rem 0.5rem 0 0;
+        background: var(--pf1-nav-bg);
+
+        padding: 0 0.3rem;
+        white-space: nowrap;
+        text-align: center;
+        line-height: 1.5;
+        overflow: hidden;
+
+        &.active {
+          background: var(--pf1-nav-active-bg);
+          color: var(--pf1-nav-text);
+        }
+      }
+
+      border-bottom: 1px solid var(--pf1-nav-border);
+    }
+
     [data-application-part="sidebar"] {
       grid-area: sidebar;
     }
