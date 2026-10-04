@@ -457,13 +457,15 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
             vi.content = dom.innerHTML;
           }
 
-          // Reset nav
-          for (const n of vi.nav) {
-            n.cssClass = "";
-          }
+          if (vi.nav?.length) {
+            // Reset nav
+            for (const n of vi.nav) {
+              n.cssClass = "";
+            }
 
-          // Set first one active
-          vi.nav[0].cssClass = "active";
+            // Set first one active
+            vi.nav[0].cssClass = "active";
+          }
         }
         else {
           context.error = this._error;
