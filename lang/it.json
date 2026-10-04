@@ -2784,7 +2784,7 @@
         },
         "ResistancesAndImmunitiesDialog": {
           "Title": "Finestra Resistenze e Immunità",
-          "Content": "Ogni volta che stai per infliggere danni puoi usare <code>Maiusc+clic</code> per visualizzare le tue resistenze e immunità e ridurre i danni che ne derivano."
+          "Content": "Ogni volta che stai per infliggere danni puoi usare <kbd>Maiusc+clic</kbd> per visualizzare le tue resistenze e immunità e ridurre i danni che ne derivano."
         },
         "FilterOptions": {
           "Title": "Filtra Opzioni",
@@ -2893,8 +2893,8 @@
       "Actions": {
         "MigrateWorldHint": "Di solito la migrazione viene eseguita automaticamente, se ci sono migrazioni pertinenti in sospeso, ogni volta che si verifica un aggiornamento PF1 e il GM effettua l'accesso per la prima volta.<br>L'esecuzione manuale della migrazione può talvolta risolvere problemi, ad esempio con documenti importati da fonti non migrate.",
         "Label": "Operazioni",
-        "UnlockPacks": "Sblocca i pacchetti per la migrazione. I pacchetti bloccati vengono altrimenti ignorati.",
-        "Reprocess": "Elaborare tutti i documenti, indipendentemente dal fatto che siano già stati migrati.",
+        "UnlockPacks": "Sblocca i pacchetti",
+        "Reprocess": "Elaborare tutti i documenti",
         "MigrateWorld": "Migra Mondo",
         "MigrateModules": "Migrazione dei pacchetti dei Moduli",
         "MigrateModulesHint": "Nel caso in cui si disponga di moduli con compendi che non sono stati migrati per essere completamente compatibili con la versione corrente."
@@ -3620,7 +3620,7 @@
       "Label": "Azioni Abilità",
       "acrobatics": {
         "roughTerrain": {
-          "Label": "Muoversi su terreno difficoltoso"
+          "Label": "Muoversi su terreno difficile"
         },
         "catchFall": {
           "Label": "Evitare di cadere prono"
@@ -3661,6 +3661,120 @@
         },
         "complexMessage": {
           "Label": "Trasmettere un messaggio segreto (complesso)"
+        }
+      },
+      "climb": {
+        "fabricateHolds": {
+          "Label": "Creare appigli e appoggi"
+        },
+        "catchFall": {
+          "Label": "Afferrare"
+        },
+        "catchOther": {
+          "Label": "Afferrare un personaggio in caduta"
+        }
+      },
+      "diplomacy": {
+        "changeAttitude": {
+          "Label": "Cambiare attitudine iniziale"
+        },
+        "makeRequest": {
+          "Label": "Fare richiesta"
+        },
+        "gatherKnowledge": {
+          "Label": "Ottenere conoscenza"
+        }
+      },
+      "disableDevice": {
+        "rig": {
+          "Label": "Manomettere"
+        }
+      },
+      "disguise": {
+        "create": {
+          "Label": "Creare travestimento"
+        }
+      },
+      "escapeArtist": {
+        "ropes": {
+          "Label": "Funi"
+        },
+        "tightSpace": {
+          "Label": "Passare attraverso uno spazio stretto"
+        },
+        "grappler": {
+          "Label": "Liberarsi da una presa/immobilizzazione"
+        }
+      },
+      "handleAnimal": {
+        "teachTrick": {
+          "Label": "Insegnare un trucco"
+        },
+        "train": {
+          "Label": "Addestrare per un compito generico"
+        },
+        "rearWild": {
+          "Label": "Allevare un animale selvatico"
+        },
+        "command": {
+          "Label": "Comandare"
+        },
+        "push": {
+          "Label": "Spingere"
+        }
+      },
+      "heal": {
+        "firstAid": {
+          "Label": "Primo soccorso"
+        },
+        "longTerm": {
+          "Label": "Assistenza a lungo termine"
+        },
+        "spikes": {
+          "Label": "Curare ferite da triboli o spine"
+        },
+        "deadly": {
+          "Label": "Curare ferite mortali"
+        },
+        "poison": {
+          "Label": "Curare veleno"
+        },
+        "disease": {
+          "Label": "Curare malattia"
+        }
+      },
+      "intimidate": {
+        "demoralize": {
+          "Label": "Demoralizzare"
+        }
+      },
+      "knowledge.arcana": {
+        "identifyAura": {
+          "Label": "Identificare un aura"
+        },
+        "identifySpell": {
+          "Label": "Identificare l'effetto di un incantesimo in corso"
+        },
+        "identifyTargeted": {
+          "Label": "Identificare un incantesimo che ti ha appena bersagliato"
+        }
+      },
+      "knowledge.dungeoneering": {
+        "material": {
+          "Label": "Identificare minerale, pietra, o metallo"
+        }
+      },
+      "knowledge.engineering": {
+        "style": {
+          "Label": "Determinare stile o età di una struttura"
+        },
+        "weakness": {
+          "Label": "Determinare il punto debole di una struttura"
+        }
+      },
+      "knowledge.geography": {
+        "ethnicity": {
+          "Label": "Identificare etnicità o accento di una creatura"
         }
       }
     },
