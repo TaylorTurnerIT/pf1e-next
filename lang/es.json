@@ -1150,7 +1150,8 @@
       "Haunt": "Aparición",
       "Trap": "Trampa",
       "Vehicle": "Vehiculo",
-      "TextPage": "Página de texto (PF1)"
+      "TextPage": "Página de texto (PF1)",
+      "Journal": "Diario (PF1)"
     },
     "Troubleshooter": {
       "Actions": {
@@ -3611,7 +3612,15 @@
           "Label": "Determinar la fecha aproximada de un acontecimiento específico"
         }
       },
-      "Label": "Acciones de habilidad"
+      "Label": "Acciones de habilidad",
+      "acrobatics": {
+        "roughTerrain": {
+          "Label": "Moverse por terreno complicado"
+        },
+        "catchFall": {
+          "Label": "Evitar caer/quedar tumbado"
+        }
+      }
     },
     "StartingAttack": "Ataque de inicio",
     "NaturalVision": "Visión natural",
