@@ -261,10 +261,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     if (actionId) {
       const action = pf1.registry.actions.skill.get(`${fid}.${actionId}`);
       if (action) {
-        notes.push({
-          id: "action",
-          value: await actor.getContextNotesParsed(`skillAction.${fid}.${actionId}`, { rollData }),
-        });
+        notes.action = await actor.getContextNotesParsed(`skillAction.${fid}.${actionId}`, { rollData });
       }
     }
 
