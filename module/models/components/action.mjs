@@ -1830,9 +1830,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     const shared = options.shared ?? {};
 
     // Add enhancement bonus to changes
-    const enh
-      = shared.overrides?.enhancement
-        ?? shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
+    let enh = (shared.overrides.enhancement ?? shared.baseline.enhancement);
+    const condEnhBonus = shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0) ?? 0;
+    enh += condEnhBonus;
+
     if (enh > 0) {
       changes.push(
         new pf1.models.components.MetaChange({
@@ -2032,9 +2033,10 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       const shared = options.shared ?? {};
 
       // Add enhancement bonus to changes
-      const enh
-        = shared.overrides?.enhancement
-          ?? shared.baseline?.enhancement + shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0);
+      let enh = (shared.overrides.enhancement ?? shared.baseline.enhancement);
+      const condEnhBonus = shared.conditionalPartsCommon.enhancement?.reduce((a, b) => a + b, 0) ?? 0;
+      enh += condEnhBonus;
+
       if (enh > 0) {
         changes.push(
           new pf1.models.components.MetaChange({

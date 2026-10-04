@@ -91,7 +91,7 @@ export class ActionUse {
   _initialize() {
     // Baseline
     const baseline = {
-      enhancement: this.action.enhancementBonus,
+      enhancement: this.action.enhancementBonus ?? 0,
     };
 
     // Overrides
