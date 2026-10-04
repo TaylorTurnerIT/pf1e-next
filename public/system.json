@@ -315,11 +315,6 @@
       "path": "lang/es.json"
     },
     {
-      "lang": "cn",
-      "name": "Chinese",
-      "path": "lang/cn.json"
-    },
-    {
       "lang": "pt-BR",
       "name": "Português (Brasil)",
       "path": "lang/pt_BR.json"
