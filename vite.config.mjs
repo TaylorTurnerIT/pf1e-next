@@ -46,6 +46,7 @@ const config = defineConfig(({ command, mode }) => {
       terserOptions: {
         keep_classnames: true,
         keep_fnames: true,
+        mangle: false,
         module: true,
         ecma: 2026, // eslint-disable-line unicorn/numeric-separators-style
         compress: {
@@ -60,6 +61,7 @@ const config = defineConfig(({ command, mode }) => {
       rolldownOptions: {
         external: /^(..\/..\/)?(fonts|ui|icons)\//, // No longer needed?
         output: {
+          keepNames: true,
           entryFileNames: "[name].mjs",
           chunkFileNames: "[name].mjs",
           assetFileNames: "[name].[ext]",
