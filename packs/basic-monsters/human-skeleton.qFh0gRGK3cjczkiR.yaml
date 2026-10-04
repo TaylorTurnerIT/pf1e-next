@@ -161,7 +161,7 @@ items:
         - Scimitar
       broken: true
       description:
-        value: >-
+        unidentified: >-
           <p>This curved sword is shorter than a longsword and longer than a
           shortsword. Only the outer edge is sharp, and the back is flat, giving
           the blade a triangular cross-section.</p>
@@ -276,12 +276,13 @@ items:
     name: Improved Initiative
     system:
       changes:
-        li3V0tV0:
-          _id: li3V0tV0
+        ign7okhi:
+          _id: ign7okhi
           formula: '4'
           target: init
           type: untyped
       description:
+        summary: +4 bonus on initiative checks
         value: >-
           <p><em>Your quick reflexes allow you to react rapidly to
           danger.</em></p><p><strong>Benefits</strong>: You get a +4 bonus on
@@ -313,7 +314,7 @@ items:
         - Chain Shirt
       broken: true
       description:
-        value: >-
+        unidentified: >-
           <p>Covering the torso, this shirt is made up of thousands of
           interlocking metal rings.</p>
       equipmentSubtype: lightArmor
@@ -376,6 +377,18 @@ items:
     name: Undead Traits
     system:
       abilityType: ex
+      ci:
+        - deathEffects
+        - disease
+        - energyDrain
+        - mindAffecting
+        - paralyze
+        - poison
+        - sleep
+        - stun
+        - >-
+          Fortitude saves (unless the effect also works on objects or is
+          harmless)
       description:
         value: >-
           <p>Undead are immune to death effects, disease, mind-affecting effects
@@ -388,6 +401,8 @@ items:
           well as to fatigue and exhaustion effects. Undead are not at risk of
           death from massive damage.</p><p><em>Format:</em> undead
           traits</p><p><em>Location:</em> Immune.</p>
+      di:
+        - nonlethal
       sources:
         - id: PZO1112
           pages: '305'

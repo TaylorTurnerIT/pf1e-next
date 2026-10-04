@@ -16,8 +16,8 @@ items:
     system:
       bab: high
       changes:
-        7bMee6VB:
-          _id: 7bMee6VB
+        bo1uudua:
+          _id: bo1uudua
           formula: max(0, @size - 2) * 10 + max(0, @size - 6) * 10
           target: mhp
           type: untypedPerm
@@ -209,12 +209,13 @@ items:
     name: Lightning Reflexes
     system:
       changes:
-        rfDyTF8z:
-          _id: rfDyTF8z
+        ni86uxwa:
+          _id: ni86uxwa
           formula: '2'
           target: ref
           type: untyped
       description:
+        summary: +2 bonus on Reflex saves
         value: >-
           <p><em>You have faster reflexes than
           normal.</em></p><p><strong>Benefits</strong>: You get a +2 bonus on
@@ -314,6 +315,20 @@ items:
     name: Construct Traits
     system:
       abilityType: ex
+      ci:
+        - deathEffects
+        - disease
+        - energyDrain
+        - exhausted
+        - fatigue
+        - mindAffecting
+        - paralyze
+        - poison
+        - sleep
+        - stun
+        - >-
+          Fortitude saves (unless the effect also works on objects or is
+          harmless)
       description:
         value: >-
           <p>Constructs are immune to death effects, disease, mind-affecting
@@ -325,6 +340,8 @@ items:
           nonlethal damage. Constructs are not at risk of death from taking
           massive damage.</p><p><em>Format:</em> construct
           traits</p><p><em>Location:</em> Immune.</p>
+      di:
+        - nonlethal
       sources:
         - id: PZO1112
           pages: '299'

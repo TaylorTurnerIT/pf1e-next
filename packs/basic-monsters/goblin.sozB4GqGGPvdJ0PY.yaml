@@ -15,30 +15,30 @@ items:
     name: Goblin
     system:
       changes:
-        0xm2NjdF:
-          _id: 0xm2NjdF
+        14eh0np3:
+          _id: 14eh0np3
           formula: '4'
           target: skill.ride
           type: racial
-        ONfw8KnD:
-          _id: ONfw8KnD
-          formula: '-2'
-          target: str
-          type: racial
-        iQgVV9Pc:
-          _id: iQgVV9Pc
-          formula: '4'
-          target: dex
-          type: racial
-        qzNkiF7M:
-          _id: qzNkiF7M
+        63pz2x98:
+          _id: 63pz2x98
           formula: '-2'
           target: cha
           type: racial
-        w8XUnAl2:
-          _id: w8XUnAl2
+        9fdr7x2j:
+          _id: 9fdr7x2j
+          formula: '4'
+          target: dex
+          type: racial
+        j4ihktq6:
+          _id: j4ihktq6
           formula: '4'
           target: skill.stealth
+          type: racial
+        vsuh90d7:
+          _id: vsuh90d7
+          formula: '-2'
+          target: str
           type: racial
       creatureSubtypes:
         - goblinoid
@@ -164,12 +164,13 @@ items:
     name: Improved Initiative
     system:
       changes:
-        boYEW5Pa:
-          _id: boYEW5Pa
+        ign7okhi:
+          _id: ign7okhi
           formula: '4'
           target: init
           type: untyped
       description:
+        summary: +4 bonus on initiative checks
         value: >-
           <p><em>Your quick reflexes allow you to react rapidly to
           danger.</em></p><p><strong>Benefits</strong>: You get a +4 bonus on
@@ -199,7 +200,7 @@ items:
       baseTypes:
         - Leather Armor
       description:
-        value: >-
+        unidentified: >-
           <p>Leather armor is made up of multiple overlapping pieces of leather,
           boiled to increase their natural toughness and then deliberately
           stitched together. Although not as sturdy as metal armor, the
@@ -264,7 +265,7 @@ items:
             value: wood
         value: 1
       description:
-        value: >-
+        unidentified: >-
           <p>A light wooden shield is essentially the same as a light steel
           shield, except it responds differently to some spells and effects
           (such as rusting grasp). A druid can use a light wooden shield, but
@@ -325,7 +326,7 @@ items:
       baseTypes:
         - Shortsword
       description:
-        value: >-
+        unidentified: >-
           <p>Short swords are some of the most common weapons found in any
           martial society, and thus designs are extremely varied, depending on
           the region and creator. Most are around 2 feet in length. Their blades
@@ -405,7 +406,7 @@ items:
       baseTypes:
         - Shortbow
       description:
-        value: >-
+        unidentified: >-
           <p>A shortbow is made up of one piece of wood about 3 feet in length.
           You need two hands to use a bow, regardless of its size. You can use a
           shortbow while mounted. If you have a penalty for low Strength, apply
@@ -433,6 +434,8 @@ items:
         - id: PZO9452
           pages: '0'
       subType: martial
+      tags:
+        - Eastern
       weaponGroups:
         - bows
       weaponSubtype: ranged
@@ -449,12 +452,13 @@ items:
     name: Arrow
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>An arrow used as a melee weapon is treated as a light improvised
           weapon (-4 penalty on attack rolls) and deals damage as a dagger of
           its size (critical multiplier x2).</p>
 
           <p>Arrows come in a leather quiver that holds 20 arrows.</p>
+      enh: null
       equipped: false
       hardness: 5
       hp:
@@ -472,8 +476,8 @@ items:
       subType: arrow
       unidentified:
         price:
-          base: 0.05
-          unit: gp
+          base: 5
+          unit: cp
       weight:
         value: 0.15
     type: ammo

@@ -111,6 +111,7 @@ items:
           target: skill.perception
           type: untyped
       description:
+        summary: +3 bonus on one skill (+6 at 10 ranks)
         value: >-
           <i>Choose a skill. You are particularly adept at that
           skill.</i><p><strong>Benefits</strong>: You get a +3 bonus on all
@@ -302,6 +303,7 @@ items:
           if it hits with the specified attack. If the attempt fails, the
           creature is not tripped in return.</p><p><em>Format:</em> trip
           (bite)</p><p><em>Location:</em> individual attacks.</p>
+      showInCombat: true
       sources:
         - id: PZO1112
           pages: '305'

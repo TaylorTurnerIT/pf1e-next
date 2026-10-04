@@ -38,21 +38,15 @@ items:
         - artistry
         - craft
         - fly
-        - knowledge.arcana
-        - knowledge.dungeoneering
-        - knowledge.engineering
-        - knowledge.geography
-        - knowledge.history
-        - knowledge.local
-        - knowledge.nature
-        - knowledge.nobility
-        - knowledge.planes
-        - knowledge.religion
+        - knowledge
         - linguistics
         - lore
         - profession
         - spellcraft
       description:
+        summary: >-
+          The wizard masters magic through constant study that gives him
+          incredible magical power.
         value: >-
           <p>Beyond the veil of the mundane hide the secrets of absolute power.
           The works of beings beyond mortals, the legends of realms where gods
@@ -71,9 +65,7 @@ items:
           wizards research schools of magic that make them exceptionally skilled
           within a specific focus. Yet no matter their specialty, all wizards
           are masters of the impossible and can aid their allies in overcoming
-          any danger.</p><h2>Class Skills</h2><p>The wizard’s class skills are
-          Appraise (Int), Craft (Int), Fly (Dex), Knowledge (all) (Int),
-          Linguistics (Int), Profession (Wis), and Spellcraft (Int).</p>
+          any danger.</p>
       fc:
         hp:
           value: 3
@@ -364,6 +356,7 @@ items:
     name: Scribe Scroll
     system:
       description:
+        summary: Create magic scrolls
         value: >-
           <i>You can create magic scrolls.</i><p><strong>Prerequisites</strong>:
           Caster level 1st.</p><p><strong>Benefits</strong>: You can create a
@@ -393,7 +386,7 @@ items:
     name: Spellbook
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>A spellbook has 100 pages of parchment, and each spell takes up one
           page per spell level (one page each for 0-level spells). A newly
           purchased spellbook contains no spells. A wizard character begins play
@@ -423,36 +416,36 @@ items:
     name: Elf
     system:
       changes:
-        FNgxiUYR:
-          _id: FNgxiUYR
-          formula: '-2'
-          target: con
-          type: racial
-        HXpswhXW:
-          _id: HXpswhXW
-          formula: '2'
-          target: dex
-          type: racial
-        IlVCMZWQ:
-          _id: IlVCMZWQ
+        0tdut66o:
+          _id: 0tdut66o
           formula: '2'
           target: int
           type: racial
-        iBlBvzxn:
-          _id: iBlBvzxn
+        ll8vcz7t:
+          _id: ll8vcz7t
+          formula: '-2'
+          target: con
+          type: racial
+        lnd988z2:
+          _id: lnd988z2
           formula: '2'
           target: skill.perception
           type: racial
+        p8v0lhdq:
+          _id: p8v0lhdq
+          formula: '2'
+          target: dex
+          type: racial
       contextNotes:
-        Tza7BTk7AxipPWdN:
+        Hp6CRzU5zflkltrm:
           target: allSavingThrows
           text: |-
             +[[2]] Racial vs Enchantment Effects
             Immune to Magic Sleep
-        n9MVO5WVZltVxfBr:
+        XrpYHOcXn9afwAm3:
           target: skill.spellcraft
           text: +[[2]] to Identify Magic Items
-        tz6qOC1E2GKs6udU:
+        aR8EyyHlHic8YcSj:
           target: cl
           text: +[[2]] to overcome Spell Resistance
       creatureSubtypes:
@@ -548,6 +541,7 @@ items:
     name: Combat Casting
     system:
       description:
+        summary: +4 bonus on concentration checks for casting defensively
         value: >-
           <i>You are adept at spellcasting when threatened or
           distracted.</i><p><strong>Benefits</strong>: You get a +4 bonus on
@@ -579,34 +573,18 @@ items:
         value: >-
           <p><em>Wizards who do not specialize (known as as universalists) have
           the most diversity of all arcane
-          spellcasters.</em></p><p>@UUID[Compendium.pf1.class-abilities.n11lJHH3cBKXdRdj]{Hand
-          of the Apprentice (Su)}: You cause your melee weapon to fly from your
-          grasp and strike a foe before instantly returning to you. As a
-          standard action, you can make a single attack using a melee weapon at
-          a range of 30 feet. This attack is treated as a ranged attack with a
-          thrown weapon, except that you add your Intelligence modifier on the
-          attack roll instead of your Dexterity modifier (damage still relies on
-          Strength). This ability cannot be used to perform a combat maneuver.
-          You can use this ability a number of times per day equal to 3 + your
-          Intelligence
-          modifier.</p><p>@UUID[Compendium.pf1.class-abilities.L4sgpJ5DxgYddhem]{Metamagic
-          Mastery (Su)}: At 8th level, you can apply any one metamagic feat that
-          you know to a spell you are about to cast. This does not alter the
-          level of the spell or the casting time. You can use this ability once
-          per day at 8th level and one additional time per day for every two
-          wizard levels you possess beyond 8th. Any time you use this ability to
-          apply a metamagic feat that increases the spell level by more than 1,
-          you must use an additional daily usage for each level above 1 that the
-          feat adds to the spell. Even though this ability does not modify the
-          spell's actual level, you cannot use this ability to cast a spell
-          whose modified spell level would be above the level of the
-          highest-level spell that you are capable of casting.</p>
+          spellcasters.</em></p><p><strong>Focused Arcane Schools</strong>:
+          @UUID[Compendium.pf1.class-abilities.Item.qD0Em4GH0Orh0Klx]</p><h3>School
+          Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.n11lJHH3cBKXdRdj
+          inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.L4sgpJ5DxgYddhem
+          inline=true]</p>
       sources:
         - id: PZO1110
           pages: '82'
       subType: classFeat
       tags:
         - Wizard School
+        - Universalist School
     type: feat
   - _id: qlaKj2pkgkuJ6ZoM
     _key: '!actors.items!oD0nCSr4SCXk09r1.qlaKj2pkgkuJ6ZoM'
@@ -669,6 +647,9 @@ items:
           pages: '82'
       subType: classFeat
       tag: handOfTheApprentice
+      tags:
+        - School Power
+        - Universalist School
       uses:
         maxFormula: 3 + @abilities.int.mod
         per: day
@@ -713,7 +694,7 @@ items:
       baseTypes:
         - Rapier
       description:
-        value: >-
+        unidentified: >-
           <p>You can use the Weapon Finesse feat to apply your Dexterity
           modifier instead of your Strength modifier to attack rolls with a
           rapier sized for you, even though it isn't a light weapon. You can't
@@ -793,7 +774,7 @@ items:
       baseTypes:
         - Longbow
       description:
-        value: >-
+        unidentified: >-
           <p>At almost 5 feet in height, a longbow is made up of one solid piece
           of carefully curved wood. You need two hands to use a bow, regardless
           of its size. A longbow can't be used while mounted. If you have a
@@ -821,6 +802,8 @@ items:
         - id: PZO9452
           pages: '0'
       subType: martial
+      tags:
+        - Eastern
       weaponGroups:
         - bows
       weaponSubtype: ranged
@@ -836,13 +819,16 @@ items:
     img: systems/pf1/icons/feats/point-blank-shot.jpg
     name: Point-Blank Shot
     system:
+      changeFlags:
+        - pointBlankShot
       contextNotes:
-        vIxbM41e8OTZfEIf:
+        6eAeV6yAA3NgkWX8:
           target: attack
           text: >-
             +1 bonus on attack and damage rolls with ranged weapons at ranges of
             up to 30 feet.
       description:
+        summary: +1 attack and damage on targets within 30 feet
         value: >-
           <p><em>You are especially accurate when making ranged attacks against
           close targets.</em></p><p><strong>Benefits</strong>: You get a +1
@@ -1632,12 +1618,13 @@ items:
     name: Arrow
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>An arrow used as a melee weapon is treated as a light improvised
           weapon (-4 penalty on attack rolls) and deals damage as a dagger of
           its size (critical multiplier x2).</p>
 
           <p>Arrows come in a leather quiver that holds 20 arrows.</p>
+      enh: null
       equipped: false
       hardness: 5
       hp:
@@ -1654,8 +1641,8 @@ items:
       subType: arrow
       unidentified:
         price:
-          base: 0.05
-          unit: gp
+          base: 5
+          unit: cp
       weight:
         value: 0.15
     type: ammo
@@ -1669,17 +1656,23 @@ items:
     name: Mage Armor
     system:
       changes:
-        67EojS0k:
-          _id: 67EojS0k
+        o4qpth3y:
+          _id: o4qpth3y
           formula: '4'
           target: aac
           type: base
+      contextNotes:
+        LARPbl0LyE8LPqCq:
+          target: ac
+          text: +[[4]] against incorporeal touch attacks.
       description:
+        instructions: <p>Set item level to caster level.</p>
         value: >-
-          <p>Grants +4 armor bonus to AC which also apply against incorporeal as
-          per @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh] spell.</p>
+          <p>Grants +[[4]] armor bonus to AC which also applies against
+          incorporeal touch attacks as per
+          @UUID[Compendium.pf1.spells.Item.ucc0a31d1y86oleh].</p>
       duration:
-        end: turnStart
+        end: initiative
         units: hour
         value: '@item.level'
       level: 1
@@ -1721,6 +1714,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Creates decoy duplicates of you (1d4 + 1 per three levels, max 8).
         value: >-
           <p>This spell creates a number of illusory doubles of you that inhabit
           your square. These doubles make it difficult for enemies to precisely
@@ -1816,6 +1810,9 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: >-
+          Ranged touch attack deals 4d6 fire damage, + 1 ray/four levels (max
+          3).
         value: >-
           <p>You blast your enemies with a searing beam of fire. You may fire
           one ray, plus one additional ray for every four levels beyond 3rd (to
@@ -1892,10 +1889,14 @@ items:
             value: >-
               up to five creatures, no two of which can be more than 15 ft.
               apart
+          targets:
+            limit: min(ceil(@cl / 2), 5)
+            spacing: '15'
       components:
         somatic: true
         verbal: true
       description:
+        summary: 1d4+1 damage; +1 missile per two levels above 1st (max 5).
         value: >-
           <p>A missile of magical energy darts forth from your fingertip and
           strikes its target, dealing 1d4+1 points of force damage.</p><p>The
@@ -1960,6 +1961,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Invisible disc gives +4 to AC, blocks magic missiles.
         value: >-
           <p><i>Shield</i> creates an invisible <i>shield</i> of force that
           hovers in front of you. It negates <i>magic missile</i> attacks
@@ -2037,6 +2039,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Touch delivers 1d6/level electricity damage (max 5d6).
         value: >-
           <p>Your successful melee touch attack deals 1d6 points of electricity
           damage per caster level (maximum 5d6). When delivering the jolt, you
@@ -2102,6 +2105,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Humanoid creature of 4 HD or less loses next action.
         value: >-
           <p>This spell clouds the mind of a humanoid creature with 4 or fewer
           Hit Dice so that it takes no actions. Humanoids of 5 or more HD are
@@ -2163,6 +2167,10 @@ items:
               type: action
           area: cone-shaped emanation
           areaTemplate:
+            expansion: emanation
+            origin:
+              center: true
+              self: true
             size: '60'
             type: cone
           duration:
@@ -2178,6 +2186,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Detects spells and magic items within 60 ft.
         value: >-
           <p>You detect magical auras. The amount of information revealed
           depends on how long you study a particular area or
@@ -2288,6 +2297,7 @@ items:
         material: true
         verbal: true
       description:
+        summary: Object shines like a torch.
         value: >-
           <p>This spell causes a touched object to glow like a torch, shedding
           normal light in a 20-foot radius from the point touched, and
@@ -2379,6 +2389,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Subject gains +1 on saving throws.
         value: >-
           <p>You imbue the subject with magical energy that protects it from
           harm, granting it a +1 resistance bonus on

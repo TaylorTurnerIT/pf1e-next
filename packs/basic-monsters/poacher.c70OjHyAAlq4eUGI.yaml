@@ -128,6 +128,9 @@ items:
         - survival
         - swim
       description:
+        summary: >-
+          A tracker and hunter, the ranger is a creature of the wild and of
+          tracking down his favored foes.
         value: >-
           <p>For those who relish the thrill of the hunt, there are only
           predators and prey. Be they scouts, trackers, or bounty hunters,
@@ -143,12 +146,7 @@ items:
           either in melee or at range, capable of skillfully dancing in and out
           of battle. Their abilities allow them to deal significant harm to
           specific types of foes, but their skills are valuable against all
-          manner of enemies.</p><h2>Class Skills</h2><p>The ranger’s class
-          skills are Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis),
-          Intimidate (Cha), Knowledge (dungeoneering) (Int), Knowledge
-          (geography) (Int), Knowledge (nature) (Int), Perception (Wis),
-          Profession (Wis), Ride (Dex), Spellcraft (Int), Stealth (Dex),
-          Survival (Wis), and Swim (Str).</p>
+          manner of enemies.</p>
       fc:
         hp:
           value: 3
@@ -303,7 +301,7 @@ items:
           - Slayer
       class: ranger
       contextNotes:
-        HSe2iqd0aksMhnS0:
+        Qw42GVgB5ETwjSiM:
           target: skill.survival
           text: +[[max(1, floor(@class.unlevel / 2))]] to follow tracks
       description:
@@ -377,9 +375,9 @@ items:
         classes:
           - Ranger
       changes:
-        AgvjATHQ:
-          _id: AgvjATHQ
-          formula: floor((@class.level + 2) / 4)
+        mac5t9bg:
+          _id: mac5t9bg
+          formula: floor((@class.unlevel + 2) / 4)
           target: bonusFeats
           type: untyped
       class: ranger
@@ -576,8 +574,8 @@ items:
         classes:
           - Ranger
       changes:
-        StAr8DSi:
-          _id: StAr8DSi
+        f9Z61dbH:
+          _id: f9Z61dbH
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -610,6 +608,7 @@ items:
     name: Endurance
     system:
       description:
+        summary: +4 bonus on checks to avoid nonlethal damage
         value: >-
           <i>Harsh conditions or long exertions do not easily tire
           you.</i><p><strong>Benefits</strong>: You gain a +4 bonus on the
@@ -679,6 +678,7 @@ items:
     name: Two-Weapon Fighting
     system:
       description:
+        summary: Reduce two-weapon fighting penalties
         value: >-
           <i>You can fight with a weapon wielded in each of your hands. You can
           make one extra attack each round with the secondary
@@ -713,6 +713,7 @@ items:
     name: Improved Shield Bash
     system:
       description:
+        summary: Keep your shield bonus when shield bashing
         value: >-
           <p><em>You can protect yourself with your shield, even if you use it
           to attack.</em></p><p><strong>Prerequisites</strong>:
@@ -740,6 +741,7 @@ items:
     name: Quick Draw
     system:
       description:
+        summary: Draw weapon as a free action
         value: >-
           <i>You can draw weapons faster than
           most.</i><p><strong>Prerequisites</strong>: Base attack bonus
@@ -771,6 +773,7 @@ items:
     name: Weapon Focus (Handaxe)
     system:
       description:
+        summary: +1 bonus on attack rolls with one weapon
         value: >-
           <i>Choose one type of weapon. You can also choose unarmed strike or
           grapple (or ray, if you are a spellcaster) as your weapon for the
@@ -1037,7 +1040,7 @@ items:
       baseTypes:
         - Studded Leather Armor
       description:
-        value: >-
+        unidentified: >-
           <p>An improved form of leather armor, studded leather armor is covered
           with dozens of metal protuberances. While these rounded studs offer
           little defense individually, in the numbers they are arrayed in upon
@@ -1106,7 +1109,7 @@ items:
       baseTypes:
         - Heavy Crossbow
       description:
-        value: >-
+        unidentified: >-
           <p>You draw a heavy crossbow back by turning a small winch. Loading a
           heavy crossbow is a full-round action that provokes attacks of
           opportunity. A heavy crossbow fires crossbow bolts.</p><p>Normally,
@@ -1150,7 +1153,7 @@ items:
     name: Crossbow Bolt
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>A crossbow bolt used as a melee weapon is treated as a light
           improvised weapon (-4 penalty on attack rolls) and deals damage as a
           dagger of its size (critical multiplier x2). Bolts come in a case or
@@ -1173,8 +1176,8 @@ items:
       subType: bolt
       unidentified:
         price:
-          base: 0.1
-          unit: gp
+          base: 1
+          unit: sp
       weight:
         value: 0.1
     type: ammo
@@ -1217,7 +1220,7 @@ items:
       baseTypes:
         - Handaxe
       description:
-        value: >-
+        unidentified: >-
           <p>This one-handed axe is short (roughly 1 foot long) and designed for
           use with one hand. Unlike throwing axes, it is not well balanced for a
           graceful tumbling motion, and is instead heavier at its head.
@@ -1260,8 +1263,8 @@ items:
     name: Masterwork Light Wooden Shield
     system:
       actions:
-        qQ1CWgooOKMosWGn:
-          _id: qQ1CWgooOKMosWGn
+        ssnk6JSRh4Vo04Z9:
+          _id: ssnk6JSRh4Vo04Z9
           ability:
             attack: str
             critMult: 2
@@ -1292,7 +1295,7 @@ items:
             value: wood
         value: 1
       description:
-        value: >-
+        unidentified: >-
           <p>A light wooden shield is essentially the same as a light steel
           shield, except it responds differently to some spells and effects
           (such as rusting grasp). A druid can use a light wooden shield, but

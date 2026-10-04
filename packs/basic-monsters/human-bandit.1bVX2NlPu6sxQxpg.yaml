@@ -25,8 +25,8 @@ items:
           formula: '@attributes.hd.total'
           target: bonusSkillRanks
           type: untyped
-        twqcOiCq:
-          _id: twqcOiCq
+        ywxkp0hu:
+          _id: ywxkp0hu
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -112,12 +112,6 @@ items:
         - profession
         - ride
         - swim
-      description:
-        value: >-
-          <h2>Class Skills</h2><p>The warrior’s class skills (and the key
-          ability for each skill) are Climb (Str), Craft (Int), <em>Handle
-          Animal</em> (Cha), Intimidate (Cha), Profession (Wis), Ride (Dex), and
-          Swim (Str).</p>
       fc:
         skill:
           value: 2
@@ -151,12 +145,13 @@ items:
     name: Dodge
     system:
       changes:
-        Z1oVOHkp:
-          _id: Z1oVOHkp
+        9onhsept:
+          _id: 9onhsept
           formula: '1'
           target: ac
           type: dodge
       description:
+        summary: +1 dodge bonus to AC
         value: >-
           <i>Your training and reflexes allow you to react swiftly to avoid an
           opponents' attacks.</i><p><strong>Prerequisites</strong>: Dex
@@ -180,13 +175,16 @@ items:
     img: systems/pf1/icons/feats/point-blank-shot.jpg
     name: Point-Blank Shot
     system:
+      changeFlags:
+        - pointBlankShot
       contextNotes:
-        oq5G0ZMeDPrIvdWI:
+        6eAeV6yAA3NgkWX8:
           target: attack
           text: >-
             +1 bonus on attack and damage rolls with ranged weapons at ranges of
             up to 30 feet.
       description:
+        summary: +1 attack and damage on targets within 30 feet
         value: >-
           <p><em>You are especially accurate when making ranged attacks against
           close targets.</em></p><p><strong>Benefits</strong>: You get a +1
@@ -220,7 +218,7 @@ items:
       baseTypes:
         - Studded Leather Armor
       description:
-        value: >-
+        unidentified: >-
           <p>An improved form of leather armor, studded leather armor is covered
           with dozens of metal protuberances. While these rounded studs offer
           little defense individually, in the numbers they are arrayed in upon
@@ -259,8 +257,10 @@ items:
           base:
             value: steel
         value: 1
+      baseTypes:
+        - Buckler
       description:
-        value: >-
+        unidentified: >-
           <p>This small metal shield is worn strapped to your forearm. You can
           use a bow or crossbow without penalty while carrying it. You can also
           use your shield arm to wield a weapon (whether you are using an
@@ -298,12 +298,13 @@ items:
     name: Arrow
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>An arrow used as a melee weapon is treated as a light improvised
           weapon (-4 penalty on attack rolls) and deals damage as a dagger of
           its size (critical multiplier x2).</p>
 
           <p>Arrows come in a leather quiver that holds 20 arrows.</p>
+      enh: null
       equipped: false
       hardness: 5
       hp:
@@ -320,8 +321,8 @@ items:
       subType: arrow
       unidentified:
         price:
-          base: 0.05
-          unit: gp
+          base: 5
+          unit: cp
       weight:
         value: 0.15
     type: ammo
@@ -384,7 +385,7 @@ items:
       baseTypes:
         - Rapier
       description:
-        value: >-
+        unidentified: >-
           <p>You can use the Weapon Finesse feat to apply your Dexterity
           modifier instead of your Strength modifier to attack rolls with a
           rapier sized for you, even though it isn't a light weapon. You can't
@@ -455,7 +456,7 @@ items:
       baseTypes:
         - Sap
       description:
-        value: >-
+        unidentified: >-
           <p>This weapon consists of a soft wrapping around a hard, dense core,
           typically a leather sheath around a lead rod. The head is wider than
           the handle and designed to spread out the force of the blow, making it
@@ -513,6 +514,9 @@ items:
               type: attack
           ammo:
             type: arrow
+          attackBonus: >-
+            (lt(@abilities.str.mod, @action.ability.max) * -2)[Required
+            Strength]
           damage:
             parts:
               - formula: sizeRoll(1, 8, @size)
@@ -534,7 +538,7 @@ items:
       baseTypes:
         - Longbow
       description:
-        value: >-
+        unidentified: >-
           <p>You need at least two hands to use a bow, regardless of its size.
           You can use a composite longbow while mounted. All composite bows are
           made with a particular strength rating (that is, each requires a
@@ -728,7 +732,7 @@ items:
     system:
       carried: false
       description:
-        value: >-
+        unidentified: >-
           <p>This Large quadruped is used as a mount and pack animal. Horses can
           be trained for war but otherwise are skittish around battle. Many
           cultures support breeding programs and often consider their horse the

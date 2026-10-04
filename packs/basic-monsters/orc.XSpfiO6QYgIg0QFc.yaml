@@ -31,12 +31,6 @@ items:
         - profession
         - ride
         - swim
-      description:
-        value: >-
-          <h2>Class Skills</h2><p>The warrior’s class skills (and the key
-          ability for each skill) are Climb (Str), Craft (Int), <em>Handle
-          Animal</em> (Cha), Intimidate (Cha), Profession (Wis), Ride (Dex), and
-          Swim (Str).</p>
       hd: 10
       hp: 5
       level: 1
@@ -67,23 +61,23 @@ items:
     name: Orc
     system:
       changes:
-        6FZ9P1Kc:
-          _id: 6FZ9P1Kc
-          formula: '-2'
-          target: wis
-          type: racial
-        CSnc2DVZ:
-          _id: CSnc2DVZ
-          formula: '4'
-          target: str
-          type: racial
-        hducGdzN:
-          _id: hducGdzN
+        2h1sr66x:
+          _id: 2h1sr66x
           formula: '-2'
           target: int
           type: racial
-        ucE0ojxQ:
-          _id: ucE0ojxQ
+        ga5x8r0y:
+          _id: ga5x8r0y
+          formula: '4'
+          target: str
+          type: racial
+        ii3itwey:
+          _id: ii3itwey
+          formula: '-2'
+          target: wis
+          type: racial
+        xwbo25hj:
+          _id: xwbo25hj
           formula: '-2'
           target: cha
           type: racial
@@ -169,6 +163,7 @@ items:
     name: Weapon Focus (Falchion)
     system:
       description:
+        summary: +1 bonus on attack rolls with one weapon
         value: >-
           <i>Choose one type of weapon. You can also choose unarmed strike or
           grapple (or ray, if you are a spellcaster) as your weapon for the
@@ -227,7 +222,7 @@ items:
       baseTypes:
         - Falchion
       description:
-        value: >-
+        unidentified: >-
           <p>This sword has one curved, sharp edge like a scimitar, with the
           back edge unsharpened and either flat or slightly curved. Its weight
           is greater toward the end, making it better for chopping rather than
@@ -329,7 +324,7 @@ items:
       baseTypes:
         - Javelin
       description:
-        value: >-
+        unidentified: >-
           <p>A javelin is a thin throwing spear . Since it is not designed for
           melee, you are treated as nonproficient with it and take a -4 penalty
           on attack rolls if you use a javelin as a melee weapon.</p>
@@ -380,7 +375,7 @@ items:
       baseTypes:
         - Studded Leather Armor
       description:
-        value: >-
+        unidentified: >-
           <p>An improved form of leather armor, studded leather armor is covered
           with dozens of metal protuberances. While these rounded studs offer
           little defense individually, in the numbers they are arrayed in upon

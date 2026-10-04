@@ -15,28 +15,28 @@ items:
     name: Goblin
     system:
       changes:
-        EBWwgK7y:
-          _id: EBWwgK7y
+        14eh0np3:
+          _id: 14eh0np3
           formula: '4'
           target: skill.ride
           type: racial
-        YlhewGKK:
-          _id: YlhewGKK
+        63pz2x98:
+          _id: 63pz2x98
           formula: '-2'
           target: cha
           type: racial
-        Z6rTzTP6:
-          _id: Z6rTzTP6
-          formula: '4'
-          target: skill.stealth
-          type: racial
-        tWPmjRRQ:
-          _id: tWPmjRRQ
+        9fdr7x2j:
+          _id: 9fdr7x2j
           formula: '4'
           target: dex
           type: racial
-        uJv0A4ng:
-          _id: uJv0A4ng
+        j4ihktq6:
+          _id: j4ihktq6
+          formula: '4'
+          target: skill.stealth
+          type: racial
+        vsuh90d7:
+          _id: vsuh90d7
           formula: '-2'
           target: str
           type: racial
@@ -156,6 +156,10 @@ items:
         - survival
         - useMagicDevice
       description:
+        summary: >-
+          The alchemist is the master of alchemy, using extracts to grant him
+          great power, mutagens to enhance his form, and bombs to destroy his
+          enemies.
         value: >-
           <p>Whether secreted away in a smoky basement laboratory or gleefully
           experimenting in a well-respected school of magic, the alchemist is
@@ -176,12 +180,7 @@ items:
           explosive bombs and discovering strange new poisons and methods for
           their use. These traits, while making him a liability and risk for
           most civilized organizations and institutions of higher learning, seem
-          to fit quite well with most adventuring groups.</p><h2>Class
-          Skills</h2><p>The alchemist’s class skills are Appraise (Int), Craft
-          (any) (Int), Disable Device (Dex), Fly (Dex), Heal (Wis), Knowledge
-          (arcana) (Int), Knowledge (nature) (Int), Perception (Wis), Profession
-          (Wis), Sleight of Hand (Dex), Spellcraft (Int), Survival (Wis), Use
-          Magic Device (Cha).</p>
+          to fit quite well with most adventuring groups.</p>
       fc:
         skill:
           value: 1
@@ -441,7 +440,7 @@ items:
       subType: classFeat
       tag: bomb
       uses:
-        maxFormula: '@class.level + @abilities.int.mod'
+        maxFormula: '@class.unlevel + @abilities.int.mod'
         per: day
         value: 3
     type: feat
@@ -459,8 +458,8 @@ items:
         classes:
           - Alchemist
       changes:
-        w8hpNq95:
-          _id: w8hpNq95
+        s3b9i25m:
+          _id: s3b9i25m
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -494,8 +493,8 @@ items:
     system:
       abilityType: su
       actions:
-        JnknM7auKkzZHGHh:
-          _id: JnknM7auKkzZHGHh
+        IKt8O7nVpiqd9TRD:
+          _id: IKt8O7nVpiqd9TRD
           activation:
             type: hour
             unchained:
@@ -578,8 +577,8 @@ items:
         classes:
           - Alchemist
       changes:
-        78MfyoCU:
-          _id: 78MfyoCU
+        hp1k2tl2:
+          _id: hp1k2tl2
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -615,7 +614,7 @@ items:
     name: Formula Book
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>A formula book has 100 pages of parchment, and each alchemical
           extract formula takes up one page per extract level. A newly purchased
           formula book contains no extract formulas. An alchemist character
@@ -649,6 +648,7 @@ items:
     name: Brew Potion
     system:
       description:
+        summary: Create magic potions
         value: >-
           <i>You can create magic potions.</i><p><strong>Prerequisites</strong>:
           Caster level 3rd.</p><p><strong>Benefits</strong>: You can create a
@@ -684,6 +684,7 @@ items:
     name: Throw Anything
     system:
       description:
+        summary: No penalties for improvised ranged weapons
         value: >-
           <i>You are used to throwing things you have on
           hand.</i><p><strong>Benefits</strong>: You do not suffer any penalties
@@ -710,12 +711,13 @@ items:
     name: Toughness
     system:
       changes:
-        WVx9yl4T:
-          _id: WVx9yl4T
+        bl5pemy2:
+          _id: bl5pemy2
           formula: max(3, @attributes.hd.total)
           target: mhp
           type: untyped
       description:
+        summary: +3 hit points, +1 per Hit Die beyond 3
         value: >-
           <i>You have enhanced physical
           stamina.</i><p><strong>Benefits</strong>: You gain +3 hit points. For
@@ -774,7 +776,7 @@ items:
       baseTypes:
         - Light Crossbow
       description:
-        value: >-
+        unidentified: >-
           <p>You draw a light crossbow back by pulling a lever. Loading a light
           crossbow is a move action that provokes attacks of opportunity. A
           light crossbow fires crossbow bolts.</p><p>Normally, operating a light
@@ -819,7 +821,7 @@ items:
     name: Crossbow Bolt
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>A crossbow bolt used as a melee weapon is treated as a light
           improvised weapon (-4 penalty on attack rolls) and deals damage as a
           dagger of its size (critical multiplier x2). Bolts come in a case or
@@ -843,8 +845,8 @@ items:
       subType: bolt
       unidentified:
         price:
-          base: 0.1
-          unit: gp
+          base: 1
+          unit: sp
       weight:
         value: 0.1
     type: ammo
@@ -916,7 +918,7 @@ items:
       baseTypes:
         - Dagger
       description:
-        value: >-
+        unidentified: >-
           <p>A dagger is a fighting knife. Its blade is usually less than 1 foot
           long, and can be curved or straight, with one edge or two. Dagger
           designs vary widely, and can have many different names (such as a
@@ -1025,6 +1027,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Cures 1d8 damage + 1/level (max +5).
         value: >-
           <p>When laying your hand upon a living creature, you channel positive
           energy that cures 1d8 points of damage + 1 point per caster level
@@ -1098,6 +1101,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Humanoid creature doubles in size.
         value: >-
           <p>This spell causes instant growth of a humanoid creature, doubling
           its height and multiplying its weight by 8. This increase changes the
@@ -1172,7 +1176,7 @@ items:
       baseTypes:
         - Leather Armor
       description:
-        value: >-
+        unidentified: >-
           <p>Leather armor is made up of multiple overlapping pieces of leather,
           boiled to increase their natural toughness and then deliberately
           stitched together. Although not as sturdy as metal armor, the
@@ -1298,7 +1302,7 @@ items:
           areaTemplate:
             color: '#04e600'
             size: '5'
-            type: cone
+            type: circle
           damage:
             parts:
               - formula: 1d6
@@ -1315,20 +1319,21 @@ items:
           touch: true
       baseTypes:
         - Acid
+      creation:
+        dc: 15
+        description: >-
+          <p><strong>Recipe</strong> (10 Brimstone + 8 Salt+ 1
+          Saltpeter)/distilation; <br><strong>Time</strong> 1 day;
+          <strong>Tools</strong> retort; <strong>Type</strong> alchemical
+          weapon</p>
       description:
-        value: >-
+        unidentified: >-
           <p>You can throw a flask of acid as a <em>splash weapon</em> with a
           range increment of 10 feet.</p><p>A direct hit deals 1d6 points of
           acid damage. Every creature within 5 feet of the point where the acid
-          hits takes 1 point of acid damage from the
-          splash.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-          15</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (10
-          Brimstone + 8 Salt+ 1 Saltpeter)/distilation;
-          <br><strong>Craft</strong> DC 15; <strong>Time</strong> 1 day;
-          <strong>Tools</strong> retort; <strong>Type</strong> alchemical
-          weapon</p><h3>Alchemical Power Component</h3><p>A common flask of acid
-          has many uses as an alchemical power component, particularly with
-          attack
+          hits takes 1 point of acid damage from the splash.</p><h3>Alchemical
+          Power Component</h3><p>A common flask of acid has many uses as an
+          alchemical power component, particularly with attack
           spells.</p><ul><li>@UUID[Compendium.pf1.spells.Item.wh9zc2reqneafxro]{Acid
           Arrow} (M): The spell's acid lasts 1 round longer than
           normal.</li><li>@UUID[Compendium.pf1.spells.Item.ky8n4yzn6kc2cume]{Acid
@@ -1424,8 +1429,15 @@ items:
           touch: true
       baseTypes:
         - Alchemist's Fire
+      creation:
+        dc: 20
+        description: >-
+          <p><strong>Recipe</strong> (12 magnesium + 22 spirit of
+          wine)/congelation; <br><strong>Time</strong> 10 minutes;
+          <strong>Tools</strong> alchemist's lab; <strong>Type</strong>
+          alchemical weapon</p>
       description:
-        value: >-
+        unidentified: >-
           <p>You can throw a flask of alchemist's fire as a <em>splash
           weapon</em> with a range increment of 10 feet.</p><p>A direct hit
           deals 1d6 points of fire damage. Every creature within 5 feet of the
@@ -1436,14 +1448,8 @@ items:
           taking this additional damage. Extinguishing the flames requires a DC
           15 <em>Reflex</em> save. Rolling on the ground provides the target a
           +2 bonus on the save. Leaping into a lake or magically extinguishing
-          the flames automatically smothers the
-          fire.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-          20</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (12
-          magnesium + 22 spirit of wine)/congelation; <br><strong>Craft</strong>
-          DC 30; <strong>Time</strong> 10 minutes; <strong>Tools</strong>
-          alchemist's lab; <strong>Type</strong> alchemical
-          weapon</p><h3>Alchemical Power Component</h3><p>This dwarven favorite
-          can make fire spells last
+          the flames automatically smothers the fire.</p><h3>Alchemical Power
+          Component</h3><p>This dwarven favorite can make fire spells last
           longer.</p><ul><li>@UUID[Compendium.pf1.spells.Item.lndeaqm2j2nvgm6p]{Burning
           Hands} (M): One target that fails its <em>Reflex</em> saving throw
           (your choice) catches on fire as if it has been struck by
@@ -1531,7 +1537,7 @@ items:
           name: Use
           sort: 0
       description:
-        value: >-
+        unidentified: >-
           <p>This alchemically treated wooden stick instantly creates thick,
           opaque smoke when burned. The smoke fills a 10-foot cube (treat the
           effect as a <em>fog cloud</em> spell, except that a moderate or
@@ -1604,6 +1610,7 @@ items:
         focus: true
         verbal: true
       description:
+        summary: +20 on your next attack roll.
         value: >-
           <p>You gain temporary, intuitive insight into the immediate future
           during your next attack. Your next single attack roll (if it is made
@@ -1648,7 +1655,7 @@ items:
       compendiumSource: Compendium.pf1.spells.Item.21afuykelojyguty
       coreVersion: '14.368'
       createdTime: 1789624805112
-    img: systems/pf1/icons/misc/magic-swirl.png
+    img: icons/magic/defensive/shield-barrier-glowing-triangle-teal-purple.webp
     name: Firebelly
     system:
       actions:
@@ -1677,6 +1684,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Breathe fire and become resistant to it.
         value: >-
           <p>A magical fire warms your belly, granting fire resistance 5 and
           making your gut hot to the touch (but not enough to damage you or

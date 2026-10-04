@@ -15,36 +15,36 @@ items:
     name: Gnome
     system:
       changes:
-        5lahshwG:
-          _id: 5lahshwG
-          formula: '2'
-          target: con
-          type: racial
-        ZGzTuAGU:
-          _id: ZGzTuAGU
+        1yu39n9h:
+          _id: 1yu39n9h
           formula: '2'
           target: cha
           type: racial
-        ctNt0ugQ:
-          _id: ctNt0ugQ
+        cssv57sq:
+          _id: cssv57sq
           formula: '2'
           target: skill.perception
           type: racial
-        fEt4ZJjU:
-          _id: fEt4ZJjU
+        kezkn3k4:
+          _id: kezkn3k4
+          formula: '2'
+          target: con
+          type: racial
+        pi8lg4y1:
+          _id: pi8lg4y1
           formula: '-2'
           target: str
           type: racial
       contextNotes:
-        BEBvjdRLXJR34OxM:
+        2VVtubnj9rrf3z3Q:
           target: allSavingThrows
           text: +[[2]] Racial vs Illusion Effects
-        HqzzRcliKzXpWfWR:
-          target: ac
-          text: +[[4]] Dodge vs Giants
-        tPhfndMdtC6lBBDN:
+        8VYecivoJ8BlCNQm:
           target: attack
           text: +[[1]] Racial vs Humanoids (Reptillian, Goblinoid)
+        wAewWcmcsFaUYtuL:
+          target: ac
+          text: +[[4]] Dodge vs Giants
       creatureSubtypes:
         - gnome
       creatureTypes:
@@ -166,21 +166,15 @@ items:
         - artistry
         - craft
         - fly
-        - knowledge.arcana
-        - knowledge.dungeoneering
-        - knowledge.engineering
-        - knowledge.geography
-        - knowledge.history
-        - knowledge.local
-        - knowledge.nature
-        - knowledge.nobility
-        - knowledge.planes
-        - knowledge.religion
+        - knowledge
         - linguistics
         - lore
         - profession
         - spellcraft
       description:
+        summary: >-
+          The wizard masters magic through constant study that gives him
+          incredible magical power.
         value: >-
           <p>Beyond the veil of the mundane hide the secrets of absolute power.
           The works of beings beyond mortals, the legends of realms where gods
@@ -199,9 +193,7 @@ items:
           wizards research schools of magic that make them exceptionally skilled
           within a specific focus. Yet no matter their specialty, all wizards
           are masters of the impossible and can aid their allies in overcoming
-          any danger.</p><h2>Class Skills</h2><p>The wizard’s class skills are
-          Appraise (Int), Craft (Int), Fly (Dex), Knowledge (all) (Int),
-          Linguistics (Int), Profession (Wis), and Spellcraft (Int).</p>
+          any danger.</p>
       fc:
         hp:
           value: 1
@@ -380,8 +372,8 @@ items:
           - Wizard
           - Skald
       changes:
-        ptirQ13h:
-          _id: ptirQ13h
+        grspmq57:
+          _id: grspmq57
           formula: '1'
           target: bonusFeats
           type: untyped
@@ -494,6 +486,7 @@ items:
     name: Scribe Scroll
     system:
       description:
+        summary: Create magic scrolls
         value: >-
           <i>You can create magic scrolls.</i><p><strong>Prerequisites</strong>:
           Caster level 1st.</p><p><strong>Benefits</strong>: You can create a
@@ -523,7 +516,7 @@ items:
     name: Spellbook
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>A spellbook has 100 pages of parchment, and each spell takes up one
           page per spell level (one page each for 0-level spells). A newly
           purchased spellbook contains no spells. A wizard character begins play
@@ -981,8 +974,15 @@ items:
           touch: true
       baseTypes:
         - Alchemist's Fire
+      creation:
+        dc: 20
+        description: >-
+          <p><strong>Recipe</strong> (12 magnesium + 22 spirit of
+          wine)/congelation; <br><strong>Time</strong> 10 minutes;
+          <strong>Tools</strong> alchemist's lab; <strong>Type</strong>
+          alchemical weapon</p>
       description:
-        value: >-
+        unidentified: >-
           <p>You can throw a flask of alchemist's fire as a <em>splash
           weapon</em> with a range increment of 10 feet.</p><p>A direct hit
           deals 1d6 points of fire damage. Every creature within 5 feet of the
@@ -993,14 +993,8 @@ items:
           taking this additional damage. Extinguishing the flames requires a DC
           15 <em>Reflex</em> save. Rolling on the ground provides the target a
           +2 bonus on the save. Leaping into a lake or magically extinguishing
-          the flames automatically smothers the
-          fire.</p><h3>Construction</h3><p><strong>Craft (alchemy)</strong> DC
-          20</p><h3>Alchemical Recipe</h3><p><strong>Recipe</strong> (12
-          magnesium + 22 spirit of wine)/congelation; <br><strong>Craft</strong>
-          DC 30; <strong>Time</strong> 10 minutes; <strong>Tools</strong>
-          alchemist's lab; <strong>Type</strong> alchemical
-          weapon</p><h3>Alchemical Power Component</h3><p>This dwarven favorite
-          can make fire spells last
+          the flames automatically smothers the fire.</p><h3>Alchemical Power
+          Component</h3><p>This dwarven favorite can make fire spells last
           longer.</p><ul><li>@UUID[Compendium.pf1.spells.Item.lndeaqm2j2nvgm6p]{Burning
           Hands} (M): One target that fails its <em>Reflex</em> saving throw
           (your choice) catches on fire as if it has been struck by
@@ -1082,6 +1076,7 @@ items:
             unchained:
               type: attack
           areaTemplate:
+            expansion: spread
             size: '10'
             type: circle
           duration:
@@ -1102,8 +1097,14 @@ items:
             description: Fortitude negates
             type: fort
           sort: 0
+      creation:
+        dc: 25
+        description: >-
+          <p><strong>Recipe</strong> (7 saltpeter + 15 silver)/digestion;
+          <br><strong>Time</strong> 1 day; <strong>Tools</strong> heat source;
+          <strong>Type</strong> alchemical weapon</p>
       description:
-        value: >-
+        unidentified: >-
           <p>You can throw this stone as a ranged attack with a range increment
           of 20 feet. When it strikes a hard surface (or is struck hard), it
           creates a deafening bang that is treated as a sonic attack. Each
@@ -1113,14 +1114,9 @@ items:
           chance to miscast and lose any spell with a verbal component that it
           tries to cast.</p><p>Since you don't need to hit a specific target,
           you can simply aim at a particular 5-foot square. Treat the target
-          square as AC 5.</p><h3>Construction</h3><p><strong>Craft
-          (alchemy)</strong> DC 25</p><h3>Alchemical
-          Recipe</h3><p><strong>Recipe</strong> (7 saltpeter + 15
-          silver)/digestion; <br><strong>Craft</strong> DC 25;
-          <strong>Time</strong> 1 day; <strong>Tools</strong> heat source;
-          <strong>Type</strong> alchemical weapon</p><h3>Alchemical Power
-          Component</h3><p>While they are effective enough on their own, these
-          stones have useful interactions with some
+          square as AC 5.</p><h3>Alchemical Power Component</h3><p>While they
+          are effective enough on their own, these stones have useful
+          interactions with some
           spells.</p><ul><li>@UUID[Compendium.pf1.spells.nee6cxpoekp3aklq]{Alarm}
           (M): If cast as a mental alarm, you may have the spell activate a
           mental and audible alarm. If cast as an audible alarm, the alarm is as
@@ -1226,7 +1222,7 @@ items:
       baseTypes:
         - Dagger
       description:
-        value: >-
+        unidentified: >-
           <p>A dagger is a fighting knife. Its blade is usually less than 1 foot
           long, and can be curved or straight, with one edge or two. Dagger
           designs vary widely, and can have many different names (such as a
@@ -1307,7 +1303,7 @@ items:
       baseTypes:
         - Light Crossbow
       description:
-        value: >-
+        unidentified: >-
           <p>You draw a light crossbow back by pulling a lever. Loading a light
           crossbow is a move action that provokes attacks of opportunity. A
           light crossbow fires crossbow bolts.</p><p>Normally, operating a light
@@ -1352,7 +1348,7 @@ items:
     name: Masterwork Crossbow Bolt
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>A crossbow bolt used as a melee weapon is treated as a light
           improvised weapon (-4 penalty on attack rolls) and deals damage as a
           dagger of its size (critical multiplier x2). Bolts come in a case or
@@ -1376,8 +1372,8 @@ items:
       subType: bolt
       unidentified:
         price:
-          base: 0.1
-          unit: gp
+          base: 1
+          unit: sp
       weight:
         value: 0.1
     type: ammo
@@ -1408,7 +1404,7 @@ items:
           name: Use
           sort: 0
       description:
-        value: >-
+        unidentified: >-
           <p>This alchemically treated wooden stick instantly creates thick,
           opaque smoke when burned. The smoke fills a 10-foot cube (treat the
           effect as a <em>fog cloud</em> spell, except that a moderate or
@@ -1462,12 +1458,13 @@ items:
     name: Dodge
     system:
       changes:
-        ZZ7OXkfN:
-          _id: ZZ7OXkfN
+        9onhsept:
+          _id: 9onhsept
           formula: '1'
           target: ac
           type: dodge
       description:
+        summary: +1 dodge bonus to AC
         value: >-
           <i>Your training and reflexes allow you to react swiftly to avoid an
           opponents' attacks.</i><p><strong>Prerequisites</strong>: Dex
@@ -1498,31 +1495,20 @@ items:
       description:
         value: >-
           <p><em>The enchanter uses magic to control and manipulate the minds of
-          his
-          victims.</em></p><p>@UUID[Compendium.pf1.class-abilities.wnb7IxOCmhk4SXzR]{Enchanting
-          Smile (Su)}: You gain a +2 enhancement bonus on Bluff, Diplomacy, and
-          Intimidate skill checks. This bonus increases by +1 for every five
-          wizard levels you possess, up to a maximum of +6 at 20th level. At
-          20th level, whenever you succeed at a saving throw against a spell of
-          the enchantment school, that spell is reflected back at its caster, as
-          per spell
-          turning.</p><p>@UUID[Compendium.pf1.class-abilities.rO2rMMlGeDdyIxJv]{Dazing
-          Touch (Sp)}: You can cause a living creature to become dazed for 1
-          round as a melee touch attack. Creatures with more Hit Dice than your
-          wizard level are unaffected. You can use this ability a number of
-          times per day equal to 3 + your Intelligence
-          modifier.</p><p>@UUID[Compendium.pf1.class-abilities.75Y2PY8Uha3o0fHE]{Aura
-          of Despair (Su)}: At 8th level, you can emit a 30-foot aura of despair
-          for a number of rounds per day equal to your wizard level. Enemies
-          within this aura take a –2 penalty on ability checks, attack rolls,
-          damage rolls, saving throws, and skill checks. These rounds do not
-          need to be consecutive.</p>
+          his victims.</em></p><p><strong>Focused Arcane Schools</strong>:
+          @UUID[Compendium.pf1.class-abilities.Item.eRg5JkgViBryAa0T],
+          @UUID[Compendium.pf1.class-abilities.Item.j4QEAgodP37MOFd6]</p><h3>School
+          Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
+          inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.rO2rMMlGeDdyIxJv
+          inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.75Y2PY8Uha3o0fHE
+          inline=true]</p>
       sources:
         - id: PZO1110
           pages: '81'
       subType: classFeat
       tags:
         - Wizard School
+        - Enchantment School
     type: feat
   - _id: Br13CCr3US2vUB9K
     _key: '!actors.items!AQQnEgudQaoQsLF6.Br13CCr3US2vUB9K'
@@ -1538,20 +1524,20 @@ items:
         classes:
           - Wizard
       changes:
-        InHWKEox:
-          _id: InHWKEox
+        0szwiif8:
+          _id: 0szwiif8
+          formula: 2 + floor(@class.unlevel / 5)
+          target: skill.intimidate
+          type: untyped
+        88fd5nrn:
+          _id: 88fd5nrn
           formula: 2 + floor(@class.unlevel / 5)
           target: skill.diplomacy
           type: untyped
-        gYjlVP78:
-          _id: gYjlVP78
+        m2d5u906:
+          _id: m2d5u906
           formula: 2 + floor(@class.unlevel / 5)
           target: skill.bluff
-          type: untyped
-        kp3uhbnG:
-          _id: kp3uhbnG
-          formula: 2 + floor(@class.unlevel / 5)
-          target: skill.intimidate
           type: untyped
       class: wizard
       description:
@@ -1571,6 +1557,9 @@ items:
         - id: PZO1110
           pages: '81'
       subType: classFeat
+      tags:
+        - School Power
+        - Enchantment School
     type: feat
   - _id: XfTVGJX7y5YfmYFx
     _key: '!actors.items!AQQnEgudQaoQsLF6.XfTVGJX7y5YfmYFx'
@@ -1617,7 +1606,9 @@ items:
         - id: PZO1110
           pages: '81'
       subType: classFeat
-      tag: dazingTouchWiz
+      tags:
+        - School Power
+        - Enchantment School
       uses:
         maxFormula: 3 + @abilities.int.mod
         per: day
@@ -1657,6 +1648,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Makes one person your friend.
         value: >-
           <p>This charm makes a humanoid creature regard you as its trusted
           friend and ally (treat the target's attitude as friendly). If the
@@ -1711,7 +1703,7 @@ items:
       compendiumSource: Compendium.pf1.spells.Item.qcjskol4ac3eemhy
       coreVersion: '14.368'
       createdTime: 1789624800385
-    img: systems/pf1/icons/misc/magic-swirl.png
+    img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Color Spray
     system:
       actions:
@@ -1725,6 +1717,10 @@ items:
               type: action
           area: cone-shaped burst
           areaTemplate:
+            expansion: burst
+            origin:
+              center: true
+              self: true
             size: '15'
             type: cone
           duration:
@@ -1743,6 +1739,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Knocks unconscious, blinds, and/or stuns weak creatures.
         value: >-
           <p>A vivid cone of clashing colors springs forth from your hand,
           causing creatures to become stunned, perhaps also blinded, and
@@ -1819,6 +1816,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Makes 10-ft. square or one object slippery.
         value: >-
           <p>A <i>grease</i> spell covers a solid surface with a layer of
           slippery <i>grease</i>. Any creature in the area when the spell is
@@ -1903,6 +1901,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Puts 4 HD of creatures into magical slumber.
         value: >-
           <p>A <i>sleep</i> spell causes a magical slumber to come upon 4 HD of
           creatures. Creatures with the fewest HD are affected first. Among
@@ -1976,6 +1975,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Creates torches or other lights.
         value: >-
           <p>Depending on the version selected, you create up to four lights
           that resemble lanterns or torches (and cast that amount of light), or
@@ -2054,6 +2054,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Figment sounds.
         value: >-
           <p><i>Ghost sound</i> allows you to create a volume of sound that
           rises, recedes, approaches, or remains at a fixed place. You choose
@@ -2132,6 +2133,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: 5-pound telekinesis.
         value: >-
           <p>You point your finger at an object and can lift it and move it at
           will from a distance. As a move action, you can propel the object as
@@ -2195,6 +2197,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: You can communicate with animals.
         value: >-
           <p>You can ask questions of and receive answers from animals, but the
           spell doesn't make them any more friendly than normal. Wary and
@@ -2249,6 +2252,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Creates torches or other lights.
         value: >-
           <p>Depending on the version selected, you create up to four lights
           that resemble lanterns or torches (and cast that amount of light), or
@@ -2297,7 +2301,7 @@ items:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
       coreVersion: '14.368'
       createdTime: 1789624800386
-    img: systems/pf1/icons/misc/magic-swirl.png
+    img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Ghost Sound
     system:
       actions:
@@ -2325,6 +2329,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Figment sounds.
         value: >-
           <p><i>Ghost sound</i> allows you to create a volume of sound that
           rises, recedes, approaches, or remains at a fixed place. You choose
@@ -2406,6 +2411,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Performs minor tricks.
         value: >-
           <p>Prestidigitations are minor tricks that novice spellcasters use for
           practice. Once cast, a prestidigitation spell enables you to perform

@@ -8,11 +8,6 @@ effects:
     _key: '!actors.effects!7X9KWumsW8j6mN9s.7AODaqBgSrqmNPlI'
     _stats:
       coreVersion: '14.365'
-    duration:
-      expired: false
-      expiry: null
-      units: seconds
-      value: null
     flags:
       pf1:
         autoDelete: true
@@ -22,7 +17,6 @@ effects:
     statuses:
       - staggered
     system: {}
-    tint: '#ffffff'
     transfer: true
     type: base
 img: systems/pf1/icons/skills/shadow_04.jpg
@@ -153,12 +147,13 @@ items:
     name: Toughness
     system:
       changes:
-        8QgcqYEZ:
-          _id: 8QgcqYEZ
+        bl5pemy2:
+          _id: bl5pemy2
           formula: max(3, @attributes.hd.total)
           target: mhp
           type: untyped
       description:
+        summary: +3 hit points, +1 per Hit Die beyond 3
         value: >-
           <i>You have enhanced physical
           stamina.</i><p><strong>Benefits</strong>: You gain +3 hit points. For
@@ -285,6 +280,18 @@ items:
     name: Undead Traits
     system:
       abilityType: ex
+      ci:
+        - deathEffects
+        - disease
+        - energyDrain
+        - mindAffecting
+        - paralyze
+        - poison
+        - sleep
+        - stun
+        - >-
+          Fortitude saves (unless the effect also works on objects or is
+          harmless)
       description:
         value: >-
           <p>Undead are immune to death effects, disease, mind-affecting effects
@@ -297,6 +304,8 @@ items:
           well as to fatigue and exhaustion effects. Undead are not at risk of
           death from massive damage.</p><p><em>Format:</em> undead
           traits</p><p><em>Location:</em> Immune.</p>
+      di:
+        - nonlethal
       sources:
         - id: PZO1112
           pages: '305'

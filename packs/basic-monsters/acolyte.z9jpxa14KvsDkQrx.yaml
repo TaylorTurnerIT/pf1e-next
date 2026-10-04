@@ -133,6 +133,9 @@ items:
         - senseMotive
         - spellcraft
       description:
+        summary: >-
+          A devout follower of a deity, the cleric can heal wounds, raise the
+          dead, and call down the wrath of the gods.
         value: >-
           <p>In faith and the miracles of the divine, many find a greater
           purpose. Called to serve powers beyond most mortal understanding, all
@@ -161,12 +164,7 @@ items:
           prefer this path to selecting a specific
           deity.)</p><p><strong>Alignment</strong>: A cleric’s alignment must be
           within one step of her deity’s, along either the law/chaos axis or the
-          good/evil axis.</p><h2>Class Skills</h2><p>The cleric’s class skills
-          are Appraise (Int), Craft (Int), Diplomacy (Cha), Heal (Wis),
-          Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge
-          (nobility) (Int), Knowledge (planes) (Int), Knowledge (religion)
-          (Int), Linguistics (Int), Profession (Wis), Sense Motive (Wis), and
-          Spellcraft (Int).</p>
+          good/evil axis.</p>
       fc:
         skill:
           value: 1
@@ -227,6 +225,10 @@ items:
               cost: 2
               type: action
           areaTemplate:
+            expansion: burst
+            origin:
+              center: true
+              self: true
             size: '30'
             type: circle
           damage:
@@ -252,6 +254,10 @@ items:
               cost: 2
               type: action
           areaTemplate:
+            expansion: burst
+            origin:
+              center: true
+              self: true
             size: '30'
             type: circle
           damage:
@@ -282,6 +288,10 @@ items:
               cost: 2
               type: action
           areaTemplate:
+            expansion: burst
+            origin:
+              center: true
+              self: true
             size: '30'
             type: circle
           damage:
@@ -308,6 +318,10 @@ items:
               cost: 2
               type: action
           areaTemplate:
+            expansion: burst
+            origin:
+              center: true
+              self: true
             size: '30'
             type: circle
           damage:
@@ -633,7 +647,7 @@ items:
       baseTypes:
         - Shortspear
       description:
-        value: >-
+        unidentified: >-
           <p>A shortspear is about 3 feet in length, making it a suitable thrown
           weapon.</p>
       hardness: 10
@@ -746,6 +760,7 @@ items:
     name: Extra Channel
     system:
       description:
+        summary: Channel energy two additional times per day
         value: >-
           <p><em>You can channel divine energy more
           often.</em></p><p><strong>Prerequisites</strong>: Channel energy class
@@ -775,6 +790,7 @@ items:
     name: Selective Channeling
     system:
       description:
+        summary: Choose whom to affect with channel energy
         value: >-
           <i>You can choose whom to affect when you channel
           energy.</i><p><strong>Prerequisites</strong>: Cha 13, channel energy
@@ -800,6 +816,32 @@ items:
     img: systems/pf1/icons/items/armor/shield-heavy-wood.png
     name: Heavy Wooden Shield
     system:
+      actions:
+        zK6ZJX8WI56bdMNn:
+          _id: zK6ZJX8WI56bdMNn
+          ability:
+            attack: str
+            critMult: 2
+            critRange: 20
+            damage: str
+          actionType: mwak
+          activation:
+            type: attack
+            unchained:
+              type: attack
+          damage:
+            parts:
+              - formula: sizeRoll(1, 4, @size)
+                types:
+                  - bludgeoning
+          duration:
+            units: inst
+          extraAttacks:
+            type: standard
+          name: Bash
+          range:
+            units: melee
+          sort: 0
       armor:
         acp: 2
         material:
@@ -807,7 +849,7 @@ items:
             value: wood
         value: 2
       description:
-        value: >-
+        unidentified: >-
           <p>A heavy wooden shield is essentially the same as a heavy steel
           shield, except that it responds differently to some spells and effects
           (such as <em>rusting grasp</em>). A druid can use a heavy wooden
@@ -847,7 +889,7 @@ items:
       baseTypes:
         - Scale Mail
       description:
-        value: >-
+        unidentified: >-
           <p>Scale mail is made up of dozens of small, overlapping metal plates.
           Similar to both splint mail and banded mail, scalemail has a flexible
           arrangement of scales in an attempt to avoid hindering the wearer’s
@@ -879,7 +921,7 @@ items:
     name: Holy symbol (Silver)
     system:
       description:
-        value: >-
+        unidentified: >-
           <p>A holy symbol focuses positive energy and is used by good clerics
           and paladins (or by neutral clerics who want to cast good spells or
           channel positive energy). Each religion has its own holy symbol. The
@@ -931,7 +973,7 @@ items:
           target: skill.heal
           type: circumstance
       description:
-        value: >-
+        unidentified: >-
           <p>This collection of bandages and herbs provides a +2
           <em>circumstance bonus</em> on <em>Heal</em> checks. A healer's kit is
           exhausted after 10 uses.</p>
@@ -1132,32 +1174,10 @@ items:
           death, and your healing magic is particularly vital and
           potent.</p><p><strong>Subdomains:</strong> Medicine, Restoration,
           Resurrection</p><h3>Domain
-          Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5]{Rebuke
-          Death (Sp)}: You can touch a living creature as a standard action,
-          healing it for 1d4 points of damage plus 1 for every two cleric levels
-          you possess. You can only use this ability on a creature that is below
-          0 hit points. You can use this ability a number of times per day equal
-          to 3 + your Wisdom
-          modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.a7yviTyteK4X7A0c]{Healer's
-          Blessing (Su)}: At 6th level, all of your cure spells are treated as
-          if they were empowered, increasing the amount of damage healed by half
-          (+50%). This does not apply to damage dealt to undead with a cure
-          spell. This does not stack with the Empower Spell metamagic
-          feat.</p><h3>Domain
-          Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]{Cure
-          Light
-          Wounds},</li><li>2nd—@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]{Cure
-          Moderate
-          Wounds},</li><li>3rd—@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]{Cure
-          Serious
-          Wounds},</li><li>4th—@UUID[Compendium.pf1.spells.sa076xymi52eq3to]{Cure
-          Critical
-          Wounds},</li><li>5th—@UUID[Compendium.pf1.spells.qiiis9ekgy3syu7j]{Breath
-          Of
-          Life},</li><li>6th—@UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]{Heal},</li><li>7th—@UUID[Compendium.pf1.spells.3fbrrckyfagfzyop]{Regenerate},</li><li>8th—@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]{Cure
-          Critical Wounds,
-          Mass},</li><li>9th—@UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]{Heal,
-          Mass}.</li></ul>
+          Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.8iWGEKKdoKTHsDy5
+          inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.a7yviTyteK4X7A0c
+          inline=true]</p><h3>Domain
+          Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.xoc3vhg3btmfjauq]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.e67esdjp4nojtbr7]</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.norn02g8zdsspf2j]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.sa076xymi52eq3to]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.qiiis9ekgy3syu7j]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.4re1j2w8wkvsvnsi]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.3fbrrckyfagfzyop]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.6346rs0f4sra9gt4]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]</p></li></ul>
       links:
         children:
           - uuid: .Item.jddeKAyPBGpgPhDl
@@ -1227,6 +1247,7 @@ items:
       tags:
         - Domain Power
         - Healing Domain
+        - Resurrection Subdomain
       uses:
         maxFormula: 3 + @abilities.wis.mod
         per: day
@@ -1261,36 +1282,21 @@ items:
           @UUID[Compendium.pf1.class-abilities.Item.xSNDqJG0Bt9J6ZOY]{Slavery},
           @UUID[Compendium.pf1.class-abilities.Item.khH8Lg8cYd7GW6ZI]{Sovereignty},
           @UUID[Compendium.pf1.class-abilities.Item.yAz6IHIN1xd9vZjR]{Tyranny}</p><h3>Domain
-          Powers</h3><p>@UUID[Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk]{Touch
-          of Law (Sp)}: You can touch a willing creature as a standard action,
-          infusing it with the power of divine order and allowing it to treat
-          all attack rolls, skill checks, ability checks, and saving throws for
-          1 round as if the natural d20 roll resulted in an 11. You can use this
-          ability a number of times per day equal to 3 + your Wisdom
-          modifier.</p><p>@UUID[Compendium.pf1.class-abilities.Item.J4QibEdTUK559sGO]{Staff
-          of Order (Su)}: At 8th level, you can give a weapon touched the
-          axiomatic special weapon quality for a number of rounds equal to 1/2
-          your cleric level. You can use this ability once per day at 8th level,
-          and an additional time per day for every four levels beyond
-          8th.</p><h3>Domain
-          Spells</h3><ul><li>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]{Protection
-          From
-          Chaos}</li><li>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]{Align
-          Weapon} (law
-          only)</li><li>3rd—@UUID[Compendium.pf1.spells.6ne7ot8lcaiva3f9]{Magic
-          Circle against
-          Chaos}</li><li>4th—@UUID[Compendium.pf1.spells.8zeulunjetwrdgwj]{Order's
-          Wrath}</li><li>5th—@UUID[Compendium.pf1.spells.3lgy3s4h4087ojht]{Dispel
-          Chaos}</li><li>6th—@UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]{Hold
-          Monster}</li><li>7th—@UUID[Compendium.pf1.spells.7e22urxux6i2mua5]{Dictum}</li><li>8th—@UUID[Compendium.pf1.spells.lzj5umxjvogvpg6b]{Shield
-          of
-          Law}</li><li>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]{Summon
-          Monster IX} (law spell only)</li></ul>
+          Powers</h3><p>@Embed[Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
+          inline=true]</p><p>@Embed[Compendium.pf1.class-abilities.Item.J4QibEdTUK559sGO
+          inline=true]</p><h3>Domain
+          Spells</h3><ul><li><p>1st—@UUID[Compendium.pf1.spells.md6ltvqh9paadsm4]</p></li><li><p>2nd—@UUID[Compendium.pf1.spells.zujht80bgjdk9cyb]
+          (law
+          only)</p></li><li><p>3rd—@UUID[Compendium.pf1.spells.6ne7ot8lcaiva3f9]</p></li><li><p>4th—@UUID[Compendium.pf1.spells.8zeulunjetwrdgwj]</p></li><li><p>5th—@UUID[Compendium.pf1.spells.3lgy3s4h4087ojht]</p></li><li><p>6th—@UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]</p></li><li><p>7th—@UUID[Compendium.pf1.spells.7e22urxux6i2mua5]</p></li><li><p>8th—@UUID[Compendium.pf1.spells.lzj5umxjvogvpg6b]</p></li><li><p>9th—@UUID[Compendium.pf1.spells.mi52crelhwuy6bmp]
+          (law spell only)</p></li></ul>
       links:
         children:
           - uuid: .Item.GB0p6gApW0mu0lfJ
         supplements:
           - uuid: Compendium.pf1.class-abilities.Item.AwMFhb8HETerKlVk
+      sources:
+        - id: PZO1110
+          pages: '45'
       subType: classFeat
       tags:
         - Domain
@@ -1351,10 +1357,11 @@ items:
       tags:
         - Domain Power
         - Law Domain
+        - Archon Subdomain
       uses:
         maxFormula: 3 + @abilities.wis.mod
         per: day
-        value: 5
+        value: 3
     type: feat
   - _id: IuB7y2xQMuqPOYMa
     _key: '!actors.items!z9jpxa14KvsDkQrx.IuB7y2xQMuqPOYMa'
@@ -1392,6 +1399,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Allies gain +1 on attack rolls and saves against fear.
         value: >-
           <p><i>Bless</i> fills your allies with courage. Each ally gains a +1
           morale bonus on attack rolls and on saving throws against fear
@@ -1459,6 +1467,7 @@ items:
       components:
         verbal: true
       description:
+        summary: One subject obeys selected command for 1 round.
         value: >-
           <p>You give the subject a single command, which it obeys to the best
           of its ability at its earliest opportunity. You may select from the
@@ -1580,6 +1589,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Cures 1d8 damage + 1/level (max +5).
         value: >-
           <p>When laying your hand upon a living creature, you channel positive
           energy that cures 1d8 points of damage + 1 point per caster level
@@ -1656,6 +1666,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: +1 on one attack roll, saving throw, or skill check.
         value: >-
           <p>This spell imbues the subject with a touch of divine
           guidance.</p><p>The creature gets a +1 competence bonus on a single
@@ -1726,6 +1737,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Subject gains +1 on saving throws.
         value: >-
           <p>You imbue the subject with magical energy that protects it from
           harm, granting it a +1 resistance bonus on
@@ -1798,6 +1810,7 @@ items:
         somatic: true
         verbal: true
       description:
+        summary: Subject gains 1 temporary hp.
         value: >-
           <p>With a touch, you infuse a creature with a tiny surge of life,
           granting the subject 1 temporary hit point.</p>
