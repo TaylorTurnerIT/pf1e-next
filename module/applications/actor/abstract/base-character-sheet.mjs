@@ -813,13 +813,15 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
    */
   _prepareSkills(context) {
-    context.skills = {
+    const skillInfo = {
       groups: Object.keys(context.tabs.skills).length,
       sets: this.document.getSkillTree({ sort: true, sets: true }),
       background: this._settings.skills.background,
       consolidated: this._settings.skills.consolidated,
       notifications: [],
     };
+
+    context.skills = skillInfo;
 
     let skillCount = 0;
 
@@ -918,14 +920,20 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     this._handleSkillErrors(context);
   }
 
+  /**
+   * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
+   */
   _handleSkillErrors(context) {
+    /** @type {ContextSkills} */
+    const skills = context.skills;
+
     // Missing grouping skill
-    for (const set of Object.values(context.skills.sets)) {
+    for (const set of Object.values(skills.sets)) {
       for (const skl of set.skills) {
         if (skl.grouping && !this.actor.skills.has(skl.grouping)) {
           const text = _loc("PF1.Warning.MissingParentSkill", { id: skl.grouping, skill: skl.name });
 
-          context.skills.notifications.push({ text, type: "error", css: "warning", icon: "fa-solid fa-triangle-exclamation" });
+          skills.notifications.push({ text, type: "error", css: "warning", icon: "fa-solid fa-triangle-exclamation" });
           skl.icons.unshift({
             icon: "fa-solid fa-triangle-exclamation",
             text,
@@ -943,15 +951,15 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     const seen = new Set(), reported = new Set();
 
     for (const skl of this.actor.itemTypes.skill) {
-      const id = skl.system.fullIdentifier;
-      if (seen.has(id) && !reported.has(id)) {
-        const text = _loc("PF1.Warning.DuplicateID", { id });
-        context.skills.notifications.push({ text, type: "error", css: "warning", icon: "fa-solid fa-triangle-exclamation" });
-        reported.add(id);
+      const fid = skl.system.fullIdentifier;
+      if (seen.has(fid) && !reported.has(fid)) {
+        const text = _loc("PF1.Warning.DuplicateID", { id: fid });
+        skills.notifications.push({ text, type: "error", css: "warning", icon: "fa-solid fa-triangle-exclamation" });
+        reported.add(fid);
 
-        for (const set of Object.values(context.skills.sets)) {
+        for (const set of Object.values(skills.sets)) {
           for (const skill of set.skills) {
-            if (skill.id === id) {
+            if (skill.id === fid) {
               skill.icons.unshift({
                 icon: "fa-solid fa-triangle-exclamation",
                 text,
@@ -960,9 +968,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
               skill.broken = true;
             }
 
-            for (const skl of skill.children) {
-              if (skl.id === id) {
-                skill.icons.unshift({
+            for (const subskl of skill.children) {
+              if (subskl.id === fid) {
+                subskl.icons.unshift({
                   icon: "fa-solid fa-triangle-exclamation",
                   text,
                 });
@@ -971,7 +979,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           }
         }
       }
-      seen.add(id);
+      seen.add(fid);
     }
   }
 
