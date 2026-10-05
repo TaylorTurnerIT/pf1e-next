@@ -2100,7 +2100,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       content.innerHTML = _loc("PF1.Skill.Defaults.Reset.Confirm");
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
-        window: { title: "PF1.Skill.Defaults.Reset.Title" },
+        window: {
+          title: "PF1.Skill.Defaults.Reset.Title",
+          icon: "fa-solid fa-arrows-rotate",
+        },
         content,
       });
 

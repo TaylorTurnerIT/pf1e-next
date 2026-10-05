@@ -124,7 +124,10 @@ export async function getNumber({
   );
 
   const options = {
-    window: { title: title || _loc("PF1.Application.GetNumber.Title") },
+    window: {
+      title: title || _loc("PF1.Application.GetNumber.Title"),
+      icon: "fa-solid fa-hashtag",
+    },
     classes: ["pf1", "get-number", ...classes],
     content,
     position: {

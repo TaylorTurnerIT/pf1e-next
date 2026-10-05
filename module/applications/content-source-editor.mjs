@@ -170,7 +170,10 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       = src.title || pf1.registry.sources.get(src.id)?.name || _loc("PF1.ContentSource.NewEntry");
 
     const confirm = await foundry.applications.api.DialogV2.confirm({
-      window: { title: _loc("PF1.ContentSource.DelTitle", { entry: name }) },
+      window: {
+        title: _loc("PF1.ContentSource.DelTitle", { entry: name }),
+        icon: "fa-solid fa-trash",
+      },
       content: _loc("PF1.ContentSource.DelEntryDesc", { entry: name }),
       rejectClose: false,
       modal: true, // Wait for user confirm

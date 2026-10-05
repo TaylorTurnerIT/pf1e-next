@@ -1984,7 +1984,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         const preSelectCategory = event.target.closest(".script-calls [data-category]")?.dataset.category;
 
         const result = await foundry.applications.api.DialogV2.wait({
-          window: { title: _loc("PF1.ScriptCall.SelectCategory") },
+          window: {
+            title: _loc("PF1.ScriptCall.SelectCategory"),
+            icon: "fa-solid fa-rectangle-list",
+          },
           classes: ["pf1", "script-category-select", "standard-form"],
           content: await foundry.applications.handlebars.renderTemplate(
             "systems/pf1/templates/apps/script-category-select.hbs",
