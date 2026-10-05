@@ -101,6 +101,7 @@ system:
       depends upon the nature of the specific grenade. An EMP Grenade deals 5d6
       points of electricity damage to robots and electronic-based gear, half
       damage to cyborgs and androids, and no damage to other creatures.</p>
+  equipped: false
   hp:
     base: 10
   price:

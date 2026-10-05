@@ -73,6 +73,7 @@ system:
       DC 25 Escape Artist check (a full-round action). The net has 10 hit points
       and DR 10/slashing; it can be burst with a successful DC 28 Strength check
       (also a full-round action).</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

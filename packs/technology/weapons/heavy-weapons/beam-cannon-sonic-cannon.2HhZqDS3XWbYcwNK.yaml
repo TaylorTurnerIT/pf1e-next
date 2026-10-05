@@ -115,6 +115,7 @@ system:
       sonic cannon or fails its saving throw against the cannon's blast must
       succeed at a DC 15 Fortitude saving throw or be permanently deafened. A
       sonic cannon costs 58,000 gp and has a Craft DC of 33.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

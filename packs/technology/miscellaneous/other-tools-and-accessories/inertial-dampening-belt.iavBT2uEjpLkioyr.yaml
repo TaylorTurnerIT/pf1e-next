@@ -38,6 +38,7 @@ system:
       If the belt has insufficient charges to reduce the entire amount of
       damage, the damage is not reduced for the excess dice. Damage from landing
       on hazardous objects such as spikes is not reduced.</p>
+  equipped: false
   hp:
     base: 10
   notes:

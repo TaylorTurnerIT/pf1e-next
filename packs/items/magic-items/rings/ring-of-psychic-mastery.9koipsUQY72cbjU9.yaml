@@ -25,6 +25,7 @@ system:
       caster 1 additional psychic spell per day for each spell level from 1st to
       4th that she is capable of casting.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -41,6 +41,7 @@ system:
     unidentified: >-
       <p>This versatile weapon looks like a heavy-headed axe, but a proficient
       wielder can use the blunt back of the head to deal bludgeoning damage.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

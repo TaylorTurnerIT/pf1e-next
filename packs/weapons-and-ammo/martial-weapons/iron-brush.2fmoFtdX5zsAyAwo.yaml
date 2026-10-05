@@ -43,6 +43,7 @@ system:
       +2 bonus on Sleight of Hand checks made to conceal an iron brush on your
       body) and can be thrown short distances, or used to jab at key nerve
       clusters and acupuncture points to surprisingly devastating effect.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

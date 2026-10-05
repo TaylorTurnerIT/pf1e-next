@@ -61,6 +61,7 @@ system:
       hit, a shot from an inferno pistol also inflicts 1 point of burn damage
       (Reflex DC 12 negates). An inferno pistol has a maximum range of 5
       increments.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

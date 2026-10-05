@@ -38,6 +38,7 @@ system:
     - Longspear
   description:
     unidentified: <p>A longspear is about 8 feet in length.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

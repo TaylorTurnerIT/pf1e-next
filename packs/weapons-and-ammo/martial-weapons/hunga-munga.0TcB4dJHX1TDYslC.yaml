@@ -74,6 +74,7 @@ system:
       lesser-known names, this three-bladed dagger is intended for throwing but
       can be used as a melee weapon. Though the basic three-blade design is most
       common, hunga mungas can take a wide variety of forms.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

@@ -36,6 +36,7 @@ system:
       <p>This ring offers continual magical protection in the form of a
       <em>deflection</em> bonus of +1 to +5 to <em>AC</em>.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -43,6 +43,7 @@ system:
       in length. Its curved shape allows the wielder to hook around defenses and
       trip foes. The elegant shape of a khopesh leads some artisans to cover
       them in ornate decorations.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

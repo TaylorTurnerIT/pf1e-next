@@ -18,6 +18,7 @@ system:
       circumstance bonus on saving throws against contact poisons on objects he
       touches.</p>
   equipmentSubtype: ''
+  equipped: false
   price:
     base: 15
     unit: gp

@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>A nunchaku is made up of two wooden or metal bars connected by a short
       length of rope or chain.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -44,6 +44,7 @@ system:
       commit seppuku (ritual suicide) as a matter of honor. These blades are
       specifically worn by samurai and are intended to be paired with a katana.
       Together, this set of blades is referred to as a daisho.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -46,6 +46,7 @@ system:
       Making a ranged attack with it is a full-round action. You can use a dire
       bolas to trip a creature whose size is up to three size categories larger
       than yours.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

@@ -63,6 +63,7 @@ system:
       <em>simulacrum</em>).</p><p>If the clone's body and mind are not from the
       same source, all six ability scores are permanently reduced by 2
       points.</p>
+  equipped: false
   hp:
     base: 10
   price:

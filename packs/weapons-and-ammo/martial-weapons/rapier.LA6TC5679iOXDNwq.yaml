@@ -43,6 +43,7 @@ system:
       you, even though it isn't a light weapon. You can't wield a rapier in two
       hands in order to apply 1-1/2 times your Strength modifier to its
       damage.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

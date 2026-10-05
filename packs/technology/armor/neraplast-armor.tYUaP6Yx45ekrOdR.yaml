@@ -45,6 +45,7 @@ system:
       different coloration and background patterns, the armor must be
       recalibrated to its current area to maintain this bonus.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

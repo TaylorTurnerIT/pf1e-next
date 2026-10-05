@@ -34,6 +34,7 @@ system:
       penalty to Strength.</p><h3>Resonance</h3><p>+1 insight bonus on combat
       maneuver checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

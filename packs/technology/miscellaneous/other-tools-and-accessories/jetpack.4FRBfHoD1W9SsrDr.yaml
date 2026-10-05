@@ -48,6 +48,7 @@ system:
       the wearer also using a backpack, <em>handy haversack</em>, or other items
       worn on the back.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

@@ -87,6 +87,7 @@ system:
       penalty on concentration checks. The duration of this effect stacks with
       multiple hits from the neural inhibitor. This is a mind-affecting
       effect.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

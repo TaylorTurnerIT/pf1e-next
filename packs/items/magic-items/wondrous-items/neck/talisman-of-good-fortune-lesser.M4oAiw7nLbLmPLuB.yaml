@@ -43,6 +43,7 @@ system:
       ability check, attack roll, saving throw, or skill check), he can
       immediately roll again and take the new result instead.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

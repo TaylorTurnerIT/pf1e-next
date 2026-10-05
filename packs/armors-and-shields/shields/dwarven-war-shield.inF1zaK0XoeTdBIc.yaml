@@ -54,6 +54,7 @@ system:
       benefit). A hand holding a dwarven warshield can’t be used for anything
       else. A dwarven war-shield gains no benefit from shield spikes.</p>
   equipmentSubtype: other
+  equipped: false
   hardness: 10
   hp:
     base: 10

@@ -126,6 +126,7 @@ system:
       emitted by a nuclear resonator is a sonic effect, and cannot pass through
       an area of magical silence or an area under the effects of a signal
       jammer.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

@@ -60,6 +60,7 @@ system:
       base misfire range of 1-2 (10 feet). Light bombards have a hardness of 10
       and 70 hit points. Light bombard balls cost 30 gp each and weigh 25
       pounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 70

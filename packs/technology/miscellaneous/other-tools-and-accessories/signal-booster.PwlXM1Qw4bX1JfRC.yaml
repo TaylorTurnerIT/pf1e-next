@@ -41,6 +41,7 @@ system:
       has a range of 1 mile, but in the area of effect of a signal booster, this
       range increases to 2 miles. For more information on signals, see the On
       Signals sidebar on page 43.</p>
+  equipped: false
   hp:
     base: 10
   price:

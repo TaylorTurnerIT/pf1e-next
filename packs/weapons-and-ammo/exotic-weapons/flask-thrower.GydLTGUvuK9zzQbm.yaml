@@ -36,6 +36,7 @@ system:
       substances that deal splash damage, such as acid, alchemist's fire, or
       holy water, as well as that of tools such as tanglefoot bags,
       thunderstones, or caltrops.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

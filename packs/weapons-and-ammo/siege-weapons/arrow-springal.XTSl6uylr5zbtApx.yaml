@@ -63,6 +63,7 @@ system:
       blast around the springal. This explosion destroys the rocket springal.
       One use of rocket springal ammunition costs 500 gp and weighs 30
       pounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

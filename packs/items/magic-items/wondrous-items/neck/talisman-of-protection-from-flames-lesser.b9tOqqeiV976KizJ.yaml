@@ -45,6 +45,7 @@ system:
       from subsequent fire damage. Talismans that protect against other energy
       types are much less common.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

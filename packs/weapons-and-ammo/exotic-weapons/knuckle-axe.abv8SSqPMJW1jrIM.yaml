@@ -42,6 +42,7 @@ system:
       brass knuckles. You may hold, but not wield, a weapon or other object in a
       hand wearing a knuckle axe. Unlike when wearing brass knuckles, you cannot
       use a hand wearing a knuckle axe for spellcasting.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

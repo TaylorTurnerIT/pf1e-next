@@ -27,6 +27,7 @@ system:
       notice or follow the tracks of a catfolk wearing softpaw boots increases
       by +2.</p>
   equipmentSubtype: ''
+  equipped: false
   hp:
     base: 10
   price:

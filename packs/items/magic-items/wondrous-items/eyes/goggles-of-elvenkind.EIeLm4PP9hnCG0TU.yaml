@@ -36,6 +36,7 @@ system:
       low-light vision, it grants the wearer double the normal range for
       low-light vision.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

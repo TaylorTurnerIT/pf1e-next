@@ -48,6 +48,7 @@ system:
       severe radiation, yellow high radiation, green medium radiation, and blue
       low radiation. Areas with less radiation don't register on the device's
       screen.</p>
+  equipped: false
   hp:
     base: 10
   price:

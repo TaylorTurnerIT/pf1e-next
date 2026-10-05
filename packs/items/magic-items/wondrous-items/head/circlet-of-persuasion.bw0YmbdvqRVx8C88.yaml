@@ -28,6 +28,7 @@ system:
       <p>This delicately engraved silver headband grants its wearer a +3
       competence bonus on Charisma-based checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

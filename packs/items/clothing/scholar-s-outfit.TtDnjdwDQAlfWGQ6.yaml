@@ -18,6 +18,7 @@ system:
       <p>Perfect for a scholar, this outfit includes a robe, a belt, a cap, soft
       shoes, and possibly a cloak.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

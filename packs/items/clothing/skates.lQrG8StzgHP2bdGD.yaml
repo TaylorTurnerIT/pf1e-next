@@ -43,6 +43,7 @@ system:
       checks to bull rush, drag, or trip, and to CMD against these maneuvers.
       Donning or removing skates takes 1 minute.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 10
     unit: gp

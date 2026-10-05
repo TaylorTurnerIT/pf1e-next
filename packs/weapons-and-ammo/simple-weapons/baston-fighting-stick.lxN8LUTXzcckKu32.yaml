@@ -46,6 +46,7 @@ system:
       Combat Reflexes feat treats the weapon as having the blocking and
       performance weapon special features (<em>Pathfinder RPG Ultimate
       Equipment</em> 22).</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

@@ -44,6 +44,7 @@ system:
       in the area beyond this initial cone by one step, out to a 120-foot cone.
       It does not increase the light level in normal light or bright light. A
       flashlight has no effect in areas of magical darkness.</p>
+  equipped: false
   hp:
     base: 10
   price:

@@ -76,6 +76,7 @@ system:
       AI previously housed in the core to functionality requires a second
       <em>miracle</em> or <em>wish</em>-such an act is beyond even the machinery
       of Divinity.</p>
+  equipped: false
   hardness: 20
   hp:
     base: 80

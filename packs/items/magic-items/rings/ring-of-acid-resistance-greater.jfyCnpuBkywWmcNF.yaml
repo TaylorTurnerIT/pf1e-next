@@ -26,6 +26,7 @@ system:
       resistance value from the damage dealt. A greater ring of energy
       resistance grants 30 points of resistance.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   eres:
     - formula: '30'
       types:

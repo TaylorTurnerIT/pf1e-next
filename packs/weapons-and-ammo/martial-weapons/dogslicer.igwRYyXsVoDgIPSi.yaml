@@ -41,6 +41,7 @@ system:
       <p>This short, curved blade was created by goblins, who often drill
       numerous holes into it in an attempt to reduce its weight. Most dogslicers
       are sized for Small creatures.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

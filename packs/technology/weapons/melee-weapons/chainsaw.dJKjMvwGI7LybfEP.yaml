@@ -67,6 +67,7 @@ system:
       anyone carrying an activated chainsaw to take a -10 penalty on Stealth
       checks. An activated chainsaw grants a proficient user a +2 morale bonus
       on Intimidate checks.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

@@ -69,6 +69,7 @@ system:
       be used in one hand by a proficient wielder. You can use a doru two-handed
       as a simple weapon. You can also use a doru as a one-handed martial
       weapon, but its critical hit multiplier decreases to x2.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

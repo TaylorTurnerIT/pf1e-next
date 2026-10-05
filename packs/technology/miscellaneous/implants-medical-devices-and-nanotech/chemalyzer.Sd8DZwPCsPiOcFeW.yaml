@@ -33,6 +33,7 @@ system:
       bonus on all Craft (alchemy) or Knowledge (engineering) checks to identify
       an unknown pharmaceutical, poison, chemical, or substance. It cannot aid
       in the identification of magical effects or items like potions.</p>
+  equipped: false
   hp:
     base: 10
   price:

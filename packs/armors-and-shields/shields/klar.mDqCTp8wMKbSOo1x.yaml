@@ -48,6 +48,7 @@ system:
       with armor spikes; a metal klar counts as a light steel shield with armor
       spikes.</p>
   equipmentSubtype: lightShield
+  equipped: false
   hardness: 5
   hp:
     base: 5

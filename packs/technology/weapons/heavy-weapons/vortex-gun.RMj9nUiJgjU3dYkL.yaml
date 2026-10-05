@@ -75,6 +75,7 @@ system:
       A creature protected by a force field takes no damage from a vortex gun
       but must succeed at a DC 18 Reflex save or the shot automatically depletes
       all of the force field's remaining hit points.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

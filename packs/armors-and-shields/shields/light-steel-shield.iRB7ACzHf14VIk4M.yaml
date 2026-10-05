@@ -57,6 +57,7 @@ system:
       shield bash made with it, but the shield can be made into a magic weapon
       in its own right.</p>
   equipmentSubtype: lightShield
+  equipped: false
   hardness: 10
   hp:
     base: 10

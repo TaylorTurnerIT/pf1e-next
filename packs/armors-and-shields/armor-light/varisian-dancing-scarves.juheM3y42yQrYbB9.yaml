@@ -27,6 +27,7 @@ system:
       moving. In addition, Varisian dancing scarves provide a +2 circumstance
       bonus on Bluff checks made to feint in combat.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -51,6 +51,7 @@ system:
       can benefit from a nutrient training node in this manner only once;
       further paste has no effect.</p><p>Nodes that train other abilities, such
       as those that train Strength, are also rumored to exist.</p>
+  equipped: false
   hp:
     base: 10
   price:

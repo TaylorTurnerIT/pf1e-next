@@ -25,6 +25,7 @@ system:
       reducing its wearer’s mobility even more than a suit of full plate.
       Half-plate armor includes gauntlets and a helm.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 40

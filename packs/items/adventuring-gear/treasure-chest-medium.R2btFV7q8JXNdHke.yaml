@@ -18,6 +18,7 @@ system:
       hit points increase by 25% and its break DC increases by 2. Treasure
       chests are waterproof and withstand being buried better than ordinary
       chests</p>
+  equipped: false
   hp:
     base: 18
   price:

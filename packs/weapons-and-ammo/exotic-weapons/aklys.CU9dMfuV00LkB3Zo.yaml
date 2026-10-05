@@ -69,6 +69,7 @@ system:
       of woven leather; you can retrieve the aklys after throwing it as a move
       action. The hook allows you to make trip attacks at range. Some aklyses
       have holes drilled through them and whistle when flung.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 2

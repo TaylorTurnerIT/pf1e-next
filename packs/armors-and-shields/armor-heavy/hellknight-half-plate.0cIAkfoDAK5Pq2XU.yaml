@@ -26,6 +26,7 @@ system:
       Hellknight plate. This armor includes a signifer mask, though signifer
       masks can be purchased separately.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 40

@@ -43,6 +43,7 @@ system:
       provide the wielder with the ability to lock an opponent and target
       pressure points, granting you a +2 bonus on combat maneuver checks to
       grapple.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

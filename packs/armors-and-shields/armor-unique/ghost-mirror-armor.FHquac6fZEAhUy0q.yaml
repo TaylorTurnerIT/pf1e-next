@@ -98,6 +98,7 @@ system:
       incorporeal undead creature, the armor automatically casts protection from
       evil on the wearer as an immediate action up to once per day.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   masterwork: true
   price:

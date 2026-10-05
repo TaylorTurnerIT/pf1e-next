@@ -66,6 +66,7 @@ system:
       II</td><td>+2</td></tr> <tr><td>Mark III</td><td>+3</td></tr> <tr><td>Mark
       IV</td><td>+4</td></tr> <tr><td>Mark
       V</td><td>+5</td></tr></tbody></table>
+  equipped: false
   hp:
     base: 10
   notes:

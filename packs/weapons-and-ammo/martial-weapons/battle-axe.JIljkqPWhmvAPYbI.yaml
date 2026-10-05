@@ -43,6 +43,7 @@ system:
       ranging from half-moons to squared edges like narrower versions of
       woodcutting axes. The wooden haft may be protected and strengthened with
       metal bands called langets.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

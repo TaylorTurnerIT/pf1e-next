@@ -39,6 +39,7 @@ system:
     - Morningstar
   description:
     unidentified: <p>A morningstar is a spiked metal ball affixed to a handle.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

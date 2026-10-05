@@ -37,6 +37,7 @@ system:
       do not apply the extra damage from elemental overflow, like kinetic blade
       and kinetic whip.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

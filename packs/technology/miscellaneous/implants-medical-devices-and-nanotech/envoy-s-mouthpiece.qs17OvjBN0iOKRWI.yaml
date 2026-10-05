@@ -52,6 +52,7 @@ system:
       continuous hours can be recorded in this manner. Holding the button down
       for a full round erases any currently stored conversations.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

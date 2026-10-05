@@ -21,6 +21,7 @@ system:
       layers of cloth and an outer layer of silk intricately woven with gold
       brocade designs and covered with metal studs.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 5
   price:

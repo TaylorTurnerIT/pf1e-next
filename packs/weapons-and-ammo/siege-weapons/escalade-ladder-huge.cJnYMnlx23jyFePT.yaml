@@ -26,6 +26,7 @@ system:
       ft.</p></td><td><p>40
       ft.</p></td></tr><tr><td><p>Colossal</p></td><td><p>10
       ft.</p></td><td><p>60 ft.</p></td></tr></tbody></table>
+  equipped: false
   hardness: 5
   hp:
     base: 30

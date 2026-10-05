@@ -44,6 +44,7 @@ system:
       many different shapes, such as short bars. Military flails are sturdier
       evolutions of agricultural flails, which are used for threshing-beating
       stacks of grains to separate the useful grains from their husks.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

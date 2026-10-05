@@ -93,6 +93,7 @@ system:
   dr:
     - formula: '3'
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 20
   hp:
     base: 13

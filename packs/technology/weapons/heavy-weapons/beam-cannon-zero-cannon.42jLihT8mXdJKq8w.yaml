@@ -115,6 +115,7 @@ system:
       cannon or fails its saving throw against the cannon's blast must succeed
       at a DC 15 Fortitude saving throw or become staggered for 1 round. A zero
       cannon costs 40,000 gp and has a Craft DC of 31.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

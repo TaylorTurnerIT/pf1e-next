@@ -45,6 +45,7 @@ system:
       which a manople is worn for anything else. A manople takes a full-round
       action to don, and gives you a +10 bonus to your CMD against disarm
       attempts.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -43,6 +43,7 @@ system:
       easier to poison opponents. The save DC of a nonmagical injury poison
       applied to a kasatha spinal sword increases by 2. Kasathas treat kasatha
       spinal swords as martial weapons.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

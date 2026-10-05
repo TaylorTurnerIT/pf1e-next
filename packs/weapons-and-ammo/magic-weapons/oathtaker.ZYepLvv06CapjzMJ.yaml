@@ -78,6 +78,7 @@ system:
       blood geas if he chooses. A character can be under only one blood geas at
       a time. A blood geas is permanent unless removed by the wielder.</p>
   enh: 1
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

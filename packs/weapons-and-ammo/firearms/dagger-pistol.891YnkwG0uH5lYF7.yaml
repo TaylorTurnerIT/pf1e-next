@@ -86,6 +86,7 @@ system:
       component and the dagger component are considered broken. A dagger pistol
       uses either a bullet and 1 dose of black powder or a single alchemical
       cartridge as ammunition.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

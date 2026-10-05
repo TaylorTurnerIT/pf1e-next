@@ -15,6 +15,7 @@ system:
       bonus, as does additional heavy clothing or equipment worn under the
       shinobi shozoku (at the GM's discretion).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 50
     unit: gp

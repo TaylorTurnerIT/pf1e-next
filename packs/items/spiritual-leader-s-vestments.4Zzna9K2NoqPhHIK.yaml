@@ -14,6 +14,7 @@ system:
       as a number of extravagant accessories, such as fine jewelry, long sashes,
       tall hats, and other appropriate attire.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 100
     unit: gp

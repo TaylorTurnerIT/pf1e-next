@@ -50,6 +50,7 @@ system:
       their projectiles with great force. A fiend's mouth cannon has a misfire
       range of 1 (30 ft.).</p><p>Fiend's mouth cannon balls cost 45 gp and weigh
       30 pounds each.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 140

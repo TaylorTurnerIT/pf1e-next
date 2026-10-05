@@ -76,6 +76,7 @@ system:
       can't penetrate a force field. The wielder can't score critical hits with
       a death ray. A death ray has a maximum range of 200 feet with no range
       increment.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

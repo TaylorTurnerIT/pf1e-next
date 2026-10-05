@@ -44,6 +44,7 @@ system:
       like making a shield bash attack.</p><p>An enhancement bonus on a spiked
       shield does not improve the effectiveness of a shield bash made with it,
       but a spiked shield can be made into a magic weapon in its own right.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

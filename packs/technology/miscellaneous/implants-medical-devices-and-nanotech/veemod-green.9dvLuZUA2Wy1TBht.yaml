@@ -45,6 +45,7 @@ system:
       /hour</p></td></tr><tr><td><p>Prismatic</p></td><td><p>X-ray
       vision</p></td><td><p>1 charge/round</p></td></tr></tbody></table>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

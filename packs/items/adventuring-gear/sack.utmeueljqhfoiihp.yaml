@@ -12,6 +12,7 @@ system:
       <p>This heavy canvas sack, useful for carrying adventuring gear and other
       supplies, holds about 4 cubic feet. A leather thong threaded through loops
       at the bag’s end allows it to be tied shut easily.</p>
+  equipped: false
   hp:
     base: 10
   price:

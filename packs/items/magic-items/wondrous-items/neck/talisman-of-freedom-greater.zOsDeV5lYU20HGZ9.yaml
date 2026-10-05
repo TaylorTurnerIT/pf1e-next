@@ -35,6 +35,7 @@ system:
       or paralyzed, he is automatically affected by
       @UUID[Compendium.pf1.spells.Item.lvzq2mwkqmozolpl] for 3 rounds.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

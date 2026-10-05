@@ -11,6 +11,7 @@ system:
     unidentified: >-
       <p>The kit does not contain a formula book because an alchemist begins
       play with a formula book and does not need to purchase one.</p>
+  equipped: false
   hp:
     base: 10
   price:

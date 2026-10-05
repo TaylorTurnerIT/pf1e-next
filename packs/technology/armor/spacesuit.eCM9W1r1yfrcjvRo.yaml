@@ -48,6 +48,7 @@ system:
       charged. The boosters impart no benefit in areas of high, low, or normal
       gravity.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -55,6 +55,7 @@ system:
       respond differently to some spells and effects (such as rusting grasp). A
       druid can use a leather madu, but not a steel madu.</p>
   equipmentSubtype: lightShield
+  equipped: false
   hardness: 2
   hp:
     base: 7

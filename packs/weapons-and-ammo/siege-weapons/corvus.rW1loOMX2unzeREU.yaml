@@ -59,6 +59,7 @@ system:
       must make a DC 15 Reflex saving throw or fall. Succeeding at the saving
       throw allows them to move to the nearest area of safe ground, but such
       movement provokes attacks of opportunity. A corvus cannot be armored.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 60

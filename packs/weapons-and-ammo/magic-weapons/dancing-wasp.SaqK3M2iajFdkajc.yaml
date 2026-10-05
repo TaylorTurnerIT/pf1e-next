@@ -121,6 +121,7 @@ system:
       action each round), to a maximum of 5 rounds, after which the wasp
       vanishes.</p>
   enh: 1
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

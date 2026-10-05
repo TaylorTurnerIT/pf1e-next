@@ -12,6 +12,7 @@ system:
       <p>These precious oils are crafted by druids, witches and other creatures
       attached to the natural world. They are used as material component for
       certain spells and as trade goods.</p>
+  equipped: false
   hp:
     base: 10
   price:

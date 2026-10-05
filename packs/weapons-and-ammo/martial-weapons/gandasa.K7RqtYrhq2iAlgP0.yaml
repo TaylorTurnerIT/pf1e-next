@@ -42,6 +42,7 @@ system:
       wielded in combat like an axe. This weapon is also known as an elephant
       knife because the connection between the blade and the handle is often
       decorated to resemble a stylized elephant head.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

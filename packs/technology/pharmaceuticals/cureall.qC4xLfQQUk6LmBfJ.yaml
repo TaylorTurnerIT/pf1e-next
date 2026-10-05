@@ -42,6 +42,7 @@ system:
       damage to multiple ability scores, the cureall cures the score with the
       most damage or drain (or randomly selects one if multiple scores have
       equal drain or damage).</p>
+  equipped: false
   hp:
     base: 10
   price:

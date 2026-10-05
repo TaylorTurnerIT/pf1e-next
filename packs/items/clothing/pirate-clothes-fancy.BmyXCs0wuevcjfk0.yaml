@@ -18,6 +18,7 @@ system:
       plumed hats. Sailors in warmer climates may instead go shirtless and wear
       nothing but loose pantaloons.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 30
     unit: gp

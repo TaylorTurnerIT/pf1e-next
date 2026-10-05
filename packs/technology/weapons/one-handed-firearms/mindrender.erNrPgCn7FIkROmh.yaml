@@ -65,6 +65,7 @@ system:
       is immune to further attacks from a mindrender for 1 hour. A creature can
       attempt a new saving throw every 24 hours to remove the negative level.
       These are mind-affecting effects.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

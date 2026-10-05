@@ -67,6 +67,7 @@ system:
     unidentified: >-
       <p>A lighter version of a warhammer, this weapon usually has a sleek metal
       head with one striking surface.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

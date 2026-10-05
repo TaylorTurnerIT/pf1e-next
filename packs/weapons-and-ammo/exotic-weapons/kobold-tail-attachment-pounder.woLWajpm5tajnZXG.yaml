@@ -55,6 +55,7 @@ system:
       items. There are five types of common tail
       attachments.</p><p><strong>Pounder</strong>: This squat ball is made from
       some sort of dull metal.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

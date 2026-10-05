@@ -60,6 +60,7 @@ system:
       they hit a wooden structure, they have a critical range of 19-20/x3. Gate
       breaker ballistae have a hardness of 5 and 200 hit points. Gate breaker
       ballista bolts cost 50 gp and weigh 30 pounds each.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 200

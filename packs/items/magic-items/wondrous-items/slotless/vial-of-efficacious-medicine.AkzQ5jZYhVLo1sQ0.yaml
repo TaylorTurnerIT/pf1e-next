@@ -54,6 +54,7 @@ system:
       or CMD increases by 2. Treat this increase as an enhancement bonus. In
       addition, the user is healed of 1d8+5 points of damage. A vial of
       efficacious medicine can be used up to three times per day.</p>
+  equipped: false
   hands: null
   hp:
     base: 10

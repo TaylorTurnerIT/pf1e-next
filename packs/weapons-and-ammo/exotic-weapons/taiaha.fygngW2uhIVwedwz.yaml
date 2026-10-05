@@ -44,6 +44,7 @@ system:
       a combination of solid strikes with the club and fending motions with the
       spear. A taiaha can be wielded as a martial weapon that deals 1d8 points
       of bludgeoning damage (1d6 if Small) and has a x2 critical.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

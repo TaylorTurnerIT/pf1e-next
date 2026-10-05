@@ -21,6 +21,7 @@ system:
       boots. The outfit grants <em>fire resistance</em> 1, but exposure to fire
       damage ruins the outfit after 20 rounds.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   eres:
     - formula: '1'
       types:

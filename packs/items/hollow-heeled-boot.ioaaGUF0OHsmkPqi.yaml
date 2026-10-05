@@ -15,6 +15,7 @@ system:
       is in hand. Adding an item to or removing one from the boot while it is
       worn is a full-round action.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 10
     unit: gp

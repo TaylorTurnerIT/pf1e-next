@@ -11,6 +11,7 @@ system:
       <p>This pouch of toiletries includes a comb, scissors, a nail file, a
       sponge, a hairbrush, a miniature mirror, soap, a chewing stick, and tooth
       powder.</p>
+  equipped: false
   hp:
     base: 10
   price:

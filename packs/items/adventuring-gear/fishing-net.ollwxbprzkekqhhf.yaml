@@ -11,6 +11,7 @@ system:
     unidentified: >-
       <p>This net measures 5 feet by 5 feet, and can be used to cover a pit or
       to block Tiny or larger creatures from entering an area.</p>
+  equipped: false
   hp:
     base: 10
   price:

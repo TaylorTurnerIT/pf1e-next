@@ -44,6 +44,7 @@ system:
       additional combat options for using a scabbard. For the purpose of fighter
       weapon groups, a scabbard for a heavy blade is considered a hammer, and a
       scabbard for a light blade is considered a close weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

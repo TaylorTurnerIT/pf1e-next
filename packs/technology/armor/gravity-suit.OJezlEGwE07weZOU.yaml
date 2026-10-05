@@ -46,6 +46,7 @@ system:
       minute, the wearer of a gravity suit can fly at a speed of 60 ft.
       (average). Activating this ability is a standard action.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -48,6 +48,7 @@ system:
       trait are proficient with this weapon. The claw blades can be enhanced
       like a masterwork weapon for the normal costs. The listed cost of the item
       is for one set of five claws for one hand.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

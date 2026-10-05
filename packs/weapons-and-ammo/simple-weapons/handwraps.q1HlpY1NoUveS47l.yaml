@@ -43,6 +43,7 @@ system:
       bonuses or weapon special abilities (such as an
       @UUID[Compendium.pf1.items.z53icVRLBTR7A4Nq]{amulet of mighty fists}) on
       the same attack.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

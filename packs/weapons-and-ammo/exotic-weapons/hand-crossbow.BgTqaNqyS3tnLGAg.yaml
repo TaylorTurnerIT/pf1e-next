@@ -48,6 +48,7 @@ system:
       crossbows.</p><p>You can shoot, but not load, a hand crossbow with one
       hand at no penalty. You can shoot a hand crossbow with each hand, but you
       take a penalty on attack rolls as if attacking with two light weapons.</p>
+  equipped: false
   hands: 2
   hardness: 5
   hp:

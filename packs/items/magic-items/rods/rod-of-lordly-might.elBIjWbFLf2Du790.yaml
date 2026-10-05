@@ -299,6 +299,7 @@ system:
       Strength modifier of +12.</li><li>When button 6 is pushed, the rod
       indicates magnetic north and gives the wielder knowledge of his
       approximate depth beneath the surface or height above it.</li></ul>
+  equipped: false
   hp:
     base: 10
   price:

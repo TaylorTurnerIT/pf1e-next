@@ -49,6 +49,7 @@ system:
       engines are commonly used as castle defenses, as well as on large
       warships. Heavy ballistae have a hardness of 5 and 100 hit points. Heavy
       ballista bolts cost 30 gp and weigh 20 pounds each.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 100

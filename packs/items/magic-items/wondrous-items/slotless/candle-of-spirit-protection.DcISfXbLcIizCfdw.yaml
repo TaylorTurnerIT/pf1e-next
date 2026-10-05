@@ -52,6 +52,7 @@ system:
       protection burns for 1 hour. Either way, the candle is expended after one
       use.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

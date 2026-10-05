@@ -32,6 +32,7 @@ system:
       the back of the hands. The wearer gains a +5 competence bonus on Heal
       checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -26,6 +26,7 @@ system:
       replenishes its missing charges from the generator (up to the generator's
       available yield for that hour). This process is instantaneous. See page
       62-63 for more information on generators.</p>
+  equipped: false
   hp:
     base: 10
   price:

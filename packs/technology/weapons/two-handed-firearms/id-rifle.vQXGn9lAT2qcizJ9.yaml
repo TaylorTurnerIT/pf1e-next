@@ -109,6 +109,7 @@ system:
       suggestion. A victim continues to follow the suggestion for up to 5 hours
       after succumbing to its effects.</p><p>The effects created by an id rifle
       are mind-affecting effects.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

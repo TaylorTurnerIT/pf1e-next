@@ -44,6 +44,7 @@ system:
       you miss, roll to see where the javelin lands (as if determining a miss
       with a splash weapon); that square becomes the center of the
       thunderstone's effect.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

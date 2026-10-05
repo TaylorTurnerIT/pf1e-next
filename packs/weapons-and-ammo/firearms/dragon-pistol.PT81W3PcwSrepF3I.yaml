@@ -52,6 +52,7 @@ system:
       bullet.</p><p>A dragon pistol uses either a bullet or group of pellets and
       1 dose of black powder, or a single alchemical cartridge (with either
       bullets or pellets) as ammunition.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

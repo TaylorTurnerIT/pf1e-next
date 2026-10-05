@@ -48,6 +48,7 @@ system:
       atlatl is a move action that requires two hands and provokes attacks of
       opportunity. The Rapid Reload feat can be taken for atlatls, allowing you
       to load a dart as a free action.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

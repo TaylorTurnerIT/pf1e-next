@@ -45,6 +45,7 @@ system:
       as a whip. When you use a scorpion whip as a whip, it is equivalent to a
       whip, but deals lethal damage and can harm creatures regardless of their
       armor bonus.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

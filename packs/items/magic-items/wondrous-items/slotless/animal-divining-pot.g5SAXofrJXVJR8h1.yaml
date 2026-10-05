@@ -24,6 +24,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.ct9fhh8uawn8e4md]. This ability functions
       three times per day.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

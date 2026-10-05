@@ -123,6 +123,7 @@ system:
       special, finned fragmentation bombs that cost 10 gp each and weigh 4
       pounds each. These bombs usually arrive on the battlefront in wooden cases
       containing 6 mortars each.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 35

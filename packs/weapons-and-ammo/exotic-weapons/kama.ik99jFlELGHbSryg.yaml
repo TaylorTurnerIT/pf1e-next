@@ -42,6 +42,7 @@ system:
       is a short, curved blade attached to a simple handle, usually made of
       wood. It is sometimes also referred to as a kai, and is frequently used in
       pairs by martial artists.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

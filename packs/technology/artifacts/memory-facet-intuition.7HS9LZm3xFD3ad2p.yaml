@@ -38,6 +38,7 @@ system:
       saving throws and Initiative checks, as well as granting Dodge and
       Mobility as bonus feats when the AI is in an aggregate.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

@@ -69,6 +69,7 @@ system:
       not harmed as long as the area is relatively well-ventilated-using a fire
       extinguisher in a confined area with poor or no ventilation can result in
       slow suffocation (at the GM's discretion).</p>
+  equipped: false
   hp:
     base: 10
   notes:

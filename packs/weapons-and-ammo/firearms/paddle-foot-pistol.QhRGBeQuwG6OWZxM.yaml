@@ -53,6 +53,7 @@ system:
       has a maximum range of three range increments. Each barrel of a
       paddle-foot pistol can hold 1 dose of black powder, along with either
       pellets or a bullet, or it can hold a single alchemical cartridge.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

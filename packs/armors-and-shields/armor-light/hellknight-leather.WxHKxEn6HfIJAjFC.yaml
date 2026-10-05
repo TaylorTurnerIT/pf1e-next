@@ -25,6 +25,7 @@ system:
       creature. Hellknight leather’s statistics are identical to those of
       studded leather, except it costs 5 gp more and weighs 5 pounds more.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 15

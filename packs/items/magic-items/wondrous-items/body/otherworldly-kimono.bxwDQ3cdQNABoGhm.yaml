@@ -67,6 +67,7 @@ system:
       2 (to +6). The kimono's increased bonuses return to normal when the victim
       is freed or released.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hands: null
   links:
     supplements:

@@ -14,6 +14,7 @@ system:
       place it on a fire or stove to cook. Some waffle irons have plates that
       imprint the waffle with a noble’s coat of arms, a religious symbol, or a
       country’s flag.</p>
+  equipped: false
   hp:
     base: 10
   price:

@@ -62,6 +62,7 @@ system:
       force applied. Activating a monowhip is a move action; once activated, the
       whip consumes power incredibly quickly, at the rate of 1 charge per
       round.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

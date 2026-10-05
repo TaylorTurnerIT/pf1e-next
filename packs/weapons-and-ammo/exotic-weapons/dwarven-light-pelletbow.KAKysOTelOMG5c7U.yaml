@@ -58,6 +58,7 @@ system:
       to a heavy crossbow also apply to a dwarven heavy pelletbow, and those
       that apply to a light crossbow also apply to a dwarven light
       pelletbow.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

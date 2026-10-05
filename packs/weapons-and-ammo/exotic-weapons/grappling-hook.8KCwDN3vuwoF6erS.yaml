@@ -57,6 +57,7 @@ system:
       grapple. If you move far enough away to be out of the weapon's reach, the
       grapple ends.</p><p>A grappling hook's weight includes the weight of 50
       feet of hemp rope. It can be reduced by using shorter or lighter rope.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

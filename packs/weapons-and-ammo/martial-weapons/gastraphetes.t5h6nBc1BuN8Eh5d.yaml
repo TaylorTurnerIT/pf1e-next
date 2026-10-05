@@ -53,6 +53,7 @@ system:
       or larger creature can use a gastraphetes one size smaller than itself
       without any support, but takes the normal penalty for firing an
       inappropriately sized weapon.</p>
+  equipped: false
   hands: 2
   hardness: 5
   hp:

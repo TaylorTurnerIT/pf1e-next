@@ -55,6 +55,7 @@ system:
       that are consumed are wasted. A grenade launcher can hold up to 5 grenades
       at a time. Loading a single grenade into a grenade launcher is a move
       action.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

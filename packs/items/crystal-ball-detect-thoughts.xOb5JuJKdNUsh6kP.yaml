@@ -46,6 +46,7 @@ system:
       <p>While looking through the crystal ball, you can use
       @UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts} (Will DC
       [[10[Base] + 1[SL] + 2[CAM]]] negates) on the subject.</p>
+  equipped: false
   hp:
     base: 10
   price:

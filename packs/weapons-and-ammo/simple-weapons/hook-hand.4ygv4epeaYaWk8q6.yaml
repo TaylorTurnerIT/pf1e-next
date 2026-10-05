@@ -43,6 +43,7 @@ system:
       don't interfere with day-to-day activities, but can't be used for tasks
       that would require an actual hand (such as completing somatic components,
       drawing arrows, or holding a weapon with both hands).</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

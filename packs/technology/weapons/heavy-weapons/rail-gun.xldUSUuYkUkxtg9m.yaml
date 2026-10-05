@@ -71,6 +71,7 @@ system:
       the attack roll. However, if the attack's damage fails to penetrate any
       target's hardness or damage reduction, this shot is blocked and cannot
       damage targets that are farther away.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

@@ -31,6 +31,7 @@ system:
       points based on their size. A Large gallery has 30 hit points, a Huge one
       has 120 hit points, a Gargantuan one has 320 hit points, and a colossal
       one has 625 hit points.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 120

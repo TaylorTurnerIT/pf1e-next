@@ -22,6 +22,7 @@ system:
       together. Although not as sturdy as metal armor, the flexibility it allows
       wearers makes it among the most widely used types of armor.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 10

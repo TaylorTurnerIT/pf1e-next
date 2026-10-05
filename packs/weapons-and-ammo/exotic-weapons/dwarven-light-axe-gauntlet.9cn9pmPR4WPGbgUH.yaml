@@ -50,6 +50,7 @@ system:
       reliability of such designs. An axe-gauntlet takes a full-round action to
       don, and it gives you a +10 bonus to your CMD against disarm attempts. You
       can't use the hand on which an axe-gauntlet is worn for anything else.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

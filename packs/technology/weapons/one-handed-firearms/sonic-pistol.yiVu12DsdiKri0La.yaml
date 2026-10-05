@@ -60,6 +60,7 @@ system:
       else they happen to strike. A creature critically hit by a sonic pistol
       must succeed at a DC 15 Fortitude save to resist being permanently
       deafened.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

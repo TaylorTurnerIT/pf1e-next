@@ -49,6 +49,7 @@ system:
       skill checks, do not automatically succeed on a natural 20). A user that
       succeeds at this check regains 1 ki point.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

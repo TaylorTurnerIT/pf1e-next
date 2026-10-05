@@ -55,6 +55,7 @@ system:
       items. There are five types of common tail
       attachments.</p><p><strong>Razored</strong>: This metal wedge has a
       prickly edge on one of its sides.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

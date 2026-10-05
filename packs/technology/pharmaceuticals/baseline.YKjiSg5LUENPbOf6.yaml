@@ -44,6 +44,7 @@ system:
       be resisted with a successful DC 14 Fortitude saving throw. Once a
       creature has been affected by baseline, it cannot be affected by
       additional doses for 24 hours.</p>
+  equipped: false
   hp:
     base: 10
   price:

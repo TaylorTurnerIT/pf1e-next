@@ -37,6 +37,7 @@ system:
       a successful DC 15 Heal check. For every 5 points by which the result
       exceeds the DC, the pack provides an additional 2d8+2 points of
       healing.</p>
+  equipped: false
   hp:
     base: 10
   price:

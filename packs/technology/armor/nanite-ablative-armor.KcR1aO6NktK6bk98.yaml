@@ -45,6 +45,7 @@ system:
       gains a +4 resistance bonus on saving throws made against nanite-related
       effects delivered through means other than touch attacks.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -26,6 +26,7 @@ system:
       <em>Sleight of Hand</em> checks made to oppose the <em>Perception</em>
       check of someone observing or frisking you regarding items in the sheath.
       You can only wear one wrist sheath per arm.</p>
+  equipped: false
   hp:
     base: 10
   price:

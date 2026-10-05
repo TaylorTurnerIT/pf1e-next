@@ -46,6 +46,7 @@ system:
       rolling along  the surface of the ground, and disperses after 10 rounds.
       A  strong wind (21+ mph) disperses the cloud in 4 rounds, and  a severe
       wind (31+ mph) disperses it in 1 round.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

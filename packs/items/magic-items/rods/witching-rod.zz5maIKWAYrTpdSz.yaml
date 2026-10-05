@@ -89,6 +89,7 @@ system:
       has. This doesn't require her to expend uses of dowsing. Only one creature
       can produce extra uses of the witching rod in this way each day.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

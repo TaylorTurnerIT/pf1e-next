@@ -32,6 +32,7 @@ system:
       to the AI's Charisma score and grants Improved Initiative as a bonus
       feat.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

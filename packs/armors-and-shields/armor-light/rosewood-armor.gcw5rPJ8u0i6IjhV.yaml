@@ -22,6 +22,7 @@ system:
       least 1 gallon of water each day or they wither and die, turning the armor
       into normal leather armor.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 10

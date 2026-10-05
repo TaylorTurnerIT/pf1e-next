@@ -28,6 +28,7 @@ system:
       flavor may be contained within, but these symbols can sometimes be
       counter-intuitive. The contents of a single goo tube can provide
       nourishment for a day for one Medium-size creature.</p>
+  equipped: false
   hp:
     base: 10
   price:

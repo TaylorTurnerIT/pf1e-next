@@ -45,6 +45,7 @@ system:
       thrown weapons, shuriken are treated as ammunition for the purposes of
       drawing them and crafting masterwork or otherwise special versions of
       them, and of what happens to them after they are thrown.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 1

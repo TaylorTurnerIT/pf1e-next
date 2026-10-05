@@ -45,6 +45,7 @@ system:
       the tip. If your Dexterity score is less than 15, you take a -2 penalty on
       attacks rolls with a split-blade sword, as you're unable to maneuver its
       unusual blade.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

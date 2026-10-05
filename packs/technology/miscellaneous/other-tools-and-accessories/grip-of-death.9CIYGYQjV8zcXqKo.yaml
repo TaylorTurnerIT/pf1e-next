@@ -62,6 +62,7 @@ system:
       its soul is wrenched from its body. A living creature killed in this way
       becomes a spectre (<em>Pathfinder RPG Bestiary</em> 256). Otherwise, the
       negative levels fade after 10 hours.</p>
+  equipped: false
   hp:
     base: 10
   price:

@@ -43,6 +43,7 @@ system:
       <p>This thrown weapon is larger than an arrow and shorter than a javelin,
       with a weighted tip and a shorter range than a javelin. Most darts are
       wooden shafts with a thick metal point.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

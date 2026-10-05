@@ -27,6 +27,7 @@ system:
       repaired as though it had taken 8 points of damage before it can be used
       again; a broken hide shirt grants no bonus to Armor Class.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 15

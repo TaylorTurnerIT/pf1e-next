@@ -67,6 +67,7 @@ system:
       size of the weapon used to fire them. Radium cartridges cannot be fired
       effectively in this way outside the rays of the sun, such as underground
       or at night. Radium cartridges cost 3 gp per cartridge.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

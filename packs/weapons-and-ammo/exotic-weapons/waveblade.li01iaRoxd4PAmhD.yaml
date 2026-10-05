@@ -43,6 +43,7 @@ system:
       shape, this short, double-curved blade has no hilt but features a knuckle
       guard. You gain a +2 bonus to your CMD against disarm attempts made to
       disarm you of a waveblade.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -62,6 +62,7 @@ system:
       and the wielder gains a +4 bonus on combat maneuver checks; she still
       substitutes her Intelligence modifier in place of her Strength or
       Dexterity modifier when calculating her CMB for these maneuvers.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

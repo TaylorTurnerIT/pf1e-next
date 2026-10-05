@@ -44,6 +44,7 @@ system:
       easily be used in either hand. A bich'hwa provides a +2 bonus on any roll
       made to keep from being disarmed in combat. This weapon is a special monk
       weapon for the use of flurry of blows and other monk abilities.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

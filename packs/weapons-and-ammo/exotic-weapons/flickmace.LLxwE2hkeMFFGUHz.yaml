@@ -42,6 +42,7 @@ system:
       is compressed, removing the handles instantly springs the mace to its full
       size. While it is extended, a quick flick of the wrist allows the weapon
       to be compressed.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

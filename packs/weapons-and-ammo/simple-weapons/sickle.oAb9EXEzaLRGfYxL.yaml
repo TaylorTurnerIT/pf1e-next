@@ -43,6 +43,7 @@ system:
       limb or armor. Its blade can be either smooth or serrated, and some
       fighting sickles are sharpened on both sides near the point, making it
       easier to hook into an opponent's flesh.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

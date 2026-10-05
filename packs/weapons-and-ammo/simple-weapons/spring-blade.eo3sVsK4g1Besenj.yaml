@@ -49,6 +49,7 @@ system:
       succeed at a DC 20 Perception check to notice the blade hidden within the
       wooden handle, and you gain a +4 bonus on Sleight of Hand checks to
       conceal a spring blade on your body.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

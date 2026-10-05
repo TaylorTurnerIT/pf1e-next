@@ -43,6 +43,7 @@ system:
       communication is impossible without enhancing the signal strength with a
       @UUID[Compendium.pf1.technology.PwlXM1Qw4bX1JfRC]{Signal booster}. The
       price and cost listed for this item are for a single commset.</p>
+  equipped: false
   hp:
     base: 10
   price:

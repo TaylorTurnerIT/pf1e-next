@@ -44,6 +44,7 @@ system:
       weapons.</p><p>Unlike most technological armors, a heavy weapon harness
       does not use power-its components are purely mechanical.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

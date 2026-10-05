@@ -26,6 +26,7 @@ system:
       footprints. The DC to track you increases by 2, but you also take a -2
       penalty on Acrobatics and Stealth checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 8
     unit: gp

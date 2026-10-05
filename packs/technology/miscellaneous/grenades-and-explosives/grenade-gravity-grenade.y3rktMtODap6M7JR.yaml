@@ -98,6 +98,7 @@ system:
       depends upon the nature of the specific grenade. A gravity grenate deals
       5d6 points of force damage. Creatures damaged by a gravity grenade are
       automatically subjected to a trip attack (grenade's CMB = +15).</p>
+  equipped: false
   hp:
     base: 10
   price:

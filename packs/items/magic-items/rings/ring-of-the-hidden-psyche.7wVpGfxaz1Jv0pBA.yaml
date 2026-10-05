@@ -42,6 +42,7 @@ system:
       though <em>identify</em> or stronger magic can reveal the ring's full
       powers if the caster succeeds at a DC 23 Will save.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

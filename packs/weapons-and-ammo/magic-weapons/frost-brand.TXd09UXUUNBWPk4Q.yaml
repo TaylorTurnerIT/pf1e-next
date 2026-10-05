@@ -83,6 +83,7 @@ system:
       (1d20 +14) against each spell to dispel it. The DC to dispel such spells
       is 11 + the caster level of the fire spell.</p>
   enh: 3
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

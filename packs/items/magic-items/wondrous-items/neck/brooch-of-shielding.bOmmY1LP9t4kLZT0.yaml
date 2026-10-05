@@ -30,6 +30,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.49yc9dpr4kvgki2s]{magic missiles} before
       it melts and becomes useless.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

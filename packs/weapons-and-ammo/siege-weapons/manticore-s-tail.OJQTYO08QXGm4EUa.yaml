@@ -54,6 +54,7 @@ system:
       is a mishap. A manticore's tail has a hardness of 5 and 100 hit points.
       Ammunition for one use of the manticore's tail costs 120 gp and weighs 120
       pounds.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 100

@@ -38,6 +38,7 @@ system:
     - Kukri
   description:
     unidentified: <p>A kukri is a curved blade, about 1 foot in length.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

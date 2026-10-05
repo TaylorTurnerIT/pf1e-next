@@ -74,6 +74,7 @@ system:
       attack with the dueling dagger. If you aren't proficient with a dueling
       dagger, you treat it as a dagger and gain no special benefits. Any effects
       that apply to daggers apply to dueling daggers.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

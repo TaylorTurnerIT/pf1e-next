@@ -46,6 +46,7 @@ system:
       can be extinguished and relit, but each use consumes at least 10 minutes
       of its remaining duration.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

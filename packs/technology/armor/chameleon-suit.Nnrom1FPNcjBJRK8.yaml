@@ -42,6 +42,7 @@ system:
       gains a +10 competence bonus on Stealth checks and can hide in plain sight
       (as a ranger in his favored terrain).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

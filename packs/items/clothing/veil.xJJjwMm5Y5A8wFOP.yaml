@@ -28,6 +28,7 @@ system:
       creatures as having concealment. The wearer has a 50% chance to avoid gaze
       attacks, as if averting his eyes.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 40
     unit: gp

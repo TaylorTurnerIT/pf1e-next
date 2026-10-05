@@ -51,6 +51,7 @@ system:
       have the Quick Draw feat, you may don or put away a quickdraw shield as a
       free action.</p>
   equipmentSubtype: lightShield
+  equipped: false
   hardness: 10
   hp:
     base: 10

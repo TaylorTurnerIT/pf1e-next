@@ -57,6 +57,7 @@ system:
       sharply curved piece of metal can knock opponents off their feet. Unlike
       most trip weapons, you cannot drop it if you are tripped during your own
       trip attempt.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

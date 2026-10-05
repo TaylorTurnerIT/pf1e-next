@@ -45,6 +45,7 @@ system:
       nonproficient user must spend a move action to open it. Otherwise, treat
       it as a dagger. When it's closed, you gain a +2 bonus on Sleight of Hand
       checks made to conceal it on your body.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

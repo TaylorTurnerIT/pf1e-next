@@ -41,6 +41,7 @@ system:
       be transferred between neurocams and psychic imprinters without consuming
       charges from either device.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

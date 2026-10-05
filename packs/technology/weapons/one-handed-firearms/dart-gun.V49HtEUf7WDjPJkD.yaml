@@ -58,6 +58,7 @@ system:
       drug, poison, or even potion can be poured as a standard action. The next
       dart fired from the dart gun delivers that liquid into the target
       immediately upon a hit.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

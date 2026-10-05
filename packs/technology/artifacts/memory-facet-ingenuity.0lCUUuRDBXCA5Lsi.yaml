@@ -57,6 +57,7 @@ system:
       (including itself) as a full-round action at will, but only once per day
       for any given robot.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

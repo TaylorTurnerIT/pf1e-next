@@ -23,6 +23,7 @@ system:
       protection than leather alone. Unlike metal armor, the wood is slightly
       buoyant, and the armor check penalty for swimming in this armor is 0.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 15

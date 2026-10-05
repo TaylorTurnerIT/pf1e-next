@@ -9,6 +9,7 @@ name: Kit, Medium's
 system:
   description:
     unidentified: <p>This kit includes tools that aid in contacting supernatural beings.</p>
+  equipped: false
   hp:
     base: 10
   price:

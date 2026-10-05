@@ -65,6 +65,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.b1wzbehqfac9s1be]{mage's faithful
       hound}.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hands: null
   price:
     base: 22000

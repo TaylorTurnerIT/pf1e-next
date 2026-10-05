@@ -34,6 +34,7 @@ system:
       when the object is activated. The canister contains a small, independent
       power source and a supply of nanites. A single canister contains enough
       nanites to provide 10 charges for a nanotech item or weapon.</p>
+  equipped: false
   hp:
     base: 10
   notes:

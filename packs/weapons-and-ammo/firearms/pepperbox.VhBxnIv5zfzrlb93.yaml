@@ -51,6 +51,7 @@ system:
       free hand), allowing all six bullets to be fired before the weapon must be
       reloaded.</p><p>Each barrel of a pepperbox uses either a bullet and 1 dose
       of black powder or a single alchemical cartridge as ammunition.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

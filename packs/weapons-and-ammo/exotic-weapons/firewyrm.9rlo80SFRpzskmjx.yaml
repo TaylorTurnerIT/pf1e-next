@@ -118,6 +118,7 @@ system:
       creatures within a 30-foot blast (@Save[ref;dc=20]{DC 20 Reflex save
       halves}).</p><p>One use of firewyrm ammunition costs 400 gp and weighs 40
       pounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 140

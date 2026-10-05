@@ -42,6 +42,7 @@ system:
       addition, the inssuit provides resist energy 5 against cold, acid, and
       electricity.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

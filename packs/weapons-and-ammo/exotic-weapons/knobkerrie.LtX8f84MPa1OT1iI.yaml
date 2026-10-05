@@ -74,6 +74,7 @@ system:
       knobkerrie against opponents using bucklers, light shields, or heavy
       shields. If you aren't proficient with a knobkerrie, treat it as a
       club.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

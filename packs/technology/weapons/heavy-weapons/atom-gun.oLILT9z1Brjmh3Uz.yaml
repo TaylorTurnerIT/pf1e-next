@@ -68,6 +68,7 @@ system:
       destroyed condition becomes a source of high radiation to those in contact
       with it, a source of medium radiation to those within 10 feet of it, and a
       source of low radiation to those within 30 feet of it.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

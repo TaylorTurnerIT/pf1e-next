@@ -53,6 +53,7 @@ system:
       5 rounds.</p><p>The rifle has a lug for the attachment of a socket
       bayonet, and can be equipped with a unique sidemount scope system (see
       below).</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

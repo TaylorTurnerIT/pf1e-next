@@ -44,6 +44,7 @@ system:
       completely immune to inhaled toxins or diseases. Even when the mask has no
       power, it grants the wearer a +3 resistance bonus on all saving throws
       made to resist airborne toxins and diseases.</p>
+  equipped: false
   hp:
     base: 10
   price:

@@ -29,6 +29,7 @@ system:
       influence a person from that country. Depending on the country, parade
       armor may be crafted from leather, metal, or a mixture of both.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 10
   hp:
     base: 15

@@ -59,6 +59,7 @@ system:
       powder or a single alchemical cartridge as ammunition. The sword part of
       the weapon must be drawn in order to load the pistol part of the
       weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

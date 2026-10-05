@@ -86,6 +86,7 @@ system:
       Reflex save to halve the damage again). Light trebuchets have a hardness
       of 5 and 50 hit points. One use of light trebuchet stones costs 15 gp and
       weighs 60 pounds.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 50

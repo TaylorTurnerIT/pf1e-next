@@ -46,6 +46,7 @@ system:
       braced against a shield for additional power. Shotels are particularly
       useful for hooking mounted combatants and ripping them from their
       steeds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>Similar to a light flail, a heavy flail has a larger metal ball and a
       longer handle.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

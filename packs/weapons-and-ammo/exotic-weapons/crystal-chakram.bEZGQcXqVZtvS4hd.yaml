@@ -45,6 +45,7 @@ system:
       ground or another solid object; otherwise it can be retrieved and used
       again. A crystal chakram is treated as ammunition for the purpose of
       creating magic weapons.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

@@ -48,6 +48,7 @@ system:
       even against harmless effects. Removing the tin cap removes both the
       benefits and drawbacks until it is donned again.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -24,6 +24,7 @@ system:
       suits of metal armor, but still an improvement over most non-metal
       armors.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 30

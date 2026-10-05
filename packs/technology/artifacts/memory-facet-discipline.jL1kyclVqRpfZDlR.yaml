@@ -46,6 +46,7 @@ system:
       damage rolls, and Will saving throws. The AI can target an aggregate under
       its control with this effect.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

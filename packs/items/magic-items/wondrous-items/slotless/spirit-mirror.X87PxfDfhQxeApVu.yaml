@@ -38,6 +38,7 @@ system:
       manifests as a random incorporeal undead and attacks the mirror's
       user.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

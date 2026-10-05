@@ -17,6 +17,7 @@ system:
       general usefulness, when displayed, a vampire slayer's kit grants its
       owner a +2 bonus on all <em>Charisma</em>-based skill checks made to
       investigate or seek out vampires.</p>
+  equipped: false
   hp:
     base: 10
   price:

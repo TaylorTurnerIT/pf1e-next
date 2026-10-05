@@ -43,6 +43,7 @@ system:
       a pair of bars linked with heavy chain. However, a flindbar's bars are
       made of iron and are capped with a ring of spikes or studs. Since it's
       much heaver than a nunchaku, it is not a light weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -49,6 +49,7 @@ system:
       focus for augury, divination, or similar spells to increase the chance of
       receiving correct information by 10% (to a maximum of 90%).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

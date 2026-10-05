@@ -25,6 +25,7 @@ system:
       rigidity caused by the additional metal does, however, result in less
       mobility than is afforded by a suit of normal leather armor.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 15

@@ -6,6 +6,7 @@ _stats:
 img: icons/containers/kitchenware/vase-wood-wrapped-brown.webp
 name: Cup
 system:
+  equipped: false
   hp:
     base: 10
   price:

@@ -44,6 +44,7 @@ system:
       wounds. Easily concealed (you gain a +2 bonus on Sleight of Hand checks
       made to conceal a kerambit on your body), it is a favorite weapon of ninja
       and assassins.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

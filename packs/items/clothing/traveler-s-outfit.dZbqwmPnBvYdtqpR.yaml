@@ -19,6 +19,7 @@ system:
       sturdy belt, a shirt (perhaps with a vest or jacket), and an ample cloak
       with a hood.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

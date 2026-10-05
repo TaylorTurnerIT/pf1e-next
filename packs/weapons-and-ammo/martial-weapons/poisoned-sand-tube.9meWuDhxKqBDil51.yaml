@@ -71,6 +71,7 @@ system:
       must be repacked before it can be used again. Repacking a tube requires a
       full-round action, or a standard action if you have the Rapid Reload
       feat.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

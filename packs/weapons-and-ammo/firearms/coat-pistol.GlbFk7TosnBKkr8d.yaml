@@ -51,6 +51,7 @@ system:
       Sleight of Hand checks made to conceal a coat pistol on your body. A coat
       pistol uses either a bullet and 1 dose of black powder or a single
       alchemical cartridge as ammunition.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

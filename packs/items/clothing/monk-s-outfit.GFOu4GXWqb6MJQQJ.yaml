@@ -21,6 +21,7 @@ system:
       small weapons in pockets hidden in the folds, and the sashes are strong
       enough to serve as short ropes.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

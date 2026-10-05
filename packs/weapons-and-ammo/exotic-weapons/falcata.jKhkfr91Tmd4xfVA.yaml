@@ -45,6 +45,7 @@ system:
       to resemble the head of a horse or bird of prey, and may have a thin chain
       stretched across its opening, acting as a partial guard for the hand and
       fingers.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

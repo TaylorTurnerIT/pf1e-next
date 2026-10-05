@@ -42,6 +42,7 @@ system:
       to resist its power decreases by 1 for each additional use. Certain
       crystal balls have additional powers that can be used through the crystal
       ball on the target viewed.</p>
+  equipped: false
   hp:
     base: 10
   price:

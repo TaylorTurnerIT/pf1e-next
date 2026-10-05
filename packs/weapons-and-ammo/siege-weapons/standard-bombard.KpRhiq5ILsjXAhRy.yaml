@@ -61,6 +61,7 @@ system:
       bombard has a misfire range of 1-2 (20 feet). Standard bombards have a
       hardness of 10 and 140 hit points. Standard bombard balls cost 35 gp each
       and weigh 30 pounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 140

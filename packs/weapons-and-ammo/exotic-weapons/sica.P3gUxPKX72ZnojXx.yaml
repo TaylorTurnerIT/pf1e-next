@@ -41,6 +41,7 @@ system:
       <p>This blade is a smaller, lighter version of the shotel. You gain a +1
       bonus on attack rolls with a sica against opponents using bucklers, light
       shields, or heavy shields.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -41,6 +41,7 @@ system:
       powder last for 1 hour. If the powder is laid down carefully (taking 1
       minute for every 5 feet), the effects last 8 hours.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

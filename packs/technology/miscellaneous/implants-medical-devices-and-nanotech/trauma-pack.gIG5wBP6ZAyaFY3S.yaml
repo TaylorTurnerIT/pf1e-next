@@ -37,6 +37,7 @@ system:
       1d8+1 points of healing. For every 5 points by which the Heal check's
       result exceeds the DC, it provides an additional 1d8+1 points of
       healing.</p>
+  equipped: false
   hp:
     base: 10
   price:

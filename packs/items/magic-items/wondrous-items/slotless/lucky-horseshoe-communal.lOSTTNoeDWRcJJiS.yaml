@@ -46,6 +46,7 @@ system:
       required to gain the communal lucky horseshoe's benefit for the next
       day.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -33,6 +33,7 @@ system:
       virtually any surroundings, granting a +5 competence bonus on Acrobatics
       checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -38,6 +38,7 @@ system:
       and videos captured by a camera can be displayed on the camera's
       palm-sized screen. A camera can hold up to 20 hours of video footage and
       200 photographs.</p>
+  equipped: false
   hp:
     base: 10
   price:

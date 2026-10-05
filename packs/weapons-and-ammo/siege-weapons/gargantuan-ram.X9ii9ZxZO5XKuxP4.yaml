@@ -71,6 +71,7 @@ system:
       crew members to assist in using the ram.</p><p><em>Hit Points</em>: Rams
       have a hardness of 5 and hit points based on their size. A Gargantuan one
       has 320 hit points. Improvised rams have half the normal hit points.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 320

@@ -26,6 +26,7 @@ system:
       resistance value from the damage dealt. A minor ring of energy resistance
       grants 10 points of resistance.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   eres:
     - formula: '10'
       types:

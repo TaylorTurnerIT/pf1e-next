@@ -39,6 +39,7 @@ system:
       ability. This trick also does not count against his limit of total tricks
       active at the same time.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

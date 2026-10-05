@@ -45,6 +45,7 @@ system:
       ornate or simple, with crossguards, basket hilts, or no guard at all. Such
       weapons are often used on their own, but can also be paired as a matched
       set, or used in conjunction with a dagger or longer sword.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

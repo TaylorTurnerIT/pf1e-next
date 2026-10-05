@@ -74,6 +74,7 @@ system:
       and all crew onboard as
       @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v].</p></li></ul>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

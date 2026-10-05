@@ -54,6 +54,7 @@ system:
       into its portable shape over the course of 1 minute. After this point, the
       device consumes 1 charge over the course of 8 hours resetting its internal
       structure, limiting its deployment to 3 times a day at most.</p>
+  equipped: false
   hp:
     base: 10
   price:

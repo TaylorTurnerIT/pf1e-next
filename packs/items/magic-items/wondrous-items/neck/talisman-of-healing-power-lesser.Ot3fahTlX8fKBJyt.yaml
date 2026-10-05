@@ -42,6 +42,7 @@ system:
       first time that the wearer is reduced to fewer than 1/2 his maximum hit
       points, he automatically heals @Heal[4d8+7;dual;card] hit points.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

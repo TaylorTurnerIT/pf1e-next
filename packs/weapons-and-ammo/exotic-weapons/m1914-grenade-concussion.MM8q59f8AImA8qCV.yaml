@@ -51,6 +51,7 @@ system:
       <p>The device relies on a concussive blast to deal damage, and all
       creatures within a 20-foot radius take 3d6 points of bludgeoning damage
       (Reflex DC 15 for half ).</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

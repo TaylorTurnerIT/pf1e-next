@@ -27,6 +27,7 @@ system:
       competence bonus on all her Acrobatics checks made to make high or long
       jumps.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

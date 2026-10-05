@@ -46,6 +46,7 @@ system:
       <em>rusting grasp</em>). A druid can use a heavy wooden shield, but not a
       heavy steel shield.</p>
   equipmentSubtype: heavyShield
+  equipped: false
   hardness: 5
   hp:
     base: 15

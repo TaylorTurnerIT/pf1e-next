@@ -42,6 +42,7 @@ system:
       rod ending in a spearhead and a backward-facing hook. Traditionally used
       to train and direct large animals, the ankus can be used as a weapon in a
       pinch.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

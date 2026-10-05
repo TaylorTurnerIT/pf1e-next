@@ -23,6 +23,7 @@ system:
       mail is then riveted to a cloth or leather backing. It is worn like a mail
       coat and covers your torso, shoulders, and thighs.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 30

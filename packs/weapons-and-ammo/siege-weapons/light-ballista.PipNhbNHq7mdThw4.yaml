@@ -50,6 +50,7 @@ system:
       maneuverable, and often mounted atop towers or even vehicles. Light
       ballistae have a hardness of 5 and 50 hit points. Light ballista bolts
       cost 10 gp each and weigh 10 pounds.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 50

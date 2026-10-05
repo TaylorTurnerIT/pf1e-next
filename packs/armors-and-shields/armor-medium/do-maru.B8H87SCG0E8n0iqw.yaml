@@ -24,6 +24,7 @@ system:
       shoulders and upper body somewhat exposed, but permitting the wearer
       greater flexibility than do the majority of heavier armors.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 2
   hp:
     base: 25

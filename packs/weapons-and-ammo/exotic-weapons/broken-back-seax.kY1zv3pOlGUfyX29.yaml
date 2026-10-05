@@ -44,6 +44,7 @@ system:
       Strength score is less than 15, you take a -2 penalty on attack rolls with
       a broken-back seax, as you're unable to put enough force into the blows to
       land them effectively.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

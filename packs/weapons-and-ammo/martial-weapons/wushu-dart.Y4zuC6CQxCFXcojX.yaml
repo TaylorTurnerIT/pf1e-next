@@ -67,6 +67,7 @@ system:
     unidentified: >-
       <p>This sharpened wooden spike can be used as a punching weapon, but it is
       also perfectly balanced for throwing.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

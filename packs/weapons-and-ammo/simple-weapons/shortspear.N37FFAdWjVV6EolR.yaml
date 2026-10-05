@@ -67,6 +67,7 @@ system:
     unidentified: >-
       <p>A shortspear is about 3 feet in length, making it a suitable thrown
       weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -61,6 +61,7 @@ system:
       fire-resistant. A laser torch's cutting beam passes through force fields
       and force effects without damaging the field. Invisible objects and
       creatures can't be harmed by a laser torch.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

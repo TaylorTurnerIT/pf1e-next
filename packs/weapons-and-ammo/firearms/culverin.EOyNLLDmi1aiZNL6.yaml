@@ -57,6 +57,7 @@ system:
       hand-held culverins-their larger descendants are considered cannons and
       are dealt with in the siege weapon section of <em>Ultimate
       Combat</em>.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

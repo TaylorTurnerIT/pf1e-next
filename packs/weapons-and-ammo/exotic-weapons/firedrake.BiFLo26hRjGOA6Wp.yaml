@@ -117,6 +117,7 @@ system:
       all creatures within a 20-foot blast (@Save[ref;dc=15]{DC 15 Reflex save
       halves}).</p><p>One use of firedrake ammunition costs 200 gp and weighs 20
       pounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 70

@@ -20,6 +20,7 @@ system:
       <em>animal companion</em>. The added cost represents custom tailoring to
       ensure that the furs used don't cause unwanted reactions from the
       <em>animal</em> wearing the outfit.</p>
+  equipped: false
   hp:
     base: 10
   price:

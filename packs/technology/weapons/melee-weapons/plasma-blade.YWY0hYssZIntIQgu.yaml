@@ -54,6 +54,7 @@ system:
       when applied to objects). Thanks to its quantum containment, a plasma
       blade deals half damage against incorporeal creatures, despite not being a
       magical weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

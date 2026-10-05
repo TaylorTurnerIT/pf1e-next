@@ -66,6 +66,7 @@ system:
       flesh creates vivid, ugly scars on the wearer, who takes 1d4 points of
       Charisma damage each time this ability is used.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 2
   hp:
     base: 25

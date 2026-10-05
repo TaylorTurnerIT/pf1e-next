@@ -20,6 +20,7 @@ system:
       several discreet pockets for items such as <em>perfume</em>, massage oils,
       or even a small dagger.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

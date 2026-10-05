@@ -71,6 +71,7 @@ system:
       HP</strong></p></td><td><p><strong>Fast
       Healing</strong></p></td></tr><tr><td><p>Brown</p></td><td><p>10</p></td><td><p>5</p></td><td><p>1</p></td></tr><tr><td><p>Black</p></td><td><p>15</p></td><td><p>10</p></td><td><p>2</p></td></tr><tr><td><p>White</p></td><td><p>20</p></td><td><p>15</p></td><td><p>3</p></td></tr><tr><td><p>Gray</p></td><td><p>25</p></td><td><p>20</p></td><td><p>4</p></td></tr><tr><td><p>Green</p></td><td><p>30</p></td><td><p>25</p></td><td><p>5</p></td></tr><tr><td><p>Red</p></td><td><p>35</p></td><td><p>30</p></td><td><p>6</p></td></tr><tr><td><p>Blue</p></td><td><p>40</p></td><td><p>35</p></td><td><p>7</p></td></tr><tr><td><p>Orange</p></td><td><p>45</p></td><td><p>40</p></td><td><p>8</p></td></tr><tr><td><p>Prismatic</p></td><td><p>50</p></td><td><p>60</p></td><td><p>10</p></td></tr></tbody></table>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

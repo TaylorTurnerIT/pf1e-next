@@ -55,6 +55,7 @@ system:
       Strength bonus granted by the sling's strength rating adds 50 gp to its
       cost. If you have a negative Strength modifier, apply it to damage rolls
       when you use a spear-sling.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

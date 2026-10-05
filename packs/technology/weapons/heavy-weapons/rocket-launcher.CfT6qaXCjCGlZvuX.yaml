@@ -76,6 +76,7 @@ system:
       with electricity or cold damage, and there are rumors of rocket launchers
       capable of doing even more damage, firing gravity-based weapons or using
       radioactive payloads.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

@@ -24,6 +24,7 @@ system:
       mithral versions of this armor reduce this penalty as well as the normal
       penalty).</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 30

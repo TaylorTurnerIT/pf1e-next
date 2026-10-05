@@ -43,6 +43,7 @@ system:
       length of chain. Due to the weapon's unwieldiness, you cannot make attacks
       of opportunity with a flying talon and do not threaten any squares with
       it.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

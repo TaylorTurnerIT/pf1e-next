@@ -20,6 +20,7 @@ system:
       wearer a +1 circumstance bonus on Profession (fisher) checks while fishing
       in shallow water.</p>
   equipmentSubtype: ''
+  equipped: false
   hp:
     base: 10
   price:

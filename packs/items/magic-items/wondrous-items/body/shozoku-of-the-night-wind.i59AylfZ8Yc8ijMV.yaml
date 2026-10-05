@@ -56,6 +56,7 @@ system:
       without the expenditure of any ki points and regardless of the surrounding
       light level.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 12000
     unit: gp

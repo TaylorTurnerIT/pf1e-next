@@ -25,6 +25,7 @@ system:
       hide, giving the most heavily used suits a distinctively patchwork
       quality.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 2
   hp:
     base: 20

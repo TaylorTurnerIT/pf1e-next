@@ -67,6 +67,7 @@ system:
       serves primarily as evidence of the weapon's discharge rather than
       significantly altering an object's structural integrity beyond the damage
       the laser blast deals as part of the attack.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

@@ -23,6 +23,7 @@ system:
       arms, and extends below the waist. Multiple interconnected pieces offer
       additional protection over vital areas. The suit includes gauntlets.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 30

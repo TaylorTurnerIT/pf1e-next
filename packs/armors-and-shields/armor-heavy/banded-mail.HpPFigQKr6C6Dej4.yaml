@@ -24,6 +24,7 @@ system:
       significant defense than similar armors, like scale mail or splint
       mail.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 35

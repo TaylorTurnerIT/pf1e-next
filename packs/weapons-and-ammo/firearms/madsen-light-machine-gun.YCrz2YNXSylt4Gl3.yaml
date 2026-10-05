@@ -47,6 +47,7 @@ system:
       for the Russian military in 7.62 54mmR, this machine gun uses a
       top-loading, detachable 20-, 30-, or 40-round magazine.</p><p>Like most
       machine guns, it is only capable of automatic fire.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

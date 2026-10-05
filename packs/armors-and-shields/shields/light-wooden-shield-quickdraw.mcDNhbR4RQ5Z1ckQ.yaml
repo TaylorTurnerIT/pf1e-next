@@ -46,6 +46,7 @@ system:
       grasp). A druid can use a light wooden shield, but not a light steel
       shield.</p>
   equipmentSubtype: lightShield
+  equipped: false
   hardness: 5
   hp:
     base: 7

@@ -42,6 +42,7 @@ system:
       abilities. If the bracers of armor grant a larger armor bonus, the other
       source of armor ceases functioning.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

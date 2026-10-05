@@ -31,6 +31,7 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.iGo5EQHzwfFmyJ0w]{bleeding
       strike} talent.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

@@ -51,6 +51,7 @@ system:
       Targets that succeed at a DC 15 Reflex saving throw take only half damage
       and avoid falling prone. A crushing wheel has a hardness of 10 and 100 hit
       points.</p><p>A crushing wheel is a Large siege engine.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 100

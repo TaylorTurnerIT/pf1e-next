@@ -41,6 +41,7 @@ system:
       <p>This weapon is a handheld shaft fitted with a pointed tip for stabbing
       foes. It resembles a (much sturdier) arrow with a grip designed for melee
       combat.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

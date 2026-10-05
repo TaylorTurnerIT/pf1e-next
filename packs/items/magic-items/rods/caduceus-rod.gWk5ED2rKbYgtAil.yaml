@@ -149,6 +149,7 @@ system:
       is unaffected and can choose to exclude up to four other targets from the
       effects.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

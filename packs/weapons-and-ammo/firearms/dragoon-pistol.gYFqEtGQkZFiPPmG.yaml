@@ -47,6 +47,7 @@ system:
       <p>Like the dragoon musket, this long-barreled pistol is more precise than
       a typical pistol but slightly less deadly on a critical hit. It can fire
       only dragoon cartridges or specially modified <em>mage shot</em>.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

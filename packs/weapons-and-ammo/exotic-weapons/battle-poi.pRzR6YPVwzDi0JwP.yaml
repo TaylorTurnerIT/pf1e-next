@@ -45,6 +45,7 @@ system:
       have the Two-Weapon Fighting feat for the purposes of making poi attacks.
       Poi can be extinguished by spending a full round action smothering them in
       sand or submerging them in water.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

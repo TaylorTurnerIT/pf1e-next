@@ -42,6 +42,7 @@ system:
       <p>This short, curved sword is favored by seafarers for closequarters
       combat. It is treated as a scimitar for any effects that apply to
       scimitars.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

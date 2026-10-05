@@ -81,6 +81,7 @@ system:
       it is lit, it also reveals all invisible creatures and objects within 25
       feet of it, just like the spell invisibility purge.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -35,6 +35,7 @@ system:
       switch the contents back. Effects that prevent dimensional travel block
       activation of a quantum box, but items that block signals do not. This
       effect works only if both quantum boxes are located on the same plane.</p>
+  equipped: false
   hp:
     base: 10
   price:

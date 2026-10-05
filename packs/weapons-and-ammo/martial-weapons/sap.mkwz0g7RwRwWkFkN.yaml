@@ -42,6 +42,7 @@ system:
       typically a leather sheath around a lead rod. The head is wider than the
       handle and designed to spread out the force of the blow, making it less
       likely to draw blood or break bones.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

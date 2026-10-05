@@ -37,6 +37,7 @@ system:
       portable shape at a touch of a button, as long as no foreign objects or
       creatures remain inside. An emergency raft only consumes charges when
       commanded to unfold or compact.</p>
+  equipped: false
   hp:
     base: 10
   price:

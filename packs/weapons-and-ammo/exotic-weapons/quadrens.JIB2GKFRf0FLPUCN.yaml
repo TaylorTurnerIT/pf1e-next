@@ -44,6 +44,7 @@ system:
       damage. In addition to punching through hide and armor, the spikes can
       also be used to snag opponents' blades and twist them out of their
       grips.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

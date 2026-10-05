@@ -64,6 +64,7 @@ system:
       a spiritual force in form of a
       @UUID[Compendium.pf1.spells.Item.0lrux8tmaml5fkw6]{spiritual ally}.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hands: null
   price:
     base: 16000

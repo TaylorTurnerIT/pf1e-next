@@ -45,6 +45,7 @@ system:
       functions only once, though the jingasa continues to grant its deflection
       bonus even after the other ability is expended.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 10
   price:
     base: 5000

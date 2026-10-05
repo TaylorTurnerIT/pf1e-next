@@ -14,6 +14,7 @@ system:
       DC 23), large (6 cubic feet, 30 hit points, break DC 29), and huge (8
       cubic feet, 50 hit points, break DC 35). Most include a simple inset
       lock.</p>
+  equipped: false
   hp:
     base: 15
   price:

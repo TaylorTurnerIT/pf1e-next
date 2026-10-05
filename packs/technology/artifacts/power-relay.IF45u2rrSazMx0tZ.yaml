@@ -85,6 +85,7 @@ system:
       built-in signal boosters, and thus the range of its transmissions cannot
       be further increased through the use of additional signal
       boosters<sup>TG</sup>.</p>
+  equipped: false
   hp:
     base: 10
   price:

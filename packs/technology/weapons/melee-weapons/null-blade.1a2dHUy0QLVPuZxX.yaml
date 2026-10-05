@@ -158,6 +158,7 @@ system:
       damaged by a <em>null blade</em> is used in the same round it took damage,
       it glitches as if it were timeworn.</p>
   enh: 1
+  equipped: false
   hardness: 10
   hp:
     base: 10

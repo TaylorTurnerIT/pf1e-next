@@ -51,6 +51,7 @@ system:
       else.</p><p>When employing a tower shield in combat, you take a –2 penalty
       on attack rolls because of the shield's encumbrance.</p>
   equipmentSubtype: towerShield
+  equipped: false
   hardness: 5
   hp:
     base: 20

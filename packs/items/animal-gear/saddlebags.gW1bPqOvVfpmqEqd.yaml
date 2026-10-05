@@ -14,6 +14,7 @@ system:
       of items that can fit in the bags. Saddlebags do not increase the amount
       of weight a mount can carry; they merely give riders a place to stow their
       equipment.</p>
+  equipped: false
   hp:
     base: 10
   price:

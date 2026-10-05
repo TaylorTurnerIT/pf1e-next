@@ -74,6 +74,7 @@ system:
       attached to a solid object, the gun's retraction rate can be set to
       maintain a taut line while the gun is attached to a harness worn to aid
       climbing checks.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

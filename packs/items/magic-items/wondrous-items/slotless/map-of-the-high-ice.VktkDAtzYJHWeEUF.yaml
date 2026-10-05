@@ -35,6 +35,7 @@ system:
       on the High Ice (with the exception of checks made to avoid the effects of
       altitude, extreme cold, or severe weather).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hands: null
   price:
     base: 3000

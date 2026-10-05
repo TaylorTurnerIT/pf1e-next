@@ -104,6 +104,7 @@ system:
       or be staggered for 1 round. When it's not activated, a stun baton
       functions as a sap. A character who is proficient with saps is proficient
       with a stun baton.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

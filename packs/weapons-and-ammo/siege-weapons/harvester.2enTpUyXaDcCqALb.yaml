@@ -46,6 +46,7 @@ system:
       Adjacent creatures are attacked by each individual harvester that passes
       them. A harvester has a hardness of 5 and 50 hit points.</p><p>A harvester
       is a Large siege engine.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 50

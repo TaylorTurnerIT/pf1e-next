@@ -36,6 +36,7 @@ system:
       <em>resistance bonus</em> on all saving throws (<em>Fortitude</em>,
       <em>Reflex</em>, and <em>Will</em>).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

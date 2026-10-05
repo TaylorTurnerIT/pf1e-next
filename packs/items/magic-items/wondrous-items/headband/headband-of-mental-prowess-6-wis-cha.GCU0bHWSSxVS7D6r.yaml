@@ -51,6 +51,7 @@ system:
       worn.</p><p>These bonuses are chosen when the headband is created and
       cannot be changed.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

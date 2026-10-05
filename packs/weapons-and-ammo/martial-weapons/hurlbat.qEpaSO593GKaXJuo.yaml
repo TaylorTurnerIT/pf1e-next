@@ -83,6 +83,7 @@ system:
       and you must succeed at a DC 15 Reflex save when making melee attacks to
       avoid cutting yourself on an edge and taking 1 point of slashing damage.
       You don't need to attempt this save while wearing heavy armor.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

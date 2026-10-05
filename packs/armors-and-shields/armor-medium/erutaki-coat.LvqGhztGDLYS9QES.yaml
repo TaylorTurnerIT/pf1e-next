@@ -39,6 +39,7 @@ system:
       the parka blends into arctic landscapes, providing a +2 circumstance bonus
       on Stealth checks in snowy environments.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 2
   hp:
     base: 20

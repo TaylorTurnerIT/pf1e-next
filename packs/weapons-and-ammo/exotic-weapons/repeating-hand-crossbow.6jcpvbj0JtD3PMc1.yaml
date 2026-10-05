@@ -46,6 +46,7 @@ system:
       @UUID[Compendium.pf1.weapons-and-ammo.Item.mMFuhvE1DOjWH3Xa]{repeating
       heavy crossbow}, except its damage, critical, and range values are
       equivalent to those of a hand crossbow instead.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

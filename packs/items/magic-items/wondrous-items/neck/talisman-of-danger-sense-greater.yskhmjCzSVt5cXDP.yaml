@@ -33,6 +33,7 @@ system:
       immediately affected by
       @UUID[Compendium.pf1.spells.Item.ja1p1uuf8fp6fiox].</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

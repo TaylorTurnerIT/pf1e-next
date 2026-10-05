@@ -43,6 +43,7 @@ system:
       lesser planar binding spell with either its spell resistance or a DC 26
       Charisma check.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

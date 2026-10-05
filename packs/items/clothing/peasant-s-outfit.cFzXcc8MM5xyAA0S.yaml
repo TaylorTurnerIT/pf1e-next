@@ -19,6 +19,7 @@ system:
       loose shirt and skirt or overdress. Cloth wrappings are used for
       shoes.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

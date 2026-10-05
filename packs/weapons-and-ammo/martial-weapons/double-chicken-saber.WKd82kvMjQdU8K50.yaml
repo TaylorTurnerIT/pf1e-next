@@ -41,6 +41,7 @@ system:
       <p>The tip of this 3-foot-long, straight-bladed sword is bent into two
       staggered, opposing sharpened spurs that can be used to pull weapons from
       an opponent's hands.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

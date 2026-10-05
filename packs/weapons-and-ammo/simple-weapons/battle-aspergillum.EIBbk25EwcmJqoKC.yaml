@@ -51,6 +51,7 @@ system:
       attacks of opportunity (like drinking a potion). A filled aspergillum is
       normally carried upright, to prevent the holy water from leaking out as
       the weapon moves.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

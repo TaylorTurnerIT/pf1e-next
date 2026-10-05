@@ -49,6 +49,7 @@ system:
       though you don’t need to re-fold the butterfly net if you miss, and you
       use the handle of the butterfly net like you would the rope of a net
       weapon.</p>
+  equipped: false
   hp:
     base: 10
   price:

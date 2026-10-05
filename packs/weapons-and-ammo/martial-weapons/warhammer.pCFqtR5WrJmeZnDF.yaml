@@ -43,6 +43,7 @@ system:
       The haft is long enough that you may wield it one- or two-handed. Though
       heavy and relatively slow to wield, warhammers are capable of delivering
       immense blows, crushing armor and flesh alike.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

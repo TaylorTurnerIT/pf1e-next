@@ -30,6 +30,7 @@ system:
       headband, or eyes slot (determined at the time of item creation). A
       standard litchina costs 100 gp and weighs 2 pounds.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 100
     unit: gp

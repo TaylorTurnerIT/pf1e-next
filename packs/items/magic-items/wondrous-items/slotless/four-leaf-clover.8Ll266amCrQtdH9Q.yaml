@@ -35,6 +35,7 @@ system:
       three times per day, and requires a free action that the owner can perform
       even when it's not her turn.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

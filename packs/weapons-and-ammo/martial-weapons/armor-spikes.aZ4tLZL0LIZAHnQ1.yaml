@@ -51,6 +51,7 @@ system:
       <p>An enhancement bonus to a suit of armor does not improve the spikes’
       effectiveness, but the spikes can be made into magic weapons in their own
       right.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

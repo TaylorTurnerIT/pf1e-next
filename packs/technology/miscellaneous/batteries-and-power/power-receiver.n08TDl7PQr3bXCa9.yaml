@@ -26,6 +26,7 @@ system:
       @UUID[Compendium.pf1.technology.PwlXM1Qw4bX1JfRC]{Signal booster} or
       blocked by a @UUID[Compendium.pf1.technology.uZf4VqssxJFH6Yov]{Signal
       jammer}.</p>
+  equipped: false
   hp:
     base: 10
   price:

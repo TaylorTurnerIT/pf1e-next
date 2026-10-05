@@ -44,6 +44,7 @@ system:
       gauntlet. Medium and heavy armors (except breastplates) come with
       gauntlets. Your opponent cannot use a disarm action to disarm you of
       gauntlets.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

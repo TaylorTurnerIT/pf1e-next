@@ -47,6 +47,7 @@ system:
       1 additional point of damage from the biting vermin. All creatures within
       the splash effect take 1 point of damage from the vermin but do not risk
       being nauseated.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

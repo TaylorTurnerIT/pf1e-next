@@ -120,6 +120,7 @@ system:
       bursts of plasma that can reach up to 3 range increments. Half the damage
       dealt by a plasmathrower is fire damage and the other half is electricity
       damage.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

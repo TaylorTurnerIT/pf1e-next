@@ -56,6 +56,7 @@ system:
       spell-once a command is successfully issued, the robot does its best to
       carry out the orders over the course of the next hour. This does not drain
       further charges from the robojack.</p>
+  equipped: false
   hp:
     base: 10
   price:

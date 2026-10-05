@@ -88,6 +88,7 @@ system:
       anything else in her hands while using claws of the ice bear. If used as a
       weapon, claws of the ice bear function as spiked gauntlets.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hands: 2
   price:
     base: 1300

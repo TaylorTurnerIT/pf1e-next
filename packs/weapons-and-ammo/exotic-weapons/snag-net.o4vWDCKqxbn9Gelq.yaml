@@ -66,6 +66,7 @@ system:
       succeed, you may trip your opponent or deal 1 point of piercing damage to
       it. The concentration DC to cast while entangled in a snag net is 17 + the
       spell's level. The Escape Artist DC to escape a snag net is 22.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

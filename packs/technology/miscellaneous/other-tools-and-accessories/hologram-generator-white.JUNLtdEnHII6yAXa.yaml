@@ -90,6 +90,7 @@ system:
       ft.</p></td><td><p>DC
       22</p></td></tr><tr><td><p>Prismatic</p></td><td><p>90</p></td><td><p>900
       ft.</p></td><td><p>DC 23</p></td></tr></tbody></table>
+  equipped: false
   hp:
     base: 10
   price:

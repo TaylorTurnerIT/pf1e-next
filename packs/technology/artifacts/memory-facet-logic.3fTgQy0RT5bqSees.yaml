@@ -31,6 +31,7 @@ system:
       ability to utilize logic. It grants a +6 bonus to the AI's Intelligence
       score and grants Combat Expertise as a bonus feat.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

@@ -42,6 +42,7 @@ system:
       often used to hack through dense vegetation, it works equally well as a
       weapon. A character proficient with a machete gains a +1 circumstance
       bonus on Survival checks to get along in the wild.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

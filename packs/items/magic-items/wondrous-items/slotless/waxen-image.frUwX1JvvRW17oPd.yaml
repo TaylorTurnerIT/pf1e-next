@@ -75,6 +75,7 @@ system:
       creature is unaffected if it's farther than 100 feet from the waxen image.
       A waxen image can be used only once, and melts as soon as it's used.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

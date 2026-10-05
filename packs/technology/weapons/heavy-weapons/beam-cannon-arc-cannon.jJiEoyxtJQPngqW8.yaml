@@ -115,6 +115,7 @@ system:
       circumstance bonus on attack rolls, and the save DC against its blast mode
       increases by 2. An arc cannon costs 40,000 gp and has a Craft DC of
       31.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

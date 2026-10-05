@@ -45,6 +45,7 @@ system:
       talisman, which affect chaotic, lawful, and good summoned creatures, are
       much less common.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -53,6 +53,7 @@ system:
       slower characters, as appropriate). Swim checks are never penalized by a
       diving suit's armor check penalty.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

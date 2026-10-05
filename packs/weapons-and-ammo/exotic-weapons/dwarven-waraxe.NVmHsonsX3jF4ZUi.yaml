@@ -44,6 +44,7 @@ system:
       two-handed as a martial weapon, or a Large creature can use it one-handed
       in the same way. A dwarf treats a dwarven waraxe as a martial weapon even
       when using it in one hand.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

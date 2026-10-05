@@ -70,6 +70,7 @@ system:
       blades can differ in length. One side of the center is wrapped to serve as
       a grip while the other acts as a guard. Deer horn knives are traditionally
       used in pairs.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

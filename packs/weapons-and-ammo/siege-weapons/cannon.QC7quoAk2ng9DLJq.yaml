@@ -50,6 +50,7 @@ system:
       projectiles with great force. A cannon has a misfire range of 1 (20 feet).
       Cannons have a hardness of 10 and 70 hit points. Cannon balls cost 30 gp
       each and weigh 25 pounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 70

@@ -34,6 +34,7 @@ system:
       its aggregate's Dexterity modifier (its choice) to determine the number of
       attacks of opportunity this bonus feat grants.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

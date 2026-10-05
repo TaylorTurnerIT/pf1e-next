@@ -41,6 +41,7 @@ system:
     unidentified: >-
       <p>This spiked bolas functions as a standard bolas, but deals lethal
       damage rather than nonlethal damage.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

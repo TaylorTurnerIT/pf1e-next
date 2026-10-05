@@ -22,6 +22,7 @@ system:
       shallow pockets are also worked into the outfit, providing ample spaces
       for stashing small tools or weapons.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

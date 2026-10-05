@@ -60,6 +60,7 @@ system:
       electricity between it and its target. Arc pistols gain a +2 circumstance
       bonus on attack rolls against targets that are metal or are wearing medium
       or heavy metal armor.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

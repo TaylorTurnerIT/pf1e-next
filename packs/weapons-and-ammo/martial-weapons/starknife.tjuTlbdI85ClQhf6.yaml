@@ -71,6 +71,7 @@ system:
       melee weapon. Alternatively, by gripping it by the outer rim, a
       starknife's light, aerodynamic design allows it to be thrown short
       distances in a manner similar to a chakram.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

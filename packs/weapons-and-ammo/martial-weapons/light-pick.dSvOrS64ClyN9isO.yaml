@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>This weapon, adapted from the pickaxe tool, has a head with a slightly
       curved, armorpiercing spike and a hammerlike counterweight.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

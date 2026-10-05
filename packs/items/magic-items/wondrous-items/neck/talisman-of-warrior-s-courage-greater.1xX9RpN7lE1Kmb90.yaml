@@ -35,6 +35,7 @@ system:
       panicked condition, he gains the @Condition[shaken;as=auto] condition
       instead.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

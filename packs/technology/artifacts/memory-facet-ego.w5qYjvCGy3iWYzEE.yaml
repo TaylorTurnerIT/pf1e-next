@@ -37,6 +37,7 @@ system:
       Fortitude saving throws and a +4 bonus on Intimidate checks, as well as
       granting Toughness as a bonus feat when the AI is controlling a robot.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

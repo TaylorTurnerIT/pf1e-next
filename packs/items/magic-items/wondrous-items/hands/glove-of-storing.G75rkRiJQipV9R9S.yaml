@@ -45,6 +45,7 @@ system:
       another item (even another glove of storing) that also uses the hands
       slot.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

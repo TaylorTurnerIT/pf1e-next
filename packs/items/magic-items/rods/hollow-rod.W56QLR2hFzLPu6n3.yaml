@@ -32,6 +32,7 @@ system:
       @UUID[Compendium.pf1.feats.Item.J1yi4hFKYdXqZE3h]{maximized}. A hollow rod
       can't be used on a wild talent affected by metakinesis.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

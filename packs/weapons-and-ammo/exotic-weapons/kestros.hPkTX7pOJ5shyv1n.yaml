@@ -46,6 +46,7 @@ system:
       kestros with one hand. Loading a kestros is a move action that requires
       two hands and provokes attacks of opportunity. Halflings treat the kestros
       as a martial weapon.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

@@ -13,6 +13,7 @@ system:
       exploring the deeps, with waterproof pockets to help keep important items
       dry.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 8
     unit: gp

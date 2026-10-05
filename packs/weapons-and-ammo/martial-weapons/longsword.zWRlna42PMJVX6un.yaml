@@ -38,6 +38,7 @@ system:
     - Longsword
   description:
     unidentified: <p>This sword is about 3-1/2 feet in length.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -58,6 +58,7 @@ system:
       jump or climb out by other means. A fugitive's grenade may be thrown as a
       ranged touch attack with a range increment of 10 feet.</p>
   equipmentSubtype: ''
+  equipped: false
   hands: null
   price:
     base: 750

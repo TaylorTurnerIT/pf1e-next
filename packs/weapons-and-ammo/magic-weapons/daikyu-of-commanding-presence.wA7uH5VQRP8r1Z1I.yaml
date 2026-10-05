@@ -116,6 +116,7 @@ system:
       weapon is no longer wielded. This negative level cannot be overcome in any
       way (including by restoration spells) while the weapon is wielded.</p>
   enh: 2
+  equipped: false
   hands: 2
   hardness: 5
   links:

@@ -42,6 +42,7 @@ system:
       kettle with boiling water inside deals an additional 1 point of fire
       damage on a hit. Boiling water cools to a nondamaging temperature after 5
       minutes.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 2

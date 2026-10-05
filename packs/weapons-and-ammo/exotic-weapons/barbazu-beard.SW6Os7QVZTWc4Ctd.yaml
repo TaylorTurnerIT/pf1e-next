@@ -52,6 +52,7 @@ system:
       elementals and acidic oozes) has the same risks as using a natural weapon
       or unarmed strike against these creatures.</p><p>A barbazu beard is a
       light melee exotic weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

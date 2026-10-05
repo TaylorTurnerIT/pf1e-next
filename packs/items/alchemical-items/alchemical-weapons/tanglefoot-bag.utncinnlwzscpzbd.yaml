@@ -75,6 +75,7 @@ system:
       bag.</li><li>@UUID[Compendium.pf1.spells.Item.j9qpy0d585f8lpm4]{Web} (M):
       Increase the DC of breaking free by making a <em>combat maneuver</em> or
       <em>Escape Artist</em> check by 1.</li></ul>
+  equipped: false
   hp:
     base: 10
   material:

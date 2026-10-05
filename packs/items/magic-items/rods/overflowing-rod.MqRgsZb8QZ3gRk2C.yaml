@@ -26,6 +26,7 @@ system:
       kineticists with archetypes that replace elemental overflow with another
       class feature).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

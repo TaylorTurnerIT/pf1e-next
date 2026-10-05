@@ -55,6 +55,7 @@ system:
       saving throw halves the damage and negates the additional effects. An
       earthmaul has a hardness of 5 and 100 hit points.</p><p>An earthmaul is a
       Huge siege engine.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 100

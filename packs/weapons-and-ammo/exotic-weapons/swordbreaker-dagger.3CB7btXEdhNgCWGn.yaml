@@ -42,6 +42,7 @@ system:
       them in the grooves on the back of the blade and using your weapon as a
       lever. If you are proficient with this weapon, add a +4 bonus on combat
       maneuver checks to disarm or sunder bladed weapons while using it.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

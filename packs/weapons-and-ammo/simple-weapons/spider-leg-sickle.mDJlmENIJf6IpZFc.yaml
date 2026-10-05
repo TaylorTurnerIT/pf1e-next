@@ -50,6 +50,7 @@ system:
       weapons. The cult uses blue whinnis poison, and within the radius of the
       <em>dreamstone</em>'s effects the unconsciousness effect may trigger lucid
       dreaming.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

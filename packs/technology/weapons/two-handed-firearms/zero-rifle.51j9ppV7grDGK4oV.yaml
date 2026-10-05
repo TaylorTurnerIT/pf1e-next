@@ -58,6 +58,7 @@ system:
       touch</p><h3>Description</h3><p>A zero rifle is a larger, more powerful
       version of the zero pistol, and functions as such except for the
       differences listed here.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

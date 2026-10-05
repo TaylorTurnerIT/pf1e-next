@@ -48,6 +48,7 @@ system:
       item. When its charges run out or its wearer deactivates it, it falls
       apart into useless fragments.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hp:
     base: 10
   notes:

@@ -42,6 +42,7 @@ system:
       too large to use in one hand without special training; thus, it is an
       exotic weapon. You can use a great terbutje twohanded as a martial
       weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

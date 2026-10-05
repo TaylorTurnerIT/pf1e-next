@@ -49,6 +49,7 @@ system:
       that it can be crafted from unusual materials as a metal weapon. A dwarven
       boulder helmet can be enchanted as a weapon (not as armor, despite
       providing some protection).</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

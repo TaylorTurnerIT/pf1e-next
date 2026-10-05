@@ -44,6 +44,7 @@ system:
       one's opponent. The coiled blade is fine and flexible enough to be worn as
       a belt, and its wielders often carry the blades wrapped around themselves
       in this fashion.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

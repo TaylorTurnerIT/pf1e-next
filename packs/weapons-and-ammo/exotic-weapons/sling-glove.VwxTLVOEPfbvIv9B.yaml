@@ -48,6 +48,7 @@ system:
       does not provoke an attack of opportunity so long as you have a free hand.
       You take -4 penalty when throwing a stone at an adjacent target and cannot
       use the weapon to attack creatures in your space.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

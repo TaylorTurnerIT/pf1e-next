@@ -41,6 +41,7 @@ system:
       either result as an immediate action. This ability must be used after the
       first roll but before the results are revealed.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

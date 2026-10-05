@@ -11,6 +11,7 @@ system:
     unidentified: >-
       <p>These special ointment are used to treat eye problems. In addition they
       can be used as material component for certain spells.</p>
+  equipped: false
   hp:
     base: 10
   price:

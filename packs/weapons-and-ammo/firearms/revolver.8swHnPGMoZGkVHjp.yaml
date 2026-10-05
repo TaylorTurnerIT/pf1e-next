@@ -48,6 +48,7 @@ system:
       is fired, the cylinder automatically rotates (no extra hand or action
       required), readying the next chamber for firing. A revolver uses metal
       cartridges as ammunition.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

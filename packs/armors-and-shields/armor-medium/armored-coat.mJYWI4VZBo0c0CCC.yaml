@@ -27,6 +27,7 @@ system:
       worn with heavy armor. The only magic effects that apply are those of
       armor, clothing, or items worn on top.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 2
   hp:
     base: 20

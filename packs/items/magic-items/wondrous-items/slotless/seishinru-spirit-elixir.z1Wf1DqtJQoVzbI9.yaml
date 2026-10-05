@@ -50,6 +50,7 @@ system:
       a recently slain character back to life. This healing immediately ends any
       of the elixir's other effects.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.FzUOIQgvjpzeNnnt

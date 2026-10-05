@@ -42,6 +42,7 @@ system:
       Since the razor folds into the handle, no sheath is required, making the
       weapon easy to hide and thus granting the wielder a +2 bonus on Sleight of
       Hand checks to conceal the weapon on her body.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

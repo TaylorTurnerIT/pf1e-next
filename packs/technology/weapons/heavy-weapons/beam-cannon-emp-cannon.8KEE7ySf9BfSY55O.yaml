@@ -121,6 +121,7 @@ system:
       rounds. An EMP cannon's blast deals 8d6 points of electricity damage of
       the same electromagnetic nature. An EMP cannon costs 58,000 gp and has a
       Craft DC of 33.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

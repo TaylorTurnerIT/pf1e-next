@@ -335,6 +335,7 @@ system:
       carrying metal weapons. Any creature wearing metal armor and/or carrying a
       metal weapon takes 4d8 points of damage.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

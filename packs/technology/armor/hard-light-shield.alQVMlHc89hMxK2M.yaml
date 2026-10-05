@@ -77,6 +77,7 @@ system:
       Activating or deactivating a hard light shield is a move action. This item
       occupies the wearer's wrist slot.</p>
   equipmentSubtype: lightShield
+  equipped: false
   hp:
     base: 10
   links:

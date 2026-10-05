@@ -37,6 +37,7 @@ system:
       damage rolls, and granting Deadly Aim and Power Attack as bonus feats when
       the AI is controlling a robot.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

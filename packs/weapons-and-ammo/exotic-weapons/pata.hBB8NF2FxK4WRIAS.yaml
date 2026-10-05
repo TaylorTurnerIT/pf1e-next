@@ -43,6 +43,7 @@ system:
       the weapon, allowing you to put more force behind each strike. While
       wearing a pata, you cannot use that hand for anything else. A pata
       provides a +10 bonus to your CMD against disarm attempts.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

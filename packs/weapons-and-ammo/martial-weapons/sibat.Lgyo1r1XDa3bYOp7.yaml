@@ -70,6 +70,7 @@ system:
       <p>This weapon is similar to a shortspear with a flexible rattan or bamboo
       shaft and an elaborately barbed head. The barbs can snag flesh, clothing,
       or armor to ensnare an enemy.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

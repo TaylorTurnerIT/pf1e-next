@@ -18,6 +18,7 @@ system:
       Numerian "silverdisks" in circulation today are destroyed batteries; one
       can tell a functional battery from a destroyed one by the way the
       circuitry seems to shimmer slightly when reflecting light.</p>
+  equipped: false
   hp:
     base: 10
   price:

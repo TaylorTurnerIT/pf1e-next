@@ -43,6 +43,7 @@ system:
       single-handed weapon, a two-handed weapon, or in pairs. Nine-section whips
       often have colored cloth flags attached to the ends to make them easier to
       control.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

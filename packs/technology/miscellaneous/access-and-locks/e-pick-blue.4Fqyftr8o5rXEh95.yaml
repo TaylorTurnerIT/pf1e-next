@@ -41,6 +41,7 @@ system:
       <tr><td>Gray</td><td>+3</td></tr><tr><td>Green</td><td>+4</td></tr>
       <tr><td>Red</td><td>+5</td></tr><tr><td>Blue</td><td>+6</td></tr>
       <tr><td>Orange</td><td>+7</td></tr><tr><td>Prismatic</td><td>+10</td></tr></tbody></table>
+  equipped: false
   hp:
     base: 10
   price:

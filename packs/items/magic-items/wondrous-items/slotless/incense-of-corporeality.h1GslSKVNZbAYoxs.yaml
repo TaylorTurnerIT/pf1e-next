@@ -47,6 +47,7 @@ system:
       incense of corporeality burns for 1 hour. If extinguished, the remaining
       incense loses effectiveness.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

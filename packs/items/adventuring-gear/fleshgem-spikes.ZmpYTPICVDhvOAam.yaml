@@ -61,6 +61,7 @@ system:
       oread. The fleshgem spikes can be sundered or destroyed as if the growths
       were a worn object (hardness 1, 5 hp), but unless the embedded root of the
       fleshgem is removed, the shards grow back 1 week later.</p>
+  equipped: false
   hands: 0
   hardness: 1
   hp:

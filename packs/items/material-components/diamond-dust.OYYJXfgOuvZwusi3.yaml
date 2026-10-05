@@ -11,6 +11,7 @@ system:
     unidentified: >-
       <p>This fine dust of shimmering diamond acts as a material component for
       various spells and trade good.</p>
+  equipped: false
   hp:
     base: 10
   price:

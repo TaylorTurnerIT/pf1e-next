@@ -31,6 +31,7 @@ system:
       ever necessary to find what a haversack contains. Retrieving any specific
       item from a haversack is a move action, but it does not provoke the
       attacks of opportunity that retrieving a stored item usually does.</p>
+  equipped: false
   hp:
     base: 10
   price:

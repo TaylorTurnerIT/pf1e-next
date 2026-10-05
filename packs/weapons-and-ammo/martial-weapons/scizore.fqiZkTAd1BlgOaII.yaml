@@ -45,6 +45,7 @@ system:
       While wearing a scizore, you cannot use that hand for anything else. A
       scizore provides a +10 bonus to your CMD against being disarmed of your
       scizore. Donning a scizore is a full-round action.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

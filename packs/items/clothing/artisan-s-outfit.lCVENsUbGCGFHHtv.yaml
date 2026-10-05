@@ -19,6 +19,7 @@ system:
       drawstring, shoes, and perhaps a cap or hat. It may also include a belt or
       a leather or cloth apron for carrying tools.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

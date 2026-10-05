@@ -54,6 +54,7 @@ system:
       @UUID[Compendium.pf1.items.lrKImXw2wiv8DCD1]{headband of vast
       intelligence}.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

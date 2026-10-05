@@ -41,6 +41,7 @@ system:
       bonus feats; it does not need to meet the prerequisites for those
       feats.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

@@ -27,6 +27,7 @@ system:
       <p>The wielder of this metamagic rod can cast up to three spells per day
       that channel her anger as though using the Furious Spell feat.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

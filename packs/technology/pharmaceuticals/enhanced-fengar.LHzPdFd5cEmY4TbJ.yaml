@@ -35,6 +35,7 @@ system:
       enhance a fengar’s effects. Consuming an enhanced fengar immediately
       removes fatigue and exhaustion conditions, and grants a +2 alchemical
       bonus on saving throws against electricity for 24 hours.</p>
+  equipped: false
   hp:
     base: 10
   price:

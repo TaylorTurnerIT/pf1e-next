@@ -39,6 +39,7 @@ system:
       gain a +4 luck bonus on a single saving throw. She must declare that she
       is using this ability before the roll is made.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

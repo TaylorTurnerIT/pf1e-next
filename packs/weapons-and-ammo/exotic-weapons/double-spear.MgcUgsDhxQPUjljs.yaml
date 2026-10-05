@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>This long, heavy spear has a point at each end, allowing it to be used
       as a double weapon.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

@@ -44,6 +44,7 @@ system:
       single round, he is immediately affected by
       @UUID[Compendium.pf1.spells.Item.00wyen2uho8firph].</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

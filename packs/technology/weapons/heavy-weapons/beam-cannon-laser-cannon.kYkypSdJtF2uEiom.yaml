@@ -105,6 +105,7 @@ system:
       the @UUID[Compendium.pf1.technology.Item.Cv5xR3jr618ojBYm]{laser pistol}
       for more information. A laser cannon costs 40,000 gp and has a Craft DC of
       31.</p>
+  equipped: false
   hands: 2
   hardness: 10
   hp:

@@ -64,6 +64,7 @@ system:
       a spiritual force in form of a
       @UUID[Compendium.pf1.spells.Item.zpwd0f19q1lm04p3]{phantom steed}.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hands: null
   price:
     base: 13000

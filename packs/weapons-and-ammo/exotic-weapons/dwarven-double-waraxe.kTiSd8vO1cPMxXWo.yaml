@@ -42,6 +42,7 @@ system:
       recurved blade spans forward and back from its head like a deadly
       butterfly. A dwarven double waraxe grants a +1 bonus on all attack rolls
       after the first when using Cleave or Great Cleave.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -96,6 +96,7 @@ system:
       grenade.</p><p>The type of damage dealt by grenades varies widely and
       depends upon the nature of the specific grenade. A plasma grenade deals
       4d6 points of fire damage and 4d6 points of electricity damage.</p>
+  equipped: false
   hp:
     base: 10
   price:

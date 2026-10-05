@@ -43,6 +43,7 @@ system:
       force of a punch. The cost and weight given are for a single gauntlet. An
       attack with a spiked gauntlet is considered an armed attack. Your opponent
       cannot disarm you of spiked gauntlets.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

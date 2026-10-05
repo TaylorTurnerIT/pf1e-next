@@ -93,6 +93,7 @@ system:
       lost. The wielder cannot gain another hero point from the scythe until the
       first is used or lost.</p>
   enh: 2
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

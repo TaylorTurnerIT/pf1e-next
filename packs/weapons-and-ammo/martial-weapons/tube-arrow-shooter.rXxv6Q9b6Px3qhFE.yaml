@@ -47,6 +47,7 @@ system:
       shaft is fired, the tube must be reloaded before it can be used again.
       Reloading a tube is a full-round action, or a standard action if the
       wielder has the Rapid Reload feat.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

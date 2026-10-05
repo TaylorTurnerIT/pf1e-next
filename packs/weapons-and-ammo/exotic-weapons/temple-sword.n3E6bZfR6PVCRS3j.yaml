@@ -44,6 +44,7 @@ system:
       pommel so that charms, bells, or other holy trinkets can be attached to
       reflect the owner's devotion or to serve as foci for prayer or meditation.
       Monks are proficient with the temple sword.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -42,6 +42,7 @@ system:
       first time that the wearer would gain the frightened or panicked
       condition, he gains the @Condition[shaken;as=auto] condition instead.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

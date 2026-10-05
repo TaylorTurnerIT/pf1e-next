@@ -52,6 +52,7 @@ system:
       Scrapwall, use this side effect to make themselves appear more ferocious,
       and openly encourage self-mutilation followed by healing via of this
       strange substance.</p>
+  equipped: false
   hp:
     base: 10
   price:

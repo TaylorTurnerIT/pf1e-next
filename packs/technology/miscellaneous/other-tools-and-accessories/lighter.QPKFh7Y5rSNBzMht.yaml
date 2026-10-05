@@ -37,6 +37,7 @@ system:
       trigger is depressed, consuming energy at the rate of 1 charge per hour.
       The flame can be used to light larger items on fire, but is not large
       enough to cause significant damage on its own.</p>
+  equipped: false
   hp:
     base: 10
   price:

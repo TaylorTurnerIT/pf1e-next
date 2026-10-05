@@ -76,6 +76,7 @@ system:
       take a -1 penalty on your attack roll with the weapon and must succeed at
       a DC 15 Reflex save or cut yourself on the blade (half damage, no Strength
       modifier). You do not need to make this save if wearing heavy armor.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

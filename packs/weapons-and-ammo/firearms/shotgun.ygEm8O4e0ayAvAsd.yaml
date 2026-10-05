@@ -51,6 +51,7 @@ system:
       of game animals, family crests, or elaborate maker's marks.</p><p>A
       shotgun uses metal cartridges (loaded with either a bullet or pellets) as
       ammunition.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

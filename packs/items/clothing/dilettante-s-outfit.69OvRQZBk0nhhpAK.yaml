@@ -33,6 +33,7 @@ system:
       outfit does not cost 10 gp or less, player characters can not choose this
       outfit for free when first beginning play.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

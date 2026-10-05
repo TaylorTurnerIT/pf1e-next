@@ -293,6 +293,7 @@ system:
       of powered armor, including suits sized for giants or that can function as
       vehicles for multiple creatures.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 20
   hp:
     base: 300

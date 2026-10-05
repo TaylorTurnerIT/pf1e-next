@@ -23,6 +23,7 @@ system:
       you have the drow’s weapon familiarity racial trait, you treat the
       spider-silk bodysuit’s maximum Dexterity bonus as 2 higher.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 15
   price:

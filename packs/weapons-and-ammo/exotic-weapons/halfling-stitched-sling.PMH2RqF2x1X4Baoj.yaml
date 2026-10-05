@@ -49,6 +49,7 @@ system:
       stitched sling cannot be used to fire ammunition unless the thread or cord
       holding the cup closed is cut open (a full-round action that provokes
       attacks of opportunity).</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

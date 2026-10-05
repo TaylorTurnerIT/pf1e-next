@@ -86,6 +86,7 @@ system:
       an illusion, however, and when it ends, the wearer takes 1d6 points of
       nonlethal damage and the condition or conditions return.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   masterwork: true
   price:

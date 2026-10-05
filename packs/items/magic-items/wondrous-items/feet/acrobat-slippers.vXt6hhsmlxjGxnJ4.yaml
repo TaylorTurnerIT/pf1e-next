@@ -44,6 +44,7 @@ system:
       +2 competence bonus to CMD against trip maneuvers and on Reflex saves to
       avoid falling (including falling prone).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -92,6 +92,7 @@ system:
       depends upon the nature of the specific grenade. A bang grenade deals no
       damage but staggers creatures for 1 round and deafens them for 1d4 rounds
       (DC 15 Fortitude save negates).</p>
+  equipped: false
   hp:
     base: 10
   price:

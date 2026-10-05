@@ -98,6 +98,7 @@ system:
       on all Perform checks using the instrument (including Perform checks to
       use its abilities).</p>
   equipmentSubtype: lightArmor
+  equipped: false
   masterwork: true
   price:
     base: 46575

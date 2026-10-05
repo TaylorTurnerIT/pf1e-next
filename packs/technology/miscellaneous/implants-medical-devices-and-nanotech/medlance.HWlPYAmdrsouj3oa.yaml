@@ -63,6 +63,7 @@ system:
       medlance doesn't use charges, but after being used to administer 10
       injections, its internal sterilization mechanisms are depleted and the
       device becomes useless.</p>
+  equipped: false
   hp:
     base: 10
   price:

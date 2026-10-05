@@ -49,6 +49,7 @@ system:
       apply your Dexterity modifier instead of your Strength modifier on attack
       rolls when wielding an estoc sized for you with one or two hands, even
       though it isn't a light weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

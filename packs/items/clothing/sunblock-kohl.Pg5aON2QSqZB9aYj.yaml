@@ -29,6 +29,7 @@ system:
       light-based effects that would dazzle or blind him for 8 hours. A
       container of kohl holds 10 applications.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 10
     unit: gp

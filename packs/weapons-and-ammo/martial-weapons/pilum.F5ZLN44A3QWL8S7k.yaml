@@ -43,6 +43,7 @@ system:
       target is destroyed. If you hit a shieldbearing opponent with a pilum, he
       loses the AC bonuses from that shield until he takes a standard action to
       pry the remnants of the pilum from his shield.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

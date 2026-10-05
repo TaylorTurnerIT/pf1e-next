@@ -83,6 +83,7 @@ system:
       DC 14 Will save; otherwise, the penalties persist for 1 hour after the
       previous successful shot. On a critical hit, a mind burner's penalties are
       doubled along with its nonlethal damage.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

@@ -45,6 +45,7 @@ system:
       successful concentration check (DC 10 + the level of the spell you're
       casting). Monks are proficient with brass knuckles. Brass knuckles can't
       be disarmed.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

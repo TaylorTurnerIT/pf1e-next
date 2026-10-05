@@ -46,6 +46,7 @@ system:
       takes a -10 penalty on Bluff checks, making it difficult to lie even if
       successfully saving against the torpinal's ongoing effects. Torpinal is a
       poison and mind-affecting effect.</p>
+  equipped: false
   hp:
     base: 10
   price:

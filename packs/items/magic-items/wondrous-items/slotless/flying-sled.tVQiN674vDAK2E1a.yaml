@@ -61,6 +61,7 @@ system:
       the Astral Plane and the Material Plane. This ability otherwise functions
       as @UUID[Compendium.pf1.spells.Item.q3st18udsalnyz5v].</p></li></ul>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

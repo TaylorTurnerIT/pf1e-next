@@ -27,6 +27,7 @@ system:
       have the poison use ability, she faces the standard risk of poisoning
       herself</p>
   equipmentSubtype: other
+  equipped: false
   hardness: 10
   hp:
     base: 5

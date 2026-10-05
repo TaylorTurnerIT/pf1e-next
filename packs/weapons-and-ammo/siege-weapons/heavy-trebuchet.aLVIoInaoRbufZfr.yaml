@@ -99,6 +99,7 @@ system:
       of the target square (creatures can make a DC 25 Reflex save to halve the
       damage again). Heavy trebuchets have a hardness of 5 and 200 hit points.
       One use of heavy trebuchet stones costs 40 gp and weighs 120 pounds.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 200

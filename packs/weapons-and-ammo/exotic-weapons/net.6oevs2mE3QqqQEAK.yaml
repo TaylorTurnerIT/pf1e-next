@@ -49,6 +49,7 @@ system:
       roll. After the net is unfolded, you take a -4 penalty on attack rolls
       with it. It takes 2 rounds for a proficient user to fold a net and twice
       that long for a nonproficient one to do so.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

@@ -36,6 +36,7 @@ system:
       for the first 24 hours the belt is worn. These bonuses are chosen when the
       belt is created and cannot be changed.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

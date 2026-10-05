@@ -34,6 +34,7 @@ system:
       Spellcraft checks and concentration checks made to cast a spell
       defensively. Both gloves must be worn for the magic to be effective.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

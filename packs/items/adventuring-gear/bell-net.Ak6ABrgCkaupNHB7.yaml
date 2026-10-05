@@ -17,6 +17,7 @@ system:
       chiming the bells. Hearing the chiming bells of a bell net requires a DC 0
       Perception check. Because the many bells chime when you move, traveling
       with a bell net gives you a –2 penalty on Stealth checks.</p>
+  equipped: false
   hp:
     base: 10
   price:

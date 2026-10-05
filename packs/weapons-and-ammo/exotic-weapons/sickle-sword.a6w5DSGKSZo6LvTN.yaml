@@ -46,6 +46,7 @@ system:
       sickle-sword in one hand and nothing in the other, you can spend a swift
       action to gain a +2 bonus on your next attack roll before the end of your
       turn.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

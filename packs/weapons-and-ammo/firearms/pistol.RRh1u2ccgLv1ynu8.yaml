@@ -53,6 +53,7 @@ system:
       the more common woodhandled pistols, or nothing more than a simple metal
       tube with a triggering device.</p><p>A pistol uses either a bullet and 1
       dose of black powder or a single alchemical cartridge as ammunition.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

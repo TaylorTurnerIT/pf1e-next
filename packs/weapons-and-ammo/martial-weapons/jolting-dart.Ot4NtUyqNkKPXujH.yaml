@@ -45,6 +45,7 @@ system:
       when thrown. A creature struck by the dart takes normal piercing damage
       and 1d6 points of electricity damage. Anyone proficient in darts can use a
       jolting dart. Once thrown, the dart is destroyed.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

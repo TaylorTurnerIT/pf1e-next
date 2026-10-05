@@ -35,6 +35,7 @@ system:
       made of hardened leather or metal and are fashioned into fearsome visages
       such as oni, dragons, or other mythical beings.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 40

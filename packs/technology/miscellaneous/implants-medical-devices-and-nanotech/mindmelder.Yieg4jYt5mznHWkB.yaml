@@ -44,6 +44,7 @@ system:
       established virtual realities stored in a computer within 60 feet, as
       detailed in Part 3 of this adventure.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

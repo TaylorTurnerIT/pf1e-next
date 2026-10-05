@@ -37,6 +37,7 @@ system:
       effect grants the user a +1 circumstance bonus on all attack rolls made
       with that weapon. Further, a laser sight reduces the penalty for firing
       into melee by 2.</p>
+  equipped: false
   hp:
     base: 10
   price:

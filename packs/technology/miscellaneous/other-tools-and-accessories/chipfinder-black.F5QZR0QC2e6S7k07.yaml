@@ -50,6 +50,7 @@ system:
       <tr><td>Red</td><td>10 miles</td></tr><tr><td>Blue</td><td>50
       miles</td></tr> <tr><td>Orange</td><td>100 miles</td></tr>
       <tr><td>Prismatic</td><td>500 miles</td></tr></tbody></table>
+  equipped: false
   hp:
     base: 10
   price:

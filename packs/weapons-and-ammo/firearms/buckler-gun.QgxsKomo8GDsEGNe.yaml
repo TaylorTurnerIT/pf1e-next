@@ -53,6 +53,7 @@ system:
       a bullet and 1 dose of black powder or a single alchemical cartridge as
       ammunition. Because of its awkward construction, a buckler gun is always
       considered an off-handed weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

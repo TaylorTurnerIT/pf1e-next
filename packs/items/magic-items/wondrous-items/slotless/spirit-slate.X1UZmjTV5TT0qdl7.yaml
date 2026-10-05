@@ -44,6 +44,7 @@ system:
       can read, even if the creature could not speak that or any language. The
       device can be used up to 3 times per day.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

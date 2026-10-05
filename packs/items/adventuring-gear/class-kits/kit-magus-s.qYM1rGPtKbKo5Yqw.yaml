@@ -11,6 +11,7 @@ system:
     unidentified: >-
       <p>The kit does not contain a spellbook because a magus begins play with a
       spellbook.</p>
+  equipped: false
   hp:
     base: 10
   price:

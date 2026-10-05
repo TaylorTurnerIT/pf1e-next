@@ -43,6 +43,7 @@ system:
     unidentified: >-
       <p>These bolas function as standard <em>bolas</em>, but they deal lethal
       damage rather than <em>nonlethal damage</em>.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

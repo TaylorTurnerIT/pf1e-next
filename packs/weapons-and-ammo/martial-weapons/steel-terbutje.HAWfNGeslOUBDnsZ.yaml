@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>This is a forged weapon built to look much like a common terbutje. It
       lacks the fragility of its non-metallic counterpart.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

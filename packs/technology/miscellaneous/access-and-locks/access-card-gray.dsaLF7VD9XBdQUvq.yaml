@@ -34,6 +34,7 @@ system:
       lock coder (see page 44). Some access cards could be worth far more than
       the prices listed above if they're specifically encoded to locks that
       protect more valuable or significant contents.</p>
+  equipped: false
   hp:
     base: 10
   price:

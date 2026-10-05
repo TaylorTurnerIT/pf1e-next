@@ -61,6 +61,7 @@ system:
       with cybernetic implants, but they take half damage from a hit. A creature
       that is critically hit by an EMP pistol and takes damage from that hit
       must succeed at a DC 15 Fortitude save or be staggered for 1d4 rounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

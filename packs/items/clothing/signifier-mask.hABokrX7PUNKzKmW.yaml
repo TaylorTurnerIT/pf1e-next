@@ -37,6 +37,7 @@ system:
       signifer prestige class, this mask grants the benefits and capabilities of
       the signifer mask class feature.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 75
     unit: gp

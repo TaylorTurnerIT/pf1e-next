@@ -30,6 +30,7 @@ system:
       that the bridge is larger than the creatures raising it. Large assault
       bridges have 40 hit points, Huge ones have 60 hit points, Gargantuan ones
       have 160 hit points, and Colossal ones have 240 hit points.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 240

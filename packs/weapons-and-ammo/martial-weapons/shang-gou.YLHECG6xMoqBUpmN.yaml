@@ -45,6 +45,7 @@ system:
       weapons gain the disarm special feature when they are used individually. A
       pair of shang gou can also be formed into a single one-handed weapon to
       gain the trip special feature.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

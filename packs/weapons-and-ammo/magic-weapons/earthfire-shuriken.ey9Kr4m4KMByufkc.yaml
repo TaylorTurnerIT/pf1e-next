@@ -84,6 +84,7 @@ system:
       save to quench the flames; failure results in another 1d6 points of fire
       damage.</p>
   enh: 1
+  equipped: false
   hardness: 10
   hp:
     base: 1

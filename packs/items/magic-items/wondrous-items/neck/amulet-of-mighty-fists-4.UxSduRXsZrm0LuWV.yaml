@@ -43,6 +43,7 @@ system:
       equivalents) higher than +5. An amulet of mighty fists does not need to
       have a +1 enhancement bonus to grant a melee weapon special ability.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

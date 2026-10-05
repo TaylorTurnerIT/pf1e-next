@@ -41,6 +41,7 @@ system:
       consume charges only when a veemod is installed. The rate at which a
       veemod uses charges depends on the veemod installed.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

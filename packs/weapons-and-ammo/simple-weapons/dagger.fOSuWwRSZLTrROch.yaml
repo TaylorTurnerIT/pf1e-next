@@ -72,6 +72,7 @@ system:
       vary widely, and can have many different names (such as a thrusting dagger
       being called a "dirk"). You get a +2 bonus on Sleight of Hand skill checks
       made to conceal a dagger on your body.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

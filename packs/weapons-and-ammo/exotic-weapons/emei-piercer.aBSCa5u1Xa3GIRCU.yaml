@@ -43,6 +43,7 @@ system:
       mounted on a ring, so that it can be spun around at high speeds when
       slipped over the wielder's ring finger. The ring prevents the wielder from
       being disarmed and turns unarmed strikes into piercing attacks.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

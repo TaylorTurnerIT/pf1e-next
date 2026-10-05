@@ -55,6 +55,7 @@ system:
       check or a Charisma check to avoid the Intelligence and Charisma
       decrease.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -23,6 +23,7 @@ system:
       serves, while others are left ragged and stained to appear all the more
       threatening.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

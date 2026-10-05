@@ -31,6 +31,7 @@ system:
       gray cloak is worn with the hood drawn up around the head, the wearer
       gains a +5 competence bonus on Stealth checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

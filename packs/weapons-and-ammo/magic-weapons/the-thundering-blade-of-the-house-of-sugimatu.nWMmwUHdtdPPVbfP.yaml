@@ -117,6 +117,7 @@ system:
       overcome in any way (including by restoration spells) while the weapon is
       wielded.</p>
   enh: 1
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

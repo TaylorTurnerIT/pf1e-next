@@ -44,6 +44,7 @@ system:
       sanpkhang has its DC increased by 1, or by 2 if delivered as part of a
       critical hit or sneak attack. The vishkanya's<sup>ARG</sup> weapon
       familiarity racial trait grants proficiency with the sanpkhang.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

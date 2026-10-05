@@ -30,6 +30,7 @@ system:
       (including by special materials, such as mithral). Fortress plate includes
       gauntlets and a helm.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 40

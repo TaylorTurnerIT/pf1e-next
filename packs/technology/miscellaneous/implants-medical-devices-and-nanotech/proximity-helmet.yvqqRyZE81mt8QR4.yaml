@@ -46,6 +46,7 @@ system:
       wall. This noise is loud enough to waken the wearer from sleep, but not
       loud enough to awaken nearby sleepers.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

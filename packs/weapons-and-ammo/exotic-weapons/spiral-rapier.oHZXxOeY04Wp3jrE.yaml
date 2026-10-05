@@ -48,6 +48,7 @@ system:
       two hands in order to apply 1-1/2 times your Strength modifier to its
       damage. Any effects that apply to rapiers also apply to a spiral
       rapier.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

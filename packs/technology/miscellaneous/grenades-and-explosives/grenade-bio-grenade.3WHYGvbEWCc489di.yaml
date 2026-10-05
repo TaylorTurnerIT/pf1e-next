@@ -92,6 +92,7 @@ system:
       depends upon the nature of the specific grenade. A bio grenade infects
       creatures who fail a DC 15 Fortitude save with bubonic plague (no
       onset).</p>
+  equipped: false
   hp:
     base: 10
   price:

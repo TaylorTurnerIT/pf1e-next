@@ -54,6 +54,7 @@ system:
       the recoil knocks the wielder prone. The Maxim M1910 is automatic-fire
       only.</p><p>The armored shield provides cover when firing the weapon from
       the prone position.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

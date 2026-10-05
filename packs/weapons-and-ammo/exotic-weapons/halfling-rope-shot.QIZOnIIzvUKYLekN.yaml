@@ -48,6 +48,7 @@ system:
       the weapon's loop is a full-round action. You get a +2 bonus on Sleight of
       Hand checks made to conceal a rope-shot on your body. Halflings treat
       rope-shots as martial weapons.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

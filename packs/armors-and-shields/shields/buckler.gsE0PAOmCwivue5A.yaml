@@ -28,6 +28,7 @@ system:
       components using your shield arm, but you lose the buckler’s AC bonus
       until your next turn. You can’t make a shield bash with a buckler.</p>
   equipmentSubtype: other
+  equipped: false
   hardness: 10
   hp:
     base: 5

@@ -20,6 +20,7 @@ system:
       minutes<br><strong>Effect</strong> On a failed save, snake oil deals 1
       point of nonlethal damage. However, on a successful save, the toxin heals
       1d6 points of nonlethal damage; <strong>Cure</strong> 1 save</p>
+  equipped: false
   hp:
     base: 10
   price:

@@ -43,6 +43,7 @@ system:
       attempt a disarm or steal<sup>APG</sup> combat maneuver with a +2 bonus.
       You can transfer an object from the pincher to your free hand as a free
       action. Gnomes treat pinchers as martial weapons.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

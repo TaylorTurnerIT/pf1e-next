@@ -76,6 +76,7 @@ system:
       useless copper shards. Tomes of origami animals have 50 pages when
       created, though most have 2d20+10 intact pages when found.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -32,6 +32,7 @@ system:
       leather cord that wraps securely around a finger. The ring continually
       grants the wearer a +5 competence bonus on Climb checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

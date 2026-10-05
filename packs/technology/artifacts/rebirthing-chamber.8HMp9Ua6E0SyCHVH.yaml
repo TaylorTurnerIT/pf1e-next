@@ -59,6 +59,7 @@ system:
       creature from partial remains while the creature is still alive. A body is
       created and draws breath, but lacks any intellect and dies 2d6 hours after
       the process completed.</p>
+  equipped: false
   hp:
     base: 10
   price:

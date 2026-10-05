@@ -42,6 +42,7 @@ system:
       backward-curved blades fashioned in the appearance of a blossoming lotus.
       The unusually large head is designed to land heavy blows and cause
       multiple wounds that open away from each other.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

@@ -23,6 +23,7 @@ system:
       offers incredible protection to its wearer. It is primarily used by
       dwarven druids who cannot wear metal armor.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 8
   hp:
     base: 45

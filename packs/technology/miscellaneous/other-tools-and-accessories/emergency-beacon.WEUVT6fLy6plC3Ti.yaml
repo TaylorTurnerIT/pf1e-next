@@ -40,6 +40,7 @@ system:
       transmissions have a range of 100 miles over flat terrain, but this range
       is halved in forests or hills, and quartered in mountainous terrain or
       through water.</p>
+  equipped: false
   hp:
     base: 10
   price:

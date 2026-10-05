@@ -24,6 +24,7 @@ system:
       plate. Certain options for Gray Maidens function only when they wear Gray
       Maiden plate.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 45

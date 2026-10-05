@@ -17,6 +17,7 @@ system:
       action that provokes attacks of opportunity. You can wear only one wrist
       sheath per arm that you have.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 10
     unit: gp

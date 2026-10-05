@@ -55,6 +55,7 @@ system:
       items. There are five types of common tail attachments.</p><p><strong>Long
       Lash</strong>: This slender cord has tiny bits of glass and stone embedded
       in its length.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

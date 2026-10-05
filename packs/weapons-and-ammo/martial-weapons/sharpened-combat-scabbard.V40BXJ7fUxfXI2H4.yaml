@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>This combat scabbard has a sharp blade on the outer edge, allowing you
       to use it as a weapon (see also page 6).</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

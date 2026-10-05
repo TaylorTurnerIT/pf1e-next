@@ -120,6 +120,7 @@ system:
       round, regardless of how many critical hits are made by the weapon that
       round.</p>
   enh: 3
+  equipped: false
   eres:
     - formula: '10'
       types:

@@ -27,6 +27,7 @@ system:
       <p>The wielder of this rod can cast up to three spells per day that cause
       nightmares as though using the Traumatic Spell feat.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

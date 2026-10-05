@@ -48,6 +48,7 @@ system:
       used for stabbing. Instead, it is used primarily to bludgeon foes,
       punching with the hilt, or else to catch and disarm weapons between its
       tines. Sais are often wielded in pairs.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

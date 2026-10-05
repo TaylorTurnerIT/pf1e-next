@@ -38,6 +38,7 @@ system:
       bonus</em> to his <em>natural armor</em> from +1 to +5, depending on the
       kind of amulet.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -27,6 +27,7 @@ system:
       armorsmith, although a captured suit can be resized to fit a new owner at
       a cost of 200 to 800 (2d4 x 100) gold pieces.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 45

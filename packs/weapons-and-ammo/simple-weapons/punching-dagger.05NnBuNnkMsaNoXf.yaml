@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>A punching dagger's blade is attached to a horizontal handle that
       projects out from the fist when held.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -51,6 +51,7 @@ system:
       wearing rope gauntlets, but the constriction of the weapon at your
       knuckles gives you a -2 penalty on all precision-based tasks involving
       your hands (such opening locks).</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

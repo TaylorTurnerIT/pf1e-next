@@ -43,6 +43,7 @@ system:
       a failed Heal check or if a second dose is administered without attempting
       a Heal check, a victim already under the effects of zortaphen must succeed
       at a DC 15 Fortitude save or take 1d6 points of Constitution damage.</p>
+  equipped: false
   hp:
     base: 10
   price:

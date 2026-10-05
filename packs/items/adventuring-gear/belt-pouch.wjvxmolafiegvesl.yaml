@@ -12,6 +12,7 @@ system:
       <p>A typical leather or cloth belt pouch has a leather cord to cinch it
       shut and another to tie it to your belt. It is large enough to hold
       100–200 coins or two apples.</p>
+  equipped: false
   hp:
     base: 10
   price:

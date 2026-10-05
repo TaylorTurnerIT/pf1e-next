@@ -28,6 +28,7 @@ system:
       can’t wear locked gauntlets while wearing a chain coat, and you can’t
       attach any weapon to a chain coat except spiked chains.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 20

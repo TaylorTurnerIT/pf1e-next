@@ -55,6 +55,7 @@ system:
       rolls</em> made with the weapon, and other creatures get a +4 bonus on
       <em>disarm combat maneuver</em> checks to <em>disarm</em> the
       tailblade.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -54,6 +54,7 @@ system:
       indirectly at a target (targeting DC 20). Standard catapults have a
       hardness of 5 and 100 hit points. Standard catapult stones cost 15 gp and
       weigh 75 pounds each.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 100

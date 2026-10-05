@@ -94,6 +94,7 @@ system:
       grenade.</p><p>The type of damage dealt by grenades varies widely and
       depends upon the nature of the specific grenade. A fragmentation grenade
       deals 5d6 points of slashing damage.</p>
+  equipped: false
   hp:
     base: 10
   price:

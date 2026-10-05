@@ -39,6 +39,7 @@ system:
       mustard gas (see the sidebar on this page) in a 20-foot radius. The cloud
       disperses naturally after 4 rounds; a strong wind (21+ mph) disperses the
       cloud in 1 round.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

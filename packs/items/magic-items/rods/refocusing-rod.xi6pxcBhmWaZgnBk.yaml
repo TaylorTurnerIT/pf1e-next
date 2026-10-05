@@ -45,6 +45,7 @@ system:
       who transferred it. The rod can't be used to transfer mental focus between
       two users.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -70,6 +70,7 @@ system:
       names, including franciscas, tomahawks, and more. The axe is normally
       gripped by the haft and thrown overhand, making one complete rotation in
       the air before biting into the target with the axe head.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -46,6 +46,7 @@ system:
       treat the target as though it had suffered a direct hit from the splash
       weapon. A phaleros is reusable, and reloading one with a splash weapon is
       a process that takes two rounds and provokes attacks of opportunity.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

@@ -43,6 +43,7 @@ system:
       boot as an off-hand weapon. Releasing the knife is a swift action;
       rearming it is a full-round action. When the blade is extended, you treat
       normal terrain as difficult and difficult terrain as impassable.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

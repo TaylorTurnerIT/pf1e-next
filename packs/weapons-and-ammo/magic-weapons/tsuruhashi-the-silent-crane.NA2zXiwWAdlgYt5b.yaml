@@ -95,6 +95,7 @@ system:
       ability can be used once per day and affects only the victim of the
       attack.</p>
   enh: 2
+  equipped: false
   hardness: 10
   hp:
     base: 2

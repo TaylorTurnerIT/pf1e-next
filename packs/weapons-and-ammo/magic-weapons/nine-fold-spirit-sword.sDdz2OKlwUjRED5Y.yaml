@@ -162,6 +162,7 @@ system:
       effect. Each ring holds 1 charge; when a charge is expended, one ring
       stops glowing. The sword recharges 1 charge per week.</p>
   enh: 1
+  equipped: false
   hardness: 10
   hp:
     base: 5

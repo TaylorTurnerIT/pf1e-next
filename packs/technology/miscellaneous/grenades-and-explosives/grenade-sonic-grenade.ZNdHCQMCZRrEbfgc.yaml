@@ -98,6 +98,7 @@ system:
       depends upon the nature of the specific grenade. A sonic grenade deals 5d6
       points of sonic damage; creatures who fail a DC 15 Fortitude save are also
       deafened for 1d4 rounds.</p>
+  equipped: false
   hp:
     base: 10
   price:

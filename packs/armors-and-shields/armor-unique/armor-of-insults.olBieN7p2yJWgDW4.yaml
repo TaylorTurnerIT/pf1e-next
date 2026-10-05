@@ -72,6 +72,7 @@ system:
       mind-affecting sonic effect, and has no effect on creatures that do not
       use a spoken language.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 15

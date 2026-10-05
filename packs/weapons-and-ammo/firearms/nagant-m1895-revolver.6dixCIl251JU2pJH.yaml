@@ -48,6 +48,7 @@ system:
       <p>This firearm is identical in operation to the advanced firearms
       @UUID[Compendium.pf1.weapons-and-ammo.Item.8swHnPGMoZGkVHjp]{revolver},
       though it has a capacity of 7 instead of 6.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

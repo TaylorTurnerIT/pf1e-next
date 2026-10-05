@@ -21,6 +21,7 @@ system:
       crafting armor for their warriors. Leaf armor is always of masterwork
       quality.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 2
   hp:
     base: 15

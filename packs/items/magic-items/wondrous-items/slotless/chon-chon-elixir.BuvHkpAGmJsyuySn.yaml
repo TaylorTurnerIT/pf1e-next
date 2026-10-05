@@ -58,6 +58,7 @@ system:
       body through the use of remove curse. The drinker's body is considered
       helpless while the head is unattached.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 2750
     unit: gp

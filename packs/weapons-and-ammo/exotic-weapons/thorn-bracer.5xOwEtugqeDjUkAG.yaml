@@ -44,6 +44,7 @@ system:
       you lose any shield bonus to AC gained from a readied shield until your
       next action. A thorn bracer can be used to make an offhand attack if you
       aren't wielding a weapon or shield in that hand.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

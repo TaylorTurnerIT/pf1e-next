@@ -47,6 +47,7 @@ system:
       hands and provokes attacks of opportunity. The Rapid Reload feat can be
       taken for throwing arrow cords, allowing you to load a throwing arrow as a
       free action.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

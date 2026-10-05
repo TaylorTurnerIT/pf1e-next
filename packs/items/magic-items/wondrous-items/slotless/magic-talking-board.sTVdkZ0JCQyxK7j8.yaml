@@ -53,6 +53,7 @@ system:
       penalty on its saving throw equal to the number of users beyond the
       first.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

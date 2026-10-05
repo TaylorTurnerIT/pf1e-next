@@ -23,6 +23,7 @@ system:
       that provided by many armors that afford similar defense. The plates may
       be left exposed or hidden by a layer of cloth.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 25

@@ -50,6 +50,7 @@ system:
       Intelligence damage to the wearer, in additional to ending the effects of
       the device if active at the time.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

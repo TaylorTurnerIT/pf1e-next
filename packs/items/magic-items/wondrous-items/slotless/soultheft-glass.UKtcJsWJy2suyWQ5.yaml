@@ -60,6 +60,7 @@ system:
       standard action, the mirror's wielder can release all soul portions, which
       also removes the victim's negative levels.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

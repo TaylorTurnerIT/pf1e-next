@@ -44,6 +44,7 @@ system:
       attempt a Sleight of Hand check opposed by opponents' Perception checks to
       keep the wrist launcher concealed. If you are proficient with hand
       crossbows, you are also proficient with wrist launchers.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

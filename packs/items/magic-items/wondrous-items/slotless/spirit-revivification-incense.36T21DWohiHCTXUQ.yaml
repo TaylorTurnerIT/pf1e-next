@@ -24,6 +24,7 @@ system:
       A stick of spirit revivification incense can be used only once before
       being fully consumed.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

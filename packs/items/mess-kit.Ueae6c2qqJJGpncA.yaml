@@ -11,6 +11,7 @@ system:
       <p>This kit includes a plate, bowl, cup, fork, knife, and spoon, made of
       wood, horn, or tin. Each item has a handle or small hole, and can be tied
       together using the included leather cord.</p>
+  equipped: false
   hp:
     base: 10
   price:

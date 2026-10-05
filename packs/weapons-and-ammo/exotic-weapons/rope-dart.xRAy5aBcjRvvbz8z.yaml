@@ -43,6 +43,7 @@ system:
       meteor hammer, it can be whirled at great speeds, then aimed to strike and
       pierce opponents with great reach. Once it strikes, the wielder can
       quickly retrieve the weapon with a tug of the rope as a free action.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

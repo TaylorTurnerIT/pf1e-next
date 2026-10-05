@@ -26,6 +26,7 @@ system:
       breastplates, greaves, or even entire coats. The properties of specific
       suits and pieces of lamellar armor are determined by their material.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 30

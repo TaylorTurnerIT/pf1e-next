@@ -20,6 +20,7 @@ system:
       with chainmail or articulated metal plates and tied about the stomach to
       protect it.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 5
   price:

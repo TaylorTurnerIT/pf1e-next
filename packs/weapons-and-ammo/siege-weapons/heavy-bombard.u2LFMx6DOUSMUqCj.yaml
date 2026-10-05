@@ -63,6 +63,7 @@ system:
       A heavy bombard has a misfire range of 1-2 (30 feet). Heavy bombards have
       a hardness of 10 and 280 hit points. Heavy bombard balls cost 45 gp each
       and weigh 50 pounds.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 280

@@ -27,6 +27,7 @@ system:
       Escaping from the straitjacket requires a successful DC 28 Escape Artist
       check.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

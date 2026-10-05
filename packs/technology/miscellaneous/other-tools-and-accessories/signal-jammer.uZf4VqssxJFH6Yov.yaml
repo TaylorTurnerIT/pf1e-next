@@ -40,6 +40,7 @@ system:
       creates a 60-foot-radius spread in which all signals are completely
       blocked. For more information on signals, see the On Signals sidebar on
       page 43.</p>
+  equipped: false
   hp:
     base: 10
   price:

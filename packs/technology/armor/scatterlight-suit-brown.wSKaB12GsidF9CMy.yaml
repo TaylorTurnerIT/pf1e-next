@@ -49,6 +49,7 @@ system:
       touch AC only applies to attacks made by beam weapons and rays-it does not
       provide additional protection to other touch attacks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   links:

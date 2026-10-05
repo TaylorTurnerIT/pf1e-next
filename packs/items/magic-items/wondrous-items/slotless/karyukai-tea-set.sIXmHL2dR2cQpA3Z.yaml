@@ -55,6 +55,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.z0duc2v2n3ioynta]{greater heroism}
       instead of heroism.</li></ul>
   equipmentSubtype: lightArmor
+  equipped: false
   links:
     supplements:
       - uuid: Compendium.pf1.buffs.Item.jcwfjt5FwoJcMlyL

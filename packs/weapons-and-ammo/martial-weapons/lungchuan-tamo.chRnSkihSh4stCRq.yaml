@@ -41,6 +41,7 @@ system:
     unidentified: >-
       <p>What seems to be an ordinary baton sheaths a pair of matching
       slender-bladed daggers-perfectly balanced throwing blades.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

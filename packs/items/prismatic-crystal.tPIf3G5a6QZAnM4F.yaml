@@ -15,6 +15,7 @@ system:
       a small area, increasing the light level in a 10-foot radius by one step
       (darkness becomes dim light, and dim light becomes normal light). A
       prismatic crystal can’t increase the light level above normal light.</p>
+  equipped: false
   hp:
     base: 10
   price:

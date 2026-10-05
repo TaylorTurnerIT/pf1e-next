@@ -16,6 +16,7 @@ system:
       country’s flag. A mithral waffle iron almost always bears a specific
       insignia rather than the generic waffle pattern. As with other mithral
       cookware, food rarely sticks to a mithral waffle iron.</p>
+  equipped: false
   hp:
     base: 10
   price:

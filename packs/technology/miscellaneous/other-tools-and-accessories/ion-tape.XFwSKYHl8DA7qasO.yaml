@@ -44,6 +44,7 @@ system:
       can support up to 300 pounds of weight. The uses for ion tape are many-it
       can be used to construct basic objects (such as a ladder), patch holes,
       bind prisoners, and so on.</p>
+  equipped: false
   hp:
     base: 10
   price:

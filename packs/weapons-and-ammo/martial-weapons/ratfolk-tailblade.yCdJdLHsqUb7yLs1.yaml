@@ -50,6 +50,7 @@ system:
       effects appropriate to natural attacks to tail attacks made with a
       tailblade. If used as part of a full attack action, attacks with a
       tailblade are considered secondary attacks.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

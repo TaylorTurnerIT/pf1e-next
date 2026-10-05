@@ -45,6 +45,7 @@ system:
       provoking an attack of opportunity. It provides its owner with a +2
       circumstance bonus on attempts to disarm or sunder swords or other
       slender-bladed weapons.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -101,6 +101,7 @@ system:
       paper. This compartment currently holds an important letter-see page 22
       for details on this find.</p>
   enh: 1
+  equipped: false
   hardness: 10
   hp:
     base: 2

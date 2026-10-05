@@ -11,6 +11,7 @@ system:
     unidentified: >-
       <p>Ale is a type of beer brewed from malted barley. It has a sweet,
       full-bodied, and sometimes fruity taste.</p>
+  equipped: false
   hp:
     base: 10
   price:

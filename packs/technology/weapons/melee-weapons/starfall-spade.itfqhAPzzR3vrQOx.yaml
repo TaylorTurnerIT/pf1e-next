@@ -102,6 +102,7 @@ system:
       damage (half electricity, half fire) on a hit-it has a maximum range of 40
       feet with no range increment. Firing this plasma beam consumes 10
       charges.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

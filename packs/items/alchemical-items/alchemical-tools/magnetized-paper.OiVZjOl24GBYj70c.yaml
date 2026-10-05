@@ -17,6 +17,7 @@ system:
       a 5% bonus to the chance of creating meaningful writing for the automatic
       writing occult skill unlock. This use consumes one sheet of the paper, and
       only one sheet can be used per attempt.</p>
+  equipped: false
   hp:
     base: 10
   price:

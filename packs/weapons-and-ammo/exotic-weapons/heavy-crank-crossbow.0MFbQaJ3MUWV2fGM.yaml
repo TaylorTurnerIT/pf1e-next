@@ -54,6 +54,7 @@ system:
       on
       @UUID[Compendium.pf1.pf1e-rules.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4]{Climb}
       checks.</p>
+  equipped: false
   hands: 2
   hardness: 5
   hp:

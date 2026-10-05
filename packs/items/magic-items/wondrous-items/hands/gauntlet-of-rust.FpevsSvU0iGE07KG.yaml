@@ -71,6 +71,7 @@ system:
       It also completely protects the wearer and her gear from rust (magical or
       otherwise), including the attack of a rust monster.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

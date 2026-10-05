@@ -39,6 +39,7 @@ system:
       damage from the hit to resolve as if the weapon were one size category
       larger than its actual size. This effect does not stack with similar
       effects, such as those granted by the spell <em>lead blades</em>.</p>
+  equipped: false
   hp:
     base: 10
   price:

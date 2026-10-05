@@ -31,6 +31,7 @@ system:
       wishes that is within the quiver, as if from a regular quiver or scabbard.
       The <em>efficient quiver</em> weighs the same no matter what’s placed
       inside it.</p>
+  equipped: false
   hp:
     base: 10
   price:

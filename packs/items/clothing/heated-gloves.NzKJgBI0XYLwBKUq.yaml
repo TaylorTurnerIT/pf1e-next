@@ -39,6 +39,7 @@ system:
       checks. Replacement heat packets cost 1 gp, and the heat packets in the
       gloves can be replaced with 1 minute of uninterrupted work.</p>
   equipmentSubtype: ''
+  equipped: false
   price:
     base: 2
     unit: gp

@@ -45,6 +45,7 @@ system:
       this damage is precision damage and is not multiplied on a critical hit. A
       character with the drow's weapon familiarity racial trait treats the drow
       razor as a martial weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

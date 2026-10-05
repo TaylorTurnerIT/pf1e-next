@@ -33,6 +33,7 @@ system:
       must be worn to gain the benefit. Wearing only one causes a character to
       become dizzy and stunned for 1 round.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

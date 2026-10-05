@@ -27,6 +27,7 @@ system:
       <p>The wielder of this rod can cast up to three spells per day that weaken
       her target's will as though using the Scarring Spell feat.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

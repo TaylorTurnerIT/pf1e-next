@@ -51,6 +51,7 @@ system:
       Reloading a breech-loader is a standard action that reloads both barrels;
       the @UUID[Compendium.pf1.feats.11ClnanF4PdEPd9g]{Rapid Reload} feat
       reduces this to a move action.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

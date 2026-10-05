@@ -49,6 +49,7 @@ system:
       properties to a butterfly sword, treat each sword in the pair as a
       separate weapon (for example, adding a +1 magical enhancement bonus to a
       pair of masterwork butterfly swords costs 4,000 gp).</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

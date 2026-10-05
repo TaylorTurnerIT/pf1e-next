@@ -57,6 +57,7 @@ system:
       exist at a time. Up to 10 animals can be drawn from the bag each week, but
       no more than two per day.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   notes:

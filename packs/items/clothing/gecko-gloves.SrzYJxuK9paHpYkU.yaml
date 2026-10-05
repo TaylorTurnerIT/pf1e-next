@@ -25,6 +25,7 @@ system:
       checks. They also enable you to climb with only one hand; doing so imposes
       a -5 penalty on your Climb checks.</p>
   equipmentSubtype: ''
+  equipped: false
   price:
     base: 300
     unit: gp

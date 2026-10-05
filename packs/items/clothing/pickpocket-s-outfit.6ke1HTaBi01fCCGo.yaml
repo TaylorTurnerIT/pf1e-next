@@ -22,6 +22,7 @@ system:
       <p>Outfitted with concealed pockets, this clothing gives you a +2 bonus on
       hiding small objects on your person.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

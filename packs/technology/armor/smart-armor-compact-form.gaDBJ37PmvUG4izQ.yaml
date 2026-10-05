@@ -48,6 +48,7 @@ system:
       due to its adamantine construction. Smart armor is considered masterwork
       armor.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

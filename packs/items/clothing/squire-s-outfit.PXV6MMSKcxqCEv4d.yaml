@@ -21,6 +21,7 @@ system:
       squires this outfit for free, with the expectation they wear it during
       their duties.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

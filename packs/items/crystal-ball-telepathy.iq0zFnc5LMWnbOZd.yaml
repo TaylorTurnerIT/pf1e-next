@@ -48,6 +48,7 @@ system:
       can implant a @UUID[Compendium.pf1.spells.zqj5qzyl46af27v0]{Suggestion} in
       the subject once per day (Will DC [[10[Base] + 2[SL] + 2[CAM]]] negates)
       on the subject.</p>
+  equipped: false
   hp:
     base: 10
   price:

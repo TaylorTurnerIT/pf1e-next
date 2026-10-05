@@ -59,6 +59,7 @@ system:
       initiative checks, and attack rolls. The effects of multiple inhibitor
       facets do not stack.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

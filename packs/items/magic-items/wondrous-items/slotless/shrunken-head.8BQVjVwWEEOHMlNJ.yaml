@@ -42,6 +42,7 @@ system:
       spell by 1. The shrunken head does not need to have absorbed a spell to be
       used in this manner.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

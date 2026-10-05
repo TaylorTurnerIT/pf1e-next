@@ -47,6 +47,7 @@ system:
       Constitution damage is negated but the victim becomes sickened for 1d6
       rounds. The effect when injected in a living creature is a poison
       effect.</p>
+  equipped: false
   hp:
     base: 10
   price:

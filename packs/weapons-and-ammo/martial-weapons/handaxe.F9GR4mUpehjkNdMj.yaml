@@ -42,6 +42,7 @@ system:
       with one hand. Unlike throwing axes, it is not well balanced for a
       graceful tumbling motion, and is instead heavier at its head. Tomahawks,
       war hatchets, and other such names usually refer to hand axes.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

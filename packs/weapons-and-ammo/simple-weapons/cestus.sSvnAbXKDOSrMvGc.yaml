@@ -50,6 +50,7 @@ system:
       items in that hand, but the constriction of the weapon at your knuckles
       gives you a -2 penalty on all precision-based tasks involving that hand
       (such as opening locks). A cestus can't be disarmed.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

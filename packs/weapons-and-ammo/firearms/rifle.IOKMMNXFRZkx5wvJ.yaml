@@ -51,6 +51,7 @@ system:
       firearms. As a result, a rifle can fire significantly farther and with
       more accuracy than early long-bore firearms.</p><p>A rifle uses metal
       cartridges as ammunition.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

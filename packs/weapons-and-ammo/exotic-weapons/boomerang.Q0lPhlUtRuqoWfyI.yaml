@@ -43,6 +43,7 @@ system:
       made of wood and is flat, with a long haft, a pronounced forward curve,
       and a sharp backward bend at the head. A hunting boomerang does not fly in
       a returning path.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

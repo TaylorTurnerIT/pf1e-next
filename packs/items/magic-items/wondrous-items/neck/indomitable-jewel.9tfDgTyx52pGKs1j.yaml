@@ -30,6 +30,7 @@ system:
       jewel renders the wearer immune to sleep caused by mind-affecting
       effects.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

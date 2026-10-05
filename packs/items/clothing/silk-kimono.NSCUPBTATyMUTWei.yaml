@@ -30,6 +30,7 @@ system:
       to appear as a geisha, noble, or other high standing member of Minkai
       society.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 200
     unit: gp

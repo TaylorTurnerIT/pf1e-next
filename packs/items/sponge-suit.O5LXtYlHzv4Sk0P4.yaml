@@ -21,6 +21,7 @@ system:
       must submerge themselves in water or resaturate the suit, or else they
       suffer the consequences of being on dry land.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 30
     unit: gp

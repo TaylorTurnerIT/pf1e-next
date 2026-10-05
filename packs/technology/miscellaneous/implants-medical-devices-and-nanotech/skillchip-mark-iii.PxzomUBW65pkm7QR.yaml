@@ -33,6 +33,7 @@ system:
       III</td><td>+6</td></tr> <tr><td>Mark IV</td><td>+8</td></tr><tr><td>Mark
       V</td><td>+10</td></tr></tbody></table>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

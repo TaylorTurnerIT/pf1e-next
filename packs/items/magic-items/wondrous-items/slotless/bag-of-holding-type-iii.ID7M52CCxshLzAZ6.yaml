@@ -50,6 +50,7 @@ system:
       of holding, it opens a gate to the Astral Plane: the hole, the bag, and
       any creatures within a 10-foot radius are drawn there, destroying the
       <em>portable hole</em> and <em>bag of holding</em> in the process.</p>
+  equipped: false
   hp:
     base: 10
   price:

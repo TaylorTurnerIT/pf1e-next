@@ -25,6 +25,7 @@ system:
       penalty). In addition, unlike with most heavy armors, the wearer can still
       run at quadruple speed instead of triple speed.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 40

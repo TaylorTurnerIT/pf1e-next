@@ -67,6 +67,7 @@ system:
       (magical or otherwise) has no effect on lasers other than providing
       concealment, and though a laser consists of highly focused light, it does
       not provide any illumination.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

@@ -72,6 +72,7 @@ system:
       thick blade that is sharpened only near the tip. Unlike finer weapons, the
       kunai can readily substitute for a crowbar or piton without being damaged
       in the process.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

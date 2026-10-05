@@ -59,6 +59,7 @@ system:
       against a creature the AI has witnessed harming one of its bonded
       creatures within the last hour.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

@@ -58,6 +58,7 @@ system:
       overcome in any way (including through restoration spells). Negative
       levels are immediately removed if the robe is removed from the wearer.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

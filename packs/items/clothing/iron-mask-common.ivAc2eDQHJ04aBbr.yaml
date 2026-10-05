@@ -52,6 +52,7 @@ system:
       of the mask. Masterwork masks also often feature frightening or demeaning
       sculpted visages.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 10
   hp:
     base: 30

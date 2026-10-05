@@ -27,6 +27,7 @@ system:
       arcane spell failure chance of 20%, a maximum Dexterity bonus of +4, and
       an armor check penalty of -2.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 15
   hp:
     base: 30

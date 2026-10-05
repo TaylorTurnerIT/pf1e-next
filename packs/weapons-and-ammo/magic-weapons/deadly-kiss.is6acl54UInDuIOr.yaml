@@ -102,6 +102,7 @@ system:
       wielder exposes herself to the poison unless she has the poison use
       special ability.</p>
   enh: 1
+  equipped: false
   hardness: 10
   hp:
     base: 2

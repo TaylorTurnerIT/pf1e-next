@@ -79,6 +79,7 @@ system:
       save).</td></tr><tr><td>98–100</td><td>Flesh to stone (or stone to flesh
       if the target is stone already) if the target is within 60 feet (Fortitude
       DC 18 negates).</td></tr></tbody></table>
+  equipped: false
   hp:
     base: 10
   price:

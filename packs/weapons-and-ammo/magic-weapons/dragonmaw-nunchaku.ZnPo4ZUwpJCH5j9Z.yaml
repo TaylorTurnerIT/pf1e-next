@@ -139,6 +139,7 @@ system:
       blade barrier once per day, and only in the round following a successful
       disarm attack.</p>
   enh: 2
+  equipped: false
   hardness: 10
   hp:
     base: 2

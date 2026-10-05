@@ -71,6 +71,7 @@ system:
       proficient with the weapon, you can use the notch in the wahaika to disarm
       your foes. Otherwise, treat this weapon as a club. Feats and abilities
       that affect clubs apply to the wahaika.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

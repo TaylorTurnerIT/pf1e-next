@@ -24,6 +24,7 @@ system:
       quilted cloth armor gives you DR 3/— against attacks of this kind. The
       special layers of the armor have no effect on other kinds of weapons.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 5
   price:

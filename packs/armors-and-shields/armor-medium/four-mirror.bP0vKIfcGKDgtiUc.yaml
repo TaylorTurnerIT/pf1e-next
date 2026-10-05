@@ -24,6 +24,7 @@ system:
       is worn over chainmail to provide added protection, and comes with a
       spiked helmet with a chainmail hood.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hp:
     base: 30
   price:

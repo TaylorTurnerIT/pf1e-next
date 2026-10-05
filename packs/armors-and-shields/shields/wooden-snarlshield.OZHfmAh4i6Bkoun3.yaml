@@ -45,6 +45,7 @@ system:
       from its surface. When used as a weapon to bash an opponent, a snarlshield
       has the disarm quality.</p>
   equipmentSubtype: heavyShield
+  equipped: false
   hardness: 5
   hp:
     base: 15

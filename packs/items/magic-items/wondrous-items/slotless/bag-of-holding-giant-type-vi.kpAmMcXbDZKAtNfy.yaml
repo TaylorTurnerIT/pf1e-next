@@ -35,6 +35,7 @@ system:
       holding</em> are most commonly found in use by giants and other Large
       creatures, but giants of Huge size or larger sometimes use even greater
       <em>bags of holding</em>.</p>
+  equipped: false
   hp:
     base: 10
   price:

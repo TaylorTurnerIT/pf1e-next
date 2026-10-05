@@ -24,6 +24,7 @@ system:
       a collapsible kabuto helmet or an armored hood, as well as arm, shoulder,
       and thigh guards.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 35

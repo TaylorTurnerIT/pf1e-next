@@ -46,6 +46,7 @@ system:
       created. If no skill is listed, the headband is assumed to grant skill
       ranks in randomly determined <em>Knowledge</em> skills.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

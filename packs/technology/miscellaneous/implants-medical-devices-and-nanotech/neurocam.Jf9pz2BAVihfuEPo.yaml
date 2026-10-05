@@ -63,6 +63,7 @@ system:
       core exist but are complex and often drive the stored personality
       insane.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

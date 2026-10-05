@@ -69,6 +69,7 @@ system:
       fire damage from Small flare guns), and continues to take the same amount
       of fire damage each round until the flare is removed. Removing a flare is
       a full-round action.</p><p></p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

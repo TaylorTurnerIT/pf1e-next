@@ -50,6 +50,7 @@ system:
       battery from a destroyed one by the way the circuitry seems to shimmer
       slightly when reflecting light. The circuitry in a charged battery glows
       with a soft blue radiance equal to that of a candle.</p>
+  equipped: false
   hp:
     base: 10
   price:

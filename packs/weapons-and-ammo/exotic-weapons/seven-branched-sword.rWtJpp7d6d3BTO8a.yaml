@@ -45,6 +45,7 @@ system:
       clothing, the attacker makes a trip attempt. If successful, the victim
       doesn't fall prone, but instead is snagged and stumbles forward, leaving
       the victim flat-footed for the remainder of the round.</p>
+  equipped: false
   hands: 2
   hardness: 10
   held: 2h

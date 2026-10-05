@@ -31,6 +31,7 @@ system:
       <p>As a @UUID[Compendium.pf1.items.VlfPlBqOR7VWkx80]{ring of swimming},
       except it grants a +10 competence bonus on its wearer's Swim checks.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

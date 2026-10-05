@@ -116,6 +116,7 @@ system:
       healing</td><td><em>Greater restoration</em></td><td>15th</td></tr>
       <tr><td>Prismatic</td><td>9d8+17 healing</td><td><em>True
       resurrection</em></td><td>16th</td></tr></tbody></table>
+  equipped: false
   hp:
     base: 10
   price:

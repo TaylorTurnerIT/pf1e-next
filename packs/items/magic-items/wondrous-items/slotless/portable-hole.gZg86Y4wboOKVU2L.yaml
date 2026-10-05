@@ -38,6 +38,7 @@ system:
       Astral Plane. The hole, the bag, and any creatures within a 10-foot radius
       are drawn there, the portable hole and bag of holding being destroyed in
       the process.</p>
+  equipped: false
   hp:
     base: 10
   price:

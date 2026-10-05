@@ -37,6 +37,7 @@ system:
       precision-based skill checks that involve your hands (such as using
       Disable Device to pick a lock)</p>
   equipmentSubtype: lightArmor
+  equipped: false
   price:
     base: 20
     unit: gp

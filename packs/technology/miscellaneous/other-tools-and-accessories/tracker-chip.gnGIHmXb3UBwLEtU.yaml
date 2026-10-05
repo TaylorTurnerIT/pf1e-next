@@ -32,6 +32,7 @@ system:
       detected by any chipfinder in range. If removed from a body or its host
       dies, an activated tracked chip retains enough of a charge to continue to
       be detected by a chipfinder for 1 week.</p>
+  equipped: false
   hp:
     base: 10
   price:

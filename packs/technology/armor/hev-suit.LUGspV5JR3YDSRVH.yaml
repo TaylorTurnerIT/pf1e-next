@@ -51,6 +51,7 @@ system:
       this manner, the suit's other protective functions listed above are any
       taken offline. An HEV suit has hardness 2 and 30 hit points.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hp:
     base: 10
   price:

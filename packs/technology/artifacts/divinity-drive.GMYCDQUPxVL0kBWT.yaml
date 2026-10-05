@@ -88,6 +88,7 @@ system:
       destroyed as a normal item (hardness 20, hp 1,200), which causes it to
       explode as if a graviton reactor<sup>TG</sup>, but with twice as much
       damage and double the radius.</p>
+  equipped: false
   hardness: 20
   hp:
     base: 1200

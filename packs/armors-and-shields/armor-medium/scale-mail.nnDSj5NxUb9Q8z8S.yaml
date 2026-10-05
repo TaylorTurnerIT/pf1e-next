@@ -24,6 +24,7 @@ system:
       mobility, but at the expense of omitting additional protective layers of
       armor. A suit of scale mail includes gauntlets.</p>
   equipmentSubtype: mediumArmor
+  equipped: false
   hardness: 10
   hp:
     base: 25

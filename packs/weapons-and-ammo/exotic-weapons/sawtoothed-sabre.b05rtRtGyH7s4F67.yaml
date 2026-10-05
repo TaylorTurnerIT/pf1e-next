@@ -44,6 +44,7 @@ system:
       (sawtooth sabre) feat, for the purpose of two-weapon fighting you can
       treat it as a light melee weapon; for all other purposes, it is a
       one-handed melee weapon.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 5

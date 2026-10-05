@@ -40,6 +40,7 @@ system:
       as a temporary ability bonus for the first 24 hours the headband is
       worn.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

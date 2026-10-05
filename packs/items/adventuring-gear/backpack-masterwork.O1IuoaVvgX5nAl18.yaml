@@ -23,6 +23,7 @@ system:
       main container. When wearing a masterwork backpack, treat your Strength
       score as +1 higher than normal when calculating your carrying
       capacity.</p>
+  equipped: false
   hp:
     base: 10
   price:

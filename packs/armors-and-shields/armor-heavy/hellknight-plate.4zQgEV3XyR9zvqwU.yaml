@@ -24,6 +24,7 @@ system:
       order of Hellknights has its own style of armor), a suit of Hellknight
       plate functions the same as a suit of masterwork full plate.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 45

@@ -49,6 +49,7 @@ system:
       first time that the wearer dies, he is automatically affected by
       @UUID[Compendium.pf1.spells.Item.qiiis9ekgy3syu7j]{breath of life}.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

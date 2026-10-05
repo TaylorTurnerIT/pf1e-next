@@ -43,6 +43,7 @@ system:
       cannot be throwing shields. Neither a shield's enhancement bonus to AC nor
       its shield spikes apply on your attack or damage rolls. A throwing shield
       can't be disarmed.</p>
+  equipped: false
   hardness: 5
   hp:
     base: 5

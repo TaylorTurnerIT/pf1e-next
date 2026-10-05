@@ -24,6 +24,7 @@ system:
       improving the protection they afford the wearer, but at the cost of
       flexibility. A suit of splint mail includes gauntlets.</p>
   equipmentSubtype: heavyArmor
+  equipped: false
   hardness: 10
   hp:
     base: 35

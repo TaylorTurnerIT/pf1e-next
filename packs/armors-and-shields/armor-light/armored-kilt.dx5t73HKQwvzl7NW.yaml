@@ -27,6 +27,7 @@ system:
       heavy). Adding an armored kilt to heavy armor does not provide an armor
       bonus increase.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hardness: 10
   hp:
     base: 5

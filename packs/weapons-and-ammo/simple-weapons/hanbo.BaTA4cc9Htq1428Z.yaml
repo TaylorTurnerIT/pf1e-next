@@ -40,6 +40,7 @@ system:
     unidentified: >-
       <p>The hanbo is a staff less than a yard long, often carved to look like a
       walking stick.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

@@ -27,6 +27,7 @@ system:
       Escaping from the masterwork straitjacket requires a successful DC 30
       Escape Artist check.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

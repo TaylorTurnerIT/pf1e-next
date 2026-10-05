@@ -41,6 +41,7 @@ system:
       treating it as <em>supernatural</em> darkness. This effect lasts for 1
       round. A thrown shadowcloy flask has no effect on adjacent creatures or if
       it misses.</p>
+  equipped: false
   hp:
     base: 10
   price:

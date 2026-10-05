@@ -47,6 +47,7 @@ system:
       weapon gains the broken condition if the wielder rolls a natural 1 on an
       attack roll with the weapon. If a fragile weapon is already broken,
       rolling a natural 1 destroys it instead.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 2

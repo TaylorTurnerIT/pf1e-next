@@ -63,6 +63,7 @@ system:
       gun deals nonlethal damage-on a critical hit, the gun can attempt a free
       trip combat maneuver check against the target (CMB = user's base attack
       bonus + 10); this attempt doesn't provoke attacks of opportunity.</p>
+  equipped: false
   hardness: 10
   hp:
     base: 10

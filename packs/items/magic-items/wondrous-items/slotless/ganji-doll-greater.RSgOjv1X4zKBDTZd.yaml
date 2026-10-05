@@ -103,6 +103,7 @@ system:
       attempt a DC 16 Will save to resist the effect. Unlike with the spell, the
       target doesn't need to comprehend the user's language.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 10
   price:

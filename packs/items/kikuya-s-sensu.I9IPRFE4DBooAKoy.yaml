@@ -154,6 +154,7 @@ system:
       @UUID[Compendium.pf1.spells.Item.v8czhud6wpmc9esu]{whispering wind} spell,
       once per day.</p>
   equipmentSubtype: lightArmor
+  equipped: false
   hp:
     base: 2
   price:
