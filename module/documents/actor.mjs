@@ -626,6 +626,7 @@ export class ActorPF extends foundry.documents.Actor {
       if (grp && this.skills.has(grp)) subSkills.push(skl);
       else skills.push({
         id: fid,
+        identifier: skl.system.identifier,
         item: skl,
         children: [],
       });
@@ -634,7 +635,12 @@ export class ActorPF extends foundry.documents.Actor {
     for (const skl of subSkills) {
       const parent = skills.find((i) => i.id === skl.system.grouping);
       if (parent) {
-        parent.children.push({ id: skl.system.fullIdentifier, item: skl });
+        parent.children.push({
+          id: skl.system.fullIdentifier,
+          identifier: skl.system.identifier,
+          grouping: skl.system.grouping,
+          item: skl,
+        });
       }
       else {
         console.warn(`PF1 | Parent skill "${skl.system.grouping}" not found for ${skl.system.fullIdentifier}`);

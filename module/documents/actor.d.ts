@@ -644,6 +644,8 @@ declare module "./actor.mjs" {
 
   type SkillSetEntry = {
     id: string;
+    identifier: string;
+    grouping?: string;
     item: pf1.documents.ItemPF<pf1.models.item.SkillModel>;
     children: Array<Omit<SkillSetInfo, "children">>;
   };
