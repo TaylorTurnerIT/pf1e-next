@@ -102,16 +102,13 @@ export class SkillSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /**
    * @override
+   * @hidden
+   * @category Foundry API
    */
-  _onSubmit(ev) {
-    // Prevent submission if provided with invalid data
-    let valid = true;
-    for (const el of this.form.querySelectorAll("input")) {
-      if (!el.reportValidity()) valid = false;
-    }
-    if (!valid) return null;
+  _onRender(context, options) {
+    super._onRender(context, options);
 
-    return super._onSubmit(ev);
+    this.form.reportValidity();
   }
 
   /**
@@ -172,12 +169,12 @@ export class SkillSheetPF extends foundry.applications.api.HandlebarsApplication
     const documentClass = foundry.utils.getDocumentClass(data.type);
     if (documentClass) {
       const document = await documentClass.fromDropData(data);
-      await this._onDropDocument(event, data, document);
+      await this._onDropDocument(event, document);
     }
   }
 
-  async _onDropDocument(event, data, doc) {
-    switch (data.type) {
+  async _onDropDocument(event, doc) {
+    switch (doc.documentName) {
       case "Item":
         // Link parent skill
         if (doc.type !== "skill") throw new Error("Invalid drop received");
@@ -191,50 +188,8 @@ export class SkillSheetPF extends foundry.applications.api.HandlebarsApplication
         this.document.update({ "system.reference": doc.uuid });
         break;
       default:
-        console.error("Invalid drop data received\n", data, "\n", doc);
+        console.error("Invalid drop data received\n", doc);
         throw new Error("Invalid drop received");
-    }
-  }
-
-  async _onAction(event) {
-    event.preventDefault();
-
-    const el = event.target;
-    const action = el.dataset.action;
-    switch (action) {
-      case "delete":
-        if (el.dataset.target === "reference") {
-          // TODO: CONFIRM
-          this.document.update({ "system.reference": _del });
-        }
-        break;
-      case "open":
-        if (el.dataset.link) {
-          const doc = await fromUuid(el.dataset.link);
-          doc.sheet.render(true);
-        }
-        break;
-      default:
-        throw new Error(`Invalid action: ${action}`);
-    }
-  }
-
-  /**
-   * @override
-   * @param {JQuery<HTMLElement>} jq
-   */
-  activateListeners(jq) {
-    super.activateListeners(jq);
-
-    const html = jq[0];
-
-    for (const el of html.querySelectorAll("input")) {
-      el.reportValidity();
-    }
-
-    // Bind action listeners
-    for (const el of html.querySelectorAll("a[data-action]")) {
-      el.addEventListener("click", this._onAction.bind(this));
     }
   }
 
