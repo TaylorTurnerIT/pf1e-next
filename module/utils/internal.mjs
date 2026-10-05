@@ -668,3 +668,13 @@ export async function getSkillSet() {
 
   return skills;
 }
+
+/**
+ * Determine if the world is new, or close enough.
+ *
+ * @internal
+ * @returns {boolean}
+ */
+export function isNewWorld() {
+  return game.actors.size === 0 && game.items.size === 0 && game.journal.size === 0;
+}

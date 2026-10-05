@@ -660,12 +660,19 @@ Hooks.once("ready", async () => {
   pf1.utils.internal.callOldHook("pf1PostReady", "pf1.ready", false);
   Hooks.callAll("pf1.ready");
 
+  // First launch
   const firstLaunch = game.settings.get("pf1", "firstLaunch");
   if (firstLaunch) {
-    Hooks.callAll("pf1.nue.firstLaunch");
+    if (pf1.utils.internal.isNewWorld()) {
+      Hooks.callAll("pf1.nue.firstLaunch");
 
-    if (game.user.isActiveGM) {
-      pf1.applications.settings.CampaignSetup.open();
+      if (game.user.isActiveGM) {
+        await pf1.applications.settings.CampaignSetup.open();
+      }
+    }
+    // Unset first launch marker
+    else if (game.user.isActiveGM) {
+      game.settings.set("pf1", "firstLaunch", false);
     }
   }
 
