@@ -676,5 +676,8 @@ export async function getSkillSet() {
  * @returns {boolean}
  */
 export function isNewWorld() {
-  return game.actors.size === 0 && game.items.size === 0 && game.journal.size === 0;
+  return game.actors.size === 0
+    && game.items.size === 0
+    && game.journal.size === 0
+    && game.scenes.size === 0;
 }
