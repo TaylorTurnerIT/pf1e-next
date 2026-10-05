@@ -3785,8 +3785,8 @@
         "Label": "Hide Token Buffs"
       },
       "CoreEffects": {
-        "Label": "Default Token Conditions",
-        "Hint": "Displays only PF1 conditions on tokens (unchecked) or core icons as well (checked)"
+        "Label": "Keep Core Foundry Conditions",
+        "Hint": "If unchecked, only PF1 conditions are shown in token HUD status effect selection. If checked, core Foundry conditions are listed as well. Does not affect conditons on actor sheet."
       },
       "RevisedActionEconomy": {
         "Name": "Revised Action Economy",
