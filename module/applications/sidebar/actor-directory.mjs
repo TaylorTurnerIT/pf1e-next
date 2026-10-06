@@ -9,17 +9,25 @@ export class ActorDirectoryPF extends CONFIG.ui.actors {
   /**
    * @override
    * @hidden
+   * @category Foundry API
    */
   _onDrop(event) {
-    const data = CONFIG.ux.TextEditor.getDragEventData(event);
-    if (!data.type) return;
+    const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
+    if (!dropData.type) return;
 
-    switch (data.type) {
+    // HACK: Do not call super
+    // problems occur with event.dataTransfer.getData("text/plain") being called multiple times on Chrome
+    // Synced with Foundry v14.368
+
+    const target = event.target.closest(".directory-item") ?? null;
+    switch (dropData.type) {
       case pf1.const.dragTypes.currency:
-        return this._onCurrencyDrop(event, data);
+        return this._onCurrencyDrop(event, dropData);
+      case "Folder":
+        return this._handleDroppedFolder(target, dropData);
+      case this.documentName:
+        return this._handleDroppedEntry(target, dropData);
     }
-
-    return super._onDrop(event);
   }
 
   /**

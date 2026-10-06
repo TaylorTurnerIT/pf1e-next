@@ -3451,43 +3451,32 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @override
    * @hidden
+   * @category Foundry API
    * @param {DragEvent} event
    */
   async _onDrop(event) {
-    const data = CONFIG.ux.TextEditor.getDragEventData(event);
+    const dropData = CONFIG.ux.TextEditor.getDragEventData(event);
 
-    switch (data.type) {
-      case pf1.const.dragTypes.currency:
-        return this._onDropCurrency(event, data);
-      case "Item": {
-        // Handle containers from elsewhere
-        const item = await Item.implementation.fromDropData(data);
-        // TODO: Support any item containing other items
-        if (item.collection !== this.actor.items && item.type === "container") {
-          return this._onContainerDrop(event, item);
-        }
-        break;
-      }
+    const allowed = Hooks.call("dropActorSheetData", this.actor, this, dropData);
+    if (allowed === false) return;
+
+    // Dropped Documents
+    // Synced with Foundry v14.368
+    // HACK: Do not call super
+    // problems occur with event.dataTransfer.getData("text/plain") being called multiple times on Chrome
+    const documentClass = foundry.utils.getDocumentClass(dropData.type);
+    if (documentClass) {
+      const document = await documentClass.fromDropData(dropData);
+      return this._onDropDocument(event, document);
     }
 
-    return super._onDrop(event);
-  }
+    // Other
+    switch (dropData.type) {
+      case pf1.const.dragTypes.currency:
+        return this._onDropCurrency(event, dropData);
+    }
 
-  /**
-   * Handle container drop
-   *
-   * @internal
-   * @category Containers
-   * @param {Event} event
-   * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} item
-   */
-  async _onContainerDrop(event, item) {
-    const updates = await pf1.utils.container.getImportData(item, this.actor.items);
-
-    await this.actor.createEmbeddedDocuments("Item", updates, {
-      keepId: true,
-      pf1: { action: "importContainer", origin: item.uuid },
-    });
+    console.warn("PF1 | Unsupported drop received:", dropData);
   }
 
   /**
@@ -3517,7 +3506,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   async _onDropItem(event, sourceItem) {
     if (!this.actor.isOwner) return void ui.notifications.warn("PF1.Error.NoActorPermission", { localize: true });
 
-    const sameSource = this.actor.items === sourceItem.collection;
+    const sameSource = this.actor === sourceItem.actor;
 
     // Handle drops within same collection
     if (sameSource) {
@@ -3530,6 +3519,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         const result = this._onSortItem(event, sourceItem);
         return result?.length ? sourceItem : null;
       }
+    }
+
+    // TODO: Support any item containing other items
+    if (sourceItem.type === "container") {
+      return this._onContainerDrop(event, sourceItem);
     }
 
     const itemData = sourceItem.inCompendium
@@ -3555,6 +3549,23 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     // Create new embedded item
     return this._onDropItemCreate(event, itemData, sourceItem);
+  }
+
+  /**
+   * Handle container drop
+   *
+   * @internal
+   * @category Containers
+   * @param {Event} event
+   * @param {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} item
+   */
+  async _onContainerDrop(event, item) {
+    const updates = await pf1.utils.container.getImportData(item, this.actor.items);
+
+    await this.actor.createEmbeddedDocuments("Item", updates, {
+      keepId: true,
+      pf1: { action: "importContainer", origin: item.uuid },
+    });
   }
 
   /**
