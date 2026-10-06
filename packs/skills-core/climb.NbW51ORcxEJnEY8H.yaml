@@ -11,4 +11,6 @@ system:
   identifier: climb
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4
+  sets:
+    - adventure
 type: skill

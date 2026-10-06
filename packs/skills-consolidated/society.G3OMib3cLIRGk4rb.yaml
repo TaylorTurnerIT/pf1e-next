@@ -10,4 +10,6 @@ system:
   identifier: society
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.Kly1h1cdZsNgrcjc
+  sets:
+    - adventure
 type: skill

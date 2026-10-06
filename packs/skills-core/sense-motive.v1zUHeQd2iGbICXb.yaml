@@ -10,4 +10,6 @@ system:
   identifier: senseMotive
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ka0VQGItdrWw3paO
+  sets:
+    - adventure
 type: skill

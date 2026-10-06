@@ -10,4 +10,6 @@ system:
   identifier: bluff
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.kRK5XwVBvcMi35w2
+  sets:
+    - adventure
 type: skill

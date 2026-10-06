@@ -1186,6 +1186,9 @@ items:
       reference: >-
         Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.BWeqgXSZvUQl68vt
       rt: true
+      sets:
+        - adventure
+        - background
       subskills: true
     type: skill
 name: Orc

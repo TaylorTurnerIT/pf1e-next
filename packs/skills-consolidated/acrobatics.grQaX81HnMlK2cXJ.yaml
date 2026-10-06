@@ -11,4 +11,6 @@ system:
   identifier: acrobatics
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.Y8hkr0gQTnCCXCUd
+  sets:
+    - adventure
 type: skill

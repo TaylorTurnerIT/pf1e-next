@@ -10,4 +10,6 @@ system:
   identifier: diplomacy
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.uB9Fy36RUjibxqvt
+  sets:
+    - adventure
 type: skill

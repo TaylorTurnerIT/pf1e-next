@@ -10,4 +10,6 @@ system:
   identifier: intimidate
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.KNn8uxHu23phKC0y
+  sets:
+    - adventure
 type: skill

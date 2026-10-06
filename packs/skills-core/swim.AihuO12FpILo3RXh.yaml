@@ -11,4 +11,6 @@ system:
   identifier: swim
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q
+  sets:
+    - adventure
 type: skill

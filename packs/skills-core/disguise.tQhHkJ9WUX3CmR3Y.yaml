@@ -10,4 +10,6 @@ system:
   identifier: disguise
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xg25z3GIpS590NDW
+  sets:
+    - adventure
 type: skill

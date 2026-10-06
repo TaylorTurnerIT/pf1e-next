@@ -11,4 +11,6 @@ system:
   identifier: fly
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN
+  sets:
+    - adventure
 type: skill

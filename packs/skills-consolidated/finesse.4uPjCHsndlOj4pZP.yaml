@@ -10,4 +10,6 @@ system:
   identifier: finesse
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.PpxF5jGWt6NVubw9
+  sets:
+    - adventure
 type: skill

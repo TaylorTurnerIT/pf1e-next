@@ -10,4 +10,6 @@ system:
   identifier: useMagicDevice
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.A8j7nF6qHwuGEC2E
+  sets:
+    - adventure
 type: skill

@@ -11,4 +11,6 @@ system:
   identifier: stealth
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.wRWHk7tCUHR99PzD
+  sets:
+    - adventure
 type: skill

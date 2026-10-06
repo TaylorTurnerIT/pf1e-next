@@ -11,4 +11,6 @@ system:
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.m6mvV9tYfvzL2v1Y
   rt: true
+  sets:
+    - adventure
 type: skill

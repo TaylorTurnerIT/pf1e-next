@@ -10,4 +10,6 @@ system:
   identifier: performance
   reference: >-
     Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.0PKneX2YQG9l4eXR
+  sets:
+    - adventure
 type: skill
