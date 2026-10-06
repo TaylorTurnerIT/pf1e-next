@@ -76,7 +76,7 @@ function getDataPath() {
  * @returns {string}
  */
 async function getPackageName() {
-  const manifest = await import(path.join("public", `${PACKAGE_TYPE}.json`), { with: { type: "json" } });
+  const { default: manifest } = await import(`../public/${PACKAGE_TYPE}.json`, { with: { type: "json" } });
   const name = manifest.id || manifest.name;
   if (!name) {
     throw new Error(`Could not find name in ${PACKAGE_TYPE}.json`);
