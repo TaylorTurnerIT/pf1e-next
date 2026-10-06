@@ -16,18 +16,8 @@
         value="{{draft.attackBonus}}" placeholder="{{localize "PF1.Roll.Check.BonusHint"}}" autofocus>
     </div>
   </div>
-  {{#if canMultiAttack}}
-  <div class="form-group">
-    <label for="{{rootId}}-skipAttacks">{{localize "PF1.StartingAttack"}}</label>
-    <div class="form-fields">
-      <i class="pf-icon pf-daggers" inert></i>
-      <select id="{{rootId}}-skipAttacks" name="skipAttacks" data-dtype="Number" {{disabled (eq attacks.length 1)}}>
-        {{selectOptions attackChoices selected=draft.skipAttacks}}
-      </select>
-    </div>
-  </div>
   {{/if}}
-  {{/if}}
+
   {{#if hasDamage}}
   <div class="form-group">
     <label for="{{rootId}}-damageBonus">{{#if isHealing}}{{localize "PF1.Heal.Bonus"}}{{else}}{{localize "PF1.Damage.Bonus"}}{{/if}}</label>
@@ -39,6 +29,36 @@
       {{/if}}
       <input id="{{rootId}}-damageBonus" class="attribute" type="text" name="damageBonus"
         value="{{draft.damageBonus}}" placeholder="{{#if isHealing}}{{localize "PF1.HealBonusHint"}}{{else}}{{localize "PF1.Damage.BonusHint"}}{{/if}}">
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if hasDamageAbility}}
+  <div class="form-group select">
+    <label for="{{rootId}}-damageAbilityMultiplier">{{localize "PF1.DamageAbility"}}</label>
+    <div class="form-fields">
+      <i class="fa-solid fa-explosion fa-fw" inert></i>
+      <select id="{{rootId}}-damageAbilityMultiplier" name="damageAbilityMultiplier" data-dtype="Number">
+        {{#if @root.held.inheritable}}
+        <option value="">{{localize "PF1.Held.Multiplier" mult=@root.held.mult}}</option>
+        {{/if}}
+        {{selectOptions config.abilityDamageMultipliers selected=draft.damageAbilityMultiplier valueAttr="value" labelAttr="label"}}
+      </select>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if @root.held.configurable}}
+  <div class="form-group select">
+    <label for="{{rootId}}-held">{{localize "PF1.Held.Label"}}</label>
+    <div class="form-fields">
+      <i class="fa-solid fa-hands fa-fw" inert></i>
+      <select id="{{rootId}}-held" name="held">
+        {{#if @root.held.inheritable}}
+          <option value="">{{localize "PF1.InheritAs" inherited=@root.held.inherit}}</option>
+        {{/if}}
+        {{selectOptions @root.config.weaponHoldTypes selected=draft.held}}
+      </select>
     </div>
   </div>
   {{/if}}
@@ -75,36 +95,6 @@
     {{/each~}}
   </div>
 
-  {{#if hasDamageAbility}}
-  <div class="form-group select">
-    <label for="{{rootId}}-damageAbilityMultiplier">{{localize "PF1.DamageAbility"}}</label>
-    <div class="form-fields">
-      <i class="fa-solid fa-explosion fa-fw" inert></i>
-      <select id="{{rootId}}-damageAbilityMultiplier" name="damageAbilityMultiplier" data-dtype="Number">
-        {{#if @root.held.inheritable}}
-        <option value="">{{localize "PF1.Held.Multiplier" mult=@root.held.mult}}</option>
-        {{/if}}
-        {{selectOptions config.abilityDamageMultipliers selected=draft.damageAbilityMultiplier valueAttr="value" labelAttr="label"}}
-      </select>
-    </div>
-  </div>
-  {{/if}}
-
-  {{#if @root.held.configurable}}
-  <div class="form-group select">
-    <label for="{{rootId}}-held">{{localize "PF1.Held.Label"}}</label>
-    <div class="form-fields">
-      <i class="fa-solid fa-hands fa-fw" inert></i>
-      <select id="{{rootId}}-held" name="held">
-        {{#if @root.held.inheritable}}
-          <option value="">{{localize "PF1.InheritAs" inherited=@root.held.inherit}}</option>
-        {{/if}}
-        {{selectOptions @root.config.weaponHoldTypes selected=draft.held}}
-      </select>
-    </div>
-  </div>
-  {{/if}}
-
   {{#if isSpell}}
   <div class="form-group">
     <label for="{{rootId}}-config.clOffset">{{localize "PF1.CasterLevel.Offset"}}</label>
@@ -122,25 +112,33 @@
     </div>
   </div>
 
-  <div class="form-group">
-    <label for="{{rootId}}-config.concentration">{{localize "PF1.Concentration.Check.Label"}}</label>
-    <div class="form-fields">
-      <input id="{{rootId}}-config.concentration" type="checkbox" class="flag"
-        name="config.concentration" {{checked draft.concentration}}>
-    </div>
-  </div>
+  <section class="spell-options form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" class="flag" name="config.concentration" {{checked draft.concentration}}>
+      <span class="label">{{localize "PF1.Concentration.Check.Label"}}</span>
+    </label>
 
-  <div class="form-group">
-    <label for="{{rootId}}-config.clCheck">{{localize "PF1.CasterLevel.Check"}}</label>
-    <div class="form-fields">
-      <input id="{{rootId}}-config.clCheck" type="checkbox" class="flag"
-        name="config.clCheck" {{checked draft.clCheck}}>
-    </div>
-  </div>
+    <label class="checkbox">
+      <input type="checkbox" class="flag" name="config.clCheck" {{checked draft.clCheck}}>
+      <span class="label">{{localize "PF1.CasterLevel.Check"}}</span>
+    </label>
+  </section>
   {{/if}}
 
   {{!-- Attacks (preview only, for now) --}}
   {{#if hasAttack}}
+  {{#if canMultiAttack}}
+  <div class="form-group">
+    <label for="{{rootId}}-skipAttacks">{{localize "PF1.StartingAttack"}}</label>
+    <div class="form-fields">
+      <i class="pf-icon pf-daggers" inert></i>
+      <select id="{{rootId}}-skipAttacks" name="skipAttacks" data-dtype="Number" {{disabled (eq attacks.length 1)}}>
+        {{selectOptions attackChoices selected=draft.skipAttacks}}
+      </select>
+    </div>
+  </div>
+  {{/if}}
+
   <div class="attacks">
     <div class="attack-header">
       <h4 class="name">{{localize "PF1.Attack.one"}}</h4>
@@ -196,14 +194,16 @@
   </div>
   {{/if}}
 
-  <div class="form-group stacked">
-    {{#if hasTemplate}}
-    <label class="checkbox">
-      <input type="checkbox" class="flag" name="config.areaTemplate" {{checked draft.areaTemplate}}>
-      {{localize "PF1.Area.Template"}} ({{draft.templateCount}})
-    </label>
-    {{/if}}
-  </div>
+  <section class="options">
+    <div class="form-group stacked">
+      {{#if hasTemplate}}
+      <label class="checkbox">
+        <input type="checkbox" class="flag" name="config.areaTemplate" {{checked draft.areaTemplate}}>
+        <span class="label">{{localize "PF1.Area.Template"}} (<span class="template-count">{{draft.templateCount}}</span>)</span>
+      </label>
+      {{/if}}
+    </div>
+  </section>
 
   <div class="form-group">
     <label for="{{rootId}}-messageMode">{{localize "PF1.Roll.Mode"}}</label>
