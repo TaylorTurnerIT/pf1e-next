@@ -7,6 +7,16 @@
     }
   }
 
+  .window-content {
+    gap: var(--spacer-8);
+
+    > section {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: var(--spacer-8);
+    }
+  }
+
   .actor-list {
     margin: 0;
     padding: 0;
@@ -66,6 +76,7 @@
 
   .shift-duration {
     color: var(--color-text-primary);
+    font-size: var(--font-size-14);
     font-weight: bold;
   }
 }

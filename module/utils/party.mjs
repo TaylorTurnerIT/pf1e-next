@@ -31,6 +31,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
+    id: "party-rest-{id}",
     form: {
       handler: this._onSubmit,
       submitOnChange: true,
