@@ -71,29 +71,6 @@ export function isValidChangeTarget(data, { actor, item } = {}) {
   };
 }
 
-function getActorTargets(data) {
-  let types = new Set(Actor.TYPES);
-  types.delete("base");
-
-  if (!data.filters?.actor) return types;
-
-  const { include, exclude } = data.filters.actor;
-  if (exclude?.length) {
-    for (const type of exclude) {
-      types.delete(type);
-    }
-  }
-  else if (include?.length) {
-    types = new Set(include);
-  }
-
-  return types;
-}
-
-function getItemSources(data) {
-
-}
-
 /**
  * Assembles an array of all possible change targets.
  *
@@ -301,6 +278,7 @@ export function fromUuid(uuid, parent) {
  *
  * Converts relative UUIDs to full and old format UUIDs to current format.
  *
+ * @internal
  * @param {string} uuid - UUID
  * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} [parent] - Parent document
  * @returns {string} - Long form UUID
@@ -327,7 +305,13 @@ export function getTemplateTypes() {
   };
 }
 
-// Get type or label
+/**
+ * Get type or label
+ *
+ * @internal
+ * @param {string} typeId
+ * @returns {string}
+ */
 const getResistanceType = (typeId) =>
   pf1.registry.damageTypes.get(typeId)
   ?? pf1.registry.materials.get(typeId)
@@ -381,6 +365,7 @@ export function parseAndFormatResistanceEntry(entry, resistanceType) {
 /**
  * Format a resistance entry for display.
  *
+ * @internal
  * @param {number} amount   - The amount of resistance or reduction.
  * @param {string[]} types  - The types of damage or energy resistance.
  * @param {string} resistanceType - The type of resistance (e.g., "dr" or "er").
@@ -432,6 +417,7 @@ export function cullEmpty(obj, _path = "") {
 /**
  * Turn an alignment change into a string object
  *
+ * @internal
  * @param {{type: "absolute", absolute: {value: typeof keyof pf1.config.alignments}} | {type: "relative", relative: {step: number; value: "e" | "g" | "c" | "l"}}} alignmentChange - Alignment change object
  * @returns {string} - Formatted alignment change string
  */
@@ -466,6 +452,7 @@ export function decimalPlaces(n) {
  * Given a setting we want to return whether to skip or not the dialog based on an operator
  * (usually an Event with the `shiftKey` property).
  *
+ * @internal
  * @param {string} key - The setting from where to get the current expected behavior.
  * @param {boolean} [reverse=false] - The source of truth indicating whether to invert the setting behavior.
  * @returns {boolean} Whether to skip or not the dialog.
@@ -481,6 +468,7 @@ export function getSkipDialog(key, reverse = false) {
  *
  * For generating an ID viable for Keep ID.
  *
+ * @internal
  * @param {foundry.documents.abstract.DocumentCollection | object} collection
  * @param {string} [id] - Starting ID
  * @param {Set<string>} [ids] - Disallowed IDs
@@ -519,6 +507,13 @@ export function addWithUniqueId(parent, data, length, ignore) {
   return newId;
 }
 
+/**
+ * Converts NaN & Infinity into localized Infinite string, returns param as is otherwise
+ *
+ * @internal
+ * @param {number} n
+ * @returns {string | number}
+ */
 export function toInfinity(n) {
   if (!Number.isNaN(n) && !Number.isFinite(n)) return _loc("PF1.Infinite");
   return n;
