@@ -1283,6 +1283,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollConcentration(options = {}) {
+    /** @type {pf1.documents.ItemPF} */
     const item = this.getNearestDocument(),
       actor = item.actor;
 
@@ -1311,6 +1312,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     const notes = {
       generic: genericNotes,
+      action: [],
     };
 
     const token = options.token ?? actor.token;
@@ -1345,12 +1347,9 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
         srcDetails(actor.getSourceDetails(`system.magic.concentration.${formData.action}`));
 
         // Action Context Notes
-        notes.push({
-          id: "action",
-          value: await actor.getContextNotesParsed(`concentration.action.${formData.action}`, {
-            rollData,
-          }),
-        });
+        notes.action.push(...await actor.getContextNotesParsed(`concentration.action.${formData.action}`, {
+          rollData,
+        }));
       }
     }
 

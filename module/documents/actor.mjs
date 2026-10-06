@@ -3714,14 +3714,14 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * Roll an Ability Test
-   * Prompt the user for input regarding Advantage/Disadvantage and any Situational Bonus
+   * Roll an Ability Check
    *
    * @example
    * ```js
    * await actor.rollAbilityTest("str");
    * ```
    *
+   * @todo Move to proper actor model
    * @category User
    * @param {AbilityId} abilityId - The ability ID (e.g. "str")
    * @param {pf1.documents.ActorRollOptions} [options={}] - Additional options
@@ -3765,6 +3765,7 @@ export class ActorPF extends foundry.documents.Actor {
     /** @type {pf1.dice.D20RollChatOptions["notes"]} */
     const notes = {
       generic: genericNotes,
+      action: [],
     };
 
     const token = options.token ?? this.token;
@@ -3800,10 +3801,7 @@ export class ActorPF extends foundry.documents.Actor {
     const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
 
     // Gather Skill Actions Context notes
-    notes.push({
-      id: "action",
-      value: await this.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }),
-    });
+    notes.action.push(...await this.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }));
 
     // Gather changes
     const changes = getHighestChanges(
