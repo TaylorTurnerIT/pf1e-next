@@ -1,5 +1,5 @@
 {
-  "issue": "",
+  "issue": "2622",
   "type": "API",
   "message": "⚠️ Character `system.attributes.spells` entries are now a distinct items with `spellcasting` type."
 }

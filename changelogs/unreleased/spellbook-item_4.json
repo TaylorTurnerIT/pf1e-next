@@ -1,5 +1,5 @@
 {
   "issue": "",
   "type": "API",
-  "message": "⚠️ `cl.book.*` change target is now `cl.profile.*`"
+  "message": "⚠️ Change targets with `.book.` in them now are `.profile.` instead."
 }
