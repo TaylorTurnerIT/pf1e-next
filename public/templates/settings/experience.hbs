@@ -5,7 +5,15 @@
     {{formGroup fields.track value=settings.track disabled=settings.disable choices=model.progressionOptions blank=false rootId=@root.id}}
 
     {{#if hasCustomFormula}}
-    {{formGroup fields.custom.fields.formula value=settings.custom.formula rootId=@root.id}}
+    <div class="form-group">
+      <label for="{{@root.id}}-custom.formula">{{fields.custom.fields.formula.label}}</label>
+      <div class="form-fields">
+        {{formInput fields.custom.fields.formula value=settings.custom.formula id=(concat @root.id "-custom.formula")}}
+      </div>
+      <p class="hint">
+        {{{fields.custom.fields.formula.hint}}}
+      </p>
+    </div>
     {{/if}}
 
     {{formGroup fields.openDistributor value=settings.openDistributor disabled=settings.disable classes="slim" rootId=@root.id}}
