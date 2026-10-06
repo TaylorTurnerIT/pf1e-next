@@ -6,7 +6,7 @@
     "name": "Tijmen Bok"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=24"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
