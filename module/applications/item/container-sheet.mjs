@@ -783,22 +783,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
 
     /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel | pf1.models.item.SpellModel>} */
     const droppedItem = await Item.implementation.fromDropData(data);
-    if (!droppedItem.isPhysical) return false;
 
-    // Handle container drops
-    if (droppedItem.type === "container") {
-      // Prevent circular containment
-      // TODO: This should be prevented elsewhere, too.
-      if (sameSource) {
-        if (pf1.utils.container.isDeepContained(droppedItem, this.item)) {
-          ui.notifications.error(_loc("PF1.Error.NoSelfContainment"), { console: false });
-          throw new Error("Can not place item inside itself");
-        }
-      }
-
-      return this._onContainerDrop(event, droppedItem);
-    }
-
+    // Same source, works for actors, packs, and items directory
     const sameSource = droppedItem.collection === this.item.collection;
 
     const itemData = droppedItem.inCompendium
@@ -819,9 +805,31 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       else return false;
     }
 
+    if (!droppedItem.isPhysical) return false;
+
     // Sort item when dropped into the same container
-    if (sameSource && droppedItem.container === this.item) {
-      return this._onSortItem(event, droppedItem);
+    if (sameSource) {
+      const container = await droppedItem.getContainer();
+      if (container === this.item) {
+        return this._onSortItem(event, droppedItem);
+      }
+    }
+
+    // Handle container drops
+    if (droppedItem.type === "container") {
+      // Prevent circular containment
+      // TODO: This should be prevented elsewhere, too.
+      if (sameSource) {
+        const isParent = await pf1.utils.container.inContainer(droppedItem, this.item);
+        if (isParent) {
+          ui.notifications.error(_loc("PF1.Error.NoSelfContainment"), { console: false });
+          throw new Error("Can not place item inside itself");
+        }
+
+        return pf1.utils.container.swap(droppedItem, this.item);
+      }
+
+      return this._onContainerDrop(event, droppedItem);
     }
 
     // Transfer item when moved in same collection

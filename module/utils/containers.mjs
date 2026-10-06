@@ -57,7 +57,7 @@ function _getTreeSync(parent, items, _ids, _visited, _depth = 0) {
   for (const child of items) {
     if (_ids.has(child._id)) continue;
 
-    if (inContainer(child, tree.id)) {
+    if (_inContainer(child, tree.id)) {
       tree.children.push(_getTreeSync(child, items, _ids, _visited, _depth + 1));
     }
   }
@@ -128,7 +128,7 @@ async function _getLeafUpdates(leaf, collection, updates, ids, importOptions, pa
   // Basic data setup
   const itemData = sourceItem.inCompendium
     ? game.items.fromCompendium(sourceItem, { ...importOptions, clearFolder: true, clearSort: !parentId })
-    : sourceItem.clone({}, { addSource: true });
+    : sourceItem.clone({}, { addSource: true }).toObject();
 
   // Keep ID for root item if requested
   if (importOptions.keepId && !parentId) {
@@ -239,7 +239,7 @@ export function refreshTree(item, _visited = new Set()) {
   if (_visited.has(itemId)) return; // Shouldn't happen, but guard against it anyway. Prevents infinite loops
   _visited.add(itemId);
 
-  const children = item.collection.filter((i) => inContainer(i, itemId));
+  const children = item.collection.filter((i) => _inContainer(i, itemId));
 
   // Reset children before resetting self
   for (const item of children) {
@@ -256,7 +256,7 @@ export function refreshTree(item, _visited = new Set()) {
  * @param {pf1.documents.ItemPF | string} container
  * @returns {boolean}
  */
-function inContainer(child, container) {
+function _inContainer(child, container) {
   if (container instanceof Item) container = container.id;
   return getContainerId(child) === container;
 }
@@ -301,38 +301,36 @@ export async function swap(item, target, additionalData) {
 }
 
 /**
- * Test if item is is within relative's downward tree
+ * Test if item is one of the target's parents
  *
  * This assumes you already have verified they're in the same collection.
  *
  * @example
  * ```js
  * if (item.collection === target.collection) {
- *   const inside = await isDeepContained(item, target);
+ *   const inside = await isParentContainer(item, target);
  *   if (inside) throw new Error("Bad nesting");
  * }
  * ```
  *
  * @experimental
- * @param {pf1.documents.ItemPF} item - Main item
- * @param {pf1.documents.ItemPF} relative
+ * @param {pf1.documents.ItemPF} item - Main item to be found in the other item
+ * @param {pf1.documents.ItemPF} parent - Potential parent
  * @param {Set} _visited - Internal use only.
- * @returns {boolean}
+ * @returns {Promise<boolean>}
  */
-export async function isDeepContained(item, relative, _visited = new Set()) {
-  if (!relative) return false;
+export async function inContainer(item, parent, _visited = new Set()) {
+  if (!parent) return false;
+  if (item === parent) return true;
 
-  const relId = relative.id;
+  const relId = parent.id;
   if (_visited.has(relId)) throw new Error(`Circular containment detected with ID ${relId}`);
   _visited.add(relId);
 
-  if (item === relative) return true;
-  if (inContainer(item, relative)) return true;
+  const container = await parent.getContainer();
+  if (container) return inContainer(item, container, _visited);
 
-  if (relative.inContainer) return false;
-
-  const container = await relative.getContainer();
-  return isDeepContained(item, container, _visited);
+  return false;
 }
 
 /**
