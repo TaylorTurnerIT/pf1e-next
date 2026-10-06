@@ -104,3 +104,8 @@ type CreatureSubtypes = keyof typeof pf1.config.creatureSubtypes;
  * Material IDs
  */
 type MaterialTypes = keyof typeof pf1.registry.Materials._defaultData;
+
+/**
+ * Skill ID
+ */
+type SkillId = string & { __brand?: "skill" };

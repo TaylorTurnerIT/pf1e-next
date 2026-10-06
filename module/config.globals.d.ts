@@ -162,5 +162,3 @@ type Size = keyof typeof pf1.config.actorSizes;
 type AgeCategory = keyof typeof pf1.config.ageCategories;
 
 type Language = keyof typeof pf1.config.languages;
-
-type SkillId = keyof typeof pf1.config.skills;

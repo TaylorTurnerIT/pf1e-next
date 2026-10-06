@@ -66,7 +66,7 @@ declare module "./vehicle-model.mjs" {
       notes: HTML;
     };
     driver: {
-      skill: "wis" | keyof typeof pf1.config.skills;
+      skill: "wis" | string;
       uuid: UUID;
     };
   }

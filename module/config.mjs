@@ -2336,54 +2336,6 @@ export const senses = /** @type {const} */ ({
   ths: "PF1.Sense.thoughtsense",
 });
 
-/* -------------------------------------------- */
-
-/**
- * All Skills
- *
- * @deprecated - To be removed with PF1 vNEXT+2
- * @readonly
- */
-export const skills = {
-  acr: "PF1.Skills.acr",
-  apr: "PF1.Skills.apr",
-  art: "PF1.Skills.art",
-  blf: "PF1.Skills.blf",
-  clm: "PF1.Skills.clm",
-  crf: "PF1.Skills.crf",
-  dip: "PF1.Skills.dip",
-  dev: "PF1.Skills.dev",
-  dis: "PF1.Skills.dis",
-  esc: "PF1.Skills.esc",
-  fly: "PF1.Skills.fly",
-  han: "PF1.Skills.han",
-  hea: "PF1.Skills.hea",
-  int: "PF1.Skills.int",
-  kar: "PF1.Skills.kar",
-  kdu: "PF1.Skills.kdu",
-  ken: "PF1.Skills.ken",
-  kge: "PF1.Skills.kge",
-  khi: "PF1.Skills.khi",
-  klo: "PF1.Skills.klo",
-  kna: "PF1.Skills.kna",
-  kno: "PF1.Skills.kno",
-  kpl: "PF1.Skills.kpl",
-  kre: "PF1.Skills.kre",
-  lin: "PF1.Skills.lin",
-  lor: "PF1.Skills.lor",
-  per: "PF1.Skills.per",
-  prf: "PF1.Skills.prf",
-  pro: "PF1.Skills.pro",
-  rid: "PF1.Skills.rid",
-  sen: "PF1.Skills.sen",
-  slt: "PF1.Skills.slt",
-  spl: "PF1.Skills.spl",
-  ste: "PF1.Skills.ste",
-  sur: "PF1.Skills.sur",
-  swm: "PF1.Skills.swm",
-  umd: "PF1.Skills.umd",
-};
-
 /**
  * Skill sets (category)
  */
