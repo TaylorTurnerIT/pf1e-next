@@ -1213,11 +1213,11 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     result.spellcasting = result.spells[this.identifier];
     result.spellbook = result.spellcasting; // @deprecated
 
-    result.ablMod = result.spellcasting.abilityMod;
+    result.ablMod = result.spellcasting?.abilityMod;
 
     // Add `@sp`
     if (this.spellPoints.enabled) {
-      result.sp = result.spellcasting.spellPoints;
+      result.sp = result.spellcasting?.spellPoints;
     }
   }
 
