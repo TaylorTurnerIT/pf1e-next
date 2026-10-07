@@ -958,14 +958,11 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     options.cache ??= true;
     options.refresh ??= false;
 
-    const result = this.parent.actor?.getRollData(options) ?? {};
+    // Shallow copy to prevent cache mutation
+    const result = { ...this.parent.actor?.getRollData(options) };
 
-    if (options.refresh)
+    if (options.refresh || !result.item)
       result.item = pf1.utils.deepClone(this);
-    else {
-      result.item ??= pf1.utils.deepClone(this);
-      return result;
-    }
 
     // Add @class
     if ("class" in this.schema.fields) {

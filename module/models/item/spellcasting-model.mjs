@@ -517,7 +517,10 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     const { isSpontaneous, isPrepared } = this;
 
-    if (rollData) this.augmentRollData(rollData);
+    if (rollData) {
+      rollData = { ...rollData };
+      this.augmentRollData(rollData);
+    }
     rollData ??= this.getRollData({ refresh: true });
 
     // Set CL
