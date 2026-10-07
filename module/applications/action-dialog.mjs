@@ -562,34 +562,37 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       }
     }
 
-    if (context.isRanged && context.isPhysicalAction) {
-      if (features.deadlyAim.enabled && context.hasDamage) {
-        feats.push({
-          id: "deadlyAim",
-          label: "PF1.ChangeFlags.deadlyAim",
-          name: "config.deadlyAim",
-          value: features.deadlyAim.value,
-          css: "flag",
-        });
+    if (context.isRanged && context.hasAttack) {
+      if (context.isPhysicalAction) {
+        if (features.deadlyAim.enabled && context.hasDamage) {
+          feats.push({
+            id: "deadlyAim",
+            label: "PF1.ChangeFlags.deadlyAim",
+            name: "config.deadlyAim",
+            value: features.deadlyAim.value,
+            css: "flag",
+          });
+        }
+        if (features.manyshot.enabled) {
+          feats.push({
+            id: "manyshot",
+            label: "PF1.ChangeFlags.manyshot",
+            name: "config.manyshot",
+            value: features.manyshot.value,
+            css: "flag",
+          });
+        }
+        if (features.rapidShot.enabled) {
+          feats.push({
+            id: "rapidShot",
+            label: "PF1.ChangeFlags.rapidShot",
+            name: "config.rapidShot",
+            value: features.rapidShot.value,
+            css: "flag",
+          });
+        }
       }
-      if (features.manyshot.enabled) {
-        feats.push({
-          id: "manyshot",
-          label: "PF1.ChangeFlags.manyshot",
-          name: "config.manyshot",
-          value: features.manyshot.value,
-          css: "flag",
-        });
-      }
-      if (features.rapidShot.enabled) {
-        feats.push({
-          id: "rapidShot",
-          label: "PF1.ChangeFlags.rapidShot",
-          name: "config.rapidShot",
-          value: features.rapidShot.value,
-          css: "flag",
-        });
-      }
+
       if (features.pointBlankShot.enabled) {
         feats.push({
           id: "pointBlankShot",
