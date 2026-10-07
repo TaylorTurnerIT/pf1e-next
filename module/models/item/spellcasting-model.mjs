@@ -840,7 +840,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       const ch = new pf1.models.components.MetaChange({
         formula: this.classOffset,
         target: clTarget,
-        flavor: _loc("PF1.AutoSpellClassLevelOffset.Formula"),
+        flavor: _loc("PF1.Spellcasting.Config.ClassLevelOffset.Label"),
         builtIn: true,
       });
       ch.setAliases(aliases);
