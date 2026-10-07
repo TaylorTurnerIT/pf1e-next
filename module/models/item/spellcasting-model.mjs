@@ -654,8 +654,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       : 0;
     this.castsPerDayAllOffset = castsModAllLevels;
 
-    const prepModAllLevels = this.preparedAllOffsetFormula?.length
-      ? RollPF.safeRollSync(this.preparedAllOffsetFormula, rollData).total
+    const prepModAllLevels = this.preparation.formula?.length
+      ? RollPF.safeRollSync(this.preparation.formula, rollData).total
       : 0;
     this.preparedAllOffset = prepModAllLevels;
 
