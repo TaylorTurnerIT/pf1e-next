@@ -5,7 +5,7 @@
   {{#each actions}}
     <li class="action {{#if isDefault}}default{{/if}} {{#if disabled}}disabled{{/if}}"
       {{#if text}}data-tooltip-html="{{text}}"{{/if}}
-      {{#unless disabled}}data-action="selectAction"{{/unless}} data-action-id="{{id}}">
+      role="button" {{#if disabled}}aria-disabled="true"{{else}}data-action="selectAction"{{/if}} data-action-id="{{id}}">
       <img src="{{img}}" alt="{{name}}">
       <span class="name">{{name}}</span>
     </li>
