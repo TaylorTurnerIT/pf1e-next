@@ -281,9 +281,10 @@ export function fromUuid(uuid, parent) {
  * @internal
  * @param {string} uuid - UUID
  * @param {pf1.documents.ItemPF | pf1.documents.ActorPF} [parent] - Parent document
- * @returns {string} - Long form UUID
+ * @returns {string | null} - Long form UUID or null if input was invalid
  */
 export function uniformUuid(uuid, parent) {
+  if (!uuid) return null;
   return foundry.utils.parseUuid(uuid, { relative: parent }).uuid;
 }
 

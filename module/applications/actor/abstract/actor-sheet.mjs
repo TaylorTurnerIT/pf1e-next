@@ -3658,11 +3658,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   /**
    * @param {Event} event
    * @param {pf1.documents.ItemPF} item
-   * @returns
+   * @returns {pf1.documents.ItemPF | null}
    */
   _getExistingEquivalentItem(event, item) {
     // Race needs special handling
     if (item.type === "race") return this.actor.race;
+
+    const originUuid = pf1.utils.internal.uniformUuid(item._stats.compendiumSource);
+    if (!originUuid) return null;
 
     /**
      * Existing items matching current item.
@@ -3675,7 +3678,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           return (
             it.name === item.name
             && it.subType === item.subType
-            && it._stats.compendiumSource === item._stats.compendiumSource
+            && it._stats.compendiumSource && pf1.utils.internal.uniformUuid(it._stats.compendiumSource) === originUuid
           );
         });
 
