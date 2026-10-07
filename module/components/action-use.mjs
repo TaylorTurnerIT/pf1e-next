@@ -223,6 +223,17 @@ export class ActionUse {
       config.manyShot = false;
     }
 
+    if (!pf1.config.physicalActionTypes.has(this.action.actionType)) {
+      config.piranhaStrike = false;
+      config.powerAttack = false;
+      config.deadlyAim = false;
+
+      config.haste = false;
+
+      config.manyshot = false;
+      config.rapidShot = false;
+    }
+
     if (this.item.system.capabilities?.canFinesse !== true) config.piranhaStrike = false;
     if (config.powerAttack && config.piranhaStrike) config.piranhaStrike = false;
 

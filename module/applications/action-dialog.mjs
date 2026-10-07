@@ -290,6 +290,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           if (this.action.isRanged) features[f].enabled = false;
           if (!this.action.hasDamage) features[f].enabled = false;
           break;
+        case "haste":
+          if (!pf1.config.physicalActionTypes.has(this.action.actionType))
+            features[f].enabled = false;
+          break;
       }
     }
 
@@ -318,6 +322,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       isRanged: action.isRanged,
       isThrown: this.action.actionType === "twak",
       isMelee: !action.isRanged,
+      isPhysicalAction: pf1.config.physicalActionTypes.has(action.actionType),
       isMeleeWeaponAttackAction: action.actionType === "mwak",
       isRangedWeaponAttackAction: action.isRanged && !action.isCombatManeuver,
       isAttack: item.type === "attack",
@@ -536,7 +541,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     // Feats
     const feats = context.flags.feats.entries;
 
-    if (context.isMeleeWeaponAttackAction) {
+    if (context.isMelee && context.hasDamage && context.isPhysicalAction) {
       if (features.powerAttack.enabled) {
         feats.push({
           id: "powerAttack",
@@ -557,8 +562,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       }
     }
 
-    if (context.isRangedWeaponAttackAction) {
-      if (features.deadlyAim.enabled) {
+    if (context.isRanged && context.isPhysicalAction) {
+      if (features.deadlyAim.enabled && context.hasDamage) {
         feats.push({
           id: "deadlyAim",
           label: "PF1.ChangeFlags.deadlyAim",

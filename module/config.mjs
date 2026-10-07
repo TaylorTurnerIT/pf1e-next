@@ -1194,6 +1194,11 @@ export const spellActionTypes = new Set(/** @type {const} */ (["rsak", "msak", "
  */
 export const rangedActionTypes = new Set(/** @type {const} */ (["rwak", "twak", "rsak", "rcman"]));
 
+/**
+ * Actions that are physical melee
+ */
+export const physicalActionTypes = new Set(/** @type {const} */ (["mwak", "rwak", "twak", "mcman", "rcman"]));
+
 /* -------------------------------------------- */
 
 /**
