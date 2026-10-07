@@ -1096,10 +1096,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       },
     };
 
-    let rollData;
-
     const getNotes = async (context, all = true) => {
-      const notes = await actor.getContextNotesParsed(context, { all, rollData, roll: false });
+      const notes = await actor.getContextNotesParsed(context, { all, rollData: lazy.rollData, roll: false });
       return notes.map((n) => n.text);
     };
 
@@ -1496,12 +1494,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         break;
       }
       case "implants": {
-        rollData = actor.getRollData();
-
         const cybertech = this.actor.itemTypes.implant.filter((i) => i.subType === "cybertech" && i.system.implanted);
         paths.push(
-          { path: "@abilities.int.total", value: rollData.abilities.int.total },
-          { path: "@abilities.con.total", value: rollData.abilities.con.total },
+          { path: "@abilities.int.total", value: lazy.rollData.abilities.int.total },
+          { path: "@abilities.con.total", value: lazy.rollData.abilities.con.total },
         );
         sources.push({
           untyped: true,
@@ -1513,13 +1509,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         break;
       }
       case "age-category":
-        rollData = actor.getRollData();
-
         paths.push(
           { path: "@traits.ageCategory.base", value: system.traits.ageCategory.base },
-          { path: "@ageCategory.value", value: rollData.ageCategory.value },
-          { path: "@ageCategory.physical", value: rollData.ageCategory.physical },
-          { path: "@ageCategory.mental", value: rollData.ageCategory.mental },
+          { path: "@ageCategory.value", value: system.ageCategory.value },
+          { path: "@ageCategory.physical", value: system.ageCategory.physical },
+          { path: "@ageCategory.mental", value: system.ageCategory.mental },
         );
         break;
       case "init": {
@@ -1836,13 +1830,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         break;
       }
       case "skill": {
-        rollData = actor.getRollData();
-
         const skillId = detail,
           skillParts = skillId.split(".", 2),
           mainId = skillParts.pop(),
           grouping = skillParts.pop(),
-          skill = this.actor.getSkillInfo(skillId, { rollData });
+          skill = this.actor.getSkillInfo(skillId, { rollData: lazy.rollData });
 
         header = `<code>${skillId}</code>`;
 
