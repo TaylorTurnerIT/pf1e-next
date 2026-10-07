@@ -171,7 +171,7 @@ export class SpellcastingSheetPF extends HandlebarsApplicationMixin(ItemSheetV2)
       const collator = pf1.utils.i18n.sortCollator;
       const allClasses = actor.itemTypes.class
         .map((cls) => ({ value: cls.system.tag, label: `${cls.name} (${cls.system.level})` }))
-        .sort(([_0, a], [_1, b]) => collator.compare(a.label, b.label));
+        .sort((a, b) => collator.compare(a.label, b.label));
       allClasses.unshift({ value: "_hd", label: `${_loc("PF1.HitDie.one")} (${actor.system.attributes?.hd?.total})` });
       context.choices.classes = allClasses;
     }
