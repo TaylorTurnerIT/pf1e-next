@@ -1511,9 +1511,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       case "age-category":
         paths.push(
           { path: "@traits.ageCategory.base", value: system.traits.ageCategory.base },
-          { path: "@ageCategory.value", value: system.ageCategory.value },
-          { path: "@ageCategory.physical", value: system.ageCategory.physical },
-          { path: "@ageCategory.mental", value: system.ageCategory.mental },
+          { path: "@ageCategory.value", value: lazy.rollData.ageCategory.value },
+          { path: "@ageCategory.physical", value: lazy.rollData.ageCategory.physical },
+          { path: "@ageCategory.mental", value: lazy.rollData.ageCategory.mental },
         );
         break;
       case "init": {

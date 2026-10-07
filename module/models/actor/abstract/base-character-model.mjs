@@ -3856,13 +3856,14 @@ export class BaseCharacterModel extends BaseActorModel {
     result.size = Math.clamp(result.traits.size.value, 0, pf1.utils.Size.max);
 
     // Set age category index
+    // TODO: Move to model data prep
     const ageCategories = Object.keys(pf1.config.ageCategories);
     const maxAgeOffset = ageCategories.length - 1;
-    const ageCategory = result.traits?.ageCategory;
+    const ageCategory = result.traits.ageCategory;
     result.ageCategory = {
-      value: Math.clamp(ageCategory?.value, 0, maxAgeOffset),
-      physical: Math.clamp(ageCategory?.physical, 0, maxAgeOffset),
-      mental: Math.clamp(ageCategory?.mental, 0, maxAgeOffset),
+      value: Math.clamp(ageCategory.value, 0, maxAgeOffset),
+      physical: Math.clamp(ageCategory.physical, 0, maxAgeOffset),
+      mental: Math.clamp(ageCategory.mental, 0, maxAgeOffset),
     };
 
     // Add spellcasting profile info
