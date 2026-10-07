@@ -111,7 +111,7 @@ export class ActionUse {
       dice: useOptions.dice,
       // Base action
       fullAttack: useOptions.fullAttack ?? true,
-      primaryAttack: useOptions.primaryAttack,
+      primaryAttack: useOptions.primaryAttack ?? this.action.naturalAttack.primary,
       damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
       skipAttacks: useOptions.skipAttacks ?? 0,
       held: useOptions.held ?? this.action._source.held,
@@ -432,8 +432,7 @@ export class ActionUse {
     }
 
     // Primary attack
-    if (config.primaryAttack != null)
-      foundry.utils.setProperty(rollData, "action.naturalAttack.primary", config.primaryAttack);
+    foundry.utils.setProperty(rollData, "action.naturalAttack.primary", config.primaryAttack);
 
     // Set held type
     const held = config.held || this.action.held || this.item.held || "1h";
@@ -493,7 +492,7 @@ export class ActionUse {
     }
 
     // Apply secondary attack penalties
-    if (rollData.item.subType === "natural" && rollData.action?.naturalAttack.primary === false) {
+    if (rollData.item.subType === "natural" && rollData.action.naturalAttack.primary === false) {
       const attackBonus
         = rollData.action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
       let damageMult = rollData.action.naturalAttack?.secondary?.damageMult ?? 0.5;
