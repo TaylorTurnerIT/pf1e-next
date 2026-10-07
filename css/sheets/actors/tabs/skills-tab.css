@@ -186,12 +186,17 @@
           --input-height: inherit;
         }
 
+        .document-controls,
         .controls {
           display: inline-flex;
           gap: 0 0.3em;
           margin: 0 0.3em;
 
           justify-content: flex-end;
+        }
+
+        .document-controls {
+          justify-content: flex-start;
         }
 
         .compendium-entry {
