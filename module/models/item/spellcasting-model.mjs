@@ -1071,6 +1071,14 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     return this.cantrips.enabled;
   }
 
+  get spellPreparationMode() {
+    foundry.utils.logCompatibilityWarning("spellcasting.spellPreparationMode is deprecated in favor of spellcasting.type", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.type;
+  }
+
   get usesSpellpoints() {
     return this.spellPoints.enabled;
   }
