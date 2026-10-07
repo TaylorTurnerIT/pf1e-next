@@ -3295,6 +3295,12 @@
         "DeleteProfile": "Delete Profile: {name}",
         "DeleteConfirm": "Are you sure you want to delete this profile?",
         "DeleteSideEffects": "This will also delete {count} spell(s).",
+        "RenameID": {
+          "Button": "Rename ID",
+          "Label": "New ID",
+          "Title": "Rename Profile ID: {name}",
+          "Hint": "This will also update spells for this profile to transition with the new name."
+        },
         "NoProfiles": "No spellcasting profiles."
       },
       "PointBuy": {

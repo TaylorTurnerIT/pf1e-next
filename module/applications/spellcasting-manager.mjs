@@ -19,11 +19,12 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
       minimizable: false,
     },
     position: {
-      width: 320,
+      width: 380,
     },
     actions: {
       createProfile: this._onCreateProfile,
       editProfile: this._onEditProfile,
+      renameProfile: this._onRenameProfile,
       deleteProfile: this._onDeleteProfile,
     },
     sheetConfig: false,
@@ -380,6 +381,82 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
     event.stopPropagation();
 
     this.actor.items.get(target.dataset.itemId).sheet.render(true);
+  }
+
+  /**
+   * Rename profile ID
+   *
+   * @private
+   * @this {SpellcastingManager}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onRenameProfile(event, target) {
+    const disallowed = new Set(this.actor.itemTypes.spellcasting.map((sc) => sc.system.identifier));
+
+    const { itemId } = target.dataset;
+    const profile = this.actor.items.get(itemId);
+    const oldId = profile.system.identifier;
+    disallowed.delete(oldId);
+
+    const idField = new pf1.models.fields.SlugField();
+
+    const newId = await foundry.applications.api.DialogV2.prompt({
+      window: {
+        title: _loc("PF1.Application.SpellcastingManager.RenameID.Title", { name: profile.name }),
+        icon: "fa-regular fa-id-card",
+      },
+      content: idField.toFormGroup({
+        label: _loc("PF1.Application.SpellcastingManager.RenameID.Label"),
+        hint: _loc("PF1.Application.SpellcastingManager.RenameID.Hint"),
+      }, {
+        name: "name",
+        value: oldId,
+        placeholder: oldId,
+        required: true,
+      }).outerHTML,
+      render: (event, app) => {
+        const form = app.window.content.querySelector("form");
+        const btn = [...form.elements].find((e) => e.tagName === "BUTTON");
+        form.addEventListener("change", () => {
+          const valid = form.reportValidity();
+          form.elements.name.value = idField.conform(form.elements.name.value);
+          btn.disabled = !valid;
+        });
+        // Aggressively conform new ID
+        form.elements.name.addEventListener("input", (event) => {
+          event.target.value = idField.conform(event.target.value);
+          btn.disabled = disallowed.has(event.target.value) || event.target.value.length === 0;
+        });
+      },
+      ok: {
+        callback: (event, button, app) => {
+          const form = app.window.content.querySelector("form");
+          const newId = idField.conform(form.elements.name.value);
+          if (disallowed.has(newId)) throw new Error(`New ID "${newId}" conflicts with existing ID(s); aborting submit!`);
+          return newId;
+        },
+      },
+      modal: true,
+    });
+
+    // Cancelled
+    if (!newId) return;
+    if (newId === oldId) return;
+
+    // Should be impossible due to earlier check, but sanity check just in case
+    if (disallowed.has(newId)) throw new Error(`New profile ID "${newId}" conflicts with existing ID(s); aborting!`);
+
+    const updates = this.actor.itemTypes.spell
+      .filter((s) => s.system.profile === oldId)
+      .map((s) => ({ _id: s.id, system: { profile: newId } }));
+
+    updates.unshift({
+      _id: profile.id,
+      system: { identifier: newId },
+    });
+
+    return this.actor.updateEmbeddedDocuments("Item", updates);
   }
 
   /**

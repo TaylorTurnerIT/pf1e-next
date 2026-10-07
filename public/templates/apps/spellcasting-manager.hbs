@@ -24,6 +24,11 @@
         <a data-action="editProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Edit.Verb">
           <i class="fa-solid fa-edit fa-fw" inert></i>
         </a>
+
+        <a data-action="renameProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Application.SpellcastingManager.RenameID.Button">
+          <i class="fa-regular fa-id-card"></i>
+        </a>
+
         <a data-action="deleteProfile" data-item-id="{{itemId}}" data-tooltip="PF1.Delete.Verb">
           <i class="fa-solid fa-trash fa-fw" inert></i>
         </a>
@@ -37,7 +42,7 @@
   <hr>
 
   <footer>
-    <a data-action="createProfile">
+    <a role="button" data-action="createProfile">
       <i class="fa-solid fa-plus fa-fw" inert></i>
       {{localize "PF1.Create.spellcasting.Verb"}}
     </a>
