@@ -1198,7 +1198,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    * @override
    */
   getRollData(options) {
-    const result = this.parent.actor?.getRollData(options) ?? {};
+    const result = { ...this.parent.actor?.getRollData(options) };
 
     this.augmentRollData(result);
 
