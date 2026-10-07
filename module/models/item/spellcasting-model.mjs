@@ -446,6 +446,16 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
           return this.spellPoints.enabled;
         },
       },
+
+      restoreFormula: {
+        get: () => {
+          foundry.utils.logCompatibilityWarning("spellcasting.spellPoints.restoreFormula is deprecated in favor of spellcasting.spellPoints.restore", {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          });
+          return this.spellPoints.restore;
+        },
+      },
     });
   }
 
@@ -1062,96 +1072,6 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
   }
 
   /**
-   * @deprecated - Use .classOffset instead
-   */
-  get autoSpellLevelCalculationFormula() {
-    foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevelCalculationFormula is deprecated in favor of spellcasting.classOffset", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-    return this.classOffset;
-  }
-
-  /**
-   * @deprecated - Use .scale instead
-   */
-  get casterType() {
-    foundry.utils.logCompatibilityWarning("spellcasting.casterType is deprecated in favor of spellcasting.scale", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-    return this.scale;
-  }
-
-  /**
-   * Alias to .cantrips.enabled
-   */
-  get hasCantrips() {
-    return this.cantrips.enabled;
-  }
-
-  /**
-   * @deprecated - Use .type instead
-   */
-  get spellPreparationMode() {
-    foundry.utils.logCompatibilityWarning("spellcasting.spellPreparationMode is deprecated in favor of spellcasting.type", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-    return this.type;
-  }
-
-  /**
-   * @deprecated - No replacment.
-   */
-  get inUse() {
-    foundry.utils.logCompatibilityWarning("spellcasting.inUse is deprecated with no replacement", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
-    });
-
-    return true;
-  }
-
-  /**
-   * Alias for .spellPoints.enabled
-   */
-  get usesSpellpoints() {
-    return this.spellPoints.enabled;
-  }
-
-  get isSchool() {
-    return this.kind !== "divine";
-  }
-
-  /**
-   * Casts per day table
-   *
-   * @returns {number[][]}
-   */
-  get castsTable() {
-    return pf1.config.casterProgression.castsPerDay[this.type]?.[this.scale] ?? null;
-  }
-
-  /**
-   * Prepared per day table
-   *
-   * @returns {number[][]}
-   */
-  get preparedTable() {
-    return pf1.config.casterProgression.spellsPreparedPerDay[this.type]?.[this.scale] ?? null;
-  }
-
-  /**
-   * Effective class level
-   *
-   * @returns {nubmer}
-   */
-  get classLevel() {
-    return this.cl.class;
-  }
-
-  /**
    * @param {pf1.documents.ItemPF<pf1.models.item.ClassModel> | object} cls - Class or its data
    * @param {Array<string>|Set<string>} existingIds - Existing profile IDs for ID generation
    * @returns {object} - Item data
@@ -1482,5 +1402,183 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     }
 
     return result;
+  }
+
+  /**
+   * @deprecated - Use .classOffset instead
+   */
+  get autoSpellLevelCalculationFormula() {
+    foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevelCalculationFormula is deprecated in favor of spellcasting.classOffset", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.classOffset;
+  }
+
+  /**
+   * @deprecated - Use .scale instead
+   */
+  get casterType() {
+    foundry.utils.logCompatibilityWarning("spellcasting.casterType is deprecated in favor of spellcasting.scale", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.scale;
+  }
+
+  /**
+   * Alias to .cantrips.enabled
+   */
+  get hasCantrips() {
+    return this.cantrips.enabled;
+  }
+
+  /**
+   * @deprecated - Use .type instead
+   */
+  get spellPreparationMode() {
+    foundry.utils.logCompatibilityWarning("spellcasting.spellPreparationMode is deprecated in favor of spellcasting.type", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.type;
+  }
+
+  /**
+   * @deprecated - No replacment.
+   */
+  get inUse() {
+    foundry.utils.logCompatibilityWarning("spellcasting.inUse is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return true;
+  }
+
+  /**
+   * Alias for .spellPoints.enabled
+   */
+  get usesSpellpoints() {
+    return this.spellPoints.enabled;
+  }
+
+  get isSchool() {
+    return this.kind !== "divine";
+  }
+
+  /**
+   * Casts per day table
+   *
+   * @returns {number[][]}
+   */
+  get castsTable() {
+    return pf1.config.casterProgression.castsPerDay[this.type]?.[this.scale] ?? null;
+  }
+
+  /**
+   * Prepared per day table
+   *
+   * @returns {number[][]}
+   */
+  get preparedTable() {
+    return pf1.config.casterProgression.spellsPreparedPerDay[this.type]?.[this.scale] ?? null;
+  }
+
+  /**
+   * Effective class level
+   *
+   * @returns {nubmer}
+   */
+  get classLevel() {
+    return this.cl.class;
+  }
+
+  /**
+   * @deprecated - Use .preparation.formula instead
+   */
+  get preparedAllOffsetFormula() {
+    foundry.utils.logCompatibilityWarning("spellcasting.preparedAllOffsetFormula is deprecated in favor of spellcasting.preparation.formula", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.preparation.formula;
+  }
+
+  /**
+   * @deprecated - Use .casts.formula instead
+   */
+  get castPerDayAllOffsetFormula() {
+    foundry.utils.logCompatibilityWarning("spellcasting.castPerDayAllOffsetFormula is deprecated in favor of spellcasting.casts.formula", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.casts.formula;
+  }
+
+  /**
+   * @deprecated - Use .asf.enabled instead
+   */
+  get arcaneSpellFailure() {
+    foundry.utils.logCompatibilityWarning("spellcasting.arcaneSpellFailure is deprecated in favor of spellcasting.asf.enabled", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.asf.enabled;
+  }
+
+  /**
+   * @deprecated - Use .slots.auto instead.
+   */
+  get autoSpellLevelCalculation() {
+    foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevelCalculation is deprecated in favor of spellcasting.slots.auto", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.slots.auto;
+  }
+
+  /**
+   * @deprecated - Use .slots.ability.auto instead.
+   */
+  get autoSpellLevels() {
+    foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevels is deprecated in favor of spellcasting.slots.ability.auto", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.slots.ability.auto;
+  }
+
+  /**
+   * @deprecated - Use .slots.ability.formula instead.
+   */
+  get spellSlotAbilityBonusFormula() {
+    foundry.utils.logCompatibilityWarning("spellcasting.spellSlotAbilityBonusFormula is deprecated in favor of spellcasting.slots.ability.formula", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.slots.ability.formula;
+  }
+
+  /**
+   * @deprecated - Use .slots.domain.formula instead.
+   */
+  get domainSlotValue() {
+    foundry.utils.logCompatibilityWarning("spellcasting.domainSlotValue is deprecated in favor of spellcasting.slots.domain.formula", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.slots.domain.formula;
+  }
+
+  /**
+   * @deprecated - Use .dc.formula instead.
+   */
+  get baseDCFormula() {
+    foundry.utils.logCompatibilityWarning("spellcasting.baseDCFormula is deprecated in favor of spellcasting.dc.formula", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.dc.formula;
   }
 }
