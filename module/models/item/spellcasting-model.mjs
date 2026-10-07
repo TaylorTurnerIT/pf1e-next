@@ -241,7 +241,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
           formula: source.baseDCFormula === "10 + @sl + @ablMod" ? undefined : source.baseDCFormula,
         },
         spellPoints: {
-          enabled: source.spellPoints?.enabled ?? false,
+          enabled: source.spellPoints?.useSystem ?? false,
           offset: 0, // BUG: Can not reliably convert value to offset
           maxFormula: source.spellPoints?.maxFormula,
           restore: source.spellPoints?.restoreFormula,
@@ -434,6 +434,19 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
         },
       });
     }
+
+    Object.defineProperties(this.spellPoints, {
+      useSystem: {
+        get: () => {
+          foundry.utils.logCompatibilityWarning("spellcasting.spellPoints.useSystem is deprecated in favor of spellcasting.spellPoints.enabled", {
+            since: "PF1 vNEXT",
+            until: "PF1 vNEXT+1",
+          });
+
+          return this.spellPoints.enabled;
+        },
+      },
+    });
   }
 
   /** @type {boolean} */
@@ -1049,14 +1062,14 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
   }
 
   /**
-   * @deprecated - Use .type instead
+   * @deprecated - Use .classOffset instead
    */
-  get mode() {
-    foundry.utils.logCompatibilityWarning("spellcasting.mode is deprecated in favor of spellcasting.type", {
+  get autoSpellLevelCalculationFormula() {
+    foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevelCalculationFormula is deprecated in favor of spellcasting.classOffset", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
     });
-    return this.type;
+    return this.classOffset;
   }
 
   /**
@@ -1070,10 +1083,16 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     return this.scale;
   }
 
+  /**
+   * Alias to .cantrips.enabled
+   */
   get hasCantrips() {
     return this.cantrips.enabled;
   }
 
+  /**
+   * @deprecated - Use .type instead
+   */
   get spellPreparationMode() {
     foundry.utils.logCompatibilityWarning("spellcasting.spellPreparationMode is deprecated in favor of spellcasting.type", {
       since: "PF1 vNEXT",
@@ -1082,6 +1101,21 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     return this.type;
   }
 
+  /**
+   * @deprecated - No replacment.
+   */
+  get inUse() {
+    foundry.utils.logCompatibilityWarning("spellcasting.inUse is deprecated with no replacement", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    return true;
+  }
+
+  /**
+   * Alias for .spellPoints.enabled
+   */
   get usesSpellpoints() {
     return this.spellPoints.enabled;
   }

@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ Spellcasting entry `.spells.spell#` is now in `.levels.#`, `autoSpellLevelCalculationFormula` is now `classOffset`, `casterType` is now `scale`, `spellPreparationMode` is now `type`, and many others."
+}
