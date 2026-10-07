@@ -193,6 +193,10 @@
           margin: 0 0.3em;
 
           justify-content: flex-end;
+
+          .skill-create {
+            white-space: nowrap;
+          }
         }
 
         .document-controls {
@@ -323,16 +327,10 @@
         }
       }
 
-      /* Special case */
-      .sub-skill-marker,
-      .parent-skill-marker,
-      .control.skill-create {
-        width: 1rem;
+      .sub-skill-marker {
+        width: 0.75rem;
         text-align: center;
-      }
-
-      .sub-skill-marker,
-      .parent-skill-marker {
+        font-style: normal;
         color: var(--color-text-subtle);
       }
     }

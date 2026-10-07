@@ -2,21 +2,8 @@
   data-skill="{{system.fullIdentifier}}" {{#if system.grouping}}data-grouping="{{system.grouping}}"{{/if}}>
   <div class="skill-entry stripe {{css}}">
     <div class="skill-name" {{#if system.identifier}}data-tooltip-extended="skill.{{system.fullIdentifier}}"{{/if}}>
-      {{#if system.subskills}}
-        {{#if @root.play}}
-          {{#if children}}
-          <span class="parent-skill-marker with-entries">🞊</span>
-          {{else}}
-          <span class="parent-skill-marker empty">○</span>
-          {{/if}}
-        {{else}}
-          <a class="control skill-create {{#if @root.play}}disabled{{/if}}"
-            {{#if @root.edit}}data-action="createSkill" data-grouping="{{system.identifier}}" data-set="{{set}}" data-tooltip="PF1.Skill.Add"{{/if}}>
-            <i class="fa-solid fa-plus" inert></i>
-          </a>
-        {{/if}}
-      {{else if grouping}}
-        <span class="sub-skill-marker">•</span>
+      {{#if grouping}}
+        <span class="sub-skill-marker">{{#if @last}}└{{else}}├{{/if}}</span>
       {{/if}}
 
       <label>{{item.name}}</label>
@@ -29,6 +16,15 @@
     </div>
 
     <div class="controls">
+    {{#if (and system.subskills @root.edit)}}
+      <a class="control skill-create" data-action="createSkill" data-grouping="{{system.identifier}}" data-set="{{set}}">
+        <i class="fa-solid fa-plus" inert></i>
+        {{localize "PF1.Skill.AddSub"}}
+      </a>
+    {{/if}}
+
+
+
       {{#if system.reference}}
       <a class="compendium-entry" data-action="journal" data-uuid="{{system.reference}}">
         <i class="fa-solid fa-book fa-fw" inert></i>

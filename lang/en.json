@@ -3882,6 +3882,7 @@
       "many": "Skills",
       "FullIdentifier": "Full Identifier",
       "Add": "Add Skill",
+      "AddSub": "Add Subskill",
       "BGUsed": "BG Used",
       "BGRanks": "BG Skill Ranks",
       "Rank": {
