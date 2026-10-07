@@ -3271,7 +3271,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       itemLoop: for (const item of section.items) {
         if (item.type !== "spell") continue;
 
-        if (section.filters.prepared && item.maxCharges <= 0) {
+        if (section.filters.prepared && item.system.maxCharges <= 0) {
           continue;
         }
 
