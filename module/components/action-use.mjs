@@ -322,6 +322,15 @@ export class ActionUse {
       return pf1.const.ACTION_ERRORS.DISABLED;
     }
 
+    if (this.item.type === "spell" && !this.action.alwaysUsable) {
+      /** @type {pf1.models.item.SpellModel} */
+      const spell = this.item.system;
+      if (spell.preparation.max === 0) {
+        ui.notifications.warn("PF1.Error.InsufficientPreparation", { format: { name: this.item.name } });
+        return pf1.const.ACTION_ERRORS.NOT_PREPARED;
+      }
+    }
+
     // Cost override set to 0 or to increase charges/quantity
     if (this.shared.cost !== null && this.shared.cost <= 0) return 0;
 
@@ -874,7 +883,7 @@ export class ActionUse {
       const uses = this.item.charges;
       if (isSpell) {
         const profile = this.item.system.getProfile()?.system;
-        if (profile?.spontaneous && !this.item.system.preparation?.value) {
+        if (profile?.spontaneous && !this.item.system.preparation.value) {
           cost = Infinity;
         }
       }

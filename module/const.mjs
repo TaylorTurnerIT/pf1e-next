@@ -183,6 +183,7 @@ export const ACTION_ERRORS = Object.freeze({
   MISSING_AMMO: 5,
   INSUFFICIENT_AMMO: 6,
   DISALLOWED_ACTION_TYPE: 7,
+  NOT_PREPARED: 8,
 });
 
 /**
