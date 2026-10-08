@@ -2,27 +2,6 @@ import { RollPF } from "../../dice/roll.mjs";
 import { ActionItemModel } from "./abstract/action-item-model.mjs";
 
 /**
- * Validates key to be slug-like
- *
- * @param {string} key
- * @returns {string}
- */
-function isSlug(key) {
-  return pf1.utils.createTag(key, { camelCase: true }) === key;
-}
-
-/**
- * Validates key to be a slug
- *
- * @param {string} key
- */
-function validateSlug(key) {
-  if (!isSlug(key)) {
-    throw new Error("Class ID must be a basic slug");
-  }
-}
-
-/**
  * Validates key to be safe alphanumerical
  *
  * @param {string} key
@@ -526,13 +505,33 @@ export class SpellModel extends ActionItemModel {
 
   /**
    * @inheritDoc
+   * @todo - Split this to another function that gives more feedback on what the problem is.
    * @remarks
    * Checks for at-will and preparation status.
    */
   get canUse() {
     if (this.atWill) return true;
 
-    return (this.preparation.value ?? 0) > 0;
+    // Fail if the spell is not marked as prepared or known
+    if (this.preparation.max === 0)
+      return false;
+
+    const profile = this.getProfile()?.system;
+    if (!profile) return false;
+
+    // Spell points
+    if (profile.spellPoints.enabled) {
+      // Can not test against available spell points without knowing the cost
+      return true;
+    }
+    // Spontaneous
+    else if (profile.spontaneous) {
+      // Can not check cats without knowing cost
+      return true;
+    }
+
+    // Prepared and any other scenarios
+    return this.preparation.value > 0;
   }
 
   /**

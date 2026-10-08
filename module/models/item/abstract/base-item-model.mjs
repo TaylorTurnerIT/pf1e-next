@@ -1208,7 +1208,12 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   // GETTERS
 
   /**
-   * Is this item usable at base level, disregarding per-action details.
+   * Is this item usable at base level, disregarding per-action details (such as `alwaysUsable`).
+   *
+   * The item may still fail to be able to be used, but this is only giving an easy check if there's even any point to try.
+   *
+   * @remarks
+   * - `action.alwaysUsable` easily overrides what this says.
    *
    * @type {boolean}
    */
