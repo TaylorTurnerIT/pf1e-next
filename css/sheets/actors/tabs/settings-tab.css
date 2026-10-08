@@ -17,12 +17,13 @@
     flex-flow: row wrap;
     gap: 0.5rem;
 
-    h2 {
-      flex: 1 100%;
-    }
-
     button {
       flex: 1;
+      white-space: nowrap;
+    }
+
+    h2 {
+      flex: 1 100%;
     }
   }
 
@@ -93,6 +94,14 @@
           background-color: var(--color-cool-4);
         }
       }
+    }
+  }
+}
+
+@supports (flex-wrap: balance) {
+  .pf1.sheet.actor .tab.settings {
+    .utility-functions {
+      flex-wrap: balance;
     }
   }
 }
