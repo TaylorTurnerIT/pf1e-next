@@ -304,6 +304,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       };
     }
 
+    context.traits = {};
+
     return context;
   }
 
@@ -321,6 +323,17 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     context = await super._preparePartContext(partId, context, options);
 
     switch (partId) {
+      case "summary":
+        for (const key of ["creatureTypes", "creatureSubtypes"]) {
+          /** @type {pf1.components.Trait} */
+          const trait = context.system.traits[key];
+          if (!trait || trait.empty) {
+            context.traits[key] = { cssClass: "inactive" };
+            continue;
+          }
+          context.traits[key] ??= trait.clone({ sheet: true });
+        }
+        break;
       case "combat":
         this._prepareCombat(context);
         break;
@@ -418,10 +431,9 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     // Traits
     context.labels.senses = this._prepareSenseLabels();
     context.labels.anySenses = !foundry.utils.isEmpty(context.labels.senses);
-    context.traits = {
-      dr: pf1.utils.internal.parseResistances(this.actor.system.traits?.dr, "dr"),
-      eres: pf1.utils.internal.parseResistances(this.actor.system.traits?.eres, "eres"),
-    };
+
+    context.traits.dr = pf1.utils.internal.parseResistances(this.actor.system.traits?.dr, "dr");
+    context.traits.eres = pf1.utils.internal.parseResistances(this.actor.system.traits?.eres, "eres");
 
     for (const key of pf1.const.traitKeys) {
       /** @type {pf1.components.Trait} */
@@ -431,7 +443,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         continue;
       }
 
-      context.traits[key] = trait.clone({ sheet: true });
+      context.traits[key] ??= trait.clone({ sheet: true });
     }
   }
 
