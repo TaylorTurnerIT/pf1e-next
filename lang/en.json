@@ -4148,7 +4148,6 @@
     },
     "CreatureType": {
       "one": "Creature Type",
-      "000oneDuplicate000deleteMe": "Creature Type",
       "many": "Creature Types"
     },
     "Inventory": {
