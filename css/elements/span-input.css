@@ -8,7 +8,9 @@
     min-width: 20px;
     width: calc(100% - 2px);
     cursor: text;
-    min-height: 1em;
+
+    min-height: var(--input-height);
+    line-height: var(--input-height);
 
     &.readonly {
       cursor: initial;
