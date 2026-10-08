@@ -1,7 +1,8 @@
 import * as _items from "./item-migration.mjs";
 import * as _aes from "./ae-migration.mjs";
 import { contextMarker, setMigratedVersion, clearEmptyValues } from "./migration-utils.mjs";
-import { SHEET_RENAMES, OLD_SKILL_DATA } from "./migration-data.mjs";
+import * as migrationData from "./migration-data.mjs";
+import * as commonMigration from "./common-migration.mjs";
 
 /**
  * Migrate singular actor document.
@@ -97,7 +98,9 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   _migrateFlags(actorData, updateData);
 
   _migrateSheetSelection(actorData, updateData);
-  _migrateSensesFromToken(actor, updateData);
+  _migrateSensesFromToken(actorData, updateData);
+
+  _migrateLanguages(actorData, updateData);
 
   // Migrate Owned Items
   const itemOps = [];
@@ -296,7 +299,7 @@ function _createItemFromSkill(actor, skillId, skill, parent) {
       acp: info.acp,
       rt: info.rt,
       sets: [info.background ? "background" : "adventure"],
-      custom: info.custom || !(skillId in OLD_SKILL_DATA),
+      custom: info.custom || !(skillId in migrationData.OLD_SKILL_DATA),
       subskills: info.subskills,
     },
   };
@@ -305,7 +308,7 @@ function _createItemFromSkill(actor, skillId, skill, parent) {
 }
 
 function _reconstructOldSkill(id, skill, parent) {
-  const info = OLD_SKILL_DATA[id];
+  const info = migrationData.OLD_SKILL_DATA[id];
 
   return {
     id,
@@ -554,7 +557,7 @@ function _migrateSheetSelection(actorData, updateData) {
   const [scope, sheetName] = forcedSheet.split(".", 2);
   if (scope !== "pf1") return;
 
-  const newName = SHEET_RENAMES[sheetName];
+  const newName = migrationData.SHEET_RENAMES[sheetName];
   if (!newName) return;
 
   foundry.utils.setProperty(updateData, "flags.core.sheetClass", `pf1.${newName}`);
@@ -594,11 +597,11 @@ async function _migrateActiveEffects(actor, actorData) {
 /**
  * Migrate sense data in token into actor
  *
- * @param {pf1.documents.ActorPF} actor
+ * @param {object} actorData
  * @param {object} actorUpdate
  */
-function _migrateSensesFromToken(actor, actorUpdate) {
-  const token = actor.prototypeToken;
+function _migrateSensesFromToken(actorData, actorUpdate) {
+  const token = actorData.prototypeToken;
 
   const flags = token.flags?.pf1;
   if (!flags) return;
@@ -618,5 +621,22 @@ function _migrateSensesFromToken(actor, actorUpdate) {
   if (llvBright !== undefined) {
     foundry.utils.setProperty(actorUpdate, "system.traits.senses.ll.multiplier.bright", llvBright);
     foundry.utils.setProperty(actorUpdate, "prototypeToken.flags.pf1.lowLightVisionMultiplierBright", _del);
+  }
+}
+
+/**
+ * @param actorData
+ * @param updateData
+ * @since PF1 vNEXT
+ */
+function _migrateLanguages(actorData, updateData) {
+  if (!["character", "npc"].includes(actorData.type)) return;
+
+  const langs = actorData.system.traits?.languages;
+
+  const newLangs = commonMigration._migrateLanguages(langs);
+
+  if (newLangs?.length) {
+    foundry.utils.setProperty(updateData, "system.traits.languages", [...new Set(newLangs)]);
   }
 }

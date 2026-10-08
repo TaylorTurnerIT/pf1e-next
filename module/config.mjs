@@ -3577,7 +3577,6 @@ export const languages = /** @type {const} */ ({
   cyclops: "PF1.Language.cyclops",
   dark: "PF1.Language.dark",
   draconic: "PF1.Language.draconic",
-  drowsign: "PF1.Language.drowsign",
   druidic: "PF1.Language.druidic",
   dtang: "PF1.Language.dtang",
   dwarven: "PF1.Language.dwarven",
@@ -3622,7 +3621,7 @@ export const languages = /** @type {const} */ ({
   protean: "PF1.Language.protean",
   reptoid: "PF1.Language.reptoid",
   rougarou: "PF1.Language.rougarou",
-  sakvroth: "PF1.Language.sakvroth",
+  sakvroth: "PF1.Language.sakvroth", // a.k.a. drow sign language
   samsaran: "PF1.Language.samsaran",
   sasquatch: "PF1.Language.sasquatch",
   senzar: "PF1.Language.senzar",

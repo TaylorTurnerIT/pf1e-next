@@ -1,6 +1,7 @@
 import { contextMarker, setMigratedVersion } from "./migration-utils.mjs";
-import { materialChanges, OLD_SKILL_DATA } from "./migration-data.mjs";
+import { materialChanges } from "./migration-data.mjs";
 import * as _action from "./action-migration.mjs";
+import * as commonMigration from "./common-migration.mjs";
 
 /**
  * Migrate singular item document.
@@ -136,6 +137,7 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   _migrateProficiencies(itemData, systemUpdate);
   _migrateSkillJournals(itemData, systemUpdate);
   if (legacy) _migrateLegacyIds(itemData, systemUpdate);
+  _migrateLanguages(itemData, systemUpdate);
 
   if (item.type === "loot" && item.system.subType === "ammo") {
     _migrateLootToAmmo(itemData, updateData, systemUpdate);
@@ -835,5 +837,20 @@ function _migrateLootToAmmo(itemData, updateData, systemUpdate) {
   if (abundant !== undefined) {
     systemUpdate.abundant ??= abundant;
     foundry.utils.setProperty(updateData, "flags.pf1.abundant", _del);
+  }
+}
+
+/**
+ * @param item
+ * @param systemUpdate
+ * @since PF1 vNEXT
+ */
+function _migrateLanguages(item, systemUpdate) {
+  const langs = item.system.languages;
+
+  const newLangs = commonMigration._migrateLanguages(langs);
+
+  if (newLangs?.length) {
+    foundry.utils.setProperty(systemUpdate, "languages", [...new Set(newLangs)]);
   }
 }
