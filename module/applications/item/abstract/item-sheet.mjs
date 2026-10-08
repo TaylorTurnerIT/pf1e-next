@@ -2304,10 +2304,17 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onMigrate(event, target) {
     this._toggleDisabled(true);
 
-    // TODO: Prompt for Legacy ID conversion
-    await pf1.migrations.item.migrate(this.item, { prune: true, fast: false });
+    let updates;
+    try {
+      // TODO: Prompt for Legacy ID conversion
+      updates = await pf1.migrations.item.migrate(this.item, { prune: true, fast: false });
 
-    ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
+      ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
+    }
+    finally {
+      // No updates, sheet won't refresh on its own
+      if (!updates) this._toggleDisabled(false);
+    }
   }
 
   /**

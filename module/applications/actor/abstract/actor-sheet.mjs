@@ -62,6 +62,17 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     window: {
       icon: "fa-solid fa-person",
       resizable: true,
+      controls: [
+        {
+          icon: "fa-solid fa-screwdriver-wrench",
+          label: "PF1.Migration.Verb",
+          action: "migrate",
+          visible: function () {
+            return this.isEditable;
+          },
+          ownership: "OWNER",
+        },
+      ],
     },
     position: {
       //
@@ -3441,11 +3452,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {PointerEvent} event   The click event which originated the selection
    * @param {HTMLElement} target
    */
-  static _onMigrate(event, target) {
-    event.preventDefault();
-    target.disabled = true;
+  static async _onMigrate(event, target) {
+    this._toggleDisabled(true);
 
-    pf1.migrations.actor.migrate(this.document);
+    // TODO: Prompt for Legacy ID conversion
+
+    let updates;
+    try {
+      updates = await pf1.migrations.actor.migrate(this.document, { prune: true, fast: false });
+
+      ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
+    }
+    finally {
+      // No updates, sheet won't refresh on its own
+      if (!updates) this._toggleDisabled(false);
+    }
   }
 
   /**
