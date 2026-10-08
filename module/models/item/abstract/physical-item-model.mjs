@@ -1320,7 +1320,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
     if (this.isBroken) {
       const commonTags = result.properties.find((p) => p.id === "common");
-      commonTags.push({ text: _loc("PF1.Broken") });
+      commonTags.value.push({ text: _loc("PF1.Broken") });
     }
 
     return result;
