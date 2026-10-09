@@ -56,6 +56,16 @@
     }
   }
 
+  .skill-cs,
+  .skill-acp,
+  .skill-rt {
+    &.faded {
+      abbr {
+        color: var(--color-text-subtle);
+      }
+    }
+  }
+
   .faded {
     color: var(--color-text-subtle);
   }
