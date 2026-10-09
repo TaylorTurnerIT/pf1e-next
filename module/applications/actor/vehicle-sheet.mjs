@@ -172,10 +172,19 @@ export class VehicleSheetPF extends ActorSheetPF {
         context.driver = this._computeDriverData(context.system.driver.uuid, context.system.driver.skill);
         context.driver.driverSkill = context.system.driver.skill;
         if (!context.driver.uuid) {
-          context.driver.skills = pf1.utils.deepClone(context.config.skills);
-          if (context.driver.driverSkill && !context.driver.skills[context.driver.driverSkill]) {
-            context.driver.skills[context.driver.driverSkill] = context.driver.driverSkill;
+          const skills = pf1.utils.getSkills();
+
+          const collator = pf1.utils.i18n.sortCollator;
+          context.driver.skills = Object.entries(skills)
+            .filter(([_, info]) => info.extra !== true)
+            .map(([skid, { fullName }]) => ({ value: skid, label: fullName }))
+            .sort((a, b) => collator.compare(a.label, b.label));
+
+          // Add stub selected driver skill if it's missing from known skills
+          if (context.driver.driverSkill && !(context.driver.driverSkill in skills)) {
+            context.driver.skills.unshift({ value: context.driver.driverSkill, label: context.driver.driverSkill });
           }
+
           context.driver.skillBonus = 0;
         }
 
