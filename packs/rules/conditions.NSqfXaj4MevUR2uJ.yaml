@@ -516,9 +516,9 @@ pages:
         Uncanny Dodge class ability.</p><p>Characters with Uncanny Dodge retain
         their <em>Dexterity</em> bonus to their <em>AC</em> and can make attacks
         of opportunity before they have acted in the first round of
-        combat.</p><blockquote><p>Editor's Note: <em>reference from immediate
-        action rules: You cannot take immediate actions while
-        flat-footed.</em></p></blockquote>
+        combat.</p><blockquote><p>Rules Reminder</p><p>"You also cannot use an
+        immediate action if you are flat-footed."</p><p>–
+        @Source[CRB;pages=189]</p></blockquote>
       format: 1
     title:
       level: 1
@@ -1046,13 +1046,13 @@ pages:
     name: Hovering
     sort: 3693750
     text:
-      content: >-
-        <blockquote><p>Editor's Note: Not a proper condition, but behaves like
-        one. Does NOT refer to hovering rules of flying.</p><p>This is for
-        non-flight hovering effects that separate you from the ground (such as
-        for interaction with tremorsense and pressure plates), but doesn't grant
-        true flight. Meant for things like Lure of the Heavens ability of
-        Heavens Oracle mystery.</p><p></p></blockquote>
+      content: |-
+        <blockquote>
+            <h4>Implementation Notes</h4>
+            <p>Not a proper condition, but behaves like one. Does NOT refer to hovering rules of flying.</p>
+            <p>This is for non-flight hovering effects that separate you from the ground (such as for interaction with tremorsense and pressure plates), but doesn't grant true flight. Meant for things like Lure of the Heavens ability of Heavens Oracle mystery.</p>
+            <p></p>
+        </blockquote>
       format: 1
     title:
       level: 1
@@ -1068,7 +1068,7 @@ pages:
     sort: 3687500
     text:
       content: >-
-        <blockquote><p>Editor's Note: See the
+        <blockquote><h4>Implementation Notes</h4><p>See the
         @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.iH69GIwm8BjecrPN]{Fly}
         skill for details on flight.</p><p>Environmental rules for weather also
         affect this greatly. And many spells and abilities interact with flying
@@ -1088,9 +1088,9 @@ pages:
     sort: 3700000
     text:
       content: >-
-        <blockquote><p>Editor's Note: Sleeping is not a proper per-rules
-        condition but behaves as one. The rules relating to it are scattered
-        around with no singular reference.</p><p>For example,
+        <blockquote><h4>Implementation Notes</h4><p>Sleeping is not a proper
+        per-rules condition but behaves as one. The rules relating to it are
+        scattered around with no singular reference.</p><p>For example,
         @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.2h6hz5AkTDxKPFxr]{Perception}
         skill implies you can wake up from sleeping with successful check with
         some penalties. Without waking, the perception check would have no
@@ -1110,8 +1110,8 @@ pages:
     sort: 4100000
     text:
       content: >-
-        <blockquote><p>Editor's Note: Not a true condition, but the act of
-        climbing causes various condition-like effects.</p><p>See
+        <blockquote><h4>Implementation Notes</h4><p>Not a true condition, but
+        the act of climbing causes various condition-like effects.</p><p>See
         @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.xhmDhOXuBbfVcD0Q]{Swimming}
         skill for details.</p></blockquote>
       format: 1
@@ -1129,9 +1129,9 @@ pages:
     sort: 3650000
     text:
       content: >-
-        <blockquote><p>Editor's Note: Paizo has not provided proper rules for
-        burrowing, but burrowing state functions in condition-like
-        manner.</p></blockquote>
+        <blockquote><h4>Implementation Notes</h4><p>Paizo has not provided
+        proper rules for burrowing, but burrowing state functions in
+        condition-like manner.</p></blockquote>
       format: 1
     title:
       level: 1
@@ -1147,8 +1147,8 @@ pages:
     sort: 3675000
     text:
       content: >-
-        <blockquote><p>Editor's Note: Not a true condition, but the act of
-        climbing causes various condition-like effects.</p><p>See
+        <blockquote><h4>Implementation Notes</h4><p>Not a true condition, but
+        the act of climbing causes various condition-like effects.</p><p>See
         @UUID[Compendium.pf1.rules.JournalEntry.x175kVqUfLGPt8tC.JournalEntryPage.ZAwjVOTwsBpZRgw4]{Climbing}
         skill for details.</p></blockquote>
       format: 1
