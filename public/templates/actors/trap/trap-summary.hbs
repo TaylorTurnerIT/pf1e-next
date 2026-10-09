@@ -78,10 +78,12 @@
           <select name="system.trigger.type" data-tooltip="PF1.Trap.Tooltips.Trigger.Type" class="live" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.traps.trigger selected=system.trigger.type blank=(localize "PF1.None")}}
           </select>
+          {{#if (eq system.trigger.type "visual")}}
           <select name="system.trigger.vision" data-tooltip="PF1.Trap.Tooltips.Vision"
             class="live" {{disabled (or @root.play (ne system.trigger.type "visual"))}}>
-            {{selectOptions @root.config.traps.vision selected=system.trigger.vision blank=(localize "PF1.None")}}
+            {{selectOptions @root.config.traps.vision selected=system.trigger.vision blank=(localize "PF1.Normal")}}
           </select>
+          {{/if}}
 
           <input class="formula select-on-click" type="text" name="system.trigger.value"
             value="{{system.trigger.value}}" placeholder="{{localize "PF1.Formula"}}"
