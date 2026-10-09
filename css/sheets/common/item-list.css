@@ -78,6 +78,8 @@
   }
 
   .item-list {
+    --pf1-text-broken: var(--pf1-dull-red);
+
     .item-list-header,
     .item {
       align-items: stretch;
@@ -175,7 +177,7 @@
       &.broken {
         .item-name {
           h4 {
-            color: var(--pf1-rust);
+            color: var(--pf1-text-broken);
           }
         }
       }
@@ -435,6 +437,10 @@
 
       .item-list .item {
         border-color: transparent;
+      }
+
+      .item-list {
+        --pf1-text-broken: var(--pf1-dull-red);
       }
     }
   }
