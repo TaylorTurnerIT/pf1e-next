@@ -107,6 +107,9 @@ export class HauntSheetPF extends ActorSheetPF {
     context.userValues = {};
     context.choices.templateTypes = pf1.utils.internal.getTemplateTypes();
 
+    // Hide reset formula with certain reset units
+    context.canHaveResetFormula = !["", undefined, "inst", "seeText", "spec", "perm"].includes(this.document.system.details.reset.units);
+
     return context;
   }
 

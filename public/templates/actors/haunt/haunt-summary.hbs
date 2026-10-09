@@ -134,9 +134,11 @@
       <div class="info-box reset">
         <h5>{{localize "PF1.Reset"}}</h5>
         <div class="flexrow">
+          {{#if canHaveResetFormula}}
           <input class="{{#if (eq system.details.reset.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.details.reset.value" value="{{system.details.reset.value}}" placeholder="{{localize "PF1.Formula"}}">
+          {{/if}}
           <select name="system.details.reset.units" class="live" {{disabled (not @root.edit)}}>
-            {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=""}}
+            {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=(localize "PF1.NonApplicable")}}
           </select>
         </div>
       </div>
