@@ -1299,6 +1299,9 @@ export const implantTypes = /** @type {const} */ ({
  * The slots implants can occupy.
  */
 export const implantSlots = /** @type {const} */ ({
+  /**
+   * Cybertech
+   */
   cybertech: {
     none: "PF1.Cybertech.Slots.none",
     arm: "PF1.Cybertech.Slots.arm",
@@ -1309,6 +1312,7 @@ export const implantSlots = /** @type {const} */ ({
     head: "PF1.Cybertech.Slots.head",
     legs: "PF1.Cybertech.Slots.legs",
   },
+  // TODO: Grafts, tattoos, etc.
 });
 
 /**
@@ -1427,8 +1431,8 @@ export const attackTypes = /** @type {const} */ ({
   natural: "PF1.Subtypes.Item.attack.natural.one",
   ability: "PF1.Subtypes.Item.attack.ability.one",
   racialAbility: "PF1.Subtypes.Item.attack.racialAbility.one",
-  item: "PF1.Item",
-  misc: "PF1.Misc.Label",
+  item: "PF1.Subtypes.Item.attack.item.one",
+  misc: "PF1.Subtypes.Item.attack.misc.one",
 });
 
 /**
@@ -1439,18 +1443,21 @@ export const featTypes = /** @type {const} */ ({
   classFeat: "PF1.Subtypes.Item.feat.classFeat.one",
   trait: "PF1.Subtypes.Item.feat.trait.one",
   racial: "PF1.Subtypes.Item.feat.racial.one",
-  misc: "PF1.Misc.Label",
+  misc: "PF1.Subtypes.Item.feat.misc.one",
   template: "PF1.Subtypes.Item.feat.template.one",
 });
 
 /**
  * Feature Types, plurals
+ *
+ * @deprecated - No replacement
  */
 export const featTypesPlurals = /** @type {const} */ ({
   feat: "PF1.Subtypes.Item.feat.feat.many",
   classFeat: "PF1.Subtypes.Item.feat.classFeat.many",
   trait: "PF1.Subtypes.Item.feat.trait.many",
   racial: "PF1.Subtypes.Item.feat.racial.many",
+  misc: "PF1.Subtypes.Item.feat.misc.many",
   template: "PF1.Subtypes.Item.feat.template.many",
 });
 
