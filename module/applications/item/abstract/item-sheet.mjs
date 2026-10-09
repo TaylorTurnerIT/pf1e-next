@@ -2222,7 +2222,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
       const choices = pf1.utils.getSkills(this.actor);
       for (const [id, info] of Object.entries(choices)) {
-        if (actor && info.actor === false) continue; // Skip extra entries
+        // Skip extra entries
+        if (actor && info.actor === false) continue;
+        if (!import.meta.env.DEV) {
+          if (info.extra) continue;
+        }
 
         options.choices.push({
           ...info,
