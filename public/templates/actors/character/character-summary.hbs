@@ -268,7 +268,7 @@
 
     <ol>
       {{#each quickActions}}
-      <li class="item draggable {{#if @root.edit}}disabled{{/if}}" data-action="useQuickItem"
+      <li class="item draggable {{#if @root.edit}}disabled{{/if}}" {{#if @root.play}}data-action="useQuickItem"{{/if}}
         data-item-id="{{id}}" data-type="{{type}}" data-tooltip aria-label="{{name}}">
         <img src="{{img}}" inert>
 
