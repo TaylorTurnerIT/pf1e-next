@@ -83,6 +83,8 @@ export class ClassSheetPF extends ItemSheetPF {
     const item = this.item;
     const system = item.system;
 
+    context.startingClass = ["base", "npc"].includes(item.subType);
+
     context.isClass = true;
 
     // Add spellcasting configuration

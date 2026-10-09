@@ -512,6 +512,8 @@ export class ClassModel extends BaseItemModel {
     const context = await super._getDescriptionData({ rollData, isolated });
     rollData ||= context.rollData;
 
+    const isStartingClass = ["base", "npc"].includes(this.subType);
+
     // Hit Die / Health
     context.isMythic = this.subType === "mythic";
     if (context.isMythic) context.health = this.hd;
@@ -541,7 +543,7 @@ export class ClassModel extends BaseItemModel {
     context.classSkills.sort((a, b) => collator.compare(a.label, b.label));
 
     // Wealth
-    if (this.wealth) {
+    if (this.wealth && isStartingClass) {
       const minWealth = RollPF.safeRollSync(this.wealth, rollData, undefined, undefined, { minimize: true }).total;
       const maxWealth = RollPF.safeRollSync(this.wealth, rollData, undefined, undefined, { maximize: true }).total;
       context.wealth = {
