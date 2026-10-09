@@ -12,9 +12,11 @@
         {{!-- Alignment --}}
         <li data-tooltip-extended="alignment" class="alignment flexrow">
           {{#if labels.alignment}}<span>{{labels.alignment}}</span>{{else}}<span class="placeholder">{{localize "PF1.Alignment"}}</span>{{/if}}
+          {{#if @root.edit}}
           <a class="control alignment {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="selectAlignment"{{/if}}>
             <i class="fa-solid fa-cog" inert></i>
           </a>
+          {{/if}}
         </li>
         {{!-- Aura --}}
         <li class="aura">
