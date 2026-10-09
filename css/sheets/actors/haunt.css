@@ -67,10 +67,7 @@
       .summary {
         .alignment {
           padding: 1px 3px;
-          color: black;
-        }
 
-        .alignment {
           .control {
             flex: 0;
             visibility: hidden;
