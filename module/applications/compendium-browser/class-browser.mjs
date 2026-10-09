@@ -2,7 +2,7 @@ import { CompendiumBrowser } from "./compendium-browser.mjs";
 import * as filters from "./filters/_module.mjs";
 
 export class ClassBrowser extends CompendiumBrowser {
-  static typeName = "PF1.Classes";
+  static typeName = "PF1.ClassPlural";
   static filterClasses = [
     filters.common.PackFilter,
     filters.class.ClassTypeFilter,

@@ -2,7 +2,7 @@ import { CheckboxFilter } from "../checkbox.mjs";
 
 export class SpellLearnedByClassFilter extends CheckboxFilter {
   static id = "class";
-  static label = "PF1.Classes";
+  static label = "PF1.ClassPlural";
   static indexField = "system.learnedAt.class";
   static type = "spell";
   static booleanOperator = this.BOOLEAN_OPERATOR.OR;
