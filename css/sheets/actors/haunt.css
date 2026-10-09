@@ -231,10 +231,15 @@
       gap: 0px;
 
       .editor {
-        border: 1px solid;
+        border: 1px solid var(--color-border);
+
         border-top: none;
         border-bottom-left-radius: 0.3em;
         border-bottom-right-radius: 0.3em;
+
+        > .editor-content {
+          padding: 0.25rem;
+        }
       }
     }
   }
