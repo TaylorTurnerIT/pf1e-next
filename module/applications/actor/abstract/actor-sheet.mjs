@@ -3169,6 +3169,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         (i) => i.type === "consumable" && i.document.system.showInCombat,
       );
 
+    context.attacks.noEmpty = this.isPlay;
+
     this._applyItemSectionFilters("attacks", context.attacks);
   }
 
@@ -3228,8 +3230,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   _applyItemSectionFilters(key, sections) {
     // Apply section filters
-    const set = this._filters.sections[key];
-    if (!set) return;
+    const set = new Set(this._filters.sections[key]);
+
+    // Force "empty" filter on combat tab in play mode
+    if (this.isPlay && key === "attacks") {
+      set.add("empty");
+    }
+
+    if (!set.size) return;
 
     for (const section of sections) {
       this._filterSection(key, section, set);

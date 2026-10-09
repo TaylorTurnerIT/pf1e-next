@@ -12,10 +12,12 @@
     </li>
     {{/if}}
 
+    {{#unless noEmpty}}
     <li class="filter-rule special empty" data-tooltip="PF1.Filter.Empty"
       data-action="toggleFilter" data-category="{{category}}" data-filter="empty">
       <i class="fa-solid fa-fw fa-folder-closed" inert></i>
     </li>
+    {{/unless}}
 
     {{!-- Filter for spell components --}}
     {{#if isSpellcasting}}

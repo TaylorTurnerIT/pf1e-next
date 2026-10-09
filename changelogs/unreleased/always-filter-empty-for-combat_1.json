@@ -1,0 +1,5 @@
+{
+  "issue": "5156",
+  "type": "Changelog",
+  "message": "Combat tab now always filters out empty sections in play mode."
+}
