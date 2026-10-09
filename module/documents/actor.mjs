@@ -582,6 +582,10 @@ export class ActorPF extends foundry.documents.Actor {
    */
   _refreshDerivedData() {
     this.system._refreshDerivedData?.();
+
+    for (const item of this.items) {
+      item.system._refreshDerivedData?.();
+    }
   }
 
   /**

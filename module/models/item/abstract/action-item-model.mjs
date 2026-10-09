@@ -186,6 +186,11 @@ export class ActionItemModel extends BaseItemModel {
     updateData.actions = actionUpdate;
   }
 
+  _refreshDerivedData() {
+    if ("uses" in this.schema.fields)
+      this._updateMaxUses();
+  }
+
   /**
    * @abstract
    * @param {boolean} [_weapon=true] - Get proficiency as a weapon. Armor otherwise.

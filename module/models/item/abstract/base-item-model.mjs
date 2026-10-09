@@ -773,7 +773,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     const { uses } = this;
 
     // No charges? No charges!
-    if (!uses.per) return;
+    if (!uses?.per) return;
 
     // Do not evaluate inherited charges
     if (uses.source) return;
