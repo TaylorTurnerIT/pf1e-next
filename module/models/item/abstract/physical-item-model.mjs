@@ -1328,10 +1328,10 @@ export class PhysicalItemModel extends ActionItemModel {
     const price = this.getValue();
 
     const unit = this.price.unit || pf1.config.currency.standard;
-    const base = pf1.utils.currency.merge({ [unit]: this.price.base });
+    const basePrice = pf1.utils.currency.merge({ [unit]: this.price.base });
 
     // Remove price cache if it can be determined from base
-    if (base == price) return null;
+    if (basePrice == price) return null;
 
     if (Number.isNaN(price)) {
       console.error("Failed to retrieve item price for caching:\nName: %s\nUUID: %s\n", this.parent.name, this.parent.uuid, this.parent);
