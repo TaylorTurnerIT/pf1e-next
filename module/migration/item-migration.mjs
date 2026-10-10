@@ -138,6 +138,7 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   _migrateSkillJournals(itemData, systemUpdate);
   if (legacy) _migrateLegacyIds(itemData, systemUpdate);
   _migrateLanguages(itemData, systemUpdate);
+  _migrateSpellPreparation(itemData, systemUpdate);
 
   if (item.type === "loot" && item.system.subType === "ammo") {
     _migrateLootToAmmo(itemData, updateData, systemUpdate);
@@ -841,16 +842,34 @@ function _migrateLootToAmmo(itemData, updateData, systemUpdate) {
 }
 
 /**
- * @param item
+ * @param itemData
  * @param systemUpdate
  * @since PF1 vNEXT
  */
-function _migrateLanguages(item, systemUpdate) {
-  const langs = item.system.languages;
+function _migrateLanguages(itemData, systemUpdate) {
+  const langs = itemData.system.languages;
 
   const newLangs = commonMigration._migrateLanguages(langs);
 
   if (newLangs?.length) {
     foundry.utils.setProperty(systemUpdate, "languages", [...new Set(newLangs)]);
+  }
+}
+
+/**
+ * @param itemData
+ * @param systemUpdate
+ * @since PF1 vNEXT
+ */
+function _migrateSpellPreparation(itemData, systemUpdate) {
+  if (itemData.type !== "spell") return;
+
+  const prep = itemData.system.preparation;
+  if (!prep) return;
+
+  // This state should only have been possible with macros
+  // But it is invalid state and should've been only temporary for whatever a macro was doing
+  if (prep.max < prep.value) {
+    foundry.utils.setProperty(systemUpdate, "preparation.max", prep.value);
   }
 }
