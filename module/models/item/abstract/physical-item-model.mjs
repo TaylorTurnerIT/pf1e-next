@@ -683,15 +683,8 @@ export class PhysicalItemModel extends ActionItemModel {
     const remainingCharges = hasFiniteCharges ? (maximized ? maxChargesValue : this.charges) : 0;
 
     const getActualValue = (identified = true, maxCharges = false) => {
-      let baseValue;
-      if (identified) {
-        const rate = pf1.config.currency.rate[this.price.unit || standardUnit] ?? 1;
-        baseValue = this.price.base * rate;
-      }
-      else {
-        const rate = pf1.config.currency.rate[this.unidentified.price.unit || standardUnit] ?? 1;
-        baseValue = this.unidentified.price.base * rate;
-      }
+      let { unit, base: baseValue } = identified ? this.price : this.unidentified.price;
+      baseValue = pf1.utils.currency.merge({ [unit || standardUnit]: baseValue || 0 });
 
       // Add charge price
       if (identified && hasFiniteCharges) {
