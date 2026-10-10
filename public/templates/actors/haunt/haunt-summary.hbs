@@ -61,7 +61,10 @@
         {{!-- Area Size --}}
         <div class="info-box size">
           <h5>{{localize "PF1.Size"}} <span class="unit">({{units.distance.tactical}})</span></h5>
-          <span class="value speed {{#if @root.edit}}text-box direct{{/if}}" name="system.details.area.size" data-dtype="Number" placeholder="{{localize "PF1.NonApplicable"}}">
+          <span class="value speed {{#if @root.edit}}text-box direct{{/if}}"
+            data-type="distance"
+            data-min="0" data-step="{{#if settings.metric}}1.5{{else}}5{{/if}}"
+            name="system.details.area.size" data-dtype="Number" placeholder="{{localize "PF1.NonApplicable"}}">
             {{convertDistance system.details.area.size}}
           </span>
         </div>
