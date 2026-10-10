@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626095749
 flags:
   pf1:
-    packCache:
+    cache:
       price: 400000
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/sensor-brown.webp

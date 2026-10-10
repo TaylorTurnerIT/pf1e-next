@@ -6,9 +6,9 @@ _stats:
   createdTime: 1789625310426
 flags:
   pf1:
-    container: 3QoyxChtFEAw4TUj
-    packCache:
+    cache:
       price: 2000
+    container: 3QoyxChtFEAw4TUj
 folder: 1uDzTmqE6tgpIano
 img: icons/commodities/cloth/cloth-bolt-gold-red.webp
 name: Occultist's Implement

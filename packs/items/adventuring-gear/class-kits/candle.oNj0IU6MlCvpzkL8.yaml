@@ -38,9 +38,9 @@ effects:
     type: base
 flags:
   pf1:
-    container: 8gOHyRFOj2K0F0Qj
-    packCache:
+    cache:
       price: 10
+    container: 8gOHyRFOj2K0F0Qj
 folder: 1uDzTmqE6tgpIano
 img: systems/pf1/icons/items/inventory/candle.jpg
 name: Candle

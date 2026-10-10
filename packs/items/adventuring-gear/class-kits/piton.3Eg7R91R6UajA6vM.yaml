@@ -6,9 +6,9 @@ _stats:
   createdTime: 1789625310223
 flags:
   pf1:
-    container: nGuE4jwuo379IcNX
-    packCache:
+    cache:
       price: 100
+    container: nGuE4jwuo379IcNX
 folder: 1uDzTmqE6tgpIano
 img: icons/tools/fasteners/pin-spiked.webp
 name: Piton

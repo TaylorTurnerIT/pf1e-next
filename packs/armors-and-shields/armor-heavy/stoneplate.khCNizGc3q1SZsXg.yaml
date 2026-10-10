@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626080342
 flags:
   pf1:
-    packCache:
+    cache:
       price: 45000
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/stone-plate.png

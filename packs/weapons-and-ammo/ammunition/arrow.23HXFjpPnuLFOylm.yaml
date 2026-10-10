@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626081227
 flags:
   pf1:
-    packCache:
+    cache:
       price: 100
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow.PNG

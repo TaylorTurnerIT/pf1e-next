@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626081279
 flags:
   pf1:
-    packCache:
+    cache:
       price: 50
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/club-mere.png

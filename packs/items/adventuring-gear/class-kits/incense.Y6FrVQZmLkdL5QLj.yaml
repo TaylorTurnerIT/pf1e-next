@@ -6,9 +6,9 @@ _stats:
   createdTime: 1789625310372
 flags:
   pf1:
-    container: ZscTIwRwTi7EW0oW
-    packCache:
+    cache:
       price: 700
+    container: ZscTIwRwTi7EW0oW
 folder: 1uDzTmqE6tgpIano
 img: icons/tools/laboratory/bowl-liquid-orange.webp
 name: Incense

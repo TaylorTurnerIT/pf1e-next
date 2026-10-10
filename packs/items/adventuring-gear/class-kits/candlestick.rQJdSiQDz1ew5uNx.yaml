@@ -6,9 +6,9 @@ _stats:
   createdTime: 1789625310533
 flags:
   pf1:
-    container: ZscTIwRwTi7EW0oW
-    packCache:
+    cache:
       price: 10
+    container: ZscTIwRwTi7EW0oW
 folder: 1uDzTmqE6tgpIano
 img: icons/sundries/lights/candle-lit-yellow.webp
 name: Candlestick

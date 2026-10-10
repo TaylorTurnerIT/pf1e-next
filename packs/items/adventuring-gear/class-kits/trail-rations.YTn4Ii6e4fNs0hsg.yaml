@@ -6,9 +6,9 @@ _stats:
   createdTime: 1789625310373
 flags:
   pf1:
-    container: nGuE4jwuo379IcNX
-    packCache:
+    cache:
       price: 250
+    container: nGuE4jwuo379IcNX
 folder: 1uDzTmqE6tgpIano
 img: systems/pf1/icons/items/inventory/meat.jpg
 name: Trail Rations

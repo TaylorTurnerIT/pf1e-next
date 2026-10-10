@@ -41,9 +41,9 @@ effects:
     type: base
 flags:
   pf1:
-    container: ergfTqkBYmNCaOKx
-    packCache:
+    cache:
       price: 10
+    container: ergfTqkBYmNCaOKx
 folder: 1uDzTmqE6tgpIano
 img: systems/pf1/icons/items/inventory/torch.jpg
 name: Torch

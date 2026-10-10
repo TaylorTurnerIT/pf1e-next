@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789626081231
 flags:
   pf1:
-    packCache:
+    cache:
       price: 50
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp

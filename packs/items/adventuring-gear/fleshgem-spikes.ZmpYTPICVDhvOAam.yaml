@@ -5,7 +5,7 @@ _stats:
   createdTime: 1789625310378
 flags:
   pf1:
-    packCache:
+    cache:
       price: 1250
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/gems/gem-fragments-rough-green.webp

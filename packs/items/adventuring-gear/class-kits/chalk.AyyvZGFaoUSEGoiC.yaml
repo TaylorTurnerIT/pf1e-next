@@ -6,9 +6,9 @@ _stats:
   createdTime: 1789625310267
 flags:
   pf1:
-    container: 3QoyxChtFEAw4TUj
-    packCache:
+    cache:
       price: 10
+    container: 3QoyxChtFEAw4TUj
 folder: 1uDzTmqE6tgpIano
 img: systems/pf1/icons/items/inventory/brush-bowl.jpg
 name: Chalk
