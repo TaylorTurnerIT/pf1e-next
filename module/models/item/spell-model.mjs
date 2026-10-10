@@ -234,12 +234,10 @@ export class SpellModel extends ActionItemModel {
         prep.max = left;
       }
     }
-    else {
-      const sb = this.getProfile();
+    else if (left < max) {
       // Reset max to zero also when marking spell not known/prepared for spontaneous
-      if (left < max && sb?.system.spontaneous) {
-        prep.max = 0;
-      }
+      const sb = this.getProfile();
+      if (sb?.system.spontaneous) prep.max = 0;
     }
   }
 
