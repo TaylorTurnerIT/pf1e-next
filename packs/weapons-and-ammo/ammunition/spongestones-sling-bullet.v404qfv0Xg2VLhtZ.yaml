@@ -3,6 +3,10 @@ _key: '!items!v404qfv0Xg2VLhtZ'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081333
+flags:
+  pf1:
+    packCache:
+      price: 1000
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/shot-round-silver.webp
 name: Spongestones Sling Bullet

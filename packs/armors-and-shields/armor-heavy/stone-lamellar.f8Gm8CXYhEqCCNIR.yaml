@@ -3,6 +3,10 @@ _key: '!items!f8Gm8CXYhEqCCNIR'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626080338
+flags:
+  pf1:
+    packCache:
+      price: 12500
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/lamellar-stone-coat.png
 name: Stone Lamellar

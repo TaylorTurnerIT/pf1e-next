@@ -3,6 +3,10 @@ _key: '!items!OSMucqGus8xjMxUT'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081268
+flags:
+  pf1:
+    packCache:
+      price: 200
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/bolt.PNG
 name: Pronged Bolt

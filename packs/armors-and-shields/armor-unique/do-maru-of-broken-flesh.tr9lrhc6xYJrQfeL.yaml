@@ -3,6 +3,10 @@ _key: '!items!tr9lrhc6xYJrQfeL'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626080346
+flags:
+  pf1:
+    packCache:
+      price: 2470000
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/do-maru.PNG
 name: Do-Maru of Broken Flesh

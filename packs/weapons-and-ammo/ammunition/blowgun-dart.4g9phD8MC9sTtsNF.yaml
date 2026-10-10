@@ -3,6 +3,10 @@ _key: '!items!4g9phD8MC9sTtsNF'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081231
+flags:
+  pf1:
+    packCache:
+      price: 50
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Blowgun Dart

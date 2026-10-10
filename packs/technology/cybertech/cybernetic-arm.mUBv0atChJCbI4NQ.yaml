@@ -3,6 +3,10 @@ _key: '!items!mUBv0atChJCbI4NQ'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626095770
+flags:
+  pf1:
+    packCache:
+      price: 950000
 folder: F4gjjlRdF1zLmV9R
 img: icons/equipment/hand/gauntelet-tooled-blue.webp
 name: Cybernetic Arm

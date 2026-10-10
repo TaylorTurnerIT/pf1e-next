@@ -3,6 +3,10 @@ _key: '!items!olBieN7p2yJWgDW4'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626080344
+flags:
+  pf1:
+    packCache:
+      price: 1732500
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/studded-leather.PNG
 name: Armor of Insults

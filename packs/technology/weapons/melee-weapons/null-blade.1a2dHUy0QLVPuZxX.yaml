@@ -3,6 +3,10 @@ _key: '!items!1a2dHUy0QLVPuZxX'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626095727
+flags:
+  pf1:
+    packCache:
+      price: 6143500
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/swords/greatsword-evil-green.webp
 name: Null blade

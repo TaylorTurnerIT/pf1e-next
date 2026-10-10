@@ -3,6 +3,10 @@ _key: '!items!oVNh5HY9w7AdmNzB'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626080344
+flags:
+  pf1:
+    packCache:
+      price: 6840000
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/o-yoroi.png
 name: O-Yoroi of Imperial Rule

@@ -3,6 +3,10 @@ _key: '!items!Y4zuC6CQxCFXcojX'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081288
+flags:
+  pf1:
+    packCache:
+      price: 100
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/thrown/dart-feathered.webp
 name: Wushu Dart

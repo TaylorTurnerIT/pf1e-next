@@ -3,6 +3,10 @@ _key: '!items!a7bQ5AaYKYPFvOBE'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081293
+flags:
+  pf1:
+    packCache:
+      price: 100
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Featherweight Dart

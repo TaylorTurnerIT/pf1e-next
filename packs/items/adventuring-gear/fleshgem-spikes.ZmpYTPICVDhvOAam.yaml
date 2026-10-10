@@ -3,6 +3,10 @@ _key: '!items!ZmpYTPICVDhvOAam'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789625310378
+flags:
+  pf1:
+    packCache:
+      price: 1250
 folder: BzkdxtDgGZ96mdwR
 img: icons/commodities/gems/gem-fragments-rough-green.webp
 name: Fleshgem, spikes

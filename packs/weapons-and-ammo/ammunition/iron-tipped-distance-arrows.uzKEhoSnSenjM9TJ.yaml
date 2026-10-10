@@ -3,6 +3,10 @@ _key: '!items!uzKEhoSnSenjM9TJ'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081332
+flags:
+  pf1:
+    packCache:
+      price: 100
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow.PNG
 name: Iron-tipped distance arrows

@@ -3,6 +3,10 @@ _key: '!items!xuSBPIosjkEQ0EKM'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626080348
+flags:
+  pf1:
+    packCache:
+      price: 65000
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/leaf-armor.PNG
 name: Leaf Armor

@@ -3,6 +3,10 @@ _key: '!items!A5vVmquTp0vGXWlA'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081241
+flags:
+  pf1:
+    packCache:
+      price: 200
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/shot-round-blue.webp
 name: Groaning Bullet

@@ -3,6 +3,10 @@ _key: '!items!2NbFpmi1wz20yJxm'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081227
+flags:
+  pf1:
+    packCache:
+      price: 500
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrows-bodkin-yellow-red.webp
 name: Kestros Dart

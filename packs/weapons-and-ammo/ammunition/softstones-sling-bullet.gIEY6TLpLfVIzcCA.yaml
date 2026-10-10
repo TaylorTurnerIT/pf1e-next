@@ -3,6 +3,10 @@ _key: '!items!gIEY6TLpLfVIzcCA'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081306
+flags:
+  pf1:
+    packCache:
+      price: 10
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/shot-round-silver.webp
 name: Softstones Sling Bullet

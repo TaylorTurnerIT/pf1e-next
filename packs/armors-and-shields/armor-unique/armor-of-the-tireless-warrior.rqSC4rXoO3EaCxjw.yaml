@@ -3,6 +3,10 @@ _key: '!items!rqSC4rXoO3EaCxjw'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626080345
+flags:
+  pf1:
+    packCache:
+      price: 3505000
 folder: Scxh4HUdr1TDOW96
 img: systems/pf1/icons/items/armor/leather.PNG
 name: Armor of the Tireless Warrior

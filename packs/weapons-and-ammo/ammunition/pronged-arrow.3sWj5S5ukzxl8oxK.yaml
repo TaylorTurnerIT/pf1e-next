@@ -3,6 +3,10 @@ _key: '!items!3sWj5S5ukzxl8oxK'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626081230
+flags:
+  pf1:
+    packCache:
+      price: 200
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
 name: Pronged Arrow
