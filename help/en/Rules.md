@@ -13,9 +13,8 @@ The following rules are not directly supported. They require manual work to make
   - Workaround: Manually alter the affected item.
 - Metamagic
   - Workaround: Create altered copies of spells.
-- Opposition Schools
-  - Workaround: Manually edit slot cost of each spell.
 - Qualities for magic weapons and armor
+  - Item modifications provide limited support
   - Workaround: Manually alter the affected item.
 - Racial weapon proficiency
   - e.g. dwarves treating anything with dwarven in its name as martial

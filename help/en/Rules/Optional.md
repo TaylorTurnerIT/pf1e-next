@@ -16,7 +16,7 @@ Enabled in system skill set settings.
 
 ### Fractional Base Bonuses
 
-Enabled in system settings.
+Enabled in system rules settings.
 
 [Rules reference](https://www.aonprd.com/Rules.aspx?ID=1726)
 
@@ -30,7 +30,7 @@ Not compatible with Wounds & Vigor due to Paizo not providing guidelines how the
 
 ### Revised Action Economy
 
-Enabled in system settings.
+Enabled in system rules settings.
 
 [Rules reference](https://www.aonprd.com/Rules.aspx?ID=1884)
 
