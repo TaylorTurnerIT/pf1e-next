@@ -341,6 +341,10 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
   for (const [profileId, profileData] of Object.entries(spellcasting)) {
     if (foundry.utils.isEmpty(profileData)) continue;
 
+    const spells = actor.itemTypes.spell.filter((s) => s.system.profile === profileId);
+
+    if (profileData.inUse === false && spells.length === 0) continue;
+
     const items = pf1.models.item.SpellcastingModel.fromActorData(profileId, profileData, actor);
 
     const old = getOldProfile(profileId, profileData.class);
