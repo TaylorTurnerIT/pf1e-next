@@ -285,7 +285,7 @@ export class HauntModel extends BaseActorModel {
   }
 
   _prepareTemplates() {
-    const labels = pf1.config.hauntTemplateLabels;
+    const labels = Object.fromEntries(Object.entries(pf1.config.hauntTemplates).map(([key, { label }]) => [key, label]));
     /** @type {pf1.components.Trait<HauntTemplates>} */
     this.templates = new pf1.components.Trait(this.templates, labels);
   }

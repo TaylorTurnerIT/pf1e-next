@@ -788,90 +788,82 @@ export const vehicleMaterials = /** @type {const} */ ({
  */
 export const hauntTemplates = /** @type {const} */ ({
   belligerent: {
+    label: "PF1.Haunt.Template.belligerent",
     cr: 3,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.ViD7x7D2AEIUp2dQ",
   },
   itemBound: {
+    label: "PF1.Haunt.Template.itemBound",
     cr: -1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.GgK76mqrJm8iPitI",
   },
   chained: {
+    label: "PF1.Haunt.Template.chained",
     cr: -1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.xRk4w3d0k9a3XfoR",
   },
   elusive: {
+    label: "PF1.Haunt.Template.elusive",
     cr: 1,
     crBonus: 1,
     crBonusTag: "persistent",
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.FeZDtjPSyxxqtvSP",
   },
   fast: {
+    label: "PF1.Haunt.Template.fast",
     cr: 2,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.gOUBR4eNOqKZrQbe",
   },
   freeRoaming: {
+    label: "PF1.Haunt.Template.freeRoaming",
     cr: 1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.70TeCwEEWNTqet9j",
   },
   increasedArea: {
+    label: "PF1.Haunt.Template.increasedArea",
     cr: 1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.7bujYFyTIngbWcC7",
   },
   latent: {
+    label: "PF1.Haunt.Template.latent",
     cr: 0,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.LBvgVviZKigP49TT",
   },
   persistent: {
+    label: "PF1.Haunt.Template.persistent",
     cr: 2,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.UJplPnsAXORwc0wG",
   },
   possessing: {
+    label: "PF1.Haunt.Template.possessing",
     cr: 1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.POoYy22lWnkNtlrG",
   },
   spiteful: {
+    label: "PF1.Haunt.Template.spiteful",
     cr: 1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.bt61t3hOagcnoXzF",
   },
   tenacious: {
+    label: "PF1.Haunt.Template.tenacious",
     cr: 1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.NQsW2HGccyOeVFt0",
   },
   unyielding: {
+    label: "PF1.Haunt.Template.unyielding",
     cr: 2,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.F9mLugVUBaIUtU0g",
   },
   vaporous: {
+    label: "PF1.Haunt.Template.vaporous",
     cr: 1,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.eEur8JYjiDBCcpv6",
   },
   variant: {
+    label: "PF1.Haunt.Template.variant",
     cr: 0,
     uuid: "Compendium.pf1.rules.JournalEntry.LLIvEvZp2mWlJi72.JournalEntryPage.wo4WlQIj0hd4zYgn",
   },
-});
-
-/**
- * Haunt template labels
- *
- * @deprecated
- */
-export const hauntTemplateLabels = /** @type {const} */ ({
-  belligerent: "PF1.Haunt.Template.belligerent",
-  itemBound: "PF1.Haunt.Template.itemBound",
-  chained: "PF1.Haunt.Template.chained",
-  elusive: "PF1.Haunt.Template.elusive",
-  fast: "PF1.Haunt.Template.fast",
-  freeRoaming: "PF1.Haunt.Template.freeRoaming",
-  increasedArea: "PF1.Haunt.Template.increasedArea",
-  latent: "PF1.Haunt.Template.latent",
-  persistent: "PF1.Haunt.Template.persistent",
-  possessing: "PF1.Haunt.Template.possessing",
-  spiteful: "PF1.Haunt.Template.spiteful",
-  tenacious: "PF1.Haunt.Template.tenacious",
-  unyielding: "PF1.Haunt.Template.unyielding",
-  vaporous: "PF1.Haunt.Template.vaporous",
-  variant: "PF1.Haunt.Template.variant",
 });
 
 /**

@@ -135,7 +135,6 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     "vehicles",
     "woundThresholdConditions",
     "changeFlags",
-    "hauntTemplateLabels",
     "traps",
   ];
 
@@ -232,6 +231,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
     "hitDieProgression",
     "skillPresets",
     "skillSets",
+    "hauntTemplates",
   ];
   for (const l of localizeLabels) {
     for (const [k, v] of Object.entries(pf1.config[l])) {

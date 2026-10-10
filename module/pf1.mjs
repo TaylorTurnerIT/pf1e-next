@@ -587,6 +587,15 @@ function markDeprecations() {
         return pf1.const.re;
       },
     },
+    hauntTemplateLabels: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.config.hauntTemplateLabels is deprecated in favor of pf1.const.hauntTemplates", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return Object.fromEntries(Object.entries(pf1.config.hauntTemplates).map(([key, { label }]) => [key, label]));
+      },
+    },
   });
 
   Object.defineProperties(pf1.applications, {

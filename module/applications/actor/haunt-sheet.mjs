@@ -188,7 +188,7 @@ export class HauntSheetPF extends ActorSheetPF {
     for (const [index, key] of values.entries()) {
       const link = templateLinks[index];
       trait.selected[key] = {
-        name: context.config.hauntTemplateLabels[key] || key,
+        name: context.config.hauntTemplates[key]?.label || key,
         link,
         broken: link === key,
       };
@@ -285,14 +285,14 @@ export class HauntSheetPF extends ActorSheetPF {
         for (const t of system.templates.standard) {
           const info = pf1.config.hauntTemplates[t];
           _sources.push({
-            name: pf1.config.hauntTemplateLabels[t],
+            name: pf1.config.hauntTemplates[t]?.label || t,
             value: info.cr || 0,
           });
 
           const btag = info.crBonusTag;
           if (system.templates.standard.has(btag)) {
             _sources.push({
-              name: pf1.config.hauntTemplateLabels[btag],
+              name: pf1.config.hauntTemplates[btag]?.label || btag,
               value: info.crBonus || 0,
             });
           }
