@@ -853,6 +853,8 @@ export const hauntTemplates = /** @type {const} */ ({
 
 /**
  * Haunt template labels
+ *
+ * @deprecated
  */
 export const hauntTemplateLabels = /** @type {const} */ ({
   belligerent: "PF1.Haunt.Template.belligerent",

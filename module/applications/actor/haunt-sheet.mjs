@@ -271,6 +271,35 @@ export class HauntSheetPF extends ActorSheetPF {
     const { id } = re?.groups ?? {};
 
     switch (id) {
+      case "level": {
+        const cr = lazy.rollData.details?.cr?.total ?? NaN;
+        if (!cr) return;
+
+        paths.push(
+          { path: "@details.cr.total", value: pf1.utils.CR.fromNumber(cr) },
+          { path: "@details.cr.offset", value: system.details.cr.offset },
+          { path: "@details.cr.totalOffset", value: system.details.cr.totalOffset },
+        );
+
+        const _sources = [];
+        for (const t of system.templates.standard) {
+          const info = pf1.config.hauntTemplates[t];
+          _sources.push({
+            name: pf1.config.hauntTemplateLabels[t],
+            value: info.cr || 0,
+          });
+
+          const btag = info.crBonusTag;
+          if (system.templates.standard.has(btag)) {
+            _sources.push({
+              name: pf1.config.hauntTemplateLabels[btag],
+              value: info.crBonus || 0,
+            });
+          }
+        }
+        sources.push({ sources: _sources });
+        break;
+      }
       case "cl":
         paths.push({ path: "@details.cl", value: system.details.cl }, { path: "@cl", value: lazy.rollData.cl });
         break;

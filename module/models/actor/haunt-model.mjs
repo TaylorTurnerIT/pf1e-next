@@ -27,6 +27,8 @@ export class HauntModel extends BaseActorModel {
             integer: true,
             nullable: false,
           }),
+          value: new fields.NumberField({ persisted: false, integer: true, initial: 0 }),
+          max: new fields.NumberField({ persisted: false, integer: true, initial: 0 }),
         }),
         init: new fields.SchemaField({
           value: new fields.NumberField({
@@ -82,6 +84,8 @@ export class HauntModel extends BaseActorModel {
             nullable: false,
             integer: true,
           }),
+          total: new fields.NumberField({ min: 0, initial: 0, persisted: false }),
+          totalOffset: new fields.NumberField({ min: 0, initial: 0, integer: true, persisted: false }),
         }),
         destruction: new fields.HTMLField(),
         effect: new fields.HTMLField(),
@@ -179,10 +183,7 @@ export class HauntModel extends BaseActorModel {
   prepareBaseData() {
     super.prepareBaseData();
 
-    this.details ??= {};
-    this.details.cr.total = 0;
     this.details.xp = { value: 0 };
-    this.details.cl ??= 0;
 
     this.attributes.attack ??= { general: 0, shared: 0 };
 
@@ -268,6 +269,7 @@ export class HauntModel extends BaseActorModel {
     // If the CR is undefined, then any step above 6 is a whole number
     // For example, a cr value of 9 would be a final CR of 4.
     this.details.cr.total = pf1.utils.CR.fromStep(cr);
+    this.details.cr.totalOffset = cr;
 
     // Reset experience value
     let newXP;
