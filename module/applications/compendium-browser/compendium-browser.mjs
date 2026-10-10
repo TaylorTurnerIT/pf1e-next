@@ -405,7 +405,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    * @param {Array<string>} fields
    */
   _getAdditionalIndexFields(fields) {
-    fields.push("flags.pf1.packCache");
+    fields.push("flags.pf1.cache");
 
     for (const filter of this.filters) {
       const af = filter.constructor.auxFields ?? [];
@@ -1346,17 +1346,17 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
       const updates = [];
 
       for (const doc of docs) {
-        const packCache = doc.pack ? doc.system._getCompendiumCache?.() : null;
-        if (packCache) {
+        const cache = doc.pack ? doc.system._getCompendiumCache?.() : null;
+        if (cache) {
           // Skip if identical to existing data
-          if (foundry.utils.isEmpty(foundry.utils.diffObject(doc.flags?.pf1?.packCache ?? {}, packCache)))
+          if (foundry.utils.isEmpty(foundry.utils.diffObject(doc.flags?.pf1?.cache ?? {}, cache)))
             continue;
 
-          updates.push({ _id: doc.id, flags: { pf1: { packCache } } });
+          updates.push({ _id: doc.id, flags: { pf1: { cache } } });
         }
         // Remove cache
-        else if (doc.flags?.pf1?.packCache) {
-          updates.push({ _id: doc.id, flags: { pf1: { packCache: _del } } });
+        else if (doc.flags?.pf1?.cache) {
+          updates.push({ _id: doc.id, flags: { pf1: { cache: _del } } });
         }
       }
 
