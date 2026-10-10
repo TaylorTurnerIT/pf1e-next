@@ -309,7 +309,9 @@ export class NPCModel extends BaseCharacterModel {
    */
   _getCompendiumCache() {
     const cr = pf1.utils.CR.getStep(this.details.cr.total);
-    if (!(cr > 0)) return null;
+
+    if (cr === this.details.cr.offset) return null;
+    if (!cr) return null;
 
     return {
       cr,

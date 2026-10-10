@@ -1334,13 +1334,11 @@ export class PhysicalItemModel extends ActionItemModel {
   _getCompendiumCache() {
     const price = this.getValue();
 
-    // Remove price cache if it's equal to base
-    const stdUnit = pf1.config.currency.standard;
-    const unit = this.price.unit || stdUnit;
+    const unit = this.price.unit || pf1.config.currency.standard;
+    const base = pf1.utils.currency.merge({ [unit]: this.price.base });
 
-    if (this.price.base === price && unit === stdUnit) {
-      return null;
-    }
+    // Remove price cache if it can be determined from base
+    if (base == price) return null;
 
     if (Number.isNaN(price)) {
       console.error("Failed to retrieve item price for caching:\nName: %s\nUUID: %s\n", this.parent.name, this.parent.uuid, this.parent);
