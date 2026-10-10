@@ -1287,7 +1287,11 @@
       "HidePack": "Hide in compendium browsers",
       "ActiveFilters": "Active Filters<br><br>Click to clear",
       "ClearFilters": "Clear Filters",
-      "ReloadPacks": "Reload Packs",
+      "Reload":{
+        "Label": "Reload",
+        "Hint": "If listed documents have been updated the content filters and display may go out of sync, this button will reload content to correct the desync.",
+        "Complete": "Reload Complete! Re-indexed {count} entries in {ms} ms."
+      },
       "Total": "{count} Total Entries",
       "Results": "{count} Filtered Entries",
       "NoResults": "No results found.",

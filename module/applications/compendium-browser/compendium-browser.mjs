@@ -1194,7 +1194,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
     this.#ready = false;
     try {
       target.disabled = true;
+      const t0 = performance.now();
       await this.#reloadPacks();
+      const t1 = performance.now();
+      const td = Math.floor(t1 - t0);
+
+      ui.notifications.success("PF1.CompendiumBrowser.Reload.Complete", { format: { count: this.entries.size, ms: td } });
     }
     finally {
       target.disabled = false;
