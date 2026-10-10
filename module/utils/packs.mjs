@@ -207,16 +207,16 @@ export async function generateSkillCache() {
  * @returns {Promise<void>}
  */
 export async function regenerateCache(doc) {
-  let packCache;
+  let cache;
   if (this.pack) {
-    packCache = this.system._getCompendiumCache?.();
-    if (packCache) {
-      return this.update({ flags: { pf1: { packCache } } }, { render: false });
+    cache = this.system._getCompendiumCache?.();
+    if (cache) {
+      return this.update({ flags: { pf1: { cache } } }, { render: false });
     }
   }
 
   // Remove compendium cache when not in compendium or if pack cache would be empty
-  if (this.flags?.pf1?.packCache) {
-    return this.update({ flags: { pf1: { packCache: _del } } }, { render: false });
+  if (this.flags?.pf1?.cache) {
+    return this.update({ flags: { pf1: { cache: _del } } }, { render: false });
   }
 }

@@ -197,14 +197,14 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Add cache
     if (this.pack) {
-      const packCache = this.system._getCompendiumCache?.();
-      if (packCache) {
-        this.updateSource({ flags: { pf1: { packCache } } });
+      const cache = this.system._getCompendiumCache?.();
+      if (cache) {
+        this.updateSource({ flags: { pf1: { cache } } });
       }
     }
     // Remove compendium cache when not in compendium
-    else if (this.flags?.pf1?.packCache) {
-      this.updateSource({ flags: { pf1: { packCache: _del } } });
+    else if (this.flags?.pf1?.cache) {
+      this.updateSource({ flags: { pf1: { cache: _del } } });
     }
   }
 

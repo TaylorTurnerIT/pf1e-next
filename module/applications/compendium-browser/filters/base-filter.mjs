@@ -216,7 +216,7 @@ export class BaseFilter {
     const field = this.constructor.cacheField;
     if (!field) return;
 
-    const cache = entry.flags?.pf1?.packCache;
+    const cache = entry.flags?.pf1?.cache;
     if (!cache) return;
 
     return foundry.utils.getProperty(cache, this.constructor.cacheField);

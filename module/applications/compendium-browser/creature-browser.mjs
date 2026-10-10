@@ -23,7 +23,7 @@ export class CreatureBrowser extends CompendiumBrowser {
     if (entry instanceof Actor)
       cr = entry.system.getCR?.({ step: true }) ?? NaN;
     else
-      cr = entry.flags?.pf1?.packCache?.cr ?? NaN;
+      cr = entry.flags?.pf1?.cache?.cr ?? NaN;
 
     if (cr > 0) {
       result.details.push({
