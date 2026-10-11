@@ -661,4 +661,17 @@ export class VehicleSheetPF extends ActorSheetPF {
       this.changeTab("summary", "primary");
     }
   }
+
+  /***
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _onDropDocument(event, doc) {
+    if (doc.documentName !== "Item") throw new Error(`Invalid drop document type: ${doc.documentName}`);
+
+    if (doc.type !== "attack" && doc.system.isPhysical !== true) throw new Error(`Invalid drop Item type: ${doc.type}`);
+
+    return super._onDropDocument(event, doc);
+  }
 }

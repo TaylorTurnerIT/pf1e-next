@@ -325,4 +325,17 @@ export class TrapSheetPF extends ActorSheetPF {
   get inCharacterGeneration() {
     return false;
   }
+
+  /***
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _onDropDocument(event, doc) {
+    if (doc.documentName !== "Item") throw new Error(`Invalid drop document type: ${doc.documentName}`);
+
+    if (doc.type !== "attack") throw new Error(`Invalid drop Item type: ${doc.type}`);
+
+    return super._onDropDocument(event, doc);
+  }
 }
