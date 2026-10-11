@@ -104,7 +104,12 @@
 
     {{! CMB }}
     <div class="info-box attribute attack cmb" data-tooltip-extended="cmb">
-      <h5><a class="{{#if @root.play}}rollable{{else}}disabled{{/if}}" data-type="cmb" data-ranged="false">{{localize "PF1.CMB.Abbr"}}</a></h5>
+      <h5>
+        <a class="{{#if @root.play}}rollable{{/if}}"
+          data-action="useGenericAttack"
+          data-type="cmb" data-ranged="false">
+        {{localize "PF1.CMB.Abbr"}}</a>
+      </h5>
       <span class="value">
         <span data-dtype="Number">{{system.attributes.cmb.total}}</span>
       </span>
