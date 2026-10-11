@@ -223,7 +223,7 @@
 
           pointer-events: none;
 
-          color: black;
+          color: var(--color-text-primary);
 
           a {
             flex: 0 0 16px;
