@@ -59,7 +59,7 @@
       > input {
         text-align: center;
 
-        padding: unset;
+        padding: 0;
         background-color: var(--pf1-bg-dark-0);
 
         &:hover {
@@ -67,12 +67,13 @@
         }
       }
 
-      line-height: 1.5;
+      padding: 1px 3px;
+      line-height: var(--input-height);
     }
 
     input {
-      line-height: 1.5;
-      height: unset;
+      min-height: var(--input-height);
+      line-height: var(--input-height);
 
       &:is([type="text"], [type="number"]) {
         border: 1px solid transparent;

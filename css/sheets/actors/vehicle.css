@@ -5,6 +5,8 @@
   }
 
   :where(.window-content) {
+    --input-height: 1.5rem;
+
     display: grid;
     grid:
       "header" min-content

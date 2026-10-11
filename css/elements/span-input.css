@@ -9,6 +9,7 @@
     width: calc(100% - 2px);
     cursor: text;
 
+    height: var(--input-height);
     min-height: var(--input-height);
     line-height: var(--input-height);
 
