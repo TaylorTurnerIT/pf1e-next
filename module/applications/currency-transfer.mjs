@@ -336,11 +336,21 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     if (Object.values(amount).every((a) => a <= 0))
       return void this._onFail("PF1.Application.CurrencyTransfer.Insufficient");
 
-    let sourceCurrency = foundry.utils.deepClone(
-      sourceAlt ? sourceDoc?.system.altCurrency : sourceDoc?.system.currency,
-    );
-    const destCurrency = foundry.utils.deepClone(destAlt ? destDoc.system.altCurrency : destDoc.system.currency);
+    let sourceCurrency = sourceDoc
+      ? foundry.utils.deepClone(
+          sourceAlt ? sourceDoc.system.altCurrency : sourceDoc.system.currency,
+        )
+      : null;
+
+    const destCurrency = destDoc ? foundry.utils.deepClone(destAlt ? destDoc.system.toObject().altCurrency : destDoc.system.toObject().currency) : null;
+
     if ((!sourceCurrency && !game.user.isGM) || !destCurrency) return false;
+
+    for (const c of this.order) {
+      if (sourceCurrency) sourceCurrency[c] ??= 0;
+      destCurrency[c] ??= 0;
+    }
+
     const originalSource = Object.assign(Object.fromEntries(this.order.map((o) => [o, Infinity])), sourceCurrency);
 
     const totalAmount = pf1.utils.currency.merge(amount);
@@ -349,17 +359,16 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
     if (totalAmount > totalSource) return void this._onFail("PF1.Application.CurrencyTransfer.Insufficient");
 
     if (sourceCurrency) {
-      // BUG: Always true
-      this.order.some((a) => {
+      for (const a of this.order) {
         const newSource = sourceCurrency[a] - amount[a];
 
         if (newSource < 0 && allowConversion) {
           amount = this.convert(originalSource, totalAmount, allowConversion);
           sourceCurrency = Object.fromEntries(this.order.map((o) => [o, originalSource[o] - amount[o]]));
-          return true;
+          break;
         }
         else sourceCurrency[a] = newSource;
-      });
+      }
     }
 
     if (!amount || Object.values(sourceCurrency).some((c) => c < 0)) return false;
@@ -382,7 +391,10 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
       return amount;
     }
 
-    for (const c of this.order) destCurrency[c] += amount[c];
+    for (const c of this.order) {
+      destCurrency[c] ??= 0;
+      destCurrency[c] += amount[c];
+    }
 
     if (sourceDoc === destDoc)
       return sourceDoc.update({
