@@ -1298,10 +1298,10 @@
       "Browse": "Browse",
       "Cache": {
         "LockedTitle": "Locked Compendiums",
-        "LockedPrompt": "Some packs are locked; automatically unlock them?",
+        "LockedPrompt": "Some compendium packs are locked; automatically unlock them?",
         "Regenerate": "Regenerate Cache",
-        "Collecting": "Collecting cache data from {count} pack(s)...",
-        "Recording": "Recording compendium cache...",
+        "Collecting": "Collecting cache data from {count} compendium pack(s)...",
+        "Recording": "Recording compendium pack cache...",
         "NoCache": "Cache generation aborted, nothing to record.",
         "Complete": "Cache generation for {compendium} browser complete!"
       },
@@ -2797,7 +2797,7 @@
       },
       "Category": {
         "World": "World",
-        "Modules": "Module Packs",
+        "Modules": "Module Compendium Packs",
         "System": "System",
         "Actors": "Actors Directory",
         "Items": "Items Directory",
@@ -3129,7 +3129,7 @@
             },
             "babele": {
               "Label": "Babele",
-              "Info": "Delays pack data preparation so Babele translations are accounted for."
+              "Info": "Delays compendium pack data preparation so Babele translations are accounted for."
             }
           }
         },
@@ -3261,10 +3261,10 @@
           "Title": "Skill Preset Configuration",
           "Button": "Configure Skills",
           "Hint": "Configure skill presets and related options.",
-          "Packs": "Selected Packs",
-          "AddPack": "Add Skill Pack",
-          "NoConfig": "No packs configured!",
-          "NoPacksFound": "No valid packs found.",
+          "Packs": "Selected Compendium Packs",
+          "AddPack": "Add Skill Compendium Pack",
+          "NoConfig": "No compendium packs configured!",
+          "NoPacksFound": "No valid compendium packs found.",
           "Warning": "Changing the skill presets does not automatically alter skills on existing characters.",
           "Presets": {
             "Title": "Presets",
@@ -3405,15 +3405,15 @@
       },
       "Actions": {
         "Label": "Operations",
-        "UnlockPacks": "Unlock packs",
-        "UnlockPacksHint": "Locked packs are otherwise ignored.",
+        "UnlockPacks": "Unlock compendium packs",
+        "UnlockPacksHint": "Locked compendium packs are otherwise ignored.",
         "Reprocess": "Process all documents",
         "ReprocessHint": "Includes documents perceived to be already migrated.",
         "Legacy": "Convert Legacy IDs",
         "LegacyHint": "This may cause custom IDs to be mangled if they are identical to legacy IDs.",
         "MigrateWorld": "Migrate World",
         "MigrateWorldHint": "Normally migration automatically runs, if there are pertinent migrations pending, whenever PF1 update happens and GM logs in the first time.<br>Running migration manually may sometimes solve problems, such as with documents imported from unmigrated sources.",
-        "MigrateModules": "Migrate Module Packs",
+        "MigrateModules": "Migrate Module Compendium Packs",
         "MigrateModulesHint": "In case you have modules with compendiums that have not been migrated on their end to be fully compatible with current version, or if you have personal modules that need migration."
       }
     },
