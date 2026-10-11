@@ -87,7 +87,7 @@
       </ul>
     </div>
     <div class="controls">
-      <a class="trait-control resistance-selector" {{#unless locked}}data-action="editResistances"{{/unless}}
+      <a class="trait-control resistance-selector" {{#if @root.edit}}data-action="editResistances"{{/if}}
         data-for="system.traits.eres" data-options="eres">
         <i class="fa-solid fa-edit fa-fw" inert></i>
       </a>
@@ -106,7 +106,7 @@
       </ul>
     </div>
     <div class="controls">
-      <a class="trait-control resistance-selector" {{#unless locked}}data-action="editResistances"{{/unless}}
+      <a class="trait-control resistance-selector" {{#if @root.edit}}data-action="editResistances"{{/if}}
         data-for="system.traits.dr" data-options="dr">
         <i class="fa-solid fa-edit fa-fw" inert></i>
       </a>
