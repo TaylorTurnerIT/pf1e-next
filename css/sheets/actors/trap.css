@@ -143,8 +143,6 @@
       display: flex;
       flex-flow: row nowrap;
 
-      max-height: 120px;
-
       .editor {
         border: 1px solid var(--color-border);
 
