@@ -76,13 +76,18 @@
 
     {{formGroup fields.ability value=source.ability choices=config.abilities localize=true blank=(localize "PF1.NonApplicable") rootId=id}}
 
-    {{formGroup fields.sets value=source.sets options=choices.sets localize=true rootId=id type="checkboxes"}}
-    {{#unless source.sets}}
-    <p class="warning">
-      <i class="fa-solid fa-triangle-exclamation fa-fw" inert></i>
-      {{localize "PF1.Skill.NoSets"}}
-    </p>
-    {{/unless}}
+    <div class="form-group sets">
+      <label>{{localize fields.sets.label}}</label>
+      <div class="form-fields">
+        {{formInput fields.sets value=source.sets options=choices.sets localize=true type="checkboxes"}}
+      </div>
+      {{#unless source.sets}}
+        <p class="warning">
+          <i class="fa-solid fa-triangle-exclamation fa-fw" inert></i>
+          {{localize "PF1.Skill.NoSets"}}
+        </p>
+      {{/unless}}
+    </div>
 
     {{formGroup fields.subskills value=source.subskills localize=true rootId=id classes="slim" disabled=disable.subskills}}
 

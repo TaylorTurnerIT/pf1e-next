@@ -143,6 +143,14 @@
           }
         }
       }
+
+      .form-group {
+        .warning {
+          flex: 0 0 100%;
+          margin: 0;
+          text-align: center;
+        }
+      }
     }
 
     i {
