@@ -444,6 +444,7 @@ export class VehicleSheetPF extends ActorSheetPF {
             ["character", "npc"].includes(a.type)
             && a.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED),
         ),
+        empty: false,
       });
 
       if (!newDriver) return;
