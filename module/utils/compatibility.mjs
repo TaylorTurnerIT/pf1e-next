@@ -19,6 +19,7 @@ import { OLD_SKILL_DATA } from "../migration/migration-data.mjs";
  * @returns {string}
  */
 export function getSkillId(identifier, { warn = true, path = false } = {}) {
+  if (!identifier) throw new Error("No skill identifier given!");
   const parts = identifier.split(".");
 
   if (parts.includes("subSkills")) {

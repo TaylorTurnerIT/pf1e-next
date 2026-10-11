@@ -4311,6 +4311,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {ReturnType<pf1.models.item.SkillModel["getInfo"]> | null} - Skill information or null if the skill was not found
    */
   getSkillInfo(identifier) {
+    if (!identifier) return null;
     return this._getSkill(identifier)?.system ?? null;
   }
 
@@ -4322,6 +4323,8 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {pf1.documents.ItemPF<pf1.models.item.SkillModel> | null}
    */
   _getSkill(skillId) {
+    if (!skillId) throw new Error("No skill ID given");
+
     let skill = this.skills.get(skillId);
 
     // Backwards compatibility
