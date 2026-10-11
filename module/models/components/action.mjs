@@ -522,8 +522,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         let abl = this.actor?.system.attributes?.attack?.meleeAbility || "str";
         if (this.actor?.changeFlags.has("weaponFinesse") && this.item.system.capabilities?.canFinesse) {
           const abilities = this.actor.system.abilities;
-          const mod = abilities[abl]?.mod ?? 0;
-          const dexMod = abilities.dex?.mod ?? 0;
+          const mod = abilities?.[abl]?.mod ?? 0;
+          const dexMod = abilities?.dex?.mod ?? 0;
           if (dexMod > mod) abl = "dex";
         }
         return abl;
