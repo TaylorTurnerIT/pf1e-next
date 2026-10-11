@@ -193,6 +193,10 @@ export class VehicleSheetPF extends ActorSheetPF {
       case "cargo": {
         this._prepareInventory(context);
 
+        for (const section of context.inventory) {
+          section.interface.noEquip = true;
+        }
+
         context.isLootSheet = true; // inventory includes unwanted data otherwise since this inherits from actor sheet handling
 
         const baseCurrency = system.getTotalCurrency();

@@ -1069,7 +1069,9 @@ export class PhysicalItemModel extends ActionItemModel {
    * @type {boolean}
    */
   get canEquip() {
-    return !this.parent.inContainer;
+    if (this.parent.inContainer) return false;
+    if (this.parent.actor?.system.constructor.metadata?.container === true) return false;
+    return true;
   }
 
   /**

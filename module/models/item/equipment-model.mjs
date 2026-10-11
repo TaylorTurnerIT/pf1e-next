@@ -399,6 +399,8 @@ export class EquipmentModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   get canEquip() {
+    if (this.parent.actor?.system.constructor.metadata?.container === true) return false;
+
     // Always true if not in container
     if (!this.parent.inContainer) return true;
 

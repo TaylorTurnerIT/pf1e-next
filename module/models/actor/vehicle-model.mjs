@@ -6,6 +6,11 @@ import { BaseActorModel } from "./abstract/base-actor-model.mjs";
  * @hideconstructor
  */
 export class VehicleModel extends BaseActorModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    container: true,
+  });
+
   /**
    * @override
    * @hidden
@@ -282,6 +287,15 @@ export class VehicleModel extends BaseActorModel {
     this.attributes.attack ??= { general: 0, shared: 0 };
 
     this._prepareDriverData();
+  }
+
+  /** @inheritDoc */
+  _prepareDependentData() {
+    for (const item of this.parent.items) {
+      if (item.isPhysical) {
+        item.system.adjustContained?.();
+      }
+    }
   }
 
   _prepareDriverData() {
