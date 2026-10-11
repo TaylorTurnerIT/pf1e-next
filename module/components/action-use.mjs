@@ -543,7 +543,7 @@ export class ActionUse {
     }
 
     const basePowerAttackBonus = rollData.action.powerAttack?.damageBonus ?? 2;
-    let damageBonus = (1 + Math.floor(rollData.attributes.bab.total / 4)) * basePowerAttackBonus;
+    let damageBonus = (1 + Math.floor(rollData.bab / 4)) * basePowerAttackBonus;
 
     // Get multiplier
     const { primaryAttack: primary, damageAbilityMultiplier: damageMult, held } = config;
