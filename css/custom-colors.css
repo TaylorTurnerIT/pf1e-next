@@ -132,6 +132,10 @@
 @scope (.theme-dark) to (.themed) {
   .pf1,
   :scope.pf1 {
+    --pf1-color-primary: var(--color-warm-1);
+    --pf1-color-secondary: var(--color-warm-2);
+    --pf1-color-tertiary: var(--color-light-5);
+
     --pf1-border-dark: #333;
 
     --pf1-dark-bg-0: rgba(115, 97, 86, 0.2);
