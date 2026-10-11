@@ -85,10 +85,14 @@
           </select>
           {{/if}}
 
-          <input class="formula select-on-click" type="text" name="system.trigger.value"
-            value="{{system.trigger.value}}" placeholder="{{localize "PF1.Formula"}}"
-            {{disabled (or @root.play (not hasTriggerRange))}}
-            data-tooltip="PF1.Trap.Tooltips.Trigger.{{#if (ne system.trigger.type "timed")}}Range{{else}}Time{{/if}}">
+          {{#if hasTriggerRange}}
+            <input class="formula select-on-click" type="text" name="system.trigger.value"
+              value="{{system.trigger.value}}" placeholder="{{localize "PF1.Formula"}}"
+              {{disabled (not @root.edit)}}
+              data-tooltip="PF1.Trap.Tooltips.Trigger.{{#if (ne system.trigger.type "timed")}}Range{{else}}Time{{/if}}">
+          {{else}}
+            <span class="empty"></span>
+          {{/if}}
 
           <select name="system.trigger.units" {{disabled (or @root.play (ne system.trigger.type "timed"))}} data-tooltip="PF1.Trap.Tooltips.Trigger.Period">
             {{selectOptions @root.config.timePeriods selected=system.trigger.units blank=""}}
@@ -99,9 +103,14 @@
       <div class="info-box duration">
         <h5>{{localize "PF1.Duration"}}</h5>
         <div class="flexrow">
-          <input class="{{#if (eq system.duration.units "spec")}}text-input{{else}}formula{{/if}}" type="text"
-            name="system.duration.value" value="{{system.duration.value}}" {{disabled (not @root.edit)}}
-            placeholder="{{localize "PF1.Formula"}}">
+          {{#if hasDurationFormula}}
+            <input class="{{#if (eq system.duration.units "spec")}}text-input{{else}}formula{{/if}}" type="text"
+              name="system.duration.value" value="{{system.duration.value}}" {{disabled (not @root.edit)}}
+              placeholder="{{localize "PF1.Formula"}}">
+          {{else}}
+            <span class="empty"></span>
+          {{/if}}
+
           <select name="system.duration.units" class="live" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.timePeriods selected=system.duration.units blank=""}}
           </select>
@@ -117,12 +126,17 @@
               {{selectOptions config.traps.reset selected=system.reset.type blank=(localize "PF1.None")}}
             </select>
 
-            <input class="{{#if (eq system.reset.units "spec")}}text-input{{else}}formula{{/if}} select-on-click"
-              type="text" name="system.reset.value" value="{{system.reset.value}}" placeholder="{{localize "PF1.Formula"}}"
-              {{disabled (or @root.play (ne system.reset.type "automatic"))}} data-tooltip="PF1.Trap.Tooltips.Reset.Time">
+            {{#if hasResetFormula}}
+              <input class="{{#if (eq system.reset.units "spec")}}text-input{{else}}formula{{/if}} select-on-click"
+                type="text" name="system.reset.value" value="{{system.reset.value}}" placeholder="{{localize "PF1.Formula"}}"
+                {{disabled (not @root.edit)}} data-tooltip="PF1.Trap.Tooltips.Reset.Time">
+            {{else}}
+              <span class="empty"></span>
+            {{/if}}
+
             <select name="system.reset.units" data-tooltip="PF1.Trap.Tooltips.Reset.Period"
-              {{disabled (or @root.play (ne system.reset.type "automatic"))}}>
-              {{selectOptions @root.config.timePeriods selected=system.reset.units blank=""}}
+              {{disabled (or (not @root.edit) (ne system.reset.type "automatic"))}}>
+              {{selectOptions @root.config.timePeriods selected=system.reset.units blank=(localize "PF1.NonApplicable")}}
             </select>
           </div>
         </div>

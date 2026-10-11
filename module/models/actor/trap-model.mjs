@@ -205,6 +205,16 @@ export class TrapModel extends BaseActorModel {
   prepareBaseData() {
     super.prepareBaseData();
 
+    if (!this.trigger.type)
+      this.trigger.units = "";
+    else if (["proximity", "touch", "visual"].includes(this.trigger.type))
+      this.trigger.units = "inst";
+
+    if (!this.reset.type)
+      this.reset.units = "";
+    else if (this.reset.type !== "automatic")
+      this.reset.units = "inst";
+
     this.#addShims();
   }
 

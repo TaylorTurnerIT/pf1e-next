@@ -179,6 +179,9 @@ export class TrapSheetPF extends ActorSheetPF {
     }
     context.hasPerceptionTrigger = ["electricEyes", "genetic", "sound", "visual"].includes(system.trigger.type);
 
+    context.hasDurationFormula = !["", undefined, "inst", "perm", "seeText"].includes(system.duration.units);
+    context.hasResetFormula = ["automatic", "spec"].includes(system.reset.units);
+
     const effect = system.effect;
     if (effect) {
       const enrichHTMLOptions = {
