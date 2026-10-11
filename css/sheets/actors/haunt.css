@@ -100,9 +100,9 @@
 
             .aura-strength {
               text-align: left;
-              font-weight: bold;
               white-space: nowrap;
-              color: var(--pf1-olive);
+              font-style: italic;
+              color: var(--color-text-emphatic);
             }
 
             select {

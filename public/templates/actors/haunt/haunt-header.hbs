@@ -23,7 +23,7 @@
           <label>{{localize "PF1.Aura.one"}}</label>
           <div class="aura-fields">
             {{#if labels.auraStrength}}
-            <label class="aura-strength">{{labels.auraStrength}}</label>
+            <span class="aura-strength">{{labels.auraStrength}}</span>
             {{/if}}
             {{#if system.details.aura.custom}}
             <input type="text" name="system.details.aura.school" value="{{system.details.aura.school}}" class="live" {{disabled (not @root.edit)}}>
