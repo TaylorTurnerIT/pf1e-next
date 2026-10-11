@@ -670,7 +670,7 @@ export class VehicleSheetPF extends ActorSheetPF {
   _onDropDocument(event, doc) {
     if (doc.documentName !== "Item") throw new Error(`Invalid drop document type: ${doc.documentName}`);
 
-    if (doc.type !== "attack" && doc.system.isPhysical !== true) throw new Error(`Invalid drop Item type: ${doc.type}`);
+    if (!["attack", "spell"].includes(doc.type) && doc.system.isPhysical !== true) throw new Error(`Invalid drop Item type: ${doc.type}`);
 
     return super._onDropDocument(event, doc);
   }

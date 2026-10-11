@@ -3907,7 +3907,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       // Import spell as consumable
       if (itemData.type === "spell" && this.tabGroups.primary !== "spells") {
         const profiles = this.actor.system.spells;
-        const spellType = profiles[this.tabGroups.spellcasting]?.kind || "arcane";
+        const spellType = profiles?.[this.tabGroups.spellcasting]?.kind || "arcane";
 
         const resultData = await pf1.models.item.SpellModel.toConsumablePrompt(itemData, {
           spellType,
