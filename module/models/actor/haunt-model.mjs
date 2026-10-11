@@ -6,6 +6,11 @@ import { BaseActorModel } from "./abstract/base-actor-model.mjs";
  * @hideconstructor
  */
 export class HauntModel extends BaseActorModel {
+  static metadata = Object.freeze({
+    ...super.metadata,
+    inventory: false,
+  });
+
   /**
    * @override
    * @hidden

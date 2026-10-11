@@ -2831,7 +2831,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     if (item.system.quantity <= 0) return;
 
     const targets = game.actors.filter(
-      (a) => a !== this.actor && a.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED),
+      (a) => a !== this.actor && a.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED)
+        && a.system.constructor.metadata?.inventory !== false,
     );
     if (targets.length === 0) ui.notifications.warn("PF1.Error.NoGiftTargets", { localize: true });
 
