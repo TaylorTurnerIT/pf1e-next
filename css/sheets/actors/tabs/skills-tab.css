@@ -243,6 +243,12 @@
           }
         }
 
+        .untrained.rt {
+          .action.roll {
+            color: var(--color-text-subtle);
+          }
+        }
+
         .skill-ability {
           text-align: center;
           &:disabled {
