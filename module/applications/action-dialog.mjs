@@ -309,7 +309,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const { fields } = foundry.data;
 
     const context = {
-      rootId: this.id,
+      id: this.id,
       data: rollData,
       item,
       action,

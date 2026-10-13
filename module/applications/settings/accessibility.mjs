@@ -65,7 +65,7 @@ export class AccessibilitySettings extends api.HandlebarsApplicationMixin(api.Ap
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
 
-    context.rootId = this.id;
+    context.id = this.id;
 
     switch (partId) {
       case "form":

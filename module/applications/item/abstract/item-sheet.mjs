@@ -261,20 +261,16 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const collator = pf1.utils.i18n.sortCollator;
 
     const item = this.item,
-      system = item.system;
-
-    const actor = item.actor,
-      actorData = actor?.system;
+      system = item.system,
+      actor = item.actor;
 
     const isolated = !actor;
-
     const defaultAction = item.defaultAction;
-
     const rollData = defaultAction?.getRollData() ?? item.getRollData();
 
     const context = {
       ...(await super._prepareContext(options)),
-      rootId: this.id.replaceAll(".", "-"),
+      id: this.id,
       notifications: [],
       actor,
       item,
@@ -283,6 +279,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       source: item.system._source, // Raw saved system data
       name: item.name,
       system,
+      fields: system.schema.fields,
       itemType: _loc(CONFIG.Item.typeLabels[item.type]),
       rollData,
       config: pf1.config,

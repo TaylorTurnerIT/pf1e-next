@@ -14,22 +14,22 @@
     <ul class="summary options">
       {{! Vehicle Type }}
       <li class="vehicle-type">
-        <label for="vehicle-type-{{rootId}}">{{localize "PF1.Type"}}</label>
-        <select id="vehicle-type-{{rootId}}" name="system.traits.type" class="live" {{disabled (not @root.edit)}}>
+        <label for="{{@root.id}}-system.traits.type">{{localize "PF1.Type"}}</label>
+        <select id="{{@root.id}}-system.traits.type" name="system.traits.type" class="live" {{disabled (not @root.edit)}}>
           {{selectOptions config.vehicles.type selected=system.traits.type}}
         </select>
       </li>
       {{! Vehicle Size }}
       <li class="vehicle-size">
-        <label for="size-{{rootId}}">{{localize "PF1.Size"}}</label>
-        <select id="size-{{rootId}}" name="system.traits.size" class="live" {{disabled (not @root.edit)}}>
+        <label for="{{@root.id}}-system.traits.size">{{localize "PF1.Size"}}</label>
+        <select id="{{@root.id}}-system.traits.size" name="system.traits.size" class="live" {{disabled (not @root.edit)}}>
           {{selectOptions @root.vehicleSizes selected=system.traits.size.base}}
         </select>
       </li>
       {{! Space }}
       <li class="vehicle-space">
-        <label for="squares-{{rootId}}">{{localize "PF1.Vehicles.Squares"}}</label>
-        <input id="squares-{{rootId}}" name="system.squares" type="number" value="{{system.squares}}"
+        <label for="{{@root.id}}-system.squares">{{localize "PF1.Vehicles.Squares"}}</label>
+        <input id="{{@root.id}}-system.squares" name="system.squares" type="number" value="{{system.squares}}"
           class="live" {{disabled (not @root.edit)}}
           placeholder="{{@root.space}}"
           data-tooltip="PF1.Vehicles.Squares" min="1" step="1">
@@ -38,18 +38,18 @@
     <ul class="summary options">
       {{! Cost }}
       <li>
-        <label for="cost-{{rootId}}">
+        <label for="{{@root.id}}-system.details.cost">
           {{localize "PF1.Price.Label"}}
           <span class="unit">{{labels.currency}}</span>
         </label>
-        <input id="cost-{{rootId}}" name="system.details.cost" type="number" value="{{system.details.cost}}"
+        <input id="{{@root.id}}-system.details.cost" name="system.details.cost" type="number" value="{{system.details.cost}}"
           class="live" {{disabled (not @root.edit)}}
           placeholder="0" min="0" step="1">
       </li>
       {{! Material }}
       <li data-tooltip-extended="material">
-        <label for="material-{{rootId}}">{{localize "PF1.Materials.Normal"}}</label>
-        <select id="material-{{rootId}}" name="system.material.base" class="live" {{disabled (not @root.edit)}}>
+        <label for="{{@root.id}}-system.material.base">{{localize "PF1.Materials.Normal"}}</label>
+        <select id="{{@root.id}}-system.material.base" name="system.material.base" class="live" {{disabled (not @root.edit)}}>
           {{selectOptions config.vehicleMaterials selected=system.material.base blank=(localize "PF1.None")}}
         </select>
       </li>

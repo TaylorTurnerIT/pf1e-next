@@ -4,7 +4,7 @@
     <legend>{{localize label}}</legend>
 
     {{#each entries}}
-      {{formGroup setting.type value=value name=key label=setting.name hint=setting.hint localize=true rootId=@root.rootId classes=classes dataset=dataset}}
+      {{formGroup setting.type value=value name=key label=setting.name hint=setting.hint localize=true rootId=@root.id classes=classes dataset=dataset}}
     {{/each}}
   </fieldset>
   {{/each}}

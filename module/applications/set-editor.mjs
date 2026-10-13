@@ -202,7 +202,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
 
     context.entries = this.entries;
     context.choices = this.choices;
-    context.rootId = this.id;
+    context.id = this.id;
 
     context.editable = this.isEditable;
 

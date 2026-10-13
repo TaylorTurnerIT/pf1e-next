@@ -230,7 +230,7 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
    */
   static async _onCreateProfile(event, target) {
     const templateData = {
-      rootId: "create-spellcasting-profile",
+      id: "create-spellcasting-profile",
       fields: {
         string: new foundry.data.fields.StringField(),
       },

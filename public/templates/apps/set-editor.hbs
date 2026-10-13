@@ -7,7 +7,7 @@
     </colgroup>
 
     <tbody>
-    <datalist id="options-{{@root.rootId}}">
+    <datalist id="options-{{@root.id}}">
       {{#each @root.choices}}
         <option value="{{this}}">{{this}}</option>
       {{/each}}
@@ -18,7 +18,7 @@
           <i class="fa-solid fa-grip-vertical" inert></i>
         </td>
         <td>
-          <input type="text" list="options-{{@root.rootId}}"
+          <input type="text" list="options-{{@root.id}}"
             data-index="{{@index}}" value="{{this}}" name="{{@index}}">
         </td>
         <td class="entry-control">

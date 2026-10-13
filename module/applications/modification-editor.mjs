@@ -139,7 +139,7 @@ export class ModificationEditor extends HandlebarsApplicationMixin(ApplicationV2
     const schema = this.document.system.getFieldForProperty("mods").element.types[this.#PENDING.type];
 
     Object.assign(context, {
-      rootId: this.id,
+      id: this.id,
       key: this.options.key,
       disabled: {
         type: !!this.options.key,

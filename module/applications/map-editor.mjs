@@ -105,7 +105,7 @@ export class MapEditor extends HandlebarsApplicationMixin(Application) {
     context.entries = this.entries;
     context.fields = this.fields;
     context.choices = this.choices;
-    context.rootId = this.id;
+    context.id = this.id;
     context.type = this.options.type || "text";
     context.editable = this.isEditable;
 

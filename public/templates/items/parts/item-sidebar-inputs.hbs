@@ -1,8 +1,8 @@
 {{#*inline "input"}}
   {{#if isBoolean}}
-    <input {{#if (ne id false)}}id="{{@root.rootId}}-{{name}}"{{/if}} type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
+    <input {{#if (ne id false)}}id="{{@root.id}}-{{name}}"{{/if}} type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
   {{else}}
-    <input {{#if (ne id false)}}id="{{@root.rootId}}-{{name}}"{{/if}} data-action="protectedInput" name="{{name}}"
+    <input {{#if (ne id false)}}id="{{@root.id}}-{{name}}"{{/if}} data-action="protectedInput" name="{{name}}"
       class="select-on-click{{#if tooltip}} details-tooltip{{/if}}{{#if isRelative}} relative{{/if}}"
       {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}
       {{#with constraints}}
@@ -34,7 +34,7 @@
     </label>
   {{else if isRange}}
     <div class="descriptor range-value">
-      <label for="{{@root.rootId}}-{{current.name}}">{{label}}</label>
+      <label for="{{@root.id}}-{{current.name}}">{{label}}</label>
       <div class="range">
         {{> "input" current}}
         <span class="separator">/</span>
@@ -48,7 +48,7 @@
     </div>
   {{else if isNumber}}
     <div class="descriptor number">
-      <label class="number" for="{{@root.rootId}}-{{name}}">{{label}}</label>
+      <label class="number" for="{{@root.id}}-{{name}}">{{label}}</label>
       {{> "input"}}
       {{#if unit}}
         {{#if unit.choices}}

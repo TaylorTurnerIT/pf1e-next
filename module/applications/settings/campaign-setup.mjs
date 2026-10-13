@@ -110,7 +110,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
   async _prepareMainContext(context, options) {
     context.config = this.config;
 
-    context.rootId = this.id;
+    context.id = this.id;
 
     context.fields = {
       boolean: new foundry.data.fields.BooleanField(),

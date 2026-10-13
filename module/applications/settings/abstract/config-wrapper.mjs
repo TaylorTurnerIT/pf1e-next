@@ -70,7 +70,7 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
 
-    context.rootId = this.id;
+    context.id = this.id;
 
     switch (partId) {
       case "form":
