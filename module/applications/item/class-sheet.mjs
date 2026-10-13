@@ -129,10 +129,6 @@ export class ClassSheetPF extends ItemSheetPF {
       s.default = saveCfg.ability;
     }
 
-    for (const [a, s] of Object.entries(system.fc)) {
-      s.label = pf1.config.favouredClassBonuses[a];
-    }
-
     context.isBaselikeClass = pf1.config.favoredClassTypes.has(system.subType);
     context.isRacialHD = system.subType === "racial";
     context.isNPCClass = system.subType === "npc";
@@ -150,6 +146,29 @@ export class ClassSheetPF extends ItemSheetPF {
     }
 
     return context;
+  }
+
+  /** @inheritDoc */
+  _prepareDetails(context, options) {
+    super._prepareDetails(context, options);
+
+    // FCB
+    context.fcb = [];
+    for (const key of ["hp", "skill", "alt"]) {
+      const field = context.fields.fc.fields[key].fields.value,
+        value = context.system.fc[key].value;
+
+      context.fcb.push({
+        field,
+        value,
+        placeholder: "0",
+        tooltip: `@classes.${context.system.tag}.fc.${field.parent.name}.${field.name} : ${context.system.fc[key].value || 0}`,
+      });
+    }
+    context.fcb.push({
+      field: context.fields.fc.fields.alt.fields.notes,
+      value: context.system.fc.alt.notes,
+    });
   }
 
   /**

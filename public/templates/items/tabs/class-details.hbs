@@ -214,20 +214,14 @@
   <h3 class="form-header">{{localize "PF1.FavouredClass.Label.many"}}</h3>
 
   {{!-- Favoured Class Bonuses --}}
-  {{#each system.fc}}
-  <div class="form-group" data-tooltip-text="@classes.{{@root.system.tag}}.fc.{{@key}} : {{value}}">
-    <label>{{label}}</label>
+  {{#each fcb}}
+  <div class="form-group" {{#if tooltip}}data-tooltip-text="{{tooltip}}"{{/if}}>
+    <label for="{{@root.id}}-{{field.fieldPath}}">{{localize field.label}}</label>
     <div class="form-fields">
-      <input type="number" name="system.fc.{{@key}}.value" value="{{value}}" min="0" step="1" placeholder="0">
+      {{formInput field value=value placeholder=placeholder rootId=@root.id}}
     </div>
   </div>
   {{/each}}
-  <div class="form-group">
-    <label>{{localize "PF1.Notes"}}</label>
-    <div class="form-fields">
-      <input type="text" name="system.fc.alt.notes" value="{{system.fc.alt.notes}}">
-    </div>
-  </div>
   {{/if}}
 
   {{!-- Advanced --}}

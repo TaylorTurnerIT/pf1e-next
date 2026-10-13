@@ -64,22 +64,22 @@ export class ClassModel extends BaseItemModel {
       }),
       fc: new fields.SchemaField(
         {
-          alt: new fields.SchemaField(
-            {
-              value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
-              notes: new fields.StringField(),
-            },
-            { ...optionalObject },
-          ),
           hp: new fields.SchemaField(
             {
-              value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+              value: new fields.NumberField({ min: 0, integer: true, initial: 0, label: "PF1.FavouredClass.hp.many" }),
             },
             { ...optionalObject },
           ),
           skill: new fields.SchemaField(
             {
-              value: new fields.NumberField({ min: 0, integer: true, initial: 0 }),
+              value: new fields.NumberField({ min: 0, integer: true, initial: 0, label: "PF1.FavouredClass.skill.many" }),
+            },
+            { ...optionalObject },
+          ),
+          alt: new fields.SchemaField(
+            {
+              value: new fields.NumberField({ min: 0, integer: true, initial: 0, label: "PF1.FavouredClass.alt.many" }),
+              notes: new fields.StringField({ label: "PF1.Notes" }),
             },
             { ...optionalObject },
           ),
