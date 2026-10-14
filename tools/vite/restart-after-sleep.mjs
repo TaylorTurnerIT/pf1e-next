@@ -35,8 +35,9 @@ export default function restartAfterSleep() {
     timer = undefined;
 
     const delay = Math.floor(delta - threshold) / 1_000;
-    let delayLabel = `${delay}s`;
-    if (delay / 3_600 > 0.5) delayLabel = `${(delay / 3_600).toFixed(1)}h`;
+    let delayLabel = `${delay.toFixed(0)} s`;
+    if (delay / 3_600 > 0.5) delayLabel = `${(delay / 3_600).toFixed(1)} h`;
+    else if (delay >= 300) delayLabel = `${(delay / 60).toFixed(1)} m`;
 
     logger.warn(`System hibernation detected based on ${delayLabel} delay in watchdog! Stopping Vite.`);
 
