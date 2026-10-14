@@ -334,7 +334,6 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     else if (item.inContainer) {
       if (context.isImplant) disableEquipping = true;
     }
-    console.log(disableEquipping, system);
 
     // Add equipped/implanted flag
     if (context.isImplant) {
