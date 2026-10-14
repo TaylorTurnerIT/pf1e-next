@@ -21,7 +21,7 @@ system:
       formula: '5'
       target: allSavingThrows
       type: resist
-  cl: 15
+  cl: 5
   creation:
     cost:
       unit: gp
