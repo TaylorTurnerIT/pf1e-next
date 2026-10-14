@@ -3273,13 +3273,18 @@ export class BaseCharacterModel extends BaseActorModel {
     if (actor) {
       for (const skill of actor.itemTypes.skill) {
         const id = skill.system.fullIdentifier;
-        targets[`skill.${id}`] = { label: skill.system.fullName, category: "skill", valid: true };
+
+        let label = skill.system.fullName;
+        if (skill.system.subskills) label = _loc("PF1.Skill.AllSubskills", { grouping: label });
+        targets[`skill.${id}`] = { label, category: "skill", valid: true };
         _addSkillActionTargets(id, skill.system.fullName, targets);
       }
     }
     else {
-      for (const [id, { fullName }] of Object.entries(pf1.utils.packs.skills)) {
-        targets[`skill.${id}`] = { label: fullName, category: "skill", valid: true };
+      for (const [id, { fullName, subskills }] of Object.entries(pf1.utils.packs.skills)) {
+        let label = fullName;
+        if (subskills) label = _loc("PF1.Skill.AllSubskills", { grouping: label });
+        targets[`skill.${id}`] = { label, category: "skill", valid: true };
         _addSkillActionTargets(id, fullName, targets);
       }
     }
@@ -3767,7 +3772,7 @@ export class BaseCharacterModel extends BaseActorModel {
         let [sklKey, subSkillId] = parts;
 
         if (subSkillId) {
-        // TODO: Warn?
+          // TODO: Warn?
           if (sklKey[0] === "~") sklKey = sklKey.slice(1);
 
           result.push(`system.skills.${sklKey}.subSkills.${subSkillId}.mod`);

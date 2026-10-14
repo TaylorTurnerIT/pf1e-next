@@ -3909,6 +3909,7 @@
       "NoSets": "Must select at least one set!",
       "Subskills": "Sub-skills",
       "SubskillsHint": "Allow skill to have sub-skills.",
+      "AllSubskills": "{grouping} (All)",
       "SubskillLabel": "{grouping} ({skill})",
       "Transferred": "Transferred",
       "Background": "Background Skill",

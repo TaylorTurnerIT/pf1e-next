@@ -164,17 +164,18 @@ export async function generateSkillCache() {
 
   packs = packs.map((pid) => game.packs.get(pid));
 
-  await Promise.all(packs.map((pack) => pack.getIndex({ fields: ["system.identifier", "system.grouping", "system.reference"] })));
+  await Promise.all(packs.map((pack) => pack.getIndex({ fields: ["system.identifier", "system.grouping", "system.reference", "system.subskills"] })));
 
   for (const pack of packs) {
     for (const entry of pack.index) {
-      const { identifier, grouping, reference } = entry.system ?? {};
+      const { identifier, grouping, reference = null, subskills = false } = entry.system ?? {};
       const id = grouping ? `${grouping}.${identifier}` : identifier;
       skills[id] ??= {
         label: entry.name,
         reference,
         grouping,
         identifier,
+        subskills,
         pack: pack.metadata.id,
         extra: extraPacks.has(pack.metadata.id),
       };

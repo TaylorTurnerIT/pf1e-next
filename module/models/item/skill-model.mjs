@@ -120,12 +120,16 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
 
   /** @type {string} Full display name. */
   get fullName() {
-    if (this.grouping) {
+    const name = this.parent.name;
+    if (this.subskills) {
+      return _loc("PF1.Skill.AllSubskills", { grouping: name });
+    }
+    else if (this.grouping) {
       const parent = this.parentSkill;
       const grouping = parent?.name || pf1.utils.packs.skills[this.grouping]?.label || this.grouping;
-      return game.i18n.format("PF1.Skill.SubskillLabel", { grouping, skill: this.parent.name });
+      return _loc("PF1.Skill.SubskillLabel", { grouping, skill: name });
     }
-    return this.parent.name;
+    return name;
   }
 
   /** @type {pf1.documents.ItemPF<pf1.models.item.SkillModel> | void} */
