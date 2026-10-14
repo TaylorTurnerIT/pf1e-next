@@ -3193,7 +3193,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   _relativeInput(name, key, updateData, { min = -Infinity, max = Infinity, current, decimals = 0, fallback = 0 } = {}) {
     // Not editing, unset value to prevent absurd changes
     if (name !== `system.${key}`) {
-      foundry.utils.setProperty(updateData, key, undefined);
+      foundry.utils.deleteProperty(updateData, key);
       return null;
     }
 
