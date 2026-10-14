@@ -10,9 +10,10 @@ system:
   casting:
     ability: wis
     cantrips: true
+    domain: 0
     progression: med
     spells: divine
-    type: prepared
+    type: npc
   classSkills:
     - artistry
     - craft
