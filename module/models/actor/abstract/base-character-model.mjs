@@ -2171,7 +2171,7 @@ export class BaseCharacterModel extends BaseActorModel {
       new pf1.models.components.MetaChange({
         formula: "(min(1, @attributes.speed.climb.total) * 8)",
         operator: "add",
-        target: "skill.clm",
+        target: "skill.climb",
         type: "racial",
         priority: -1,
         flavor: _loc("PF1.Movement.Mode.climb"),
@@ -2179,7 +2179,7 @@ export class BaseCharacterModel extends BaseActorModel {
       new pf1.models.components.MetaChange({
         formula: "(min(1, @attributes.speed.swim.total) * 8)",
         operator: "add",
-        target: "skill.swm",
+        target: "skill.swim",
         type: "racial",
         priority: -1,
         flavor: _loc("PF1.Movement.Mode.swim"),
@@ -2216,7 +2216,7 @@ export class BaseCharacterModel extends BaseActorModel {
       // Stealth skill
       new pf1.models.components.MetaChange({
         formula: "lookup(@size + 1, 0, " + Object.values(pf1.config.sizeStealthMods).join(", ") + ")",
-        target: "skill.ste",
+        target: "skill.stealth",
         type: "size",
         flavor: _loc("PF1.ModifierType.size"),
         builtIn: true,

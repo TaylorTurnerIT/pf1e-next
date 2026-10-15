@@ -180,7 +180,7 @@ export class Conditions extends Registry {
         ],
         flags: ["loseDexToAC"],
         // Perception checks, and spellcraft checks for non-verbal components
-        contexts: ["skill.per", "skill.spl"],
+        contexts: ["skill.perception", "skill.spellcraft"],
       },
       hud: {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
@@ -247,7 +247,7 @@ export class Conditions extends Registry {
             type: "untyped",
           },
         ],
-        contexts: ["skill.per"],
+        contexts: ["skill.perception"],
       },
       showInDefense: false,
       showInAction: false,
@@ -278,7 +278,7 @@ export class Conditions extends Registry {
         ],
         // Any skills that take perception modifiers (perception itself and spellcraft when identifying spellcasting with verbal components)
         // Language dependant saves
-        contexts: ["savingThrow.will", "skill.per", "skill.spl"],
+        contexts: ["savingThrow.will", "skill.perception", "skill.spellcraft"],
       },
       showInAction: false, // TODO: Add configuration that this is to be true for spells only
       hud: {
