@@ -9,16 +9,18 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
+    id: "speed-editor-{id}",
     form: {
       handler: this._onCommitChanges,
       submitOnChange: false,
       closeOnSubmit: false,
     },
-    classes: ["pf1", "speed-editor", "standard-form"],
+    classes: ["pf1", "speed-editor"],
     window: {
       icon: "fa-solid fa-person-walking",
       minimizable: false,
       resizable: false,
+      contentClasses: ["standard-form"],
     },
     position: {
       width: 400,
@@ -29,6 +31,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static PARTS = {
     form: {
+      root: true,
       template: "systems/pf1/templates/apps/speed-editor.hbs",
     },
   };
@@ -54,6 +57,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     const isMetric = pf1.settings.distance.metric;
 
     return {
+      id: this.id,
       speeds,
       item: this.document,
       system: itemData,

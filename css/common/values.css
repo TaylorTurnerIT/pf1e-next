@@ -2,5 +2,6 @@
 .pf1.application :where(.window-content) {
   .unit {
     color: var(--color-text-subtle);
+    font-weight: normal;
   }
 }
