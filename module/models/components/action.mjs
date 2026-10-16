@@ -335,6 +335,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     if (source.formulaicAttacks) {
+      source.extraAttacks ??= {};
       source.extraAttacks.formula ??= {};
       source.extraAttacks.formula.count = source.formulaicAttacks?.count?.formula;
       source.extraAttacks.formula.bonus = source.formulaicAttacks?.bonus?.formula;
@@ -342,38 +343,42 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     source.activation ??= {};
-    source.activation.unchained ??= {};
+    const act = foundry.data.operators.DataFieldOperator.get(source.activation);
+    act.unchained ??= {};
 
     // Added with v?
     // .unchainedAction.activation to .activation.unchained
-    if (source.unchainedAction?.activation) {
-      source.activation.unchained = source.unchainedAction.activation;
+    const oldUnact = foundry.data.operators.DataFieldOperator.get(source.unchainedAction);
+    if (oldUnact?.activation) {
+      act.unchained = oldUnact.activation;
     }
 
     // Migrate invalid string activation cost to 1.
-    if (typeof source.activation.cost === "string") source.activation.cost = 1;
-    if (typeof source.activation.unchained?.cost === "string") source.activation.unchained.cost = 1;
+    if (typeof act.cost === "string") act.cost = 1;
+    if (typeof act.unchained?.cost === "string") act.unchained.cost = 1;
 
-    if (source.enh !== undefined) {
-      if (typeof source.enh !== "object") {
-        source.enh = { value: source.enh ?? null };
+    const enh = foundry.data.operators.DataFieldOperator.get(source.enh);
+    if (enh !== undefined) {
+      if (typeof enh !== "object") {
+        source.enh = { value: enh ?? null };
       }
       // Set to null if disabled.
-      if (source.enh.override === false) {
-        source.enh.value = null;
+      if (enh.override === false) {
+        enh.value = null;
       }
       // Reset odd values to null, too.
-      else if (source.enh.value !== null && typeof source.enh.value !== "number") {
-        source.enh.value = null;
+      else if (enh.value !== null && typeof enh.value !== "number") {
+        enh.value = null;
       }
     }
 
-    if (source.uses) {
-      if (source.uses.autoDeductCharges === false) {
-        source.uses.cost = "0";
+    const uses = foundry.data.operators.DataFieldOperator.get(source.uses);
+    if (uses) {
+      if (uses.autoDeductCharges === false) {
+        uses.cost = "0";
       }
-      else if (source.uses.autoDeductCharges === true) {
-        source.uses.cost = "1";
+      else if (uses.autoDeductCharges === true) {
+        uses.cost = "1";
       }
     }
 
@@ -432,29 +437,30 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     // @since PF1 vNEXT
-    if (source.measureTemplate) {
-      source.areaTemplate ??= source.measureTemplate;
+    const omt = foundry.data.operators.DataFieldOperator.get(source.measureTemplate);
+    if (omt) {
+      source.areaTemplate ??= omt;
     }
 
-    if (source.areaTemplate) {
+    const at = foundry.data.operators.DataFieldOperator.get(source.areaTemplate);
+    if (at) {
       // @since PF1 v10
-      const mt = source.areaTemplate;
-      if (mt) {
-        mt.color ||= mt.customColor;
-        mt.texture ||= mt.customTexture;
+      if (at) {
+        at.color ||= at.customColor;
+        at.texture ||= at.customTexture;
       }
 
       // @since PF1 vNEXT
-      if (source.areaTemplate.area) {
-        source.areaTemplate.expansion ??= source.areaTemplate.area;
+      if (at.area) {
+        at.expansion ??= at.area;
       }
 
-      switch (mt.type) {
+      switch (at.type) {
         case "ray":
-          mt.type = "line";
+          at.type = "line";
           break;
         case "rect":
-          mt.type = "rectangle";
+          at.type = "rectangle";
           break;
       }
     }
