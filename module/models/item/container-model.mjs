@@ -250,9 +250,6 @@ export class ContainerModel extends PhysicalItemModel {
    * @inheritDoc
    */
   _prepareDependentData() {
-    // Called before base item prep is done (e.g. in items directory during world load)
-    if (this._dirty) return;
-
     // HACK: Container contents are not guaranteed to be ready
     if (!this.parent.actor && !game.ready) return;
 

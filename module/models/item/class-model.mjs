@@ -252,7 +252,11 @@ export class ClassModel extends BaseItemModel {
 
   // DATA PREPARATION
 
-  /** @override */
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
   prepareBaseData() {
     super.prepareBaseData();
 
@@ -360,6 +364,8 @@ export class ClassModel extends BaseItemModel {
 
   /**
    * @override
+   * @hidden
+   * @category Foundry API
    */
   prepareDerivedData() {
     super.prepareDerivedData();
@@ -369,6 +375,7 @@ export class ClassModel extends BaseItemModel {
     if (this.parent.actor?.system) this._registerOnActor();
   }
 
+  /** @inheritDoc */
   _prepareChanges() {
     if (!this.babBase) return;
 
