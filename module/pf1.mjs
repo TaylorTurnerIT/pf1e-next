@@ -596,6 +596,22 @@ function markDeprecations() {
         return Object.fromEntries(Object.entries(pf1.config.hauntTemplates).map(([key, { label }]) => [key, label]));
       },
     },
+    flyManeuverabilityValues: {
+      get() {
+        foundry.utils.logCompatibilityWarning("pf1.config.flyManeuverabilityValues is deprecated in favor of pf1.const.flyManeuverabilityModifier", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+
+        return {
+          clumsy: -8,
+          poor: -4,
+          average: 0,
+          good: 4,
+          perfect: 8,
+        };
+      },
+    },
   });
 
   Object.defineProperties(pf1.applications, {

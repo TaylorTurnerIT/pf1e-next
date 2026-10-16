@@ -218,7 +218,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     // Add metadata about the skill
     const metadata = { rank: this.rank };
     if (pf1.config.movementSkills.has(fid)) {
-      const speeds = actor.system.attributes?.speed ?? {};
+      const speeds = actor.system.movement ?? {};
       metadata.speed = { base: speeds.land?.total ?? 0 };
       // swim/fly/climb
       if (fid in speeds) {

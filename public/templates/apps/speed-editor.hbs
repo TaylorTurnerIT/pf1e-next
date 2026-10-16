@@ -19,7 +19,7 @@
     <label for="maneuverability-fly-{{@root.id}}">{{localize "PF1.Movement.FlyManeuverability.Label"}}</label>
     <div class="form-fields">
       <select id="maneuverability-fly-{{@root.id}}" name="system.speeds.flyManeuverability">
-        {{selectOptions flyManeuverability selected=speeds.flyManeuverability localize=true}}
+        {{selectOptions choices.flyManeuverability selected=speeds.flyManeuverability localize=true}}
       </select>
     </div>
   </div>

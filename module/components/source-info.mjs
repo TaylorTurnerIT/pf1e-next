@@ -44,7 +44,7 @@ export class SourceInfo {
     this.#name = options.name ?? change?.parent?.name;
 
     this.#change = change ? new WeakRef(change) : null;
-    this.#type = change?.type ?? options.type;
+    this.#type = change?.type || options.type || "untyped";
     this.#positive = options.positive ?? (typeof value === "number" ? value >= 0 : true);
     this.#id = options.id;
 

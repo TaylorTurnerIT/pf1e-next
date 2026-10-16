@@ -920,6 +920,8 @@ export const trapPerceptionModifiers = /** @type {const} */ ({
 
 /**
  * The possible options for a creature's flight maneuverability
+ *
+ * @see {@link pf1.config.flyManeuverabilityModifier}
  */
 export const flyManeuverabilities = /** @type {const} */ ({
   clumsy: "PF1.Movement.FlyManeuverability.Quality.clumsy",
@@ -931,14 +933,15 @@ export const flyManeuverabilities = /** @type {const} */ ({
 
 /**
  * The bonus values for a creature's maneuverability
+ *
+ * @deprecated - Use {@link pf1.config.flyManeuverabilityModifier} instead
  */
-export const flyManeuverabilityValues = /** @type {const} */ ({
-  clumsy: -8,
-  poor: -4,
-  average: 0,
-  good: 4,
-  perfect: 8,
-});
+export const flyManeuverabilityValues = null;
+
+/**
+ * Fly maneuverability modifier per step away from average.
+ */
+export const flyManeuverabilityModifier = 4;
 
 /**
  * Overland speeds
@@ -3160,6 +3163,7 @@ export const buffTargets = /** @type {const} */ ({
     sort: 95_000,
     types: { ...baseTypeFilters() },
   },
+  flyManeuverability: { label: "PF1.Movement.FlyManeuverability.Label", category: "speed", sort: 98_000, types: { ...baseTypeFilters() } },
   // Defenses
   ac: { label: "PF1.Changes.Target.AC.All", category: "defense", sort: 100_000 },
   aac: { label: "PF1.Changes.Target.AC.Armor", category: "defense", sort: 101_000, types: { exclude: ["haste"] } },

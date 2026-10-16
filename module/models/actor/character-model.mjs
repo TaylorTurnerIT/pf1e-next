@@ -175,32 +175,32 @@ export class CharacterModel extends BaseCharacterModel {
     let speed = 0;
     switch (type) {
       case "walk":
-        speed = this.attributes?.speed?.land?.total ?? 0;
+        speed = this.movement?.land?.total ?? 0;
         break;
       case "fly":
-        speed = this.attributes?.speed?.fly?.total ?? 0;
+        speed = this.movement?.fly?.total ?? 0;
         break;
       case "jump":
         // Jump speed takes the better of land or fly speed
-        speed = Math.max(this.attributes?.speed?.land?.total ?? 0, this.attributes?.speed?.fly?.total ?? 0);
+        speed = Math.max(this.movement?.land?.total ?? 0, this.movement?.fly?.total ?? 0);
         break;
       case "burrow":
-        speed = this.attributes?.speed?.burrow?.total ?? 0;
+        speed = this.movement?.burrow?.total ?? 0;
         break;
       case "swim":
-        speed = this.attributes?.speed?.swim?.total ?? 0;
+        speed = this.movement?.swim?.total ?? 0;
         if (speed <= 0) {
           // Special handling for swimming with skill instead of natural speed
-          const base = this.attributes?.speed?.land?.total ?? 30;
+          const base = this.movement?.land?.total ?? 30;
           Object.assign(moveInfo, pf1.config.tokenRuler.movement.swimSkill);
           speed = Math.floor(base / 5 / 4) * 5;
         }
         break;
       case "climb":
-        speed = this.attributes?.speed?.climb?.total ?? 0;
+        speed = this.movement?.climb?.total ?? 0;
         if (speed <= 0) {
           // Special handling for climbing with skill instead of natural speed
-          const base = this.attributes?.speed?.land?.total ?? 30;
+          const base = this.movement?.land?.total ?? 30;
           Object.assign(moveInfo, pf1.config.tokenRuler.movement.climbSkill);
           speed = Math.floor(base / 5 / 4) * 5;
         }

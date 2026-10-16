@@ -333,6 +333,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           }
           context.traits[key] ??= trait.clone({ sheet: true });
         }
+
+        context.labels.flyManeuverability = Object.values(pf1.config.flyManeuverabilities)[context.system.movement.fly.maneuverability + 2] ?? pf1.config.flyManeuverabilities.average;
         break;
       case "combat":
         this._prepareCombat(context);
@@ -1367,12 +1369,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         const mode = detail;
 
         sources.push(
-          { sources: actor.getSourceDetails(`system.attributes.speed.${mode}.base`) },
-          { sources: actor.getSourceDetails(`system.attributes.speed.${mode}.total`) },
+          { sources: actor.getSourceDetails(`system.movement.${mode}.total`) },
         );
 
         // Add base speed
-        const speed = system.attributes.speed[mode];
+        const speed = system.movement[mode];
         const [tD] = pf1.utils.convertDistance(speed.total || 0);
         const [tB] = pf1.utils.convertDistance(speed.base || 0);
         const [tR] = pf1.utils.convertDistance(speed.unhindered || 0);
@@ -1380,23 +1381,30 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         const isMetricDist = pf1.settings.distance.metric;
         const tU = isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         paths.push(
-          { path: `@attributes.speed.${mode}.total`, value: tD, unit: tU },
-          { path: `@attributes.speed.${mode}.base`, value: tB, unit: tU },
-          { path: `@attributes.speed.${mode}.unhindered`, value: tR, unit: tU },
+          { path: `@movement.${mode}.total`, value: tD, unit: tU },
+          { path: `@movement.${mode}.base`, value: tB, unit: tU },
+          { path: `@movement.${mode}.unhindered`, value: tR, unit: tU },
         );
         // Add overland speed
         const [oD] = pf1.utils.convertDistance(speed.overland);
         const oU = isMetricDist ? pf1.config.speedUnitsShort.kmh : pf1.config.speedUnitsShort.mph;
-        paths.push({ path: `@attributes.speed.${mode}.overland`, value: oD, unit: oU });
+        paths.push({ path: `@movement.${mode}.overland`, value: oD, unit: oU });
 
         notes = [...(await getNotes(`${mode}Speed`)), ...(await getNotes("allSpeeds"))];
         break;
       }
       case "flyManeuverability":
         paths.push({
-          path: "@attributes.speed.fly.maneuverability",
-          value: system.attributes.speed.fly.maneuverability,
+          path: "@movement.fly.maneuverability",
+          value: system.movement.fly.maneuverability,
         });
+        details.push({
+          key: _loc("PF1.Movement.FlyManeuverability.SkillMod"),
+          value: new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(system.movement.fly.maneuverability * pf1.config.flyManeuverabilityModifier),
+        });
+        sources.push(
+          { sources: actor.getSourceDetails("system.movement.fly.maneuverability") },
+        );
         break;
       case "abilityScore": {
         const abl = detail;

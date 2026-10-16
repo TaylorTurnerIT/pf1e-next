@@ -141,42 +141,6 @@ export class BaseCharacterModel extends BaseActorModel {
           },
           { ...optional },
         ),
-        speed: new fields.SchemaField({
-          land: new fields.SchemaField(
-            {
-              base: new fields.NumberField({ ...optional, integer, nullable, min: 0, initial: 30 }),
-            },
-            { ...optional },
-          ),
-          climb: new fields.SchemaField(
-            {
-              base: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
-            },
-            { ...optional },
-          ),
-          swim: new fields.SchemaField(
-            {
-              base: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
-            },
-            { ...optional },
-          ),
-          burrow: new fields.SchemaField(
-            {
-              base: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
-            },
-            { ...optional },
-          ),
-          fly: new fields.SchemaField(
-            {
-              base: new fields.NumberField({ ...optional, integer, nullable, min: 0 }),
-              maneuverability: new fields.StringField({
-                ...optional,
-                choices: () => Object.keys(pf1.config.flyManeuverabilities),
-              }),
-            },
-            { ...optional },
-          ),
-        }),
       }),
       spells: new fields.ObjectField({ persisted: false }),
       details: new fields.SchemaField({
@@ -347,6 +311,34 @@ export class BaseCharacterModel extends BaseActorModel {
           }
         },
       }),
+      movement: new fields.SchemaField({
+        land: new fields.SchemaField({
+          total: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          base: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          unhindered: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+        }),
+        climb: new fields.SchemaField({
+          total: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          base: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          unhindered: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+        }),
+        swim: new fields.SchemaField({
+          total: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          base: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          unhindered: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+        }),
+        burrow: new fields.SchemaField({
+          total: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          base: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          unhindered: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+        }),
+        fly: new fields.SchemaField({
+          total: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          base: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          unhindered: new fields.NumberField({ integer: 0, min: 0, initial: 0 }),
+          maneuverability: new fields.NumberField({ integer: 0, initial: 0 }),
+        }),
+      }, { persisted: false }),
       config: new fields.SchemaField(
         {
           noManeuvers: new fields.BooleanField({ ...optional }),
@@ -388,22 +380,6 @@ export class BaseCharacterModel extends BaseActorModel {
         const value = source.attributes[key];
         if (Array.isArray(value)) {
           source.attributes[key] = value.join("\n");
-        }
-      }
-    }
-
-    // Speeds
-    if (source.attributes?.speed) {
-      const arr = ["land", "climb", "swim", "fly", "burrow"];
-      for (const key of arr) {
-        let value = source.attributes.speed[key];
-        if (typeof value === "string") value = parseInt(value);
-
-        if (typeof value === "number") {
-          source.attributes.speed[key] = { base: value };
-        }
-        else if (value === null) {
-          source.attributes.speed[key] = { base: null };
         }
       }
     }
@@ -618,6 +594,12 @@ export class BaseCharacterModel extends BaseActorModel {
       foundry.utils.setProperty(source, "_pending.skills", source.skills);
     }
 
+    // Move .attributes.speed to items
+    // @since PF1 vNEXT
+    const attribs = foundry.data.operators.DataFieldOperator.get(source.attributes);
+    const speed = foundry.data.operators.DataFieldOperator.get(attribs?.speed);
+    if (speed) foundry.utils.setProperty(source, "_pending.movement", speed);
+
     return super.migrateData(source, ...args);
   }
 
@@ -784,21 +766,6 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     if (source.attributes) {
-      if (source.attributes.speed) {
-        for (const speed of Object.values(source.attributes.speed)) {
-          if (speed === undefined) continue;
-          if (!(speed.value > 0)) delete speed.value;
-        }
-
-        if (source.attributes.speed.fly) {
-          if (!(source.attributes.speed.fly.value > 0)) {
-            if (source.attributes.speed.fly.maneuverability === "average") {
-              delete source.attributes.speed.fly.maneuverability;
-            }
-          }
-        }
-      }
-
       if (source.attributes.energyDrain === 0) delete source.attributes.energyDrain;
       if (source.attributes.naturalAC === null) delete source.attributes.naturalAC;
       if (source.attributes.quadruped === null) delete source.attributes.quadruped;
@@ -1049,19 +1016,6 @@ export class BaseCharacterModel extends BaseActorModel {
     };
 
     this.attributes.energyDrain ??= 0;
-
-    this.attributes.speed ??= {};
-    this.attributes.speed.land ??= {};
-    this.attributes.speed.land.base ??= 0;
-    this.attributes.speed.swim ??= {};
-    this.attributes.speed.swim.base ??= 0;
-    this.attributes.speed.burrow ??= {};
-    this.attributes.speed.burrow.base ??= 0;
-    this.attributes.speed.climb ??= {};
-    this.attributes.speed.climb.base ??= 0;
-    this.attributes.speed.fly ??= {};
-    this.attributes.speed.fly.base ??= 0;
-    this.attributes.speed.fly.maneuverability ??= "average";
 
     this.attributes.sr ??= {};
     this.attributes.sr.total = 0;
@@ -1876,21 +1830,6 @@ export class BaseCharacterModel extends BaseActorModel {
       addSkillChanges(skill);
     }
 
-    // Add movement speed(s)
-    for (const [mode, speed] of Object.entries(this.attributes.speed)) {
-      changes.push(
-        new pf1.models.components.MetaChange({
-          formula: speed.base || 0,
-          target: `${mode}Speed`,
-          type: "base",
-          operator: "set",
-          priority: 1_001,
-          flavor: _loc("PF1.ModifierType.base"),
-          builtIn: true,
-        }),
-      );
-    }
-
     // Add base attack modifiers shared by all attacks
     // BAB to attack
     changes.push(
@@ -2151,25 +2090,22 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     // Add fly bonuses or penalties based on maneuverability
-
-    const flyKey = this.attributes.speed.fly.maneuverability;
-    let flyValue = 0;
-    if (flyKey != null) flyValue = pf1.config.flyManeuverabilityValues[flyKey];
-    if (flyValue !== 0) {
+    if (pf1.config.flyManeuverabilityModifier) {
       changes.push(
         new pf1.models.components.MetaChange({
-          formula: flyValue,
+          formula: `@movement.fly.maneuverability * ${pf1.config.flyManeuverabilityModifier}`,
           target: "skill.fly",
           type: "racial",
           flavor: _loc("PF1.Movement.FlyManeuverability.Label"),
+          priority: -1,
         }),
       );
     }
 
-    // Add swim and climb skill bonuses based on having speeds for them
     changes.push(
+      // Add swim and climb skill bonuses based on having speeds for them
       new pf1.models.components.MetaChange({
-        formula: "(min(1, @attributes.speed.climb.total) * 8)",
+        formula: "(min(1, @movement.climb.total) * 8)",
         operator: "add",
         target: "skill.climb",
         type: "racial",
@@ -2177,7 +2113,7 @@ export class BaseCharacterModel extends BaseActorModel {
         flavor: _loc("PF1.Movement.Mode.climb"),
       }),
       new pf1.models.components.MetaChange({
-        formula: "(min(1, @attributes.speed.swim.total) * 8)",
+        formula: "(min(1, @movement.swim.total) * 8)",
         operator: "add",
         target: "skill.swim",
         type: "racial",
@@ -2465,7 +2401,7 @@ export class BaseCharacterModel extends BaseActorModel {
    * @protected
    */
   _prepareOverlandSpeeds() {
-    for (const speed of Object.values(this.attributes.speed ?? {})) {
+    for (const speed of Object.values(this.movement)) {
       speed.overland = speed.total > 0 ? pf1.utils.overlandSpeed(speed.total).speed : 0;
     }
   }
@@ -2584,7 +2520,7 @@ export class BaseCharacterModel extends BaseActorModel {
         sInfo.name = _loc("PF1.Subtypes.Item.equipment.armor.Types.medium");
       }
 
-      const movement = this.attributes.speed;
+      const movement = this.movement;
       for (const move of Object.values(movement)) {
         const speed = move.total;
         // Save speed unaffected by speed maluses here (not counting negative changes)
@@ -2693,9 +2629,9 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Speed
     labels.speed = {};
-    for (const [key, obj] of Object.entries(this.attributes.speed)) {
-      const dist = pf1.utils.convertDistance(obj.total);
-      labels.speed[key] = `${dist[0]} ${pf1.config.measureUnitsShort[dist[1]]}`;
+    for (const [key, obj] of Object.entries(this.movement)) {
+      const [value, unit] = pf1.utils.convertDistance(obj.total);
+      labels.speed[key] = `${value} ${pf1.config.measureUnitsShort[unit]}`;
     }
 
     return labels;
@@ -3895,6 +3831,18 @@ export class BaseCharacterModel extends BaseActorModel {
         cls.level = Math.max(0, cls.unlevel - negLevels);
       }
     }
+
+    Object.defineProperty(result.attributes, "speed", {
+      get() {
+        foundry.utils.logCompatibilityWarning("@attributes.speed is deprecated in favor of @movement", {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+          once: true,
+        });
+
+        return result.movement;
+      },
+    });
 
     return result;
   }

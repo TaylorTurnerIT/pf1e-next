@@ -12,6 +12,41 @@ const CACHE = {
 };
 
 /**
+ * @param {pf1.documents.ActorPF} actor
+ * @param changes
+ */
+export function sortChanges(actor, changes) {
+  const targets = getSortChangePriority(actor);
+  const targetOrder = Object.fromEntries(targets.map((t, i) => [t, i]));
+  const typeOrder = CACHE.TYPE_ORDER;
+
+  /**
+   * @param {pf1.models.components.Change} a
+   * @param {pf1.models.components.Change} b
+   * @returns {boolean}
+   */
+  const _sortChanges = (a, b) => {
+    const prio = b.priority - a.priority;
+    if (prio !== 0) return prio;
+
+    const targetA = targetOrder[a.target] ?? targetOrder[a.category];
+    const targetB = targetOrder[b.target] ?? targetOrder[b.category];
+    const tgt = targetA - targetB;
+    if (tgt !== 0) return tgt;
+
+    return typeOrder[a.type] - typeOrder[b.type];
+  };
+
+  changes ??= actor.changes.filter(
+    (change) => !change.isEmpty && pf1.config.buffTargets[change.target]?.simple !== true,
+  );
+
+  changes.sort(_sortChanges);
+
+  return changes;
+}
+
+/**
  * @param {pf1.documents.ActorPF} actor - Actor to apply changes to
  * @param {object} [options] - Additional options
  * @param {boolean} [options.simple] - Process only simple changes
@@ -109,7 +144,6 @@ const getSortChangePriority = (actor) => {
 export function getChangeFlat(actor, target, modifierType, value) {
   if (!target) throw new Error("Missing target ID");
 
-  const system = actor.system;
   /** @type {string[]} */
   const result = [];
 
@@ -152,25 +186,40 @@ export function getChangeFlat(actor, target, modifierType, value) {
       result.push("system.traits.reach.total.melee", "system.traits.reach.total.reach");
       break;
     case "allSpeeds":
-      for (const speedKey of Object.keys(system.attributes?.speed ?? {})) {
-        result.push(`system.attributes.speed.${speedKey}.total`);
+      for (const key of pf1.const.movementKeys) {
+        result.push(`system.movement.${key}.total`);
+        if (!modifierType || modifierType === "base")
+          result.push(`system.movement.${key}.base`);
       }
       // TODO: Support vehicle speeds somewhere
       break;
     case "landSpeed":
-      result.push("system.attributes.speed.land.total");
+      result.push("system.movement.land.total");
+      if (!modifierType || modifierType === "base")
+        result.push("system.movement.land.base");
       break;
     case "climbSpeed":
-      result.push("system.attributes.speed.climb.total");
+      result.push("system.movement.climb.total");
+      if (!modifierType || modifierType === "base")
+        result.push("system.movement.climb.base");
       break;
     case "swimSpeed":
-      result.push("system.attributes.speed.swim.total");
+      result.push("system.movement.swim.total");
+      if (!modifierType || modifierType === "base")
+        result.push("system.movement.swim.base");
       break;
     case "burrowSpeed":
-      result.push("system.attributes.speed.burrow.total");
+      result.push("system.movement.burrow.total");
+      if (!modifierType || modifierType === "base")
+        result.push("system.movement.burrow.base");
       break;
     case "flySpeed":
-      result.push("system.attributes.speed.fly.total");
+      result.push("system.movement.fly.total");
+      if (!modifierType || modifierType === "base")
+        result.push("system.movement.fly.base");
+      break;
+    case "flyManeuverability":
+      result.push("system.movement.fly.maneuverability");
       break;
     case "cmb":
       result.push("system.attributes.cmb.bonus");

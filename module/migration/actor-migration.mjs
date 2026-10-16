@@ -141,6 +141,7 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
 
   await _migrateSkills(actor, actorData, itemOps);
   _migrateSpellcastingProfiles(actor, actorData, itemOps);
+  _migrateMovement(actor, actorData, itemOps);
 
   if (actorData.system._pending) {
     foundry.utils.setProperty(updateData, "system._pending", _del);
@@ -324,6 +325,12 @@ function _reconstructOldSkill(id, skill, parent) {
   };
 }
 
+/**
+ * @param actor
+ * @param actorData
+ * @param itemOps
+ * @since PF1 vNEXT
+ */
 function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
   const spellcasting = actorData.system._pending?.spells;
   if (!spellcasting) return;
@@ -643,4 +650,81 @@ function _migrateLanguages(actorData, updateData) {
   if (newLangs?.length) {
     foundry.utils.setProperty(updateData, "system.traits.languages", [...new Set(newLangs)]);
   }
+}
+
+/**
+ * @param actor
+ * @param actorData
+ * @param itemOps
+ * @since PF1 vNEXT
+ */
+function _migrateMovement(actor, actorData, itemOps) {
+  const movement = actorData.system._pending?.movement;
+  if (foundry.utils.isEmpty(movement)) return;
+
+  const arr = ["land", "climb", "swim", "fly", "burrow"];
+  for (const key of arr) {
+    let value = movement[key];
+    if (typeof value === "string") value = Number(value);
+
+    if (typeof value === "number") {
+      movement[key] = { base: value };
+    }
+    else if (value === null) {
+      movement[key] = { base: null };
+    }
+  }
+
+  const race = actor.race;
+
+  const changes = {};
+
+  const raceMovementItem = {
+    name: `${race?.name || _loc("TYPES.Item.race")} (${_loc("PF1.Migration.Extracted.Movement")})`,
+    img: race?.img,
+    type: "feat",
+    system: {
+      subType: "misc",
+      changes,
+    },
+    sort: actor.itemTypes.feat.reduce((highest, current) => Math.max(highest, current.sort), 0) + CONST.SORT_INTEGER_DENSITY,
+  };
+
+  const raceMove = race?.system.speeds;
+
+  for (const [key, info] of Object.entries(movement)) {
+    if (!info) continue;
+    if (info.base !== raceMove?.[key] && info.base !== 0 && info.base !== null) {
+      changes[key.padEnd(16, 0)] = {
+        operator: "set",
+        formula: info.base,
+        target: `${key}Speed`,
+        type: "base",
+        priority: 1,
+      };
+    }
+  }
+
+  if (movement.fly?.maneuverability !== "average") {
+    const idx = Object.keys(pf1.config.flyManeuverabilities).indexOf(movement.fly.maneuverability);
+    if (idx !== -1) {
+      changes["flyManeuv".padEnd(16, 0)] = {
+        operator: "set",
+        formula: idx - 2,
+        target: "flyManeuverability",
+        type: "base",
+        priority: 1,
+      };
+    }
+  }
+
+  if (foundry.utils.isEmpty(changes)) return;
+
+  itemOps.push({
+    action: "create",
+    documentName: "Item",
+    data: [raceMovementItem],
+    parent: actor,
+    pf1: { subject: "extractMovement" },
+  });
 }

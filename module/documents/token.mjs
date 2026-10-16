@@ -301,7 +301,7 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
     else {
       const movementModes = ["fly", "burrow"];
       for (const movementId of movementModes) {
-        if (actor.system.attributes?.speed?.[movementId]?.total) movement.add(movementId);
+        if (actor.system.movement?.[movementId]?.total) movement.add(movementId);
       }
     }
 
@@ -380,7 +380,7 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
     // Otherwise get best movement
     // BUG: This can result in swim speed being picked on land
     // BUG: This does not support all actor types
-    const movement = Object.entries(this.actor.system.attributes?.speed ?? {})
+    const movement = Object.entries(this.actor.system.movement ?? {})
       .map(([type, info]) => ({
         type,
         speed: info?.total ?? 0,

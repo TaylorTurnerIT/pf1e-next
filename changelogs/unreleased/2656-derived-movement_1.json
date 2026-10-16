@@ -1,0 +1,5 @@
+{
+  "issue": "2656",
+  "type": "API",
+  "message": "⚠️ `actor.system.attributes.speed` is deprecated in favor of `actor.system.movement`"
+}

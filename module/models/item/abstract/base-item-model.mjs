@@ -750,8 +750,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    * @abstract
    * @protected
    * @category Changes
+   * @param {pf1.models.components.Change[]} changes
    */
-  _prepareChanges() {}
+  _prepareChanges(changes) {}
 
   /**
    * Update max uses

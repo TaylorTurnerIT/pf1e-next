@@ -653,7 +653,7 @@ export class EquipmentModel extends PhysicalItemModel {
 
     if (isArmor) {
       actor ??= game.user.character;
-      speed = actor?.system.attributes?.speed?.land?.unhindered ?? 30;
+      speed = actor?.system.movement?.land?.unhindered ?? 30;
       if (speed === 0 && !this.actor) speed = 30; // Reset to default
 
       if (this.equipmentSubtype === "mediumArmor" && flags.mediumArmorFullSpeed !== true)

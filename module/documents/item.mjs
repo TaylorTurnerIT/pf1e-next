@@ -305,19 +305,6 @@ export class ItemPF extends foundry.documents.Item {
           }
           break;
         case "race":
-          // Update owning actor speed to match racial speed.
-          // TODO: Make this derived data on the actor instead, eliminating the update.
-          if (item.system.speeds) {
-            const speedUpdates = {};
-            for (const key of pf1.const.movementKeys) {
-              speedUpdates[key] = { base: item.system.speeds[key] ?? null };
-            }
-            if (speedUpdates.fly) {
-              speedUpdates.fly.maneuverability = item.system.speeds.flyManeuverability || "average";
-            }
-            const p = actor.update({ "system.attributes.speed": speedUpdates });
-            promises.push(p);
-          }
           // Change actor size if the old size is same as old race size.
           if (operation._pf1SizeChanged) {
             const p = actor.update({ "system.traits.size": item.system.size });
@@ -523,23 +510,6 @@ export class ItemPF extends foundry.documents.Item {
           }
           break;
         }
-        case "race":
-          if (actor.itemTypes.race.length === 0) {
-            // Reset some race dependant details
-            // TODO: Make this derived data
-            const p = actor.update({
-              "system.attributes.speed": {
-                "land.base": 30,
-                "fly.base": 0,
-                "fly.maneuverability": "average",
-                "swim.base": 0,
-                "climb.base": 0,
-                "burrow.base": 0,
-              },
-            });
-            promises.push(p);
-          }
-          break;
         default: {
           if (!item.system.constructor.metadata?.supplementLevel) break;
           // We don't care about item without class associations

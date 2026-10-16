@@ -163,4 +163,39 @@ export class RaceModel extends BaseItemModel {
       }
     }
   }
+
+  /** @inheritDoc */
+  _prepareChanges(changes) {
+    super._prepareChanges(changes);
+
+    for (const key of pf1.const.movementKeys) {
+      const value = this.speeds[key];
+      if (value) {
+        changes.push(
+          new pf1.models.components.MetaChange({
+            formula: String(value),
+            target: `${key}Speed`,
+            flavor: this.parent.name,
+            priority: 10,
+            type: "base",
+          }),
+        );
+      }
+    }
+
+    if (this.speeds.fly) {
+      const idx = Object.keys(pf1.config.flyManeuverabilities).indexOf(this.speeds.flyManeuverability) - 2;
+
+      changes.push(
+        new pf1.models.components.MetaChange({
+          formula: String(idx),
+          target: "flyManeuverability",
+          flavor: this.parent.name,
+          priority: 10,
+          type: "base",
+          builtIn: true,
+        }),
+      );
+    }
+  }
 }

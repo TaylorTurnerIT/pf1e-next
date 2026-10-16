@@ -1,0 +1,5 @@
+{
+  "issue": "2656",
+  "type": "API",
+  "message": "⚠️ `character` and `npc` actor types no longer store speed data directly."
+}

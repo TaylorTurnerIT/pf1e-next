@@ -2393,6 +2393,7 @@
       "FlyManeuverability": {
         "Label": "Fly Maneuverability",
         "Abbr": "Fly Maneuv.",
+        "SkillMod": "Fly Skill Modifier",
         "Quality": {
           "clumsy": "Clumsy",
           "poor": "Poor",
@@ -2814,6 +2815,7 @@
         "NeedCommit": "Need Migration! Fragile soft migrations detected, please run proper migration to commit them."
       },
       "Extracted": {
+        "Movement": "Movement",
         "Casting": "Casting Information"
       }
     },

@@ -915,10 +915,11 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Handle stacking
     const stacking = pf1.config.stackingBonusTypes;
+    /** @type {Record<string, pf1.components.SourceInfo>} */
     const typeBonuses = Object.create(null);
 
     for (const src of sources) {
-      const type = src.type || "untyped";
+      const { type } = src;
       if (stacking.has(type)) continue;
       typeBonuses[type] ??= [];
       typeBonuses[type].push(src);
@@ -926,7 +927,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Sort and disable entries
     for (const entries of Object.values(typeBonuses)) {
-      entries.sort((a, b) => b.value - a.value);
+      pf1.utils.changes.sortChanges(this, entries);
 
       // Build separate lists per target
       // Solves issue of armor disabling shield entries
@@ -938,10 +939,16 @@ export class ActorPF extends foundry.documents.Actor {
       }
 
       for (const targetedEntries of Object.values(targets)) {
+        let setEntry = {};
         for (const entry of targetedEntries) {
-          entry.disabled = entry.value >= 0 || typeof entry.value !== "number";
+          entry.disabled = entry.value >= 0 || typeof entry.value === "string";
+          if (entry.change?.operator === "set") {
+            setEntry.disabled = true; // Disable previous Set
+            setEntry = entry;
+            entry.disabled = false;
+          }
         }
-        targetedEntries[0].disabled = false;
+        targetedEntries.at(-1).disabled = false; // Last entry is always enabled
       }
     }
 
@@ -1202,11 +1209,11 @@ export class ActorPF extends foundry.documents.Actor {
         }
         break;
       }
-      case "system.attributes.speed.land":
-      case "system.attributes.speed.climb":
-      case "system.attributes.speed.swim":
-      case "system.attributes.speed.burrow":
-      case "system.attributes.speed.fly": {
+      case "system.movement.land":
+      case "system.movement.climb":
+      case "system.movement.swim":
+      case "system.movement.burrow":
+      case "system.movement.fly": {
         const { armor } = this.equipment;
 
         let cause;

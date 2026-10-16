@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Changelog",
+  "message": "Source breakdown is now smarter about what is disabled or overridden."
+}

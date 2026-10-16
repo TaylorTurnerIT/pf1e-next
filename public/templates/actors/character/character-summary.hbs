@@ -166,58 +166,41 @@
       <div class="info-box-joined">
         <div class="info-box land" data-tooltip-extended="speed.land">
           <h5>{{localize "PF1.Movement.Mode.land"}}</h5>
-          <span class="value speed {{#if @root.edit}}text-box direct wheel-adjust{{/if}}" name="system.attributes.speed.land.base"
-            data-type="distance"
-            data-min="0" data-step="{{#if settings.metric}}1.5{{else}}5{{/if}}"
-            data-dtype="Number">
-            {{#if system.attributes.speed.land.total}}{{convertDistance system.attributes.speed.land.total}}{{/if}}
+          <span class="value speed {{#unless system.movement.land.total}}placeholder{{/unless}}">
+            {{convertDistance system.movement.land.total}}
           </span>
         </div>
         <div class="info-box climb" data-tooltip-extended="speed.climb">
           <h5>{{localize "PF1.Movement.Mode.climb"}}</h5>
-          <span class="value speed {{#if @root.edit}}text-box direct wheel-adjust{{/if}}" name="system.attributes.speed.climb.base"
-            data-type="distance"
-            data-min="0" data-step="{{#if settings.metric}}1.5{{else}}5{{/if}}"
-            data-dtype="Number">
-            {{#if system.attributes.speed.climb.total}}{{convertDistance system.attributes.speed.climb.total}}{{/if}}
+          <span class="value speed {{#unless system.movement.climb.total}}placeholder{{/unless}}">
+            {{convertDistance system.movement.climb.total}}
           </span>
         </div>
         <div class="info-box swim" data-tooltip-extended="speed.swim">
           <h5>{{localize "PF1.Movement.Mode.swim"}}</h5>
-          <span class="value speed {{#if @root.edit}}text-box direct wheel-adjust{{/if}}" name="system.attributes.speed.swim.base"
-            data-type="distance"
-            data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
-            data-dtype="Number">
-            {{#if system.attributes.speed.swim.total}}{{convertDistance system.attributes.speed.swim.total}}{{/if}}
+          <span class="value speed {{#unless system.movement.swim.total}}placeholder{{/unless}}">
+            {{convertDistance system.movement.swim.total}}
           </span>
         </div>
         <div class="info-box burrow" data-tooltip-extended="speed.burrow">
           <h5>{{localize "PF1.Movement.Mode.burrow"}}</h5>
-          <span class="value speed {{#if @root.edit}}text-box direct wheel-adjust{{/if}}" name="system.attributes.speed.burrow.base"
-            data-type="distance"
-            data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
-            data-dtype="Number">
-            {{#if system.attributes.speed.burrow.total}}{{convertDistance system.attributes.speed.burrow.total}}{{/if}}
+          <span class="value speed {{#unless system.movement.burror.total}}placeholder{{/unless}}">
+            {{convertDistance system.movement.burrow.total}}
           </span>
         </div>
 
         {{! Fly }}
         <div class="info-box fly" data-tooltip-extended="speed.fly">
           <h5>{{localize "PF1.Movement.Mode.fly"}}</h5>
-          <span class="value speed {{#if @root.edit}}text-box direct wheel-adjust{{/if}}" name="system.attributes.speed.fly.base"
-            data-type="distance"
-            data-min="0" data-step={{#if settings.metric}}"1.5"{{else}}"5"{{/if}}
-            data-dtype="Number">
-            {{#if system.attributes.speed.fly.total}}{{convertDistance system.attributes.speed.fly.total}}{{/if}}
+          <span class="value speed {{#unless system.movement.fly.total}}placeholder{{/unless}}">
+            {{convertDistance system.movement.fly.total}}
           </span>
         </div>
 
         <div class="info-box maneuverability-details" data-tooltip-extended="flyManeuverability">
           <h5>{{localize "PF1.Movement.FlyManeuverability.Abbr"}}</h5>
-          <span class="value">
-            <select name="system.attributes.speed.fly.maneuverability" class="live" {{disabled (not @root.edit)}}>
-              {{selectOptions config.flyManeuverabilities selected=system.attributes.speed.fly.maneuverability}}
-            </select>
+          <span class="value {{#unless system.movement.fly.total}}placeholder{{/unless}}">
+            {{labels.flyManeuverability}}
           </span>
         </div>
       </div>

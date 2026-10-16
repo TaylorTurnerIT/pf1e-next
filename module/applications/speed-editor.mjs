@@ -56,6 +56,15 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
 
     const isMetric = pf1.settings.distance.metric;
 
+    const flyChoices = Object.entries(pf1.config.flyManeuverabilities).map(([key, label]) => ({ value: key, label }));
+    if (pf1.config.flyManeuverabilityModifier) {
+      const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
+      const offset = flyChoices.findIndex((v) => v.value === "average");
+      for (const [index, choice] of flyChoices.entries()) {
+        choice.label = `${choice.label} (${formatter((index - offset) * pf1.config.flyManeuverabilityModifier)})`;
+      }
+    }
+
     return {
       id: this.id,
       speeds,
@@ -63,12 +72,8 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       system: itemData,
       unit: isMetric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
       step: isMetric ? 1.5 : 5,
-      flyManeuverability: {
-        clumsy: "PF1.Movement.FlyManeuverability.Quality.clumsy",
-        poor: "PF1.Movement.FlyManeuverability.Quality.poor",
-        average: "PF1.Movement.FlyManeuverability.Quality.average",
-        good: "PF1.Movement.FlyManeuverability.Quality.good",
-        perfect: "PF1.Movement.FlyManeuverability.Quality.perfect",
+      choices: {
+        flyManeuverability: flyChoices,
       },
     };
   }
