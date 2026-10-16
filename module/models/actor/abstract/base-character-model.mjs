@@ -53,7 +53,6 @@ export class BaseCharacterModel extends BaseActorModel {
       attributes: new fields.SchemaField({
         hpAbility: new fields.StringField({ ...optional, blank: true }),
         cmbAbility: new fields.StringField({ ...optional, blank: true }),
-        naturalAC: new fields.NumberField({ ...number, ...optional, nullable, min: 0 }), // @deprecated
         ac: new fields.SchemaField(
           {
             normal: new fields.SchemaField({
@@ -72,21 +71,9 @@ export class BaseCharacterModel extends BaseActorModel {
           },
           { ...optional },
         ),
-        // @deprecated
-        sr: new fields.SchemaField(
-          {
-            formula: new pf1.models.fields.FormulaField(),
-          },
-          { ...optional },
-        ),
-        // @deprecated
-        saveNotes: new fields.StringField({ ...optional, blank: true }),
-        // @deprecated
-        acNotes: new fields.StringField({ ...optional, blank: true }),
-        // @deprecated
-        cmdNotes: new fields.StringField({ ...optional, blank: true }),
-        // @deprecated
-        srNotes: new fields.StringField({ ...optional, blank: true }),
+        sr: new fields.SchemaField({
+          total: new fields.NumberField({ min: 0, integer: true }),
+        }, { persisted: false }),
         attack: new fields.SchemaField(
           {
             meleeAbility: new fields.StringField({ ...optional, blank: true }),
@@ -159,26 +146,6 @@ export class BaseCharacterModel extends BaseActorModel {
         deity: new fields.StringField({ ...optional }),
         age: new fields.StringField({ ...optional }),
         alignment: new fields.StringField({ ...optional, initial: "tn" }),
-        bonusFeatFormula: new pf1.models.fields.FormulaField(),
-        bonusSkillRankFormula: new pf1.models.fields.FormulaField(),
-        carryCapacity: new fields.SchemaField(
-          {
-            bonus: new fields.SchemaField(
-              {
-                user: new fields.NumberField({ ...optional, integer }),
-              },
-              { ...optional },
-            ),
-            multiplier: new fields.SchemaField(
-              {
-                base: new fields.NumberField({ ...optional, integer, min: 1, initial: 1 }),
-                user: new fields.NumberField({ ...optional, integer, min: 0, initial: 0 }),
-              },
-              { ...optional },
-            ),
-          },
-          { ...optional },
-        ),
       }),
       traits: new fields.SchemaField({
         size: new fields.StringField({
@@ -339,6 +306,17 @@ export class BaseCharacterModel extends BaseActorModel {
           maneuverability: new fields.NumberField({ integer: 0, initial: 0 }),
         }),
       }, { persisted: false }),
+      carryCapacity: new fields.SchemaField(
+        {
+          bonus: new fields.SchemaField({
+            total: new fields.NumberField({ integer: true, min: 0 }),
+          }),
+          multiplier: new fields.SchemaField({
+            total: new fields.NumberField({ integer, persisted: false, min: 0, initial: 0 }),
+          }),
+        },
+        { persisted: false },
+      ),
       config: new fields.SchemaField(
         {
           noManeuvers: new fields.BooleanField({ ...optional }),
@@ -396,25 +374,6 @@ export class BaseCharacterModel extends BaseActorModel {
           if (hp.max > 0) {
             // Fill offset if missing
             hp.offset ??= (value || 0) - hp.max;
-          }
-        }
-      }
-    }
-
-    if (source.details) {
-      if (source.abilities?.str) {
-        // Move carry bonus and multiplier into context
-        if (source.details.carryCapacity?.bonus?.user === undefined) {
-          const bonus = source.abilities.str.carryBonus;
-          if (bonus) {
-            foundry.utils.setProperty(source, "details.carryCapacity.bonus.user", bonus);
-          }
-        }
-        if (source.details.carryCapacity?.multiplier?.user === undefined) {
-          const mult = source.abilities.str.carryMultiplier;
-          if (mult !== undefined) {
-            source.details.carryCapacity?.multiplier?.user;
-            foundry.utils.setProperty(source, "details.carryCapacity.multiplier.user", (mult || 1) - 1);
           }
         }
       }
@@ -600,6 +559,50 @@ export class BaseCharacterModel extends BaseActorModel {
     const speed = foundry.data.operators.DataFieldOperator.get(attribs?.speed);
     if (speed) foundry.utils.setProperty(source, "_pending.movement", speed);
 
+    const details = foundry.data.operators.DataFieldOperator.get(source.details);
+    if (details) {
+      details.carryCapacity ??= {};
+      const capacity = foundry.data.operators.DataFieldOperator.get(details.carryCapacity);
+
+      if (source.abilities?.str) {
+        // Move carry bonus and multiplier into context
+        if (capacity?.bonus?.user === undefined) {
+          const bonus = source.abilities.str.carryBonus;
+          if (bonus) {
+            foundry.utils.setProperty(capacity, "bonus.user", bonus);
+          }
+        }
+        if (capacity?.multiplier?.user === undefined) {
+          const mult = source.abilities.str.carryMultiplier;
+          if (mult !== undefined) {
+            foundry.utils.setProperty(capacity, "multiplier.user", (mult || 1) - 1);
+          }
+        }
+      }
+
+      const extraneousFields = {};
+      if (details.bonusFeatFormula?.length) extraneousFields.bonusFeats = details.bonusFeatFormula;
+      if (details.bonusSkillRankFormula?.length) extraneousFields.bonusSkills = details.bonusSkillRankFormula;
+      if (capacity?.bonus?.user !== undefined) extraneousFields.carryBonus = capacity?.bonus?.user;
+      if (capacity?.multiplier?.user !== undefined) extraneousFields.carryMultiplier = capacity?.multiplier?.user;
+
+      if (!foundry.utils.isEmpty(extraneousFields))
+        foundry.utils.setProperty(source, "_pending.extranousDetails", extraneousFields);
+    }
+
+    if (attribs) {
+      const extraneousFields = {};
+      if (attribs.naturalAC) extraneousFields.nac = attribs.naturalAC;
+      if (attribs.sr?.formula) extraneousFields.sr = attribs.sr.formula;
+      if (attribs.acNotes) extraneousFields.acNotes = attribs.acNotes;
+      if (attribs.saveNotes) extraneousFields.saveNotes = attribs.saveNotes;
+      if (attribs.cmdNotes) extraneousFields.cmdNotes = attribs.cmdNotes;
+      if (attribs.srNotes) extraneousFields.srNotes = attribs.srNotes;
+
+      if (!foundry.utils.isEmpty(extraneousFields))
+        foundry.utils.setProperty(source, "_pending.extranousAttributes", extraneousFields);
+    }
+
     return super.migrateData(source, ...args);
   }
 
@@ -767,25 +770,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     if (source.attributes) {
       if (source.attributes.energyDrain === 0) delete source.attributes.energyDrain;
-      if (source.attributes.naturalAC === null) delete source.attributes.naturalAC;
       if (source.attributes.quadruped === null) delete source.attributes.quadruped;
-    }
-
-    if (source.details) {
-      if (source.details.bonusFeatFormula?.length === 0) delete source.details.bonusFeatFormula;
-      if (source.details.bonusSkillRankFormula?.length === 0) delete source.details.bonusSkillRankFormula;
-
-      if (source.details.carryCapacity) {
-        if (source.details.carryCapacity.bonus?.user === 0) delete source.details.carryCapacity.bonus.user;
-        if (foundry.utils.isEmpty(source.details.carryCapacity.bonus)) delete source.details.carryCapacity.bonus;
-
-        if (source.details.carryCapacity.multiplier?.base === 1) delete source.details.carryCapacity.multiplier.base;
-        if (source.details.carryCapacity.multiplier?.user === 0) delete source.details.carryCapacity.multiplier.user;
-        if (foundry.utils.isEmpty(source.details.carryCapacity.multiplier))
-          delete source.details.carryCapacity.multiplier;
-
-        if (foundry.utils.isEmpty(source.details.carryCapacity)) delete source.details.carryCapacity;
-      }
     }
 
     if (source.traits) {
@@ -871,8 +856,19 @@ export class BaseCharacterModel extends BaseActorModel {
         foundry.utils.logCompatibilityWarning('"attributes.spells.spellbooks" is deprecated in favor of "spells"', {
           since: "PF1 vNEXT",
           until: "PF1 vNEXT+1",
+          once: true,
         });
         return this.spells;
+      },
+    });
+
+    Object.defineProperty(this.details, "carryCapacity", {
+      get: () => {
+        foundry.utils.logCompatibilityWarning('"details.carryCapacity" is deprecated in favor of "carryCapacity"', {
+          since: "PF1 vNEXT",
+          until: "PF1 vNEXT+1",
+        });
+        return this.carryCapacity;
       },
     });
   }
@@ -1017,19 +1013,10 @@ export class BaseCharacterModel extends BaseActorModel {
 
     this.attributes.energyDrain ??= 0;
 
-    this.attributes.sr ??= {};
     this.attributes.sr.total = 0;
 
     this.details ??= {};
     this.details.level = { value: 1 };
-    this.details.carryCapacity ??= {};
-    this.details.carryCapacity.bonus ??= {};
-    this.details.carryCapacity.bonus.user ??= 0;
-    this.details.carryCapacity.bonus.total = 0;
-    this.details.carryCapacity.multiplier ??= {};
-    this.details.carryCapacity.multiplier.base ??= 1;
-    this.details.carryCapacity.multiplier.user ??= 0;
-    this.details.carryCapacity.multiplier.total = 0;
 
     this.details.feats ??= {};
     this.details.feats.bonus ??= 0;
@@ -1532,7 +1519,7 @@ export class BaseCharacterModel extends BaseActorModel {
    */
   getCarryCapacity() {
     // Determine carrying capacity
-    const carryCapacity = this.details.carryCapacity;
+    const carryCapacity = this.carryCapacity;
     // TODO: Make the carry ability score configurable
     const carryStr = carryCapacity.bonus.total;
     let carryMultiplier = carryCapacity.multiplier.total;
@@ -1559,10 +1546,10 @@ export class BaseCharacterModel extends BaseActorModel {
 
   _computeCarryCapacity() {
     // Determine carrying capacity
-    const carryCapacity = this.details.carryCapacity;
+    const capacity = this.carryCapacity;
     // TODO: Make the carry ability score configurable
-    const carryStr = carryCapacity.bonus.total;
-    let carryMultiplier = carryCapacity.multiplier.total;
+    const carryStr = capacity.bonus.total;
+    let carryMultiplier = capacity.multiplier.total;
     const size = pf1.utils.Size.getKey(this.traits.size.value);
     if (this.attributes.quadruped) carryMultiplier *= pf1.config.encumbranceMultipliers.quadruped[size];
     else carryMultiplier *= pf1.config.encumbranceMultipliers.normal[size];
@@ -1999,41 +1986,13 @@ export class BaseCharacterModel extends BaseActorModel {
         flavor: _loc("PF1.ModifierType.base"),
         builtIn: true,
       }),
-      new pf1.models.components.MetaChange({
-        formula: this.details.carryCapacity.bonus.user,
-        target: "carryStr",
-        type: "untyped",
-        priority: 1_000,
-        flavor: _loc("PF1.Custom"),
-        builtIn: true,
-      }),
       // Carry capacity multiplier
       new pf1.models.components.MetaChange({
-        formula: this.details.carryCapacity.multiplier.base,
+        formula: 1,
         target: "carryMult",
         type: "base",
         priority: 1_000,
         flavor: _loc("PF1.ModifierType.base"),
-        builtIn: true,
-      }),
-      new pf1.models.components.MetaChange({
-        formula: this.details.carryCapacity.multiplier.user,
-        target: "carryMult",
-        type: "untyped",
-        priority: 1_000,
-        flavor: _loc("PF1.Custom"),
-        builtIn: true,
-      }),
-    );
-
-    // Natural armor
-    const ac = this.attributes.naturalAC || 0;
-    changes.push(
-      new pf1.models.components.MetaChange({
-        formula: ac,
-        target: "nac",
-        type: "untyped",
-        flavor: _loc("PF1.CustomBonusType", { type: _loc("PF1.NaturalArmor") }),
         builtIn: true,
       }),
     );
@@ -2193,18 +2152,6 @@ export class BaseCharacterModel extends BaseActorModel {
           type: "untyped",
           flavor: _loc("PF1.Age"),
           priority: 0,
-        }),
-      );
-    }
-
-    // Custom skill rank bonus from sheet
-    if (this.details?.bonusSkillRankFormula) {
-      changes.push(
-        new pf1.models.components.MetaChange({
-          formula: this.details.bonusSkillRankFormula,
-          target: "bonusSkillRanks",
-          type: "untyped",
-          flavor: _loc("PF1.Skill.Rank.BonusFormula"),
         }),
       );
     }
@@ -2825,23 +2772,12 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const rollData = actor.getRollData();
 
-    const formatTextNotes = (notes) => notes?.split(/[\n\r]+/).map((text) => ({ text })) ?? [];
-
-    // Add contextual AC notes
+    // Add contextual notes
     const acNotes = await actor.getContextNotesParsed("ac", { rollData });
-    if (this.attributes.acNotes) acNotes.push(...formatTextNotes(this.attributes.acNotes));
-
-    // Add contextual CMD notes
     const cmdNotes = await actor.getContextNotesParsed("cmd", { rollData });
-    if (this.attributes.cmdNotes) cmdNotes.push(...formatTextNotes(this.attributes.cmdNotes));
-
-    // Add contextual SR notes
     const srNotes = await actor.getContextNotesParsed("sr", { rollData });
-    if (this.attributes.srNotes) srNotes.push(...formatTextNotes(this.attributes.srNotes));
-
     // BUG: No specific saving throw notes are included
     const saveNotes = await actor.getContextNotesParsed("allSavingThrows", { rollData });
-    if (this.attributes.saveNotes) saveNotes.push(...formatTextNotes(this.attributes.saveNotes));
 
     // Add misc data
 
@@ -3386,10 +3322,10 @@ export class BaseCharacterModel extends BaseActorModel {
         );
         break;
       case "carryStr":
-        result.push("system.details.carryCapacity.bonus.total");
+        result.push("system.carryCapacity.bonus.total");
         break;
       case "carryMult":
-        result.push("system.details.carryCapacity.multiplier.total");
+        result.push("system.carryCapacity.multiplier.total");
         break;
       case "ageCategory":
         result.push(

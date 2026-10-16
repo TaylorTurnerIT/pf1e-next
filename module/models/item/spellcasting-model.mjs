@@ -270,6 +270,9 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       sort: Math.max(0, ...actor.itemTypes.feat.map((f) => f.sort)) + CONST.SORT_INTEGER_DENSITY,
       system: {
         subType: "misc",
+        description: {
+          value: _loc("PF1.Migration.Extracted.Description"),
+        },
         contextNotes: {},
         changes: {},
       },

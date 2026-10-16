@@ -2073,21 +2073,6 @@ export class ActorPF extends foundry.documents.Actor {
       result.max += result.mythic;
     }
 
-    // Bonus feat formula
-    const bonusRoll = RollPF.safeRollSync(this.system.details?.bonusFeatFormula || "0", this.getRollData());
-    result.formula = bonusRoll.total;
-    result.max += result.formula;
-    if (bonusRoll.err) {
-      console.error(
-        `An error occurred in the Bonus Feat Formula of actor "${this.name}" [${this.id}].`,
-        {
-          formula: this.system.details?.bonusFeatFormula,
-          actor: this,
-        },
-        bonusRoll.err,
-      );
-    }
-
     // Bonuses from changes
     result.changes = getHighestChanges(
       this.changes.filter((c) => {

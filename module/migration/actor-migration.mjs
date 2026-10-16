@@ -142,6 +142,7 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   await _migrateSkills(actor, actorData, itemOps);
   _migrateSpellcastingProfiles(actor, actorData, itemOps);
   _migrateMovement(actor, actorData, itemOps);
+  _migrateSourceless(actor, actorData, itemOps);
 
   if (actorData.system._pending) {
     foundry.utils.setProperty(updateData, "system._pending", _del);
@@ -685,6 +686,9 @@ function _migrateMovement(actor, actorData, itemOps) {
     type: "feat",
     system: {
       subType: "misc",
+      description: {
+        value: _loc("PF1.Migration.Extracted.Description"),
+      },
       changes,
     },
     sort: actor.itemTypes.feat.reduce((highest, current) => Math.max(highest, current.sort), 0) + CONST.SORT_INTEGER_DENSITY,
@@ -726,5 +730,109 @@ function _migrateMovement(actor, actorData, itemOps) {
     data: [raceMovementItem],
     parent: actor,
     pf1: { subject: "extractMovement" },
+  });
+}
+
+function _migrateSourceless(actor, actorData, itemOps) {
+  const pending = actorData.system._pending;
+  const details = pending?.extranousDetails;
+  const attribs = pending?.extranousAttributes;
+
+  if (foundry.utils.isEmpty(details) && foundry.utils.isEmpty(attribs)) return;
+
+  const changes = {};
+  const contextNotes = {};
+
+  const extraneousBonusesItem = {
+    name: _loc("PF1.Migration.Extracted.Arbitrary"),
+    type: "feat",
+    system: {
+      subType: "misc",
+      description: {
+        value: _loc("PF1.Migration.Extracted.Description"),
+      },
+      changes,
+      contextNotes,
+    },
+    sort: actor.itemTypes.feat.reduce((highest, current) => Math.max(highest, current.sort), 0) + CONST.SORT_INTEGER_DENSITY,
+  };
+
+  if (details?.bonusFeats) {
+    changes.bonusFeats000 = {
+      target: "bonusFeats",
+      type: "untyped",
+      formula: details?.bonusFeats,
+    };
+  }
+  if (details?.bonusSkills) {
+    changes.bonusSkills000 = {
+      target: "bonusSkillRanks",
+      type: "untyped",
+      formula: details?.bonusSkills,
+    };
+  }
+  if (details?.carryBonus) {
+    changes.carryBonus000 = {
+      target: "carryStr",
+      type: "untyped",
+      formula: details?.carryBonus,
+    };
+  }
+  if (details?.carryMultiplier) {
+    changes.carryMult000 = {
+      target: "carryMult",
+      type: "untyped",
+      formula: details?.carryMultiplier,
+    };
+  }
+
+  if (attribs?.nac) {
+    changes.nac000 = {
+      target: "nac",
+      type: "untyped",
+      formula: attribs?.nac,
+    };
+  }
+  if (attribs?.sr) {
+    changes.sr000 = {
+      target: "spellResist",
+      type: "untyped",
+      formula: attribs?.sr,
+    };
+  }
+
+  if (attribs?.acNotes) {
+    contextNotes.ac000 = {
+      target: "ac",
+      text: attribs?.acNotes,
+    };
+  }
+  if (attribs?.srNotes) {
+    contextNotes.sr000 = {
+      target: "sr",
+      text: attribs?.srNotes,
+    };
+  }
+  if (attribs?.cmdNotes) {
+    contextNotes.cmd000 = {
+      target: "cmd",
+      text: attribs?.cmdNotes,
+    };
+  }
+  if (attribs?.saveNotes) {
+    contextNotes.saves000 = {
+      target: "allSavingThrows",
+      text: attribs?.saveNotes,
+    };
+  }
+
+  if (foundry.utils.isEmpty(changes) && foundry.utils.isEmpty(contextNotes)) return;
+
+  itemOps.push({
+    action: "create",
+    documentName: "Item",
+    data: [extraneousBonusesItem],
+    parent: actor,
+    pf1: { subject: "extractExtraneous" },
   });
 }

@@ -1,0 +1,5 @@
+{
+  "issue": "4320",
+  "type": "Changelog",
+  "message": "⚠️ Several arbitrary input fields, such as NAC, SR, bonus skill ranks, and combat tab notes inputs were removed. Any values in them are dumped in migration into misc feature."
+}

@@ -76,38 +76,6 @@
     flex-flow: column nowrap;
     gap: 1px;
 
-    .skill-config {
-      display: flex;
-      flex-flow: row nowrap;
-      gap: 1rem;
-
-      align-items: center;
-
-      label {
-        font-weight: bold;
-      }
-
-      .controls {
-        flex: 0 1.25em;
-      }
-
-      .skill-rank-formula {
-        flex: 1;
-
-        display: flex;
-        flex-flow: row nowrap;
-        gap: 1rem;
-
-        white-space: nowrap;
-        line-height: 2;
-
-        gap: 1em;
-        label {
-          flex: 0;
-        }
-      }
-    }
-
     .skill-ranks {
       flex: 0;
 

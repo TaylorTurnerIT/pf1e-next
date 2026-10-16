@@ -113,16 +113,6 @@
   <hr>
 
   <footer data-tooltip-extended="feats" data-tooltip-direction="UP">
-    {{! Arbitrary Bonus Feats }}
-    {{#if @root.edit}}
-    <div class="flexrow form-group extra-feats">
-      <label>{{localize "PF1.BonusFeatFormula"}}</label>
-      <div class="form-fields">
-        <input class="formula" type="text" name="system.details.bonusFeatFormula" value="{{system.details.bonusFeatFormula}}" placeholder="{{localize "PF1.Formula"}}">
-      </div>
-    </div>
-    {{/if}}
-
     {{! Feat Counts }}
     <div class="feat-counts">
       <div class="info-box-joined stats">

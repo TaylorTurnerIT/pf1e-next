@@ -1,17 +1,6 @@
 <section class="tab skills {{@root.tabs.primary.skills.cssClass}}" data-group="primary" data-tab="skills">
-  {{!-- Skill Rank Info --}}
+  {{! Skill Ranks }}
   <header class="flexcol skill-ranks">
-    {{#if @root.edit}}
-    <div class="skill-config">
-      {{! Arbitrary Bonus SKill Ranks}}
-      <label class="skill-rank-formula">
-        {{localize "PF1.Skill.Rank.BonusFormula"}}
-        <input class="formula" type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}">
-      </label>
-    </div>
-    {{/if}}
-
-    {{! Skill Ranks }}
     <div class="flexrow skill-ranks">
       <div class="info-box-joined adventure" data-tooltip-extended="skills.adventure">
         <div class="info-box available">

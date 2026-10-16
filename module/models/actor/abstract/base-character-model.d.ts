@@ -60,14 +60,6 @@ declare module "./base-character-model.mjs" {
       sr: {
         formula: Formula;
       };
-      // @deprecated
-      saveNotes: FreeText;
-      // @deprecated
-      acNotes: FreeText;
-      // @deprecated
-      cmdNotes: FreeText;
-      // @deprecated
-      srNotes: FreeText;
       attack: {
         meleeAbility: "" | AbilityId;
         rangedAbility: "" | AbilityId;
@@ -148,17 +140,6 @@ declare module "./base-character-model.mjs" {
       deity: FreeText;
       age: FreeText;
       alignment: Alignment;
-      bonusFeatFormula: Formula;
-      bonusSkillRankFormula: Formula;
-      carryCapacity: {
-        bonus: {
-          user: number;
-        };
-        multiplier: {
-          base: number;
-          user: number;
-        };
-      };
     };
     skills: Record<string, SkillModel>;
     traits: {
@@ -239,6 +220,15 @@ declare module "./base-character-model.mjs" {
     altCurrency: Record<string, number>;
     config: {
       noManeuvers: boolean;
+    };
+
+    carryCapacity: {
+      bonus: {
+        total: number;
+      };
+      multiplier: {
+        total: number;
+      };
     };
 
     classSkills: Set<string>;

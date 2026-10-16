@@ -2815,6 +2815,8 @@
         "NeedCommit": "Need Migration! Fragile soft migrations detected, please run proper migration to commit them."
       },
       "Extracted": {
+        "Description": "Extracted during migration.",
+        "Arbitrary": "Arbitrary Bonuses",
         "Movement": "Movement",
         "Casting": "Casting Information"
       }

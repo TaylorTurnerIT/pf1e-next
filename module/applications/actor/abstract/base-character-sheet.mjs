@@ -1669,10 +1669,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       case "carryCapacity": {
         paths.push(
           { path: "@attributes.encumbrance.level", value: system.attributes.encumbrance.level },
-          { path: "@details.carryCapacity.bonus.total", value: system.details.carryCapacity.bonus.total },
+          { path: "@carryCapacity.bonus.total", value: system.carryCapacity.bonus.total },
           {
-            path: "@details.carryCapacity.multiplier.total",
-            value: pf1.utils.limitPrecision(system.details.carryCapacity.multiplier.total, 2),
+            path: "@carryCapacity.multiplier.total",
+            value: pf1.utils.limitPrecision(system.carryCapacity.multiplier.total, 2),
           },
         );
 
@@ -1694,12 +1694,12 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         sources.push(
           {
             label: _loc("PF1.Carry.Strength"),
-            sources: actor.getSourceDetails("system.details.carryCapacity.bonus.total"),
+            sources: actor.getSourceDetails("system.carryCapacity.bonus.total"),
             builtIn: true,
           },
           {
             label: _loc("PF1.Carry.Multiplier"),
-            sources: [...actor.getSourceDetails("system.details.carryCapacity.multiplier.total"), ...bonusMults],
+            sources: [...actor.getSourceDetails("system.carryCapacity.multiplier.total"), ...bonusMults],
             decimals: 1,
             builtIn: true,
           },
