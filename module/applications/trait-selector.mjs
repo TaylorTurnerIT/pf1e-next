@@ -463,7 +463,6 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     let idResult;
     if (nameResult) {
       nameEl.innerHTML = nameResult.highlight("<b>", "</b>"); // Highlight result
-      entry._dirty = true;
       return true;
     }
     // Test against ID if no name matched
@@ -483,10 +482,8 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
    * @param {HTMLElement} elem - Name element
    */
   _resetEntry(entry, elem) {
-    if (!entry._dirty) return;
-
-    elem.textContent = entry.name;
-    entry._dirty = false;
+    if (elem.textContent !== entry.name)
+      elem.textContent = entry.name;
   }
 
   /**
