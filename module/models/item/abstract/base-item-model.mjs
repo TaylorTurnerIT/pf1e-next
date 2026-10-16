@@ -698,6 +698,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     this._prepareTraits();
 
     this.#addShims();
+
+    Object.defineProperty(this, "_pending", { enumerable: false });
   }
 
   /** @internal */

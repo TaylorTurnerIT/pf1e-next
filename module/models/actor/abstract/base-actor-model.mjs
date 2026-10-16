@@ -49,6 +49,17 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   }
 
   /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  prepareBaseData() {
+    super.prepareBaseData();
+
+    Object.defineProperty(this, "_pending", { enumerable: false });
+  }
+
+  /**
    * Prepare data dependent on items being ready.
    *
    * Called after embedded data is ready but before any other preparation is done to them.
