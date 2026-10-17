@@ -48,7 +48,7 @@ export class PhysicalItemModel extends ActionItemModel {
       broken: new fields.BooleanField({ ...optional }),
       hardness: new fields.NumberField({ integer: true, min: 0, ...optional }),
       //  Physical qualities
-      quantity: new fields.NumberField({ integer: true, min: 0, nullable: false, initial: undefined, required: false }),
+      quantity: new fields.NumberField({ integer: true, min: 0, nullable: false, initial: 1, required: false }),
       weight: new fields.SchemaField(
         {
           value: new fields.NumberField({ min: 0 }, { ...optional }),
@@ -159,7 +159,7 @@ export class PhysicalItemModel extends ActionItemModel {
     }
 
     // Quantity change
-    const quantity = this.quantity || 0;
+    const quantity = this.quantity;
     if (quantity > 0) {
       this.parent._executeScriptCalls("changeQuantity", { quantity: { previous: 0, new: quantity } });
     }
@@ -274,7 +274,7 @@ export class PhysicalItemModel extends ActionItemModel {
     const newQuantity = changed.system.quantity;
     if (newQuantity === undefined) return;
     // Don't touch if quantity is increased or remains the same
-    if ((newQuantity || 0) >= (this.quantity || 0)) return;
+    if ((newQuantity || 0) >= this.quantity) return;
 
     // Avoid overwriting value if the update is modifying it.
     if (changed.system.uses?.value !== undefined) return;
@@ -360,8 +360,6 @@ export class PhysicalItemModel extends ActionItemModel {
 
   /** @inheritDoc */
   static pruneData(source) {
-    if (source.quantity === 1) delete source.quantity;
-
     if (source.price) {
       if (!(source.price.base > 0)) {
         delete source.price;
