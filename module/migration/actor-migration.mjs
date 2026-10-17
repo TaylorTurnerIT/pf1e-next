@@ -709,7 +709,7 @@ function _migrateMovement(actor, actorData, itemOps) {
     }
   }
 
-  if (movement.fly?.maneuverability !== "average") {
+  if (movement.fly?.maneuverability && movement.fly?.maneuverability !== "average") {
     const idx = Object.keys(pf1.config.flyManeuverabilities).indexOf(movement.fly.maneuverability);
     if (idx !== -1) {
       changes["flyManeuv".padEnd(16, 0)] = {
