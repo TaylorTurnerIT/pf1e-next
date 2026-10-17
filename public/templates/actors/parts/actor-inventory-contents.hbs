@@ -137,22 +137,6 @@
 {{#unless isLootSheet}}
 <hr>
 <footer data-tooltip-extended="carryCapacity" data-tooltip-direction="UP">
-  {{! Carry Bonus }}
-  {{#if @root.edit}}
-  <div class="carry-bonus">
-    <label>
-      {{localize "PF1.Carry.BonusStrength"}}
-      <input class="small" name="system.details.carryCapacity.bonus.user" value="{{system.details.carryCapacity.bonus.user}}"
-        type="number" placeholder="0" step="1">
-    </label>
-    <label>
-      {{localize "PF1.Carry.BonusMultiplier"}}
-      <input class="small" name="system.details.carryCapacity.multiplier.user" value="{{system.details.carryCapacity.multiplier.user}}"
-        type="number" placeholder="0">
-    </label>
-  </div>
-  {{/if}}
-
   {{#with encumbrance}}
   <div class="flexrow inventory-tags tag-list">
     <span class="tag">{{carryLabel}}</span>
