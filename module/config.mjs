@@ -3371,6 +3371,7 @@ export const buffTargets = /** @type {const} */ ({
     untyped: true,
   },
   cl: { label: "PF1.CasterLevel.Label", category: "spell", sort: 220_000, untyped: true },
+  castingClassLevel: { label: "PF1.Spellcasting.ClassLevel", category: "spell", sort: 225_000, untyped: true, internal: true },
   concentration: {
     label: "PF1.Concentration.Label",
     category: "spell",

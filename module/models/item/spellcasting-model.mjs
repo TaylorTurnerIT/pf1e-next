@@ -516,17 +516,9 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       classLevel += actor.classes[this.class]?.unlevel ?? 0;
     }
 
-    // Set auto spell level calculation offset
-    let clBonus = 0;
-    if (this.slots.auto && this.classOffset?.length) {
-      const rollData = actor.getRollData();
-      // TODO: Move to change system
-      clBonus = RollPF.safeRollSync(this.classOffset, rollData).total;
-    }
-    this.cl.classOffset = clBonus;
-
-    classLevel = Math.clamp(classLevel + clBonus, 1, 20); // TODO: EPIC levels
-    this.cl.class = classLevel;
+    this.cl.class += classLevel;
+    // TODO: EPIC levels
+    if (this.cl.class > 20) this.cl.class = 20;
   }
 
   /**
@@ -634,18 +626,22 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
   _finalizeAutoSlots(rollData) {
     // Prepared per day table (also known spells overall)
     // Prepared spells and known spells for each spell level
+    const prepTable = this.preparedTable;
     /** @type {number[]} */
-    const preparedForLevels = this.preparedTable?.[this.classLevel - 1];
+    const preparedForLevels = prepTable?.[Math.min(this.classLevel - 1, prepTable?.length - 1)];
+
     if (!preparedForLevels) {
-      this.invalid = true; // TODO: Surface this to user
+      this.invalidLevel = true; // TODO: Surface this to user
       return;
     }
 
     // Casts per day for each spell level
+    const castsTable = this.castsTable;
     /** @type {number[]} */
-    const castsForLevels = this.castsTable?.[this.classLevel - 1];
+    const castsForLevels = castsTable?.[Math.min(this.classLevel - 1, castsTable?.length - 1)];
+
     if (!castsForLevels) {
-      this.invalid = true; // TODO: Surface this to user
+      this.invalidLevel = true; // TODO: Surface this to user
       return;
     }
 
@@ -705,6 +701,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       levelData.preparation.base = preparedForLevel;
       levelData.preparation.max = preparedForLevel;
 
+      levelData.max = 0;
+
       if (Number.isFinite(preparedForLevel)) {
         const prepOffset = levelData.preparedFormula?.length
           ? RollPF.safeRollSync(levelData.preparedFormula, rollData).total
@@ -730,9 +728,9 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       }
 
       if (isPrepared)
-        levelData.max = levelData.preparation.max;
+        levelData.max += levelData.preparation.max;
       else
-        levelData.max = levelData.casts.max;
+        levelData.max += levelData.casts.max;
 
       levelData.slots.max = levelData.max;
       levelData.slots.total = levelData.max;
@@ -868,7 +866,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     if (this.slots.auto && this.classOffset) {
       const ch = new pf1.models.components.MetaChange({
         formula: this.classOffset,
-        target: clTarget,
+        target: `castingClassLevel.${this.identifier}`,
         flavor: _loc("PF1.Spellcasting.Config.ClassLevelOffset.Label"),
         builtIn: true,
       });

@@ -1232,6 +1232,7 @@
     "Spellcasting": {
       "Label": "Spellcasting",
       "Class": "Spellcasting Class",
+      "ClassLevel": "Class Level",
       "Ability": "Spellcasting Ability",
       "Kind": {
         "Label": "Spell Kind",

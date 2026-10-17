@@ -688,7 +688,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     if (profile.slots.auto) {
       const cl = profile.classLevel;
 
-      const castsPerDay = profile.castsTable?.[cl - 1];
+      const castsTable = profile.castsTable;
+      const castsPerDay = castsTable?.[Math.min(cl - 1, castsTable.length - 1)];
       // Check against undefined protects against bad CL modifications.
       max = castsPerDay === undefined ? 0 : castsPerDay.length - 1;
     }
@@ -1929,7 +1930,10 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           case "level":
             paths.push({
               path: `@spells.${profileId}.cl.total`,
-              value: scc.cl?.total,
+              value: scc.cl.total,
+            }, {
+              path: `@spells.${profileId}.cl.class`,
+              value: scc.cl.class,
             });
             sources.push({
               sources: actor.getSourceDetails(`system.spells.${profileId}.cl.total`),

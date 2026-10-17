@@ -3187,6 +3187,12 @@ export class BaseCharacterModel extends BaseActorModel {
           valid: true,
           untyped: true,
         };
+        targets[`castingClassLevel.${profileId}`] = {
+          label: `${_loc("PF1.Spellcasting.ClassLevel")} (${profile.name})`,
+          category: "spell",
+          valid: true,
+          untyped: true,
+        };
       }
     }
 
@@ -3591,6 +3597,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Complex targets
     const [category, ...parts] = target.split(".");
+    if (parts.length === 0) return result;
 
     switch (category) {
       case "dc":
@@ -3633,11 +3640,21 @@ export class BaseCharacterModel extends BaseActorModel {
         }
         break;
       case "asf": {
-      // Per book arcane spell failure target
-      // Format: asf.ID
+        // Per profile arcane spell failure target
+        // Format: asf.ID
         const profileId = parts[0];
         if (profileId in this.spells) {
           result.push(`system.spells.${profileId}.asf.total`);
+        }
+        break;
+      }
+      case "castingClassLevel": {
+        const profileId = parts[0];
+        if (profileId in this.spells) {
+          result.push(
+            `system.spells.${profileId}.cl.class`,
+            `system.spells.${profileId}.cl.total`,
+          );
         }
         break;
       }
