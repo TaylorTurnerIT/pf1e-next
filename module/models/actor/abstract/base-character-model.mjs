@@ -3153,10 +3153,13 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
     else {
-      for (const [id, { fullName, subskills }] of Object.entries(pf1.utils.packs.skills)) {
+      for (const [id, { fullName, subskills, extra }] of Object.entries(pf1.utils.packs.skills)) {
+        if (!import.meta.env.DEV) {
+          if (extra && options.extra !== true) continue;
+        }
         let label = fullName;
         if (subskills) label = _loc("PF1.Skill.AllSubskills", { grouping: label });
-        targets[`skill.${id}`] = { label, category: "skill", valid: true };
+        targets[`skill.${id}`] = { label, category: "skill", valid: true, extra };
         _addSkillActionTargets(id, fullName, targets);
       }
     }
