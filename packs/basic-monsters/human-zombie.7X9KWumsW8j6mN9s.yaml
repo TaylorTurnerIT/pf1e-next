@@ -1,7 +1,7 @@
 _id: 7X9KWumsW8j6mN9s
 _key: '!actors!7X9KWumsW8j6mN9s'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.369'
   createdTime: 1789624798440
 effects:
   - _id: 7AODaqBgSrqmNPlI
@@ -25,7 +25,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.FpyMLt1LPY18Ji76'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.mp1Zmbx0OAzSW4oW
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624800349
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
@@ -141,7 +141,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.LroIG0PaCzAjEKZC'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.8snLqsJN4LLL00Nq
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624800349
     img: systems/pf1/icons/feats/toughness.jpg
     name: Toughness
@@ -172,7 +172,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.09RM7uRLwLYVnFBf'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.GrbQIXcmp5VXxYA7
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624800350
     img: systems/pf1/icons/skills/fire_07.jpg
     name: Slam
@@ -218,7 +218,7 @@ items:
   - _id: bIhpg8iU4lDQRwuY
     _key: '!actors.items!7X9KWumsW8j6mN9s.bIhpg8iU4lDQRwuY'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624800350
     img: systems/pf1/icons/conditions/staggered.png
     name: Staggered
@@ -240,7 +240,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.VkgOh6incarpQUYz'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624800350
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
@@ -274,7 +274,7 @@ items:
     _key: '!actors.items!7X9KWumsW8j6mN9s.g9E5KdA4XNmxMfvh'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624800350
     img: icons/magic/death/hand-undead-skeleton-fire-green.webp
     name: Undead Traits
@@ -321,6 +321,45 @@ items:
           pages: '300'
       subType: misc
     type: feat
+  - _id: fRbaDo3J8JdOJmmt
+    _key: '!actors.items!7X9KWumsW8j6mN9s.fRbaDo3J8JdOJmmt'
+    _stats:
+      coreVersion: '14.369'
+      createdTime: 1792228207640
+    img: icons/svg/book.svg
+    name: Movement
+    system:
+      changes:
+        land000000000000:
+          _id: u4VITB38
+          formula: '30'
+          operator: set
+          priority: 1
+          target: landSpeed
+          type: base
+      subType: misc
+    type: feat
+  - _id: YXqkkUr3WRSfvoxR
+    _key: '!actors.items!7X9KWumsW8j6mN9s.YXqkkUr3WRSfvoxR'
+    _stats:
+      coreVersion: '14.369'
+      createdTime: 1792228207643
+    img: icons/svg/book.svg
+    name: Defenses & Bonus Feats
+    system:
+      changes:
+        bonusFeats000:
+          _id: 6GKItIVt
+          formula: '1'
+          target: bonusFeats
+          type: untyped
+        nac000:
+          _id: kVaT2SDA
+          formula: '2'
+          target: nac
+          type: untyped
+      subType: misc
+    type: feat
 name: Human Zombie
 prototypeToken:
   height: 1
@@ -346,11 +385,6 @@ system:
       value: 17
     wis:
       value: 10
-  attributes:
-    naturalAC: 2
-    speed:
-      land:
-        base: 30
   details:
     alignment: ne
     biography:
@@ -370,7 +404,6 @@ system:
         zombies are always of the standard type, unless the creator also casts
         haste or remove paralysis to create fast zombies, or contagion to create
         plague zombies.</p>
-    bonusFeatFormula: '1'
     cr:
       offset: 5
     notes:

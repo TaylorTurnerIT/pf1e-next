@@ -1,7 +1,7 @@
 _id: Pqgajk9PT0l5C2iE
 _key: '!actors!Pqgajk9PT0l5C2iE'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.369'
   createdTime: 1789624798447
 img: icons/creatures/unholy/demon-hairy-winged-pink.webp
 items:
@@ -9,7 +9,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.NvOfRROzG8g2GhOj'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.H8FbMUps5Z0gQdvV
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804182
     img: systems/pf1/icons/skills/mech_7.jpg
     name: Construct
@@ -203,7 +203,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.T2giFcEScuuYky5N'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.0bZf3SDkvVOe2ujH
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804182
     img: systems/pf1/icons/feats/lighting-reflexes.jpg
     name: Lightning Reflexes
@@ -232,7 +232,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.bOZ2ntYUb9gRFGy7'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804182
     img: systems/pf1/icons/skills/red_29.jpg
     name: Bite
@@ -286,7 +286,7 @@ items:
   - _id: dLRQJq2axyYKlPR3
     _key: '!actors.items!Pqgajk9PT0l5C2iE.dLRQJq2axyYKlPR3'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804183
     img: systems/pf1/icons/spells/link-blue-1.jpg
     name: Telepathic Link
@@ -309,7 +309,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.HZ5AOwHntCPvlur0'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.tM956KLS078oZF72
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804183
     img: systems/pf1/icons/races/android.png
     name: Construct Traits
@@ -361,7 +361,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.wMmqDxajo7H0ZCTT'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804183
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
@@ -395,7 +395,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.Ynua9MxQUUImnj50'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804183
     img: icons/creatures/eyes/humanoid-single-yellow.webp
     name: Low-Light Vision
@@ -425,7 +425,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.1krZ0FlBKhIuVJDq'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.R4HTn8pmyiBaMTC5
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804183
     img: systems/pf1/icons/races/drow.png
     name: Poison
@@ -475,7 +475,7 @@ items:
   - _id: OMBeHfZPjqWofmAK
     _key: '!actors.items!Pqgajk9PT0l5C2iE.OMBeHfZPjqWofmAK'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804187
     img: icons/svg/light.svg
     name: Acrobatics
@@ -491,7 +491,7 @@ items:
   - _id: 9Q1tZFIoOYAIGoIA
     _key: '!actors.items!Pqgajk9PT0l5C2iE.9Q1tZFIoOYAIGoIA'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804188
     img: icons/svg/light.svg
     name: Artistry
@@ -507,7 +507,7 @@ items:
   - _id: nT2k9lld9YINcAfl
     _key: '!actors.items!Pqgajk9PT0l5C2iE.nT2k9lld9YINcAfl'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804188
     img: icons/svg/light.svg
     name: Appraise
@@ -522,7 +522,7 @@ items:
   - _id: eGi5EI0brUt5hGfE
     _key: '!actors.items!Pqgajk9PT0l5C2iE.eGi5EI0brUt5hGfE'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804188
     img: icons/svg/light.svg
     name: Bluff
@@ -537,7 +537,7 @@ items:
   - _id: UyxzAnfLUCv92ZRQ
     _key: '!actors.items!Pqgajk9PT0l5C2iE.UyxzAnfLUCv92ZRQ'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804188
     img: icons/svg/light.svg
     name: Climb
@@ -553,7 +553,7 @@ items:
   - _id: J9ePmDv8kZfh1Pmq
     _key: '!actors.items!Pqgajk9PT0l5C2iE.J9ePmDv8kZfh1Pmq'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804188
     img: icons/svg/light.svg
     name: Craft
@@ -569,7 +569,7 @@ items:
   - _id: hQUFbfFiAAkmlQVv
     _key: '!actors.items!Pqgajk9PT0l5C2iE.hQUFbfFiAAkmlQVv'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804188
     img: icons/svg/light.svg
     name: Disable Device
@@ -586,7 +586,7 @@ items:
   - _id: f6VfLquhZLNZGWDb
     _key: '!actors.items!Pqgajk9PT0l5C2iE.f6VfLquhZLNZGWDb'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804188
     img: icons/svg/light.svg
     name: Diplomacy
@@ -601,7 +601,7 @@ items:
   - _id: nyzwYACfFjhtXglo
     _key: '!actors.items!Pqgajk9PT0l5C2iE.nyzwYACfFjhtXglo'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Disguise
@@ -616,7 +616,7 @@ items:
   - _id: 82H8pKaHv0wY0ycE
     _key: '!actors.items!Pqgajk9PT0l5C2iE.82H8pKaHv0wY0ycE'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Escape Artist
@@ -632,7 +632,7 @@ items:
   - _id: oYiziKgbaDqxjm6d
     _key: '!actors.items!Pqgajk9PT0l5C2iE.oYiziKgbaDqxjm6d'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Fly
@@ -648,7 +648,7 @@ items:
   - _id: Lv3SMvt3dKWZ0j7U
     _key: '!actors.items!Pqgajk9PT0l5C2iE.Lv3SMvt3dKWZ0j7U'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Handle Animal
@@ -664,7 +664,7 @@ items:
   - _id: ZHMUF6jivSlCV69C
     _key: '!actors.items!Pqgajk9PT0l5C2iE.ZHMUF6jivSlCV69C'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Heal
@@ -679,7 +679,7 @@ items:
   - _id: oXJEVF09SgajjB7h
     _key: '!actors.items!Pqgajk9PT0l5C2iE.oXJEVF09SgajjB7h'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Intimidate
@@ -694,7 +694,7 @@ items:
   - _id: uZ97VzSGDBv883jd
     _key: '!actors.items!Pqgajk9PT0l5C2iE.uZ97VzSGDBv883jd'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Arcana
@@ -711,7 +711,7 @@ items:
   - _id: e3tXM0bCyw6qd3gY
     _key: '!actors.items!Pqgajk9PT0l5C2iE.e3tXM0bCyw6qd3gY'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Dungeoneering
@@ -728,7 +728,7 @@ items:
   - _id: irH0WQanKcF8CPUg
     _key: '!actors.items!Pqgajk9PT0l5C2iE.irH0WQanKcF8CPUg'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Engineering
@@ -745,7 +745,7 @@ items:
   - _id: YmlbfQSr6jVrmUOk
     _key: '!actors.items!Pqgajk9PT0l5C2iE.YmlbfQSr6jVrmUOk'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804189
     img: icons/svg/light.svg
     name: Geography
@@ -762,7 +762,7 @@ items:
   - _id: yuMfNACjWR17FXVo
     _key: '!actors.items!Pqgajk9PT0l5C2iE.yuMfNACjWR17FXVo'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: History
@@ -779,7 +779,7 @@ items:
   - _id: 0Js319Um5oogZxHi
     _key: '!actors.items!Pqgajk9PT0l5C2iE.0Js319Um5oogZxHi'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Local
@@ -796,7 +796,7 @@ items:
   - _id: RuzChViuDcdNdp7L
     _key: '!actors.items!Pqgajk9PT0l5C2iE.RuzChViuDcdNdp7L'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Nature
@@ -813,7 +813,7 @@ items:
   - _id: IzbICzlWfezaD8Mb
     _key: '!actors.items!Pqgajk9PT0l5C2iE.IzbICzlWfezaD8Mb'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Nobility
@@ -830,7 +830,7 @@ items:
   - _id: 0PakARaAFO1WicXj
     _key: '!actors.items!Pqgajk9PT0l5C2iE.0PakARaAFO1WicXj'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Planes
@@ -847,7 +847,7 @@ items:
   - _id: U6sSeaRSLZEhUnoY
     _key: '!actors.items!Pqgajk9PT0l5C2iE.U6sSeaRSLZEhUnoY'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Religion
@@ -864,7 +864,7 @@ items:
   - _id: 90kXphnWUEY9PlGJ
     _key: '!actors.items!Pqgajk9PT0l5C2iE.90kXphnWUEY9PlGJ'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Linguistics
@@ -880,7 +880,7 @@ items:
   - _id: FbJ5veB9RNJsjULu
     _key: '!actors.items!Pqgajk9PT0l5C2iE.FbJ5veB9RNJsjULu'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Lore
@@ -897,7 +897,7 @@ items:
   - _id: B3TbUL2sRv3DzliP
     _key: '!actors.items!Pqgajk9PT0l5C2iE.B3TbUL2sRv3DzliP'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Perception
@@ -913,7 +913,7 @@ items:
   - _id: Aw0LyOUApdfAZaIb
     _key: '!actors.items!Pqgajk9PT0l5C2iE.Aw0LyOUApdfAZaIb'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804190
     img: icons/svg/light.svg
     name: Perform
@@ -929,7 +929,7 @@ items:
   - _id: 7LqqI1xRtOy7MUCU
     _key: '!actors.items!Pqgajk9PT0l5C2iE.7LqqI1xRtOy7MUCU'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Profession
@@ -946,7 +946,7 @@ items:
   - _id: r5KdjbT8O9eqc9rK
     _key: '!actors.items!Pqgajk9PT0l5C2iE.r5KdjbT8O9eqc9rK'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Ride
@@ -962,7 +962,7 @@ items:
   - _id: H73th4CZ1Rx0ystK
     _key: '!actors.items!Pqgajk9PT0l5C2iE.H73th4CZ1Rx0ystK'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Sense Motive
@@ -977,7 +977,7 @@ items:
   - _id: eXB0guQXRsrjX6i6
     _key: '!actors.items!Pqgajk9PT0l5C2iE.eXB0guQXRsrjX6i6'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Sleight of Hand
@@ -994,7 +994,7 @@ items:
   - _id: lefCV8au4nTVyf4M
     _key: '!actors.items!Pqgajk9PT0l5C2iE.lefCV8au4nTVyf4M'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Spellcraft
@@ -1010,7 +1010,7 @@ items:
   - _id: PGONtHLnEwlC41SZ
     _key: '!actors.items!Pqgajk9PT0l5C2iE.PGONtHLnEwlC41SZ'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Stealth
@@ -1027,7 +1027,7 @@ items:
   - _id: z2FZD5c9pbePRLKx
     _key: '!actors.items!Pqgajk9PT0l5C2iE.z2FZD5c9pbePRLKx'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Survival
@@ -1042,7 +1042,7 @@ items:
   - _id: V1LqDC1KyiuGsUTp
     _key: '!actors.items!Pqgajk9PT0l5C2iE.V1LqDC1KyiuGsUTp'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804191
     img: icons/svg/light.svg
     name: Swim
@@ -1058,7 +1058,7 @@ items:
   - _id: DPZimM1taQqbibVS
     _key: '!actors.items!Pqgajk9PT0l5C2iE.DPZimM1taQqbibVS'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804192
     img: icons/svg/light.svg
     name: Use Magic Device
@@ -1074,7 +1074,7 @@ items:
     _key: '!actors.items!Pqgajk9PT0l5C2iE.t71kssODEJ6gAOr1'
     _stats:
       compendiumSource: Compendium.pf1.skills-core.Item.6JwgxxV2kK12ZN1j
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624804192
     img: icons/svg/light.svg
     name: Knowledge
@@ -1089,6 +1089,38 @@ items:
         - background
       subskills: true
     type: skill
+  - _id: OON2uObJbGfRtfyw
+    _key: '!actors.items!Pqgajk9PT0l5C2iE.OON2uObJbGfRtfyw'
+    _stats:
+      coreVersion: '14.369'
+      createdTime: 1792228208768
+    img: icons/svg/book.svg
+    name: Movement
+    system:
+      changes:
+        fly0000000000000:
+          _id: IaD56sJ6
+          formula: '50'
+          operator: set
+          priority: 1
+          target: flySpeed
+          type: base
+        flyManeuv0000000:
+          _id: i9n7L9g6
+          formula: '1'
+          operator: set
+          priority: 1
+          target: flyManeuverability
+          type: base
+        land000000000000:
+          _id: olGtFh4v
+          formula: '20'
+          operator: set
+          priority: 1
+          target: landSpeed
+          type: base
+      subType: misc
+    type: feat
 name: Homunculus
 prototypeToken:
   height: 1
@@ -1114,12 +1146,6 @@ system:
       value: 12
   attributes:
     cmbAbility: dex
-    speed:
-      fly:
-        base: 50
-        maneuverability: good
-      land:
-        base: 20
   details:
     alignment: tn
     biography:

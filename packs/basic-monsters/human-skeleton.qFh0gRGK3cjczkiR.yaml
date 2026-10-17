@@ -1,7 +1,7 @@
 _id: qFh0gRGK3cjczkiR
 _key: '!actors!qFh0gRGK3cjczkiR'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.369'
   createdTime: 1789624798458
 img: systems/pf1/icons/skills/red_28.jpg
 items:
@@ -9,7 +9,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.wPinYpTszEQlBdwQ'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.mp1Zmbx0OAzSW4oW
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811043
     img: systems/pf1/icons/skills/affliction_07.jpg
     name: Undead
@@ -125,7 +125,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.vHS3gH5Ipq5h8Lcj'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.SjYkpvZqfgvh0EAd
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811043
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
@@ -193,7 +193,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.q12QC6j8YhHQKkSV'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.MZnbCVzqpvPsMvfT
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811043
     img: icons/commodities/claws/claw-bear-brown-grey.webp
     name: Claw
@@ -270,7 +270,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.aUtIMBgznvl8uwKw'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.Uuiu3p982omhMEPj
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811044
     img: systems/pf1/icons/feats/improved-initiative.jpg
     name: Improved Initiative
@@ -298,7 +298,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.NYpLpWjRjYghVENZ'
     _stats:
       compendiumSource: Compendium.pf1.armors-and-shields.Item.iGu21zy6QtroUZ4O
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811044
     img: systems/pf1/icons/items/armor/chain-shirt.png
     name: Chain Shirt
@@ -337,7 +337,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.8LTAFnADocXMBigg'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811044
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
@@ -371,7 +371,7 @@ items:
     _key: '!actors.items!qFh0gRGK3cjczkiR.RRqu0IdXbSr8Vp7t'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.kcCRPAHsrWouTbij
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811044
     img: icons/magic/death/hand-undead-skeleton-fire-green.webp
     name: Undead Traits
@@ -421,7 +421,7 @@ items:
   - _id: 9HY0xVDApcd9aIAt
     _key: '!actors.items!qFh0gRGK3cjczkiR.9HY0xVDApcd9aIAt'
     _stats:
-      coreVersion: '14.368'
+      coreVersion: '14.369'
       createdTime: 1789624811044
     img: systems/pf1/icons/items/weapons/scimitar.PNG
     name: Scimitar
@@ -468,6 +468,45 @@ items:
       weaponGroups:
         - bladesHeavy
     type: attack
+  - _id: kMDajUsSamcWtrEB
+    _key: '!actors.items!qFh0gRGK3cjczkiR.kMDajUsSamcWtrEB'
+    _stats:
+      coreVersion: '14.369'
+      createdTime: 1792228210493
+    img: icons/svg/book.svg
+    name: Movement
+    system:
+      changes:
+        land000000000000:
+          _id: 8uT8Xxey
+          formula: '30'
+          operator: set
+          priority: 1
+          target: landSpeed
+          type: base
+      subType: misc
+    type: feat
+  - _id: ojgE8j46OXjJ1LMl
+    _key: '!actors.items!qFh0gRGK3cjczkiR.ojgE8j46OXjJ1LMl'
+    _stats:
+      coreVersion: '14.369'
+      createdTime: 1792228210497
+    img: icons/svg/book.svg
+    name: Defenses & Extra Feats
+    system:
+      changes:
+        bonusFeats000:
+          _id: MjB3uPV4
+          formula: '1'
+          target: bonusFeats
+          type: untyped
+        nac000:
+          _id: ho4l6JCU
+          formula: '2'
+          target: nac
+          type: untyped
+      subType: misc
+    type: feat
 name: Human Skeleton
 prototypeToken:
   height: 1
@@ -493,11 +532,6 @@ system:
       value: 15
     wis:
       value: 10
-  attributes:
-    naturalAC: 2
-    speed:
-      land:
-        base: 30
   details:
     alignment: ne
     biography:
@@ -506,7 +540,6 @@ system:
         through foul magic. While most skeletons are mindless automatons, they
         still possess an evil cunning imparted to them by their animating
         force—a cunning that allows them to wield weapons and wear armor.</p>
-    bonusFeatFormula: '1'
     cr:
       offset: 4
     notes:
