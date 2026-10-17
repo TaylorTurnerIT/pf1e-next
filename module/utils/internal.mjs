@@ -119,7 +119,7 @@ export function getBuffTargets(type, { actor, item } = {}) {
   else {
     // No explicit actor, fetch targets for all actor types
     for (const model of Object.values(CONFIG.Actor.dataModels)) {
-      model.getChangeTargets?.(buffTargets, { type, item, actor });
+      model.getChangeTargetOptions?.(buffTargets, { type, item, actor });
     }
   }
 
