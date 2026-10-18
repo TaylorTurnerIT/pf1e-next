@@ -101,6 +101,8 @@ export class NPCLiteSheetPF extends NPCSheetPF {
       .sort((a, b) => a.sort - b.sort);
 
     for (const i of context.items) {
+      if (i.type === "skill") continue; // Ignore skills as they're almost guaranteed to exist but not meaningful here
+
       const section = attackSections.find((section) => this._applySectionFilter(i, section));
       if (section) {
         section.items ??= [];
