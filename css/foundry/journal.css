@@ -1,3 +1,7 @@
+.sheet.journal-entry {
+  --color-header-background: var(--pf1-header-bg);
+}
+
 .journal-page-content {
   /* Improve core formatting of journal tables */
 
