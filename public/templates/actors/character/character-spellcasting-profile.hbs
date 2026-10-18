@@ -1,13 +1,13 @@
 <header class="summary">
   {{! Concentration }}
-  <div class="info-box spellcasting-concentration draggable" data-action="rollConcentration" data-drag="concentration" data-tooltip-extended="spellcasting.{{identifier}}.concentration">
-    <h5><a class="rollable">{{localize "PF1.Concentration.Label"}}</a></h5>
+  <div class="info-box spellcasting-concentration draggable" {{#if @root.play}}data-action="rollConcentration"{{/if}} data-drag="concentration" data-tooltip-extended="spellcasting.{{identifier}}.concentration">
+    <h5><a class="{{#if @root.play}}rollable{{/if}}">{{localize "PF1.Concentration.Label"}}</a></h5>
     <span class="value">{{numberFormat concentration.total sign=true decimals=0}}</span>
   </div>
 
   {{! Caster Level }}
-  <div class="info-box spellcasting-cl draggable" data-action="rollCasterLevel" data-drag="cl" data-tooltip-extended="spellcasting.{{identifier}}.level">
-    <h5 class="rollable">{{localize "PF1.CasterLevel.Label"}}</h5>
+  <div class="info-box spellcasting-cl draggable" {{#if @root.play}}data-action="rollCasterLevel"{{/if}} data-drag="cl" data-tooltip-extended="spellcasting.{{identifier}}.level">
+    <h5 class="{{#if @root.play}}rollable{{/if}}">{{localize "PF1.CasterLevel.Label"}}</h5>
     <span class="value">{{numberFormat cl.total sign=true decimals=0}}</span>
   </div>
 
