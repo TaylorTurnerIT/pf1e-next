@@ -1194,151 +1194,19 @@ export class ItemPF extends foundry.documents.Item {
   /**
    * Display the chat card for an Item as a message in chat
    *
-   * @todo Move functionality to data models
-   *
-   * @todo - Move to datamodels
-   * @deprecated
+   * @deprecated - Use `system.displayCard()` or other function instead
    * @category User
    * @param {object} [messageData={}] - Optional data that will be merged into the message data.
    * @param {object} [options=[]] Additional options.
    * @param {pf1.documents.TokenDocumentPF} [options.token] Relevant token if any.
    * @returns {Promise<pf1.documents.ChatMessagePF | void>} Chat message instance if one was created.
    */
-  async displayCard(messageData = {}, { token } = {}) {
-    const actor = this.actor;
-    if (actor && !actor.isOwner) {
-      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
-    }
-
-    // Basic template rendering data
-    token ??= actor?.token;
-
-    // @deprecated
-    if (messageData.rollMode) {
-      foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
-      });
-      messageData.messageMode ||= Roll._mapLegacyRollMode(messageData.rollMode);
-    }
-
-    messageData.messageMode ||= game.settings.get("core", "messageMode");
-
-    const action = this.defaultAction;
-    const rollData = action?.getRollData() ?? this.getRollData();
-
-    // HBS context for content
-    const templateData
-      = (await this.system.getChatData?.({
-        chatcard: true,
-        rollData,
-        extended: true,
-        interactive: true,
-        footer: false,
-        header: false,
-        body: false,
-      })) ?? {};
-
-    templateData.item = this;
-    templateData.actor = this.actor;
-
-    const enrichOptions = {
-      rollData,
-      secrets: this.isOwner,
-      relativeTo: this.actor,
-      embeds: false,
-    };
-
-    const identified = this.isIdentified;
-
-    // If the item was unidentified, store data for GM info box containing identified info
-    const system = {
-      item: {
-        identified,
-        id: this.id,
-      },
-    };
-
-    if (identified === false) {
-      const name = this._source.name;
-      templateData.name = name;
-      system.item.name = name;
-      // TODO: Remove storage of description? Use @Embed instead
-      // It should not be relevant after the item is deleted and the description can be fetched from the item.
-      system.item.description = await CONFIG.ux.TextEditor.enrichHTML(
-        templateData.identifiedDescription,
-        enrichOptions,
-      );
-    }
-    else {
-      templateData.name = this.name;
-    }
-
-    // Add combat info
-    if (game.combat) {
-      system.combat = game.combat.id;
-
-      const combatProps = [];
-      // Add round info
-      combatProps.push({ text: _loc("PF1.Card.Combat.Round", { round: game.combat.round }) });
-
-      templateData.properties.push({
-        header: _loc("PF1.Card.Combat.Header"),
-        value: combatProps,
-        css: "combat-properties",
-      });
-    }
-
-    // Basic chat message data
-    messageData = foundry.utils.mergeObject(
-      {
-        type: "item",
-        system,
-        style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-        speaker: ChatMessage.getSpeaker({ actor, token }),
-        flags: {
-          core: {
-            canPopout: true,
-          },
-        },
-      },
-      messageData,
-    );
-
-    const hookData = {
-      template: "systems/pf1/templates/chat/items/item-card.hbs",
-      templateData,
-      msgData: messageData,
-      get chatData() {
-        foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
-        });
-        return this.msgData;
-      },
-      set chatData(v) {
-        foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
-        });
-        this.msgData = v;
-      },
-    };
-
-    if (pf1.utils.internal.callOldHook("pf1DisplayCard", "pf1.item.card.configure", true, this, hookData) === false) return;
-    if (Hooks.call("pf1.item.card.configure", this, hookData) === false) return;
-
-    // Create the chat message
-    const content = await foundry.applications.handlebars.renderTemplate(hookData.template, templateData);
-    messageData.content = await CONFIG.ux.TextEditor.enrichHTML(content, enrichOptions);
-
-    // Prevent IC message mode
-    if (messageData.messageMode === pf1.const.messageMode.ic)
-      messageData.messageMode = pf1.const.messageMode.public;
-
-    ChatMessage.applyMode(messageData, messageData.messageMode);
-
-    return ChatMessage.create(messageData);
+  async displayCard(messageData = {}, options) {
+    foundry.utils.logCompatibilityWarning("ItemPF#displayCard() is deprecated in favor of item.system.displayCard()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return this.system.displayCard?.(messageData, options);
   }
 
   /* ----- GENERICS ----- */

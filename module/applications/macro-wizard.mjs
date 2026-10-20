@@ -451,7 +451,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         script.push(`${baseVar}.setActive(!${baseVar}.activeState);`);
         break;
       case "card":
-        script.push(`${baseVar}.displayCard();`);
+        script.push(`${baseVar}.system.displayCard();`);
         break;
       case "sheet":
         script.push(`${baseVar}.sheet.render(true);`);

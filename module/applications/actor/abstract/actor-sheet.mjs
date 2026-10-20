@@ -1921,7 +1921,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /** @type {pf1.documents.ItemPF} */
     const item = this.actor.items.get(itemId);
 
-    return item.displayCard(undefined, { token: this.activeToken });
+    return item.system.displayCard(undefined, { token: this.activeToken });
   }
 
   /**

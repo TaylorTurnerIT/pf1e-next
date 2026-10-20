@@ -190,7 +190,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
       const item = actor.items.get(target.dataset.itemId);
 
       if (event.ctrlKey) {
-        return item.displayCard({ token });
+        return item.system.displayCard({ token });
       }
       else {
         return item.use({ event, token });

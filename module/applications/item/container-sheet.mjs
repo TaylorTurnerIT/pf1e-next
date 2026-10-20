@@ -1089,7 +1089,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const itemId = target.closest(".item[data-item-id]").dataset.itemId;
     const item = await this.item.system.getItem(itemId);
 
-    return item.displayCard(undefined, { token: this.actor?.token });
+    return item.system.displayCard(undefined, { token: this.actor?.token });
   }
 
   /**

@@ -1771,7 +1771,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static _onCard(event, target) {
-    this.item.displayCard();
+    this.item.system.displayCard();
   }
 
   /**
