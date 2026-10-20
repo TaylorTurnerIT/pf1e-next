@@ -2659,7 +2659,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       throw new Error(`Invalid currency category: ${category}`);
     }
 
-    const cp = this.actor.getCurrency(category, { inLowestDenomination: true });
+    const pool = category === "currency" ? "normal" : "weightless";
+
+    const cp = this.actor.system.getCurrency({ pool, inLowestDenomination: true });
     if (!Number.isFinite(cp)) {
       console.error(`Invalid total currency "${cp}" in "${category}" category`);
       return;

@@ -1017,7 +1017,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @returns {Promise<this>} The updated item
    */
   _convertCurrency(type = "pp", options = {}) {
-    const cp = this.item.getTotalCurrency({ inLowestDenomination: true });
+    const cp = this.item.system.getCurrency({ inLowestDenomination: true });
 
     const currency = pf1.utils.currency.convert(cp, type, { pad: true });
 

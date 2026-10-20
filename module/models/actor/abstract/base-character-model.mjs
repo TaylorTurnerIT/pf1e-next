@@ -3053,21 +3053,6 @@ export class BaseCharacterModel extends BaseActorModel {
     return ChatMessage.create(messageData);
   }
 
-  /**
-   * Total coinage in both weighted and weightless.
-   *
-   * @param {object} [options] - Additional options
-   * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
-   * @returns {number} - The total amount of currency, in copper pieces.
-   */
-  getTotalCurrency({ inLowestDenomination = true } = {}) {
-    const total
-      = this.parent.getCurrency("currency", { inLowestDenomination: true })
-        + this.parent.getCurrency("altCurrency", { inLowestDenomination: true });
-
-    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
-  }
-
   getTokenSize() {
     const key = pf1.utils.Size.getKey(this.traits.size.value);
     if (!key) return super.getTokenSize();
@@ -4110,5 +4095,37 @@ export class BaseCharacterModel extends BaseActorModel {
     if (race?.system.size) {
       if (this.traits.size?.base !== race.system.size) this.parent.update({ "system.traits.size": race.system.size });
     }
+  }
+
+  /**
+   * Get total currency in category.
+   *
+   * @todo - Move implementation details to data models
+   *
+   * @category Inventory Management
+   * @param {object} [options] - Additional options
+   * @param {"normal" | "all" | "alt" | "weightless"} [options.pool]
+   * @param {boolean} [options.inLowestDenomination=true] - Return result in lowest denomination (default copper). If false, returns standard currency (default gold) instead.
+   * @throws {Error} - On invalid pool
+   * @returns {number} - Total currency in category.
+   */
+  getCurrency({ pool = "normal", inLowestDenomination = true } = {}) {
+    const coins = pool === "normal" ? this.currency : (pool === "weightless" ? this.altCurrency : null);
+    if (!coins) throw new Error("Invalid pool");
+
+    const cc = pf1.config.currency;
+
+    let total = 0;
+    for (let [unit, value] of Object.entries(coins)) {
+      value = Math.max(0, value || 0);
+      if (value === 0) continue;
+      total += value * (cc.rate[unit] || 1);
+    }
+
+    if (pool === "all") {
+      total += this.getCurrency({ pool: "normal" });
+    }
+
+    return inLowestDenomination ? total : total / cc.standardRate;
   }
 }

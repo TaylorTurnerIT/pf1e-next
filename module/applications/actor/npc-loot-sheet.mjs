@@ -147,7 +147,7 @@ export class LootSheetPF extends ActorSheetPF {
         break;
       case "inventory": {
         this._prepareInventory(context);
-        const baseCurrency = this.actor.getTotalCurrency({ inLowestDenomination: true });
+        const baseCurrency = this.actor.system.getCurrency({ pool: "all" });
         this._addItemsValue(context, baseCurrency);
         this._prepareEncumbrance(context);
         break;

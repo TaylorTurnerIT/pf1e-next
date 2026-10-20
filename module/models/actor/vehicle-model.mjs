@@ -686,13 +686,25 @@ export class VehicleModel extends BaseActorModel {
   }
 
   /**
-   * @inheritDoc
-   * @remarks - Vehicles don't have weightless currency
-   * @override
+   * Get currency
+   *
+   * @category Inventory Management
+   * @param {object} [options] - Additional options
+   * @param {boolean} [options.inLowestDenomination=true] - Return result in lowest denomination (default copper). If false, returns standard currency (default gold) instead.
+   * @throws {Error} - On invalid pool
+   * @returns {number} - Total currency in category.
    */
-  getTotalCurrency({ inLowestDenomination = true } = {}) {
-    const total = this.parent.getCurrency("currency", { inLowestDenomination: true });
-    return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
+  getCurrency({ inLowestDenomination = true } = {}) {
+    const cc = pf1.config.currency;
+
+    let total = 0;
+    for (let [unit, value] of Object.entries(this.currency)) {
+      value = Math.max(0, value || 0);
+      if (value === 0) continue;
+      total += value * (cc.rate[unit] || 1);
+    }
+
+    return inLowestDenomination ? total : total / cc.standardRate;
   }
 
   /* ----- Roll Data ----- */

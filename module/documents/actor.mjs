@@ -2855,8 +2855,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Get total currency in category.
    *
-   * @todo - Move implementation details to data models
-   *
+   * @deprecated - Use `actor.system.getCurrency()` instead.
    * @category Inventory Management
    * @param {"currency" | "altCurrency"} [category="currency"] - Currency category.
    * @param {object} [options] - Additional options
@@ -2864,37 +2863,37 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {number} - Total currency in category.
    */
   getCurrency(category = "currency", { inLowestDenomination = true } = {}) {
-    if (!["currency", "altCurrency"].includes(category)) throw new Error(`Invalid currency category: ${category}`);
+    foundry.utils.logCompatibilityWarning("ActorPF#getCurrency() is deprecated in favor of actor.system.getCurrency()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
 
-    const currencies = this.system[category];
-    if (!currencies) {
-      console.error(`Currency type "${category}" not found.`);
-      return NaN;
-    }
+    let pool = category;
+    if (category === "currency")
+      pool = "normal";
+    else if (category === "altCurrency")
+      pool = "weightless";
 
-    const cc = pf1.config.currency;
-
-    let total = 0;
-    for (let [unit, value] of Object.entries(currencies)) {
-      value = Math.max(0, value || 0);
-      if (value === 0) continue;
-      total += value * (cc.rate[unit] || 1);
-    }
-
-    return inLowestDenomination ? total : total / cc.standardRate;
+    return this.system.getCurrency({ pool, inLowestDenomination });
   }
 
   /**
    * Total coinage in both weighted and weightless.
    *
-   * @deprecated - In favor of `actor.system.getTotalCurrency()` Since PF1 vNEXT
+   * @deprecated - In favor of `actor.system.getCurrency({pool:"all"})` – Since PF1 vNEXT
    * @category Deprecated
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
    * @returns {number} - The total amount of currency, in copper pieces.
    */
   getTotalCurrency(options) {
-    return this.system.getTotalCurrency(options);
+    foundry.utils.logCompatibilityWarning("ActorPF#getTotalCurrency() is deprecated in favor of actor.system.getCurrency({pool:\"all\"})", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    options.pool = "all";
+    return this.system.getCurrency(options);
   }
 
   /**
@@ -2916,7 +2915,8 @@ export class ActorPF extends foundry.documents.Actor {
 
     if (!["currency", "altCurrency"].includes(category)) throw new Error(`Invalid currency category: ${category}`);
 
-    const cp = this.getCurrency(category, { inLowestDenomination: true });
+    const pool = category === "currency" ? "normal" : "weightless";
+    const cp = this.system.getCurrency({ pool, inLowestDenomination: true });
     if (!Number.isFinite(cp)) {
       console.error(`Invalid total currency "${cp}" in "${category}" category`);
       return;
@@ -3234,9 +3234,6 @@ export class ActorPF extends foundry.documents.Actor {
    * await actor.rollSkill("per", { skipDialog: true, bonus: "1d6", dice: "2d20kh" });
    * ```
    *
-   * @todo Move most functionality to datamodels
-   *
-   * @remarks
    * @param {string} skillId - The skill id (e.g. "per", "prf.prf1", or "crf.alchemy")
    * @param {pf1.documents.ActorRollOptions} [options={}] - Options which configure how the skill check is rolled
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.

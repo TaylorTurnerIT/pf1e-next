@@ -199,7 +199,7 @@ export class VehicleSheetPF extends ActorSheetPF {
 
         context.isLootSheet = true; // inventory includes unwanted data otherwise since this inherits from actor sheet handling
 
-        const baseCurrency = system.getTotalCurrency();
+        const baseCurrency = system.getCurrency();
         context.hasCurrency = true; // Never fade currency field for this
 
         this._getCargoCapacity(context);

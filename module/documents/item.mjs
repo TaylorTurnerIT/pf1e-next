@@ -2896,21 +2896,21 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @deprecated - Use {@link pf1.models.item.ContainerModel.getTotalCurrency} instead. To be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.item.ContainerModel.getCurrency} instead. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {object} [options] - Additional options affecting how the value is returned
    * @param {boolean} [options.inLowestDenomination=false] - Whether to return the value in copper, or in gold (default)
-   * @returns {ReturnType<pf1.models.item.ContainerModel["getTotalCurrency"]>} - The total amount of currency this item contains, in gold pieces
+   * @returns {ReturnType<pf1.models.item.ContainerModel["getCurrency"]>} - The total amount of currency this item contains, in gold pieces
    */
   getTotalCurrency({ inLowestDenomination = false } = {}) {
     foundry.utils.logCompatibilityWarning(
-      "ItemContainerPF#getTotalCurrency() is deprecated in favor of ContainerModel#getTotalCurrency()",
+      "ItemContainerPF#getTotalCurrency() is deprecated in favor of ContainerModel#getCurrency()",
       {
         since: "PF1 vNEXT",
         until: "PF1 vNEXT+1",
       },
     );
-    return this.system.getTotalCurrency({ inLowestDenomination });
+    return this.system.getCurrency({ inLowestDenomination });
   }
 
   /**
@@ -2929,8 +2929,7 @@ export class ItemPF extends foundry.documents.Item {
       until: "PF1 vNEXT+1",
     });
 
-    const cp = this.getTotalCurrency({ inLowestDenomination: true });
-
+    const cp = this.system.getCurrency();
     const currency = pf1.utils.currency.convert(cp, type, { pad: true });
 
     return this.update({ system: { currency } });

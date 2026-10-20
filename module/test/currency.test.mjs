@@ -66,10 +66,10 @@ export function registerCurrencyTests() {
 
       describe("actor", () => {
         it("base rates", () => {
-          const baseCp = actor.getTotalCurrency();
+          const baseCp = actor.system.getCurrency({ pool: "all" });
           expect(baseCp).to.equal(10_770);
 
-          const baseGp = actor.getTotalCurrency({ inLowestDenomination: false });
+          const baseGp = actor.system.getCurrency({ pool: "all", inLowestDenomination: false });
           expect(baseGp).to.equal(107.7);
         });
 
@@ -90,13 +90,13 @@ export function registerCurrencyTests() {
           });
 
           it("copper", () => {
-            const customCp = actor.getTotalCurrency();
+            const customCp = actor.system.getCurrency({ pool: "all" });
             expect(customCp).to.equal(
               currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp,
             );
           });
           it("gold", () => {
-            const customGp = actor.getTotalCurrency({ inLowestDenomination: false });
+            const customGp = actor.system.getCurrency({ pool: "all", inLowestDenomination: false });
             expect(customGp).to.equal(
               (currency.cp + currency.sp * cc.rate.sp + currency.gp * cc.rate.gp + currency.pp * cc.rate.pp)
               / cc.rate.gp,

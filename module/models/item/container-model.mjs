@@ -314,7 +314,7 @@ export class ContainerModel extends PhysicalItemModel {
     if (!recursive) return result;
 
     // Add item's contained currencies at full value
-    result += this.getTotalCurrency({ inLowestDenomination });
+    result += this.getCurrency();
 
     // Add item's content items' values
     for (const item of this.items) {
@@ -335,7 +335,7 @@ export class ContainerModel extends PhysicalItemModel {
    * @param {boolean} [options.inLowestDenomination=true] - Whether to return the value in copper (default), or in gold.
    * @returns {number} The total amount of currency this item contains, in copper pieces
    */
-  getTotalCurrency({ inLowestDenomination = true } = {}) {
+  getCurrency({ inLowestDenomination = true } = {}) {
     const cc = pf1.config.currency;
 
     let total = 0;
