@@ -457,7 +457,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       .map(this._cloneSection)
       .sort((a, b) => a.sort - b.sort);
 
-    for (const i of context.itemTypes.class) {
+    for (const i of context.items) {
+      if (i.type !== "class") continue;
       const section = context.classes.find((section) => this._applySectionFilter(i, section));
       if (section) section.items.push(i);
     }
