@@ -60,4 +60,19 @@ declare module "./apply-damage.mjs" {
 
     targets: Collection<ApplyDamageTarget>;
   }
+
+  type EnrichedResistanceEntry = {
+    types: Array<{ id: string; name: string; data?: object }>;
+    amount: number;
+    formula: string;
+    label: string;
+    isDR: boolean;
+    isER: boolean;
+    custom: boolean;
+    hasGeneric: boolean;
+    visible: boolean;
+    active: boolean;
+    typeIds: Array<string>;
+    value: number;
+  };
 }

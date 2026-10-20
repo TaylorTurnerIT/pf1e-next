@@ -2535,6 +2535,83 @@ export class BaseCharacterModel extends BaseActorModel {
       // Save also unmodified modifier
       abl.unmod = pf1.utils.getAbilityModifier(abl.undrained);
     }
+
+    this._finalizeResistances();
+  }
+
+  /**
+   * Finalize resistances (ER & DR)
+   *
+   * @protected
+   * @category Deprecated
+   */
+  _finalizeResistances() {
+    const traits = this.traits;
+    const actor = this.parent;
+
+    const validItems = actor.items.filter((i) => i.isActive);
+
+    const rollData = actor.getRollData();
+
+    /**
+     * Processes a resistance entry and updates the processed and raw arrays.
+     *
+     * @param {pf1.documents.ParsedResistanceEntry} entry - Resistance entry to process
+     * @param entries
+     */
+    const processEntry = (entry, entries) => {
+      const oldEntry = entries.find((e) => {
+        if (e.types.size !== entry.types.size) return false;
+        for (const v of e.types) {
+          if (!entry.types.has(v)) return false;
+        }
+        return true;
+      });
+
+      if (oldEntry) {
+        // Ignore new entry if weaker than old
+        if (entry.amount <= oldEntry.amount) return;
+
+        // Remove old otherwise
+        entries.findSplice((v) => v === oldEntry);
+      }
+
+      entries.push(entry);
+    };
+
+    for (const resKey of ["dr", "eres"]) {
+      /** @type {Array<pf1.documents.ParsedResistanceEntry>} */
+      const trait = traits[resKey];
+      if (!trait) continue;
+
+      const entries = trait.map((e) => {
+        if (!e.formula?.length) {
+          e.amount = 0;
+          return e;
+        }
+
+        const roll = RollPF.safeRollSync(
+          e.formula,
+          rollData,
+          { formula: e.formula, actor, entry: e },
+          { suppressError: !actor.isOwner },
+        );
+        e.amount = roll.total;
+
+        return e;
+      });
+
+      for (const item of validItems) {
+        const itemTrait = item.system[resKey];
+        if (!itemTrait?.length) continue;
+
+        for (const traitEntry of itemTrait) {
+          processEntry({ ...traitEntry, item }, entries);
+        }
+      }
+
+      this.traits[resKey] = entries;
+    }
   }
 
   /**

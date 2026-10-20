@@ -1,5 +1,3 @@
-/** @import {MovementInfo} from "@root/documents/actor" */
-
 /**
  * Extends `CONFIG.Token.rulerClass`
  */
@@ -31,7 +29,7 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
   /**
    * @experimental
    * @param {string} type
-   * @returns {MovementInfo | void}
+   * @returns {pf1.documents.MovementInfo | void}
    */
   getMovement(type) {
     /** @type {pf1.documents.TokenDocumentPF} */

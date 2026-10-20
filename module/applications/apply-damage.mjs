@@ -702,7 +702,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     const res = defs?.[resistanceType];
     if (!res) return [];
 
-    /** @type {ParsedResistanceEntry[]} */
+    /** @type {pf1.documents.ParsedResistanceEntry[]} */
     const resistances = pf1.utils.deepClone(defs[resistanceType] ?? []);
 
     this.#ALL_DAMAGE_TYPES = new Set(this.instances.flatMap((i) => [...i.types]));

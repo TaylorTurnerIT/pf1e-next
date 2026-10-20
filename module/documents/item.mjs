@@ -1059,7 +1059,7 @@ export class ItemPF extends foundry.documents.Item {
       if (!traits[traitKey]) continue;
 
       const rollData = this.getRollData();
-      traits[traitKey] = traits[traitKey].map((/** @type {ParsedResistanceEntry} */ e) => {
+      traits[traitKey] = traits[traitKey].map((/** @type {pf1.documents.ParsedResistanceEntry} */ e) => {
         if (!e.formula?.length) {
           e.amount = 0;
           return e;
