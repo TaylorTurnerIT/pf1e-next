@@ -1576,7 +1576,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
               {
                 value: system.traits.reach.base.melee,
                 type: "base",
-                label: _loc("PF1.Changes.Target.Reach"),
+                name: _loc("PF1.Changes.Target.Reach"),
               },
             ],
           },
