@@ -2432,51 +2432,49 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     // Reduce final speed under certain circumstances
-    {
-      let reducedSpeed = false;
-      const sInfo = { name: "", value: _loc("PF1.ReducedMovementSpeed") };
+    encumbrance.slowed = false;
 
-      // from encumbrance
-      const encLevel = this.attributes.encumbrance.level;
-      if (encLevel > 0) {
-        const encLevels = pf1.config.encumbranceLevels;
-        if (encLevel >= encLevels.heavy) {
-          if (!chFlags.has("noHeavyEncumbrance")) {
-            reducedSpeed = true;
-            sInfo.name = _loc("PF1.Encumbrance.Heavy");
-          }
-        }
-        else if (encLevel >= encLevels.medium) {
-          if (!chFlags.has("noMediumEncumbrance")) {
-            reducedSpeed = true;
-            sInfo.name = _loc("PF1.Encumbrance.Medium");
-          }
+    // from encumbrance
+    const encumbrance = this.attributes.encumbrance;
+    const encLevel = encumbrance.level;
+    if (encLevel > 0) {
+      const encLevels = pf1.config.encumbranceLevels;
+      if (encLevel >= encLevels.heavy) {
+        if (!chFlags.has("noHeavyEncumbrance")) {
+          encumbrance.slowed = true;
+          encumbrance.heavyLoad = true;
         }
       }
-
-      const armor = this.parent.equipment.armor;
-
-      // Wearing heavy armor
-      if (armor.type === pf1.config.armorTypes.heavy && !chFlags.has("heavyArmorFullSpeed")) {
-        reducedSpeed = true;
-        sInfo.name = _loc("PF1.Subtypes.Item.equipment.armor.Types.heavy");
-      }
-      // Wearing medium armor
-      else if (armor.type === pf1.config.armorTypes.medium && !chFlags.has("mediumArmorFullSpeed")) {
-        reducedSpeed = true;
-        sInfo.name = _loc("PF1.Subtypes.Item.equipment.armor.Types.medium");
-      }
-
-      const movement = this.movement;
-      for (const move of Object.values(movement)) {
-        const speed = move.total;
-        // Save speed unaffected by speed maluses here (not counting negative changes)
-        // TODO: Somehow make this ignore additional set operators
-        move.unhindered = speed; // @since PF1 v10
-
-        if (reducedSpeed && speed > 0) {
-          move.total = pf1.documents.ActorPF.getReducedMovementSpeed(speed);
+      else if (encLevel >= encLevels.medium) {
+        if (!chFlags.has("noMediumEncumbrance")) {
+          encumbrance.slowed = true;
+          encumbrance.mediumLoad = true;
         }
+      }
+    }
+
+    const armor = this.parent.equipment.armor;
+
+    // Wearing heavy armor
+    if (armor.type === pf1.config.armorTypes.heavy && !chFlags.has("heavyArmorFullSpeed")) {
+      encumbrance.slowed = true;
+      encumbrance.heavyArmor = true;
+    }
+    // Wearing medium armor
+    else if (armor.type === pf1.config.armorTypes.medium && !chFlags.has("mediumArmorFullSpeed")) {
+      encumbrance.slowed = true;
+      encumbrance.mediumArmor = true;
+    }
+
+    const movement = this.movement;
+    for (const move of Object.values(movement)) {
+      const speed = move.total;
+      // Save speed unaffected by maluses here (not counting negative changes)
+      // TODO: Somehow make this ignore additional set operators
+      move.unhindered = speed; // @since PF1 v10
+
+      if (encumbrance.slowed && speed > 0) {
+        move.total = pf1.documents.ActorPF.getReducedMovementSpeed(speed);
       }
     }
 
