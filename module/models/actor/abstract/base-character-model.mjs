@@ -4078,13 +4078,15 @@ export class BaseCharacterModel extends BaseActorModel {
   getSourceDetails(path, sources) {
     super.getSourceDetails(path, sources);
 
+    const actor = this.parent;
+
     const baseLabel = _loc("PF1.ModifierType.base");
 
     // Add base values to certain bonuses
     if (this.constructor.BASE_10_VALUES.has(path)) {
       if (this._isLite) {
         const userInput = path.replace(/\.total$/, ".value");
-        const userValue = foundry.utils.getProperty(this, userInput);
+        const userValue = foundry.utils.getProperty(actor, userInput);
         sources.push({ name: baseLabel, value: userValue ?? 10, enabled: true, builtIn: true });
       }
       else {
@@ -4092,37 +4094,31 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
-    const ablRE = /^system\.abilities\.(?<key>\w+)\.(?<detail>\w+)$/.exec(path);
-    if (ablRE) {
-      const { key, detail } = ablRE.groups;
+    const ablModRe = /^system\.abilities\.(?<key>\w+)\.mod$/.exec(path);
+    if (ablModRe) {
+      const { key } = ablModRe.groups;
       const abl = this.abilities[key];
-      switch (detail) {
-        case "total":
-          break;
-        case "mod":
-          if (abl.damage > 0) {
-            sources.push({
-              name: _loc("PF1.AbilityScore.Damage"),
-              value: -Math.floor(Math.abs(abl.damage) / 2),
-            });
-          }
-          if (abl.userPenalty > 0) {
-            sources.push({
-              name: _loc("PF1.AbilityScore.Penalty"),
-              value: -Math.floor(Math.abs(abl.userPenalty) / 2),
-            });
-          }
-          break;
+      if (abl.damage > 0) {
+        sources.push({
+          name: _loc("PF1.AbilityScore.Damage"),
+          value: -Math.floor(Math.abs(abl.damage) / 2),
+        });
+      }
+      if (abl.userPenalty > 0) {
+        sources.push({
+          name: _loc("PF1.AbilityScore.Penalty"),
+          value: -Math.floor(Math.abs(abl.userPenalty) / 2),
+        });
       }
     }
 
     // Add wound threshold data
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
-    const actorHpConfig = hpConfig.getActorConfig(this);
+    const actorHpConfig = hpConfig.getActorConfig(actor);
 
     if (actorHpConfig.rules.useWoundThresholds !== 0) {
-      const wtData = this.getWoundThresholdData({ healthConfig: actorHpConfig });
+      const wtData = this.parent.getWoundThresholdData({ healthConfig: actorHpConfig });
       if (wtData.valid) {
         const penalty = -wtData.penalty;
         for (const fk of pf1.config.woundThresholdChangeTargets) {
@@ -4137,6 +4133,34 @@ export class BaseCharacterModel extends BaseActorModel {
         }
       }
     }
+
+    const validItems = actor.items.filter((i) => i.isActive);
+
+    const addMaxDex = () => {
+      let encMaxDex = null;
+      switch (this.attributes.encumbrance.level) {
+        case pf1.config.encumbranceLevels.medium:
+          encMaxDex = 3;
+          break;
+        case pf1.config.encumbranceLevels.heavy:
+          encMaxDex = 1;
+          break;
+      }
+
+      if (encMaxDex !== null) {
+        const encLabel = _loc("PF1.Encumbrance.Label");
+        let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(encMaxDex);
+        maxDexLabel = `${_loc("PF1.MaxDex.Short")} ${maxDexLabel}`;
+        sources.push(
+          new pf1.components.SourceInfo(maxDexLabel, null, {
+            name: encLabel,
+            negative: true,
+            raw: encMaxDex,
+            builtIn: true,
+          }),
+        );
+      }
+    };
 
     switch (path) {
       case "system.movement.land.total":
@@ -4158,6 +4182,276 @@ export class BaseCharacterModel extends BaseActorModel {
         }
         break;
       }
+      case "attributes.bab.total":
+        for (const cls of actor.itemTypes.class) {
+          const bab = cls.system.babBase;
+          if (bab > 0) {
+            sources.push(new pf1.components.SourceInfo(pf1.utils.fractionalToString(bab), null, { name: cls.name }));
+          }
+        }
+        break;
+      case "system.attributes.ac.normal.total":
+      case "system.attributes.ac.touch.total": {
+        // Ability score
+        // Notify about no Dex to AC
+        const flagId = "loseDexToAC";
+        if (actor.changeFlags.has(flagId)) {
+          for (const i of validItems) {
+            if (!i.system.changeFlags.has(flagId)) continue;
+
+            sources.push(
+              new pf1.components.SourceInfo(_loc("PF1.ChangeFlags.loseDexToAC"), null, {
+                name: i.name,
+                negative: true,
+                itemId: i.id,
+              }),
+            );
+          }
+        }
+        else {
+          // TODO: Shift this to change system
+          const type = path.split(".").at(-2);
+          const key = this.attributes.ac[type].ability;
+          if (key) {
+            const mod = this.attributes.ac[type].abilityMod;
+            sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+          }
+        }
+
+        addMaxDex();
+        break;
+      }
+      case "system.attributes.ac.flatFooted.total": {
+        const key = this.attributes.ac.normal.ability;
+        const mod = Math.min(0, this.attributes.ac.flatFooted.abilityMod);
+        sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        break;
+      }
+      case "system.attributes.cmd.total": {
+        const key = this.attributes.cmd.dexAbility;
+        if (key) {
+          const mod = this.attributes.cmd.abilityMod;
+          sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        }
+        break;
+      }
+      case "system.attributes.cmd.flatFootedTotal": {
+        const key = this.attributes.cmd.dexAbility;
+        const mod = Math.min(0, this.attributes.cmd.abilityMod);
+        sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        break;
+      }
+      case "system.traits.eres":
+      case "system.traits.dr": {
+        /** @type {"eres" | "dr"} */
+        const traitId = path.split(".").pop();
+        /** @type {pf1.models.actor.abstract.BaseCharacterModel} */
+        const entries = this.traits[traitId];
+
+        const itemSources = {};
+        for (const e of entries) {
+          if (!e.item) continue;
+
+          itemSources[e.item.id] ??= {
+            name: e.item.name,
+            itemId: e.item.id,
+            values: [],
+          };
+
+          const value = pf1.utils.internal.parseAndFormatResistanceEntry(e, traitId);
+          itemSources[e.item.id].values.push(value);
+        }
+
+        for (const src of Object.values(itemSources)) {
+          sources.push(
+            new pf1.components.SourceInfo(pf1.utils.i18n.join(src.values, "u"), null, {
+              name: src.name,
+              type: "untyped",
+              itemId: src.itemId,
+            }),
+          );
+        }
+        break;
+      }
+      case "system.attributes.acp.total":
+      case "system.attributes.acp.skill": {
+        // Add encumbrance source details
+        let encACPPenalty = null;
+        switch (this.attributes.encumbrance.level) {
+          case pf1.config.encumbranceLevels.medium:
+            encACPPenalty = 3;
+            break;
+          case pf1.config.encumbranceLevels.heavy:
+            encACPPenalty = 6;
+            break;
+        }
+        const encLabel = _loc("PF1.Encumbrance.Label");
+        if (encACPPenalty !== null) {
+          sources.push(new pf1.components.SourceInfo(encACPPenalty, null, { name: encLabel, negative: true }));
+        }
+        break;
+      }
+      case "system.attributes.acp.armorBonus": {
+        const result = actor._getEquipmentEffects();
+        const { item, value, broken } = result.acp.armor;
+
+        if (value) {
+          let label = item.name;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(value, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            }),
+          );
+        }
+        break;
+      }
+      case "system.attributes.acp.armorBonus.skill": {
+        const result = actor._getEquipmentEffects();
+        const { item, skill, broken } = result.acp.armor;
+
+        if (skill) {
+          let label = item.name;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(skill, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            }),
+          );
+        }
+        break;
+      }
+      case "system.attributes.acp.shieldBonus": {
+        const result = actor._getEquipmentEffects();
+        const { item, value, broken } = result.acp.shield;
+
+        if (value) {
+          let label = item.name;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(value, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            }),
+          );
+        }
+        break;
+      }
+      case "system.attributes.acp.shieldBonus.skill": {
+        const result = actor._getEquipmentEffects();
+        const { item, skill, broken } = result.acp.shield;
+
+        if (skill) {
+          let label = item.name;
+          if (broken) label += ` (${_loc("PF1.Broken")})`;
+
+          sources.push(
+            new pf1.components.SourceInfo(skill, null, {
+              name: label,
+              negative: true,
+              itemId: item.id,
+              builtIn: true,
+            }),
+          );
+        }
+        break;
+      }
+      case "system.attributes.maxDexBonus": {
+        addMaxDex();
+
+        const { armor, shield } = actor._getEquipmentEffects().maxDex;
+        for (const entry of [armor, shield]) {
+          if (Number.isFinite(entry.value)) {
+            let maxDexLabel = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format(entry.value);
+            maxDexLabel = `${_loc("PF1.MaxDex.Short")} ${maxDexLabel}`;
+            sources.push(
+              new pf1.components.SourceInfo(maxDexLabel, null, {
+                raw: entry.value,
+                name: entry.item.name,
+                builtIn: true,
+                itemId: entry.item.id,
+              }),
+            );
+          }
+        }
+        break;
+      }
+      case "system.traits.di":
+      case "system.traits.dv":
+      case "system.traits.ci":
+      case "system.traits.armorProf":
+      case "system.traits.weaponProf":
+      case "system.traits.languages":
+      case "system.traits.creatureType":
+      case "system.traits.creatureSubtypes": {
+        const traitId = path.split(".").pop();
+        this._getTraitItemSourceDetails(traitId, sources);
+        break;
+      }
+    }
+  }
+
+  /**
+   * Get item sources for a trait
+   *
+   * @internal
+   * @protected
+   * @category Internal
+   * @param {string} traitKey
+   * @param {Array<pf1.components.SourceInfo>} sources
+   */
+  _getTraitItemSourceDetails(traitKey, sources) {
+    if (!pf1.const.traitKeys.has(traitKey)) {
+      throw new Error(`Invalid trait key: ${traitKey}`);
+    }
+
+    const actor = this.parent;
+    const items = actor.items.filter((i) => i.isActive);
+
+    let labels;
+
+    for (const item of items) {
+      const trait = item.system[traitKey];
+      if (!trait) continue;
+
+      labels ??= trait.labels;
+
+      const additions = new Set();
+      for (const traitId of trait.standard) {
+        // Add localized source info if item's info does not have this proficiency already
+        // TODO: Somehow make this be done on source info consumer side
+        labels ??= trait.labels; // Lazy label generation/fetching
+        additions.add(labels[traitId] || traitId);
+
+        // Add raw proficiency key
+        trait.standard.add(traitId);
+      }
+
+      // Add readable custom profs to sources and overall collection
+      for (const name of trait.custom) {
+        additions.add(name);
+        trait.custom.add(name);
+      }
+
+      // Skip what follows if nothing was added
+      if (additions.size === 0) continue;
+
+      sources.push(
+        new pf1.components.SourceInfo(pf1.utils.i18n.join([...additions]), null, {
+          item,
+        }),
+      );
     }
   }
 
