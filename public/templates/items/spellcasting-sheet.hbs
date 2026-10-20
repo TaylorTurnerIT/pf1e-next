@@ -66,6 +66,9 @@
 
       {{! Progression }}
       {{formGroup fields.scale value=system.scale blank=false disabled=disabled.scale rootId=@root.id}}
+      {{#if disabled.scale}}
+      <input type="hidden" name="{{fields.scale.fieldPath}}" value="{{system.scale}}">
+      {{/if}}
 
       {{! Options }}
       <div class="form-group stacked">

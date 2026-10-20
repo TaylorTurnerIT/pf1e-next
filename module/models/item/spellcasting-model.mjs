@@ -329,6 +329,11 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     this.pure = isPure;
     this.hybrid = isHybrid;
 
+    const tables = pf1.config.casterProgression.castsPerDay[this.type];
+    if (!tables[this.scale]) {
+      this.scale = Object.keys(tables).at(-1);
+    }
+
     // TODO: Support limited cantrips with spontaneous
     if (this.isSpontaneous) this.cantrips.limited = false;
     this.cantrips.limited ??= false;
