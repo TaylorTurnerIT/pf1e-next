@@ -3049,14 +3049,7 @@ export class ItemPF extends foundry.documents.Item {
     if (action.naturalAttack.primary !== true && system.subType === "natural") {
       const attackBonus = action.naturalAttack?.secondary?.attackBonus || pf1.config.naturalAttacks.secondary.penalty;
       const secondaryModifier = RollPF.safeRollSync(String(attackBonus), rollData).total ?? 0;
-      describePart(
-        secondaryModifier,
-        _loc("PF1.NaturalAttack.Secondary"),
-        "untyped",
-        -400,
-        this.unsetFlag,
-        true,
-      );
+      describePart(secondaryModifier, _loc("PF1.NaturalAttack.Secondary"), "untyped", -400, undefined, true);
     }
 
     // Conditional modifiers
