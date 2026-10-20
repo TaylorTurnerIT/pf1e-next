@@ -328,12 +328,9 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
   _onItemReady(item) {}
 
   /**
-   *
    * @abstract
-   * @param {*} path
-   * @returns
+   * @param {string} path
+   * @param {pf1.components.SourceInfo[]} sources
    */
-  getSourceDetails(path) {
-    return [];
-  }
+  getSourceDetails(path, sources) {}
 }

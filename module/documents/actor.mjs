@@ -775,7 +775,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @category Advanced
    * @param {string} path - Change target path
-   * @returns {SourceInfo[]}
+   * @returns {pf1.components.SourceInfo[]}
    */
   getSourceDetails(path) {
     const sources = [];
@@ -1206,28 +1206,6 @@ export class ActorPF extends foundry.documents.Actor {
               }),
             );
           }
-        }
-        break;
-      }
-      case "system.movement.land":
-      case "system.movement.climb":
-      case "system.movement.swim":
-      case "system.movement.burrow":
-      case "system.movement.fly": {
-        const { armor } = this.equipment;
-
-        let cause;
-        // Wearing heavy armor
-        if (armor.type === pf1.config.armorTypes.heavy && !this.changeFlags.has("heavyArmorFullSpeed")) {
-          cause = _loc("PF1.Subtypes.Item.equipment.armor.Types.heavy");
-        }
-        // Wearing medium armor
-        else if (armor.type === pf1.config.armorTypes.medium && !this.changeFlags.has("mediumArmorFullSpeed")) {
-          cause = _loc("PF1.Subtypes.Item.equipment.armor.Types.medium");
-        }
-
-        if (cause) {
-          sources.push(new pf1.components.SourceInfo(cause, null));
         }
         break;
       }

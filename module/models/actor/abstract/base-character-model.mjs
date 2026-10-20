@@ -2432,10 +2432,9 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     // Reduce final speed under certain circumstances
+    const encumbrance = this.attributes.encumbrance;
     encumbrance.slowed = false;
 
-    // from encumbrance
-    const encumbrance = this.attributes.encumbrance;
     const encLevel = encumbrance.level;
     if (encLevel > 0) {
       const encLevels = pf1.config.encumbranceLevels;
@@ -3845,10 +3844,10 @@ export class BaseCharacterModel extends BaseActorModel {
    * @todo - Merge `sourceInfo` into the change system to reduce underlying system complexity
    * @category Advanced
    * @param {string} path - Change target path
-   * @returns {SourceInfo[]}
+   * @param sources
    */
-  getSourceDetails(path) {
-    const sources = super.getSourceDetails(path);
+  getSourceDetails(path, sources) {
+    super.getSourceDetails(path, sources);
 
     const baseLabel = _loc("PF1.ModifierType.base");
 
@@ -3910,7 +3909,27 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
-    return sources;
+    switch (path) {
+      case "system.movement.land.total":
+      case "system.movement.climb.total":
+      case "system.movement.swim.total":
+      case "system.movement.burrow.total":
+      case "system.movement.fly.total": {
+        const encumbrance = this.attributes.encumbrance;
+        if (encumbrance.slowed) {
+          const name = _loc("PF1.ReducedMovementSpeed");
+          if (encumbrance.mediumArmor)
+            sources.push(new pf1.components.SourceInfo(_loc("PF1.Subtypes.Item.equipment.armor.Types.medium"), null, { builtIn: true, name }));
+          if (encumbrance.mediumLoad)
+            sources.push(new pf1.components.SourceInfo(_loc("PF1.Carry.Load.medium"), null, { builtIn: true, name }));
+          if (encumbrance.heavyArmor)
+            sources.push(new pf1.components.SourceInfo(_loc("PF1.Subtypes.Item.equipment.armor.Types.heavy"), null, { builtIn: true, name }));
+          if (encumbrance.heavyLoad)
+            sources.push(new pf1.components.SourceInfo(_loc("PF1.Carry.Load.heavy"), null, { builtIn: true, name }));
+        }
+        break;
+      }
+    }
   }
 
   /**

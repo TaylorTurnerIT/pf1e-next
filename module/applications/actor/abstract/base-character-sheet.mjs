@@ -1369,9 +1369,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       case "speed": {
         const mode = detail;
 
-        sources.push(
-          { sources: actor.getSourceDetails(`system.movement.${mode}.total`) },
-        );
+        sources.push({ sources: actor.getSourceDetails(`system.movement.${mode}.total`) });
 
         // Add base speed
         const speed = system.movement[mode];
