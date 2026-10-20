@@ -17,7 +17,7 @@
     <label>{{localize "PF1.Spellcasting.Kind.Label"}}</label>
     <div class="form-fields">
       <select name="system.spellType">
-        {{selectOptions @root.config.spellcasting.spells selected=system.spellType blank=(localize "PF1.NonApplicable")}}
+        {{selectOptions @root.config.spellcasting.kind selected=system.spellType blank=(localize "PF1.NonApplicable")}}
       </select>
     </div>
   </div>
