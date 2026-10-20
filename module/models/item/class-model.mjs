@@ -530,11 +530,22 @@ export class ClassModel extends BaseItemModel {
     // Class skills
     const collator = pf1.utils.i18n.sortCollator;
 
-    context.classSkills = [...this.classSkills]
-      .map((sklId) => ({
+    context.classSkills = [];
+    for (const sklId of this.classSkills) {
+      let label = actor?.getSkillInfo(sklId)?.fullName;
+      if (!label) {
+        const info = pf1.utils.packs.skills[sklId];
+        if (!import.meta.env.DEV) {
+          if (info?.extra) continue;
+        }
+        label = info?.fullName || sklId;
+      }
+
+      context.classSkills.push({
         id: sklId,
-        label: actor?.getSkillInfo(sklId)?.fullName || pf1.utils.packs.skills[sklId]?.fullName || sklId,
-      }));
+        label,
+      });
+    }
 
     const noLabelSkills = context.classSkills.filter((skl) => skl.id === skl.label);
     if (noLabelSkills.length) {
