@@ -1316,25 +1316,65 @@ export class BaseCharacterModel extends BaseActorModel {
   /**
    * Checks if there's any matching proficiency
    *
-   * @abstract
+   * @protected
    * @param {pf1.document.item.ItemPF<pf1.models.item.EquipmentModel>} item - The item to check for.
    * @returns {boolean} Whether the actor is proficient with that item.
    */
   hasArmorProficiency(item) {
-    return true;
+    // Check for item type
+    if (item.type !== "equipment" || !item.system.isArmor) return true;
+
+    /** @type {TraitData} */
+    const aprof = this.traits?.armorProf;
+    if (!aprof) return false;
+
+    // Base proficiency
+    if (aprof.total.has(item.baseArmorProficiency)) return true;
+
+    // Base types with custom proficiencies
+    if (aprof.custom.size === 0) return false;
+
+    /** @type {string[]} */
+    const baseTypes = item.system.baseTypes ?? [];
+    return baseTypes.some((type) => aprof.custom.has(type));
   }
 
   /**
    * Test if actor is proficient with specified weapon.
    *
-   * @abstract
+   * @remarks
+   * - Natural attacks incorrectly do not count as proficient.
+   *
+   * @protected
    * @param {pf1.documents.ItemPF} item - Item to test
    * @param {object} [options] - Additional options
    * @param {boolean} [options.override=true] - Allow item's proficiency override to influence the result.
    * @returns {boolean} - Proficiency state
    */
   hasWeaponProficiency(item, { override = true } = {}) {
-    return true;
+    if (override && item.system.proficient) return true; // Explicitly marked as proficient
+
+    /** @type {TraitData} */
+    const wprof = this.traits?.weaponProf;
+    if (!wprof) return false;
+
+    // Match basic proficiencies, e.g. simple and martial (only present on weapons)
+    // TODO: Make the item identify it's own weapon type
+    let category;
+    if (item.type === "weapon") {
+      category = item.subType;
+    }
+    else if (item.type === "attack") {
+      const subtype = item.subType;
+      if (subtype === "natural") return true; // Natural weapons are always proficient
+      category = subtype === "weapon" ? item.system.weapon?.category : null;
+    }
+    if (wprof.standard.has(category)) return true;
+
+    // Match base types
+    if (wprof.custom.size === 0) return false;
+    const baseTypes = item.system.baseTypes ?? [];
+    return baseTypes.some((type) => wprof.custom.has(type));
   }
 
   // GENERIC INTERFACES
