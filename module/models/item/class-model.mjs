@@ -376,26 +376,25 @@ export class ClassModel extends BaseItemModel {
   }
 
   /** @inheritDoc */
-  _prepareChanges() {
+  _prepareChanges(changes) {
+    super._prepareChanges(changes);
+
     if (!this.babBase) return;
 
     const id = "bab-base";
-    this.parent.changes.set(
-      id,
-      new pf1.models.components.MetaChange(
-        {
-          _id: id,
-          value: this.babBase,
-          target: "bab",
-          // TODO: Force display to be human friendly fractional
-          type: "untyped",
-          builtIn: true,
-        },
-        {
-          parent: this.parent,
-        },
-      ),
-    );
+    changes.push(new pf1.models.components.MetaChange(
+      {
+        _id: id,
+        value: this.babBase,
+        target: "bab",
+        // TODO: Force display to be human friendly fractional
+        type: "untyped",
+        builtIn: true,
+      },
+      {
+        parent: this.parent,
+      },
+    ));
   }
 
   /**

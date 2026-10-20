@@ -178,7 +178,7 @@ export class RaceModel extends BaseItemModel {
             flavor: this.parent.name,
             priority: 10,
             type: "base",
-          }),
+          }, { parent: this.parent }),
         );
       }
     }
@@ -194,7 +194,7 @@ export class RaceModel extends BaseItemModel {
           priority: 10,
           type: "base",
           builtIn: true,
-        }),
+        }, { parent: this.parent }),
       );
     }
   }
