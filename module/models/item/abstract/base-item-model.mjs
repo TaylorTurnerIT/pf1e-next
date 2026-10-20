@@ -1662,10 +1662,6 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
   /**
    * Display the chat card for an Item as a message in chat
    *
-   * @todo Move functionality to data models
-   *
-   * @todo - Move to datamodels
-   * @deprecated
    * @category User
    * @param {object} [messageData={}] - Optional data that will be merged into the message data.
    * @param {object} [options=[]] Additional options.
