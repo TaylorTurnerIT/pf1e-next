@@ -550,7 +550,7 @@ export class VehicleSheetPF extends ActorSheetPF {
       return driver.rollSkill(skill, { token: this.activeToken, event });
     }
     else {
-      return driver.rollAbilityTest("wis", { token: this.activeToken, event });
+      return driver.system.rollAbility("wis", { token: this.activeToken, event });
     }
   }
 

@@ -494,7 +494,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         const { ability } = this.options.dropData;
         params.push(this._getSafeString(ability));
         generateOptionsString({ skip: true });
-        script.push(`actor.rollAbilityTest(${params.join(", ")});`);
+        script.push(`actor.system.rollAbility(${params.join(", ")});`);
         break;
       }
       case "skill": {

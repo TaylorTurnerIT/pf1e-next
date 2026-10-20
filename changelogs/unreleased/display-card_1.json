@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ItemPF#displayCard()` is deprecated in favor of `item.system.displayCard()`"
+}

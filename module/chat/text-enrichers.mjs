@@ -473,7 +473,7 @@ export function onAbility(event, target) {
 
   // Roll
   for (const actor of actors) {
-    actor.rollAbilityTest(ability, foundry.utils.deepClone(options));
+    actor.system.rollAbility(ability, foundry.utils.deepClone(options));
   }
 }
 

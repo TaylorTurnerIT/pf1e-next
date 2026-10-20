@@ -107,7 +107,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       // Actor
       rollSave: this._onRollSavingThrow,
       rollInit: this._onRollInitiative,
-      rollAbility: this._onRollAbilityTest,
+      rollAbility: this._onRollAbilityCheck,
       rollBAB: this._onRollBAB,
       useGenericAttack: this._onUseGenericAttack,
 
@@ -2927,14 +2927,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {PointerEvent} event   The originating click event
    * @param {HTMLElement} target
    */
-  static _onRollAbilityTest(event, target) {
+  static _onRollAbilityCheck(event, target) {
     event.preventDefault();
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
     /** @type {AbilityId} */
     const ability = target.closest(".ability[data-ability]").dataset.ability;
-    this.actor.rollAbilityTest(ability, { token: this.activeToken, skipDialog });
+    this.actor.system.rollAbility(ability, { token: this.activeToken, skipDialog });
   }
 
   /**

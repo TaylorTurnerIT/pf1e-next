@@ -3695,122 +3695,18 @@ export class ActorPF extends foundry.documents.Actor {
    * await actor.rollAbilityTest("str");
    * ```
    *
-   * @todo Move to proper actor model
-   * @category User
+   * @deprecated - Use `system.rollAbility()` instead.
+   * @category Deprecated
    * @param {AbilityId} abilityId - The ability ID (e.g. "str")
    * @param {pf1.documents.ActorRollOptions} [options={}] - Additional options
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollAbilityTest(abilityId, options = {}) {
-    if (!this.isOwner) {
-      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: this.name } });
-    }
-
-    // Add contextual notes
-    const rollData = options.rollData || this.getRollData();
-    const genericNotes = await this.getContextNotesParsed(`abilityChecks.${abilityId}`, { rollData });
-
-    const label = pf1.config.abilities[abilityId] ?? abilityId;
-
-    const parts = [`@abilities.${abilityId}.mod[${label}]`];
-
-    // HACK: They're not part of the change system properly and are already applied to the ability score,
-    // which causes problems here, so we add them only as notes.
-    const details = this.getSourceDetails(`system.abilities.${abilityId}.mod`);
-    for (const { value, name } of details) {
-      // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
-      // parts.push(`${value}[${name}]`);
-      genericNotes.push({ text: `${value} ${name}` });
-    }
-
-    // Add negative levels
-    if (this.system.attributes.energyDrain) {
-      const label = _loc("PF1.NegativeLevels");
-      parts.push(`-@attributes.energyDrain[${label}]`);
-    }
-
-    // Wound Threshold penalty
-    if (rollData.attributes.woundThresholds.penalty > 0) {
-      const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
-      genericNotes.push({ text: label });
-      parts.push(`-@attributes.woundThresholds.penalty[${label}]`);
-    }
-
-    /** @type {pf1.dice.D20RollChatOptions["notes"]} */
-    const notes = {
-      generic: genericNotes,
-      action: [],
-    };
-
-    const token = options.token ?? this.token;
-
-    const rollOptions = {
-      ...options,
-      parts,
-      rollData,
-      flavor: _loc("PF1.Check", { type: label }),
-      subject: { ability: abilityId },
-      notes,
-      speaker: ChatMessage.getSpeaker({ actor: this, token }),
-      actions: Object.values(pf1.registry.actions.ability.getAbility(abilityId)),
-      action: options.action,
-    };
-
-    if (pf1.utils.internal.callOldHook("pf1PreActorRollAbility", "pf1.roll.ability.configure", true, this, rollOptions, abilityId) === false) return;
-    if (Hooks.call("pf1.roll.ability.configure", this, abilityId, rollOptions) === false) return;
-
-    if (!rollOptions.skipDialog) {
-      const formData = await pf1.dice.dialog.prompt({
-        ...rollOptions,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
-        rollTermFormula: rollOptions.dice,
-      });
-
-      if (formData === null) return;
-      rollOptions.formData = formData;
-    }
-
-    // If the dialog is skipped our source of truth is the given options not the formData
-    const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
-
-    // Gather Skill Actions Context notes
-    notes.action.push(...await this.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }));
-
-    // Gather changes
-    const changes = getHighestChanges(
-      this.changes.filter((c) => {
-        const cf = c.getTargets(this);
-
-        return (
-          cf.includes(`system.abilities.${abilityId}.checkMod`)
-          || cf.includes(`system.abilities.${abilityId}.${actionId}`)
-        );
-      }),
-    );
-
-    // Add changes
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      }
-      else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
-
-    rollOptions.parts = parts;
-
-    const result = await pf1.dice.d20Roll(rollOptions);
-    if (result) {
-      pf1.utils.internal.callOldHook("pf1ActorRollAbility", "pf1.roll.ability", false, this, result.message, abilityId);
-      Hooks.callAll("pf1.roll.ability", this, abilityId, result);
-    }
-
-    return result;
+    foundry.utils.logCompatibilityWarning("ActorPF#rollAbilityTest() is deprecated in favor of actor.system.rollAbility()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    this.system.rollAbility(abilityId, options);
   }
 
   /* ----- INTERNAL ----- */

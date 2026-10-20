@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ActorPF#rollAbilityTest()` is deprecated in favor of `actor.system.rollAbility()`"
+}
