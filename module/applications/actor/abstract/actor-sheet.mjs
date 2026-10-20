@@ -2952,7 +2952,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
 
-    this.actor.rollBAB({ token: this.activeToken, event, skipDialog });
+    this.actor.system.rollBAB({ token: this.activeToken, event, skipDialog });
   }
 
   /**

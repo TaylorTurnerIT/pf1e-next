@@ -2699,6 +2699,67 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
+   * Roll basic BAB check
+   *
+   * @category User
+   * @param {pf1.documents.ActorRollOptions} [options] - Additional options
+   * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
+   */
+  async rollBAB(options = {}) {
+    const actor = this.parent;
+    if (!actor.isOwner) {
+      return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
+    }
+
+    /*
+    // FIXME: This leaks information to players they shouldn't know about NPCs
+    const parts = [];
+
+    // Add changes
+    const changes = pf1.utils.changes
+      .getHighestChanges(this.changes.filter((c) => c.target === "bab" && c.operator !== "set" && c.value));
+
+    for (const c of changes) {
+      parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.flavor)}]`);
+    }
+    */
+    // HACK: To deal with above
+    const parts = [`${this.attributes.bab.total}[${_loc("PF1.BAB.Abbr")}]`];
+
+    const token = options.token ?? actor.token;
+    const rollOptions = {
+      ...options,
+      parts,
+      subject: { core: "bab" },
+      flavor: _loc("PF1.Check", { type: _loc("PF1.BAB.Abbr") }),
+      speaker: ChatMessage.getSpeaker({ actor, token }),
+    };
+
+    if (pf1.utils.internal.callOldHook("pf1PreActorRollBab", "pf1.roll.bab.configure", true, actor, rollOptions) === false) return;
+    if (Hooks.call("pf1.roll.bab.configure", actor, rollOptions) === false) return;
+
+    if (!rollOptions.skipDialog) {
+      const formData = await pf1.dice.dialog.prompt({
+        ...rollOptions,
+        // Checking for null or undefined values but accepting 0
+        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
+        rollTermFormula: rollOptions.dice,
+      });
+
+      if (formData === null) return;
+      rollOptions.formData = formData;
+    }
+
+    const result = await pf1.dice.d20Roll(rollOptions);
+    if (result) {
+      pf1.utils.internal.callOldHook("pf1ActorRollBab", "pf1.roll.bab", false, actor, result.message);
+      Hooks.callAll("pf1.roll.bab", actor, result);
+    }
+
+    return result;
+  }
+
+  /**
    * Roll a specific saving throw
    *
    * @example
@@ -4469,9 +4530,7 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   /**
-   * Get total currency in category.
-   *
-   * @todo - Move implementation details to data models
+   * Get currency
    *
    * @category Inventory Management
    * @param {object} [options] - Additional options

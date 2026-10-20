@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ActorPF#rollBAB()` is deprecated in favor of `actor.system.rollBAB()`"
+}

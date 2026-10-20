@@ -533,7 +533,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       }
       case "bab":
         generateOptionsString({ skip: true });
-        script.push(`actor.rollBAB(${params.join(", ")});`);
+        script.push(`actor.system.rollBAB(${params.join(", ")});`);
         break;
       case "initiative":
         options.createCombatants = true;
