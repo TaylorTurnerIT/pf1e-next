@@ -3689,14 +3689,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
   /**
    * @param {Event} event
-   * @param {pf1.documents.ItemPF} item
+   * @param {pf1.documents.ItemPF} dropped
    * @returns {pf1.documents.ItemPF | null}
    */
-  _getExistingEquivalentItem(event, item) {
+  _getExistingEquivalentItem(event, dropped) {
     // Race needs special handling
-    if (item.type === "race") return this.actor.race;
+    if (dropped.type === "race") return this.actor.race;
 
-    const originUuid = pf1.utils.internal.uniformUuid(item._stats.compendiumSource);
+    const originUuid = pf1.utils.internal.uniformUuid(dropped._stats.compendiumSource);
     if (!originUuid) return null;
 
     /**
@@ -3705,12 +3705,13 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
      * @type {Array<pf1.documents.ItemPF>}
      */
     const priorItems
-      = !item.isPhysical
-        && this.actor.itemTypes[item.type]?.filter((it) => {
+      = !dropped.isPhysical
+        && this.actor.itemTypes[dropped.type]?.filter((old) => {
           return (
-            it.name === item.name
-            && it.subType === item.subType
-            && it._stats.compendiumSource && pf1.utils.internal.uniformUuid(it._stats.compendiumSource) === originUuid
+            old.name === dropped.name
+            && old.subType === dropped.subType
+            && old._stats.compendiumSource && pf1.utils.internal.uniformUuid(old._stats.compendiumSource) === originUuid
+            && (old.type !== "spell" || old.system.getProfile()) // Spells only if they have existing profile
           );
         });
 
