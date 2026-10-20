@@ -2919,11 +2919,9 @@ export class ItemPF extends foundry.documents.Item {
    * @deprecated - With no replaceent. To be removed with PF1 vNEXT+1.
    * @category Deprecated
    * @param {CoinType} type - Converts as much currency as possible to this type.
-   * @param {object} [options] - Additional options
-   * @param {boolean} [options.interactive] - Was this from user interaction?
    * @returns {Promise<this>} The updated item
    */
-  convertCurrency(type = "pp", options = {}) {
+  convertCurrency(type = "pp") {
     foundry.utils.logCompatibilityWarning("ItemContainerPF#convertCurrency() is deprecated with no replacement", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",

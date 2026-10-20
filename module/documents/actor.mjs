@@ -1955,6 +1955,10 @@ export class ActorPF extends foundry.documents.Actor {
    * @type {number}
    */
   get spellFailure() {
+    foundry.utils.logCompatibilityWarning("ActorPF#spellFailure is deprecated in favor of actor.system.asf", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
     return this.system.asf.base;
   }
 
