@@ -3753,14 +3753,21 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     if (itemData.type === "spell") {
-      // Set profile to currently viewed one
-      const profileId = this.tabGroups.spellcasting;
-      if (this.actor.itemTypes.spellcasting.some((sc) => sc.system.identifier === profileId))
-        itemData.system.profile = this.tabGroups.spellcasting;
-      // Or the first profile if the currently viewed one is a stale reference to deleted one
+      const profiles = this.actor.itemTypes.spellcasting;
+      if (profiles.length) {
+        // Set profile to currently viewed one
+        const profileId = this.tabGroups.spellcasting;
+        if (profiles.some((sc) => sc.system.identifier === profileId))
+          itemData.system.profile = profileId;
+        // Or the first profile if the currently viewed one is a stale reference to deleted one
+        else {
+          const profile = profiles.sort((a, b) => a.sort - b.sort)[0];
+          itemData.system.profile = profile.system.identifier;
+        }
+      }
+      // Only consumable creation allowed
       else {
-        const profile = this.actor.itemTypes.spellcasting.sort((a, b) => a.sort - b.sort)[0];
-        itemData.system.profile = profile.system.identifier;
+        delete itemData.system.profile; // Reset linked profile just in case
       }
     }
 
