@@ -3752,9 +3752,16 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       itemData.system.identified = false;
     }
 
-    // Set profile to currently viewed one
     if (itemData.type === "spell") {
-      itemData.system.profile = this.tabGroups.spellcasting;
+      // Set profile to currently viewed one
+      const profileId = this.tabGroups.spellcasting;
+      if (this.actor.itemTypes.spellcasting.some((sc) => sc.system.identifier === profileId))
+        itemData.system.profile = this.tabGroups.spellcasting;
+      // Or the first profile if the currently viewed one is a stale reference to deleted one
+      else {
+        const profile = this.actor.itemTypes.spellcasting.sort((a, b) => a.sort - b.sort)[0];
+        itemData.system.profile = profile.system.identifier;
+      }
     }
 
     // Apply actor size to physical items, assuming they're appropriately sized for them
