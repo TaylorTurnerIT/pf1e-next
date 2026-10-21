@@ -411,7 +411,7 @@ export class SpellcastingSheetPF extends HandlebarsApplicationMixin(ItemSheetV2)
         paths.push(
           {
             path: "@asf.base",
-            value: actor.spellFailure,
+            value: actor.system.asf.base,
             unit: "%",
           },
           {

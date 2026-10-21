@@ -278,7 +278,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     context.inCharacterGeneration = this.inCharacterGeneration;
 
-    context.asf = context.actor.spellFailure;
+    context.asf = context.actor.system.asf?.base;
 
     // Armor Class
     context.ac = foundry.utils.deepClone(context.system.attributes.ac);
@@ -1914,7 +1914,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
             paths.push(
               {
                 path: "@asf.base",
-                value: actor.spellFailure,
+                value: actor.system.asf.base,
                 unit: "%",
               },
               {

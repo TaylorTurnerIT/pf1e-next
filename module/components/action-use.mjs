@@ -1782,7 +1782,7 @@ export class ActionUse {
         const profile = this.item.system.getProfile()?.system;
         if (profile?.asf?.enabled && profile?.asf?.total > 0) {
           const roll = await RollPF.safeRoll("1d100");
-          templateData.spellFailureRate = actor.spellFailure;
+          templateData.spellFailureRate = actor.system.asf?.base;
           templateData.spellFailure = roll.total;
           templateData.spellFailureRoll = roll;
           templateData.spellFailureSuccess = roll.total > profile.asf.total;
