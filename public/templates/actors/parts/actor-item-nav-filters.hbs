@@ -3,7 +3,9 @@
 
   <ul class="filter-list flexrow" data-category="{{category}}">
     {{#each sections}}
+    {{#unless (and ../noEmpty (eq items.length 0))}}
     <li class="filter-rule" data-action="toggleFilter" data-category="{{../category}}" data-filter="{{id}}">{{label}}</li>
+    {{/unless}}
     {{/each}}
 
     {{#if prepared}}
