@@ -207,7 +207,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.base.cl = this.rollData.cl ?? 0;
     this.base.sl = this.rollData.sl ?? 0;
 
-    this.initAmmoUsage();
+    this.refreshSkipped();
+    this.refreshAmmoUsage();
     this.initAttacks();
 
     this.features = new Set(this.actor?.changeFlags).intersection(pf1.config.attackFlags);
@@ -724,6 +725,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         let value = target.options[target.selectedIndex].value;
         if (target.dataset.dtype === "Number") value = value ? parseFloat(value) : null;
         this.shared.config[target.name] = value;
+        switch (target.name) {
+          case "skipAttacks":
+            this.refreshSkipped();
+            this.refreshAmmoUsage();
+            break;
+        }
         break;
       }
       case "RANGE-PICKER":
@@ -846,6 +853,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     else {
       this.attacks.findSplice((o) => o.type === type);
     }
+
+    this.refreshSkipped();
   }
 
   /**
@@ -1069,6 +1078,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
   }
 
+  refreshSkipped() {
+    for (const [idx, atk] of this.attacks.entries()) {
+      atk.skipped = idx < this.shared.config.skipAttacks;
+    }
+  }
+
   initAttacks() {
     const rollData = { ...this.rollData, fullAttack: 1 };
 
@@ -1155,8 +1170,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   // Initializes ammo usage, which helps avoid being able to overuse ammo
-  initAmmoUsage() {
-    if (!this.actionUse.usesAmmo) return [];
+  refreshAmmoUsage() {
+    if (!this.actionUse.usesAmmo) return;
 
     // Init usage record
     for (const ammoData of this.actionUse.getAmmo()) {
@@ -1168,6 +1183,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     // Init actual usage
     for (const atk of this.attacks) {
+      if (atk.skipped) continue;
       if (atk.ammo) {
         const ammoUsage = this.ammoUsage[atk.ammo.id];
         if (ammoUsage.abundant) continue;
@@ -1202,8 +1218,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     // Don't allow overuse
     if (ammoId && !abundant) {
       const newUsage = this.ammoUsage[ammoId].used + ammoCost;
-      // TODO: Print warning about not enough ammo
-      if (newUsage > this.ammoUsage[ammoId].quantity) ammoId = null;
+      if (newUsage > this.ammoUsage[ammoId].quantity) {
+        // TODO: Print warning about not enough ammo
+        ammoId = null;
+      }
     }
 
     /// Set or clear selected ammo
@@ -1211,8 +1229,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     atk.ammo = availableAmmo.find((o) => o.id === ammoId) ?? null;
     if (!atk.ammo) return;
 
-    // Add to ammo usage tracker
-    if (!abundant) this.ammoUsage[ammoId].used += ammoCost;
+    this.refreshAmmoUsage();
   }
 
   /**

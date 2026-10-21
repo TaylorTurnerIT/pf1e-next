@@ -147,13 +147,16 @@
       <h4 class="ammo">{{localize "PF1.AmmoUsage.Abbr"}}</h4>
       {{/if}}
     </div>
-    {{#each attacks as |atk idx|}}
-    <div class="attack {{#if (lt idx @root.draft.skipAttacks)}}disabled{{/if}}" data-index="{{idx}}">
+    {{#each attacks}}
+    <div class="attack {{#if skipped}}disabled{{/if}}" data-index="{{@index}}">
       <label class="name">{{label}}</label>
       <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">{{numberFormat bonus sign=true}}</label>
       {{#if @root.usesAmmo}}
-        <button type="button" class="ammo flexrow ammo-select" style="anchor-name: --anchor-{{@root.id}}-attack-{{@index}}" data-action="openAmmoSelect" popovertarget="{{@root.id}}-{{@index}}-ammo-select">
-          {{#if ammo}}
+        <button type="button" class="ammo flexrow ammo-select" style="anchor-name: --anchor-{{@root.id}}-attack-{{@index}}"
+          {{#if skipped}}disabled{{else}}data-action="openAmmoSelect" popovertarget="{{@root.id}}-{{@index}}-ammo-select"{{/if}}>
+          {{#if skipped}}
+            <span class="no-ammo-selected">{{localize "PF1.NonApplicable"}}</span>
+          {{else if ammo}}
             <img src="{{ammo.data.img}}">
             <span class="name">{{ammo.data.name}}</span>
           {{else}}
