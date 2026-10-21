@@ -3716,14 +3716,10 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           );
         });
 
-    /** @type {pf1.documents.ItemPF | pf1.documents.ItemPF<pf1.models.item.RaceModel> | null} */
-    let existingItem;
     // Ignore existing items if there's more than 1 matching
-    if (priorItems.length > 1) existingItem = null;
-    // Otherwise limit to the found existing item
-    else existingItem = priorItems[0];
+    if (priorItems.length > 1) return null;
 
-    return existingItem;
+    return priorItems[0];
   }
 
   /**
@@ -3756,7 +3752,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       const profiles = this.actor.itemTypes.spellcasting;
       if (profiles.length) {
         // Set profile to currently viewed one
-        const profileId = this.tabGroups.spellcasting;
+        const profileId = this.getCurrentTab("spellcasting");
         if (profiles.some((sc) => sc.system.identifier === profileId))
           itemData.system.profile = profileId;
         // Or the first profile if the currently viewed one is a stale reference to deleted one
@@ -3924,9 +3920,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
 
       // Import spell as consumable
-      if (itemData.type === "spell" && this.tabGroups.primary !== "spells") {
+      const tabId = this.getCurrentTab("primary");
+      if (itemData.type === "spell" && tabId !== "spells") {
         const profiles = this.actor.system.spells;
-        const spellType = profiles?.[this.tabGroups.spellcasting]?.kind || "arcane";
+        const viewedProfileId = this.getCurrentTab("spellcasting");
+        const spellType = profiles?.[viewedProfileId]?.kind || "arcane";
 
         const resultData = await pf1.models.item.SpellModel.toConsumablePrompt(itemData, {
           spellType,
@@ -4249,5 +4247,23 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   get isSafeEditable() {
     return this.isEditable && !this.isFragile;
+  }
+
+  /**
+   * Get currently viewed tab in a group
+   *
+   * @param {keyof typeof this.constructor.TABS} groupId
+   * @returns {string}
+   */
+  getCurrentTab(groupId) {
+    let current = this.tabGroups[groupId];
+
+    // Reset current if it it's not found
+    const config = this._getTabsConfig(groupId);
+    if (config.tabs.every((t) => t.id !== current)) {
+      current = config.initial;
+    }
+
+    return current;
   }
 }

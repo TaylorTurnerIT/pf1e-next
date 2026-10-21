@@ -1078,27 +1078,31 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     if (tabId) this.changeTab(tabId, "primary");
   }
 
-  /** @inheritDoc */
-  _getExistingEquivalentItem(event, item) {
-    if (this.tabGroups.primary !== "spells") return super._getExistingEquivalentItem(event, item);
+  /**
+   * Override for special handling with spells tab.
+   *
+   * @inheritDoc
+   */
+  _getExistingEquivalentItem(event, dropped) {
+    const tabId = this.getCurrentTab("primary");
+    if (tabId !== "spells") return super._getExistingEquivalentItem(event, dropped);
 
-    // Special handling for spells
-    const profileId = this.tabGroups.spellcasting;
+    const originUuid = pf1.utils.internal.uniformUuid(dropped._stats.compendiumSource);
+    if (!originUuid) return null;
+
+    const profileId = this.getCurrentTab("spellcasting");
 
     const priorItems = this.actor.itemTypes.spell.filter(
       (i) =>
         i.system.profile === profileId
-        && i.name === item.name
-        && i._stats.compendiumSource === item._stats.compendiumSource,
+        && i.name === dropped.name
+        && pf1.utils.internal.uniformUuid(i._stats.compendiumSource) === originUuid,
     );
 
-    let existingItem;
     // Ignore existing items if there's more than 1 matching
-    if (priorItems.length > 1) existingItem = null;
-    // Otherwise limit to the found existing item
-    else existingItem = priorItems[0];
+    if (priorItems.length > 1) return null;
 
-    return existingItem;
+    return priorItems[0];
   }
 
   /** @inheritDoc */
