@@ -78,7 +78,6 @@
 
   input {
     --input-border-color: transparent; /* For uniform lack of borders */
-    --input-background-color: var(--input-background-color-alt);
   }
 
   .range-value {
