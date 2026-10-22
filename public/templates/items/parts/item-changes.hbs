@@ -6,7 +6,7 @@
         <h3>{{localize "PF1.EnabledCheckFlags"}}</h3>
 
         <div class="controls">
-          <a class="control trait-selector" data-action="editTraits" data-title="PF1.CheckFlags"
+          <a class="control trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.CheckFlags"
             data-options="changeFlags" data-for="system.changeFlags" data-tooltip="PF1.Edit.Verb">
             <i class="fa-solid fa-edit fa-fw" inert></i>
           </a>
@@ -31,7 +31,7 @@
       <li class="item-list-header change-header">
         <h3>{{localize "PF1.Changes.many"}}</h3>
         <div class="controls">
-          <a class="control change-control add-change" data-action="createChange" data-tooltip="PF1.Add">
+          <a class="control change-control add-change {{#unless @root.edit}}disabled{{/unless}}" data-action="createChange" data-tooltip="PF1.Add">
             <i class="fa-solid fa-plus" inert></i>
           </a>
         </div>
@@ -127,13 +127,11 @@
       <li class="item-list-header change-header flexrow">
         <h3>{{localize "PF1.ContextNotes.many"}}</h3>
 
-        {{#if @root.editable}}
         <div class="controls basic">
-          <a class="control add-note" data-action="createContextNote" data-tooltip="PF1.Add">
+          <a class="control add-note {{#unless @root.edit}}disabled{{/unless}}" data-action="createContextNote" data-tooltip="PF1.Add">
             <i class="fa-solid fa-plus" inert></i>
           </a>
         </div>
-        {{/if}}
       </li>
 
       {{#each contextNotes}}
@@ -181,11 +179,12 @@
         </ul>
       </div>
       <div class="controls">
-        <a class="alignment-change-editor" data-action="editAlignmentChange" data-title="PF1.Alignment">
+        <a class="alignment-change-editor {{#unless @root.edit}}disabled{{/unless}}" data-action="editAlignmentChange" data-title="PF1.Alignment">
           <i class="fa-solid fa-edit fa-fw" inert></i>
         </a>
       </div>
     </li>
+
 
     {{!-- Class Skills --}}
     {{~> "systems/pf1/templates/items/parts/item-class-skills.hbs"}}

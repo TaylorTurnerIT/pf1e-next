@@ -8,7 +8,7 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector" data-action="editTraits" data-title="PF1.CreatureType.many" data-options="creatureTypes" data-for="system.creatureTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.CreatureType.many" data-options="creatureTypes" data-for="system.creatureTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
 
@@ -22,6 +22,6 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector" data-action="editTraits" data-title="PF1.CreatureSubtype.many" data-options="creatureSubtypes" data-for="system.creatureSubtypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.CreatureSubtype.many" data-options="creatureSubtypes" data-for="system.creatureSubtypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>

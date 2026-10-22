@@ -8,7 +8,7 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector" data-action="editTraits" data-title="PF1.Proficiency.Weapon.many" data-options="weaponProficiencies" data-for="system.weaponProf"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.Proficiency.Weapon.many" data-options="weaponProficiencies" data-for="system.weaponProf"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
 
@@ -22,7 +22,7 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector" data-action="editTraits" data-title="PF1.Proficiency.Armor.many" data-options="armorProficiencies" data-for="system.armorProf"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.Proficiency.Armor.many" data-options="armorProficiencies" data-for="system.armorProf"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
 
@@ -36,6 +36,6 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector" data-action="editTraits" data-title="PF1.Languages" data-options="languages" data-for="system.languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.Languages" data-options="languages" data-for="system.languages"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
