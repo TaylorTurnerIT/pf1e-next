@@ -22,6 +22,7 @@
       </div>
       {{/each}}
     </nav>
+
     <div class="controls">
       <a class="control {{#unless canAdd}}disabled{{/unless}}"
         data-action="add" data-tooltip="PF1.ContentSource.AddEntry">
@@ -75,7 +76,7 @@
           <i class="fa-solid fa-fingerprint fa-fw" inert></i>
           <input name="system.sources.{{@key}}.id" data-validate="id" type="text" value="{{id}}"
             placeholder="{{localize "PF1.ContentSource.Info.IDHint"}}"
-            list="{{@root.uniqueId}}-content-sources"
+            list="{{@root.id}}-content-sources"
             {{#if (and active (not id))}}autofocus{{/if}}>
           <i class="validation"></i>
         </div>
@@ -132,7 +133,7 @@
     {{/each}}
   </section>
 
-  <datalist id="{{@root.uniqueId}}-content-sources">
+  <datalist id="{{@root.id}}-content-sources">
     {{#each @root.registry}}
     <option value="{{id}}">{{name}}{{#if abbr}} ({{abbr}}){{/if}}</option>
     {{/each}}

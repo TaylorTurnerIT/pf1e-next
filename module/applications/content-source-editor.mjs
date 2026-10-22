@@ -73,7 +73,16 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
    * @hidden
    */
   async _prepareContext(options) {
-    return {}; // No super call to avoid normal tab handling
+    // No super call to avoid normal tab handling
+
+    const uuid = this.document.uuid;
+
+    return {
+      id: this.id,
+      registry: pf1.registry.sources,
+      editable: this.isEditable,
+      uuid,
+    };
   }
 
   /**
@@ -122,12 +131,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       sources[0].cssClass = "active";
     }
 
-    context.editable = this.isEditable;
     context.sources = sources;
-    context.registry = pf1.registry.sources;
-    context.uuid = this.document.uuid;
-    context.canAdd = canAdd;
-    context.uniqueId = context.uuid.replaceAll(".", "-");
+    context.canAdd = canAdd && context.editable;
 
     return context;
   }
@@ -219,9 +224,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
     if (this.#STATE.newSource) {
       this.#STATE.newSource = false;
 
-      const html = this.window.content;
-      const idEl = html.querySelector(".tab.active [autofocus]");
-      idEl.focus();
+      this.window.content.querySelector(".tab.active [autofocus]")?.focus();
     }
   }
 

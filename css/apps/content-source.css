@@ -81,19 +81,15 @@
       }
 
       a.control {
-        flex: 0;
         pointer-events: visible; /* Undo Foundry disabling events under nav tabs */
+
+        flex: 0;
+        font-size: var(--font-size-16);
+        line-height: 1.5;
+        white-space: nowrap;
 
         &.disabled {
           cursor: initial;
-          opacity: 0.6;
-        }
-
-        &[data-action="add"] {
-          flex: 0;
-          font-size: var(--font-size-16);
-          line-height: 1.5;
-          white-space: nowrap;
         }
       }
     }
@@ -109,6 +105,12 @@
         border: 1px solid var(--input-border-inactive);
 
         box-shadow: unset; /* Remove Foundry styling */
+      }
+
+      &:is([type="text"], [type="number"], [type="url"]) {
+        &:is(:read-only, :disabled) {
+          color: var(--color-text-primary);
+        }
       }
     }
 
@@ -147,6 +149,7 @@
 
     .tab {
       gap: 3px; /* Undo standard form's massive gap */
+      overflow: hidden auto;
     }
 
     /* Foundry doesn't style URL inputs, so we try to match default style here */
