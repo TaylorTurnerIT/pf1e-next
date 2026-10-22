@@ -26,12 +26,6 @@
       }
     }
 
-    .form-group.materials {
-      a.material-selector {
-        flex: 0 0 16px;
-      }
-    }
-
     [data-application-part] {
       grid-area: content;
     }
