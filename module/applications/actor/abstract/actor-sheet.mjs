@@ -205,8 +205,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     if (group === "primary") {
-      if (this.isPlay) {
-        // Remove settings tab in play mode
+      if (!this.isEdit) {
+        // Remove settings tab outside of edit mode
         config.tabs.findSplice((t) => t.id === "settings");
       }
     }
@@ -774,7 +774,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     this.#refreshMode();
 
     // Empty out parts that are edit-mode only
-    if (this.isPlay) {
+    if (!this.isEdit) {
       const parts = Object.entries(this.constructor.PARTS).filter(([_, part]) => part.mode === "edit");
       for (const [id] of parts) {
         this.window.content.querySelector(`[data-application-part="${id}"]`)?.replaceChildren();
@@ -3173,7 +3173,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         (i) => i.type === "consumable" && i.document.system.showInCombat,
       );
 
-    context.attacks.noEmpty = this.isPlay;
+    context.attacks.noEmpty = !this.isEdit;
 
     this._applyItemSectionFilters("attacks", context.attacks);
   }
@@ -3237,7 +3237,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     const set = new Set(this._filters.sections[key]);
 
     // Force "empty" filter on combat tab in play mode
-    if (this.isPlay && key === "attacks") {
+    if (!this.isEdit && key === "attacks") {
       set.add("empty");
     }
 
