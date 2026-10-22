@@ -221,10 +221,6 @@
             --input-box-shadow: 0 0 8px red;
           }
         }
-
-        &:disabled {
-          background-color: var(--input-background-color);
-        }
       }
     }
   }
