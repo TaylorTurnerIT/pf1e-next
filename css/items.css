@@ -1,18 +1,6 @@
 .pf1.application.item {
-  &:not(.minimizing, .minimized, .maximizing, .maximized) {
-    min-width: 580px;
-    min-height: 620px;
-  }
-
   :where(.window-content) {
     /* General */
-
-    .controls a {
-      flex: 0 0 16px;
-      color: var(--pf1-control-color);
-      font-size: var(--font-size-12);
-    }
-
     .traits-list {
       list-style: none;
       margin: 0;
@@ -107,34 +95,8 @@
       }
     }
 
-    .controls {
-      a {
-        flex: 0;
-        display: inline-flex;
-        flex-flow: row nowrap;
-        align-items: center;
-        gap: 0.3em;
-
-        color: var(--pf1-control-color);
-
-        border: unset; /* Undo general style */
-
-        &.disabled {
-          color: var(--pf1-disabled-action);
-        }
-      }
-    }
-
     footer {
       flex: 0;
-    }
-
-    .tab.advanced {
-      .flags {
-        .form-group {
-          align-items: flex-start;
-        }
-      }
     }
   }
 }

@@ -1,4 +1,9 @@
 .pf1.sheet.item {
+  &:not(.minimizing, .minimized, .maximizing, .maximized) {
+    min-width: 580px;
+    min-height: 620px;
+  }
+
   :where(.window-content) {
     display: grid;
     grid:

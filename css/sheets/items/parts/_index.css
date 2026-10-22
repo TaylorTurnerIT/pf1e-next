@@ -3,16 +3,17 @@
 @import "content-source.css";
 @import "sidepanel.css";
 
-@import "changes-tab.css";
+@import "utility-buttons.css";
 
-@import "details.css";
-@import "changes.css";
+@import "entry-controls.css";
+@import "traits-list.css";
+
 @import "traits.css";
 @import "modifications.css";
 @import "links.css";
 
 @import "action-list.css";
 @import "active-effects.css";
+@import "script-calls.css";
 
 @import "validation.css";
-@import "skill-list.css";

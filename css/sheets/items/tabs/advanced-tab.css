@@ -1,5 +1,11 @@
-.pf1.sheet.item .window-content {
+.pf1.application.item :where(.window-content) {
   .tab.advanced {
+    .flags {
+      .form-group {
+        align-items: flex-start;
+      }
+    }
+
     > .flags,
     .script-calls {
       display: flex;

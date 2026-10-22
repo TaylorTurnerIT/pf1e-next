@@ -1,0 +1,149 @@
+.pf1.sheet.item :where(.window-content) .tab.changes {
+  .context-notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: block;
+
+    .context-note {
+      padding: 3px;
+
+      label {
+        font-weight: bold;
+        margin-left: 0.3rem;
+      }
+      blockquote {
+        padding: 0.3rem 1rem;
+      }
+    }
+  }
+
+  .trait-fields {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+  }
+
+  .controls {
+    flex: 0 1.5rem;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .changes-list {
+    .controls {
+      grid-row: span 2;
+    }
+  }
+
+  .changes-list {
+    > .changes {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 2px 0;
+    }
+
+    .change {
+      display: grid;
+      grid-template-columns: min-content 1fr 1.5rem;
+      grid-template-rows: min-content;
+
+      gap: 1px 0.3em;
+      padding: 0;
+
+      &:nth-child(even) {
+        background-color: var(--pf1-bg-dark-0);
+      }
+
+      &:hover {
+        background-color: var(--pf1-bg-dark-05);
+      }
+
+      > .operator {
+        grid-row: 2;
+      }
+
+      > .details {
+        grid-column: 2;
+        display: flex;
+        flex-flow: row;
+        gap: 0 0.3em;
+
+        > div {
+          white-space: nowrap;
+        }
+
+        .target {
+          flex: 1;
+        }
+
+        :is(.target, .type) .invalid {
+          color: var(--pf1-color-text-error);
+        }
+
+        > :is(.type, .priority) {
+          flex: 0;
+        }
+      }
+
+      > .value {
+        grid-row: 2;
+        display: flex;
+        flex-flow: row nowrap;
+        > .formula {
+          height: unset; /* Remove Foundry's sizing */
+        }
+        padding-bottom: 2px;
+      }
+
+      :is(.target, .type, .priority) {
+        white-space: nowrap;
+        align-items: center;
+      }
+
+      input {
+        border: 1px solid var(--pf1-bg-dark-05);
+        background: var(--pf1-bg-dark-0);
+
+        &.invalid {
+          border: var(--pf1-invalid-input-border);
+          background: var(--icon-warning) no-repeat 99% 50% var(--pf1-bg-dark-0);
+          background-size: contain;
+        }
+      }
+    }
+  }
+
+  .item-groups-list {
+    overflow: visible;
+  }
+
+  .item-list-header {
+    line-height: 2;
+
+    display: flex;
+    flex-flow: row nowrap;
+
+    h3 {
+      line-height: 1.5;
+    }
+  }
+
+  .item-list {
+    .item {
+      line-height: 1.5;
+    }
+  }
+}
+
+.active.locked-tooltip.pf1.change-menu {
+  border-radius: 0.5rem;
+
+  .controls {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 1em;
+  }
+}
