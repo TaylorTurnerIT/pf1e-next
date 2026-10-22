@@ -16,7 +16,9 @@
     border: 1px solid transparent;
     &:hover,
     &:focus {
-      border: 1px solid #111;
+      &:not(:disabled) {
+        border: 1px solid #111;
+      }
     }
   }
 
@@ -215,7 +217,9 @@
         }
 
         &:hover {
-          --input-box-shadow: 0 0 8px red;
+          &:not(:disabled) {
+            --input-box-shadow: 0 0 8px red;
+          }
         }
 
         &:disabled {
