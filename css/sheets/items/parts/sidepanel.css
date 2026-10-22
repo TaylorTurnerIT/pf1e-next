@@ -28,8 +28,8 @@
       border: none;
     }
 
-    h4 {
-      &:is(.item-subtype, .childtype, .slot) {
+    header {
+      h4 {
         font-weight: normal;
       }
     }
@@ -43,6 +43,12 @@
       :is(h3, h4) {
         padding: 0 3px;
         margin: 0;
+      }
+    }
+
+    label.property {
+      .label {
+        font-weight: bold;
       }
     }
 

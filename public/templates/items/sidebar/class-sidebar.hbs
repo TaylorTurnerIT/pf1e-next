@@ -4,32 +4,37 @@
     <h4 class="item-subtype">{{labels.type}}</h4>
   </header>
 
-  <label class="hit-die health">
-    <span>{{#if isMythic}}{{localize "PF1.ItemConfig.class.HealthPerTier"}}{{else}}{{localize "PF1.HitDie.one"}}{{/if}}</span>
+  <label class="property hit-die health">
+    {{#if isMythic}}
+    <span class="label">{{localize "PF1.ItemConfig.class.HealthPerTier"}}</span>
+    <span class="value">{{system.hp}}</span>
+    {{else}}
+    <span class="label">{{localize "PF1.HitDie.one"}}</span>
     <span class="value">{{labels.hitDie}}</span>
+    {{/if}}
   </label>
 
-  <label class="bab">
-    <span>{{localize "PF1.BAB.Abbr"}}</span>
+  <label class="property bab">
+    <span class="label">{{localize "PF1.BAB.Abbr"}}</span>
     <span class="value">{{labels.bab}}</span>
   </label>
 
-  <label class="save fort">
-    <span>{{localize "PF1.SavingThrow.fort"}}</span>
+  <label class="property save fort">
+    <span class="label">{{localize "PF1.SavingThrow.fort"}}</span>
     <span class="value">{{labels.saves.fort}}</span>
   </label>
-  <label class="save ref">
-    <span>{{localize "PF1.SavingThrow.ref"}}</span>
+  <label class="property save ref">
+    <span class="label">{{localize "PF1.SavingThrow.ref"}}</span>
     <span class="value">{{labels.saves.ref}}</span>
   </label>
-  <label class="save will">
-    <span>{{localize "PF1.SavingThrow.will"}}</span>
+  <label class="property save will">
+    <span class="label">{{localize "PF1.SavingThrow.will"}}</span>
     <span class="value">{{labels.saves.will}}</span>
   </label>
 
   {{#if system.skillsPerLevel}}
-  <label>
-    <span>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</span>
+  <label class="property skills-per-level">
+    <span class="label">{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}</span>
     <span class="value">{{system.skillsPerLevel}} + {{localize "PF1.AbilityScores.int.Short"}}</span>
   </label>
   {{/if}}
