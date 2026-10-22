@@ -5,7 +5,7 @@
 
   <div class="header-details flexcol">
       <h1 class="charname">
-        <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled (not @root.edit)}}
+        <input name="name" type="text" value="{{actor.name}}" {{disabled (not @root.edit)}}
           placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
       </h1>
       <ul class="summary options">
@@ -26,9 +26,9 @@
             <span class="aura-strength">{{labels.auraStrength}}</span>
             {{/if}}
             {{#if system.details.aura.custom}}
-            <input type="text" name="system.details.aura.school" value="{{system.details.aura.school}}" class="live" {{disabled (not @root.edit)}}>
+            <input type="text" name="system.details.aura.school" value="{{system.details.aura.school}}" {{disabled (not @root.edit)}}>
             {{else}}
-            <select name="system.details.aura.school" class="live" {{disabled (not @root.edit)}}>
+            <select name="system.details.aura.school" {{disabled (not @root.edit)}}>
               {{selectOptions config.spellSchools selected=system.details.aura.school blank=(localize "PF1.None")}}
             </select>
             {{/if}}

@@ -40,7 +40,7 @@
         <div class="info-box crew-max">
           <h5>{{localize "PF1.Vehicles.Full"}}</h5>
           <span class="value">
-            {{formInput fields.crew.fields.max value=system.crew.max placeholder="1" classes="live" disabled=@root.play}}
+            {{formInput fields.crew.fields.max value=system.crew.max placeholder="1" disabled=@root.play}}
           </span>
         </div>
         <div class="info-box passengers">
@@ -164,7 +164,7 @@
           {{localize "PF1.Vehicles.DriverSkill"}}
           <span class="skill-mod">({{numberFormat driver.skillBonus decimals=0 sign=true}})</span>
         </label>
-        <select name="system.driver.skill" class="live" {{disabled (not @root.edit)}}>
+        <select name="system.driver.skill" {{disabled (not @root.edit)}}>
           {{selectOptions driver.skills selected=system.driver.skill blank="PF1.AbilityScores.wis.Label" localize=true}}
         </select>
       </div>
@@ -204,14 +204,14 @@
       <div class="info-box propulsion">
         <h5>{{localize "PF1.Vehicles.Propulsion"}}</h5>
         <span class="value">
-          {{formInput fields.details.fields.propulsion value=system.details.propulsion disabled=@root.play classes="live"}}
+          {{formInput fields.details.fields.propulsion value=system.details.propulsion disabled=@root.play}}
         </span>
       </div>
       {{!-- Forward Facing --}}
       <div class="info-box forward-facing">
         <h5>{{localize "PF1.Vehicles.ForwardFacing"}}</h5>
         <span class="value">
-          {{formInput fields.details.fields.forwardFacing value=system.details.forwardFacing disabled=@root.play classes="live"}}
+          {{formInput fields.details.fields.forwardFacing value=system.details.forwardFacing disabled=@root.play}}
         </span>
       </div>
     </div>
@@ -220,26 +220,26 @@
       <div class="info-box driving-check">
         <h5>{{localize "PF1.Vehicles.DrivingCheck"}}</h5>
         <span class="value">
-          {{formInput fields.details.fields.drivingCheck value=system.details.drivingCheck disabled=@root.play classes="live"}}
+          {{formInput fields.details.fields.drivingCheck value=system.details.drivingCheck disabled=@root.play}}
         </span>
       </div>
       {{!-- Driving Device --}}
       <div class="info-box driving-device">
         <h5>{{localize "PF1.Vehicles.DrivingDevice"}}</h5>
         <span class="value">
-          {{formInput fields.details.fields.drivingDevice value=system.details.drivingDevice disabled=@root.play classes="live"}}
+          {{formInput fields.details.fields.drivingDevice value=system.details.drivingDevice disabled=@root.play}}
         </span>
       </div>
       <div class="info-box driving-space">
         <h5>{{localize "PF1.Vehicles.DrivingSpace"}}</h5>
         <span class="value">
-          {{formInput fields.details.fields.drivingSpace value=system.details.drivingSpace disabled=@root.play classes="live"}}
+          {{formInput fields.details.fields.drivingSpace value=system.details.drivingSpace disabled=@root.play}}
         </span>
       </div>
       <div class="info-box decks">
         <h5>{{localize "PF1.Vehicles.Decks"}}</h5>
         <span class="value">
-          {{formInput fields.details.fields.decks value=system.details.decks disabled=@root.play classes="live"}}
+          {{formInput fields.details.fields.decks value=system.details.decks disabled=@root.play}}
         </span>
       </div>
     </div>

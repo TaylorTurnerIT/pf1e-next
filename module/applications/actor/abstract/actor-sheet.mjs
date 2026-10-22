@@ -756,6 +756,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   _onRender(context, options) {
     super._onRender(context, options);
 
+    this.element.classList.toggle("locked", this.isLocked);
+    this.element.classList.toggle("editable", this.isSafeEditable);
+
     // Focus tab for created item
     if (this.#PENDING.drop && options.renderContext === "createitems" && options.renderData.length === 1) {
       const item = options.renderData[0];

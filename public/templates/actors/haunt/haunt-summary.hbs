@@ -73,7 +73,7 @@
         <div class="info-box">
           <h5>{{localize "PF1.Haunt.Shape"}}</h5>
           <span class="value">
-            <select name="system.details.area.type" class="area-type live" {{disabled (not @root.edit)}}>
+            <select name="system.details.area.type" class="area-type" {{disabled (not @root.edit)}}>
               {{selectOptions choices.templateTypes selected=system.details.area.type blank="" localize=true}}
             </select>
           </span>
@@ -100,19 +100,19 @@
     <div class="info-box notice-value">
       <h5>{{localize "PF1.Skill.many"}}</h5>
       <span class="value">
-        {{formInput schema.fields.details.fields.notice.fields.value value=system.details.notice.value classes="live" disabled=@root.play}}
+        {{formInput schema.fields.details.fields.notice.fields.value value=system.details.notice.value disabled=@root.play}}
       </span>
     </div>
     <div class="info-box notice-dc">
       <h5>{{localize "PF1.DC.Abbr"}}</h5>
       <span class="value">
-        {{formInput schema.fields.details.fields.notice.fields.dc value=system.details.notice.dc classes="live" disabled=@root.play}}
+        {{formInput schema.fields.details.fields.notice.fields.dc value=system.details.notice.dc disabled=@root.play}}
       </span>
     </div>
     <div class="info-box notice-description">
       <h5>{{localize "PF1.Description"}}</h5>
       <span class="value">
-        {{formInput schema.fields.details.fields.notice.fields.desc value=system.details.notice.desc classes="live" disabled=@root.play}}
+        {{formInput schema.fields.details.fields.notice.fields.desc value=system.details.notice.desc disabled=@root.play}}
       </span>
     </div>
   </div>
@@ -125,13 +125,13 @@
       <div class="info-box weakness">
         <h5>{{localize "PF1.Haunt.Weakness"}}</h5>
         <span class="value">
-          {{formInput schema.fields.details.fields.weakness value=system.details.weakness classes="live" disabled=@root.play}}
+          {{formInput schema.fields.details.fields.weakness value=system.details.weakness disabled=@root.play}}
         </span>
       </div>
       <div class="info-box trigger">
         <h5>{{localize "PF1.Trigger"}}</h5>
         <span class="value">
-          {{formInput schema.fields.details.fields.trigger value=system.details.trigger classes="live" disabled=@root.play}}
+          {{formInput schema.fields.details.fields.trigger value=system.details.trigger disabled=@root.play}}
         </span>
       </div>
       <div class="info-box reset">
@@ -140,7 +140,7 @@
           {{#if canHaveResetFormula}}
           <input class="{{#if (eq system.details.reset.units "spec")}}text-input{{else}}formula{{/if}}" type="text" name="system.details.reset.value" value="{{system.details.reset.value}}" placeholder="{{localize "PF1.Formula"}}">
           {{/if}}
-          <select name="system.details.reset.units" class="live" {{disabled (not @root.edit)}}>
+          <select name="system.details.reset.units" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.timePeriods selected=system.details.reset.units blank=(localize "PF1.NonApplicable")}}
           </select>
         </div>

@@ -1,8 +1,8 @@
 .pf1 {
-  input[type="text"] {
-    &:disabled,
-    &[disabled] {
-      &:not(.live) {
+  :not(.locked) {
+    input[type="text"] {
+      &:disabled,
+      &[disabled] {
         color: var(--color-text-subtle);
       }
     }
@@ -10,6 +10,8 @@
 }
 
 .pf1.application :where(.window-content) {
+  --pf1-input-disabled-text: var(--color-text-subtle);
+
   :is(h1, h3) input[type="text"],
   :is(input[type="text"], input[type="number"]).blended {
     --input-background-color: transparent;
@@ -102,9 +104,8 @@
 
     &:disabled {
       border-color: transparent;
-      &:not(.live) {
-        color: var(--color-text-subtle);
-      }
+
+      color: var(--pf1-input-disabled-text);
     }
   }
 
@@ -186,6 +187,16 @@
   /* Pointer for labels with inner inputs */
   label:has(input:not(:disabled)) {
     cursor: pointer;
+  }
+}
+
+.pf1.application {
+  &.editable :where(.window-content) {
+    --pf1-input-disabled-text: var(--color-text-subtle);
+  }
+
+  &.locked :where(.window-content) {
+    --pf1-input-disabled-text: var(--color-text-primary);
   }
 }
 

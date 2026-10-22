@@ -31,7 +31,7 @@
     {{!-- Type --}}
     <div class="info-box type">
       <h5>{{localize "PF1.Type"}}</h5>
-      <select name="system.type" class="live" {{disabled (not @root.edit)}}>
+      <select name="system.type" {{disabled (not @root.edit)}}>
         {{selectOptions trapTypes selected=system.type}}
       </select>
       <label class="checkbox" data-tooltip="PF1.Trap.Tooltips.Technology">
@@ -44,7 +44,7 @@
     <div class="info-box perception" data-tooltip-extended="detect">
       <h5>{{localize "PF1.Trap.Labels.PerceptionDC"}}</h5>
       <span class="value">
-        {{formInput schema.fields.perception value=system.perception classes="live" disabled=@root.play}}
+        {{formInput schema.fields.perception value=system.perception disabled=@root.play}}
       </span>
     </div>
 
@@ -52,7 +52,7 @@
     <div class="info-box disarm" data-tooltip-extended="disarm">
       <h5>{{localize "PF1.Trap.Labels.DisableDeviceDC"}}</h5>
       <span class="value">
-        {{formInput schema.fields.disarm value=system.disarm classes="live" disabled=@root.play}}
+        {{formInput schema.fields.disarm value=system.disarm disabled=@root.play}}
       </span>
     </div>
     </div>
@@ -75,12 +75,12 @@
           ){{/if}}
         </h5>
         <div class="flexrow effect-details">
-          <select name="system.trigger.type" data-tooltip="PF1.Trap.Tooltips.Trigger.Type" class="live" {{disabled (not @root.edit)}}>
+          <select name="system.trigger.type" data-tooltip="PF1.Trap.Tooltips.Trigger.Type" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.traps.trigger selected=system.trigger.type blank=(localize "PF1.None")}}
           </select>
           {{#if (eq system.trigger.type "visual")}}
           <select name="system.trigger.vision" data-tooltip="PF1.Trap.Tooltips.Vision"
-            class="live" {{disabled (or @root.play (ne system.trigger.type "visual"))}}>
+            {{disabled (or @root.play (ne system.trigger.type "visual"))}}>
             {{selectOptions @root.config.traps.vision selected=system.trigger.vision blank=(localize "PF1.Normal")}}
           </select>
           {{/if}}
@@ -111,7 +111,7 @@
             <span class="empty"></span>
           {{/if}}
 
-          <select name="system.duration.units" class="live" {{disabled (not @root.edit)}}>
+          <select name="system.duration.units" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.timePeriods selected=system.duration.units blank=""}}
           </select>
         </div>
@@ -122,7 +122,7 @@
         <div class="info-box reset">
           <h5>{{localize "PF1.Reset"}}</h5>
           <div class="flexrow">
-            <select name="system.reset.type" data-tooltip="PF1.Trap.Tooltips.Reset.Type" class="live" {{disabled (not @root.edit)}}>
+            <select name="system.reset.type" data-tooltip="PF1.Trap.Tooltips.Reset.Type" {{disabled (not @root.edit)}}>
               {{selectOptions config.traps.reset selected=system.reset.type blank=(localize "PF1.None")}}
             </select>
 
@@ -143,7 +143,7 @@
         {{!-- Bypass --}}
         <div class="info-box bypass">
           <h5>{{localize "PF1.Trap.Labels.Bypass"}}</h5>
-          <select name="system.bypass" data-tooltip="PF1.Trap.Tooltips.Bypass" class="live" {{disabled (not @root.edit)}}>
+          <select name="system.bypass" data-tooltip="PF1.Trap.Tooltips.Bypass" {{disabled (not @root.edit)}}>
             {{selectOptions @root.config.traps.bypass selected=system.bypass blank=(localize "PF1.None")}}
           </select>
         </div>

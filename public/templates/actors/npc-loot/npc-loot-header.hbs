@@ -6,7 +6,7 @@
   <div class="header-details">
     <div class="header-top">
       <h1 class="char-name">
-        <input name="name" type="text" value="{{actor.name}}" class="live" {{disabled (not @root.edit)}}
+        <input name="name" type="text" value="{{actor.name}}" {{disabled (not @root.edit)}}
           placeholder="{{localize "PF1.Name"}}" data-tooltip="PF1.Name">
       </h1>
     </div>
@@ -18,7 +18,7 @@
         <li>
           <label data-tooltip="PF1.Transaction.SellRateHint">
             {{localize "PF1.Transaction.SellRate"}}
-            <input class="value sell-rate blended live" placeholder="{{defaultSellMultiplier}}"
+            <input class="value sell-rate blended" placeholder="{{defaultSellMultiplier}}"
               type="number" name="flags.pf1.sellMultiplier"
               value="{{sellMultiplier}}" min="0" step="0.01"
               {{disabled (not @root.edit)}}>

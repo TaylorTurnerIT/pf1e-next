@@ -1064,6 +1064,9 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const editable = this.isSafeEditable;
 
+    this.element.classList.toggle("locked", !this.isSafeEditable);
+    this.element.classList.toggle("editable", this.isSafeEditable);
+
     this.#resetPending();
 
     this.#controller?.abort();
