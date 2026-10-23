@@ -10,7 +10,7 @@
 }
 
 .pf1.application :where(.window-content) {
-  --pf1-input-disabled-text: var(--color-text-subtle);
+  --pf1-input-disabled-bg: rgba(0, 0, 0, 0.05);
 
   :is(h1, h3) input[type="text"],
   :is(input[type="text"], input[type="number"]).blended {
@@ -84,6 +84,7 @@
     textarea
   ) {
     --input-placeholder-color: var(--color-text-subtle);
+    --input-border-color: var(--pf1-border-color);
 
     &:hover {
       &:not(:disabled) {
@@ -105,7 +106,8 @@
     &:disabled {
       border-color: transparent;
 
-      color: var(--pf1-input-disabled-text);
+      color: var(--color-text-primary);
+      --input-background-color: var(--pf1-input-disabled-bg);
     }
   }
 
@@ -190,20 +192,12 @@
   }
 }
 
-.pf1.application {
-  &.editable :where(.window-content) {
-    --pf1-input-disabled-text: var(--color-text-subtle);
-  }
-
-  &.locked :where(.window-content) {
-    --pf1-input-disabled-text: var(--color-text-primary);
-  }
-}
-
 @scope (.theme-dark) to (.themed) {
   .pf1,
   :scope.pf1 {
-    &.application .window-content {
+    &.application :where(.window-content) {
+      --pf1-input-disabled-bg: var(--color-dark-1);
+
       color-picker,
       file-picker {
         /* fix foundry styling */
@@ -221,6 +215,7 @@
         select,
         textarea
       ) {
+        --input-background-color: var(--color-dark-2);
         --input-border-color: var(--color-dark-3);
 
         &:is(:active, :focus) {
@@ -240,7 +235,7 @@
 @scope (.theme-light) to (.themed) {
   .pf1,
   :scope.pf1 {
-    &.application .window-content {
+    &.application :where(.window-content) {
       color-picker,
       file-picker {
         /* fix foundry styling */

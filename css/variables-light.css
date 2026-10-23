@@ -14,22 +14,12 @@
     /** Form **/
     --range-track-color: var(--pf1-border-input);
 
-    /** Background **/
-    input,
-    select,
-    textarea {
-      --input-border-color: var(--pf1-border-color);
-      --input-background-color: rgba(0, 0, 0, 0.05);
-    }
-
     --pf1-background-fade-10: rgba(0, 0, 0, 0.1);
     --pf1-background-fade-15: rgba(0, 0, 0, 0.15);
     --pf1-background-fade-20: rgba(0, 0, 0, 0.2);
 
     /** App **/
     &.application {
-      --pf1-default-button-outline: 1px solid brown;
-
       /* Style fake buttons the same as they are for Foundry */
       .button {
         --button-background-color: rgba(0 0 0 / 10%);

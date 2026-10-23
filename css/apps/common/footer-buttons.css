@@ -11,3 +11,21 @@
     }
   }
 }
+
+@scope (.theme-light) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.application {
+      --pf1-default-button-outline: 1px solid brown;
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.application {
+      --pf1-default-button-outline: 1px solid brown;
+    }
+  }
+}
