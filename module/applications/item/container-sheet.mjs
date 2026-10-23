@@ -981,10 +981,8 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
   static async _onUseItem(event, target) {
     event.preventDefault();
 
-    const itemId = target.closest(".item[data-item-id]").attr("data-item-id");
-    /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.ActionItemModel>} */
+    const { itemId } = target.closest(".item[data-item-id]").dataset;
     const item = await this.item.system.getItem(itemId);
-
     item.use({ event });
   }
 

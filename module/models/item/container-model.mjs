@@ -420,14 +420,15 @@ export class ContainerModel extends PhysicalItemModel {
   }
 
   /**
-   * Get Item Document
+   * Get Contained Item Document
    *
    * @experimental
    * @param {string} id
-   * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>}
+   * @returns {Promise<pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel> | null>} - Item document or null if ID is not within this container.
    */
   async getItem(id) {
     const item = this.items.get(id);
+    if (!item) return null;
     if (item instanceof Item) return item;
     return fromUuid(item.uuid);
   }
