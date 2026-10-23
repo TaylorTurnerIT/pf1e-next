@@ -3083,11 +3083,10 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Fetch existing combatant
     if (!combatant) {
-      const combatant_ = this.getCombatants(combat).find((c) => {
+      combatant = this.getCombatants(combat).find((c) => {
         if (token && c.token !== token) return false;
         return rerollInitiative || c.initiative === null;
       });
-      combatant = combatant_;
     }
 
     // Create new combatants
@@ -3111,7 +3110,8 @@ export class ActorPF extends foundry.documents.Actor {
       }
 
       if (toCreate.length) {
-        await combat.createEmbeddedDocuments("Combatant", toCreate);
+        const newCombatants = await combat.createEmbeddedDocuments("Combatant", toCreate);
+        combatant = newCombatants[0]; // BUG: Only one combatant gets rolled initiative, while multiple might've been added
       }
     }
 
