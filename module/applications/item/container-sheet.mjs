@@ -331,8 +331,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
           if (elem) await this._toggleItemSummary(null, elem, { animation: false, collapse: false });
         }
         else {
-          // Delete itemIds belonging to items no longer found in the actor
-          this._expandedItems.findSplice((o) => o === itemId);
+          this._expandedItems.delete(itemId);
         }
       }
     }
