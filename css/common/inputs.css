@@ -236,6 +236,10 @@
   .pf1,
   :scope.pf1 {
     &.application :where(.window-content) {
+      input {
+        --input-background-color: var(--pf1-bg-dark-0);
+      }
+
       color-picker,
       file-picker {
         /* fix foundry styling */
