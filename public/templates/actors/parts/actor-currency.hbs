@@ -2,7 +2,7 @@
   <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}} weighted">
     <h3>{{localize "PF1.Currency.Label"}}</h3>
     {{#each currency}}
-    <li class="denomination currency-{{@key}} draggable" data-denomination="{{@key}}">
+    <li class="denomination currency-{{@key}} {{#if @root.editable}}draggable{{/if}}" data-denomination="{{@key}}">
       <label>{{label}}</label>
       <span class="text-box direct allow-relative" name="system.currency.{{@key}}" data-dtype="Number">{{#if value}}{{value}}{{/if}}</span>
       <a class="convert-currency {{#unless @root.editable}}disabled{{/unless}}"
@@ -16,7 +16,7 @@
   <ol class="currency flexrow{{#if hasAltCurrency}} has-currency{{/if}} weightless">
     <h3>{{localize "PF1.Currency.Weightless"}}</h3>
     {{#each currency}}
-    <li class="denomination draggable currency-{{@key}} alt-currency" data-denomination="{{@key}}">
+    <li class="denomination {{#if @root.editable}}draggable{{/if}} currency-{{@key}} alt-currency" data-denomination="{{@key}}">
       <label>{{label}}</label>
       <span class="text-box direct allow-relative" name="system.altCurrency.{{@key}}" data-dtype="Number">{{#if alt}}{{alt}}{{/if}}</span>
       <a class="convert-currency {{#unless @root.editable}}disabled{{/unless}}"

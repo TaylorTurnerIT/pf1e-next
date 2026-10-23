@@ -2800,6 +2800,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static async _onCreateChange(event, target) {
     event.preventDefault();
 
+    if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
     if (!this.isSafeEditable) throw new Error("Not editable");
 
     const [change] = await pf1.models.components.Change.create([{ modifier: "untyped" }], { parent: this.item });

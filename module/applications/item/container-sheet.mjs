@@ -992,16 +992,16 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
    * @this {ContainerSheetPF}
    * @param {PointerEvent} event
    * @param {HTMLElement} target
+   * @returns {Promise<void>}
    */
   static async _onConvertCurrency(event, target) {
     event.preventDefault();
 
+    if (!this.item.isOwner) return void ui.notifications.warn("PF1.Error.NoItemPermission", { localize: true });
+
     const currencyType = target.dataset.type;
 
-    const result = await this._convertCurrency(currencyType, { interactive: true });
-    if (!result) {
-      ui.notifications.warn("PF1.Currency.Convert.NoChange", { localize: true });
-    }
+    return this._convertCurrency(currencyType, { interactive: true });
   }
 
   /**

@@ -3,11 +3,11 @@
     <ol class="currency flexrow{{#if hasCurrency}} has-currency{{/if}}">
       <h3>{{localize "PF1.Currency.Label"}}</h3>
       {{#each currency}}
-      <li class="denomination currency-{{@key}} draggable" data-denomination="{{@key}}">
+      <li class="denomination currency-{{@key}} {{#if @root.editable}}draggable{{/if}}" data-denomination="{{@key}}">
         <label>{{label}}</label>
         <input type="text" class="select-on-click" name="system.currency.{{@key}}"
           value="{{#if value}}{{value}}{{/if}}" placeholder="0">
-        <a class="convert-currency" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.Currency.Convert">
+        <a class="convert-currency {{#unless @root.editable}}disabled{{/unless}}" data-action="convertCurrency" data-type="{{@key}}" data-category="currency" data-tooltip="PF1.Currency.Convert">
           <i class="fa-solid fa-long-arrow-alt-left" inert></i>
         </a>
       </li>

@@ -87,18 +87,18 @@
 
         {{#if @root.isGM}}
         <div class="item-detail item-identified">
-          <a class="item-control item-identify" data-action="toggleIdentified"><span>{{{labels.identified}}}</span></a>
+          <a class="item-control item-identify {{#unless @root.editable}}disabled{{/unless}}" data-action="toggleIdentified"><span>{{{labels.identified}}}</span></a>
         </div>
         {{/if}}
 
         <div class="item-detail item-carried">
-          <a class="item-control item-carry{{#if isEmpty}} disabled{{/if}}" data-action="carryItem">{{{labels.carried}}}</a>
+          <a class="item-control item-carry{{#if (or isEmpty (not @root.editable))}} disabled{{/if}}" data-action="carryItem">{{{labels.carried}}}</a>
         </div>
 
         {{#unless ../interface.noEquip}}
         <div class="item-detail item-equipped">
           {{#if ../interface.equip}}
-          <a class="item-control item-equip{{#if isEmpty}} disabled{{/if}}" data-action="equipItem">{{{labels.equipped}}}</a>
+          <a class="item-control item-equip{{#if (or isEmpty (not @root.editable))}} disabled{{/if}}" data-action="equipItem">{{{labels.equipped}}}</a>
           {{/if}}
         </div>
         {{/unless}}

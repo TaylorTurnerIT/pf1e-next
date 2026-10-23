@@ -28,13 +28,21 @@
         gap: 0.3em;
 
         color: var(--color-text-secondary);
-        cursor: var(--cursor-grab);
 
-        &::before {
-          content: "\f58e";
-          font-weight: 900;
-          font-family: var(--font-awesome);
-          visibility: hidden;
+        a.disabled {
+          color: var(--color-text-subtle);
+          cursor: initial;
+        }
+
+        &.draggable {
+          cursor: var(--cursor-grab);
+
+          &::before {
+            content: "\f58e";
+            font-weight: 900;
+            font-family: var(--font-awesome);
+            visibility: hidden;
+          }
         }
 
         &:hover::before {
