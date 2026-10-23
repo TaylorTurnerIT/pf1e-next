@@ -85,6 +85,10 @@
 
     input {
       --input-border-color: transparent; /* For uniform lack of borders */
+      --input-background-color: var(--pf1-bg-dark-0);
+      &:read-only {
+        --input-background-color: var(--pf1-bg-dark-0);
+      }
     }
 
     .range-value {
