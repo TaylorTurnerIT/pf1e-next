@@ -454,7 +454,7 @@ export class Conditions extends Registry {
           // Grapple penalty is not applied on grapple maneuver actions
           {
             formula: 2,
-            target: "grapple",
+            target: "cmb.grapple",
             type: "untyped",
           },
         ],
