@@ -171,7 +171,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
      *
      * @type {foundry.utils.Collection<string, object>}
      */
-    Object.defineProperty(this, "entries", { value: new Collection() });
+    Object.defineProperty(this, "entries", { value: new foundry.utils.Collection() });
 
     this.initialize();
   }

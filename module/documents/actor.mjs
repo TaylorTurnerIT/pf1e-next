@@ -161,7 +161,7 @@ export class ActorPF extends foundry.documents.Actor {
     Object.defineProperties(this, {
       // Changes
       changes: {
-        value: new Collection(),
+        value: new foundry.utils.Collection(),
         writable: false,
         enumerable: false,
       },
@@ -1322,7 +1322,7 @@ export class ActorPF extends foundry.documents.Actor {
         configurable: true,
       },
       skills: {
-        value: new Collection(),
+        value: new foundry.utils.Collection(),
         enumerable: false,
         writable: true,
         configurable: true,

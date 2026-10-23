@@ -79,7 +79,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       // Collection to preserve Conditional instances across resets
       // using #private for this causes datamodel initialization failures
       _conditionals: {
-        value: new Collection(),
+        value: new foundry.utils.Collection(),
         writable: false,
         enumerable: false,
       },

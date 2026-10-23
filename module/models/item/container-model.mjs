@@ -215,7 +215,7 @@ export class ContainerModel extends PhysicalItemModel {
     super.prepareBaseData();
 
     /** @type {foundry.utils.Collection<string, pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>} */
-    this.items = new Collection();
+    this.items = new foundry.utils.Collection();
 
     this.currency ??= {};
 

@@ -539,7 +539,7 @@ export class ItemPF extends foundry.documents.Item {
    * @param {pf1.documents.ActorPF} actor - Owner
    */
   static async _createSupplements(items, actor) {
-    const allSupplements = new Collection();
+    const allSupplements = new foundry.utils.Collection();
 
     let t0 = performance.now();
     /**
@@ -649,7 +649,7 @@ export class ItemPF extends foundry.documents.Item {
     });
 
     // Add child links
-    const updates = new Collection();
+    const updates = new foundry.utils.Collection();
     const allItems = [...items, ...newItems];
 
     /** @type {foundry.utils.Collection<string, pf1.documents.ItemPF>} */
@@ -1020,7 +1020,7 @@ export class ItemPF extends foundry.documents.Item {
    * @returns {foundry.utils.Collection<string, T>} - Collection to replace the old
    */
   _refreshCollection(prior, entries, cls) {
-    const collection = new Collection();
+    const collection = new foundry.utils.Collection();
 
     for (const [id, entry] of Object.entries(entries ?? {})) {
       const old = prior.get(id);
@@ -1479,13 +1479,13 @@ export class ItemPF extends foundry.documents.Item {
     });
 
     /** @type {foundry.utils.Collection<string, pf1.models.components.Action>} */
-    this.actions = new Collection();
+    this.actions = new foundry.utils.Collection();
 
     /** @type {foundry.utils.Collection<string, pf1.models.components.ScriptCall>} */
-    this.scriptCalls = new Collection();
+    this.scriptCalls = new foundry.utils.Collection();
 
     /** @type {foundry.utils.Collection<string, pf1.models.components.Change>} */
-    this.changes = new Collection();
+    this.changes = new foundry.utils.Collection();
   }
 
   /**

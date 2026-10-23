@@ -101,7 +101,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
     Object.defineProperties(this, {
       // Modifiers collection cache to avoid conflicts with stored array
       _modifiers: {
-        value: new Collection(),
+        value: new foundry.utils.Collection(),
         writable: false,
         enumerable: false,
       },
@@ -125,7 +125,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   _prepareModifiers() {
     /** @type {foundry.utils.Collection<string, pf1.models.components.ConditionalModifier>} */
     const collection = this._modifiers;
-    const prior = new Collection(collection.entries());
+    const prior = new foundry.utils.Collection(collection.entries());
     collection.clear(); // TODO: Remove specific entries after the loop instead of full clear here
 
     // HACK: this causes modifier datamodels to be re-initialized

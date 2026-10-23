@@ -586,7 +586,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     });
 
     Object.defineProperty(this, "targets", {
-      value: new Collection(),
+      value: new foundry.utils.Collection(),
       writable: false,
       enumerable: false,
     });
