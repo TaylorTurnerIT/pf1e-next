@@ -103,7 +103,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @type {boolean}
    */
   get isEmpty() {
-    return !this.formula && !this.target;
+    return !this.isActive;
   }
 
   /**

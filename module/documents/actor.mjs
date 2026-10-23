@@ -869,6 +869,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // TODO: Order changes
     for (const ch of this.changes) {
+      if (ch.isEmpty) continue;
       addSource(ch);
     }
 
