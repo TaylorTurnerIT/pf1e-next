@@ -166,9 +166,16 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   get title() {
     const parts = [super.title];
-    if (this.document instanceof Actor) {
-      const name = this._generateName();
-      parts.push(name);
+    switch (this.document.documentName) {
+      case "Actor":
+        parts.push(this._generateName());
+        break;
+      case "Action":
+        parts.push(this.document.item.name, this.document.name);
+        break;
+      case "Item":
+        parts.push(this.document.name);
+        break;
     }
     return parts.join(" – ");
   }
