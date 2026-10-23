@@ -3019,7 +3019,7 @@ export class ActorPF extends foundry.documents.Actor {
     });
     /** @type {pf1.models.item.SpellcastingModel} */
     const profile = this.system.spells[profileId];
-    return profile.rollConccentration(options);
+    return profile.rollConcentration(options);
   }
 
   /**
