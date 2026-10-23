@@ -5,6 +5,12 @@
       &.contents {
         /* Remove excess scrolling */
         overflow: hidden;
+
+        header {
+          display: flex;
+          flex-flow: column nowrap;
+          gap: 3px;
+        }
       }
     }
   }
