@@ -196,6 +196,14 @@ export class PhysicalItemModel extends ActionItemModel {
     }
 
     pf1.utils.container.refresh(this.parent, context);
+
+    // Refresh prior container
+    // This likely behaves badly with mass updates
+    if (context.pf1?.priorContainer) {
+      this.parent.collection
+        .get(context.pf1.priorContainer)
+        ?.render?.();
+    }
   }
 
   /**
@@ -236,9 +244,17 @@ export class PhysicalItemModel extends ActionItemModel {
     const result = await super._preUpdate(changed, context, user);
     if (result === false) return false;
 
-    if (!changed.system) return;
     if (context.diff === false || context.recursive === false) return;
     if (context.pf1?.action === "migration") return;
+
+    if (changed.flags?.pf1?.container) {
+      const oldContainer = this.parent.flags.pf1?.container;
+      if (oldContainer) {
+        foundry.utils.setProperty(context, "pf1.priorContainer", oldContainer);
+      }
+    }
+
+    if (!changed.system) return;
 
     if (changed.system.quantity) {
       if (changed.system.quantity !== this.quantity) {
