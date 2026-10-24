@@ -8,6 +8,6 @@ declare module "./roll.mjs" {
      * @hidden
      * @category Foundry API
      */
-    total: number;
+    readonly total: number;
   }
 }

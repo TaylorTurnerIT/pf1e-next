@@ -6,7 +6,7 @@ declare module "./token.mjs" {
      * @hidden
      * @category Foundry API
      */
-    actorId: string;
+    readonly actorId: string;
 
     /**
      * @hidden
@@ -17,6 +17,6 @@ declare module "./token.mjs" {
      * @hidden
      * @category Foundry API
      */
-    actor: pf1.documents.ActorPF;
+    readonly actor: pf1.documents.ActorPF;
   }
 }

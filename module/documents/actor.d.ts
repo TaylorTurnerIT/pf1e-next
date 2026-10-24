@@ -133,7 +133,7 @@ declare module "./actor.mjs" {
      * @hidden
      * @category Foundry API
      */
-    type: ActorTypes;
+    readonly type: ActorTypes;
 
     actions: foundry.utils.Collection<string, pf1.models.components.Action>;
     skills: foundry.utils.Collection<string, pf1.documents.ItemPF<pf1.models.item.SkillModel>>;
@@ -143,13 +143,13 @@ declare module "./actor.mjs" {
      * @hidden
      * @category Foundry API
      */
-    system: Model;
+    readonly system: Model;
 
     /**
      * @hidden
      * @category Foundry API
      */
-    apps: Record<string, foundry.applications.api.ApplicationV2>;
+    readonly apps: Record<string, foundry.applications.api.ApplicationV2>;
 
     /**
      * All changes from carried items and virtual ones.
@@ -180,19 +180,19 @@ declare module "./actor.mjs" {
      * @hidden
      * @category Foundry API
      */
-    items: foundry.abstract.EmbeddedCollection<pf1.documents.ItemPF>;
+    readonly items: foundry.abstract.EmbeddedCollection<pf1.documents.ItemPF>;
 
     /**
      * @hidden
      * @category Foundry API
      */
-    itemTypes: ItemTypesMap;
+    readonly itemTypes: ItemTypesMap;
 
     /**
      * @hidden
      * @category Foundry API
      */
-    collection: foundry.documents.abstract.DocumentCollection;
+    readonly collection: foundry.documents.abstract.DocumentCollection;
 
     /**
      * @hidden

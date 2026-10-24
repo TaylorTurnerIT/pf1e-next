@@ -2,8 +2,8 @@ export {};
 
 declare module "./combatant.mjs" {
   interface CombatantPF {
-    actor?: pf1.documents.ActorPF;
+    readonly actor?: pf1.documents.ActorPF;
 
-    token?: pf1.documents.TokenDocumentPF;
+    readonly token?: pf1.documents.TokenDocumentPF;
   }
 }

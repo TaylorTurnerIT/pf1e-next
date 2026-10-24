@@ -23,13 +23,13 @@ declare module "./item.mjs" {
      * @hidden
      * @category Foundry API
      */
-    type: ItemTypes;
+    readonly type: ItemTypes;
 
     /**
      * @hidden
      * @category Foundry API
      */
-    name: string;
+    readonly name: string;
     /**
      * @hidden
      * @category Foundry API
@@ -39,28 +39,28 @@ declare module "./item.mjs" {
      * @hidden
      * @category Foundry API
      */
-    sort: number;
+    readonly sort: number;
 
     /**
      * @hidden
      * @category Foundry API
      */
-    actor: pf1.documents.ActorPF | null;
+    readonly actor: pf1.documents.ActorPF | null;
     /**
      * @hidden
      * @category Foundry API
      */
-    system: Model;
+    readonly system: Model;
     /**
      * @hidden
      * @category Foundry API
      */
-    apps: Record<string, foundry.applications.api.ApplicationV2>;
+    readonly apps: Record<string, foundry.applications.api.ApplicationV2>;
     /**
      * @hidden
      * @category Foundry API
      */
-    effects: foundry.utils.Collection<string, pf1.documents.ActiveEffectPF>;
+    readonly effects: foundry.utils.Collection<string, pf1.documents.ActiveEffectPF>;
 
     actions: foundry.utils.Collection<string, pf1.models.components.Action>;
     changes: foundry.utils.Collection<string, pf1.models.components.Change>;
@@ -73,7 +73,7 @@ declare module "./item.mjs" {
      * @hidden
      * @category Foundry API
      */
-    collection: foundry.documents.abstract.DocumentCollection;
+    readonly collection: foundry.documents.abstract.DocumentCollection;
   }
 
   type ItemData<SystemData = object> = Partial<{

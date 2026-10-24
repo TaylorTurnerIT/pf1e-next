@@ -8,11 +8,11 @@ declare module "./chat-message.mjs" {
      * @hidden
      * @category Foundry API
      */
-    title: string;
+    readonly title: string;
     /**
      * @hidden
      * @category Foundry API
      */
-    system: Model;
+    readonly system: Model;
   }
 }
