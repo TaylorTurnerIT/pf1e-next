@@ -1,3 +1,5 @@
+export {};
+
 /**
  * Additional functionality added to {@link Actor.itemTypes} arrays.
  */
@@ -383,7 +385,7 @@ declare module "./actor.mjs" {
     message: pf1.documents.ChatMessagePF | object;
   };
 
-  export interface ActorRollOptions
+  interface ActorRollOptions
     extends Omit<
       pf1.dice.D20RollOptions,
     "rollData" | "parts" | "subject" | "flavor" | "compendium" | "speaker"
