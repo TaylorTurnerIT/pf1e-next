@@ -36,6 +36,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       width: 320,
     },
     sheetConfig: false,
+    ownershipConfig: false,
     actions: {
       deleteCustom: this._onDeleteCustom,
     },

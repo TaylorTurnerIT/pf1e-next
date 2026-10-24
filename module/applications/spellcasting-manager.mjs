@@ -28,6 +28,7 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
       deleteProfile: this._onDeleteProfile,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

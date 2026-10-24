@@ -49,6 +49,7 @@ export class HTMLEditor extends foundry.applications.api.ApplicationV2 {
       width: 580,
     },
     sheetConfig: false,
+    ownershipConfig: false,
     form: {
       handler: this._onSubmit,
       closeOnSubmit: true,

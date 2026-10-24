@@ -49,6 +49,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
       reset: this._onReset,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

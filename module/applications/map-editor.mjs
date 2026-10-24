@@ -42,6 +42,7 @@ export class MapEditor extends HandlebarsApplicationMixin(Application) {
       deleteEntry: this.#onDeleteEntry,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

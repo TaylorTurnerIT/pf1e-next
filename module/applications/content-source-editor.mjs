@@ -30,6 +30,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       closeOnSubmit: false,
     },
     sheetConfig: false,
+    ownershipConfig: false,
     actions: {
       add: this._onAddSource,
       delete: this._onDeleteSource,

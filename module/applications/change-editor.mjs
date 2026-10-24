@@ -37,6 +37,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       help: this._onOpenHelp,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

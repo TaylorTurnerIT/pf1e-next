@@ -34,6 +34,7 @@ export class AbstractSettingsApplication extends HandlebarsApplicationMixin(NoAu
       width: 520,
     },
     sheetConfig: false,
+    ownershipConfig: false,
     requiresReload: false,
   };
 

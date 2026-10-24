@@ -31,6 +31,7 @@ export class AbstractListSelector extends DragDrop(HandlebarsApplicationMixin(Do
       width: 600,
     },
     sheetConfig: false,
+    ownershipConfig: false,
     dragDrop: [{ dragSelector: "[data-drag]", dropSelector: "[data-drop]" }],
   };
 

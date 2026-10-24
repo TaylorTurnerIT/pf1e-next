@@ -22,6 +22,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
       width: 500,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

@@ -36,6 +36,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
       // help: this._onOpenHelp,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

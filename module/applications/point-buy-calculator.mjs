@@ -50,6 +50,7 @@ export class PointBuyCalculator extends HandlebarsApplicationMixin(DocumentSheet
       width: 320,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

@@ -46,6 +46,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       height: 760,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

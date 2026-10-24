@@ -20,6 +20,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
       width: 720,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

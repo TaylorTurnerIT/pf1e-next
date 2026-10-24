@@ -31,6 +31,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
       save: this._onSave,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

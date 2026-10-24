@@ -31,6 +31,7 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
       closeOnSubmit: false,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */

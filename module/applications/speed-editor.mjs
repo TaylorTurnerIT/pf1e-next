@@ -26,6 +26,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       width: 400,
     },
     sheetConfig: false,
+    ownershipConfig: false,
   };
 
   /** @hidden */
