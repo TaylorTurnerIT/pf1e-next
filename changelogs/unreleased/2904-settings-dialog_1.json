@@ -1,0 +1,5 @@
+{
+  "issue": "2904",
+  "type": "Changelog",
+  "message": "Actor sheet settings tab was separated into dedicated dialog accessible from actor sheet header controls."
+}

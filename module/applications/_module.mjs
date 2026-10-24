@@ -48,6 +48,7 @@ export * from "./change-editor.mjs";
 export * from "./context-note-editor.mjs";
 export * from "./item-creation-editor.mjs";
 export * from "./modification-editor.mjs";
+export * from "./character-settings.mjs";
 
 export { Troubleshooter } from "./troubleshooter.mjs";
 

@@ -159,7 +159,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       // Tools
       rest: this._onRest,
       pointBuy: this._onPointBuyCalculator,
-      manageSpellcasting: this._onManageSpellcasting,
       journal: this._onOpenJournal,
       browse: this._onCompendiumBrowser,
 
@@ -202,13 +201,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     // Prevent mutation of the static and infecting other sheets
     if (config === this.constructor.TABS[group]) {
       config = { ...config, tabs: [...config.tabs] };
-    }
-
-    if (group === "primary") {
-      if (!this.isEdit) {
-        // Remove settings tab outside of edit mode
-        config.tabs.findSplice((t) => t.id === "settings");
-      }
     }
 
     return config;
@@ -2295,21 +2287,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       ?? new pf1.applications.PointBuyCalculator({ document: this.actor });
 
     app.render({ force: true, focus: true });
-  }
-
-  /**
-   * @private
-   * @this {ActorSheetPF}
-   * @param {Event} event
-   * @param {HTMLElement} target
-   */
-  static _onManageSpellcasting(event, target) {
-    event.preventDefault();
-
-    const app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.SpellcastingManager)
-      ?? new pf1.applications.SpellcastingManager({ document: this.actor });
-
-    app.render(true);
   }
 
   /**

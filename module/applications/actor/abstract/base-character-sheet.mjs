@@ -30,13 +30,20 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           action: "defensesCard",
           ownership: "OBSERVER",
         },
+        {
+          icon: "fa-solid fa-gears",
+          label: "PF1.Settings",
+          action: "settings",
+          ownership: "OBSERVER",
+        },
       ],
     },
     actions: {
       // Skills
       rollSkill: this._onRollSkill,
       createSkill: this.#onCreateSkill,
-      initSkills: this.#onInitSkills,
+
+      settings: this._onOpenSettings,
     },
   };
 
@@ -120,12 +127,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       templates: ["systems/pf1/templates/internal/table_magic-items.hbs"],
       scrollable: [".editor-content"],
     },
-    settings: {
-      template: "systems/pf1/templates/actors/character/character-settings.hbs",
-      templates: ["systems/pf1/templates/actors/parts/actor-settings-ability-scores.hbs"],
-      scrollable: [""],
-      mode: "edit",
-    },
   };
 
   static TABS = {
@@ -143,7 +144,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         { id: "buffs", label: "PF1.Buffs" },
         { id: "biography", label: "PF1.Biography" },
         { id: "notes", label: "PF1.Notes" },
-        { id: "settings", label: "PF1.Settings" },
       ],
     },
     skills: {
@@ -284,12 +284,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     context.ac = foundry.utils.deepClone(context.system.attributes.ac);
     for (const [key, ac] of Object.entries(context.ac)) {
       ac.label = pf1.config.ac[key];
-    }
-
-    // Saving Throws
-    context.saves = foundry.utils.deepClone(context.system.attributes.savingThrows);
-    for (const [a, savingThrow] of Object.entries(context.saves)) {
-      savingThrow.label = pf1.config.savingThrows[a]?.label;
     }
 
     // Implant capacity
@@ -2093,70 +2087,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
   }
 
   /**
-   * Initialize default skill set
-   *
-   * @private
-   * @this {BaseCharacterSheetPF}
-   * @param {PointerEvent} event
-   * @param {HTMLElement} target
-   * @returns {Promise<void>}
-   */
-  static async #onInitSkills(event, target) {
-    event.preventDefault();
-
-    target.disabled = true;
-
-    if (!this.isEditable) throw new Error("Actor is not editable!");
-    if (!this.isSafeEditable) throw new Error("Actor is not safe to edit!");
-
-    const operations = [];
-
-    if (this.actor.itemTypes.skill.length > 0) {
-      // TODO: Recognize differences and offer a dialog to choose what to take?
-
-      const content = document.createElement("div");
-      content.innerHTML = _loc("PF1.Skill.Defaults.Reset.Confirm");
-
-      const confirm = await foundry.applications.api.DialogV2.confirm({
-        window: {
-          title: "PF1.Skill.Defaults.Reset.Title",
-          icon: "fa-solid fa-arrows-rotate",
-        },
-        content,
-      });
-
-      // Cancelled
-      if (confirm !== true) {
-        target.disabled = false;
-        return;
-      }
-
-      operations.push({
-        action: "delete",
-        ids: this.actor.itemTypes.skill.map((i) => i.id),
-        documentName: "Item",
-        parent: this.actor,
-      });
-    }
-
-    const skills = await pf1.utils.internal.getSkillSet();
-
-    const importOptions = { clearOwnership: true, clearSort: true, clearFolder: true };
-    operations.push({
-      action: "create",
-      data: skills.map(
-        (skl) => skl.inCompendium
-          ? game.items.fromCompendium(skl, importOptions)
-          : skl.clone({}, { addSource: true }).toObject(),
-      ),
-      documentName: "Item",
-      parent: this.actor,
-    });
-
-    return foundry.documents.modifyBatch(operations);
-  }
-
-  /**
    * Roll Skill
    * Handle rolling a Skill check
    *
@@ -2211,5 +2141,17 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         reference,
       },
     }, { parent: this.actor, renderSheet: true });
+  }
+
+  /**
+   * @this {BaseCharacterSheetPF}
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _onOpenSettings(event, target) {
+    const app = Object.values(this.actor.apps).find((app) => app instanceof pf1.applications.CharacterSettingsPF)
+      ?? new pf1.applications.CharacterSettingsPF({ document: this.actor });
+
+    app.render(true);
   }
 }
