@@ -286,6 +286,12 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       ac.label = pf1.config.ac[key];
     }
 
+    // Saving Throws
+    context.saves = foundry.utils.deepClone(context.system.attributes.savingThrows);
+    for (const [a, savingThrow] of Object.entries(context.saves)) {
+      savingThrow.label = pf1.config.savingThrows[a]?.label || a;
+    }
+
     // Implant capacity
     // All implanted cybertech applies, even disabled as long as they're implanted
     const cybertech = context.itemTypes.implant.filter((i) => i.subType === "cybertech" && i.system.implanted);
