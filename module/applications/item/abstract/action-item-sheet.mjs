@@ -35,7 +35,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
         // Add charges tab if allowed
         if ("uses" in this.item.system.schema.fields && "per" in this.item.system.schema.fields.uses.fields) {
           // Not inheriting charges and is valid item type for sharing
-          if (!this.item.links.charges && pf1.const.chargeSharingItems.has(this.item.type)) {
+          if (this.item.actor && !this.item.links.charges && pf1.const.chargeSharingItems.has(this.item.type)) {
             config.initial = "charges";
             // As second tab
             config.tabs.splice(1, 0, { id: "charges", label: "PF1.Links.charges.Label" });

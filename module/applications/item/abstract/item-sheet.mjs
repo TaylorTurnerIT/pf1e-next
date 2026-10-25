@@ -223,6 +223,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     switch (group) {
       case "links":
         config.initial = "supplements";
+
+        // Hide children if not on actor
+        if (!this.item.actor) {
+          config.tabs.findSplice((t) => t.id === "children");
+        }
         break;
       case "primary": {
         config.initial = "description";
