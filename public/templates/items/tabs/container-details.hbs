@@ -15,6 +15,11 @@
       <input type="checkbox" name="system.timeworn" {{checked system.timeworn}}> {{localize "PF1.Timeworn"}}
     </label>
     {{/if}}
+
+    <label class="checkbox quick-access" data-tooltip aria-label="{{fields.quickAccess.hint}}">
+      {{formInput fields.quickAccess value=system.quickAccess}}
+      {{fields.quickAccess.label}}
+    </label>
   </div>
 
   {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}

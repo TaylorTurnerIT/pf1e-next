@@ -676,19 +676,35 @@ export class ActionUse {
    * Determine if item is valid for use as ammo.
    *
    * @private
-   * @param {pf1.documents.ItemPF} item - Item to filter
+   * @param {pf1.documents.ItemPF<pf1.models.item.AmmoModel>} item - Item to filter
    * @param {number} ammoCost - Ammo usage per attack
    * @returns {boolean} - Whether the provide ammo is valid.
    */
   _filterAmmo(item, ammoCost = 1) {
-    if (item.inContainer) return false; // TODO (#3080): Allow access under certain circumstances
     if (item.type !== "ammo") return false;
+    if (item.system.quantity === 0) return false;
+
+    if (item.system.abundant) ammoCost = 0;
     if (item.system.quantity < ammoCost) return false;
 
     const ammoType = item.subType;
     if (!ammoType) return true;
 
-    return this.action.ammo.type === ammoType;
+    if (this.action.ammo.type !== ammoType) return false;
+
+    // Container restrictions
+    if (item.inContainer) {
+      /** @type {pf1.documents.ItemPF<pf1.models.item.ContainerModel>} */
+      const container = item.container;
+      if (container) {
+        // Deny access if container is not marked as quickly accessible
+        if (container.system.quickAccess !== true) return false;
+        // Deny access if the container is in another container
+        if (container.inContainer) return false;
+      }
+    }
+
+    return true;
   }
 
   /**

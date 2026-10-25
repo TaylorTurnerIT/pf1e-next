@@ -1288,7 +1288,7 @@
       "HidePack": "Hide in compendium browsers",
       "ActiveFilters": "Active Filters<br><br>Click to clear",
       "ClearFilters": "Clear Filters",
-      "Reload":{
+      "Reload": {
         "Label": "Reload",
         "Hint": "If listed documents have been updated the content filters and display may go out of sync, this button will reload content to correct the desync.",
         "Complete": "Reload Complete! Re-indexed {count} entries in {ms} ms."
@@ -4618,11 +4618,23 @@
       "Heal": "Apply Healing"
     },
     "ActiveEffect": {
-      "NoEffects":"No active effects.",
+      "NoEffects": "No active effects.",
       "Unsupported": "Using active effects is NOT supported; use them at your own risk.",
       "Delete": {
         "Title": "Delete Active Effect: {name}?",
         "Prompt": "Are you sure you want to delete this effect from {item}?"
+      }
+    },
+    "MODELS": {
+      "Item": {
+        "container": {
+          "FIELDS": {
+            "quickAccess": {
+              "label": "Quick Access",
+              "hint": "Contents are accessible as free action."
+            }
+          }
+        }
       }
     }
   },

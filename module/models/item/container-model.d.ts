@@ -37,6 +37,7 @@ declare module "./container-model.mjs" {
 
     items: foundry.utils.Collection<string, pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>>;
     weight: ContainerWeightInfo;
+    quickAccess: boolean;
     currency: Record<CoinType, number>;
   }
 }

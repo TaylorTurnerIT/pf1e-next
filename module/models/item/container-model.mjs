@@ -24,6 +24,8 @@ export class ContainerModel extends PhysicalItemModel {
     passive: true,
   });
 
+  static LOCALIZATION_PREFIXES = ["PF1.MODELS.Item.container"];
+
   /**
    * @override
    * @hidden
@@ -62,6 +64,10 @@ export class ContainerModel extends PhysicalItemModel {
           },
         },
       ),
+      quickAccess: new fields.BooleanField({
+        required: false,
+        initial: undefined,
+      }),
     };
 
     delete schema.subType; // Containers lack subtypes unlike most other items
@@ -203,7 +209,7 @@ export class ContainerModel extends PhysicalItemModel {
       if (foundry.utils.isEmpty(source.currency)) delete source.currency;
     }
 
-    if (foundry.utils.isEmpty(source.items)) delete source.items;
+    if (source.quickAccess !== true) delete source.quickAccess;
 
     super.pruneData(source);
   }
@@ -218,6 +224,8 @@ export class ContainerModel extends PhysicalItemModel {
     this.items = new foundry.utils.Collection();
 
     this.currency ??= {};
+
+    this.quickAccess ??= false;
 
     this.weight.value ??= 0;
     this.weight.max ??= null;

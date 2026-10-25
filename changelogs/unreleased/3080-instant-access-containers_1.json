@@ -1,0 +1,5 @@
+{
+  "issue": "3080",
+  "type": "Changelog",
+  "message": "Containers can now be marked as quick access, allowing for example arrows to be used directly from them."
+}
