@@ -1,8 +1,9 @@
 .pf1.application.content-source-editor {
   min-width: 580px;
-  min-height: 320px;
 
   :where(.window-content) {
+    gap: 0;
+
     > section {
       display: flex;
       flex-flow: column nowrap;
@@ -72,8 +73,7 @@
         a.control {
           pointer-events: all;
           flex: 0 1.25rem;
-          font-size: var(--font-size-18);
-          height: initial;
+          font-size: var(--font-size-16);
           background: initial;
 
           &:hover {
@@ -150,6 +150,7 @@
     }
 
     .tab {
+      padding: 3px;
       gap: 3px; /* Undo standard form's massive gap */
       overflow: hidden auto;
     }
@@ -203,6 +204,14 @@ aside[role="tooltip"].pf1.source {
         --invalid-color: darkred;
         --indeterminate-color: brown;
       }
+    }
+  }
+}
+
+@supports (flex-wrap: balance) {
+  .pf1.application.content-source-editor :where(.window-content) {
+    header nav {
+      flex-wrap: balance;
     }
   }
 }

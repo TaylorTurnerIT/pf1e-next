@@ -13,7 +13,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
-    classes: ["pf1", "content-source-editor", "standard-form"],
+    classes: ["pf1", "content-source-editor"],
     dragDrop: [{ dragSelector: "nav.tabs .source" }],
     position: {
       width: 600,
@@ -23,6 +23,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       resizable: true,
       minimizable: false,
       icon: "fa-solid fa-bookmark",
+      contentClasses: ["standard-form"],
     },
     form: {
       handler: this._onFormSubmit,
@@ -132,10 +133,20 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       sources[0].cssClass = "active";
     }
 
+    if (canAdd && sources.some((src) => this._isEmptySource(src))) {
+      canAdd = false;
+    }
+
     context.sources = sources;
     context.canAdd = canAdd && context.editable;
 
     return context;
+  }
+
+  _isEmptySource(src) {
+    if (src.id) return false;
+    if (src.title) return false;
+    return true;
   }
 
   /**
@@ -294,6 +305,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
               const source = pf1.registry.sources.get(value);
               if (source) valid = true;
               else {
+                valid = false;
                 console.warn(`Source ID "${value}" was not found from source registry.`);
                 message = "PF1.ContentSource.Errors.InvalidSource";
               }
