@@ -3,7 +3,7 @@
 }
 
 .pf1.application.standard-form {
-  gap: none; /* Otherwise adds excessive spacing between app header and the content */
+  gap: 0; /* Otherwise adds excessive spacing between app header and the content */
 }
 
 .pf1.application.standard-form :where(.window-content),

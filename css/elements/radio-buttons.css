@@ -19,7 +19,6 @@
         }
 
         &:disabled + label {
-          color: var(--color-text-subtle);
           cursor: initial;
         }
       }

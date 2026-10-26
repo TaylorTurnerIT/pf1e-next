@@ -7,7 +7,7 @@
       {{/each}}
     </ul>
     <div class="controls">
-      <a class="trait-selector" data-action="editTraits" data-title="PF1.WeaponGroups" data-for="system.weaponGroups" data-options="weaponGroups"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="trait-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.WeaponGroups" data-for="system.weaponGroups" data-options="weaponGroups"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 </div>

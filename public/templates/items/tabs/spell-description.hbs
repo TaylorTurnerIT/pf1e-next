@@ -7,7 +7,7 @@
       <span>{{localize "PF1.Description"}}</span>
       <div class="icons"></div>
       <div class="controls">
-        <a class="html-editor control" data-action="editText" data-path="system.description.value"
+        <a class="html-editor control {{#unless @root.editable}}disabled{{/unless}}" data-action="editText" data-path="system.description.value"
           data-tooltip="PF1.Edit.Verb" data-title="PF1.Identified.Description">
           <i class="fa-solid fa-edit fa-fw" inert></i>
         </a>

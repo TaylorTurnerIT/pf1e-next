@@ -8,7 +8,7 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="resistance-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editResistances" data-for="system.eres" data-options="eres"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="resistance-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editResistances" data-for="system.eres" data-options="eres"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
 
@@ -22,7 +22,7 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="resistance-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editResistances" data-for="system.dr" data-options="dr"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="resistance-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editResistances" data-for="system.dr" data-options="dr"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
 
@@ -36,7 +36,7 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.DamImm" data-for="system.di" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.DamImm" data-for="system.di" data-options="damageTypes" data-resist="true"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
 
@@ -50,7 +50,7 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.DamVuln" data-for="system.dv" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.DamVuln" data-for="system.dv" data-options="damageTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>
 
@@ -64,6 +64,6 @@
     </ul>
   </div>
   <div class="controls">
-    <a class="trait-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.ConImm" data-for="system.ci" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+    <a class="trait-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editTraits" data-title="PF1.ConImm" data-for="system.ci" data-options="conditionTypes"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </li>

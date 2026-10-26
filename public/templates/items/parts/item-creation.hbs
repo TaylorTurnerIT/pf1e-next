@@ -7,12 +7,10 @@
     </div>
 
     <div class="controls">
-      {{#if @root.editable}}
-      <a class="html-editor control" data-action="editCreation" data-path="system.creation.description"
+      <a class="html-editor control {{#unless @root.editable}}disabled{{/unless}}" data-action="editCreation" data-path="system.creation.description"
         data-tooltip="PF1.Edit.Verb" data-title="PF1.ItemCreation.Title">
         <i class="fa-solid fa-edit fa-fw" inert></i>
       </a>
-      {{/if}}
     </div>
   </h3>
 

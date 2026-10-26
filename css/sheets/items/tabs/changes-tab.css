@@ -145,5 +145,9 @@
     display: flex;
     flex-flow: row nowrap;
     gap: 1em;
+
+    a.disabled {
+      color: var(--color-text-subtle);
+    }
   }
 }

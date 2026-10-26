@@ -9,9 +9,7 @@
           <span>{{localize "PF1.Unidentified.Description"}}</span>
           <div class="icons"></div>
           <div class="controls">
-            {{#if @root.editable}}
-            <a class="html-editor control" data-action="editText" data-path="system.description.unidentified" data-tooltip="PF1.Edit.Verb" data-title="PF1.Unidentified.Description"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-            {{/if}}
+            <a class="html-editor control {{#unless @root.editable}}disabled{{/unless}}" data-action="editText" data-path="system.description.unidentified" data-tooltip="PF1.Edit.Verb" data-title="PF1.Unidentified.Description"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           </div>
         </h3>
         {{/if}}
@@ -29,9 +27,7 @@
             {{#if (not @root.isIdentified)}} <i class="header-icon unidentified fa-solid fa-eye-slash" data-tooltip="PF1.Hidden"></i>{{/if}}
           </div>
           <div class="controls">
-            {{#if @root.editable}}
-            <a class="html-editor control" data-action="editText" data-path="system.description.value" data-tooltip="PF1.Edit.Verb" data-title="PF1.Identified.Description"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-            {{/if}}
+            <a class="html-editor control {{#unless @root.editable}}disabled{{/unless}}" data-action="editText" data-path="system.description.value" data-tooltip="PF1.Edit.Verb" data-title="PF1.Identified.Description"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           </div>
         </h3>
         {{/if}}

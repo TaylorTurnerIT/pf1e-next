@@ -2,7 +2,7 @@
   <li class="item-list-header">
     <h3>{{localize "PF1.Notes"}}</h3>
     <div class="controls">
-      <a class="add-entry" data-action="addCardNote">
+      <a class="add-entry {{#unless @root.editable}}disabled{{/unless}}" data-action="addCardNote">
         <i class="fa-solid fa-plus fa-fw" inert></i>
         {{localize "PF1.AddNote"}}
       </a>

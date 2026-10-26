@@ -2679,7 +2679,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const content = document.createElement("div");
     content.innerHTML = await foundry.applications.handlebars.renderTemplate(
       "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
-      { changeId },
+      { changeId, editable: this.isSafeEditable },
     );
 
     //  Map to sheet actions
@@ -2716,8 +2716,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static _onEditChange(event, target) {
     event.preventDefault();
-
-    if (!this.isSafeEditable) return;
 
     const el = event.target;
     const changeId = el.closest("[data-change-id]").dataset.changeId;

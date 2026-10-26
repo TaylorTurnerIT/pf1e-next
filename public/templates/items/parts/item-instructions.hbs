@@ -11,9 +11,7 @@
   {{/if}}
 
   <div class="controls">
-    {{#if @root.editable}}
-    <a class="html-editor control" data-action="editText" data-path="system.description.instructions" data-tooltip="PF1.Edit.Verb" data-title="PF1.Instructions.Label"><i class="fa-solid fa-edit fa-fw" inert></i></a>
-    {{/if}}
+    <a class="html-editor control {{#unless @root.editable}}disabled{{/unless}}" data-action="editText" data-path="system.description.instructions" data-tooltip="PF1.Edit.Verb" data-title="PF1.Instructions.Label"><i class="fa-solid fa-edit fa-fw" inert></i></a>
   </div>
 </fieldset>
 {{/if}}

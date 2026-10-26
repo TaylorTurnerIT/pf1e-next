@@ -4,7 +4,7 @@
       <h3>{{localize "PF1.Modification.many"}}</h3>
     </div>
     <div class="item-controls">
-      <a class="add-entry" data-action="createModification" data-tooltip="PF1.Add">
+      <a class="add-entry {{#unless @root.editable}}disabled{{/unless}}" data-action="createModification" data-tooltip="PF1.Add">
         <i class="fa-solid fa-plus fa-fw" inert></i>
       </a>
     </div>
@@ -36,7 +36,7 @@
         <a class="edit-entry" data-action="editModification" data-modification-id="{{key}}" data-tooltip="PF1.Edit.Verb">
           <i class="fa-solid fa-edit fa-fw" inert></i>
         </a>
-        <a class="delete-entry" data-action="deleteModification" data-modification-id="{{key}}" data-tooltip="PF1.Delete.Verb">
+        <a class="delete-entry {{#unless @root.editable}}disabled{{/unless}}" data-action="deleteModification" data-modification-id="{{key}}" data-tooltip="PF1.Delete.Verb">
           <i class="fa-solid fa-trash-can fa-fw" inert></i>
         </a>
       </div>

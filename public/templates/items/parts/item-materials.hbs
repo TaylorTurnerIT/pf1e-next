@@ -42,7 +42,7 @@
     </ul>
 
     <div class="controls">
-      <a class="material-selector" data-action="editMaterial" data-for="{{reference}}" data-tooltip="PF1.Application.MaterialSelector.Label"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      <a class="material-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editMaterial" data-for="{{reference}}" data-tooltip="PF1.Application.MaterialSelector.Label"><i class="fa-solid fa-edit fa-fw" inert></i></a>
     </div>
   </div>
 </div>

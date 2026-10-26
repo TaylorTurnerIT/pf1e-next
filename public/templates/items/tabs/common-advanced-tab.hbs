@@ -42,7 +42,7 @@
     <div class="form-group">
       <div class="form-fields boolean-flags">
         <div class="data-selector">
-          <a class="entry-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editSet"
+          <a class="entry-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editSet"
             data-for="system.flags.boolean" data-choices="system.flags.boolean"
             data-title="PF1.FlagsBoolean"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           <label>{{localize "PF1.FlagsBoolean"}}</label>
@@ -60,7 +60,7 @@
     <div class="form-group">
       <div class="form-fields dictionary-flags">
         <div class="data-selector">
-          <a class="entry-selector {{#unless @root.edit}}disabled{{/unless}}" data-action="editMap" data-for="system.flags.dictionary"
+          <a class="entry-selector {{#unless @root.editable}}disabled{{/unless}}" data-action="editMap" data-for="system.flags.dictionary"
             data-fields="PF1.Name;PF1.Value" data-title="PF1.FlagsDictionary"><i class="fa-solid fa-edit fa-fw" inert></i></a>
           <label>{{localize "PF1.FlagsDictionary"}}</label>
         </div>
@@ -96,7 +96,7 @@
         {{localize "PF1.ScriptCall.many"}}
       </span>
 
-      <a class="action script-create {{#unless @root.edit}}disabled{{/unless}}" data-action="createScriptCall" data-tooltip="PF1.ScriptCall.Control.Create">
+      <a class="action script-create {{#unless @root.editable}}disabled{{/unless}}" data-action="createScriptCall" data-tooltip="PF1.ScriptCall.Control.Create">
         <i class="fa-solid fa-plus" inert></i>
       </a>
     </h3>
@@ -140,7 +140,7 @@
           <div class="item-detail item-hidden">
             <a class="item-control item-hide">
             <span class='hidden-icon'>
-              <a class="toggle-hidden" data-action="hideScriptCall">
+              <a class="toggle-hidden {{#unless @root.editable}}disabled{{/unless}}" data-action="hideScriptCall">
                 <i class="fa-solid {{#if hidden}}fa-check is-visible{{else}}fa-times is-hidden{{/if}} fa-fw" inert></i>
               </a>
             </span>
