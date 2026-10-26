@@ -67,7 +67,16 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return options;
   }
 
-  /* -------------------------------------------- */
+  /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  _getFrameButtons(options) {
+    const buttons = super._getFrameButtons(options);
+
+    return buttons.filter((button) => !["importDocument"].includes(button.action));
+  }
 
   /**
    * @type {pf1.documents.ActorPF}
@@ -76,16 +85,12 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     return this.item.actor;
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @type {pf1.documents.ItemPF}
    */
   get item() {
     return this.document;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @override
@@ -98,8 +103,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     if (this.actor) title += " – " + this.actor.name;
     return title;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * @override
@@ -168,8 +171,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       ),
     };
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Open Documentation
@@ -244,8 +245,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     });
   }
 
-  /* -------------------------------------------- */
-
   /**
    * Validate input formula for basic errors.
    *
@@ -282,8 +281,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
       }
     }
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Test if this Change is in its declared parent.
@@ -378,8 +375,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     ui.notifications.info("DOCUMENT.IdCopiedClipboard", { format: { label, type, id } });
   }
 
-  /* -------------------------------------------- */
-
   /**
    * @param {object} options - Application options
    * @param {pf1.models.components.Change} options.change - Change to modify
@@ -401,8 +396,6 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
     app.render({ focus: true, force: true });
     return app.promise;
   }
-
-  /* -------------------------------------------- */
 
   /**
    * Update the object with the new change data from the form.
