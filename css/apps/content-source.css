@@ -72,7 +72,9 @@
         a.control {
           pointer-events: all;
           flex: 0 1.25rem;
-          font-size: var(--font-size-16);
+          font-size: var(--font-size-18);
+          height: initial;
+          background: initial;
 
           &:hover {
             text-shadow: 0 0 10px red;

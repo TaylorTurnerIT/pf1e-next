@@ -13,6 +13,7 @@
         font: var(--modesto);
         font-size: var(--font-size-20);
         color: var(--color-text-primary);
+        background: var(--pf1-nav-item-bg);
 
         line-height: var(--pf1-nav-height);
         height: var(--pf1-nav-height);
@@ -43,6 +44,7 @@
         display: block;
         flex: 1;
         color: var(--color-text-primary);
+        background: var(--pf1-nav-item-bg);
         border-top-left-radius: var(--pf1-border-radius);
         border-top-right-radius: var(--pf1-border-radius);
         text-decoration: none;
@@ -70,13 +72,14 @@
 
 @scope (.theme-dark) to (.themed) {
   .pf1,
+  .pf1.application,
   :scope.pf1 {
     :where(.window-content) {
-      nav.tabs {
-        background: transparent;
+      nav.tabs a {
+        border: 1px solid var(--pf1-border-color);
 
-        a {
-          border: 1px solid var(--pf1-border-color);
+        &:not(.control, .active):hover {
+          background: var(--pf1-background-fade-20);
         }
       }
     }

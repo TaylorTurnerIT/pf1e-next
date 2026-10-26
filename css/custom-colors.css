@@ -145,6 +145,7 @@
     --pf1-filter-hover-border: var(--pf1-rust);
 
     --pf1-nav-bg: var(--table-header-bg-color);
+    --pf1-nav-item-bg: #433744;
     --pf1-control-color: var(--pf1-text-link);
 
     --pf1-item-list-bg: rgba(175, 175, 175, 0.1);
@@ -170,6 +171,7 @@
     --pf1-border-color: var(--pf1-beige);
 
     --pf1-nav-bg: rgba(155, 155, 155, 0.3);
+    --pf1-nav-item-bg: rgba(155, 155, 155, 0.3);
 
     --pf1-text-link: saddlebrown;
     --color-text-accent: saddlebrown;
