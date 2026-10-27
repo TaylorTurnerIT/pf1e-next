@@ -491,6 +491,11 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     return this.cantrips.limited === false;
   }
 
+  get actor() {
+    const item = this.parent;
+    return item.actor;
+  }
+
   /**
    * Retrieve associated spell items
    *
@@ -498,7 +503,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get items() {
     const profileId = this.identifier;
-    return this.parent.parent?.itemTypes.spell.filter((s) => s.system.profile === profileId) ?? [];
+    return this.actor?.itemTypes.spell.filter((s) => s.system.profile === profileId) ?? [];
   }
 
   /** @override */
@@ -508,7 +513,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
   /** @inheritDoc */
   _prepareDependentData() {
-    const actor = this.parent.parent; // traverse to type model and to actor
+    const actor = this.actor;
 
     let classLevel = 0;
 
@@ -536,7 +541,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    * @returns {void}
    */
   finalizeData(rollData) {
-    const actor = this.parent.parent; // traverse to type model and to actor
+    const actor = this.actor;
 
     const { isSpontaneous, isPrepared } = this;
 
@@ -997,7 +1002,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     const levelData = this.levels[level];
     if (!levelData) return;
 
-    const actor = this.parent.parent; // traverse to type model and to actor
+    const actor = this.actor;
 
     const ability = actor?.system.abilities[this.ability] ?? { total: 10, mod: 0 };
     const maxLevelByAblScore = ability.total - 10;

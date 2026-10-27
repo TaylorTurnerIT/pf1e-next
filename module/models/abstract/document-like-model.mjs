@@ -62,8 +62,6 @@ export class DocumentLikeModel extends PreparedModel {
    * @type {pf1.documents.ItemPF | pf1.documents.ActorPF | void}
    */
   get document() {
-    const parent = this.parent;
-    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
-    return parent;
+    return this.getNearestDocument();
   }
 }

@@ -60,8 +60,6 @@ export class ContextNote extends foundry.abstract.DataModel {
    * @type {pf1.documents.ItemPF | void}
    */
   get document() {
-    const parent = this.parent;
-    if (parent instanceof foundry.abstract.TypeDataModel) return parent.parent;
-    return parent;
+    return this.getNearestDocument();
   }
 }
