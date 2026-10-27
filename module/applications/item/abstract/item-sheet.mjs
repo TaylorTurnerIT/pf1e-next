@@ -106,6 +106,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
       // Active EFfects
       editActiveEffect: this.#onEditActiveEffect,
+      editActiveEffectContext: { handler: this.#onEditActiveEffect, buttons: [2] },
       createActiveEffect: this.#onCreateActiveEffect,
       deleteActiveEffect: this.#onDeleteActiveEffect,
 

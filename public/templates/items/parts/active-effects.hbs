@@ -22,10 +22,12 @@
     </li>
 
     {{#each activeEffects}}
-    <li class="active-effect draggable" data-effect-id="{{id}}" >
+    <li class="active-effect draggable" data-effect-id="{{id}}">
       <img src="{{img}}">
 
-      <label class="name">{{name}}</label>
+      <label class="name" data-action="editActiveEffectContext">
+        {{name}}
+      </label>
 
       <span class="enabled">
         {{#if disabled}}
