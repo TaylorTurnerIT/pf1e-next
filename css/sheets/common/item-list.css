@@ -378,7 +378,7 @@
         overflow-x: hidden;
         white-space: nowrap;
 
-        color: var(--color-text-subtle); /* FIXME: Too dim, but alternatives are too dark */
+        color: var(--pf1-control-color);
 
         a {
           flex: 0 0 16px;

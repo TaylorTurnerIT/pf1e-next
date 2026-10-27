@@ -91,7 +91,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
     if (this.actor.itemTypes.class.length === 0) {
       const dataFilters = `classType=base${this.actor.type === "npc" ? ",npc,racial" : ""}`;
       context.labels.firstClass = _loc("PF1.Charactermancer.FirstClass.Label", {
-        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i> ${_loc(
+        browser: `<a data-action="browse" data-category="classes" data-filters="${dataFilters}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-search"></i> ${_loc(
           "PF1.Charactermancer.FirstClass.Compendium",
         )}</a>`,
         create: '<i class="fa-solid fa-plus"></i>',

@@ -3448,7 +3448,7 @@
         },
         "OtherCommonButtons": {
           "Title": "Other common buttons",
-          "Content": "Also keep an eye for the following buttons, since they all share common <em>item</em> (race, class, weapon, feat, class ability...) functionality across the sheet. If you are not a GM you won't be able see these icons in <strong>this specific sheet</strong>.<br><ul class='pf1-tour'><li><i class='fa-solid fa-folder-plus'></i> Search for an <em>item</em> in the <code>CompendiumBrowser</code>.</li><li><i class='fa-solid fa-edit'></i> Edit an <em>item</em>.</li><li><i class='fa-solid fa-trash'></i> Delete an <em>item</em>.</li><li><i class='fa-solid fa-copy'></i> Clone the <em>item</em>.</li><li><i class='fa-solid fa-plus'></i> Add an <em>item</em> from scratch.</li></ul>"
+          "Content": "Also keep an eye for the following buttons, since they all share common <em>item</em> (race, class, weapon, feat, class ability...) functionality across the sheet. If you are not a GM you won't be able see these icons in <strong>this specific sheet</strong>.<br><ul class='pf1-tour'><li><i class='fa-solid fa-search'></i> Search for an <em>item</em> in the <code>CompendiumBrowser</code>.</li><li><i class='fa-solid fa-edit'></i> Edit an <em>item</em>.</li><li><i class='fa-solid fa-trash'></i> Delete an <em>item</em>.</li><li><i class='fa-solid fa-copy'></i> Clone the <em>item</em>.</li><li><i class='fa-solid fa-plus'></i> Add an <em>item</em> from scratch.</li></ul>"
         },
         "SheetTabs": {
           "Title": "Sheet tabs",
@@ -3468,7 +3468,7 @@
         },
         "Race": {
           "Title": "Race",
-          "Content": "Here's the display of the race.<br>When the actor doesn't have a race yet you'll be able to select one from the <code>CompendiumBrowser</code> by clicking on <i class='fa-solid fa-folder-plus'></i> or create a custom one by clicking <i class='fa-solid fa-plus'></i>.<br><br>Additionally you can edit the race and add the missing bits if needed (such as Human's +2 to any ability score) by clicking on <i class='fa-solid fa-edit'></i> or delete it by clicking on <i class='fa-solid fa-trash'></i>."
+          "Content": "Here's the display of the race.<br>When the actor doesn't have a race yet you'll be able to select one from the <code>CompendiumBrowser</code> by clicking on <i class='fa-solid fa-search'></i> or create a custom one by clicking <i class='fa-solid fa-plus'></i>.<br><br>Additionally you can edit the race and add the missing bits if needed (such as Human's +2 to any ability score) by clicking on <i class='fa-solid fa-edit'></i> or delete it by clicking on <i class='fa-solid fa-trash'></i>."
         },
         "HitPointsAndSpeed": {
           "Title": "Hit Points and Speed",
@@ -3480,7 +3480,7 @@
         },
         "Classes": {
           "Title": "Classes",
-          "Content": "In the same way as Race you can click on <i class='fa-solid fa-folder-plus'></i> to add a class from the <code>CompendiumBrowser</code>, click on <i class='fa-solid fa-edit'></i> to edit the class or delete it by clicking on <i class='fa-solid fa-trash'></i>.<br><br>Whenever a class is added or an existing class is leveled up, a Wizard Level Up dialog will pop up to help you configure the changes.<br><br>Additionally you can clone an existing class by clicking on <i class='fa-solid fa-copy'></i>."
+          "Content": "In the same way as Race you can click on <i class='fa-solid fa-search'></i> to add a class from the <code>CompendiumBrowser</code>, click on <i class='fa-solid fa-edit'></i> to edit the class or delete it by clicking on <i class='fa-solid fa-trash'></i>.<br><br>Whenever a class is added or an existing class is leveled up, a Wizard Level Up dialog will pop up to help you configure the changes.<br><br>Additionally you can clone an existing class by clicking on <i class='fa-solid fa-copy'></i>."
         },
         "AttributesTab": {
           "Title": "Attributes tab",
@@ -3508,7 +3508,7 @@
         },
         "InventoryTab": {
           "Title": "Inventory tab",
-          "Content": "Here you'll be able to see all the items you have in your inventory.<br>Same as with the <em>Combat tab</em> the entries are grouped by type.<br><br>You can add items from the <em>Compendium Browser</em> by clicking on <i class='fa-solid fa-folder-plus'></i>.<br>You also have the <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options."
+          "Content": "Here you'll be able to see all the items you have in your inventory.<br>Same as with the <em>Combat tab</em> the entries are grouped by type.<br><br>You can add items from the <em>Compendium Browser</em> by clicking on <i class='fa-solid fa-search'></i>.<br>You also have the <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options."
         },
         "ItemsDetails": {
           "Title": "Item details and options",
@@ -3516,7 +3516,7 @@
         },
         "FeaturesTab": {
           "Title": "Feats & Class Abilities tab",
-          "Content": "Everything related to feats or abilities granted by class, race die or other effects can be found here.<br><br>As before, you'll find the filter on top as well as the <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options.<br><br>You can also hover the icons for information."
+          "Content": "Everything related to feats or abilities granted by class, race die or other effects can be found here.<br><br>As before, you'll find the filter on top as well as the <i class='fa-solid fa-search'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options.<br><br>You can also hover the icons for information."
         },
         "Charges": {
           "Title": "Charges",
@@ -3536,7 +3536,7 @@
         },
         "BuffsTab": {
           "Title": "Buffs & Conditons tab",
-          "Content": "All the conditions and buffs can be found here.<br>Once a buff is added you'll see <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options. You can also create one with the <i class='fa-solid fa-folder-plus'></i> and <i class='fa-solid fa-plus'></i> options.<br><br>Most of the Pathfinder 1e conditions are displayed above, if not you can search for them in the <em>Compendium Browser</em>."
+          "Content": "All the conditions and buffs can be found here.<br>Once a buff is added you'll see <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options. You can also create one with the <i class='fa-solid fa-search'></i> and <i class='fa-solid fa-plus'></i> options.<br><br>Most of the Pathfinder 1e conditions are displayed above, if not you can search for them in the <em>Compendium Browser</em>."
         },
         "ConditionDuration": {
           "Title": "Condition duration",
@@ -3544,7 +3544,7 @@
         },
         "SpellsTab": {
           "Title": "Spells tab",
-          "Content": "If your class is a caster or you have configured Spell-like abilities they will be shown here.<br>As usual you can find the <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options."
+          "Content": "If your class is a caster or you have configured Spell-like abilities they will be shown here.<br>As usual you can find the <i class='fa-solid fa-search'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> and <i class='fa-solid fa-copy'></i> options."
         },
         "SpellcastingTab": {
           "Title": "Spellcasting Profiles",
