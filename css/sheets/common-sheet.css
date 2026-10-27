@@ -3,14 +3,6 @@
  */
 
 .pf1.sheet {
-  .lockable {
-    &.hide-contents {
-      > * {
-        display: none;
-      }
-    }
-  }
-
   .temporary-functions {
     margin: 0.5rem 20%;
     justify-items: center;

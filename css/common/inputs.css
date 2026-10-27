@@ -12,18 +12,6 @@
 .pf1.application :where(.window-content) {
   --pf1-input-disabled-bg: rgba(0, 0, 0, 0.05);
 
-  :is(h1, h3) input[type="text"],
-  :is(input[type="text"], input[type="number"]).blended {
-    --input-background-color: transparent;
-    border: 1px solid transparent;
-    &:hover,
-    &:focus {
-      &:not(:disabled) {
-        border: 1px solid #111;
-      }
-    }
-  }
-
   select {
     padding: 0;
     line-height: 1.5;
@@ -108,13 +96,29 @@
 
       color: var(--color-text-primary);
       --input-background-color: var(--pf1-input-disabled-bg);
+
+      &.blended {
+        --input-background-color: transparent;
+      }
     }
   }
 
-  color-picker input,
-  file-picker input {
-    /* fix foundry styling */
+  :is(h1, h3) input[type="text"],
+  :is(input[type="text"], input[type="number"]).blended {
+    --input-background-color: transparent;
+    border: 1px solid transparent;
+    &:hover,
+    &:focus {
+      &:not(:disabled) {
+        border: 1px solid #111;
+      }
+    }
+  }
+
+  /* fix foundry styling */
+  :is(color-picker, file-picker) input {
     border: 1px solid var(--input-border-color);
+    background: unset;
   }
 
   /* Prevent read-only input reacting as if it was editable */
@@ -174,12 +178,6 @@
         border-radius: 3px;
       }
     }
-  }
-
-  color-picker,
-  file-picker {
-    /* fix foundry styling */
-    background: unset;
   }
 
   label[for] {
