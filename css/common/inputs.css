@@ -141,8 +141,22 @@
     }
   }
 
+  /* consistent styling with other inputs */
   input[type="url"] {
     background: var(--input-background-color);
+    box-shadow: var(--input-box-shadow);
+    border: 1px solid var(--input-border-color);
+    border-radius: 4px;
+    outline: 1px solid transparent;
+
+    &:focus {
+      --input-border-color: var(--color-warm-2);
+      --input-box-shadow: 0 0 8px var(--input-border-color);
+      --input-focus-outline-color: var(--input-border-color);
+      outline: 2px solid var(--input-focus-outline-color);
+      outline-offset: -2px;
+    }
+
     &::placeholder {
       color: var(--color-text-subtle);
     }
