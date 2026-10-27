@@ -3246,7 +3246,7 @@
         },
         "Campaign": {
           "Title": "Pathfinder Setup",
-          "PostSetup": "More options and some with greater granulity of control and more detailed descriptions are available via system settings.",
+          "PostSetup": "More options and some with greater granularity of control and more detailed descriptions are available via system settings.",
           "Description": "First launch system quick configuration.",
           "Basics": "Basics",
           "Optional": "Optional Rules",
@@ -3748,7 +3748,7 @@
         "CoinDivisorHint": "How many coins weigh 1 lbs. Set to zero (0) to disable coin weight. Default is 50.",
         "SpellPointCost": "Spell point default cost",
         "SpellPointCostHint": "Default cost spell point using spells use if not configured per spell.",
-        "EitR": "Elepthant in the Room",
+        "EitR": "Elephant in the Room",
         "EitRHint": "Grants certain feats, Power Attack, Weapon Finesse, and a few others to all characters without needing the feats.",
         "AltReach": "Alternative Reach Rule",
         "AltReachHint": "Hides the outer corners from 10-ft reach measurements",
