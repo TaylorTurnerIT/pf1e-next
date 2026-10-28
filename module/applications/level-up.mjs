@@ -1246,19 +1246,19 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     }
 
     // Apply FCB
-    if (itemData.fc?.[cfg.fcb.choice]) {
-      const key = cfg.fcb.choice;
-      const value = itemData.fc[key]?.value ?? 0;
-      foundry.utils.setProperty(updateData, `fc.${key}.value`, value + 1);
+    const fcbKey = cfg.fcb.choice;
+    if (fcbKey) {
+      const value = itemData.fc?.[fcbKey]?.value ?? 0;
+      foundry.utils.setProperty(updateData, `fc.${fcbKey}.value`, value + 1);
 
       cardData.fc = {
-        type: key,
-        label: `PF1.FavouredClass.${key}.one`,
-        icon: pf1.config.favouredClassBonusIcons[key],
+        type: fcbKey,
+        label: `PF1.FavouredClass.${fcbKey}.one`,
+        icon: pf1.config.favouredClassBonusIcons[fcbKey],
       };
     }
 
-    if (cfg.fcb.choice === "alt" && cfg.fcb.notes?.length && !itemData.fc?.alt?.notes) {
+    if (fcbKey === "alt" && cfg.fcb.notes?.length && !itemData.fc?.alt?.notes) {
       foundry.utils.setProperty(updateData, "fc.alt.notes", cfg.fcb.notes);
     }
 
