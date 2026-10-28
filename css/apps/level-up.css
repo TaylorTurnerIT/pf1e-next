@@ -1,7 +1,6 @@
 .pf1.application.level-up {
-  &:not(.minimized, .minimizing) {
-    min-width: 820px;
-  }
+  min-width: 820px;
+  min-height: 540px;
 
   :where(.window-content) {
     --image-size: 24px;
