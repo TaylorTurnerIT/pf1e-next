@@ -2483,7 +2483,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
    * @returns {number} - The total amount of currency, in copper pieces.
    */
-  getTotalCurrency(options) {
+  getTotalCurrency(options = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#getTotalCurrency() is deprecated in favor of actor.system.getCurrency({pool:\"all\"})", {
       since: "PF1 vNEXT",
       until: "PF1 vNEXT+1",
