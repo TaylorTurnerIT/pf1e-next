@@ -25,8 +25,8 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     },
     dragDrop: [{ dragSelector: null, dropSelector: "form" }],
     position: {
-      width: 450,
-      height: 690,
+      width: 460,
+      height: 840,
     },
   };
 
@@ -42,6 +42,16 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   };
 
   /**
+   * @override
+   * @hidden
+   * @category Foundry API
+   */
+  get title() {
+    if (this.combat?.name) return [super.title, this.combat.name].join(" – ");
+    return super.title;
+  }
+
+  /**
    * Bonus XP granted
    *
    * @type {number}
@@ -53,16 +63,27 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    *
    * @type {ExperienceDistributorActor[]}
    */
-  _actors;
+  #actors;
+  get actors() {
+    return this.#actors;
+  }
+
+  /** @type {pf1.documents.CombatPF} */
+  #combat;
+  get combat() {
+    return this.#combat;
+  }
 
   /**
+   * @param options.combat
    * @param {object} options - App options
    * @param {pf1.documents.ActorPF[]} [options.actors] - Actors in combat
    */
-  constructor({ actors = [], ...options } = {}) {
+  constructor({ actors = [], combat, ...options } = {}) {
     super(options);
 
-    this._actors = actors.map((actor) => this.constructor.getActorData(actor)).filter((o) => !!o);
+    this.#combat = combat;
+    this.#actors = [...new Set(actors)].map((actor) => this.constructor.getActorData(actor)).filter((o) => !!o);
   }
 
   /* -------------------------------------------- */
@@ -96,6 +117,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
         ];
         break;
       case "form":
+        context.combat = this.combat;
         // Add combatants
         context.actors = {
           characters: this.characters,
@@ -103,8 +125,8 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
         };
         // Add labels
         context.xp = {
-          total: this.totalExperience.toLocaleString(),
-          split: this.splitExperience.toLocaleString(),
+          total: pf1.utils.i18n.numberFormat(this.totalExperience),
+          split: pf1.utils.i18n.numberFormat(this.splitExperience),
         };
         context.bonusXP = this._bonusXP;
         break;
@@ -121,7 +143,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @type {ExperienceDistributorActor[]}
    */
   get characters() {
-    return this._actors.filter((o) => !o.isNPC);
+    return this.actors.filter((o) => !o.isNPC);
   }
 
   /* -------------------------------------------- */
@@ -132,7 +154,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @type {ExperienceDistributorActor[]}
    */
   get npcs() {
-    return this._actors.filter((o) => o.isNPC);
+    return this.actors.filter((o) => o.isNPC);
   }
 
   /* -------------------------------------------- */
@@ -154,11 +176,11 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     const actor = await pf1.documents.ActorPF.fromDropData(data);
 
     // Prevent duplicate characters (not NPCs)
-    if (actor.type !== "character" || this._actors.every((o) => o.actor !== actor)) {
+    if (actor.type !== "character" || this.actors.every((o) => o.actor !== actor)) {
       // Add actor to list
       const actorData = this.constructor.getActorData(actor);
       actorData.selected = true;
-      this._actors.push(actorData);
+      this.actors.push(actorData);
 
       this.render({ parts: ["form"] });
     }
@@ -182,7 +204,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     const el = event.target;
 
     if (el.type === "checkbox") {
-      const actor = this._actors.find(({ id }) => id === el.dataset.id);
+      const actor = this.actors.find(({ id }) => id === el.dataset.id);
       if (actor) actor.selected = el.checked;
     }
 
@@ -303,21 +325,23 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
   /**
    * @protected
-   * @param {pf1.documents.ActorPF} actor
+   * @param {pf1.documents.ActorPF<pf1.models.actor.NPCModel>} actor
    * @returns {ExperienceDistributorActor}
    */
   static getActorData(actor) {
     if (!(actor instanceof Actor)) return null;
 
-    const xp = pf1.utils.CR.getXP(actor.getCR?.() ?? 0);
+    const cr = actor.system.getCR?.() ?? 0;
+    const xp = pf1.utils.CR.getXP(cr);
 
     return {
       id: foundry.utils.randomID(16),
       isNPC: actor.type !== "character",
       actor,
       selected: this._shouldActorBeSelected(actor),
+      cr,
       xp,
-      xpLabel: xp.toLocaleString(),
+      xpLabel: pf1.utils.i18n.numberFormat(xp),
     };
   }
 
@@ -350,7 +374,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @returns {ExperienceDistributor} - Application instance
    */
   static fromCombat(combat) {
-    const app = new this({ actors: combat.combatants.map((c) => c.actor) });
+    const app = new this({ actors: combat.combatants.map((c) => c.actor), combat });
 
     if (app.characters.length > 0) {
       app.render({ force: true });

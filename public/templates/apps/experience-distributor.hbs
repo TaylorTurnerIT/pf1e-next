@@ -1,8 +1,19 @@
 <section class="form-body" data-tooltip-class="pf1">
+  <header>
+    {{#if combat}}
+    <span>{{localize "DOCUMENT.Combat"}}</span>
+      {{#if combat.name}}
+      <h2>{{combat.name}}</h2>
+      {{/if}}
+    {{/if}}
+  </header>
+
+  <hr>
+
   <div class="selectors">
     {{!-- PC selector --}}
-    <h3>{{localize "PF1.PCs"}}</h3>
-    <div class="actor-selector character-selector">
+    <fieldset class="actor-selector character-selector">
+    <legend>{{localize "PF1.PCs"}}</legend>
       {{#each actors.characters}}
         <label class="actor" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
@@ -10,11 +21,11 @@
           <input type="checkbox" data-id="{{id}}" {{checked selected}}>
         </label>
       {{/each}}
-    </div>
+    </fieldset>
 
     {{!-- NPC selector --}}
-    <h3>{{localize "PF1.NPCs"}}</h3>
-    <div class="actor-selector npc-selector">
+    <fieldset class="actor-selector npc-selector">
+      <legend>{{localize "PF1.NPCs"}}</legend>
       {{#each actors.npcs}}
         <label class="actor" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
@@ -23,7 +34,7 @@
           <input type="checkbox" data-id="{{id}}" {{checked selected}}>
         </label>
       {{/each}}
-    </div>
+    </fieldset>
   </div>
 
   <div class="footer">
