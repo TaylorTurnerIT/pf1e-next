@@ -1,0 +1,14 @@
+<section class="hardness-details">
+  <label>{{localize "PF1.StackDetails.Base"}}</label>
+  <span class="value">{{base}}</span>
+
+  {{#each parts}}
+    <label>
+      {{localize label}}
+      {{#if detail}}
+        <span class="detail">{{localize detail}}</span>
+      {{/if}}
+    </label>
+    <span class="value {{css}}">{{value}}</span>
+  {{/each}}
+</section>

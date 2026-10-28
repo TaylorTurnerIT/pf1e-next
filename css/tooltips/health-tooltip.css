@@ -1,0 +1,33 @@
+aside[role="tooltip"].pf1 {
+  .health-details,
+  .hardness-details {
+    display: grid;
+    grid-template-columns: 3fr min-content;
+    gap: 0 0.5rem;
+
+    label {
+      text-align: left;
+    }
+
+    .detail {
+      color: var(--color-text-subtle);
+
+      &::before {
+        content: "(";
+      }
+      &::after {
+        content: ")";
+      }
+    }
+
+    .value {
+      text-align: right;
+      color: gold;
+      white-space: nowrap;
+
+      &.disabled {
+        color: var(--color-text-subtle);
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<section class="health-details">
+  <label>{{localize "PF1.StackDetails.Base"}}</label>
+  <span class="value {{#if modifiedBase}}disabled{{/if}}">{{base}}</span>
+
+  {{#if modifiedBase}}
+  <label>{{localize "PF1.StackDetails.Base"}} ({{localize "PF1.Size"}})</label>
+  <span class="value">{{adjustedBase}}</span>
+  {{/if}}
+
+  {{#each parts}}
+    <label>
+      {{localize label}}
+      {{#if detail}}
+        <span class="detail">{{localize detail}}</span>
+      {{/if}}
+    </label>
+    <span class="value {{css}}">{{value}}</span>
+  {{/each}}
+</section>

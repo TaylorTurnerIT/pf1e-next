@@ -3,8 +3,7 @@
     <input {{#if (ne id false)}}id="{{@root.id}}-{{name}}"{{/if}} type="checkbox" name="{{name}}" {{checked value}} {{disabled disabled}}>
   {{else}}
     <input {{#if (ne id false)}}id="{{@root.id}}-{{name}}"{{/if}} data-action="protectedInput" name="{{name}}"
-      class="select-on-click{{#if tooltip}} details-tooltip{{/if}}{{#if isRelative}} relative{{/if}}"
-      {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}
+      class="select-on-click {{#if isRelative}}relative{{/if}}"
       {{#with constraints}}
       min="{{min}}" {{#if step}}step="{{step}}"{{/if}} {{#if max}}max="{{max}}"{{/if}}
       {{/with}}
@@ -28,12 +27,14 @@
 
 {{#*inline "inputGroup"}}
   {{#if isBoolean}}
-    <label class="descriptor checkbox">
+    <label class="descriptor checkbox {{#if tooltip}}details-tooltip{{/if}}"
+      {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}>
       {{> "input" id=false}}
       <span class="label">{{label}}</span>
     </label>
   {{else if isRange}}
-    <div class="descriptor range-value">
+    <div class="descriptor range-value {{#if tooltip}}details-tooltip{{/if}}"
+      {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}>
       <label for="{{@root.id}}-{{current.name}}">{{label}}</label>
       <div class="range">
         {{> "input" current}}
@@ -47,7 +48,8 @@
       {{/if}}
     </div>
   {{else if isNumber}}
-    <div class="descriptor number">
+    <div class="descriptor number {{#if tooltip}}details-tooltip{{/if}}"
+      {{#if tooltip}}data-tooltip-type="{{tooltip}}"{{/if}}>
       <label class="number" for="{{@root.id}}-{{name}}">{{label}}</label>
       {{> "input"}}
       {{#if unit}}

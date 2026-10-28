@@ -22,6 +22,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
         "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
         "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
+        "systems/pf1/templates/tooltips/item-hardness-tooltip.hbs",
       ],
     },
     description: {
@@ -308,6 +309,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
             },
           },
           icon: "fa-regular fa-heart",
+          tooltip: "health",
         },
         // Add hardness
         {
@@ -325,6 +327,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
             step: 1,
           },
           icon: "fa-solid fa-shield-halved",
+          tooltip: "hardness",
         },
       );
     }
@@ -388,7 +391,14 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
       case "unidprice":
         await this._onHoverPriceTooltip(event, content, false);
         break;
+      case "health":
+        await this._onHoverHealthTooltip(event, content);
+        break;
+      case "hardness":
+        await this._onHoverHardnessTooltip(event, content);
+        break;
     }
+
     return content;
   }
 
@@ -476,6 +486,78 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
           base: pf1.utils.currency.format({ [baseUnit]: base }, { html: true }),
           one: pf1.utils.currency.format({ [baseUnit]: one }, { html: true }),
         },
+      },
+    );
+
+    content.push(html);
+  }
+
+  /**
+   * @param {PointerEvent} event
+   * @param content
+   */
+  async _onHoverHealthTooltip(event, content) {
+    const system = this.item.system;
+    const base = system.hp.base;
+    const enh = system.enh ?? system.armor?.enh ?? 0;
+
+    const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
+
+    // Copy of _sizeAdjustedHealth() code
+    const index = pf1.utils.Size.getIndex(system.size || "med") ?? 4;
+    const delta = index - 4;
+    const adjusted = base * 2 ** delta;
+    const sizeBase = Math.max(1, Math.floor(adjusted));
+
+    const parts = [];
+    if (enh) {
+      parts.push({
+        label: "PF1.Enhancement.Label",
+        detail: formatter(enh),
+        value: formatter(enh * pf1.config.itemEnhancementMods.hp),
+      });
+    }
+
+    const html = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/tooltips/item-health-tooltip.hbs",
+      {
+        base,
+        adjustedBase: sizeBase,
+        modifiedBase: base !== sizeBase,
+        enh,
+        parts,
+      },
+    );
+
+    content.push(html);
+  }
+
+  /**
+   * @param {PointerEvent} event
+   * @param {string[]} content
+   */
+  async _onHoverHardnessTooltip(event, content) {
+    const system = this.item.system;
+    const hardness = system.hardness.base;
+    const enh = system.enh ?? system.armor?.enh ?? 0;
+
+    const formatter = new Intl.NumberFormat(undefined, { signDisplay: "always" }).format;
+
+    const parts = [];
+    if (enh) {
+      parts.push({
+        label: "PF1.Enhancement.Label",
+        detail: formatter(enh),
+        value: formatter(enh * pf1.config.itemEnhancementMods.hardness),
+      });
+    }
+
+    const html = await foundry.applications.handlebars.renderTemplate(
+      "systems/pf1/templates/tooltips/item-hardness-tooltip.hbs",
+      {
+        base: hardness,
+        enh,
+        parts,
       },
     );
 
