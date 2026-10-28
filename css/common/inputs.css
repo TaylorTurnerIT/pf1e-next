@@ -248,7 +248,9 @@
   .pf1,
   :scope.pf1 {
     &.application :where(.window-content) {
-      input {
+      input,
+      select,
+      textarea {
         --input-background-color: var(--pf1-bg-dark-0);
       }
 
