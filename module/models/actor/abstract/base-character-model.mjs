@@ -4540,8 +4540,8 @@ export class BaseCharacterModel extends BaseActorModel {
    * @returns {number} - Total currency in category.
    */
   getCurrency({ pool = "normal", inLowestDenomination = true } = {}) {
-    const coins = pool === "normal" ? this.currency : (pool === "weightless" ? this.altCurrency : null);
-    if (!coins) throw new Error("Invalid pool");
+    const coins = pool === "normal" ? this.currency : (["weightless", "all"].includes(pool) ? this.altCurrency : null);
+    if (!coins) throw new Error(`Invalid pool "${pool}"`);
 
     const cc = pf1.config.currency;
 
