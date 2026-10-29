@@ -566,6 +566,12 @@ export class PhysicalItemModel extends ActionItemModel {
     }
   }
 
+  _prepareDependentData() {
+    super._prepareDependentData();
+
+    this.getWeight();
+  }
+
   // ACTIVE STATE MANAGEMENT
 
   /**

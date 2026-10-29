@@ -379,13 +379,6 @@ export class ActorPF extends foundry.documents.Actor {
       writable: false,
     });
 
-    // Prepare item weight data
-    for (const item of /** @type {PhysicalItem[]} */ (this.items)) {
-      if (item.isPhysical) {
-        item.system.getWeight();
-      }
-    }
-
     this.skills.clear();
     for (const skl of this.itemTypes.skill) {
       this.skills.set(skl.system.fullIdentifier, skl);
