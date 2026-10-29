@@ -447,6 +447,8 @@ export class PhysicalItemModel extends ActionItemModel {
   prepareBaseData() {
     super.prepareBaseData();
 
+    this.identified ??= true;
+
     // Set visible name
     if (!this.showIdentified) {
       this.parent.name = this.unidentified?.name || this.parent._source.name;
@@ -461,7 +463,6 @@ export class PhysicalItemModel extends ActionItemModel {
     this.artifact ??= false;
     this.technology ??= false;
     this.cursed ??= false;
-    this.identified ??= true;
 
     this.price.base ??= 0;
     this.price.unit ||= pf1.config.currency.standard;
