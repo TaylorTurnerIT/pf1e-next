@@ -490,7 +490,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       if (!(item instanceof Item)) item = await fromUuid(item.uuid);
 
-      addEntry(makeEntry(item, parent));
+      await addEntry(makeEntry(item, parent));
     };
 
     // We add the supplements gained at this level from the class
