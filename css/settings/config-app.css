@@ -24,7 +24,6 @@
       &[type="checkbox"] {
         background: transparent; /* fix for firefox */
         --checkbox-checked-color: var(--color-warm-2);
-        --checkbox-background-color: green;
       }
       &[type="number"],
       &[type="text"] {

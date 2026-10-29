@@ -149,7 +149,8 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
   _toggleDisabled(disabled) {
     // Disable form
     for (const elem of this.form.elements) {
-      elem.disabled = disabled;
+      if (this.window.content.contains(elem))
+        elem.disabled = disabled;
     }
   }
 }
