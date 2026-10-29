@@ -4148,10 +4148,10 @@ export class BaseCharacterModel extends BaseActorModel {
       if (this._isLite) {
         const userInput = path.replace(/\.total$/, ".value");
         const userValue = foundry.utils.getProperty(actor, userInput);
-        sources.push({ name: baseLabel, value: userValue ?? 10, enabled: true, builtIn: true });
+        sources.push(new pf1.components.SourceInfo(userValue ?? 10, undefined, { name: baseLabel, type: "untyped", enabled: true, builtIn: true }));
       }
       else {
-        sources.push({ name: baseLabel, value: 10, enabled: true, builtIn: true });
+        sources.push(new pf1.components.SourceInfo(10, undefined, { name: baseLabel, type: "untyped", enabled: true, builtIn: true }));
       }
     }
 
