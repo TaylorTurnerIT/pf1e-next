@@ -2,7 +2,6 @@
   > .sidebar {
     --input-height: 1.5em;
 
-    --input-background-color: green;
     --pf1-header-background: var(--pf1-beige);
 
     background-color: var(--pf1-bg-dark-0);
