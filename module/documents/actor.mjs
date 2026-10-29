@@ -787,11 +787,9 @@ export class ActorPF extends foundry.documents.Actor {
       /** @type {Array<pf1.components.SourceInfo>} */
       negative = [];
 
-    const addSource = (ch) => {
-      const targets = ch.getSourceInfoTargets(this);
-      if (!targets?.includes(path)) return false;
-
-      const group = ch.value >= 0 ? positive : negative;
+    const addSource = (/** @type {pf1.models.components.Change} */ ch) => {
+      const isPositive = ch.value >= 0;
+      const group = isPositive ? positive : negative;
 
       // This Change's info entry data
       const newEntry = new pf1.components.SourceInfo(ch.value, ch);
@@ -820,6 +818,7 @@ export class ActorPF extends foundry.documents.Actor {
               const hasSameTarget = infoEntry.change?.target === ch.target;
               return hasSameParent && isEnh && hasSameTarget;
             });
+
             if (oldEntry) {
               doAdd = false;
               if (oldEntry.change?.type === "base") {
@@ -870,7 +869,10 @@ export class ActorPF extends foundry.documents.Actor {
     // TODO: Order changes
     for (const ch of this.changes) {
       if (ch.isEmpty) continue;
-      addSource(ch);
+
+      const targets = ch.getSourceInfoTargets(this);
+      if (targets?.includes(path))
+        addSource(ch);
     }
 
     // Add extra data
