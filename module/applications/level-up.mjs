@@ -146,7 +146,6 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     classes: ["pf1", "level-up"],
     position: {
       width: 820,
-      height: 540,
     },
     window: {
       icon: "fa-solid fa-arrow-up-right-dots",
@@ -174,6 +173,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     },
     summary: {
       template: "systems/pf1/templates/apps/level-up/summary.hbs",
+      scrollable: [".feature-list"],
     },
     health: {
       template: "systems/pf1/templates/apps/level-up/health.hbs",

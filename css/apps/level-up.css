@@ -9,7 +9,6 @@
 
     display: grid;
     grid:
-      "sidebar nav" min-content
       "sidebar main" 1fr
       "footer footer" min-content
       / 16em 2fr;
@@ -21,12 +20,29 @@
       grid-area: footer;
     }
 
-    > .summary {
+    > .main-body {
+      grid-area: main;
+
+      overflow: hidden auto;
+    }
+
+    [data-application-part="summary"] {
       grid-area: sidebar;
 
       display: flex;
       flex-flow: column nowrap;
       gap: 0.3em;
+
+      .features {
+        display: flex;
+        flex-flow: column nowrap;
+        overflow: hidden;
+        flex: 1 1 8em; /* prevents oversizing the whole app */
+
+        > .feature-list {
+          overflow: hidden auto;
+        }
+      }
 
       .inactive {
         opacity: 0.6;
@@ -226,7 +242,6 @@
       display: flex;
       flex-flow: column nowrap;
       gap: 3px;
-      overflow: hidden auto;
 
       .summary label {
         font-weight: bold;
