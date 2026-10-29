@@ -871,8 +871,9 @@ export class ActorPF extends foundry.documents.Actor {
       if (ch.isEmpty) continue;
 
       const targets = ch.getSourceInfoTargets(this);
-      if (targets?.includes(path))
+      if (targets?.includes(path)) {
         addSource(ch);
+      }
     }
 
     // Add extra data
@@ -914,6 +915,8 @@ export class ActorPF extends foundry.documents.Actor {
 
     this.system.getSourceDetails?.(path, sources);
 
+    pf1.utils.changes.sortChanges(this, sources);
+
     // Handle stacking
     const stacking = pf1.config.stackingBonusTypes;
     /** @type {Record<string, pf1.components.SourceInfo>} */
@@ -928,8 +931,6 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Sort and disable entries
     for (const entries of Object.values(typeBonuses)) {
-      pf1.utils.changes.sortChanges(this, entries);
-
       // Build separate lists per target
       // Solves issue of armor disabling shield entries
       const targets = Object.create(null);

@@ -1132,6 +1132,9 @@ export class BaseCharacterModel extends BaseActorModel {
         enh: 0,
         misc: 0,
       },
+      misc: {
+        total: 0,
+      },
     };
 
     this.attributes.init.bonus = 0;
@@ -3732,7 +3735,7 @@ export class BaseCharacterModel extends BaseActorModel {
         }
         break;
       case "ac":
-        result.push("system.attributes.ac.normal.total", "system.attributes.ac.touch.total");
+        result.push("system.attributes.ac.normal.total", "system.attributes.ac.touch.total", "system.ac.misc.total");
 
         switch (type) {
           case "dodge":
@@ -3768,63 +3771,57 @@ export class BaseCharacterModel extends BaseActorModel {
             break;
         }
         break;
-      case "aac": {
-        const targets = ["system.ac.normal.total"];
+      case "aac":
+        result.push("system.ac.normal.total");
         switch (type) {
           case "base":
-            targets.push("system.ac.normal.base");
+            result.push("system.ac.normal.base");
             break;
           case "enh":
-            targets.push("system.ac.normal.enh");
+            result.push("system.ac.normal.enh");
             break;
           case undefined:
-            targets.push("system.ac.normal.base", "system.ac.normal.enh", "system.ac.normal.misc");
+            result.push("system.ac.normal.base", "system.ac.normal.enh", "system.ac.normal.misc");
             break;
           default:
-            targets.push("system.ac.normal.misc");
+            result.push("system.ac.normal.misc");
             break;
         }
-        result.push(...targets);
         break;
-      }
-      case "sac": {
-        const targets = ["system.ac.shield.total"];
+      case "sac":
+        result.push("system.ac.shield.total");
         switch (type) {
           case "base":
-            targets.push("system.ac.shield.base");
+            result.push("system.ac.shield.base");
             break;
           case "enh":
-            targets.push("system.ac.shield.enh");
+            result.push("system.ac.shield.enh");
             break;
           case undefined:
-            targets.push("system.ac.shield.base", "system.ac.shield.enh", "system.ac.shield.misc");
+            result.push("system.ac.shield.base", "system.ac.shield.enh", "system.ac.shield.misc");
             break;
           default:
-            targets.push("system.ac.shield.misc");
+            result.push("system.ac.shield.misc");
             break;
         }
-        result.push(...targets);
         break;
-      }
-      case "nac": {
-        const targets = ["system.ac.natural.total"];
+      case "nac":
+        result.push("system.ac.natural.total");
         switch (type) {
           case "base":
-            targets.push("system.ac.natural.base");
+            result.push("system.ac.natural.base");
             break;
           case "enh":
-            targets.push("system.ac.natural.enh");
+            result.push("system.ac.natural.enh");
             break;
           case undefined:
-            targets.push("system.ac.natural.base", "system.ac.natural.enh", "system.ac.natural.misc");
+            result.push("system.ac.natural.base", "system.ac.natural.enh", "system.ac.natural.misc");
             break;
           default:
-            targets.push("system.ac.natural.misc");
+            result.push("system.ac.natural.misc");
             break;
         }
-        result.push(...targets);
         break;
-      }
       case "tac":
         result.push("system.attributes.ac.touch.total");
         break;
@@ -4145,14 +4142,13 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add base values to certain bonuses
     if (this.constructor.BASE_10_VALUES.has(path)) {
+      let value = 10;
       if (this._isLite) {
         const userInput = path.replace(/\.total$/, ".value");
         const userValue = foundry.utils.getProperty(actor, userInput);
-        sources.push(new pf1.components.SourceInfo(userValue ?? 10, undefined, { name: baseLabel, type: "untyped", enabled: true, builtIn: true }));
+        value = userValue ?? value;
       }
-      else {
-        sources.push(new pf1.components.SourceInfo(10, undefined, { name: baseLabel, type: "untyped", enabled: true, builtIn: true }));
-      }
+      sources.push(new pf1.components.SourceInfo(value, undefined, { name: baseLabel, type: "untyped", target: "ac", enabled: true, builtIn: true }));
     }
 
     const ablModRe = /^system\.abilities\.(?<key>\w+)\.mod$/.exec(path);

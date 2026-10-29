@@ -1216,6 +1216,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
             { path: "@ac.normal.total", value: lazy.rollData.ac?.normal?.total },
             { path: "@ac.shield.total", value: lazy.rollData.ac?.shield?.total },
             { path: "@ac.natural.total", value: lazy.rollData.ac?.natural?.total },
+            { path: "@ac.misc.total", value: lazy.rollData.ac?.misc?.total },
           );
         }
         paths.push(
@@ -1223,52 +1224,42 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           { path: "@shield.type", value: lazy.rollData.shield?.type },
         );
 
-        const common = [],
-          armor = [],
-          shield = [],
-          natural = [];
-
-        const allSources = actor
+        const common = actor
           .getSourceDetails(`system.attributes.ac.${detail}.total`)
-          .sort((a, b) => a.disabled - b.disabled); // Move disabled to the end
-
-        for (const src of allSources) {
-          switch (src.target) {
-            case "aac":
-              armor.push(src);
-              break;
-            case "sac":
-              shield.push(src);
-              break;
-            case "nac":
-              natural.push(src);
-              break;
-            default:
-              common.push(src);
-          }
-        }
-
+          .sort((a, b) => a.disabled - b.disabled || b.builtIn - a.builtIn); // Move disabled to the end, and built-ins to the front
         sources.push({
           sources: common,
         });
 
-        if (armor.length > 0) {
-          sources.push({
-            label: _loc("PF1.AC.Armor.Short"),
-            sources: armor,
-          });
-        }
-        if (shield.length > 0) {
-          sources.push({
-            label: _loc("PF1.AC.Shield.Short"),
-            sources: shield,
-          });
-        }
-        if (natural.length > 0) {
-          sources.push({
-            label: _loc("PF1.AC.Natural.Short"),
-            sources: natural,
-          });
+        if (detail !== "touch") {
+          const armor = actor
+            .getSourceDetails("system.ac.normal.total")
+            .sort((a, b) => a.disabled - b.disabled || b.builtIn - a.builtIn);
+          const shield = actor
+            .getSourceDetails("system.ac.shield.total")
+            .sort((a, b) => a.disabled - b.disabled || b.builtIn - a.builtIn);
+          const natural = actor
+            .getSourceDetails("system.ac.natural.total")
+            .sort((a, b) => a.disabled - b.disabled || b.builtIn - a.builtIn);
+
+          if (armor.length > 0) {
+            sources.push({
+              label: _loc("PF1.AC.Armor.Short"),
+              sources: armor,
+            });
+          }
+          if (shield.length > 0) {
+            sources.push({
+              label: _loc("PF1.AC.Shield.Short"),
+              sources: shield,
+            });
+          }
+          if (natural.length > 0) {
+            sources.push({
+              label: _loc("PF1.AC.Natural.Short"),
+              sources: natural,
+            });
+          }
         }
 
         notes = await getNotes("ac");

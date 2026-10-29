@@ -189,6 +189,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    */
   getChangeTargets(target, type, value) {
     if (!target) throw new Error("No target");
+
     return pf1.utils.changes.getChangeFlat(this.parent, target, type, value);
   }
 

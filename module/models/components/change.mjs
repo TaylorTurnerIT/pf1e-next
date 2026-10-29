@@ -288,13 +288,6 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   getSourceInfoTargets(actor) {
     if (this.isEmpty) return;
 
-    switch (this.target) {
-      case "aac":
-      case "sac":
-      case "nac":
-        return ["system.attributes.ac.normal.total", "system.attributes.ac.flatFooted.total"];
-    }
-
     // Return default targets
     return actor.getChangeTargets(this.target, this.type);
   }
