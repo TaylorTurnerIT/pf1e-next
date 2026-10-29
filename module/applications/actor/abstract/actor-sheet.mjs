@@ -4233,13 +4233,15 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Get currently viewed tab in a group
    *
    * @param {keyof typeof this.constructor.TABS} groupId
-   * @returns {string}
+   * @returns {string | null} - Null if invalid group
    */
   getCurrentTab(groupId) {
     let current = this.tabGroups[groupId];
 
     // Reset current if it it's not found
     const config = this._getTabsConfig(groupId);
+    if (!config) return null;
+
     if (config.tabs.every((t) => t.id !== current)) {
       current = config.initial;
     }
