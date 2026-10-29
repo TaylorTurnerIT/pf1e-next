@@ -1,6 +1,7 @@
 aside[role="tooltip"].pf1.source-breakdown {
   /* Undo Foundry's excessive font styling */
   --font-h4-size: var(--font-size-14);
+  --font-h5-size: var(--font-size-13);
   --font-h4: var(--font-primary);
   --font-h3-size: var(--font-size-16);
 
@@ -35,10 +36,13 @@ aside[role="tooltip"].pf1.source-breakdown {
     &:first-child {
       margin-top: unset;
     }
+    color: var(--color-text-secondary);
   }
 
   > h5 {
     margin: 0.3rem 0 0 0;
+    font-size: var(--font-h5-size);
+    color: var(--color-text-secondary);
   }
 
   > :is(.path, .detail, .type, .value, .unit, .flavor) {
@@ -110,7 +114,7 @@ aside[role="tooltip"].pf1.source-breakdown {
     }
 
     > h4 {
-      margin: 0;
+      margin: 0 0 3px 0;
     }
 
     .content-link,
