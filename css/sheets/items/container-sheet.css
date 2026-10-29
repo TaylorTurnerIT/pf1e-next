@@ -1,16 +1,20 @@
-.pf1.item.sheet {
-  .window-content {
-    .tab {
-      /* Container contents */
-      &.contents {
-        /* Remove excess scrolling */
-        overflow: hidden;
+.pf1.item.sheet :where(.window-content) {
+  .sidebar {
+    .unit {
+      flex: 0;
+    }
+  }
 
-        header {
-          display: flex;
-          flex-flow: column nowrap;
-          gap: 3px;
-        }
+  .tab {
+    /* Container contents */
+    &.contents {
+      /* Remove excess scrolling */
+      overflow: hidden;
+
+      header {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 3px;
       }
     }
   }
