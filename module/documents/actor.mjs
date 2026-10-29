@@ -2691,14 +2691,18 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {boolean} [options.roll=true] - Handle rolls
    */
   async enrichContextNotes(notes, rollData, { roll = true } = {}) {
-    rollData ??= this.getRollData();
+    const lazy = {
+      actor: this,
+      _rolldata: rollData,
+      get rollData() {
+        this._rolldata ??= this.actor.getRollData();
+        return this._rolldata;
+      },
+    };
 
     for (const noteObj of notes) {
-      const _rollData = { ...rollData };
-      if (noteObj.item)
-        _rollData.item = noteObj.item.getRollData()?.item;
-      else
-        _rollData.item = undefined;
+      // TODO: Cache per item roll data
+      const _rollData = noteObj.item?.getRollData() ?? { ...lazy.rollData };
 
       const enriched = noteObj.notes
         .map((note) => CONFIG.ux.TextEditor.enrichHTML(note, { rollData: _rollData, rolls: true, relativeTo: this, evaluate: !roll }));
