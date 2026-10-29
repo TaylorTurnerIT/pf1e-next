@@ -1,7 +1,9 @@
 .chat-message .pf1.defense-card {
   display: flex;
   flex-flow: column;
-  gap: 1px;
+  gap: 3px;
+
+  --input-height: 1.2rem;
 
   .defense {
     display: flex;
@@ -27,11 +29,11 @@
     gap: 2px;
 
     button {
+      flex: 1;
+
       display: flex;
       flex-flow: column nowrap;
       gap: 0;
-
-      height: unset; /* Undo Foundry v13 */
 
       line-height: 1;
       align-items: center;
