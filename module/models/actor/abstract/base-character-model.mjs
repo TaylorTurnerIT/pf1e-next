@@ -2280,14 +2280,14 @@ export class BaseCharacterModel extends BaseActorModel {
             formula: fcb,
             target: "mhp",
             type: "untypedPerm",
-            flavor: _loc("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+            flavor: _loc("PF1.Sources.Class.FCB", { class: source.name }),
             builtIn: true,
           }),
           new pf1.models.components.MetaChange({
             formula: fcb,
             target: "vigor",
             type: "untypedPerm",
-            flavor: _loc("PF1.SourceInfoSkillRank_ClassFC", { className: source.name }),
+            flavor: _loc("PF1.Sources.Class.FCB", { class: source.name }),
             builtIn: true,
           }),
         );
