@@ -1254,7 +1254,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       cardData.fc = {
         type: fcbKey,
-        label: `PF1.FavouredClass.${fcbKey}.one`,
+        label: fcbKey === "none" ? "PF1.None" : `PF1.FavouredClass.${fcbKey}.one`,
         icon: pf1.config.favouredClassBonusIcons[fcbKey],
       };
     }

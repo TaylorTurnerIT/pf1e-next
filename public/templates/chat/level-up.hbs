@@ -38,7 +38,9 @@
     <h2>{{localize "PF1.FavouredClass.Label.one"}}</h2>
 
     <span>
+      {{#if fc.icon}}
       <i class="{{fc.icon}}" inert></i>
+      {{/if}}
       {{localize fc.label}}
     </span>
   </div>
