@@ -56,6 +56,8 @@ export class AmmoSheetPF extends PhysicalItemSheetPF {
 
     context.alignments = this._prepareAlignments();
 
+    context.disabled.masterwork = context.canMasterwork === false || !!context.enh?.bonus;
+
     return context;
   }
 }

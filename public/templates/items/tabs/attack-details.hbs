@@ -45,6 +45,8 @@
   </div>
   {{/unless}}
 
+  {{formGroup fields.masterwork value=system.masterwork disabled=disabled.masterwork label="PF1.Masterwork" localize=true rootId=@root.id}}
+
   <div class="form-group">
     <label>{{localize "PF1.Enhancement.Bonus"}}</label>
     <div class="form-fields">

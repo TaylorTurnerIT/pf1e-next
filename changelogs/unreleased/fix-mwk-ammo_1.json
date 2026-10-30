@@ -1,0 +1,5 @@
+{
+  "issue": "5189",
+  "type": "Changelog",
+  "message": "Masterwork toggle moved from item sheet sidebar to details tab near enhancement bonus. Masterworking is also declared where enhancement bonus is in the sidebarr when appropriate."
+}

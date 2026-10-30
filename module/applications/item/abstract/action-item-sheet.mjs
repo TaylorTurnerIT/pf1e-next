@@ -113,6 +113,8 @@ export class ActionItemSheetPF extends ItemSheetPF {
       effect: _loc("PF1.CardNotes.effect.one"),
     };
 
+    context.disabled.masterwork = context.canMasterwork === false || context.isEnhanced;
+
     return context;
   }
 
@@ -135,18 +137,6 @@ export class ActionItemSheetPF extends ItemSheetPF {
           label: _loc("PF1.Broken"),
           value: system.broken,
           disabled: context.isNaturalAttack,
-        });
-      }
-
-      // Add masterwork flag
-      if ("masterwork" in item.system.schema.fields) {
-        context.sidebarFields.push({
-          sort: 15_000,
-          isBoolean: true,
-          name: "system.masterwork",
-          label: _loc("PF1.Masterwork"),
-          value: system.masterwork,
-          disabled: context.canMasterwork === false || context.isEnhanced,
         });
       }
     }

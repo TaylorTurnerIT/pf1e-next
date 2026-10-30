@@ -1,0 +1,13 @@
+{{#if (and showIdentified (gt enh.total 0))}}
+<label class="enhancement">
+  <span>{{localize "PF1.Enhancement.Label"}}</span>
+  <span class="value">{{numberFormat enh.bonus sign=true}}</span>
+  {{#if enh.virtual}}
+    <span class="value effective">{{numberFormat enh.total sign=true}}</span>
+  {{/if}}
+</label>
+{{else if system.masterwork}}
+<label class="property enhancement">
+  {{localize "PF1.Masterwork"}}
+</label>
+{{/if}}

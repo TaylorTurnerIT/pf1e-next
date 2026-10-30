@@ -20,6 +20,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
         ...super.PARTS.sidebar.templates,
         "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
         "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
+        "systems/pf1/templates/items/parts/item-sidebar-enhancement.hbs",
         "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
         "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
         "systems/pf1/templates/tooltips/item-hardness-tooltip.hbs",
@@ -86,10 +87,9 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     context.isPhysical = true;
     context.canMasterwork = true;
 
-    context.enh = this.item.system.getEnhancement();
-
     const material = pf1.registry.materials.get(system.normalMaterial);
     if (material?.masterwork) context.canMasterwork = false;
+    context.disabled.masterwork = context.canMasterwork === false || context.isEnhanced;
 
     context.isIdentified = item.system.identified !== false;
     if (context.showIdentified) context.showBothDescriptions = true;

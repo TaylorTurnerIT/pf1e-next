@@ -15,15 +15,7 @@
     {{/if}}
   </header>
 
-  {{#if (and showIdentified (gt enh.total 0))}}
-  <label class="property enhancement">
-    <span class="label">{{localize "PF1.Enhancement.Label"}}</span>
-    <span class="value">{{numberFormat enh.bonus sign=true}}</span>
-    {{#if enh.virtual}}
-      <span class="value effective">{{numberFormat enh.total sign=true}}</span>
-    {{/if}}
-  </label>
-  {{/if}}
+  {{> "systems/pf1/templates/items/parts/item-sidebar-enhancement.hbs"}}
 
   <section class="properties">
     {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}

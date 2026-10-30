@@ -53,6 +53,8 @@
   </div>
   {{/unless}}
 
+  {{formGroup fields.masterwork value=system.masterwork disabled=disabled.masterwork label="PF1.Masterwork" localize=true rootId=@root.id}}
+
   {{#if showIdentified}}
   {{!-- Enhancement Bonus --}}
   <div class="form-group" data-tooltip-text="@item.enh : {{system.enh}}">

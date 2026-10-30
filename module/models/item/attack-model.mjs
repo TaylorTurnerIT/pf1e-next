@@ -150,12 +150,13 @@ export class AttackModel extends ActionItemModel {
     this.proficient ??= false;
     this.broken ??= false;
     this.held ??= "1h";
-    this.masterwork ??= false;
     this.enh ??= null;
     this.technology ??= false;
 
-    // Natural attacks can't be masterwork
-    if (!["attack", "item", "misc"].includes(this.subType)) {
+    this.masterwork ??= false;
+    if (this.enh > 0) this.masterwork = true;
+    // Natural attacks and some others can't be masterwork
+    if (!["weapon", "item", "misc"].includes(this.subType)) {
       this.masterwork = false;
     }
 

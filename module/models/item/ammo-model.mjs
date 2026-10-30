@@ -34,6 +34,13 @@ export class AmmoModel extends PhysicalItemModel {
       masterwork: new fields.BooleanField({ ...optional }),
       recoverChance: new fields.NumberField({ min: 0, max: 100, nullable: true, ...optional }),
       ...pf1.models.item.factory.material(),
+      mods: new fields.TypedObjectField(
+        new fields.TypedSchemaField({
+          basic: pf1.models.item.modifications.BasicModification,
+          magic: pf1.models.item.modifications.MagicQuality,
+        }),
+      ),
+
     };
 
     // Ammo does not have charges
@@ -47,9 +54,10 @@ export class AmmoModel extends PhysicalItemModel {
     super.prepareBaseData();
 
     this.abundant ??= false;
-    this.masterwork ??= false;
     this.recoverChance ??= null;
     this.enh ??= null;
+    this.masterwork ??= false;
+    if (this.enh > 0) this.masterwork = true;
   }
 
   /** @inheritDoc */
@@ -89,5 +97,32 @@ export class AmmoModel extends PhysicalItemModel {
     super.getLabels(labels, options);
 
     labels.subType = pf1.config.ammoTypes[this.subType];
+  }
+
+  /** @inheritDoc */
+  getEnhancement() {
+    const enh = this.enh ?? 0;
+
+    const mod = this._getComponentEnhancementMod();
+
+    return {
+      bonus: enh,
+      virtual: mod,
+      total: enh + mod,
+    };
+  }
+
+  /** @inheritDoc */
+  getEnhancementCost(bonus, additive = false) {
+    if (additive) {
+      bonus += this.enh;
+      bonus += this._getComponentEnhancementMod();
+    }
+
+    const enhCosts = pf1.config.itemEnhancement.cost.weapon;
+    const enhTyped = enhCosts[this.subType] ?? enhCosts.default;
+    const enhCost = enhTyped[bonus - 1] ?? 0;
+
+    return Math.floor((enhCost * pf1.config.currency.standardRate) / 50);
   }
 }

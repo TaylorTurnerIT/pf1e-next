@@ -28,7 +28,10 @@ export class AttackSheetPF extends ActionItemSheetPF {
     },
     sidebar: {
       template: "systems/pf1/templates/items/sidebar/attack-sidebar.hbs",
-      templates: [...super.PARTS.sidebar.templates],
+      templates: [
+        ...super.PARTS.sidebar.templates,
+        "systems/pf1/templates/items/parts/item-sidebar-enhancement.hbs",
+      ],
     },
     description: {
       ...super.PARTS.description,
@@ -74,8 +77,6 @@ export class AttackSheetPF extends ActionItemSheetPF {
     const isWeaponLike = system.subType === "weapon";
 
     context.canMasterwork = ["attack", "item", "misc"].includes(system.subType);
-
-    context.enh = this.item.system.getEnhancement();
 
     // Prepare categories for weapons
     if (isWeaponLike) {

@@ -1584,6 +1584,9 @@ export const currency = /** @type {const} */ ({
 export const masterwork = /** @type {const} */ ({
   cost: {
     default: 0,
+    ammo: {
+      default: 300 / 50, // weapon mwk cost per 50
+    },
     weapon: {
       default: 300,
     },

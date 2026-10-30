@@ -291,7 +291,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       config: pf1.config,
       embedded: !!actor, // On actor
       editable: this.isSafeEditable,
-      disabled: false,
       isGM: game.user.isGM,
       labels: item.getLabels({ rollData, isolated }),
       canClassLink: item.system.constructor.metadata?.classAssociation && !!rollData.classes,
@@ -306,7 +305,11 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       tabs: {},
       parts: {},
       showIdentified: this.showIdentified,
-      isEnhanced: system.getEnhancement?.().bonus > 0,
+      enh: system.getEnhancement?.(),
+      get isEnhanced() {
+        return this.enh?.bonus > 0;
+      },
+      disabled: {},
     };
 
     if (this.isFragile) {
@@ -326,8 +329,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     for (const groupId of Object.keys(this.constructor.TABS)) {
       context.tabs[groupId] = this._prepareTabs(groupId);
     }
-
-    context.disabled = !context.editable;
 
     // Currency
     context.labels.standardCurrency = _loc(`PF1.Currency.Abbr.${pf1.config.currency.standard}`);
