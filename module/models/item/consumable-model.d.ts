@@ -10,6 +10,8 @@ declare module "./consumable-model.mjs" {
     constructor: typeof ConsumableModel;
 
     subType: keyof typeof pf1.config.consumableTypes;
+    spellType: keyof typeof pf1.config.spellcasting.kind;
+
     uses: ResourceData;
   }
 }

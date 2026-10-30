@@ -1,0 +1,5 @@
+{
+  "issue": "5190",
+  "type": "Changelog",
+  "message": "Consumables now display spell kind on sidebar below type information."
+}

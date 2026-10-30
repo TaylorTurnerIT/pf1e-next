@@ -4,6 +4,10 @@
 
     {{#if @root.showIdentified}}
     <h4 class="item-subtype">{{labels.subType}}</h4>
+
+    {{#if (and hasSpellType labels.kind)}}
+    <label class="kind">{{labels.kind}}</label>
+    {{/if}}
     {{/if}}
   </header>
 

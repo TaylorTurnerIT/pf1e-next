@@ -79,5 +79,9 @@ export class ConsumableModel extends PhysicalItemModel {
     super.getLabels(labels, options);
 
     labels.subType = pf1.config.consumableTypes[this.subType];
+
+    if (pf1.const.spellLikeConsumables.has(this.subType)) {
+      labels.kind = pf1.config.spellcasting.kind[this.spellType]?.label;
+    }
   }
 }
