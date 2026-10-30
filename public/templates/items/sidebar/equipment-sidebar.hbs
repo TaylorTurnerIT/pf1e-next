@@ -31,7 +31,7 @@
 
   {{> "systems/pf1/templates/items/parts/item-sidebar-aura.hbs"}}
 
-  {{#if (or labels.armor labels.mdex labels.acp)}}
+  {{#if (or labels.armor labels.mdex system.armor.acp)}}
   <div class="details">
     <h5>{{localize "PF1.Details"}}</h5>
     {{#if labels.armor}}
