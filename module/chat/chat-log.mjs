@@ -59,9 +59,10 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         visible: (html) => isOwnedSpellCard(getMessage(html)),
         onClick: (event, html) => {
           const msg = getMessage(html);
+          /** @type {pf1.documents.ItemPF<pf1.models.item.SpellModel>} */
           const item = msg.itemSource;
-          const actor = item?.actor;
-          actor.rollConcentration(item.system.profile, { messageId: msg.id, reference: msg.uuid, event });
+          const profile = item.system.getProfile();
+          profile.system.rollConcentration({ messageId: msg.id, reference: msg.uuid, event });
         },
       },
       {
@@ -71,9 +72,10 @@ export class ChatLogPF1 extends CONFIG.ui.chat {
         visible: (html) => isOwnedSpellCard(getMessage(html)),
         onClick: (event, html) => {
           const msg = getMessage(html);
+          /** @type {pf1.documents.ItemPF<pf1.models.item.SpellModel>} */
           const item = msg.itemSource;
-          const actor = item?.actor;
-          actor.rollCL(item.system.profile, { messageId: msg.id, reference: msg.uuid });
+          const profile = item.system.getProfile();
+          profile.system.rollCasterLevel({ messageId: msg.id, reference: msg.uuid });
         },
       },
       // TODO: Roll ASF option
