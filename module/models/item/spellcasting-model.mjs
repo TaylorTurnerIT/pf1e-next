@@ -686,6 +686,13 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       levelData.casts.base = castsPerDay;
       levelData.casts.max = castsPerDay;
 
+      // Limited cantrips
+      if (level === 0 && this.cantrips.limited && !Number.isFinite(levelData.casts.max)) {
+        castsPerDay = preparedForLevels[level];
+        levelData.casts.max = castsPerDay;
+        levelData.casts.base = castsPerDay;
+      }
+
       // Infinite casts, not much else to it
       if (castsPerDay === Infinity) {
         levelData.casts.max = Infinity;
