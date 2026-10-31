@@ -5,6 +5,9 @@ import { DragDrop } from "@app/mixins/drag-drop.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/**
+ * Experience Distributor
+ */
 export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(NoAutocomplete(ApplicationV2))) {
   static PRELOAD = false;
 
@@ -63,9 +66,9 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    *
    * @type {ExperienceDistributorActor[]}
    */
-  #actors;
-  get actors() {
-    return this.#actors;
+  #combatants;
+  get combatants() {
+    return this.#combatants;
   }
 
   /** @type {pf1.documents.CombatPF} */
@@ -75,15 +78,24 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   }
 
   /**
-   * @param options.combat
-   * @param {object} options - App options
-   * @param {pf1.documents.ActorPF[]} [options.actors] - Actors in combat
+   * @param {object} options - Options
+   * @param {pf1.documents.CombatPF} options.combat - Combat
+   * @param {pf1.documents.ActorPF[]} [options.actors] - Actors
    */
-  constructor({ actors = [], combat, ...options } = {}) {
+  constructor({ actors, combat, ...options } = {}) {
     super(options);
 
     this.#combat = combat;
-    this.#actors = [...new Set(actors)].map((actor) => this.constructor.getActorData(actor)).filter((o) => !!o);
+
+    let combatants = combat.combatants;
+    // Explicitly supplied actors
+    if (actors?.length)
+      combatants = actors;
+    // Get unique combatants with actors
+    else
+      combatants = [...new Map(combatants.filter((c) => c.actor).map((c) => [c.actor?.uuid, c])).values()];
+
+    this.#combatants = combatants.map((c) => this.constructor.getCombatantData(c)).filter((o) => !!o);
   }
 
   /* -------------------------------------------- */
@@ -119,8 +131,8 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
       case "form":
         context.combat = this.combat;
         // Add combatants
-        context.actors = {
-          characters: this.characters,
+        context.combatants = {
+          pcs: this.pcs,
           npcs: this.npcs,
         };
         // Add labels
@@ -142,8 +154,8 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    *
    * @type {ExperienceDistributorActor[]}
    */
-  get characters() {
-    return this.actors.filter((o) => !o.isNPC);
+  get pcs() {
+    return this.combatants.filter((o) => o.isPC);
   }
 
   /* -------------------------------------------- */
@@ -154,7 +166,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @type {ExperienceDistributorActor[]}
    */
   get npcs() {
-    return this.actors.filter((o) => o.isNPC);
+    return this.combatants.filter((o) => o.isNPC);
   }
 
   /* -------------------------------------------- */
@@ -176,17 +188,26 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     const actor = await pf1.documents.ActorPF.fromDropData(data);
 
     // Prevent duplicate characters (not NPCs)
-    if (actor.type !== "character" || this.actors.every((o) => o.actor !== actor)) {
+    if (actor.type !== "character" || this.combatants.every((o) => o.actor !== actor)) {
       // Add actor to list
-      const actorData = this.constructor.getActorData(actor);
+      const actorData = this.constructor.getCombatantData(actor);
       actorData.selected = true;
-      this.actors.push(actorData);
+      this.combatants.push(actorData);
 
       this.render({ parts: ["form"] });
     }
   }
 
   /* -------------------------------------------- */
+
+  _onRender(context, options) {
+    super._onRender(context, options);
+
+    const disableSubmit = this.pcs.every((c) => c.selected !== true);
+    for (const button of this.window.content.querySelectorAll("footer button")) {
+      button.disabled = disableSubmit;
+    }
+  }
 
   /**
    * The event handler for changes to form input elements
@@ -204,7 +225,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     const el = event.target;
 
     if (el.type === "checkbox") {
-      const actor = this.actors.find(({ id }) => id === el.dataset.id);
+      const actor = this.combatants.find(({ id }) => id === el.dataset.id);
       if (actor) actor.selected = el.checked;
     }
 
@@ -257,7 +278,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
     const total = this.totalExperience;
     const split = this.splitExperience;
     const value = splitEvenly ? split : total;
-    const characters = this.characters.filter((o) => o.selected);
+    const characters = this.pcs.filter((o) => o.selected);
 
     if (characters.length === 0) {
       return void ui.notifications.error("PF1.Application.XPDistributor.Warnings.NoRecipients", { localize: true });
@@ -315,7 +336,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @returns {number} - Reward value
    */
   get splitExperience() {
-    const characters = this.characters.filter((o) => o.selected);
+    const characters = this.pcs.filter((o) => o.selected);
     if (characters.length === 0) return 0;
     const xp = this.totalExperience;
     return Math.floor(xp / characters.length);
@@ -325,23 +346,31 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
   /**
    * @protected
-   * @param {pf1.documents.ActorPF<pf1.models.actor.NPCModel>} actor
+   * @param {pf1.documents.CombatantPF} combatant
    * @returns {ExperienceDistributorActor}
    */
-  static getActorData(actor) {
-    if (!(actor instanceof Actor)) return null;
+  static getCombatantData(combatant) {
+    if (combatant instanceof Actor) combatant = { actor: combatant, uuid: combatant.uuid };
+
+    const actor = combatant.actor;
 
     const cr = actor.system.getCR?.() ?? 0;
     const xp = pf1.utils.CR.getXP(cr);
 
     return {
       id: foundry.utils.randomID(16),
-      isNPC: actor.type !== "character",
+      isPC: actor.type === "character" && actor.hasPlayerOwner,
+      isNPC: actor.type !== "character" && !actor.hasPlayerOwner,
       actor,
-      selected: this._shouldActorBeSelected(actor),
+      combatant,
+      defeated: combatant.defeated,
+      disposition: combatant.token?.disposition ?? CONST.TOKEN_DISPOSITIONS.NEUTRAL,
+      dying: this._isDying(actor),
+      selected: this._shouldCombatantBeSelected(combatant) === true,
       cr,
       xp,
       xpLabel: pf1.utils.i18n.numberFormat(xp),
+      uuid: actor.uuid,
     };
   }
 
@@ -350,18 +379,46 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   /**
    * Should the actor be selected by default.
    *
-   * @param {pf1.documents.ActorPF} actor
+   * @param {pf1.documents.CombatantPF} combatant
    * @returns {boolean}
    */
-  static _shouldActorBeSelected(actor) {
-    const isPC = actor.type === "character";
-    if (isPC) return true;
+  static _shouldCombatantBeSelected(combatant) {
+    const { actor, defeated, isPC, disposition } = combatant;
+
+    if (isPC) {
+      return defeated !== true;
+    }
+
+    if (disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY) return false;
+
+    if (defeated) return true;
+
+    if (["npc", "character", "haunt", "trap"].includes(actor.type)) {
+    /** @type {pf1.applications.settings.HealthConfigModel} */
+      const hpConfig = game.settings.get("pf1", "healthConfig");
+      const healthConfig = hpConfig.getActorConfig(actor);
+      const useWoundsAndVigor = healthConfig.rules.useWoundsAndVigor ?? false;
+
+      // TODO: Support module actors
+      return useWoundsAndVigor ? actor.system.attributes?.wounds?.value <= 0 : actor.system.attributes?.hp?.value < 0;
+    }
+  }
+
+  /**
+   * @protected
+   * @param {pf1.documents.ActorPF} actor
+   * @returns {boolean | undefined}
+   */
+  static _isDying(actor) {
+    if (!["npc", "character", "haunt", "trap"].includes(actor.type))
+      return;
 
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
     const healthConfig = hpConfig.getActorConfig(actor);
     const useWoundsAndVigor = healthConfig.rules.useWoundsAndVigor ?? false;
 
+    // TODO: Support module actors
     return useWoundsAndVigor ? actor.system.attributes?.wounds?.value <= 0 : actor.system.attributes?.hp?.value < 0;
   }
 
@@ -374,9 +431,9 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
    * @returns {ExperienceDistributor} - Application instance
    */
   static fromCombat(combat) {
-    const app = new this({ actors: combat.combatants.map((c) => c.actor), combat });
+    const app = new this({ combat });
 
-    if (app.characters.length > 0) {
+    if (app.pcs.length > 0) {
       app.render({ force: true });
     }
     else {

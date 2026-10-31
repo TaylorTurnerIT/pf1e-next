@@ -1,0 +1,5 @@
+{
+  "issue": "5188",
+  "type": "Changelog",
+  "message": "Experience Distributor now distinguishes defeated and dying opponents from the rest; defeated state is used for auto-selection."
+}

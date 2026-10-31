@@ -1,4 +1,4 @@
-<section class="form-body" data-tooltip-class="pf1">
+<section class="form-body" data-tooltip-class="pf1" data-tooltip-direction="UP">
   <header>
     {{#if combat}}
     <span>{{localize "DOCUMENT.Combat"}}</span>
@@ -14,11 +14,16 @@
     {{!-- PC selector --}}
     <fieldset class="actor-selector character-selector">
     <legend>{{localize "PF1.PCs"}}</legend>
-      {{#each actors.characters}}
+      {{#each combatants.pcs}}
         <label class="actor" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
           <span class="name">{{actor.name}}</span>
           <input type="checkbox" data-id="{{id}}" {{checked selected}}>
+          {{#if defeated}}
+          <i class="fa-solid fa-skull defeated" data-tooltip="COMBATANT.FIELDS.defeated.label"></i>
+          {{else if dying}}
+          <i class="fa-solid fa-droplet dying" data-tooltip="PF1.Condition.dying"></i>
+          {{/if}}
         </label>
       {{/each}}
     </fieldset>
@@ -26,12 +31,17 @@
     {{!-- NPC selector --}}
     <fieldset class="actor-selector npc-selector">
       <legend>{{localize "PF1.NPCs"}}</legend>
-      {{#each actors.npcs}}
+      {{#each combatants.npcs}}
         <label class="actor" data-id="{{id}}">
           <img alt="{{actor.name}}" class="portrait" src="{{actor.img}}">
           <span class="name">{{actor.name}}</span>
           <span class="xp">{{localize "PF1.XP.Value" value=xpLabel}}</span>
           <input type="checkbox" data-id="{{id}}" {{checked selected}}>
+          {{#if defeated}}
+          <i class="fa-solid fa-skull defeated" data-tooltip="COMBATANT.FIELDS.defeated.label"></i>
+          {{else if dying}}
+          <i class="fa-solid fa-droplet dying" data-tooltip="PF1.Condition.dying"></i>
+          {{/if}}
         </label>
       {{/each}}
     </fieldset>

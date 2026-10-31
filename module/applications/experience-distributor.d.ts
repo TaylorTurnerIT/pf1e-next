@@ -1,31 +1,40 @@
-export type ExperienceDistributorActor = {
-  /**
-   * Internal ID
-   */
-  id: string;
+export {};
 
-  /**
-   * Actor instance
-   */
-  actor: pf1.documents.ActorPF;
+declare module "./experience-distributor.mjs" {
+  type ExperienceDistributorActor = {
+    /**
+     * Internal ID
+     */
+    id: string;
 
-  /**
-   * IS this an NPC
-   */
-  isNPC: boolean;
+    /**
+     * Actor instance
+     */
+    actor: pf1.documents.ActorPF;
+    combatant: pf1.documents.CombatantPF;
 
-  /**
-   * Is selected
-   */
-  selected: boolean;
+    /**
+     * IS this an NPC
+     */
+    isNPC: boolean;
 
-  /**
-   * Reward
-   */
-  xp: number;
+    /**
+     * Is selected
+     */
+    selected: boolean;
 
-  /**
-   * Formatted XP value
-   */
-  xpLabel: string;
-};
+    /**
+     * Reward
+     */
+    xp: number;
+
+    /**
+     * Formatted XP value
+     */
+    xpLabel: string;
+  };
+
+  interface ExperienceDistributor {
+    constructor: typeof ExperienceDistributor;
+  }
+}

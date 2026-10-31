@@ -3,6 +3,8 @@
   min-height: 580px;
 
   :where(.window-content) {
+    --pf1-icon-color: white;
+
     header {
       text-align: center;
 
@@ -46,6 +48,17 @@
             position: absolute;
             top: 0.25rem;
             right: 0.25rem;
+            margin: 0;
+          }
+
+          .dying,
+          .defeated {
+            position: absolute;
+            top: 0.25rem;
+            left: 0.25rem;
+            text-shadow: 0 0 8px black;
+            color: var(--pf1-icon-color);
+            margin: 0.2rem;
           }
 
           img.portrait {
@@ -90,6 +103,28 @@
       display: flex;
       flex-flow: column;
       gap: 0.25rem;
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.application.experience-distributor :where(.window-content) {
+      .dying {
+        --pf1-icon-color: crimson;
+      }
+    }
+  }
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.application.experience-distributor :where(.window-content) {
+      .dying {
+        --pf1-icon-color: red;
+      }
     }
   }
 }
