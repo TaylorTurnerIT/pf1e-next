@@ -151,7 +151,7 @@
       {{formGroup fields.slots.fields.ability.fields.auto value=system.slots.ability.auto rootId=@root.id classes="slim"}}
 
       {{! Bonus to Ability Score affecting slots }}
-      {{formGroup fields.slots.fields.ability.fields.formula value=system.ability.formula placeholder=(localize "PF1.Formula") disabled=(not system.slots.ability.auto) rootId=@root.id}}
+      {{formGroup fields.slots.fields.ability.fields.formula value=system.slots.ability.formula placeholder=(localize "PF1.Formula") disabled=(not system.slots.ability.auto) rootId=@root.id}}
 
       {{! Domain Slots }}
       {{formGroup fields.slots.fields.domain.fields.formula value=system.slots.domain.formula rootId=@root.id}}
