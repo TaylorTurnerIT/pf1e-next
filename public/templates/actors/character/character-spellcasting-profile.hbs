@@ -94,7 +94,7 @@
         <span class="sep"> / </span>
         {{/unless}}
         <div class="spell-max" data-tooltip-extended="spellcasting.{{../profileId}}.slots.{{level}}">
-          <span class="base-slots {{#if ../slots.auto}}spell-input-readonly{{else}}text-box{{/if}}"
+          <span class="base-slots {{#if editSlots}}text-box{{else}}spell-input-readonly{{/if}}"
             data-dtype="Number" data-for="item.{{../itemId}}" data-path="system.levels.{{level}}.base">
             {{numberFormatAlt slots.total}}
           </span>

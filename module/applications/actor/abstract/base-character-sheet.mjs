@@ -538,7 +538,6 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         class: context.rollData.classes[classId],
         sections: this._prepareSpellcastingProfileLevels(context, associatedSpells, scc),
         range: scc.range,
-        levelConfig: [],
         itemId: item.id,
       };
 
@@ -727,6 +726,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
         domain: levelData.domain,
         isSchool: profile.isSchool,
         unlimitedCasts: levelData.casts?.max === Infinity,
+        editSlots: profile.slots.auto !== true,
         problems: null,
       };
 
