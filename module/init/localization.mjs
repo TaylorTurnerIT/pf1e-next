@@ -240,7 +240,7 @@ Hooks.once("i18nInit", function pf1i18nInit() {
   }
 
   // Extra attack structure
-  doLocalizeKeys(pf1.config.extraAttacks, ["label", "flavor"]);
+  doLocalizeKeys(pf1.config.extraAttacks, ["label", "flavor", "attackLabel", "bonusLabel"]);
 
   // Spell conversion hints
   doLocalizeKeys(pf1.config.spellCosts, ["hint"]);
