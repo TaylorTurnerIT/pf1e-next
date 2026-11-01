@@ -3692,7 +3692,7 @@ export class ActorPF extends foundry.documents.Actor {
       until: "PF1 vNEXT+1",
     });
 
-    const profiles = this.actor.itemTypes.spellcasting;
+    const profiles = this.itemTypes.spellcasting;
     const existingIds = new Set(profiles.map((i) => i.system.identifier));
 
     const itemData = pf1.models.item.SpellcastingModel.fromClassData({ system: { ...casting } }, existingIds);
