@@ -14,9 +14,10 @@ export const registerActorBasicTests = () => {
        * @type {object}
        */
       const shared = {};
-      /** @type {pf1.documents.ActorPF} */
+      /** @type {pf1.documents.ActorPF<pf1.models.actor.CharacterModel>} */
       let actor;
       const messages = [];
+      const miscDocs = [];
       before(async () => {
         // Requires actor to NOT be temporary for initiative rolls
         actor = await createTestActor({});
@@ -31,6 +32,8 @@ export const registerActorBasicTests = () => {
 
         // Clean messages
         ChatMessage.deleteDocuments(msgIds);
+
+        for (const d of miscDocs) d.delete();
       });
 
       describe("ActorPF basic rolls", () => {
@@ -41,20 +44,21 @@ export const registerActorBasicTests = () => {
           /** @type {pf1.documents.ChatMessagePF} */
           let msg;
           before(async () => {
-            msg = await actor.rollBAB({ skipDialog: true });
+            const { message } = await actor.system.rollBAB({ skipDialog: true });
+            msg = message;
             messages.push(msg);
-          });
-
-          it("should have the correct formula", () => {
-            expect(msg?.rolls[0]?.formula).to.equal("1d20 + 0[BAB]");
           });
 
           it("should produce a ChatMessage", () => {
             expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
           });
 
+          it("should have the correct formula", () => {
+            expect(msg.rolls[0]?.formula).to.equal("1d20[Check] + 0[BAB]");
+          });
+
           it("should have the correct subject", () => {
-            expect(msg?.system?.subject).to.equal("bab");
+            expect(msg.system?.subject?.core).to.equal("bab");
           });
         });
 
@@ -79,8 +83,7 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct formula", () => {
-              const metadata = msg.getFlag("pf1", "metadata");
-              const roll = metadata.rolls.attacks[0].attack;
+              const roll = msg.system.rolls.attacks[0].attack;
               expect(roll.formula).to.equal("1d20 + 1[Strength]");
             });
           });
@@ -102,8 +105,7 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct formula", () => {
-              const metadata = msg.getFlag("pf1", "metadata");
-              const roll = metadata.rolls.attacks[0].attack;
+              const roll = msg.system.rolls.attacks[0].attack;
               expect(roll.formula).to.equal("1d20 + 1[Strength]");
             });
           });
@@ -117,16 +119,17 @@ export const registerActorBasicTests = () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
-              msg = await actor.rollSavingThrow("fort", { skipDialog: true });
+              const { message } = await actor.system.rollSave("fort", { skipDialog: true });
+              msg = message;
               messages.push(msg);
-            });
-
-            it("should have the correct formula", () => {
-              expect(msg?.rolls[0]?.formula).to.equal("1d20 + 3[Constitution]");
             });
 
             it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
+            });
+
+            it("should have the correct formula", () => {
+              expect(msg.rolls[0]?.formula).to.equal("1d20[Check] + 3[Constitution]");
             });
           });
 
@@ -134,16 +137,17 @@ export const registerActorBasicTests = () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
-              msg = await actor.rollSavingThrow("ref", { skipDialog: true });
+              const { message } = await actor.system.rollSave("ref", { skipDialog: true });
+              msg = message;
               messages.push(msg);
-            });
-
-            it("should have the correct formula", () => {
-              expect(msg?.rolls[0]?.formula).to.equal("1d20 + 2[Dexterity]");
             });
 
             it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
+            });
+
+            it("should have the correct formula", () => {
+              expect(msg.rolls[0]?.formula).to.equal("1d20[Check] + 2[Dexterity]");
             });
           });
 
@@ -151,12 +155,13 @@ export const registerActorBasicTests = () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
-              msg = await actor.rollSavingThrow("will", { skipDialog: true });
+              const { message } = await actor.system.rollSave("will", { skipDialog: true });
+              msg = message;
               messages.push(msg);
             });
 
             it("should have the correct formula", () => {
-              expect(msg?.rolls[0]?.formula).to.equal("1d20 + 2[Wisdom]");
+              expect(msg?.rolls[0]?.formula).to.equal("1d20[Check] + 2[Wisdom]");
             });
 
             it("should be a ChatMessage", () => {
@@ -169,16 +174,17 @@ export const registerActorBasicTests = () => {
         // Skills                             //
         // ---------------------------------- //
         describe("#rollSkill with defaults", () => {
-          describe("for a regular skill", () => {
+          describe("for a regular skill (with legacy ID)", () => {
             /** @type {ChatMessage} */
             let msg;
             before(async () => {
-              msg = await actor.rollSkill("per", { skipDialog: true });
+              const { message } = await actor.rollSkill("per", { skipDialog: true });
+              msg = message;
               messages.push(msg);
             });
 
             it("should have the correct formula", () => {
-              expect(msg.rolls[0].formula).to.equal("1d20 + 2[Wisdom]");
+              expect(msg.rolls[0].formula).to.equal("1d20[Check] + 2[Wisdom]");
             });
 
             it("should be a ChatMessage", () => {
@@ -186,21 +192,35 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct subject", () => {
-              expect(msg.system.subject.skill).to.equal("per");
+              expect(msg.system.subject.skill).to.equal("perception");
             });
           });
 
           describe("for a subSkill", () => {
+            let skill;
+
             /** @type {pf1.documents.ChatMessagePF} */
             let msg;
             before(async () => {
-              await actor.update({ "system.skills.crf.subSkills": { crf1: { name: "foo", ability: "int", rank: 1 } } });
-              msg = await actor.rollSkill("crf.crf1", { skipDialog: true });
+              skill = await Item.create({
+                name: "Foo",
+                type: "skill",
+                system: {
+                  grouping: "craft",
+                  identifier: "test",
+                  rank: 1,
+                  ability: "int",
+                },
+              }, { parent: actor });
+              miscDocs.push(skill);
+              console.log(skill);
+              const { message } = await actor.rollSkill("craft.test", { skipDialog: true });
+              msg = message;
               messages.push(msg);
             });
 
             it("should have the correct formula", () => {
-              expect(msg.rolls[0].formula).to.equal("1d20 + 1[Intelligence] + 1[Skill Ranks]");
+              expect(msg.rolls[0].formula).to.equal("1d20[Check] + 1[Ranks] + 1[Intelligence]");
             });
 
             it("should be a ChatMessage", () => {
@@ -208,7 +228,7 @@ export const registerActorBasicTests = () => {
             });
 
             it("should have the correct subject", () => {
-              expect(msg.system.subject.skill).to.equal("crf.crf1");
+              expect(msg.system.subject.skill).to.equal("craft.test");
             });
           });
 
@@ -222,30 +242,34 @@ export const registerActorBasicTests = () => {
                 await addCompendiumItemToActor(actor, "pf1.armors-and-shields", "Full Plate"),
                 await addCompendiumItemToActor(actor, "pf1.classes", "Warpriest"),
               );
-              await actor.update({ "system.skills.clm.rank": 3 });
-              msg = await actor.rollSkill("clm", { skipDialog: true });
+
+              await actor.skills.get("climb").update({ "system.rank": 3 });
+
+              const { message } = await actor.rollSkill("climb", { skipDialog: true });
+              msg = message;
               messages.push(msg);
             });
+
             after(async () => {
               await actor.deleteEmbeddedDocuments(
                 "Item",
                 items.map((i) => i.id),
               );
-              await actor.update({ "system.skills.clm.rank": 0 });
-            });
-
-            it("should have the correct formula", () => {
-              expect(msg.rolls[0].formula).to.equal(
-                "1d20 + 1[Strength] + 3[Skill Ranks] + 3[Class Skill] - 6[Armor Check Penalty]",
-              );
+              await actor.skills.get("climb").update({ "system.rank": 0 });
             });
 
             it("should be a ChatMessage", () => {
               expect(msg).to.be.instanceOf(pf1.documents.ChatMessagePF);
             });
 
+            it("should have the correct formula", () => {
+              expect(msg.rolls[0].formula).to.equal(
+                "1d20[Check] + 3[Ranks] + 3[Class Skill] + 1[Strength] - 6[Armor Check Penalty]",
+              );
+            });
+
             it("should have the correct subject", () => {
-              expect(msg.system.subject.skill).to.equal("clm");
+              expect(msg.system.subject.skill).to.equal("climb");
             });
           });
         });
@@ -281,7 +305,7 @@ export const registerActorBasicTests = () => {
           });
 
           it("should have the correct formula", () => {
-            expect(roll.rolls[0].formula).to.equal("1d20 + 2[Initiative] + 0.02[Tiebreaker]");
+            expect(roll.rolls[0].formula).to.equal("1d20[Check] + 2[Initiative] + 0.02[Tiebreaker]");
           });
         });
 

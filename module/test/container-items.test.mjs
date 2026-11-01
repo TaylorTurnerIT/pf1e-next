@@ -16,6 +16,7 @@ export const registerContainerItemTests = () => {
       /** @type {pf1.documents.ActorPF} */
       let actor;
       const messages = [];
+      /** @type {Record<string, pf1.documents.ItemPF>} */
       const items = {};
       let settingUnits, settingWeightUnits;
 
@@ -57,17 +58,17 @@ export const registerContainerItemTests = () => {
         });
 
         it("should be able to be added to an actor", () => {
-          expect(items.container).to.be.instanceOf(CONFIG.Item.documentClasses.container);
+          expect(items.container.system).to.be.instanceOf(pf1.models.item.ContainerModel);
         });
         it("should have an empty 'items' collection", () => {
-          expect(items.container.items).to.be.instanceOf(Collection);
-          expect(items.container.items.contents.length).to.equal(0);
+          expect(items.container.system.items).to.be.instanceOf(foundry.utils.Collection);
+          expect(items.container.system.items.contents.length).to.equal(0);
         });
         it("should add no weight to actor", () => {
           expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(0);
         });
         it("should render a sheet", async () => {
-          await items.container.sheet._render(true);
+          await items.container.sheet.render(true);
           expect(items.container.sheet.rendered, "sheet is rendered").to.be.true;
           items.container.sheet.close({ submit: false });
         });
@@ -88,35 +89,40 @@ export const registerContainerItemTests = () => {
           });
 
           describe("alchemist's fire in a container", () => {
+            const quantity = 10;
+            // weight is 1
+            const cost = 20; // gp
+
             before(async () => {
               const itemData = await fetchPackEntryData("pf1.items", "Alchemist's Fire", true);
-              itemData.system.quantity = 10;
-              await items.container.createContainerContent(itemData, { raw: true });
-              items.alchemistsFire = items.container.items.contents[0];
+              itemData.system.quantity = quantity;
+              pf1.utils.container.markParent(itemData, items.container);
+              items.alchemistsFire = await Item.create(itemData, { parent: actor });
             });
             after(async () => {
-              await items.container.deleteContainerContent(items.alchemistsFire.id);
+              await items.alchemistsFire.delete();
             });
 
             it("should be able to be added to the container", () => {
-              expect(items.container.items.contents.length).to.equal(1);
-              expect(items.alchemistsFire).to.be.instanceOf(CONFIG.Item.documentClasses.weapon);
+              expect(items.container.system.items.contents.length).to.equal(1);
+              expect(items.alchemistsFire.container).to.equal(items.container);
+              expect(items.alchemistsFire.system).to.be.instanceOf(pf1.models.item.WeaponModel);
             });
             it("should add to the container's weight", () => {
-              expect(items.container.system.weight.total).to.equal(10);
-              expect(items.container.system.weight.contents).to.equal(10);
-              expect(items.container.system.weight.total).to.equal(items.alchemistsFire.system.weight.value * 10);
+              expect(items.container.system.weight.total).to.equal(quantity);
+              expect(items.container.system.weight.contents).to.equal(quantity);
+              expect(items.container.system.weight.total).to.equal(items.alchemistsFire.system.weight.value * quantity);
               expect(items.container.system.weight.total).to.equal(items.alchemistsFire.system.weight.total);
             });
             it("should add the weight of the item to the actor", () => {
-              expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(10));
+              expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(quantity));
             });
             it("should increase the container's value", () => {
-              expect(items.container.system.getValue({ recursive: true })).to.equal(100);
+              expect(items.container.system.getValue({ recursive: true })).to.equal(quantity * cost * pf1.config.currency.standardRate);
             });
             it("should increase the actor's total item value in the sheet", () => {
-              expect(actor.sheet.calculateTotalItemValue({ recursive: true })).to.equal(200);
-              expect(actor.sheet.calculateSellItemValue({ recursive: true })).to.equal(100);
+              expect(actor.sheet.calculateTotalItemValue({ inLowestDenomination: true, recursive: true })).to.equal(cost * quantity * pf1.config.currency.standardRate);
+              expect(actor.sheet.calculateSellItemValue({ inLowestDenomination: true, recursive: true })).to.equal(cost * quantity * pf1.config.currency.standardRate / 2);
             });
 
             describe("should be usable from inside the container and", () => {
@@ -133,22 +139,22 @@ export const registerContainerItemTests = () => {
               it("have the right formula", () => {
                 expect(msg.system.rolls.attacks[0].attack.formula).to.equal("1d20 + 2[Dexterity]");
               });
-              it("reduce its quantity by 1", () => {
-                expect(items.alchemistsFire.system.quantity).to.equal(9);
+              it("reduced its quantity by 1", () => {
+                expect(items.alchemistsFire.system.quantity).to.equal(quantity - 1);
               });
-              it("reduce the container's weight", () => {
-                expect(items.container.system.weight.total).to.equal(9);
-                expect(items.container.system.weight.contents).to.equal(9);
+              it("reduced the container's weight", () => {
+                expect(items.container.system.weight.total).to.equal(quantity - 1);
+                expect(items.container.system.weight.contents).to.equal(quantity - 1);
               });
-              it("and reduce the actor's weight", () => {
-                expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(9));
+              it("and reduced the actor's weight", () => {
+                expect(actor.system.attributes.encumbrance.carriedWeight).to.equal(pf1.utils.convertWeight(quantity - 1));
               });
-              it("reduce the container's overall value", () => {
-                expect(items.container.system.getValue({ recursive: true })).to.equal(90);
+              it("reduced the container's overall value", () => {
+                expect(items.container.system.getValue({ recursive: true })).to.equal((quantity - 1) * cost * pf1.config.currency.standardRate);
               });
-              it("reduce the actor's total item value in the sheet", () => {
-                expect(actor.sheet.calculateTotalItemValue({ recursive: true })).to.equal(180);
-                expect(actor.sheet.calculateSellItemValue({ recursive: true })).to.equal(90);
+              it("reduced the actor's total item value in the sheet", () => {
+                expect(actor.sheet.calculateTotalItemValue({ inLowestDenomination: true, recursive: true })).to.equal((quantity - 1) * cost * pf1.config.currency.standardRate);
+                expect(actor.sheet.calculateSellItemValue({ inLowestDenomination: true, recursive: true })).to.equal((quantity - 1) * cost * pf1.config.currency.standardRate / 2);
               });
             });
 
@@ -157,6 +163,9 @@ export const registerContainerItemTests = () => {
                 await items.alchemistsFire.update({ "system.quantity": 90 });
                 // NOTE: This value is to be kept until the last test in this configuration and only cleaned up after that
                 await items.container.update({ "system.weight.reduction.percent": 50 });
+              });
+              after(async () => {
+                await items.container.update({ "system.weight.reduction.percent": 0 });
               });
 
               it("should have the right quantity", () => {
@@ -194,9 +203,11 @@ export const registerContainerItemTests = () => {
           describe("with currency", () => {
             before(async () => {
               await items.container.update({
-                "system.currency": {
-                  gp: 100,
-                  sp: 50,
+                system: {
+                  currency: {
+                    gp: 100,
+                    sp: 50,
+                  },
                 },
               });
             });
@@ -207,14 +218,15 @@ export const registerContainerItemTests = () => {
             it("should have the correct value", () => {
               /** @type {pf1.models.item.ContainerModel} */
               const system = items.container.system;
-              expect(system.getValue({ recursive: true })).to.equal(105);
-              expect(system.getCurrency()).to.equal(105);
+              expect(system.getValue({ recursive: true, inLowestDenomination: false })).to.equal(105);
+              expect(system.getCurrency({ inLowestDenomination: false })).to.equal(105);
               expect(system.getValue({ recursive: true, inLowestDenomination: true })).to.equal(10_500);
               expect(system.getCurrency({ inLowestDenomination: true })).to.equal(10_500);
             });
             it("should have the right weight", () => {
               /** @type {pf1.models.item.ContainerModel} */
               const system = items.container.system;
+              console.log(items.container);
               expect(system.weight.total).to.equal(11.5);
               expect(system.weight.currency).to.equal(1.5);
             });
@@ -224,6 +236,7 @@ export const registerContainerItemTests = () => {
               );
             });
             it("should add its value to the actor", () => {
+              // BUG: these functions ignore coins
               expect(actor.sheet.calculateTotalItemValue({ recursive: true })).to.equal(105);
               expect(actor.sheet.calculateSellItemValue({ recursive: true })).to.equal(105);
             });

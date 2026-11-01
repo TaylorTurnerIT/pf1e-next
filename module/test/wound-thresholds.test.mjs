@@ -25,12 +25,10 @@ export function registerWoundThresholdsTests() {
         const h = game.settings.get("pf1", "healthConfig");
         hpCfgOrig = h.toObject();
 
-        if (h.variants.pc.useWoundThresholds !== 1) {
-          const cfg = h.toObject();
-          cfg.pc.rules.useWoundsAndVigor = false;
-          cfg.pc.rules.useWoundThresholds = 1;
-          await game.settings.set("pf1", "healthConfig", cfg);
-        }
+        const cfg = h.toObject();
+        cfg.pc.rules.useWoundsAndVigor = false;
+        cfg.pc.rules.useWoundThresholds = 1;
+        await game.settings.set("pf1", "healthConfig", cfg);
 
         // Create actor
         const cpack = game.packs.get("pf1.classes");

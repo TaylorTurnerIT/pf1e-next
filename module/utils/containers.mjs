@@ -419,3 +419,16 @@ export async function duplicate(container) {
 
   return docs;
 }
+
+/**
+ * Mark parent container in item data
+ *
+ * @param {object} itemData
+ * @param {pf1.documents.ItemPF} parent
+ */
+export function markParent(itemData, parent) {
+  if (foundry.utils.getType(itemData) !== "Object")
+    throw new Error("Item data must be plain data");
+
+  foundry.utils.setProperty(itemData, "flags.pf1.container", parent.id);
+}

@@ -73,12 +73,12 @@ export const unitTest_renderActorSheet = (shared, context, options = {}) => {
       sheet = shared.actor.sheet;
     });
 
-    it("sheet should be an ActorSheet", () => {
-      expect(sheet instanceof foundry.appv1.sheets.ActorSheet).to.be.true;
+    it("sheet should be an ActorSheetPF", () => {
+      expect(sheet).to.be.instanceOf(pf1.applications.actor.abstract.ActorSheetPF);
     });
 
     it("sheet should render", async () => {
-      await sheet._render(true);
+      await sheet.render(true);
       await sheet.close({ force: true });
     });
   });

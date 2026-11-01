@@ -316,13 +316,13 @@ export class ContainerModel extends PhysicalItemModel {
   /** @inheritDoc */
   getValue({ recursive = false, inLowestDenomination = true, ...options } = {}) {
     if (options.single) recursive = false;
-    const fullOptions = { recursive, inLowestDenomination, ...options };
+    const fullOptions = { recursive, inLowestDenomination: true, ...options };
     let result = super.getValue(fullOptions);
 
     if (!recursive) return result;
 
     // Add item's contained currencies at full value
-    result += this.getCurrency();
+    result += this.getCurrency({ inLowestDenomination: true });
 
     // Add item's content items' values
     for (const item of this.items) {
@@ -331,7 +331,10 @@ export class ContainerModel extends PhysicalItemModel {
       }
     }
 
-    return result;
+    if (inLowestDenomination)
+      return result;
+
+    return result / pf1.config.currency.standardRate;
   }
 
   // MODEL SPECIFIC FUNCTIONS

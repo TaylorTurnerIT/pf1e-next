@@ -4018,9 +4018,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   calculateTotalItemValue({ inLowestDenomination = false, recursive = false } = {}) {
     const items = this.actor.items.filter((item) => item.isPhysical && item.system.price != null);
 
-    const total = items.reduce((cur, i) => {
-      return cur + i.system.getValue({ recursive, inLowestDenomination: true });
-    }, 0);
+    let total = 0;
+    for (const item of items) {
+      if (item.inContainer) continue;
+      total += item.system.getValue({ recursive, inLowestDenomination: true });
+    }
 
     return inLowestDenomination ? total : total / pf1.config.currency.standardRate;
   }
@@ -4035,6 +4037,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     let total = 0;
     for (const item of items) {
+      if (item.inContainer) continue;
+
       // Can't pass sale option to base value due to sheet having its own ratio
       const value = item.system.getValue?.({ recursive, inLowestDenomination: true }) ?? 0;
 

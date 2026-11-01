@@ -71,12 +71,12 @@ export const registerItemWeightTests = () => {
                 item = items[`${kind}Acid`];
                 await item.update({ "system.quantity": 1, "system.weight.value": 1 });
                 getItemSheetWeight = async () => {
-                  await item.sheet._render(true);
-                  return item.sheet.element.find("input[name='system.weight.value']").val();
+                  await item.sheet.render(true);
+                  return item.sheet.element.querySelector("input[name='system.weight.value']").value;
                 };
                 getActorSheetCarried = async () => {
-                  await actor.sheet._render(true);
-                  return actor.sheet.element.find(".inventory-tags.tag-list span").first().text();
+                  await actor.sheet.render(true);
+                  return actor.sheet.element.querySelector(".inventory-tags.tag-list span").textContent;
                 };
               });
               it("should have quantity of 1", () => {

@@ -199,6 +199,8 @@ declare module "./actor.mjs" {
      * @category Foundry API
      */
     readonly limited: boolean;
+
+    readonly sheet: pf1.applications.actor.abstract.ActorSheetPF;
   }
 
   type ItemData<SystemData = object> = Partial<{

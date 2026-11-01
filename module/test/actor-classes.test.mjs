@@ -69,6 +69,7 @@ export const registerActorItemClassTests = () => {
 
           describe("has appropriate hit points", () => {
             const previousHealthConfig = game.settings.get("pf1", "healthConfig").toObject();
+
             before(async () => {
               // Set HP to automatic calculation
               await game.settings.set(
@@ -77,19 +78,18 @@ export const registerActorItemClassTests = () => {
                 foundry.utils.mergeObject(
                   previousHealthConfig,
                   {
-                    continuous: true,
-                    rounding: "up",
-                    hitdice: {
-                      PC: { auto: true, rate: 0.5, maximized: true },
-                    },
-                    maximized: 1,
-                    variants: {
-                      pc: {
+                    pc: {
+                      continuous: true,
+                      classes: {
+                        base: { auto: true, rate: 0.5, maximized: true },
+                        npc: { auto: true, rate: 0.5, maximized: false },
+                        racial: { auto: true, rate: 0.5, maximized: false },
+                      },
+                      rules: {
                         useWoundsAndVigor: false,
                       },
-                      npc: {
-                        useWoundsAndVigor: false,
-                      },
+                      rounding: "up",
+                      maximized: 1,
                     },
                   },
                   { inplace: false },

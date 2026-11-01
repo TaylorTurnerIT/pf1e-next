@@ -14,8 +14,6 @@ export const registerSpellSlotTests = () => {
 
       const items = {};
 
-      let rollData;
-
       let spellbook;
 
       describe("Primary Caster Types", async () => {
@@ -41,13 +39,13 @@ export const registerSpellSlotTests = () => {
         describe("Wizard (Pure Prepared)", async () => {
           before(async () => {
             items.wizard = await addCompendiumItemToActor(actor, "pf1.classes", "Wizard", { system: { level: 7 } });
-            rollData = actor.getRollData();
-            spellbook = rollData.spells?.primary;
+            spellbook = actor.itemTypes.spellcasting.find((i) => i.system.class === "wizard").system;
           });
 
           it("has spellbook rolldata", () => {
-            expect(spellbook, "spellbook in roll data").to.not.be.undefined;
-            expect(spellbook.class).to.equal("wizard");
+            const rolldata = actor.getRollData();
+            expect(rolldata.spells.wizard, "spellbook in roll data").to.not.be.undefined;
+            expect(rolldata.spells.wizard.class).to.equal("wizard");
           });
 
           it("has caster level 7", () => {
@@ -60,39 +58,39 @@ export const registerSpellSlotTests = () => {
 
           describe("available slot preparation", () => {
             it("level 0 has 4 slots", () => {
-              const levelData = spellbook?.spells?.spell0;
+              const levelData = spellbook.levels[0];
               expect(levelData.preparation?.max).to.equal(4);
             });
             it("level 1 has 4 base + 1 school + 1 bonus slots", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(4 + 1);
               expect(levelData.domain?.max, "domain").to.equal(1);
               expect(levelData.max, "total").to.equal(6);
             });
             it("level 2 has 3+1 slots", () => {
-              const levelData = spellbook?.spells?.spell2;
+              const levelData = spellbook.levels[2];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(3);
               expect(levelData.domain?.max, "domain").to.equal(1);
               expect(levelData.max, "total").to.equal(4);
             });
             it("level 3 has 2+1 slots", () => {
-              const levelData = spellbook?.spells?.spell3;
+              const levelData = spellbook.levels[3];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(2);
               expect(levelData.domain?.max, "domain").to.equal(1);
               expect(levelData.max, "total").to.equal(3);
             });
             it("level 4 has 1+1 slots", () => {
-              const levelData = spellbook?.spells?.spell4;
+              const levelData = spellbook.levels[4];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(1);
               expect(levelData.domain?.max, "domain").to.equal(1);
               expect(levelData.max, "total").to.equal(2);
             });
             it("level 5 has no slots", () => {
-              const levelData = spellbook?.spells?.spell5;
+              const levelData = spellbook.levels[5];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.be.NaN;
               expect(levelData.domain?.max, "domain").to.be.NaN;
@@ -103,14 +101,14 @@ export const registerSpellSlotTests = () => {
 
         describe("Sorcerer (Pure Spontaneous)", async () => {
           before(async () => {
-            items.wizard = await addCompendiumItemToActor(actor, "pf1.classes", "Sorcerer", { system: { level: 7 } });
-            rollData = actor.getRollData();
-            spellbook = rollData.spells?.secondary;
+            items.sorcerer = await addCompendiumItemToActor(actor, "pf1.classes", "Sorcerer", { system: { level: 7 } });
+            spellbook = actor.itemTypes.spellcasting.find((i) => i.system.class === "sorcerer").system;
           });
 
           it("has spellbook rolldata", () => {
-            expect(spellbook, "spellbook in roll data").to.not.be.undefined;
-            expect(spellbook.class).to.equal("sorcerer");
+            const rolldata = actor.getRollData();
+            expect(rolldata.spells.sorcerer, "spellbook in roll data").to.not.be.undefined;
+            expect(rolldata.spells.sorcerer.class).to.equal("sorcerer");
           });
 
           it("has caster level 7", () => {
@@ -123,71 +121,70 @@ export const registerSpellSlotTests = () => {
 
           describe("available slots", () => {
             it("level 0 has 7 known", () => {
-              const levelData = spellbook?.spells?.spell0;
+              const levelData = spellbook.levels[0];
               expect(levelData.preparation?.max).to.equal(7);
             });
             it("level 0 has infinite casts", () => {
-              const levelData = spellbook?.spells?.spell0;
-              expect(levelData.max).to.be.greaterThanOrEqual(Infinity); // casts
+              const levelData = spellbook.levels[0];
+              expect(levelData.casts.max).to.be.greaterThanOrEqual(Infinity); // casts
             });
             it("level 1 has 5 known", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData).to.not.be.undefined;
               expect(levelData.known?.max, "base").to.equal(5);
               expect(levelData.domain?.max, "domain").to.equal(0);
             });
             it("level 1 has 6+1 casts", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData.max, "total").to.equal(6 + 1);
             });
             it("level 2 has 3 known", () => {
-              const levelData = spellbook?.spells?.spell2;
+              const levelData = spellbook.levels[2];
               expect(levelData).to.not.be.undefined;
               expect(levelData.known?.max, "base").to.equal(3);
               expect(levelData.domain?.max, "domain").to.equal(0);
             });
             it("level 2 has 6 casts", () => {
-              const levelData = spellbook?.spells?.spell2;
+              const levelData = spellbook.levels[2];
               expect(levelData.max, "total").to.equal(6); // casts
             });
             it("level 3 has 2 known", () => {
-              const levelData = spellbook?.spells?.spell3;
+              const levelData = spellbook.levels[3];
               expect(levelData).to.not.be.undefined;
               expect(levelData.known?.max, "base").to.equal(2);
               expect(levelData.domain?.max, "domain").to.equal(0);
             });
             it("level 3 has 4 casts", () => {
-              const levelData = spellbook?.spells?.spell3;
+              const levelData = spellbook.levels[3];
               expect(levelData.max, "total").to.equal(4); // casts
             });
             it("level 4 has no known spells", () => {
-              const levelData = spellbook?.spells?.spell4;
+              const levelData = spellbook.levels[4];
               expect(levelData).to.not.be.undefined;
               expect(levelData.known?.max, "base").to.be.NaN;
               expect(levelData.domain?.max, "domain").to.be.NaN;
             });
             it("level 4 has no casts", () => {
-              const levelData = spellbook?.spells?.spell4;
+              const levelData = spellbook.levels[4];
               expect(levelData.max, "total").to.be.NaN;
             });
           });
 
           describe("exotic domain slots", async () => {
             before(async () => {
-              await actor.update({ "system.spells.secondary.domainSlotValue": 1 });
-
-              rollData = actor.getRollData();
-              spellbook = rollData.spells?.secondary;
+              const profile = actor.itemTypes.spellcasting.find((i) => i.system.class === "sorcerer");
+              await profile.update({ "system.slots.domain.formula": 1 });
+              spellbook = profile.system;
             });
 
             it("level 1 has 5+1 known (1 more)", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData).to.not.be.undefined;
               expect(levelData.known?.max, "base").to.equal(5);
               expect(levelData.domain?.max, "domain").to.equal(1);
             });
             it("level 1 has 6+1 casts (unchanged)", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData.max, "total").to.equal(6 + 1);
             });
           });
@@ -195,14 +192,14 @@ export const registerSpellSlotTests = () => {
 
         describe("Arcanist (Hybrid)", async () => {
           before(async () => {
-            items.wizard = await addCompendiumItemToActor(actor, "pf1.classes", "Arcanist", { system: { level: 7 } });
-            rollData = actor.getRollData();
-            spellbook = rollData.spells?.tertiary;
+            items.arcanist = await addCompendiumItemToActor(actor, "pf1.classes", "Arcanist", { system: { level: 7 } });
+            spellbook = actor.itemTypes.spellcasting.find((i) => i.system.class === "arcanist").system;
           });
 
           it("has spellbook rolldata", () => {
-            expect(spellbook, "spellbook in roll data").to.not.be.undefined;
-            expect(spellbook.class).to.equal("arcanist");
+            const rolldata = actor.getRollData();
+            expect(rolldata.spells.arcanist, "spellbook in roll data").to.not.be.undefined;
+            expect(rolldata.spells.arcanist.class).to.equal("arcanist");
           });
 
           it("has caster level 7", () => {
@@ -215,71 +212,70 @@ export const registerSpellSlotTests = () => {
 
           describe("available slots", () => {
             it("level 0 has 7 prepared", () => {
-              const levelData = spellbook?.spells?.spell0;
+              const levelData = spellbook.levels[0];
               expect(levelData.preparation?.max).to.equal(7);
             });
             it("level 0 has infinite casts", () => {
-              const levelData = spellbook?.spells?.spell0;
-              expect(levelData.max).to.be.greaterThanOrEqual(Infinity); // casts
+              const levelData = spellbook.levels[0];
+              expect(levelData.casts.max).to.be.greaterThanOrEqual(Infinity); // casts
             });
             it("level 1 has 5 prepared", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(5);
               expect(levelData.domain?.max, "domain").to.equal(0);
             });
             it("level 1 has 4+1 casts", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData.max, "total").to.equal(4 + 1);
             });
             it("level 2 has 3 prepared", () => {
-              const levelData = spellbook?.spells?.spell2;
+              const levelData = spellbook.levels[2];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(3);
               expect(levelData.domain?.max, "domain").to.equal(0);
             });
             it("level 2 has 4 casts", () => {
-              const levelData = spellbook?.spells?.spell2;
+              const levelData = spellbook.levels[2];
               expect(levelData.max, "total").to.equal(4);
             });
             it("level 3 has 2 prepared", () => {
-              const levelData = spellbook?.spells?.spell3;
+              const levelData = spellbook.levels[3];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(2);
               expect(levelData.domain?.max, "domain").to.equal(0);
             });
             it("level 3 has 3 casts", () => {
-              const levelData = spellbook?.spells?.spell3;
+              const levelData = spellbook.levels[3];
               expect(levelData.max, "total").to.equal(3);
             });
             it("level 4 has no spells prepared", () => {
-              const levelData = spellbook?.spells?.spell4;
+              const levelData = spellbook.levels[4];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.be.NaN;
               expect(levelData.domain?.max, "domain").to.be.NaN;
             });
             it("level 4 has no casts", () => {
-              const levelData = spellbook?.spells?.spell4;
+              const levelData = spellbook.levels[4];
               expect(levelData.max, "total").to.be.NaN;
             });
           });
 
           describe("exotic domain slots", async () => {
             before(async () => {
-              await actor.update({ "system.spells.tertiary.domainSlotValue": 1 });
-
-              rollData = actor.getRollData();
-              spellbook = rollData.spells?.tertiary;
+              const profile = actor.itemTypes.spellcasting.find((i) => i.system.class === "arcanist");
+              await profile.update({ "system.slots.domain.formula": 1 });
+              spellbook = profile.system;
             });
 
             it("level 1 has 5+1 prepared (1 more)", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData).to.not.be.undefined;
               expect(levelData.preparation?.max, "base").to.equal(5);
               expect(levelData.domain?.max, "domain").to.equal(1);
             });
             it("level 1 has 4+1+1 casts (1 more)", () => {
-              const levelData = spellbook?.spells?.spell1;
+              const levelData = spellbook.levels[1];
               expect(levelData.max, "total").to.equal(4 + 1 + 1);
             });
           });

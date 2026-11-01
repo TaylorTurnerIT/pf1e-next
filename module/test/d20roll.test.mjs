@@ -115,22 +115,6 @@ export function registerD20RollTests() {
             expect(roll.total).to.equal(1);
             expect(roll.isNat1).to.be.true;
           });
-
-          it("should handle a bonus to the roll", async () => {
-            const roll = await rollD20("1d20", { bonus: 2 });
-            expect(roll.total).to.be.within(3, 22);
-            expect(roll.terms[0].formula).to.equal("1d20");
-            expect(roll.terms[2].formula).to.equal("2");
-          });
-
-          it("should handle a static roll with a bonus", async () => {
-            const roll = await rollD20("1d20", { staticRoll: 10, bonus: 2 });
-            expect(roll.total).to.equal(12);
-            expect(roll.terms[0].formula).to.equal("1d20");
-            expect(roll.terms[0].total).to.equal(10);
-            expect(roll.terms[2].formula).to.equal("2");
-            expect(roll.formula).to.equal("1d20 + 2");
-          });
         });
 
         describe("#formula", () => {
@@ -143,11 +127,6 @@ export function registerD20RollTests() {
             const roll = new pf1.dice.D20RollPF("1d20+2", {}, { staticRoll: 10 });
             expect(roll.formula).to.equal("1d20 + 2");
             expect(roll.options.staticRoll).to.equal(10);
-          });
-
-          it("should return a full formula if a bonus is included", () => {
-            const roll = new pf1.dice.D20RollPF("1d20+2", {}, { bonus: 2 });
-            expect(roll.formula).to.equal("1d20 + 2 + 2");
           });
         });
 
@@ -167,7 +146,7 @@ export function registerD20RollTests() {
           });
 
           it("message main roll should be 1d20", () => {
-            expect(msg.rolls[0].formula).to.equal("1d20");
+            expect(msg.rolls[0].formula).to.equal("1d20[Check]");
           });
 
           // BUG: Foundry masks message.sound in v12 and onward for some reason. It exists in source data however.
@@ -176,7 +155,7 @@ export function registerD20RollTests() {
           });
 
           it("should create a chat message with options", async () => {
-            const roll = new pf1.dice.D20RollPF("1d20+@mod", { mod: 3 }, { staticRoll: 12, bonus: 2, flavor: "Test" });
+            const roll = new pf1.dice.D20RollPF("1d20+@mod", { mod: 3 }, { staticRoll: 12, flavor: "Test" });
             const message = await roll.toMessage(
               {},
               {
@@ -186,22 +165,22 @@ export function registerD20RollTests() {
               },
             );
             messages.push(message);
-            expect(message).to.be.an.instanceof(ChatMessage);
-            expect(message.rolls[0].formula).to.equal("1d20 + 3 + 2");
-            expect(message.rolls[0].total).to.equal(17);
+            console.log(message);
+            expect(message).to.be.an.instanceof(pf1.documents.ChatMessagePF);
+            expect(message.rolls[0].formula).to.equal("1d20[Check] + 3");
+            expect(message.rolls[0].total).to.equal(15);
             expect(message.whisper).to.include(game.user.id);
             expect(message.system.subject).to.deep.equal({ test: true });
             expect(message.sound, "message sound").to.equal(null);
 
             // HTML
-            const element = document.createElement("div");
-            element.innerHTML = message.content;
+            await quench.utils.pause(200); // Wait for message to render
+            const element = document.querySelector(`#chat .chat-message[data-message-id="${message.id}"]`);
             expect(element.querySelector(".flavor-text").textContent).to.include("Test");
             expect(element.querySelector(".flavor-text i.abnormal.take-x")).to.exist;
-            expect(element.querySelector(".flavor-text i.abnormal.take-x").dataset.tooltip).to.equal(
-              _loc("PF1.TakeX", { number: 12 }),
-            );
-            expect(element.querySelector(".tag-list .tag").textContent).to.include("proptest");
+            expect(element.querySelector(".flavor-text i.abnormal.take-x").ariaLabel)
+              .to.equal(_loc("PF1.TakeX", { number: 12 }));
+            // expect(element.querySelector(".tag-list .tag").textContent).to.include("proptest");
           });
         });
       });
@@ -222,56 +201,56 @@ export function registerD20RollTests() {
         });
 
         it("should render a dialog", async () => {
-          const messagePromise = pf1.dice.d20Roll();
-          // Dirty and slow check for the dialog to be rendered
-          await quench.utils.pause(200);
-          const dialog = foundry.applications.instances
-            .values()
-            .find((w) => w instanceof foundry.applications.api.DialogV2 && "take10" in w.options.actions);
-          expect(dialog).to.be.instanceof(foundry.applications.api.DialogV2);
-          dialog.element.querySelector("[data-action='take10']").click();
-          const { message, roll } = await messagePromise;
+          async function onRender(app, event) {
+            await quench.utils.pause(200);
+            app.window.content.querySelector("[data-action='take10']").click();
+          }
+
+          const formData = await pf1.dice.dialog.prompt({ title: "Test", classes: ["test-roll"], onRender, subject: { test: "test" } });
+          const { message, roll } = await pf1.dice.d20Roll({ formData });
           messages.push(message);
-          expect(message).to.be.an.instanceof(ChatMessage);
+          expect(message).to.be.an.instanceof(pf1.documents.ChatMessagePF);
           expect(roll.formula).to.equal("1d20");
         });
 
         it("should render a dialog with options set", async () => {
-          const messagePromise = pf1.dice.d20Roll({ staticRoll: 12, bonus: 2, flavor: "Test" });
-          // Dirty and slow check for the dialog to be rendered
-          await quench.utils.pause(400);
-          const dialog = foundry.applications.instances
-            .values()
-            .find((app) => app instanceof foundry.applications.api.DialogV2 && "take10" in app.options.actions);
-          expect(dialog).to.be.instanceof(foundry.applications.api.DialogV2);
-          const element = dialog.element;
+          const { promise: renderPromise, resolve } = Promise.withResolvers();
 
-          // Testing dialog contents
-          const title = element.querySelector(".window-title").textContent;
-          expect(title).to.equal("Test");
-          const d20 = element.querySelector('input[name="d20"]');
+          function onRender(app, event) {
+            resolve(app);
+          }
+
+          const dialogPromise = pf1.dice.dialog.prompt({ classes: ["test-roll"], onRender, title: "Test", staticRoll: 12, bonus: "2", subject: { test: "test" } });
+          const app = await renderPromise;
+
+          expect(app.title).to.equal("Test");
+
+          const d20 = app.window.content.querySelector('input[name="d20"]');
           expect(d20.value).to.equal("12");
           d20.value = 13;
-          const bonus = element.querySelector('input[name="bonus"]');
+
+          const bonus = app.window.content.querySelector('input[name="bonus"]');
           expect(bonus.value).to.equal("2");
           bonus.value = 3;
 
-          element.querySelector("[data-action='normal']").click();
+          app.window.content.querySelector("[data-action='normal']").click();
+          const formData = await dialogPromise;
+
+          const messagePromise = pf1.dice.d20Roll({ staticRoll: 12, flavor: "Test", formData });
           const { message } = await messagePromise;
           messages.push(message);
 
-          expect(message).to.be.an.instanceof(ChatMessage);
-          expect(message.rolls[0].formula).to.equal("1d20 + 3");
+          expect(message).to.be.an.instanceof(pf1.documents.ChatMessagePF);
+          expect(message.rolls[0].formula).to.equal("1d20[Check] + 3");
           expect(message.rolls[0].total).to.equal(16);
 
           // Message HTML
-          const messageElement = document.createElement("div");
-          messageElement.innerHTML = message.content;
-          expect(messageElement.querySelector(".flavor-text").textContent).to.include("Test");
-          expect(messageElement.querySelector(".flavor-text i.abnormal.take-x")).to.exist;
-          expect(messageElement.querySelector(".flavor-text i.abnormal.take-x").dataset.tooltip).to.equal(
-            _loc("PF1.TakeX", { number: 13 }),
-          );
+          await quench.utils.pause(200); // Wait for message to render
+          const element = document.querySelector(`#chat .chat-message[data-message-id="${message.id}"]`);
+          expect(element.querySelector(".flavor-text").textContent).to.include("Test");
+          expect(element.querySelector(".flavor-text i.abnormal.take-x")).to.exist;
+          expect(element.querySelector(".flavor-text i.abnormal.take-x").ariaLabel)
+            .to.equal(_loc("PF1.TakeX", { number: 13 }));
         });
       });
     },

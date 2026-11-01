@@ -76,11 +76,11 @@ export const registerActorConditionsTests = () => {
 
         it("lowered skill checks", () => {
           for (const [skill, value] of [
-            ["acr", 0],
-            ["clm", -1],
-            ["umd", 1],
+            ["acrobatics", 0],
+            ["climb", -1],
+            ["useMagicDevice", 1],
           ]) {
-            expect(actor.system.skills[skill].mod).to.equal(value);
+            expect(actor.getSkillInfo(skill).mod).to.equal(value);
             expect(actor.getSourceDetails(`system.skills.${skill}.mod`))
               .to.be.an("array")
               .that.deep.includes(shakenCondition);
@@ -153,11 +153,11 @@ export const registerActorConditionsTests = () => {
 
         it("lowered skill checks", () => {
           for (const [skill, value] of [
-            ["acr", 0],
-            ["clm", -1],
-            ["umd", 1],
+            ["acrobatics", 0],
+            ["climb", -1],
+            ["useMagicDevice", 1],
           ]) {
-            expect(actor.system.skills[skill].mod).to.equal(value);
+            expect(actor.getSkillInfo(skill).mod).to.equal(value);
             expect(actor.getSourceDetails(`system.skills.${skill}.mod`))
               .to.be.an("array")
               .that.deep.includes(sickenedCondition);
