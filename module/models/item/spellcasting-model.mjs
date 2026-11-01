@@ -1318,6 +1318,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
         rollTermFormula: rollOptions.dice,
+        classes: ["roll-concentration"],
       });
 
       if (formData === null) return;
@@ -1403,6 +1404,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
         rollTermFormula: rollOptions.dice,
+        classes: ["roll-caster-level"],
       });
 
       if (formData === null) return;

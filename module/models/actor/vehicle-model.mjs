@@ -575,6 +575,7 @@ export class VehicleModel extends BaseActorModel {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
         rollTermFormula: rollOptions.dice,
+        classes: ["roll-save"],
       });
 
       if (formData === null) return;

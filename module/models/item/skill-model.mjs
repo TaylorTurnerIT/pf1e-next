@@ -251,6 +251,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
         rollTermFormula: rollOptions.dice,
+        classes: ["roll-skill"],
       });
 
       if (formData === null) return;
