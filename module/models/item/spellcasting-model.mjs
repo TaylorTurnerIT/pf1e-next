@@ -1097,9 +1097,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
   static fromClassData(cls, existingIds = new Set()) {
     if (Array.isArray(existingIds)) existingIds = new Set(existingIds);
 
-    let casting;
-    if (cls instanceof Item) casting = cls.system.toObject().casting;
-    else casting = foundry.utils.deepClone(cls.system.casting);
+    const casting = foundry.utils.mergeObject({}, cls.system.casting);
 
     // Add defaults when unconfigured
     casting.type ??= "prepared";
