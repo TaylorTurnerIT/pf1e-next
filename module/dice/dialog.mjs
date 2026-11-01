@@ -11,7 +11,7 @@ export async function prompt(options = {}, context = {}) {
   const hasDC = Number.isFinite(options.dc);
   const visibleDC = game.user.isGM || !hasDC || !game.settings.get("pf1", "obscureSaveDCs");
 
-  let title = options.title || speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor;
+  let title = options.title || (speaker?.alias ? `${speaker.alias}: ${flavor}` : flavor);
   // Display DC, if allowed
   if (hasDC && visibleDC) title += ` (${_loc("PF1.DC.Threshold", { threshold: options.dc })})`;
 
