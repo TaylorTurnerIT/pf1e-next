@@ -250,8 +250,6 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
         rollTermFormula: rollOptions.dice,
       });
 

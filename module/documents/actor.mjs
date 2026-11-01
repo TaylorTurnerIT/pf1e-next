@@ -3164,8 +3164,6 @@ export class ActorPF extends foundry.documents.Actor {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
         noDC: true,
-        // Checking for null or undefined values but accepting 0
-        isStatic: !!rollOptions.staticRoll || Number.isNumeric(rollOptions.staticRoll),
         rollTermFormula: rollOptions.dice,
         classes: ["roll-initiative"],
       });

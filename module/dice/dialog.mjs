@@ -21,6 +21,10 @@ export async function prompt(options = {}, context = {}) {
   const template = options.template || "systems/pf1/templates/chat/roll-dialog.hbs";
 
   options.staticRoll ??= null;
+
+  // Checking for null or undefined values but accepting 0
+  options.isStatic = !!options.staticRoll || Number.isNumeric(options.staticRoll);
+
   const d20 = options.isStatic ? options.staticRoll : options.rollTermFormula;
 
   const action = options.action;
