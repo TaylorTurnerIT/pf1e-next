@@ -1725,7 +1725,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // Add Constitution to HP
     /** @type {AbilityId} */
-    const hpAbility = this._source.attributes?.hpAbility;
+    const hpAbility = this.attributes.hpAbility;
     if (hpAbility) {
       changes.push(
         new pf1.models.components.MetaChange({
