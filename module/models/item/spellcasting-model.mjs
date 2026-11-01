@@ -1597,4 +1597,22 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     });
     return this.dc.formula;
   }
+
+  /**
+   * @deprecated - Use `.levels` instead.
+   */
+  get spells() {
+    foundry.utils.logCompatibilityWarning("spellcasting.spells is deprecated in favor of spellcasting.levels", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+
+    const result = {};
+
+    for (const [level, info] of Object.entries(this.levels)) {
+      result[`spell${level}`] = info;
+    }
+
+    return result;
+  }
 }
