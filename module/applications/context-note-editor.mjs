@@ -134,8 +134,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
     const target = noteTargets[targetId];
     const category = pf1.config.contextNoteCategories[target?.category];
 
-    let label = (category?.label || "") + " – ";
-    label += target?.label || target;
+    const label = [category?.label, target?.label || target].filterJoin(" – ");
 
     return {
       editable,
