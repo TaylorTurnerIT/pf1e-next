@@ -67,7 +67,7 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
   _getFrameButtons(options) {
     const buttons = super._getFrameButtons(options);
 
-    return buttons.filter((button) => !["importDocument"].includes(button.action));
+    return buttons.filter((button) => !["importDocument", "copyUuid"].includes(button.action));
   }
 
   /**
