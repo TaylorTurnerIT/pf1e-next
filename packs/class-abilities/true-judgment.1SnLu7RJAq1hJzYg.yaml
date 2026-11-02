@@ -23,5 +23,8 @@ system:
       made, the target creature is immune to the inquisitor’s true judgment
       ability for 24 hours. Once this ability has been used, it cannot be used
       again for 1d4 rounds.</p>
+  sources:
+    - id: PZO1115
+      pages: '41'
   subType: classFeat
 type: feat

@@ -38,6 +38,9 @@ system:
       @UUID[Compendium.pf1.feats.go4xOiSUP8R1QJ5N]{Improved Overrun} as a bonus
       feat, even if you do not meet the prerequisites.</p><p><b>Alternate
       Natural Attacks:</b> Hoof (B)</p>
+  sources:
+    - id: PZO9495
+      pages: '22'
   subType: classFeat
   tags:
     - Shifter Aspect

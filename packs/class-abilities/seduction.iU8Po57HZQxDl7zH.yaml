@@ -48,6 +48,11 @@ system:
       <p>At 8th level, the fascination effect lasts for 2 additional rounds
       after the witch ceases taking a standard action to maintain it. This is a
       mind-affecting charm effect.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9480
+      pages: '17'
   subType: classFeat
   tags:
     - Hex

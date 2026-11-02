@@ -26,5 +26,8 @@ system:
       apply while he is wielding a shield as one of his weapons (unless he takes
       Two-Weapon Fighting as normal, in which case this restriction is
       lifted).</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

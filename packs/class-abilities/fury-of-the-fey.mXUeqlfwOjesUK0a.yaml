@@ -19,5 +19,8 @@ system:
       weapon special ability. All of your melee attacks are considered to have
       <em>bane</em> against that type. This ability doesn’t stack with other
       forms of <em>bane</em>.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

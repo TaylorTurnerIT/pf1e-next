@@ -38,6 +38,9 @@ system:
       cleric of half your level. Instead of using this ability to damage undead,
       you can convert the positive energy to flame and deal an equivalent amount
       of fire damage instead.</p>
+  sources:
+    - id: PZO9299
+      pages: '19'
   subType: classFeat
   tag: healingFire
   uses:

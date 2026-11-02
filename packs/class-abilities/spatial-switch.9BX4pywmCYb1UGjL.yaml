@@ -20,5 +20,8 @@ system:
 
       <p>The mesmerist can’t implant this trick on himself. This is a
       conjuration (teleportation) effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '44'
   subType: classFeat
 type: feat

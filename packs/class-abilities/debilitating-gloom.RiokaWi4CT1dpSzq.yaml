@@ -18,6 +18,9 @@ system:
 
       <p>An alchemist must be at least 6th level before selecting this
       discovery.</p>
+  sources:
+    - id: PZO9466
+      pages: '18'
   subType: classFeat
   tags:
     - Alchemist Discovery

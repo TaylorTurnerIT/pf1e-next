@@ -26,5 +26,8 @@ system:
       <li>7th - @UUID[Compendium.pf1.spells.s6q72tw2zra9sycu]{Insanity}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

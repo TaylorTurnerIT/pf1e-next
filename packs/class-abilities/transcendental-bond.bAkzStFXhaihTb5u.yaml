@@ -39,6 +39,9 @@ system:
 
       <p>At 10th level, you may use this bond to cast a touch spell on a
       designated ally once per day.</p>
+  sources:
+    - id: PZO1115
+      pages: '51'
   subType: classFeat
   tag: transcendentalBond
   tags:

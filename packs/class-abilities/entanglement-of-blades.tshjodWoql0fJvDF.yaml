@@ -16,6 +16,9 @@ system:
       <p>When a character with this talent hits a creature with a melee attack
       that deals sneak attack damage, the target cannot take a 5-foot step until
       the beginning of the rogue’s next turn.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

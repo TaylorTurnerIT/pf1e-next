@@ -32,6 +32,9 @@ system:
 
       <p>A rogue must have the rogue’s edge class feature before selecting this
       talent.</p>
+  sources:
+    - id: PZO1131
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -27,6 +27,9 @@ system:
       her honorary tribe. These creatures can constantly communicate with each
       other, as @UUID[Compendium.pf1.spells.zuqlok69lapqc6lg]{Telepathic
       Bond}.</p>
+  sources:
+    - id: PZO9494
+      pages: '25'
   subType: classFeat
   tag: tribalBond
   uses:

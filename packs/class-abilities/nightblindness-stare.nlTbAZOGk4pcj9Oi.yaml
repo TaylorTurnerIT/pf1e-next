@@ -13,5 +13,8 @@ system:
     value: >-
       <p>The darkvision range of the hypnotic stare’s target decreases by 10
       feet.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

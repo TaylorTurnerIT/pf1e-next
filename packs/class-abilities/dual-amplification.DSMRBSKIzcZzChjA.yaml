@@ -27,5 +27,8 @@ system:
       the full cost of the two other amplifications. She can’t apply the same
       amplification to the linked spell more than once, even if she can use that
       amplification for multiple different effects.</p>
+  sources:
+    - id: PZO1132
+      pages: '63'
   subType: classFeat
 type: feat

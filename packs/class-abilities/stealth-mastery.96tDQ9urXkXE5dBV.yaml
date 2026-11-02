@@ -29,7 +29,7 @@ system:
       - uuid: Compendium.pf1.feats.Item.7zJTztNW7hdaqjKc
   sources:
     - id: PZO9466
-      pages: '12'
+      pages: '13'
   subType: classFeat
   tags:
     - Revelation

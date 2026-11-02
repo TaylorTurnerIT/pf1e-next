@@ -28,6 +28,9 @@ system:
       against her, takes 1d6 points of fire damage. This damage stacks with
       other sources of fire damage. You can suppress or reestablish this heat as
       a standard action.</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tags:
     - Revelation

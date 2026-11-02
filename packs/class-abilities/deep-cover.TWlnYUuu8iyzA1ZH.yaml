@@ -25,6 +25,9 @@ system:
 
       <p>This power replaces the Lore Keeper power of the Knowledge Domain or
       the Copycat power of the Trickery Domain.</p>
+  sources:
+    - id: PZO9460
+      pages: '18'
   subType: classFeat
   tag: deepCover
   uses:

@@ -18,6 +18,11 @@ system:
 
       <p>a character must be at least 16th level and must possess the extend
       potion discovery before selecting this discovery.</p>
+  sources:
+    - id: PZO1115
+      pages: '30'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

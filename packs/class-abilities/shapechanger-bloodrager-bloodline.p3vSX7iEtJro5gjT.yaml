@@ -49,5 +49,8 @@ system:
       <li>@UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin} (16th)</li>
 
       </ul>
+  sources:
+    - id: PZO9480
+      pages: '20'
   subType: classFeat
 type: feat

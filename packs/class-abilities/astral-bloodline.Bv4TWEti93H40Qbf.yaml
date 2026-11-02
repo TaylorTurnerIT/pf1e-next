@@ -79,5 +79,8 @@ system:
       increasing the enhanced spell’s saving throw DC by 1. The level of the
       enhanced spell must be lower than that of the spell used to
       <em>activate</em> this ability.</p>
+  sources:
+    - id: PZO92109
+      pages: 62-63
   subType: classFeat
 type: feat

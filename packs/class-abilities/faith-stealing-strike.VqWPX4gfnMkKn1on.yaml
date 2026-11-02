@@ -36,6 +36,9 @@ system:
       round. If you do not damage your target with the attack, this ability is
       expended with no effect. You can use this ability a number of times per
       day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO9450
+      pages: '19'
   subType: classFeat
   tag: faithstealingStrike
   uses:

@@ -27,6 +27,9 @@ system:
       gunslinger’s Wisdom modifier). If the creature fails, it is stunned for 1
       round. Creatures that are immune to critical hits are also immune to this
       effect.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
   tags:
     - Gunslinger Deed

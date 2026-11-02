@@ -14,6 +14,9 @@ system:
     value: >-
       <p>The barbarian gains the scent ability. She can use this ability to
       locate unseen foes.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

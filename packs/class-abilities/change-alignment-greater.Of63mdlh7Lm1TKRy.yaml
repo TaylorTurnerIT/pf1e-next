@@ -23,6 +23,9 @@ system:
 
       <p>An alchemist must take the change alignment discovery and the infusion
       discovery before selecting this discovery.</p>
+  sources:
+    - id: PZO9431
+      pages: '24'
   subType: classFeat
   tags:
     - Alchemist Discovery

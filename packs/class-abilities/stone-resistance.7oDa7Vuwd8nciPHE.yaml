@@ -15,5 +15,8 @@ system:
       <p>At 16th level, you gain acid resistance 10 and are immune to disease,
       poison, and the sickened and staggered conditions. You also cannot be
       flanked.</p>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
 type: feat

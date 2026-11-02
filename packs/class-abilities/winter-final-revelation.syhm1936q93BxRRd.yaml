@@ -16,6 +16,9 @@ system:
       @UUID[Compendium.pf1.spells.qubzqiz5mqs8tbqr]{Ice Body} spell. In
       addition, your mastery of winter magic is such that any of your attacks
       that deal cold damage bypass cold immunity or cold resistance.</p>
+  sources:
+    - id: PZO9428
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

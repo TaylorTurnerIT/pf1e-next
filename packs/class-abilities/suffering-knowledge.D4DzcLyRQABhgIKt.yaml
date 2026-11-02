@@ -31,6 +31,9 @@ system:
 
       <p>The ability to cast this spell remains for a number of rounds equal to
       the arcanist’s Charisma modifier (minimum 1).</p>
+  sources:
+    - id: PZO1129
+      pages: '14'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

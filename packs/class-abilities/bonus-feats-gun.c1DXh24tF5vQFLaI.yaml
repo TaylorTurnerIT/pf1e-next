@@ -21,5 +21,8 @@ system:
       <p>At 4th level, and every four levels thereafter, a gunslinger gains a
       bonus feat in addition to those gained by normal advancement. These bonus
       feats must be combat or grit feats.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
 type: feat

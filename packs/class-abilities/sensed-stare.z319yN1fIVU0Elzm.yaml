@@ -11,5 +11,8 @@ system:
       - Mesmerist
   description:
     value: <p>The hypnotic stare penalty also applies to Stealth checks.</p>
+  sources:
+    - id: PZO9495
+      pages: '9'
   subType: classFeat
 type: feat

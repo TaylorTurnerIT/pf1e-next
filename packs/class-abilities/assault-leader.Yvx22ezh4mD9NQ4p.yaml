@@ -28,6 +28,11 @@ system:
       opponent, she can designate a single ally who is also flanking the target
       that her attack missed. That ally can make a single melee attack against
       the opponent as an immediate action.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tag: assaultLeader
   tags:

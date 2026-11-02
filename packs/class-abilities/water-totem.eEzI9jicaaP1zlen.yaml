@@ -13,6 +13,9 @@ system:
       - Skald
   description:
     value: <p>While raging, the barbarian can breathe water as well as air.</p>
+  sources:
+    - id: PZO9447
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

@@ -24,5 +24,8 @@ system:
       equals 1 round per psychic class level you possess. You connect to a
       distant being of great intellect, a fragment of the Akashic Record, or a
       similar bastion of knowledge instead of to a deity.</p>
+  sources:
+    - id: PZO1132
+      pages: 66-67
   subType: classFeat
 type: feat

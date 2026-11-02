@@ -19,5 +19,8 @@ system:
 
       <p>The monk must have the sudden speed ki power before selecting branch
       runner.</p>
+  sources:
+    - id: PZO9473
+      pages: '30'
   subType: classFeat
 type: feat

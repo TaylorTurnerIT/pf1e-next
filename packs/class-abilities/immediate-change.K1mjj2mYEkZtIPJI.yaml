@@ -17,5 +17,8 @@ system:
 
       <p>A vigilante must be at least 13th level and must have the quick change
       social talent to select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '11'
   subType: classFeat
 type: feat

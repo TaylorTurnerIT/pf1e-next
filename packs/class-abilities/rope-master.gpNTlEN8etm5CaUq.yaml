@@ -19,6 +19,11 @@ system:
       rope on a Climb check, can take 10 when using Acrobatics to move over
       narrow surfaces even when in danger or distracted, and gains a +4 bonus
       when determining the DC to escape bonds when she ties up a creature.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent

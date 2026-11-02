@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> You embrace the spirit of chivalry, guarding
       your honor and training a noble mount.</p>
+  sources:
+    - id: PZO9440
+      pages: '10'
   subType: classFeat
 type: feat

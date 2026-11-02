@@ -22,6 +22,9 @@ system:
 
       <p>An alchemist must be at least 10th level and must have the infusion
       discovery before selecting this discovery.</p>
+  sources:
+    - id: PZO9476
+      pages: '10'
   subType: classFeat
   tags:
     - Alchemist Discovery

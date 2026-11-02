@@ -20,5 +20,8 @@ system:
       tentacle mass can use that ability to grapple foes of up to the eidolon’s
       size, and they can also use this evolution in place of the serpentine base
       form to qualify for the constrict evolution.</p>
+  sources:
+    - id: PZO9297
+      pages: '18'
   subType: classFeat
 type: feat

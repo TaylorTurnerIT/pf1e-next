@@ -27,6 +27,9 @@ system:
       spellcaster sees the character perform (or fail to perform) an action that
       would be impossible if she were under the enchantment’s effect, he
       automatically discovers her ruse.</p>
+  sources:
+    - id: PZO1134
+      pages: '44'
   subType: classFeat
   tags:
     - Rogue Talent

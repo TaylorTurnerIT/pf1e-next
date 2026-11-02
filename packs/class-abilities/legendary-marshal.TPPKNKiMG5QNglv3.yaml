@@ -19,5 +19,8 @@ system:
       purpose of the limit of one spirit surge per round, but it does not
       consume any free uses of spirit surge you may have from effects such as
       taboo.</p>
+  sources:
+    - id: PZO1132
+      pages: '36'
   subType: classFeat
 type: feat

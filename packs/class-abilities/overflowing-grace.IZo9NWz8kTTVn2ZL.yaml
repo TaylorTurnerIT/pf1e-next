@@ -20,5 +20,8 @@ system:
       creatures with positive or negative energy, you gain a +1 bonus of the
       same type on attack rolls, skill checks, ability checks, and saving throws
       for 1 round.</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
 type: feat

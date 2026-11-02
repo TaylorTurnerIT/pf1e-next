@@ -33,5 +33,8 @@ system:
       selected style feat with all allies within 30 feet. The benefits last for
       1 round per level of the spell slot expended. Allies must still enter the
       style’s stance as a swift action.</p>
+  sources:
+    - id: PZO9490
+      pages: '7'
   subType: classFeat
 type: feat

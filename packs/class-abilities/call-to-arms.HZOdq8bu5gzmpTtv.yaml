@@ -21,5 +21,8 @@ system:
       with a single swift action. Each ally can attack a different target or the
       same target, as you direct. The allies remain until the spell’s duration
       ends or your bloodrage ends, whichever comes first.</p>
+  sources:
+    - id: PZO9490
+      pages: '7'
   subType: classFeat
 type: feat

@@ -32,6 +32,9 @@ system:
 
       <p>At 20th level, all your melee attacks deal this damage, and this
       ability no longer requires a swift action to activate.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
   tag: elementalStrikes
   uses:

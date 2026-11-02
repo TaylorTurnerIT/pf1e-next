@@ -21,6 +21,9 @@ system:
       href="https://aonprd.com/MagicArmorDisplay.aspx?ItemName=Fortification%20(light)">fortification</a>
       armor). An alchemist can take this discovery up to three times; the
       effects stack, increasing this chance to 50% and then 75%.</p>
+  sources:
+    - id: PZO1117
+      pages: '17'
   subType: classFeat
   tags:
     - Alchemist Discovery

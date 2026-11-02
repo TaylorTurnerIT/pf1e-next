@@ -28,6 +28,9 @@ system:
       additional hit point per Hit Die you have, and you gain Awesome Blow
       (Bestiary 314) as a bonus feat.</p><p><strong>Alternate Natural
       Attacks:</strong> Gore (P), hoof (B)</p>
+  sources:
+    - id: PZO9494
+      pages: '4'
   subType: classFeat
   tags:
     - Shifter Aspect

@@ -38,6 +38,9 @@ system:
 
       <p>You can use this ability three times per day, plus one additional time
       per day at 12th level and at 20th level.</p>
+  sources:
+    - id: PZO9460
+      pages: '21'
   subType: classFeat
   tag: doorsToEverywhere
   uses:

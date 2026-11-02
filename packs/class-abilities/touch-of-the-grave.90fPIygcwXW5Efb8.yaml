@@ -48,6 +48,9 @@ system:
 
       <p>At 11th level, any weapon that the shaman wields is treated as an
       unholy weapon.</p>
+  sources:
+    - id: PZO1129
+      pages: '39'
   subType: classFeat
   tag: touchOfTheGrave
   uses:

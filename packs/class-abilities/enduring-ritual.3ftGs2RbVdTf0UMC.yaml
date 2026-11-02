@@ -37,6 +37,9 @@ system:
 
       <p>This power replaces the Hand of the Acolyte power of the Arcane
       Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '26'
   subType: classFeat
   tag: enduringRitual
   uses:

@@ -52,6 +52,9 @@ system:
       oracle level. This duration does not need to be consecutive, but it must
       be used in 1-minute increments. The weapon disappears after 1 round if it
       leaves your grasp.</p>
+  sources:
+    - id: PZO9466
+      pages: '13'
   subType: classFeat
   tag: shadowArmament
   tags:

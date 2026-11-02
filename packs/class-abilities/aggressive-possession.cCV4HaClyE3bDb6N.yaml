@@ -36,6 +36,9 @@ system:
       <em>sorcerer</em> level + your <em>Charisma</em> modifier. You can use
       this ability a number of times per day equal to 3 + your <em>Charisma</em>
       modifier.</p>
+  sources:
+    - id: PZO9471
+      pages: '19'
   subType: classFeat
   tag: aggressivePossession
   uses:

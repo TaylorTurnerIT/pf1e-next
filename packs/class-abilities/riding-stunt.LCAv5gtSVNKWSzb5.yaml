@@ -24,6 +24,9 @@ system:
       cover as a free action instead of as a move action. Failing this check
       results in the recovery requiring a move action as normal. A character
       must be trained in Ride to select this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

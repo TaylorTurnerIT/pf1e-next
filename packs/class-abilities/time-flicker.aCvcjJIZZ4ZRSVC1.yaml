@@ -40,6 +40,9 @@ system:
       your normal time flicker duration.</p>
 
       <p>You must be at least 3rd level to select this revelation.</p>
+  sources:
+    - id: PZO1117
+      pages: '57'
   subType: classFeat
   tag: timeFlicker
   tags:

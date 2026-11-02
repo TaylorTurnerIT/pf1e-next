@@ -18,6 +18,9 @@ system:
       that is holding its breath, in addition to any other effects caused by
       that attack, the opponent loses a number of rounds of breath equal to the
       barbarian’s Strength modifier.</p>
+  sources:
+    - id: PZO9448
+      pages: '7'
   subType: classFeat
   tags:
     - Rage Power

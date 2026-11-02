@@ -16,5 +16,8 @@ system:
       charge gains the benefit of your hellfire strike without expending a use
       of it. If you already have hellfire strike active, the fire damage ignores
       fire resistance of 10 or lower.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

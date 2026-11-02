@@ -29,6 +29,9 @@ system:
       or @UUID[Compendium.pf1.monster-templates.Item.kDaBd3zlTauG2f9n]{fiendish}
       template. The alchemist must have the divine inks discovery before
       selecting this discovery.</p>
+  sources:
+    - id: PZO9495
+      pages: '25'
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -19,6 +19,9 @@ system:
       different types of mutagens and keep them handy for emergencies. This does
       not allow an alchemist to gain the effects of multiple mutagens—only the
       most recently imbibed mutagen has any effect.</p>
+  sources:
+    - id: PZO1115
+      pages: '30'
   subType: classFeat
   tags:
     - Alchemist Discovery

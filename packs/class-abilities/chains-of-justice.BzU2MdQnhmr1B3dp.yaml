@@ -34,6 +34,9 @@ system:
       as well. You and the target are not physically bound to each other, and
       either can end the connection by breaking the line of effect or exceeding
       the ability's range. You may dismiss the chains as a standard action.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: chainsOfJustice
   uses:

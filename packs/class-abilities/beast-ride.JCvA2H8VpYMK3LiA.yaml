@@ -39,6 +39,9 @@ system:
       time. If the animal or your body takes damage, or you attempt to make the
       animal attack or do anything out of character, the effect immediately ends
       and you return to your own body.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
   tag: beastRide
   uses:

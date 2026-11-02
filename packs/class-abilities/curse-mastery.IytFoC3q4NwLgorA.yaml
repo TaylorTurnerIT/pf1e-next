@@ -18,5 +18,8 @@ system:
       1, and you can apply the overpowering mind and synaptic shock phrenic
       amplifications to spells with the curse descriptor so long as you have
       learned those amplifications.</p>
+  sources:
+    - id: PZO9485
+      pages: '23'
   subType: classFeat
 type: feat

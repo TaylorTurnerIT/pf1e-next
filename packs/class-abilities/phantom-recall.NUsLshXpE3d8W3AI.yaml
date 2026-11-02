@@ -33,6 +33,9 @@ system:
       manifestation.</p><p>The spiritualist can use this ability once per day at
       6th level, plus one additional time per day for every 4 spiritualist
       levels she possesses beyond 6th.</p>
+  sources:
+    - id: PZO1132
+      pages: '75'
   subType: classFeat
   tag: phantomRecall
   uses:

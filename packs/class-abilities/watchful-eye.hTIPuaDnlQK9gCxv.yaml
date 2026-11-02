@@ -38,5 +38,8 @@ system:
       <p>You can expend additional points of mental focus when creating the eye
       to increase the size of the square by 5 feet per additional point spent
       (to 10 feet square, 15 feet square, and so on).</p>
+  sources:
+    - id: PZO1132
+      pages: 52-53
   subType: classFeat
 type: feat

@@ -18,6 +18,9 @@ system:
 
       <p>A barbarian must have the accurate stance rage power and be at least
       4th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '10'
   subType: classFeat
   tags:
     - Rage Power

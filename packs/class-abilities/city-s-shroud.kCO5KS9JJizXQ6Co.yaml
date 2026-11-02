@@ -15,5 +15,8 @@ system:
       <p>When in an urban environment, the shaman blends into the streets around
       her, making her difficult to pin down. She gains the evasion and improved
       uncanny dodge class features.</p>
+  sources:
+    - id: PZO9460
+      pages: '21'
   subType: classFeat
 type: feat

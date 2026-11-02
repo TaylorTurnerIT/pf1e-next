@@ -26,6 +26,9 @@ system:
       <p>At 8th level, the writing manifests as a casting of
       @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune} with no material
       component required.</p>
+  sources:
+    - id: PZO9439
+      pages: '29'
   subType: classFeat
   tags:
     - Revelation

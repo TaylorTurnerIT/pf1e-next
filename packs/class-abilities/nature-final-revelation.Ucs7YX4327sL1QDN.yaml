@@ -22,6 +22,9 @@ system:
       time the transformation is made, you are cleansed of all poisons or
       diseases, are restored to full hit points, and heal all ability damage.
       You must select a new type every time the transformation is made.</p>
+  sources:
+    - id: PZO1115
+      pages: '51'
   subType: classFeat
   tags:
     - Revelation

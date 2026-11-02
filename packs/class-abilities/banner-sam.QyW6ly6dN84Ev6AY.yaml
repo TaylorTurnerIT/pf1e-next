@@ -19,5 +19,8 @@ system:
       charge. At 10th level, and every five levels thereafter, these bonuses
       increase by +1. The banner must be at least Small or larger and must be
       carried or displayed by the samurai or his mount to function.</p>
+  sources:
+    - id: PZO1118
+      pages: '20'
   subType: classFeat
 type: feat

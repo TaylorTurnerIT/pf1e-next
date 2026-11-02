@@ -17,5 +17,8 @@ system:
       with that skill.</p>
 
       <p>A vigilante must be at least 5th level to select this talent.</p>
+  sources:
+    - id: PZO9488
+      pages: '23'
   subType: classFeat
 type: feat

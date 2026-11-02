@@ -30,6 +30,9 @@ system:
       standard action.</p>
 
       <p>Each use of this ability uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick

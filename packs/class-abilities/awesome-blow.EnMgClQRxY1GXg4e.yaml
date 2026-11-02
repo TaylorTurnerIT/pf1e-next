@@ -34,5 +34,8 @@ system:
       opponent is knocked prone in the space adjacent to the obstacle. (Unlike
       the <em>Awesome Blow</em> monster feat, the brawler can be of any size to
       use this ability.)</p>
+  sources:
+    - id: PZO1129
+      pages: '25'
   subType: classFeat
 type: feat

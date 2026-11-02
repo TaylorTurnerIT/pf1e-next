@@ -38,5 +38,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.n3lp01euzcdmtbw5]{Shapechange}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '70'
   subType: classFeat
 type: feat

@@ -22,6 +22,9 @@ system:
       application of any effect that heals hit point damage. Bleed damage from
       this ability does not stack with itself. Bleed damage bypasses any damage
       reduction the creature might possess.</p>
+  sources:
+    - id: PZO1131
+      pages: 20-21
   subType: classFeat
   tags:
     - Rogue Talent

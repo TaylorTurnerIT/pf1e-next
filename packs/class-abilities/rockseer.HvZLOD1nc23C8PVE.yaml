@@ -18,5 +18,8 @@ system:
       solid objects as if using a <em>ring of x-ray vision</em> for a number of
       rounds per day equal to your sorcerer level. These rounds do not need to
       be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
 type: feat

@@ -32,5 +32,10 @@ system:
       VIII} (1d3 goliath stag beetles; Pathfinder RPG Bestiary 2 44)</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '23'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

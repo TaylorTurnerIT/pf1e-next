@@ -36,6 +36,9 @@ system:
       modifier. Using this ability is part of the action used to attempt the
       skill check (if any). If you succeed at the check, you regain 1 point in
       your phrenic pool.</p>
+  sources:
+    - id: PZO1132
+      pages: 68-69
   subType: classFeat
   tag: physicalPush
   uses:

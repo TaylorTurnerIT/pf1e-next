@@ -16,5 +16,8 @@ system:
       selects two different judgments, instead of one. This only consumes one
       use of her judgment ability. As a swift action, she can change one of
       these judgments to another type.</p>
+  sources:
+    - id: PZO1115
+      pages: '41'
   subType: classFeat
 type: feat

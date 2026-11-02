@@ -30,5 +30,8 @@ system:
       <p>If the spell allows you to touch up to six willing targets, the phantom
       can accomplish this with an immediate action, but all of the willing
       targets must be within the phantom’s melee reach at the time.</p>
+  sources:
+    - id: PZO1132
+      pages: '79'
   subType: classFeat
 type: feat

@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> Some must learn that to submit to one's fate
       often means submitting to your form of justice.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
 type: feat

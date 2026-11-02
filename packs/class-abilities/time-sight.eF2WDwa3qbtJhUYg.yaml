@@ -43,6 +43,9 @@ system:
       oracle level, but these minutes do not need to be consecutive.</p>
 
       <p>You must be at least 11th level to select this revelation.</p>
+  sources:
+    - id: PZO1117
+      pages: '57'
   subType: classFeat
   tag: timeSight
   tags:

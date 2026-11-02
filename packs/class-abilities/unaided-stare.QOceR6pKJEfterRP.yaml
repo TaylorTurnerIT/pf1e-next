@@ -13,5 +13,8 @@ system:
     value: >-
       <p>The target of the hypnotic stare is not able to grant or receive
       flanking bonuses.</p>
+  sources:
+    - id: PZO9495
+      pages: '9'
   subType: classFeat
 type: feat

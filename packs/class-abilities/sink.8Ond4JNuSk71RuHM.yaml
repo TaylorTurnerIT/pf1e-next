@@ -44,6 +44,11 @@ system:
       <p>The duration of this hex can be extended with the cackle hex.</p>
 
       <p>This hex does not stack with itself.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9486
+      pages: '21'
   subType: classFeat
   tags:
     - Hex

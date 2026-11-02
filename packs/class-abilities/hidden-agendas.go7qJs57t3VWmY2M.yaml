@@ -21,6 +21,9 @@ system:
       divination spell or effect without expending a use of inspiration.</p>
 
       <p>An investigator must be at least 11th level to select this talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

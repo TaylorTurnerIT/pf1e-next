@@ -42,5 +42,8 @@ system:
       <p>At 11th level, you can cause any weapon affected by this ability to act
       as if it were adamantine instead (but only for the purposes of overcoming
       damage reduction, not for overcoming hardness).</p>
+  sources:
+    - id: PZO1132
+      pages: '57'
   subType: classFeat
 type: feat

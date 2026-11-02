@@ -16,5 +16,8 @@ system:
       darkvision, the range instead increases by 30 feet. In addition, the
       shaman can see in supernatural darkness, is constantly under the effects
       of endure elements, and doesn’t need to breathe.</p>
+  sources:
+    - id: PZO1129
+      pages: '41'
   subType: classFeat
 type: feat

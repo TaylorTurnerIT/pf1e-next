@@ -35,5 +35,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time Stop}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '70'
   subType: classFeat
 type: feat

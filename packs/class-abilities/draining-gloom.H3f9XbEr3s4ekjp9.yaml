@@ -16,6 +16,9 @@ system:
 
       <p>An alchemist must be at least 8th level and must have the debilitating
       gloom discovery before selecting this discovery.</p>
+  sources:
+    - id: PZO9466
+      pages: '19'
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -16,6 +16,9 @@ system:
       from a bear, boar, crocodile, shark, tiger, or wolf. This animal functions
       as a druid’s animal companion, using your oracle level as your effective
       druid level.</p>
+  sources:
+    - id: PZO9439
+      pages: '29'
   subType: classFeat
   tags:
     - Revelation

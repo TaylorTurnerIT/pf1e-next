@@ -39,6 +39,9 @@ system:
       requires 2 successful saves to cure. At 11th level, your poison damage
       increases to 1d4 <em>Con</em>. You can use your fangs for a number of
       rounds per day equal to 3 + your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '139'
   subType: classFeat
   tag: serpentsFang
   uses:

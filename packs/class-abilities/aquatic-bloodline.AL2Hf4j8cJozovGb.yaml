@@ -75,5 +75,8 @@ system:
       your effective <em>caster level</em> is increased by one, and summoned
       creatures with a swim speed or the <em>aquatic</em> or <em>water</em> type
       gain a +1 <em>morale bonus</em> on attack and damage rolls.</p>
+  sources:
+    - id: PZO1115
+      pages: '136'
   subType: classFeat
 type: feat

@@ -18,6 +18,9 @@ system:
       points of damage (1d6 if the alchemist is Small). While the mutagen is in
       effect, the alchemist gains a +2 competence bonus on Intimidate skill
       checks.</p>
+  sources:
+    - id: PZO1115
+      pages: '30'
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -14,5 +14,8 @@ system:
       <p><em>Implements used in conjuration allow the occultist to perform magic
       that transports or calls creatures.</em></p><p><b>Implements:</b> Bowl,
       brazier, compass, figurine, lantern, mirror.</p>
+  sources:
+    - id: PZO1132
+      pages: 51-52
   subType: classFeat
 type: feat

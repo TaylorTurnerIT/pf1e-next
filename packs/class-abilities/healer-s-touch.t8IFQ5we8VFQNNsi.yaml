@@ -38,5 +38,8 @@ system:
       shaman can move up to half her speed and touch up to six dying creatures.
       Each creature is automatically stabilized without the need of a Heal
       check.</p>
+  sources:
+    - id: PZO1129
+      pages: '42'
   subType: classFeat
 type: feat

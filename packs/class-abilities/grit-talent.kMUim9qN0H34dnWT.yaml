@@ -31,6 +31,13 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.nxfb1Cxl628nYR3L
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1118
+      pages: 15,69
+    - id: PZO1131
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent

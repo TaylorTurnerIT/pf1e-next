@@ -19,6 +19,11 @@ system:
       use this talent before making the Acrobatics check. A character can use
       this ability one additional time per day for every 5 class levels she
       possesses.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent

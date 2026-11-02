@@ -75,6 +75,9 @@ system:
       staggered, but he does not fall unconscious and begin dying if he takes a
       standard action. He does fall unconscious if he takes additional damage
       from any source.</p>
+  sources:
+    - id: PZO1118
+      pages: '19'
   subType: classFeat
   tag: resolve
   uses:

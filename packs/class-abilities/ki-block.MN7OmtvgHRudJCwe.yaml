@@ -20,6 +20,9 @@ system:
       Charisma modifier. The number of points in the target's ki pool is
       unaffected, and abilities that do not require the subject to spend ki
       still function.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

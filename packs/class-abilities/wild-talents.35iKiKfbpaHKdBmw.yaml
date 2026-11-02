@@ -40,5 +40,8 @@ system:
       utility wild talents with another wild talent of the same level or lower.
       She can’t replace a wild talent that she used to qualify for another of
       her wild talents.</p>
+  sources:
+    - id: PZO1132
+      pages: '10'
   subType: classFeat
 type: feat

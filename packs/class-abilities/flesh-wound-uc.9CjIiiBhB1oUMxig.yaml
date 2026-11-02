@@ -32,6 +32,9 @@ system:
       roll is made, but before the damage is rolled.</p>
 
       <p>A barbarian must be at least 10th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

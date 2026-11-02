@@ -29,5 +29,8 @@ system:
       chance against targets inside the aura. You may use this ability a number
       of rounds per day equal to your sorcerer level, though this duration need
       not be continuous.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
 type: feat

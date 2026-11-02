@@ -15,6 +15,9 @@ system:
       <p>Whenever the magus uses a rod, he calculates the DC for any spell it
       contains using his Intelligence modifier (minimum 0) instead of the
       minimum modifier needed to cast a spell of that level.</p>
+  sources:
+    - id: PZO1118
+      pages: '55'
   subType: classFeat
   tags:
     - Magus Arcana

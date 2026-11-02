@@ -34,5 +34,8 @@ system:
       strike greater spirit power, you can use inspiring call as a move action.
       If you have the legendary marshal supreme spirit power, you can use
       inspiring call as a swift action.</p>
+  sources:
+    - id: PZO1132
+      pages: '36'
   subType: classFeat
 type: feat

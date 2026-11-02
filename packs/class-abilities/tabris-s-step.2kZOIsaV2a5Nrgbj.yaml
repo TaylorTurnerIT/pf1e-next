@@ -30,6 +30,9 @@ system:
       touched creatures equal to his magus level.</p>
 
       <p>The magus must be at least 6th level to select this arcana.</p>
+  sources:
+    - id: PZO9488
+      pages: '9'
   subType: classFeat
   tags:
     - Magus Arcana

@@ -36,5 +36,8 @@ system:
       You return to your actual age 24 hours after the last time you used this
       ability, and all penalties to ability scores as a result of advanced age
       are then removed.</p>
+  sources:
+    - id: PZO9423
+      pages: '29'
   subType: classFeat
 type: feat

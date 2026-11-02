@@ -27,5 +27,8 @@ system:
       panicked, shaken, or stunned condition from one target of the bond. Doing
       so removes the status from the target of the linked spell, but applies it
       immediately (with any remaining duration) to the psychic.</p>
+  sources:
+    - id: PZO9461
+      pages: '16'
   subType: classFeat
 type: feat

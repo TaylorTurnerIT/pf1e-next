@@ -31,5 +31,8 @@ system:
 
       <p>This ability must be used after the attack is declared against the
       vigilante, but before the attack is made and the results revealed.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

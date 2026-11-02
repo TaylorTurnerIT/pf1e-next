@@ -17,6 +17,9 @@ system:
       result. You may pick which of the two results actually occurs. You gain a
       +2 bonus on all saving throws made to resist primal magic events or
       magical effects caused by a rod of wonder.</p>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tags:
     - Revelation

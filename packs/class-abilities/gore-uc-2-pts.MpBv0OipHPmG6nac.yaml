@@ -18,5 +18,8 @@ system:
       <p>The eidolon grows a number of horns on its head, giving it a gore
       attack. This attack is a primary attack. The gore deals 1d6 points of
       damage (1d8 if Large, 2d6 if Huge).</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

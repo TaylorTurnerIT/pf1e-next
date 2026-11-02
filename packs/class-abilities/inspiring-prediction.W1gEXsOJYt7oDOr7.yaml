@@ -33,6 +33,9 @@ system:
       granting each ally within 50 feet who can hear you a +4 <em>luck
       bonus</em> on her next <em>attack roll</em>, saving throw, or skill
       check.</p>
+  sources:
+    - id: PZO9488
+      pages: '10'
   subType: classFeat
   tag: inspiringPrediction
   uses:

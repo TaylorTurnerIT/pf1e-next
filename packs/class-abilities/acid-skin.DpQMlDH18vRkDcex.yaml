@@ -18,6 +18,9 @@ system:
     - formula: 5 * (1 + gte(@item.unlevel, 5) + if(gte(@item.unlevel, 11), 2))
       types:
         - acid
+  sources:
+    - id: PZO1115
+      pages: '51'
   subType: classFeat
   tags:
     - Revelation

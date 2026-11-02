@@ -33,6 +33,9 @@ system:
       wounds</em>.</p><p>This alteration lasts for 1 minute, after which the
       wand reverts to its original function. Charges expended while the wand was
       altered are still expended when it reverts.</p>
+  sources:
+    - id: PZO9488
+      pages: '21'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

@@ -24,5 +24,8 @@ system:
 
       <p>For 2 additional evolution points, this poison deals Constitution
       damage instead. This poison can be used no more than once per round.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

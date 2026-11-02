@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> It is the cold and tactical mind that often wins
       the day. A proper, carefully considered sacrifice can inspire one's allies
       to serve your cause.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
 type: feat

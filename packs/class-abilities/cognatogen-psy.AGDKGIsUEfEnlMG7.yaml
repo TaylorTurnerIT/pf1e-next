@@ -57,6 +57,9 @@ system:
       duration of your cognatogen remains 1 minute per level (instead of 10
       minutes per level) and you can still create only one per day (instead of
       an unlimited number) unless you also possess the cognatogen discovery.</p>
+  sources:
+    - id: PZO1132
+      pages: 67-68
   subType: classFeat
   tag: cognatogenPsy
   uses:

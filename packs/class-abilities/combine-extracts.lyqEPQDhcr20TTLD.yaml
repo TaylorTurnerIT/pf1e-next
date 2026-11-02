@@ -19,6 +19,11 @@ system:
 
       <p>a character must be at least 8th level before selecting this
       discovery.</p>
+  sources:
+    - id: PZO1115
+      pages: '29'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

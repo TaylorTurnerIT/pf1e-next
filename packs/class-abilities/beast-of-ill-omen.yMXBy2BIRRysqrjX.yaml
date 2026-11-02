@@ -44,6 +44,11 @@ system:
       successful, the creature cannot be the target of the bane effect for 1 day
       (later uses of this hex ignore that creature when determining who is
       affected).</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '81'
   subType: classFeat
   tags:
     - Hex

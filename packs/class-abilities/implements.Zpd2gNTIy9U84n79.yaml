@@ -48,5 +48,8 @@ system:
       addition, each implement school grants access to a number of other focus
       powers that the occultist can select from using his mental focus class
       feature.</p>
+  sources:
+    - id: PZO1132
+      pages: '47'
   subType: classFeat
 type: feat

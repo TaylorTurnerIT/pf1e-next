@@ -37,6 +37,9 @@ system:
       fortune, it is immune to the ability’s effects for 24 hours. You can use
       this ability a number of times per day equal to 3 + your <em>Cha</em>
       modifier.</p>
+  sources:
+    - id: PZO9446
+      pages: '29'
   subType: classFeat
   tag: twistedFortune
   uses:

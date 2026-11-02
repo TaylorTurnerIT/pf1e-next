@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Your connections to the criminal underworld run
       deeper than the physical, and your spiritual criminality grants you
       underhanded powers.</p>
+  sources:
+    - id: PZO1134
+      pages: '28'
   subType: classFeat
 type: feat

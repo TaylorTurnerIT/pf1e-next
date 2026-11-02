@@ -33,6 +33,9 @@ system:
       invisibility lasts for 1 round per inquisitor level or until you attack.
       You can use this ability a number of times per day equal to 3 + your
       Wisdom modifier.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
   tag: disappear
   uses:

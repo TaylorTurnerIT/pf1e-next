@@ -18,5 +18,8 @@ system:
       miss chance).</p>
 
       <p>The eidolon can suspend or resume this ability as a free action.</p>
+  sources:
+    - id: PZO1121
+      pages: '111'
   subType: classFeat
 type: feat

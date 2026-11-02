@@ -14,6 +14,9 @@ system:
     value: >-
       <p>The slayer gains @UUID[Compendium.pf1.feats.bZ1YdzkT8NtRIEJ4]{Catch
       Off-Guard} as a bonus feat.</p>
+  sources:
+    - id: PZO1140
+      pages: '86'
   subType: classFeat
   tags:
     - Slayer Talent

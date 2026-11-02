@@ -20,6 +20,9 @@ system:
     value: >-
       <p>Your spells gain a +4 bonus on caster level checks made to overcome the
       spell resistance of chaotic outsiders and evil outsiders.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tags:
     - Revelation

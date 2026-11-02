@@ -25,6 +25,9 @@ system:
       Charisma bonus; effect target is unable to breathe water (even with
       magic), can hold its breath only half as long as normal, and is sickened
       whenever it holds its breath.</p>
+  sources:
+    - id: PZO1129
+      pages: '114'
   subType: classFeat
   tags:
     - Rage Power

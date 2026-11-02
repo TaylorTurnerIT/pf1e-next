@@ -35,6 +35,9 @@ system:
       duration of 1 hour per level.</p>
 
       <p>The shaman can use this ability once per day.</p>
+  sources:
+    - id: PZO1129
+      pages: '45'
   subType: classFeat
   tag: elementalFormShaEarth
   uses:

@@ -34,6 +34,9 @@ system:
       @UUID[Compendium.pf1.spells.61uvtd18e9s6zku3]{Giant Form I}, except you
       only use it to become an efreeti and its duration is 1 round per level.
       While in this form, you also gain an efreeti’s heat ability.</p>
+  sources:
+    - id: PZO1117
+      pages: '67'
   subType: classFeat
   tag: efreetiForm
   uses:

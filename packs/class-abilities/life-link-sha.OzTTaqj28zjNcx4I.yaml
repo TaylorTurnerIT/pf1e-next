@@ -40,5 +40,8 @@ system:
 
       <p>If the shaman has multiple bonds active, she can end as many as she
       wants with the same immediate action.</p>
+  sources:
+    - id: PZO1129
+      pages: 41-42
   subType: classFeat
 type: feat

@@ -34,6 +34,11 @@ system:
       same opponent for the next 24 hours. If the character fails the check by 5
       or more, she cannot use the unwitting ally ability on any opponent within
       line of sight of the failed attempt for 24 hours.</p>
+  sources:
+    - id: PZO1118
+      pages: '71'
+    - id: PZO1129
+      pages: '53'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

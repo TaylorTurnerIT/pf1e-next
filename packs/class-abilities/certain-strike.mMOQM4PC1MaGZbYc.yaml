@@ -16,5 +16,8 @@ system:
       You must decide to use this ability after the die is rolled, but before
       the GM reveals the results. You must take the second result, even if it’s
       worse.</p>
+  sources:
+    - id: PZO1129
+      pages: '19'
   subType: classFeat
 type: feat

@@ -34,6 +34,9 @@ system:
       against one creature (Will negates). This effect lasts 1d4 rounds. You can
       use this ability once per day at 8th level, and one additional time per
       day for every four levels beyond 8th.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: stareOfOblivion
   uses:

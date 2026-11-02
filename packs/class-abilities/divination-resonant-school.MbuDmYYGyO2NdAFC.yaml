@@ -14,5 +14,8 @@ system:
       <p><em>Implements of the divination school grant powers related to
       foresight and remote viewing.</em></p><p><b>Implements:</b> Book, crystal
       ball, goggles, harrow deck, headband, lenses, planchette.</p>
+  sources:
+    - id: PZO1132
+      pages: 52-53
   subType: classFeat
 type: feat

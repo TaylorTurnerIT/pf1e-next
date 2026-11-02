@@ -20,6 +20,9 @@ system:
       proficient with, the armor's maximum Dexterity bonus increases by +5 and
       you take no armor check penalty. In addition, any metal you create with
       your magic (such as wall of iron) has its hardness increased by +10.</p>
+  sources:
+    - id: PZO1117
+      pages: '56'
   subType: classFeat
   tags:
     - Revelation

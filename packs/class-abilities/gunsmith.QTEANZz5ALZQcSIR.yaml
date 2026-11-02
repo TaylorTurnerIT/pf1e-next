@@ -19,5 +19,8 @@ system:
       broken condition, it does not work at all for anyone else trying to use
       it. This starting weapon can only be sold for scrap (it's worth 4d10 gp
       when sold). The gunslinger also gains Gunsmithing as a bonus feat.</p>
+  sources:
+    - id: PZO1118
+      pages: '9'
   subType: classFeat
 type: feat

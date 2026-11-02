@@ -17,6 +17,9 @@ system:
       environmental effects from heat and severe heat, and she gains a +2 bonus
       on Fortitude saves against the effects of extreme heat. In addition, the
       barbarian gains fire resistance 5 while raging.</p>
+  sources:
+    - id: PZO9299
+      pages: '29'
   subType: classFeat
   tags:
     - Rage Power

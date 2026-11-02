@@ -20,5 +20,8 @@ system:
 
       <p>The eidolon must be at least one size category larger than its
       rider.</p>
+  sources:
+    - id: PZO1131
+      pages: '35'
   subType: classFeat
 type: feat

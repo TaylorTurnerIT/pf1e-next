@@ -20,5 +20,8 @@ system:
     value: >-
       <p>The vigilante gains a climb speed equal to half his base speed, which
       increases to his full base speed when climbing a rope.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

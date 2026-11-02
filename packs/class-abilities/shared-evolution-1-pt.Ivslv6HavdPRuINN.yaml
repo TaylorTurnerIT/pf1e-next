@@ -22,5 +22,8 @@ system:
 
       <p>This evolution can only be taken by Summoners with the Twinned Summoner
       archetype.</p>
+  sources:
+    - id: PZO9480
+      pages: '19'
   subType: classFeat
 type: feat

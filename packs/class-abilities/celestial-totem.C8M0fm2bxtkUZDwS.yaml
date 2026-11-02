@@ -21,6 +21,9 @@ system:
       The@UUID[Compendium.pf1.spells.xsecnbuvc3rbrefu]{Invisibility Purge} only
       affects nongood creatures. A barbarian must be at least 8th level to
       select this rage power.</p>
+  sources:
+    - id: PZO9431
+      pages: '22'
   subType: classFeat
   tags:
     - Rage Power

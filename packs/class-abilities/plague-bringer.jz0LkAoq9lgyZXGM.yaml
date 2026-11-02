@@ -16,5 +16,8 @@ system:
       corruption and disease. An antipaladin does not take any damage or take
       any penalty from diseases. He can still contract diseases and spread them
       to others, but he is otherwise immune to their effects.</p>
+  sources:
+    - id: PZO1115
+      pages: '120'
   subType: classFeat
 type: feat

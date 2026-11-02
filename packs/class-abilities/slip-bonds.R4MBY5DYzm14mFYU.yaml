@@ -21,5 +21,8 @@ system:
 
       <p>If the mesmerist is 12th level, the subject remains incorporeal until
       the beginning of the mesmerist’s next turn.</p>
+  sources:
+    - id: PZO9461
+      pages: '12'
   subType: classFeat
 type: feat

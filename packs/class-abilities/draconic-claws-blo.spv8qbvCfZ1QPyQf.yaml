@@ -25,5 +25,8 @@ system:
 
       <p>At 12th level, these claws deal an additional 1d6 points of damage of
       your energy type on a hit.</p>
+  sources:
+    - id: PZO1129
+      pages: '20'
   subType: classFeat
 type: feat

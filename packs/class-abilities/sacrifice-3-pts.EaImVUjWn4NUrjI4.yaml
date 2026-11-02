@@ -16,5 +16,8 @@ system:
       As a standard action, the eidolon can sacrifice up to 2 hit points per Hit
       Die and then touch the target creature, thereby healing the creature for
       half the amount sacrificed.</p>
+  sources:
+    - id: PZO9431
+      pages: '26'
   subType: classFeat
 type: feat

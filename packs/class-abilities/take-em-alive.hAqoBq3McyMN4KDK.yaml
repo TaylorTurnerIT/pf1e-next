@@ -20,5 +20,8 @@ system:
 
       <p>This bonus increases by 1 at 5th level and every 3 levels thereafter,
       to a maximum of +5 at 20th level.</p>
+  sources:
+    - id: PZO9469
+      pages: '27'
   subType: classFeat
 type: feat

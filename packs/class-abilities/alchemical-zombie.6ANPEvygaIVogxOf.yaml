@@ -22,6 +22,9 @@ system:
       purposes of determining how many undead the alchemist can control. An
       alchemist must be at least 8th level before selecting this discovery. The
       created zombie is a creature, not a supernatural effect.</p>
+  sources:
+    - id: PZO1117
+      pages: '15'
   subType: classFeat
   tags:
     - Alchemist Discovery

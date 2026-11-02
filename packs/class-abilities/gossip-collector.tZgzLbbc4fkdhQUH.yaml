@@ -25,5 +25,8 @@ system:
       <p>This ability doesn’t allow him to gather information that isn’t
       available in the locale he is canvassing, even if that locale is his area
       of renown.</p>
+  sources:
+    - id: PZO1134
+      pages: '11'
   subType: classFeat
 type: feat

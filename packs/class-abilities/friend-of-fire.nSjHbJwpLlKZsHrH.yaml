@@ -21,5 +21,8 @@ system:
     - formula: 10 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))
       types:
         - fire
+  sources:
+    - id: PZO9299
+      pages: '19'
   subType: classFeat
 type: feat

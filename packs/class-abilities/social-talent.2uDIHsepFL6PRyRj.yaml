@@ -17,5 +17,8 @@ system:
       before they can be chosen, such as having another social talent or
       attaining a minimum vigilante level. Once a talent has been chosen, it
       cannot be changed.</p>
+  sources:
+    - id: PZO1134
+      pages: '10'
   subType: classFeat
 type: feat

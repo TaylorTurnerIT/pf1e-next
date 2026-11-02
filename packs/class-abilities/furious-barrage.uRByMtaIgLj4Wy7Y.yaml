@@ -20,6 +20,9 @@ system:
 
       <p>A barbarian must be at least 4th level and must have the furious draw
       rage power before selecting this power.</p>
+  sources:
+    - id: PZO1136
+      pages: '176'
   subType: classFeat
   tags:
     - Rage Power

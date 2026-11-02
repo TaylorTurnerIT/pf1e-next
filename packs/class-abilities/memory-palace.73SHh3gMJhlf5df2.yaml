@@ -36,5 +36,8 @@ system:
 
       <p>At 14th level and at each additional level thereafter, choose another
       Knowledge skill to which your memory palace’s library bonuses apply.</p>
+  sources:
+    - id: PZO1132
+      pages: '67'
   subType: classFeat
 type: feat

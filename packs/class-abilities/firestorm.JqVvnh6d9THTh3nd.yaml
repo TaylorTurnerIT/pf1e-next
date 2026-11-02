@@ -39,6 +39,9 @@ system:
       day.</p>
 
       <p>You must be at least 11th level to select this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: '47'
   subType: classFeat
   tag: firestorm
   tags:

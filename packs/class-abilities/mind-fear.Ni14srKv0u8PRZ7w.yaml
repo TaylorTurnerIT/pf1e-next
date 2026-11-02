@@ -44,5 +44,8 @@ system:
       shaken for 1d4 rounds.</p>
 
       <p>This is a mind-affecting fear effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '56'
   subType: classFeat
 type: feat

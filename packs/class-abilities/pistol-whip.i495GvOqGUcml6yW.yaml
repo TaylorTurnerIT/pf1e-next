@@ -24,6 +24,9 @@ system:
       attack is 20/x2. If the attack hits, the gunslinger can make a combat
       maneuver check to knock the target prone as a free action. Performing this
       deed costs 1 grit point.</p>
+  sources:
+    - id: PZO1118
+      pages: '11'
   subType: classFeat
   tags:
     - Gunslinger Deed

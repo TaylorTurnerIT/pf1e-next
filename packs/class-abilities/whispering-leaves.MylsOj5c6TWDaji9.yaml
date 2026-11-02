@@ -20,5 +20,8 @@ system:
       <p>At 8th level, the shaman can also listen to the targeted area as though
       she were using clairaudience/ clairvoyance for the 1 round during which
       the hex is delivering the message.</p>
+  sources:
+    - id: PZO1140
+      pages: '94'
   subType: classFeat
 type: feat

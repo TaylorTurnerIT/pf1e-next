@@ -19,5 +19,8 @@ system:
       doesn’t require a material component, but the wish cannot be used to grant
       ability score bonuses or replicate spells with expensive material
       components.</p>
+  sources:
+    - id: PZO1129
+      pages: 43-44
   subType: classFeat
 type: feat

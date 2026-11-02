@@ -39,6 +39,9 @@ system:
       Wisdom modifier.</p>
 
       <p>This power replaces the Copycat power of the Trickery Domain.</p>
+  sources:
+    - id: PZO9450
+      pages: '19'
   subType: classFeat
   tag: moreForMe
   uses:

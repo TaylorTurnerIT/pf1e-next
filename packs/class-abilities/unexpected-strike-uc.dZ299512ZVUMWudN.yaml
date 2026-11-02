@@ -19,6 +19,9 @@ system:
       square threatened by the barbarian.</p>
 
       <p>A barbarian must be at least 8th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '13'
   subType: classFeat
   tags:
     - Rage Power

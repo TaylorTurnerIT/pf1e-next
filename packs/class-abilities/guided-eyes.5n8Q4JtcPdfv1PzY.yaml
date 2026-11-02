@@ -17,5 +17,8 @@ system:
       hidden or concealed, you gain a +4 sacred bonus on the check.</p>
 
       <p>This power replaces the Sun's Blessing power of the Sun Domain.</p>
+  sources:
+    - id: PZO9431
+      pages: '21'
   subType: classFeat
 type: feat

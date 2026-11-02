@@ -15,6 +15,9 @@ system:
       can apply any one of the following feats to any acid or earth spell
       without increasing the level or casting time: Enlarge Spell, Extend Spell,
       Silent Spell, or Still Spell.</p>
+  sources:
+    - id: PZO1115
+      pages: '52'
   subType: classFeat
   tags:
     - Revelation

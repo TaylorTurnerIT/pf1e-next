@@ -36,6 +36,9 @@ system:
       <p>Once per day, when you are reduced to 0 or fewer hit points, you heal a
       number of hit points equal to your inquisitor level + your Wisdom
       modifier.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tag: zealousSurge
   uses:

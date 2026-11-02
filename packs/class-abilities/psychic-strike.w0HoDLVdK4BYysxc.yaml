@@ -47,6 +47,9 @@ system:
       possess and becomes <em>shaken</em> for 1 round. You can use this ability
       a number of times per day equal to 3 + your <em>Charisma</em>
       modifier.</p>
+  sources:
+    - id: PZO1132
+      pages: '125'
   subType: classFeat
   tag: psychicStrike
   uses:

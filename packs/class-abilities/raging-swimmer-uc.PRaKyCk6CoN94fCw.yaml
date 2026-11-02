@@ -16,6 +16,9 @@ system:
       (taking into account her fast movement class feature).</p>
 
       <p>She also gains a +8 enhancement bonus on Swim checks.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

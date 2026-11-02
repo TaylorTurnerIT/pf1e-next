@@ -37,6 +37,9 @@ system:
       barriers do unless they are reduced to 0 <em>hit points</em>. You can use
       this power once per day for a number of rounds equal to your sorcerer
       level.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
   tag: rideTheLightning
   uses:

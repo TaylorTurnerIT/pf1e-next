@@ -21,5 +21,8 @@ system:
       them. This save is made at the original DC. Spells and effects that do not
       allow saving throws are unaffected by this ability. An ally cannot benefit
       from this ability more than once per day.</p>
+  sources:
+    - id: PZO1115
+      pages: '34'
   subType: classFeat
 type: feat

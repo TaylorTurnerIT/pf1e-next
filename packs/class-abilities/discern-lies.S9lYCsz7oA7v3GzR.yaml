@@ -33,6 +33,9 @@ system:
       spell, for a number of rounds per day equal to her inquisitor level. These
       rounds do not need to be consecutive. Activating this ability is an
       immediate action.</p>
+  sources:
+    - id: PZO1115
+      pages: '41'
   subType: classFeat
   tag: discernLies
   uses:

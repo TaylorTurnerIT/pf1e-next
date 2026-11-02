@@ -49,6 +49,9 @@ system:
       <li>@UUID[Compendium.pf1.spells.xxaycxbdsmalf5ov]{Shades} (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9466
+      pages: 12-13
   subType: classFeat
   tags:
     - Shadow Mystery

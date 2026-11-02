@@ -22,6 +22,9 @@ system:
       of an investigator talent. She must have the underworld inspiration
       investigator talent before selecting this talent, instead of minor
       magic.</p>
+  sources:
+    - id: PZO9468
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent

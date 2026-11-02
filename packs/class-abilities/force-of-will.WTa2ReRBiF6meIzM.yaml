@@ -19,5 +19,8 @@ system:
       succeeds at a <em>saving throw</em> against an <em>enchantment</em> spell
       you have just cast is still affected for 1 round if the spell has a
       duration greater than 1 round.</p>
+  sources:
+    - id: PZO1115
+      pages: '144'
   subType: classFeat
 type: feat

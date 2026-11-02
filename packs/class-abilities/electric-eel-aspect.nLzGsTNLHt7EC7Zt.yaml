@@ -33,6 +33,9 @@ system:
       + your Constitution modifier) or be stunned for 1d4
       rounds.</p><p><b>Alternate Natural Attacks:</b> Bite (B, P, S), tail slap
       (B)</p>
+  sources:
+    - id: PZO9494
+      pages: '4'
   subType: classFeat
   tags:
     - Shifter Aspect

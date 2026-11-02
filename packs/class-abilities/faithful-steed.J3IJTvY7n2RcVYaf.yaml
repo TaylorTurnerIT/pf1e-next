@@ -15,5 +15,8 @@ system:
       <p>At 8th level, when you use your judgment ability, your mount gains the
       benefit of one of your selected judgments. At 16th level, your mount gains
       the benefits of two of your selected judgments.</p>
+  sources:
+    - id: PZO9440
+      pages: '10'
   subType: classFeat
 type: feat

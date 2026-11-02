@@ -20,5 +20,8 @@ system:
     value: >-
       <p>At 15th level, you gain you gain a <em>burrow</em> speed of 30 feet and
       <em>tremorsense</em> with a range of 60 feet.</p>
+  sources:
+    - id: PZO9487
+      pages: '7'
   subType: classFeat
 type: feat

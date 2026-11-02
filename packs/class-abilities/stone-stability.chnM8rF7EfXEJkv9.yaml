@@ -24,5 +24,8 @@ system:
       feat.</p>
 
       <p>The shaman does not need to meet the prerequisites of these feats.</p>
+  sources:
+    - id: PZO1129
+      pages: '45'
   subType: classFeat
 type: feat

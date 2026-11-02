@@ -39,6 +39,9 @@ system:
       <p>A monk with this ki power can heal his own wounds as a standard action.
       By spending 2 points from his ki pool, he can heal an amount of damage
       equal to 1d8 + his monk level.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
   uses:
     cost: '2'

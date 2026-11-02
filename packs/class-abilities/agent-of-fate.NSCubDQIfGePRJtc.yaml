@@ -18,5 +18,8 @@ system:
       points. If the result was "woe," your melee attacks deal an additional
       +1d6 points of damage. If the result is "weal and woe" or "nothing," you
       gain a +2 insight bonus to your Armor Class.</p>
+  sources:
+    - id: PZO1117
+      pages: '41'
   subType: classFeat
 type: feat

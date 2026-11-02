@@ -18,5 +18,8 @@ system:
       immunity while within 10 feet of an antipaladin with this ability. This
       ability functions only while the antipaladin remains conscious, not if he
       is unconscious or dead.</p>
+  sources:
+    - id: PZO1115
+      pages: '120'
   subType: classFeat
 type: feat

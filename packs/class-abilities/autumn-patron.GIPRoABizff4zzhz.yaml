@@ -39,5 +39,8 @@ system:
       Banshee}</li>
 
       </ul>
+  sources:
+    - id: PZO1140
+      pages: '88'
   subType: classFeat
 type: feat

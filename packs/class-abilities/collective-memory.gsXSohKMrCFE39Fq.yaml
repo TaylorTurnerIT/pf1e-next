@@ -20,6 +20,9 @@ system:
 
       <p>An alchemist must have the cognatogen discovery before selecting this
       discovery.</p>
+  sources:
+    - id: PZO9443
+      pages: '20'
   subType: classFeat
   tags:
     - Alchemist Discovery

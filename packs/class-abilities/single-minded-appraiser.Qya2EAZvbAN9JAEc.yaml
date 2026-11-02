@@ -16,6 +16,9 @@ system:
       <p>A catfolk character with this talent is skilled at determining the
       value of sparkly things. She can always take 10 when appraising gems and
       jewelry.</p>
+  sources:
+    - id: PZO1121
+      pages: '92'
   subType: classFeat
   tags:
     - Rogue Talent

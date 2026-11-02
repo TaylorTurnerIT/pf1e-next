@@ -18,5 +18,8 @@ system:
       until an opponent’s first action, when the DC returns to the normal –10
       for hearing battle. Other enemies present can still see the attack; this
       talent only prevents the sounds of battle from alerting others.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

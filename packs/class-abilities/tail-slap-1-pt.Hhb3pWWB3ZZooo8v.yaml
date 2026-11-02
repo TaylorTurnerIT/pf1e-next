@@ -19,5 +19,8 @@ system:
 
       <p>This evolution can be selected more than once, but the eidolon must
       possess an equal number of the tail evolution.</p>
+  sources:
+    - id: PZO1115
+      pages: '61'
   subType: classFeat
 type: feat

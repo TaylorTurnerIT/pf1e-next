@@ -32,6 +32,9 @@ system:
       dictated by her psychic discipline.</p>
 
       <p>Points gained in excess of the pool’s maximum are lost.</p>
+  sources:
+    - id: PZO1132
+      pages: '60'
   subType: classFeat
   tag: phrenicPool
   uses:

@@ -24,5 +24,8 @@ system:
       Dexterity bonus to AC.</p>
 
       <p>Only a stalker vigilante can select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '14'
   subType: classFeat
 type: feat

@@ -37,6 +37,9 @@ system:
       for every 4 levels she has. She can call on the auspicious mark after
       seeing the result of the d20 roll. This ability can be used only once per
       day.</p>
+  sources:
+    - id: PZO1131
+      pages: '9'
   subType: classFeat
   tags:
     - Rage Power

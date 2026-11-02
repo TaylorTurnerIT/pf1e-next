@@ -21,6 +21,9 @@ system:
 
       <p>The arcanist must have the counterspell exploit to select this
       exploit.</p>
+  sources:
+    - id: PZO1129
+      pages: '13'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

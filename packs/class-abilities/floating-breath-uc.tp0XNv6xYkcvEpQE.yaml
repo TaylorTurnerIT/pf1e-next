@@ -38,6 +38,9 @@ system:
       Walk}.</p>
 
       <p>A monk must be 8th level before selecting this power.</p>
+  sources:
+    - id: PZO9494
+      pages: '31'
   subType: classFeat
   uses:
     source: kiPool

@@ -97,5 +97,8 @@ system:
       Elements</em></li>
 
       </ul>
+  sources:
+    - id: PZO1132
+      pages: '15'
   subType: classFeat
 type: feat

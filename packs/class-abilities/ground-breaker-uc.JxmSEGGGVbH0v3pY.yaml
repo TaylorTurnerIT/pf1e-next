@@ -33,6 +33,9 @@ system:
       be knocked prone.</p>
 
       <p>A barbarian must be at least 6th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

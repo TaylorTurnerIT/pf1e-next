@@ -19,6 +19,9 @@ system:
       points to his arcane pool as a swashbuckler would regain panache points.
       Effects that add to, reduce the cost of, or otherwise affect panache or
       grit don’t affect the arcane pool of a magus with this arcana.</p>
+  sources:
+    - id: PZO1129
+      pages: '104'
   subType: classFeat
   tags:
     - Magus Arcana

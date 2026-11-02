@@ -26,5 +26,10 @@ system:
       <li>8th—@UUID[Compendium.pf1.spells.xmkvpl56appk20cl]{Trap the Soul}</li>
 
       </ul>
+  sources:
+    - id: PZO9443
+      pages: '17'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

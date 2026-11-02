@@ -17,6 +17,9 @@ system:
       <p>When a character with this talent reduces a creature to fewer than 0 hp
       with precision damage, she can choose to leave that creature at –1 hp and
       stable.</p>
+  sources:
+    - id: PZO1138
+      pages: '53'
   subType: classFeat
   tags:
     - Rogue Talent

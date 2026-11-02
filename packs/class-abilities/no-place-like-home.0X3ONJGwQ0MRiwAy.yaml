@@ -51,6 +51,11 @@ system:
 
       <p>A creature targeted by this hex cannot be targeted again by this hex
       for 1 day.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1140
+      pages: '88'
   subType: classFeat
   tags:
     - Hex

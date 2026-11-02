@@ -17,5 +17,8 @@ system:
       as a spell-like ability, with a caster level equal to his level.</p>
 
       <p>The vigilante must have the songbird talent to select this talent.</p>
+  sources:
+    - id: PZO9495
+      pages: '19'
   subType: classFeat
 type: feat

@@ -16,6 +16,9 @@ system:
 
       <p>An alchemist must be at least 12th level and must have the debilitating
       gloom and draining gloom discoveries before selecting this discovery.</p>
+  sources:
+    - id: PZO9466
+      pages: '19'
   subType: classFeat
   tags:
     - Alchemist Discovery

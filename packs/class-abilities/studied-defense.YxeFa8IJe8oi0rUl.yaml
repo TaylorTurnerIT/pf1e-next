@@ -21,6 +21,9 @@ system:
       combat again.</p>
 
       <p>An investigator must be at least 9th level to select this talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
   subType: classFeat
   tags:
     - Investigator Talent

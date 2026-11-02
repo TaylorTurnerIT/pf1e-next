@@ -18,6 +18,9 @@ system:
 
       <p>An alchemist must be at least 12th level and able to brew a rasugen
       before selecting this discovery.</p>
+  sources:
+    - id: PZO92109
+      pages: '52'
   subType: classFeat
   tags:
     - Alchemist Discovery

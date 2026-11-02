@@ -30,5 +30,8 @@ system:
 
       <p>When the shaman uses this hex again, any previously conjured
       undergrowth withers away.</p>
+  sources:
+    - id: PZO1140
+      pages: '93'
   subType: classFeat
 type: feat

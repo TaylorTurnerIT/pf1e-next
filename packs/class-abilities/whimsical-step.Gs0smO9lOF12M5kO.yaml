@@ -35,6 +35,9 @@ system:
       time per day for every 4 levels beyond 7th.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO9480
+      pages: '11'
   subType: classFeat
   tag: whimsicalStep
   tags:

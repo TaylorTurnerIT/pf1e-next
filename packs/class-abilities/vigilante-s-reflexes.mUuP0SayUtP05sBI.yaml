@@ -20,5 +20,8 @@ system:
       <p>At 8th and 16th levels, the number of additional attacks of opportunity
       per round the vigilante can make increases by 1, regardless of the
       vigilante’s Dexterity bonus.</p>
+  sources:
+    - id: PZO9484
+      pages: '17'
   subType: classFeat
 type: feat

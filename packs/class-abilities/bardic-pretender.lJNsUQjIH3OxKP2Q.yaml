@@ -21,6 +21,9 @@ system:
       competence} bardic performance class feature for the purpose of meeting
       prestige class requirements, although this talent doesn’t grant her the
       bardic performance ability.</p>
+  sources:
+    - id: PZO90130
+      pages: '76'
   subType: classFeat
   tags:
     - Rogue Talent

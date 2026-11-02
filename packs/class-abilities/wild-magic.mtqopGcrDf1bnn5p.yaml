@@ -20,6 +20,9 @@ system:
       character’s class level. The save DC for this spell is 10 + the rogue’s
       Wisdom modifier. The rogue must have a Wisdom score of at least 10 to
       select this talent.</p>
+  sources:
+    - id: PZO9456
+      pages: '21'
   subType: classFeat
   tag: wildMagic
   tags:

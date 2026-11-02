@@ -76,5 +76,8 @@ system:
       <p><b>Bloodline Arcana:</b> Your magic of creation and changing is hard to
       unravel. The DC to dispel <em>transmutation</em> or <em>conjuration</em>
       (creation) spells that you cast is increased by +4.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
 type: feat

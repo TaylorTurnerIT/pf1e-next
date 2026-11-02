@@ -78,5 +78,8 @@ system:
       language-dependent spell, it affects <em>animals</em>, <em>magical
       beasts</em>, and <em>monstrous humanoids</em> as if they were
       <em>humanoids</em> who understood your language.</p>
+  sources:
+    - id: PZO1115
+      pages: 138-139
   subType: classFeat
 type: feat

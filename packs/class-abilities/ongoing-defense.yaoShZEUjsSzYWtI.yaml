@@ -16,5 +16,8 @@ system:
       psychic defenses. She can spend 1 point from her phrenic pool when she
       casts any intellect fortress, mental barrier, thought shield, or tower of
       iron will spell to extend the spell’s duration by 1 round.</p>
+  sources:
+    - id: PZO1132
+      pages: 61-62
   subType: classFeat
 type: feat

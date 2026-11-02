@@ -23,6 +23,9 @@ system:
       ripped free from its body. This power can only be used once per rage.</p>
 
       <p>A barbarian must be at least 12th level to select this rage power.</p>
+  sources:
+    - id: PZO9437
+      pages: '8'
   subType: classFeat
   tags:
     - Rage Power

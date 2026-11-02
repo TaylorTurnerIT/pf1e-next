@@ -26,5 +26,8 @@ system:
       using one of the new spirits’ abilities, that influence is added to the
       medium’s total influence from that spirit rather than from his primary
       spirit.</p>
+  sources:
+    - id: PZO1132
+      pages: '33'
   subType: classFeat
 type: feat

@@ -16,5 +16,8 @@ system:
       effect that impedes its movement (including paralysis, solid fog, slow,
       and web). The subject gains the benefits of freedom of movement for 1
       minute.</p>
+  sources:
+    - id: PZO1132
+      pages: '44'
   subType: classFeat
 type: feat

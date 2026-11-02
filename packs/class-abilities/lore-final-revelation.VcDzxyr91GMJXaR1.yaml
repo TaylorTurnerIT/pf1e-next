@@ -18,6 +18,9 @@ system:
       require a material component, but the wish cannot be used to grant ability
       score bonuses, nor can it be used to replicate spells with expensive
       material components.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tags:
     - Revelation

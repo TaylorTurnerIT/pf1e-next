@@ -23,6 +23,11 @@ system:
 
       <p>This does not allow the witch to see anything she could not see
       otherwise, such as an invisible creature.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9486
+      pages: '21'
   subType: classFeat
   tags:
     - Hex

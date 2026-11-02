@@ -23,6 +23,9 @@ system:
       minutes equal to the alchemist’s level, whichever comes first. After that,
       the poison reverts back to its original state. An alchemist must be at
       least 10th level before selecting this discovery.</p>
+  sources:
+    - id: PZO9430
+      pages: '27'
   subType: classFeat
   tags:
     - Alchemist Discovery

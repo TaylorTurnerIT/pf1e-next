@@ -30,6 +30,9 @@ system:
       darkness effects. You can use this aura for a number of rounds per day
       equal to your inquisitor level. These rounds do not need to be
       consecutive.</p>
+  sources:
+    - id: PZO1117
+      pages: 42-43
   subType: classFeat
   tag: auraOfEnlightenment
   uses:

@@ -43,6 +43,9 @@ system:
       extend the duration of that effect by 1d4 rounds or choose another
       movement type to affect (keeping track of the duration of each affected
       movement separately).</p>
+  sources:
+    - id: PZO1129
+      pages: '53'
   subType: classFeat
   tags:
     - Slayer Talent

@@ -39,6 +39,9 @@ system:
       the creature fails its save, the poison ceases to act on you, as if you
       had succeeded at all the necessary saves (this bypasses your immunity to
       effects that remove poison).</p>
+  sources:
+    - id: PZO1136
+      pages: '104'
   subType: classFeat
   tags:
     - Curse

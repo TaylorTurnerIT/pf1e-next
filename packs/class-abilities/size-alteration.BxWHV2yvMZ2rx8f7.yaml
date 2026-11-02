@@ -44,5 +44,8 @@ system:
 
       <p>You can’t use this ability on a creature that is already subject to an
       effect that alters its size.</p>
+  sources:
+    - id: PZO1132
+      pages: '58'
   subType: classFeat
 type: feat

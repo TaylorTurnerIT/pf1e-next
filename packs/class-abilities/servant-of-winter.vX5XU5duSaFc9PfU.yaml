@@ -41,6 +41,9 @@ system:
       at 15th level.</p>
 
       <p>You must be at least 7th level before selecting this revelation.</p>
+  sources:
+    - id: PZO9428
+      pages: '27'
   subType: classFeat
   tag: servantOfWinter
   tags:

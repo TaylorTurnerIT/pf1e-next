@@ -19,6 +19,11 @@ system:
 
       <p>The witch can walk through mud and even quicksand as if it were normal
       ground.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Hex

@@ -24,5 +24,8 @@ system:
 
       <p>This talent can be selected multiple times; each time, the vigilante
       gains a new feat from the above list.</p>
+  sources:
+    - id: PZO9469
+      pages: '27'
   subType: classFeat
 type: feat

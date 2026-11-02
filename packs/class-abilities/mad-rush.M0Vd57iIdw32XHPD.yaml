@@ -18,5 +18,8 @@ system:
 
       <p>Only an avenger vigilante of at least 12th level can select this
       talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

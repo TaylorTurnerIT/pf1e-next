@@ -39,5 +39,8 @@ system:
       possess.</p>
 
       <p>You must be at least 5th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '52'
   subType: classFeat
 type: feat

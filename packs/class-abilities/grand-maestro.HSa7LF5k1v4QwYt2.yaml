@@ -18,5 +18,8 @@ system:
       applied to it, with no increase to the <em>casting time</em> or spell slot
       required to cast it. You gain <em>immunity</em> to sonic damage and
       language-dependent spells.</p>
+  sources:
+    - id: PZO1117
+      pages: '68'
   subType: classFeat
 type: feat

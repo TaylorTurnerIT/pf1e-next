@@ -22,5 +22,8 @@ system:
       his vital punishment instead if he later gains those feats.</p>
 
       <p>A vigilante must be at least 6th level to select this talent</p>
+  sources:
+    - id: PZO1134
+      pages: '17'
   subType: classFeat
 type: feat

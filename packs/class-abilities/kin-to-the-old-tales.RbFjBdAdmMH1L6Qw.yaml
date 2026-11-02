@@ -18,5 +18,8 @@ system:
       can always act in the <em>surprise</em> round of combat, and you cannot be
       caught <em>flat-footed</em>. You gain unlimited use of your invoke the
       harrow ability.</p>
+  sources:
+    - id: PZO9446
+      pages: '29'
   subType: classFeat
 type: feat

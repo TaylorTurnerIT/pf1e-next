@@ -37,5 +37,8 @@ system:
       point per creature beyond the first. She must select these targets when
       she casts the spell and spends the points. This is a mind-affecting
       effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '61'
   subType: classFeat
 type: feat

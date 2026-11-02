@@ -71,5 +71,8 @@ system:
       <p><b>Bloodline Arcana:</b> Whenever you cast a spell that deals energy
       damage, you can change the type of damage to electricity. This also
       changes the spell’s descriptors to match this energy type.</p>
+  sources:
+    - id: PZO1117
+      pages: 66-67
   subType: classFeat
 type: feat

@@ -22,5 +22,8 @@ system:
       of mental focus, the mount can fly at a speed of 60 feet with good
       maneuverability, but doing so reduces the mount’s duration to 1 minute per
       occultist level you possess.</p>
+  sources:
+    - id: PZO1132
+      pages: '51'
   subType: classFeat
 type: feat

@@ -22,5 +22,8 @@ system:
       damage dealt in excess of this limit are dealt to the spiritualist.</p>
 
       <p>This ability affects only effects that deal hit point damage.</p>
+  sources:
+    - id: PZO1129
+      pages: '76'
   subType: classFeat
 type: feat

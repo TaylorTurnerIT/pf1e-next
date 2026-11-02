@@ -27,5 +27,8 @@ system:
       linked spell of 2nd level or higher. Doing so grants the psychic a +1
       enhancement bonus to Strength, Dexterity, or Constitution per level of the
       sacrificed spell. This bonus lasts for 1 minute per psychic level.</p>
+  sources:
+    - id: PZO9461
+      pages: '16'
   subType: classFeat
 type: feat

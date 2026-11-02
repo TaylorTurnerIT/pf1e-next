@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Sometimes it is better to capture foes than to
       kill them—whether your intention is to punish them for their crimes or to
       torture them for information.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
 type: feat

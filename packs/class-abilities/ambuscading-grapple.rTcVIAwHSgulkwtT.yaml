@@ -18,6 +18,9 @@ system:
       to grapple an unaware opponent, she can immediately deal her sneak attack
       damage to the target. This counts as having hit with a sneak attack for
       the purpose of other abilities and talents.</p>
+  sources:
+    - id: PZO9478
+      pages: '9'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -76,6 +76,9 @@ system:
       greater},
       @UUID[Compendium.pf1.class-abilities.Item.m8EVRMw5zntAIuqQ]{seismic
       master}</li></ul>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
   tags:
     - Kineticist Element

@@ -39,5 +39,8 @@ system:
       he creates a second circle, the first one loses all its magic powers. This
       type of magic circle can’t normally be focused inward to bind an
       outsider.</p>
+  sources:
+    - id: PZO1132
+      pages: '49'
   subType: classFeat
 type: feat

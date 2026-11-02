@@ -21,5 +21,8 @@ system:
 
       <p>A vigilante must be at least 5th level and have both the double time
       and social grace social talents to take this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '11'
   subType: classFeat
 type: feat

@@ -42,6 +42,9 @@ system:
       Small, humanlike creature, animating it as a homunculus for 1
       hour.</p><p>The witch must have the <em>cauldron</em> hex to select this
       hex. Using this hex or knowingly eating its food is an evil act.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Major Hex

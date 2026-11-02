@@ -36,6 +36,9 @@ system:
       wizard level. These rounds do not need to be consecutive. You must
       concentrate as a <em>standard action</em> to maintain control over a
       dominated creature.</p>
+  sources:
+    - id: PZO1115
+      pages: '144'
   subType: classFeat
   tag: irresistibleDemand
   uses:

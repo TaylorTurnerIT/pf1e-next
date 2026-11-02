@@ -40,5 +40,8 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9480
+      pages: 20-21
   subType: classFeat
 type: feat

@@ -33,6 +33,9 @@ system:
       action</em>, granting it a +2 <em>insight bonus</em> to AC for 1 round.
       You can use this ability a number of times per day equal to 3 + your
       <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO9495
+      pages: '10'
   subType: classFeat
   tag: safekeeping
   uses:

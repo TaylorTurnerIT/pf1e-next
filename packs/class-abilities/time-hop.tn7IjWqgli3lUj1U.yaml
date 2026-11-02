@@ -29,6 +29,9 @@ system:
       distance for each creature brought.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO1117
+      pages: '57'
   subType: classFeat
   tags:
     - Revelation

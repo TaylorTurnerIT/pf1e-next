@@ -42,6 +42,9 @@ system:
       number of times per day equal to 3 + your Wisdom modifier.</p>
 
       <p>This power replaces the Wooden Fist power of the Plant Domain.</p>
+  sources:
+    - id: PZO1140
+      pages: '23'
   subType: classFeat
   tag: leshyCaller
   uses:

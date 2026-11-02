@@ -19,6 +19,9 @@ system:
       like that part of the class feature, but the rogue’s effective wizard
       level is her rogue level –4. The rogue must have the minor magic and major
       magic talents before she can choose this trick.</p>
+  sources:
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

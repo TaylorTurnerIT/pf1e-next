@@ -39,6 +39,9 @@ system:
       cloud except you take 1d6 points of fire damage per round and must succeed
       at Fortitude saves to avoid choking, as though they were breathing in
       heavy smoke (Core Rulebook 444).</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tags:
     - Revelation

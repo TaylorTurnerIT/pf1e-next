@@ -31,6 +31,9 @@ system:
       ability can be used only once per day.</p>
 
       <p>A barbarian must be at least 12th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

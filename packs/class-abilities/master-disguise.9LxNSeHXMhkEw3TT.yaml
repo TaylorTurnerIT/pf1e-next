@@ -25,6 +25,9 @@ system:
 
       <p>The ninja must have the sudden disguise ninja trick before selecting
       this trick.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick, Master

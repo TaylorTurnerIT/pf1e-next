@@ -21,6 +21,9 @@ system:
       assist an ally in making an Acrobatics check and you succeed, your ally
       gains a +1 dodge bonus to AC against attacks of opportunity caused when he
       moves out of or within a threatened area, until the end of his turn.</p>
+  sources:
+    - id: PZO9457
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent

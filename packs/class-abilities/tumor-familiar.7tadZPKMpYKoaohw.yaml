@@ -29,6 +29,9 @@ system:
       If a tumor familiar is lost or dies, it can be replaced 1 week later
       through a specialized procedure that costs 200 gp per alchemist level. The
       ritual takes 8 hours to complete.</p>
+  sources:
+    - id: PZO1117
+      pages: '17'
   subType: classFeat
   tags:
     - Alchemist Discovery

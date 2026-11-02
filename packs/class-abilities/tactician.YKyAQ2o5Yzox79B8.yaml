@@ -40,6 +40,9 @@ system:
       cavalier can use this ability once per day at 1st level, plus one
       additional time per day at 5th level and for every 5 levels
       thereafter.</p>
+  sources:
+    - id: PZO1115
+      pages: '33'
   subType: classFeat
   tag: tactician
   uses:

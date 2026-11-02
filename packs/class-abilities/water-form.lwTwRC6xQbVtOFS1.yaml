@@ -46,6 +46,9 @@ system:
       hour/level.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: '53'
   subType: classFeat
   tag: waterForm
   tags:

@@ -28,5 +28,8 @@ system:
 
       <p>She can spend 2 points from her phrenic pool to instead gain a +4
       bonus.</p>
+  sources:
+    - id: PZO9495
+      pages: '13'
   subType: classFeat
 type: feat

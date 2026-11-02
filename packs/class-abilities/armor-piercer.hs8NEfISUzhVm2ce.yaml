@@ -20,6 +20,9 @@ system:
       reduce the target’s natural armor bonus by that amount (minimum natural
       armor bonus of +0) until the end of her next turn. A creature cannot be
       affected by this ability again for 1 minute.</p>
+  sources:
+    - id: PZO9478
+      pages: '9'
   subType: classFeat
   tags:
     - Rogue Talent

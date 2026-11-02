@@ -31,6 +31,9 @@ system:
       hear your focus, or when using Survival to track your focus or a creature
       with your focus in its possession. This bonus stacks with that gained from
       the track special ability.</p>
+  sources:
+    - id: PZO9431
+      pages: 22-23
   subType: classFeat
   tag: focusedSearch
   uses:

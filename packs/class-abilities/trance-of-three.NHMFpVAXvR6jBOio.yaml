@@ -44,5 +44,8 @@ system:
       spirit. The medium doesn’t gain the benefits of his spirit bonus from the
       secondary spirit. The medium can end the trance of three early as a free
       action.</p>
+  sources:
+    - id: PZO1132
+      pages: '32'
   subType: classFeat
 type: feat

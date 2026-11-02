@@ -37,6 +37,9 @@ system:
       for 1 round. You can use this ability a number of times per day equal to 3
       + your Wisdom modifier. This is a language-dependent, mind-affecting
       effect.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
   tag: fearTheFlames
   uses:

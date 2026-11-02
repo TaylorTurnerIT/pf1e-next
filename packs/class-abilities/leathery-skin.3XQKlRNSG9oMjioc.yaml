@@ -22,5 +22,8 @@ system:
       armor bonus</em> to AC. At 9th level, your cold <em>resistance</em>
       increases to 10 and <em>natural armor bonus</em> increases to +2. At 15th
       level, your <em>natural armor bonus</em> increases to +4.</p>
+  sources:
+    - id: PZO1130
+      pages: '80'
   subType: classFeat
 type: feat

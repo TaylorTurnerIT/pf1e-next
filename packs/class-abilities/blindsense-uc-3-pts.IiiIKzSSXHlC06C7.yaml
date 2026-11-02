@@ -23,5 +23,8 @@ system:
       <p>Visibility still affects the eidolon’s movement, and it is still denied
       its Dexterity bonus to Armor Class against attacks from creatures it
       cannot see.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

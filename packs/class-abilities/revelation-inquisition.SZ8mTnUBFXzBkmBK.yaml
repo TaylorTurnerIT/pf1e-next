@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Evil often hides itself behind a mask of good.
       You are an expert at ferreting out those who are not what they seem, and
       use your powers to reveal the true forms of the unworthy.</p>
+  sources:
+    - id: PZO9424
+      pages: '27'
   subType: classFeat
 type: feat

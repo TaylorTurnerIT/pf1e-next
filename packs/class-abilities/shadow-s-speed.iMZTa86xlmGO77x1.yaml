@@ -20,5 +20,8 @@ system:
     value: |-
       <p>The vigilante’s base speed increases by 10 feet.</p>
       <p>At 10th level, it increases by an additional 10 feet.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

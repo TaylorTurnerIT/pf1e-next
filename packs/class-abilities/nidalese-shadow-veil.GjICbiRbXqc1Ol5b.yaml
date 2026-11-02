@@ -34,6 +34,9 @@ system:
       The arcanist gains concealment (20% miss chance) and a +5 bonus on Stealth
       checks. This effect lasts a number of rounds equal to 1 + the arcanist’s
       Charisma bonus.</p>
+  sources:
+    - id: PZO9451
+      pages: '7'
   subType: classFeat
   tags:
     - Arcanist Exploit

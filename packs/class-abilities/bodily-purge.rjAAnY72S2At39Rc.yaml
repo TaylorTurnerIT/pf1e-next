@@ -47,6 +47,9 @@ system:
       expend 4 dice from this pool instead of 3.</p>
 
       <p>Use your psychic level as your caster level for these effects.</p>
+  sources:
+    - id: PZO1132
+      pages: '69'
   subType: classFeat
   tag: bodilyPurge
   uses:

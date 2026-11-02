@@ -42,6 +42,9 @@ system:
 
       <p>At 15th level, the damage from this ability ignores up to 10 points of
       hardness.</p>
+  sources:
+    - id: PZO1115
+      pages: '52'
   subType: classFeat
   tag: steelbreakerSkin
   tags:

@@ -21,6 +21,9 @@ system:
       results of the roll are revealed; she must take the second result, even if
       it is lower. She can use this reroll once per chase or once per day during
       a pursuit. Additionally, she gains Run as a bonus feat.</p>
+  sources:
+    - id: PZO9292
+      pages: '32'
   subType: classFeat
   tags:
     - Rogue Talent

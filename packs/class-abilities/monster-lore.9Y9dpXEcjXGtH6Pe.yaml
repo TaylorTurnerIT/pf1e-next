@@ -15,5 +15,8 @@ system:
       <p>The inquisitor adds her Wisdom modifier on Knowledge skill checks in
       addition to her Intelligence modifier, when making skill checks to
       identify the abilities and weaknesses of creatures.</p>
+  sources:
+    - id: PZO1115
+      pages: '40'
   subType: classFeat
 type: feat

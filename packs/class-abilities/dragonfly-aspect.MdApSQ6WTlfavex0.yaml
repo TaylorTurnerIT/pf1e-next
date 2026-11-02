@@ -26,6 +26,9 @@ system:
       gain a +4 bonus on grapple combat maneuver checks for 1
       round.</p><p><strong>Alternate Natural Attacks:</strong> Bite (B, P, S),
       wing (B)</p>
+  sources:
+    - id: PZO9494
+      pages: '4'
   subType: classFeat
   tags:
     - Shifter Aspect

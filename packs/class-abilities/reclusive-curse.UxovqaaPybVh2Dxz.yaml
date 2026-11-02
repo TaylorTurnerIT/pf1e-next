@@ -29,6 +29,9 @@ system:
 
       <p>At 15th level, you gain spell resistance equal to 10 + your oracle
       level.</p>
+  sources:
+    - id: PZO9480
+      pages: '22'
   subType: classFeat
   tags:
     - Curse

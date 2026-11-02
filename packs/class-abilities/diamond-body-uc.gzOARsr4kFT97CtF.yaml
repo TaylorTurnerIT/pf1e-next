@@ -34,6 +34,9 @@ system:
       use of this ability.</p>
 
       <p>A monk must be at least 8th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '16'
   subType: classFeat
   uses:
     source: kiPool

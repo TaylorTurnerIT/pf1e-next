@@ -45,6 +45,9 @@ system:
       <em>touch attack</em>. This ray deals 1d6 points of cold damage + 1 for
       every two sorcerer levels you possess. You can use this ability a number
       of times per day equal to 3 + your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO1117
+      pages: '68'
   subType: classFeat
   tag: frostRay
   uses:

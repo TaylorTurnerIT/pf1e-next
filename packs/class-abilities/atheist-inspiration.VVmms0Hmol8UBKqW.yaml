@@ -17,6 +17,9 @@ system:
       the Divine Defiance feat (Pathfinder Player Companion: Faiths &amp;
       Philosophies 7) for the purpose of meeting the prerequisites of other
       feats.</p>
+  sources:
+    - id: PZO9292
+      pages: '31'
   subType: classFeat
   tags:
     - Investigator Talent

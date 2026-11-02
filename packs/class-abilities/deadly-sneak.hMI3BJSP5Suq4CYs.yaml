@@ -19,6 +19,11 @@ system:
       character must have the
       @UUID[Compendium.pf1.class-abilities.Item.su2tzd4LFVAQHCtx]{powerful
       sneak} talent before choosing this talent.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
+    - id: PZO1129
+      pages: '55'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

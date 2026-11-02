@@ -36,6 +36,9 @@ system:
 
       <p>At 15th level, any weapon you wield is treated as chaotic and evil for
       the purposes of overcoming damage reduction.</p>
+  sources:
+    - id: PZO9297
+      pages: '14'
   subType: classFeat
   tags:
     - Curse

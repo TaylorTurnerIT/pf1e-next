@@ -16,5 +16,8 @@ system:
       can reduce the total burn cost of a single wild talent by 2 points instead
       of 1. When using gather power for 1 full round, she can reduce the burn
       cost of a single wild talent by 3 points instead of 2.</p>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
 type: feat

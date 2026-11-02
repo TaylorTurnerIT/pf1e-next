@@ -19,5 +19,8 @@ system:
       arcane spell failure chance. Like any other arcane spellcaster, a magus
       wearing heavy armor or using a shield incurs a chance of arcane spell
       failure if the spell in question has a somatic component.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
 type: feat

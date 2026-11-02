@@ -34,6 +34,9 @@ system:
       this ability lasts for 1 minute per monk level.</p>
 
       <p>A monk must be at least 6th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
   uses:
     source: kiPool

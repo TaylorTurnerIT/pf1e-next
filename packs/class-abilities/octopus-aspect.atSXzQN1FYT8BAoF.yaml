@@ -38,6 +38,9 @@ system:
       minute as a swift action. This ink provides total concealment and persists
       for 1 minute.</p><p><b>Alternate Natural Attacks:</b> Bite (B, P, S),
       tentacle (B)</p>
+  sources:
+    - id: PZO9494
+      pages: '5'
   subType: classFeat
   tags:
     - Shifter Aspect

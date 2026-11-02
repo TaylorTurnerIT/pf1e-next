@@ -17,5 +17,8 @@ system:
       bonuses. Allies must use this smite evil ability by the start of the
       paladin’s next turn and the bonuses last for 1 minute. Using this ability
       is a free action. Evil creatures gain no benefit from this ability.</p>
+  sources:
+    - id: PZO1110
+      pages: '63'
   subType: classFeat
 type: feat

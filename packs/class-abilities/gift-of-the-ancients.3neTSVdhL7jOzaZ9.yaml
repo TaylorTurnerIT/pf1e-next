@@ -23,5 +23,8 @@ system:
       Perception checks.</p>
 
       <p>At 8th level, these bonuses increase by 2.</p>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
 type: feat

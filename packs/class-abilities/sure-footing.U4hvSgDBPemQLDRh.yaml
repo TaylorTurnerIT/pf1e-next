@@ -14,6 +14,9 @@ system:
     value: >-
       <p>The slayer gains a +5 bonus on Acrobatics checks to move on narrow
       surfaces and loose or uneven ground.</p>
+  sources:
+    - id: PZO1140
+      pages: '86'
   subType: classFeat
   tags:
     - Slayer Talent

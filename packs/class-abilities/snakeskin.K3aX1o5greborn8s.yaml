@@ -22,5 +22,8 @@ system:
       <em>racial bonus</em> on saves against poison, and a +2 bonus on
       <em>Escape Artist</em> checks. At 13th level and 17th level, these bonuses
       increase by +1.</p>
+  sources:
+    - id: PZO1115
+      pages: '139'
   subType: classFeat
 type: feat

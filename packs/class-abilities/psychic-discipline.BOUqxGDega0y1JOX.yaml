@@ -28,5 +28,8 @@ system:
       learning the final one at 18th level. These spells are in addition to the
       number of spells given on Table 1–8. Spells learned from a discipline
       can’t be exchanged for different spells at higher levels.</p>
+  sources:
+    - id: PZO1132
+      pages: 62-63
   subType: classFeat
 type: feat

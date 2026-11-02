@@ -47,6 +47,9 @@ system:
 
       <p>Whether or not the target's saving throw is successful, it cannot be
       the target of this hex again for 1 day.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Major Hex

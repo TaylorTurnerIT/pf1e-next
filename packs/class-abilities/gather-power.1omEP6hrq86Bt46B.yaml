@@ -33,5 +33,8 @@ system:
 
       <p>This ability can never reduce the burn cost of a wild talent below 0
       points.</p>
+  sources:
+    - id: PZO1132
+      pages: '12'
   subType: classFeat
 type: feat

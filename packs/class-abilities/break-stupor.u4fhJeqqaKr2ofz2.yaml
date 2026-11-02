@@ -22,5 +22,8 @@ system:
       <p>The mesmerist can also trigger the trick if the subject becomes
       confused as per confusion, but if he does so, the subject attacks the
       mesmerist on its next turn, as if the mesmerist attacked the subject.</p>
+  sources:
+    - id: PZO9473
+      pages: '18'
   subType: classFeat
 type: feat

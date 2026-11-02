@@ -28,6 +28,9 @@ system:
       chosen victim. If the attack hits and the victim is denied its Dexterity
       bonus to AC against you, any critical threats are automatically
       confirmed.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
   tag: executionersStrike
   uses:

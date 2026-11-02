@@ -35,6 +35,9 @@ system:
       <em>shocking burst</em> property instead, but the duration of the power is
       halved. You can use this ability a number of times per day equal to 3 +
       your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
   tag: thunderstaff
   uses:

@@ -31,6 +31,9 @@ system:
       (oratory) check, you may roll twice and take the more favorable result.
       You can use this ability a number of times per day equal to your Wisdom
       bonus.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
   tag: blessedCorrection
   uses:

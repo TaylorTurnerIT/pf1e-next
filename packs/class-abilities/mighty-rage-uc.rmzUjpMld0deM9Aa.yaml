@@ -16,5 +16,8 @@ system:
       rolls, thrown weapon damage rolls, and Will saves while raging increases
       to +4. In addition, the amount of temporary hit points gained when
       entering a rage increases to 4 per Hit Die.</p>
+  sources:
+    - id: PZO1131
+      pages: '13'
   subType: classFeat
 type: feat

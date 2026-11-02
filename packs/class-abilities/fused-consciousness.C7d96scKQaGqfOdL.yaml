@@ -20,5 +20,8 @@ system:
       consciousness ability even when the phantom is manifested, but doing so
       causes the phantom to immediately retreat back into the spiritualist’s
       consciousness.</p>
+  sources:
+    - id: PZO1132
+      pages: '76'
   subType: classFeat
 type: feat

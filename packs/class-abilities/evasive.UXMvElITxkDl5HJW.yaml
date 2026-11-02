@@ -24,6 +24,9 @@ system:
       - uuid: Compendium.pf1.class-abilities.Item.KQYCRLEdD4bGA5ak
       - uuid: Compendium.pf1.class-abilities.Item.7WaQxnVaaoL4AGr8
       - uuid: Compendium.pf1.class-abilities.Item.ZfnHhhTFQVo0Lj4P
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
   tags:
     - Gunslinger Deed

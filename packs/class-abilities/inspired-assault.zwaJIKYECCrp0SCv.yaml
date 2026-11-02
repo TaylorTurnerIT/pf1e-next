@@ -34,5 +34,8 @@ system:
       attack rolls equal to 1 + 1 for every 6 occultist levels you possess (to a
       maximum bonus of +4 at 18th level). This bonus also applies on saving
       throws against fear effects. This bonus lasts for 1 minute.</p>
+  sources:
+    - id: PZO1132
+      pages: '53'
   subType: classFeat
 type: feat

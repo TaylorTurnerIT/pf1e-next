@@ -19,6 +19,9 @@ system:
 
       <p>A character must be at least 6th level and have the raging leaper rage
       power to select this rage power.</p>
+  sources:
+    - id: PZO1129
+      pages: '114'
   subType: classFeat
   tags:
     - Rage Power

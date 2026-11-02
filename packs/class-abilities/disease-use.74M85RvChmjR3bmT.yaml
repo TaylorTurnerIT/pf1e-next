@@ -20,6 +20,9 @@ system:
       not risk exposure to this disease unless she is damaged by the weapon.
       After a successful attack with the weapon, the filth is dispersed and must
       be reapplied.</p>
+  sources:
+    - id: PZO9439
+      pages: '19'
   subType: classFeat
   tags:
     - Rogue Talent

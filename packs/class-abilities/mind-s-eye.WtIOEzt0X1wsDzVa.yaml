@@ -29,5 +29,8 @@ system:
 
       <p>The psychic can spend 1 additional point to ignore penalties from cover
       (but not total cover).</p>
+  sources:
+    - id: PZO9495
+      pages: '13'
   subType: classFeat
 type: feat

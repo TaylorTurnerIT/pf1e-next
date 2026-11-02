@@ -20,5 +20,8 @@ system:
       an <em>attack of opportunity</em> for making this maneuver. If the target
       is in contact with <em>earth</em>, stone, or rock, you gain a +4 bonus on
       your <em>CMB</em> check.</p>
+  sources:
+    - id: PZO1117
+      pages: '69'
   subType: classFeat
 type: feat

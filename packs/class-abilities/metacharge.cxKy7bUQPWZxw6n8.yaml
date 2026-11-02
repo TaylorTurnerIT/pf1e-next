@@ -18,5 +18,8 @@ system:
       using <em>metamagic feats</em> to create magic items, your skill and
       understanding of the principles involved in the item’s creation give you a
       +2 bonus on the skill check made to create the item.</p>
+  sources:
+    - id: PZO9414
+      pages: 28-29
   subType: classFeat
 type: feat

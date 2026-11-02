@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> You know how to stoke the seven sins in others
       (envy, gluttony, greed, lust, pride, sloth, and wrath), and twist their
       dark desires to suit your own purposes.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
 type: feat

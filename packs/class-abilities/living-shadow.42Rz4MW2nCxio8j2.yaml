@@ -44,6 +44,9 @@ system:
       be spent in 1-minute increments.</p>
 
       <p>You must be at least 7th level to choose this revelation.</p>
+  sources:
+    - id: PZO9466
+      pages: 12-13
   subType: classFeat
   tag: livingShadow
   tags:

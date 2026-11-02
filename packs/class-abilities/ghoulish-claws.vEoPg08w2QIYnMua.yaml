@@ -43,6 +43,9 @@ system:
       this ability, your levels in <em>sorcerer</em> stack with your racial
       <em>Hit Dice</em> when determining the DC of your <em>paralysis</em> and
       <em>disease</em> special abilities.</p>
+  sources:
+    - id: PZO1130
+      pages: '80'
   subType: classFeat
   tag: ghoulishClaws
   uses:

@@ -18,6 +18,9 @@ system:
       equal to her rogue level with that skill, and she can attempt checks with
       that skill as if she were trained in its use. The effects of founder’s
       blessing last for 8 hours.</p>
+  sources:
+    - id: PZO1138
+      pages: '53'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

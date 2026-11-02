@@ -15,5 +15,8 @@ system:
       <p>As long as there is a wall or another surface within arm’s reach, the
       vigilante never takes falling damage. Even if no surface is available, he
       takes only half damage from falling and lands on his feet.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

@@ -24,6 +24,9 @@ system:
       <p>As a swift action, the magus can expend 1 point from his arcane pool to
       treat his shield bonus to AC (including any enhancement bonus) as a bonus
       to touch AC until the beginning of his next turn.</p>
+  sources:
+    - id: PZO1118
+      pages: '54'
   subType: classFeat
   tags:
     - Magus Arcana

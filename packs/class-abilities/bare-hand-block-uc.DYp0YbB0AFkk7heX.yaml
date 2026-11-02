@@ -30,5 +30,8 @@ system:
 
       <p>A monk must be at least 8th level and have the ki sunder ki power
       before selecting this ki power.</p>
+  sources:
+    - id: PZO9493
+      pages: '20'
   subType: classFeat
 type: feat

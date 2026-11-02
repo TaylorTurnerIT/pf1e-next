@@ -30,5 +30,8 @@ system:
       conjuration (summoning) spells.</p>
 
       <p>The bonus increases to +3 at 8th level and to +4 at 15th level.</p>
+  sources:
+    - id: PZO1132
+      pages: '61'
   subType: classFeat
 type: feat

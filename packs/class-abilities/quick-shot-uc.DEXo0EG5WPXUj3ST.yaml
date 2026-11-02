@@ -28,6 +28,9 @@ system:
       <p>If more than one rogue has this talent, their initiative check results
       determine the order in which they make their attacks. After these attacks
       are resolved, the round proceeds as normal.</p>
+  sources:
+    - id: PZO1131
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

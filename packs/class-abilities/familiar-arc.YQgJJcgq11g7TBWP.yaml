@@ -21,6 +21,9 @@ system:
       statistics and abilities (this ability does not stack with a familiar
       gained through the bloodline development exploit; she must choose one or
       the other).</p>
+  sources:
+    - id: PZO1129
+      pages: '11'
   subType: classFeat
   tags:
     - Arcanist Exploit

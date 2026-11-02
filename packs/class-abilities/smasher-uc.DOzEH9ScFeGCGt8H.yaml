@@ -15,6 +15,9 @@ system:
       <p>Whenever the barbarian attempts a sunder combat maneuver or makes an
       attack against an unattended object, she ignores 1 point of the object’s
       hardness per barbarian level she has.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

@@ -48,5 +48,8 @@ system:
       <li>@UUID[Compendium.pf1.spells.erndkoe44rgj0lob]{Holy Smite} (16th)</li>
 
       </ul>
+  sources:
+    - id: PZO1129
+      pages: '19'
   subType: classFeat
 type: feat

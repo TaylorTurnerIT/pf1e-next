@@ -16,5 +16,8 @@ system:
       to certain statistics, depending on the spirit. A 1st-level medium’s
       spirit bonus is +1; it increases by 1 at 4th level and every 4 levels
       thereafter.</p>
+  sources:
+    - id: PZO1132
+      pages: '31'
   subType: classFeat
 type: feat

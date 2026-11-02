@@ -17,5 +17,8 @@ system:
 
       <p>The eidolon’s biology lacks discernible weak points. It is not subject
       to critical hits and sneak attacks.</p>
+  sources:
+    - id: PZO9297
+      pages: '19'
   subType: classFeat
 type: feat

@@ -33,6 +33,9 @@ system:
       confirmation roll. This does not stack with the Critical Focus feat. You
       may use this ability a number of times per day equal to your Wisdom
       bonus.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: judiciousForce
   uses:

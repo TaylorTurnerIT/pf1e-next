@@ -23,5 +23,8 @@ system:
       swimming creature as if using
       @UUID[Compendium.pf1.spells.21r9ptvsjo99o3yw]{Demand} or
       @UUID[Compendium.pf1.spells.0wamdkl9gp19l55w]{Planar Ally, Greater}.</p>
+  sources:
+    - id: PZO1115
+      pages: '136'
   subType: classFeat
 type: feat

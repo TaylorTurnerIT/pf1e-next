@@ -17,6 +17,9 @@ system:
       feat.</p>
 
       <p>The magus must be at least 6th level before selecting this arcana.</p>
+  sources:
+    - id: PZO1118
+      pages: '54'
   subType: classFeat
   tags:
     - Magus Arcana

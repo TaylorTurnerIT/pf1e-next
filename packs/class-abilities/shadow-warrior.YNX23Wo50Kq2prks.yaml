@@ -16,5 +16,8 @@ system:
       perfectly in natural and magical darkness. Whenever you deal hit point
       damage with a spell or attack, you also deal 2 points of Strength damage
       to each creature that took damage.</p>
+  sources:
+    - id: PZO9466
+      pages: '16'
   subType: classFeat
 type: feat

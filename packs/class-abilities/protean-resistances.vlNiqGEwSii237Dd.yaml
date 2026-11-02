@@ -16,5 +16,8 @@ system:
       <em>saving throws</em> against <em>polymorph</em>, petrification, and
       <em>transmutation</em> spells or effects. At 9th level, you gain
       <em>resist</em> acid 10 and your save bonus increases to +4.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
 type: feat

@@ -30,5 +30,8 @@ system:
       preparation or the ritual fails. Once the body is interred, it cannot be
       turned into an undead creature, as if it were under the effect of a hallow
       spell (caster level equal to your inquisitor level).</p>
+  sources:
+    - id: PZO9424
+      pages: '27'
   subType: classFeat
 type: feat

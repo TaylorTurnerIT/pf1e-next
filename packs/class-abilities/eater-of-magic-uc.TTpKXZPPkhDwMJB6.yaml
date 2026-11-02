@@ -23,6 +23,9 @@ system:
 
       <p>A barbarian must have the superstition rage power and be at least 10th
       level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '10'
   subType: classFeat
   tags:
     - Rage Power

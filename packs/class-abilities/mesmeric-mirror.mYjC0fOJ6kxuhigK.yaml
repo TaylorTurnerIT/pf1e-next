@@ -21,5 +21,8 @@ system:
       appears, to a maximum of five images at 20th level. Each image lasts for 1
       minute per mesmerist level or until destroyed. This is an illusion
       (figment) effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '41'
   subType: classFeat
 type: feat

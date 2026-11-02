@@ -35,6 +35,9 @@ system:
       <p>This ability cannot affect a creature that attacked the slayer with a
       poisoned natural weapon, but it can affect a creature that attacked him
       with a poisoned manufactured weapon.</p>
+  sources:
+    - id: PZO9487
+      pages: '13'
   subType: classFeat
   tags:
     - Slayer Talent

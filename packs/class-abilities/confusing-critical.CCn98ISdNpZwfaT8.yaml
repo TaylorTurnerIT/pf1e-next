@@ -17,5 +17,8 @@ system:
       be confused for 1 round. The DC of this save is equal to 10 + 1/2 your
       bloodrager level + your Constitution modifier. This is a mind-affecting
       compulsion effect.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

@@ -18,6 +18,9 @@ system:
 
       <p>An investigator must be trained in Perception to select this
       talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
   subType: classFeat
   tags:
     - Investigator Talent

@@ -39,5 +39,8 @@ system:
       ally to activate abilities dependent on other rage class abilities, such
       as rage powers, blood casting, or bloodrager bloodlines; the ally must
       activate her own rage class ability in order to use these features.</p>
+  sources:
+    - id: PZO1129
+      pages: '50'
   subType: classFeat
 type: feat

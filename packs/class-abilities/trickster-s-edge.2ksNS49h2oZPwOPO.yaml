@@ -16,5 +16,8 @@ system:
       you are treated as if you had an additional number of ranks in those
       skills equal to your medium level (to a maximum of your character
       level).</p>
+  sources:
+    - id: PZO1132
+      pages: '36'
   subType: classFeat
 type: feat

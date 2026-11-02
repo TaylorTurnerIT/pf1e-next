@@ -19,5 +19,8 @@ system:
       maneuver check with all the same modifiers as the one just rolled; if the
       confirmation roll is successful, the attack deals double damage, and the
       damage from hitting an obstacle (if any) is also doubled.</p>
+  sources:
+    - id: PZO1129
+      pages: '25'
   subType: classFeat
 type: feat

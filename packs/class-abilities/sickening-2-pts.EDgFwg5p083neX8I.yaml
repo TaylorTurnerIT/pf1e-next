@@ -18,5 +18,8 @@ system:
       succeeds at a Fortitude save (DC = 10 + 1/2 the eidolon’s HD + its Con
       modifier). Creatures that successfully save cannot be affected by the same
       eidolon’s sickening effect for 24 hours.</p>
+  sources:
+    - id: PZO9450
+      pages: '25'
   subType: classFeat
 type: feat

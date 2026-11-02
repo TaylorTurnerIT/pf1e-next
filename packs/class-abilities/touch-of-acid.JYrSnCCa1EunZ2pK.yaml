@@ -48,6 +48,9 @@ system:
 
       <p>At 11th level, any weapon that you wield deals +1d6 points of acid
       damage, similar to how a flaming weapon operates.</p>
+  sources:
+    - id: PZO1115
+      pages: '52'
   subType: classFeat
   tag: touchOfAcid
   tags:

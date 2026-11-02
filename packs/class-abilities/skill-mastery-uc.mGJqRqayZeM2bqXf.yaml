@@ -21,6 +21,9 @@ system:
 
       <p>A rogue can gain this special ability multiple times, selecting
       additional skills for skill mastery to apply to each time.</p>
+  sources:
+    - id: PZO1131
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

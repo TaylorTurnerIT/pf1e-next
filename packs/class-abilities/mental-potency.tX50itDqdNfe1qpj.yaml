@@ -25,5 +25,8 @@ system:
       "4 or 5 HD," and "6 or more HD." The number of additional HD or creatures
       increases by an additional 1 for every 5 levels beyond 5th, to a maximum
       increase of 4 at 20th level.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

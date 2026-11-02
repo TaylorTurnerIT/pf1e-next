@@ -21,6 +21,11 @@ system:
       on both of those rolls instead. If the character is under the effect of a
       spell or ability that forces her to roll two dice and take the worse
       result, she only needs to roll 1d20 while making Swim checks.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent

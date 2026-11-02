@@ -19,6 +19,9 @@ system:
       result.</p>
 
       <p>An investigator must be at least 7th level to select this talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

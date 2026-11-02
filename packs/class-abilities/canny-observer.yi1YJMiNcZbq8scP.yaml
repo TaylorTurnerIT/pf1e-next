@@ -18,6 +18,11 @@ system:
       <p>When a character with this talent makes a Perception check to hear the
       details of a conversation or to find concealed or secret objects
       (including doors and traps), she gains a +4 bonus.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

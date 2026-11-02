@@ -20,5 +20,8 @@ system:
 
       <p>A vigilante must have Greater Dirty Trick and Improved Dirty Trick in
       order to select this vigilante talent.</p>
+  sources:
+    - id: PZO9473
+      pages: '15'
   subType: classFeat
 type: feat

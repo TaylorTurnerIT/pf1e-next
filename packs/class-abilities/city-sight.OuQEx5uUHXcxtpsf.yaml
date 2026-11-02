@@ -37,6 +37,11 @@ system:
       <p>At 8th level, this effect lasts for 10 minutes instead. Whether or not
       the creature succeeds at the saving throw, it can’t be the target of this
       hex again for 1 day.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1140
+      pages: '88'
   subType: classFeat
   tags:
     - Hex

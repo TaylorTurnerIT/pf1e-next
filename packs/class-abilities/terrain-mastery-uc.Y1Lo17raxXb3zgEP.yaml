@@ -16,6 +16,9 @@ system:
       feature of the same name (Core Rulebook 65), but the bonus does not
       increase with her level. A rogue can select this talent multiple times,
       each time applying it to a new terrain.</p>
+  sources:
+    - id: PZO1131
+      pages: '22'
   subType: classFeat
   tags:
     - Rogue Talent

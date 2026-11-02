@@ -15,5 +15,8 @@ system:
       <p>At 4th level, any weapon you wield gains the merciful magic weapon
       special ability. The weapon immediately reverts to its original abilities
       when you cease to wield it.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
 type: feat

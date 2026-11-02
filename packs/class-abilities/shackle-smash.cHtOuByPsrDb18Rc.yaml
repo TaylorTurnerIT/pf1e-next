@@ -18,5 +18,8 @@ system:
       attempts a sunder combat maneuver check or attempts a Strength check to
       break an object. He ignores half an object’s hardness when attempting
       sunder combat maneuver checks and when attacking nonmagical objects.</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
 type: feat

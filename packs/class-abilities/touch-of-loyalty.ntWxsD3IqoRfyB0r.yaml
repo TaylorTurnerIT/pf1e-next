@@ -35,6 +35,9 @@ system:
       equal to 3 + your Wisdom modifier.</p>
 
       <p>This replaces the Touch of Law power of the Law Domain.</p>
+  sources:
+    - id: PZO9424
+      pages: '27'
   subType: classFeat
   tag: touchOfLoyalty
   uses:

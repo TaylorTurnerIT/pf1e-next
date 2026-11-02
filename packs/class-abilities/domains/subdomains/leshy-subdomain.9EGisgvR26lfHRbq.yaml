@@ -23,5 +23,10 @@ system:
       Nature}</li>
 
       </ul>
+  sources:
+    - id: PZO1140
+      pages: '23'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

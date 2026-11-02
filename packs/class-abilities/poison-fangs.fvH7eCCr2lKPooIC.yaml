@@ -18,5 +18,8 @@ system:
       <p><b>bite</b>—injury; <em>save </em>Fort DC = 10 + 1/2 your bloodrager
       level + your Constitution modifier; <em>frequency </em>1/round for 6
       rounds; <em>effect</em> 1d2 Con damage; <em>cure</em> 1 save.</p>
+  sources:
+    - id: PZO9473
+      pages: '16'
   subType: classFeat
 type: feat

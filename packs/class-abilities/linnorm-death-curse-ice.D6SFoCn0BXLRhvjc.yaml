@@ -19,5 +19,8 @@ system:
       curse of frost.</p><p>A character must be at least 4th level to select
       this rage power. Curse of Frost: save Will DC 10 + 1/2 character’s level +
       character’s Charisma bonus; effect target gains vulnerability to cold.</p>
+  sources:
+    - id: PZO1129
+      pages: '114'
   subType: classFeat
 type: feat

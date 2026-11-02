@@ -37,6 +37,9 @@ system:
       remain in this size for up to 1 minute per character level per day; this
       duration does not need to be consecutive, but it must be used in 1 minute
       increments.</p>
+  sources:
+    - id: PZO9413
+      pages: '14'
   subType: classFeat
   tag: powerTheGiants
   uses:

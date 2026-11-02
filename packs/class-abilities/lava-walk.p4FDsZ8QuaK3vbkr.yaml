@@ -38,6 +38,9 @@ system:
       increments.</p>
 
       <p>You must be at least 3rd level to select this revelation.</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tag: lavaWalk
   tags:

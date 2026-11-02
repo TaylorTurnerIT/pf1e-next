@@ -19,5 +19,8 @@ system:
 
       <p>This evolution is only available to eidolons of the serpentine base
       form.</p>
+  sources:
+    - id: PZO1115
+      pages: '61'
   subType: classFeat
 type: feat

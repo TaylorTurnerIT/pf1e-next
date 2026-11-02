@@ -48,6 +48,9 @@ system:
 
       <p>At 11th level, any weapon that you wield is treated as a shock
       weapon.</p>
+  sources:
+    - id: PZO1115
+      pages: '54'
   subType: classFeat
   tag: touchOfElectricity
   tags:

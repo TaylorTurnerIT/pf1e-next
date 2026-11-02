@@ -42,6 +42,9 @@ system:
       <p>The duration of this transformation is 1 hour per level.</p>
 
       <p>The shaman can use this ability once per day.</p>
+  sources:
+    - id: PZO9495
+      pages: '11'
   subType: classFeat
   tag: guardianOfTheNorth
   uses:

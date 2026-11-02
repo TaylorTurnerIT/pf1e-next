@@ -37,6 +37,9 @@ system:
       modifier. No save is allowed against this attempt, but a creature affected
       by this revelation cannot be the target of this revelation again for 1
       day.</p>
+  sources:
+    - id: PZO9480
+      pages: '11'
   subType: classFeat
   tags:
     - Revelation

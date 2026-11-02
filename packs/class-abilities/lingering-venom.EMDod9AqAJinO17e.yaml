@@ -17,6 +17,9 @@ system:
       cure.</p>
 
       <p>An investigator must be at least 5th level to select this talent.</p>
+  sources:
+    - id: PZO9487
+      pages: '15'
   subType: classFeat
   tags:
     - Investigator Talent

@@ -24,6 +24,9 @@ system:
       of Death: save Will DC 10 + 1/2 character’s level + character’s Charisma
       bonus; effect target is no longer affected by healing spells and can’t
       heal damage naturally by resting.</p>
+  sources:
+    - id: PZO1129
+      pages: '114'
   subType: classFeat
   tags:
     - Rage Power

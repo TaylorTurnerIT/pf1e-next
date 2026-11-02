@@ -25,5 +25,8 @@ system:
       property or similar effects), but the spell effect only deals ×2 damage on
       a successful critical hit, while the weapon damage uses its own critical
       modifier.</p>
+  sources:
+    - id: PZO1117
+      pages: '10'
   subType: classFeat
 type: feat

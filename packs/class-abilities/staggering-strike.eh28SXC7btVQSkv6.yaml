@@ -20,5 +20,8 @@ system:
       <p>These effects stack with the
       @UUID[Compendium.pf1.feats.nVNkWyzh4EVyxouV]{Staggering Critical} feat;
       the target must save against each effect individually.</p>
+  sources:
+    - id: PZO1129
+      pages: '17'
   subType: classFeat
 type: feat

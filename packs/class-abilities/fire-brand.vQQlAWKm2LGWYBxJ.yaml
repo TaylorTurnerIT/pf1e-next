@@ -22,6 +22,9 @@ system:
       minute or until extinguished by dousing the weapon in water. An alchemist
       can use this ability with natural weapons, but he takes 1d6 points of fire
       damage per round for each natural weapon treated.</p>
+  sources:
+    - id: PZO1121
+      pages: '116'
   subType: classFeat
   tags:
     - Alchemist Discovery

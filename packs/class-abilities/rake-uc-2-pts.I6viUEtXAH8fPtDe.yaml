@@ -22,5 +22,8 @@ system:
 
       <p>This evolution counts as one natural attack toward the eidolon’s
       maximum.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

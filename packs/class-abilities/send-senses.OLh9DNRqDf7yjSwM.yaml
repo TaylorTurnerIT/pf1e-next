@@ -37,6 +37,9 @@ system:
 
       <p>You can use this ability a number of times per day equal to 3 + your
       <em>Intelligence</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '147'
   subType: classFeat
   tag: sendSenses
   uses:

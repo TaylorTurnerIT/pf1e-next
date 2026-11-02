@@ -32,5 +32,8 @@ system:
       <p>Each use of this ability can cure only one poison or one disease.</p>
 
       <p>You must be at least 5th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '52'
   subType: classFeat
 type: feat

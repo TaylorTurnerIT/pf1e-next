@@ -20,6 +20,9 @@ system:
       barbarian suffers the full effects of the spell or effect as normal.</p>
 
       <p>A barbarian must be at least 8th level to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '10'
   subType: classFeat
   tags:
     - Rage Power

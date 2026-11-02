@@ -24,6 +24,9 @@ system:
       <p>At 11th level, whenever the gunslinger rolls a misfire with a gun that
       has the broken condition, she can spend 1 grit point to keep the gun from
       exploding, though it retains the broken condition.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
   tags:
     - Gunslinger Deed

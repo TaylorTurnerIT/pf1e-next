@@ -25,5 +25,10 @@ system:
       <li>4th—@UUID[Compendium.pf1.spells.818uuekrao87o57u]{Thorn Body}</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '26'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

@@ -33,6 +33,9 @@ system:
       until the shaman chooses to transform again. Each time the transformation
       is made, the shaman is cleansed of all poisons or diseases, restored to
       full hit points, and healed of all ability damage.</p>
+  sources:
+    - id: PZO1129
+      pages: '44'
   subType: classFeat
   tag: natureSpiritManifestation
   uses:

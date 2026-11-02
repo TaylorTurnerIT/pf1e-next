@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> You are a powerful persuader. A honeyed tongue
       empowered by divine argumentation sways the indifferent and adversarial to
       your side.</p>
+  sources:
+    - id: PZO1117
+      pages: '41'
   subType: classFeat
 type: feat

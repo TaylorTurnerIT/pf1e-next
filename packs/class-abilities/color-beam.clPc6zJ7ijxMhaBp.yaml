@@ -50,5 +50,8 @@ system:
       <p>Regardless of whether it succeeds at its save, the target is then
       immune to this effect for 1 day. This is a mind-affecting illusion
       effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '55'
   subType: classFeat
 type: feat

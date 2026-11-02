@@ -41,6 +41,11 @@ system:
       action, or a standard action if the character has the
       @UUID[Compendium.pf1.class-abilities.Item.25YEZqTGeFCUSF3L]{swift poison}
       talent.</p>
+  sources:
+    - id: PZO1129
+      pages: 33,53
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent

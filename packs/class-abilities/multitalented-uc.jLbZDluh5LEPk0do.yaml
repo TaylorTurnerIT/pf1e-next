@@ -22,6 +22,9 @@ system:
       not have to be spent on the same rogue talent.</p>
 
       <p>This ability cannot be used with an advanced talent.</p>
+  sources:
+    - id: PZO1131
+      pages: '22'
   subType: classFeat
   tags:
     - Rogue Talent

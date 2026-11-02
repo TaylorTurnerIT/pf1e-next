@@ -19,5 +19,8 @@ system:
       vigilante level (minimum +2).</p>
 
       <p>A vigilante must be at least 9th level to select this talent.</p>
+  sources:
+    - id: PZO9488
+      pages: '23'
   subType: classFeat
 type: feat

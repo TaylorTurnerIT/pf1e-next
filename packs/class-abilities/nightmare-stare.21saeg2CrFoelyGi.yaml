@@ -13,5 +13,8 @@ system:
     value: >-
       <p>The target of the hypnotic stare rolls twice on all Will saves versus
       fear, taking the lower result.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

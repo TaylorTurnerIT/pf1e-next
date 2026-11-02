@@ -18,5 +18,8 @@ system:
       type: untyped
   description:
     value: <p>At 5th level and 13th level, you gain a bonus teamwork feat.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
 type: feat

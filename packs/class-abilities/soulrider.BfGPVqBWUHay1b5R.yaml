@@ -46,6 +46,9 @@ system:
       with the target as per
       @UUID[Compendium.pf1.spells.d0d86z521shpman1]{Sending}. Soulrider is a
       mind-affecting effect.</p>
+  sources:
+    - id: PZO9297
+      pages: '7'
   subType: classFeat
   tags:
     - Arcanist Exploit, Outer Rift

@@ -19,5 +19,8 @@ system:
 
       <p>The maximum number of points you can regain in your phrenic pool in
       this way per day is equal to your Wisdom modifier.</p>
+  sources:
+    - id: PZO9286
+      pages: '13'
   subType: classFeat
 type: feat

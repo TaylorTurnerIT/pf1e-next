@@ -17,5 +17,8 @@ system:
 
       <p>At 12th level, you instead gain tremorsense with a range of 60 feet
       when in water.</p>
+  sources:
+    - id: PZO92102
+      pages: '51'
   subType: classFeat
 type: feat

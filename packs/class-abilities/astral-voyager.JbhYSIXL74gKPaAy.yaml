@@ -33,6 +33,9 @@ system:
       At 17th level, the @UUID[Compendium.pf1.spells.zk8l7i27fhfic3c1]{Astral
       Projection, Lesser} ability instead functions as
       @UUID[Compendium.pf1.spells.lnahlmp5mih2ongh]{Astral Projection}.</p>
+  sources:
+    - id: PZO92109
+      pages: '63'
   subType: classFeat
   tag: astralVoyager
   uses:

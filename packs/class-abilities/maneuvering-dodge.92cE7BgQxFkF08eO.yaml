@@ -18,6 +18,9 @@ system:
       with a melee attack, the character gains a +2 bonus on any Acrobatics,
       Climb, Fly, and Swim checks she attempts for 1 round. At 8th level, this
       bonus increases to +4.</p>
+  sources:
+    - id: PZO9292
+      pages: '32'
   subType: classFeat
   tags:
     - Rogue Talent

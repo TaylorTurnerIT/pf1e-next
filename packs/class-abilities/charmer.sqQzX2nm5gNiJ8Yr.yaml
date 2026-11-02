@@ -31,6 +31,11 @@ system:
       check, and take the better result. She must choose to use this talent
       before making the Diplomacy check. A character can use this ability one
       additional time per day for every 5 class levels she possesses.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tag: charmer
   tags:

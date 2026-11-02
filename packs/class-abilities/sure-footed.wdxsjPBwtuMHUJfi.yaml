@@ -16,5 +16,8 @@ system:
       Acrobatics skills without penalty.</p>
 
       <p>At 8th level, he can move at full speed across difficult terrain.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

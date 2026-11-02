@@ -40,6 +40,11 @@ system:
       <p>If the witch uses this hex again before the duration of the previous
       use has expired, the effects of the previous use of this hex end
       immediately.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9439
+      pages: '15'
   subType: classFeat
   tags:
     - Hex

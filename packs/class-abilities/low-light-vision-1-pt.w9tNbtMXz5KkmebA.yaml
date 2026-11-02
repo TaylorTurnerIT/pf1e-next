@@ -14,5 +14,8 @@ system:
     value: >-
       <p>An eidolon gains low-light vision, enabling it to see twice as far as a
       human in conditions of dim light.</p>
+  sources:
+    - id: PZO1117
+      pages: '77'
   subType: classFeat
 type: feat

@@ -25,6 +25,11 @@ system:
       modifier; if he does not die before that time expires, the effects of the
       elixir of life end. An alchemist must be at least 16th level before
       selecting this discovery.</p>
+  sources:
+    - id: PZO1115
+      pages: '30'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

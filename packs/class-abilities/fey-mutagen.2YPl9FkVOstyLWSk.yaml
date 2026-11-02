@@ -18,6 +18,9 @@ system:
       Charisma, a –2 penalty to his Strength, and DR 2/cold iron. This otherwise
       works like the standard mutagen class feature and interacts with other
       effects as though it were a mutagen.</p>
+  sources:
+    - id: PZO9480
+      pages: '7'
   subType: classFeat
   tags:
     - Alchemist Discovery

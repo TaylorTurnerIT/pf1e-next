@@ -12,5 +12,8 @@ system:
       - Kineticist
   description:
     value: <p>At 2nd level, a kineticist gains her element’s defense wild talent.</p>
+  sources:
+    - id: PZO1132
+      pages: '13'
   subType: classFeat
 type: feat

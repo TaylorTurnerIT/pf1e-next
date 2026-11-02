@@ -34,6 +34,9 @@ system:
       is an evil outsider, it becomes frightened instead of shaken. You can use
       this ability a number of times per day equal to 3 + your Wisdom
       modifier.</p>
+  sources:
+    - id: PZO9424
+      pages: 26-27
   subType: classFeat
   tag: righteousAwe
   uses:

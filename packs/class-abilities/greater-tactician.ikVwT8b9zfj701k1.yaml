@@ -17,5 +17,8 @@ system:
       as a bonus feat. He must meet the prerequisites for this feat. The
       cavalier can grant this feat to his allies using the tactician ability.
       Using the tactician ability is a swift action.</p>
+  sources:
+    - id: PZO1115
+      pages: '34'
   subType: classFeat
 type: feat

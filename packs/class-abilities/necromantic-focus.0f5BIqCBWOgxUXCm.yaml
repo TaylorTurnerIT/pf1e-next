@@ -24,5 +24,8 @@ system:
       penalty on saving throws against spells cast by the bearer of this
       implement for every 4 points of mental focus invested in this
       implement.</p>
+  sources:
+    - id: PZO1132
+      pages: '56'
   subType: classFeat
 type: feat

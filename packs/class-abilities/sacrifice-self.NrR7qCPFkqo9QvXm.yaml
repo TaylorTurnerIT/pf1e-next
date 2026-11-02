@@ -21,6 +21,9 @@ system:
       her ally takes any damage. A character must have evasion in order to
       select this talent, and she must have improved evasion to benefit from the
       secondary effect.</p>
+  sources:
+    - id: PZO9431
+      pages: '25'
   subType: classFeat
   tags:
     - Rogue Talent

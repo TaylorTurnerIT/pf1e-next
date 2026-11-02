@@ -13,5 +13,8 @@ system:
     value: >-
       <p>The hypnotic stare penalty also applies on initiative checks and
       Perception checks.</p>
+  sources:
+    - id: PZO1132
+      pages: '42'
   subType: classFeat
 type: feat

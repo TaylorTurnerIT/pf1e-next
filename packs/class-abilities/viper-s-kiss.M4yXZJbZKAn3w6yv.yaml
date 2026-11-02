@@ -24,6 +24,9 @@ system:
 
       <p>A barbarian must have a bite attack (at least when raging, such as that
       granted by animal fury) to select this rage power.</p>
+  sources:
+    - id: PZO9459
+      pages: '9'
   subType: classFeat
   tags:
     - Rage Power

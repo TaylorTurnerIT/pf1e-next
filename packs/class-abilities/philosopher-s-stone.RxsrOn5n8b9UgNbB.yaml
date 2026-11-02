@@ -14,6 +14,9 @@ system:
       <p>The alchemist learns how to create a philosopher’s stone, and can do so
       once per month at no cost. Creating a philosopher’s stone takes 1 day of
       work.</p>
+  sources:
+    - id: PZO1115
+      pages: '31'
   subType: classFeat
   tags:
     - Alchemist Discovery

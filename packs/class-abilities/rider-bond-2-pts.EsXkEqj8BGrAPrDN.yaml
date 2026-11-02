@@ -19,5 +19,8 @@ system:
 
       <p>The eidolon must possess the mount evolution to take this
       evolution.</p>
+  sources:
+    - id: PZO9457
+      pages: '9'
   subType: classFeat
 type: feat

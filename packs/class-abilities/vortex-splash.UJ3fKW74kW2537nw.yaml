@@ -16,5 +16,8 @@ system:
       splash as a full-round action, allowing him to attempt a single dirty
       trick combat maneuver or feint against each adjacent foe. The vigilante
       can make a separate choice for each target.</p>
+  sources:
+    - id: PZO9486
+      pages: '20'
   subType: classFeat
 type: feat

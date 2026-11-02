@@ -34,6 +34,9 @@ system:
       all other recipients. This increase to other participants lasts a number
       of rounds equal to your <em>Charisma</em> bonus. You can use this ability
       once per day, plus one time per three levels after 3rd.</p>
+  sources:
+    - id: PZO1121
+      pages: '75'
   subType: classFeat
   tag: heroicEcho
   uses:

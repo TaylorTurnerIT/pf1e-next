@@ -17,5 +17,8 @@ system:
 
       <p>The summoner must be at least 9th level before selecting this
       evolution.</p>
+  sources:
+    - id: PZO1117
+      pages: '78'
   subType: classFeat
 type: feat

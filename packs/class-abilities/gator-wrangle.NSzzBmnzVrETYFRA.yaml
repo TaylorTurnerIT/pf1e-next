@@ -17,5 +17,8 @@ system:
       constrict attacks. When attacking a creature that is grappling him, an
       avenger vigilante deals an additional amount of damage equal to half his
       vigilante level.</p>
+  sources:
+    - id: PZO9486
+      pages: '20'
   subType: classFeat
 type: feat

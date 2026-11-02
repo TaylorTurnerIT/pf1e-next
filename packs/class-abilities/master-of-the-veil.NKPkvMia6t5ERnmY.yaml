@@ -29,6 +29,9 @@ system:
       per <em>wizard</em> level. This ability otherwise functions like the spell
       @UUID[Compendium.pf1.spells.fxwycv6d7xwzua4t]{Veil}. The rounds do not
       need to be consecutive.</p>
+  sources:
+    - id: PZO9414
+      pages: '29'
   subType: classFeat
   tag: masterOfTheVeil
   uses:

@@ -33,5 +33,8 @@ system:
       resonant power in the implement from which the mental focus was taken. It
       does not, however, add to the resonant power of the implement to which the
       focus is added.</p>
+  sources:
+    - id: PZO1132
+      pages: 48-49
   subType: classFeat
 type: feat

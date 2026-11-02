@@ -24,5 +24,8 @@ system:
       <p>At 8th level, when you roll a critical threat, you may expend one use
       of your torturer's touch ability to add +4 on your critical confirmation
       roll. This does not stack with Critical Focus.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
 type: feat

@@ -26,5 +26,8 @@ system:
       stationary and does not take any action for at least 1 round. Every three
       levels thereafter, the increase to Survival DCs and the bonuses on
       Disguise and opposed Stealth checks increase by 1.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
 type: feat

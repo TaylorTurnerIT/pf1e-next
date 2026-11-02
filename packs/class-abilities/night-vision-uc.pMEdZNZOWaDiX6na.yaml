@@ -19,6 +19,9 @@ system:
       <p>A barbarian must have a darkvision racial trait, low-light vision
       racial trait, or the low-light vision rage power to select this rage
       power.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

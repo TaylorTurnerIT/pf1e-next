@@ -34,5 +34,8 @@ system:
 
       <p>This amplification can be linked only to spells that have the
       mind-affecting descriptor and require a Will saving throw.</p>
+  sources:
+    - id: PZO1132
+      pages: '62'
   subType: classFeat
 type: feat

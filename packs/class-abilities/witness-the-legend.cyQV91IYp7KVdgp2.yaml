@@ -40,6 +40,9 @@ system:
       levels beyond 8th.</p>
 
       <p>This power replaces the Divine Presence power of the Glory Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '24'
   subType: classFeat
   tag: witnessTheLegend
   uses:

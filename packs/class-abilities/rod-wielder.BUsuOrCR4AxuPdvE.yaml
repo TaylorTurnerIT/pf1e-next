@@ -16,6 +16,9 @@ system:
       checks made to overcome spell resistance when using a spell contained
       within a rod or when making a spellstrike attack channeled through a
       rod.</p>
+  sources:
+    - id: PZO1118
+      pages: '55'
   subType: classFeat
   tags:
     - Magus Arcana

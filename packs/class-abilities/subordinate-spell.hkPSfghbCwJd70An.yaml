@@ -38,5 +38,8 @@ system:
       of the psychic’s spells per day of its level. The effects of the two
       spells are separate, so each might require its own concentration
       check.</p>
+  sources:
+    - id: PZO1132
+      pages: '64'
   subType: classFeat
 type: feat

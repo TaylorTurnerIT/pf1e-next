@@ -31,6 +31,9 @@ system:
       level, you can confer the <em>icy burst</em> property instead, but the
       duration of the power is halved. You can use this ability a number of
       times per day equal to 3 + your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '136'
   subType: classFeat
   tag: coldSteel
   uses:

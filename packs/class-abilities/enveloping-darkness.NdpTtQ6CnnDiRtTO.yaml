@@ -27,6 +27,9 @@ system:
       <em>entangled</em> within this darkness unless using
       @UUID[Compendium.pf1.spells.lvzq2mwkqmozolpl]{Freedom of Movement} or a
       similar effect. You may use this ability once per day.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
   tag: envelopingDarkness
   uses:

@@ -20,6 +20,9 @@ system:
       next turn treats the target as flanked, even if your ally is not flanking
       the target. This has no effect on creatures you could not flank with that
       ally, even if the ally was properly positioned.</p>
+  sources:
+    - id: PZO9457
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -27,6 +27,9 @@ system:
       is considered continuous damage for the purposes of any concentration
       checks made by the target prior to the beginning of the magus’s next
       turn.</p>
+  sources:
+    - id: PZO1118
+      pages: '54'
   subType: classFeat
   tags:
     - Magus Arcana

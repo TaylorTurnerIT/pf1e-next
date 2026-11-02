@@ -48,5 +48,8 @@ system:
       <li>@UUID[Compendium.pf1.spells.n0bsyxchnigkkuqo]{Confusion} (16th)</li>
 
       </ul>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

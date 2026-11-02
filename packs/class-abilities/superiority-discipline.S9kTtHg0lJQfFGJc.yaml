@@ -31,5 +31,8 @@ system:
       only)
       (16th),</li><li>@UUID[Compendium.pf1.spells.xuuzj9lr2xbwaim4]{Overwhelming
       Presence} (18th).</li></ul>
+  sources:
+    - id: PZO9488
+      pages: '19'
   subType: classFeat
 type: feat

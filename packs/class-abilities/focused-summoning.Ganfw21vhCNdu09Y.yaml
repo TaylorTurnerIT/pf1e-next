@@ -27,6 +27,9 @@ system:
       outsider’s attacks bypass all types of DR that it has. For example, a
       nabasu demon, which has DR/cold iron or DR/good, would bypass both DR/cold
       iron and DR/good.</p>
+  sources:
+    - id: PZO9492
+      pages: '7'
   subType: classFeat
   tags:
     - Arcanist Exploit

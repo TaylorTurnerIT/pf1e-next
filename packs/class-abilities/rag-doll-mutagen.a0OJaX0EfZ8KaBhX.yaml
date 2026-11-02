@@ -20,6 +20,9 @@ system:
       falling damage is considered nonlethal damage, and the alchemist can
       squeeze through places as if he were two size categories smaller than his
       size while under the effects of this mutagen.</p>
+  sources:
+    - id: PZO1121
+      pages: '116'
   subType: classFeat
   tags:
     - Alchemist Discovery

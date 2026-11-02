@@ -18,5 +18,8 @@ system:
       rolls. At 13th level, these bonuses increase to +4, and at 18th level, the
       bonuses increase to +6. These bonuses do not stack with other favored
       enemy bonuses (use the highest bonus that applies).</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
 type: feat

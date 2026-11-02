@@ -14,5 +14,8 @@ system:
     value: >-
       <p>The vigilante gains low-light vision and darkvision 60 feet. If he
       already had darkvision, its range increases by 30 feet.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

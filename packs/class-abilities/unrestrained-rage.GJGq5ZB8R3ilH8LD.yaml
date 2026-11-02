@@ -18,6 +18,9 @@ system:
       rage remaining.</p>
 
       <p> A barbarian must be at least 12th level to select this rage power.</p>
+  sources:
+    - id: PZO90139
+      pages: '67'
   subType: classFeat
   tags:
     - Rage Power

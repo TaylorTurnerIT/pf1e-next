@@ -18,5 +18,8 @@ system:
       for the purposes of confirming critical hits against her. If she is
       reduced to below 0 hit points, she does not die until her negative hit
       point total exceeds double her Constitution score.</p>
+  sources:
+    - id: PZO1129
+      pages: '38'
   subType: classFeat
 type: feat

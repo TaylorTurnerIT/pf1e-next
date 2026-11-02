@@ -15,5 +15,8 @@ system:
       <p>At 5th level, you can use
       @UUID[Compendium.pf1.spells.9hi94t05i449j5ul]{Share Memory} at will, but
       only with a willing target.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
 type: feat

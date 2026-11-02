@@ -38,5 +38,8 @@ system:
       <p>At 11th level, your blindsense is continuously active, and you can
       spend 1 point from your phrenic pool as a standard action to gain
       blindsight with a range of 30 feet for 1 minute.</p>
+  sources:
+    - id: PZO1140
+      pages: '92'
   subType: classFeat
 type: feat

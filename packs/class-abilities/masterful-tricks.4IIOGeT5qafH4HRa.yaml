@@ -18,5 +18,8 @@ system:
 
       <p>Using a masterful trick consumes two uses of the mesmerist trick class
       feature instead of one.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

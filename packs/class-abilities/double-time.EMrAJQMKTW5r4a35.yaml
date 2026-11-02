@@ -24,5 +24,8 @@ system:
 
       <p>A vigilante must have a social identity appropriate to the chosen skill
       to select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '11'
   subType: classFeat
 type: feat

@@ -16,5 +16,8 @@ system:
       <em>daemon</em> lineage. You gain <em>immunity</em> to acid, death
       effects, and <em>poison</em>. You also gain <em>DR</em> 5/good or silver
       and <em>resistance</em> to cold 10, electricity 10, and fire 10.</p>
+  sources:
+    - id: PZO9423
+      pages: '29'
   subType: classFeat
 type: feat

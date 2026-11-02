@@ -48,6 +48,9 @@ system:
 
       <p>At 11th level, any weapon she wields is treated as a shocking
       weapon.</p>
+  sources:
+    - id: PZO1129
+      pages: '47'
   subType: classFeat
   tag: shockingTouch
   uses:

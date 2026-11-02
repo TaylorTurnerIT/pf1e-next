@@ -39,6 +39,9 @@ system:
       effect.</p></li><li><p>Torso: Targeting the torso threatens a critical on
       a 19–20.</p></li><li><p>Wings: On a hit, the target is damaged normally,
       and must make a DC 20 Fly check or fall 20 ft.</p></li></ul>
+  sources:
+    - id: PZO1118
+      pages: '11'
   subType: classFeat
   tags:
     - Gunslinger Deed

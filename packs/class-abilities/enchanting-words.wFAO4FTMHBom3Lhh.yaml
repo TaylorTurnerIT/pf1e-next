@@ -17,5 +17,8 @@ system:
       modifier on the check. If the subject uses Intimidate, the adjustment in
       attitude lasts an additional number of minutes equal to 10 × the
       mesmerist’s Charisma modifier (minimum of 10 additional minutes).</p>
+  sources:
+    - id: PZO9473
+      pages: '18'
   subType: classFeat
 type: feat

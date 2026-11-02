@@ -21,6 +21,9 @@ system:
 
       <p>An alchemist must be at least 8th level before selecting this
       discovery.</p>
+  sources:
+    - id: PZO9487
+      pages: '9'
   subType: classFeat
   tags:
     - Alchemist Discovery

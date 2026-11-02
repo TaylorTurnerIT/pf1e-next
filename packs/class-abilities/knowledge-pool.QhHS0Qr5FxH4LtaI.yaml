@@ -20,5 +20,8 @@ system:
       the next time he prepares spells, he loses those spells. He can also cast
       spells added in this way using his spell recall ability, but only until he
       prepares spells again.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
 type: feat

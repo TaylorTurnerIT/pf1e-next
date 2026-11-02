@@ -37,5 +37,8 @@ system:
 
       <p>Once a corpse has answered a single question, it cannot be targeted
       with this ability again.</p>
+  sources:
+    - id: PZO9457
+      pages: '19'
   subType: classFeat
 type: feat

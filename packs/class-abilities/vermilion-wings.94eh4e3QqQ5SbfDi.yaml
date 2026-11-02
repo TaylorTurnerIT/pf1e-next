@@ -38,5 +38,8 @@ system:
       wings from your back as a <em>standard action</em>. The wings grant you a
       fly speed of 60 feet with good maneuverability. You can dismiss the wings
       as a <em>free action</em>.</p>
+  sources:
+    - id: PZO9495
+      pages: '24'
   subType: classFeat
 type: feat

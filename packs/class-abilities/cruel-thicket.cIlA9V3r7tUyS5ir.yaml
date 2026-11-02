@@ -40,6 +40,9 @@ system:
       per day equal to 3 + your Wisdom modifier.</p>
 
       <p>This power replaces the Wooden Fist power of the Plant Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '27'
   subType: classFeat
   tag: cruelThicket
   uses:

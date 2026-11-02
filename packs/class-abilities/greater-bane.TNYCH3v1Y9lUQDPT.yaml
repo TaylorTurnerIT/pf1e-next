@@ -15,5 +15,8 @@ system:
       <p>At 12th level, whenever an inquisitor uses her bane ability, the amount
       of bonus damage dealt by the weapon against creatures of the selected type
       increases to 4d6.</p>
+  sources:
+    - id: PZO1115
+      pages: '41'
   subType: classFeat
 type: feat

@@ -46,6 +46,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9428
+      pages: 26-27
   subType: classFeat
   tags:
     - Winter Mystery

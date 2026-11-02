@@ -16,5 +16,8 @@ system:
       oozemorph shifter’s <em>morphic weaponry</em> ability, treating the
       vigilante’s level as his shifter level.</p><p>The vigilante must have the
       shapechanger subtype to select this talent.</p>
+  sources:
+    - id: PZO9496
+      pages: '7'
   subType: classFeat
 type: feat

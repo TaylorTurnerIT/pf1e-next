@@ -18,5 +18,8 @@ system:
       instead avoids the effect entirely. This ability can only be used if the
       inquisitor is wearing light armor, medium armor, or no armor. A helpless
       inquisitor does not gain the benefit of the stalwart ability.</p>
+  sources:
+    - id: PZO1115
+      pages: '41'
   subType: classFeat
 type: feat

@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> The prospect of an afterlife filled with torment
       can cause even the most stalwart to blanch—at least for a moment.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
 type: feat

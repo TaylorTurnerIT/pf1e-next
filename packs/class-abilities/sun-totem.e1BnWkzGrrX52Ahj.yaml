@@ -18,6 +18,9 @@ system:
       in direct contact with open flame, her speed increases by 10 feet.</p><p>A
       barbarian must have the lesser sun totem rage power and be at least 6th
       level to select this rage power.</p>
+  sources:
+    - id: PZO9299
+      pages: '29'
   subType: classFeat
   tags:
     - Rage Power

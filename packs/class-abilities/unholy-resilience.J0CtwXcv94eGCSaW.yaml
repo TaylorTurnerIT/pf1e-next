@@ -20,5 +20,8 @@ system:
     value: >-
       <p>At 2nd level, an antipaladin gains a bonus equal to his Charisma bonus
       (if any) on all saving throws.</p>
+  sources:
+    - id: PZO1115
+      pages: '120'
   subType: classFeat
 type: feat

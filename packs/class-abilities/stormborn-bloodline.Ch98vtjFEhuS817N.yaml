@@ -71,5 +71,8 @@ system:
 
       <p><b>Bloodline Arcana:</b> Whenever you cast a spell with the
       [electricity] or [sonic] descriptor, increase the save DC by 1.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
 type: feat

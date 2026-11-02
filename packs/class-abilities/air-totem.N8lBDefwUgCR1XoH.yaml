@@ -15,6 +15,9 @@ system:
     value: >-
       <p>Once per rage, the barbarian can move for 1 round as if affected by
       @UUID[Compendium.pf1.spells.e4v1uv8hexeu9sxj]{Air Walk}.</p>
+  sources:
+    - id: PZO9447
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

@@ -20,5 +20,8 @@ system:
       Whip Mastery feat. He treats his vigilante level as his vigilante base
       attack bonus for the purpose of meeting prerequisites of feats and
       abilities that have Whip Mastery as a prerequisite.</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
 type: feat

@@ -36,6 +36,9 @@ system:
 
       <p>At 20th level, all your melee attacks deal this additional damage, and
       you don’t need to activate this ability.</p>
+  sources:
+    - id: PZO9484
+      pages: '19'
   subType: classFeat
   tag: ancestralStrikes
   uses:

@@ -23,6 +23,9 @@ system:
       still provokes attacks of opportunity unless the character has a feat or
       ability that allows her to perform it without provoking attacks of
       opportunity.</p>
+  sources:
+    - id: PZO9440
+      pages: '26'
   subType: classFeat
   tags:
     - Rogue Talent

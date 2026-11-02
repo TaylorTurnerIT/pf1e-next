@@ -22,6 +22,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.lKLsTrI4bMw3D9Np]{gloom magic}
       and @UUID[Compendium.pf1.class-abilities.Item.QHTHGbNTrJMY5iOE]{minor
       magic} character talents before choosing this talent.</p>
+  sources:
+    - id: PZO9466
+      pages: '8'
   subType: classFeat
   tags:
     - Rogue Talent

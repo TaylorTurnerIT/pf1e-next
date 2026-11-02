@@ -36,6 +36,9 @@ system:
       ally of your choice within 30 feet gains the benefit of haste for 1 round.
       You can use this ability a number of times per day equal to your 3 +
       Wisdom bonus (minimum 1).</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: inquisitorsDirection
   uses:

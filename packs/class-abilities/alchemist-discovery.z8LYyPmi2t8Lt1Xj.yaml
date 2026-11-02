@@ -53,6 +53,9 @@ system:
 
       <p>This talent can be selected multiple times; each time grants a new
       alchemist discovery.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

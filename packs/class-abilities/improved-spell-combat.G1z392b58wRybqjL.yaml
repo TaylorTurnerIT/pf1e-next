@@ -16,5 +16,8 @@ system:
       improves. When using the spell combat ability, the magus receives a +2
       circumstance bonus on concentration checks, in addition to any bonus
       granted by taking an additional penalty on the attack roll.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
 type: feat

@@ -15,5 +15,8 @@ system:
       <p>You gain a morale bonus equal to your Charisma bonus on saving throws
       against mind-affecting spells and effects. This bonus cannot exceed your
       psychic level.</p>
+  sources:
+    - id: PZO9480
+      pages: '20'
   subType: classFeat
 type: feat

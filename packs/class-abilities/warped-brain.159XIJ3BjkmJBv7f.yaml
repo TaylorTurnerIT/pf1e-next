@@ -20,5 +20,8 @@ system:
       <p>This ability triggers even if you succeed at your save (or are
       otherwise unaffected by the spell or ability), but doesn’t apply if you’re
       a willing subject of the spell. This is a mind-affecting effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
 type: feat

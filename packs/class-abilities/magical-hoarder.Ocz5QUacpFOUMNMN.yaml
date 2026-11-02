@@ -36,5 +36,8 @@ system:
 
       <p>This ability does not affect spells with an instantaneous or permanent
       duration.</p>
+  sources:
+    - id: PZO9488
+      pages: '19'
   subType: classFeat
 type: feat

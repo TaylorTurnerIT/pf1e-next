@@ -28,6 +28,9 @@ system:
       so on). The arcanist must have the <a
       href="https://www.aonprd.com/FeatDisplay.aspx?ItemName=Eye%20of%20the%20Arclord">Eye
       of the Arclord</a> feat to select this exploit.</p>
+  sources:
+    - id: PZO9451
+      pages: '7'
   subType: classFeat
   tags:
     - Arcanist Exploit

@@ -30,6 +30,9 @@ system:
       <p>Once per day, you can use
       @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} as a spell-like
       ability.</p>
+  sources:
+    - id: PZO1117
+      pages: '41'
   subType: classFeat
   tag: augury
   uses:

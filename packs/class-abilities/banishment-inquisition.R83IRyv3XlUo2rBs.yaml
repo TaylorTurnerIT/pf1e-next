@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Your devotion to your deity is matched only by
       your hatred for fiends. You know the rites to cast evil outsiders back to
       the realms from which they hail.</p>
+  sources:
+    - id: PZO9424
+      pages: 26-27
   subType: classFeat
 type: feat

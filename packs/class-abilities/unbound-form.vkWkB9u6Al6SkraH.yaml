@@ -37,6 +37,9 @@ system:
       <p>When she assumes these forms, some element of the new shape always sets
       it apart from a typical specimen, such as strangely colored eyes, limbs
       that bend in unusual ways, or a slimy coating of mucus over the flesh.</p>
+  sources:
+    - id: PZO9297
+      pages: '17'
   subType: classFeat
   tag: unboundForm
   uses:

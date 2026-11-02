@@ -19,5 +19,8 @@ system:
       <p>At 13th level, your cold resistance increases to 20.</p>
 
       <p>At 18th level, you become immune to cold damage.</p>
+  sources:
+    - id: PZO9466
+      pages: '16'
   subType: classFeat
 type: feat

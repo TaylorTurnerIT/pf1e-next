@@ -27,6 +27,9 @@ system:
       can use this ability to add a metamagic feat to a spell that she prepared
       using a metamagic feat, although she cannot add the same metamagic feat to
       a given spell more than once.</p>
+  sources:
+    - id: PZO1129
+      pages: '11'
   subType: classFeat
   tags:
     - Arcanist Exploit

@@ -24,5 +24,8 @@ system:
       return to the location within 1 week, the situation changes too much and
       he cannot use the rerolls. A vigilante can’t case the same joint more than
       once a week.</p>
+  sources:
+    - id: PZO1134
+      pages: '10'
   subType: classFeat
 type: feat

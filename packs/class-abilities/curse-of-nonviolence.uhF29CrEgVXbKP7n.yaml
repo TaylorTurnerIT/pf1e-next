@@ -42,6 +42,9 @@ system:
       @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish} spell.</p><p>Whether
       or not the save is successful, a creature cannot be the target of this hex
       again for 1 day.</p>
+  sources:
+    - id: PZO9431
+      pages: '27'
   subType: classFeat
   tags:
     - Grand Hex

@@ -23,5 +23,8 @@ system:
       <p>Once per day, she can cast
       @UUID[Compendium.pf1.spells.51ob5y7phwlhcuzz]{Power Word Kill}, but the
       spell can target a creature with 150 hit points or fewer.</p>
+  sources:
+    - id: PZO1129
+      pages: '39'
   subType: classFeat
 type: feat

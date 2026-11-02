@@ -48,6 +48,9 @@ system:
       While within the area, a creature takes a –1 penalty on <em>Reflex</em>
       saves and to AC. You can use this ability a number of times per day equal
       to 3 + your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO92109
+      pages: '63'
   subType: classFeat
   tag: astralWarp
   uses:

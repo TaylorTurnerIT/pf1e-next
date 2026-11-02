@@ -33,5 +33,8 @@ system:
       points of fire damage per round to any creature you <em>grapple</em>. This
       heat does not damage your equipment. You can <em>activate</em> or
       deactivate this effect as a <em>free action</em>.</p>
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

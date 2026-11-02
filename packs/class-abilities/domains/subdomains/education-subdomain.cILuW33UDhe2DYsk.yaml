@@ -28,5 +28,10 @@ system:
       Clarity}</li>
 
       </ul>
+  sources:
+    - id: PZO9460
+      pages: '18'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

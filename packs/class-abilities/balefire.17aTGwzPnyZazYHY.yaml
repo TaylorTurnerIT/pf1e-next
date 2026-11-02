@@ -55,6 +55,9 @@ system:
 
       <p>You can use this ability once per day plus one additional time per day
       at 10th level.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tag: balefire
   tags:

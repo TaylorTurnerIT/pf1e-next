@@ -29,6 +29,9 @@ system:
       <p>At 6th level and every 4 levels thereafter, the number of times she can
       do this per day increases by one (to a maximum of 7 times per day at 18th
       level).</p>
+  sources:
+    - id: PZO1129
+      pages: '59'
   subType: classFeat
   tag: charmedLife
   uses:

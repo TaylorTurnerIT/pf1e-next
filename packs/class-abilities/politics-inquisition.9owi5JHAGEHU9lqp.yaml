@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> Your divine guidance twists agreements, laws,
       and policies to suit the interests of the faith.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
 type: feat

@@ -32,5 +32,8 @@ system:
     - formula: '20'
       types:
         - cold
+  sources:
+    - id: PZO1115
+      pages: '136'
   subType: classFeat
 type: feat

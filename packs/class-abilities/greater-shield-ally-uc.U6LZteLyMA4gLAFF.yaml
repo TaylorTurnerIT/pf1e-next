@@ -22,5 +22,8 @@ system:
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.ZgsBPY0uVCVl6SGh]{stunned},
       or
       @UUID[Compendium.pf1.pf1e-rules.NSqfXaj4MevUR2uJ.JournalEntryPage.kHwbZ38VHCa1wkUF]{unconscious}.</p>
+  sources:
+    - id: PZO1131
+      pages: '27'
   subType: classFeat
 type: feat

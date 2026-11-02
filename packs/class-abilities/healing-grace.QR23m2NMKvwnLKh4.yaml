@@ -23,5 +23,8 @@ system:
       creatures that enter its area after the spell is in place. At 20th level,
       the amount of damage cured increases to 3 points of damage per level of
       the spell.</p>
+  sources:
+    - id: PZO1115
+      pages: '146'
   subType: classFeat
 type: feat

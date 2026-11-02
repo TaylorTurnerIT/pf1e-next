@@ -11,5 +11,8 @@ system:
       - Mesmerist
   description:
     value: <p>The hypnotic stare penalty also applies to damage rolls.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

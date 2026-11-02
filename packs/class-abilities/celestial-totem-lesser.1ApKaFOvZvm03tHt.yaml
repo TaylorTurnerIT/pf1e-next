@@ -20,6 +20,9 @@ system:
       number of additional points equal to the class level of the character
       performing the magical healing. This does not affect fast healing or
       regeneration.</p>
+  sources:
+    - id: PZO9431
+      pages: '22'
   subType: classFeat
   tags:
     - Rage Power

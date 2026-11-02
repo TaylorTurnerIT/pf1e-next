@@ -38,6 +38,9 @@ system:
       is immune to this effect for 24 hours. This is a poison and death effect.
       You can use this ability even when you are surprised or
       <em>flat-footed</em>.</p>
+  sources:
+    - id: PZO9487
+      pages: '7'
   subType: classFeat
   tag: itIsMyNature
   uses:

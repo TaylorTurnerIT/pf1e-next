@@ -14,5 +14,8 @@ system:
       <p>The hypnotic stare penalty also applies to the target’s Sense Motive
       checks to oppose Bluff checks, and to the DCs of Diplomacy and Intimidate
       checks made against the target.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

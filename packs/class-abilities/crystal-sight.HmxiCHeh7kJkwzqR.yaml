@@ -35,6 +35,9 @@ system:
 
       <p>You can use this ability a number of rounds per day equal to your
       oracle level, but these rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: '52'
   subType: classFeat
   tag: crystalSight
   tags:

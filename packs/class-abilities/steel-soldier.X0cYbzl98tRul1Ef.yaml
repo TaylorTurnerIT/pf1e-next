@@ -27,5 +27,8 @@ system:
       armor’s gauntlets, if the armor has any.</p>
 
       <p>Only an avenger vigilante can select this talent.</p>
+  sources:
+    - id: PZO9496
+      pages: '7'
   subType: classFeat
 type: feat

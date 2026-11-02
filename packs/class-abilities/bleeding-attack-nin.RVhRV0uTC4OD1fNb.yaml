@@ -20,6 +20,9 @@ system:
       check or the application of any effect that heals hit point damage. Bleed
       damage from this ability does not stack with itself. Bleed damage bypasses
       any DR the creature might possess.</p>
+  sources:
+    - id: PZO1118
+      pages: 14-15
   subType: classFeat
   tags:
     - Ninja Trick

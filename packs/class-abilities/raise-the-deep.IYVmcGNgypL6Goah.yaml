@@ -31,6 +31,9 @@ system:
       the area where you create it; it lasts 1 round per sorcerer level and then
       disappears. At 20th level, the dimensions of the effect are doubled. You
       may use this ability once per day.</p>
+  sources:
+    - id: PZO1115
+      pages: '136'
   subType: classFeat
   tag: raiseTheDeep
   uses:

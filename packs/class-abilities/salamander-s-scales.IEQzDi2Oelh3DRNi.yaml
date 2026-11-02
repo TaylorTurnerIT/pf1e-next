@@ -26,5 +26,8 @@ system:
 
       <p>At 16th level, your fire resistance increases to 20 and your natural
       armor bonus increases to +3.</p>
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

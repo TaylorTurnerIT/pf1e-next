@@ -18,5 +18,8 @@ system:
       <p>Choose an element you selected with expanded element. You gain that
       element’s defense wild talent. You can take this wild talent multiple
       times, choosing a different element each time.</p>
+  sources:
+    - id: PZO1132
+      pages: '24'
   subType: classFeat
 type: feat

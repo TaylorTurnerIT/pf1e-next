@@ -35,6 +35,9 @@ system:
 
       <p>You may use this ability a number of times per day equal to 3 + your
       Charisma bonus.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tag: unearthlyTerrain
   tags:

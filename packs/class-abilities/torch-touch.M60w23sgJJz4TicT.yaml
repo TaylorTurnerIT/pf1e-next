@@ -41,6 +41,9 @@ system:
       everburning torch. If a creature is holding the light source you are
       trying to affect, the creature can attempt a Reflex save to avoid the
       effect.</p>
+  sources:
+    - id: PZO9446
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

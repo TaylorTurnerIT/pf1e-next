@@ -27,6 +27,9 @@ system:
       to activate this ability even when frightened or panicked.</p>
 
       <p>A monk must be at least 6th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '16'
   subType: classFeat
   uses:
     source: kiPool

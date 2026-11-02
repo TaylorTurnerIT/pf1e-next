@@ -31,6 +31,9 @@ system:
       <p>The magus can expend a point from his arcane pool as an immediate
       action to grant himself a shield bonus to AC equal to his Intelligence
       bonus until the end of his next turn.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tags:
     - Magus Arcana

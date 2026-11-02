@@ -34,6 +34,9 @@ system:
 
       <p>You can use this ability a number of times per day equal to 3 + your
       Charisma modifier.</p>
+  sources:
+    - id: PZO9428
+      pages: '27'
   subType: classFeat
   tag: iceShape
   tags:

@@ -15,5 +15,8 @@ system:
       <p>At 1st level, choose a deity to worship. Your alignment must remain
       within one step of your deity’s or you lose access to all this
       discipline’s bonus spells and discipline powers.</p>
+  sources:
+    - id: PZO1132
+      pages: 65-66
   subType: classFeat
 type: feat

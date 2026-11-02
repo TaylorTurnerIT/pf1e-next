@@ -49,5 +49,8 @@ system:
       identities are the same individual). Otherwise, the spell or effect has no
       effect, revealing nothing but darkness, as if the target were invalid or
       did not exist.</p>
+  sources:
+    - id: PZO1134
+      pages: '9'
   subType: classFeat
 type: feat

@@ -18,6 +18,9 @@ system:
       attempt a DC 11 Fortitude saving throw to negate the effects. The DC of
       this saving throw increases by 1 for each hour after the first spent in
       sunlight within the last 24 hours.</p>
+  sources:
+    - id: PZO9283
+      pages: '23'
   subType: classFeat
   tags:
     - Alchemist Discovery

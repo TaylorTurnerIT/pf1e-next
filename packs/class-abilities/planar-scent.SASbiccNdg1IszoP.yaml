@@ -17,5 +17,8 @@ system:
       conjuration (calling), conjuration (summoning), conjuration (teleport),
       and illusion (shadow) subschools. You gain a +2 insight bonus on
       Spellcraft checks to identify such effects.</p>
+  sources:
+    - id: PZO9473
+      pages: '23'
   subType: classFeat
 type: feat

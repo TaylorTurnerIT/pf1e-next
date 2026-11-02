@@ -15,6 +15,9 @@ system:
       <p>The magus can cast one spell per day as if it were modified by the
       @UUID[Compendium.pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell} feat. This does
       not increase the casting time or the level of the spell.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tags:
     - Magus Arcana

@@ -14,5 +14,8 @@ system:
       <p><em>Abjuration implements are objects associated with protection and
       wards.</em></p><p><b>Implements:</b> Amulet, armor, bell, bracers, brooch,
       cloak, holy symbol, shield.</p>
+  sources:
+    - id: PZO1132
+      pages: 50-51
   subType: classFeat
 type: feat

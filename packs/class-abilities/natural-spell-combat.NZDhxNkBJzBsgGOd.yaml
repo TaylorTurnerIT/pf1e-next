@@ -27,6 +27,9 @@ system:
       of his claw attacks with his free hand and all of his bite attacks in
       addition to casting a spell. This arcana otherwise functions exactly like
       the spell combat class feature.</p>
+  sources:
+    - id: PZO9439
+      pages: '21'
   subType: classFeat
   tags:
     - Magus Arcana

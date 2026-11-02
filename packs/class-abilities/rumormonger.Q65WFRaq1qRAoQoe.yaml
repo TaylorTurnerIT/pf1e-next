@@ -80,6 +80,9 @@ system:
       </tbody>
 
       </table>
+  sources:
+    - id: PZO1118
+      pages: '71'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

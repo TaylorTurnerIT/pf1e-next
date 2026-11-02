@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 4th level, you gain energy resistance 10 against your energy
       type.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

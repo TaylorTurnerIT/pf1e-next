@@ -36,5 +36,8 @@ system:
       lies, including bluffing, exaggerating, stating half-truths with intent to
       deceive, lies by omission, and so on, and if you know the answer to a
       question that someone asks you, you must give the answer.</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
 type: feat

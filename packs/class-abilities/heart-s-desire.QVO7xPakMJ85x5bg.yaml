@@ -33,6 +33,9 @@ system:
       @UUID[Compendium.pf1.spells.p2kosvizylhy8vfa]{Commune} as a spell-like
       ability using your inquisitor level as your caster level, but only to ask
       questions about others’ goals.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
   tag: heartsDesire
   uses:

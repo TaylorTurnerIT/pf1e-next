@@ -20,5 +20,8 @@ system:
       than normal, and the DCs of any saving throws associated with the spell
       increase by 2. She cannot further expend points from her arcane reservoir
       to enhance a spell cast in this way.</p>
+  sources:
+    - id: PZO1129
+      pages: '14'
   subType: classFeat
 type: feat

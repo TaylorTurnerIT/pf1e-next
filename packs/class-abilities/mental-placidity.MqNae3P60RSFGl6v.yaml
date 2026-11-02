@@ -30,6 +30,9 @@ system:
 
       <p>You can use this ability a number of times per day equal to your Wisdom
       modifier.</p>
+  sources:
+    - id: PZO1132
+      pages: '69'
   subType: classFeat
   tag: mentalPlacidity
   uses:

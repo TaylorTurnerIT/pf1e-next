@@ -41,6 +41,9 @@ system:
 
       <p>A shaman can use this ability a number of times per day equal to 3 +
       her Charisma modifier.</p>
+  sources:
+    - id: PZO1140
+      pages: '94'
   subType: classFeat
   tag: treeLimb
   uses:

@@ -44,6 +44,9 @@ system:
       <p>The hut remains animate for 24 hours, until she dismisses it or she
       animates another, at which time the hut stops where it is and reverts to
       its nonmagical state.</p>
+  sources:
+    - id: PZO1117
+      pages: '83'
   subType: classFeat
   tags:
     - Grand Hex

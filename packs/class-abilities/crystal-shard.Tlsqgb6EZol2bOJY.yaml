@@ -35,6 +35,9 @@ system:
       <em>oozes</em>, or <em>constructs</em> made of stone or metal, for 1
       minute. You can use this ability once per day at 9th level, twice per day
       at 17th, and three times per day at 20th.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
   tag: crystalShard
   uses:

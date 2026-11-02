@@ -32,5 +32,8 @@ system:
 
       <p>The psychic can choose to spend 2 points from her phrenic pool to
       instead increase the linked spell’s DCs by 4.</p>
+  sources:
+    - id: PZO1132
+      pages: 60-61
   subType: classFeat
 type: feat

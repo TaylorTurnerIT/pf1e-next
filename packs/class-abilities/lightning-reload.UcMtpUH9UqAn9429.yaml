@@ -36,6 +36,9 @@ system:
       using an alchemical cartridge (or both), she can reload a single barrel of
       the weapon as a free action each round instead. Furthermore, using this
       deed does not provoke attacks of opportunity.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
   tags:
     - Gunslinger Deed

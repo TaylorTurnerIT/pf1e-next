@@ -32,6 +32,9 @@ system:
       <p>The rogue gains a +4 bonus on Stealth checks while within terrain that
       matches the foliage used to make the camouflage. This ability cannot be
       used in areas without natural foliage.</p>
+  sources:
+    - id: PZO1131
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

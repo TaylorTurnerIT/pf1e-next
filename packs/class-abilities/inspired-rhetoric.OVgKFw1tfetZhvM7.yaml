@@ -31,5 +31,8 @@ system:
       <p>You use your Wisdom modifier in place of your Charisma modifier when
       making Diplomacy, Intimidate, and Perform (oratory) checks. Perform
       (oratory) is an inquisitor class skill for you.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
 type: feat

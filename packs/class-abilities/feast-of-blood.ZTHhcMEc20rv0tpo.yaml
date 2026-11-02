@@ -30,6 +30,9 @@ system:
       power.</p>
 
       <p>A barbarian must be at least 14th level to select this rage power.</p>
+  sources:
+    - id: PZO9437
+      pages: 8-9
   subType: classFeat
   tags:
     - Rage Power

@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> Only a passionate and righteous will such as
       yours can ensure that justice will be properly done.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
 type: feat

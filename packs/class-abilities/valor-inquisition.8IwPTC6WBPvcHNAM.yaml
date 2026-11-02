@@ -13,6 +13,9 @@ system:
     value: >-
       <p><b>Granted Powers:</b> It takes courage to confront the enemies of your
       faith.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tags:
     - Inquisition

@@ -18,6 +18,9 @@ system:
 
       <p>A barbarian must have the animal fury rage power to select this rage
       power.</p>
+  sources:
+    - id: PZO9450
+      pages: '27'
   subType: classFeat
   tags:
     - Rage Power

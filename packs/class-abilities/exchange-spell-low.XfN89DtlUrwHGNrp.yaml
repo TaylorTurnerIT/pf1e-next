@@ -17,5 +17,8 @@ system:
       whether to swap the spell at the same time he gains new spells known for
       the level.</p><h3>Class Specific Restrictions</h3><ul><li>Bloodragers
       cannot swap any bloodline spells.</li></ul>
+  sources:
+    - id: PZO1129
+      pages: '16'
   subType: classFeat
 type: feat

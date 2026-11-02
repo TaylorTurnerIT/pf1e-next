@@ -43,5 +43,8 @@ system:
       circle from the outside, such as a weapon, spell effect, or special
       ability, immediately breaks the circle and frees the creature trapped
       inside.</p>
+  sources:
+    - id: PZO1132
+      pages: '49'
   subType: classFeat
 type: feat

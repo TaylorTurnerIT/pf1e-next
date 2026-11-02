@@ -28,6 +28,9 @@ system:
       beyond the first. The gunslinger still takes the –2 penalty on attack
       rolls for each range increment beyond the first when she performs this
       deed.</p>
+  sources:
+    - id: PZO1118
+      pages: '10'
   subType: classFeat
   tags:
     - Gunslinger Deed

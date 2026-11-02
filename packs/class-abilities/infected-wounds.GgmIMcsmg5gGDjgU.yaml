@@ -39,6 +39,9 @@ system:
       target may save once per day to cure the infection.</p>
 
       <p>This is a disease effect.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Major Hex

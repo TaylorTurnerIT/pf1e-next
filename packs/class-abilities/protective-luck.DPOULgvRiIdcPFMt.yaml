@@ -43,6 +43,11 @@ system:
 
       <p>Hexes that affect the fortune hex, such as cackle, also affect
       protective luck.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9476
+      pages: '9'
   subType: classFeat
   tags:
     - Hex

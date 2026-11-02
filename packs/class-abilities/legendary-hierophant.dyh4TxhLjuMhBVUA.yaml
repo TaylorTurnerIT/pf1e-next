@@ -17,5 +17,8 @@ system:
       be in line with the options for miracle that don’t cost powdered diamond.
       As usual for a miracle, the deity or other being the spirit worships can
       choose whether or not to grant the request at its whim.</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
 type: feat

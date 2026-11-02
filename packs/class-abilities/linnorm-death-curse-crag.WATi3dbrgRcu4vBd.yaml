@@ -23,6 +23,9 @@ system:
       <p>A character must be at least 4th level to select this rage power. Curse
       of Fire: save Will DC 10 + 1/2 character’s level + character’s Charisma
       bonus; effect target gains vulnerability to fire.</p>
+  sources:
+    - id: PZO1129
+      pages: '114'
   subType: classFeat
   tags:
     - Rage Power

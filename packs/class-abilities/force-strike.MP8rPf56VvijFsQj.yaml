@@ -41,6 +41,9 @@ system:
       level. Spells and effects that negate
       @UUID[Compendium.pf1.spells.49yc9dpr4kvgki2s]{Magic Missile} also negate
       this effect.</p>
+  sources:
+    - id: PZO1129
+      pages: '11'
   subType: classFeat
   tags:
     - Arcanist Exploit

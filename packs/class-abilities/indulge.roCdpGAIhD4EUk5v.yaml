@@ -30,6 +30,9 @@ system:
       creature is given an opportunity to indulge in its favored sin, that
       creature must yield to the impulse or make a second Will saving throw to
       avoid becoming sickened for 1 minute. This is a mind-affecting effect.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
   tag: indulge
   uses:

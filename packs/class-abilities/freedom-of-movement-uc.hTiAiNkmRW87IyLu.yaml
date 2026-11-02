@@ -33,5 +33,8 @@ system:
       Movement} for 1 round.</p>
 
       <p>The monk must be at least 8th level before selecting this ki power.</p>
+  sources:
+    - id: PZO9473
+      pages: '31'
   subType: classFeat
 type: feat

@@ -20,5 +20,8 @@ system:
       granted by a weapon with the <a
       href="https://www.aonprd.com/MagicWeaponsDisplay.aspx?ItemName=Holy">holy</a>
       weapon special ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '19'
   subType: classFeat
 type: feat

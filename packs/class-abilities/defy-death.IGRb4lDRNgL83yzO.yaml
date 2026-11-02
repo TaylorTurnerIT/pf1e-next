@@ -16,5 +16,8 @@ system:
       would result in your death, you can attempt a DC 20 Fortitude save. If you
       succeed, you are instead reduced to 1 hit point; if you succeed and
       already have less than 1 hit point, you instead take no damage.</p>
+  sources:
+    - id: PZO1129
+      pages: '19'
   subType: classFeat
 type: feat

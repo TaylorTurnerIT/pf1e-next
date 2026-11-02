@@ -30,7 +30,7 @@ system:
       - uuid: Compendium.pf1.feats.Item.dPLj98GIzbwcoOjn
   sources:
     - id: PZO9480
-      pages: '20'
+      pages: '21'
   subType: classFeat
   tags:
     - Bloodline Power

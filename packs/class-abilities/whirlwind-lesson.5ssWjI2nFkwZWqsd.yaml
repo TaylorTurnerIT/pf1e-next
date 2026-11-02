@@ -24,6 +24,9 @@ system:
       whereas your students gain the tome or manual's benefits for a number of
       days equal to your Charisma modifier but then forget what they have
       learned.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tags:
     - Revelation

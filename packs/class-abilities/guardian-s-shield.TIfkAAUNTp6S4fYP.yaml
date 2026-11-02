@@ -14,5 +14,8 @@ system:
     value: >-
       <p>You gain proficiency in heavy armors and shields (including tower
       shields).</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
 type: feat

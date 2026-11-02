@@ -42,6 +42,9 @@ system:
       form for a number of minutes per day equal to his summoner level. This
       duration does not need to be consecutive, but it must be spent in 1-minute
       increments. The summoner can end this effect as a free action.</p>
+  sources:
+    - id: PZO1131
+      pages: '28'
   subType: classFeat
   uses:
     maxFormula: '@class.unlevel'

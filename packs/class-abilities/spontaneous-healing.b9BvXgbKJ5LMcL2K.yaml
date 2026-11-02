@@ -19,6 +19,9 @@ system:
       because of hit point damage and he still has healing available from this
       ability, the ability activates automatically each round until he is
       conscious again or the ability is depleted for the day.</p>
+  sources:
+    - id: PZO1117
+      pages: '17'
   subType: classFeat
   tags:
     - Alchemist Discovery

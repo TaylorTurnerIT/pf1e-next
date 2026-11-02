@@ -92,6 +92,9 @@ system:
       stasis},
       @UUID[Compendium.pf1.class-abilities.Item.2Y8M2DdwZkBmqkxN]{maelstrom}</li><li>9th—@UUID[Compendium.pf1.class-abilities.Item.htZNHKpcGrPHDSuB]{tidal
       wave}</li></ul>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
   tags:
     - Kineticist Element

@@ -37,6 +37,9 @@ system:
       <em>sorcerer</em> level (minimum 1). At 7th level and every four levels
       thereafter, this bonus increases by +1, to a maximum of +5 at 19th
       level.</p>
+  sources:
+    - id: PZO9424
+      pages: '29'
   subType: classFeat
   tag: rallyingCry
   uses:

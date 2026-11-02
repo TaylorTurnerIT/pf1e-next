@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 16th level, you are immune to disease, exhaustion, fatigue, and
       poison, and to the staggered condition.</p>
+  sources:
+    - id: PZO1129
+      pages: '17'
   subType: classFeat
 type: feat

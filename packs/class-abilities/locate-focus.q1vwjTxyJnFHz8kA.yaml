@@ -34,6 +34,9 @@ system:
       @UUID[Compendium.pf1.spells.tcnirpnzjdaym1fd]{Locate Object} as a
       spell-like ability using your current focus as the target. The range of
       this effect is 1 mile per level.</p>
+  sources:
+    - id: PZO9431
+      pages: '23'
   subType: classFeat
   tag: locateFocus
   uses:

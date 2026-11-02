@@ -34,6 +34,9 @@ system:
       <p>If you must attempt opposed Spellcraft checks against the construct’s
       creator, you take a –5 penalty on your Spellcraft checks while you
       concentrate on this ability.</p>
+  sources:
+    - id: PZO9286
+      pages: '13'
   subType: classFeat
   tag: dominateTechnology
   uses:

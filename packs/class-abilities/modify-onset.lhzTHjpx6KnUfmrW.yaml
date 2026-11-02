@@ -20,5 +20,8 @@ system:
       <em>poison</em> dissipates harmlessly. The <em>poison</em> can be detected
       and removed before it is triggered using any normal methods of detecting
       and removing <em>poison</em>.</p>
+  sources:
+    - id: PZO9487
+      pages: '7'
   subType: classFeat
 type: feat

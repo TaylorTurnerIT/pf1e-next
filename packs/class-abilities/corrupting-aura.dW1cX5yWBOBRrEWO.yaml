@@ -37,6 +37,9 @@ system:
       level</em> check (DC 15 + double the level of the spell) or lose the
       spell. You can use this ability once per day at 9th level, twice per day
       at 17th, and three times per day at 20th.</p>
+  sources:
+    - id: PZO9441
+      pages: '23'
   subType: classFeat
   tag: corruptingAura
   uses:

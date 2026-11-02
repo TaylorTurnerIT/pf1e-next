@@ -20,5 +20,8 @@ system:
 
       <p>All of the mesmerist’s bold stare improvements affect the target as
       long as it is affected by the mesmerist’s hypnotic stare.</p>
+  sources:
+    - id: PZO1132
+      pages: '42'
   subType: classFeat
 type: feat

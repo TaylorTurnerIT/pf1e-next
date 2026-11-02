@@ -36,6 +36,9 @@ system:
       <p>When a psychic who knows telepathic bond gains this ability, she can
       learn a different 4th-level spell in place of telepathic bond, losing the
       old spell in exchange for the new one.</p>
+  sources:
+    - id: PZO1132
+      pages: '63'
   subType: classFeat
   tag: telepathicBond
   uses:

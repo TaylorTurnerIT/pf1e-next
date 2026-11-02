@@ -23,5 +23,8 @@ system:
       <li>6th—@UUID[Compendium.pf1.spells.im8z5kfg8ohowie9]{Cloudkill}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

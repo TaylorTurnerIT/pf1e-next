@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 1st level, your bludgeoning and slashing melee attacks underwater
       ignore the usual underwater penalties.</p>
+  sources:
+    - id: PZO92102
+      pages: '51'
   subType: classFeat
 type: feat

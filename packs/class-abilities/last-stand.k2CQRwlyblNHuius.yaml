@@ -28,5 +28,8 @@ system:
       This effect lasts until the challenge ends or the samurai takes an
       offensive action against a target other than the target of his
       challenge.</p>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
 type: feat

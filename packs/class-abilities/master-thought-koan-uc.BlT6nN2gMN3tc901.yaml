@@ -32,5 +32,8 @@ system:
 
       <p>A monk must be at least 12th level and have either the breaking-down
       koan or the building-up koan ki power before selecting this ki power.</p>
+  sources:
+    - id: PZO9493
+      pages: '20'
   subType: classFeat
 type: feat

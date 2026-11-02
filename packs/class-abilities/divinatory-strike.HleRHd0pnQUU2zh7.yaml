@@ -23,6 +23,9 @@ system:
       still be unable to glean information about his enemy. This ability works
       even if the magus has already attempted a Knowledge check to identify the
       creature.</p>
+  sources:
+    - id: PZO9440
+      pages: '4'
   subType: classFeat
   tags:
     - Magus Arcana

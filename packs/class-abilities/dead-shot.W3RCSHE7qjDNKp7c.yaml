@@ -42,6 +42,9 @@ system:
       shot if all the attack rolls are misfires. She cannot perform this deed
       with a blunderbuss or other scatter weapon when attacking creatures in a
       cone. The gunslinger must spend 1 grit point to perform this deed.</p>
+  sources:
+    - id: PZO1118
+      pages: '11'
   subType: classFeat
   tags:
     - Gunslinger Deed

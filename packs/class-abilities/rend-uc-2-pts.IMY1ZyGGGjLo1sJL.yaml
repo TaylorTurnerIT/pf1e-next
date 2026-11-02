@@ -20,5 +20,8 @@ system:
       latch on to the flesh and deal extra damage. This damage is equal to the
       damage dealt by one claw attack plus 1-1/2 times the eidolon’s Strength
       modifier.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

@@ -37,6 +37,9 @@ system:
       The duration is halved if the target makes a successful <em>Will</em> save
       (DC 10 + 1/2 your <em>sorcerer</em> level + your <em>Cha</em>
       modifier).</p>
+  sources:
+    - id: PZO9441
+      pages: '23'
   subType: classFeat
   tag: squander
   uses:

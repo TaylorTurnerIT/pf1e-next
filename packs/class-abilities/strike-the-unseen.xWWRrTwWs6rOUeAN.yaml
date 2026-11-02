@@ -24,5 +24,8 @@ system:
       <p>The vigilante does not have to meet the prerequisites for either
       Improved Blind-Fight or Greater Blind-Fight to gain these feats with this
       talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

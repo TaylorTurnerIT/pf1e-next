@@ -48,5 +48,8 @@ system:
       <li>slimy doom. </li>
 
       </ul>
+  sources:
+    - id: PZO9297
+      pages: '19'
   subType: classFeat
 type: feat

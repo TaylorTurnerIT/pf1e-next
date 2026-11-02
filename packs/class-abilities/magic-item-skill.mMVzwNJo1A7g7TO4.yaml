@@ -21,5 +21,8 @@ system:
       <p>At 2nd level, an occultist’s knowledge of magic items grants him a
       bonus when attempting to use them. He gains a bonus on all Use Magic
       Device checks equal to 1/2 his occultist level.</p>
+  sources:
+    - id: PZO1132
+      pages: '48'
   subType: classFeat
 type: feat

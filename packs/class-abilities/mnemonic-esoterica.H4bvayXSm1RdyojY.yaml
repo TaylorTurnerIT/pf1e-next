@@ -20,5 +20,8 @@ system:
       you can cast, and you cast it as if it were psychic magic. You can decide
       to change the spellcasting class from which you draw this spell each time
       you gain a new level.</p>
+  sources:
+    - id: PZO9461
+      pages: '17'
   subType: classFeat
 type: feat

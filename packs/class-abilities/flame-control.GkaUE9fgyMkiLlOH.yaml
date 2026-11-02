@@ -29,6 +29,9 @@ system:
       least 3rd level when activating this ability, she can attempt to dispel a
       magical fire effect, as
       @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel Magic}.</p>
+  sources:
+    - id: PZO9494
+      pages: '26'
   subType: classFeat
   tags:
     - Arcanist Exploit

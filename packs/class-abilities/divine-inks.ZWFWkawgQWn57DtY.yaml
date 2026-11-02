@@ -20,6 +20,9 @@ system:
       alchemist level as the spell’s caster level. The image he creates remains
       for a number of minutes equal to his alchemist level. He can dismiss this
       image as a standard action.</p>
+  sources:
+    - id: PZO9495
+      pages: '25'
   subType: classFeat
   tags:
     - Alchemist Discovery

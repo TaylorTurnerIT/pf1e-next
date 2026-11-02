@@ -17,6 +17,9 @@ system:
       spellcasting causes a primal magic event to occur, your spell effect is
       not replaced by the primal magic event—it takes place normally, along with
       the event itself.</p>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tags:
     - Revelation

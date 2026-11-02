@@ -21,6 +21,9 @@ system:
       select an arcane discovery in place of a feat (unless she also has wizard
       levels, in which case the discovery applies only to her wizard
       spells).</p>
+  sources:
+    - id: PZO9465
+      pages: '17'
   subType: classFeat
   tags:
     - Arcanist Exploit

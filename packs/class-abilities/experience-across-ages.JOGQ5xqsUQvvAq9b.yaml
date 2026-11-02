@@ -28,6 +28,9 @@ system:
       as if he had a number of ranks in the appropriate Knowledge skill equal to
       his slayer level.</p><p>A slayer can use this talent one additional time
       per day for every 5 slayer levels he has.</p>
+  sources:
+    - id: PZO9493
+      pages: '18'
   subType: classFeat
   tag: experienceAcrossAges
   tags:

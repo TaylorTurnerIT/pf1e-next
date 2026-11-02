@@ -25,5 +25,8 @@ system:
       The creature gets a Fortitude saving throw against this effect on each of
       its turns (including the turn in which it gained the effect). A successful
       save ends the staggered condition.</p>
+  sources:
+    - id: PZO1118
+      pages: '52'
   subType: classFeat
 type: feat

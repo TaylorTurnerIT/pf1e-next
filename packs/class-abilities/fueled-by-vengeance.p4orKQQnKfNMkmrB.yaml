@@ -17,6 +17,9 @@ system:
       remaining number of rounds of rage for the current day. You can gain no
       more than 1 extra round of rage each round. You must be at least 6th level
       to select this rage power.</p>
+  sources:
+    - id: PZO9439
+      pages: '13'
   subType: classFeat
   tags:
     - Rage Power

@@ -17,6 +17,9 @@ system:
       ability to his weapon, or 2 additional points to add the phase locking
       special ability. The magus must be at least 9th level before selecting
       this arcana.</p>
+  sources:
+    - id: PZO9458
+      pages: '9'
   subType: classFeat
   tags:
     - Magus Arcana

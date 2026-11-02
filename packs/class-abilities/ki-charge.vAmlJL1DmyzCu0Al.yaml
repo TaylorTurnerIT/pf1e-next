@@ -32,6 +32,9 @@ system:
       weapon hits a creature, that creature takes a –2 penalty on the saving
       throw. If the thrown weapon misses, treat it as a thrown splash weapon.
       Using this ability expends 1 ki point from her ki pool.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

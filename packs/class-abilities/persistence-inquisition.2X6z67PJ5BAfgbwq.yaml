@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Your deity chose you for your persistence. You
       have vowed to pursue the enemies of the faith to the world's end if
       necessary. You receive Step Up as a bonus feat.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
 type: feat

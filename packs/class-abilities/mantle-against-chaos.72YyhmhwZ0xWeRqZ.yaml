@@ -34,6 +34,9 @@ system:
       can use this ability for a number of minutes per day equal to your
       inquisitor level (minimum 1). This duration does not need to be
       consecutive, but it must be used in 1 minute increments.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: mantleAgainstChaos
   uses:

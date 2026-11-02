@@ -37,6 +37,9 @@ system:
       beyond 8th.</p>
 
       <p>This power replaces the Lightning Lord power of the Weather Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '25'
   subType: classFeat
   tag: refreshingRain
   uses:

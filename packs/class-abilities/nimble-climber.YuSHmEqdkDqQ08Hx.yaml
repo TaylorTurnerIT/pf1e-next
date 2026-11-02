@@ -23,6 +23,11 @@ system:
       <p>A catfolk character with this talent gains a +4 bonus on Climb checks.
       If she has the climber racial trait, she can take 10 on her Climb checks
       even when in immediate danger or distracted.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1121
+      pages: '92'
   subType: classFeat
   tags:
     - Rogue Talent

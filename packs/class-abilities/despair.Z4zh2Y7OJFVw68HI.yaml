@@ -38,6 +38,9 @@ system:
 
       <p>You can use this ability a number of times per day equal to 3 + your
       Charisma modifier. This is a mind-affecting emotion effect.</p>
+  sources:
+    - id: PZO9480
+      pages: '20'
   subType: classFeat
   tag: despair
   uses:

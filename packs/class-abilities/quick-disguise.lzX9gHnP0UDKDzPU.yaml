@@ -79,6 +79,11 @@ system:
       </tbody>
 
       </table>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent

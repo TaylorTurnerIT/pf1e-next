@@ -61,6 +61,9 @@ system:
       investigator must fulfill the prerequisite before selecting that rogue
       talent.</p><p>This talent can be selected multiple times; each time, it
       grants the investigator a new rogue talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
   subType: classFeat
   tags:
     - Investigator Talent

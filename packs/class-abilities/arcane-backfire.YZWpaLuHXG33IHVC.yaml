@@ -19,6 +19,9 @@ system:
       attempt a Use Magic Device check (DC = 20 + the item’s CL) to cause the
       item to lose either one daily use or a number of charges equal to the
       number of the ninja’s sneak attack dice.</p>
+  sources:
+    - id: PZO9491
+      pages: '30'
   subType: classFeat
   tags:
     - Ninja Trick

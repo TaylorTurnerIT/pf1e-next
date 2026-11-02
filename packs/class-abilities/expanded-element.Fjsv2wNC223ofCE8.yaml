@@ -34,5 +34,8 @@ system:
       both 7th and 15th levels, her mastery of that element increases. For wild
       talents of her element, the kineticist gains a +1 bonus on attack rolls
       and damage rolls, as well as to caster level and DCs.</p>
+  sources:
+    - id: PZO1132
+      pages: '13'
   subType: classFeat
 type: feat

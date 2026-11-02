@@ -21,5 +21,8 @@ system:
       <p>The shaman relies on wisdom rather than intellect to gain and retain
       knowledge. She can use her Wisdom modifier instead of her Intelligence
       modifier on all Intelligence-based skill checks.</p>
+  sources:
+    - id: PZO1129
+      pages: '43'
   subType: classFeat
 type: feat

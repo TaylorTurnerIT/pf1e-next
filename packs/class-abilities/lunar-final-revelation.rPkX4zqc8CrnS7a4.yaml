@@ -18,6 +18,9 @@ system:
       the ability to change shape between human, animal, and hybrid form. In
       addition, you become immune to mind-affecting and language-dependent
       effects, as well as effects that specifically target only humanoids.</p>
+  sources:
+    - id: PZO9439
+      pages: '29'
   subType: classFeat
   tags:
     - Revelation

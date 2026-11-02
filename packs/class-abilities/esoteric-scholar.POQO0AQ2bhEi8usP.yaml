@@ -15,6 +15,9 @@ system:
     value: >-
       <p>Once a day, a character with this talent may attempt a Knowledge check,
       even when she is not trained in that Knowledge skill.</p>
+  sources:
+    - id: PZO1118
+      pages: '69'
   subType: classFeat
   tags:
     - Rogue Talent

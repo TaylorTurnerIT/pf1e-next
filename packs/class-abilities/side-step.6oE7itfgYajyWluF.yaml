@@ -30,5 +30,8 @@ system:
       opportunity. This otherwise functions as teleport.</p>
 
       <p>You must be at least 7th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '52'
   subType: classFeat
 type: feat

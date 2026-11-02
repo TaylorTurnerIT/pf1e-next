@@ -32,6 +32,9 @@ system:
       stride} ability and can see through plant material as if she had
       @UUID[Compendium.pf1.pf1e-rules.JournalEntry.nBnUY0koBzXqoEft.JournalEntryPage.vqYFgzcecFf5UliQ]{greensight}
       with a range of 60 feet.</p>
+  sources:
+    - id: PZO9494
+      pages: '26'
   subType: classFeat
   tags:
     - Arcanist Exploit

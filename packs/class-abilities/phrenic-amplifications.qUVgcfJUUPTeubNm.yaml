@@ -32,5 +32,8 @@ system:
 
       <p>Phrenic amplifications require the psychic to expend 1 or more points
       from her phrenic pool to function.</p>
+  sources:
+    - id: PZO1132
+      pages: '60'
   subType: classFeat
 type: feat

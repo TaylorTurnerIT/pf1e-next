@@ -38,6 +38,9 @@ system:
       <li>At 20th level, you can use this ability twice per day.</li>
 
       </ul>
+  sources:
+    - id: PZO9424
+      pages: '29'
   subType: classFeat
   tag: sacrificialExchange
   uses:

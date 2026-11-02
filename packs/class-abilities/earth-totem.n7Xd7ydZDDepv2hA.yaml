@@ -17,6 +17,9 @@ system:
       gravel at a speed of 20 feet. This does not give the barbarian the ability
       to breathe underground. Loose material collapses behind the target 1 round
       after it leaves the area.</p>
+  sources:
+    - id: PZO9447
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

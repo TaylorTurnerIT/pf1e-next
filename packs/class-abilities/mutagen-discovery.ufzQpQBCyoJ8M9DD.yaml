@@ -18,6 +18,11 @@ system:
       as the <a
       href="https://aonprd.com/ArchetypeDisplay.aspx?FixedName=Alchemist%20Mindchemist">mindchemist</a>,
       can learn how to make standard mutagens.)</p>
+  sources:
+    - id: PZO1117
+      pages: '16'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

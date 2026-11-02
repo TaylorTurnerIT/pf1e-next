@@ -20,6 +20,9 @@ system:
       <p>A magus can select this magus arcana more than once. Its effects do not
       stack. Each time he selects this arcana, he selects another combat
       maneuver.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tags:
     - Magus Arcana

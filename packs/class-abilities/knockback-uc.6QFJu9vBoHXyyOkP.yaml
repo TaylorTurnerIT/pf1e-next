@@ -19,6 +19,9 @@ system:
       back as normal. The barbarian doesn’t move with the target.</p>
 
       <p>This bull rush doesn’t provoke an attack of opportunity.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

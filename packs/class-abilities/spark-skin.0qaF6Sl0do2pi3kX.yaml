@@ -16,6 +16,9 @@ system:
       level and 20 at 11th level.</p>
 
       <p>At 17th level, you gain immunity to electricity.</p>
+  sources:
+    - id: PZO1115
+      pages: '54'
   subType: classFeat
   tags:
     - Revelation

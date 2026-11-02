@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> Your deity blesses your attempts to use sex and
       love for a higher purpose.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
 type: feat

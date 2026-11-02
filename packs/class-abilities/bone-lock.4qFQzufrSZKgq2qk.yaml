@@ -47,5 +47,8 @@ system:
       <p>At 16th level, the target can no longer attempt a saving throw each
       round to end the effect, although it still attempts the initial Fortitude
       saving throw to negate the effect entirely.</p>
+  sources:
+    - id: PZO1129
+      pages: '38'
   subType: classFeat
 type: feat

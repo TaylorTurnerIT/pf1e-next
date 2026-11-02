@@ -18,6 +18,9 @@ system:
       takes an additional –2 penalty to her AC, and she applies precision damage
       or effects that occur on a hit only once, even if she hits with both
       attacks.</p>
+  sources:
+    - id: PZO1136
+      pages: '176'
   subType: classFeat
   tags:
     - Rage Power

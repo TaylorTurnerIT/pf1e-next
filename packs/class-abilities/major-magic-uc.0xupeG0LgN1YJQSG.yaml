@@ -29,6 +29,9 @@ system:
 
       <p>A rogue must have the minor magic rogue talent and an Intelligence
       score of at least 11 to select this talent.</p>
+  sources:
+    - id: PZO1131
+      pages: '22'
   subType: classFeat
   tag: majorMagic
   tags:

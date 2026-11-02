@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Fate is a powerful tool for those who dole out
       justice for their deity. You can read the strands of fate, and those
       strands guide your endeavors.</p>
+  sources:
+    - id: PZO1117
+      pages: '41'
   subType: classFeat
 type: feat

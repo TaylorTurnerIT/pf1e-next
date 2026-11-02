@@ -38,6 +38,9 @@ system:
       <em>Charisma</em> modifier) take half damage. This ability otherwise
       functions like @UUID[Compendium.pf1.spells.ojwg1ki98tq8xyh9]{Dimension
       Door}. At 20th level, you can use this ability twice per day.</p>
+  sources:
+    - id: PZO9423
+      pages: '29'
   subType: classFeat
   tag: woundWarp
   uses:

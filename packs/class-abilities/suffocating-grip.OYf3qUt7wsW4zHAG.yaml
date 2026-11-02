@@ -20,6 +20,9 @@ system:
       a breath during any round in which the barbarian does not maintain the
       grapple. Creatures that do not breathe are not affected by this
       ability.</p>
+  sources:
+    - id: PZO9480
+      pages: '29'
   subType: classFeat
   tags:
     - Rage Power

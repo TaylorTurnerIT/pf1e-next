@@ -23,5 +23,8 @@ system:
 
       <p>An incorporeal manifested phantom can make slam attacks against other
       incorporeal creatures as if it were in ectoplasmic form.</p>
+  sources:
+    - id: PZO1129
+      pages: '80'
   subType: classFeat
 type: feat

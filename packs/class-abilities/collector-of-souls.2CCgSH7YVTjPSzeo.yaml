@@ -29,6 +29,9 @@ system:
       Killer}, except targets that fail their Fortitude saving throws become
       paralyzed for a number of rounds equal to 1d4 + your inquisitor level
       instead of dying.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
   tag: collectorOfSouls
   uses:

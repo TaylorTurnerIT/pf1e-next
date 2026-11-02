@@ -39,6 +39,9 @@ system:
       can use this ability only on a broken object or a creature with fewer than
       half its maximum hit points. You can use this ability a number of times
       per day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO9440
+      pages: '10'
   subType: classFeat
   tag: mendTheBroken
   uses:

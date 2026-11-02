@@ -23,5 +23,8 @@ system:
       a library for all <em>Knowledge</em> skills; while within your mindscape,
       you can spend 1d4 hours researching to use a <em>Knowledge</em> (history)
       check in place of any other <em>Knowledge</em> check.</p>
+  sources:
+    - id: PZO9490
+      pages: '6'
   subType: classFeat
 type: feat

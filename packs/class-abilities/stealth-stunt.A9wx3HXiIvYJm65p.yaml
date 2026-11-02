@@ -20,6 +20,9 @@ system:
       the end of her next turn. Using this ability does not count against the
       rogue’s available attacks of opportunity for the round. A character must
       be trained in Stealth to select this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

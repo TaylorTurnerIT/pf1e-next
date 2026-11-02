@@ -22,5 +22,8 @@ system:
       <em>fire</em> opposes <em>water</em>). He does not need to select a second
       opposition school. He must expend two spell slots to prepare a spell from
       his opposed elemental school as normal.</p>
+  sources:
+    - id: PZO1115
+      pages: '142'
   subType: classFeat
 type: feat

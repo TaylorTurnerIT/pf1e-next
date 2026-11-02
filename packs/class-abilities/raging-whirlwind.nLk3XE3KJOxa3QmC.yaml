@@ -24,6 +24,9 @@ system:
       Raging whirlwind has no effect on flying creatures.</p>
 
       <p>A barbarian must be at least 12th level to choose this rage power.</p>
+  sources:
+    - id: PZO1140
+      pages: '36'
   subType: classFeat
   tags:
     - Rage Power

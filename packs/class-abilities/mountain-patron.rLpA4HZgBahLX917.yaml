@@ -36,5 +36,8 @@ system:
       Rocks}</li>
 
       </ul>
+  sources:
+    - id: PZO9456
+      pages: '13'
   subType: classFeat
 type: feat

@@ -35,6 +35,9 @@ system:
       <p>You may use natural divination (in any combination) once per day plus
       one additional time per day for every four oracle levels you have
       attained.</p>
+  sources:
+    - id: PZO1115
+      pages: '51'
   subType: classFeat
   tag: naturalDivination
   tags:

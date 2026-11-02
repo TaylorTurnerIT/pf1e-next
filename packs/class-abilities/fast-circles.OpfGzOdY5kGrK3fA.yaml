@@ -18,5 +18,8 @@ system:
       in conjunction with the outside contact class feature, in which case it
       lasts for 10 minutes as normal). If he draws a binding circle in this way,
       its duration is 1 round per occultist level.</p>
+  sources:
+    - id: PZO1132
+      pages: '49'
   subType: classFeat
 type: feat

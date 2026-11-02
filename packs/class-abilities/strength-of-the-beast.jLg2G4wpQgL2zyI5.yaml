@@ -20,5 +20,8 @@ system:
     value: >-
       <p>At 9th level, you gain a +2 inherent bonus to your <em>Strength</em>.
       This bonus increases to +4 at 13th level, and to +6 at 17th level.</p>
+  sources:
+    - id: PZO9413
+      pages: '14'
   subType: classFeat
 type: feat

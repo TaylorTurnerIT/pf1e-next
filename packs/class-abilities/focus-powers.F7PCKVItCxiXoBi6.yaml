@@ -29,5 +29,8 @@ system:
       <p>The occultist can’t select a focus power more than once. Some focus
       powers require him to reach a specific occultist level before he can
       choose them.</p>
+  sources:
+    - id: PZO1132
+      pages: '47'
   subType: classFeat
 type: feat

@@ -75,6 +75,9 @@ system:
       @UUID[Compendium.pf1.spells.Item.kouqz0pm1xl8xilm]{alter self}. At 11th
       level, this ability lasts until you dismiss it or use it again, allowing
       you to keep it active while you sleep.</p>
+  sources:
+    - id: PZO9480
+      pages: '11'
   subType: classFeat
   tags:
     - Revelation

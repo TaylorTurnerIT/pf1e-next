@@ -19,6 +19,9 @@ system:
 
       <p>The character must have the acrobatic master trick before taking this
       trick/talent.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

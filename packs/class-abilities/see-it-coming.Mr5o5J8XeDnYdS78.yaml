@@ -18,5 +18,8 @@ system:
       saving throw your <em>luck bonus</em> applies to. At 7th level and every 4
       levels thereafter, this bonus increases by 1, to a maximum of +5 at 19th
       level.</p>
+  sources:
+    - id: PZO9446
+      pages: '29'
   subType: classFeat
 type: feat

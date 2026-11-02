@@ -19,5 +19,8 @@ system:
       <p>If the summoner is 10th level or higher, all of the eidolon’s natural
       attacks are treated as the alignment of the eidolon for the purpose of
       overcoming damage reduction.</p>
+  sources:
+    - id: PZO1131
+      pages: '35'
   subType: classFeat
 type: feat

@@ -26,6 +26,9 @@ system:
       damage from the fall (as if using feather fall), but he must be adjacent
       to a wall for the length of the fall (although this can be used to reduce
       the damage from a fall if only part of it is adjacent to a wall).</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
   uses:
     source: kiPool

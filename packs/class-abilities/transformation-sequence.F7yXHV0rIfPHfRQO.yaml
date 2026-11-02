@@ -25,5 +25,8 @@ system:
 
       <p>A vigilante with the magical child archetype effectively gets this
       social talent for free at 1st level.</p>
+  sources:
+    - id: PZO9473
+      pages: '15'
   subType: classFeat
 type: feat

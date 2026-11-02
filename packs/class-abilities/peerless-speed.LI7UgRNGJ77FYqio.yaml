@@ -31,5 +31,8 @@ system:
       @UUID[Compendium.pf1.feats.77gXSucrxfrE9yWk]{Empower Spell} or
       @UUID[Compendium.pf1.feats.J1yi4hFKYdXqZE3h]{Maximize Spell} <em>metamagic
       feats</em> instead.</p>
+  sources:
+    - id: PZO92109
+      pages: '63'
   subType: classFeat
 type: feat

@@ -29,5 +29,10 @@ system:
       <li>8th—@UUID[Compendium.pf1.spells.gb7pxobi1za67p7g]{Binding}</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '26'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

@@ -17,5 +17,8 @@ system:
       points of piercing and slashing damage (1d3 if the vigilante is
       Small).</p><p>At 11th level, the damage increases to 1d6 (1d4 if
       Small).</p>
+  sources:
+    - id: PZO9495
+      pages: '20'
   subType: classFeat
 type: feat

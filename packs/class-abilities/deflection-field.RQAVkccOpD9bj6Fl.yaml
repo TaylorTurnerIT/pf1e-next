@@ -29,5 +29,8 @@ system:
       spell remains active) back at the attacker. This reflected attack uses the
       original attack roll plus a circumstance bonus equal to the psychic’s
       caster level.</p>
+  sources:
+    - id: PZO9461
+      pages: '16'
   subType: classFeat
 type: feat

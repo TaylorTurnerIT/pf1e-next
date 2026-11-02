@@ -19,5 +19,8 @@ system:
       <li>3rd— @UUID[Compendium.pf1.spells.j71cjhkj0697faj3]{Scare}</li>
       <li>4th—@UUID[Compendium.pf1.spells.be88e90guqbi1q1z]{Fear}.</li>
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

@@ -19,5 +19,8 @@ system:
       state of the last such creature to touch the object. This impression
       contains no images or languages and can’t show the mesmerist who the
       creature was if the mesmerist doesn’t already know.</p>
+  sources:
+    - id: PZO9495
+      pages: '9'
   subType: classFeat
 type: feat

@@ -63,6 +63,9 @@ system:
         else if (tag === "end") {
         actor.update({"system.attributes.energyDrain": Math.max(0, nl - 1)})
         }
+  sources:
+    - id: PZO1117
+      pages: '83'
   subType: classFeat
   tags:
     - Grand Hex

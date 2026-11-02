@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 12th level, while bloodraging you’re treated as if you are under the
       effects of @UUID[Compendium.pf1.spells.s9amdo5398alb5p0]{Haste}.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

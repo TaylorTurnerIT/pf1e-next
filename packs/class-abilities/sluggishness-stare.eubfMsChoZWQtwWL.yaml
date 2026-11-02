@@ -14,5 +14,8 @@ system:
       <p>The target of the hypnotic stare has all of its speeds reduced by 5
       feet (to a minimum of 5 feet), and the hypnotic stare penalty also applies
       to the target’s Reflex saving throws.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

@@ -39,6 +39,11 @@ system:
       town</p></td><td><p>20</p></td></tr><tr><td><p>Small
       city</p></td><td><p>25</p></td></tr><tr><td><p>Large
       city</p></td><td><p>30</p></td></tr><tr><td><p>Metropolis</p></td><td><p>35</p></td></tr></tbody></table>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1118
+      pages: '69'
   subType: classFeat
   tags:
     - Rogue Talent

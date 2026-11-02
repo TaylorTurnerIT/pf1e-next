@@ -28,5 +28,8 @@ system:
       Person}
       (13th)</li><li>@UUID[Compendium.pf1.spells.knyako6zopc1chrv]{Stoneskin}
       (16th)</li></ul>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
 type: feat

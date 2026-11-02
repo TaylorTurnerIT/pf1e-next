@@ -19,5 +19,8 @@ system:
       <p>Additionally, the subject can move at its normal speed and use the
       bonus speed from this trick in areas of total darkness, even if it cannot
       see.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

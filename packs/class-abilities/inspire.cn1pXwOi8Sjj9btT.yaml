@@ -28,6 +28,9 @@ system:
       <em>spell-like ability</em>. You can use this ability once per day at 15th
       level, twice per day at 17th level, and three times per day at 19th
       level.</p>
+  sources:
+    - id: PZO1117
+      pages: '68'
   subType: classFeat
   tag: inspire
   uses:

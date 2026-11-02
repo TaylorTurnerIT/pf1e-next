@@ -29,6 +29,9 @@ system:
 
       <p>At 15th level, you gain the benefits of freedom of movement while
       underwater.</p>
+  sources:
+    - id: PZO9297
+      pages: '14'
   subType: classFeat
   tags:
     - Curse

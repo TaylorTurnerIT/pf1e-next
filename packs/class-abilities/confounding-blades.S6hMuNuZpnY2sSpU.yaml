@@ -18,6 +18,9 @@ system:
       that deals sneak attack damage, her target cannot make attacks of
       opportunity for 1d4+1 rounds. The rogue must have the slow reactions rogue
       talent before she can choose this talent.</p>
+  sources:
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

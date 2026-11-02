@@ -23,5 +23,8 @@ system:
       the phantom receive a +2 circumstance bonus on saving throws against
       mind-affecting effects. For the spiritualist, this bonus increases to +4.
       This bonus doesn’t apply if the phantom is unconscious.</p>
+  sources:
+    - id: PZO1132
+      pages: '76'
   subType: classFeat
 type: feat

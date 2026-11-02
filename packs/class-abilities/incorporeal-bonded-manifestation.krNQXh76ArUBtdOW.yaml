@@ -35,5 +35,8 @@ system:
 
       <p>At 18th level, the spiritualist gains the incorporeal subtype and a fly
       speed of 30 feet (good) while using this form of bonded manifestation.</p>
+  sources:
+    - id: PZO1129
+      pages: '75'
   subType: classFeat
 type: feat

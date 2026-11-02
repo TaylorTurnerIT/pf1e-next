@@ -36,6 +36,9 @@ system:
       sorcerer level in snowy or icy areas. You can use this ability once per
       day at 9th level, twice per day at 17th, and three times per day at
       20th.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
   tag: snowShroud
   uses:

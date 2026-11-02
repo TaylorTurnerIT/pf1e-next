@@ -46,6 +46,9 @@ system:
       has.</p><p>The shaman can use this ability a number of times per day equal
       to 3 + her Charisma modifier.</p><p>At 11th level, any weapon she wields
       is treated as a <em>frost</em> weapon.</p>
+  sources:
+    - id: PZO9495
+      pages: '11'
   subType: classFeat
   tag: iceSplinter
   uses:

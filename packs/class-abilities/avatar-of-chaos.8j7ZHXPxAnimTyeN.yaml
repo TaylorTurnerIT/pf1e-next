@@ -17,5 +17,8 @@ system:
       (except when cast on self), as well as a +2 bonus to save DCs and on
       checks to overcome spell penetration against creatures with the
       <em>lawful</em> subtype.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
 type: feat

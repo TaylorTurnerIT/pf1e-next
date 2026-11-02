@@ -33,6 +33,9 @@ system:
       movement does not provoke attacks of opportunity or count against her
       movement for the round. If the movement would end her movement in an
       occupied space, she instead travels to the nearest unoccupied space.</p>
+  sources:
+    - id: PZO9492
+      pages: '8'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

@@ -18,5 +18,8 @@ system:
 
       <p>Each time an eidolon selects this evolution, it applies to a different
       skill.</p>
+  sources:
+    - id: PZO1115
+      pages: '61'
   subType: classFeat
 type: feat

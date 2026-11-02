@@ -21,6 +21,9 @@ system:
       the casting.</p>
 
       <p>You must be at least 11th level to select this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: '49'
   subType: classFeat
   tags:
     - Revelation

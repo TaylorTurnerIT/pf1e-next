@@ -22,5 +22,8 @@ system:
       <p>You become immune to acid damage, and can use
       @UUID[Compendium.pf1.spells.q3st18udsalnyz5v]{Plane Shift} once per day to
       travel to or from the Plane of Earth.</p>
+  sources:
+    - id: PZO1117
+      pages: '69'
   subType: classFeat
 type: feat

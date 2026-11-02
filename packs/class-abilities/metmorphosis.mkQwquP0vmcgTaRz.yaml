@@ -42,5 +42,8 @@ system:
       your phrenic pool either to change your size category to Small or Medium,
       or to gain a new ability from those provided by the alter self spell. If
       you do so, your altered form lasts only 1 hour per level.</p>
+  sources:
+    - id: PZO1138
+      pages: '168'
   subType: classFeat
 type: feat

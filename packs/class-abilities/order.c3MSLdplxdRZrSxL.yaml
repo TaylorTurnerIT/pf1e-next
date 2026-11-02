@@ -25,5 +25,8 @@ system:
       Once accomplished, he gains all of the bonuses from his new order. Note
       that the names of these orders might vary depending upon the campaign
       setting or GM’s preference.</p>
+  sources:
+    - id: PZO1115
+      pages: '33'
   subType: classFeat
 type: feat

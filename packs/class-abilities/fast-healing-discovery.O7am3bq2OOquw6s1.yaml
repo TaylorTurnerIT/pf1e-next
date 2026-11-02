@@ -13,6 +13,9 @@ system:
     value: >-
       <p>The alchemist’s flesh responds to damage with shocking speed—he gains
       fast healing 5.</p>
+  sources:
+    - id: PZO1115
+      pages: '31'
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -48,6 +48,9 @@ system:
       shards create difficult terrain for 1 round.</p><p>You can use this
       ability once per day, plus one additional time per day at 5th level and
       every 5 levels thereafter.</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tag: erupt
   tags:

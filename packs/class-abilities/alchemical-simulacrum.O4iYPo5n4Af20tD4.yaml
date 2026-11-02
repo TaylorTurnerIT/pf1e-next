@@ -20,6 +20,9 @@ system:
       rather than ice or snow if killed. An alchemist must be at least 8th level
       before selecting this discovery. The created simulacrum is a creature, not
       a supernatural effect.</p>
+  sources:
+    - id: PZO1117
+      pages: '15'
   subType: classFeat
   tags:
     - Alchemist Discovery

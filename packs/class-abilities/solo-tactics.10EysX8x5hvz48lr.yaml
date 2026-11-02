@@ -19,5 +19,8 @@ system:
       actually possess the feats themselves. The allies’ positioning and actions
       must still meet the prerequisites listed in the teamwork feat for the
       inquisitor to receive the listed bonus.</p>
+  sources:
+    - id: PZO1115
+      pages: '40'
   subType: classFeat
 type: feat

@@ -28,6 +28,9 @@ system:
       rounds).</p><p>At 15th level, whenever you roll for initiative, you can
       roll three times and use any one of the results.</p><p><strong>Alternate
       Natural Attacks:</strong> Bite (B, P, S)</p>
+  sources:
+    - id: PZO9494
+      pages: '4'
   subType: classFeat
   tags:
     - Shifter Aspect

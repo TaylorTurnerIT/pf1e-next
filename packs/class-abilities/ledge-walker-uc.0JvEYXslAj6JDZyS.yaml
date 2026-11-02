@@ -17,6 +17,9 @@ system:
       penalty. In addition, a rogue with this talent is not flat-footed when
       using Acrobatics to move along such surfaces, and retains her Dexterity
       bonus to AC.</p>
+  sources:
+    - id: PZO1131
+      pages: '22'
   subType: classFeat
   tags:
     - Rogue Talent

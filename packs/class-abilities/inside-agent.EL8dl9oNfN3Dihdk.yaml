@@ -21,5 +21,8 @@ system:
       check before you learn the result of your original check, and cannot use
       this power while the skill check penalty associated with inside agent is
       imposed on you.</p>
+  sources:
+    - id: PZO9471
+      pages: '19'
   subType: classFeat
 type: feat

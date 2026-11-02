@@ -23,6 +23,9 @@ system:
       container that’s not large enough to hold the entire volume. An unused
       tablet remains usable until the next time the alchemist recovers extract
       slots.</p>
+  sources:
+    - id: PZO1140
+      pages: '34'
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -20,5 +20,8 @@ system:
     value: >-
       <p>At 2nd level, an inquisitor adds her Wisdom modifier on initiative
       checks, in addition to her Dexterity modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '40'
   subType: classFeat
 type: feat

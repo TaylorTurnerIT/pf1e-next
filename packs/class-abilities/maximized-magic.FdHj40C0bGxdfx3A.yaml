@@ -27,6 +27,9 @@ system:
 
       <p>The magus must be at least 12th level before selecting this magus
       arcana.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tag: maximizedMagic
   tags:

@@ -26,5 +26,8 @@ system:
       spell that he has already prepared and cast that day by expending a number
       of points from his arcane pool equal to the spell's level (minimum 1). The
       spell is prepared again, just as if it had not been cast.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
 type: feat

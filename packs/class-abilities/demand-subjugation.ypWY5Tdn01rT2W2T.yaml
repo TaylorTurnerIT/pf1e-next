@@ -32,6 +32,9 @@ system:
       + your Wisdom modifier.</p>
 
       <p>This power replaces the Staff of Order power of the Law Domain.</p>
+  sources:
+    - id: PZO9476
+      pages: '21'
   subType: classFeat
   tag: demandSubjugation
   uses:

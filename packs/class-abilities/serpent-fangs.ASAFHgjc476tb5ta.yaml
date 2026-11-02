@@ -22,5 +22,8 @@ system:
 
       <p>At 8th level, the damage increases to 1d10 (1d8 if you are Small) +
       your Strength modifier.</p>
+  sources:
+    - id: PZO9473
+      pages: '16'
   subType: classFeat
 type: feat

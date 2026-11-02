@@ -38,5 +38,8 @@ system:
       @UUID[Compendium.pf1.spells.gw9bes9othfqm7mi]{Etherealness}</li>
 
       </ul>
+  sources:
+    - id: PZO1117
+      pages: '83'
   subType: classFeat
 type: feat

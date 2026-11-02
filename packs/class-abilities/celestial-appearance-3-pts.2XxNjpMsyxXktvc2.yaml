@@ -27,5 +27,8 @@ system:
       the 7th-level upgrade before paying for this 12th-level upgrade).</p>
 
       <p>The summoner must be good-aligned to select this evolution.</p>
+  sources:
+    - id: PZO9431
+      pages: '26'
   subType: classFeat
 type: feat

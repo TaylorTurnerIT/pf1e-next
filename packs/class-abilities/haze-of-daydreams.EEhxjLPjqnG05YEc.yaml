@@ -39,6 +39,9 @@ system:
       area or the aura expires.</p>
 
       <p>This power replaces the Good Fortune power of the Luck Domain.</p>
+  sources:
+    - id: PZO9431
+      pages: '21'
   subType: classFeat
   tag: hazeOfDaydreams
   uses:

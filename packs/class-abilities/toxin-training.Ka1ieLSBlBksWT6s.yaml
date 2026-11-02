@@ -21,6 +21,9 @@ system:
 
       <p>The slayer must be at least 4th level and have the poison use talent to
       select this talent.</p>
+  sources:
+    - id: PZO1140
+      pages: '86'
   subType: classFeat
   tags:
     - Slayer Talent

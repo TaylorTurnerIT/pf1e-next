@@ -23,5 +23,8 @@ system:
       guise.</p><p>At 12th level, the vigilante can pass through narrow
       openings, even mere cracks, along with any item he wears or carries (to a
       maximum of his light load).</p>
+  sources:
+    - id: PZO9496
+      pages: '7'
   subType: classFeat
 type: feat

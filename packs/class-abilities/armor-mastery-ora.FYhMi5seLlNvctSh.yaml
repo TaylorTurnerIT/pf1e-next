@@ -18,6 +18,9 @@ system:
       you reduce the armor check penalty by 1 (to a minimum of 0) and increase
       the maximum Dexterity bonus allowed by your armor by 1. At 10th level, and
       again at 15th level, these bonuses increase by 1.</p>
+  sources:
+    - id: PZO1117
+      pages: '55'
   subType: classFeat
   tags:
     - Revelation

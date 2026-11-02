@@ -30,6 +30,9 @@ system:
       the period of delay by concentrating as a standard action. You can use
       this ability once per day plus an additional time per day for every 4
       inquisitor levels you have beyond 8th.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
   tag: delayedSpells
   uses:

@@ -89,6 +89,9 @@ system:
       queen},
       @UUID[Compendium.pf1.class-abilities.Item.LS4i0151JSVw6zzE]{magnetism,
       greater}</li></ul>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
   tags:
     - Kineticist Element

@@ -43,6 +43,9 @@ system:
       @UUID[Compendium.pf1.spells.dzctlcf0sy7o2fa3]{major curse} spell.</p><p>A
       witch with the cartomancer archetype can combine this hex with her spell
       deck’s deliver touch spell ability.</p>
+  sources:
+    - id: PZO9446
+      pages: '15'
   subType: classFeat
   tags:
     - Major Hex

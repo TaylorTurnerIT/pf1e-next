@@ -16,6 +16,11 @@ system:
     value: >-
       <p>A character with this talent increases the number of rounds she can
       hold her breath by 2. She can take this talent multiple times.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1118
+      pages: '69'
   subType: classFeat
   tags:
     - Rogue Talent

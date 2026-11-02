@@ -17,6 +17,9 @@ system:
       cold.</p><p>The middle blood rage power (the one without "lesser" or
       "greater" in the title) can be taken only by a barbarian of 6th level or
       higher who already has the lesser blood rage power of its group.</p>
+  sources:
+    - id: PZO1129
+      pages: '80'
   subType: classFeat
   tags:
     - Rage Power

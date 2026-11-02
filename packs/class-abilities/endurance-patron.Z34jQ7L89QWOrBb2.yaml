@@ -39,5 +39,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.suel7sgnztenv551]{Miracle}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '70'
   subType: classFeat
 type: feat

@@ -17,5 +17,8 @@ system:
       to his antipaladin level. A paladin who uses smite evil on an antipaladin
       deals 2 points of damage per paladin level on his first successful
       attack.</p>
+  sources:
+    - id: PZO1115
+      pages: '120'
   subType: classFeat
 type: feat

@@ -34,6 +34,9 @@ system:
       points of damage (1d3 points of damage if she is Small) for a number of
       minutes equal to her Charisma modifier (minimum 1). These are primary
       natural attacks.</p>
+  sources:
+    - id: PZO9494
+      pages: '26'
   subType: classFeat
   tags:
     - Arcanist Exploit

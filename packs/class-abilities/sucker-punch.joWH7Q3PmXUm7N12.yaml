@@ -18,5 +18,8 @@ system:
       damage increases by 1d6 at each of 6th, 12th, and 18th levels.</p>
 
       <p>Only an avenger vigilante can select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

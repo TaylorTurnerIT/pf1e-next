@@ -34,5 +34,8 @@ system:
       the antipaladin's next turn and the bonuses last for 1 minute. Using this
       ability is a free action. Good creatures gain no benefit from this
       ability.</p>
+  sources:
+    - id: PZO1115
+      pages: '121'
   subType: classFeat
 type: feat

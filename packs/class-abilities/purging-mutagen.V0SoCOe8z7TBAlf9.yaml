@@ -22,6 +22,9 @@ system:
       24-hour period is instead nauseated for 1 hour. When an alchemist drinks
       the mutagen, he can choose whether or not to also be affected by this
       discovery in addition to the mutagen’s other effects.</p>
+  sources:
+    - id: PZO9475
+      pages: '11'
   subType: classFeat
   tags:
     - Alchemist Discovery

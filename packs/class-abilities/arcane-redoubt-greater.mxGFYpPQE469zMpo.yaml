@@ -22,6 +22,9 @@ system:
 
       <p>The magus must have the arcane redoubt magus arcana and be at least
       12th level to select this magus arcana.</p>
+  sources:
+    - id: PZO1118
+      pages: '54'
   subType: classFeat
   tags:
     - Magus Arcana

@@ -16,5 +16,8 @@ system:
       enemies within your threatened area. This increase stacks with that
       granted by the @UUID[Compendium.pf1.feats.QaMwiDFQdDwycTUO]{Disruptive}
       feat.</p>
+  sources:
+    - id: PZO1129
+      pages: '18'
   subType: classFeat
 type: feat

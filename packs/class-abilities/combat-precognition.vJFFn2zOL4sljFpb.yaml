@@ -21,5 +21,8 @@ system:
       <p>Your insight into the future grants you an advantage in combat. At 3rd
       level and every 4 levels thereafter, you gain a +1 <em>insight bonus</em>
       on <em>initiative</em> checks.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
 type: feat

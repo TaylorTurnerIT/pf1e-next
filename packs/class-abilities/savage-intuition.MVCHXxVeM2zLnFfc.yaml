@@ -18,6 +18,9 @@ system:
       without using an action at the start of the first round of combat (or at
       the start of the surprise round, if there is one), even if you are not
       otherwise aware that combat has begun.</p>
+  sources:
+    - id: PZO9439
+      pages: '13'
   subType: classFeat
   tags:
     - Rage Power

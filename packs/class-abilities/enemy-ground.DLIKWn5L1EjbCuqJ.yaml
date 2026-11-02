@@ -41,6 +41,11 @@ system:
       only 1 round.</p>
 
       <p>At 8th level, this penalty increases to –8.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1140
+      pages: '88'
   subType: classFeat
   tags:
     - Hex

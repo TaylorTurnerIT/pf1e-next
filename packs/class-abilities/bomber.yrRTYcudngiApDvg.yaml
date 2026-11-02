@@ -18,6 +18,9 @@ system:
       bombs (Pathfinder RPG Advanced Player’s Guide 28), except they deal damage
       equal to the damage dealt by the rogue’s sneak attack (the rogue doesn’t
       add her Intelligence modifier to this damage).</p>
+  sources:
+    - id: PZO9452
+      pages: '7'
   subType: classFeat
   tags:
     - Rogue Talent

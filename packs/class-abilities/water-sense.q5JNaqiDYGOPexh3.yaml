@@ -21,6 +21,9 @@ system:
       a –1 penalty on attacks with ranged weapons (including thrown weapons) for
       every 5 feet of water they pass through (instead of the usual –2 penalty
       for every 5 feet of water).</p>
+  sources:
+    - id: PZO9448
+      pages: '7'
   subType: classFeat
   tags:
     - Rage Power

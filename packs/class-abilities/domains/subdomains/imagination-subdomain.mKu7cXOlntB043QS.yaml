@@ -20,5 +20,10 @@ system:
       <li>3rd—@UUID[Compendium.pf1.spells.7rx66m98dwo18fy8]{Major Image}</li>
       <li>5th—@UUID[Compendium.pf1.spells.ifcnx1yyw6e7ousm]{Dream}</li>
       </ul>
+  sources:
+    - id: PZO9431
+      pages: '21'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

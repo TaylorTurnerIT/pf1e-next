@@ -17,5 +17,8 @@ system:
       Stealth checks. This penalty applies on other skill checks as normal.</p>
 
       <p>At 8th level, he can move at full speed in medium armor.</p>
+  sources:
+    - id: PZO1134
+      pages: '13'
   subType: classFeat
 type: feat

@@ -30,6 +30,9 @@ system:
       are considered to be flanked. This is a mind-affecting effect. You can use
       this ability for a number of rounds per day equal to your wizard level.
       These rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: '147'
   subType: classFeat
   tag: bedevilingAura
   uses:

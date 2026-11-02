@@ -36,6 +36,9 @@ system:
       <em>sorcerer</em> level (minimum 1). Multiple touches do not stack, but
       they do add to the duration. You can use this ability a number of times
       per day equal to 3 + your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO9443
+      pages: '21'
   subType: classFeat
   tag: disorientingTouch
   uses:

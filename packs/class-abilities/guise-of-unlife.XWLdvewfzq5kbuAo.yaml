@@ -21,5 +21,8 @@ system:
       negative energy and spells that effect the living.</p>
 
       <p>The vigilante must be a living creature to select this talent.</p>
+  sources:
+    - id: PZO9469
+      pages: '26'
   subType: classFeat
 type: feat

@@ -21,6 +21,9 @@ system:
 
       <p>The magus must be at least 12th level and must have the pool strike
       magus arcana before selecting this magus arcana.</p>
+  sources:
+    - id: PZO1118
+      pages: '54'
   subType: classFeat
   tags:
     - Magus Arcana

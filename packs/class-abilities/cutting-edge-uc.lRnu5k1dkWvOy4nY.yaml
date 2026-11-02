@@ -15,6 +15,9 @@ system:
       <p>A rogue with this ability immediately selects two additional skills
       with her rogue’s edge ability. She can select this advanced talent
       multiple times.</p>
+  sources:
+    - id: PZO1131
+      pages: '23'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

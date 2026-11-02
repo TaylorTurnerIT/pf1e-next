@@ -28,6 +28,9 @@ system:
       that attack, she can throw two additional shuriken at her highest attack
       bonus, but all of her shuriken attacks are made at a –2 penalty, including
       the two extra attacks.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

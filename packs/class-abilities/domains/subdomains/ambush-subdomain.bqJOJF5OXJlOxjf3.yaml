@@ -28,5 +28,10 @@ system:
       <li>6th—@UUID[Compendium.pf1.spells.fxwycv6d7xwzua4t]{Veil}</li>
 
       </ul>
+  sources:
+    - id: PZO9432
+      pages: '13'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

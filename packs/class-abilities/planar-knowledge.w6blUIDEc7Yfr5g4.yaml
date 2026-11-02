@@ -20,5 +20,8 @@ system:
     value: >-
       <p>As an infernal binder, you gain a +3 bonus on <em>Knowledge</em>
       (planes) checks.</p>
+  sources:
+    - id: PZO9414
+      pages: '29'
   subType: classFeat
 type: feat

@@ -31,5 +31,8 @@ system:
       increases by 5 feet. These effects last a number of minutes per day equal
       to your <em>sorcerer</em> level; the duration does not need to be
       consecutive, but it must be used in 1-minute increments.</p>
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

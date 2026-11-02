@@ -21,5 +21,8 @@ system:
       healing from such abilities with the fast healing gained from this
       ability, but you cannot do so by an amount that exceeds your Charisma
       bonus (minimum 0).</p>
+  sources:
+    - id: PZO1140
+      pages: '17'
   subType: classFeat
 type: feat

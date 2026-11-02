@@ -40,6 +40,9 @@ system:
       Charisma modifier.</p>
 
       <p>This is a mind-affecting pain effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '67'
   subType: classFeat
   tag: agonizingWound
   uses:

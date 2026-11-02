@@ -16,5 +16,8 @@ system:
       with a duration of 1 minute per level that affects only you, you can
       increase its duration to 10 minutes per level. At 9th level, you can
       increase the duration to 1 hour per level.</p>
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
 type: feat

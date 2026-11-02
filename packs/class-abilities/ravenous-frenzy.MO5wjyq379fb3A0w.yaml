@@ -34,6 +34,9 @@ system:
       need to be consecutive. Each time you hit a creature with two or more claw
       attacks during a full attack while affected by this ability, that creature
       takes 1d4 points of <em>bleed</em> damage.</p>
+  sources:
+    - id: PZO1130
+      pages: '80'
   subType: classFeat
   tag: ravenousFrenzy
   uses:

@@ -53,5 +53,8 @@ system:
       stare or voluntarily end the stare. The penalties from multiple
       mesmerists’ stares don’t stack, nor do they stack with penalties from
       witches’ evil eye hexes. This is a mind-affecting effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '39'
   subType: classFeat
 type: feat

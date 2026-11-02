@@ -12,5 +12,8 @@ system:
       - Psychic
   description:
     value: <p>At 13th level, you gain immunity to diseases and poisons.</p>
+  sources:
+    - id: PZO1132
+      pages: '69'
   subType: classFeat
 type: feat

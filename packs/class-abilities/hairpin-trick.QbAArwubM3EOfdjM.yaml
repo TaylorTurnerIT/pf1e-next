@@ -19,6 +19,9 @@ system:
       can attempt such checks without any tools at a –4 penalty. She treats all
       non-improvised thieves’ tools as masterwork and doubles the bonus she gets
       from masterwork thieves’ tools from +2 to +4.</p>
+  sources:
+    - id: PZO1138
+      pages: '53'
   subType: classFeat
   tags:
     - Rogue Talent

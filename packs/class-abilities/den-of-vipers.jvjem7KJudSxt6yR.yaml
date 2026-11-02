@@ -32,6 +32,9 @@ system:
       the swarms’ poison inflicts <em>Con</em> damage and any creature other
       than you sharing a space with a <em>swarm</em> is <em>entangled</em>. You
       may use this ability once per day.</p>
+  sources:
+    - id: PZO1115
+      pages: '139'
   subType: classFeat
   tag: denOfVipers
   uses:

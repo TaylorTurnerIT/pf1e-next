@@ -32,6 +32,9 @@ system:
       @UUID[Compendium.pf1.spells.bgtmki0xl4xl4y91]{Magic Fang, Greater} to your
       list of known spells and the damage dealt by your bite attack increases to
       2d6 if you are Medium or 1d8 if you are Small.</p>
+  sources:
+    - id: PZO9424
+      pages: '26'
   subType: classFeat
   tags:
     - Curse

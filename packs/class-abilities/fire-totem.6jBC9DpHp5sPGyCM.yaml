@@ -18,6 +18,9 @@ system:
       liquid fire. (Creatures with reach weapons are immune.) The attacker takes
       1d6 points of fire damage per barbarian level (Reflex halves; DC 10 + 1/2
       the barbarian’s level + the barbarian’s Con modifier).</p>
+  sources:
+    - id: PZO9447
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

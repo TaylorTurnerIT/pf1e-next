@@ -37,6 +37,9 @@ system:
       ability is otherwise identical to
       @UUID[Compendium.pf1.spells.kqftgm3bi2dqj92l]{Mage's Magnificent
       Mansion}.</p>
+  sources:
+    - id: PZO9446
+      pages: '29'
   subType: classFeat
   tag: harrowedHome
   uses:

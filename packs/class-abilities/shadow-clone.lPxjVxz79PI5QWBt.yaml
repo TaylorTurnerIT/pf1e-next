@@ -31,6 +31,9 @@ system:
       ninja's level as her caster level.</p>
 
       <p>Using this ability is a standard action that uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

@@ -20,5 +20,8 @@ system:
       the drag succeeds, the vigilante doesn’t need to have enough movement
       remaining to move with the enemy. The vigilante can’t use this ability on
       a true ally or a willing target.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

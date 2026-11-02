@@ -24,5 +24,8 @@ system:
       score, regardless of whether you are regenerating. This ability only works
       once per day—if you drop below 0 <em>hit points</em> a second time, you do
       not benefit from this ability.</p>
+  sources:
+    - id: PZO9421
+      pages: '28'
   subType: classFeat
 type: feat

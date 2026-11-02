@@ -33,6 +33,9 @@ system:
       Fatigue} as a spell-like ability. Creatures that are immune to pain
       effects are immune to this touch. You can use this ability a number of
       times per day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tag: torturersTouch
   uses:

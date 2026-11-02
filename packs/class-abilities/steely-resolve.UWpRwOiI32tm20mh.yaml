@@ -33,6 +33,9 @@ system:
       level, after which the vigilante is affected as normal by the entire
       effect. Rounds spent delaying the effect do not count toward the effect’s
       duration.</p>
+  sources:
+    - id: PZO9488
+      pages: '23'
   subType: classFeat
   tag: steelyResolve
   uses:

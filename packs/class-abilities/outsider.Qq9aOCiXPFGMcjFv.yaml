@@ -22,5 +22,8 @@ system:
       Unlike other <em>outsiders</em>, you can still be brought back from the
       dead as if you were a member of your previous creature type. You gain
       <em>DR</em> 10/piercing.</p>
+  sources:
+    - id: PZO1117
+      pages: '69'
   subType: classFeat
 type: feat

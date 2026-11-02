@@ -20,6 +20,9 @@ system:
       1.</p><p>The slayer must be at least 6th level and have the
       @UUID[Compendium.pf1.class-abilities.Item.A54sLfcyoR5HGNbP]{poison use}
       talent to select this talent.</p>
+  sources:
+    - id: PZO9487
+      pages: '13'
   subType: classFeat
   tags:
     - Slayer Talent

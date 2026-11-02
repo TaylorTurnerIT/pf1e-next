@@ -76,5 +76,8 @@ system:
       <p><b>Bloodline Arcana:</b> Whenever you cast a spell with the [darkness]
       descriptor or the shadow subschool, you gain a <em>circumstance bonus</em>
       on <em>Stealth</em> checks equal to the spell’s level for 1d4 rounds.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
 type: feat

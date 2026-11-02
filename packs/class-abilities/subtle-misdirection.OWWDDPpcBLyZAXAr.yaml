@@ -31,6 +31,9 @@ system:
       1, plus 1 for every 5 <em>wizard</em> levels you have. You can use this
       ability a number of times per day equal to 3 + your <em>Intelligence</em>
       modifier.</p>
+  sources:
+    - id: PZO1138
+      pages: '35'
   subType: classFeat
   tag: subtleMisdirection
   uses:

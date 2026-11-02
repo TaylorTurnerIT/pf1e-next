@@ -33,6 +33,11 @@ system:
       effect to staggered for 1 round. The DC of this save is equal to 10 + 1/2
       the character’s rogue / slayer level + the character’s Intelligence
       modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '133'
+    - id: PZO1129
+      pages: '55'
   subType: classFeat
   tag: knockoutBlow
   tags:

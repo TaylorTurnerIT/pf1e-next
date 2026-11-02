@@ -50,6 +50,9 @@ system:
 
       <p>At 11th level, any melee weapon she wields is treated as if it had the
       quenching weapon special ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '46'
   subType: classFeat
   tag: waveStrike
   uses:

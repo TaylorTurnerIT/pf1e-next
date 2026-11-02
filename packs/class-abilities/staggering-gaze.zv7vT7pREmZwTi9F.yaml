@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 8th level, when a creature is affected by your gaze bloodline power,
       it is staggered in addition to being slowed.</p>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
 type: feat

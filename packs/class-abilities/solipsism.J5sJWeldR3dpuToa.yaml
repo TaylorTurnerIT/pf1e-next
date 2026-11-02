@@ -20,5 +20,8 @@ system:
       corporeal creatures, but spells and abilities that do not deal damage
       function normally. The duration need not be continuous, but it must be
       used in 1-minute increments.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
 type: feat

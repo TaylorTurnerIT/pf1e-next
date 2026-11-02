@@ -33,6 +33,9 @@ system:
       @UUID[Compendium.pf1.spells.oj36nfak6jc2s5ky]{Disguise Self}.</p>
 
       <p>Each use of this ability uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick

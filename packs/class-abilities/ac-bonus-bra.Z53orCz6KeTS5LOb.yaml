@@ -32,5 +32,8 @@ system:
       18th levels.</p><p>These bonuses to AC apply against touch attacks. She
       loses these bonuses while immobilized or helpless, wearing medium or heavy
       armor, or carrying a medium or heavy load.</p>
+  sources:
+    - id: PZO1129
+      pages: '24'
   subType: classFeat
 type: feat

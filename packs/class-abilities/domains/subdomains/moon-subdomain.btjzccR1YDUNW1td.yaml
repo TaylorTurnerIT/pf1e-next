@@ -19,5 +19,8 @@ system:
       <li>4th—@UUID[Compendium.pf1.spells.2mh7g81k30bv7b5m]{Moonstruck}</li>
       <li>6th—@UUID[Compendium.pf1.spells.ifcnx1yyw6e7ousm]{Dream}</li>
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

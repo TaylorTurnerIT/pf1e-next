@@ -34,6 +34,9 @@ system:
       move action that does not provoke an attack of opportunity, as if using
       the @UUID[Compendium.pf1.feats.Item.4FheAz49TCHTCl6O]{Swap Places}
       feat.</p><p><strong>Alternate Natural Attacks:</strong> Bite (B, P, S)</p>
+  sources:
+    - id: PZO9495
+      pages: '22'
   subType: classFeat
   tags:
     - Shifter Aspect

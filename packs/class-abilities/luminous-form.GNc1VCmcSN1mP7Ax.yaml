@@ -47,6 +47,9 @@ system:
       1-minute increments. You can forgo the blur and blinding aspects of this
       ability to instead simply shed light as a torch, though this still counts
       against the ability’s duration for the day.</p>
+  sources:
+    - id: PZO9446
+      pages: 26-27
   subType: classFeat
   tag: luminousForm
   tags:

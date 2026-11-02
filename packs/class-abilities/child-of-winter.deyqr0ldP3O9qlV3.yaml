@@ -21,6 +21,9 @@ system:
       snow, and cannot be tracked (you may choose to leave a trail if you so
       desire). During winter months, you gain a +2 insight bonus on Initiative
       checks and Reflex saving throws.</p>
+  sources:
+    - id: PZO9428
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

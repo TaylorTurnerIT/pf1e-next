@@ -52,6 +52,9 @@ system:
       3 + 1/2 your psychic level + your Charisma modifier; when these rounds are
       expended, you return to your normal self without requiring a concentration
       check.</p>
+  sources:
+    - id: PZO1132
+      pages: 64-65
   subType: classFeat
   tag: darkHalf
   uses:

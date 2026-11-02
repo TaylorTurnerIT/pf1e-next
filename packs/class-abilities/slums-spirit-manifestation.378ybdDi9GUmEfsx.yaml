@@ -14,5 +14,8 @@ system:
       <p>Upon reaching 20th level, the shaman becomes a spirit of the slums. She
       is immune to all diseases and poisons. When in an urban environment, she
       gains a +4 insight bonus to her AC and on Reflex saves.</p>
+  sources:
+    - id: PZO9460
+      pages: '21'
   subType: classFeat
 type: feat

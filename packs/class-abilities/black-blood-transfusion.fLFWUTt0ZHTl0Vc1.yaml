@@ -19,5 +19,8 @@ system:
       against creatures that have no blood. The black blood transfusion persists
       until it negates one positive energy healing effect, but it can be removed
       sooner with a successful DC 25 Heal check.</p>
+  sources:
+    - id: PZO9451
+      pages: '9'
   subType: classFeat
 type: feat

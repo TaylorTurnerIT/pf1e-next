@@ -34,6 +34,9 @@ system:
       feet for every two wizard levels you possess (minimum 5 feet). You can use
       this ability a number of times per day equal to 3 + your
       <em>Intelligence</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '147'
   subType: classFeat
   tag: shift
   uses:

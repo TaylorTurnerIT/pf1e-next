@@ -36,5 +36,8 @@ system:
       enhancement bonus of at least +1 (from the item itself or from aegis) to
       gain an armor or shield special ability. In either case, these bonuses
       last for 1 minute.</p>
+  sources:
+    - id: PZO1132
+      pages: '50'
   subType: classFeat
 type: feat

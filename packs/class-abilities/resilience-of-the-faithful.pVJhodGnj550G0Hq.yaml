@@ -20,5 +20,8 @@ system:
     value: >-
       <p>At 5th level, you gain a +2 resistance bonus on all saving throws. This
       bonus increases by 1 for every 5 levels you possess beyond 5th.</p>
+  sources:
+    - id: PZO1132
+      pages: '66'
   subType: classFeat
 type: feat

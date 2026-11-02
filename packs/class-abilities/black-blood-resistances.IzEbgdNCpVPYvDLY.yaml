@@ -18,5 +18,8 @@ system:
 
       <p>At 16th level, this resistance increases to 10 and the saving throw
       bonus increases to +4.</p>
+  sources:
+    - id: PZO9451
+      pages: '9'
   subType: classFeat
 type: feat

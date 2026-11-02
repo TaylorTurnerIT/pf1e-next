@@ -20,6 +20,9 @@ system:
       combined with a choking bomb, but the character can combine a blinding
       bomb with a poison bomb. The character must have the choking bomb ninja
       trick before selecting this trick/talent.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick, Master

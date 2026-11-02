@@ -35,6 +35,9 @@ system:
       levels beyond 1st.</p>
 
       <p>This power replaces the Copycat power of the Trickery Domain.</p>
+  sources:
+    - id: PZO9443
+      pages: '17'
   subType: classFeat
   tag: foolsPrivilege
   uses:

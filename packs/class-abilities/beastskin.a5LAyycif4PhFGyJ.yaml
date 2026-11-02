@@ -17,5 +17,8 @@ system:
       levels increases by 2, but it can be bypassed with silver weapons. Your
       natural attacks (including unarmed strikes) are then treated as silver for
       the purpose of overcoming damage reduction.</p>
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
 type: feat

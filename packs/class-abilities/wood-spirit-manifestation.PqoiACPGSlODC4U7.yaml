@@ -28,5 +28,8 @@ system:
       <p>At will, the shaman can meld with any tree or single block of wood (as
       per meld into stone, except she can meld only with wood and has no limit
       on how long she can remain in the wood).</p>
+  sources:
+    - id: PZO1140
+      pages: '94'
   subType: classFeat
 type: feat

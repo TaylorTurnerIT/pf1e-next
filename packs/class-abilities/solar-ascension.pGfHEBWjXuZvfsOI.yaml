@@ -38,6 +38,9 @@ system:
       normally. The duration need not be continuous, but it must be used in
       1-round increments. While in this form, any creature you move through (as
       the <em>overrun</em> combat maneuver) takes 2d6 points of fire damage.</p>
+  sources:
+    - id: PZO9299
+      pages: '19'
   subType: classFeat
   tag: solarAscension
   uses:

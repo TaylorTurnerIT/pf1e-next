@@ -16,5 +16,8 @@ system:
       its base speed. This evolution can be selected more than once. Each
       additional time it is selected, increase the eidolon's climb speed by 20
       feet.</p>
+  sources:
+    - id: PZO1115
+      pages: '60'
   subType: classFeat
 type: feat

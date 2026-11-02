@@ -45,6 +45,9 @@ system:
       results of any of its saving throws. The body of a creature slain by this
       effect is always hideously mutilated and savaged, making spells like speak
       with dead useless.</p>
+  sources:
+    - id: PZO9297
+      pages: '17'
   subType: classFeat
   tag: horrificGlimpse
   uses:

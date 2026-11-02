@@ -13,5 +13,8 @@ system:
     value: >-
       <p>When this trick is triggered, the subject is affected by a nondetection
       spell for 1 round per mesmerist level.</p>
+  sources:
+    - id: PZO9461
+      pages: '12'
   subType: classFeat
 type: feat

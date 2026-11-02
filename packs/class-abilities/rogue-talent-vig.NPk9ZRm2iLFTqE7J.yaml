@@ -18,5 +18,8 @@ system:
       talent counts as a stalker vigilante talent with an asterisk (*) for the
       limitation of only one applying to a given hidden strike. Only a stalker
       vigilante can select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

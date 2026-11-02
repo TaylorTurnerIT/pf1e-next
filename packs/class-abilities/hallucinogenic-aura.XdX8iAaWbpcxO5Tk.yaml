@@ -46,5 +46,8 @@ system:
       other psychic. You can brew an antidote that protects the imbiber from
       your aura. Brewing 1 dose requires 1 hour and a successful DC 15 Craft
       (alchemy) check. One dose’s effects last for 1 month.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
 type: feat

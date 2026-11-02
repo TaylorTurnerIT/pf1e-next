@@ -44,5 +44,8 @@ system:
       1 for every 4 occultist levels you possess beyond 4th.</p>
 
       <p>You must be at least 3rd level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '57'
   subType: classFeat
 type: feat

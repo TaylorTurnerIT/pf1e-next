@@ -60,5 +60,8 @@ system:
       manifested phantom’s abilities, feats, Hit Dice, saving throws, and skills
       are tied to the spiritualist’s class level and increase as the
       spiritualist gains levels.</p>
+  sources:
+    - id: PZO1132
+      pages: '72'
   subType: classFeat
 type: feat

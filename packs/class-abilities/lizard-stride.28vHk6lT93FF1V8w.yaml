@@ -16,6 +16,9 @@ system:
       <p>When the barbarian makes a charge or run action while raging, she can
       move across the surface of water without sinking. She sinks immediately if
       she ends her turn standing on water.</p>
+  sources:
+    - id: PZO1140
+      pages: '36'
   subType: classFeat
   tags:
     - Rage Power

@@ -26,5 +26,8 @@ system:
       <p>When you use a mind-affecting effect that deals damage against a
       possessed creature, the possessing entity takes a –4 penalty on the saving
       throw against the mind-affecting attack.</p>
+  sources:
+    - id: PZO9471
+      pages: '19'
   subType: classFeat
 type: feat

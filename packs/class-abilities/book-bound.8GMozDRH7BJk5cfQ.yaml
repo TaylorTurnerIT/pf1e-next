@@ -26,6 +26,9 @@ system:
       attempts within the next round. This bonus stacks with other bonuses,
       including the bonus from the concentrate arcana. The magus can use this
       ability three times per day.</p>
+  sources:
+    - id: PZO9488
+      pages: '9'
   subType: classFeat
   tags:
     - Magus Arcana

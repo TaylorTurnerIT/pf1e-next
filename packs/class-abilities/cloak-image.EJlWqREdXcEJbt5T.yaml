@@ -39,5 +39,8 @@ system:
 
       <p>At 7th level, you can expend 1 additional point of mental focus to
       target a willing creature other than yourself with this ability.</p>
+  sources:
+    - id: PZO1132
+      pages: '55'
   subType: classFeat
 type: feat

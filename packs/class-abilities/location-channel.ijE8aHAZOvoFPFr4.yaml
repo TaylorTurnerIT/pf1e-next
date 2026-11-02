@@ -24,5 +24,8 @@ system:
       the same spirit again for 24 hours. Once per round, the medium can attempt
       to end the seance early by succeeding at a Will save (DC = 20 + 1/2 the
       medium’s class level).</p>
+  sources:
+    - id: PZO1132
+      pages: '32'
   subType: classFeat
 type: feat

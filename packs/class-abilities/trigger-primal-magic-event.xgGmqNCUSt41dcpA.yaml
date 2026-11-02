@@ -34,6 +34,9 @@ system:
       non-spellcasters activating magic items have no such option.</p>
 
       <p>You must be at least 9th level before selecting this revelation.</p>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tag: triggerPrimalMagicEvent
   tags:

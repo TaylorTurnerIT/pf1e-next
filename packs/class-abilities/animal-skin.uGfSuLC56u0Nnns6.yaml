@@ -30,6 +30,9 @@ system:
       @UUID[Compendium.pf1.spells.774kmgcb7ygviht0]{Beast Shape II}, except she
       takes on the appearance of the specific individual from which the skin
       came.</p>
+  sources:
+    - id: PZO9439
+      pages: '15'
   subType: classFeat
   tags:
     - Major Hex

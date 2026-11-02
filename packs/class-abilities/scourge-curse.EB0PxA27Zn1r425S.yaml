@@ -25,6 +25,9 @@ system:
       list of 4th-level oracle spells known.</p><p>At 15th level, add
       @UUID[Compendium.pf1.spells.25iy235izs71qlns]{Swarm Skin} to your list of
       6th-level oracle spells known.</p>
+  sources:
+    - id: PZO9494
+      pages: '31'
   subType: classFeat
   tags:
     - Curse

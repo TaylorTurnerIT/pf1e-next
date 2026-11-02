@@ -31,5 +31,8 @@ system:
       <p>A magus can choose to cast the spell first or make the weapon attacks
       first, but if he has more than one attack, he cannot cast the spell
       between weapon attacks.</p>
+  sources:
+    - id: PZO1117
+      pages: '10'
   subType: classFeat
 type: feat

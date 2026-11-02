@@ -33,5 +33,8 @@ system:
       Death}</li><li>@UUID[Compendium.pf1.class-abilities.KnnoxYDiEydW3vFo]{Death's
       Shot}</li><li>@UUID[Compendium.pf1.class-abilities.wO5J51vEaMyWpgWQ]{Stunning
       Shot}</li></ul>
+  sources:
+    - id: PZO1118
+      pages: '10'
   subType: classFeat
 type: feat

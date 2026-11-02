@@ -26,6 +26,9 @@ system:
       increments. You must be at least 7th level to select this revelation. You
       can bring other creatures with you when you glide, but each passenger
       costs an additional minute per minute of travel.</p>
+  sources:
+    - id: PZO1115
+      pages: '52'
   subType: classFeat
   tags:
     - Revelation

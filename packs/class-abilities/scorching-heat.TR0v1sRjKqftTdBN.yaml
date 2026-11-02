@@ -16,5 +16,8 @@ system:
       points of fire damage with natural weapons and melee attacks made with
       metal weapons. You also deal 2d6 points of fire damage per round to any
       creature you grapple. This does not damage your equipment.</p>
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

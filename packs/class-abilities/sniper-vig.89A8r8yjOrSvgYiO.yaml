@@ -17,5 +17,8 @@ system:
 
       <p>Only a stalker vigilante of at least 6th level can select this
       talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

@@ -22,5 +22,8 @@ system:
       persona to negate the need for this check.</p>
 
       <p>A vigilante must be at least 7th level to select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '12'
   subType: classFeat
 type: feat

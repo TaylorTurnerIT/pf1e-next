@@ -23,5 +23,8 @@ system:
       <p>This evolution can be selected more than once. Its effects do not
       stack. Each time an eidolon selects this evolution, it applies to a
       different natural attack.</p>
+  sources:
+    - id: PZO1115
+      pages: '61'
   subType: classFeat
 type: feat

@@ -47,6 +47,11 @@ system:
       rendered inert by the witch as a free action.</p>
 
       <p>A witch must have the cauldron hex to select this hex.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9456
+      pages: '11'
   subType: classFeat
   tag: witchsBottle
   tags:

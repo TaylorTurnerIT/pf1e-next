@@ -37,6 +37,9 @@ system:
       when using this ability.</p>
 
       <p>The magus must be at least 3rd level before selecting this arcana.</p>
+  sources:
+    - id: PZO9458
+      pages: '9'
   subType: classFeat
   tags:
     - Magus Arcana

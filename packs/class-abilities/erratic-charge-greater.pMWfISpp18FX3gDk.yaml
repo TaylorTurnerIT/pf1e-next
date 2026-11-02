@@ -19,6 +19,9 @@ system:
 
       <p>A barbarian must be at least 8th level and must have the erratic charge
       rage power before selecting this power.</p>
+  sources:
+    - id: PZO1136
+      pages: '176'
   subType: classFeat
   tags:
     - Rage Power

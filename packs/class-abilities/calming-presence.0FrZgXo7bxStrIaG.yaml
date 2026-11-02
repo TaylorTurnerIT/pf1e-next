@@ -26,6 +26,9 @@ system:
       @UUID[Compendium.pf1.spells.6orhthk4g27rncuu]{Calm Emotions} as a
       spell-like ability a number of times per day equal to your Wisdom
       modifier.</p>
+  sources:
+    - id: PZO1132
+      pages: '69'
   subType: classFeat
   tag: calmingPresence
   uses:

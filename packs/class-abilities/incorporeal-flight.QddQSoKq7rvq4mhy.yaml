@@ -15,5 +15,10 @@ system:
     value: >-
       <p>When the phantom manifests in incorporeal form, it has a fly speed of
       40 feet (good).</p>
+  sources:
+    - id: PZO1132
+      pages: '79'
+    - id: PZO1129
+      pages: '79'
   subType: classFeat
 type: feat

@@ -27,5 +27,10 @@ system:
       Void}</li>
 
       </ul>
+  sources:
+    - id: PZO9466
+      pages: '17'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

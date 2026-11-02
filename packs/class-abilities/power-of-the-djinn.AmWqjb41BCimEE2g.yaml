@@ -23,5 +23,8 @@ system:
       <p>You also become immune to electricity damage, and can use
       @UUID[Compendium.pf1.spells.q3st18udsalnyz5v]{Plane Shift} once per day to
       travel to or from the Plane of Air.</p>
+  sources:
+    - id: PZO1117
+      pages: '67'
   subType: classFeat
 type: feat

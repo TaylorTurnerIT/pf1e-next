@@ -17,6 +17,9 @@ system:
       of d6s, but only when she uses her claws to make the sneak attack. A
       catfolk character must have the cat’s claws racial trait before taking
       this talent.</p>
+  sources:
+    - id: PZO1121
+      pages: '92'
   subType: classFeat
   tags:
     - Rogue Talent

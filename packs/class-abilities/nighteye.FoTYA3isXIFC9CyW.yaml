@@ -15,5 +15,8 @@ system:
       <p>At 3rd level, you gain <em>darkvision</em> 30 feet. At 9th level, you
       gain <em>darkvision</em> 60 feet. If you already possess
       <em>darkvision</em>, its range is increased by these amounts.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
 type: feat

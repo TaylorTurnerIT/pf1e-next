@@ -38,5 +38,8 @@ system:
       <p>You can suppress only one effect at a time with this ability, and
       choosing a new target ends the suppression for the character you
       previously chose.</p>
+  sources:
+    - id: PZO1132
+      pages: '69'
   subType: classFeat
 type: feat

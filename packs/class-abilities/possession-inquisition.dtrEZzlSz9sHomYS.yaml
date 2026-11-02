@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> You can invade the bodies of lesser beings and
       command them to bend to your will.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
 type: feat

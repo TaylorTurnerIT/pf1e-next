@@ -18,5 +18,8 @@ system:
       reduced the subject to 0 hit points or fewer, this trick grants an
       additional 1d8 temporary hit points. These temporary hit points last for 1
       hour or until discharged.</p>
+  sources:
+    - id: PZO1132
+      pages: '41'
   subType: classFeat
 type: feat

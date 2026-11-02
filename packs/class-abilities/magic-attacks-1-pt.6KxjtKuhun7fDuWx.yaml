@@ -19,5 +19,8 @@ system:
       <p>If the summoner is 10th level or higher, all of the eidolon's weapons
       are treated as the alignment of the eidolon for the purpose of overcoming
       damage reduction.</p>
+  sources:
+    - id: PZO1115
+      pages: '60'
   subType: classFeat
 type: feat

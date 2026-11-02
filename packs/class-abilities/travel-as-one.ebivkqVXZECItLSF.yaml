@@ -27,5 +27,8 @@ system:
       into a solid body.</p>
 
       <p>This power replaces the base speed increase of the Travel Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '25'
   subType: classFeat
 type: feat

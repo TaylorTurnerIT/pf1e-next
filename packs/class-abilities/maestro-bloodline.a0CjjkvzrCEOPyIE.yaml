@@ -78,5 +78,8 @@ system:
       <p><b>Bloodline Arcana:</b> Whenever you cast a spell with a verbal
       component and no somatic or material component, you treat your <em>caster
       level</em> as if it were one higher.</p>
+  sources:
+    - id: PZO1117
+      pages: 67-68
   subType: classFeat
 type: feat

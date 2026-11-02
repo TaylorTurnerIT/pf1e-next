@@ -16,6 +16,9 @@ system:
       ability, and at 12th level, he gains the improved evasion ability.</p>
 
       <p>Only a stalker vigilante can select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '14'
   subType: classFeat
   tags:
     - Vigilante Talent

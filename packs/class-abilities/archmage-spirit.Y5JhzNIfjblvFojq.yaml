@@ -35,5 +35,8 @@ system:
       DC 20 or higher) when that opportunity is directly present; you must use
       your own magical solution to a challenge if you can, even if a mundane
       solution that would require fewer resources is available.</p>
+  sources:
+    - id: PZO1132
+      pages: '33'
   subType: classFeat
 type: feat

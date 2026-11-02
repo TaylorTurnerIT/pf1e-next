@@ -38,5 +38,8 @@ system:
 
       <p>You can activate this ability as an immediate action, but doing so
       costs 2 points of mental focus instead of 1.</p>
+  sources:
+    - id: PZO1132
+      pages: '50'
   subType: classFeat
 type: feat

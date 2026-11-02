@@ -16,6 +16,9 @@ system:
       <p>When a character with this talent/trick hits a creature with a melee
       attack that deals sneak attack damage, the character gains a +1 dodge
       bonus to AC for each sneak attack die rolled for 1 round.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent

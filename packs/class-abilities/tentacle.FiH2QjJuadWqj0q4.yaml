@@ -22,6 +22,9 @@ system:
       alchemist to use one hand to wield a weapon, the tentacle to hold a
       potion, and the third hand to throw a bomb). Unlike an arm, the tentacle
       has no magic item slots.</p>
+  sources:
+    - id: PZO1117
+      pages: '17'
   subType: classFeat
   tags:
     - Alchemist Discovery

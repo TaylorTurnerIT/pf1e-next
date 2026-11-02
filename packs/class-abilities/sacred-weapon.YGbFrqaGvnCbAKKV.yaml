@@ -141,6 +141,9 @@ system:
       duration, unless the ability is resumed during the same round). If the
       warpriest uses this ability on a double weapon, the effects apply to only
       one end of the weapon.</p>
+  sources:
+    - id: PZO1129
+      pages: '60'
   subType: classFeat
   tag: sacredWeapon
   uses:

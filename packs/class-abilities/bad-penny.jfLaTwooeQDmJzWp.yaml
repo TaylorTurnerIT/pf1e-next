@@ -31,5 +31,8 @@ system:
 
       <p>If the shaman curses a new coin, the previous curse ends. This is a
       curse effect.</p>
+  sources:
+    - id: PZO9460
+      pages: '21'
   subType: classFeat
 type: feat

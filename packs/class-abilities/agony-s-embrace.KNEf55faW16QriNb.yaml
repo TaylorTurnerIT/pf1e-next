@@ -18,5 +18,8 @@ system:
 
       <p>The bonus to Strength instead increases by 4 at 16th level and by +6 at
       20th level.</p>
+  sources:
+    - id: PZO9451
+      pages: '9'
   subType: classFeat
 type: feat

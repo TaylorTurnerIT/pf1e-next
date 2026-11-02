@@ -34,6 +34,9 @@ system:
       You may not grow additional limbs or a tail with this ability. You can use
       this ability a number of times per day equal to 3 + your Intelligence
       modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '147'
   subType: classFeat
   uses:
     maxFormula: 3 + @abilities.int.mod

@@ -20,5 +20,8 @@ system:
       <p>The shaman gains the ability to communicate with an additional kind of
       animal for every 3 shaman levels she possesses (two animals at 3rd level,
       three at 6th, up to a maximum of seven at 18th level).</p>
+  sources:
+    - id: PZO1129
+      pages: '44'
   subType: classFeat
 type: feat

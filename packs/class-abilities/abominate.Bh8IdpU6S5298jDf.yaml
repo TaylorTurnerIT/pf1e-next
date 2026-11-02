@@ -42,6 +42,9 @@ system:
 
       <p>Whether or not its save is successful, a creature cannot be the target
       of this hex again for 1 day.</p>
+  sources:
+    - id: PZO9440
+      pages: '28'
   subType: classFeat
   tags:
     - Grand Hex

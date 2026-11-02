@@ -23,6 +23,9 @@ system:
       sense of self. <a
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Derro">Derros</a>
       are immune to this penalty.</p>
+  sources:
+    - id: PZO9283
+      pages: '23'
   subType: classFeat
   tags:
     - Alchemist Discovery

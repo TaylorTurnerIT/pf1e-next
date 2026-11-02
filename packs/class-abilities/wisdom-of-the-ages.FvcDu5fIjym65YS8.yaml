@@ -21,5 +21,8 @@ system:
       <p>The shaman can call upon her ancestors for lore and guidance. She can
       use her Wisdom modifier instead of her Intelligence modifier on all
       Intelligence-based skill checks.</p>
+  sources:
+    - id: PZO9457
+      pages: '19'
   subType: classFeat
 type: feat

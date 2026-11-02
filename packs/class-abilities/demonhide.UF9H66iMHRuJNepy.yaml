@@ -40,6 +40,9 @@ system:
       <p>You can use this revelation for 1 hour per day per oracle level. The
       duration does not need to be consecutive, but it must be spent in 1-hour
       increments.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tag: demonhide
   tags:

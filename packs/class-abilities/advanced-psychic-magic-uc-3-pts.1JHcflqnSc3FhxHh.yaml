@@ -50,6 +50,9 @@ system:
       <p>The eidolon’s amount of psychic energy available to spend each day does
       not stack—it uses only the highest number of points granted by its most
       powerful psychic magic evolution.</p>
+  sources:
+    - id: PZO9297
+      pages: '19'
   subType: classFeat
   tag: advancedPsychicMagic
   uses:

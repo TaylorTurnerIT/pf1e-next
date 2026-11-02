@@ -18,6 +18,9 @@ system:
       the character has been poisoned with but survived. The character
       automatically succeeds at all Fortitude saves against exposure to the
       selected poison.</p>
+  sources:
+    - id: PZO9456
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -23,5 +23,8 @@ system:
 
       <p>Eidolons with this evolution gain a +4 bonus on combat maneuver checks
       to grapple.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

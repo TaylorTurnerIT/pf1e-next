@@ -25,6 +25,9 @@ system:
       <p>At 15th level, any effect that would normally deal ability drain on you
       instead deals ability damage whenever you successfully save against the
       effect.</p>
+  sources:
+    - id: PZO9297
+      pages: '15'
   subType: classFeat
   tags:
     - Curse

@@ -16,5 +16,8 @@ system:
       bloodsmith bloodline power.</p>
 
       <p>At 20th level, you can affect up to three items.</p>
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

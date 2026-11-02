@@ -42,5 +42,8 @@ system:
 
       <p>This functions like the psychometry occult skill unlock, but doesn’t
       require a skill check and can be used at will.</p>
+  sources:
+    - id: PZO1132
+      pages: '48'
   subType: classFeat
 type: feat

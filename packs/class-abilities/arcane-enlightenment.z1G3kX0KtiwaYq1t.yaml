@@ -24,5 +24,8 @@ system:
       <p>Each time the shaman gains a level after taking this hex, she can
       choose to replace one of these spells for a new spell on the
       wizard/sorcerer spell list.</p>
+  sources:
+    - id: PZO1129
+      pages: '43'
   subType: classFeat
 type: feat

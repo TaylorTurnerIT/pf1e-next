@@ -30,6 +30,9 @@ system:
 
       <p>The magus must be at least 15th level before selecting this magus
       arcana.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tags:
     - Magus Arcana

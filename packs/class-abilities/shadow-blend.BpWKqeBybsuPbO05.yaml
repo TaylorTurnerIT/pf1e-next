@@ -20,5 +20,8 @@ system:
 
       <p>Once triggered, this effect lasts for 1 round per mesmerist level or
       until the subject enters an area of normal or brighter light.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

@@ -15,5 +15,8 @@ system:
       <p>An eidolon is obviously of unnatural origin. Normal animals do not
       willingly approach the eidolon unless the animal's master makes a DC 25
       Handle Animal, Ride, or wild empathy check.</p>
+  sources:
+    - id: PZO1117
+      pages: '77'
   subType: classFeat
 type: feat

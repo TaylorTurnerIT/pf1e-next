@@ -99,5 +99,8 @@ system:
       antipaladin's touch of corruption ability deals 6d6 points of damage and
       might also cause the target to become fatigued, dazed, poisoned, or
       diseased. Once a cruelty is chosen, it can't be changed.</p>
+  sources:
+    - id: PZO1115
+      pages: '120'
   subType: classFeat
 type: feat

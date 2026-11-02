@@ -35,6 +35,9 @@ system:
       modifier. This effect lasts for 1 minute and does not require
       <em>concentration</em>. The penalty on saves versus sleep effects
       increases to –4.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
   tag: lullaby
   uses:

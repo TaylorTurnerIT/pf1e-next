@@ -25,5 +25,8 @@ system:
       objects must have physical pieces left to be affected by this ability.
       Objects that leave your possession are affected normally by these
       conditions. This ability does not affect artifacts.</p>
+  sources:
+    - id: PZO9490
+      pages: '6'
   subType: classFeat
 type: feat

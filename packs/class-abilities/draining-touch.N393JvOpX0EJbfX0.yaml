@@ -54,6 +54,9 @@ system:
 
       <p>You can use this ability a number of times per day equal to your Wisdom
       modifier.</p>
+  sources:
+    - id: PZO9491
+      pages: '18'
   subType: classFeat
   tag: drainingTouch
   uses:

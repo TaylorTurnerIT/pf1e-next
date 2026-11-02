@@ -21,6 +21,9 @@ system:
       attack as part of the action to maintain or break free from a grapple. If
       the bite attack hits, grapple checks attempted by the barbarian against
       the target until the end of the round gain a +2 bonus.</p>
+  sources:
+    - id: PZO1131
+      pages: '9'
   subType: classFeat
   tags:
     - Rage Power

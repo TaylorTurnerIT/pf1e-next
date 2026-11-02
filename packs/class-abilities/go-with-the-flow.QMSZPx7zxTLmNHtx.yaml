@@ -37,6 +37,9 @@ system:
       equal to 3 + your Wisdom modifier.</p>
 
       <p>This power replaces the Icicle power of the Water Domain.</p>
+  sources:
+    - id: PZO9443
+      pages: '17'
   subType: classFeat
   tag: goWithTheFlow
   uses:

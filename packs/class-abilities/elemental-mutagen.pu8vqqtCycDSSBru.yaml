@@ -22,6 +22,9 @@ system:
       discovery up to four times, but must choose a different element each time.
       An alchemist can gain the benefits of only one elemental mutagen at a
       time, selected when he imbibes the mutagen.</p>
+  sources:
+    - id: PZO9440
+      pages: '20'
   subType: classFeat
   tags:
     - Alchemist Discovery

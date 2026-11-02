@@ -20,5 +20,8 @@ system:
       damage at the start of their turn, and any creature that attacks you with
       a natural or non-reach weapon takes 1d6 points of fire damage (no save)
       with each successful hit.</p>
+  sources:
+    - id: PZO90144
+      pages: '82'
   subType: classFeat
 type: feat

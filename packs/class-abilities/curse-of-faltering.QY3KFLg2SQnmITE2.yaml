@@ -40,5 +40,8 @@ system:
 
       <p>Whether or not the save is successful, the creature cannot be the
       target of this hex again for 24 hours. This is a curse effect.</p>
+  sources:
+    - id: PZO9494
+      pages: '24'
   subType: classFeat
 type: feat

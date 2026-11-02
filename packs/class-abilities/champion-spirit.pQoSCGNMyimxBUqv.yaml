@@ -39,5 +39,8 @@ system:
       strike for this taboo; you must accept any challenge to prove your prowess
       in battle, including challenges to single combat—if you or an ally breaks
       the rules of the challenge, you break this taboo.</p>
+  sources:
+    - id: PZO1132
+      pages: '34'
   subType: classFeat
 type: feat

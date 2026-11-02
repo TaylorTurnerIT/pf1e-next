@@ -48,6 +48,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tags:
     - Outer Rifts Mystery

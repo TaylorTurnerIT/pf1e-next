@@ -29,6 +29,9 @@ system:
       attempts that fail by an amount less than double the arcanist’s caster
       level mistakenly identify the spell being cast as the false spell chosen
       by the arcanist.</p>
+  sources:
+    - id: PZO9472
+      pages: '7'
   subType: classFeat
   tags:
     - Arcanist Exploit

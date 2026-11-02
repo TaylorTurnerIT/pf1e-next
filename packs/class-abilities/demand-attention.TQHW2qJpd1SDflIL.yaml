@@ -24,6 +24,9 @@ system:
       be observing other characters within 30 feet, allowing them to attempt
       Stealth checks to hide. A distracted opponent automatically fails
       Perception checks against creatures more than 30 feet away.</p>
+  sources:
+    - id: PZO9457
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent

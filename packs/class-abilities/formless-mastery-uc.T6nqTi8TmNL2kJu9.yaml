@@ -37,6 +37,9 @@ system:
       with the same immediate action for a total cost of 3 ki points.</p>
 
       <p>A monk must be at least 7th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '17'
   subType: classFeat
   uses:
     source: kiPool

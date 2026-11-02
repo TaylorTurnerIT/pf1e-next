@@ -26,6 +26,11 @@ system:
     value: >-
       <p>A character with this talent can apply poison to a weapon as a move
       action, instead of a standard action.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
+    - id: PZO1129
+      pages: '53'
   subType: classFeat
   tags:
     - Rogue Talent

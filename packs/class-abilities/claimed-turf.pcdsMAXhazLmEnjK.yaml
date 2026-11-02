@@ -27,6 +27,9 @@ system:
       house. For the purposes of vigilante social talents, the rogue does not
       have a vigilante identity and is always considered to be in her social
       identity.</p>
+  sources:
+    - id: PZO9292
+      pages: '32'
   subType: classFeat
   tags:
     - Rogue Talent

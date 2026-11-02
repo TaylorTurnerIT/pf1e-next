@@ -36,6 +36,9 @@ system:
       You can use this ability for a number of rounds per day equal to 3 + your
       <em>Charisma</em> modifier. These rounds do not need to be
       consecutive.</p>
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
   tag: hardenedFists
   uses:

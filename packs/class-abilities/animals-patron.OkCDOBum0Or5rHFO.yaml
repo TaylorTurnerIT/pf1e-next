@@ -40,5 +40,8 @@ system:
       Ally IX}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '70'
   subType: classFeat
 type: feat

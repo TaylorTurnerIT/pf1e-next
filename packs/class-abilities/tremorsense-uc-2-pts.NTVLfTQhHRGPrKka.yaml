@@ -18,5 +18,8 @@ system:
       tremorsense with a range of 30 feet. This works like the blindsense
       evolution, but only if both the eidolon and the creature to be pinpointed
       are in contact with the ground.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

@@ -16,6 +16,9 @@ system:
       <p>A character with this talent can take a –10 penalty on a Climb check to
       move at full speed while climbing. A character must be trained in Climb to
       select this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

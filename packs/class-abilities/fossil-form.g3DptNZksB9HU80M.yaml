@@ -37,6 +37,9 @@ system:
       Wisdom modifier.</p>
 
       <p>This power replaces the Acid Dart power of the Earth Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '25'
   subType: classFeat
   tag: fossilForm
   uses:

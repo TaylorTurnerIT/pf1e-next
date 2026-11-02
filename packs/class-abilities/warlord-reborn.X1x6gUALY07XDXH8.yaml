@@ -16,5 +16,8 @@ system:
       immunity to fire and <em>DR</em> 5/—. Once per day, you can cast
       @UUID[Compendium.pf1.spells.9pbl3ktd5oqejl19]{Transformation} as a
       spell-like ability using your sorcerer level as your caster level.</p>
+  sources:
+    - id: PZO9413
+      pages: '14'
   subType: classFeat
 type: feat

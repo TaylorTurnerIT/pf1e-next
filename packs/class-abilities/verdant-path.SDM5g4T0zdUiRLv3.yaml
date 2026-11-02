@@ -19,5 +19,8 @@ system:
       <p>At 8th level, she can use air walk at will whenever she is within 10
       feet of a tree, though the effect ends instantly when she moves farther
       than 10 feet from a tree.</p>
+  sources:
+    - id: PZO1140
+      pages: 93-94
   subType: classFeat
 type: feat

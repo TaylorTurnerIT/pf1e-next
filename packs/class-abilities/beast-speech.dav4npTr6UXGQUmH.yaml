@@ -35,6 +35,9 @@ system:
       level.</p>
 
       <p>The vigilante must have the songbird talent to select this talent.</p>
+  sources:
+    - id: PZO9495
+      pages: '19'
   subType: classFeat
   tag: beastSpeech
   uses:

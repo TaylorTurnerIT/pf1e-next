@@ -40,6 +40,9 @@ system:
       creature is within the area of a <em>consecrate</em> spell. You can use
       this ability a number of times per day equal to 3 + your
       <em>Intelligence</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '147'
   subType: classFeat
   tag: bolster
   uses:

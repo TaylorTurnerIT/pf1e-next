@@ -135,6 +135,9 @@ system:
       </tbody>
 
       </table>
+  sources:
+    - id: PZO9495
+      pages: '14'
   subType: classFeat
   tags:
     - Curse

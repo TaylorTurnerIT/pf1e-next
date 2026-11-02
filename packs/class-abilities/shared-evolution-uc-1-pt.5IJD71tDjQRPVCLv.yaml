@@ -21,5 +21,8 @@ system:
       action to return the evolution. The evolution returns to the eidolon
       automatically if the eidolon is dismissed by the summoner or sent back to
       its home plane.</p>
+  sources:
+    - id: PZO9480
+      pages: '19'
   subType: classFeat
 type: feat

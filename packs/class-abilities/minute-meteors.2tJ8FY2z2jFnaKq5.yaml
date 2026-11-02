@@ -46,6 +46,9 @@ system:
       is equal to 10 + 1/2 your sorcerer level + your <em>Charisma</em>
       modifier. You may use this ability a number of times per day equal to 3 +
       your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
   tag: minuteMeteors
   uses:

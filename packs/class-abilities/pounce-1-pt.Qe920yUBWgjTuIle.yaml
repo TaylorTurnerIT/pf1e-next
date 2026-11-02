@@ -17,5 +17,8 @@ system:
 
       <p>This evolution is only available to eidolons of the quadruped base
       form.</p>
+  sources:
+    - id: PZO1115
+      pages: '60'
   subType: classFeat
 type: feat

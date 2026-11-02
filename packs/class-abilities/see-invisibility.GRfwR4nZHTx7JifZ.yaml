@@ -33,6 +33,9 @@ system:
       normally hidden from sight. She gains the ability to use
       @UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{See Invisibility} as a
       spell-like ability once per day, with a duration of 10 minutes.</p>
+  sources:
+    - id: PZO1129
+      pages: '76'
   subType: classFeat
   tag: seeInvisibility
   uses:

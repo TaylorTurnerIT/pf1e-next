@@ -16,5 +16,8 @@ system:
       <em>dazzled</em>. If you already have <em>low-light vision</em>, you
       instead gain a +4 bonus on saving throws against <em>blindness</em>
       effects.</p>
+  sources:
+    - id: PZO9299
+      pages: '19'
   subType: classFeat
 type: feat

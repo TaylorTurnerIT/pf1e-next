@@ -25,6 +25,9 @@ system:
       Attack} with your bite attack, and when you successfully grapple a foe,
       you can knock your grappled foe prone.</p><p><strong>Alternate Natural
       Attacks:</strong> Bite (B, P, S), tail slap (B)</p>
+  sources:
+    - id: PZO9494
+      pages: '4'
   subType: classFeat
   tags:
     - Shifter Aspect

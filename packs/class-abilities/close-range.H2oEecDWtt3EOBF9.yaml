@@ -18,6 +18,9 @@ system:
       melee touch attack to deliver one of these ranged touch effects;
       additional ranged touch attacks from that spell are wasted and have no
       effect. These spells can be used with the spellstrike class feature.</p>
+  sources:
+    - id: PZO1117
+      pages: '11'
   subType: classFeat
   tags:
     - Magus Arcana

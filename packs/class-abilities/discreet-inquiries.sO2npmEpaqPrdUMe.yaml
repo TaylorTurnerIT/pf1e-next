@@ -22,5 +22,8 @@ system:
       check.</p>
 
       <p>The vigilante gains a +4 bonus on this Bluff check.</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
 type: feat

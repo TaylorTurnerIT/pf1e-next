@@ -18,6 +18,9 @@ system:
 
       <p>The magus must be at least 9th level and must have ranged spellstrike
       to select this arcana.</p>
+  sources:
+    - id: PZO9460
+      pages: '11'
   subType: classFeat
   tags:
     - Magus Arcana

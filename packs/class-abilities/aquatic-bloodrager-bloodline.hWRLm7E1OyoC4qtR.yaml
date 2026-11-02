@@ -51,5 +51,8 @@ system:
       (16th)</li>
 
       </ul>
+  sources:
+    - id: PZO92102
+      pages: '51'
   subType: classFeat
 type: feat

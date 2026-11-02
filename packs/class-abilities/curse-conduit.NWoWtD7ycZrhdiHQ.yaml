@@ -17,5 +17,8 @@ system:
       a melee weapon, you can immediately target your opponent with a
       @UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} spell or
       spell-like ability as a free action.</p>
+  sources:
+    - id: PZO9485
+      pages: '27'
   subType: classFeat
 type: feat

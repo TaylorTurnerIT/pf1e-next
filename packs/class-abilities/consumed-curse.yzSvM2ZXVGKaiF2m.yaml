@@ -30,6 +30,9 @@ system:
       and you can gain a total number of temporary hit points in this way equal
       to your oracle level. Temporary hit points gained this way disappear after
       1 hour.</p>
+  sources:
+    - id: PZO9423
+      pages: '26'
   subType: classFeat
   tags:
     - Curse

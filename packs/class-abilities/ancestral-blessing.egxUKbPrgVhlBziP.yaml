@@ -38,5 +38,8 @@ system:
 
       <p>At 8th level and 16th level, the bonuses provided by this blessing
       increase by 1.</p>
+  sources:
+    - id: PZO9457
+      pages: '19'
   subType: classFeat
 type: feat

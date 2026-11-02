@@ -34,6 +34,9 @@ system:
       @UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} and lasts for
       1 minute, giving the target a –4 penalty on attack rolls, saves, ability
       checks, and skill checks.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
   tag: wordOfAnathema
   uses:

@@ -20,6 +20,9 @@ system:
       href="https://aonprd.com/Feats.aspx?Category=Combat">combat feat</a> he
       doesn’t have. This effect lasts for 1 minute per slayer level he
       has.</p><p>The slayer must meet all the feat’s prerequisites.</p>
+  sources:
+    - id: PZO9493
+      pages: '19'
   subType: classFeat
   tags:
     - Slayer Talent

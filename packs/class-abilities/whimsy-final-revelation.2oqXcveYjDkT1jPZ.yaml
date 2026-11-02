@@ -14,6 +14,9 @@ system:
       <p>Upon reaching 20th level, you become a fey trickster in the flesh. Your
       type changes to fey and you gain low-light vision, immunity to poison, and
       DR 10/ cold iron.</p>
+  sources:
+    - id: PZO9480
+      pages: '11'
   subType: classFeat
   tags:
     - Revelation

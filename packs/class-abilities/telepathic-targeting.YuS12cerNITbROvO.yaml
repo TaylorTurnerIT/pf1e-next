@@ -31,5 +31,8 @@ system:
 
       <p>The linked spell must have the mind-affecting descriptor and must have
       a range of touch or greater.</p>
+  sources:
+    - id: PZO9461
+      pages: '16'
   subType: classFeat
 type: feat

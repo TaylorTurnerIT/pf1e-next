@@ -42,6 +42,9 @@ system:
       animal’s senses, you can control it, as per dominate animal, except the
       duration, Hit Dice limit, range, and other conditions listed above
       apply.</p>
+  sources:
+    - id: PZO1140
+      pages: '93'
   subType: classFeat
   tag: animalMastery
   uses:

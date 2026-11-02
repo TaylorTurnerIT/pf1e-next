@@ -18,6 +18,11 @@ system:
       <p>A character with this talent can make a Sleight of Hand check to
       conceal a weapon while holding it in plain sight, even while she is being
       observed.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1118
+      pages: '69'
   subType: classFeat
   tags:
     - Rogue Talent

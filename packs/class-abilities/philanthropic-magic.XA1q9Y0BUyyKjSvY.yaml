@@ -28,6 +28,9 @@ system:
       from other sources, but temporary hit points from multiple uses of this
       exploit don’t stack with each other. The temporary hit points last 1
       minute per caster level or until expended.</p>
+  sources:
+    - id: PZO9465
+      pages: '17'
   subType: classFeat
   tags:
     - Arcanist Exploit

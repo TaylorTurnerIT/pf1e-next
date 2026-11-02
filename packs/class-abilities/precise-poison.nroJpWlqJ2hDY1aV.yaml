@@ -16,6 +16,9 @@ system:
       areas of his targets. When the alchemist confirms a critical hit with a
       poisoned weapon, he increases the save DC of the poison by an amount equal
       to the weapon’s critical multiplier.</p>
+  sources:
+    - id: PZO9283
+      pages: '23'
   subType: classFeat
   tags:
     - Alchemist Discovery

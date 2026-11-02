@@ -18,5 +18,8 @@ system:
 
       <p>The eidolon must possess the gills and scent evolutions to take this
       evolution.</p>
+  sources:
+    - id: PZO1117
+      pages: '77'
   subType: classFeat
 type: feat

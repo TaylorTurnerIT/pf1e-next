@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Many times an inquisitor's greatest weapon is
       pure and unflinching illumination; errors are often illuminated by light
       and wisdom.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
 type: feat

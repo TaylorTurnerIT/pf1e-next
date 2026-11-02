@@ -23,5 +23,8 @@ system:
 
       <p>This ability works only on creatures of a size category equal to or
       smaller than the eidolon.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

@@ -50,6 +50,9 @@ system:
 
       <p>You can use this ability once per day, plus one additional time per day
       at 11th level.</p>
+  sources:
+    - id: PZO1117
+      pages: '56'
   subType: classFeat
   tag: eraseFromTime
   tags:

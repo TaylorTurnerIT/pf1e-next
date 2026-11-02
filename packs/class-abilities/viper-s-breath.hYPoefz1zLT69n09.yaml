@@ -19,6 +19,9 @@ system:
       or suffer the poison’s effects with an immediate onset.</p>
 
       <p>A barbarian must have viper’s kiss to select this rage power.</p>
+  sources:
+    - id: PZO9459
+      pages: '9'
   subType: classFeat
   tags:
     - Rage Power

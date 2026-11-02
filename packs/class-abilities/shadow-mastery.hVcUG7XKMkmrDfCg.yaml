@@ -16,6 +16,9 @@ system:
       the strength of such spells by 1% per oracle level you have.</p>
 
       <p>You must be at least 7th level to choose this revelation.</p>
+  sources:
+    - id: PZO9466
+      pages: '13'
   subType: classFeat
   tags:
     - Revelation

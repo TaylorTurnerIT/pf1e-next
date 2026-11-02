@@ -20,5 +20,8 @@ system:
       damage (1d8 if Large, 2d6 if Huge). If the eidolon already has a bite
       attack, this evolution allows it to deal 1-1/2 times its Strength modifier
       on damage rolls made with its bite.</p>
+  sources:
+    - id: PZO1131
+      pages: '35'
   subType: classFeat
 type: feat

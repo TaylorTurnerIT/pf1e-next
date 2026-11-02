@@ -37,6 +37,9 @@ system:
       3 + your Wisdom modifier.</p>
 
       <p>This power replaces the Battle Rage power of the War Domain.</p>
+  sources:
+    - id: PZO9460
+      pages: '18'
   subType: classFeat
   tag: divineChallenge
   uses:

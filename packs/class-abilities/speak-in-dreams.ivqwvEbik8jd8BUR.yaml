@@ -28,6 +28,9 @@ system:
       this ability on a number of creatures per day equal to her Intelligence
       bonus, but can dream-speak to those creatures as often as desired
       throughout that time period.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tag: speakInDreams
   tags:

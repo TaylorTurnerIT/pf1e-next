@@ -40,5 +40,8 @@ system:
 
       <p>Once the bone ward ends, the creature cannot be the target of the hex
       again for 24 hours.</p>
+  sources:
+    - id: PZO1129
+      pages: 38-39
   subType: classFeat
 type: feat

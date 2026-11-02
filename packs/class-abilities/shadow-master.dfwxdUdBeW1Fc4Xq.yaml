@@ -18,5 +18,8 @@ system:
       Evocation} spells, your creations are 20% more real, and any creatures you
       create gain the benefits of the
       @UUID[Compendium.pf1.feats.7bJjKqNRrvpXJ4L3]{Augment Summoning} feat.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
 type: feat

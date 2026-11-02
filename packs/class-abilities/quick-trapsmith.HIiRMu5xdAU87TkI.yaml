@@ -20,6 +20,11 @@ system:
       purchase the components, spend the required time constructing the trap in
       advance, and have its components at hand. The type of trap that can be
       constructed in this way is subject to GM discretion.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent

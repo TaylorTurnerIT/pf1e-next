@@ -22,5 +22,8 @@ system:
       damage from the attack is resolved, the smite immediately ends. In
       addition, whenever he channels negative energy or uses touch of corruption
       to damage a creature, he deals the maximum possible amount.</p>
+  sources:
+    - id: PZO1115
+      pages: '121'
   subType: classFeat
 type: feat

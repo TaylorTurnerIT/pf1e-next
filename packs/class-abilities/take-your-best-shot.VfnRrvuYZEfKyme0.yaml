@@ -22,5 +22,8 @@ system:
       level, you can use this ability after succeeding at a saving throw to
       reduce the effects of an attack (if no save is allowed, you cannot use
       this ability).</p>
+  sources:
+    - id: PZO1121
+      pages: '75'
   subType: classFeat
 type: feat

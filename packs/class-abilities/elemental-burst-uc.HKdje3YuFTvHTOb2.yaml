@@ -46,5 +46,8 @@ system:
 
       <p>A monk must be at least 18th level and must possess the elemental fury
       ki power before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '16'
   subType: classFeat
 type: feat

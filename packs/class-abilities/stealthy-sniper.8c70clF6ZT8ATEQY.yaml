@@ -17,6 +17,11 @@ system:
     value: >-
       <p>When a character with this talent uses the Stealth skill to snipe, she
       only suffers a –10 penalty on the Stealth check, instead of –20.</p>
+  sources:
+    - id: PZO1115
+      pages: '133'
+    - id: PZO1129
+      pages: '55'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

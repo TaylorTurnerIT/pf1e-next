@@ -37,6 +37,9 @@ system:
 
       <p>You can use the commune with nature ability once per day at 11th level,
       and twice per day at 15th level.</p>
+  sources:
+    - id: PZO9428
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

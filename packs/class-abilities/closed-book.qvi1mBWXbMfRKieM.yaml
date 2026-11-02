@@ -16,5 +16,8 @@ system:
       secrets. You are constantly under the effect of
       @UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection}, as if you
       cast the spell on yourself.</p>
+  sources:
+    - id: PZO1134
+      pages: '28'
   subType: classFeat
 type: feat

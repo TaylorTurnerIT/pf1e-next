@@ -20,6 +20,9 @@ system:
       absolute darkness or the
       @UUID[Compendium.pf1.spells.tsndfcfijmgxs37p]{Darkness} created by a
       @UUID[Compendium.pf1.spells.jdsvncnna6oy189a]{Deeper Darkness} spell.</p>
+  sources:
+    - id: PZO9466
+      pages: '13'
   subType: classFeat
   tags:
     - Revelation

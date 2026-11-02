@@ -32,6 +32,9 @@ system:
       reservoir.</p>
 
       <p>The primal magic effect remains for 1 minute.</p>
+  sources:
+    - id: PZO9495
+      pages: '20'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

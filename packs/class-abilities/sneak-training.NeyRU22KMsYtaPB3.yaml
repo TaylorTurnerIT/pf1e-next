@@ -21,6 +21,9 @@ system:
       if she doesn’t already have it. This talent is most useful for rogues that
       lack the sneak attack class feature, such as those with the <em>phantom
       thief</em> archetype.</p>
+  sources:
+    - id: PZO90130
+      pages: '76'
   subType: classFeat
   tags:
     - Rogue Talent

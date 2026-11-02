@@ -17,5 +17,8 @@ system:
       attack from haste, but it doesn’t stack with special actions that grant
       extra attacks, such as flurry of blows or spell combat. Sudden attack
       works as normal with full-attack options such as two-weapon fighting.</p>
+  sources:
+    - id: PZO1132
+      pages: '34'
   subType: classFeat
 type: feat

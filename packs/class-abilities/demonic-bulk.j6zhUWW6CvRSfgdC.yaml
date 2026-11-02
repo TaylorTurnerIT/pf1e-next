@@ -16,5 +16,8 @@ system:
       size category larger than your base size (as
       @UUID[Compendium.pf1.spells.jnlr9cuepka1l26e]{Enlarge Person}) even if you
       aren’t humanoid.</p>
+  sources:
+    - id: PZO1129
+      pages: '18'
   subType: classFeat
 type: feat

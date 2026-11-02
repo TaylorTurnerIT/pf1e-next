@@ -34,6 +34,9 @@ system:
       expending 1 point from her arcane reservoir. This spell resistance is
       equal to 6 + her arcanist level and cannot be suppressed, but it can be
       ended as a free action on her turn.</p>
+  sources:
+    - id: PZO1129
+      pages: '12'
   subType: classFeat
   tags:
     - Arcanist Exploit

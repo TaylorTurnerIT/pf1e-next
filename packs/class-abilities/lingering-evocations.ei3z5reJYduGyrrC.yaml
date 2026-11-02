@@ -17,5 +17,8 @@ system:
       wizard level (minimum +1). At 20th level, any dispel checks made against
       your <em>evocation</em> spells must be rolled twice, and your opponent
       must use the less favorable result.</p>
+  sources:
+    - id: PZO1115
+      pages: '146'
   subType: classFeat
 type: feat

@@ -21,6 +21,9 @@ system:
       feat for the purpose of meeting the prerequisites of the Augment Summoning
       feat, as well as any feat that lists Augment Summoning as a
       prerequisite.</p>
+  sources:
+    - id: PZO9466
+      pages: '12'
   subType: classFeat
   tags:
     - Revelation

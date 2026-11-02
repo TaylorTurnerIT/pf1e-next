@@ -17,5 +17,8 @@ system:
       use such magic must succeed at a caster level check against a DC equal to
       15 + the mesmerist’s class level to succeed; failure means the magic
       doesn’t detect the subject’s lie or force her to speak only the truth.</p>
+  sources:
+    - id: PZO9461
+      pages: '12'
   subType: classFeat
 type: feat

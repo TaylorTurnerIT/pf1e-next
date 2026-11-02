@@ -48,6 +48,9 @@ system:
       11th and 19th levels.</p>
 
       <p>You must be at least 3rd level before selecting this revelation.</p>
+  sources:
+    - id: PZO9475
+      pages: '21'
   subType: classFeat
   tag: shellOfSuccor
   tags:

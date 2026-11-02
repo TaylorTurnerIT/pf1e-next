@@ -35,6 +35,11 @@ system:
       breathe air. This lasts 1 minute. If the witch uses this hex on herself,
       she can maintain it while she sleeps, allowing her to safely sleep
       underwater.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Hex

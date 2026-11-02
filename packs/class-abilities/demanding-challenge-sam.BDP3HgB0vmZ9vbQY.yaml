@@ -16,5 +16,8 @@ system:
       pay attention to the threat he poses. As long as the target is within the
       threatened area of the samurai, it takes a –2 penalty to its AC on attacks
       made by anyone other than the samurai.</p>
+  sources:
+    - id: PZO1118
+      pages: '20'
   subType: classFeat
 type: feat

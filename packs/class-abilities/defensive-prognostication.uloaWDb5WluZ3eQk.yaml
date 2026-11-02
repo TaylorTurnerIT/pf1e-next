@@ -28,5 +28,8 @@ system:
       to increase the bonus to +4.</p>
 
       <p>This amplification can be linked only to divination spells.</p>
+  sources:
+    - id: PZO1132
+      pages: '61'
   subType: classFeat
 type: feat

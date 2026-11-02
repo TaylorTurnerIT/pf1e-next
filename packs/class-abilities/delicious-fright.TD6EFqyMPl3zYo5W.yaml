@@ -41,6 +41,9 @@ system:
       bonus on saving throws as long as this effect persists.</p><p>A successful
       Will save reduces the duration of this hex to 1 round.</p><p>This is a
       mind-affecting fear effect.</p>
+  sources:
+    - id: PZO9439
+      pages: '15'
   subType: classFeat
   tags:
     - Major Hex

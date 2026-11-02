@@ -34,6 +34,9 @@ system:
       to 0 or fewer hit points, or reducing a creature that has fewer Hit Dice
       than half the gunslinger's character level to 0 or fewer hit points does
       not restore any grit.</p>
+  sources:
+    - id: PZO1118
+      pages: '9'
   subType: classFeat
   tag: grit
   uses:

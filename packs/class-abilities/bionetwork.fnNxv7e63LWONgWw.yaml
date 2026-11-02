@@ -45,6 +45,9 @@ system:
 
       <p>At 9th level and every 4 levels thereafter, you gain an additional
       daily use of this ability.</p>
+  sources:
+    - id: PZO1140
+      pages: '93'
   subType: classFeat
   tag: bionetwork
   uses:

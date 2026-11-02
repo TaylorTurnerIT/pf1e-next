@@ -27,5 +27,8 @@ system:
 
       <p>The maximum number of points she can spend in this way is equal to the
       linked spell’s level.</p>
+  sources:
+    - id: PZO1132
+      pages: 63-64
   subType: classFeat
 type: feat

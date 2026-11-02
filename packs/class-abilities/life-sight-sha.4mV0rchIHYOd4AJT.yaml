@@ -24,5 +24,8 @@ system:
 
       <p>The shaman can use this ability a number of rounds per day equal to her
       shaman level, but these rounds do not need to consecutive.</p>
+  sources:
+    - id: PZO1129
+      pages: '42'
   subType: classFeat
 type: feat

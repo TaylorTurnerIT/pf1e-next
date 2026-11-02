@@ -21,5 +21,8 @@ system:
 
       <p>The maximum number of points you can regain in this way per day is
       equal to your Wisdom modifier.</p>
+  sources:
+    - id: PZO1132
+      pages: '66'
   subType: classFeat
 type: feat

@@ -33,6 +33,9 @@ system:
       at 12th level and 17th level.</p>
 
       <p>You must be at least 7th level before selecting this revelation.</p>
+  sources:
+    - id: PZO1117
+      pages: '56'
   subType: classFeat
   tag: speedOrSlowTime
   tags:

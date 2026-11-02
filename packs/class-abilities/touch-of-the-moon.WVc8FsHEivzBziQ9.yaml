@@ -31,6 +31,9 @@ system:
       level.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO9439
+      pages: '29'
   subType: classFeat
   tags:
     - Revelation

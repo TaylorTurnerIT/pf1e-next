@@ -38,6 +38,9 @@ system:
       <p>You must be at least 7th level to select this revelation. You can bring
       other creatures with you in gaseous form, but each passenger costs an
       additional minute per minute of travel.</p>
+  sources:
+    - id: PZO1115
+      pages: '53'
   subType: classFeat
   tag: gaseousForm
   tags:

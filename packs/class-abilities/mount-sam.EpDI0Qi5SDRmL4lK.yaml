@@ -28,5 +28,8 @@ system:
       mount to serve him after 1 week of mourning. The new mount does not gain
       the link, evasion, devotion, or improved evasion special abilities until
       the next time the samurai gains a level.</p>
+  sources:
+    - id: PZO1118
+      pages: '18'
   subType: classFeat
 type: feat

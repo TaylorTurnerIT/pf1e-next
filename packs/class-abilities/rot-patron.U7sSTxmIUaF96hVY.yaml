@@ -39,5 +39,8 @@ system:
       Earth}</li>
 
       </ul>
+  sources:
+    - id: PZO9485
+      pages: '17'
   subType: classFeat
 type: feat

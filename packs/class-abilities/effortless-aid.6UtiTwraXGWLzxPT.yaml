@@ -24,6 +24,9 @@ system:
       <p>The investigator can use an aid another action as a move action instead
       of as a standard action. An investigator can expend one use of inspiration
       to instead perform an aid another action as a swift action.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

@@ -37,6 +37,11 @@ system:
       for failure). The duration of the hex begins on the same round as the
       action that causes it to take effect.</p><p>The hex is wasted if it is not
       triggered within 24 hours.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9446
+      pages: '15'
   subType: classFeat
   tags:
     - Hex

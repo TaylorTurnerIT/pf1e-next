@@ -19,6 +19,9 @@ system:
 
       <p>A barbarian must be at least 10th level and have the eclipsing rage
       power to choose this rage power.</p>
+  sources:
+    - id: PZO1140
+      pages: '36'
   subType: classFeat
   tags:
     - Rage Power

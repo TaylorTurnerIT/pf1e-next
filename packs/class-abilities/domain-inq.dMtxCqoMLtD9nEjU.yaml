@@ -29,5 +29,8 @@ system:
       be the same domain selected as an inquisitor. Levels of cleric and
       inquisitor stack for the purpose of determining domain powers and
       abilities, but not for bonus spells.</p>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

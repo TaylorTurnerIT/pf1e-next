@@ -40,5 +40,8 @@ system:
       is unwilling to depart, the medium must succeed at a Will saving throw (DC
       = 10 + 1/2 the ally’s hit dice + the ally’s Charisma modifier) or the
       attempt fails and the ally becomes dominant for 24 hours.</p>
+  sources:
+    - id: PZO1132
+      pages: '33'
   subType: classFeat
 type: feat

@@ -21,5 +21,8 @@ system:
       you must still identify a cursed item as normal to correctly
       <em>identify</em> it as cursed. You can use this ability a number of times
       equal to your <em>Charisma</em> modifier per day.</p>
+  sources:
+    - id: PZO9495
+      pages: '24'
   subType: classFeat
 type: feat

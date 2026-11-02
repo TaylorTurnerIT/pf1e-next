@@ -47,6 +47,9 @@ system:
       later), taking this exploit instead allows her arcanist levels to stack
       with the levels of the class that granted her access to the bloodline when
       determining the powers and abilities of her bloodline.</p>
+  sources:
+    - id: PZO1129
+      pages: '10'
   subType: classFeat
   tags:
     - Arcanist Exploit

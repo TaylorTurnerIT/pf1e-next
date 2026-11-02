@@ -17,5 +17,8 @@ system:
       @UUID[Compendium.pf1.spells.8ai7fslz4zu8xe9s]{Magic Jar} or possession),
       you remain in complete control of your body and the body of your possessed
       target.</p>
+  sources:
+    - id: PZO9471
+      pages: '19'
   subType: classFeat
 type: feat

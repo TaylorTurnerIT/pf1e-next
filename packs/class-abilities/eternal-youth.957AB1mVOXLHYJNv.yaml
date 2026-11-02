@@ -15,6 +15,9 @@ system:
       forward he takes no penalty to his physical ability scores from advanced
       age. If the alchemist is already taking such penalties, they are removed
       at this time.</p>
+  sources:
+    - id: PZO1115
+      pages: '31'
   subType: classFeat
   tags:
     - Alchemist Discovery

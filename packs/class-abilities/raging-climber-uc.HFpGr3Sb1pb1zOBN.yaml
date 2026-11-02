@@ -16,6 +16,9 @@ system:
       taking into account her fast movement class feature. She can’t use this
       climb speed to climb any surface with a DC higher than 20. She also gains
       a +8 enhancement bonus on Climb checks.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

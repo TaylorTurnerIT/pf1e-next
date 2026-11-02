@@ -16,5 +16,8 @@ system:
       @UUID[Compendium.pf1.spells.ijwcwnt3oatnfghq]{Prismatic Wall} and
       @UUID[Compendium.pf1.spells.mb819hvwpk0zmw53]{Prismatic Spray}, each once
       per day with a caster level equal to her shaman level.</p>
+  sources:
+    - id: PZO1129
+      pages: '41'
   subType: classFeat
 type: feat

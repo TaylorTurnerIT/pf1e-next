@@ -24,5 +24,8 @@ system:
       illusion, it gains the shaken condition until your bloodrage ends, or
       until it leaves the area of effect. This is an illusion (glamer) and fear
       effect.</p>
+  sources:
+    - id: PZO9490
+      pages: '7'
   subType: classFeat
 type: feat

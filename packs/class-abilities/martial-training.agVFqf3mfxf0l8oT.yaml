@@ -20,5 +20,8 @@ system:
       Fist} and a monk’s robe). This ability does not automatically grant feats
       normally granted to fighters and monks based on class level, namely
       @UUID[Compendium.pf1.feats.GsjouI6B8X7BA5wN]{Stunning Fist}.</p>
+  sources:
+    - id: PZO1129
+      pages: '23'
   subType: classFeat
 type: feat

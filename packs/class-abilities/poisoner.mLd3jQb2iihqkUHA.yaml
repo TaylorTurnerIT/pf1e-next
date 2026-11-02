@@ -22,5 +22,8 @@ system:
 
       <p>The vigilante can maintain only 1 dose of synthesized poison for every
       5 doses of that poison in his possession.</p>
+  sources:
+    - id: PZO9484
+      pages: '16'
   subType: classFeat
 type: feat

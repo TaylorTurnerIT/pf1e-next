@@ -16,5 +16,8 @@ system:
       bloodrager level always provoke attacks of opportunity within your
       threatened area, even when casting defensively. You have this ability
       constantly, even while not bloodraging.</p>
+  sources:
+    - id: PZO1129
+      pages: '18'
   subType: classFeat
 type: feat

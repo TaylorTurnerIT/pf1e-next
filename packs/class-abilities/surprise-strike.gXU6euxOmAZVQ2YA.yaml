@@ -17,5 +17,8 @@ system:
       her Dexterity bonus to AC, he gains a +1 bonus on his attack roll.</p>
 
       <p>This bonus increases to +2 at 8th level and to +3 at 16th level.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

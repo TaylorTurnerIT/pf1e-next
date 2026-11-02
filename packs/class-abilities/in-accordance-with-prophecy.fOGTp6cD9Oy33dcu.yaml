@@ -35,6 +35,9 @@ system:
       Spell} feat, even if you do not have that feat. At 12th level, the chance
       that the spell fizzles is reduced to 15% (1–15 on a d%). At 16th level,
       the chance is reduced to 10% (1–10 on a d%).</p>
+  sources:
+    - id: PZO9488
+      pages: '10'
   subType: classFeat
   tag: inAccordanceWithProphecy
   uses:

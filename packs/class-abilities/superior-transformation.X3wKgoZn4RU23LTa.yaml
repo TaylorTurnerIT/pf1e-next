@@ -19,5 +19,8 @@ system:
       normal effects of the spell, you can choose to gain a fly speed of 60 feet
       (average maneuverability), a swim speed of 60 feet, or an increase to your
       base land speed of 30 feet.</p>
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
 type: feat

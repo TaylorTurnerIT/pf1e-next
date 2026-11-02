@@ -49,6 +49,9 @@ system:
       @UUID[Compendium.pf1.spells.pwueht12qqo0268e]{Divination} once per day.
       She can spend a full hour casting the spell in place of providing the
       usual material components.</p>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
   tag: prophecy
   tags:

@@ -23,5 +23,8 @@ system:
       @UUID[Compendium.pf1.spells.ojwg1ki98tq8xyh9]{Dimension Door}. You may use
       the ability to switch places once per day at 9th level, plus one
       additional time per day at 17th level and 20th level.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
 type: feat

@@ -41,6 +41,9 @@ system:
 
       <p>You may use undo artifice a number of times per day equal to your
       Charisma modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '51'
   subType: classFeat
   tag: undoArtifice
   tags:

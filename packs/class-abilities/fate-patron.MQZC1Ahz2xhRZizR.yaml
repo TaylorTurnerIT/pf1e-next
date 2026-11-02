@@ -36,5 +36,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.nnj51dwfkwd15ngj]{Wish}</li>
 
       </ul>
+  sources:
+    - id: PZO9072
+      pages: '75'
   subType: classFeat
 type: feat

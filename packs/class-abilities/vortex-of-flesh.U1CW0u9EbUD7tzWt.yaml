@@ -49,6 +49,9 @@ system:
       10 + half your <em>sorcerer</em> level + your <em>Charisma</em> modifier)
       for half damage. At 17th level, you can use this ability twice per day. At
       20th level, you can use this ability three times per day.</p>
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
   tag: vortexOfFlesh
   uses:

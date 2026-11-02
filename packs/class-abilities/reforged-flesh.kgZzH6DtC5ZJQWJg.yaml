@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 20th level, you become immune to fire damage and gain <em>DR</em>
       10/<em>adamantine</em> and magic.</p>
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

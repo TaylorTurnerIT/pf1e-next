@@ -54,5 +54,8 @@ system:
       instead.</p>
 
       <p>Foes with more Hit Dice than the eidolon are immune to this effect.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

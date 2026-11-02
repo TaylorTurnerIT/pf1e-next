@@ -26,5 +26,10 @@ system:
       Madness}</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '27'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

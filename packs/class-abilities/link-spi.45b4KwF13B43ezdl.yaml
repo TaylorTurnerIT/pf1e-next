@@ -25,5 +25,8 @@ system:
       case of a conflict, the items worn by the spiritualist remain active, and
       those worn by the phantom become dormant. The phantom must possess the
       appropriate appendages to utilize a magic item.</p>
+  sources:
+    - id: PZO1132
+      pages: '79'
   subType: classFeat
 type: feat

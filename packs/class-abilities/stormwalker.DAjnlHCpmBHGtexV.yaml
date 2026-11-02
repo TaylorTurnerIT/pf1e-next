@@ -20,5 +20,8 @@ system:
 
       <p>At 10th level, the shaman can see twice as far as normal through
       environmental effects, whether or not they are magical in nature.</p>
+  sources:
+    - id: PZO1129
+      pages: '44'
   subType: classFeat
 type: feat

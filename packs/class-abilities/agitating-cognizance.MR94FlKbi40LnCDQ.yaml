@@ -15,5 +15,8 @@ system:
       <p>Whenever you are not maintaining an altered form via metamorphosis
       (including the 24 hours normally required to assume a new form), your
       maximum number of points in your phrenic pool increases by 1.</p>
+  sources:
+    - id: PZO1138
+      pages: '168'
   subType: classFeat
 type: feat

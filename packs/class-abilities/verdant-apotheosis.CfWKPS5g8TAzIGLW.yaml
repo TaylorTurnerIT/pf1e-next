@@ -16,5 +16,8 @@ system:
       bloodraging, you gain tremorsense out to 30 feet. In addition, you gain
       immunity to paralysis, poison, sleep, and stunning effects, even while you
       are not bloodraging.</p>
+  sources:
+    - id: PZO1140
+      pages: '17'
   subType: classFeat
 type: feat

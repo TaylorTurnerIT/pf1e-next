@@ -52,5 +52,8 @@ system:
       a time. This is a mind-affecting curse effect.</p>
 
       <p>You must be at least 5th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: 56-57
   subType: classFeat
 type: feat

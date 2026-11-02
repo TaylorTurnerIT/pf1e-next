@@ -32,6 +32,9 @@ system:
       on all d6s, 4-1/2 on all d8s, 5-1/2 on all d10s, and 6-1/2 on all d12s.
       For example, if a 3rd-level arcanist used this exploit and cast burning
       hands, the spell would deal a total of 7 points of damage.</p>
+  sources:
+    - id: PZO9492
+      pages: '8'
   subType: classFeat
   tags:
     - Arcanist Exploit

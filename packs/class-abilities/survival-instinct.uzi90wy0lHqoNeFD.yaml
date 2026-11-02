@@ -17,5 +17,8 @@ system:
       Constitution score to determine the negative hit point total at which you
       die, and as a bonus on Constitution checks to become stable or regain
       consciousness.</p>
+  sources:
+    - id: PZO1140
+      pages: '92'
   subType: classFeat
 type: feat

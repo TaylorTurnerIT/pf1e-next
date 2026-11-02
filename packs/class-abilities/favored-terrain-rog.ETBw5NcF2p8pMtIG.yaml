@@ -24,6 +24,9 @@ system:
       level + 5 for purposes of improving the bonuses from this favored terrain
       and gaining new favored terrains. A character must be at least 5th level
       to select this talent.</p>
+  sources:
+    - id: PZO9456
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

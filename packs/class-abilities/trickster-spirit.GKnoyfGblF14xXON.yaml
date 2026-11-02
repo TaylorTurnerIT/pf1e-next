@@ -38,5 +38,8 @@ system:
       identity, and you break this taboo when anyone pierces your disguise, even
       your own allies; you can never tell the truth; you can never pass up a
       more lucrative offer, even if it causes you to switch sides.</p>
+  sources:
+    - id: PZO1132
+      pages: '36'
   subType: classFeat
 type: feat

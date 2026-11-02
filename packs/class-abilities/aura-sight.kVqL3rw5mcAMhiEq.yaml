@@ -31,5 +31,8 @@ system:
       as a standard action. This functions as the
       @UUID[Compendium.pf1.spells.isrnyw9biluqoo80]{Aura Sight} spell with a
       duration of 1 round.</p>
+  sources:
+    - id: PZO1132
+      pages: '49'
   subType: classFeat
 type: feat

@@ -15,6 +15,9 @@ system:
     value: >-
       <p>When raging, the barbarian adds her level as an enhancement bonus to
       Fly checks.</p>
+  sources:
+    - id: PZO1140
+      pages: '36'
   subType: classFeat
   tags:
     - Rage Power

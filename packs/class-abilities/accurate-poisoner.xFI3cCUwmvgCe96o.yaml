@@ -21,6 +21,9 @@ system:
       increases by 2 (for example, large scorpion venom lasts for 8 rounds
       instead of 6 rounds, and drow poison lasts for 4 minutes instead of 2
       minutes).</p>
+  sources:
+    - id: PZO9487
+      pages: '13'
   subType: classFeat
   tags:
     - Rogue Talent

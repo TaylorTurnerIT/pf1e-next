@@ -52,5 +52,8 @@ system:
       <li>@UUID[Compendium.pf1.spells.be88e90guqbi1q1z]{Fear} (16th)</li>
 
       </ul>
+  sources:
+    - id: PZO9451
+      pages: '9'
   subType: classFeat
 type: feat

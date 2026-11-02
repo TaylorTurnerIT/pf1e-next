@@ -15,5 +15,8 @@ system:
       <p>If your painful reminder deals at least 5 points of damage, you regain
       1 point in your phrenic pool. The maximum number of points you can regain
       in this way per day is equal to your Wisdom modifier.</p>
+  sources:
+    - id: PZO1132
+      pages: '67'
   subType: classFeat
 type: feat

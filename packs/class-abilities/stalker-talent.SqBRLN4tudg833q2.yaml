@@ -19,6 +19,9 @@ system:
       determining the effects of her vigilante talent, which means, among other
       things, that she can’t apply any of the vigilante talents marked with an
       asterisk (*) to her sneak attacks.</p>
+  sources:
+    - id: PZO1134
+      pages: '44'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

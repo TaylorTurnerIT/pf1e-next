@@ -48,6 +48,9 @@ system:
       oracle level.</p>
 
       <p>You must be at least 7th level to choose this revelation.</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tag: magmaForm
   tags:

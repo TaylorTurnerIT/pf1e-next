@@ -17,5 +17,8 @@ system:
       language. You can speak to, and understand the speech of, any creature
       that understands at least one spoken language. The save DCs of
       language-dependent spells you cast increase by +1.</p>
+  sources:
+    - id: PZO1117
+      pages: '67'
   subType: classFeat
 type: feat

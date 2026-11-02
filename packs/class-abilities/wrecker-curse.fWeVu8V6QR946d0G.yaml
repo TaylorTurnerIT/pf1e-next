@@ -34,6 +34,9 @@ system:
       having the weapon collapse into dust immediately after striking you
       (magical weapons receive an additional saving throw against this
       effect).</p>
+  sources:
+    - id: PZO9423
+      pages: '26'
   subType: classFeat
   tags:
     - Curse

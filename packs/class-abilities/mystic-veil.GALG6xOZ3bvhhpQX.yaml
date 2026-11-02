@@ -22,6 +22,9 @@ system:
       disbelieve the illusion is equal to 11 + the slayer’s Intelligence
       modifier.</p><p>The slayer must have an Intelligence score of at least 11
       to select this talent.</p>
+  sources:
+    - id: PZO9493
+      pages: '18'
   subType: classFeat
   tags:
     - Slayer Talent

@@ -56,5 +56,8 @@ system:
       </tbody>
 
       </table>
+  sources:
+    - id: PZO1132
+      pages: '65'
   subType: classFeat
 type: feat

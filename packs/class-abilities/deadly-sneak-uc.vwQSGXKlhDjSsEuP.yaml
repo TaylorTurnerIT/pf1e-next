@@ -19,6 +19,9 @@ system:
 
       <p>A rogue must have the powerful sneak talent before selecting this
       talent.</p>
+  sources:
+    - id: PZO1131
+      pages: '23'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

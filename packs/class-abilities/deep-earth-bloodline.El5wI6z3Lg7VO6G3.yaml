@@ -72,5 +72,8 @@ system:
 
       <p><b>Bloodline Arcana:</b> Whenever you and the target of your spell are
       both underground, increase the spell’s save DC by +1.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
 type: feat

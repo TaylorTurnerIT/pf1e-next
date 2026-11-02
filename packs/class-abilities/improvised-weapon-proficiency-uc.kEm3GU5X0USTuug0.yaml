@@ -26,5 +26,8 @@ system:
 
       <p>By spending 1 ki point, the monk can fight with a broken weapon without
       taking any penalties on attack rolls or damage rolls for 1 round.</p>
+  sources:
+    - id: PZO9473
+      pages: '31'
   subType: classFeat
 type: feat

@@ -19,6 +19,9 @@ system:
 
       <p>The character must have the vanishing trick ninja trick before
       selecting this ninja trick.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick, Master

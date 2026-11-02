@@ -41,5 +41,8 @@ system:
 
       <p>This ability does not work on personal-range or instantaneous- or
       permanent-duration spells.</p>
+  sources:
+    - id: PZO1132
+      pages: '37'
   subType: classFeat
 type: feat

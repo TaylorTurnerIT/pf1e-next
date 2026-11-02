@@ -20,6 +20,9 @@ system:
       <p>The barbarian must have the bloody bite rage power and either the
       animal fury rage power or a natural bite attack before selecting this
       power. Activating this ability consumes 1 round of rage.</p>
+  sources:
+    - id: PZO9464
+      pages: '25'
   subType: classFeat
   tags:
     - Rage Power

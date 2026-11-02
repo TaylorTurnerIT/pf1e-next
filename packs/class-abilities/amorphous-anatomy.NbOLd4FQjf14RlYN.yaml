@@ -28,5 +28,8 @@ system:
       parts.</p>
   dr:
     - formula: '5'
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
 type: feat

@@ -45,6 +45,9 @@ system:
       <li>@UUID[Compendium.pf1.spells.ltda70etgwje43x6]{Tsunami} (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: 52-53
   subType: classFeat
   tags:
     - Waves Mystery

@@ -17,6 +17,9 @@ system:
 
       <p>A barbarian must have the reckless stance rage power to select this
       rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

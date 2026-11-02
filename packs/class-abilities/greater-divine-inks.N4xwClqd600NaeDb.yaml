@@ -18,6 +18,9 @@ system:
 
       <p>The alchemist must be at least 6th level and must have the divine inks
       and improved divine inks discoveries before selecting this discovery.</p>
+  sources:
+    - id: PZO9495
+      pages: '25'
   subType: classFeat
   tags:
     - Alchemist Discovery

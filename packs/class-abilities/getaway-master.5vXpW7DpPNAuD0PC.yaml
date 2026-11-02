@@ -17,6 +17,9 @@ system:
       <p>A character with this talent gains a +10 bonus on all drive checks. The
       rogue must have the getaway artist rogue talent before choosing this
       talent.</p>
+  sources:
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

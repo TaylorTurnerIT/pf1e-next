@@ -36,5 +36,8 @@ system:
       <p>At 19th level, it increases to DR 6/—.</p>
 
       <p>A monk must be at least 12th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '16'
   subType: classFeat
 type: feat

@@ -15,6 +15,9 @@ system:
       <p>The powers of whimsy infuse your comedy with the ability to awe and
       befuddle. You can use your total Perform (comedy) bonus in place of your
       Bluff and Intimidate bonuses.</p>
+  sources:
+    - id: PZO9480
+      pages: '11'
   subType: classFeat
   tags:
     - Revelation

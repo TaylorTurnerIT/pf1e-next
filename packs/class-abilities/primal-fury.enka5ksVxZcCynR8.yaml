@@ -39,6 +39,9 @@ system:
 
       <p>You cannot enter a new primal fury while fatigued or exhausted. If you
       fall unconscious, your primal fury immediately ends.</p>
+  sources:
+    - id: PZO1140
+      pages: '93'
   subType: classFeat
   tag: primalFury
   uses:

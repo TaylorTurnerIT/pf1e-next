@@ -28,6 +28,9 @@ system:
       target dies. This is a death attack. Performing this deed does not allow
       the gunslinger to regain grit from confirming a critical hit or making a
       killing blow.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
   tags:
     - Gunslinger Deed

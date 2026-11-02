@@ -17,5 +17,8 @@ system:
       @UUID[Compendium.pf1.spells.5icj4nasrlgqojqm]{Form of the Dragon II}, but
       with average or good maneuverability, as you would gain from the dragon
       wings bloodrage power above).</p>
+  sources:
+    - id: PZO1129
+      pages: '20'
   subType: classFeat
 type: feat

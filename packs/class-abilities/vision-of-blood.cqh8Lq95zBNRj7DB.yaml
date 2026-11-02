@@ -17,5 +17,8 @@ system:
       weapon, or an unarmed strike. The attack’s target must succeed at a Will
       saving throw or be stunned for 1 round. If the triggering attack was a
       critical hit, the target doesn’t get a saving throw.</p>
+  sources:
+    - id: PZO1132
+      pages: '44'
   subType: classFeat
 type: feat

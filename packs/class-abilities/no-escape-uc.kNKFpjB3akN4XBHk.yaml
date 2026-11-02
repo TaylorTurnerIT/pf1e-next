@@ -29,6 +29,9 @@ system:
       action to move away from her. She must end her movement adjacent to the
       enemy that used the withdraw action. The barbarian provokes attacks of
       opportunity as normal during this movement.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

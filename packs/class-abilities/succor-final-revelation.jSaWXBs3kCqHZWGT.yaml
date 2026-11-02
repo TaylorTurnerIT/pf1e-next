@@ -19,6 +19,9 @@ system:
       not need to have these feats to use this ability, and you can use this
       ability any number of times per day on any spell that can be affected by
       the listed metamagic feats.</p>
+  sources:
+    - id: PZO9475
+      pages: '21'
   subType: classFeat
   tags:
     - Revelation

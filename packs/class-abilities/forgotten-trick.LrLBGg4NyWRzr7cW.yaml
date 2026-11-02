@@ -22,6 +22,9 @@ system:
       <p>She must pay any ki costs associated with the trick as normal. Using
       this ability expends 2 ki point from her ki pool, plus the ki cost of the
       trick she chooses.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

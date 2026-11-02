@@ -17,6 +17,9 @@ system:
 
       <p>The magus must be at least 6th level and must have levels in a class
       that grants him a ki pool before selecting this arcana.</p>
+  sources:
+    - id: PZO9440
+      pages: '4'
   subType: classFeat
   tags:
     - Magus Arcana

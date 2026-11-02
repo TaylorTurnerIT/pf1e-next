@@ -21,5 +21,8 @@ system:
       <p>At 16th level, you apply your morale bonus on Will saving throws while
       bloodraging to Fortitude and Reflex saving throws against spells and
       spell-like abilities.</p>
+  sources:
+    - id: PZO9485
+      pages: '27'
   subType: classFeat
 type: feat

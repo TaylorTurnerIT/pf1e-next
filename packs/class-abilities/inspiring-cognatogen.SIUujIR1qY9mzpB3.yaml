@@ -39,6 +39,9 @@ system:
       takes 2 points of ability damage to Strength and Dexterity. The infuse
       mutagen discovery and the persistent mutagen class ability apply to an
       inspiring cognatogen.</p>
+  sources:
+    - id: PZO1129
+      pages: '75'
   subType: classFeat
   tags:
     - Alchemist Discovery

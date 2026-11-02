@@ -27,5 +27,8 @@ system:
       concentration, you can maintain concentration on that spell as a swift
       action. In addition, you can cast other psychic spells while concentrating
       on that spell.</p>
+  sources:
+    - id: PZO9476
+      pages: '16'
   subType: classFeat
 type: feat

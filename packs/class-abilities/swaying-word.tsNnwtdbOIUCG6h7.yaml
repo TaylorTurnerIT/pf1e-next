@@ -35,6 +35,9 @@ system:
       Will save, he is affected by
       @UUID[Compendium.pf1.spells.q070n0zoq3zojpas]{Dominate Person}, except the
       duration is only 1 minute.</p>
+  sources:
+    - id: PZO1117
+      pages: '41'
   subType: classFeat
   tag: swayingWord
   uses:

@@ -36,6 +36,9 @@ system:
       triggered this way does not cause the eldritch scar to fade.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tag: eldritchScar
   tags:

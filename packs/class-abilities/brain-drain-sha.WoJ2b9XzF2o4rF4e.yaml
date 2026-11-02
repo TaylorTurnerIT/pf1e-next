@@ -54,5 +54,8 @@ system:
 
       <p>Once she successfully affects a creature, she cannot use this hex on
       that creature again for 24 hours.</p>
+  sources:
+    - id: PZO9297
+      pages: '16'
   subType: classFeat
 type: feat

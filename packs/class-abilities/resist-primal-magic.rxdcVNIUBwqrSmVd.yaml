@@ -25,6 +25,9 @@ system:
       arcanist can spend 1 point from her arcane reservoir as part of the
       casting to gain a bonus equal to half her arcanist level on Spellcraft
       checks to avoid triggering a primal magic effect.</p>
+  sources:
+    - id: PZO9495
+      pages: '20'
   subType: classFeat
   tags:
     - Arcanist Exploit

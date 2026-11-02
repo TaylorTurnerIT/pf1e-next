@@ -17,5 +17,8 @@ system:
       @UUID[Compendium.pf1.spells.mxqi375ya2rka7cp]{True Resurrection}, after 1
       minute. This ability can be used only once every 24 hours, and if you are
       slain again within this period, your death is permanent.</p>
+  sources:
+    - id: PZO9495
+      pages: '24'
   subType: classFeat
 type: feat

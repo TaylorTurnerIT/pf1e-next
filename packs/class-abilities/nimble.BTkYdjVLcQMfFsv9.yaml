@@ -23,5 +23,8 @@ system:
       Dexterity bonus to AC also causes the gunslinger to lose this dodge bonus.
       This bonus increases by +1 for every four levels beyond 2nd level (to a
       maximum of +5 at 20th level).</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
 type: feat

@@ -17,5 +17,8 @@ system:
       melee attacks affect incorporeal creatures as if it had the ghost touch
       weapon property. The eidolon's melee attacks deal only half damage to
       corporeal creatures.</p>
+  sources:
+    - id: PZO1121
+      pages: '111'
   subType: classFeat
 type: feat

@@ -20,5 +20,8 @@ system:
       gleaned from him or those he directly delivered the message to by
       divinations unless the caster succeeds at a caster level check (DC = 15 +
       the vigilante’s level).</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
 type: feat

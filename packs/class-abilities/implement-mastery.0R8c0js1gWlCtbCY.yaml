@@ -26,5 +26,8 @@ system:
       <p>The hardness of each of the occultist’s implements of the mastered
       school increases by an additional 20 as long as the item has at least 1
       point of mental focus stored within.</p>
+  sources:
+    - id: PZO1132
+      pages: '50'
   subType: classFeat
 type: feat

@@ -26,6 +26,9 @@ system:
       The event occurs at a location of the arcanist’s choosing within a 20-foot
       radius. This radius expands by 5 feet for every 2 arcanist levels she
       has.</p>
+  sources:
+    - id: PZO9495
+      pages: '20'
   subType: classFeat
   tags:
     - Arcanist Exploit

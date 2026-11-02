@@ -21,5 +21,8 @@ system:
       arcane (though not for the purpose of fulfilling prerequisites), and thus
       you must provide verbal and somatic components instead of thought and
       emotion components.</p>
+  sources:
+    - id: PZO1132
+      pages: '34'
   subType: classFeat
 type: feat

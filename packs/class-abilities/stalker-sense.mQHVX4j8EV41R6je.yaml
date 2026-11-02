@@ -19,5 +19,8 @@ system:
       improved uncanny dodge.</p>
 
       <p>Only a stalker can select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

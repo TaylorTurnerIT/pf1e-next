@@ -19,5 +19,8 @@ system:
       mesmerist’s Charisma bonus, whichever results in a higher modifier.</p>
 
       <p>The mesmerist can’t implant this trick on himself.</p>
+  sources:
+    - id: PZO1132
+      pages: '41'
   subType: classFeat
 type: feat

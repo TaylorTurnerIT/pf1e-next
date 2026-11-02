@@ -20,5 +20,8 @@ system:
       twisting fear are too winded even to scream as they flee in terror.</p>
 
       <p>Only a stalker vigilante can select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

@@ -39,6 +39,9 @@ system:
       <p>At 11th level, the range of your rift reach increases to 20 feet.</p>
 
       <p>At 15th level, your range increases to 30 feet.</p>
+  sources:
+    - id: PZO9473
+      pages: '23'
   subType: classFeat
   tag: riftReach
   uses:

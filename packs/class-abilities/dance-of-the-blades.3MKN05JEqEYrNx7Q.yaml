@@ -30,6 +30,9 @@ system:
       chance while the shield is active.</p>
 
       <p>You must be wielding a metal weapon to use this ability.</p>
+  sources:
+    - id: PZO1117
+      pages: '55'
   subType: classFeat
   tags:
     - Revelation

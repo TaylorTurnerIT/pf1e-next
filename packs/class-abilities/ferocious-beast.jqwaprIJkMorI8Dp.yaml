@@ -18,6 +18,9 @@ system:
       though the barbarian must spend 1 additional round of rage per round if
       her companion begins or ends its turn adjacent to her, and 2 additional
       rounds of rage per round if not.</p>
+  sources:
+    - id: PZO9429
+      pages: '7'
   subType: classFeat
   tags:
     - Rage Power

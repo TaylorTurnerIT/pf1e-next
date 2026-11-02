@@ -16,5 +16,8 @@ system:
       casts a spell defensively, that enemy provokes an attack of opportunity
       from the magus after the spell is complete. This attack of opportunity
       cannot disrupt the spell.</p>
+  sources:
+    - id: PZO1117
+      pages: '13'
   subType: classFeat
 type: feat

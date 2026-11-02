@@ -20,5 +20,8 @@ system:
       overcoming damage resistance. At 8th level, the damage increases to 1d8
       points (1d6 if you are Small). At 12th level, these claws become flaming
       weapons, which deal an additional 1d6 points of fire damage on a hit.</p>
+  sources:
+    - id: PZO1129
+      pages: '18'
   subType: classFeat
 type: feat

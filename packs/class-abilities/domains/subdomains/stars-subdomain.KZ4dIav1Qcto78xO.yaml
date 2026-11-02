@@ -25,5 +25,8 @@ system:
       <li>9th - @UUID[Compendium.pf1.spells.xhzme0v6tjq95fg6]{Meteor Swarm}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

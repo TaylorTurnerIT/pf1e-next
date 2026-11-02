@@ -62,6 +62,9 @@ system:
       total conditions or types of effects to grant a circumstance bonus against
       each time she uses the major ameliorating hex.</p><p>Once a creature has
       benefited from this hex, it cannot benefit from it again for 24 hours.</p>
+  sources:
+    - id: PZO9475
+      pages: '17'
   subType: classFeat
   tags:
     - Major Hex

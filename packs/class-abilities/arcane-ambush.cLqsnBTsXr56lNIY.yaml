@@ -30,5 +30,8 @@ system:
       levels you possess (to a maximum of five allies at 20th level). The allies
       must be within 30 feet of you and you must have line of effect to each
       affected ally.</p>
+  sources:
+    - id: PZO1121
+      pages: '134'
   subType: classFeat
 type: feat

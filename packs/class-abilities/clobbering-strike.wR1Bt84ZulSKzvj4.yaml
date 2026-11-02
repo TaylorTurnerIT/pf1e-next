@@ -32,6 +32,9 @@ system:
       as a swift action. You do not provoke an attack of opportunity as normal
       for this trip attempt. You cannot be tripped in return when using this
       ability.</p>
+  sources:
+    - id: PZO1115
+      pages: '51'
   subType: classFeat
   tags:
     - Revelation

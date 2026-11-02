@@ -22,5 +22,8 @@ system:
       forms, such as a
       @UUID[Compendium.pf1.races.Item.GAoJIy6ycj3OovQT]{kitsune}, can alter each
       of his forms using this talent.</p>
+  sources:
+    - id: PZO9496
+      pages: '7'
   subType: classFeat
 type: feat

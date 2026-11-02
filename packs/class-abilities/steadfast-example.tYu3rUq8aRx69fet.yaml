@@ -36,5 +36,8 @@ system:
       <p>The shaman can have only one creature under the effect of this hex at a
       time, and a creature affected by this hex cannot be affected by it again
       for 24 hours.</p>
+  sources:
+    - id: PZO9494
+      pages: '25'
   subType: classFeat
 type: feat

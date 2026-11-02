@@ -31,6 +31,9 @@ system:
       list of 5th-level oracle spells known.</p>
 
       <p>At 15th level, you are immune to death effects.</p>
+  sources:
+    - id: PZO9297
+      pages: '14'
   subType: classFeat
   tags:
     - Curse

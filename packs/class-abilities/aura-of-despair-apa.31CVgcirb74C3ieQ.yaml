@@ -18,5 +18,8 @@ system:
 
       <p>This ability functions only while the antipaladin is conscious, not if
       he is <em>unconscious</em> or <em>dead</em>.</p>
+  sources:
+    - id: PZO1115
+      pages: '121'
   subType: classFeat
 type: feat

@@ -27,6 +27,11 @@ system:
     value: >-
       <p>A character with this talent can use Bluff or Diplomacy in place of
       Intimidate to force an opponent to act friendly toward her.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

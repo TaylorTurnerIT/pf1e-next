@@ -18,6 +18,9 @@ system:
       character cannot imbue cards with additional power unless she has the
       Arcane Strike feat. This talent otherwise functions as the Deadly Dealer
       feat.</p>
+  sources:
+    - id: PZO9446
+      pages: '20'
   subType: classFeat
   tags:
     - Rogue Talent

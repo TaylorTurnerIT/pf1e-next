@@ -15,6 +15,9 @@ system:
       <p>Instead of encyclopedic knowledge, you learn most of your information
       through tales, songs, and poems. You may use your Charisma modifier
       instead of your Intelligence modifier on all Knowledge checks.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tags:
     - Revelation

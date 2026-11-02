@@ -17,5 +17,8 @@ system:
       anyway when she performs that maneuver. If she does so and takes damage
       from the attack of opportunity, the ninja adds the damage as a bonus on
       her attack roll instead of as a penalty.</p>
+  sources:
+    - id: PZO9443
+      pages: '18'
   subType: classFeat
 type: feat

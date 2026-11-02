@@ -36,6 +36,9 @@ system:
 
       <p>An alchemist must be at least 12th level before he can select this
       discovery.</p>
+  sources:
+    - id: PZO9478
+      pages: '17'
   subType: classFeat
   tags:
     - Alchemist Discovery

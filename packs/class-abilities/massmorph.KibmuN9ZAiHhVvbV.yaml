@@ -38,5 +38,8 @@ system:
       @UUID[Compendium.pf1.spells.ik4riccm7tozdwox]{Plant Shape II} at 20th
       level. You can transform non-plant creatures using this power once per
       day.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
 type: feat

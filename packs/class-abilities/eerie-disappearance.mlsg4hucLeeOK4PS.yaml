@@ -25,6 +25,9 @@ system:
       during her movement and are unaware of her current location. She rolls the
       Intimidate check only once and compares her result to the DC for each
       opponent. The rogue must be at least 6th level to select this talent.</p>
+  sources:
+    - id: PZO9460
+      pages: '26'
   subType: classFeat
   tags:
     - Rogue Talent

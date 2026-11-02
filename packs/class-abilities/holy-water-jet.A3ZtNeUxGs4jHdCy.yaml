@@ -46,6 +46,9 @@ system:
       beyond 1st (to a maximum of 10d8 at 19th level) to each target in the line
       that would normally take damage from holy water. Creatures in the area of
       effect can attempt a Reflex saving throw to halve the damage.</p>
+  sources:
+    - id: PZO9492
+      pages: '8'
   subType: classFeat
   tags:
     - Arcanist Exploit

@@ -43,6 +43,9 @@ system:
       <p>At 16th level, you can use this ability twice per day.</p>
 
       <p>At 20th level, you can use this ability three times per day.</p>
+  sources:
+    - id: PZO1129
+      pages: '20'
   subType: classFeat
   tag: breathWeaponBlo
   uses:

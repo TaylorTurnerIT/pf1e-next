@@ -21,5 +21,8 @@ system:
 
       <p>This evolution can be selected more than once, up to the number of tail
       evolutions the eidolon possesses.</p>
+  sources:
+    - id: PZO1131
+      pages: '36'
   subType: classFeat
 type: feat

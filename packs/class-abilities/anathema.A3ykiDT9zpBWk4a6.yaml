@@ -30,6 +30,9 @@ system:
       undead’s immunity to effects that require a Fortitude save), the value of
       the chosen ability is lowered by 5 (minimum 0) for 1 round per
       investigator level.</p>
+  sources:
+    - id: PZO9487
+      pages: '15'
   subType: classFeat
   tags:
     - Investigator Talent

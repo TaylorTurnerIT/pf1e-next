@@ -21,6 +21,9 @@ system:
       arcanist does not gain more than one such use of energy per round, and she
       cannot store more than one use of this energy at a time. The arcanist must
       have the energy shield exploit to select this exploit.</p>
+  sources:
+    - id: PZO1129
+      pages: '13'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

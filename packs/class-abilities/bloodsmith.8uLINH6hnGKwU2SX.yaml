@@ -20,5 +20,8 @@ system:
       The caster level of this effect is equal to your bloodrager level, and its
       effects end when your bloodrage ends or when you no longer wear or wield
       the weapon, shield, or armor.</p>
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

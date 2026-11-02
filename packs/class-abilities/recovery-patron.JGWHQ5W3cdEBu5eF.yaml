@@ -38,5 +38,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.klcvk9ct1l7mhjwp]{Heal, Mass}</li>
 
       </ul>
+  sources:
+    - id: PZO9475
+      pages: '16'
   subType: classFeat
 type: feat

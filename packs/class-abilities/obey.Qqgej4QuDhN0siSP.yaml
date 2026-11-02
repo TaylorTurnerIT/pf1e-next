@@ -40,5 +40,8 @@ system:
       within 30 feet and capable of understanding your order. The target can
       attempt a Will save to negate this effect. If the creature is the same
       creature type as you, it takes a –2 penalty on this saving throw.</p>
+  sources:
+    - id: PZO1132
+      pages: '54'
   subType: classFeat
 type: feat

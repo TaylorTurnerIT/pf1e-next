@@ -21,5 +21,8 @@ system:
 
       <p>The bonus to AC increases by 1 for every 5 levels the mesmerist
       possesses. This is a mind-affecting compulsion effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '41'
   subType: classFeat
 type: feat

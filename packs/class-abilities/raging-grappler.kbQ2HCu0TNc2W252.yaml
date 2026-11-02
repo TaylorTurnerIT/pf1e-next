@@ -21,6 +21,9 @@ system:
       maneuver check to maintain a grapple, she can choose to give herself, the
       target of her grapple, or both the prone condition as a free action while
       continuing to maintain the grapple.</p>
+  sources:
+    - id: PZO9448
+      pages: '7'
   subType: classFeat
   tags:
     - Rage Power

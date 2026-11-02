@@ -17,6 +17,9 @@ system:
       10/— against nonlethal damage.</p><p>A greater blood rage power can be
       taken only by a barbarian of 10th level or higher who already has the
       middle blood rage power.</p>
+  sources:
+    - id: PZO1129
+      pages: '80'
   subType: classFeat
   tags:
     - Rage Power

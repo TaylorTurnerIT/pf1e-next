@@ -25,5 +25,8 @@ system:
 
       <p>At 10th, 15th, and 20th levels, she chooses an additional skill and
       gains skill unlock powers for that skill as well.</p>
+  sources:
+    - id: PZO1131
+      pages: '23'
   subType: classFeat
 type: feat

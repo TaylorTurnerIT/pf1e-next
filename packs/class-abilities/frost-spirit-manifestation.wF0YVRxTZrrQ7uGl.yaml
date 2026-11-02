@@ -29,5 +29,8 @@ system:
       </ul>
 
       <p>She doesn’t need to have these feats to use this ability.</p>
+  sources:
+    - id: PZO9495
+      pages: '11'
   subType: classFeat
 type: feat

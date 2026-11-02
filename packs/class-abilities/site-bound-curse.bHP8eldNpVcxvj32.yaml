@@ -26,6 +26,9 @@ system:
       1.</p>
 
       <p>At 15th level, you can move up to 1 mile from your bonded site.</p>
+  sources:
+    - id: PZO9283
+      pages: '35'
   subType: classFeat
   tags:
     - Curse

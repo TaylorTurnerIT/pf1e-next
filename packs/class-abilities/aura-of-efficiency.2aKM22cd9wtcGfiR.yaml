@@ -40,6 +40,9 @@ system:
 
       <p>This power replaces the Dancing Weapon power of the Artifice
       Domain.</p>
+  sources:
+    - id: PZO9460
+      pages: '19'
   subType: classFeat
   tag: auraOfEfficiency
   uses:

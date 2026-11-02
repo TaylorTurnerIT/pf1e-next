@@ -17,6 +17,11 @@ system:
       respective <a
       href="https://www.aonprd.com/UMR.aspx?ItemName=Plant%20Traits">plant
       traits</a>.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9494
+      pages: '17'
   subType: classFeat
   tags:
     - Hex

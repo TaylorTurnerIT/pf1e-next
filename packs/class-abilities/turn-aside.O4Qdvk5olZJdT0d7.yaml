@@ -16,5 +16,8 @@ system:
       ranged attacks. At 5th level, you gain Deflect Arrows as a bonus feat. You
       can expend 1 point from your phrenic pool as an immediate action to gain a
       +4 deflection bonus against a single ranged attack.</p>
+  sources:
+    - id: PZO9473
+      pages: '23'
   subType: classFeat
 type: feat

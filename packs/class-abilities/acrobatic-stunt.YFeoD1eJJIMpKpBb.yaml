@@ -35,6 +35,9 @@ system:
       character may use this ability one additional time per day for every 5
       class levels she possesses. A rogue must be trained in Acrobatics to
       select this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tag: acrobaticStunt
   tags:

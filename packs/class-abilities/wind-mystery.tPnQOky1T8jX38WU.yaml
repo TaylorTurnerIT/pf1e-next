@@ -48,6 +48,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: 53-54
   subType: classFeat
   tags:
     - Wind Mystery

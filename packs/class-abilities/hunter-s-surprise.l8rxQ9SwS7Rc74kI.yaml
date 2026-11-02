@@ -28,6 +28,9 @@ system:
       she is adjacent to as her prey. Until the end of her next turn, she can
       add her sneak attack damage to all attacks made against her prey, even if
       she is not flanking it or it is not flat-footed.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tag: huntersSurprise
   tags:

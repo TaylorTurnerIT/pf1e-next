@@ -13,5 +13,8 @@ system:
     value: >-
       <p>The target of the hypnotic stare treats all enemies beyond 30 feet
       (except the mesmerist) as having concealment (20% miss chance).</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

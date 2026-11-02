@@ -18,5 +18,8 @@ system:
       raven (Pathfinder RPG Bestiary 133).</p>
 
       <p>This is a polymorph effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

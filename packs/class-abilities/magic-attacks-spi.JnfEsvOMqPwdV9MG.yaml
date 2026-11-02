@@ -20,5 +20,8 @@ system:
       <p>If the spiritualist is 10th level or higher, all of the phantom’s
       weapons are treated as the alignment of the phantom for the purpose of
       overcoming damage reduction.</p>
+  sources:
+    - id: PZO1132
+      pages: '79'
   subType: classFeat
 type: feat

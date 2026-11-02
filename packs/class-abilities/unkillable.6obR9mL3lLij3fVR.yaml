@@ -28,5 +28,8 @@ system:
       take a full round’s worth of actions.</p>
 
       <p>Only an avenger vigilante can select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '16'
   subType: classFeat
 type: feat

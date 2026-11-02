@@ -15,6 +15,9 @@ system:
       <p>The magus gains a familiar, using his magus level as his effective
       wizard level. This familiar follows the rules for familiars presented in
       the arcane bond wizard class feature.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tags:
     - Magus Arcana

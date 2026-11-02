@@ -27,6 +27,9 @@ system:
       action. The magus can use this ability once per day.</p>
 
       <p>The magus must be at least 12th level before selecting this arcana.</p>
+  sources:
+    - id: PZO1117
+      pages: '11'
   subType: classFeat
   tag: criticalStrike
   tags:

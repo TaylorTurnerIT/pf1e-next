@@ -37,6 +37,9 @@ system:
       is a mind-affecting effect. These rounds need not be consecutive.</p>
 
       <p>This power replaces the Chaos Blade power of the Chaos Domain.</p>
+  sources:
+    - id: PZO9460
+      pages: '19'
   subType: classFeat
   tag: auraOfBedlam
   uses:

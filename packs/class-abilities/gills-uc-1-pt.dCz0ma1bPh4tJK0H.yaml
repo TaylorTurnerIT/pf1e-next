@@ -12,5 +12,8 @@ system:
       - Eidolon (Unchained)
   description:
     value: <p>The eidolon has gills and can breathe underwater indefinitely.</p>
+  sources:
+    - id: PZO1131
+      pages: '35'
   subType: classFeat
 type: feat

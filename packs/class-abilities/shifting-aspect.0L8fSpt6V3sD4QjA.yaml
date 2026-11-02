@@ -17,5 +17,8 @@ system:
       feat while bloodraging. As part of the action to enter a bloodrage, you
       can choose any one of the four manifestations to affect you for the
       duration of your bloodrage.</p>
+  sources:
+    - id: PZO9480
+      pages: '20'
   subType: classFeat
 type: feat

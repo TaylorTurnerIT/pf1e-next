@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Often it is hard to tell heretics from the
       faithful. You use duplicity, stealth, and the heretics' own arguments to
       root them out and bring them to justice.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
 type: feat

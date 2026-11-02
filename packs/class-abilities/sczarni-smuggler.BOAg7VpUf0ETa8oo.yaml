@@ -25,6 +25,9 @@ system:
       Diplomacy checks to offer bribes. In addition, the rogue automatically
       gains an extra advantage at the start of a pursuit (Ultimate Intrigue 142)
       in an urban environment.</p>
+  sources:
+    - id: PZO9292
+      pages: '32'
   subType: classFeat
   tags:
     - Rogue Talent

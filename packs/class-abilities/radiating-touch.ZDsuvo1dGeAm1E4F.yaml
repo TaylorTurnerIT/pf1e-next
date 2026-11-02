@@ -39,6 +39,9 @@ system:
       your Wisdom modifier.</p>
 
       <p>This power replaces the Acid Dart power of the Earth Domain.</p>
+  sources:
+    - id: PZO9432
+      pages: '13'
   subType: classFeat
   tag: radiatingTouch
   uses:

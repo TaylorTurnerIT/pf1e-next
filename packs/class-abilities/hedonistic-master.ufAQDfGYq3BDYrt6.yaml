@@ -23,5 +23,8 @@ system:
       long as you want. In addition, you gain SR equal to 6 + your sorcerer
       level, and whenever you cast a spell of the <em>charm</em> or
       <em>compulsion</em> subschool, the spell’s DC increases by +2.</p>
+  sources:
+    - id: PZO9421
+      pages: '28'
   subType: classFeat
 type: feat

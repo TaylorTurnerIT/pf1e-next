@@ -23,5 +23,8 @@ system:
       immune to fear effects, and she automatically confirms all critical hits
       she threatens. If she dies, she’s reborn 3 days later in the form of a
       star child, maturing over the course of 7 days (as reincarnate).</p>
+  sources:
+    - id: PZO1129
+      pages: '41'
   subType: classFeat
 type: feat

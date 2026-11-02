@@ -36,6 +36,11 @@ system:
 
       <p>These minutes do not need to be consecutive, but must be spent in
       1-minute increments.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9480
+      pages: '17'
   subType: classFeat
   tag: mothersEye
   tags:

@@ -23,6 +23,9 @@ system:
       <p>The magus can cast one spell per day as if it were modified by the
       Reach Spell feat. This doesn’t increase the spell’s casting time or
       level.</p>
+  sources:
+    - id: PZO9452
+      pages: '13'
   subType: classFeat
   tag: reachMagic
   tags:

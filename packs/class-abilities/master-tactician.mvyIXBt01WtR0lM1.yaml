@@ -18,5 +18,8 @@ system:
       ability. Whenever the cavalier uses the tactician ability, he grants any
       two teamwork feats that he knows. He can select from any of his teamwork
       feats, not just his bonus feats.</p>
+  sources:
+    - id: PZO1115
+      pages: '34'
   subType: classFeat
 type: feat

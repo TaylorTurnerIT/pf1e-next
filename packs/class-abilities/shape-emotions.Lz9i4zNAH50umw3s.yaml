@@ -36,6 +36,9 @@ system:
       you chose to enhance emotional influence, enemies within the aura receive
       a –2 penalty on saves against mind-affecting spells and effects. These
       rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: '146'
   subType: classFeat
   tag: shapeEmotions
   uses:

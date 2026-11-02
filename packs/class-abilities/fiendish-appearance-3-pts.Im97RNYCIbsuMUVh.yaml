@@ -27,5 +27,8 @@ system:
       spell resistance increases to an amount of equal to 11 + its HD. (The
       summoner must pay for the 7th-level upgrade before paying for this
       12th-level upgrade.)</p>
+  sources:
+    - id: PZO9450
+      pages: '25'
   subType: classFeat
 type: feat

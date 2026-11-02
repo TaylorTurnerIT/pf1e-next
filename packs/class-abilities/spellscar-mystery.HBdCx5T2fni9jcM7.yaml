@@ -49,6 +49,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tags:
     - Spellscar Mystery

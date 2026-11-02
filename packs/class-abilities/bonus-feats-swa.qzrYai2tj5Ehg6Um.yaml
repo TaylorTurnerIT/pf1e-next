@@ -29,5 +29,8 @@ system:
       feat, prestige class, or other ability. A swashbuckler can only change one
       feat at any given level, and must choose whether or not to swap the feat
       at the time she gains a new bonus feat for the level.</p>
+  sources:
+    - id: PZO1129
+      pages: '59'
   subType: classFeat
 type: feat

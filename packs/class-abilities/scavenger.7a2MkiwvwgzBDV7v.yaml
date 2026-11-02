@@ -17,6 +17,9 @@ system:
       action instead of two separate move actions. She gains a +2 bonus on
       Sleight of Hand checks to pick the pockets of creatures that are stunned
       or disabled.</p>
+  sources:
+    - id: PZO9439
+      pages: '19'
   subType: classFeat
   tags:
     - Rogue Talent

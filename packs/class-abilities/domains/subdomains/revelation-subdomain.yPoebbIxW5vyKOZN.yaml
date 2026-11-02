@@ -28,5 +28,10 @@ system:
       <li>5th—@UUID[Compendium.pf1.spells.jbqo4o2b2tmdz7wv]{True Seeing}</li>
 
       </ul>
+  sources:
+    - id: PZO9431
+      pages: '21'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

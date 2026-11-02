@@ -32,5 +32,8 @@ system:
       <p>This increase applies only when determining the duration of the spell.
       Apply this increase after other effects that adjust a spell’s duration,
       such as Extend Spell.</p>
+  sources:
+    - id: PZO1132
+      pages: '51'
   subType: classFeat
 type: feat

@@ -15,5 +15,8 @@ system:
       <p>At 13th level, you project constant mental defenses, gaining spell
       resistance equal to 8 + your caster level. While manifesting your dark
       half, this spell resistance increases to 16 + your caster level.</p>
+  sources:
+    - id: PZO1132
+      pages: '65'
   subType: classFeat
 type: feat

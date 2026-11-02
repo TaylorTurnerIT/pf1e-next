@@ -20,5 +20,8 @@ system:
     value: >-
       <p>You add a bonus equal to half your psychic level (minimum 1) to all
       Knowledge checks and can attempt all Knowledge skill checks untrained.</p>
+  sources:
+    - id: PZO9461
+      pages: '17'
   subType: classFeat
 type: feat

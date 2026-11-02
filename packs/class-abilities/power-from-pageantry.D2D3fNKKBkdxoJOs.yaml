@@ -16,5 +16,8 @@ system:
       you can spend 1 point from your phrenic pool to extend the casting time to
       1 full round. If you do, the caster level and saving throw DC increase by
       2.</p>
+  sources:
+    - id: PZO9476
+      pages: '16'
   subType: classFeat
 type: feat

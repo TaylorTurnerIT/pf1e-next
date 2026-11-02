@@ -18,5 +18,8 @@ system:
       <p>Whenever a creature would kill you, you can attempt to use
       @UUID[Compendium.pf1.spells.nepwelwi6tlh1vo0]{Mind Swap} against that
       creature as an <em>immediate action</em> just before <em>dying</em>.</p>
+  sources:
+    - id: PZO1132
+      pages: '125'
   subType: classFeat
 type: feat

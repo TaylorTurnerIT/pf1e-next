@@ -19,5 +19,8 @@ system:
       means the magic doesn’t detect the mesmerist’s lies or force him to speak
       only the truth. This ability does not give the mesmerist the glibness
       spell’s bonus on Bluff checks.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

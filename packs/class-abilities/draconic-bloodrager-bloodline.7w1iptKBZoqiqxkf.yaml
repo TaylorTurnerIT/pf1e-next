@@ -172,5 +172,8 @@ system:
       </tbody>
 
       </table>
+  sources:
+    - id: PZO1129
+      pages: '19'
   subType: classFeat
 type: feat

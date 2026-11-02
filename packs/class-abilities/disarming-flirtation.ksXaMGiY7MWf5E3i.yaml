@@ -19,5 +19,8 @@ system:
       successfully used in combat, this ability instead functions as a
       successful feint and the target cannot take any actions that would attack
       you as long as it is denied its Dexterity bonus against you.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
 type: feat

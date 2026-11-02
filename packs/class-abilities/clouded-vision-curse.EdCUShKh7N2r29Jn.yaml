@@ -19,6 +19,9 @@ system:
       <p>At 10th level, you gain blindsense out to a range of 30 feet.</p>
 
       <p>At 15th level, you gain blindsight out to a range of 15 feet.</p>
+  sources:
+    - id: PZO1115
+      pages: '43'
   subType: classFeat
   tags:
     - Curse

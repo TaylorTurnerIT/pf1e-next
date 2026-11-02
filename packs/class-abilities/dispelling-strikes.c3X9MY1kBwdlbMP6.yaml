@@ -24,5 +24,8 @@ system:
 
       <p>At 20th level, you can attempt to dispel all magical effects on your
       target when using this ability.</p>
+  sources:
+    - id: PZO90144
+      pages: '82'
   subType: classFeat
 type: feat

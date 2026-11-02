@@ -19,5 +19,10 @@ system:
       <li>4th—@UUID[Compendium.pf1.spells.gq7np9mwtfd500zg]{Blight}</li>
       <li>8th—@UUID[Compendium.pf1.spells.e8zen5nzixnt7bde]{Horrid Wilting}</li>
       </ul>
+  sources:
+    - id: PZO9432
+      pages: '13'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

@@ -19,5 +19,8 @@ system:
       expend a spell slot as an immediate action to further increase this bonus
       by 1 per level of the spell slot expended until the beginning of your next
       turn.</p>
+  sources:
+    - id: PZO9490
+      pages: '6'
   subType: classFeat
 type: feat

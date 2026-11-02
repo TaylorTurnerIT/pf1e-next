@@ -18,5 +18,8 @@ system:
       contact the Astral Plane. The medium automatically succeeds at the
       Intelligence check to avoid the possible decrease to his Intelligence and
       Charisma.</p>
+  sources:
+    - id: PZO1132
+      pages: '32'
   subType: classFeat
 type: feat

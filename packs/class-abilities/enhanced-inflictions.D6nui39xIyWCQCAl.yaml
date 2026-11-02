@@ -19,6 +19,9 @@ system:
       not the limit based on the spell. For example, an 11th-level oracle of
       succor with this revelation can cast inflict light wounds to deal 1d8+11
       points of damage instead of the normal 1d8+5 maximum.</p>
+  sources:
+    - id: PZO9475
+      pages: '21'
   subType: classFeat
   tags:
     - Revelation

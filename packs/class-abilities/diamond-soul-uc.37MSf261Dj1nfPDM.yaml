@@ -35,6 +35,9 @@ system:
       for a number of rounds equal to the monk’s level.</p>
 
       <p>A monk must be at least 12th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '16'
   subType: classFeat
   uses:
     cost: '2'

@@ -24,5 +24,8 @@ system:
 
       <p>A spell that already uses d12s for damage can’t be amplified in this
       way.</p>
+  sources:
+    - id: PZO1132
+      pages: '61'
   subType: classFeat
 type: feat

@@ -15,6 +15,9 @@ system:
       <p>While able to see a studied target, a slayer with this talent knows
       exactly how many hit points his opponent has remaining. This only works
       against living targets.</p>
+  sources:
+    - id: PZO9451
+      pages: '21'
   subType: classFeat
   tags:
     - Slayer Talent

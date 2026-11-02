@@ -29,6 +29,9 @@ system:
       Wisdom bonus (minimum 1) as bonus ki points to her ki pool. She can spend
       a ki point to gain a +10-foot bonus to movement until the end of her
       turn.</p>
+  sources:
+    - id: PZO1118
+      pages: 69-70
   subType: classFeat
   tag: kiPool
   tags:

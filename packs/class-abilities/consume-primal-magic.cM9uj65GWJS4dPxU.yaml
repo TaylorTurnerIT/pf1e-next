@@ -31,6 +31,9 @@ system:
 
       <p>The arcanist must have the swift consume exploit to select this
       exploit.</p>
+  sources:
+    - id: PZO9495
+      pages: '20'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

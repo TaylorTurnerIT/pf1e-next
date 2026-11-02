@@ -48,6 +48,9 @@ system:
 
       <p>Once a creature has successfully saved against the withering hex, it
       cannot be affected by it again.</p>
+  sources:
+    - id: PZO9487
+      pages: '10'
   subType: classFeat
   tags:
     - Major Hex

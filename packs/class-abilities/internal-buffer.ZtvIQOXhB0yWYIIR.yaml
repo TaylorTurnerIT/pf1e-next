@@ -27,5 +27,8 @@ system:
       spent from the internal buffer don’t activate elemental overflow or add to
       its effects. Similarly, this buffer can be used to exceed the limit on the
       number of points of burn the kineticist can accept in a single turn.</p>
+  sources:
+    - id: PZO1132
+      pages: '13'
   subType: classFeat
 type: feat

@@ -18,5 +18,8 @@ system:
       spell @UUID[Compendium.pf1.spells.nokru6mxk9p3r513]{See Invisibility}, and
       you can use @UUID[Compendium.pf1.spells.xllxylvvqr82o2d5]{Detect Thoughts}
       at will.</p>
+  sources:
+    - id: PZO9473
+      pages: '16'
   subType: classFeat
 type: feat

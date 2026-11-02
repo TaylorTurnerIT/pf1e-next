@@ -18,6 +18,9 @@ system:
       four oracle levels gained thereafter.</p>
 
       <p>You must be at least 9th level to select this revelation.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tags:
     - Revelation

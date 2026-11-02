@@ -31,6 +31,9 @@ system:
       smoke, but it would not create difficult terrain). Such effects are
       subject to GM discretion. You can use this ability a number of times per
       day equal to 3 + your <em>Intelligence</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '143'
   subType: classFeat
   tag: versatileEvocation
   uses:

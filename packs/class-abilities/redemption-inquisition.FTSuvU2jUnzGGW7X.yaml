@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> Your deity inspires you with hope that wayward
       members of your faith can be brought back into the fold.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
 type: feat

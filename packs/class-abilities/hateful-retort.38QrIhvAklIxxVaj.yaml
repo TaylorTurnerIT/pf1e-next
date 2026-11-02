@@ -25,6 +25,9 @@ system:
       melee attack, you can make a melee attack against the creature that hit
       you. This melee attack is at your highest attack bonus, even if you've
       already attacked in the round.</p>
+  sources:
+    - id: PZO1117
+      pages: '41'
   subType: classFeat
   tag: hatefulRetort
   tags:

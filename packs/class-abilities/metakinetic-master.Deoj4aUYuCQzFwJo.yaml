@@ -15,5 +15,8 @@ system:
       <p>At 19th level, a kineticist chooses one type of metakinesis, such as
       empower or quicken. She reduces the burn cost of that metakinesis by 1
       point (to a minimum of 0 points).</p>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
 type: feat

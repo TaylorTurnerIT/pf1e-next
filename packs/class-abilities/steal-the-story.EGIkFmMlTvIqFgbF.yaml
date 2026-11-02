@@ -22,6 +22,9 @@ system:
       highest), and lasts until the target is able to repair his reputation or
       discredit the rogue. The character must have the obfuscate story talent to
       select this talent.</p>
+  sources:
+    - id: PZO1121
+      pages: '193'
   subType: classFeat
   tags:
     - Rogue Talent

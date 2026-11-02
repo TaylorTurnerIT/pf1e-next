@@ -27,6 +27,9 @@ system:
       d20 result. Additionally, you gain the ability to change form at will as
       if using @UUID[Compendium.pf1.spells.t44p3oeq43jwcgwg]{Polymorph,
       Greater}, except that you can mimic the form of a specific individual.</p>
+  sources:
+    - id: PZO1132
+      pages: '37'
   subType: classFeat
   tag: legendaryTrickster
   uses:

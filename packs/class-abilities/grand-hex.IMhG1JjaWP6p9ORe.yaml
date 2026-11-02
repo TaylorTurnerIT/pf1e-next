@@ -14,5 +14,8 @@ system:
       <p>Starting at 18th level, and every two levels thereafter, a witch can
       choose one of the following grand hexes whenever she could select a new
       hex.</p>
+  sources:
+    - id: PZO1115
+      pages: '69'
   subType: classFeat
 type: feat

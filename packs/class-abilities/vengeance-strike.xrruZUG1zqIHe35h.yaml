@@ -30,5 +30,8 @@ system:
       would normally be able to add a special effect from a vigilante talent
       with an asterisk (*) to this attack, he can instead add two special
       effects to his vengeance strike.</p>
+  sources:
+    - id: PZO1134
+      pages: '17'
   subType: classFeat
 type: feat

@@ -24,5 +24,8 @@ system:
 
       <p>At 15th level, the vigilante can treat settlements as four size
       categories larger for the above purposes.</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
 type: feat

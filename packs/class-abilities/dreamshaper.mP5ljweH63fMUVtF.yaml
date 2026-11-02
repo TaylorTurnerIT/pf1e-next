@@ -34,6 +34,9 @@ system:
       @UUID[Compendium.pf1.spells.siv3ub7hbmcklf8c]{Nightmare} spell. You can
       use this ability once per day at 9th level. At 17th level you can use this
       ability twice per day, and at 20th, three times per day.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
   tag: dreamshaper
   uses:

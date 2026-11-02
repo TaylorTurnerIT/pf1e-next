@@ -32,6 +32,11 @@ system:
 
       <p>At 8th level, this penalty changes to –2, and at 16th level, it changes
       to –3.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9299
+      pages: '15'
   subType: classFeat
   tags:
     - Hex

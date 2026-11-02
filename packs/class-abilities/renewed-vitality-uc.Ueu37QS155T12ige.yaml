@@ -17,6 +17,9 @@ system:
       barbarian can also ignore 1 negative level per 4 levels she has. She takes
       the full effects of the ability penalties, ability damage, or negative
       levels once her rage ends.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

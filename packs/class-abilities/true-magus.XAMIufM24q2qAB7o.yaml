@@ -20,5 +20,8 @@ system:
       himself a +2 circumstance bonus on any checks made to overcome spell
       resistance, or grant himself a +2 circumstance bonus on all attack rolls
       made against the target during his turn.</p>
+  sources:
+    - id: PZO1117
+      pages: '13'
   subType: classFeat
 type: feat

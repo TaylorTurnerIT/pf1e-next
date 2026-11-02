@@ -25,6 +25,9 @@ system:
       Stealth skill check, you can roll twice and take the more favorable
       result. You can use this ability a number of times per day equal to your
       Wisdom bonus.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
   tag: blessedSecrecy
   uses:

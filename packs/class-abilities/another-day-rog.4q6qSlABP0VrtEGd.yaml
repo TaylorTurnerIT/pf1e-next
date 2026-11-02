@@ -18,6 +18,9 @@ system:
       by a melee attack, she can take a 5-foot step as an immediate action. If
       the movement takes her out of the reach of the attack, she takes no damage
       from the attack. The rogue is staggered for 1 round on her next turn.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

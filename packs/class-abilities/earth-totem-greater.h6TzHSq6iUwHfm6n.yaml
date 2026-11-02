@@ -17,6 +17,9 @@ system:
       barbarian is hit with a manufactured weapon while raging, the weapon takes
       an amount of damage equal to half that dealt to the barbarian (ignoring
       damage reduction).</p>
+  sources:
+    - id: PZO9447
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

@@ -23,6 +23,9 @@ system:
       inspiration} investigator discoveries.</p><p>An alchemist must be at least
       12th level and must have the inspiring cognatogen discovery or class
       feature to select this discovery.</p>
+  sources:
+    - id: PZO1129
+      pages: '75'
   subType: classFeat
   tags:
     - Alchemist Discovery

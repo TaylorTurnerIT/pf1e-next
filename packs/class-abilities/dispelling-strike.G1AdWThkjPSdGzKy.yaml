@@ -36,6 +36,9 @@ system:
       unsuccessful.</p>
 
       <p>The magus must be at least 9th level before selecting.</p>
+  sources:
+    - id: PZO1117
+      pages: '11'
   subType: classFeat
   tags:
     - Magus Arcana

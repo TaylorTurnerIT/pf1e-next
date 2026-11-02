@@ -20,6 +20,11 @@ system:
       terrain} as the ranger ability of the same name, though the favored
       terrain ability does not increase with her level as the ranger’s ability
       does. A character can take this ability multiple times.</p>
+  sources:
+    - id: PZO1129
+      pages: 33,53
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent

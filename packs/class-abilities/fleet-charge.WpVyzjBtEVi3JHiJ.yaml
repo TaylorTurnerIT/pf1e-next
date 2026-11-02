@@ -18,5 +18,8 @@ system:
       two-weapon fighting. As soon as you begin moving, you are considered to
       have begun the full-round action, even if circumstances prevent you from
       attacking at the end of your movement.</p>
+  sources:
+    - id: PZO1132
+      pages: '34'
   subType: classFeat
 type: feat

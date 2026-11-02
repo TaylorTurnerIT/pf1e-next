@@ -19,6 +19,9 @@ system:
       enhance the cards in order to use them as weapons.</p>
 
       <p>The magus must be at least 6th level before selecting this arcana.</p>
+  sources:
+    - id: PZO9446
+      pages: 24-25
   subType: classFeat
   tags:
     - Magus Arcana

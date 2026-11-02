@@ -29,6 +29,9 @@ system:
       than the spell being countered to use this ability. You can use this
       ability once per day at 6th level, plus one additional time per day for
       every 4 levels beyond 6th.</p>
+  sources:
+    - id: PZO1115
+      pages: '144'
   subType: classFeat
   tag: counterspellMastery
   uses:

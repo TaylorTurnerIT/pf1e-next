@@ -17,6 +17,9 @@ system:
       burst as if they were subject to the fear spell. The DC of this effect is
       equal to 10 + 1/2 the gunslinger’s level + the gunslinger’s Wisdom
       modifier.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
   tags:
     - Gunslinger Deed

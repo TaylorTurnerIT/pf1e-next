@@ -19,5 +19,8 @@ system:
       already has his maximum number of concurrent tricks implanted, he must
       choose one implanted trick to dismiss without triggering (the dismissed
       trick still expends a daily use of the mesmerist’s tricks).</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

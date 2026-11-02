@@ -21,6 +21,9 @@ system:
       and the sneak attack deals maximum damage. A character can only use the
       underhanded talent a number of times per day equal to her Charisma
       modifier (minimum 0).</p>
+  sources:
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent

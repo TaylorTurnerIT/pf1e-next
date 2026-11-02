@@ -23,5 +23,8 @@ system:
       creature’s <em>threatened</em> area or through its space. You also gain
       the ability to breathe while passing through earth using your <em>earth
       glide</em> ability.</p>
+  sources:
+    - id: PZO1121
+      pages: '134'
   subType: classFeat
 type: feat

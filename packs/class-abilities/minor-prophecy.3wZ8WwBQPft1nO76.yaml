@@ -47,6 +47,11 @@ system:
       @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury} once per day. She
       can spend a full hour casting the spell to negate the need for material
       components, but this reduces the accuracy of the spell by 5%.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9495
+      pages: '15'
   subType: classFeat
   tag: minorProphecy
   tags:

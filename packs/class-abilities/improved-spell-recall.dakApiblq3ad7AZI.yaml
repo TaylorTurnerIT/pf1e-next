@@ -23,5 +23,8 @@ system:
 
       <p>The magus does not need to reference his spellbook to prepare a spell
       in this way.</p>
+  sources:
+    - id: PZO1117
+      pages: '13'
   subType: classFeat
 type: feat

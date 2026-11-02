@@ -33,6 +33,9 @@ system:
       <p>As an immediate action, the character can slow her descent as if using
       feather fall. This ability uses her class level as the caster level. Each
       use of this ability uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

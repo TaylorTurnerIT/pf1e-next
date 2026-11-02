@@ -21,6 +21,9 @@ system:
       and toes, greatly improving his movement underwater. The alchemist gains a
       +4 alchemical bonus on Swim checks and can take 10 on a Swim check even if
       distracted or endangered while swimming.</p>
+  sources:
+    - id: PZO90123
+      pages: '42'
   subType: classFeat
   tags:
     - Alchemist Discovery

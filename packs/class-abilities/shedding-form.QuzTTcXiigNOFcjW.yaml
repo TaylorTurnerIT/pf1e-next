@@ -35,6 +35,9 @@ system:
 
       <p>The shaman can use this ability for a number of rounds equal to her
       shaman level, though those rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1129
+      pages: '39'
   subType: classFeat
   tag: sheddingForm
   uses:

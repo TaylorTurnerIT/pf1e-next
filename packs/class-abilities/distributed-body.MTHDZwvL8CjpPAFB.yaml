@@ -16,5 +16,8 @@ system:
       <em>sneak attack</em>, there is a 25% chance that your nanites scatter and
       reincorporate around the attack, negating the extra damage and causing the
       attack to deal damage as normal instead.</p>
+  sources:
+    - id: PZO9448
+      pages: '19'
   subType: classFeat
 type: feat

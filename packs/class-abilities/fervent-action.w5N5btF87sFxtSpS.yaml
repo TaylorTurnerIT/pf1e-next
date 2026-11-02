@@ -25,6 +25,9 @@ system:
       melee attack at your highest attack bonus, move up to your speed, or cast
       a prepared inquisitor spell (of a spell level up to one lower than the
       highest level spell you can cast) as per Quickened Spell.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
   tag: ferventAction
   uses:

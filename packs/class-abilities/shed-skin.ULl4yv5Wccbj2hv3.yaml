@@ -26,5 +26,8 @@ system:
       immediate action. Attempt a dispel check (1d20 + your bloodrager level) as
       if you were casting @UUID[Compendium.pf1.spells.gmgwyjfpeuuc4t4o]{Dispel
       Magic}. If you succeed, the effect is dispelled.</p>
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
 type: feat

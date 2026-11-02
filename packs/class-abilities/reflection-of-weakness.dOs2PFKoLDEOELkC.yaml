@@ -32,5 +32,8 @@ system:
 
       <p>The mesmerist doesn’t need to have touch treatment to select or use
       this trick.</p>
+  sources:
+    - id: PZO1132
+      pages: '41'
   subType: classFeat
 type: feat

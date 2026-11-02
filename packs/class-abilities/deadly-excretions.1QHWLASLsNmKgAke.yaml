@@ -18,6 +18,9 @@ system:
       that a failed save deals 1 point of Constitution damage.</p><p>The
       alchemist must be at least 8th level and must have the <em>toxic skin
       racial trait</em> before selecting this discovery.</p>
+  sources:
+    - id: PZO1121
+      pages: '191'
   subType: classFeat
   tags:
     - Alchemist Discovery

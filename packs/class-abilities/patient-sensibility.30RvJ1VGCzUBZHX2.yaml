@@ -30,5 +30,8 @@ system:
     value: >-
       <p>You gain a +2 bonus on Diplomacy, Perception, and Sense Motive
       checks.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
 type: feat

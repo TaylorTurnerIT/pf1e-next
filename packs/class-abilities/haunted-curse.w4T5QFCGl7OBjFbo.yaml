@@ -32,6 +32,9 @@ system:
       <p>At 15th level, add
       @UUID[Compendium.pf1.spells.3bdfw5f15hwcxlth]{Reverse Gravity} to your
       list of spells known.</p>
+  sources:
+    - id: PZO1115
+      pages: '44'
   subType: classFeat
   tags:
     - Curse

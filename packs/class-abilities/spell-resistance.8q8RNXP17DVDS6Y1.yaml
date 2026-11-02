@@ -20,6 +20,9 @@ system:
     value: |-
       <p>You gain SR equal to your oracle level + 5.</p>
       <p>You must be at least 11th level before selecting this revelation.</p>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tags:
     - Revelation

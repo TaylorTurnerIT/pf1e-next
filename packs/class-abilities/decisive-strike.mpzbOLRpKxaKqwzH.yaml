@@ -34,5 +34,8 @@ system:
 
       <p>You can use this ability as a standard action to instead allow the ally
       to perform any standard action.</p>
+  sources:
+    - id: PZO1132
+      pages: '36'
   subType: classFeat
 type: feat

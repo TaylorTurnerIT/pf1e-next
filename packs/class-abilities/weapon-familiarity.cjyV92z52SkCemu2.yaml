@@ -21,5 +21,8 @@ system:
       for his selected weapon or weapons.</p>
 
       <p>Only an avenger vigilante can select this talent.</p>
+  sources:
+    - id: PZO9488
+      pages: '23'
   subType: classFeat
 type: feat

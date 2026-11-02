@@ -16,6 +16,11 @@ system:
       <p>The witches of ancient Iblydos were masters of herbalism, crafting
       potent drugs and poisons. The witch receives a +4 insight bonus on checks
       to craft and apply poison.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9495
+      pages: '15'
   subType: classFeat
   tags:
     - Hex

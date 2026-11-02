@@ -16,5 +16,8 @@ system:
       aura of fire. The aura is a 5-foot burst centered on you, and deals 2d6 +
       your Constitution modifier points of fire damage to creatures that end
       their turns within it.</p>
+  sources:
+    - id: PZO1129
+      pages: '18'
   subType: classFeat
 type: feat

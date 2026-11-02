@@ -23,5 +23,10 @@ system:
       Greater}</li>
 
       </ul>
+  sources:
+    - id: PZO9424
+      pages: '27'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

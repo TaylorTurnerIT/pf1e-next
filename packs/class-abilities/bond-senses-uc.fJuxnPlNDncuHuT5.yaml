@@ -31,6 +31,9 @@ system:
       per day equal to his summoner level. There is no range to this effect, but
       the eidolon and the summoner must be on the same plane. The summoner can
       end this effect as a free action.</p>
+  sources:
+    - id: PZO1131
+      pages: '27'
   subType: classFeat
   tag: bondSenses
   uses:

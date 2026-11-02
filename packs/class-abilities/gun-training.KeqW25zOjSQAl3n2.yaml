@@ -20,5 +20,8 @@ system:
       four levels thereafter (9th, 13th, and 17th), the gunslinger picks up
       another type of firearm, gaining these bonuses for those types as
       well.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
 type: feat

@@ -27,6 +27,9 @@ system:
       you use it by or during your next turn—otherwise both your sacrificed hit
       point and the bonus are wasted. You can use this ability a number of times
       per day equal to 3 +  your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO9424
+      pages: '29'
   subType: classFeat
   tag: sacrificialBoon
   uses:

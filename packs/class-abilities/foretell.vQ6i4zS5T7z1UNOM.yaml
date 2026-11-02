@@ -36,6 +36,9 @@ system:
       enemies take a –2 penalty on those rolls instead. You can use this ability
       for a number of rounds per day equal to your wizard level. These rounds do
       not need to be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: '146'
   subType: classFeat
   tag: foretell
   uses:

@@ -25,5 +25,8 @@ system:
 
       <p>The summoner must be at least 7th level before selecting this
       evolution.</p>
+  sources:
+    - id: PZO1115
+      pages: '62'
   subType: classFeat
 type: feat

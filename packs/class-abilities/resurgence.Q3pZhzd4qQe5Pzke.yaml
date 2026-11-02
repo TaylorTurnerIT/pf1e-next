@@ -24,5 +24,8 @@ system:
       <p>If you would still be killed by the amount of damage taken, you erupt
       with positive energy and heal all allies within 30-foot-radius burst for
       the amount you healed yourself.</p>
+  sources:
+    - id: PZO9461
+      pages: '17'
   subType: classFeat
 type: feat

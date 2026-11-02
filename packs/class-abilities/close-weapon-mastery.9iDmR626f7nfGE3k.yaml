@@ -21,5 +21,8 @@ system:
       ability does not affect any other aspect of the weapon. The brawler can
       decide to use the weapon’s base damage instead of her adjusted unarmed
       strike damage—this must be declared before the attack roll is made.</p>
+  sources:
+    - id: PZO1129
+      pages: '25'
   subType: classFeat
 type: feat

@@ -21,6 +21,9 @@ system:
 
       <p>A barbarian must have the superstition rage power to select this rage
       power.</p>
+  sources:
+    - id: PZO1131
+      pages: '13'
   subType: classFeat
   tags:
     - Rage Power

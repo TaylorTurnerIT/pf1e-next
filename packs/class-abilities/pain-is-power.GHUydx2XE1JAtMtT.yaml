@@ -37,6 +37,9 @@ system:
 
       <p>This power replaces the Scythe of Evil power of the Evil Domain or the
       Staff of Order power of the Law Domain.</p>
+  sources:
+    - id: PZO9450
+      pages: '19'
   subType: classFeat
   tag: painIsPower
   uses:

@@ -24,5 +24,10 @@ system:
       Consumption}</li>
 
       </ul>
+  sources:
+    - id: PZO9450
+      pages: '19'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

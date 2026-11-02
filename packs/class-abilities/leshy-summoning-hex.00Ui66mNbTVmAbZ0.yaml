@@ -31,6 +31,11 @@ system:
       @UUID[Compendium.pf1.spells.aqri3zf6mzgd4di6]{Summon Monster IV}, and
       @UUID[Compendium.pf1.spells.hd7ukybisvv7j5r6]{Summon Monster V},
       respectively.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9494
+      pages: '17'
   subType: classFeat
   tags:
     - Hex

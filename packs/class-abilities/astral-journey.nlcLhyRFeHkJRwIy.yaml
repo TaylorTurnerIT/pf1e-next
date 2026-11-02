@@ -17,5 +17,8 @@ system:
       @UUID[Compendium.pf1.spells.lnahlmp5mih2ongh]{Astral Projection}, except
       he can project only himself, he can’t enter other planes, and his
       projected gear has no magical properties.</p>
+  sources:
+    - id: PZO1132
+      pages: '32'
   subType: classFeat
 type: feat

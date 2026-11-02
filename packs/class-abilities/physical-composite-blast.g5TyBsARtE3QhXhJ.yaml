@@ -49,5 +49,8 @@ system:
       beyond 1st; energy composite blasts deal an amount of damage equal to 2d6
       + 1/2 the kineticist’s Constitution modifier, increasing by 2d6 for every
       2 kineticist levels beyond 1st.</p>
+  sources:
+    - id: PZO1132
+      pages: '15'
   subType: classFeat
 type: feat

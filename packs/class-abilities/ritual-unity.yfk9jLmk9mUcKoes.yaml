@@ -19,5 +19,8 @@ system:
 
       <p>When you successfully aid an ally in this way, you regain 1 point in
       your phrenic pool.</p>
+  sources:
+    - id: PZO9476
+      pages: '16'
   subType: classFeat
 type: feat

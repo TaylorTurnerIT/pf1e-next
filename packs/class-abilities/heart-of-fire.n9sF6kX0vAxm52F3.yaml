@@ -19,5 +19,8 @@ system:
       <p>At 8th level, your fire resistance increases to 10, and you regain 2
       additional hit points per die rolled when you are healed by a cure
       spell.</p>
+  sources:
+    - id: PZO90144
+      pages: '82'
   subType: classFeat
 type: feat

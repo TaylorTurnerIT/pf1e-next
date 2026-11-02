@@ -27,6 +27,9 @@ system:
 
       <p>The alchemist must have the parasitic twin discovery before selecting
       this discovery.</p>
+  sources:
+    - id: PZO9283
+      pages: '23'
   subType: classFeat
   tags:
     - Alchemist Discovery

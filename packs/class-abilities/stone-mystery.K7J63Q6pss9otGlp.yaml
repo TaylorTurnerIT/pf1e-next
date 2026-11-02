@@ -47,6 +47,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: 51-52
   subType: classFeat
   tags:
     - Stone Mystery

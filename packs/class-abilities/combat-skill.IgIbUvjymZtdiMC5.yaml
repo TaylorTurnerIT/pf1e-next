@@ -19,5 +19,8 @@ system:
 
       <p>Only an avenger vigilante can select this talent, but he can select
       this talent more than once; each time he must select a different feat.</p>
+  sources:
+    - id: PZO1134
+      pages: '14'
   subType: classFeat
 type: feat

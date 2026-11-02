@@ -50,6 +50,9 @@ system:
       alignment changes, the effect of the flames changes appropriately). You
       can use this ability a number of times per day equal to 3 + your Wisdom
       modifier.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
   tag: fireOfBelief
   uses:

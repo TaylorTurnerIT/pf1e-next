@@ -26,6 +26,9 @@ system:
       @UUID[Compendium.pf1.spells.lsboosfk26m0ycqv]{Bestow Curse} three times
       per day as a spell-like ability. You count as a hag for the purposes of
       joining a coven; the coven must contain at least one hag.</p>
+  sources:
+    - id: PZO9485
+      pages: '27'
   subType: classFeat
   tag: covenguard
   uses:

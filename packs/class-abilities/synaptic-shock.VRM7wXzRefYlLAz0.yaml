@@ -37,5 +37,8 @@ system:
       to mind-affecting effects, unless the linked spell is able to affect such
       creatures (such as a spell that has both will of the dead and synaptic
       shock applied to it via dual amplification).</p>
+  sources:
+    - id: PZO1132
+      pages: '64'
   subType: classFeat
 type: feat

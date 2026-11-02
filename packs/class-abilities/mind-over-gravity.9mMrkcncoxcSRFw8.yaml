@@ -34,5 +34,8 @@ system:
       lasts for 1 minute per occultist level you possess.</p>
 
       <p>You must be at least 7th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '57'
   subType: classFeat
 type: feat

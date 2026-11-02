@@ -17,5 +17,8 @@ system:
 
       <p>At 8th level and every 4 levels thereafter, this bonus increases by
       1.</p>
+  sources:
+    - id: PZO1140
+      pages: '17'
   subType: classFeat
 type: feat

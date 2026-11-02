@@ -37,6 +37,9 @@ system:
 
       <p>The arcanist must have the Lepidstadt Shifter exploit to select this
       exploit.</p>
+  sources:
+    - id: PZO9451
+      pages: '7'
   subType: classFeat
   tags:
     - Arcanist Exploit

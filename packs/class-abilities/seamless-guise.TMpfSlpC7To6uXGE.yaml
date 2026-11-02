@@ -18,5 +18,8 @@ system:
       vigilante identity, he can attempt a Disguise check with a +20
       circumstance bonus to appear as his current identity, and not as his other
       identity.</p>
+  sources:
+    - id: PZO1134
+      pages: '10'
   subType: classFeat
 type: feat

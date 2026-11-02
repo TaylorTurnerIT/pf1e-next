@@ -39,5 +39,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.ursm11405zobemi3]{Gate}</li>
 
       </ul>
+  sources:
+    - id: PZO1117
+      pages: '83'
   subType: classFeat
 type: feat

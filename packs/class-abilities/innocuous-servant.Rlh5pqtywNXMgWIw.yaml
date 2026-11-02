@@ -25,6 +25,9 @@ system:
       questions directly or alerting them to her interest. Doing so takes 1d4
       days and requires a successful Bluff check instead of a Diplomacy check.
       At 8th level, the bonuses granted by this talent increase to +4.</p>
+  sources:
+    - id: PZO9292
+      pages: '32'
   subType: classFeat
   tags:
     - Rogue Talent

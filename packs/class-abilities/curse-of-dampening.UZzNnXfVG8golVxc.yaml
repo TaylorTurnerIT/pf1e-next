@@ -45,6 +45,9 @@ system:
       <p>You can use this revelation once per day, plus one additional time at
       11th level and 15th level. You must be at least 7th level before selecting
       this revelation.</p>
+  sources:
+    - id: PZO9475
+      pages: 20-21
   subType: classFeat
   tag: curseOfDampening
   tags:

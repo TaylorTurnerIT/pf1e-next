@@ -16,5 +16,8 @@ system:
       while mounted. A samurai only takes a –2 penalty on attack rolls with
       ranged weapons while his mount takes a double move. This penalty increases
       to –4 while his mount is running.</p>
+  sources:
+    - id: PZO1118
+      pages: '19'
   subType: classFeat
 type: feat

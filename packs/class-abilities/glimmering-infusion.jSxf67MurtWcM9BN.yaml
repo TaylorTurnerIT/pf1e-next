@@ -19,6 +19,9 @@ system:
       extract sacrificed, and the effect’s save DC is calculated using the level
       of the sacrificed extract. The alchemist must have the infusion discovery
       to choose this discovery.</p>
+  sources:
+    - id: PZO9469
+      pages: '21'
   subType: classFeat
   tags:
     - Alchemist Discovery

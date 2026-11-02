@@ -35,5 +35,8 @@ system:
       consciousness, spells such as dispel magic and break enchantment can be
       cast on the spiritualist to end the effect’s duration as if the
       spiritualist were affected by the mind-affecting effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '73'
   subType: classFeat
 type: feat

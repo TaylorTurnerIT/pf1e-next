@@ -37,6 +37,9 @@ system:
 
       <p>This power replaces the Remote Viewing power of the Knowledge
       Domain.</p>
+  sources:
+    - id: PZO9443
+      pages: '16'
   subType: classFeat
   tag: voidForm
   uses:

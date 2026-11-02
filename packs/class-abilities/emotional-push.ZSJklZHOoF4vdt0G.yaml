@@ -32,6 +32,9 @@ system:
       need your permission, since the emotional connection is so direct, though
       you know when one of the uses has been expended. If the ally’s saving
       throw is successful, you regain 1 point in your phrenic pool.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
   tag: emotionalPush
   uses:

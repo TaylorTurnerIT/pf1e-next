@@ -23,5 +23,10 @@ system:
       <li>2nd—@UUID[Compendium.pf1.spells.0wahvj06h5eak2fk]{Placebo Effect}</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '24'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

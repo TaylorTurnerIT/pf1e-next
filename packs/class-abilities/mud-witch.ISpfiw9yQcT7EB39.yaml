@@ -47,6 +47,11 @@ system:
       1-minute increments. This hex affects only the witch.</p>
 
       <p>The witch must have the swamp hag hex to select this hex.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1130
+      pages: '10'
   subType: classFeat
   tag: mudWitch
   tags:

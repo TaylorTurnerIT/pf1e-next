@@ -19,5 +19,8 @@ system:
       affected, it still has a 50% chance each round of ignoring the effect.
       Ignoring the effect doesn’t end the effect, but does allow the creature to
       act normally for that round.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

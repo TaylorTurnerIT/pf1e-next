@@ -39,6 +39,9 @@ system:
       following round if it fails a Will save. Once created, rift fog persists
       for 1 round per 2 arcanist levels (minimum of 1 round), or until the
       arcanist activates a new exploit.</p>
+  sources:
+    - id: PZO9297
+      pages: '6'
   subType: classFeat
   tags:
     - Arcanist Exploit, Outer Rift

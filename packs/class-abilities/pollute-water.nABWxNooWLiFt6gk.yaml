@@ -62,6 +62,11 @@ system:
       curse.</p><p>A creature that succeeds at this saving throw is immune to
       the effects of polluted water from this area for 24 hours.</p><p>Polluted
       water does not quench thirst.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9486
+      pages: '21'
   subType: classFeat
   tags:
     - Hex

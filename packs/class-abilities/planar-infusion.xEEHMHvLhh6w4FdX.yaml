@@ -37,6 +37,9 @@ system:
       <p>You must be chaotic or evil to select this revelation, and you can only
       infuse an area with an alignment that matches a component of your own
       alignment.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tag: planarInfusion
   tags:

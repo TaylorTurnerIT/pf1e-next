@@ -20,5 +20,8 @@ system:
       spirit, but the process always takes around 10 minutes to perform and it
       never requires any additional cost (such as an offering of wealth or a
       live sacrifice).</p>
+  sources:
+    - id: PZO1132
+      pages: '32'
   subType: classFeat
 type: feat

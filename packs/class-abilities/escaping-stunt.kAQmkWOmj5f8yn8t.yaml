@@ -22,6 +22,9 @@ system:
       combat maneuver attempt. A character can use this second ability one
       additional time per day for every 5 class levels she possesses. A
       character must be trained in Escape Artist to select this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -33,5 +33,8 @@ system:
       hidden strike is dealt against a foe that is unaware of the stalker
       vigilante’s presence (or who considers him an ally), unless otherwise
       noted.</p>
+  sources:
+    - id: PZO1134
+      pages: '13'
   subType: classFeat
 type: feat

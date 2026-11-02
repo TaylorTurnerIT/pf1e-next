@@ -23,5 +23,8 @@ system:
       <em>natural</em> stone on all sides, you gain <em>fast healing</em> 10.
       You can heal a number of <em>hit points</em> per day equal to 10 × your
       <em>sorcerer</em> level with this ability.</p>
+  sources:
+    - id: PZO1130
+      pages: '80'
   subType: classFeat
 type: feat

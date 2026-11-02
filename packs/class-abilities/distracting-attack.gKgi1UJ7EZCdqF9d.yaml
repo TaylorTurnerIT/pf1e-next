@@ -21,6 +21,9 @@ system:
       target of her choosing until the beginning of her next turn. The character
       cannot designate herself as the creature gaining the benefit of this
       talent. Creatures with uncanny dodge are immune to distracting attack.</p>
+  sources:
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

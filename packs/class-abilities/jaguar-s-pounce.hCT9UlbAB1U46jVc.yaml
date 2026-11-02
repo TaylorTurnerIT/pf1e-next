@@ -19,6 +19,9 @@ system:
 
       <p>The slayer must have the jaguar’s grace talent to select this
       talent.</p>
+  sources:
+    - id: PZO9495
+      pages: '4'
   subType: classFeat
   tags:
     - Slayer Talent

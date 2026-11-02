@@ -57,6 +57,9 @@ system:
       mesmerist knows. Unless specifically noted in the mesmerist trick’s
       description, a mesmerist can’t choose a particular trick more than
       once.</p>
+  sources:
+    - id: PZO1132
+      pages: '39'
   subType: classFeat
   tag: mesmeristTricks
   uses:

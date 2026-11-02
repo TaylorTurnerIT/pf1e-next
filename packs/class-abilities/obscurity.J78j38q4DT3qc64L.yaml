@@ -29,5 +29,8 @@ system:
       <p>A vigilante with this talent cannot select renown, nor can he select
       any social talent that requires him to be famous (such as celebrity
       discount or celebrity perks).</p>
+  sources:
+    - id: PZO9473
+      pages: '15'
   subType: classFeat
 type: feat

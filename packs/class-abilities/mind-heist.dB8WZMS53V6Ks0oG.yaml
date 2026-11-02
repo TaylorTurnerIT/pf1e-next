@@ -44,6 +44,9 @@ system:
 
       <p>You can use this ability a number of times per day equal to your
       Charisma modifier.</p>
+  sources:
+    - id: PZO1132
+      pages: '65'
   subType: classFeat
   tag: mindHeist
   uses:

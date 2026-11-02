@@ -27,6 +27,9 @@ system:
       checks.</p>
 
       <p>A rogue must have the Quick Disguise talent to select this talent.</p>
+  sources:
+    - id: PZO1131
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

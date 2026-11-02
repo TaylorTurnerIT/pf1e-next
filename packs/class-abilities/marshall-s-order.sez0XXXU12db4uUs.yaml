@@ -17,5 +17,8 @@ system:
       who participated in your seance as long as you have line of sight and line
       of effect, and are within 30 feet of the chosen ally. You can still use
       spirit surge only once per round.</p>
+  sources:
+    - id: PZO1132
+      pages: '36'
   subType: classFeat
 type: feat

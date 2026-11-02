@@ -23,5 +23,8 @@ system:
       into either cure spells or inflict spells. Once this choice is made, it
       cannot be changed. This choice also determines whether the warpriest
       channels positive or negative energy.</p>
+  sources:
+    - id: PZO1129
+      pages: '62'
   subType: classFeat
 type: feat

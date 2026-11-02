@@ -16,5 +16,8 @@ system:
       critical hits and sneak attacks. In addition, you gain blindsight with a
       range of 60 feet and your bloodrager damage reduction increases by 1. You
       have these benefits constantly, even while not bloodraging.</p>
+  sources:
+    - id: PZO1129
+      pages: '17'
   subType: classFeat
 type: feat

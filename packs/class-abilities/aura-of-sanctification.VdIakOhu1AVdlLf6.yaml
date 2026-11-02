@@ -38,6 +38,9 @@ system:
       creatures instead become beneficial only to good creatures.</p>
 
       <p>This power replaces the Holy Lance power of the Good Domain</p>
+  sources:
+    - id: PZO9431
+      pages: '21'
   subType: classFeat
   tag: auraOfSanctification
   uses:

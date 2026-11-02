@@ -21,5 +21,8 @@ system:
       RPG Core Rulebook for more information.)</p>
 
       <p>A vigilante must be at least 8th level to select this talent.</p>
+  sources:
+    - id: PZO9486
+      pages: '20'
   subType: classFeat
 type: feat

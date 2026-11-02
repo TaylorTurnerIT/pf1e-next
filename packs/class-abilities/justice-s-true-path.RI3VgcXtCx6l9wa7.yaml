@@ -34,6 +34,9 @@ system:
       before your next turn; this bonus is equal to half your inquisitor level
       (minimum 1) and lasts for 1 round. You can use this ability a number of
       times per day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tag: justicesTruePath
   uses:

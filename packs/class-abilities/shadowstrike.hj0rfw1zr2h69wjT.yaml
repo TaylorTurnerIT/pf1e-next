@@ -45,6 +45,9 @@ system:
       vision</em> or <em>darkvision</em> are not <em>dazzled</em> by this
       ability. You can use this ability a number of times per day equal to 3 +
       your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
   tag: shadowstrike
   uses:

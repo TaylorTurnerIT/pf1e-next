@@ -25,5 +25,8 @@ system:
       <p>He can also ignore Combat Expertise and an Intelligence score of 13 as
       prerequisites for other feats that require Improved Feint or Greater
       Feint.</p>
+  sources:
+    - id: PZO1132
+      pages: '39'
   subType: classFeat
 type: feat

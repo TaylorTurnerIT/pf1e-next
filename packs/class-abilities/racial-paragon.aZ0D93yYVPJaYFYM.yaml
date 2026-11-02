@@ -31,5 +31,8 @@ system:
       cannot replace a feat currently fulfilling another’s prerequisite without
       also replacing those feats that require it. Each individual feat selected
       counts toward his daily uses of this ability.</p>
+  sources:
+    - id: PZO9473
+      pages: '15'
   subType: classFeat
 type: feat

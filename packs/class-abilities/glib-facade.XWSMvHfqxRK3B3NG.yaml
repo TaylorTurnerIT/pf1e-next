@@ -19,6 +19,9 @@ system:
       ability, using her rogue level as the spell’s caster level. A character
       must have the innocent facade rogue talent before selecting this
       talent.</p>
+  sources:
+    - id: PZO9468
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

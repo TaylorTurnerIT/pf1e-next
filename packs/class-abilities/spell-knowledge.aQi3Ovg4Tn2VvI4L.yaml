@@ -22,6 +22,9 @@ system:
       prerequisites, spell completion items, and spell trigger items.</p><p>You
       may select this discovery more than once. Each time, it grants you access
       to another spell from the sorcerer/wizard spell list.</p>
+  sources:
+    - id: PZO9457
+      pages: '13'
   subType: classFeat
   tags:
     - Alchemist Discovery

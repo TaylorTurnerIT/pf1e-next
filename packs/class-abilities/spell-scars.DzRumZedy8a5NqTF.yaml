@@ -21,6 +21,9 @@ system:
       use it. A magus has room on his skin for 18 total spell levels of
       spell-scars, which he can create using the rules for scribing scrolls
       (although they do not require the Scribe Scroll feat).</p>
+  sources:
+    - id: PZO9439
+      pages: '21'
   subType: classFeat
   tags:
     - Magus Arcana

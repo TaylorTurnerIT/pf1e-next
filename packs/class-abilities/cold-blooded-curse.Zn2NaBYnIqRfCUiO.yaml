@@ -34,6 +34,9 @@ system:
       per day equal to your Charisma modifier. You can take these additional
       move actions only on your turn, and can take only one of these extra move
       actions per turn.</p>
+  sources:
+    - id: PZO1130
+      pages: '140'
   subType: classFeat
   tags:
     - Curse

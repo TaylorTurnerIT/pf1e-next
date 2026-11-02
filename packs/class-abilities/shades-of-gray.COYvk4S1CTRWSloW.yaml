@@ -19,6 +19,9 @@ system:
       the benefits of @UUID[Compendium.pf1.spells.vsr1e8ib0hfhbnxb]{Undetectable
       Alignment} whenever she chooses, though she must be conscious to maintain
       the effect.</p>
+  sources:
+    - id: PZO1134
+      pages: '44'
   subType: classFeat
   tags:
     - Rogue Talent

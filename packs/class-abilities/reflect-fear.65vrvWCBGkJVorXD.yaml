@@ -21,5 +21,8 @@ system:
 
       <p>If the duration of the reflect fear trick is longer than the fear
       effect lasts, the subject isn’t affected by the fear effect at all.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

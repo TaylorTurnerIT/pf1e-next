@@ -19,6 +19,9 @@ system:
       against creatures concealed by darkness or her own blindness. She still
       suffers the normal miss chance for attacking creatures with
       concealment.</p>
+  sources:
+    - id: PZO9460
+      pages: '26'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -21,5 +21,8 @@ system:
       gains all the benefits of invisibility. Creatures with see invisibility,
       true seeing, or similar abilities ignore the miss chance from this
       ability.</p>
+  sources:
+    - id: PZO1132
+      pages: '55'
   subType: classFeat
 type: feat

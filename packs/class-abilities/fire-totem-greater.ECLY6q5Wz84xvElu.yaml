@@ -20,6 +20,9 @@ system:
       smoke’s effects, including vision obstruction. She can end this smoke as a
       free action, or it can be dispersed by wind in the same manner as a
       @UUID[Compendium.pf1.spells.g33euis7yi9pwddy]{Fog Cloud} spell.</p>
+  sources:
+    - id: PZO9447
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

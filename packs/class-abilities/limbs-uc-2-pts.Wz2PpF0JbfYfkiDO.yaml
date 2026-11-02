@@ -23,5 +23,8 @@ system:
       weapons, if the eidolon is proficient.</p>
 
       <p>This evolution can be selected more than once.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

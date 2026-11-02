@@ -38,6 +38,9 @@ system:
 
       <p>The shaman can use this ability for a number of rounds per day equal to
       3 + her Charisma modifier. These rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1129
+      pages: '38'
   subType: classFeat
   tag: battleSpirit
   tags:

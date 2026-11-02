@@ -20,5 +20,8 @@ system:
 
       <p>He can ignore the somatic component of these spells, casting them
       without the normal chance of spell failure.</p>
+  sources:
+    - id: PZO1117
+      pages: '13'
   subType: classFeat
 type: feat

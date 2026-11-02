@@ -31,6 +31,9 @@ system:
       inject an herbal compound as a move action. The ninja takes a –2 penalty
       to AC and on Reflex saves but gains a +4 alchemical bonus on Will saves
       for 10 minutes per ninja level.</p>
+  sources:
+    - id: PZO9493
+      pages: '20'
   subType: classFeat
   tags:
     - Ninja Trick

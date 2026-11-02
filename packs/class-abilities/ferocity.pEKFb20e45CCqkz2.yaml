@@ -20,5 +20,8 @@ system:
       <p>At 8th level, you are not staggered when you have 0 hit points or
       negative hit points, and you automatically stabilize when you have
       negative hit points.</p>
+  sources:
+    - id: PZO1140
+      pages: 92-93
   subType: classFeat
 type: feat

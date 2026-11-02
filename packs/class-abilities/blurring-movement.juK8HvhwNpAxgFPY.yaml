@@ -15,5 +15,8 @@ system:
       <p>At 8th level, you become a blur of motion when you move. As long as you
       move at least 10 feet, you gain the effects of
       @UUID[Compendium.pf1.spells.18kryvj2dfuymk9d]{Blur} for 1 round.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

@@ -85,6 +85,9 @@ system:
       fire
       steed}</li><li>9th—@UUID[Compendium.pf1.class-abilities.Item.xSQbhV3lijAAMmbA]{from
       the ashes}</li></ul>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
   tags:
     - Kineticist Element

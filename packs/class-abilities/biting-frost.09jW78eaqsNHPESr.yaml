@@ -49,5 +49,8 @@ system:
 
       <p>Whether or not the initial save is successful, the creature cannot be
       the target of this hex again for 24 hours.</p>
+  sources:
+    - id: PZO9495
+      pages: 10-11
   subType: classFeat
 type: feat

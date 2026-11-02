@@ -34,5 +34,16 @@ system:
       lost.</li><li>Mediums are allowed to swap spells of all levels the medium
       can currently cast, even highest-level.</li><li>Hunters cannot swap any
       summon nature’s ally spells.</li></ul>
+  sources:
+    - id: PZO1110
+      pages: '35'
+    - id: PZO1129
+      pages: 26,49
+    - id: PZO1115
+      pages: 38,55
+    - id: PZO1132
+      pages: 30,38,47,72
+    - id: PZO1131
+      pages: '25'
   subType: classFeat
 type: feat

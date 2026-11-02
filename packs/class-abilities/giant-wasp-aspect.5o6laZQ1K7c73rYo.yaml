@@ -36,6 +36,9 @@ system:
       attack an opponent. This control lasts for a number of rounds equal to
       half your shifter level.</p><p><strong>Alternate Natural Attacks:</strong>
       Sting (P)</p>
+  sources:
+    - id: PZO9495
+      pages: '22'
   subType: classFeat
   tags:
     - Shifter Aspect

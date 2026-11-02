@@ -32,6 +32,9 @@ system:
       ability without requiring a material component, but the form the shaman
       assumes via this spell-like ability is never something that looks of
       natural origin to the shaman’s home world.</p>
+  sources:
+    - id: PZO9297
+      pages: '17'
   subType: classFeat
   tag: darkTapestrySpiritManifestation
   uses:

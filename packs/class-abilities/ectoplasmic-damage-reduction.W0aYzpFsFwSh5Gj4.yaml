@@ -21,5 +21,8 @@ system:
 
       <p>At 15th level, it increases to 15/magic, and at 20th level, the damage
       reduction becomes DR 15/—.</p>
+  sources:
+    - id: PZO1129
+      pages: '80'
   subType: classFeat
 type: feat

@@ -42,6 +42,9 @@ system:
       Undead} as a spell-like ability, adding your wisdom modifier to the
       damage. You can use this ability a number of times per day equal to 3 +
       your Wisdom modifier.</p>
+  sources:
+    - id: PZO9431
+      pages: '22'
   subType: classFeat
   tag: disruptAnimation
   uses:

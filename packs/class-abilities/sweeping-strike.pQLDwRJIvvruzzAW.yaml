@@ -24,5 +24,8 @@ system:
       adjacent to that target.</p>
 
       <p>Only an avenger vigilante can select this talent.</p>
+  sources:
+    - id: PZO9484
+      pages: 16-17
   subType: classFeat
 type: feat

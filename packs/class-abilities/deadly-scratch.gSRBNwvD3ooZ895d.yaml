@@ -17,6 +17,9 @@ system:
       without accidentally poisoning herself. A catfolk character must have the
       cat’s claws racial trait and the poison use class feature before taking
       this talent.</p>
+  sources:
+    - id: PZO1121
+      pages: '92'
   subType: classFeat
   tags:
     - Rogue Talent

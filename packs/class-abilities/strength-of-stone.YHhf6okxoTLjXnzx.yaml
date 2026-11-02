@@ -18,5 +18,8 @@ system:
       spaces and are immune to <em>bull rush</em>, <em>drag</em>,
       <em>grapple</em>, <em>reposition</em>, and <em>trip</em> maneuvers, and to
       push and pull effects as long as you are standing on the ground.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
 type: feat

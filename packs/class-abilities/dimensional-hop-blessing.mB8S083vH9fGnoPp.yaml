@@ -37,6 +37,9 @@ system:
       distance traveled. (For example, transporting yourself 40 feet costs 2
       uses of your blessing, and transporting an additional person this distance
       costs 1 more use.)</p>
+  sources:
+    - id: PZO1129
+      pages: '68'
   subType: classFeat
   tags:
     - Travel Domain

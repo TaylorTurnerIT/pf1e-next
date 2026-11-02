@@ -17,5 +17,8 @@ system:
       effects that involve possession, such as
       @UUID[Compendium.pf1.spells.8ai7fslz4zu8xe9s]{Magic Jar} and
       @UUID[Compendium.pf1.spells.4mw83czf7b62rar3]{Possession}.</p>
+  sources:
+    - id: PZO1132
+      pages: '76'
   subType: classFeat
 type: feat

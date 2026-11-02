@@ -27,5 +27,8 @@ system:
 
       <p>At 20th level, the bonus to your natural armor increases to +6, and you
       gain immunity to poison.</p>
+  sources:
+    - id: PZO9473
+      pages: '16'
   subType: classFeat
 type: feat

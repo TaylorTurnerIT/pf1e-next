@@ -23,6 +23,9 @@ system:
       talent. A character must have selected the minor magic character talent
       and selected dancing lights as her spell of choice or otherwise be able to
       cast dancing lights before choosing this talent.</p>
+  sources:
+    - id: PZO9446
+      pages: '20'
   subType: classFeat
   tags:
     - Rogue Talent

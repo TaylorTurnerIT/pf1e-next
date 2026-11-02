@@ -30,6 +30,9 @@ system:
       may use this ability once per day at 3rd level and one additional time per
       day for every four sorcerer levels you possess beyond 3rd, up to five
       times per day at 20th level.</p>
+  sources:
+    - id: PZO1117
+      pages: '68'
   subType: classFeat
   tag: mindReader
   uses:

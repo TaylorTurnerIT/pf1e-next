@@ -20,5 +20,8 @@ system:
       (hydrokinesis). She gains her selected element’s basic utility wild talent
       (basic telekinesis, basic aerokinesis, basic geokinesis, basic
       pyrokinesis, or basic hydrokinesis) as a bonus wild talent.</p>
+  sources:
+    - id: PZO1132
+      pages: '10'
   subType: classFeat
 type: feat

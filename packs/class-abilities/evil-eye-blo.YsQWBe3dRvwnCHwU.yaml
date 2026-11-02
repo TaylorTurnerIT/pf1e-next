@@ -33,5 +33,8 @@ system:
       can negate this effect with a successful Will saving throw (DC = 10 + half
       your bloodrager level + your Charisma modifier). You can use this ability
       a number of times per day equal to 3 + your Charisma modifier.</p>
+  sources:
+    - id: PZO9485
+      pages: '27'
   subType: classFeat
 type: feat

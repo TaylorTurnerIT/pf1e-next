@@ -22,6 +22,9 @@ system:
       falsehood, but can be accomplished with just physical trickery (a shared
       language is not required). If the Bluff is successful, and the character
       maintains concealment or cover, the character’s stealth does not end.</p>
+  sources:
+    - id: PZO9460
+      pages: '26'
   subType: classFeat
   tags:
     - Rogue Talent

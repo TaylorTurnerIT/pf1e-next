@@ -44,5 +44,8 @@ system:
       vigilante’s frightening appearance for 24 hours. This effect is in
       addition to the bonuses gained from the startling appearance ability. This
       is a mind-affecting fear effect.</p>
+  sources:
+    - id: PZO1134
+      pages: '17'
   subType: classFeat
 type: feat

@@ -25,5 +25,8 @@ system:
       you attempt a concentration check, you can spend 1 point from your phrenic
       pool to treat the result of your die roll as a 20. You must choose to use
       this ability before rolling the check.</p>
+  sources:
+    - id: PZO9476
+      pages: '16'
   subType: classFeat
 type: feat

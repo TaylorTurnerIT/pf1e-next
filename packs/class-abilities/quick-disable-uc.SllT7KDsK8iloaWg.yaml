@@ -16,6 +16,9 @@ system:
       disable a trap using the Disable Device skill (minimum 1 round). When she
       uses Disable Device to open a lock that would normally take a full-round
       action to open, she reduces the duration to a standard action.</p>
+  sources:
+    - id: PZO1131
+      pages: '22'
   subType: classFeat
   tags:
     - Rogue Talent

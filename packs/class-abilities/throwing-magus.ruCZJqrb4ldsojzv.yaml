@@ -20,6 +20,9 @@ system:
       throws his held weapon and draws another in the same round, he can enhance
       the newly drawn weapon with his arcane pool as a free action instead of a
       swift action.</p>
+  sources:
+    - id: PZO9452
+      pages: '13'
   subType: classFeat
   tags:
     - Magus Arcana

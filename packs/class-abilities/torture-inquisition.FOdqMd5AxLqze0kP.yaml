@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Only through pain can truth and justice come to
       the surface. And if that doesn't work, at least you've enacted divine
       vengeance.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
 type: feat

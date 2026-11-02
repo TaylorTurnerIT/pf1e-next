@@ -17,5 +17,8 @@ system:
       by 30 feet. At 9th level, you gain <em>lifesense</em> with a range of 30
       feet (<em>lifesense</em> allows you to sense and locate living creatures
       as if you had the <em>blindsight</em> ability).</p>
+  sources:
+    - id: PZO9471
+      pages: '19'
   subType: classFeat
 type: feat

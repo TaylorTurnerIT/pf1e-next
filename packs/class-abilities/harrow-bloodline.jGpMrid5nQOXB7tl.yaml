@@ -75,5 +75,8 @@ system:
       and use the result you prefer. Your maximum percentage chance of receiving
       a meaningful and accurate reply for <em>divination</em> spells is 100%,
       instead of the usual 90%.</h4>
+  sources:
+    - id: PZO9446
+      pages: 28-29
   subType: classFeat
 type: feat

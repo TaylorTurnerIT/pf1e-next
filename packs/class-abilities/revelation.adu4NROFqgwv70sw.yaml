@@ -18,5 +18,8 @@ system:
       a later level, the oracle gains all of the abilities and bonuses granted
       by that revelation based on her current level. Unless otherwise noted,
       activating the power of a revelation is a standard action.</p>
+  sources:
+    - id: PZO1115
+      pages: '45'
   subType: classFeat
 type: feat

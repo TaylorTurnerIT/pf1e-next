@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> Your deity guides you when you deliver death to
       your chosen targets.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
 type: feat

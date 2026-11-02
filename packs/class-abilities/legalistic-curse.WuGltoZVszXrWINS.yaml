@@ -29,6 +29,9 @@ system:
       takes a penalty to AC, to spell resistance, and on saving throws against
       your attacks and abilities equal to your Charisma modifier (minimum 1) for
       24 hours.</p>
+  sources:
+    - id: PZO9423
+      pages: '26'
   subType: classFeat
   tags:
     - Curse

@@ -18,5 +18,8 @@ system:
       against <em>charm</em> effects increases to +4 and your bonus on saving
       throws against spells with the <em>evil descriptor</em> increases to
       +6.</p>
+  sources:
+    - id: PZO9495
+      pages: '10'
   subType: classFeat
 type: feat

@@ -17,5 +17,8 @@ system:
       magical illumination dispels this ability if the caster of the light
       effect succeeds at a caster level check against a DC equal to 10 + your
       class level.</p>
+  sources:
+    - id: PZO9466
+      pages: '16'
   subType: classFeat
 type: feat

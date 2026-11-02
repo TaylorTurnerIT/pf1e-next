@@ -18,6 +18,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.5iXq1igb1Cq0qobT]{woodland
       stride} class feature.</p><p>An alchemist must be at least 12th level and
       must have the fey mutagen discovery before selecting this discovery.</p>
+  sources:
+    - id: PZO9480
+      pages: '7'
   subType: classFeat
   tags:
     - Alchemist Discovery

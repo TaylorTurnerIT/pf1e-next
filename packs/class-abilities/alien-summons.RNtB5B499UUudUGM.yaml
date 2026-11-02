@@ -18,5 +18,8 @@ system:
       its body deformed and alien in nature. This chosen creature’s anatomy is
       so confounding that it is immune to the additional damage from critical
       hits or precision damage (such as that granted by sneak attack).</p>
+  sources:
+    - id: PZO9297
+      pages: '16'
   subType: classFeat
 type: feat

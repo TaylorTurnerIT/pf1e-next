@@ -17,6 +17,9 @@ system:
 
       <p>A rogue must have the ledge walker rogue talent before choosing light
       walker.</p>
+  sources:
+    - id: PZO1131
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

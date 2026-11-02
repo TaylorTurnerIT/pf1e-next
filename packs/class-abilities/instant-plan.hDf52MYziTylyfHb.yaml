@@ -37,6 +37,9 @@ system:
       They also gain a +1 morale bonus on skill checks or combat maneuver checks
       of the vigilante’s choice. The benefits last for 1 round per vigilante
       level.</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
   tag: instantPlan
   uses:

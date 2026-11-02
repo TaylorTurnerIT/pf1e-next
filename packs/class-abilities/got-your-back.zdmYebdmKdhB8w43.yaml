@@ -18,6 +18,9 @@ system:
       opportunity to attempt an aid another check to improve an ally’s attack.
       You and your ally must both be flanking the same opponent. This counts as
       an attack of opportunity.</p>
+  sources:
+    - id: PZO9457
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent

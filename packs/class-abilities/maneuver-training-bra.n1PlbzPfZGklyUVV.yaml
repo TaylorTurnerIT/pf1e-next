@@ -23,5 +23,8 @@ system:
       level, her bonuses to grapple are +2 and bonuses to sunder are +1. If she
       then chooses bull rush upon reaching 11th level, her bonuses to grapple
       are +3, to sunder are +2, and to bull rush are +1.)</p>
+  sources:
+    - id: PZO1129
+      pages: '24'
   subType: classFeat
 type: feat

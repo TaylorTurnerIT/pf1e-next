@@ -16,6 +16,9 @@ system:
       <p>A character with this talent gains an alchemist’s discovery that
       modifies a bomb. A character must have the bomber rogue talent to select
       this talent.</p>
+  sources:
+    - id: PZO9452
+      pages: '7'
   subType: classFeat
   tags:
     - Ninja Trick

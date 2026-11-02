@@ -20,5 +20,8 @@ system:
 
       <p>A vigilante must be at least 17th level and have the everyman social
       talent to select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '10'
   subType: classFeat
 type: feat

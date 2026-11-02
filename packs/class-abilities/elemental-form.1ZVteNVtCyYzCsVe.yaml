@@ -15,5 +15,8 @@ system:
       <p>At 16th level, once per day when entering a bloodrage you can take an
       elemental form as @UUID[Compendium.pf1.spells.v42t5kpxc8mvd615]{Elemental
       Body IV}.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

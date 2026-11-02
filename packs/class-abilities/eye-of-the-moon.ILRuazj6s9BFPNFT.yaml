@@ -18,6 +18,9 @@ system:
       be no greater than a 10-foot-by-10-foot square) and see it as though with
       true seeing as long as the moon is shining on it. Moonless nights, cloudy
       skies, and shadows interfere with this ability.</p>
+  sources:
+    - id: PZO9439
+      pages: '28'
   subType: classFeat
   tags:
     - Revelation

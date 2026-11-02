@@ -19,6 +19,9 @@ system:
     value: >-
       <p>The alchemist’s constant exposure to strange chemicals has expanded his
       mind. His Intelligence score permanently increases by 2 points.</p>
+  sources:
+    - id: PZO1115
+      pages: '31'
   subType: classFeat
   tags:
     - Alchemist Discovery

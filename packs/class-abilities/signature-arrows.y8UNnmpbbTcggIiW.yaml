@@ -26,5 +26,8 @@ system:
       ammunition for the original weapon.</p>
 
       <p>The vigilante must be at least 14th level to select this talent.</p>
+  sources:
+    - id: PZO9484
+      pages: '16'
   subType: classFeat
 type: feat

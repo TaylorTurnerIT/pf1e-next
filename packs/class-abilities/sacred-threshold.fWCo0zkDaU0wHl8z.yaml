@@ -39,6 +39,9 @@ system:
       your Wisdom modifier.</p>
 
       <p>This power replaces the Agile Feet power of the Travel Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '25'
   subType: classFeat
   tag: sacredThreshold
   uses:

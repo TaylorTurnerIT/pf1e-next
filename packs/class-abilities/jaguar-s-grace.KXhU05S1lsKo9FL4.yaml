@@ -17,6 +17,9 @@ system:
       Attacks made this way can apply nonlethal sneak attack damage.</p>
 
       <p>The slayer must be at least 4th level to select this talent.</p>
+  sources:
+    - id: PZO9495
+      pages: '4'
   subType: classFeat
   tags:
     - Slayer Talent

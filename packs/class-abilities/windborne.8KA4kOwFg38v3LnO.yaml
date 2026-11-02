@@ -34,6 +34,9 @@ system:
       consecutive. At 11th level and every two levels thereafter, your speed
       while gaseous increases by +10 feet, to a maximum speed of 60 feet at 19th
       level.</p>
+  sources:
+    - id: PZO9421
+      pages: '28'
   subType: classFeat
   tag: windborne
   uses:

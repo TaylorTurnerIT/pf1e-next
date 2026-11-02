@@ -36,6 +36,9 @@ system:
       control by another round. She can continue to control the spell for as
       long as the spell lasts, provided she keeps spending points from her
       arcane reservoir.</p>
+  sources:
+    - id: PZO1129
+      pages: '14'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

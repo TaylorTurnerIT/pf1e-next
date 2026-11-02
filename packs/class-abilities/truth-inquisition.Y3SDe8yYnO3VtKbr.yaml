@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> To find truth, one has to wring honesty from
       others—whether in a friendly or hostile manner.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
 type: feat

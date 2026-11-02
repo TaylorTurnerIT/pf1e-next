@@ -21,6 +21,9 @@ system:
       equal to her Constitution modifier (minimum 1 round), but this time it
       counts against the poison’s duration. This talent has no effect on poisons
       with an onset longer than immediate.</p>
+  sources:
+    - id: PZO9487
+      pages: '13'
   subType: classFeat
   tags:
     - Rogue Talent

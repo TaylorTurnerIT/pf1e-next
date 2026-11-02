@@ -35,6 +35,9 @@ system:
       <p>There is no maximum range for this effect, but the phantom and the
       spiritualist must be on the same plane. The spiritualist can end this
       effect as a free action.</p>
+  sources:
+    - id: PZO1132
+      pages: '74'
   subType: classFeat
   tag: bondedSenses
   uses:

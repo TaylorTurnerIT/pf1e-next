@@ -72,6 +72,9 @@ system:
       to life but is out of range, the creature remains dead.</p><p>Once a
       creature has benefited from this hex, it cannot benefit from it again for
       24 hours.</p>
+  sources:
+    - id: PZO9475
+      pages: '17'
   subType: classFeat
   tags:
     - Grand Hex

@@ -34,6 +34,9 @@ system:
 
       <p>You can use this revelation a number of times per day equal to half
       your oracle level (minimum 1).</p>
+  sources:
+    - id: PZO9480
+      pages: '11'
   subType: classFeat
   tag: flicker
   tags:

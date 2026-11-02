@@ -22,6 +22,9 @@ system:
       bonus; effect target takes 1 point of Con damage per day and ages at a
       rate of 1 year per day (eventually incurring all of the penalties of old
       age but none of the bonuses).</p>
+  sources:
+    - id: PZO1129
+      pages: '114'
   subType: classFeat
   tags:
     - Rage Power

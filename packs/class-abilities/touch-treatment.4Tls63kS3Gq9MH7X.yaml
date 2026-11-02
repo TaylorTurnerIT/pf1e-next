@@ -53,6 +53,9 @@ system:
       instead expend one use of touch treatment to replicate the effects of
       break enchantment. This targets only one creature the mesmerist is
       touching and follows all other restrictions of touch treatment.</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
   tag: touchTreatment
   uses:

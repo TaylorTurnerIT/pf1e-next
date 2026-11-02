@@ -16,6 +16,9 @@ system:
       bonus. He must use this ability after the roll is made, but before the
       roll's outcome is determined. The magus must take the second roll, even if
       it is worse. The magus can use this ability once per day.</p>
+  sources:
+    - id: PZO1117
+      pages: '11'
   subType: classFeat
   tag: concentrate
   tags:

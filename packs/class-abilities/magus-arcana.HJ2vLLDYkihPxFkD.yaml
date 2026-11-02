@@ -21,5 +21,8 @@ system:
 
       <p>Magus arcana that affect spells can only be used to modify spells from
       the magus spell list unless otherwise noted.</p>
+  sources:
+    - id: PZO1117
+      pages: '10'
   subType: classFeat
 type: feat

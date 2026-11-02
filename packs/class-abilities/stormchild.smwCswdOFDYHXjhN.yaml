@@ -17,5 +17,8 @@ system:
       severe. At 9th level, you treat wind effects as being two steps less
       severe and gain <em>blindsense</em> 60 feet against <em>concealment</em>
       from natural or magical fog, mist, or weather effects.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
 type: feat

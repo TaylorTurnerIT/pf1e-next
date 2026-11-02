@@ -16,6 +16,9 @@ system:
       against attacks made by incorporeal creatures.</p>
 
       <p>The barbarian must have trap sense to select this ability.</p>
+  sources:
+    - id: PZO90139
+      pages: '67'
   subType: classFeat
   tags:
     - Rage Power

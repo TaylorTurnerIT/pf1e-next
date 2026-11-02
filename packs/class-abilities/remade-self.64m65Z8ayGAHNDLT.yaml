@@ -39,5 +39,8 @@ system:
       major amplification she knows that has a point cost of 1 to that spell
       without spending any points from her phrenic pool. This amplification is
       in addition to the normal maximum of one amplification per spell.</p>
+  sources:
+    - id: PZO1132
+      pages: '64'
   subType: classFeat
 type: feat

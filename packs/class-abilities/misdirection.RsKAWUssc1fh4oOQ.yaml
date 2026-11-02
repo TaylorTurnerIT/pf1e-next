@@ -21,5 +21,8 @@ system:
       The target doesn’t suffer any additional effects that the mesmerist or the
       subject would cause on a normal feint or Bluff check. This is an illusion
       (glamer) effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '41'
   subType: classFeat
 type: feat

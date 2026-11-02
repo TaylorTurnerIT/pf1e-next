@@ -20,5 +20,8 @@ system:
       pool for every 2 points (or fraction thereof) diverted to the summoner
       instead of losing 1 point from the evolution pool for each point
       diverted.</p>
+  sources:
+    - id: PZO1131
+      pages: '28'
   subType: classFeat
 type: feat

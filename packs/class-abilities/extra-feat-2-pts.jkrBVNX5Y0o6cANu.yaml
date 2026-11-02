@@ -17,5 +17,8 @@ system:
 
       <p>A Summoner must have the Twinned Summoner archetype in order to select
       this evolution.</p>
+  sources:
+    - id: PZO9480
+      pages: '19'
   subType: classFeat
 type: feat

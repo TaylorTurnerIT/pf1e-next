@@ -21,6 +21,9 @@ system:
 
       <p>An alchemist must be at least 4th level before selecting this
       discovery.</p>
+  sources:
+    - id: PZO1118
+      pages: '24'
   subType: classFeat
   tags:
     - Alchemist Discovery

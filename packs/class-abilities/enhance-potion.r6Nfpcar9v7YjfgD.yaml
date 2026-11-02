@@ -15,6 +15,11 @@ system:
       <p>A number of times per day equal to his Intelligence modifier, the
       character can cause any potion he drinks to function at a caster level
       equal to his class level.</p>
+  sources:
+    - id: PZO1115
+      pages: '30'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

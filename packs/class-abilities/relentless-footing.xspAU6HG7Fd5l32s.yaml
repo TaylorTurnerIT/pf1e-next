@@ -32,6 +32,9 @@ system:
       increase counts as an enhancement bonus, and it affects your jumping
       distance as normal for increased speed. You can use this ability a number
       of times per day equal to 3 + your Wisdom bonus (minimum 1).</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: relentlessFooting
   uses:

@@ -17,6 +17,9 @@ system:
       creatures in the smoke and lasts as long as the smoke lasts. She must pay
       for the poison normally. The ninja must have the smoke bomb ninja trick
       before selecting this trick.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

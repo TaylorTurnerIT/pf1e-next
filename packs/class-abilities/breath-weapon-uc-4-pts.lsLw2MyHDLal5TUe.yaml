@@ -49,6 +49,9 @@ system:
       <p>The eidolon can gain additional uses of this ability per day by
       spending 1 evolution point per additional use (to a maximum of three total
       uses per day).</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
   tag: breathWeapon
   uses:

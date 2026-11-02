@@ -21,6 +21,9 @@ system:
       poison.</p><p>An investigator must have the
       @UUID[Compendium.pf1.class-abilities.Item.A3ykiDT9zpBWk4a6] investigator
       talent to select this talent.</p>
+  sources:
+    - id: PZO9487
+      pages: '15'
   subType: classFeat
   tags:
     - Investigator Talent

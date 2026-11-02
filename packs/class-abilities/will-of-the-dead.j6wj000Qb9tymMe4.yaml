@@ -31,5 +31,8 @@ system:
 
       <p>This amplification can be linked only to spells that have the
       mind-affecting descriptor.</p>
+  sources:
+    - id: PZO1132
+      pages: '62'
   subType: classFeat
 type: feat

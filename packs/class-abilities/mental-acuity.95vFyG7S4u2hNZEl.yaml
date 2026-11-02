@@ -18,6 +18,9 @@ system:
       revelation and another at every third oracle level gained thereafter.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tags:
     - Revelation

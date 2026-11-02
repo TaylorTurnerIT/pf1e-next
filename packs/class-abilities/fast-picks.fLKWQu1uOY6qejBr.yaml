@@ -17,6 +17,11 @@ system:
       <p>A character with this talent can use the Disable Device skill to
       attempt to open a lock as a standard action instead of a full-round
       action.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

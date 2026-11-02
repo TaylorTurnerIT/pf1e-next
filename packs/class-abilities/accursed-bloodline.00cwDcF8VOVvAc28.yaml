@@ -78,5 +78,8 @@ system:
       a <em>witch</em> with the coven hex, you can use the <em>aid another</em>
       action to grant a +1 bonus to the other spellcaster’s <em>caster
       level</em> for 1 round.</p>
+  sources:
+    - id: PZO1117
+      pages: '66'
   subType: classFeat
 type: feat

@@ -21,6 +21,9 @@ system:
 
       <p>An alchemist must be at least 12th level and must have the cognatogen
       discovery or class ability before selecting this discovery.</p>
+  sources:
+    - id: PZO1117
+      pages: '16'
   subType: classFeat
   tags:
     - Alchemist Discovery

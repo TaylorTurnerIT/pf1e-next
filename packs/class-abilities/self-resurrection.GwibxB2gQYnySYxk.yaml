@@ -27,5 +27,8 @@ system:
       action. This ability does not function if your body is completely
       destroyed by an effect such as
       @UUID[Compendium.pf1.spells.sxyiwj0z95piv96i]{Disintegrate}.</p>
+  sources:
+    - id: PZO90144
+      pages: '82'
   subType: classFeat
 type: feat

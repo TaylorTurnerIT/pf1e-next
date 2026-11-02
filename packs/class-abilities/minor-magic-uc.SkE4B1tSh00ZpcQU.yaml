@@ -20,6 +20,9 @@ system:
 
       <p>A rogue must have an Intelligence score of at least 10 to select this
       talent.</p>
+  sources:
+    - id: PZO1131
+      pages: '22'
   subType: classFeat
   tags:
     - Rogue Talent

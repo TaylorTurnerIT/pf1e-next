@@ -21,6 +21,9 @@ system:
       caused the confusion. However, if she fails, the target is allowed a Sense
       Motive check (DC equal to the rogue’s failed Diplomacy check) to figure
       out that she made deliberate attempts to confuse the story.</p>
+  sources:
+    - id: PZO1121
+      pages: '193'
   subType: classFeat
   tags:
     - Rogue Talent

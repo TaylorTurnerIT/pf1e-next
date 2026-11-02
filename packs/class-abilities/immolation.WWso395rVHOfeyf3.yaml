@@ -37,6 +37,9 @@ system:
       additional 1d6 points of fire damage, and any creature that ends its turn
       adjacent to you while you’re affected by immolation also takes 1d6 points
       of fire damage.</p>
+  sources:
+    - id: PZO9495
+      pages: '24'
   subType: classFeat
   tag: immolation
   uses:

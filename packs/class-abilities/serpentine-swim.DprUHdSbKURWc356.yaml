@@ -20,5 +20,8 @@ system:
     value: >-
       <p>At 4th level, you can swim sinuously, like a snake. You gain a swim
       speed equal to your base speed.</p>
+  sources:
+    - id: PZO9473
+      pages: '16'
   subType: classFeat
 type: feat

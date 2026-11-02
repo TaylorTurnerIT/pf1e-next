@@ -73,6 +73,9 @@ system:
       @UUID[Compendium.pf1.class-abilities.Item.tXxoEZm8gHDgcm81]{telekinetic
       globe}</li><li>9th—@UUID[Compendium.pf1.class-abilities.Item.0hihOrAiQ7dc0jV3]{aether
       architect}</li></ul>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
   tags:
     - Kineticist Element

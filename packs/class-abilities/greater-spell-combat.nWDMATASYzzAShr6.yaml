@@ -16,5 +16,8 @@ system:
       and make melee attacks. Whenever he uses the spell combat ability, his
       concentration check bonus equals double the amount of the attack penalty
       taken.</p>
+  sources:
+    - id: PZO1117
+      pages: '13'
   subType: classFeat
 type: feat

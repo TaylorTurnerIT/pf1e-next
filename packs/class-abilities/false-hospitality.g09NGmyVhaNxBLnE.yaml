@@ -35,6 +35,9 @@ system:
       @UUID[Compendium.pf1.spells.7c8nufdm0pj4bgep]{Glibness} with a caster
       level equal to the witch’s level.</p><p>This hex can be used once per
       day.</p>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
   tag: falseHospitality
   tags:

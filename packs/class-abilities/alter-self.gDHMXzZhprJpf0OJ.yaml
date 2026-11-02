@@ -32,5 +32,8 @@ system:
       <em>humanoid</em> at will. This ability acts like
       @UUID[Compendium.pf1.spells.kouqz0pm1xl8xilm]{Alter Self}, except you may
       remain in a chosen form as long as you want.</p>
+  sources:
+    - id: PZO1117
+      pages: '69'
   subType: classFeat
 type: feat

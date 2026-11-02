@@ -60,5 +60,8 @@ system:
       able to accurately describe the recipient in both name and appearance.
       This ability can’t be used to deliver anything to a location, or to
       enemies or creatures that are unfriendly to the occultist.</p>
+  sources:
+    - id: PZO1132
+      pages: '49'
   subType: classFeat
 type: feat

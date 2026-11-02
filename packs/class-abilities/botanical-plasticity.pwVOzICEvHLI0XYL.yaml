@@ -31,5 +31,8 @@ system:
       <p>At 8th level, as a swift action you can bend and twist the plant life
       within your body to elongate your limbs. Your reach increases by 5 feet
       until the end of your turn.</p>
+  sources:
+    - id: PZO1140
+      pages: '17'
   subType: classFeat
 type: feat

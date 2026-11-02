@@ -19,6 +19,9 @@ system:
       while he is standing on higher ground than his target, he does not have to
       roll sneak attack damage; instead, the sneak attack deals maximum damage.
       The samsaran must be standing on solid ground to use this ability.</p>
+  sources:
+    - id: PZO9493
+      pages: '18'
   subType: classFeat
   tags:
     - Slayer Talent

@@ -52,6 +52,9 @@ system:
 
       <p>You can use this ability once per day, plus one additional time per day
       at 5th level and every five levels thereafter.</p>
+  sources:
+    - id: PZO1115
+      pages: '52'
   subType: classFeat
   tag: mightyPebble
   tags:

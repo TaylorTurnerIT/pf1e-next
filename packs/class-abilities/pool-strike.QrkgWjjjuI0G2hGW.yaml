@@ -50,6 +50,9 @@ system:
 
       <p>At 6th level, and every three levels thereafter, the amount of damage
       dealt by this attack increases by 1d6.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tags:
     - Magus Arcana

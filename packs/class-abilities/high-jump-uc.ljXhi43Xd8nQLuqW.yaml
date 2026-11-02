@@ -28,6 +28,9 @@ system:
 
       <p>By spending 1 point from his ki pool as a swift action, the monk gains
       a +20 bonus on Acrobatics checks to jump for 1 round.</p>
+  sources:
+    - id: PZO1131
+      pages: '17'
   subType: classFeat
   uses:
     source: kiPool

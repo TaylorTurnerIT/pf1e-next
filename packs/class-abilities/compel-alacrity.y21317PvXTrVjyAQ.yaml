@@ -21,5 +21,8 @@ system:
       <p>The subject can’t move farther than her speed in this way. The movement
       from this trick doesn’t count against the subject’s movement speed for
       that round.</p>
+  sources:
+    - id: PZO1132
+      pages: '40'
   subType: classFeat
 type: feat

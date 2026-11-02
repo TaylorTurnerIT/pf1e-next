@@ -18,5 +18,8 @@ system:
       of determining the bonus granted by the judgment. Unlike other types of
       judgment, the one enhanced by this ability cannot be changed for the
       remainder of the judgment.</p>
+  sources:
+    - id: PZO1115
+      pages: '41'
   subType: classFeat
 type: feat

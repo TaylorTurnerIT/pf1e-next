@@ -23,6 +23,9 @@ system:
 
       <p>The ninja must have the poison bomb ninja trick before selecting this
       trick.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

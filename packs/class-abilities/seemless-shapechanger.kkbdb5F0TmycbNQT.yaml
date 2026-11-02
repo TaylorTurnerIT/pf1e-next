@@ -19,5 +19,8 @@ system:
 
       <p>A vigilante must have the shapechanger subtype to select this
       talent.</p>
+  sources:
+    - id: PZO9473
+      pages: '15'
   subType: classFeat
 type: feat

@@ -32,6 +32,9 @@ system:
       <p>At 10th level, you’re immune to compulsion effects.</p>
 
       <p>At 15th level, you’re immune to all mind-affecting effects.</p>
+  sources:
+    - id: PZO9088
+      pages: '57'
   subType: classFeat
   tags:
     - Curse

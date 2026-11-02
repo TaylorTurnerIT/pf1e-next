@@ -21,6 +21,9 @@ system:
       <p>At 7th level, a slayer can study an ally as a move or swift action. A
       slayer’s studied ally counts against the number of studied targets he can
       have active at once.</p>
+  sources:
+    - id: PZO9451
+      pages: '21'
   subType: classFeat
   tags:
     - Slayer Talent

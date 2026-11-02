@@ -14,6 +14,9 @@ system:
     value: >-
       <p>While raging, you gain a +2 bonus on combat maneuver checks made to
       sunder with any of your natural attacks.</p>
+  sources:
+    - id: PZO9439
+      pages: '13'
   subType: classFeat
   tags:
     - Rage Power

@@ -26,5 +26,10 @@ system:
       <li>9th—@UUID[Compendium.pf1.spells.9fd7mcoint902oyb]{Wooden Phalanx}</li>
 
       </ul>
+  sources:
+    - id: PZO9460
+      pages: '19'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

@@ -14,6 +14,9 @@ system:
       <p>The ninja can select a rogue talent in place of a ninja trick. The
       ninja cannot select a rogue talent that has the same name as a ninja
       trick. The ninja can select this talent multiple times.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

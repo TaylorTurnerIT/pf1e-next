@@ -19,6 +19,9 @@ system:
       ability against this attack. If you have improved evasion, it is reduced
       to evasion for this attack instead. A character must have evasion to
       select this character talent.</p>
+  sources:
+    - id: PZO9457
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent

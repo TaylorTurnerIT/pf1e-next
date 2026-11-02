@@ -18,5 +18,8 @@ system:
       spells known. For example, at 9th level, you would replace mind thrust I,
       id insinuation I, and ego whip I with mind thrust IV, id insinuation III,
       and ego whip II, respectively, as spells known.</p>
+  sources:
+    - id: PZO1132
+      pages: '125'
   subType: classFeat
 type: feat

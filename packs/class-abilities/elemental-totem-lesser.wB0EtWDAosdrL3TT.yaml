@@ -28,6 +28,9 @@ system:
       <p>A barbarian cannot select from more than one group of totem rage powers
       (for example, a barbarian that selects the air totem rage power cannot
       later choose to gain any of the fire totem rage powers).</p>
+  sources:
+    - id: PZO9447
+      pages: 10-11
   subType: classFeat
   tags:
     - Rage Power

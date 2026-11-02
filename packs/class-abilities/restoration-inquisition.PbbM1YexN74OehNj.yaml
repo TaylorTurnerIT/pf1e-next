@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> You are a healer, not just of people but also of
       sacred sites tainted by enemies of your faith.</p>
+  sources:
+    - id: PZO9440
+      pages: '10'
   subType: classFeat
 type: feat

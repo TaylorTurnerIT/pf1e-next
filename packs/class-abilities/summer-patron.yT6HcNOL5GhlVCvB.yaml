@@ -35,5 +35,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.qk3oeq4awbc1smjw]{Fiery Body}</li>
 
       </ul>
+  sources:
+    - id: PZO1140
+      pages: '88'
   subType: classFeat
 type: feat

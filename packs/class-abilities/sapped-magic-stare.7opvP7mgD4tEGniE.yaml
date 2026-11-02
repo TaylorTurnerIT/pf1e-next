@@ -14,5 +14,8 @@ system:
       <p>The hypnotic stare penalty also applies to the DCs of spells and
       spell-like abilities used by the target, and to the target’s spell
       resistance (if any).</p>
+  sources:
+    - id: PZO1132
+      pages: '43'
   subType: classFeat
 type: feat

@@ -25,5 +25,8 @@ system:
     - formula: '10'
       types:
         - coldIron
+  sources:
+    - id: PZO1117
+      pages: '66'
   subType: classFeat
 type: feat

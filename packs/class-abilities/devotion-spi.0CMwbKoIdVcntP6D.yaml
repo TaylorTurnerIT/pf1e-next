@@ -15,5 +15,8 @@ system:
     value: >-
       <p>The phantom gains a +4 morale bonus on Will saves against enchantment
       spells and effects.</p>
+  sources:
+    - id: PZO1132
+      pages: '79'
   subType: classFeat
 type: feat

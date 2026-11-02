@@ -22,5 +22,8 @@ system:
       <em>sickened</em> for 1d6+4 minutes. Use half your <em>sorcerer</em> level
       instead of half your racial <em>Hit Dice</em> to determine the saving
       throw DC.</p>
+  sources:
+    - id: PZO1130
+      pages: '80'
   subType: classFeat
 type: feat

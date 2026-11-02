@@ -17,6 +17,9 @@ system:
       she does, she can reroll any sneak attack damage dice that result in 1s.
       She can reroll multiple dice, but she can’t reroll any individual die more
       than once per attack.</p>
+  sources:
+    - id: PZO1131
+      pages: '22'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -24,5 +24,8 @@ system:
     - formula: 5 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))
       types:
         - acid
+  sources:
+    - id: PZO9423
+      pages: '29'
   subType: classFeat
 type: feat

@@ -18,6 +18,9 @@ system:
       as a bonus language. In addition, the character can attempt a DC 15
       Linguistics check to communicate basic concepts with magical beasts and
       monstrous humanoids with which she does not share a common language.</p>
+  sources:
+    - id: PZO9456
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

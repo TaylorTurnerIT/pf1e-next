@@ -14,5 +14,8 @@ system:
       <p>At 20th level, an oracle learns the final revelation about her mystery,
       granting her amazing powers and abilities. The nature of these bonuses
       depends upon the oracle’s mystery.</p>
+  sources:
+    - id: PZO1115
+      pages: '45'
   subType: classFeat
 type: feat

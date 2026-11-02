@@ -21,6 +21,9 @@ system:
 
       <p>A barbarian can have only one season-themed rage power, choosing
       between spring, summer, autumn, or winter rage.</p>
+  sources:
+    - id: PZO1140
+      pages: '36'
   subType: classFeat
   tags:
     - Rage Power

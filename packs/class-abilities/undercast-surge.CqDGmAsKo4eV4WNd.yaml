@@ -32,5 +32,8 @@ system:
 
       <p>This amplification can be linked only to spells that can be
       undercast.</p>
+  sources:
+    - id: PZO1132
+      pages: '62'
   subType: classFeat
 type: feat

@@ -15,5 +15,8 @@ system:
       <p>At 20th level, elemental power surges through your body. You gain
       immunity to sneak attacks, critical hits, and damage from your energy
       type. You have this benefit constantly, even while not bloodraging.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

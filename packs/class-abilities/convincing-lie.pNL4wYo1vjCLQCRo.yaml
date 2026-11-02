@@ -24,6 +24,11 @@ system:
       modifier and gain a +2 bonus on any check to convince others of the lie.
       This effect lasts for a number of days equal to 1/2 the character’s class
       level + the character’s Charisma modifier.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1118
+      pages: '69'
   subType: classFeat
   tags:
     - Rogue Talent

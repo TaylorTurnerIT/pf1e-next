@@ -30,6 +30,9 @@ system:
       Bull Rush} as a bonus feat, and your racial bonus to Strength and natural
       armor increases to +4.</p><p><strong>Alternate Natural Attacks:</strong>
       Gore (P), slam (B)</p>
+  sources:
+    - id: PZO9495
+      pages: '22'
   subType: classFeat
   tags:
     - Shifter Aspect

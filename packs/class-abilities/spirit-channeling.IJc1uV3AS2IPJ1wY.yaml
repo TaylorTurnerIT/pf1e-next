@@ -20,5 +20,8 @@ system:
       altered form, but your metamorphosis form also exhibits some aspect of the
       spirit you host, such as vivid red hair for a flame spirit or gauntness
       for a bone spirit.</p>
+  sources:
+    - id: PZO1138
+      pages: '168'
   subType: classFeat
 type: feat

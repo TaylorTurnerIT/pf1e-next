@@ -47,6 +47,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9475
+      pages: 20-21
   subType: classFeat
   tags:
     - Succor Mystery

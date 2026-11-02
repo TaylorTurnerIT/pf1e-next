@@ -30,5 +30,8 @@ system:
 
       <p>If the shaman is an undead creature, her bonus to channel resistance
       increases to +4.</p>
+  sources:
+    - id: PZO1129
+      pages: '39'
   subType: classFeat
 type: feat

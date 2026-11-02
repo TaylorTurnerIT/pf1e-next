@@ -35,6 +35,11 @@ system:
       magic detects it as poisonous.</p><p>The witch must have the
       @UUID[Compendium.pf1.class-abilities.ieI7su1zQYRe2KzG]{cauldron hex} to
       select this hex.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '81'
   subType: classFeat
   tags:
     - Hex

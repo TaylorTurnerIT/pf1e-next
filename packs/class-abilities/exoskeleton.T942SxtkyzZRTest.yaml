@@ -34,6 +34,9 @@ system:
       for every 5 cleric levels you have. The exoskeleton retracts after 1
       round, ending its benefits. You can use this ability a number of times per
       day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO9472
+      pages: '23'
   subType: classFeat
   tag: exoskeleton
   uses:

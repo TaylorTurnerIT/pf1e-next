@@ -35,6 +35,9 @@ system:
       not be consecutive. At 17th level, the duration of this effect is no
       longer limited, and you may remain in your chosen form as long as you
       want.</p>
+  sources:
+    - id: PZO9421
+      pages: '28'
   subType: classFeat
   tag: alteredForm
   uses:

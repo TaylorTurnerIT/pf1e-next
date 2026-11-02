@@ -36,6 +36,11 @@ system:
       jumps.</p>
 
       <p>This bonus increases by 10 at 5th level, and again at 9th level.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9494
+      pages: '16'
   subType: classFeat
   tag: floatingLotus
   tags:

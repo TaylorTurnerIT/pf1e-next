@@ -54,5 +54,8 @@ system:
       immune to this effect for 24 hours.</p>
 
       <p>You must be at least 3rd level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: 53-54
   subType: classFeat
 type: feat

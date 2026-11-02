@@ -37,5 +37,8 @@ system:
       restored when the eidolon gets closer to its summoner, but its maximum hit
       point total does climb to the levels indicated and eventually returns to
       normal.</p>
+  sources:
+    - id: PZO1131
+      pages: '26'
   subType: classFeat
 type: feat

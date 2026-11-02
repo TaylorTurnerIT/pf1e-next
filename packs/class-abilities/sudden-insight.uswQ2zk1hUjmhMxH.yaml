@@ -29,5 +29,8 @@ system:
 
       <p>You can use your foreknowledge only once per turn, and if it’s not used
       by the end of your turn, the insight fades and you gain no benefit.</p>
+  sources:
+    - id: PZO1132
+      pages: '52'
   subType: classFeat
 type: feat

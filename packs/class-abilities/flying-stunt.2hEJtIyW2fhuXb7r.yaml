@@ -20,6 +20,9 @@ system:
       multiplied on a critical hit. A creature immune to sneak attacks is immune
       to this additional damage. A character must be trained in Fly to select
       this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

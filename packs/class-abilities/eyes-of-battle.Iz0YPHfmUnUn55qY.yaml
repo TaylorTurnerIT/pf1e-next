@@ -38,6 +38,9 @@ system:
 
       <p>The shaman can use this ability a number of times per day equal to her
       shaman level.</p>
+  sources:
+    - id: PZO1129
+      pages: '38'
   subType: classFeat
   tag: eyesOfBattle
   tags:

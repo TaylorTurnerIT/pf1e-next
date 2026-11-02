@@ -13,5 +13,8 @@ system:
       - Phantom
   description:
     value: <p>The phantom adds 1 to one of its ability scores.</p>
+  sources:
+    - id: PZO1132
+      pages: '79'
   subType: classFeat
 type: feat

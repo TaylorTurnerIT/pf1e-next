@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> You see undead as a perversion of the natural
       order, a misuse of magic, or an unjust enslavement of a departed spirit’s
       body, and are sworn to destroying such beings.</p>
+  sources:
+    - id: PZO9424
+      pages: '27'
   subType: classFeat
 type: feat

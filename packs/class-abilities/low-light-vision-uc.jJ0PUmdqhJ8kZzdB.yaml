@@ -12,6 +12,9 @@ system:
       - Barbarian (Unchained)
   description:
     value: <p>The barbarian’s senses sharpen, and she gains low-light vision.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

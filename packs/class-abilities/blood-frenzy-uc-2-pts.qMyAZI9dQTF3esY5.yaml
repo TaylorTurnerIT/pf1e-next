@@ -22,5 +22,8 @@ system:
       the eidolon can perceive no creatures. At the end of that time, the
       eidolon is fatigued for 1 minute. It cannot enter a blood frenzy while
       fatigued.</p>
+  sources:
+    - id: PZO9297
+      pages: '19'
   subType: classFeat
 type: feat

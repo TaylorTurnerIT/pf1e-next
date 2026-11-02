@@ -19,5 +19,8 @@ system:
       attack. If use of this ability causes the enemy’s attack to miss, you can
       make an attack at your highest base attack bonus against that enemy as an
       immediate action.</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
 type: feat

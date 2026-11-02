@@ -21,6 +21,9 @@ system:
 
       <p>A barbarian must have the renewed vitality rage power and be at least
       6th level before selecting this rage power.</p>
+  sources:
+    - id: PZO1118
+      pages: '28'
   subType: classFeat
   tags:
     - Rage Power

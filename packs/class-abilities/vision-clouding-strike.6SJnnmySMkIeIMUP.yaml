@@ -29,6 +29,9 @@ system:
       darkvision and similar darkness-penetrating effects do not.</p>
 
       <p>The magus must be at least 9th level before selecting this arcana.</p>
+  sources:
+    - id: PZO9464
+      pages: '25'
   subType: classFeat
   tags:
     - Magus Arcana

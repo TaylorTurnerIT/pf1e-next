@@ -19,6 +19,9 @@ system:
       or applied to stone, it instead causes a 5-foot cube of stone to become
       crumbly and soft for 1 minute, reducing its hardness by double the level
       of the potion or extract.</p>
+  sources:
+    - id: PZO9441
+      pages: '23'
   subType: classFeat
   tags:
     - Alchemist Discovery

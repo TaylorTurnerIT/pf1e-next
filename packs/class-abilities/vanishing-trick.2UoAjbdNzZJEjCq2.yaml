@@ -33,6 +33,9 @@ system:
       @UUID[Compendium.pf1.spells.oylikodnyku2zewu]{Invisibility}.</p>
 
       <p>Using this ability uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick

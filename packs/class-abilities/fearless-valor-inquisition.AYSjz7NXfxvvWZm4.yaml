@@ -12,6 +12,9 @@ system:
       - Inquisitor
   description:
     value: <p>At 8th level, you become immune to fear.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tags:
     - Inquisition

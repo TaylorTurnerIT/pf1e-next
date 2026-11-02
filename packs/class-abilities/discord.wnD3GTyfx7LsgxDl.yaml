@@ -41,6 +41,11 @@ system:
 
       <p>At 8th level, this effect decreases the attitude of the target creature
       by two steps. This is a mind-affecting charm effect.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9440
+      pages: '28'
   subType: classFeat
   tags:
     - Hex

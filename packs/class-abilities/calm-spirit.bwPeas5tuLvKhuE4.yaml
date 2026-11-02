@@ -36,6 +36,9 @@ system:
       <p>At 11th level and every 4 levels thereafter, the spiritualist can use
       this ability an additional time per day (to a maximum of 4 times per day
       at 19th level).</p>
+  sources:
+    - id: PZO1132
+      pages: '76'
   subType: classFeat
   tag: calmSpirit
   uses:

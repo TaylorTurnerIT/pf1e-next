@@ -44,6 +44,9 @@ system:
       although slaying the witch also ends the effect.</p><p>Whether or not the
       save is successful, a creature cannot be the target of this hex again for
       1 day.</p>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
   tags:
     - Grand Hex

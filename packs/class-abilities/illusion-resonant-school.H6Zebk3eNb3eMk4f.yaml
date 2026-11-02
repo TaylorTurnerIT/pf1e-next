@@ -14,5 +14,8 @@ system:
       <p><em>Illusion implements allow the occultist to distort the senses and
       cloak creatures from sight.</em></p><p><b>Implements:</b> Crystal, hat,
       mask, prism, ring.</p>
+  sources:
+    - id: PZO1132
+      pages: 55-56
   subType: classFeat
 type: feat

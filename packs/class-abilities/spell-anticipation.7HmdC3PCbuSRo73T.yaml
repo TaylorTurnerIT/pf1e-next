@@ -28,5 +28,8 @@ system:
       <p>The enemy’s spell still has its full effect, even if the mesmerist’s
       spell would normally protect against it or make the caster unable to cast
       it.</p>
+  sources:
+    - id: PZO1132
+      pages: '44'
   subType: classFeat
 type: feat

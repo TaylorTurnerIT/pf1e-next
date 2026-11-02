@@ -18,6 +18,11 @@ system:
       poison's frequency is extended by 50% and the save DC increases by +2.
       This poison must be used within 1 hour of its creation or it is
       ruined.</p>
+  sources:
+    - id: PZO1115
+      pages: '29'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

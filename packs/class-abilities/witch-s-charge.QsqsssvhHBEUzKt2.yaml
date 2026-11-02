@@ -17,6 +17,9 @@ system:
       @UUID[Compendium.pf1.spells.4ya1fs9tyvsqnwqx]{status} effect on this
       creature and can target it with beneficial touch spells from a range of 30
       feet. The creature remains her charge until she designates a new one.</p>
+  sources:
+    - id: PZO9431
+      pages: '27'
   subType: classFeat
   tags:
     - Major Hex

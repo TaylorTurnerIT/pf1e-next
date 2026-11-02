@@ -20,5 +20,8 @@ system:
     value: >-
       <p>At 8th level, you and all allies within 30 feet may add your Wisdom
       bonus to your initiative checks.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
 type: feat

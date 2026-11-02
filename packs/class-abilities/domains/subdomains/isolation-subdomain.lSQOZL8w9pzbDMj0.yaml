@@ -25,5 +25,8 @@ system:
       <li>8th—@UUID[Compendium.pf1.spells.ijwcwnt3oatnfghq]{Prismatic Wall}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

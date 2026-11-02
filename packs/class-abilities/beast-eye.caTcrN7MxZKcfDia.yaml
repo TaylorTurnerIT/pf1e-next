@@ -50,6 +50,9 @@ system:
       ability for a number of minutes per day equal to her level. These minutes
       need not be consecutive, but they must be spent in 1-minute
       increments.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tag: beastEye
   tags:

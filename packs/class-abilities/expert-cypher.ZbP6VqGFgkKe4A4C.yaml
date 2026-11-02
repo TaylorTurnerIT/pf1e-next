@@ -21,6 +21,9 @@ system:
       had the minimum score in the appropriate ability score to cast that spell.
       Finally, the character can choose to add her Intelligence modifier to her
       Use Magic Device skill checks instead of her Charisma modifier.</p>
+  sources:
+    - id: PZO9472
+      pages: '7'
   subType: classFeat
   tags:
     - Rogue Talent

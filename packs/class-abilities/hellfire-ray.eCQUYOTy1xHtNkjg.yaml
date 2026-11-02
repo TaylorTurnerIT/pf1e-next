@@ -18,5 +18,8 @@ system:
       directly from unholy power that is not subject to fire resistance. Good
       creatures that take damage from a hellfire ray must succeed at a Will
       saving throw or be sickened for 1d4 rounds.</p>
+  sources:
+    - id: PZO9492
+      pages: '8'
   subType: classFeat
 type: feat

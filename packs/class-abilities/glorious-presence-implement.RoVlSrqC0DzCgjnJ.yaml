@@ -17,5 +17,8 @@ system:
       Charisma-based skill checks and ability checks for every 2 points of
       mental focus invested in the implement, to a maximum bonus of 1 + 1 for
       every 4 occultist levels you possess.</p>
+  sources:
+    - id: PZO1132
+      pages: '53'
   subType: classFeat
 type: feat

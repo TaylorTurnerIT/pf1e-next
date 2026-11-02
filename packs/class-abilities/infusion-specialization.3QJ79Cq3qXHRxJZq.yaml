@@ -18,5 +18,8 @@ system:
 
       <p>She reduces the burn cost by 1 additional point at 8th, 11th, 14th,
       17th, and 20th levels.</p>
+  sources:
+    - id: PZO1132
+      pages: '13'
   subType: classFeat
 type: feat

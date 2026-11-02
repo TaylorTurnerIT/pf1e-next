@@ -41,5 +41,8 @@ system:
 
       <p>Whether or not the target succeeds at its save, it can’t be the target
       of this hex again for 24 hours.</p>
+  sources:
+    - id: PZO1140
+      pages: '93'
   subType: classFeat
 type: feat

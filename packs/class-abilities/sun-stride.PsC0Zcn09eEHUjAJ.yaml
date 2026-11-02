@@ -34,6 +34,9 @@ system:
       no matter how small, counts as a 10-foot increment.</p>
 
       <p>You must be at least 5th level to select this revelation.</p>
+  sources:
+    - id: PZO9446
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

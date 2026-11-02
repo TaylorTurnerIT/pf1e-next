@@ -32,6 +32,9 @@ system:
       skald can use this ability twice per day.</p>
 
       <p>At 17th level, he can use this ability three times per day.</p>
+  sources:
+    - id: PZO1129
+      pages: '50'
   subType: classFeat
   tag: spellKenning
   uses:

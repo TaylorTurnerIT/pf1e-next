@@ -37,6 +37,9 @@ system:
       <li>At 17th level, you can use this ability twice per day.</li>
 
       </ul>
+  sources:
+    - id: PZO9424
+      pages: '29'
   subType: classFeat
   tag: giftOfBlood
   uses:

@@ -43,6 +43,9 @@ system:
       cast from the cleric list to your medium spell list and spells known.
       Otherwise, add inflict spells in the same way. These spells count as
       divine, as in the divine surge spirit power.</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
   tag: energyFont
   uses:

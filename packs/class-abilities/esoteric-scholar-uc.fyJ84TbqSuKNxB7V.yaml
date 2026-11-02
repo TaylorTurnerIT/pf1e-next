@@ -14,6 +14,9 @@ system:
     value: >-
       <p>A rogue with this talent can attempt any Knowledge skill check, even if
       she is not trained in that Knowledge skill.</p>
+  sources:
+    - id: PZO1131
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

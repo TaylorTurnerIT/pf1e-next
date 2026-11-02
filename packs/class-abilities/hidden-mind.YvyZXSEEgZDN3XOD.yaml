@@ -19,6 +19,9 @@ system:
       protect herself from divinations, with the same benefits as if she cast
       nondetection on herself with a caster level equal to her character
       level.</p>
+  sources:
+    - id: PZO1134
+      pages: '44'
   subType: classFeat
   tags:
     - Rogue Talent

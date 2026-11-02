@@ -25,5 +25,8 @@ system:
       trampling eidolon can only deal trampling damage to a creature once per
       round. This evolution is only available to eidolons of the biped or
       quadruped base forms.</p>
+  sources:
+    - id: PZO1115
+      pages: '62'
   subType: classFeat
 type: feat

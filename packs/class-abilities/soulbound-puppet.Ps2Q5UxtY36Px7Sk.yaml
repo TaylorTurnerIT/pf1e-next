@@ -39,5 +39,8 @@ system:
 
       <p>The soulbound puppet remains animated for 10 minutes per occultist
       level you possess.</p>
+  sources:
+    - id: PZO1132
+      pages: '57'
   subType: classFeat
 type: feat

@@ -32,5 +32,8 @@ system:
       <p>Alternatively, the swallowed creature can attempt to escape the grapple
       as normal. Success indicates that it has returned to the eidolon’s mouth,
       where it can attempt to escape or can be swallowed again.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

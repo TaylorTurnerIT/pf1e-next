@@ -16,5 +16,8 @@ system:
       @UUID[Compendium.pf1.feats.oRJlgRLS32fmoQpy]{Improved Familiar} as a bonus
       feat, and must take an imp as a familiar. The imp replaces your current
       familiar.</p>
+  sources:
+    - id: PZO9414
+      pages: '29'
   subType: classFeat
 type: feat

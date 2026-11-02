@@ -30,6 +30,9 @@ system:
       glabrezu’s pincers.)</p>
 
       <p>The magus must be at least 9th level to select this arcana.</p>
+  sources:
+    - id: PZO9488
+      pages: '9'
   subType: classFeat
   tags:
     - Magus Arcana

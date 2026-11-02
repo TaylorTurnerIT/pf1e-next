@@ -37,6 +37,9 @@ system:
       if it is returned to the inquisitor before the duration expires. This
       ability lasts for a number of rounds per day equal to the inquisitor’s
       level. These rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: 40-41
   subType: classFeat
   tag: bane
   uses:

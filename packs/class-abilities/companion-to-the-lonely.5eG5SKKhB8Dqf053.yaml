@@ -23,5 +23,8 @@ system:
       immediate action to roll a Charisma-based skill check or a Will saving
       throw again after rolling the die but before learning the consequences; he
       must take the second result even if it is lower.</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
 type: feat

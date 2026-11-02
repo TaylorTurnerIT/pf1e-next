@@ -14,6 +14,9 @@ system:
       <p><b>Granted Powers:</b> Holy (or unholy) rage, granted by your patron
       deity, ensures that when you fight, the battle ends with a bloody
       victory.</p>
+  sources:
+    - id: PZO1117
+      pages: '41'
   subType: classFeat
   tags:
     - Inquisition

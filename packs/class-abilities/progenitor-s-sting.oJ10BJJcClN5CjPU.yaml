@@ -47,6 +47,9 @@ system:
       <p>At 11th level, whenever you apply your progenitor’s sting to a weapon,
       you can magically apply it onto all willing allies’ weapons within 20 feet
       as well. This counts as one use of your <em>bloodline</em> ability.</p>
+  sources:
+    - id: PZO9487
+      pages: '7'
   subType: classFeat
   tag: progenitorsSting
   uses:

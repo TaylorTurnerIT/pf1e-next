@@ -16,6 +16,9 @@ system:
       that has a language, as per the telepathy power of demons and angels.</p>
 
       <p>You must be at least 11th level before selecting this revelation.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tags:
     - Revelation

@@ -16,6 +16,9 @@ system:
       suppress or activate this ability as a free action. The physical
       appearance of how the alchemist generates and delivers his poisonous touch
       varies from alchemist to alchemist.</p>
+  sources:
+    - id: PZO1115
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

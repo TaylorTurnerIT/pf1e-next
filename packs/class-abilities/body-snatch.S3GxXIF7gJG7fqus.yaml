@@ -38,6 +38,9 @@ system:
       normal unless it is somehow stabilized, and if its hit points drop to a
       negative number equal to your Constitution score, the magic jar effect
       prematurely ends and you die as normal.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
   tag: bodySnatch
   uses:

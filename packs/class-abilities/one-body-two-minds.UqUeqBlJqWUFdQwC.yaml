@@ -31,6 +31,9 @@ system:
       Spell} <em>metamagic feat</em>. This ability does not use up a spell slot
       higher than the level of the base spell, nor does it increase the level of
       the base spell.</p>
+  sources:
+    - id: PZO9471
+      pages: '19'
   subType: classFeat
   tag: oneBodyTwoMinds
   uses:

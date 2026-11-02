@@ -30,5 +30,8 @@ system:
       you receive a +4 circumstance bonus on saving throws against the spells,
       spell-like abilities, and supernatural abilities of such creatures. This
       ward lasts for 1 minute.</p>
+  sources:
+    - id: PZO1132
+      pages: '51'
   subType: classFeat
 type: feat

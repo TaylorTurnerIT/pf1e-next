@@ -14,5 +14,8 @@ system:
     value: >-
       <p>You gain proficiency in all martial weapons and in one exotic weapon of
       your choice, which you choose each time you channel a champion spirit.</p>
+  sources:
+    - id: PZO1132
+      pages: '34'
   subType: classFeat
 type: feat

@@ -35,6 +35,9 @@ system:
       your natural armor bonus by 1.</p>
 
       <p>At 15th level, you gain acid resistance 20.</p>
+  sources:
+    - id: PZO9297
+      pages: '14'
   subType: classFeat
   tags:
     - Curse

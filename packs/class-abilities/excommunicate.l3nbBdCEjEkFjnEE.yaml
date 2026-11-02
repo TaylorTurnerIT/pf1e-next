@@ -37,6 +37,9 @@ system:
       language-dependent effects, write, pantomime, or take any other action
       meant to communicate anything more complex than a simple affirmative or
       negative for 1 day.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
   tag: excommunicate
   uses:

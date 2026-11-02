@@ -45,6 +45,9 @@ system:
       as if you were the caster who conjured them. You can use this ability a
       number of times per day equal to 3 + your <em>Intelligence</em>
       modifier.</p>
+  sources:
+    - id: PZO9414
+      pages: '29'
   subType: classFeat
   tag: assumeControl
   uses:

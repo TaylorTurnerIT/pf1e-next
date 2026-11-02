@@ -34,6 +34,9 @@ system:
 
       <p>You may use this ability one additional time per day at 7th level, and
       one additional time per day at 14th level.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tag: planarHaze
   tags:

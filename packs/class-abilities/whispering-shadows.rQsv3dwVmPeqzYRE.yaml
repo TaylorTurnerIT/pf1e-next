@@ -38,6 +38,9 @@ system:
 
       <p>This power replaces the Touch of Darkness power of the Darkness
       Domain.</p>
+  sources:
+    - id: PZO9466
+      pages: '17'
   subType: classFeat
   tag: whisperingShadows
   uses:

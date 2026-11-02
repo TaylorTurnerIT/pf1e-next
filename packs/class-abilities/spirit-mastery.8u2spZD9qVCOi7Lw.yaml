@@ -18,5 +18,8 @@ system:
       accepts a taboo or channels a weaker spirit. When channeling a weaker
       spirit, he can use his spirit surge ability an additional four times per
       day for each power he forgoes, instead of an additional two times.</p>
+  sources:
+    - id: PZO1132
+      pages: '33'
   subType: classFeat
 type: feat

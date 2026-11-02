@@ -17,5 +17,8 @@ system:
 
       <p>The eidolon’s body becomes more resistant to harm. Increase the damage
       reduction granted by the eidolon’s subtype by 5.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

@@ -28,6 +28,11 @@ system:
 
       <p>A witch can have a number of heralding blooms active equal to her witch
       level + her Charisma modifier.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9494
+      pages: '16'
   subType: classFeat
   tags:
     - Hex

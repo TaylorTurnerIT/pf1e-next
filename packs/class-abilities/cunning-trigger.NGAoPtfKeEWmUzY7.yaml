@@ -17,6 +17,11 @@ system:
     value: >-
       <p>A character with this talent can use a swift action to set off any trap
       within 30 feet that she constructed.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

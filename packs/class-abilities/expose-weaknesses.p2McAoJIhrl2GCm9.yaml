@@ -19,5 +19,8 @@ system:
       hardness by 10 to the list of options when attempting a dirty trick combat
       maneuver check (Advanced Player’s Guide 320). This does not stack with
       itself, and it does not work against creatures with DR/—.</p>
+  sources:
+    - id: PZO1134
+      pages: '14'
   subType: classFeat
 type: feat

@@ -42,6 +42,9 @@ system:
       <p>At 3rd level, and again at every 3 levels thereafter, the arcanist can
       target an additional creature with this exploit, to a maximum of 7 targets
       at 18th level. Damnation susurrus is a mind-affecting effect.</p>
+  sources:
+    - id: PZO9297
+      pages: '6'
   subType: classFeat
   tags:
     - Arcanist Exploit, Outer Rift

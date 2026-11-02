@@ -49,6 +49,9 @@ system:
       <li>@UUID[Compendium.pf1.spells.refg1teqkrdtxllg]{World Wave} (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: 50-51
   subType: classFeat
   tags:
     - Nature Mystery

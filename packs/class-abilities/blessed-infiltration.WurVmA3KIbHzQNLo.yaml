@@ -24,6 +24,9 @@ system:
       <p>At 4th level, when you make a Bluff, Diplomacy, or Stealth check, you
       may roll twice and take the more favorable result. You can use this
       ability a number of times per day equal to your Wisdom bonus.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
   tag: blessedInfiltration
   uses:

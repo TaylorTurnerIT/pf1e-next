@@ -31,6 +31,9 @@ system:
       <p>A monk with this ki power can spend 1 point from his ki pool as a swift
       action to grant himself a sudden burst of speed. This increases the monk’s
       base land speed by 30 feet for 1 minute.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
   uses:
     source: kiPool

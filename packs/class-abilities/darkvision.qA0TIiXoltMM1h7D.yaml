@@ -35,6 +35,9 @@ system:
       granting darkvision out to a range of 60 feet. Using this trick is a
       standard action that costs 1 ki point. The enhanced senses last for 1
       hour.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

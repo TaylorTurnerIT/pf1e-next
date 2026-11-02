@@ -22,5 +22,8 @@ system:
       and a +1 <em>natural armor</em> bonus. At 9th level, you lose your
       <em>light sensitivity</em>, gain immunity to fear, and your <em>natural
       armor</em> bonus increases to +2.</p>
+  sources:
+    - id: PZO9413
+      pages: '14'
   subType: classFeat
 type: feat

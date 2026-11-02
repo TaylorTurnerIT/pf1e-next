@@ -24,5 +24,8 @@ system:
       <p>A monk with this ability can spend 1 ki point as a free action when
       attempting a sunder combat maneuver check to add his monk level as a bonus
       to the damage roll.</p>
+  sources:
+    - id: PZO9493
+      pages: '20'
   subType: classFeat
 type: feat

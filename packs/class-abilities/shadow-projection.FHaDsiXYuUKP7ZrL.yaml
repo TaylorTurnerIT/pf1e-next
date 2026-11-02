@@ -40,6 +40,9 @@ system:
       heals your shadow for an equal amount.</p>
 
       <p>You must be at least 7th level to choose this revelation.</p>
+  sources:
+    - id: PZO9466
+      pages: '13'
   subType: classFeat
   tag: shadowProjection
   tags:

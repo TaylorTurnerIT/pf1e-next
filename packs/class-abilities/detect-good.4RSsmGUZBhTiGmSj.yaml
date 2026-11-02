@@ -19,5 +19,8 @@ system:
       strength of its aura as if having studied it for 3 rounds. While focusing
       on one individual or object, the antipaladin does not detect good in any
       other object or individual within range.</p>
+  sources:
+    - id: PZO1115
+      pages: '120'
   subType: classFeat
 type: feat

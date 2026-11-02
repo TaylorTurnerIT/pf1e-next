@@ -29,5 +29,8 @@ system:
       single manifest memory at any one time. You can allow any creature you can
       see who has previously entered your mindscape to automatically disbelieve
       the illusion as a <em>free action</em>.</p>
+  sources:
+    - id: PZO9490
+      pages: '6'
   subType: classFeat
 type: feat

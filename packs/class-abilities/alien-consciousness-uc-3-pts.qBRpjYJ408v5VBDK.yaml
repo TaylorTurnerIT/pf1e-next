@@ -30,5 +30,8 @@ system:
       <p>The eidolon’s summoner is immune to his own eidolon’s alien
       consciousness, but he can still be affected by other eidolons’ alien
       consciousnesses. This is a mind-affecting effect.</p>
+  sources:
+    - id: PZO9297
+      pages: '19'
   subType: classFeat
 type: feat

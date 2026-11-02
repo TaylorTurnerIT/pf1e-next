@@ -33,5 +33,8 @@ system:
       from your phrenic pool on your turn as a free action to remove the
       blinded, confused, dazed, deafened, staggered, or stunned condition from
       yourself.</p>
+  sources:
+    - id: PZO9461
+      pages: '17'
   subType: classFeat
 type: feat

@@ -56,6 +56,9 @@ system:
       gains two claw attacks that deal 1d4 points of damage
       each.</p></li></ul><p>These attacks follow the standard rules for natural
       attacks.</p>
+  sources:
+    - id: PZO9495
+      pages: '16'
   subType: classFeat
   tags:
     - Major Hex

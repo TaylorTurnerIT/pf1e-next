@@ -49,6 +49,9 @@ system:
 
       <p>For the purpose of this ability, a witch can only have one "home" at a
       time.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Major Hex

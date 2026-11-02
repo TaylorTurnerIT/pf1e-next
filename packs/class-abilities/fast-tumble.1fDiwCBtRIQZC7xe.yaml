@@ -17,6 +17,9 @@ system:
       <p>When a character with this talent uses Acrobatics to move at full speed
       through a threatened square without provoking an attack of opportunity,
       the DC of the Acrobatics check does not increase by 10.</p>
+  sources:
+    - id: PZO1115
+      pages: 132-133
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

@@ -23,6 +23,9 @@ system:
 
       <p>An alchemist must be at least 10th level and must have the preserve
       organs discovery before selecting this discovery.</p>
+  sources:
+    - id: PZO1117
+      pages: '16'
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -37,5 +37,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.kdzx88z16gs8l392]{Freedom}</li>
 
       </ul>
+  sources:
+    - id: PZO9476
+      pages: '9'
   subType: classFeat
 type: feat

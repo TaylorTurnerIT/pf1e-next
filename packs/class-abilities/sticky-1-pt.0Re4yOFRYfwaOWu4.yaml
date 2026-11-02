@@ -16,5 +16,8 @@ system:
       slime, partially congealed blood, or tiny barbed spines. The eidolon gains
       a +4 bonus on combat maneuver checks to initiate or maintain a
       grapple.</p>
+  sources:
+    - id: PZO9450
+      pages: '25'
   subType: classFeat
 type: feat

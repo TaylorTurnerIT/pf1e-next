@@ -47,6 +47,9 @@ system:
       <p>You can use this ability a number of times per day equal to 3 + your
       Charisma modifier. Creatures that don’t dream are immune to this
       effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '65'
   subType: classFeat
   tag: oneiromancy
   uses:

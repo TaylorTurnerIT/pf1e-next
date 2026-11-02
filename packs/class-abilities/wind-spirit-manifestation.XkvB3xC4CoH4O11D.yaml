@@ -17,5 +17,8 @@ system:
       casts without increasing the spell’s level or casting time: Enlarge Spell,
       Extend Spell, Silent Spell, or Still Spell. She doesn’t need to possess
       these feats to use this ability.</p>
+  sources:
+    - id: PZO1129
+      pages: '47'
   subType: classFeat
 type: feat

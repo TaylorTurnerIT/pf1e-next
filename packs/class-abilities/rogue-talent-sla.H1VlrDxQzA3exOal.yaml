@@ -40,6 +40,9 @@ system:
       must fulfill the prerequisite before taking that rogue talent.</p><p>This
       talent can be selected multiple times; each time, it grants the slayer a
       new rogue talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '53'
   subType: classFeat
   tags:
     - Slayer Talent

@@ -25,6 +25,9 @@ system:
       deed.</p>
 
       <p>The magus must have the flamboyant arcana to select this arcana.</p>
+  sources:
+    - id: PZO1129
+      pages: '104'
   subType: classFeat
   tags:
     - Magus Arcana

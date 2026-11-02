@@ -37,6 +37,9 @@ system:
       to accept a permanent negative level as a sacrifice in place of those
       components. The target of this effect also receives the benefits of a cure
       serious wounds spell as part of the effects of the atonement.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
   tag: secondChance
   uses:

@@ -16,6 +16,9 @@ system:
       magically aged. Any spells you cast of the conjuration (teleport)
       subschool or with the fire or light descriptor are automatically enlarged
       without affecting their spell level.</p>
+  sources:
+    - id: PZO9446
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

@@ -18,5 +18,8 @@ system:
       the check, and she can attempt the check untrained. The subject cannot
       learn information that she has not previously read, heard, or otherwise
       experienced at some point during her life when using this ability.</p>
+  sources:
+    - id: PZO9473
+      pages: '19'
   subType: classFeat
 type: feat

@@ -40,6 +40,9 @@ system:
 
       <p>This power replaces the Destructive Aura power of the Destruction
       Domain.</p>
+  sources:
+    - id: PZO9450
+      pages: '19'
   subType: classFeat
   tag: hatefulAura
   uses:

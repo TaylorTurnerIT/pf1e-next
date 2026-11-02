@@ -28,5 +28,8 @@ system:
 
       <p>The vigilante must have an Intelligence score of at least 10 to select
       this talent.</p>
+  sources:
+    - id: PZO9488
+      pages: '23'
   subType: classFeat
 type: feat

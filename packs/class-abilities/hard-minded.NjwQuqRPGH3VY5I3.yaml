@@ -19,6 +19,9 @@ system:
       she fails a saving throw against an illusion that is not to disbelieve,
       she can attempt to save again again 1 round later at the same DC. She gets
       only one extra chance to succeed at her saving throw.</p>
+  sources:
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

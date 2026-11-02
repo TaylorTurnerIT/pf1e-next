@@ -33,6 +33,9 @@ system:
       must take the result of the second roll, even if it is worse. If a samurai
       making an honorable stand ever retreats from battle against his challenged
       foe, he loses the ability to make a challenge for 24 hours.</p>
+  sources:
+    - id: PZO1118
+      pages: '20'
   subType: classFeat
   tag: honorableStand
   uses:

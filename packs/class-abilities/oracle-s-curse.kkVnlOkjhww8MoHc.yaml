@@ -18,5 +18,8 @@ system:
       of a deity. An oracle’s curse is based on her oracle level plus one for
       every two levels or Hit Dice other than oracle. Each oracle must a single
       curse.</p>
+  sources:
+    - id: PZO1115
+      pages: 43-44
   subType: classFeat
 type: feat

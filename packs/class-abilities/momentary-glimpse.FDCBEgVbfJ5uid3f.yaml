@@ -35,6 +35,9 @@ system:
 
       <p>At 5th level, and every four levels thereafter, you can use this
       ability one additional time per day.</p>
+  sources:
+    - id: PZO1117
+      pages: '56'
   subType: classFeat
   tag: momentaryGlimpse
   tags:

@@ -34,5 +34,8 @@ system:
       simple blasts or defense) for 24 hours, ignoring any elemental
       requirements or restrictions (but not any other requirements or
       restrictions).</p>
+  sources:
+    - id: PZO1132
+      pages: '14'
   subType: classFeat
 type: feat

@@ -17,5 +17,8 @@ system:
       samurai can spend one use of his resolve as an immediate action to treat
       that critical hit as a normal hit. Effects that only trigger on a critical
       hit do not trigger when the samurai uses this ability.</p>
+  sources:
+    - id: PZO1118
+      pages: '20'
   subType: classFeat
 type: feat

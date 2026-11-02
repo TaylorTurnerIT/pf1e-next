@@ -38,5 +38,8 @@ system:
     supplements:
       - level: 9
         uuid: Compendium.pf1.monster-abilities.Item.3K2fqdRb27rEsoFF
+  sources:
+    - id: PZO1115
+      pages: '136'
   subType: classFeat
 type: feat

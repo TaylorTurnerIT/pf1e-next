@@ -37,6 +37,9 @@ system:
       <p>At 15th level, you gain damage reduction 5/silver, and if you already
       have this type of damage reduction, it increases in value by 5 (to a
       maximum of DR 15/silver).</p>
+  sources:
+    - id: PZO9297
+      pages: 14-15
   subType: classFeat
   tags:
     - Curse

@@ -48,5 +48,8 @@ system:
       servants in existence equal to 1/2 your occultist level.</p>
 
       <p>At 17th level, the servant gains a teamwork feat of your choice.</p>
+  sources:
+    - id: PZO1132
+      pages: '56'
   subType: classFeat
 type: feat

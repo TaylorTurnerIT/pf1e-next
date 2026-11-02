@@ -34,6 +34,9 @@ system:
       modifier). If the target is under a mind-affecting effect from that
       officer or leader, the effect is automatically suppressed for 1
       minute.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
   tag: undermineAuthority
   uses:

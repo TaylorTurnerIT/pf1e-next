@@ -27,6 +27,9 @@ system:
       mind-affecting effect, but it is not language dependent; the creature need
       not understand the barbarian giving the command.</p><p>A barbarian must be
       at least 8th level before selecting this power.</p>
+  sources:
+    - id: PZO9480
+      pages: '29'
   subType: classFeat
   tags:
     - Rage Power

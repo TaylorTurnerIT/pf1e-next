@@ -22,6 +22,9 @@ system:
       the creature vomits him back out immediately as a free action at the start
       of the creature’s turn; the alchemist lands prone adjacent to the
       creature.</p>
+  sources:
+    - id: PZO1140
+      pages: '34'
   subType: classFeat
   tags:
     - Alchemist Discovery

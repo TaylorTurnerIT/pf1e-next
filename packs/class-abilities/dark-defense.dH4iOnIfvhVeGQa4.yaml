@@ -17,5 +17,8 @@ system:
       Class against any attack while you benefit from concealment against that
       attack. If you have full concealment from that attack, this deflection
       bonus increases to +4.</p>
+  sources:
+    - id: PZO9466
+      pages: '17'
   subType: classFeat
 type: feat

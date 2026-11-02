@@ -29,6 +29,11 @@ system:
       to use this talent before making the Sense Motive check. A character can
       use this ability one additional time per day for every 5 class levels she
       possesses.</p>
+  sources:
+    - id: PZO1129
+      pages: 33,53
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tag: hardToFool
   tags:

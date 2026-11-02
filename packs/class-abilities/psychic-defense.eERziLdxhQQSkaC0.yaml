@@ -26,5 +26,8 @@ system:
       spell during a social encounter and spending 1 point from her phrenic pool
       allows the psychic to add a +4 bonus on her next Bluff, Diplomacy,
       Intimidate, or Sense Motive check.</p>
+  sources:
+    - id: PZO9495
+      pages: '13'
   subType: classFeat
 type: feat

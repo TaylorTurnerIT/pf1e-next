@@ -40,6 +40,9 @@ system:
       chosen must match the domains selected by that class. Subject to GM
       discretion, the warpriest can change his former blessings or domains to
       make them conform.</p>
+  sources:
+    - id: PZO1129
+      pages: '60'
   subType: classFeat
   tag: blessings
   uses:

@@ -43,5 +43,8 @@ system:
       <li>@UUID[Compendium.pf1.spells.vl7yer8k1leyuxld]{Foresight} (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1140
+      pages: 92-93
   subType: classFeat
 type: feat

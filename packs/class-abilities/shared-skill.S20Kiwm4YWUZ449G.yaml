@@ -16,5 +16,8 @@ system:
       one Intelligence- or Charisma-based skill from the list of psychic’s class
       skills. Any subject of your bond can use your bonus instead of his own
       when attempting checks with that skill as long as the bond lasts.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
 type: feat

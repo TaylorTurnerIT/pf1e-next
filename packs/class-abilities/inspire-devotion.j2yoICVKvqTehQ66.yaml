@@ -17,5 +17,8 @@ system:
       partner’s attitude or increase your influence with that partner (or reduce
       a rival’s influence with that partner) with no maximum on the number of
       steps by which you can change that partner’s attitude or disposition.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
 type: feat

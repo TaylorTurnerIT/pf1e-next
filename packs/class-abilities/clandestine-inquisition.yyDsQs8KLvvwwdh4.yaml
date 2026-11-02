@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Secrecy is required of the faithful in lands
       where your deity’s worshipers are hunted. Sleight of Hand is a class skill
       for you.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
 type: feat

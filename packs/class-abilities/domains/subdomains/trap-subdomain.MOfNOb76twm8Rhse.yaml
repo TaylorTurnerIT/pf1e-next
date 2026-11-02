@@ -19,5 +19,10 @@ system:
       Spells:</strong></p><ul><li>2nd—@UUID[Compendium.pf1.spells.vhxezfop50r7z8zm]{Snare}</li><li>3rd—@UUID[Compendium.pf1.spells.n156m0w3nga1tyqn]{Improve
       Trap}</li><li>7th—@UUID[Compendium.pf1.spells.v58v451n6dj73wvc]{Teleport
       Trap}</li></ul>
+  sources:
+    - id: PZO9432
+      pages: '13'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

@@ -20,5 +20,8 @@ system:
 
       <p>A vigilante must be at least 9th level and have the feign innocence
       social talent to select this talent.</p>
+  sources:
+    - id: PZO1134
+      pages: '13'
   subType: classFeat
 type: feat

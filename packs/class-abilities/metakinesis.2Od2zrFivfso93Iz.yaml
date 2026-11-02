@@ -32,5 +32,8 @@ system:
       <p>When she uses a double kinetic blast, all modifications, such as
       metakinesis and infusions, apply to both of the blasts, but the kineticist
       needs to pay the burn cost only once.</p>
+  sources:
+    - id: PZO1132
+      pages: '13'
   subType: classFeat
 type: feat

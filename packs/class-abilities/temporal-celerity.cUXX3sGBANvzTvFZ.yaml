@@ -21,6 +21,9 @@ system:
 
       <p>At 11th level, you can roll for initiative three times and take any one
       of the results.</p>
+  sources:
+    - id: PZO1117
+      pages: 56-57
   subType: classFeat
   tags:
     - Revelation

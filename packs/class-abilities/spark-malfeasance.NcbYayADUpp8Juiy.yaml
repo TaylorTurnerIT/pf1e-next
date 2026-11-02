@@ -42,6 +42,9 @@ system:
       additional time per day for every 4 levels beyond 8th.</p>
 
       <p>This power replaces the Scythe of Evil power of the Evil Domain.</p>
+  sources:
+    - id: PZO9450
+      pages: '18'
   subType: classFeat
   tag: sparkMalfeasance
   uses:

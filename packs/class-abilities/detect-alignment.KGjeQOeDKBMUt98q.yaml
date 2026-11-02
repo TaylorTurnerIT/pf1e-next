@@ -28,5 +28,8 @@ system:
       @UUID[Compendium.pf1.spells.mkgysr5o92kxxn59]{Detect Good}, or
       @UUID[Compendium.pf1.spells.jo67xdocgdmk5hhh]{Detect Law}. She can only
       use one of these at any given time.</p>
+  sources:
+    - id: PZO1115
+      pages: '40'
   subType: classFeat
 type: feat

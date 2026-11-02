@@ -15,5 +15,8 @@ system:
       <p>At 12th level, the energy damage done by your elemental strikes
       bloodline ability bypasses resistance to that energy type, and still deals
       half damage to creatures with immunity to energy of that type.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

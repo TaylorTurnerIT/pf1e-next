@@ -28,6 +28,9 @@ system:
       barbarian had thrown it. The barbarian can choose to aim the disarmed
       weapon at a square rather than at a foe.</p><p>A barbarian must be at
       least 4th level to select this rage power.</p>
+  sources:
+    - id: PZO9443
+      pages: '23'
   subType: classFeat
   tags:
     - Rage Power

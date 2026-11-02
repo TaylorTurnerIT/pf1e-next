@@ -16,5 +16,8 @@ system:
       for a number of minutes per day equal to 1 + half his vigilante level. He
       can shift into this minor aspect as a swift action.</p><p>The vigilante
       must be at least 5th level to select this talent.</p>
+  sources:
+    - id: PZO9495
+      pages: '20'
   subType: classFeat
 type: feat

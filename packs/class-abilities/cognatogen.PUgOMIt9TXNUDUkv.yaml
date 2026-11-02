@@ -28,6 +28,9 @@ system:
       damage to the ability score penalized by the cognatogen. The infuse
       mutagen discovery and the persistent mutagen class ability apply to
       cognatogens.</p>
+  sources:
+    - id: PZO1117
+      pages: '15'
   subType: classFeat
   tags:
     - Alchemist Discovery

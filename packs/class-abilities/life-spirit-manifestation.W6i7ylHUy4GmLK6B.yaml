@@ -18,5 +18,8 @@ system:
       score. She automatically succeeds at saving throws against massive damage.
       When she is reduced to below 0 hit points, she doesn’t die until her
       negative hit point total exceeds double her Constitution score.</p>
+  sources:
+    - id: PZO1129
+      pages: 42-43
   subType: classFeat
 type: feat

@@ -20,6 +20,9 @@ system:
       until up to 1 day from when it is delivered (minimum 1 round). The delayed
       poison can be detected as normal by spells such as detect poison and
       similar abilities.</p>
+  sources:
+    - id: PZO9487
+      pages: '13'
   subType: classFeat
   tags:
     - Rogue Talent

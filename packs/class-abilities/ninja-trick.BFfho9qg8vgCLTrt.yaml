@@ -18,6 +18,9 @@ system:
       talent. The rogue can choose but cannot use talents that require ki
       points, unless she has a ki pool. A rogue can pick this talent more than
       once.</p>
+  sources:
+    - id: PZO1118
+      pages: '70'
   subType: classFeat
   tags:
     - Rogue Talent

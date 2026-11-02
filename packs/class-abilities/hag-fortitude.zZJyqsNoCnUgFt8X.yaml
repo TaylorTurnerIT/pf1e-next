@@ -14,5 +14,8 @@ system:
     value: |-
       <p>At 4th level, you become immune to mundane and magical diseases.</p>
       <p>At 8th level, you also become immune to poison.</p>
+  sources:
+    - id: PZO9485
+      pages: '27'
   subType: classFeat
 type: feat

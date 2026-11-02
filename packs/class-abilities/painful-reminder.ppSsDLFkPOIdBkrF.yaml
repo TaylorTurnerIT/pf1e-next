@@ -39,6 +39,9 @@ system:
       per day equal to 3 + your Charisma modifier.</p>
 
       <p>This damage increases to 2d6 at 8th level and to 3d6 at 15th level.</p>
+  sources:
+    - id: PZO1132
+      pages: '67'
   subType: classFeat
   tag: painfulReminder
   uses:

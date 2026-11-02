@@ -29,6 +29,9 @@ system:
       <em>flaming</em> weapon special ability for 1 round.</p><p>At 12th level,
       you can use this ability five times per day, and the effect is treated as
       <em>flaming burst</em>.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
   tag: hellfireStrike
   uses:

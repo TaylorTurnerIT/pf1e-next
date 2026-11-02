@@ -37,5 +37,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.bp4s030vn5iwwf58]{Shambler}</li>
 
       </ul>
+  sources:
+    - id: PZO1140
+      pages: '89'
   subType: classFeat
 type: feat

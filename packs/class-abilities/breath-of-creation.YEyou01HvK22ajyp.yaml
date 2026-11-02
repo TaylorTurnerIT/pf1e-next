@@ -17,6 +17,9 @@ system:
       Charisma equal to the damage taken. This bonus lasts for 1 hour or until
       the ability damage is healed. The maximum bonus to your Charisma is +2,
       increasing to +4 at 10th level, and to +6 at 15th level.</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tags:
     - Revelation

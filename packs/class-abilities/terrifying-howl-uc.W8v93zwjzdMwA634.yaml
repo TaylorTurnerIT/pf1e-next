@@ -47,6 +47,9 @@ system:
 
       <p>A barbarian must be at least 8th level and have the intimidating glare
       rage power to select this rage power.</p>
+  sources:
+    - id: PZO1131
+      pages: '13'
   subType: classFeat
   tags:
     - Rage Power

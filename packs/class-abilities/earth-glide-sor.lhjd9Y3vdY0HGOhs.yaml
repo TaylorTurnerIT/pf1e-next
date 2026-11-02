@@ -34,6 +34,9 @@ system:
       your passage. You can use this ability for 1 minute per sorcerer level
       each day. The duration need not be continuous, but it must be used in
       1-minute increments.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
   uses:
     maxFormula: '@class.unlevel'

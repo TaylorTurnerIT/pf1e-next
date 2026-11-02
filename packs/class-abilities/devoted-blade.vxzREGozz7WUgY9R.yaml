@@ -19,6 +19,9 @@ system:
       alignment.</p>
 
       <p>The magus must be at least 12th level before selecting this arcana.</p>
+  sources:
+    - id: PZO1118
+      pages: '54'
   subType: classFeat
   tags:
     - Magus Arcana

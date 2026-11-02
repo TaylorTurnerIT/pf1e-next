@@ -20,5 +20,8 @@ system:
       <p>In addition, whenever you are within 30 feet of another hag, psychic,
       or witch, you can use the aid another action to grant a +1 bonus to the
       other spellcaster’s caster level for 1 round.</p>
+  sources:
+    - id: PZO9485
+      pages: '23'
   subType: classFeat
 type: feat

@@ -64,6 +64,11 @@ system:
       Intelligence bonus ([[@abilities.int.mod]]); once she reaches this limit,
       she must remove the scar from a current victim in order to mark another.
       Effects that remove curses can remove the scar.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '81'
   subType: classFeat
   tag: scarHex
   tags:

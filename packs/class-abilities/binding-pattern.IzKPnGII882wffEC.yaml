@@ -46,5 +46,8 @@ system:
       duration. This is a mind-affecting compulsion effect.</p>
 
       <p>You must be at least 7th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '53'
   subType: classFeat
 type: feat

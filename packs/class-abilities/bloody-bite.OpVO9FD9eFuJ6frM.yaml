@@ -19,6 +19,9 @@ system:
 
       <p>The barbarian must have the animal fury rage power or a natural bite
       attack before selecting this power.</p>
+  sources:
+    - id: PZO9464
+      pages: '25'
   subType: classFeat
   tags:
     - Rage Power

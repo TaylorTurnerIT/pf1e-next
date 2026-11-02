@@ -18,5 +18,8 @@ system:
       @UUID[Compendium.pf1.spells.1i8b1v3dngkxj6jp]{Magic Circle against Evil}
       at will with a <em>caster level</em> equal to your <em>sorcerer</em>
       level.</p>
+  sources:
+    - id: PZO9495
+      pages: '10'
   subType: classFeat
 type: feat

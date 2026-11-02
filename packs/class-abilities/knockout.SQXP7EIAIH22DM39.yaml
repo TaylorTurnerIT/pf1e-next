@@ -48,6 +48,9 @@ system:
 
       <p>At 10th level, the brawler may use this ability twice per day; at 16th
       level, she may use it three times per day.</p>
+  sources:
+    - id: PZO1129
+      pages: '24'
   subType: classFeat
   tag: knockout
   uses:

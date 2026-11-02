@@ -13,5 +13,8 @@ system:
     value: >-
       <p>The hypnotic stare penalty also applies to the target’s Fortitude saves
       versus poison and diseases.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

@@ -19,5 +19,8 @@ system:
       electricity or sonic effect, you may forgo your <em>saving throw</em> and
       absorb the energies of the attack, healing 1 point of damage for every 3
       points of damage the attack would otherwise have dealt.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
 type: feat

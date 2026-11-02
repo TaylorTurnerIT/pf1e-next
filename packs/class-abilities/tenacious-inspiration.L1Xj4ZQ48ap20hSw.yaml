@@ -16,6 +16,9 @@ system:
       additional inspiration die and take the higher result.</p>
 
       <p>The investigator must at least 13th level to select this talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
   subType: classFeat
   tags:
     - Investigator Talent

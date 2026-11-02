@@ -17,6 +17,9 @@ system:
       and ghost touch special abilities to the list of available options.</p>
 
       <p>The magus must be at least 9th level before selecting this arcana.</p>
+  sources:
+    - id: PZO1118
+      pages: '54'
   subType: classFeat
   tags:
     - Magus Arcana

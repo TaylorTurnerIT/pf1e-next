@@ -30,5 +30,8 @@ system:
       saving throw, you can increase the DC of that save by 2 by adding an
       object, garment, or body part that belonged to the target as a focus
       component for the spell and expending 1 point of mental focus.</p>
+  sources:
+    - id: PZO1132
+      pages: '52'
   subType: classFeat
 type: feat

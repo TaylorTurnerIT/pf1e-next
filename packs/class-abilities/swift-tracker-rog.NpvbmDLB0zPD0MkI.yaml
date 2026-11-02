@@ -18,6 +18,9 @@ system:
       without penalty while using the Survival skill. In addition, the penalty
       for moving at up to twice her normal speed while following tracks is
       reduced to –10.</p>
+  sources:
+    - id: PZO9456
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

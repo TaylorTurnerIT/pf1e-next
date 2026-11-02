@@ -43,6 +43,11 @@ system:
       the hex cannot be affected by the hex for 1 day. The reaction of the
       animals is a <em>mind-affecting charm</em> effect, but the hex on the
       target is not.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Hex

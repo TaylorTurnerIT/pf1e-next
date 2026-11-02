@@ -22,5 +22,8 @@ system:
       feats must be selected from those listed as combat, item creation, or
       metamagic feats. He must meet the prerequisites for these feats as
       normal.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
 type: feat

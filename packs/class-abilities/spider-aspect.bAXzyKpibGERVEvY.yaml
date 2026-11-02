@@ -29,6 +29,9 @@ system:
       @UUID[Compendium.pf1.feats.Item.8viuSwNbDvZZaiak]{Improved Natural Attack}
       (bite), and the range of your tremorsense increases to 30
       feet.</p><p><strong>Alternate Natural Attacks:</strong> Bite (B, P, S)</p>
+  sources:
+    - id: PZO9494
+      pages: '5'
   subType: classFeat
   tags:
     - Shifter Aspect

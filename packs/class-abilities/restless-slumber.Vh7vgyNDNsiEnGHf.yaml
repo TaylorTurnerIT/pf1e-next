@@ -49,6 +49,9 @@ system:
       wakes, the creature’s addled state causes it to be confused for a number
       of rounds equal to half the witch’s level.</p><p>The witch must have the
       slumber hex to select this hex.</p>
+  sources:
+    - id: PZO9487
+      pages: '10'
   subType: classFeat
   tags:
     - Major Hex

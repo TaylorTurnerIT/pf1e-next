@@ -23,6 +23,9 @@ system:
       tolerance ability of the fermenter alchemist archetype</a> presented in
       this section). An alchemist with this discovery can brew tinctures with
       normal durations.</p>
+  sources:
+    - id: PZO9487
+      pages: '9'
   subType: classFeat
   tags:
     - Alchemist Discovery

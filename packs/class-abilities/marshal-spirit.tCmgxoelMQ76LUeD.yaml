@@ -39,5 +39,8 @@ system:
       another ally, even a summoned creature; you must embrace any opportunity
       to spread the legend of yourself and your allies, even when a low profile
       would be helpful.</p>
+  sources:
+    - id: PZO1132
+      pages: '36'
   subType: classFeat
 type: feat

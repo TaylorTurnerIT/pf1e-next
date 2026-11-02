@@ -22,6 +22,9 @@ system:
 
       <p>An alchemist must know both the delayed bomb and infusion discoveries
       to select this discovery.</p>
+  sources:
+    - id: PZO9450
+      pages: '26'
   subType: classFeat
   tags:
     - Alchemist Discovery

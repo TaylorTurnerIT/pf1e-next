@@ -22,6 +22,9 @@ system:
       GM’s discretion, certain projectile weapons may not be susceptible to this
       ability, such as siege engines or firearms. A character must be trained in
       Sleight of Hand to select this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

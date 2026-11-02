@@ -15,5 +15,8 @@ system:
       affected by shadow body (Occult Adventures 186).</p>
 
       <p>After this trick ends, the subject is staggered for 1 round.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

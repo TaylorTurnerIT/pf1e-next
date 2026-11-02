@@ -34,6 +34,9 @@ system:
 
       <p>Additional implants do not increase the duration or the number of uses
       of this discipline ability.</p>
+  sources:
+    - id: PZO9286
+      pages: '13'
   subType: classFeat
   tag: attuneImplants
   uses:

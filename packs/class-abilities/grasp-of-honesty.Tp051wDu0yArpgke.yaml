@@ -35,6 +35,9 @@ system:
       with both hands. You can use this ability a number of rounds per day equal
       to your inquisitor level. These rounds do not need to be consecutive. The
       effect ends if you stop grappling, pinning, or touching the target.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tag: graspOfHonesty
   uses:

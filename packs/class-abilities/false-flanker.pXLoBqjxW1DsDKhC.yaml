@@ -23,5 +23,8 @@ system:
       is triggered. This is an illusion (figment) effect, and a creature that
       interacts with the false flanker can attempt a saving throw to disbelieve
       the effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '40'
   subType: classFeat
 type: feat

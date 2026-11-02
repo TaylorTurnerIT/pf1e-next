@@ -16,5 +16,8 @@ system:
       saving throws against <em>poison</em>. At 9th level, your resistance to
       fire increases to 10 and your bonus on saving throws against poison
       increases to +4.</p>
+  sources:
+    - id: PZO9441
+      pages: '23'
   subType: classFeat
 type: feat

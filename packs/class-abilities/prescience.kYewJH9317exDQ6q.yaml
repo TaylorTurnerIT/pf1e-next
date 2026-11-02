@@ -32,6 +32,9 @@ system:
       you do not use the d20 result before your next turn, it is lost. You can
       use this ability a number of times per day equal to 3 + your
       <em>Intelligence</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: 145-146
   subType: classFeat
   tag: prescience
   uses:

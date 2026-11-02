@@ -31,6 +31,9 @@ system:
       immediate action you can grant your melee attacks the <em>frost</em>
       weapon special ability for 2 rounds. You can use this ability three times
       per day.</p>
+  sources:
+    - id: PZO9451
+      pages: '9'
   subType: classFeat
   tag: blackBlood
   uses:

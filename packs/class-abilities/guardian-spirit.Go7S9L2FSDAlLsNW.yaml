@@ -35,5 +35,8 @@ system:
       maximum hit points; you must speak no words and use no abilities with the
       sonic descriptor, and you break this taboo if you become enraged,
       frightened, or panicked.</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
 type: feat

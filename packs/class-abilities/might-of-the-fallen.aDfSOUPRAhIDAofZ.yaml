@@ -37,5 +37,8 @@ system:
 
       <p>Once a creature has been the target of this hex, it cannot be the
       target of this hex again for 24 hours.</p>
+  sources:
+    - id: PZO9457
+      pages: '19'
   subType: classFeat
 type: feat

@@ -18,5 +18,8 @@ system:
       grapples. Whenever the eidolon successfully grapples a foe using the grab
       evolution, it deals additional damage equal to the amount of damage dealt
       by the attack the grab evolution is tied to.</p>
+  sources:
+    - id: PZO1131
+      pages: '36'
   subType: classFeat
 type: feat

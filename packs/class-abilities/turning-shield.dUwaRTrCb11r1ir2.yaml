@@ -28,5 +28,8 @@ system:
 
       <p>The number of spell levels she can turn is equal to the level of the
       linked spell.</p>
+  sources:
+    - id: PZO1132
+      pages: '64'
   subType: classFeat
 type: feat

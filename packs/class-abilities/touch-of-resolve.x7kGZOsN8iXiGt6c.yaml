@@ -32,6 +32,9 @@ system:
       <p>You may use @UUID[Compendium.pf1.spells.eu4u4mr1naoiqohz]{Remove Fear}
       on a single creature a number of times per day equal to your 3 + your
       Wisdom bonus.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tag: touchOfResolve
   tags:

@@ -21,5 +21,8 @@ system:
       (the target being within 30 feet and able to see and hear the creature
       attempting the Intimidate check) apply to the subject of the trick. This
       is an illusion (glamer) effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '40'
   subType: classFeat
 type: feat

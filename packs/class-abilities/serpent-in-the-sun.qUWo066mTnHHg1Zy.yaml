@@ -26,6 +26,9 @@ system:
       <p>At 15th level, you become immune to poison and fatigue. You lose these
       benefits if you fail to spend at least 4 hours in sunlight in a 24-hour
       period.</p>
+  sources:
+    - id: PZO9446
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

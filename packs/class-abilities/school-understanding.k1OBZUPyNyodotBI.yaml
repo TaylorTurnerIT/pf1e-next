@@ -42,6 +42,9 @@ system:
       allows her arcanist levels to stack with the levels of the class that
       granted the arcane school when determining the powers and abilities of her
       arcane school.</p>
+  sources:
+    - id: PZO1129
+      pages: '11'
   subType: classFeat
   tag: schoolUnderstanding
   tags:

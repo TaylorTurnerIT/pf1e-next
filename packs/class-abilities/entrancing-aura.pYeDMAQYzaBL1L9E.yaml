@@ -39,6 +39,9 @@ system:
       treated as if they had 3 fewer Hit Dice for such effects.</p>
 
       <p>This power replaces the Charming Smile power of the Charm Domain.</p>
+  sources:
+    - id: PZO9472
+      pages: '23'
   subType: classFeat
   tag: entrancingAura
   uses:

@@ -21,6 +21,9 @@ system:
       is increased by 4. Against all other creatures, it is reduced by 2. The
       alchemist must choose the creature type and subtype (if appropriate) while
       crafting the poison and afterward cannot change this choice.</p>
+  sources:
+    - id: PZO9487
+      pages: '9'
   subType: classFeat
   tags:
     - Alchemist Discovery

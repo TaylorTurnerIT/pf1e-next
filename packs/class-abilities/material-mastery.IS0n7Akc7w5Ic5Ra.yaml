@@ -17,6 +17,9 @@ system:
       extract of the same school and level as a spell prerequisite when crafting
       a magic item, you take only a –2 penalty for ignoring that requirement,
       instead of –5.</p>
+  sources:
+    - id: PZO9457
+      pages: '13'
   subType: classFeat
   tags:
     - Alchemist Discovery

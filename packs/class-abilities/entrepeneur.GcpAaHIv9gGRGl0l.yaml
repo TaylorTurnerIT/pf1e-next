@@ -20,5 +20,8 @@ system:
       (Pathfinder RPG Pathfinder Unchained 82). If he has the social grace
       social talent, he can apply this benefit to all skills selected with the
       social grace talent.</p>
+  sources:
+    - id: PZO9469
+      pages: '26'
   subType: classFeat
 type: feat

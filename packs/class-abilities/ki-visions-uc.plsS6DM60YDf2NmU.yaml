@@ -30,5 +30,8 @@ system:
       spends 2 ki points from the next day’s total.</p>
 
       <p>A monk must be at least 10th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '17'
   subType: classFeat
 type: feat

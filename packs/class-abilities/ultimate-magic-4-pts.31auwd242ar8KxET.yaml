@@ -54,5 +54,8 @@ system:
 
       <p>This evolution can be selected more than once. Each time an eidolon
       selects this evolution, it applies to a new spell from the above list.</p>
+  sources:
+    - id: PZO1117
+      pages: '78'
   subType: classFeat
 type: feat

@@ -15,6 +15,9 @@ system:
       href="https://www.aonprd.com/Feats.aspx?Category=Metamagic">metamagic
       feat</a> as a bonus feat. She must meet the prerequisites of this
       feat.</p>
+  sources:
+    - id: PZO1129
+      pages: '11'
   subType: classFeat
   tags:
     - Arcanist Exploit

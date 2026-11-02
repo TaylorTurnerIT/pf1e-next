@@ -63,6 +63,9 @@ system:
       time per day for every 4 levels you possess beyond 7th.</p>
 
       <p>You must be at least 7th level before selecting this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: 50-51
   subType: classFeat
   tag: lifeLeach
   tags:

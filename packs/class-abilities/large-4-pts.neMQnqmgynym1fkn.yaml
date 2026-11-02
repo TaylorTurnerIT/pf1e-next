@@ -37,5 +37,8 @@ system:
       option.</p><p>The ability increase evolution costs twice as much (4
       evolution points) when adding to the Strength or Constitution scores of a
       Large or Huge eidolon.</p>
+  sources:
+    - id: PZO1115
+      pages: '64'
   subType: classFeat
 type: feat

@@ -42,5 +42,10 @@ system:
       respectively.</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '23'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

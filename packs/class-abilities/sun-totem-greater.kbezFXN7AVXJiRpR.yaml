@@ -22,6 +22,9 @@ system:
 
       <p>A barbarian must have the sun totem rage power and be at least 10th
       level to select this rage power.</p>
+  sources:
+    - id: PZO9299
+      pages: '29'
   subType: classFeat
   tags:
     - Rage Power

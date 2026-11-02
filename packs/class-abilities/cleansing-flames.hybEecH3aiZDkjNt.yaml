@@ -34,6 +34,9 @@ system:
 
       <p>At 7th and 15th levels, you can use this ability one additional time
       per day.</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tag: cleansingFlames
   tags:

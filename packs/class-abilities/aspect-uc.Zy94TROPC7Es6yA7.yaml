@@ -21,5 +21,8 @@ system:
       taken from the eidolon's evolution pool (reducing the total number
       available to the eidolon). The summoner can change the evolutions granted
       by these points anytime he can change the eidolon's evolutions.</p>
+  sources:
+    - id: PZO1131
+      pages: '27'
   subType: classFeat
 type: feat

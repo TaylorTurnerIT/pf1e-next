@@ -21,5 +21,8 @@ system:
 
       <p>This trick cannot be used for illusions that do not allow a saving
       throw.</p>
+  sources:
+    - id: PZO9495
+      pages: '9'
   subType: classFeat
 type: feat

@@ -38,6 +38,9 @@ system:
       round to return. While trapped in the airless void, the target suffers 6d6
       points of cold damage per round and must hold its breath or begin to
       suffocate.</p>
+  sources:
+    - id: PZO1115
+      pages: '140'
   subType: classFeat
   tag: breachingTheGulf
   uses:

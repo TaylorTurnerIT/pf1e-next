@@ -33,5 +33,8 @@ system:
       <p>She must choose to spend either 1 point for each creature or 2 points
       for each creature; she can’t grant different bonuses to different
       targets.</p>
+  sources:
+    - id: PZO1132
+      pages: '61'
   subType: classFeat
 type: feat

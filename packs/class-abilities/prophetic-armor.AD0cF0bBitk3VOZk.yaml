@@ -28,6 +28,9 @@ system:
       You may use your Charisma modifier (instead of your Dexterity modifier) as
       part of your Armor Class and all Reflex saving throws. Your armor’s
       maximum Dexterity bonus applies to your Charisma, instead.</p>
+  sources:
+    - id: PZO9439
+      pages: '29'
   subType: classFeat
   tags:
     - Lunar Mystery

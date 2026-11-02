@@ -20,6 +20,9 @@ system:
       the effect from panicked to frightened, frightened to shaken, or shaken to
       unaffected. Additionally, the DC of Intimidate checks to demoralize him
       increases by 2.</p>
+  sources:
+    - id: PZO9493
+      pages: '18'
   subType: classFeat
   tags:
     - Slayer Talent

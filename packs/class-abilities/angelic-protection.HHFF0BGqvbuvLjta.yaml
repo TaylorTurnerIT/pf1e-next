@@ -23,5 +23,8 @@ system:
       creatures. In addition, you are affected as if subject to a
       @UUID[Compendium.pf1.spells.skgjjub1hng29nwo]{Protection From Evil} spell.
       This effect cannot be dispelled.</p>
+  sources:
+    - id: PZO1129
+      pages: '19'
   subType: classFeat
 type: feat

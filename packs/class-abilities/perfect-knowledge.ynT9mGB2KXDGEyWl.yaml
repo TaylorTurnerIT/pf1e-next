@@ -27,5 +27,8 @@ system:
       @UUID[Compendium.pf1.spells.m1rmcpcaixcpz9ib]{Tongues} spell permanently.
       She also gains a +10 competence bonus on all Knowledge, Linguistics, and
       Spellcraft checks.</p>
+  sources:
+    - id: PZO1129
+      pages: '43'
   subType: classFeat
 type: feat

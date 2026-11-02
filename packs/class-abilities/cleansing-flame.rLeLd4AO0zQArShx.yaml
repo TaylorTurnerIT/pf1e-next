@@ -43,6 +43,9 @@ system:
       <em>deafened</em>, diseased, <em>exhausted</em>, <em>fatigued</em>,
       <em>nauseated</em>, poisoned, or <em>sickened</em>. At 20th level, you can
       use this ability three times per day.</p>
+  sources:
+    - id: PZO9299
+      pages: '19'
   subType: classFeat
   tag: cleansingFlame
   uses:

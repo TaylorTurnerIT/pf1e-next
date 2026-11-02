@@ -16,5 +16,8 @@ system:
       life. Within this aura, a dying creature (including yourself) adds your
       Wisdom bonus to its stabilization checks (in addition to any other
       modifiers to stabilization checks).</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
 type: feat

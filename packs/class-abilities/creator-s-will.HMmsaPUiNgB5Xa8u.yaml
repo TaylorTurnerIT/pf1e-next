@@ -30,6 +30,9 @@ system:
       At 12th level, this ability improves to
       @UUID[Compendium.pf1.spells.b8lt1275mz4ez4d8]{Major Creation}. You can use
       this ability a number of times per day equal to 1/2 your wizard level.</p>
+  sources:
+    - id: PZO1115
+      pages: '145'
   subType: classFeat
   tag: creatorsWill
   uses:

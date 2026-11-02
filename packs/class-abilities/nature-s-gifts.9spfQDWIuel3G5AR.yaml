@@ -28,6 +28,9 @@ system:
       maximum number of hit points it can restore to a subject in a 24-hour
       period from this hex is equal to the shaman’s Charisma modifier (minimum 1
       hit point per day).</p>
+  sources:
+    - id: PZO1140
+      pages: '93'
   subType: classFeat
   tag: naturesGifts
   uses:

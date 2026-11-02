@@ -15,5 +15,8 @@ system:
       <p>At 2nd level, a medium can share his channeled spirit’s aid with his
       allies. All allies who participate in the medium’s seance gain the
       channeled spirit’s seance boon for 24 hours.</p>
+  sources:
+    - id: PZO1132
+      pages: '31'
   subType: classFeat
 type: feat

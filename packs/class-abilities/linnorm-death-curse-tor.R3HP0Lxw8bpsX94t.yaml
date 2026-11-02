@@ -22,6 +22,9 @@ system:
       Charisma bonus; effect target gains vulnerability to fire and is
       permanently staggered from the pain of its boiling blood (this is a pain
       effect).</p>
+  sources:
+    - id: PZO1129
+      pages: '114'
   subType: classFeat
   tags:
     - Rage Power

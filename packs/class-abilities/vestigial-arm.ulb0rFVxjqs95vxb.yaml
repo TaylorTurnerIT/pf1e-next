@@ -24,6 +24,9 @@ system:
       only wear two rings and two hand magic items at a time).</p>
 
       <p>An alchemist may take this discovery up to two times.</p>
+  sources:
+    - id: PZO1117
+      pages: '18'
   subType: classFeat
   tags:
     - Alchemist Discovery

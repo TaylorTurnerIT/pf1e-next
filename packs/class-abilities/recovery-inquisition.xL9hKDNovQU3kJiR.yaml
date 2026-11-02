@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> Some hunt down secrets, but you focus on the
       search for more tangible items.</p>
+  sources:
+    - id: PZO9431
+      pages: 22-23
   subType: classFeat
 type: feat

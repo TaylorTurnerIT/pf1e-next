@@ -36,6 +36,9 @@ system:
       those desires out of its system and becomes immune to the effects of your
       criminal minds ability for 24 hours. You can use this ability a number of
       times per day equal to 3 + your Wisdom modifier (minimum 1).</p>
+  sources:
+    - id: PZO1134
+      pages: '28'
   subType: classFeat
   tag: criminalMinds
   uses:

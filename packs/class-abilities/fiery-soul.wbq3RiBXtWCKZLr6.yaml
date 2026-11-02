@@ -46,6 +46,9 @@ system:
 
       <p>The shaman can use this ability three times per day, but she must wait
       1d4 rounds between each use.</p>
+  sources:
+    - id: PZO1129
+      pages: '40'
   subType: classFeat
   tag: fierySoul
   uses:

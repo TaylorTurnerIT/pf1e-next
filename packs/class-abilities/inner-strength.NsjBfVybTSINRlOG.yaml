@@ -38,6 +38,9 @@ system:
       you use this ability, you can also remove one of the following conditions
       from yourself: blinded, confused, dazzled, deafened, frightened,
       nauseated, shaken, sickened, or staggered.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: innerStrength
   uses:

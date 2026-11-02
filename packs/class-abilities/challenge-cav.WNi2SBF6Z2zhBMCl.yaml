@@ -34,6 +34,9 @@ system:
       <p>The cavalier can use this ability once per day at 1st level, plus one
       additional time per day for every three levels beyond 1st, to a maximum of
       seven times per day at 19th level.</p>
+  sources:
+    - id: PZO1115
+      pages: '32'
   subType: classFeat
   tag: challengeCav
   uses:

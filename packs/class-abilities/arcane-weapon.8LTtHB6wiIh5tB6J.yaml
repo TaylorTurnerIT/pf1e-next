@@ -52,6 +52,9 @@ system:
       than one use of this ability active at a time.</p><p>This effect lasts for
       a number of minutes equal to the arcanist’s Charisma modifier (minimum
       1).</p>
+  sources:
+    - id: PZO1129
+      pages: '9'
   subType: classFeat
   tags:
     - Arcanist Exploit

@@ -18,5 +18,8 @@ system:
       to learn, study, or gather information about humans, you add an
       <em>insight bonus</em> equal to your <em>Charisma</em> bonus on such
       checks.</p>
+  sources:
+    - id: PZO1121
+      pages: '75'
   subType: classFeat
 type: feat

@@ -16,5 +16,8 @@ system:
       creature type, you can choose for your weapon to instead gain the
       disruption weapon special ability. The DC to resist this effect is equal
       to 10 + 1/2 your inquisitor level + your Wisdom modifier.</p>
+  sources:
+    - id: PZO9431
+      pages: '22'
   subType: classFeat
 type: feat

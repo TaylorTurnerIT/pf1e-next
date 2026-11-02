@@ -36,6 +36,9 @@ system:
       healing</em> 1. You can use this power for a number of minutes per day
       equal to your sorcerer level. This duration need not be consecutive, but
       it must be used in 1-minute increments.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
   tag: rooting
   uses:

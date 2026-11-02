@@ -12,5 +12,8 @@ system:
       - Eidolon
   description:
     value: <p>An eidolon has gills and can breathe underwater indefinitely.</p>
+  sources:
+    - id: PZO1115
+      pages: '60'
   subType: classFeat
 type: feat

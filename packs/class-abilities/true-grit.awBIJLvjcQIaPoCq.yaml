@@ -19,5 +19,8 @@ system:
       long as she has at least 1 grit point. If a deed could already be
       performed as long as she had at least 1 grit point, she can now perform
       that deed even when she has no grit points.</p>
+  sources:
+    - id: PZO1118
+      pages: '12'
   subType: classFeat
 type: feat

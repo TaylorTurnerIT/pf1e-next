@@ -18,5 +18,8 @@ system:
 
       <p>The vigilante also gains a +2 competence bonus on Sleight of Hand and
       Stealth checks at night.</p>
+  sources:
+    - id: PZO9495
+      pages: '19'
   subType: classFeat
 type: feat

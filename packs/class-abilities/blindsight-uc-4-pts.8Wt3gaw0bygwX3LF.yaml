@@ -18,5 +18,8 @@ system:
       a range of 30 feet. The eidolon can maneuver and attack as normal,
       ignoring darkness, invisibility, and most forms of concealment as long as
       it has line of effect to the target.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

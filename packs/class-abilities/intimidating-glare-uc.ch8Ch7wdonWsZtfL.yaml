@@ -19,6 +19,9 @@ system:
 
       <p>If the barbarian successfully demoralizes an adjacent foe, that foe is
       shaken for the remainder of the barbarian’s current rage.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

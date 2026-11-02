@@ -37,5 +37,8 @@ system:
       <em>spell-like ability</em> on a creature you see on the Material Plane.
       (This is an exception to the normal rule that ethereal creatures cannot
       affect targets on the Material Plane).</p>
+  sources:
+    - id: PZO1117
+      pages: '66'
   subType: classFeat
 type: feat

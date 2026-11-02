@@ -33,6 +33,9 @@ system:
       immediate action to gain the benefits of
       @UUID[Compendium.pf1.spells.4w51afqi5d9t8nl4]{Innocence}, with a caster
       level equal to her arcanist level.</p>
+  sources:
+    - id: PZO9488
+      pages: '21'
   subType: classFeat
   tags:
     - Arcanist Exploit

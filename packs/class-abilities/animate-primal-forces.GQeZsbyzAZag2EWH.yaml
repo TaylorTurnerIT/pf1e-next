@@ -37,6 +37,9 @@ system:
       at 10th level.</p>
 
       <p>You must be at least 3rd level to select this revelation.</p>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tag: animatePrimalForces
   tags:

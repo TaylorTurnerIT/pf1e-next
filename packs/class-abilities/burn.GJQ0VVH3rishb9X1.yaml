@@ -41,6 +41,9 @@ system:
       more burn from a source outside her control). A kineticist who has
       accepted burn never benefits from abilities that allow her to ignore or
       alter the effects she receives from <em>nonlethal damage</em>.</p>
+  sources:
+    - id: PZO1132
+      pages: '11'
   subType: classFeat
   tag: burn
   uses:

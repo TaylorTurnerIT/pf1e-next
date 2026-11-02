@@ -25,5 +25,10 @@ system:
       <li>5th—@UUID[Compendium.pf1.spells.qr6qcx8zqum6jhc4]{Atonement}</li>
 
       </ul>
+  sources:
+    - id: PZO9431
+      pages: '21'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

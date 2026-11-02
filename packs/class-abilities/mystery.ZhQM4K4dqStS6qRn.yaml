@@ -25,5 +25,8 @@ system:
       mystery. These spells are in addition to the number of spells given on
       Table 2–6. They cannot be exchanged for different spells at higher
       levels.</p>
+  sources:
+    - id: PZO1115
+      pages: '43'
   subType: classFeat
 type: feat

@@ -28,6 +28,9 @@ system:
       a free action. The creature targeted must be within melee reach of the
       attack that hit the rogue, and the creature that made the attack against
       the rogue must make a new attack roll against the new target.</p>
+  sources:
+    - id: PZO1115
+      pages: '133'
   subType: classFeat
   tag: redirectAttack
   tags:

@@ -18,5 +18,8 @@ system:
       your Charisma modifier instead of your Wisdom modifier. This effect lasts
       for as long as you continue bloodraging, regardless of the spell’s normal
       duration.</p>
+  sources:
+    - id: PZO1140
+      pages: '17'
   subType: classFeat
 type: feat

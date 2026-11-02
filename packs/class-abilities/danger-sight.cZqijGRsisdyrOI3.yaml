@@ -31,5 +31,8 @@ system:
       and you gain no benefit.</p>
 
       <p>You must be at least 3rd level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '52'
   subType: classFeat
 type: feat

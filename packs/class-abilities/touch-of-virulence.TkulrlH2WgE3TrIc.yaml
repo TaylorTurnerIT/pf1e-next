@@ -37,6 +37,9 @@ system:
 
       <p>This power replaces the Death's Embrace power of the Death Domain or
       the Touch of Evil power of the Evil Domain.</p>
+  sources:
+    - id: PZO9460
+      pages: '19'
   subType: classFeat
   tag: touchOfVirulence
   uses:

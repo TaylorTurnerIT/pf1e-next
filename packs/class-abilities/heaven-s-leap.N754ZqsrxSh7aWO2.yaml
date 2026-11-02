@@ -38,5 +38,8 @@ system:
 
       <p>Once targeted by this hex, the ally cannot be the target of this hex
       again for 24 hours.</p>
+  sources:
+    - id: PZO1129
+      pages: 40-41
   subType: classFeat
 type: feat

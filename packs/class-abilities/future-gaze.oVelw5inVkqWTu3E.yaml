@@ -26,5 +26,8 @@ system:
       expending 1 point of mental focus. This functions as
       @UUID[Compendium.pf1.spells.d1wxnax51cecplm4]{Augury}, using your
       occultist level as the caster level.</p>
+  sources:
+    - id: PZO1132
+      pages: '52'
   subType: classFeat
 type: feat

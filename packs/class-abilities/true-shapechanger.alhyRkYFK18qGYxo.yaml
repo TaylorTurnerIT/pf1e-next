@@ -18,5 +18,8 @@ system:
       as a spell-like ability with a caster level equal to your bloodrager level
       targeting only yourself. These effects function even while you’re not
       bloodraging.</p>
+  sources:
+    - id: PZO9480
+      pages: '21'
   subType: classFeat
 type: feat

@@ -40,6 +40,9 @@ system:
 
       <p>This power replaces the Inspiring Word power of the Nobility
       Domain.</p>
+  sources:
+    - id: PZO9443
+      pages: '16'
   subType: classFeat
   tag: nobleVisage
   uses:

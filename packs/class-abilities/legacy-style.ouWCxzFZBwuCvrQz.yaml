@@ -20,5 +20,8 @@ system:
       expended or for the duration of your bloodrage, whichever is shorter. If
       you already have this style feat, you can enter the style’s stance as part
       of the free action to bloodrage.</p>
+  sources:
+    - id: PZO9490
+      pages: '7'
   subType: classFeat
 type: feat

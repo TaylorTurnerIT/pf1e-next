@@ -22,6 +22,9 @@ system:
       point of damage. Any special weapon properties or precision damage apply
       to only a single target, but any poison applied to the bolt affects all
       targets struck. An unchained character can select this talent.</p>
+  sources:
+    - id: PZO9464
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent

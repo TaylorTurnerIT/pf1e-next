@@ -14,6 +14,9 @@ system:
       <p>An alchemist with this discovery has conditioned his body to adapt to
       life above water. He gains the amphibious special quality. Only an
       alchemist with the aquatic subtype can select this discovery.</p>
+  sources:
+    - id: PZO90123
+      pages: '42'
   subType: classFeat
   tags:
     - Alchemist Discovery

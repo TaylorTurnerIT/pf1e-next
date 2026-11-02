@@ -42,6 +42,9 @@ system:
 
       <p>If the target saves, it is immune to this hex for 1 day. This is a cold
       effect.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Major Hex

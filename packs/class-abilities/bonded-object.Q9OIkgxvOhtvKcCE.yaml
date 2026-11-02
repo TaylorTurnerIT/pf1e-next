@@ -19,5 +19,8 @@ system:
       ability does not allow you to have both a <em>familiar</em> and a bonded
       object. Once per day, your bonded object allows you to cast any one of
       your spells known and increase the save DC of that spell by 1.</p>
+  sources:
+    - id: PZO9490
+      pages: '6'
   subType: classFeat
 type: feat

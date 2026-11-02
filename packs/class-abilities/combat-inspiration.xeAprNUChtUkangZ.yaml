@@ -16,6 +16,9 @@ system:
       throw, he expends one use of inspiration instead of two.</p>
 
       <p>An investigator must be at least 9th level to select this talent.</p>
+  sources:
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Investigator Talent

@@ -17,6 +17,11 @@ system:
       children and immature animals. Thus, she could sniff out a child's hiding
       place or a den of wolf pups, but not the child's parents or the den
       mother.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '81'
   subType: classFeat
   tags:
     - Hex

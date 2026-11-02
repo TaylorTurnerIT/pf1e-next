@@ -50,5 +50,8 @@ system:
       <p>A psychic can select this amplification multiple times, adding two
       additional options to the list of metamagic feats she can apply using this
       amplification each time.</p>
+  sources:
+    - id: PZO1132
+      pages: '63'
   subType: classFeat
 type: feat

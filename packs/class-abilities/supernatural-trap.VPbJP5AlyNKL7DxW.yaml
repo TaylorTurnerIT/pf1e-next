@@ -30,6 +30,9 @@ system:
 
       <p>This power replaces the Dancing Weapons power of the Artifice
       Domain.</p>
+  sources:
+    - id: PZO9432
+      pages: '13'
   subType: classFeat
   tag: supernaturalTrap
   uses:

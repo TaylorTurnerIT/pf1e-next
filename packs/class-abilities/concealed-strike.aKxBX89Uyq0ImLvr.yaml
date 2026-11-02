@@ -20,5 +20,8 @@ system:
       Feint} feat, he attempts this check as a free action instead.</p>
 
       <p>A vigilante must be at least 6th level to select this talent.</p>
+  sources:
+    - id: PZO9469
+      pages: '27'
   subType: classFeat
 type: feat

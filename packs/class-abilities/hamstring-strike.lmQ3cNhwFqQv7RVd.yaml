@@ -20,6 +20,9 @@ system:
       is knocked prone and is unable to take move actions during its next turn.
       A successful Fortitude save (DC = 10 + 1/2 the character’s class level +
       the rogue’s Dexterity modifier) negates this effect.</p>
+  sources:
+    - id: PZO9440
+      pages: '26'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

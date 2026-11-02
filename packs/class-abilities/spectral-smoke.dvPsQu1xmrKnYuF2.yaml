@@ -23,5 +23,8 @@ system:
       disbelieve the effect. The radius of the cloud increases by 5 feet for
       every 5 caster levels the mesmerist possesses, to a maximum of 30 feet at
       20th level.</p>
+  sources:
+    - id: PZO1132
+      pages: '42'
   subType: classFeat
 type: feat

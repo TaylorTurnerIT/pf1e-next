@@ -18,5 +18,8 @@ system:
       Regardless of the source of the attack that would have killed him, he is
       left alive, at –1 hit points (or lower if he was already below –1),
       unconscious, and stable.</p>
+  sources:
+    - id: PZO1118
+      pages: '21'
   subType: classFeat
 type: feat

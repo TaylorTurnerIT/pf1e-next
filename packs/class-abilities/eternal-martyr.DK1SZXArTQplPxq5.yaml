@@ -21,5 +21,8 @@ system:
       creature, as though you were affected by a permanent
       @UUID[Compendium.pf1.spells.vxmp5prgw5fj4h6f]{Hallow} effect (<em>caster
       level</em> equal to your <em>sorcerer</em> level).</p>
+  sources:
+    - id: PZO9424
+      pages: '29'
   subType: classFeat
 type: feat

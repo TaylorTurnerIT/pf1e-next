@@ -35,6 +35,9 @@ system:
       Constitution modifier; frequency 1/ round for 6 rounds; effect 1d3
       Strength damage; cure 2 consecutive saves.</p><p><b>Alternate Natural
       Attacks:</b> Pincers (B), sting (P)</p>
+  sources:
+    - id: PZO9494
+      pages: '5'
   subType: classFeat
   tags:
     - Shifter Aspect

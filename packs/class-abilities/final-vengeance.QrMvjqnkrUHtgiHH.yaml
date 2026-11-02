@@ -33,6 +33,9 @@ system:
       effect of the attack that provoked this ability. Effects that kill you or
       do not reduce you to negative hit points (such as ability damage or drain,
       negative levels, and disintegrate) do not trigger this ability.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
   tag: finalVengeance
   uses:

@@ -17,6 +17,9 @@ system:
       fails by 5 or more, she can reroll the check as a free action. She must
       take the result of the reroll, even if it’s worse than the original
       roll.</p>
+  sources:
+    - id: PZO1121
+      pages: '92'
   subType: classFeat
   tags:
     - Rogue Talent

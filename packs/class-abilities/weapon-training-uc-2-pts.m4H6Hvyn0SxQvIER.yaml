@@ -17,5 +17,8 @@ system:
 
       <p>If 2 additional evolution points are spent, it gains proficiency with
       all martial weapons as well.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

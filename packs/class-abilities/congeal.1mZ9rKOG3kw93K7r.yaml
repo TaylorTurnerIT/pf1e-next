@@ -34,6 +34,11 @@ system:
       viscous for 1 minute, causing it to function as difficult terrain for all
       swimming creatures except herself. This also provides partial cover
       against physical effects that pass through the affected area.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9486
+      pages: '21'
   subType: classFeat
   tags:
     - Hex

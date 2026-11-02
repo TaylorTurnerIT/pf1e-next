@@ -30,6 +30,9 @@ system:
       Armor Class and CMD. Any condition that would cause you to lose your
       Dexterity modifier to your Armor Class instead causes you to lose your
       Charisma modifier to your Armor Class.</p>
+  sources:
+    - id: PZO1115
+      pages: '51'
   subType: classFeat
   tags:
     - Revelation

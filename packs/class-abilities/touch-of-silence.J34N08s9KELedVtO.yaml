@@ -34,6 +34,9 @@ system:
       @UUID[Compendium.pf1.spells.ow4t1zox6dtybgji]{Silence}, but only affecting
       the target) for 1 round. You can use this ability a number of times per
       day equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
   tag: touchOfSilence
   uses:

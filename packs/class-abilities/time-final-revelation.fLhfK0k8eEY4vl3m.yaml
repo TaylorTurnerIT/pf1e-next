@@ -19,6 +19,9 @@ system:
       or other external effects. In addition, you can cast
       @UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time Stop} once per day as a
       spell-like ability.</p>
+  sources:
+    - id: PZO1117
+      pages: '57'
   subType: classFeat
   tags:
     - Revelation

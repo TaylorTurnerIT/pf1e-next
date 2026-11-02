@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 8th level, you become immune to the sickened and nauseated
       conditions.</p>
+  sources:
+    - id: PZO1129
+      pages: '17'
   subType: classFeat
 type: feat

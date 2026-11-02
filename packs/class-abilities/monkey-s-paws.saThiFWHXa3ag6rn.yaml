@@ -28,5 +28,8 @@ system:
 
       <p>The vigilante must have the rooftop infiltrator talent and be at least
       5th level to select this talent.</p>
+  sources:
+    - id: PZO9495
+      pages: '20'
   subType: classFeat
 type: feat

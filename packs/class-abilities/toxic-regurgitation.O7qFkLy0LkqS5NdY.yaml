@@ -27,6 +27,9 @@ system:
       poison. The character can maintain only a single suspended poison at a
       time. If she suspends a new poison, any older suspended poison immediately
       affects her as normal.</p>
+  sources:
+    - id: PZO9487
+      pages: '13'
   subType: classFeat
   tags:
     - Rogue Talent

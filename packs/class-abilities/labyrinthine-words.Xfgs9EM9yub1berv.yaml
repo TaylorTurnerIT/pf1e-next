@@ -14,5 +14,8 @@ system:
     value: >-
       <p>You add your Wisdom modifier in addition to your Charisma modifier on
       Bluff checks to lie and Diplomacy checks to influence other creatures.</p>
+  sources:
+    - id: PZO9292
+      pages: '30'
   subType: classFeat
 type: feat

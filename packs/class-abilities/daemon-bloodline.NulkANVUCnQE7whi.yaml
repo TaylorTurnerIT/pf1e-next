@@ -80,5 +80,8 @@ system:
       level</em>, and you cannot gain a bonus greater than 1/2 your
       <em>Charisma</em> modifier (minimum 1). The second spell you cast must be
       of an equal or lower level than the first one.</p>
+  sources:
+    - id: PZO9423
+      pages: '29'
   subType: classFeat
 type: feat

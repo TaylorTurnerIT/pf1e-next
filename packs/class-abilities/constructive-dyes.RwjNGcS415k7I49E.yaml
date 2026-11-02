@@ -18,6 +18,9 @@ system:
       alchemist level as the spell’s caster level. The alchemist must be at
       least 8th level and have the divine inks discovery before selecting this
       discovery.</p>
+  sources:
+    - id: PZO9495
+      pages: '25'
   subType: classFeat
   tags:
     - Alchemist Discovery

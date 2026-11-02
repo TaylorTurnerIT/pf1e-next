@@ -34,6 +34,9 @@ system:
       energy type and gains resistance 10 against that energy type for 1 minute
       per arcanist level. This protection increases by 5 for every 5 levels the
       arcanist possesses (up to a maximum of 30 at 20th level).</p>
+  sources:
+    - id: PZO1129
+      pages: '11'
   subType: classFeat
   tags:
     - Arcanist Exploit

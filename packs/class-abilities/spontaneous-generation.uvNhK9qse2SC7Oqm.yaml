@@ -18,5 +18,8 @@ system:
       may ignore one spell prerequisite without increasing the creation DC. You
       can ignore an additional spell prerequisite at 9th, 15th, and 20th
       levels.</p>
+  sources:
+    - id: PZO9443
+      pages: '21'
   subType: classFeat
 type: feat

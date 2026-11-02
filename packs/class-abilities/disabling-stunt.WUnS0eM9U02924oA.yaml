@@ -20,6 +20,9 @@ system:
       minute. The normal penalties apply to this check if the character attempts
       it without using thieves’ tools. A character must be trained in Disable
       Device to select this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

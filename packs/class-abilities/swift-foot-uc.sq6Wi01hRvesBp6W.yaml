@@ -16,6 +16,9 @@ system:
 
       <p>A barbarian can select this rage power up to three times; its effects
       stack.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

@@ -18,6 +18,9 @@ system:
 
       <p>A ninja must have the Improved Unarmed Strike feat before taking this
       trick.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick, Master

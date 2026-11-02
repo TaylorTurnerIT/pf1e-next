@@ -37,5 +37,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.ltda70etgwje43x6]{Tsunami}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '70'
   subType: classFeat
 type: feat

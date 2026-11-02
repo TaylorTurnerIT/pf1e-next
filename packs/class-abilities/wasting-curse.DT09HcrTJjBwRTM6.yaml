@@ -27,6 +27,9 @@ system:
       <p>At 10th level, you gain immunity to disease.</p>
 
       <p>At 15th level, you are immune to the nauseated condition.</p>
+  sources:
+    - id: PZO1115
+      pages: '44'
   subType: classFeat
   tags:
     - Curse

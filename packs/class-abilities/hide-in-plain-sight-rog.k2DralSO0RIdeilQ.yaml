@@ -20,6 +20,9 @@ system:
       while being observed. A character may take this advanced talent more than
       once, each time selecting a different terrain from the favored terrain
       list.</p>
+  sources:
+    - id: PZO1118
+      pages: '71'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

@@ -22,5 +22,8 @@ system:
       (minimum 0) on Will saving throws. If the mesmerist is under any effect
       that would prevent him from providing the emotional component of psychic
       spells, he loses this bonus on saving throws.</p>
+  sources:
+    - id: PZO1132
+      pages: '42'
   subType: classFeat
 type: feat

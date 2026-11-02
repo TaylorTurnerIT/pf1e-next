@@ -27,5 +27,8 @@ system:
       <p>At 17th level, her unarmed attacks are also treated as adamantine
       weapons for the purpose of overcoming damage reduction and bypassing
       hardness.</p>
+  sources:
+    - id: PZO1129
+      pages: '25'
   subType: classFeat
 type: feat

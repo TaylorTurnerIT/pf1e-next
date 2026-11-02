@@ -19,5 +19,8 @@ system:
       <p>This evolution can be selected more than once. It can be applied only
       once to an individual ability score, plus one additional time for every 6
       levels the summoner possesses.</p>
+  sources:
+    - id: PZO1131
+      pages: '36'
   subType: classFeat
 type: feat

@@ -48,6 +48,9 @@ system:
       <p>At 15th level, you add half your oracle level to your CMD against steal
       combat maneuvers and to the DC of Sleight of Hand checks to take items
       from you.</p>
+  sources:
+    - id: PZO9470
+      pages: '8'
   subType: classFeat
   tags:
     - Curse

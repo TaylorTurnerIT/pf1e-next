@@ -61,5 +61,8 @@ system:
       object, the attack doesn’t use any of the magic weapon’s bonuses or
       effects and simply deals the telekineticist’s blast damage. The kinetic
       blade doesn’t add the damage bonus from elemental overflow.</p>
+  sources:
+    - id: PZO1132
+      pages: '20'
   subType: classFeat
 type: feat

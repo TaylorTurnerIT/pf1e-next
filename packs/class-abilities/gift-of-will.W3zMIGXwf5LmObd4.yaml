@@ -20,5 +20,8 @@ system:
       <p>For a Sense Motive check or Intimidate check, she adds the mesmerist’s
       Charisma bonus as a morale bonus on the check or to the DC. The mesmerist
       can’t implant this trick on himself.</p>
+  sources:
+    - id: PZO1132
+      pages: '40'
   subType: classFeat
 type: feat

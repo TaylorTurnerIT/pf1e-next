@@ -46,5 +46,8 @@ system:
       mental focus.</p>
 
       <p>You must be at least 7th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '55'
   subType: classFeat
 type: feat

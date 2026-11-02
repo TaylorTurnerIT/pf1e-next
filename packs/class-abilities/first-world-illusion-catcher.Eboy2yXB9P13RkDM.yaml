@@ -24,6 +24,9 @@ system:
 
       <p>The arcanist must have the first-world face thief exploit to select
       this exploit.</p>
+  sources:
+    - id: PZO9451
+      pages: '7'
   subType: classFeat
   tags:
     - Arcanist Exploit

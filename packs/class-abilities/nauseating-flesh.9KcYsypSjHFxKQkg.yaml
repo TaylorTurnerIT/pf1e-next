@@ -16,6 +16,9 @@ system:
       be nauseated for 1d4 rounds. An alchemist must be at least 12th level
       before selecting this discovery. The alchemist with this discovery does
       not suffer the effect of the poison of his own nauseating flesh.</p>
+  sources:
+    - id: PZO1118
+      pages: '24'
   subType: classFeat
   tags:
     - Alchemist Discovery

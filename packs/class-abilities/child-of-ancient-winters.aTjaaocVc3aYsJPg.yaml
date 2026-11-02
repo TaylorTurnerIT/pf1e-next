@@ -16,5 +16,8 @@ system:
       to <em>fatigue</em> and <em>exhaustion</em>. In addition, you gain
       <em>immunity</em> to sneak attacks and critical hits. This power causes
       you to gain <em>vulnerability</em> to fire.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
 type: feat

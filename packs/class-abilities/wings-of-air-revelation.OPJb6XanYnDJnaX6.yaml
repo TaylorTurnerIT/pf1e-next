@@ -39,6 +39,9 @@ system:
       increments.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: '54'
   subType: classFeat
   tag: wingsOfAir
   tags:

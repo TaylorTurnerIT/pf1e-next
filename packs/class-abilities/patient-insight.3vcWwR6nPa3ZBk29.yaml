@@ -24,5 +24,8 @@ system:
       <p>When you attempt a Heal, Knowledge, Sense Motive, or Survival check,
       you can spend 1 point from your phrenic pool to roll the check twice and
       take the higher result.</p>
+  sources:
+    - id: PZO9461
+      pages: '17'
   subType: classFeat
 type: feat

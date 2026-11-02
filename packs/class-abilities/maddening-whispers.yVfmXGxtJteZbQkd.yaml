@@ -43,5 +43,8 @@ system:
       <p>Whether or not the save is successful, the shaman cannot target that
       creature with this hex again for 24 hours. This is a mind-affecting
       effect.</p>
+  sources:
+    - id: PZO9297
+      pages: '17'
   subType: classFeat
 type: feat

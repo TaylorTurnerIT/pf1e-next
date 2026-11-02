@@ -32,5 +32,8 @@ system:
       @UUID[Compendium.pf1.spells.awia42zci8nufpfl]{Nondetection} spell cast
       upon yourself. You can end or restore this protection as a <em>move
       action</em>.</p>
+  sources:
+    - id: PZO1117
+      pages: '68'
   subType: classFeat
 type: feat

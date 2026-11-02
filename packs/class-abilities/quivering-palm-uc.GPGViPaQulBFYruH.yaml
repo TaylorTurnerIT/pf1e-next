@@ -42,5 +42,8 @@ system:
       in effect, the previous one is negated.</p>
 
       <p>A monk must be at least 16th level before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
 type: feat

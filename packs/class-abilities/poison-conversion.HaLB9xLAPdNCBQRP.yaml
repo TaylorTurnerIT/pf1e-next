@@ -20,6 +20,11 @@ system:
 
       <p>a character must be at least 6th level before selecting this
       discovery.</p>
+  sources:
+    - id: PZO1118
+      pages: '24'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

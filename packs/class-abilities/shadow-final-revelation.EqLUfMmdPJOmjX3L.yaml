@@ -18,6 +18,9 @@ system:
       brighter than dim light. In addition, any spells you cast of the shadow
       subschool or with the darkness descriptor are automatically enlarged
       without affecting their spell level.</p>
+  sources:
+    - id: PZO9466
+      pages: '13'
   subType: classFeat
   tags:
     - Revelation

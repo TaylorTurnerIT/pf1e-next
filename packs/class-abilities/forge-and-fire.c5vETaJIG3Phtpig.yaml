@@ -28,5 +28,8 @@ system:
   links:
     supplements:
       - uuid: Compendium.pf1.feats.Item.4hNO4OAWYF5vXphH
+  sources:
+    - id: PZO9483
+      pages: '6'
   subType: classFeat
 type: feat

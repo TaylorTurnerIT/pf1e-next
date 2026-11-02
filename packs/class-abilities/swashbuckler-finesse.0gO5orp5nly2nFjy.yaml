@@ -17,5 +17,8 @@ system:
       Charisma score in place of Intelligence as a prerequisite for combat
       feats. This ability counts as having the Weapon Finesse feat for purposes
       of meeting feat prerequisites.</p>
+  sources:
+    - id: PZO1129
+      pages: '59'
   subType: classFeat
 type: feat

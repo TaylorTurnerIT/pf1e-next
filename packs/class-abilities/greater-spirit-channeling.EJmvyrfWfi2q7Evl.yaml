@@ -15,5 +15,8 @@ system:
       <p>At 13th level, when you open your body to a wandering spirit, you also
       gain that wandering spirit’s greater spirit ability as long as you are in
       a metamorphosed form.</p>
+  sources:
+    - id: PZO1138
+      pages: '168'
   subType: classFeat
 type: feat

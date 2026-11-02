@@ -27,5 +27,8 @@ system:
       <li>6th—@UUID[Compendium.pf1.spells.h4nlrm44ubsyzuhz]{Fluid Form}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

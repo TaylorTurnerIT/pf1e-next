@@ -16,6 +16,9 @@ system:
       the same name as a ninja trick. The ninja cannot select improved evasion
       unless she has evasion (either as a class feature or as a ninja master
       trick).</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick, Master

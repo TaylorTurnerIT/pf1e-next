@@ -22,6 +22,9 @@ system:
 
       <p>The arcanist must have the greater spell resistance exploit to select
       this exploit.</p>
+  sources:
+    - id: PZO1129
+      pages: '14'
   subType: classFeat
   tags:
     - Arcanist Exploit, Greater

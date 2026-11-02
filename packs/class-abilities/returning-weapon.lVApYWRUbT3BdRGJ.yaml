@@ -25,5 +25,8 @@ system:
       any nonmagical thrown weapons of that type he throws that round. This
       allows him to make a full attack with the benefits of his magical thrown
       weapon, even though it only returns next round.</p>
+  sources:
+    - id: PZO1134
+      pages: '15'
   subType: classFeat
 type: feat

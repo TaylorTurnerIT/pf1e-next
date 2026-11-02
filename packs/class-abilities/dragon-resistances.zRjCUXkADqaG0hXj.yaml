@@ -25,6 +25,9 @@ system:
       bonus increases to +4.</p>
   eres:
     - formula: 5 * (gte(@class.unlevel, 3) + gte(@class.unlevel, 9))
+  sources:
+    - id: PZO1110
+      pages: '75'
   subType: classFeat
   tags:
     - Bloodline Power

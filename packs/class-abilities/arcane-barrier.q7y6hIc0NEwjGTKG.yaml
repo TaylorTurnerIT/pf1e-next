@@ -41,6 +41,9 @@ system:
       hit points from this ability do not stack with themselves, but additional
       uses do cause the total number of temporary hit points and the duration to
       reset.</p>
+  sources:
+    - id: PZO1129
+      pages: '9'
   subType: classFeat
   tags:
     - Arcanist Exploit

@@ -36,6 +36,9 @@ system:
 
       <p>She can use this ability a number of times per day equal to 3 + her
       Charisma modifier.</p>
+  sources:
+    - id: PZO9460
+      pages: '21'
   subType: classFeat
   tag: paragonOfTheCity
   uses:

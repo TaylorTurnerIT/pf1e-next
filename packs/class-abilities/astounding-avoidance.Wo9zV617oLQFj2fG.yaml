@@ -20,5 +20,8 @@ system:
       <p>If the mesmerist is 12th level or higher, the subject takes only half
       damage if she fails her save. The benefits of this trick don’t stack with
       those of the evasion or stalwart class features.</p>
+  sources:
+    - id: PZO1132
+      pages: '40'
   subType: classFeat
 type: feat

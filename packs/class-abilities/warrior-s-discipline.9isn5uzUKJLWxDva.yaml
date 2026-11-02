@@ -29,5 +29,8 @@ system:
       bonuses gained from bloodrage to be able to use Intelligence- or
       Charisma-based skills, or any abilities requiring patience or
       concentration. This effect lasts for 1 round.</p>
+  sources:
+    - id: PZO9490
+      pages: '6'
   subType: classFeat
 type: feat

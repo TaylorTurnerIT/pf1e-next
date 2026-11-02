@@ -29,6 +29,9 @@ system:
       <p>When you perform an act of cruelty, you regain 1 phrenic pool point.
       You can use each aspect of this ability a number of times per day equal to
       your Charisma modifier.</p>
+  sources:
+    - id: PZO9485
+      pages: '23'
   subType: classFeat
   tag: mothersEmbrace
   uses:

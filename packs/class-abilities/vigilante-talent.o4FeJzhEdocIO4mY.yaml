@@ -25,5 +25,8 @@ system:
       for a saving throw, the DC for that save is equal to 10 + 1/2 the
       vigilante’s level + the vigilante’s Charisma modifier, unless stated
       otherwise.</p>
+  sources:
+    - id: PZO1134
+      pages: '13'
   subType: classFeat
 type: feat

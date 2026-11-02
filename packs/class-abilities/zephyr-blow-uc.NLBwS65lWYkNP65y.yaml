@@ -26,5 +26,8 @@ system:
       disrupt the wind and create a sharp blast of air, as if using the spell
       @UUID[Compendium.pf1.spells.cnuin981hdq7ryit]{Gust Of Wind}. The monk’s
       caster level for this effect is equal to his monk level.</p>
+  sources:
+    - id: PZO9494
+      pages: '31'
   subType: classFeat
 type: feat

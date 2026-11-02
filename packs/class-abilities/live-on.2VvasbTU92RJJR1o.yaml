@@ -40,6 +40,9 @@ system:
       <p>You can target only yourself with lay on hands or mercies gained from
       this discipline. This stacks with lay on hands abilities gained from other
       sources.</p>
+  sources:
+    - id: PZO1132
+      pages: '67'
   subType: classFeat
   tag: liveOn
   uses:

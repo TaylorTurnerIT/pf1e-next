@@ -16,6 +16,9 @@ system:
       increase the caster level of a spell, the caster level increases by 2
       instead of 1. Whenever she expends 1 point from her arcane reservoir to
       increase the spell’s DC, it increases by 2 instead of 1.</p>
+  sources:
+    - id: PZO1129
+      pages: '11'
   subType: classFeat
   tags:
     - Arcanist Exploit

@@ -35,6 +35,9 @@ system:
       Tentacles} centered on your former location. Both of these effects use
       your sorcerer level as the <em>caster level</em>. At 20th level, you can
       use this ability twice per day.</p>
+  sources:
+    - id: PZO1115
+      pages: '138'
   subType: classFeat
   tag: spatialTear
   uses:

@@ -18,6 +18,9 @@ system:
 
       <p>The alchemist must be at least 10th level and have the constructive
       dyes and divine inks discoveries before selecting this discovery.</p>
+  sources:
+    - id: PZO9495
+      pages: '25'
   subType: classFeat
   tags:
     - Alchemist Discovery

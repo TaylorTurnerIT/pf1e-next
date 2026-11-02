@@ -21,5 +21,8 @@ system:
       until the mesmerist shifts his field of vision back to himself as a free
       action. While viewing events from the target’s perspective, the mesmerist
       is flat-footed, even if he can see himself from another perspective.</p>
+  sources:
+    - id: PZO9461
+      pages: '12'
   subType: classFeat
 type: feat

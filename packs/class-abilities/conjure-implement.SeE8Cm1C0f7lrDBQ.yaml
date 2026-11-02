@@ -33,5 +33,8 @@ system:
       focus.</p>
 
       <p>The implement lasts for 10 minutes per occultist level you possess.</p>
+  sources:
+    - id: PZO1132
+      pages: '51'
   subType: classFeat
 type: feat

@@ -28,5 +28,8 @@ system:
 
       <p>A trampling eidolon can deal trampling damage to a specific creature
       only once per round.</p>
+  sources:
+    - id: PZO1131
+      pages: '37'
   subType: classFeat
 type: feat

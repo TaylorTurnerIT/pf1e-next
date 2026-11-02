@@ -48,6 +48,9 @@ system:
       hour/level.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO9439
+      pages: '28'
   subType: classFeat
   tag: formOfTheBeast
   tags:

@@ -28,5 +28,8 @@ system:
 
       <p>The eidolon can climb its own webs at its climb speed and can pinpoint
       the location of any creature touching its webs.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

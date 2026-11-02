@@ -19,6 +19,9 @@ system:
       healed by a DC 15 Heal check. Each successful check heals 1 point of
       damage caused by this trick. A ninja with this trick receives a +10
       insight bonus on this Heal check.</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

@@ -22,5 +22,8 @@ system:
       levels he possesses for the purposes of meeting the prerequisites for
       feats that specifically select his chosen weapon, such as
       @UUID[Compendium.pf1.feats.YLCvMNeAF9V31m1h]{Weapon Specialization}.</p>
+  sources:
+    - id: PZO1118
+      pages: '19'
   subType: classFeat
 type: feat

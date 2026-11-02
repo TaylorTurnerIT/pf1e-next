@@ -36,6 +36,9 @@ system:
       level plus your <em>Charisma</em> modifier in place of your normal
       <em>CMB</em>. You can use this power a number of times per day equal to 3
       + your <em>Charisma</em> modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
   tag: tanglevine
   uses:

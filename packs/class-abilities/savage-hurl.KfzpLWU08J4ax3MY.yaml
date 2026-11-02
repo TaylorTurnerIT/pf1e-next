@@ -18,6 +18,9 @@ system:
       increases to +2 at 4th level if the barbarian’s Strength modifier is at
       least +4, to +3 at 8th level if her Strength modifier is at least +6, and
       to +4 at 12th level if her Strength modifier is at least +8.</p>
+  sources:
+    - id: PZO1136
+      pages: '176'
   subType: classFeat
   tags:
     - Rage Power

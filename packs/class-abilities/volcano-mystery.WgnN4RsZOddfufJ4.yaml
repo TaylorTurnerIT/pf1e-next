@@ -48,6 +48,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9095
+      pages: 72-73
   subType: classFeat
   tags:
     - Volcano Mystery

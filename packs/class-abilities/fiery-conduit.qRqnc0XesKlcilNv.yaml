@@ -18,6 +18,9 @@ system:
       ongoing fire damage, and creatures with the fire subtype or that are
       polymorphed into such creatures. You must succeed at a ranged touch attack
       to affect an unwilling target.</p>
+  sources:
+    - id: PZO9095
+      pages: '73'
   subType: classFeat
   tags:
     - Revelation

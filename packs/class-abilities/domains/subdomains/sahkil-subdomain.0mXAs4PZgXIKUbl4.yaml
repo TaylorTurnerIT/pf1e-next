@@ -25,5 +25,10 @@ system:
       <li>6th— @UUID[Compendium.pf1.spells.aq152bwi65cfz8fo]{Phobia}</li>
 
       </ul>
+  sources:
+    - id: PZO90143
+      pages: '61'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

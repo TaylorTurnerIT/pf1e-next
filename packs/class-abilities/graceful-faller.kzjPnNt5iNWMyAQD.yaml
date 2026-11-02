@@ -17,6 +17,9 @@ system:
       takes lethal damage from a fall. If the catfolk character also has the
       nimble faller racial trait, she takes damage from any fall as if it were
       20 feet shorter than it actually is.</p>
+  sources:
+    - id: PZO1121
+      pages: '92'
   subType: classFeat
   tags:
     - Rogue Talent

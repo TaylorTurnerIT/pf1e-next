@@ -19,6 +19,9 @@ system:
       and it cannot be changed. This rage power can be selected more than once.
       Its effects do not stack. Each time is applies to a different energy
       type.</p>
+  sources:
+    - id: PZO1131
+      pages: '11'
   subType: classFeat
   tags:
     - Rage Power

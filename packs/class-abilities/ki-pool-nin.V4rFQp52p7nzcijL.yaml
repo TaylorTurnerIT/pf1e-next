@@ -44,6 +44,9 @@ system:
       when the second class ability is gained, and once made, the choice is set.
       The ninja can now use ki points from this pool to power the abilities of
       every class she possesses that grants a ki pool.</p>
+  sources:
+    - id: PZO1118
+      pages: '14'
   subType: classFeat
   tag: kiPool
   uses:

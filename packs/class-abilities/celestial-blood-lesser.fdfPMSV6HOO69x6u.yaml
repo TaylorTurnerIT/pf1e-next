@@ -19,6 +19,9 @@ system:
       evil outsider with a melee attack.</p><p>Blood rage powers grant powers in
       a theme, similar to how a bloodrager’s bloodline powers work. A barbarian
       cannot  select from more than one group of blood rage powers.</p>
+  sources:
+    - id: PZO1129
+      pages: '80'
   subType: classFeat
   tags:
     - Rage Power

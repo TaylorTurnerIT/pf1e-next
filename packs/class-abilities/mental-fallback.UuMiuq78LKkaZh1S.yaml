@@ -26,5 +26,8 @@ system:
       whichever comes first.</p>
 
       <p>The mesmerist can’t implant this trick on himself.</p>
+  sources:
+    - id: PZO1132
+      pages: '44'
   subType: classFeat
 type: feat

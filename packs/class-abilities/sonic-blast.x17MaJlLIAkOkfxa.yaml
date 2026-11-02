@@ -52,5 +52,8 @@ system:
       10d6 at 19th level). The target is also deafened for 1 minute. The target
       can attempt a Fortitude save to halve the damage and negate the
       deafness.</p>
+  sources:
+    - id: PZO9451
+      pages: '7'
   subType: classFeat
 type: feat

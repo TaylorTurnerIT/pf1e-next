@@ -25,6 +25,9 @@ system:
       the abilities granted by his form.</p>
 
       <p>The magus must be at least 9th level before selecting this arcana.</p>
+  sources:
+    - id: PZO9446
+      pages: '25'
   subType: classFeat
   tags:
     - Magus Arcana

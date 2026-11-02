@@ -27,6 +27,9 @@ system:
       modifier (minimum 1). In addition, she is constantly aware of the
       condition of all members of her tribal bond ability, as
       @UUID[Compendium.pf1.spells.4ya1fs9tyvsqnwqx]{Status}.</p>
+  sources:
+    - id: PZO9494
+      pages: '25'
   subType: classFeat
   tag: guardianOfTheTribe
   uses:

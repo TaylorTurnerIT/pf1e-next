@@ -20,6 +20,9 @@ system:
       magus spell he can cast.</p>
 
       <p>A magus can select this magus arcana more than once.</p>
+  sources:
+    - id: PZO1117
+      pages: '12'
   subType: classFeat
   tags:
     - Magus Arcana

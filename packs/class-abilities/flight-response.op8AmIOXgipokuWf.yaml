@@ -22,6 +22,9 @@ system:
       rage powers, this rage power’s effects are useful only when the barbarian
       is not raging, so a skald can’t grant this rage power to allies with
       raging song.</p>
+  sources:
+    - id: PZO1135
+      pages: '46'
   subType: classFeat
   tags:
     - Rage Power

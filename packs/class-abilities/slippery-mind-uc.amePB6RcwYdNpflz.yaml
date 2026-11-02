@@ -20,6 +20,9 @@ system:
 
       <p>She can attempt only one additional saving throw against any given
       effect using this ability.</p>
+  sources:
+    - id: PZO1131
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

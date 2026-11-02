@@ -27,6 +27,9 @@ system:
       grant her a +20 bonus on one Acrobatics check of her choice made before
       the start of her next turn. Using this ability expends 1 ki point from her
       ki pool.</p>
+  sources:
+    - id: PZO1118
+      pages: '14'
   subType: classFeat
   tags:
     - Ninja Trick

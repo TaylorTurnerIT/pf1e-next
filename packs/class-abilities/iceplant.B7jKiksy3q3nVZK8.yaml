@@ -24,6 +24,11 @@ system:
       @UUID[Compendium.pf1.spells.pau0ejk30fs1eebl]{Endure Elements}.</p>
 
       <p>The effect leaves the witch’s skin thick and stiff to the touch.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9494
+      pages: '17'
   subType: classFeat
   tags:
     - Hex

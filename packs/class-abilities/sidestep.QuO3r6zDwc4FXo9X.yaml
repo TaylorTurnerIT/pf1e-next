@@ -28,5 +28,8 @@ system:
       opportunity. You must have line of sight to your destination to use this
       ability. You can bring other willing creatures with you, but you must
       expend an equal amount of distance for each creature transported.</p>
+  sources:
+    - id: PZO9473
+      pages: '23'
   subType: classFeat
 type: feat

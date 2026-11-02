@@ -44,6 +44,9 @@ system:
       Creatures failing their saves are <em>deafened</em> for 1 round. At 9th
       level, you can use this ability once per day, at 17th twice per day, and
       at 20th three times per day. This power has a range of 120 feet.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
   tag: thunderbolt
   uses:

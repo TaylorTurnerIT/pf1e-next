@@ -17,6 +17,9 @@ system:
     value: >-
       <p>A rogue with this talent adds Heal and Survival to her list of class
       skills.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Ninja Trick

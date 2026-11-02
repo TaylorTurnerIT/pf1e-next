@@ -19,5 +19,8 @@ system:
       the spells normally do not affect creatures of the phantom’s type
       (outsider). This ability does not allow the phantom to share abilities
       that aren’t spells, even if they function like spells.</p>
+  sources:
+    - id: PZO1132
+      pages: '79'
   subType: classFeat
 type: feat

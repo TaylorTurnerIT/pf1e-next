@@ -29,6 +29,9 @@ system:
       The rogue must have an Intelligence score of at least 12 to select this
       talent. A character can use this ability once per day, plus one additional
       time per day for every 5 rogue levels she possesses.</p>
+  sources:
+    - id: PZO9446
+      pages: '20'
   subType: classFeat
   tags:
     - Ninja Trick

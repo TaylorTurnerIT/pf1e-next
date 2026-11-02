@@ -20,6 +20,9 @@ system:
       ability score damaged is the score affiliated with the suit of the harrow
       card drawn. You can use this ability an additional time per day at 15th
       level and 20th level.</p>
+  sources:
+    - id: PZO9446
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

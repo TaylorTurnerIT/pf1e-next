@@ -44,6 +44,9 @@ system:
       Charisma bonus.</p>
 
       <p>Creatures that don’t dream are immune to this effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '65'
   subType: classFeat
   tag: wakingDream
   uses:

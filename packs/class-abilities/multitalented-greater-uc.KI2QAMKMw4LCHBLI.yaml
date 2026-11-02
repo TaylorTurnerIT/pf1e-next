@@ -16,6 +16,9 @@ system:
       additional uses of advanced talents.</p>
 
       <p>A rogue must have the multitalented talent to select this talent.</p>
+  sources:
+    - id: PZO1131
+      pages: '24'
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

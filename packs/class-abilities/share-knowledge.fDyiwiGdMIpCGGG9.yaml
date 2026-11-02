@@ -38,5 +38,8 @@ system:
 
       <p>A creature affected by this hex cannot be affected by it again for 24
       hours.</p>
+  sources:
+    - id: PZO1129
+      pages: '43'
   subType: classFeat
 type: feat

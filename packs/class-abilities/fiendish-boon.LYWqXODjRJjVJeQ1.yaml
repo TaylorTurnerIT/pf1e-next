@@ -63,5 +63,8 @@ system:
       not summon another servant for 30 days or until he gains an antipaladin
       level, whichever comes first. During this 30-day period, the antipaladin
       takes a –1 penalty on attack and weapon damage rolls.</p>
+  sources:
+    - id: PZO1115
+      pages: '121'
   subType: classFeat
 type: feat

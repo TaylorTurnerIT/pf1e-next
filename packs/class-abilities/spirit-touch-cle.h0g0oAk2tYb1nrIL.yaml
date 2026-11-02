@@ -35,6 +35,9 @@ system:
 
       <p>This power replaces the Death's Embrace power of the Death Domain or
       the Ward Against Death power of the Repose Domain.</p>
+  sources:
+    - id: PZO9443
+      pages: '17'
   subType: classFeat
   tag: spiritTouch
   uses:

@@ -26,6 +26,9 @@ system:
       <p>You gain an insight bonus on Fly and Survival checks equal to 1/2 your
       oracle level. Further, you learn to speak and read three languages in
       addition to those you already know.</p>
+  sources:
+    - id: PZO9446
+      pages: '27'
   subType: classFeat
   tags:
     - Revelation

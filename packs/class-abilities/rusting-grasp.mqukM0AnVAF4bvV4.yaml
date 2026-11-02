@@ -57,6 +57,9 @@ system:
       spell.</p><p>At 11th level, and every four levels thereafter, you can use
       this ability an additional time per day.</p><p>You must be at least 7th
       level to select this revelation.</p>
+  sources:
+    - id: PZO1117
+      pages: '56'
   subType: classFeat
   tag: rustingGrasp
   tags:

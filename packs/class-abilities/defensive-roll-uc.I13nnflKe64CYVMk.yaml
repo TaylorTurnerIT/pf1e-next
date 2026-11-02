@@ -25,6 +25,9 @@ system:
       <p>Since such damage would not normally allow a character to attempt a
       Reflex save for half damage, the rogue’s evasion ability does not apply to
       the defensive roll.</p>
+  sources:
+    - id: PZO1131
+      pages: 23-24
   subType: classFeat
   tags:
     - Rogue Talent, Advanced

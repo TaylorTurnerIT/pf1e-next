@@ -31,6 +31,9 @@ system:
       <p>At 15th level, you gain a +4 insight bonus on all your saving throws
       and to your AC during surprise rounds and when you are otherwise unaware
       of an attack.</p>
+  sources:
+    - id: PZO9283
+      pages: '17'
   subType: classFeat
   tags:
     - Curse

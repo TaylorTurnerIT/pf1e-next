@@ -14,5 +14,8 @@ system:
       <p><b>Granted Powers:</b> Marked by your deity for your impressive will,
       you are among the few with the wherewithal to carry out the necessary work
       of removing dangerous influences from your church.</p>
+  sources:
+    - id: PZO9436
+      pages: '23'
   subType: classFeat
 type: feat

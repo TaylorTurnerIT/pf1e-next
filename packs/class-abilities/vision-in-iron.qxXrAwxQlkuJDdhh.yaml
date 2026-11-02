@@ -36,6 +36,9 @@ system:
       these rounds do not need to be consecutive.</p>
 
       <p>You must be at least 7th level to select this revelation.</p>
+  sources:
+    - id: PZO1117
+      pages: '56'
   subType: classFeat
   tag: visionInIron
   tags:

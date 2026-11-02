@@ -19,5 +19,8 @@ system:
       succeeds at his combat maneuver check, the vigilante deals damage to the
       target of his combat maneuver as if he had hit that target with a normal
       hit from his weapon.</p>
+  sources:
+    - id: PZO9473
+      pages: '15'
   subType: classFeat
 type: feat

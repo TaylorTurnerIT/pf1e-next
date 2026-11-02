@@ -18,6 +18,9 @@ system:
       drawing a false conclusion from a failed Wisdom check after a failed
       Linguistics check. A character with this talent is allowed only one reroll
       per inscription, message, or text encountered.</p>
+  sources:
+    - id: PZO9441
+      pages: '19'
   subType: classFeat
   tags:
     - Rogue Talent

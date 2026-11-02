@@ -33,6 +33,9 @@ system:
       can affect your target with
       @UUID[Compendium.pf1.spells.d8hypv6zdyan3rzr]{Hold Monster} (Will
       negates).</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: divinePrison
   uses:

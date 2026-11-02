@@ -18,5 +18,8 @@ system:
 
       <p>At 10th level, you gain darkvision with a range of 30 feet, or add 30
       feet to the range of your darkvision if you already have it.</p>
+  sources:
+    - id: PZO9466
+      pages: '16'
   subType: classFeat
 type: feat

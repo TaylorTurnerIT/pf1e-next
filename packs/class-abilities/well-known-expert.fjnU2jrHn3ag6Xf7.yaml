@@ -29,5 +29,8 @@ system:
       specific subject can attempt one additional check to gain information on
       the same topic if it receives an aid another bonus from the vigilante when
       doing so.</p>
+  sources:
+    - id: PZO9469
+      pages: '27'
   subType: classFeat
 type: feat

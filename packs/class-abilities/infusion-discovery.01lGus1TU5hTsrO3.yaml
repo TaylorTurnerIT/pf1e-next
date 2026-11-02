@@ -17,6 +17,11 @@ system:
       the character sets it down. As long as the extract exists, it continues to
       occupy one of the character's daily extract slots. An infused extract can
       be imbibed by a non-alchemist to gain its effects.</p>
+  sources:
+    - id: PZO1115
+      pages: '31'
+    - id: PZO1129
+      pages: '32'
   subType: classFeat
   tags:
     - Alchemist Discovery

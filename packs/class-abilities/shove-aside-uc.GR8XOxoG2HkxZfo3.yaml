@@ -16,6 +16,9 @@ system:
       That ally does not block the path of the charge as long as the ally is not
       adjacent to the target of the charge. This does not move the ally’s
       position; it simply allows the barbarian to move past.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

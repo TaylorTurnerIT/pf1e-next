@@ -17,5 +17,8 @@ system:
       aura of energizing fire while bloodraging. Any ally that ends their turn
       within this aura gains a number of temporary hit points equal to your
       Constitution modifier. These temporary hit points last for 1 minute.</p>
+  sources:
+    - id: PZO90144
+      pages: '82'
   subType: classFeat
 type: feat

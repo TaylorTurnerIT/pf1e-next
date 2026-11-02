@@ -29,5 +29,8 @@ system:
       is lost if he does not spend 1 hour to maintain the stash at least once
       per month. A vigilante’s stash is well-hidden and only the vigilante knows
       the location of a stash he creates.</p>
+  sources:
+    - id: PZO9496
+      pages: '7'
   subType: classFeat
 type: feat

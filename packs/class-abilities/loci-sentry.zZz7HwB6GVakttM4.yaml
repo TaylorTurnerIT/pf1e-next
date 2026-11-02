@@ -34,5 +34,8 @@ system:
 
       <p>When you set the sentry, you can set any number of specific creatures
       to be immune to the sentry and thus avoid triggering it.</p>
+  sources:
+    - id: PZO1132
+      pages: 50-51
   subType: classFeat
 type: feat

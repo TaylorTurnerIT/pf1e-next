@@ -27,5 +27,8 @@ system:
       pay for the 7th-level upgrade before paying for this 12th-level
       upgrade).</p><p>Although the eidolon appears undead, it is still an
       outsider.</p>
+  sources:
+    - id: PZO1117
+      pages: '77'
   subType: classFeat
 type: feat

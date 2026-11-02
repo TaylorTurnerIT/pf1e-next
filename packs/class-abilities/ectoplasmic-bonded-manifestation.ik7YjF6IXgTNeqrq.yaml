@@ -49,5 +49,8 @@ system:
       hit, the spiritualist chooses one target that she hit to confirm the
       critical hit against. The other attacks that hit are considered normal
       hits rather than critical threats.</p>
+  sources:
+    - id: PZO1129
+      pages: '75'
   subType: classFeat
 type: feat

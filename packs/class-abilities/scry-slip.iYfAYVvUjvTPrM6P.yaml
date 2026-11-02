@@ -19,6 +19,9 @@ system:
       caster level check (DC = 15 + the rogue’s class level). This talent wards
       the rogue and any objects she is holding or carrying. An investigator can
       select this talent in place of an investigator talent.</p>
+  sources:
+    - id: PZO9468
+      pages: '27'
   subType: classFeat
   tags:
     - Ninja Trick

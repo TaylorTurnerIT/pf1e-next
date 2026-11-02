@@ -27,5 +27,8 @@ system:
       @UUID[Compendium.pf1.spells.q3st18udsalnyz5v]{Plane Shift}), and once per
       day, you can return in a similar manner, arriving at the same spot you
       left from (or the nearest available space).</p>
+  sources:
+    - id: PZO9480
+      pages: 20-21
   subType: classFeat
 type: feat

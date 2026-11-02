@@ -28,6 +28,9 @@ system:
       <p>At 15th level, you gain the blood drain monster special ability with
       your bite, dealing 1d2 points of Constitution damage at the end of a turn
       if you grapple a foe.</p>
+  sources:
+    - id: PZO9283
+      pages: '17'
   subType: classFeat
   tags:
     - Curse

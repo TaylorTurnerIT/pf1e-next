@@ -19,6 +19,9 @@ system:
       his studied target is of the dragon, fey, outsider, or undead type, the
       slayer gains a +2 insight bonus to his AC against its attacks and on
       saving throws against its abilities.</p>
+  sources:
+    - id: PZO9493
+      pages: '18'
   subType: classFeat
   tags:
     - Slayer Talent

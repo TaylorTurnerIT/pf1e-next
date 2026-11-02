@@ -47,6 +47,9 @@ system:
       <p>At 4th level, and at every three levels thereafter, the antipaladin may
       smite good one additional time per day, as indicated on Table 2–13, to a
       maximum of seven times per day at 19th level.</p>
+  sources:
+    - id: PZO1115
+      pages: '120'
   subType: classFeat
   tag: smiteGood
   uses:

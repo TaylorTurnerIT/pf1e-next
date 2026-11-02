@@ -30,6 +30,9 @@ system:
       the eidolon is out of range, the ability is wasted. The summoner can use
       this ability once per day at 6th level, plus one additional time per day
       for every four levels beyond 6th.</p>
+  sources:
+    - id: PZO1115
+      pages: '57'
   subType: classFeat
   uses:
     maxFormula: floor((@class.unlevel - 2) / 4)

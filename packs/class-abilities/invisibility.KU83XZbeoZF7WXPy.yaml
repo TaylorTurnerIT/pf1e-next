@@ -41,6 +41,9 @@ system:
       normal invisibility duration.</p>
 
       <p>You must be at least 3rd level to select this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: '53'
   subType: classFeat
   tag: invisibility
   tags:

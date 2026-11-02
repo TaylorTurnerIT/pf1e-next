@@ -20,6 +20,9 @@ system:
     value: >-
       <p>A character with this talent adds Fly, Handle Animal, and Ride to her
       list of class skills, and gains a +2 bonus on all driving checks.</p>
+  sources:
+    - id: PZO1118
+      pages: '69'
   subType: classFeat
   tags:
     - Rogue Talent

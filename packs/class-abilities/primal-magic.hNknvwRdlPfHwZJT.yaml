@@ -45,6 +45,9 @@ system:
       wonder table would deal 8d6, rather than the listed 6d6). In this case,
       the effect is treated as a spell with a spell level equal to the spell
       slot expended.</p>
+  sources:
+    - id: PZO9465
+      pages: '17'
   subType: classFeat
   tags:
     - Arcanist Exploit

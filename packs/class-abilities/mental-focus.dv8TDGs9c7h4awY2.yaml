@@ -55,6 +55,9 @@ system:
       appropriate implement on any focus power he knows, but an implement he
       didn’t invest any focus in at the start of the day grants no resonant
       power.</p>
+  sources:
+    - id: PZO1132
+      pages: '48'
   subType: classFeat
   tag: mentalFocus
   uses:

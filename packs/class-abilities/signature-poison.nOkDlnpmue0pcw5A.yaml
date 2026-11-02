@@ -18,6 +18,9 @@ system:
       oil of taggit) as her signature poison. When she uses the chosen poison,
       the poison’s saving throw DC increases by +2. A character can take this
       talent multiple times, each time applying it to a new poison.</p>
+  sources:
+    - id: PZO9487
+      pages: '13'
   subType: classFeat
   tags:
     - Rogue Talent

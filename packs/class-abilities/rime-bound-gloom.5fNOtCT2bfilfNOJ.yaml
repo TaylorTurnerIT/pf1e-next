@@ -16,6 +16,9 @@ system:
       This effect lasts 1 round for every 2 alchemist levels.</p>
 
       <p>An alchemist must be at least 6th level to select this discovery.</p>
+  sources:
+    - id: PZO9466
+      pages: '19'
   subType: classFeat
   tags:
     - Alchemist Discovery

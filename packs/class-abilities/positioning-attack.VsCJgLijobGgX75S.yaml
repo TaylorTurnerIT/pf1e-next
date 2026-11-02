@@ -18,6 +18,9 @@ system:
       melee attack, she can move up to 30 feet without provoking attacks of
       opportunity. The movement must end in a space adjacent to the creature hit
       with the melee attack.</p>
+  sources:
+    - id: PZO1115
+      pages: '132'
   subType: classFeat
   tags:
     - Rogue Talent

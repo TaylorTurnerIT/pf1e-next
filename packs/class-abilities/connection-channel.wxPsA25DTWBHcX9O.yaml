@@ -17,5 +17,8 @@ system:
       another participant in the seance is more familiar with the deceased than
       the medium, the medium can substitute that participant’s familiarity in
       place of his own to determine the DC of the call spirit effect.</p>
+  sources:
+    - id: PZO1132
+      pages: '32'
   subType: classFeat
 type: feat

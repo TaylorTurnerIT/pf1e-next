@@ -32,6 +32,9 @@ system:
       <p>At 15th level, the range of your blindsense increases to 60 feet and
       your swim speed increases to 80 feet.</p><p><b>Alternate Natural
       Attacks:</b> Bite (B, P, S), Slam (B)</p>
+  sources:
+    - id: PZO9494
+      pages: '4'
   subType: classFeat
   tags:
     - Shifter Aspect

@@ -41,6 +41,9 @@ system:
 
       <p>You can sungaze for 1 minute per day per oracle level; the duration
       need not be continuous, but it must be used in 1-minute increments.</p>
+  sources:
+    - id: PZO9446
+      pages: '27'
   subType: classFeat
   tag: sungazer
   tags:

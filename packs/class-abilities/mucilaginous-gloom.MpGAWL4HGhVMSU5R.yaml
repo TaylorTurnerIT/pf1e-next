@@ -14,6 +14,9 @@ system:
       <p>The gloom leaves a chilly gray residue that turns each square in its
       splash radius into difficult terrain. This effect lasts for a number of
       rounds equal to the alchemist’s level.</p>
+  sources:
+    - id: PZO9466
+      pages: '19'
   subType: classFeat
   tags:
     - Alchemist Discovery

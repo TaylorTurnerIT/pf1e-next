@@ -20,6 +20,9 @@ system:
       creature type. This penalty increases to –4 if she’s within 30 feet of at
       least eight such creatures or is currently in a square occupied by a
       crowd.</p>
+  sources:
+    - id: PZO9439
+      pages: '19'
   subType: classFeat
   tags:
     - Rogue Talent

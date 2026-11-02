@@ -31,5 +31,8 @@ system:
       automatically succeed at the check.</p>
 
       <p>You must be at least 5th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '51'
   subType: classFeat
 type: feat

@@ -49,5 +49,8 @@ system:
       least 10 to take this evolution. This evolution can be selected more than
       once. Each time an eidolon selects this evolution, it applies to a new
       spell.</p>
+  sources:
+    - id: PZO1117
+      pages: '76'
   subType: classFeat
 type: feat

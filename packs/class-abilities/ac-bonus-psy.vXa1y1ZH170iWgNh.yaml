@@ -32,5 +32,8 @@ system:
       when you’re flat-footed. You lose these bonuses when you’re immobilized or
       helpless, when you wear any armor, when you carry a shield, or when you
       carry a medium or heavy load.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
 type: feat

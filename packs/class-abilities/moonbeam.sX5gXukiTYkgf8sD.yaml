@@ -47,6 +47,9 @@ system:
 
       <p>You can use this ability a number of times per day equal to your
       Charisma modifier (minimum 1).</p>
+  sources:
+    - id: PZO9439
+      pages: '29'
   subType: classFeat
   tag: moonbeam
   tags:

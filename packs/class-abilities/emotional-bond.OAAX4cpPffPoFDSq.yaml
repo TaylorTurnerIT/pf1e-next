@@ -45,5 +45,8 @@ system:
 
       <p>At 4th level, the bond also gives you the benefits of the status spell
       with all subjects of the emotional bond.</p>
+  sources:
+    - id: PZO1132
+      pages: '68'
   subType: classFeat
 type: feat

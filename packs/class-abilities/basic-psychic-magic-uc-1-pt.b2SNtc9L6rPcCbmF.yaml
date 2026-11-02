@@ -46,5 +46,8 @@ system:
       (minimum CL 1st). The save DC equals 10 + 1/2 the eidolon’s HD + the
       eidolon’s Charisma modifier. This evolution can be selected more than
       once, selecting a different spell each time.</p>
+  sources:
+    - id: PZO9297
+      pages: '18'
   subType: classFeat
 type: feat

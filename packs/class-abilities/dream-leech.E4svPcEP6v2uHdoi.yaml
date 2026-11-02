@@ -42,6 +42,9 @@ system:
       <p>You can use this ability a number of times per day equal to your
       Charisma modifier, but no more than once per hour and no more than once
       per creature per day.</p>
+  sources:
+    - id: PZO1132
+      pages: '65'
   subType: classFeat
   tag: dreamLeech
   uses:

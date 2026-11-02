@@ -16,5 +16,8 @@ system:
 
       <p>The eidolon gains quick reflexes, allowing it to make a full attack
       after a charge.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

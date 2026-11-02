@@ -15,5 +15,8 @@ system:
       <p>At 3rd level, your mind blocks attempts to assail it. You gain a +2
       bonus on saving throws against <em>mind-affecting</em> effects. At 9th
       level, this bonus increases to +4.</p>
+  sources:
+    - id: PZO1132
+      pages: '125'
   subType: classFeat
 type: feat

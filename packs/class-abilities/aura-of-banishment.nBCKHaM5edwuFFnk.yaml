@@ -21,6 +21,9 @@ system:
       it immediately ends. If that spell summoned more than one creature, only
       the creature that failed its <em>saving throws</em> is affected. These
       rounds do not need to be consecutive.</p>
+  sources:
+    - id: PZO1115
+      pages: '144'
   subType: classFeat
   tag: auraOfBanishment
   uses:

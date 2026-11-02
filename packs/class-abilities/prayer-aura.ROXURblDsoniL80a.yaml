@@ -37,6 +37,9 @@ system:
       changes to –2 against creatures of an opposing alignment. The penalty
       doesn’t change further for a creature that opposes you on two alignment
       axes (such as a chaotic evil creature fighting a lawful good psychic).</p>
+  sources:
+    - id: PZO1132
+      pages: '66'
   subType: classFeat
   tag: prayerAura
   uses:

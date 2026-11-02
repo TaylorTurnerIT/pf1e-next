@@ -15,6 +15,9 @@ system:
       Additional ranger traps can be found on page 15.</p>
 
       <p>The magus must be at least 10th level before selecting this arcana.</p>
+  sources:
+    - id: PZO9452
+      pages: '13'
   subType: classFeat
   tags:
     - Magus Arcana

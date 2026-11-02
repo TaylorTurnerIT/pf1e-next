@@ -30,6 +30,9 @@ system:
       gain a +4 bonus to AC against the triggering attack. The gunslinger can
       only perform this deed while wearing medium or light armor, and while
       carrying no more than a light load.</p>
+  sources:
+    - id: PZO1118
+      pages: '10'
   subType: classFeat
   tags:
     - Gunslinger Deed

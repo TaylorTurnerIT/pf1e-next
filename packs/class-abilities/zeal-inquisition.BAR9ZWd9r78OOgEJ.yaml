@@ -13,5 +13,8 @@ system:
     value: >-
       <p><b>Granted Powers:</b> An inquisitor needs unyielding zeal in order to
       make sure her deity's work is done.</p>
+  sources:
+    - id: PZO1117
+      pages: '44'
   subType: classFeat
 type: feat

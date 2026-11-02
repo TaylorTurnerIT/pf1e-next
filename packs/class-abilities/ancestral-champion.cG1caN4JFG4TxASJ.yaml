@@ -16,5 +16,8 @@ system:
       alignment is opposite to the type of damage the strikes deal, your
       ancestral strikes instead deal 2d6 additional points of damage of that
       type.</p>
+  sources:
+    - id: PZO9484
+      pages: '19'
   subType: classFeat
 type: feat

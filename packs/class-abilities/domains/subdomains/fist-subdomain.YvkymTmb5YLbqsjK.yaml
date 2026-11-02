@@ -25,5 +25,10 @@ system:
       <li>4th—@UUID[Compendium.pf1.spells.lmst00dtapf4xhya]{Force Punch}</li>
 
       </ul>
+  sources:
+    - id: PZO9443
+      pages: '17'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

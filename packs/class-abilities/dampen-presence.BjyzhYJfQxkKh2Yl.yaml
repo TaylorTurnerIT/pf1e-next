@@ -20,6 +20,9 @@ system:
       considered to have the Skill Focus (Stealth) feat for the purpose of
       satisfying the prerequisites of any feat that lists Dampen Presence as a
       prerequisite.</p>
+  sources:
+    - id: PZO9468
+      pages: '27'
   subType: classFeat
   tags:
     - Rogue Talent

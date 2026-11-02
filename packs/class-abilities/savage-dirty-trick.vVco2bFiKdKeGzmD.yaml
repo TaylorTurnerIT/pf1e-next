@@ -46,6 +46,9 @@ system:
       effect, regardless of his saving throw.</p><p>This power can only be used
       once per opponent per rage. A barbarian must be at least 6th level to
       select this rage power.</p>
+  sources:
+    - id: PZO9443
+      pages: '23'
   subType: classFeat
   tags:
     - Rage Power

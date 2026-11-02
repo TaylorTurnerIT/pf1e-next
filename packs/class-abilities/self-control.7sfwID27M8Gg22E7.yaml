@@ -15,5 +15,8 @@ system:
       <p>You possess remarkable control over your own body, and gain a +2
       competence bonus on saving throws made against enchantment spells of the
       charm or compulsion subschool.</p>
+  sources:
+    - id: PZO9423
+      pages: '27'
   subType: classFeat
 type: feat

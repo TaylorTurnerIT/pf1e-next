@@ -29,5 +29,8 @@ system:
       you gain thereafter (to a maximum of +5 at 19th level). This bonus stacks
       with that provided by a <em>rogue’s trap sense</em> and similar
       abilities.</p>
+  sources:
+    - id: PZO1121
+      pages: 134-135
   subType: classFeat
 type: feat

@@ -16,5 +16,8 @@ system:
       increases by 2, but the penalty to AC becomes –4 instead of –2. At 16th
       level, this bonus increases by 4 instead. At 20th level, it increases by 6
       instead.</p>
+  sources:
+    - id: PZO1129
+      pages: '18'
   subType: classFeat
 type: feat

@@ -24,5 +24,8 @@ system:
       <p>When the psychic casts a linked spell from the transmutation school,
       she can spend 1 point from her phrenic pool to regain 2 hit points per
       level of the linked spell.</p>
+  sources:
+    - id: PZO9461
+      pages: '16'
   subType: classFeat
 type: feat

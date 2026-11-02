@@ -20,6 +20,9 @@ system:
       action, immediate action. This talent has no effect on Perception checks
       that are attempted as free actions or Perception checks that don’t require
       an action.</p>
+  sources:
+    - id: PZO9439
+      pages: '19'
   subType: classFeat
   tags:
     - Rogue Talent

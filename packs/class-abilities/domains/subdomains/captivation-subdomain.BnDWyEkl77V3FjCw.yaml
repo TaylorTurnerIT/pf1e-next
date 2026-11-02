@@ -26,5 +26,10 @@ system:
       Pattern}</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '22'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

@@ -19,5 +19,8 @@ system:
 
       <p>You can use this ability once per day, plus an additional time per day
       each at 15th and 18th levels.</p>
+  sources:
+    - id: PZO9466
+      pages: '16'
   subType: classFeat
 type: feat

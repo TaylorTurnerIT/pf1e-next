@@ -38,6 +38,9 @@ system:
       ability fails its save and is for some reason unable to dispel any ongoing
       polymorph effects or innate shapechanging abilities, it is instead
       staggered for 1 round. This is a mind-affecting compulsion effect.</p>
+  sources:
+    - id: PZO9424
+      pages: '27'
   subType: classFeat
   tag: revealForm
   uses:

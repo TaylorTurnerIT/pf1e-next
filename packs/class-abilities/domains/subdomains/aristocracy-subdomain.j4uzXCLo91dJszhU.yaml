@@ -23,5 +23,10 @@ system:
       Presence}</li>
 
       </ul>
+  sources:
+    - id: PZO9443
+      pages: '16'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

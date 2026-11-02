@@ -32,6 +32,9 @@ system:
       hits an inanimate object that the attacker mistook for the ninja, and the
       ninja may move into an adjacent square and is hidden from the
       attacker.</p>
+  sources:
+    - id: PZO9443
+      pages: '18'
   subType: classFeat
   tags:
     - Ninja Trick

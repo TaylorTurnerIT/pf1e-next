@@ -24,5 +24,8 @@ system:
 
       <p>This evolution can be applied to any number of limbs (arms) evolutions,
       but no more than one limbs (legs) evolution.</p>
+  sources:
+    - id: PZO1131
+      pages: '35'
   subType: classFeat
 type: feat

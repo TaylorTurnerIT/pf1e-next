@@ -47,6 +47,9 @@ system:
       <li>@UUID[Compendium.pf1.spells.mkrjbrp57yfdqrx0]{Iron Body} (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1117
+      pages: 55-56
   subType: classFeat
   tags:
     - Metal Mystery

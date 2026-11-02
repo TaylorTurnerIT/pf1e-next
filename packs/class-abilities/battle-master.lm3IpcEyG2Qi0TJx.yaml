@@ -36,6 +36,9 @@ system:
         uuid: Compendium.pf1.feats.Item.YLCvMNeAF9V31m1h
       - level: 16
         uuid: Compendium.pf1.feats.Item.IER2MzJrjSvxMlNS
+  sources:
+    - id: PZO1129
+      pages: '37'
   subType: classFeat
   tags:
     - Battle Spirit

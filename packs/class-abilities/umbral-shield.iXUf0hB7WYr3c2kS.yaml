@@ -17,5 +17,8 @@ system:
 
       <p>The subject is immune to the dazzled condition while this trick is in
       effect.</p>
+  sources:
+    - id: PZO9286
+      pages: '16'
   subType: classFeat
 type: feat

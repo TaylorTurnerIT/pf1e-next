@@ -37,6 +37,9 @@ system:
       the critical once using her highest base attack bonus –5. For each
       critical threat beyond the first, she reduces this penalty by 1 (to a
       maximum of 0).</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick, Master

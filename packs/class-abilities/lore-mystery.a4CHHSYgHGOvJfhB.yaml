@@ -52,6 +52,9 @@ system:
       <li>@UUID[Compendium.pf1.spells.7mstq5c76h3e6zzx]{Time Stop} (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: 49-50
   subType: classFeat
   tags:
     - Lore Mystery

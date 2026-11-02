@@ -20,5 +20,8 @@ system:
       creature, only to detect its presence. It can detect the direction with a
       move action. The eidolon can pinpoint the creature's location if it is
       within 5 feet. The eidolon can use scent to track creatures.</p>
+  sources:
+    - id: PZO1115
+      pages: '61'
   subType: classFeat
 type: feat

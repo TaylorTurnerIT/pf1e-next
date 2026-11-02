@@ -18,5 +18,8 @@ system:
 
       <p>The eidolon must possess the flight evolution, with wings, to select
       this evolution.</p>
+  sources:
+    - id: PZO1115
+      pages: '61'
   subType: classFeat
 type: feat

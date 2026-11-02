@@ -35,6 +35,9 @@ system:
       level equal to her arcanist level. The arcanist must have the aspect of
       @UUID[Compendium.pf1.class-abilities.Z5urT0Y7k5SUqOeJ]{innocence exploit}
       to take this exploit.</p>
+  sources:
+    - id: PZO9488
+      pages: '21'
   subType: classFeat
   tags:
     - Arcanist Exploit

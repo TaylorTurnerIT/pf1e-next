@@ -26,5 +26,8 @@ system:
 
       <p>Apply this benefit before doubling the range increment with the Far
       Shot feat.</p>
+  sources:
+    - id: PZO1131
+      pages: '17'
   subType: classFeat
 type: feat

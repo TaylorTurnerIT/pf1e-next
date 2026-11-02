@@ -39,5 +39,8 @@ system:
       these bonuses increase to a +6 size bonus to one physical ability score of
       her choice, a +4 size bonus to a second physical ability score of her
       choice, and a +2 size bonus to the remaining physical ability score.</p>
+  sources:
+    - id: PZO1132
+      pages: '13'
   subType: classFeat
 type: feat

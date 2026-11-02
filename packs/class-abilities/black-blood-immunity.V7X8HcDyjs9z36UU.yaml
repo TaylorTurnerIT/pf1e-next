@@ -15,5 +15,8 @@ system:
       <p>At 20th level, you gain immunity to cold, nonlethal damage, critical
       hits, and sneak attacks. You have this benefit constantly, even when not
       bloodraging.</p>
+  sources:
+    - id: PZO9451
+      pages: '9'
   subType: classFeat
 type: feat

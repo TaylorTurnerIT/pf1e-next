@@ -39,5 +39,8 @@ system:
       Wisdom modifier, whichever is higher. If you succeed, instead of being
       disabled, the trap is erased and destroyed. This ability can’t destroy
       symbol traps; it functions only if written text is involved.</p>
+  sources:
+    - id: PZO1132
+      pages: '66'
   subType: classFeat
 type: feat

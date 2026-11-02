@@ -18,6 +18,9 @@ system:
       purpose of overcoming damage reduction. Normal weapon damage is unaffected
       for this attack. A character must have a good alignment to select this
       character talent / ninja trick.</p>
+  sources:
+    - id: PZO9431
+      pages: '25'
   subType: classFeat
   tags:
     - Rogue Talent

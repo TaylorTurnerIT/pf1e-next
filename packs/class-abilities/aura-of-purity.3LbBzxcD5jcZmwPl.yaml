@@ -36,6 +36,11 @@ system:
       level. This duration does not need to be consecutive, but it must be spent
       in 1-minute increments. Effects caused by spells whose level is more than
       half the witch’s class level are unaffected.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9431
+      pages: '27'
   subType: classFeat
   tag: auraOfPurity
   tags:

@@ -35,5 +35,8 @@ system:
     - formula: '10'
       types:
         - electric
+  sources:
+    - id: PZO9441
+      pages: '23'
   subType: classFeat
 type: feat

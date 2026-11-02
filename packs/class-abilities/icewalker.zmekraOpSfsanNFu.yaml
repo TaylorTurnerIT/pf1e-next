@@ -16,5 +16,8 @@ system:
       and icy surfaces without penalty and without leaving tracks. At 9th level,
       you gain <em>resist</em> cold 10 and can climb icy surfaces as if using
       @UUID[Compendium.pf1.spells.3mfmhx8avu7h3iom]{Spider Climb}.</p>
+  sources:
+    - id: PZO1115
+      pages: 136-137
   subType: classFeat
 type: feat

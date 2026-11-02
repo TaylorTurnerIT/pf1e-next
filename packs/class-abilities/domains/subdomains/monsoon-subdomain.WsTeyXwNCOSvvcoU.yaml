@@ -27,5 +27,10 @@ system:
       <li>9th—@UUID[Compendium.pf1.spells.ltda70etgwje43x6]{Tsunami}</li>
 
       </ul>
+  sources:
+    - id: PZO9472
+      pages: '25'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

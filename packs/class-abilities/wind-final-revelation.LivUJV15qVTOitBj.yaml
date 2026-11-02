@@ -18,5 +18,8 @@ system:
       @UUID[Compendium.pf1.feats.btXWioB3SKJv8YEG]{Extend Spell},
       @UUID[Compendium.pf1.feats.2YuxcUNFMPNBpekG]{Silent Spell}, or
       @UUID[Compendium.pf1.feats.jVFjMIyQD6TOAsmj]{Still Spell}.</p>
+  sources:
+    - id: PZO1115
+      pages: '54'
   subType: classFeat
 type: feat

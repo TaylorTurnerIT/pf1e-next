@@ -43,5 +43,8 @@ system:
       <li>@UUID[Compendium.pf1.spells.esugpfcs3zwbujt1]{Microcosm} (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO1132
+      pages: '65'
   subType: classFeat
 type: feat

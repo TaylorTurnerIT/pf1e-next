@@ -38,6 +38,9 @@ system:
 
       <p>At 11th level, you gain two natural weapons at a time. You can use this
       ability a number of times per day equal to 3 + your Charisma modifier.</p>
+  sources:
+    - id: PZO9439
+      pages: 28-29
   subType: classFeat
   tag: giftOfClawAndHorn
   tags:

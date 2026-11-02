@@ -37,6 +37,11 @@ system:
       receive the usual +2 bonus on its saving throw while in combat. Whether or
       not the save is successful, a creature cannot be the target of this hex
       again for 1 day.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO9495
+      pages: '15'
   subType: classFeat
   tags:
     - Hex

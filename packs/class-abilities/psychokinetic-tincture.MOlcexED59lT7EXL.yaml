@@ -29,6 +29,9 @@ system:
       alchemist has launched all of the spirits.</p>
 
       <p>An alchemist must be at least 4th level to select this discovery.</p>
+  sources:
+    - id: PZO9444
+      pages: '21'
   subType: classFeat
   tags:
     - Alchemist Discovery

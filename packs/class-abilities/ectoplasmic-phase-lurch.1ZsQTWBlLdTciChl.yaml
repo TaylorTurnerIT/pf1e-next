@@ -22,5 +22,8 @@ system:
 
       <p>Any surface it moves through is coated with a thin, silvery mucus that
       lingers for 1 minute.</p>
+  sources:
+    - id: PZO1129
+      pages: '80'
   subType: classFeat
 type: feat

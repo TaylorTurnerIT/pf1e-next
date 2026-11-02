@@ -22,5 +22,8 @@ system:
       count as an onlooker, either). He loses this bonus against onlookers who
       have already witnessed him using a vigilante talent in his social identity
       within the last week.</p>
+  sources:
+    - id: PZO9484
+      pages: '16'
   subType: classFeat
 type: feat

@@ -23,5 +23,8 @@ system:
       <p>The subject of unwitting messenger can be fooled by mundane disguises
       or illusions, causing her to deliver the message to the wrong
       recipient.</p>
+  sources:
+    - id: PZO9461
+      pages: '12'
   subType: classFeat
 type: feat

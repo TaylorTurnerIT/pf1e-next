@@ -41,6 +41,9 @@ system:
 
       <p>You can use this ability an additional time per day for every 5 oracle
       levels you possess.</p>
+  sources:
+    - id: PZO9237
+      pages: '31'
   subType: classFeat
   tag: riftWeapon
   tags:

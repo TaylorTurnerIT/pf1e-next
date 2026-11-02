@@ -21,5 +21,8 @@ system:
       bonus feat in addition to those gained from normal advancement. These
       bonus feats must be selected from those listed as combat feats. The
       cavalier must meet the prerequisites of these bonus feats.</p>
+  sources:
+    - id: PZO1115
+      pages: '34'
   subType: classFeat
 type: feat

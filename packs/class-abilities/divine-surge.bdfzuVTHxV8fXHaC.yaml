@@ -16,5 +16,8 @@ system:
       you add spells from the cleric/oracle list instead of the sorcerer/wizard
       list (these spells count as divine), and you need a divine focus if the
       spell requires one.</p>
+  sources:
+    - id: PZO1132
+      pages: '35'
   subType: classFeat
 type: feat

@@ -14,5 +14,8 @@ system:
     value: >-
       <p>At 8th level, you gain Improved Steal, Greater Steal, and Quick Steal
       as bonus feats, even if you don’t meet the prerequisites.</p>
+  sources:
+    - id: PZO1134
+      pages: '28'
   subType: classFeat
 type: feat

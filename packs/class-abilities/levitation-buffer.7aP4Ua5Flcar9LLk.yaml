@@ -25,5 +25,8 @@ system:
       combat maneuver check using his mesmerist level + his Charisma modifier as
       his CMB. Any enemy that’s successfully pushed moves away from the subject
       of the trick using the normal rules for a bull rush.</p>
+  sources:
+    - id: PZO1132
+      pages: '41'
   subType: classFeat
 type: feat

@@ -18,6 +18,9 @@ system:
       poisoned, the time between saving throws (the poison's frequency) is
       doubled. Thus, a poison that has a frequency of "1/round for 6 rounds"
       would instead be "1/2 rounds for 12 rounds."</p>
+  sources:
+    - id: PZO1118
+      pages: '15'
   subType: classFeat
   tags:
     - Ninja Trick

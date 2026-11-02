@@ -25,5 +25,8 @@ system:
     value: >-
       <p>You use your Wisdom modifier instead of your Charisma modifier when
       making Bluff and Intimidate checks.</p>
+  sources:
+    - id: PZO1117
+      pages: '42'
   subType: classFeat
 type: feat

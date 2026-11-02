@@ -27,6 +27,9 @@ system:
       rolls), you can choose to also entangle that target for 1d4 rounds
       (Fortitude negates). You may use this ability a number of times per day
       equal to 3 + your Wisdom modifier.</p>
+  sources:
+    - id: PZO1117
+      pages: '43'
   subType: classFeat
   tag: cagingStrike
   uses:

@@ -37,5 +37,8 @@ system:
       shaman’s caster level check) or fall into the pit. Observers must succeed
       at a Perception or Sense Motive check with a DC equal to the shaman’s
       caster level check to identify her as the source of the accident.</p>
+  sources:
+    - id: PZO9460
+      pages: '21'
   subType: classFeat
 type: feat

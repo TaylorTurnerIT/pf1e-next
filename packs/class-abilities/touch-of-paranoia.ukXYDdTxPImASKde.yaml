@@ -42,6 +42,9 @@ system:
       modifier.</p>
 
       <p>This power replaces the Touch of Evil power of the Evil Domain.</p>
+  sources:
+    - id: PZO90143
+      pages: '61'
   subType: classFeat
   tag: touchOfParanoia
   uses:

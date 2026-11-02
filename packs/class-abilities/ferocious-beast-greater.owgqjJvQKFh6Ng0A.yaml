@@ -20,6 +20,9 @@ system:
 
       <p>A barbarian must have the ferocious beast rage power and be at least
       8th level to select this rage power.</p>
+  sources:
+    - id: PZO9429
+      pages: '7'
   subType: classFeat
   tags:
     - Rage Power

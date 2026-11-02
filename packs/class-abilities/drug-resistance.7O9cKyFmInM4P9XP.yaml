@@ -15,5 +15,8 @@ system:
       <p>When you ingest drugs, you take half as much ability damage (minimum
       1). You also gain a +4 bonus on saving throws to avoid becoming addicted
       to a drug or to overcome being addicted.</p>
+  sources:
+    - id: PZO1132
+      pages: '67'
   subType: classFeat
 type: feat

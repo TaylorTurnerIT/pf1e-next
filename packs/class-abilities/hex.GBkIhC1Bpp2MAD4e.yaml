@@ -20,5 +20,10 @@ system:
       is a standard action that does not provoke an attack of opportunity. The
       save to resist a hex is equal to 10 + 1/2 the witch’s level + the witch’s
       Intelligence modifier.</p>
+  sources:
+    - id: PZO1129
+      pages: 35-36
+    - id: PZO1115
+      pages: '66'
   subType: classFeat
 type: feat

@@ -26,5 +26,8 @@ system:
       feat</em> to a spell, it uses up a spell slot only 3 levels higher than
       the spell’s actual level. This ability does not stack with other abilities
       that would reduce the spell’s final adjusted level.</p>
+  sources:
+    - id: PZO92109
+      pages: '63'
   subType: classFeat
 type: feat

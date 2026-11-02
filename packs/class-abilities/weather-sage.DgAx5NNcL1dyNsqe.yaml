@@ -29,6 +29,9 @@ system:
       gains a bonus equal to half her arcanist level on Fortitude saves against
       severe weather for the next 24 hours. She can share this benefit with a
       number of allies equal to her Charisma bonus.</p>
+  sources:
+    - id: PZO9494
+      pages: '26'
   subType: classFeat
   tags:
     - Arcanist Exploit

@@ -19,6 +19,9 @@ system:
       dog if she is at least 4th level. This mount functions as a druid's animal
       companion, using your oracle level as your effective druid level. Bonded
       mounts have an Intelligence score of at least 6.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tags:
     - Revelation

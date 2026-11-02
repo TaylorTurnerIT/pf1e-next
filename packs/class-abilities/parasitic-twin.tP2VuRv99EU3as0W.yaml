@@ -33,6 +33,9 @@ system:
 
       <p>The alchemist must have selected the vestigial arm discovery twice
       before selecting this discovery.</p>
+  sources:
+    - id: PZO1117
+      pages: '16'
   subType: classFeat
   tags:
     - Alchemist Discovery

@@ -32,5 +32,8 @@ system:
       <p>If you are 7th level or higher, the figment lasts for a number of
       minutes equal to your occultist level, and you can cause the figment to
       change once during its duration when a specified condition occurs.</p>
+  sources:
+    - id: PZO1132
+      pages: '55'
   subType: classFeat
 type: feat

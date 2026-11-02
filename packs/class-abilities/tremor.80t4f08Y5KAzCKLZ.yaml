@@ -35,6 +35,9 @@ system:
       <em>Charisma</em> modifier in place of your <em>CMB</em>. You can use this
       ability a number of times per day equal to 3 + your <em>Charisma</em>
       modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '137'
   subType: classFeat
   tag: tremor
   uses:

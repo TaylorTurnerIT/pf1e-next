@@ -22,6 +22,9 @@ system:
       <p>When the character deals sneak attack damage against an opponent, that
       opponent takes a –2 penalty on attack rolls against the character for 1d4
       rounds.</p>
+  sources:
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

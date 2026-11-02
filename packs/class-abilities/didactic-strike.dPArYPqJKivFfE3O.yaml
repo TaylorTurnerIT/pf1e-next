@@ -22,6 +22,9 @@ system:
       affected ally’s first successful attack to deal the investigator’s studied
       strike damage. This additional damage is precision damage and does not
       affect creatures that are immune to sneak attacks.</p>
+  sources:
+    - id: PZO1138
+      pages: '147'
   subType: classFeat
   tags:
     - Investigator Talent

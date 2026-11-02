@@ -35,5 +35,8 @@ system:
       reduced to 1 round per occultist level you possess.</p>
 
       <p>You must be at least 3rd level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '51'
   subType: classFeat
 type: feat

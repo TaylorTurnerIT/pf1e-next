@@ -26,5 +26,8 @@ system:
       Dreams}</li>
 
       </ul>
+  sources:
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

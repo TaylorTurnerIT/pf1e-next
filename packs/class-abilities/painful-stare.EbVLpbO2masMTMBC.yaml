@@ -42,5 +42,8 @@ system:
       <p>A mesmerist can trigger this ability only once per round, but a single
       creature can take damage from multiple mesmerists’ painful stares in a
       round.</p>
+  sources:
+    - id: PZO1132
+      pages: '42'
   subType: classFeat
 type: feat

@@ -16,5 +16,8 @@ system:
       sleep is reduced as if wearing a <em>ring of sustenance</em>, and you gain
       a +2 <em>racial bonus</em> on <em>saving throws</em> made against poison
       and sleep effects. At 9th level, these bonuses increase to +4.</p>
+  sources:
+    - id: PZO1115
+      pages: '141'
   subType: classFeat
 type: feat

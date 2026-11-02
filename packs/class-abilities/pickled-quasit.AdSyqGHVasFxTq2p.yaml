@@ -21,6 +21,9 @@ system:
       Creating a pickled quasit requires a 4th-level extract.</p>
 
       <p>An alchemist must be at least 10th level to select this discovery.</p>
+  sources:
+    - id: PZO9450
+      pages: '26'
   subType: classFeat
   tags:
     - Alchemist Discovery

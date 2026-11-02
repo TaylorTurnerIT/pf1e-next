@@ -15,5 +15,8 @@ system:
       <p>At 3rd level, you gain a +2 bonus on all <em>saving throws</em> against
       charm, cold, fear, fire, and sleep effects. And 9th level, these bonuses
       increase to +4.</p>
+  sources:
+    - id: PZO1117
+      pages: '66'
   subType: classFeat
 type: feat

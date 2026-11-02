@@ -34,6 +34,9 @@ system:
       wall or other surface that is up to 5 feet thick per level as if she were
       incorporeal. She must exit the solid material by the end of her turn. Each
       use of this ability uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick, Master

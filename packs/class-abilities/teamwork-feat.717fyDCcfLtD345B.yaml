@@ -29,5 +29,8 @@ system:
       feat becomes set and cannot be changed again. An inquisitor can change her
       most recent teamwork feat a number of times per day equal to her Wisdom
       modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '40'
   subType: classFeat
 type: feat

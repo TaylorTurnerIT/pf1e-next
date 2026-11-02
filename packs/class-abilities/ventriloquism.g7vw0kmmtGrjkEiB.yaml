@@ -29,6 +29,9 @@ system:
       this ability for 1 minute per ninja level.</p>
 
       <p>Each use of this ability uses up 1 ki point.</p>
+  sources:
+    - id: PZO1118
+      pages: '16'
   subType: classFeat
   tags:
     - Ninja Trick

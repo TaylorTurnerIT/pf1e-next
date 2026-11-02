@@ -27,6 +27,9 @@ system:
 
       <p>The shaman can use this ability a number of times per day equal to her
       Charisma modifier.</p>
+  sources:
+    - id: PZO1129
+      pages: '42'
   subType: classFeat
   tag: quickHealing
   uses:

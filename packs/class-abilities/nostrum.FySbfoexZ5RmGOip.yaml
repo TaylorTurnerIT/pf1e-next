@@ -22,6 +22,9 @@ system:
 
       <p>An alchemist must have the infusion discovery before selecting this
       discovery.</p>
+  sources:
+    - id: PZO9476
+      pages: '11'
   subType: classFeat
   tags:
     - Alchemist Discovery

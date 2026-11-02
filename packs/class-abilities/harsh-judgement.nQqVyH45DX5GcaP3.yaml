@@ -23,5 +23,8 @@ system:
       thereafter (up to a maximum of seven times per day at 19th level).</p>
 
       <p>Only a vigilante with the Zealot archetype can select this talent.</p>
+  sources:
+    - id: PZO9292
+      pages: '33'
   subType: classFeat
 type: feat

@@ -39,6 +39,9 @@ system:
       to also gain the benefits of
       @UUID[Compendium.pf1.spells.y2uhoqr4itdbw5g4]{Shield Of Faith} with a
       caster level equal to her arcanist level.</p>
+  sources:
+    - id: PZO9488
+      pages: '21'
   subType: classFeat
   tags:
     - Arcanist Exploit

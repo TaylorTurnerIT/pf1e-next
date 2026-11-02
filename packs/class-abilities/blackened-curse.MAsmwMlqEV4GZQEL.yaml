@@ -35,6 +35,9 @@ system:
       <p>At 15th level, add
       @UUID[Compendium.pf1.spells.cm3l4h4mld9j8lar]{Delayed Blast Fireball} to
       your list of spells known.</p>
+  sources:
+    - id: PZO9424
+      pages: '26'
   subType: classFeat
   tags:
     - Curse

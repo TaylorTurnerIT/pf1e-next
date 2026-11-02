@@ -17,6 +17,9 @@ system:
       does not gain temporary hit points from rage.</p>
 
       <p>Once this rage ends, the barbarian is exhausted for 10 minutes.</p>
+  sources:
+    - id: PZO1131
+      pages: '12'
   subType: classFeat
   tags:
     - Rage Power

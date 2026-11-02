@@ -45,5 +45,8 @@ system:
 
       <p>A monk must be at least 12th level and must possess the diamond body ki
       power before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '16'
   subType: classFeat
 type: feat

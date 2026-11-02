@@ -34,5 +34,8 @@ system:
       spells is active, and each time you <em>activate</em>
       @UUID[Compendium.pf1.spells.8nrt26t37v7koqr8]{Misdirection}, you can
       choose a new creature or object as the secondary object.</p>
+  sources:
+    - id: PZO1138
+      pages: '35'
   subType: classFeat
 type: feat

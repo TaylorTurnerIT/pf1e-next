@@ -20,5 +20,8 @@ system:
       <p>At 10th level, the vigilante can increase the bonus provided to one
       ally by this feat to +2 by using the aid another action as a move action
       rather than as a swift action.</p>
+  sources:
+    - id: PZO9469
+      pages: '27'
   subType: classFeat
 type: feat

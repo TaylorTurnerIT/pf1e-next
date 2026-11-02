@@ -40,5 +40,8 @@ system:
       Midnight}</li>
 
       </ul>
+  sources:
+    - id: PZO9474
+      pages: '31'
   subType: classFeat
 type: feat

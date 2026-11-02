@@ -16,5 +16,8 @@ system:
       for a number of rounds equal to 1/2 your bloodrager level (minimum 1).
       During this time, the creature must succeed at a concentration check (DC =
       15 + the spell’s level) in order to cast a spell.</p>
+  sources:
+    - id: PZO9451
+      pages: '9'
   subType: classFeat
 type: feat

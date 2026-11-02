@@ -24,6 +24,9 @@ system:
       <p>Once per day, the oracle of lore can re-attempt any previously failed
       Knowledge check. On this attempt, add a +10 competence bonus on the
       check.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tag: thinkOnIt
   tags:

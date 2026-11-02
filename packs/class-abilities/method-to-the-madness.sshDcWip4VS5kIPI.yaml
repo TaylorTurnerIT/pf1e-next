@@ -22,6 +22,9 @@ system:
       href="https://aonprd.com/MonsterDisplay.aspx?ItemName=Derro">madness
       extraordinary ability</a> to take this discovery. This discovery can be
       taken twice, allowing the alchemist to select both bombs and extracts.</p>
+  sources:
+    - id: PZO9283
+      pages: '23'
   subType: classFeat
   tags:
     - Alchemist Discovery

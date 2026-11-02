@@ -19,5 +19,8 @@ system:
       target. This ability only works on creatures of a size one category
       smaller than the eidolon or smaller. Eidolons with this evolution receive
       a +4 bonus on CMB checks made to grapple.</p>
+  sources:
+    - id: PZO1115
+      pages: '62'
   subType: classFeat
 type: feat

@@ -20,5 +20,8 @@ system:
 
       <p>This evolution can be selected more than once. Each time an eidolon
       selects this evolution, it applies to a new slot.</p>
+  sources:
+    - id: PZO9480
+      pages: '19'
   subType: classFeat
 type: feat

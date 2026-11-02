@@ -15,5 +15,8 @@ system:
       <p>At 17th level, a barbarian is no longer fatigued at the end of her
       rage. If she enters a rage again within 1 minute of ending a rage, she
       doesn’t gain any temporary hit points from her rage.</p>
+  sources:
+    - id: PZO1131
+      pages: '13'
   subType: classFeat
 type: feat

@@ -18,5 +18,8 @@ system:
       <p>This evolution can be selected more than once. Each time an eidolon
       selects this evolution, it applies to a different attack. The bleed effect
       doesn’t stack.</p>
+  sources:
+    - id: PZO9450
+      pages: '25'
   subType: classFeat
 type: feat

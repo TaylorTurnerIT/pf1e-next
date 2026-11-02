@@ -16,5 +16,8 @@ system:
       impediments with ease while charging. When you charge, you ignore
       difficult terrain (but not other creatures). You can move through it at
       normal speed, and it does not impede your charge.</p>
+  sources:
+    - id: PZO1129
+      pages: '21'
   subType: classFeat
 type: feat

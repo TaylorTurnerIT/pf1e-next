@@ -20,5 +20,8 @@ system:
 
       <p>A monk must be at least 8th level and have the feather balance ki power
       before selecting this ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
 type: feat

@@ -27,5 +27,10 @@ system:
       <li>5th—@UUID[Compendium.pf1.spells.k6nfhf1wvik082wu]{Symbol of Pain}</li>
 
       </ul>
+  sources:
+    - id: PZO9450
+      pages: '19'
+    - id: PZO1115
+      pages: '38'
   subType: classFeat
 type: feat

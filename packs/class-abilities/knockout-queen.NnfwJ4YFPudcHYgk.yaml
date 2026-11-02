@@ -23,6 +23,9 @@ system:
       not used within 24 hours. (This spoilage means that selling doses of this
       poison for a profit to unsuspecting merchants might well result in
       unwanted repercussions and reprisals!)</p>
+  sources:
+    - id: PZO1138
+      pages: '53'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -17,5 +17,8 @@ system:
 
       <p>A monk can select this ability multiple times. Each time, he must
       select a different qinggong monk ki power.</p>
+  sources:
+    - id: PZO1131
+      pages: '18'
   subType: classFeat
 type: feat

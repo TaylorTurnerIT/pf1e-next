@@ -44,6 +44,9 @@ system:
       through, the action is lost, and the aiding creature can’t directly aid
       the target for the duration of this hex.</p><p>This hex does not prevent
       the target from benefiting from area of effect spells.</p>
+  sources:
+    - id: PZO9440
+      pages: '28'
   subType: classFeat
   tags:
     - Major Hex

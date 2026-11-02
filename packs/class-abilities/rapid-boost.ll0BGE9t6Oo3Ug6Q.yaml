@@ -18,6 +18,9 @@ system:
       this talent before attempting the Sleight of Hand check. A character can
       use this ability one additional time per day for every 5 class levels she
       has.</p>
+  sources:
+    - id: PZO9446
+      pages: '21'
   subType: classFeat
   tags:
     - Rogue Talent

@@ -16,5 +16,8 @@ system:
       healed is based on her shaman level, not the limit imposed by the spell.
       For example an 11th-level shaman with this hex can cast cure light wounds
       to heal 1d8+11 hit points instead of the normal 1d8+5 maximum.</p>
+  sources:
+    - id: PZO1129
+      pages: '41'
   subType: classFeat
 type: feat

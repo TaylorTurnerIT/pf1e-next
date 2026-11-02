@@ -27,5 +27,8 @@ system:
       points from her phrenic pool when she starts casting a spell, the psychic
       must decide to use this ability before the GM calls for the caster level
       check.</p>
+  sources:
+    - id: PZO1132
+      pages: '62'
   subType: classFeat
 type: feat

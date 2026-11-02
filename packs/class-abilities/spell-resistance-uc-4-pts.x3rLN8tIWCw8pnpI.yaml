@@ -19,5 +19,8 @@ system:
 
       <p>This spell resistance does not apply to spells cast by the
       summoner.</p>
+  sources:
+    - id: PZO1131
+      pages: '38'
   subType: classFeat
 type: feat

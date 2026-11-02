@@ -35,5 +35,8 @@ system:
       <li>18th — @UUID[Compendium.pf1.spells.1mi4y3g4n8adtfl3]{Antipathy}</li>
 
       </ul>
+  sources:
+    - id: PZO9431
+      pages: '27'
   subType: classFeat
 type: feat

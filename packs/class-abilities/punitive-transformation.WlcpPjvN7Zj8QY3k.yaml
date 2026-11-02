@@ -38,6 +38,9 @@ system:
       Charisma modifier.</p>
 
       <p>You must be at least 7th level before selecting this revelation.</p>
+  sources:
+    - id: PZO1115
+      pages: '53'
   subType: classFeat
   tag: punitiveTransformation
   tags:

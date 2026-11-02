@@ -53,6 +53,9 @@ system:
       creature that fails its save is also staggered for 1d6 rounds.</p><p>You
       can use this ability once per day plus one additional time per day at 10th
       level.</p>
+  sources:
+    - id: PZO9446
+      pages: '26'
   subType: classFeat
   tag: blisteredCaress
   tags:

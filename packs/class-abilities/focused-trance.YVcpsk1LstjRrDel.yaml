@@ -20,6 +20,9 @@ system:
       out of your trance, you may make a single Intelligence-based skill check
       with a +20 circumstance bonus. You may enter your focused trance a number
       of times per day equal to your Charisma modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tags:
     - Revelation

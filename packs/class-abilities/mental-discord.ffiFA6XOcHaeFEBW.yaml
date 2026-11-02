@@ -40,5 +40,8 @@ system:
       under this effect.</p>
 
       <p>This effect lasts for 1 round per occultist level you possess.</p>
+  sources:
+    - id: PZO1132
+      pages: '53'
   subType: classFeat
 type: feat

@@ -15,5 +15,8 @@ system:
       <p>At 15th level, you can detect the thoughts of others around you, as a
       constant @UUID[Compendium.pf1.spells.5wmn4airvkprv3gp]{Thoughtsense}
       effect with a range of 30 feet instead of 60 feet.</p>
+  sources:
+    - id: PZO1132
+      pages: '125'
   subType: classFeat
 type: feat

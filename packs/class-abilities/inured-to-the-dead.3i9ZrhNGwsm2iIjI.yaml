@@ -18,6 +18,9 @@ system:
       spending an action.</p>
 
       <p>A barbarian must be at least 4th level to select this rage power.</p>
+  sources:
+    - id: PZO90139
+      pages: '67'
   subType: classFeat
   tags:
     - Rage Power

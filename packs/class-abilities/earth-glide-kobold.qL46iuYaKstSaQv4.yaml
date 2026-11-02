@@ -23,5 +23,8 @@ system:
       ability to breathe while passing through earth, so you must hold your
       breath or use some alternate method to breathe while using this
       ability.</p>
+  sources:
+    - id: PZO1121
+      pages: '134'
   subType: classFeat
 type: feat

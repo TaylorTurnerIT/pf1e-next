@@ -37,5 +37,8 @@ system:
       enter its area as or after they are cast.</p>
 
       <p>You must be at least 11th level to select this focus power.</p>
+  sources:
+    - id: PZO1132
+      pages: '50'
   subType: classFeat
 type: feat

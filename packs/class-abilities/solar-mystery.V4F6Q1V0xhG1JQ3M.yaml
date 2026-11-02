@@ -46,6 +46,9 @@ system:
       (18th).</li>
 
       </ul>
+  sources:
+    - id: PZO9446
+      pages: 26-27
   subType: classFeat
   tags:
     - Solar Mystery

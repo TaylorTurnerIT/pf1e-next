@@ -15,5 +15,8 @@ system:
       <p>At 17th level, the spiritualist can use her bonded manifestation
       ability a number of rounds per day equal to 3 + twice her spiritualist
       level.</p>
+  sources:
+    - id: PZO1132
+      pages: '76'
   subType: classFeat
 type: feat

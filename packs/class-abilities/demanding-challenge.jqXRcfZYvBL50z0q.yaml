@@ -16,5 +16,8 @@ system:
       must pay attention to the threat he poses. As long as the target is within
       the threatened area of the cavalier, it takes a –2 penalty to its AC from
       attacks made by anyone other than the cavalier.</p>
+  sources:
+    - id: PZO1115
+      pages: '34'
   subType: classFeat
 type: feat

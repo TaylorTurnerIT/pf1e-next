@@ -23,5 +23,8 @@ system:
       <p>The vigilante must be a corporeal undead creature to select this
       talent. Humanoid vigilantes with the negative energy affinity racial trait
       can also select this talent, gaining a human social identity.</p>
+  sources:
+    - id: PZO9469
+      pages: '26'
   subType: classFeat
 type: feat

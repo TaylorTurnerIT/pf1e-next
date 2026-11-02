@@ -16,6 +16,9 @@ system:
       select these spells using your allotment of spells known. Animals within
       30 feet of you receive a bonus on all saving throws equal to your Charisma
       modifier.</p>
+  sources:
+    - id: PZO1115
+      pages: '50'
   subType: classFeat
   tags:
     - Revelation

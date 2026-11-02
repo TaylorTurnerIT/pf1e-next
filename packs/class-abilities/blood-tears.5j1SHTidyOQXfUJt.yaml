@@ -37,6 +37,9 @@ system:
       anguish for 1 round. If the arcanist doesn’t wipe his bleeding tears away,
       the effects of this exploit can persist for a maximum duration of 1 minute
       per arcanist level.</p>
+  sources:
+    - id: PZO9297
+      pages: '6'
   subType: classFeat
   tags:
     - Arcanist Exploit, Outer Rift

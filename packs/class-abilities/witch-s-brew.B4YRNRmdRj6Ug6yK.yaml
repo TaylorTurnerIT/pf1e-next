@@ -17,6 +17,9 @@ system:
       1.</p><p>At 15th level, she may spend triple the cost to create 3
       identical potions that day.</p><p>The witch must have the cauldron hex to
       select this hex.</p>
+  sources:
+    - id: PZO1117
+      pages: '82'
   subType: classFeat
   tags:
     - Major Hex

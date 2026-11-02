@@ -21,6 +21,9 @@ system:
       attack dice to reduce the number of total rounds her opponent can hold its
       breath by 1 round per die. A character must be trained in Swim to select
       this talent.</p>
+  sources:
+    - id: PZO9268
+      pages: '16'
   subType: classFeat
   tags:
     - Rogue Talent

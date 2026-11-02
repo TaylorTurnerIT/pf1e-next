@@ -18,6 +18,11 @@ system:
       running start. Also, when the character deliberately falls, a DC 15
       Acrobatics check allows her to ignore the first 20 feet fallen, instead of
       the first 10 feet.</p>
+  sources:
+    - id: PZO1129
+      pages: '33'
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

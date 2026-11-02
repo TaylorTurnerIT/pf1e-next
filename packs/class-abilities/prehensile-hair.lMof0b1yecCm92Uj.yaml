@@ -47,6 +47,11 @@ system:
 
       <p>A typical male witch with this hex can also manipulate his beard,
       moustache, or eyebrows.</p>
+  sources:
+    - id: PZO1129
+      pages: '37'
+    - id: PZO1117
+      pages: '81'
   subType: classFeat
   tag: prehensileHair
   tags:

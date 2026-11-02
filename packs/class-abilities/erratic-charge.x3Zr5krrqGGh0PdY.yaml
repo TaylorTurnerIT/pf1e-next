@@ -18,6 +18,9 @@ system:
       direction before making the charge. This movement is not a 5-foot step and
       provokes attacks of opportunity as normal, and using this option reduces
       the maximum distance of the charge by 10 feet.</p>
+  sources:
+    - id: PZO1136
+      pages: '176'
   subType: classFeat
   tags:
     - Rage Power

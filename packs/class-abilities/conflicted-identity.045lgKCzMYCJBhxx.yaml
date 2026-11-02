@@ -24,5 +24,8 @@ system:
       50% chance of taking only half damage from a chaos hammer spell while in
       his social identity, since he would always take only half damage from a
       chaos hammer spell when in his vigilante identity.</p>
+  sources:
+    - id: PZO9484
+      pages: '16'
   subType: classFeat
 type: feat

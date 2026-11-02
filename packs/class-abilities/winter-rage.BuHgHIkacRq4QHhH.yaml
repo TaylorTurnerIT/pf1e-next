@@ -18,6 +18,9 @@ system:
       creatures moving through the cone move at half speed. A barbarian can have
       only one season-themed rage power, choosing between spring, summer,
       autumn, or winter rage.</p>
+  sources:
+    - id: PZO1140
+      pages: '37'
   subType: classFeat
   tags:
     - Rage Power

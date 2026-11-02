@@ -16,6 +16,9 @@ system:
 
       <p>This resistance increases to 5 at 5th level, 10 at 11th level, and 20
       at 17th level.</p>
+  sources:
+    - id: PZO9237
+      pages: '30'
   subType: classFeat
   tags:
     - Revelation

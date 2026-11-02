@@ -42,6 +42,9 @@ system:
       modifier.</p>
 
       <p>This power replaces the Touch of Glory power of the Glory Domain.</p>
+  sources:
+    - id: PZO9476
+      pages: '21'
   subType: classFeat
   tag: bolsteringTouch
   uses:

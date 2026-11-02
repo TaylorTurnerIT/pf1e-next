@@ -15,6 +15,9 @@ system:
     value: >-
       <p>A character with this talent can use Perception to follow tracks as per
       the Survival skill.</p>
+  sources:
+    - id: PZO1115
+      pages: '131'
   subType: classFeat
   tags:
     - Rogue Talent

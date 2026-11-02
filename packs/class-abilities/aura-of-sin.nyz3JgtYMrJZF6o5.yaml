@@ -17,5 +17,8 @@ system:
       enemy within 10 feet of him is treated as evil-aligned for the purposes of
       overcoming damage reduction. This ability functions only while the
       antipaladin is conscious, not if he is unconscious or dead.</p>
+  sources:
+    - id: PZO1115
+      pages: '121'
   subType: classFeat
 type: feat

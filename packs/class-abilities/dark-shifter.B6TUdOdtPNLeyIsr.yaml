@@ -32,6 +32,9 @@ system:
       doesn’t expend the point from his arcane pool.</p>
 
       <p>The magus must be at least 6th level before selecting this arcana.</p>
+  sources:
+    - id: PZO9452
+      pages: '13'
   subType: classFeat
   tags:
     - Magus Arcana

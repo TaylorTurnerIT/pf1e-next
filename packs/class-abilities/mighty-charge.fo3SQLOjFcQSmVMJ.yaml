@@ -19,5 +19,8 @@ system:
       make a free bull rush, disarm, sunder, or trip combat maneuver if his
       charge attack is successful. This free combat maneuver does not provoke an
       attack of opportunity.</p>
+  sources:
+    - id: PZO1115
+      pages: '34'
   subType: classFeat
 type: feat

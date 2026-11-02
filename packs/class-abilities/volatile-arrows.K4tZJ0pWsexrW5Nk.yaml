@@ -35,6 +35,9 @@ system:
       alchemist discovery that can modify bombs, treating his vigilante level as
       his alchemist level for any prerequisites. He can apply these discoveries
       to his bombs as normal.</p>
+  sources:
+    - id: PZO9496
+      pages: '7'
   subType: classFeat
   tag: volatileArrows
   uses:

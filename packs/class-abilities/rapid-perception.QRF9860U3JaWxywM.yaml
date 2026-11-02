@@ -21,6 +21,9 @@ system:
       invisibility is halved. An investigator can select this rogue talent in
       place of an investigator talent. She must have the expanded inspiration
       investigator talent before selecting this talent.</p>
+  sources:
+    - id: PZO9468
+      pages: '27'
   subType: classFeat
   tags:
     - Ninja Trick

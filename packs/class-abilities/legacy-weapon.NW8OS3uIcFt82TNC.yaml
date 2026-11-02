@@ -41,5 +41,8 @@ system:
       item must have an enhancement bonus of at least +1 (from the item itself
       or from legacy weapon) to gain a weapon special ability. In either case,
       these bonuses last for 1 minute.</p>
+  sources:
+    - id: PZO1132
+      pages: '57'
   subType: classFeat
 type: feat
