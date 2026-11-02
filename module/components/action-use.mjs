@@ -1248,8 +1248,7 @@ export class ActionUse {
     }
 
     const selfOrigin = this.shared.config.templateCount === 1 && this.token && this.action.areaTemplate.origin.self;
-    const shapeType = this.#getShapeData(this.action.areaTemplate.type).type;
-    const autoPlace = selfOrigin && shapeType === "circle";
+    const autoPlace = selfOrigin && this.action.areaTemplate.type === "circle";
 
     // eslint-disable-next-line no-unused-vars
     using _mad = autoPlace ? null : new pf1.utils.internal.MinimizeApps();
@@ -1335,10 +1334,13 @@ export class ActionUse {
    * Get shape data
    *
    * @internal
-   * @param {string} type
+   * @param {string} type - Shape type
+   * @param {number} distance - Distance in pixels
    * @returns {Partial<foundry.data.ShapeData>}
    */
-  #getShapeData(type) {
+  #getShapeData(type, distance) {
+    const gridBased = true; // Required for correct sizing, but it causes ugly outline
+
     switch (type) {
       case "rectangle":
       case "rect":
@@ -1346,14 +1348,19 @@ export class ActionUse {
           type: "rectangle",
           x: 0,
           y: 0,
+          gridBased,
+          height: distance,
+          width: distance,
         };
       case "ray":
       case "line":
         return {
           type: "line",
-          width: canvas.grid.distance * canvas.dimensions.distancePixels,
           x: 0,
           y: 0,
+          gridBased,
+          length: distance,
+          width: canvas.grid.distance * canvas.dimensions.distancePixels,
         };
       case "cone":
         return {
@@ -1361,12 +1368,16 @@ export class ActionUse {
           angle: 90,
           x: 0,
           y: 0,
+          gridBased,
+          radius: distance,
         };
       case "circle":
         return {
           type: "circle",
           x: 0,
           y: 0,
+          gridBased,
+          radius: distance,
         };
     }
     throw new Error(`Invalid shape type "${type}"`);
@@ -1399,23 +1410,7 @@ export class ActionUse {
       return false;
     }
 
-    const shapeData = this.#getShapeData(mt.type);
-    shapeData.gridBased = true; // Required for correct sizing, but it causes ugly outline
-
-    switch (shapeData.type) {
-      case "circle":
-      case "cone":
-        shapeData.radius = distance;
-        break;
-      case "rectangle":
-        shapeData.height = distance;
-        shapeData.width = distance;
-        break;
-      case "line":
-        shapeData.length = distance;
-        shapeData.width = canvas.grid.distance * canvas.dimensions.distancePixels;
-        break;
-    }
+    const shapeData = this.#getShapeData(mt.type, distance);
 
     // Handle self-originated areas, but only if there's just one along with few other constraints.
     // These behave like Foundry's emanation shape regardless what the PF1's name for them is.
