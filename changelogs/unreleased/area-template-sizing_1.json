@@ -1,0 +1,5 @@
+{
+  "issue": "4902",
+  "type": "Bug Fixes",
+  "message": "Some area templates were slightly wrong size under some circumstances."
+}

@@ -1400,6 +1400,7 @@ export class ActionUse {
     }
 
     const shapeData = this.#getShapeData(mt.type);
+    shapeData.gridBased = true; // Required for correct sizing, but it causes ugly outline
 
     switch (shapeData.type) {
       case "circle":
