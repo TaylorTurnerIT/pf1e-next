@@ -1210,8 +1210,12 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   get isEditable() {
     const item = this.item;
     if (!item.testUserPermission(game.user, "OWNER")) return false;
-    if (item.system._pending) return false; // Not editable if item has pending migrations
-    let editable = this.options.editable !== false && item.isOwner;
+
+    if (!foundry.utils.isEmpty(item.system._pending)) {
+      return false; // Not editable if item has pending migrations
+    }
+
+    let editable = this.options.editable !== false;
     if (item.pack) {
       const pack = game.packs.get(item.pack);
       if (pack.locked) editable = false;
