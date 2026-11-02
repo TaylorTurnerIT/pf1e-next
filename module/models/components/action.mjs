@@ -1229,7 +1229,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       const profile = spell.getProfile()?.system;
       if (profile) {
         /** @type {string} */
-        let formula = profile.dc.formula || "10 + @sl + @ablMod";
+        let formula = profile.dc.formula;
 
         /** @type {object} - Item action "data" */
         const data = rollData.action;

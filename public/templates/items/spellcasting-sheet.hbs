@@ -91,7 +91,7 @@
       {{formGroup fields.ability value=system.ability options=choices.abilities blank=(localize "PF1.NonApplicable") dataset=datasets.ability rootId=@root.id}}
 
       {{! Base DC }}
-      {{formGroup fields.dc.fields.formula value=system.dc.formula placeholder="10 + @sl + @ablMod" rootId=@root.id}}
+      {{formGroup fields.dc.fields.formula value=source.dc.formula placeholder=config.baseSpellDC rootId=@root.id}}
 
       {{! Associated Class  }}
       {{! TODO: Allow defining arbitrary value outside of actors? }}

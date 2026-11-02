@@ -238,7 +238,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
           },
         },
         dc: {
-          formula: source.baseDCFormula === "10 + @sl + @ablMod" ? undefined : source.baseDCFormula,
+          formula: source.baseDCFormula === pf1.config.baseSpellDC ? undefined : source.baseDCFormula,
         },
         spellPoints: {
           enabled: source.spellPoints?.useSystem ?? false,
@@ -442,6 +442,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
         },
       });
     }
+
+    this.dc.formula ||= pf1.config.baseSpellDC;
 
     Object.defineProperties(this.spellPoints, {
       useSystem: {

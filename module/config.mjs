@@ -1834,6 +1834,11 @@ export const caster = /** @type {const} */ ({
 });
 
 /**
+ * Base Spell DC
+ */
+export const baseSpellDC = "10 + @sl + @ablMod";
+
+/**
  * Spellcasting
  */
 export const spellcasting = /** @type {const} */ ({
