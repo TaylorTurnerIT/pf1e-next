@@ -3,7 +3,7 @@ _key: '!items!eSTdrPzQdLLt04Fq'
 _stats:
   coreVersion: '14.368'
   createdTime: 1789626104721
-img: systems/pf1/icons/items/weapons/dagger.png
+img: systems/pf1/icons/items/weapons/dagger.PNG
 name: Spell Storing
 system:
   abilityType: su
