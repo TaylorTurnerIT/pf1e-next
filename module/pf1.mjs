@@ -326,6 +326,10 @@ Hooks.once("init", function pf1Init() {
 
   time.calendar.register();
 
+  Object.assign(CONFIG.Region.templateModeConfig, {
+    coneAngle: 90,
+  });
+
   // Add game.packs.system collection
   Object.defineProperty(game.packs.constructor.prototype, "system", {
     get() {
