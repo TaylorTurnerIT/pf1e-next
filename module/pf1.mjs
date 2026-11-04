@@ -328,6 +328,7 @@ Hooks.once("init", function pf1Init() {
 
   Object.assign(CONFIG.Region.templateModeConfig, {
     coneAngle: 90,
+    gridBased: true,
   });
 
   // Add game.packs.system collection
