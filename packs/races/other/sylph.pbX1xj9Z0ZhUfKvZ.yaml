@@ -1,7 +1,7 @@
 _id: pbX1xj9Z0ZhUfKvZ
 _key: '!items!pbX1xj9Z0ZhUfKvZ'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102564
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/sylph.png
@@ -18,6 +18,12 @@ system:
       formula: '2'
       target: dex
       type: racial
+    v06FAcbh:
+      _id: v06FAcbh
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     y58ykwmf:
       _id: y58ykwmf
       formula: '2'
@@ -73,6 +79,10 @@ system:
       level</em>.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Sylphs can see perfectly
       in the dark up to 60 feet.</li></ul>
+  eres:
+    - formula: '5'
+      types:
+        - electric
   languages:
     - common
     - auran

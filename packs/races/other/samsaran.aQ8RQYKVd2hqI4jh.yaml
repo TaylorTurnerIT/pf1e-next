@@ -1,12 +1,14 @@
 _id: aQ8RQYKVd2hqI4jh
 _key: '!items!aQ8RQYKVd2hqI4jh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102558
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/humanoid-single-blind.webp
 name: Samsaran
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     8pc9oise:
       _id: 8pc9oise

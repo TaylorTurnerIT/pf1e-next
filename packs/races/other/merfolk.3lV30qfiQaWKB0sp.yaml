@@ -1,12 +1,14 @@
 _id: 3lV30qfiQaWKB0sp
 _key: '!items!3lV30qfiQaWKB0sp'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102541
 folder: CWHsfTdEmZohUkw1
 img: icons/skills/trades/music-singing-voice-blue.webp
 name: Merfolk
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     1xfu4n17:
       _id: 1xfu4n17

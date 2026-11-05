@@ -1,12 +1,14 @@
 _id: WzN6fEHiT8OTpwUR
 _key: '!items!WzN6fEHiT8OTpwUR'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102555
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/unholy/silhouette-robe-evil-power.webp
 name: Caligni
 system:
+  changeFlags:
+    - seeInDarkness
   changes:
     gv59cpb7:
       _id: gv59cpb7

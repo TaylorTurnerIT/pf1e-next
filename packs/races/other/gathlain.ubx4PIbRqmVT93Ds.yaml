@@ -1,12 +1,14 @@
 _id: ubx4PIbRqmVT93Ds
 _key: '!items!ubx4PIbRqmVT93Ds'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102566
 folder: CWHsfTdEmZohUkw1
 img: icons/commodities/wood/bark-beige.webp
 name: Gathlain
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     0zt5u7mb:
       _id: 0zt5u7mb

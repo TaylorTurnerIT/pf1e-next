@@ -1,12 +1,14 @@
 _id: efwHEwjvL9Z94MJI
 _key: '!items!efwHEwjvL9Z94MJI'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102560
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/gnome.png
 name: Gnome
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     1yu39n9h:
       _id: 1yu39n9h

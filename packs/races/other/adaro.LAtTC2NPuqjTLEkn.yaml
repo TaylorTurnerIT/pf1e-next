@@ -1,18 +1,32 @@
 _id: LAtTC2NPuqjTLEkn
 _key: '!items!LAtTC2NPuqjTLEkn'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102548
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/creature-types/abberation.png
 name: Adaro
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     7x6lymn6:
       _id: 7x6lymn6
       formula: '2'
       target: nac
       type: base
+    EPyt4AEE:
+      _id: EPyt4AEE
+      formula: '30'
+      operator: set
+      target: sensebse
+      type: untyped
+    TOusSz5I:
+      _id: TOusSz5I
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     e3yzjehj:
       _id: e3yzjehj
       formula: '2'

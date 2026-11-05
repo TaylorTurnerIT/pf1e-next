@@ -1,12 +1,14 @@
 _id: Z76GkfAvnzba4XDd
 _key: '!items!Z76GkfAvnzba4XDd'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102556
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/creature-types/construct.png
 name: Deep One Hybrid
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     9dl89c5z:
       _id: 9dl89c5z

@@ -1,13 +1,19 @@
 _id: yLaDS5HGbwtgpkbP
 _key: '!items!yLaDS5HGbwtgpkbP'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102567
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/control/mouth-smile-deception-purple.webp
 name: Drow
 system:
   changes:
+    609Xq8zF:
+      _id: 609Xq8zF
+      formula: '120'
+      operator: set
+      target: sensedv
+      type: untyped
     bxulps2r:
       _id: bxulps2r
       formula: '2'

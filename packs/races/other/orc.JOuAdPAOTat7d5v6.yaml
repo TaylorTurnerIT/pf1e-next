@@ -1,7 +1,7 @@
 _id: JOuAdPAOTat7d5v6
 _key: '!items!JOuAdPAOTat7d5v6'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102547
 folder: CWHsfTdEmZohUkw1
 img: icons/skills/melee/hand-grip-staff-yellow-brown.webp
@@ -23,6 +23,12 @@ system:
       formula: '-2'
       target: wis
       type: racial
+    nqp9OqN7:
+      _id: nqp9OqN7
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     xwbo25hj:
       _id: xwbo25hj
       formula: '-2'

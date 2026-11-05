@@ -1,12 +1,14 @@
 _id: GAoJIy6ycj3OovQT
 _key: '!items!GAoJIy6ycj3OovQT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102545
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/magical/humanoid-silhouette-dashing-blue.webp
 name: Kitsune
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     0nkvjxvr:
       _id: 0nkvjxvr

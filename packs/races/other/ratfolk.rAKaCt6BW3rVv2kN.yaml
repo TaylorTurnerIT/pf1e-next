@@ -1,13 +1,19 @@
 _id: rAKaCt6BW3rVv2kN
 _key: '!items!rAKaCt6BW3rVv2kN'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102565
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/ratfolk.png
 name: Ratfolk
 system:
   changes:
+    f5ByqcYq:
+      _id: f5ByqcYq
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     ka1hw98q:
       _id: ka1hw98q
       formula: '2'

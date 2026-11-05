@@ -1,12 +1,14 @@
 _id: Mb6NAx0BJsoKbvt6
 _key: '!items!Mb6NAx0BJsoKbvt6'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102550
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/blood_07.jpg
 name: Kuru
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     52dwm5y0:
       _id: 52dwm5y0

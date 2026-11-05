@@ -1,7 +1,7 @@
 _id: jhh6z3NZlImHjZ8H
 _key: '!items!jhh6z3NZlImHjZ8H'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102562
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/spells/evil-eye-eerie-1.jpg
@@ -33,6 +33,12 @@ system:
       formula: '2'
       target: int
       type: racial
+    n3ZcwDpH:
+      _id: n3ZcwDpH
+      formula: '120'
+      operator: set
+      target: sensedv
+      type: untyped
     qxvws820:
       _id: qxvws820
       formula: '-2'

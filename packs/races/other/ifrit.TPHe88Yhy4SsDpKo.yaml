@@ -1,7 +1,7 @@
 _id: TPHe88Yhy4SsDpKo
 _key: '!items!TPHe88Yhy4SsDpKo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102552
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/ifrit.png
@@ -13,6 +13,12 @@ system:
       formula: '2'
       target: cha
       type: racial
+    9HzMEpmV:
+      _id: 9HzMEpmV
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     9l4phmmv:
       _id: 9l4phmmv
       formula: '2'
@@ -73,6 +79,10 @@ system:
       level</em>.</li></ul><h3>Senses Racial
       Trait</h3><ul><li><strong>Darkvision</strong>: Ifrits can see perfectly in
       the dark up to 60 feet.</li></ul>
+  eres:
+    - formula: '5'
+      types:
+        - fire
   languages:
     - common
     - ignan

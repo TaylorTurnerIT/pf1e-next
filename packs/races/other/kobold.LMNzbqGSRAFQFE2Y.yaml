@@ -1,7 +1,7 @@
 _id: LMNzbqGSRAFQFE2Y
 _key: '!items!LMNzbqGSRAFQFE2Y'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102548
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/abilities/dragon-breath-purple.webp
@@ -33,6 +33,12 @@ system:
       formula: '-2'
       target: con
       type: racial
+    sUVJIntQ:
+      _id: sUVJIntQ
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
   classSkills:
     - stealth
   creatureSubtypes:

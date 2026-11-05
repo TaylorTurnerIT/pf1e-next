@@ -1,7 +1,7 @@
 _id: nEltI9y37rKJTeWo
 _key: '!items!nEltI9y37rKJTeWo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102563
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/dwarf.png
@@ -13,6 +13,12 @@ system:
     - mediumArmorFullSpeed
     - heavyArmorFullSpeed
   changes:
+    4UDZOPgN:
+      _id: 4UDZOPgN
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     8kfc2w3s:
       _id: 8kfc2w3s
       formula: '2'

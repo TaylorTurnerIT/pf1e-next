@@ -1,12 +1,14 @@
 _id: DQGhOq3M3uxTFKYO
 _key: '!items!DQGhOq3M3uxTFKYO'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102544
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/items/weapons/trident.PNG
 name: Triton
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     e2jjebq2:
       _id: e2jjebq2
@@ -18,6 +20,12 @@ system:
       formula: '2'
       target: cha
       type: racial
+    lN5ZcK6V:
+      _id: lN5ZcK6V
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     sw5ujxwc:
       _id: sw5ujxwc
       formula: '2'

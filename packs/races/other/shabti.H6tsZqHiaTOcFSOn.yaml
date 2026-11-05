@@ -1,13 +1,19 @@
 _id: H6tsZqHiaTOcFSOn
 _key: '!items!H6tsZqHiaTOcFSOn'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102546
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/light_07.jpg
 name: Shabti
 system:
   changes:
+    CLYk5BlJ:
+      _id: CLYk5BlJ
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     eersu39n:
       _id: eersu39n
       formula: '2'

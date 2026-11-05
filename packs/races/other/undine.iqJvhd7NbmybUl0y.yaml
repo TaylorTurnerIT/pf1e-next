@@ -1,7 +1,7 @@
 _id: iqJvhd7NbmybUl0y
 _key: '!items!iqJvhd7NbmybUl0y'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102561
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/humanoid-single-blue.webp
@@ -18,6 +18,12 @@ system:
       formula: '2'
       target: wis
       type: racial
+    Qb5BxXa7:
+      _id: Qb5BxXa7
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     f7kzoztb:
       _id: f7kzoztb
       formula: '-2'
@@ -78,6 +84,10 @@ system:
       powers and spells at +1 <em>caster level</em>.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Undines can see perfectly
       in the dark up to 60 feet.</li></ul>
+  eres:
+    - formula: '5'
+      types:
+        - cold
   languages:
     - common
     - aquan

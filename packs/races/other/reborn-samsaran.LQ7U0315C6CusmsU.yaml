@@ -1,12 +1,14 @@
 _id: LQ7U0315C6CusmsU
 _key: '!items!LQ7U0315C6CusmsU'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102549
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/eyes/humanoid-single-purple-blue.webp
 name: Reborn Samsaran
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     2jpeneug:
       _id: 2jpeneug

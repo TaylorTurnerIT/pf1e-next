@@ -1,7 +1,7 @@
 _id: JxLvkHxDYY98HcAH
 _key: '!items!JxLvkHxDYY98HcAH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102547
 folder: CWHsfTdEmZohUkw1
 img: icons/creatures/magical/spirit-undead-horned-blue.webp
@@ -23,6 +23,12 @@ system:
       formula: '2'
       target: int
       type: racial
+    szzb2hq2:
+      _id: szzb2hq2
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
   contextNotes:
     plFbT7XVQARTojNm:
       target: allSavingThrows

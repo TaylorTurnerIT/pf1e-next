@@ -1,13 +1,21 @@
 _id: PsRZOF49ZKtorZbs
 _key: '!items!PsRZOF49ZKtorZbs'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102551
 folder: CWHsfTdEmZohUkw1
 img: icons/equipment/head/mask-carved-wood-brown.webp
 name: Wyrwood
 system:
+  changeFlags:
+    - lowLightVision
   changes:
+    PSpHeklk:
+      _id: PSpHeklk
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     izdo32ly:
       _id: izdo32ly
       formula: '-2'

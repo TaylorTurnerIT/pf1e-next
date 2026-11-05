@@ -1,18 +1,26 @@
 _id: puKk997wHX3kIRkR
 _key: '!items!puKk997wHX3kIRkR'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102564
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/death/mouth-bite-fangs-vampire.webp
 name: Dhampir
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     fzof61tb:
       _id: fzof61tb
       formula: '-2'
       target: con
       type: racial
+    idHtoL2t:
+      _id: idHtoL2t
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     ixhtav91:
       _id: ixhtav91
       formula: '2'

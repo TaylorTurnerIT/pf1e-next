@@ -1,13 +1,19 @@
 _id: NhEPoXIZWOOunSH7
 _key: '!items!NhEPoXIZWOOunSH7'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102551
 folder: CWHsfTdEmZohUkw1
 img: icons/commodities/biological/tentacle-purple-white.webp
 name: Cecaelia
 system:
   changes:
+    2LgUr5C3:
+      _id: 2LgUr5C3
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     5vkn7qge:
       _id: 5vkn7qge
       formula: '2'

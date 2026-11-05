@@ -1,12 +1,14 @@
 _id: VkQBqlEG8GPmNnzI
 _key: '!items!VkQBqlEG8GPmNnzI'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102554
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/vanara.png
 name: Vanara
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     4d2gv6q4:
       _id: 4d2gv6q4

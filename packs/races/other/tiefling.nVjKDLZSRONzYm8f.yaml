@@ -1,13 +1,19 @@
 _id: nVjKDLZSRONzYm8f
 _key: '!items!nVjKDLZSRONzYm8f'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102563
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/tiefling.png
 name: Tiefling
 system:
   changes:
+    2yPOZDrf:
+      _id: 2yPOZDrf
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     9end19my:
       _id: 9end19my
       formula: '2'
@@ -73,6 +79,16 @@ system:
       <em>sorcerer</em> class abilities.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Tieflings can see
       perfectly in the dark for up to 60 feet.</li></ul>
+  eres:
+    - formula: '5'
+      types:
+        - cold
+    - formula: '5'
+      types:
+        - electric
+    - formula: '5'
+      types:
+        - fire
   languages:
     - common
   size: med

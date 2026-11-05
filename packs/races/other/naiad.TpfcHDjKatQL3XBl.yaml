@@ -1,12 +1,14 @@
 _id: TpfcHDjKatQL3XBl
 _key: '!items!TpfcHDjKatQL3XBl'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102553
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/undine.png
 name: Naiad
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     1budb73j:
       _id: 1budb73j

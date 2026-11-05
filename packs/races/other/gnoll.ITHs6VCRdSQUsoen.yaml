@@ -1,7 +1,7 @@
 _id: ITHs6VCRdSQUsoen
 _key: '!items!ITHs6VCRdSQUsoen'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102547
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/gnoll.png
@@ -13,6 +13,12 @@ system:
       formula: '1'
       target: nac
       type: base
+    eomrWtBd:
+      _id: eomrWtBd
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     hfddei6x:
       _id: hfddei6x
       formula: '2'

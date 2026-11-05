@@ -1,13 +1,19 @@
 _id: qdFPM6gztJxvdiRf
 _key: '!items!qdFPM6gztJxvdiRf'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102564
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/creature-types/vermin.png
 name: Trox
 system:
   changes:
+    B6DxAAOF:
+      _id: B6DxAAOF
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     e0i6vpa7:
       _id: e0i6vpa7
       formula: '-2'

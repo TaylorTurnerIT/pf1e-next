@@ -1,12 +1,14 @@
 _id: sMHXS804w3UdTVKH
 _key: '!items!sMHXS804w3UdTVKH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102565
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/blue_37.jpg
 name: Triaxian
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     4p2gqgch:
       _id: 4p2gqgch

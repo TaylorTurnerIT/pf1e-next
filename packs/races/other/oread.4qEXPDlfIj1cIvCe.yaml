@@ -1,7 +1,7 @@
 _id: 4qEXPDlfIj1cIvCe
 _key: '!items!4qEXPDlfIj1cIvCe'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102542
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/oread.png
@@ -13,6 +13,12 @@ system:
       formula: '2'
       target: wis
       type: racial
+    9JaIYK7V:
+      _id: 9JaIYK7V
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     9ttyug0p:
       _id: 9ttyug0p
       formula: '-2'
@@ -74,6 +80,10 @@ system:
       level</em>.</li></ul><h3>Senses Racial
       Traits</h3><ul><li><strong>Darkvision</strong>: Oreads can see perfectly
       in the dark up to 60 feet.</li></ul>
+  eres:
+    - formula: '5'
+      types:
+        - acid
   languages:
     - common
     - terran

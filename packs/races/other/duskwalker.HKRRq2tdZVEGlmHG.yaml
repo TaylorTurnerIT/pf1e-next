@@ -1,13 +1,19 @@
 _id: HKRRq2tdZVEGlmHG
 _key: '!items!HKRRq2tdZVEGlmHG'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102546
 folder: CWHsfTdEmZohUkw1
 img: icons/magic/unholy/silhouette-light-fire-blue.webp
 name: Duskwalker
 system:
   changes:
+    ZmEaCwMG:
+      _id: ZmEaCwMG
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     a2ffn1nh:
       _id: a2ffn1nh
       formula: '2'

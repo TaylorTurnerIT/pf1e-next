@@ -1,7 +1,7 @@
 _id: FHY3oIk5zSOFncJH
 _key: '!items!FHY3oIk5zSOFncJH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102545
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/aasimar.png
@@ -23,6 +23,12 @@ system:
       formula: '2'
       target: wis
       type: racial
+    NudBlqv8:
+      _id: NudBlqv8
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
     z8dsccn8:
       _id: z8dsccn8
       formula: '2'
@@ -79,6 +85,16 @@ system:
       Traits</h3><ul><li><strong>Darkvision</strong>: Aasimar have
       <em>darkvision</em> 60 ft. (they can see perfectly in the dark up to 60
       feet.)</li></ul>
+  eres:
+    - formula: '5'
+      types:
+        - acid
+    - formula: '5'
+      types:
+        - electric
+    - formula: '5'
+      types:
+        - cold
   languages:
     - common
     - celestial

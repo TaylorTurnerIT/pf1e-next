@@ -1,12 +1,14 @@
 _id: E6bHjOMkRatMQwbR
 _key: '!items!E6bHjOMkRatMQwbR'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102544
 folder: CWHsfTdEmZohUkw1
 img: icons/equipment/neck/necklace-shells-blue.webp
 name: Aquatic Elf
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     c1boys82:
       _id: c1boys82
@@ -28,6 +30,8 @@ system:
       formula: '2'
       target: int
       type: racial
+  ci:
+    - Magical Sleep
   classSkills:
     - swim
   contextNotes:

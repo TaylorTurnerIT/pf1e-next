@@ -1,12 +1,14 @@
 _id: m5cdZ1RG7c1mkhqF
 _key: '!items!m5cdZ1RG7c1mkhqF'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102563
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/blue_26.jpg
 name: Orang-Pendak
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     8puu0hv7:
       _id: 8puu0hv7

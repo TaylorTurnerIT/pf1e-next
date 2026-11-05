@@ -1,12 +1,14 @@
 _id: VE4d35yiptv2eyxm
 _key: '!items!VE4d35yiptv2eyxm'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102553
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/races/catfolk.png
 name: Catfolk
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     0bql08qy:
       _id: 0bql08qy

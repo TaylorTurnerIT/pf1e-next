@@ -1,7 +1,7 @@
 _id: eV9USBGHA1rYd5P7
 _key: '!items!eV9USBGHA1rYd5P7'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102560
 folder: CWHsfTdEmZohUkw1
 img: icons/commodities/treasure/statue-bust-stone-grey.webp
@@ -13,6 +13,11 @@ system:
     - mediumArmorFullSpeed
     - heavyArmorFullSpeed
   changes:
+    67LZVmqG:
+      _id: 67LZVmqG
+      formula: '120'
+      target: sensedv
+      type: untyped
     a3d9hgo4:
       _id: a3d9hgo4
       formula: '2'

@@ -1,12 +1,14 @@
 _id: ryBQiQNP6ZrkwZCy
 _key: '!items!ryBQiQNP6ZrkwZCy'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102565
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/skills/red_26.jpg
 name: Syrinx
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     atvhssz0:
       _id: atvhssz0
@@ -18,6 +20,12 @@ system:
       formula: '-2'
       target: dex
       type: racial
+    s4Ut1vdX:
+      _id: s4Ut1vdX
+      formula: '60'
+      operator: set
+      target: sensedv
+      type: untyped
   classSkills:
     - fly
   contextNotes:

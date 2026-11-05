@@ -1,12 +1,14 @@
 _id: NgIhxRI0axrf3fcO
 _key: '!items!NgIhxRI0axrf3fcO'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102551
 folder: RWSoA7Fj9yqo0y9U
 img: systems/pf1/icons/races/elf.png
 name: Elf
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     0tdut66o:
       _id: 0tdut66o
@@ -28,6 +30,8 @@ system:
       formula: '2'
       target: dex
       type: racial
+  ci:
+    - Magical Sleep
   contextNotes:
     Hp6CRzU5zflkltrm:
       target: allSavingThrows

@@ -1,12 +1,14 @@
 _id: YCCdi4OEC4WuzelM
 _key: '!items!YCCdi4OEC4WuzelM'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626102555
 folder: CWHsfTdEmZohUkw1
 img: systems/pf1/icons/feats/gorgons-fist.jpg
 name: Reptoid
 system:
+  changeFlags:
+    - lowLightVision
   changes:
     7xfg3gn5:
       _id: 7xfg3gn5
