@@ -42,7 +42,6 @@ export class FeatureSheetPF extends ActionItemSheetPF {
         "systems/pf1/templates/items/description/effect-header.hbs",
         "systems/pf1/templates/items/description/template-header.hbs",
       ],
-      scrollable: ["prose-mirror"],
     },
     details: {
       template: "systems/pf1/templates/items/tabs/feat-details.hbs",

@@ -44,7 +44,6 @@ export class ClassSheetPF extends ItemSheetPF {
         "systems/pf1/templates/items/parts/item-instructions.hbs",
         "systems/pf1/templates/items/description/class-footer.hbs",
       ],
-      scrollable: ["prose-mirror"],
     },
     details: {
       template: "systems/pf1/templates/items/tabs/class-details.hbs",

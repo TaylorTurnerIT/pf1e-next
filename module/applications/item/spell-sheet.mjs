@@ -45,7 +45,6 @@ export class SpellSheetPF extends ActionItemSheetPF {
         "systems/pf1/templates/items/parts/item-instructions.hbs",
         "systems/pf1/templates/items/description/spell-header.hbs",
       ],
-      scrollable: ["prose-mirror"],
     },
     details: {
       template: "systems/pf1/templates/items/tabs/spell-details.hbs",

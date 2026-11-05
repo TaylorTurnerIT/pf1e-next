@@ -40,7 +40,6 @@ export class AttackSheetPF extends ActionItemSheetPF {
         "systems/pf1/templates/items/description/attack-header.hbs",
         "systems/pf1/templates/items/parts/item-instructions.hbs",
       ],
-      scrollable: ["prose-mirror"],
     },
     details: {
       template: "systems/pf1/templates/items/tabs/attack-details.hbs",
