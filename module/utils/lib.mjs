@@ -382,11 +382,11 @@ export class Size {
   /**
    * Get size index from key
    *
-   * @param {keyof pf1.config.actorSizes} key - Size key
+   * @param {keyof typeof pf1.config.actorSizes} key - Size key
    * @returns {number | void} - Size index, 0 to 8
    */
   static getIndex(key = "med") {
-    return this.#keyToIndex[key];
+    return this.#keyToIndex[key[0]];
   }
 
   /**
@@ -412,7 +412,7 @@ export class Size {
   /** @internal */
   static _init() {
     this.#indexToKey ??= Object.keys(pf1.config.actorSizes);
-    this.#keyToIndex ??= Object.fromEntries(this.#indexToKey.map((v, i) => [v, i]));
+    this.#keyToIndex ??= Object.fromEntries(this.#indexToKey.map((v, i) => [v[0], i]));
     this.#max = this.#indexToKey.length - 1;
     delete this._init;
   }

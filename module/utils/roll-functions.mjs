@@ -1,4 +1,13 @@
 /**
+ * @param {string | number} size
+ * @returns {number}
+ */
+function _getSizeIndex(size) {
+  if (typeof size === "number") return size;
+  return pf1.utils.Size.getIndex(size.toLowerCase());
+};
+
+/**
  * Returns the result of a roll of die, which changes based on different sizes.
  *
  * Applies size change damage progression as per Paizo's FAQ entry for it.
@@ -8,21 +17,16 @@
  * @param {number} origCount - The original number of die to roll.
  * @param {number} origSides - The original number of sides per die to roll.
  * @param {string | number} [targetSize="M"] - The target size to change the die to.
- *   Can be a string of values "F", "D", "T", "S", "M", "L", "H", "G" or "C" for the different sizes.
+ *   Can be a string of values "f", "d", "t", "s", "m", "l", "h", "g" or "c" for the different sizes.
  *   Can also be a number in the range of 0 to 8, where 4 is Medium.
  * @param {string | number} [initialSize="M"] - The initial size of the creature. See targetSize above.
  * @returns {Die[]|NumericTerm[]} The resulting roll.
  */
-export function sizeRoll(origCount, origSides, targetSize = "M", initialSize = "M") {
+export function sizeRoll(origCount, origSides, targetSize = 4, initialSize = 4) {
   // Return NaN from invalid input
   if (!Number.isFinite(origCount) || !Number.isFinite(origSides)) {
     return [new foundry.dice.terms.NumericTerm({ number: NaN })];
   }
-
-  const _getSizeIndex = (size) => {
-    if (typeof size === "string") return Object.values(pf1.config.sizeChart).indexOf(size[0].toUpperCase());
-    return size;
-  };
 
   targetSize = _getSizeIndex(targetSize);
   initialSize = _getSizeIndex(initialSize);
@@ -160,14 +164,13 @@ export function alignmentSteps(alignment1, alignment2) {
  *
  * Return reach information for defined size and stature.
  *
- * @param {string | number} [size="M"] {@link pf1.config.sizeChart} key or offset
+ * @param {keyof typeof pf1.config.actorSizes | number} [size=4] - key or offset
  * @param {boolean} [reach=false] Reach weapon
  * @param {ActorStature} [stature="tall"] Character stature
  * @returns {number} -
  */
-export const sizeReach = (size = "M", reach = false, stature = "tall") => {
-  if (typeof size === "number") size = Object.values(pf1.config.sizeChart)[size];
-  else size = pf1.config.sizeChart[size[0].toUpperCase()] || size;
+export const sizeReach = (size = 4, reach = false, stature = "tall") => {
+  if (typeof size === "string") size = pf1.config.sizeChart[size[0].toLowerCase()] ?? 4;
 
   return pf1.documents.ActorPF.getReach(size, stature)[reach ? "reach" : "melee"];
 };
