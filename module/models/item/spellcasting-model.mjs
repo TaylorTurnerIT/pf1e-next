@@ -1398,7 +1398,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     };
 
     if (pf1.utils.internal.callOldHook("pf1PreActorRollCl", "pf1.roll.cl.configure", true, actor, rollOptions, this.identifier) === false) return;
-    if (Hooks.callAll("pf1.roll.cl", actor, this.identifier, rollOptions) === false) return;
+    if (Hooks.call("pf1.roll.cl.configure", actor, this.identifier, rollOptions) === false) return;
 
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({

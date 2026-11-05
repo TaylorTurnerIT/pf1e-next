@@ -3158,7 +3158,7 @@ export class ActorPF extends foundry.documents.Actor {
     };
 
     if (pf1.utils.internal.callOldHook("pf1PreActorRollInitiative", "pf1.roll.initiative.configure", true, this, rollOptions) === false) return;
-    if (Hooks.call("pf1.roll.initiative", this, rollOptions) === false) return;
+    if (Hooks.call("pf1.roll.initiative.configure", this, rollOptions) === false) return;
 
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({

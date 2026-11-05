@@ -142,14 +142,19 @@ export type Events = {
   /**
    * Configure attack roll
    *
+   * Pre-attack roll hook fired before rolling an attack.
+   *
    * Formerly: `pf1PreAttackRoll`
    *
+   * @remarks Called by {@link Hooks.callAll}
    * @param action - Action triggering the attack roll
    * @param config - Attack configuration
-   * @param rollData - Roll data
    * @param rollOptions - Options to be passed to D20RollPF
-   * @param parts - Individual Roll parts added to formula
-   * @param changes - The {@link pf1.models.components.Change Change}s applicable to this attack before they're reduced to the highest bonus of each type
+   * @param context - Additional mutable attack-roll context
+   * @param context.rollData - Roll data
+   * @param context.parts - Individual roll parts added to the formula
+   * @param context.changes - The {@link pf1.models.components.Change Change}s applicable to this attack before they're reduced to the highest bonus of each type
+   * @param context.options - Additional options passed to the attack roll
    */
   "pf1.action.attack.configure": (
     action: Action,
@@ -183,14 +188,17 @@ export type Events = {
   /**
    * Configure damage roll
    *
-   * Pre-attack roll hook fired before rolling an attack.
+   * Pre-damage roll hook fired before rolling damage.
    *
    * Formerly: `pf1PreDamageRoll`
    *
-   * @param action - Action triggering the attack roll
-   * @param rollData - Roll data
-   * @param parts - Individual DamageParts added to formula (only the first's `extra` is used)
-   * @param changes - The Changes applicable to this attack before they're reduced to the highest bonus of each type
+   * @remarks Called by {@link Hooks.callAll}
+   * @param action - Action triggering the damage roll
+   * @param options - Additional options passed to the damage roll
+   * @param context - Additional mutable damage-roll context
+   * @param context.rollData - Roll data
+   * @param context.parts - Individual DamageParts added to formula (only the first's `extra` is used)
+   * @param context.changes - The Changes applicable to this damage roll before they're reduced to the highest bonus of each type
    */
   "pf1.action.damage.configure": (
     action: Action,
@@ -567,11 +575,11 @@ export type Events = {
    * @remarks Called by {@link Hooks.call}
    * @group Actor Rolls
    * @param actor - The actor rolling a skill
-   * @param options - Additional options for the roll
    * @param skill - The ID of the skill being rolled
+   * @param options - Additional options for the roll
    * @returns Explicitly return `false` to prevent the actor from rolling the skill.
    */
-  "pf1.roll.skill.configure": (actor: pf1.documents.ActorPF, options: pf1.dice.D20RollOptions, skill: string) => boolean;
+  "pf1.roll.skill.configure": (actor: pf1.documents.ActorPF, skill: string, options: pf1.dice.D20RollOptions) => boolean;
 
   /**
    * A hook event fired by the system after an {@link pf1.documents.ActorPF} rolled a skill.
@@ -776,9 +784,11 @@ export type Events = {
    *
    * Formerly: `pf1PreActorRollInitiative`
    *
-   * @remarks Called by {@link Hooks.callAll}
+   * @remarks Called by {@link Hooks.call}
    * @group Actor Rolls
+   * @param actor - The actor rolling initiative
    * @param options - Roll options
+   * @returns Explicitly return `false` to prevent the initiative roll.
    */
   "pf1.roll.initiative.configure": (
     actor: pf1.documents.ActorPF,
