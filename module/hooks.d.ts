@@ -226,13 +226,6 @@ export type Events = {
   "pf1.hud.actions.render": (hud: TokenHUD, token: Token, template: DocumentFragment) => void;
 
   /**
-   * Action dialog context
-   *
-   * @group Applications
-   */
-  "pf1.dialog.action.context": (app: pf1.applications.ActionDialog, partId: string, context: object, options: object) => void;
-
-  /**
    * Extended tooltip render hook just before tooltip is activated.
    *
    * Formerly: `renderPF1ExtendedTooltip`
@@ -821,16 +814,13 @@ export type Events = {
    * @param restOptions - The options passed to the method's call.
    *   Mutating this data will not affect the system's calculations, as they are finished when this hook is fired.
    *   This data can be used to base different rest calculations on, however.
-   * @param updateData - The data the resting actor will be updated with.
-   *   This data object can be mutated to affect the update (e.g. the number of hit points).
-   * @param itemUpdates - An array of item updates to be applied to the resting actor.
-   *   This array can be mutated to affect the update (e.g. which item's uses are restored).
+   * @param operations - Database operations
    * @returns Explicitly return `false` to prevent the actor from resting.
    */
   "pf1.rest.configure": (
     actor: pf1.documents.ActorPF,
     restOptions: pf1.documents.ActorRestOptions,
-    updates: Array<object>,
+    operations: Array<object>,
   ) => boolean;
 
   /**
@@ -847,12 +837,12 @@ export type Events = {
    * @param restOptions - The options passed to the method's call.
    *   Mutating this data will not affect the system's calculations, as they are finished when this hook is fired.
    *   This data can be used to base different rest calculations on, however.
-   * @param updates - The data the resting actor was updated with.
+   * @param operations - Update operations performed.
    */
   "pf1.rest": (
     actor: pf1.documents.ActorPF,
     restOptions: pf1.documents.ActorRestOptions,
-    updates: Array<object>,
+    operations: Array<object>,
   ) => void;
 
   /**
