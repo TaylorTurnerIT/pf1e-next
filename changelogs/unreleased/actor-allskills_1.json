@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "API",
+  "message": "⚠️ `ActorPF#allSkills` deprecated in favor of `ActorPF#skills.keys()`"
+}

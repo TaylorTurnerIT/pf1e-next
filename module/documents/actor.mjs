@@ -1517,11 +1517,16 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * All skill IDs relevant to this actor
    *
+   * @deprecated - Use .skills.keys() instead.
    * @category User
    * @type {Array<string>}
    */
   get allSkills() {
-    return this.itemTypes.skill.map((i) => i.system.fullIdentifier);
+    foundry.utils.logCompatibilityWarning("ActorPF#allSkills is deprecated in favor of ActorPF#skills.keys()", {
+      since: "PF1 vNEXT",
+      until: "PF1 vNEXT+1",
+    });
+    return [...this.skills.keys()];
   }
 
   #VISION_SHEET;
