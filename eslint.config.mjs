@@ -180,6 +180,7 @@ export default [
         { definedTags: ["hidden", "alpha", "experimental", "since", "hooks", "category", "bug", "defaultValue"] },
       ],
       "jsdoc/no-defaults": "off",
+      "jsdoc/check-param-names": ["warn", { disableMissingParamChecks: true, enableFixer: true }],
       "jsdoc/require-jsdoc": "off", // ["warn", { enableFixer: false }],
       "jsdoc/no-blank-blocks": ["error", { enableFixer: true }],
       "jsdoc/require-param-description": "off", // Thousands of unhelpful descriptions that repeat param name
