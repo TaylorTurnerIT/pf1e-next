@@ -1,7 +1,7 @@
 _id: NozVDiFkfZcBg4Hg
 _key: '!macros!NozVDiFkfZcBg4Hg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626883645
 command: >-
   /**
@@ -75,7 +75,7 @@ command: >-
     const bab = a.system.attributes.bab.total;
     const wis = a.system.abilities.wis.mod || 0;
     const dc1 = 10 + bab + wis;
-    const sen = a.getSkillInfo("sen");
+    const sen = a.getSkillInfo("senseMotive");
     const dc2 = 10 + sen.mod;
     content += `<tr><td>${a.name}</td><td>${Math.max(dc1, dc2)}</td></tr>`;
   }
@@ -118,7 +118,7 @@ command: >-
   };
 
 
-  ChatMessage.applyRollMode(messageData, game.settings.get("core", "rollMode"));
+  ChatMessage.applyMode(messageData, game.settings.get("core", "rollMode"));
 
   ChatMessage.create(messageData);
 img: systems/pf1/icons/skills/red_25.jpg

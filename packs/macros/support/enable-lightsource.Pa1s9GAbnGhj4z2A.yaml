@@ -1,14 +1,20 @@
 _id: Pa1s9GAbnGhj4z2A
 _key: '!macros!Pa1s9GAbnGhj4z2A'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626883646
 command: >-
   /**
    * Light source
    *
    * Intended for use with the various light sources. Direct use is unsupported.
+   *
+   * WARNING: This macro will be removed with PF1 v13.
    */
+
+  console.warn("Enable Lightsource macro is deprecated and will be removed with
+  PF1 v13");
+
 
   // Get scope data, range as special shorthand for both bright and dim and the
   rest as regular light data

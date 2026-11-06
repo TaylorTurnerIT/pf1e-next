@@ -1,7 +1,7 @@
 _id: ON7b8yS1lcBxkMuo
 _key: '!macros!ON7b8yS1lcBxkMuo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626883646
 command: >-
   /**
@@ -37,8 +37,11 @@ command: >-
   <b>${actors.map(o => o.name).join("</b>, <b>")}</b>`;
 
 
-  const rollSaves = (type) => actors.forEach((actor, i) =>
-  actor.rollSavingThrow(type, { skipDialog, noSound: i > 0 }));
+  function rollSaves(type) {
+    for (let [i,actor] of actors.entries()) {
+      actor.system.rollSave?.(type, { skipDialog, noSound: i > 0 });
+    }
+  }
 
 
   const save = await foundry.applications.api.DialogV2.wait({
