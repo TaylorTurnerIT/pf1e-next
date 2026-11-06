@@ -605,10 +605,12 @@ export class TargetSelector extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Prevent app flickering, only re-render if target status has changed
     const setsEqual = (a, b) => a.size === b.size && [...a].every((value) => b.has(value));
+
+    const collator = pf1.utils.i18n.sortCollator;
     const problemSignature = (problems) =>
       problems
         .map(({ targetId, sourceId, problem }) => `${targetId}:${sourceId ?? ""}:${problem}`)
-        .sort((a, b) => a.localeCompare(b))
+        .sort((a, b) => collator.compare(a, b))
         .join("|");
     const requiresRender
       = !setsEqual(this.#validTargetIds, previousValidTargets)
@@ -787,10 +789,11 @@ export class TargetSelector extends HandlebarsApplicationMixin(ApplicationV2) {
       ? pf1.config.measureUnitsShort.m
       : pf1.config.measureUnitsShort.ft;
 
+    const collator = pf1.utils.i18n.sortCollator;
     const validTargets = [...this.#validTargetIds]
       .map((id) => targets.find((token) => token.id === id))
       .filter(Boolean)
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => collator.compare(a.name, b.name));
 
     const invalidTargets = new Map();
     const errors = new Map();
