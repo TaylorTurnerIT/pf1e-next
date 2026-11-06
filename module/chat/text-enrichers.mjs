@@ -416,8 +416,8 @@ export function generateTooltip(el, { prefix, ...allowed } = {}) {
  *
  * @internal
  * @param {HTMLElement} el Target element
- * @param {Record<string,string>} aliases
  * @param {string} options Options string
+ * @param {Record<string,string>} aliases
  */
 export function setElementOptions(el, options, aliases = {}) {
   if (!options) return;

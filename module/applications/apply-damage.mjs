@@ -283,7 +283,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @category Foundry API
    * @param {keyof typeof this.constructor.PARTS} partId
    * @param {Awaited<ReturnType<typeof this._prepareContext>>} context
-   * @param {object} options
+   * @param {object} _options
    * @returns {Promise<object>} - Part context
    */
   async _preparePartContext(partId, context, _options) {
@@ -848,7 +848,6 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @param {ApplyDamageTarget} target - Target
    * @param {object} instance - Damage instance
    * @param {object} reduction - Reduction
-   * @param {number} available - Available reduction
    * @param {boolean} dr - Is this DR or ER?
    * @returns {number} - How much did this reduce?
    */

@@ -182,7 +182,8 @@ export type Events = {
   "pf1.action.attack": (
     action: Action,
     roll: D20RollPF,
-    context: object,
+    config: object,
+    options: object,
   ) => void;
 
   /**
@@ -250,7 +251,8 @@ export type Events = {
    * @group Item Links
    * @param item - The item on which the link is being created.
    * @param link - The link being created.
-   * @param kind - The kind of link being created.
+   * @param context
+   * @param context.kind - The kind of link being created.
    */
   "pf1.link.create": (
     item: pf1.documents.ItemPF,
@@ -268,8 +270,9 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Item Links
    * @param item - The item whose links data was changed.
-   * @param kind - The type of the link that was deleted.
    * @param link - Link data that was deleted.
+   * @param context
+   * @param context.kind - The type of the link that was deleted.
    */
   "pf1.link.delete": (
     item: pf1.documents.ItemPF,
@@ -361,21 +364,17 @@ export type Events = {
    * @group Item
    * @param item - The item whose chat card is being displayed.
    * @param data - Data related to the item's use.
+   * @param data.template - The path of the template used to render the chat card
+   * @param data.templateData - The data to be passed to the {@link foundry.utils.renderTemplate} call.
+   * @param data.msgData - The data passed to {@link ChatMessage.create} (excluding `content` from the rendered template)
    * @returns Explicitly return `false` to prevent the item's chat card from being displayed.
    */
   "pf1.item.card.configure": (
     item: pf1.documents.ItemPF,
     data: {
-      /** The path of the template used to render the chat card */
       template: string;
-      /**
-       * The data to be passed to the {@link foundry.utils.renderTemplate} call.
-       * The contents of this object can change unexpectedly, as each change to the system's chat card template
-       * or item data will affect it.
-       */
-      templateData: Record<string, unknown>;
-      /** The data passed to {@link ChatMessage.create} (excluding `content` from the rendered template) */
-      msgData: Record<string, unknown>;
+      templateData: object;
+      msgData: object;
     },
   ) => boolean;
 
@@ -387,8 +386,9 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Item
    * @param item - The item whose level is being changed.
-   * @param priorLevel - The prior level of the item.
-   * @param newLevel - The new level of the item.
+   * @param change
+   * @param change.previous - The prior level of the item.
+   * @param change.new - The new level of the item.
    */
   "pf1.item.level": (
     item: pf1.documents.ItemPF,
@@ -491,13 +491,14 @@ export type Events = {
    * ```
    * @remarks Called by {@link Hooks.callAll}
    * @group Changes
-   * @param result - An array of target data fields.
    * @param target - The change target as per the change's `target` property,
    *   see {@link pf1.models.components.Change.target Change#target} and {@link pf1.config.buffTargets change targets}.
-   * @param modifierType - The change type as per the change's `modifier` property,
+   * @param result - An array of target data fields.
+   * @param context
+   * @param context.type - The change type as per the change's `modifier` property,
    *   see {@link pf1.models.components.Change.type Change#type}.
-   * @param value - The numerical change value, if any.
-   * @param actor - The actor the change is being applied to.
+   * @param context.value - The numerical change value, if any.
+   * @param context.actor - The actor the change is being applied to.
    */
   "pf1.change.targets": (
     target: BuffTarget | (string & {}),
@@ -599,8 +600,8 @@ export type Events = {
    * @remarks Called by {@link Hooks.call}
    * @group Rolls
    * @param actor - The actor rolling a save
-   * @param options - Additional options for the roll
    * @param save - The key of the save being rolled
+   * @param options - Additional options for the roll
    * @returns Explicitly return `false` to prevent the actor from rolling the save.
    */
   "pf1.roll.save.configure": (
@@ -617,8 +618,8 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Rolls
    * @param actor - The actor who rolled a save
-   * @param result - Result from {@link pf1.dice.d20Roll()}.
    * @param save - The key of the save that was rolled
+   * @param result - Result from {@link pf1.dice.d20Roll()}.
    */
   "pf1.roll.save": (
     actor: pf1.documents.ActorPF,
@@ -636,8 +637,8 @@ export type Events = {
    * @remarks Called by {@link Hooks.call}
    * @group Actor Rolls
    * @param actor - The actor rolling an ability check
-   * @param options - Additional options for the roll
    * @param ability - The key of the ability being rolled
+   * @param options - Additional options for the roll
    * @returns Explicitly return `false` to prevent the actor from rolling the ability check.
    */
   "pf1.roll.ability.configure": (
@@ -654,8 +655,8 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Actor Rolls
    * @param actor - The actor who rolled an ability check
-   * @param result - Result from {@link pf1.dice.d20Roll()}.
    * @param ability - The key of the ability that was rolled
+   * @param result - Result from {@link pf1.dice.d20Roll()}.
    */
   "pf1.roll.ability": (
     actor: pf1.documents.ActorPF,

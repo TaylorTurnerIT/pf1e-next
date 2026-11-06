@@ -170,7 +170,7 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
    * @param {object} options
    * @returns {Promise<object>} - Part context
    */
-  async _preparePartContext(partId) {
+  async _preparePartContext(partId, context, options) {
     const actor = this.actor,
       item = this.item;
 

@@ -2211,12 +2211,11 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @protected
    * @param event
    * @param {HTMLElement} elem - The element to open. Likely will have the `item` class in CSS.
-   * @param root0
-   * @param root0.animation
-   * @param root0.rollData
-   * @param {boolean} [animation=true] - Whether to animate expansion and collapse or not.
-   * @param root0.id
-   * @param root0.collapse
+   * @param options
+   * @param options.rollData
+   * @param {boolean} [options.animation=true] - Whether to animate expansion and collapse or not.
+   * @param options.id
+   * @param options.collapse
    */
   async _toggleItemSummary(event, elem, { animation = true, rollData, id, collapse } = {}) {
     // Check whether pseudo-item belongs to another collection
@@ -2941,8 +2940,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @private
    * @this {ActorSheetPF}
-   * @param target
    * @param {Event} event
+   * @param target
    */
   static _onUseGenericAttack(event, target) {
     event.preventDefault();
@@ -2984,8 +2983,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    *
    * @private
    * @this {ActorSheetPF}
-   * @param target
    * @param {PointerEvent} event
+   * @param target
    */
   static _onRollSavingThrow(event, target) {
     event.preventDefault();
@@ -3784,8 +3783,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * Adjust item before addition, overriding data
    *
    * @internal
-   * @param data
    * @param {pf1.documents.ItemPF} item - Temporary item document before creation
+   * @param data
    */
   _adjustNewItem(item, data) {
     item.system.constructor._adjustNewItem?.(item, data, true);

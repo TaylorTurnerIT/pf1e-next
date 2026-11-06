@@ -117,8 +117,8 @@ export async function getImportData(item, collection, importOptions = {}, { igno
  * @param {foundry.documents.abstract.DocumentCollection} collection
  * @param {Array<object>} updates
  * @param {Set<string>} ids
- * @param {string} parentId
  * @param importOptions
+ * @param {string} parentId
  * @param {number} [_depth]
  */
 async function _getLeafUpdates(leaf, collection, updates, ids, importOptions, parentId, _depth = 0) {

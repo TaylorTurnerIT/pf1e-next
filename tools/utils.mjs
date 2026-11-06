@@ -147,13 +147,13 @@ export function isEmpty(object) {
  *
  * @example
  * Cull entry, with exception for "system.skills"
+ * @param {object} object - Object to cull
+ * @param {Array<Array<string>>} exceptions - Array of path tuples
  * @param _key
  * @param _path
  * ```js
  * utils.cullEmpty(entry, [["system", "skills"]]);
  * ```
- * @param {object} object - Object to cull
- * @param {Array<Array<string>>} exceptions - Array of path tuples
  */
 export function cullEmpty(object, exceptions = [], _key = "", _path = []) {
   if (object === null) return;
