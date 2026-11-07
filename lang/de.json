@@ -162,7 +162,9 @@
           "NewFeats": "Du kannst {newValue} neue Talente wählen"
         }
       },
-      "NewFeatures": "Neue Klassenmerkmale"
+      "NewFeatures": "Neue Klassenmerkmale",
+      "NoHDGain": "Keine Trefferwürfel erhalten.",
+      "NewOtherFeatures": "Weitere neue Merkmale"
     },
     "General": "Allgemein",
     "TakeX": "Nimm {number}",
@@ -415,7 +417,34 @@
     "Concentration": {
       "Label": "Konzentration",
       "Notes": "Konzentrationswurf-Notizen",
-      "BonusFormula": "Konzentrationsbonusformel"
+      "BonusFormula": "Konzentrationsbonusformel",
+      "Actions": {
+        "Label": "Konzentrationsaktionen",
+        "damage": {
+          "Label": "Verletzt"
+        },
+        "spell": {
+          "Label": "Durch Zauber betroffen"
+        },
+        "grappled": {
+          "Label": "Im Ringkampf oder Haltegriff"
+        },
+        "motion": {
+          "Label": "Starke Bewegung"
+        },
+        "weather": {
+          "Label": "Raues Wetter"
+        },
+        "defensive": {
+          "Label": "Defensives zaubern"
+        },
+        "entangled": {
+          "Label": "Verstrickt"
+        }
+      },
+      "Check": {
+        "Label": "Konzentrationswurf"
+      }
     },
     "SpellLevelOffset": "Zaubergrad Offset",
     "Slot": "Slot",
@@ -881,7 +910,20 @@
         "feats": "Talente",
         "races": "Völker"
       },
-      "Title": "Kompendium-Browser: {type}"
+      "Title": "Kompendium-Browser: {type}",
+      "Reload": {
+        "Label": "Neuladen",
+        "Hint": "Fall gelistete Dokumente verändert wurden, sind die Anzeige und Filter ggf. nicht mehr aktuell. Dieser Button läd die Inhalte neu.",
+        "Complete": "Neuladen abgeschlossen! {count) Einträge in {ms} ms reindiziert."
+      },
+      "Total": "{count} Gesamteinträge",
+      "Results": "{count) gefilterte Einträge",
+      "NoResults": "Keine Ergebnisse gefunden.",
+      "Browse": "Stöbern",
+      "Cache": {
+        "LockedTitle": "Gesperrte Kompendien",
+        "LockedPrompt": "Einige Kompendium-Pakete sind gesperrt. Sollen sie automatischen entsperrt werden?"
+      }
     },
     "Troubleshooter": {
       "Button": "Fehlersuche",
@@ -1316,7 +1358,8 @@
         "Cantrips": "Hat Zaubertricks/Gebete",
         "Auto": "Berechne Zauberplätze automatisch",
         "NoAbilityLimit": {
-          "Label": "Ignoriere Attributslimit"
+          "Label": "Ignoriere Attributslimit",
+          "Hint": "Das zum zaubern relevante Attributswert limitiert nicht den maximal erlaubten Grad."
         },
         "SpellPoints": "Benutze Zauberpunkte",
         "DomainSlots": {
@@ -1324,9 +1367,24 @@
           "Hint": "Wie viele Bonus-Zauberplätze für Domänen- und Schulenzauber für jeden Grad zu Verfügung stehen."
         },
         "AbilityBonus": {
-          "Label": "Zauberplatzeigenschaftenbonus"
+          "Label": "Zauberplatzeigenschaftenbonus",
+          "Hint": "Modifikator auf Attributswert um die Anzahl der Bouszauber durch das Attribut zu ermitteln."
+        },
+        "CLOffsetHint": "Zauberstufen Abweichung, besonders verwendet von drittrangigen Zauberwirkern wir Paladinen und Waldläufer um die Zauberstufe anzupassen, aber nicht die Anzahl der Vorbereitungen oder andere Eigenschaften.",
+        "LimitedCantrips": {
+          "Label": "Eingeschränkte Zaubertricks",
+          "Hint": "Zaubertricks können nicht beliebig oft gewirkt werden."
+        },
+        "Slots": "Zauber pro Tag",
+        "SlotsPerLevel": "Zauber pro Tag pro Stufe",
+        "CustomAllLevels": "Benutzerdefinierter Bonus (Alle Stufen)",
+        "RestrictedSchools": "Eingeschränkte Schulen",
+        "ClassLevelOffset": {
+          "Label": "Klassenstufen Anpassung",
+          "Hint": "Wenn du eine Prestigeklasse hast, welche die Klassenstufe verändert, setze das hier (z. B. @classes.mysticTheurge.level)"
         }
-      }
+      },
+      "ClassLevel": "Klassenstufe"
     },
     "Select": "Wähle",
     "AbilityTypes": {
@@ -1583,6 +1641,26 @@
           "cybertech": {
             "one": "Kybernetik"
           }
+        },
+        "ammo": {
+          "bolt": {
+            "one": "Bolzen"
+          },
+          "dart": {
+            "one": "Wurfpfeil"
+          },
+          "arrow": {
+            "one": "Pfeil"
+          },
+          "gunBullet": {
+            "one": "Kugel (Feuerwaffe)"
+          },
+          "slingBullet": {
+            "one": "Kugel (Schleuder)"
+          },
+          "repeatingBolt": {
+            "one": "Bolzen (Repetierarmbrust)"
+          }
         }
       }
     },
@@ -1749,15 +1827,15 @@
         "Hint": "Benutze die Regeln des alternativen Aktionssystems."
       }
     },
-    "TotalItemValue": "Gesamtwert aller Gegenstände: {gp} GM, {sp} SM, {cp} KM",
+    "TotalItemValue": "Gesamtwert aller Gegenstände: {currencies}",
     "Containers": {
       "Contents": {
         "Label": "Inhalt",
         "Value": "Wert des Inhalts",
         "Take": "Aus Behälter nehmen"
       },
-      "TotalValue": "Gesamtwert: {gp} GM, {sp} SM, {cp} KM",
-      "SellValue": "Verkaufswert: {gp} GM, {sp} SM, {cp} KM"
+      "TotalValue": "Gesamtwert: {currencies}",
+      "SellValue": "Verkaufswert: {currencies}"
     },
     "Time": {
       "Period": {
@@ -1795,6 +1873,13 @@
         "second": {
           "Short": "sek",
           "Label": "Sekunden"
+        },
+        "combat": {
+          "Label": "Kampfende",
+          "Short": "Kampf"
+        },
+        "week": {
+          "Label": "Wochen"
         }
       },
       "Format": "{value} {unit}",
@@ -1956,11 +2041,17 @@
         "cn": "CN",
         "ne": "NB",
         "ce": "CB",
-        "le": "RB"
+        "le": "RB",
+        "l": "R",
+        "c": "C",
+        "g": "G",
+        "e": "B",
+        "n": "N"
       },
       "l": "Rechtschaffend",
       "e": "Böse",
-      "le": "Rechtschaffend Böse"
+      "le": "Rechtschaffend Böse",
+      "n": "Neutral"
     },
     "Distance": {
       "personal": "Persönlich",
@@ -2733,6 +2824,439 @@
         "deliberateFall": {
           "Label": "Absichtlicher Sturz"
         }
+      },
+      "Label": "Fertigkeitsaktionen",
+      "acrobatics": {
+        "roughTerrain": {
+          "Label": "Auf schwierigem Gelände bewegen"
+        },
+        "catchFall": {
+          "Label": "Zu-Fall-bringen vermeiden"
+        },
+        "passThreatened": {
+          "Label": "Durch ein bedrohtes Feld bewegen"
+        },
+        "passThrough": {
+          "Label": "Durch ein gegnerisches Feld gehen"
+        },
+        "longJump": {
+          "Label": "Weitsprung"
+        },
+        "highJump": {
+          "Label": "Hochsprung"
+        },
+        "deliberateFall": {
+          "Label": "Sich auf den Boden fallen lassen"
+        }
+      },
+      "appraise": {
+        "itemValue": {
+          "Label": "Gegenstandswert ermitteln"
+        },
+        "mostValuable": {
+          "Label": "Wertvollsten Gegenstand ermitteln"
+        }
+      },
+      "bluff": {
+        "fool": {
+          "Label": "Jemanden anlügen"
+        },
+        "feint": {
+          "Label": "Finte"
+        },
+        "simpleMessage": {
+          "Label": "Geheimbotschaft übermitteln (einfach)"
+        },
+        "complexMessage": {
+          "Label": "Geheimbotschaft übermitteln (komplex)"
+        }
+      },
+      "climb": {
+        "fabricateHolds": {
+          "Label": "Anfertigen eigener Handgriffe und Fußhalte"
+        },
+        "catchFall": {
+          "Label": "Den eigenen Fall abfangen"
+        },
+        "catchOther": {
+          "Label": "Den Fall eines anderen abfangen"
+        }
+      },
+      "diplomacy": {
+        "changeAttitude": {
+          "Label": "Anfängliche Haltung ändern"
+        },
+        "makeRequest": {
+          "Label": "Forderung stellen"
+        },
+        "gatherKnowledge": {
+          "Label": "Informationen sammeln"
+        }
+      },
+      "disableDevice": {
+        "rig": {
+          "Label": "Manipulieren"
+        }
+      },
+      "disguise": {
+        "create": {
+          "Label": "Verkleidung erschaffen"
+        }
+      },
+      "escapeArtist": {
+        "ropes": {
+          "Label": "Seile"
+        },
+        "tightSpace": {
+          "Label": "Durch einen engen Raum zwängen"
+        },
+        "grappler": {
+          "Label": "Aus Ringkampf/Haltegriff befreien"
+        }
+      },
+      "fly": {
+        "slow": {
+          "Label": "Weniger als die halbe rate bewegen und fliegend bleiben"
+        },
+        "hover": {
+          "Label": "Schweben"
+        },
+        "turn45": {
+          "Label": "Mehr als 45° drehen"
+        },
+        "turn180": {
+          "Label": "180° drehen"
+        },
+        "fly45": {
+          "Label": "Mit mehr als 45° aufsteigen"
+        },
+        "attacked": {
+          "Label": "Während des Flugs angreifen"
+        },
+        "collision": {
+          "Label": "Kollision beim Fliegen"
+        },
+        "softFall": {
+          "Label": "Fallschaden vermeiden"
+        }
+      },
+      "handleAnimal": {
+        "command": {
+          "Label": "Kommando"
+        },
+        "push": {
+          "Label": "Antreiben"
+        },
+        "teachTrick": {
+          "Label": "Trick beibringen"
+        },
+        "train": {
+          "Label": "Für eine Aufgabe ausbilden"
+        },
+        "rearWild": {
+          "Label": "Ein wildes Tier aufziehen"
+        }
+      },
+      "heal": {
+        "firstAid": {
+          "Label": "Erste Hilfe"
+        },
+        "longTerm": {
+          "Label": "Langzeitbehandlung"
+        },
+        "spikes": {
+          "Label": "Wunden, die durch Krähenfüße oder Dornen behandeln"
+        },
+        "deadly": {
+          "Label": "Tödliche Wunden behandeln"
+        },
+        "poison": {
+          "Label": "Vergiftung behandeln"
+        },
+        "disease": {
+          "Label": "Krankheit behandeln"
+        }
+      },
+      "intimidate": {
+        "force": {
+          "Label": "Freundlichkeit erzwingen"
+        },
+        "demoralize": {
+          "Label": "Demoralisieren"
+        }
+      },
+      "knowledge": {
+        "answerEasy": {
+          "Label": "Leichte Frage beantworten"
+        },
+        "answerBasic": {
+          "Label": "Einfache Frage beantworten"
+        },
+        "answerTough": {
+          "Label": "Sehr schwierige Fragen beantworten"
+        },
+        "identifyMonster": {
+          "Label": "Monster identifizieren"
+        },
+        "library": {
+          "Label": "Bibliothek benutzen"
+        }
+      },
+      "knowledge.arcana": {
+        "identifyAura": {
+          "Label": "Aura identifizieren"
+        },
+        "identifySpell": {
+          "Label": "Wirkenden Zaubereffekt identifizieren"
+        },
+        "material": {
+          "Label": "Durch Magie hergestellte Materialien identifizieren"
+        },
+        "identifyTargeted": {
+          "Label": "Auf dich gezielten Zauber identifizieren"
+        },
+        "spellMaterial": {
+          "Label": "Mit spezieller Materialkomponente gewirkten Zauber identifizieren"
+        }
+      },
+      "knowledge.dungeoneering": {
+        "hazard": {
+          "Label": "Unterirdische Gefahr identifizieren"
+        },
+        "material": {
+          "Label": "Mineralien, Gesteine oder Metalle identifizieren"
+        },
+        "slope": {
+          "Label": "Steigung bestimmen"
+        },
+        "depth": {
+          "Label": "Tiefe unter der Erde bestimmen"
+        }
+      },
+      "knowledge.engineering": {
+        "hazard": {
+          "Label": "Gefährliche Konstruktion identifizieren"
+        },
+        "style": {
+          "Label": "Stil oder Alter einer Struktur bestimmen"
+        },
+        "weakness": {
+          "Label": "Schwächen einer Baustruktur bestimmen"
+        }
+      },
+      "knowledge.geography": {
+        "ethnicity": {
+          "Label": "Herkunft oder Akzent einer Kreatur bestimmen"
+        },
+        "region": {
+          "Label": "Bodenmerkmale einer Region erkennen"
+        },
+        "nearest": {
+          "Label": "Lage der nächsten Gemeinde oder der nächsten Örtlichkeit kennen"
+        }
+      },
+      "knowledge.history": {
+        "date": {
+          "Label": "Ungefähres Datum eines bestimmten Ereignisses bestimmen"
+        }
+      },
+      "knowledge.local": {
+        "localKnowledge": {
+          "Label": "Örtliche Gesetze, Herrscher und beliebte Örtlichkeiten kennen"
+        },
+        "commonRumor": {
+          "Label": "Allgemein bekanntes Gerücht oder örtlichen Brauch kennen"
+        },
+        "secret": {
+          "Label": "Geheime Organisationen, Herrscher und geheime Orte kennen"
+        }
+      },
+      "knowledge.nature": {
+        "hazard": {
+          "Label": "Naturgefahr identifizieren"
+        }
+      },
+      "knowledge.nobility": {
+        "rulers": {
+          "Label": "Aktuelle Herrscher und ihre Symbole kennen"
+        },
+        "etiquette": {
+          "Label": "Angemessene Etikette beherrschen"
+        },
+        "succession": {
+          "Label": "Erbfolge kennen"
+        }
+      },
+      "knowledge.planes": {
+        "identifyCurrent": {
+          "Label": "Ebene erkennen, auf der man gerade weilt"
+        },
+        "creatureOrigin": {
+          "Label": "Planare Herkunft eines Wesens erkennen"
+        }
+      },
+      "linguistics": {
+        "decipher": {
+          "Label": "Nachricht entschlüsseln"
+        },
+        "createForgery": {
+          "Label": "Fälschung erzeugen"
+        },
+        "detectForgery": {
+          "Label": "Fälschung erkennen"
+        }
+      },
+      "perception": {
+        "search": {
+          "Label": "Suchen"
+        },
+        "tastePotion": {
+          "Label": "Kräfte eines Tranks durch den Geschmack erkennen"
+        }
+      },
+      "perform": {
+        "earnIncome": {
+          "Label": "Geld verdienen"
+        }
+      },
+      "profession": {
+        "earnIncome": {
+          "Label": "Geld verdienen"
+        },
+        "answerBasic": {
+          "Label": "Einfache Frage beantworten"
+        },
+        "answerComplex": {
+          "Label": "Komplexe Frage beantworten"
+        }
+      },
+      "ride": {
+        "kneeGuiding": {
+          "Label": "Mit den Knien lenken"
+        },
+        "staySaddle": {
+          "Label": "Im Sattel bleiben"
+        },
+        "attack": {
+          "Label": "Auf einem Schlachtross kämpfen"
+        },
+        "cover": {
+          "Label": "Deckung"
+        },
+        "softFall": {
+          "Label": "Weiche Landung"
+        },
+        "leap": {
+          "Label": "Sprung"
+        },
+        "spurMount": {
+          "Label": "Das Reittier anspornen"
+        },
+        "battleControl": {
+          "Label": "Das Reittier im Kampf lenken"
+        },
+        "fastMount": {
+          "Label": "Schnelles Auf- oder Absteigen"
+        }
+      },
+      "senseMotive": {
+        "hunch": {
+          "Label": "Ahnung"
+        },
+        "senseEnchantment": {
+          "Label": "Verzauberung spüren"
+        },
+        "discernMessage": {
+          "Label": "Geheimbotschaften bemerken"
+        }
+      },
+      "sleightOfHand": {
+        "palmObject": {
+          "Label": "Münzgroßes Objekt verbergen"
+        },
+        "hideObject": {
+          "Label": "Kleines Objekt am Körper verstecken"
+        },
+        "steal": {
+          "Label": "Einer Person ein kleines Objekt entwenden"
+        },
+        "entertain": {
+          "Label": "Publikum unterhalten"
+        }
+      },
+      "spellcraft": {
+        "identifySpell": {
+          "Label": "Zauber identifizieren, der gerade gewirkt wird"
+        },
+        "learnSpell": {
+          "Label": "Zauber lernen"
+        },
+        "prepareBorrowed": {
+          "Label": "Einen Zauber aus einem ausgeliehenen Zauberbuch vorbereiten"
+        },
+        "identifyProperties": {
+          "Label": "Die Eigenschaften eines magischen Gegenstands identifizieren"
+        },
+        "decipherScroll": {
+          "Label": "Eine Schriftrolle entschlüsseln"
+        },
+        "craft": {
+          "Label": "Einen magischen Gegendstand herstellen"
+        }
+      },
+      "stealth": {
+        "sniping": {
+          "Label": "Schuss aus dem Hinterhalt"
+        },
+        "diversion": {
+          "Label": "Ablenkung erschaffen, um sich zu verstecken"
+        }
+      },
+      "survival": {
+        "subsist": {
+          "Label": "In der Wildnis zurechtkommen"
+        },
+        "resistWeather": {
+          "Label": "Bonus auf Zähigkeitswürfe gegen schlechte Witterungsverhältniss erhalten"
+        },
+        "wayfind": {
+          "Label": "Vermeiden sich zu verirren"
+        },
+        "avoidHazard": {
+          "Label": "Natürliche Gefahren vermeiden"
+        },
+        "predictWeather": {
+          "Label": "Wetter vorhersagen"
+        },
+        "track": {
+          "Label": "Spuren folgen"
+        }
+      },
+      "useMagicDevice": {
+        "activateBlindly": {
+          "Label": "Blinde Aktivierung"
+        },
+        "decipherSpell": {
+          "Label": "Niedergeschriebenen Zauber entschlüsseln"
+        },
+        "useScroll": {
+          "Label": "Schriftrolle benutzen"
+        },
+        "useTrigger": {
+          "Label": "Zauberwirkenden Gegenstand benutzen"
+        },
+        "emulateClass": {
+          "Label": "Klassenfähigkeit nachahmen"
+        },
+        "emulateAbility": {
+          "Label": "Attributswert nachahmen"
+        },
+        "emulateRace": {
+          "Label": "Volkszugehörigkeit nachahmen"
+        },
+        "emulateAlignment": {
+          "Label": "Gesinnung nachahmen"
+        }
       }
     },
     "AbilityScore": {
@@ -3474,7 +3998,62 @@
       "Half": "Hälfte anwenden",
       "Damage": "Schaden anwenden",
       "Heal": "Heilung anwenden"
-    }
+    },
+    "Rename": "Umbenennen",
+    "RenameWhat": "{name} umbenennen",
+    "Links": {
+      "Label": "Verknüpfungen",
+      "Empty": "Keine verknüpften Einträge.",
+      "charges": {
+        "Label": "Ladungen",
+        "Help": "Verknüpfte Einträge erben Ladungen von diesem Eintrag. Verwalte die Verknüpfungen in den Ladungs-Einstellungen des erbenden Eintrags."
+      },
+      "children": {
+        "Label": "Kinde",
+        "Help": "Verknüpfte Kinder werden vom Akteur gelöscht, wenn das Elternelement (dieses Element) gelöscht wird."
+      },
+      "supplements": {
+        "Label": "Ergänzungen",
+        "Help": "Ergänzende Einträge werden gemeinsam mit diesem Eintrag zum Akteur hinzugefügt.",
+        "LevelHint": "Level auf dem dieser Eintrag hinzugefügt wird."
+      },
+      "Delete": {
+        "Title": "Verknüpfung löschen",
+        "Confirm": "Bist du sicher, dass du diese Verknüpfung von {item} löschen willst?"
+      }
+    },
+    "AbilityActions": {
+      "Label": "Attributsaktionen",
+      "str": {
+        "breakDoor": {
+          "Label": "Türe zerschmettern"
+        }
+      },
+      "con": {
+        "drowning": {
+          "Label": "Ertrinken"
+        },
+        "forcedMarch": {
+          "Label": "Gewaltmarsch"
+        },
+        "stabilize": {
+          "Label": "Stabilisieren"
+        },
+        "starvation": {
+          "Label": "Hunger"
+        },
+        "suffocation": {
+          "Label": "Ersticken"
+        },
+        "run": {
+          "Label": "Rennen"
+        },
+        "thirst": {
+          "Label": "Durst"
+        }
+      }
+    },
+    "Adept": "Adept"
   },
   "TOKEN": {
     "VisionLowLight": "Dämmersicht",
