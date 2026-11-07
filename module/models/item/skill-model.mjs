@@ -155,7 +155,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
   /**
    * Roll a Skill Check
    *
-   * @param {ActorRollOptions} [options={}]      Options which configure how the skill check is rolled
+   * @param {pf1.documents.ActorRollOptions} [options={}]      Options which configure how the skill check is rolled
    * @throws {Error} - If insufficient permissions.
    * @returns {*} The chat message if one was created, or its data if not. `void` if the roll was cancelled.
    */
