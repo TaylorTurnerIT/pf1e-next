@@ -70,7 +70,8 @@
       "NewTier": "Nuevo nivel mítico",
       "SkipHint": "Añadir nivel de clase como es, ignorando las opciones de subida de nivel de este menú. Las asociaciones de clase y otras mejoras básicas (como el At. Base) se añadirán igualmente.",
       "NoHDGain": "No se obtiene dado de golpe.",
-      "NewFeatures": "Nuevas Aptitudes de Clase"
+      "NewFeatures": "Nuevas Aptitudes de Clase",
+      "NewOtherFeatures": "Otras aptitudes nuevas"
     },
     "General": "General",
     "Flags": "Indicadores",
@@ -462,7 +463,7 @@
       "Notes": "Notas de Concentración",
       "BonusFormula": "Fórmula de Bonus a la Concentración"
     },
-    "SpellLevelOffset": "Niveles de Conjuro Adicionales",
+    "SpellLevelOffset": "Ajuste de nivel de conjuro",
     "Slot": "Espacio",
     "Modifications": "Modificaciones",
     "PreparePerDay": "Preparaciones al Día",
@@ -679,7 +680,7 @@
       },
       "Category": {
         "World": "Mundo",
-        "Modules": "Módulos",
+        "Modules": "Compendios de Módulos",
         "System": "Sistema",
         "Actors": "Actores",
         "Items": "Directorio de objetos",
@@ -708,6 +709,12 @@
       "Verb": "Migrar",
       "Warnings": {
         "NeedCommit": "¡Necesita migración! Se han detectado migraciones provisionales frágiles; por favor, ejecuta la migración adecuada para consolidarlas."
+      },
+      "Extracted": {
+        "Casting": "Información de lanzamiento",
+        "Description": "Extraído durante la migración.",
+        "Arbitrary": "Bonificadores arbitrarios",
+        "Movement": "Movimiento"
       }
     },
     "Application": {
@@ -755,7 +762,10 @@
         "CustomPlaceholder": "Introduce una entrada personalizada"
       },
       "ActionSelector": {
-        "Title": "{actor} usando {item}"
+        "Title": {
+          "Default": "Seleccionar acción para {item} en {actor}",
+          "NoActor": "Seleccionar acción para {item}"
+        }
       },
       "ItemSelector": {
         "Title": "Selector de objeto",
@@ -933,7 +943,7 @@
             },
             "babele": {
               "Label": "Babele",
-              "Info": "Retrasa la preparación de los datos para que se tengan en cuenta las traducciones de Babele."
+              "Info": "Retrasa la preparación de los datos de compendios para que se tengan en cuenta las traducciones de Babele."
             }
           },
           "Title": "Integración con módulos",
@@ -983,9 +993,38 @@
           "Button": "Reglas",
           "Hint": "Ajustar las reglas aplicadas.",
           "Groups": {
-            "optional": "Acciones",
+            "optional": "Reglas opcionales",
             "interpretations": "Interpretaciones",
             "homebrew": "Reglas de la casa (Homebrew)"
+          }
+        },
+        "SkillPresets": {
+          "Title": "Configuración de preajuste de habilidad",
+          "Button": "Configurar habilidades",
+          "Hint": "Configurar los preajustes de habilidades y las opciones relacionadas.",
+          "Packs": "Compendios seleccionados",
+          "AddPack": "Añadir compendio de habilidad",
+          "NoConfig": "¡No hay compendios configurados!",
+          "NoPacksFound": "No se han encontrado compendios válidos.",
+          "Warning": "Cambiar los ajustes preestablecidos de las habilidades no modifica automáticamente las habilidades en los personajes existentes.",
+          "Presets": {
+            "Title": "Ajustes preestablecidos",
+            "core": "Habilidades básicas",
+            "custom": "Personalizado"
+          },
+          "Options": {
+            "background": {
+              "Label": "Habilidades de trasfondo",
+              "Hint": "Los personajes obtienen más puntos de habilidad y las habilidades se dividen en las categorías de aventura y trasfondo."
+            },
+            "consolidated": {
+              "Label": "Habilidades consolidadas",
+              "Hint": "Los personajes obtienes menos puntos de habilidad."
+            },
+            "sets": {
+              "Label": "Conjuntos de habilidades",
+              "Hint": "Las habilidades se dividen en dos o más categorías."
+            }
           }
         }
       },
@@ -1072,7 +1111,13 @@
         "DeleteProfile": "Borrar libro: {name}",
         "DeleteConfirm": "¿Estás seguro de que quieres borrar este libro de conjuros?",
         "DeleteSideEffects": "Esto también borrará {count} conjuro(s).",
-        "NoProfiles": "No hay libros de conjuros."
+        "NoProfiles": "No hay libros de conjuros.",
+        "RenameID": {
+          "Button": "Renombrar ID",
+          "Label": "Nuevo ID",
+          "Title": "Renombrar ID del perfil: {name}",
+          "Hint": "Esto actualizará también los conjuros del perfil para su transición al nuevo nombre."
+        }
       },
       "AlignmentChangeEditor": {
         "Title": "Editar cambio de alineamiento",
@@ -1114,6 +1159,11 @@
           "limit": {
             "Label": "Fórmula para el máximo",
             "Hint": "Número máximo de objetivos afectados."
+          },
+          "spacing": {
+            "Label": "Distancia máx. entre objetivos",
+            "Hint": "Si se proporciona, todos los objetivos deben encontrarse a esta distancia entre sí.",
+            "NotUsable": "Esta opción no tendrá ningún efecto si la acción tiene una plantilla configurada."
           }
         }
       },
@@ -1129,6 +1179,35 @@
       },
       "ContextNoteEditor": {
         "Label": "Editor de notas de contexto"
+      },
+      "TargetSelector": {
+        "Title": "Seleccionar objetivos",
+        "TitleIsolated": "Seleccionar objetivos: {subject}",
+        "TitleOwned": "Seleccionar objetivos: {subject} - {actor}",
+        "Subject": "{action} ({item})",
+        "Hint": {
+          "WithMax": "Selecciona hasta <strong>{max} objetivos</strong> a <strong>{range} {gridUnits}</strong> de <strong>{name}</strong>. Los objetivos deben estar a una distancia máxima de <strong>{spacing} {gridUnits}</strong> entre sí.",
+          "NoMax": "Selecciona objetivos a <strong>{range} {gridUnits}</strong> de <strong>{name}</strong>. Los objetivos deben estar a una distancia máxima de <strong>{spacing} {gridUnits}</strong> entre sí.",
+          "NoSourceWithMax": "Selecciona hasta <strong>{max} objetivos</strong>. Los objetivos deben estar a <strong>{spacing} {gridUnits}</strong> de distancia entre sí.",
+          "NoSourceNoMax": "Selecciona objetivos. Los objetivos deben estar a <strong>{spacing} {gridUnits}</strong> de distancia entre sí."
+        },
+        "Help": "Haz clic en los objetivos del lienzo para (des)seleccionarlos. Mantén pulsada la tecla Mayús (Shift) para sustituir los objetivos actuales por el nuevo objetivo.",
+        "Superseded": "Se ha cancelado la selección de objetivos anterior.",
+        "Submit": {
+          "WithMax": "Confirmar {count}/{max} objetivo(s)",
+          "NoMax": "Confirmar {count} objetivo(s)"
+        },
+        "Error": {
+          "distance": "{count} objetivo(s) demasiado lejos de los demás objetivos",
+          "sight": "{count} objetivo(s) fuera de la vista",
+          "range": "{count} objetivo(s) fuera de alcance",
+          "count": "{count} objetivo(s) de más"
+        },
+        "Problem": {
+          "distance": "Demasiado lejos de {name} ({distance} {gridUnits})",
+          "sight": "Fuera del área visible.",
+          "range": "Fuera de alcance ({distance} {gridUnits})"
+        }
       }
     },
     "Info": {
@@ -1158,10 +1237,14 @@
         "MigrateWorld": "Migrar mundo",
         "Label": "Operaciones",
         "MigrateWorldHint": "Normalmente, la migración se ejecuta automáticamente, si hay migraciones pertinentes pendientes, cada vez que se realiza una actualización de PF1 y GM inicia sesión por primera vez.<br>Ejecutar la migración manualmente a veces puede resolver problemas, como con documentos importados de fuentes no migradas.",
-        "MigrateModules": "Migrar packs de modulos",
-        "MigrateModulesHint": "En caso de que tenga módulos con compendios que no hayan sido migrados en su extremo para que sean totalmente compatibles con la versión actual.",
-        "UnlockPacks": "Desbloquear compendios para la migración, sino los compendios bloqueados son ignorados.",
-        "Reprocess": "Procesar todos los documentos independientemente de si ya se han migrado."
+        "MigrateModules": "Migrar compendios de módulos",
+        "MigrateModulesHint": "En caso de que tengas módulos con compendios que no se hayan migrado por su parte para ser totalmente compatibles con la versión actual, o si tienes módulos personales que necesitan migración.",
+        "UnlockPacks": "Desbloquear compendios",
+        "Reprocess": "Procesar todos los documentos",
+        "UnlockPacksHint": "Los compendios bloqueados son ignorados en caso contrario.",
+        "ReprocessHint": "Incluye documentos que se considera que ya han sido migrados.",
+        "Legacy": "Convertir IDs antiguos",
+        "LegacyHint": "Esto puede provocar que los ID personalizados se corrompan si son idénticos a los ID antiguos."
       },
       "Button": "Solucionador",
       "Title": "Solución de problemas del sistema Pathfinder 1e",
@@ -1194,7 +1277,7 @@
     "BonusFormula": "Fórmula de bonus",
     "TouchAttackShort": "Toque",
     "TouchAttack": "Ataque de toque",
-    "Offsets": "Compensaciones",
+    "Offsets": "Compensaciones / Ajustes",
     "RollSkill": "Chequeo de habilidad",
     "DisplayInChat": "Mostrar en el chat",
     "CustomVisionRules": {
@@ -1228,7 +1311,7 @@
     "Override": "Anular",
     "Preparation": "Preparación",
     "CastsPerDayUsedFormula": "Fórmula de conjuros diarios",
-    "DCOffsetFormula": "Fórmula de compensación CD",
+    "DCOffsetFormula": "Fórmula de ajuste de CD",
     "BaseTypes": {
       "Label": "Tipos de equipamiento base",
       "Description": "<p>Para las características que funcionan en un tipo específico, como la Soltura con un arma o la competencia específica con un arma (como la competencia con armas exóticas), o cuando el nombre del artículo se desvía de su base.<p>Por ejemplo, la Espada del destino tiene el tipo base de Daga."
@@ -1297,6 +1380,11 @@
         "Recording": "Grabando cache de compendio...",
         "NoCache": "Generación de caché abortada. Nada que grabar.",
         "Complete": "¡Generación de caché del buscador {compendium} completada!"
+      },
+      "Reload": {
+        "Label": "Recargar",
+        "Hint": "Si los documentos listados se han actualizado, el filtro de contenido y la visualización pueden desincronizarse; este botón recargará el contenido para corregir la desincronización.",
+        "Complete": "¡Recarga completa! Reindexadas {count} entradas en {ms} ms."
       }
     },
     "FilterBooleanOperatorHint": "Cambie entre requerir que un elemento coincida con todos los filtros o con uno solo.",
@@ -1962,6 +2050,9 @@
         "combat": {
           "Short": "Combate",
           "Label": "Fin del combate"
+        },
+        "week": {
+          "Label": "Semanas"
         }
       },
       "Turn": {
@@ -1992,7 +2083,7 @@
       "Config": {
         "Scale": {
           "Label": "Progresión",
-          "Hint": "Alto va hasta nivel 9.<br>Intermedio va hasta nivel 6.<br>Bajo va hasta nivel 4."
+          "Hint": "Alta llega hasta el nivel 9 (p. ej., mago, clérigo), media llega hasta el nivel 6 (p. ej., bardo, cazador) y baja llega hasta el nivel 4 (p. ej., paladín, explorador)."
         },
         "EmbeddedNote": "El lanzamiento de conjuros se configura en la pestaña Conjuros cuando ya se ha añadido la clase a un personaje. Esto solo cubre la configuración inicial cuando se añade la clase a un personaje.",
         "AbilitySlots": "Espacios de Conjuros Automáticos",
@@ -2001,7 +2092,8 @@
         "Cantrips": "Posee Trucos/Oraciones",
         "Auto": "Autocalcular Espacios de Conjuro",
         "NoAbilityLimit": {
-          "Label": "Ignorar límite de característica"
+          "Label": "Ignorar límite de característica",
+          "Hint": "La puntuación de característica para lanzar conjuros no limita el nivel máximo de conjuro permitido."
         },
         "SpellPoints": "Usar Puntos de Conjuro",
         "DomainSlots": {
@@ -2009,11 +2101,24 @@
           "Hint": "Número de espacios de conjuros de bonificación que tienen los conjuros de Dominio/Escuela para cada nivel de conjuro."
         },
         "AbilityBonus": {
-          "Label": "Mod. de Característica de Espacios de Conjuros"
+          "Label": "Mod. de Característica de Espacios de Conjuros",
+          "Hint": "Modificador a la puntuación de característica para determinar los espacios de conjuro adicionales derivados de la puntuación de característica."
         },
         "RestrictedSchools": "Escuelas restringidas",
-        "CustomAllLevels": "Bonificador personalizado (Todos los niveles)"
-      }
+        "CustomAllLevels": "Bonificador personalizado (Todos los niveles)",
+        "CLOffsetHint": "Ajuste de nivel de lanzador, utilizado principalmente por lanzadores terciarios como el paladín y el explorador, que modifica únicamente el NL pero no los espacios de conjuro u otras características.",
+        "LimitedCantrips": {
+          "Label": "Oraciones / Trucos limitadas/os",
+          "Hint": "Las oraciones / trucos no se pueden lanzar un número infinito de veces."
+        },
+        "Slots": "Espacios de conjuro",
+        "SlotsPerLevel": "Espacios por nivel",
+        "ClassLevelOffset": {
+          "Label": "Ajuste de nivel de clase",
+          "Hint": "Si tienes una clase de prestigio que altera tu nivel de clase, añádelo aquí (p. ej. @classes.mysticTheurge.level)"
+        }
+      },
+      "ClassLevel": "Nivel de clase"
     },
     "WeaponProperty": {
       "Automatic": "Automática",
@@ -2237,7 +2342,9 @@
       "InvalidTextDrop": "No hay contenido válido en los datos de envío.",
       "InvalidIdentifier": "El identificador \"{id}\" no es válido.",
       "NoActionUse": "¡No se pueden usar artículos sin acciones!",
-      "NoSelfContainment": "No puedes poner un artículo dentro de sí mismo."
+      "NoSelfContainment": "No puedes poner un artículo dentro de sí mismo.",
+      "NoTokenForTargetSelection": "No hay ninguna ficha (token) en la escena actual desde la que medir; no se comprobarán el alcance ni la línea de visión.",
+      "IdentifierTaken": "El identificador \"{id}\" ya existe"
     },
     "Warning": {
       "NoSizeDie": "No se pudo determinar el dado del tamaño apropiado para {formula}, estandarizando la tirada a {fallback}",
@@ -2266,7 +2373,9 @@
       "CannotSelfLink": "No puedes enlazar un elemento a sí mismo.",
       "InvalidFormula": "Fórmula inválida",
       "BrokenChargeLink": "El enlace de carga a \"{resource}\" está roto.",
-      "PartialContainedItemData": "Por favor espere mientras se obtiene la información completa del artículo..."
+      "PartialContainedItemData": "Por favor espere mientras se obtiene la información completa del artículo...",
+      "DuplicateID": "El identificador \"{id}\" se utiliza varias veces",
+      "MissingParentSkill": "No se encontró la habilidad padre \"{id}\" de \"{skill}\""
     },
     "SkillJournalHint": "Arrastra y suelta los diarios o las páginas del diario aquí para enlazarlos.",
     "Language": {
@@ -2518,7 +2627,8 @@
           "average": "Regular",
           "good": "Buena",
           "perfect": "Perfecta"
-        }
+        },
+        "SkillMod": "Modificador de la habilidad Volar"
       }
     },
     "ActorSize": {
@@ -2542,7 +2652,7 @@
     "Splash": "Dispersión",
     "Radius": "Radio",
     "Harmless": "Inofensivo",
-    "LevelOffset": "Niveles de lanzador adicionales",
+    "LevelOffset": "Ajuste de nivel",
     "Dismissable": "Disipable",
     "DismissableMark": "(D)",
     "Infinite": "Infinito",
@@ -2791,8 +2901,8 @@
         "Label": "Ocultar Buffs del Token"
       },
       "CoreEffects": {
-        "Label": "Estados de la ficha (token) por defecto",
-        "Hint": "Muestra solo los Estados de PF1 en las fichas (tokens) (Desactivado) o los íconos base de Foundry también (Activado)"
+        "Label": "Mantener condiciones del núcleo de Foundry",
+        "Hint": "Si se desmarca, solo se muestran las condiciones de PF1 en la selección de efectos de estado de la ficha (token). Si se marca, también se enumeran las condiciones del núcleo de Foundry. No afecta a las condiciones en la ficha de actor."
       },
       "RevisedActionEconomy": {
         "Name": "Economía de acciones revisada",
@@ -2842,7 +2952,11 @@
       "mythic-paths": "Sendas Míticas",
       "buffs": "Buffs comunes",
       "racial-hd": "DG raciales",
-      "rules": "Reglas de Pathfinder 1e"
+      "rules": "Reglas de Pathfinder 1e",
+      "effects": "Efectos de ejemplo",
+      "skills-core": "Habilidades básicas",
+      "skills-background": "Habilidades de trasfondo",
+      "skills-consolidated": "Habilidades consolidadas"
     },
     "MaxRangeNote": "Rango máximo: {distance} {units}",
     "SpellSubschools": {
@@ -2879,11 +2993,11 @@
           "Title": "Mago callejero"
         },
         "RollButtons": {
-          "Content": "Recuerda los iconos <i class='fas fa-dice-d20'></i> y <i class='fas fa-dice'></i>.<br/>Están por toda la hoja de personaje y puedes hacer clic en ellos para tirar salvaciones, ataques, mostrar defensas, etc....",
+          "Content": "Recuerda los iconos <i class='fa-solid fa-dice-d20'></i> y <i class='fa-solid fa-dice'></i>.<br/>Están por toda la hoja de personaje y puedes hacer clic en ellos para tirar salvaciones, ataques, mostrar defensas, etc....",
           "Title": "Botones de tiradas"
         },
         "OtherCommonButtons": {
-          "Content": "Presta atención también a los siguientes botones, ya que todos comparten la misma funcionalidad en los <em>artículos</em> (raza, clase, arma, dote, habilidad de clase...) en toda la hoja de personaje. Si no eres DJ no podrás ver estos iconos en <strong>esta hoja de personaje en concreto</strong>.<br/><ul class='pf1-tour'><li><i class='fas fa-folder-plus'></i> Busca un <em>artículo</em> en el <code>CompendiumBrowser</code>. </li><li><i class='fas fa-edit'></i> Editar un <em>artículo</em>.</li><li><i class='fas fa-trash'></i> Eliminar un <em>artículo</em>. </li><li><i class='fas fa-copy'></i> Clonar el <em>artículo</em>.</li><li><i class='fas fa-plus'></i> Añadir un <em>artículo</em> desde cero.</li></ul>",
+          "Content": "Presta atención también a los siguientes botones, ya que todos comparten la misma funcionalidad en los <em>artículos</em> (raza, clase, arma, dote, habilidad de clase...) en toda la hoja de personaje. Si no eres DJ no podrás ver estos iconos en <strong>esta hoja de personaje en concreto</strong>.<br/><ul class='pf1-tour'><li><i class='fa-solid fa-folder-plus'></i> Busca un <em>artículo</em> en el <code>CompendiumBrowser</code>. </li><li><i class='fa-olids fa-edit'></i> Editar un <em>artículo</em>.</li><li><i class='fa-solid fa-trash'></i> Eliminar un <em>artículo</em>. </li><li><i class='fa-solid fa-copy'></i> Clonar el <em>artículo</em>.</li><li><i class='fa-solid fa-plus'></i> Añadir un <em>artículo</em> desde cero.</li></ul>",
           "Title": "Otros botones comunes"
         },
         "HdCrAndExperience": {
@@ -2900,11 +3014,11 @@
         },
         "BiographyTab": {
           "Title": "Pestaña de biografía",
-          "Content": "Este es un campo de texto libre que puedes usar para escribir la biografía de tu personaje, ventajas, etc.<br/><br/>Lo único que hay que tener en cuenta es que el texto aquí es <strong>visible para todo el mundo con permiso <code>limitado</code></strong>."
+          "Content": "Este es un campo de texto libre que puedes usar para escribir la biografía de tu personaje, ventajas, etc.<br/><br/>Lo único que hay que tener en cuenta es que el texto aquí es <strong>visible para todo el mundo con permiso <em>limitado</em></strong>."
         },
         "SkillsTab": {
           "Title": "Pestaña de habilidades",
-          "Content": "Aquí están todas las habilidades de Pathfinder.<br/>Si pasas el ratón por encima de cualquiera de ellas aparecerá un icono <i class='fas fa-book'></i> que abrirá la entrada del compendio de la habilidad.<br/><br/>Además, puedes añadir habilidades personalizadas haciendo clic en <code><i class='fas fa-plus'></i> Añadir habilidad</code> al final de la lista."
+          "Content": "Aquí están todas las habilidades de Pathfinder.<br/>Si pasas el ratón por encima de cualquiera de ellas aparecerá un icono <i class='fa-solid fa-book'></i> que abrirá la entrada del compendio de la habilidad.<br/><br/>Además, puedes añadir habilidades personalizadas haciendo clic en <code><i class='fa-solid fa-plus'></i> Añadir habilidad</code> al final de la lista."
         },
         "Description": "Un vistazo rápido a cómo es una hoja de personaje en Pathfinder 1e para Foundry y dónde está todo.",
         "GoToBasicMonsters": {
@@ -2930,7 +3044,7 @@
         },
         "Race": {
           "Title": "Raza",
-          "Content": "Aquí se muestra la raza.<br/>Cuando el actor aún no tenga una raza, podrás seleccionar una del <code>CompendiumBrowser</code> haciendo clic en <i class='fas fa-folder-plus'></i> o crear una personalizada haciendo clic en <i class='fas fa-plus'></i>. <br/><br/>Además, puedes editar la raza y añadir las partes que falten (como el +2 de Humano a cualquier puntuación de característica) haciendo clic en <i class='fas fa-edit'></i> o eliminarla haciendo clic en <i class='fas fa-trash'></i>."
+          "Content": "Aquí se muestra la raza.<br/>Cuando el actor aún no tenga una raza, podrás seleccionar una del <code>CompendiumBrowser</code> haciendo clic en <i class='fa-solid fa-folder-plus'></i> o crear una personalizada haciendo clic en <i class='fa-solid fa-plus'></i>. <br/><br/>Además, puedes editar la raza y añadir las partes que falten (como el +2 de Humano a cualquier puntuación de característica) haciendo clic en <i class='fa-solid fa-edit'></i> o eliminarla haciendo clic en <i class='fa-solid fa-trash'></i>."
         },
         "HitPointsAndSpeed": {
           "Title": "Puntos de golpe y velocidad",
@@ -2938,11 +3052,11 @@
         },
         "QuickActionsInSummary": {
           "Title": "Acciones rápidas y tiradas",
-          "Content": "Puedes tirar desde aquí todo lo que tenga el icono <i class='fas fa-dice'></i> haciendo clic en él, así como cualquiera de las acciones rápidas."
+          "Content": "Puedes tirar desde aquí todo lo que tenga el icono <i class='fa-solid fa-dice'></i> haciendo clic en él, así como cualquiera de las acciones rápidas."
         },
         "Classes": {
           "Title": "Clases",
-          "Content": "Al igual que con la raza, puedes hacer clic en <i class='fas fa-folder-plus'></i> para añadir una clase desde el <code>CompendiumBrowser</code>, hacer clic en <i class='fas fa-edit'></i> para editar la clase o eliminarla haciendo clic en <i class='fas fa-trash'></i>. <br/><br/>Cada vez que se añada una clase o se suba de nivel una clase existente, aparecerá un cuadro de diálogo del Asistente para subir de nivel que te ayudará a configurar los cambios.<br/><br/>Además, puedes clonar una clase existente haciendo clic en <i class='fas fa-copy'></i>."
+          "Content": "Al igual que con la raza, puedes hacer clic en <i class='fa-solid fa-folder-plus'></i> para añadir una clase desde el <code>CompendiumBrowser</code>, hacer clic en <i class='fa-solid fa-edit'></i> para editar la clase o eliminarla haciendo clic en <i class='fa-solid fa-trash'></i>. <br/><br/>Cada vez que se añada una clase o se suba de nivel una clase existente, aparecerá un cuadro de diálogo del Asistente para subir de nivel que te ayudará a configurar los cambios.<br/><br/>Además, puedes clonar una clase existente haciendo clic en <i class='fa-solid fa-copy'></i>."
         },
         "AttributesTab": {
           "Title": "Pestaña de atributos",
@@ -2954,15 +3068,15 @@
         },
         "TraitsSection": {
           "Title": "Rasgos",
-          "Content": "Tamaño, Sentidos, Resistencias, Inmunidades... todas las entradas aquí son editables haciendo clic en <i class='fas fa-edit'></i>, escribiendo directamente la entrada o seleccionando de un desplegable.<br/><br/>Los sentidos funcionan automáticamente con el sistema de luces de Foundry excepto aquellos que no son compatibles y están marcados como tales (<code>*</code>)."
+          "Content": "Tamaño, Sentidos, Resistencias, Inmunidades... todas las entradas aquí son editables haciendo clic en <i class='fa-solid fa-edit'></i>, escribiendo directamente la entrada o seleccionando de un desplegable.<br/><br/>Los sentidos funcionan automáticamente con el sistema de luces de Foundry excepto aquellos que no son compatibles y están marcados como tales (<code>*</code>)."
         },
         "ResistancesAndImmunitiesDialog": {
           "Title": "Diálogo Resistencias e inmunidades",
-          "Content": "Siempre que estés a punto de aplicar daño puedes usar <code>Shift+Click</code> para mostrar tus resistencias e inmunidades y reducir el daño de las mismas."
+          "Content": "Siempre que estés a punto de aplicar daño puedes usar <kbd>Shift+Click</kbd> para mostrar tus resistencias e inmunidades y reducir el daño de las mismas."
         },
         "CombatTab": {
           "Title": "Pestaña de combate",
-          "Content": "Aquí encontrarás todos los atajos que puedas necesitar para un encuentro. Como puedes ver, los objetos están agrupados por tipo.<br/><br/>Puedes editar las entradas haciendo clic en <i class='fas fa-edit'></i>, borrarlas haciendo clic en <i class='fas fa-trash'></i> o clonarlas haciendo clic en <i class='fas fa-copy'></i>.<br/>Además, puedes añadir un objeto desde cero haciendo clic en <code><i class='fas fa-plus'></i>Añadir</code>."
+          "Content": "Aquí encontrarás todos los atajos que puedas necesitar para un encuentro. Como puedes ver, los objetos están agrupados por tipo.<br/><br/>Puedes editar las entradas haciendo clic en <i class='fa-solid fa-edit'></i>, borrarlas haciendo clic en <i class='fa-solid fa-trash'></i> o clonarlas haciendo clic en <i class='fa-solid fa-copy'></i>.<br/>Además, puedes añadir un objeto desde cero haciendo clic en <code><i class='fa-solid fa-plus'></i>Añadir</code>."
         },
         "FilterOptions": {
           "Title": "Opciones de filtrado",
@@ -2970,7 +3084,7 @@
         },
         "InventoryTab": {
           "Title": "Pestaña de inventario",
-          "Content": "Aquí podrás ver todos los objetos que tienes en tu inventario.<br/>Al igual que en la <em>pestaña de combate</em> las entradas están agrupadas por tipo.<br/><br/>Puedes añadir objetos desde el <code>CompendiumBrowser</code> haciendo clic en <i class='fas fa-folder-plus'></i>. <br/>También tienes las opciones <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>."
+          "Content": "Aquí podrás ver todos los objetos que tienes en tu inventario.<br/>Al igual que en la <em>pestaña de combate</em> las entradas están agrupadas por tipo.<br/><br/>Puedes añadir objetos desde el <em>Compendium Browser</em> haciendo clic en <i class='fa-solid fa-folder-plus'></i>. <br/>También tienes las opciones <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>."
         },
         "ItemsDetails": {
           "Title": "Detalles y opciones del artículo",
@@ -2978,11 +3092,11 @@
         },
         "FeaturesTab": {
           "Title": "Pestaña de dotes y habilidades de clase",
-          "Content": "Todo lo relacionado con dotes o habilidades otorgadas por clase, dado de raza u otros efectos se puede encontrar aquí. <br/><br/>Como antes, encontrarás el filtro en la parte superior, así como las opciones <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>.<br/><br/>También puedes pasar el ratón por los iconos para obtener información."
+          "Content": "Todo lo relacionado con dotes o habilidades otorgadas por clase, dado de raza u otros efectos se puede encontrar aquí. <br/><br/>Como antes, encontrarás el filtro en la parte superior, así como las opciones <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>.<br/><br/>También puedes pasar el ratón por los iconos para obtener información."
         },
         "Charges": {
           "Title": "Cargas",
-          "Content": "Esta es la cantidad de cargas que tiene un objeto (<strong>no la cantidad de usos restantes</strong>; por ejemplo 4 <em>Imposiciones de manos</em> restantes no significan 4 <em>Canalizar energía positiva</em> restantes). Seguido de la cantidad máxima.<br/><br/>Puedes editar manualmente las cargas escribiendo en la entrada o haciendo clic en <i class='fas fa-edit'></i>.<br/><br/>También puedes editar el coste de las cargas haciendo clic en <i class='fas fa-edit'></i>."
+          "Content": "Esta es la cantidad de cargas que tiene un objeto (<strong>no la cantidad de usos restantes</strong>; por ejemplo 4 <em>Imposiciones de manos</em> restantes no significan 4 <em>Canalizar energía positiva</em> restantes). Seguido de la cantidad máxima.<br/><br/>Puedes editar manualmente las cargas escribiendo en la entrada o haciendo clic en <i class='fa-solid fa-edit'></i>.<br/><br/>También puedes editar el coste de las cargas haciendo clic en <i class='fa-solid fa-edit'></i>."
         },
         "UnlockSkills": {
           "Title": "Desbloquear habilidades para editar",
@@ -2990,11 +3104,11 @@
         },
         "AddSubskill": {
           "Title": "Añadir habilidad secundaria",
-          "Content": "Puedes añadir una habilidad secundaria de una habilidad (como <em>Alquimia</em> para <em>Artesanía</em>) haciendo clic en <i class='fas fa-plus'></i> para la habilidad."
+          "Content": "Puedes añadir una habilidad secundaria de una habilidad (como <em>Alquimia</em> para <em>Artesanía</em>) haciendo clic en <i class='fa-solid fa-plus'></i> para la habilidad."
         },
         "BuffsTab": {
           "Title": "Pestaña potenciadores (buffs) y estados",
-          "Content": "Todos los estados y potenciadores se pueden encontrar aquí.<br/>Una vez añadido un potenciador verás las opciones <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>. También puedes crear uno con las opciones <i class='fas fa-folder-plus'></i> y <i class='fas fa-plus'></i>.<br/><br/>La mayoría de los estados de Pathfinder 1e se muestran arriba, si no puedes buscarlas en el <code>CompendiumBrowser</code>."
+          "Content": "Todos los estados y potenciadores se pueden encontrar aquí.<br/>Una vez añadido un potenciador verás las opciones <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>. También puedes crear uno con las opciones <i class='fa-solid fa-folder-plus'></i> y <i class='fa-solid fa-plus'></i>.<br/><br/>La mayoría de los estados de Pathfinder 1e se muestran arriba, si no puedes buscarlas en el <em>Compendium Browser</em>."
         },
         "ConditionDuration": {
           "Title": "Duración del estado",
@@ -3002,7 +3116,7 @@
         },
         "SpellsTab": {
           "Title": "Pestaña de conjuros",
-          "Content": "Si tu clase es un lanzador o has configurado Aptitudes sortílegas se mostrarán aquí.<br/>Como es habitual puedes encontrar las opciones <i class='fas fa-folder-plus'></i>, <i class='fas fa-plus'></i>, <i class='fas fa-edit'></i>, <i class='fas fa-trash'></i> y <i class='fas fa-copy'></i>."
+          "Content": "Si tu clase es un lanzador o has configurado Aptitudes sortílegas se mostrarán aquí.<br/>Como es habitual puedes encontrar las opciones <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>."
         },
         "SpellbooksTab": {
           "Title": "Libros de Conjuros",
@@ -3018,7 +3132,23 @@
         },
         "SettingsTab": {
           "Title": "Opciones",
-          "Content": "Aquí podrás configurar qué características usar para cálculos específicos (por ejemplo <em>Carisma</em> en lugar de <em>Constitución</em> para Muertos vivientes) así como los libros de conjuros.<br/><br/>Además podrás hacer uso de la <code>Calculadora de Puntos de Compra</code> en cualquier momento, no sólo en la creación del personaje."
+          "Content": "La pestaña de ajustes solo está disponible en modo Edición.<br><br>Allí podrás configurar qué características usar para cálculos específicos (por ejemplo <em>Carisma</em> en lugar de <em>Constitución</em> para no muertos), así como los perfiles de lanzamiento de conjuros.<br><br>Además, puedes hacer uso de la <em>Calculadora de compra por puntos</em> en cualquier momento, no solo durante la creación de personajes."
+        },
+        "ExtraControls": {
+          "Title": "Controles adicionales",
+          "Content": "Se pueden encontrar más funciones a través del menú de controles de la cabecera, como Descansar y Mostrar tarjeta de defensa."
+        },
+        "SheetMode": {
+          "Title": "Modo ficha",
+          "Content": "Las fichas de actor pueden estar en modo <strong>Juego</strong>, <strong>Edición</strong> o <strong>Bloqueado</strong> como puedes ver en este ejemplo.<br><br>Hacer clic aquí cambia el modo si está disponible.<br><br><strong>Juego</strong> se usa para tirar dados y jugar en general.<br><strong>Edición</strong> es para hacer modificaciones que no se esperan con frecuencia durante el juego.<br><strong>Bloqueado</strong> es para actores no editables y su modo no se puede cambiar."
+        },
+        "SpellcastingTab": {
+          "Title": "Perfiles de lanzamiento de conjuros",
+          "Content": "Dependiendo de dónde procedan tus conjuros o de cómo hayas configurado los perfiles de lanzamiento, verás varias pestañas aquí. Puedes alternar entre ellas para interactuar con los conjuros relacionados y gestionarlos."
+        },
+        "SpellcastingConfiguration": {
+          "Title": "Configuración de lanzamiento de conjuros",
+          "Content": "Puedes configurar los perfiles de lanzamiento aquí haciendo clic en el icono <i class='fa-solid fa-cogs'></i> cuando estés en modo <em>Edición</em>. Aquí podrás ajustar las múltiples opciones del perfil.<br><br>Si tu perfil procede de un lanzador del <em>Navegador de compendios</em>, ya estará configurado a excepción de algunos pequeños ajustes (como los conjuros de linaje del Hechicero).<br><br>Los perfiles de lanzamiento de conjuros también se pueden configurar desde la pestaña de ajustes en modo <em>Edición</em>."
         }
       }
     },
@@ -3619,6 +3749,387 @@
         },
         "catchFall": {
           "Label": "Evitar caer/quedar tumbado"
+        },
+        "passThreatened": {
+          "Label": "Moverse a través de una casilla amenzada"
+        },
+        "passThrough": {
+          "Label": "Moverse a través del espacio de un enemigo"
+        },
+        "longJump": {
+          "Label": "Salto de longitud"
+        },
+        "highJump": {
+          "Label": "Salto de altitud"
+        },
+        "deliberateFall": {
+          "Label": "Caer deliberadamente"
+        }
+      },
+      "appraise": {
+        "itemValue": {
+          "Label": "Determinar el valor de un objeto"
+        },
+        "mostValuable": {
+          "Label": "Determinar el objeto más valioso"
+        }
+      },
+      "bluff": {
+        "fool": {
+          "Label": "Enredar a alguien"
+        },
+        "feint": {
+          "Label": "Fintar"
+        },
+        "simpleMessage": {
+          "Label": "Transmitir mensaje secreto (simple)"
+        },
+        "complexMessage": {
+          "Label": "Transmitir mensaje secreto (complejo)"
+        }
+      },
+      "climb": {
+        "fabricateHolds": {
+          "Label": "Fabricar asideros y puntos de apoyo"
+        },
+        "catchFall": {
+          "Label": "Frenar caída propia"
+        },
+        "catchOther": {
+          "Label": "Frenar caída de personaje"
+        }
+      },
+      "diplomacy": {
+        "changeAttitude": {
+          "Label": "Cambiar la actitud inicial"
+        },
+        "makeRequest": {
+          "Label": "Hacer petición"
+        },
+        "gatherKnowledge": {
+          "Label": "Reunir información"
+        }
+      },
+      "disableDevice": {
+        "rig": {
+          "Label": "Amañar"
+        }
+      },
+      "disguise": {
+        "create": {
+          "Label": "Fabricar disfraz"
+        }
+      },
+      "escapeArtist": {
+        "ropes": {
+          "Label": "Cuerdas"
+        },
+        "tightSpace": {
+          "Label": "Pasar por un espacio reducido"
+        },
+        "grappler": {
+          "Label": "Escapar una presa o sujeción"
+        }
+      },
+      "handleAnimal": {
+        "command": {
+          "Label": "Dirigir"
+        },
+        "push": {
+          "Label": "Empujar"
+        },
+        "teachTrick": {
+          "Label": "Enseñar un truco"
+        },
+        "train": {
+          "Label": "Entrenar para un propósito general"
+        },
+        "rearWild": {
+          "Label": "Criar un animal salvaje"
+        }
+      },
+      "heal": {
+        "firstAid": {
+          "Label": "Primeros auxilios"
+        },
+        "longTerm": {
+          "Label": "Cuidados prolongados"
+        },
+        "spikes": {
+          "Label": "Tratar heridas de abrojos o espinas"
+        },
+        "deadly": {
+          "Label": "Tratar heridas mortales"
+        },
+        "poison": {
+          "Label": "Tratar veneno"
+        },
+        "disease": {
+          "Label": "Tratar enfermedad"
+        }
+      },
+      "intimidate": {
+        "force": {
+          "Label": "Obligar a actuar de forma amistosa"
+        },
+        "demoralize": {
+          "Label": "Desmoralizar"
+        }
+      },
+      "knowledge.arcana": {
+        "identifyAura": {
+          "Label": "Identificar un aura"
+        },
+        "identifySpell": {
+          "Label": "Identificar un efecto de conjuro que esté funcionando"
+        },
+        "material": {
+          "Label": "Identificar materiales fabricados mediante magia"
+        },
+        "identifyTargeted": {
+          "Label": "Identificar un conjuro que te tenga como objetivo"
+        },
+        "spellMaterial": {
+          "Label": "Identificar los conjuros lanzados utilizando un componente material"
+        }
+      },
+      "knowledge.dungeoneering": {
+        "hazard": {
+          "Label": "Identificar peligros subterráneos"
+        },
+        "material": {
+          "Label": "Identificar mineral, piedra, o metal"
+        },
+        "slope": {
+          "Label": "Determinar pendiente"
+        },
+        "depth": {
+          "Label": "Determinar la profundidad bajo tierra"
+        }
+      },
+      "knowledge.engineering": {
+        "hazard": {
+          "Label": "Identificar construcciones en mal estado"
+        },
+        "style": {
+          "Label": "Determinar el estilo o la edad de una estructura"
+        },
+        "weakness": {
+          "Label": "Determinar las debilidades de una estructura"
+        }
+      },
+      "knowledge.geography": {
+        "ethnicity": {
+          "Label": "Identificar la raza o el acento de una criatura"
+        },
+        "region": {
+          "Label": "Reconocer los rasgos del terreno"
+        },
+        "nearest": {
+          "Label": "Saber dónde está la comunidad más cercana o un lugar de interés"
+        }
+      },
+      "knowledge.history": {
+        "date": {
+          "Label": "Determinar la fecha aproximada de un acontecimiento específico"
+        }
+      },
+      "knowledge.local": {
+        "localKnowledge": {
+          "Label": "Conocer leyes locales, dirigentes, y sitios populares"
+        },
+        "commonRumor": {
+          "Label": "Conocer un rumor común o una tradición local"
+        },
+        "secret": {
+          "Label": "Conocer organizaciones, dirigentes, y lugares ocultos"
+        }
+      },
+      "knowledge.nature": {
+        "hazard": {
+          "Label": "Identificar peligro natural"
+        }
+      },
+      "knowledge.nobility": {
+        "rulers": {
+          "Label": "Conocer dirigentes actuales y sus símbolos"
+        },
+        "etiquette": {
+          "Label": "Estar al corriente de la etiqueta adecuada"
+        },
+        "succession": {
+          "Label": "Conocer la línea sucesoria"
+        }
+      },
+      "knowledge.planes": {
+        "identifyCurrent": {
+          "Label": "Reconocer el Plano en el que se está"
+        },
+        "creatureOrigin": {
+          "Label": "Identificar el origen planario de una criatura"
+        }
+      },
+      "linguistics": {
+        "decipher": {
+          "Label": "Descifrar un mensaje"
+        },
+        "createForgery": {
+          "Label": "Crear una falsificación"
+        },
+        "detectForgery": {
+          "Label": "Detectar una falsificación"
+        }
+      },
+      "perception": {
+        "search": {
+          "Label": "Buscar"
+        },
+        "tastePotion": {
+          "Label": "Identificar una poción a través del gusto"
+        }
+      },
+      "perform": {
+        "earnIncome": {
+          "Label": "Ganar dinero"
+        }
+      },
+      "profession": {
+        "earnIncome": {
+          "Label": "Ganar dinero"
+        },
+        "answerBasic": {
+          "Label": "Responder una pregunta básica"
+        },
+        "answerComplex": {
+          "Label": "Responder una pregunta compleja"
+        }
+      },
+      "ride": {
+        "kneeGuiding": {
+          "Label": "Guiar con las rodillas"
+        },
+        "staySaddle": {
+          "Label": "Mantenerse en la silla"
+        },
+        "attack": {
+          "Label": "Luchar desde una montura entrenada en combate"
+        },
+        "cover": {
+          "Label": "Cubrirse"
+        },
+        "softFall": {
+          "Label": "Caer en blando"
+        },
+        "leap": {
+          "Label": "Saltar"
+        },
+        "spurMount": {
+          "Label": "Espolear la montura"
+        },
+        "battleControl": {
+          "Label": "Controlar la montura en batalla"
+        },
+        "fastMount": {
+          "Label": "Montar o desmontar rápidamente"
+        }
+      },
+      "senseMotive": {
+        "hunch": {
+          "Label": "Intuir"
+        },
+        "senseEnchantment": {
+          "Label": "Notar encantamiento"
+        },
+        "discernMessage": {
+          "Label": "Discernir mensaje secreto"
+        }
+      },
+      "sleightOfHand": {
+        "palmObject": {
+          "Label": "Escamotear objeto del tamaño de una moneda"
+        },
+        "hideObject": {
+          "Label": "Ocultar en tu cuerpo un pequeño objeto"
+        },
+        "steal": {
+          "Label": "Quitarle a una persona un objeto pequeño"
+        },
+        "entertain": {
+          "Label": "Entretener a una audiencia"
+        }
+      },
+      "spellcraft": {
+        "identifySpell": {
+          "Label": "Identificar un conjuro siendo lanzado"
+        },
+        "learnSpell": {
+          "Label": "Aprender un conjuro"
+        },
+        "prepareBorrowed": {
+          "Label": "Preparar un conjuro de un libro de conjuros prestado"
+        },
+        "identifyProperties": {
+          "Label": "Identificar las propiedades de un objeto mágico"
+        },
+        "decipherScroll": {
+          "Label": "Descifrar un pergamino"
+        },
+        "craft": {
+          "Label": "Crear un objeto mágico"
+        }
+      },
+      "stealth": {
+        "sniping": {
+          "Label": "Francotirador"
+        },
+        "diversion": {
+          "Label": "Crear una distracción para ocultarse"
+        }
+      },
+      "survival": {
+        "subsist": {
+          "Label": "Desenvolverse en las tierras salvajes"
+        },
+        "resistWeather": {
+          "Label": "Obtener un bonificador a las salvaciones de Fortaleza contra clima severo"
+        },
+        "wayfind": {
+          "Label": "Evitar perderse"
+        },
+        "avoidHazard": {
+          "Label": "Evitar peligros naturales"
+        },
+        "predictWeather": {
+          "Label": "Predecir el tiempo"
+        },
+        "track": {
+          "Label": "Seguir rastros"
+        }
+      },
+      "useMagicDevice": {
+        "activateBlindly": {
+          "Label": "Activar a ciegas"
+        },
+        "decipherSpell": {
+          "Label": "Descifrar un conjuro escrito"
+        },
+        "useScroll": {
+          "Label": "Utilizar un pergamino"
+        },
+        "useTrigger": {
+          "Label": "Usar un objeto desencadenante de conjuros"
+        },
+        "emulateClass": {
+          "Label": "Emular un rasgo de clase"
+        },
+        "emulateAbility": {
+          "Label": "Emular una puntuación de característica"
+        },
+        "emulateRace": {
+          "Label": "Emular una raza"
+        },
+        "emulateAlignment": {
+          "Label": "Emular un alineamiento"
         }
       }
     },
@@ -3672,11 +4183,11 @@
     },
     "Filter": {
       "component": {
-        "verbal": "Filtrar excluyendo componente verbal.",
-        "somatic": "Filtrar excluyendo componente somático.",
-        "material": "Filtrar excluyendo componente material.",
-        "emotion": "Filtrar excluyendo componente de emoción.",
-        "thought": "Filtrar excluyendo el componente de pensamiento."
+        "verbal": "Excluir conjuros con componente verbal.",
+        "somatic": "Excluir conjuros con componente somático.",
+        "material": "Excluir conjuros con componente material.",
+        "emotion": "Excluir conjuros con componente de emoción.",
+        "thought": "Excluir conjuros con componente de pensamiento."
       },
       "Empty": "Filtra las secciones vacías.",
       "Prepared": "Filtrar a los no preparados.",
@@ -3703,7 +4214,7 @@
       "footer": {
         "Hint": "Notas que solo se reflejan en la parte inferior de los mensajes del chat.",
         "one": "Nota a pie de página",
-        "many": "Notas al pie"
+        "many": "Notas al pie de página"
       },
       "Delete": {
         "Title": "Borrar nota de la tarjeta",
@@ -3790,7 +4301,7 @@
       "BGRanks": "Rangos de Habilidades de TF",
       "Rank": {
         "one": "Rango",
-        "many": "Rangos de Habilidades",
+        "many": "Rangos",
         "BonusFormula": "Fórmula de Rangos Adicionales",
         "Used": "Usados"
       },
@@ -3806,7 +4317,36 @@
       "RT": {
         "Label": "Requiere Entrenamiento",
         "Abbr": "RE"
-      }
+      },
+      "FullIdentifier": "Identificador completo",
+      "Sets": {
+        "Label": "Conjuntos",
+        "adventure": "Aventura",
+        "background": "Trasfondo"
+      },
+      "NoSets": "¡Debe seleccionar al menos un conjunto!",
+      "Subskills": "Habilidades secundarias",
+      "SubskillsHint": "Permite que la habilidad tenga habilidades secundarias.",
+      "SubskillLabel": "{grouping} ({skill})",
+      "Background": "Habilidad de trasfondo",
+      "IdentifierHint": "Identificador único, como per o política.",
+      "Grouping": "Agrupación",
+      "GroupingHint": "Identificador de la agrupación de habilidades.",
+      "GroupingMissing": "No se ha encontrado la habilidad de agrupación.",
+      "Reference": "Referencia",
+      "ReferenceHint": "No hay ningún diario vinculado. Arrastra y suelta uno aquí para vincularlo.",
+      "RemoveReference": "Borrar referencia",
+      "NoneFound": "¡No se han encontrado habilidades!",
+      "Preset": "Preajuste de habilidad",
+      "Defaults": {
+        "Init": "Inicializar conjunto de habilidades por defecto",
+        "Reset": {
+          "Title": "¿Restaurar conjunto de habilidades?",
+          "Confirm": "Esta acción eliminará las habilidades existentes como parte de la inicialización del conjunto por defecto.<p>¿Seguro que quieres continuar?"
+        }
+      },
+      "AddSub": "Añadir habilidad secundaria",
+      "AllSubskills": "{grouping} (Todo)"
     },
     "Skills": {
       "acr": "Acrobacias",
@@ -3869,7 +4409,8 @@
         "Edit": "Editar una llamada de Script"
       },
       "one": "Llamada de Script",
-      "many": "Llamadas de Script"
+      "many": "Llamadas de Script",
+      "NoScripts": "Sin scripts."
     },
     "ScriptCalls": {
       "use": {
@@ -4077,6 +4618,9 @@
       },
       "Spellbook": {
         "Verb": "Crear libro de conjuros"
+      },
+      "spellcasting": {
+        "Verb": "Crear perfil de lanzamiento de conjuros"
       }
     },
     "Delete": {
@@ -4216,7 +4760,7 @@
       "Label": "Nivel de Lanzador",
       "Abbr": "NL",
       "Check": "Prueba de Lanzador",
-      "Offset": "Niveles de Lanzador Adicionales",
+      "Offset": "Ajuste de nivel de lanzador",
       "Bonus": "Fórmula del Bonus al Nivel de Lanzador"
     },
     "SpellRange": {
@@ -4328,7 +4872,8 @@
       "Max": "Puntos de Conjuro Máximos",
       "MaxFormula": "Fórmula para el Máximo",
       "Cost": "Coste de Puntos de Conjuro",
-      "Restore": "Recuperado al Descansar"
+      "Restore": "Recuperado al Descansar",
+      "RestoreHint": "Los puntos de conjuro se establecen al valor al que se resuelve esta fórmula."
     },
     "Rest": {
       "Verb": "Descansar",
@@ -4389,13 +4934,14 @@
     },
     "CR": {
       "Abbr": "VD",
-      "Offset": "Valor de Desafío Adicional"
+      "Offset": "Ajuste de Valor de Desafío"
     },
     "Mac": {
       "Label": "Máximo"
     },
     "Max": {
-      "Short": "Máx."
+      "Short": "Máx.",
+      "Label": "Máximo"
     },
     "XP": {
       "Value": "{value} PX",
@@ -4417,7 +4963,7 @@
     },
     "Initiative": {
       "Label": "Iniciativa",
-      "Offset": "Iniciativa Adicional"
+      "Offset": "Ajuste de Iniciativa"
     },
     "Held": {
       "Label": "Sujeto",
@@ -4515,7 +5061,24 @@
     "NoNotes": "Sin notas.",
     "PerPound": "Por libra",
     "TimewornDepleted": "Gastado por el tiempo (Agotado)",
-    "Adept": "Adepto"
+    "Adept": "Adepto",
+    "AuxSkills": {
+      "perform": {
+        "oratory": "Oratoria",
+        "percussion": "Percusión",
+        "sing": "Canto",
+        "string": "Instrumentos de cuerda",
+        "wind": "Instrumentos de viento"
+      }
+    },
+    "ActiveEffect": {
+      "NoEffects": "Sin Efectos Activos (AE).",
+      "Unsupported": "El uso de Efectos Activos (AE) NO está soportado; úsalos bajo tu propio riesgo.",
+      "Delete": {
+        "Title": "¿Borrar Efectivo Activo (AE): {name}?",
+        "Prompt": "¿Estás seguro de querer borrar este Efecto de {item}?"
+      }
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Visión en la Penumbra",
@@ -4549,7 +5112,9 @@
       "race": "Raza",
       "implant": "Implante",
       "container": "Contenedor, Mochila, Kit, etc.",
-      "ammo": "Munición"
+      "ammo": "Munición",
+      "spellcasting": "Perfil de lanzamiento de conjuros",
+      "skill": "Habilidad"
     },
     "HINTS": {
       "Actor": {
@@ -4564,6 +5129,9 @@
         "implant": "Cibertecnología",
         "loot": "Cosas misceláneas; tesoro, mercancías, equipo, comida, herramientas, etc."
       }
+    },
+    "ActiveEffect": {
+      "buff": "Seguimiento de mejoras (buffs)"
     }
   },
   "EFFECT": {
