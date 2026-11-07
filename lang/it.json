@@ -3940,7 +3940,7 @@
       "BGRanks": "Gradi di Abilità per Background",
       "Rank": {
         "one": "Grado",
-        "many": "Gradi di Abilità",
+        "many": "Gradi",
         "BonusFormula": "Formula per Gradi Bonus",
         "Used": "Utilizzati"
       },
@@ -3956,7 +3956,10 @@
       "Types": {
         "adventure": "Avventura",
         "background": "Background"
-      }
+      },
+      "ReferenceHint": "Nessun diario collegato. Trascinalo qui per collegarlo.",
+      "RemoveReference": "Rimuovi riferimento",
+      "NoneFound": "Nessuna abilità trovata!"
     },
     "Skills": {
       "acr": "Acrobazia",
@@ -4661,7 +4664,13 @@
     "NotSpecified": "Non specificato",
     "NoNotes": "Nessuna nota.",
     "PerPound": "Per libbra",
-    "TimewornDepleted": "Consumato dal tempo (Esaurito)"
+    "TimewornDepleted": "Consumato dal tempo (Esaurito)",
+    "AuxSkills": {
+      "perform": {
+        "oratory": "Oratoria",
+        "sing": "Cantare"
+      }
+    }
   },
   "TOKEN": {
     "VisionLowLight": "Visione Crepuscolare",
