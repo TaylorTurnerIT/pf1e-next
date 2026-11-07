@@ -97,7 +97,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
    * Script configuration
    */
-  #config = { type: undefined, skipDialog: false, generic: false };
+  #config = { type: undefined, skipDialog: false, actor: "origin" };
 
   /**
    * @override
@@ -142,8 +142,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       closeOnSubmit: false,
     },
     position: {
-      width: 520,
-      height: 380,
+      width: 500,
     },
     actions: {
       create: this._onCreate,
@@ -247,22 +246,29 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Disable options that are impossible
     if (document) {
-      if (!("displayCard" in document)) macroTypeOptions.card = false;
-      if (!("setActive" in document)) macroTypeOptions.toggle = false;
+      if (typeof document.system.displayCard !== "function") macroTypeOptions.card = false;
+      if (typeof document.system.setActive !== "function") macroTypeOptions.toggle = false;
       if (!document.hasAction && !isAction) macroTypeOptions.use = false;
     }
 
     context.options = macroTypeOptions;
+    context.config = this.#config;
 
-    context.choices = { scriptTypes: {} };
+    context.choices = {
+      scriptTypes: {},
+      actor: {
+        origin: "PF1.Application.MacroWizard.Options.OriginActor",
+        generic: "PF1.Application.MacroWizard.Options.AnyActor",
+        selected: "PF1.Application.MacroWizard.Options.SelectedTokens",
+      },
+    };
+
     for (const key of Object.keys(macroTypes)) {
       if (macroTypeOptions[key] === false) continue;
       context.choices.scriptTypes[key] = _loc(`PF1.Application.MacroWizard.Type.${key}`);
     }
 
     context.hasTypeChoices = !foundry.utils.isEmpty(context.choices.scriptTypes);
-
-    context.config = this.#config;
 
     // Ensure script type is valid
     if (!context.config.type) {
@@ -286,10 +292,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     context.disabled = {
       skipDialog: context.isActor ? !actorOptions.skip : !["use"].includes(context.config.type),
-      selected: !context.config.generic,
     };
-
-    if (!context.config.generic) context.config.selected = false;
 
     const fields = foundry.data.fields;
     context.fields = {
@@ -418,24 +421,29 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const baseVar = this.document.documentName.toLowerCase();
 
-    // Applicable to any actor
-    if (config.generic) {
-      let typeGet = `.${document.type}`;
-      if (!/^[a-z]+$/i.test(document.type)) typeGet = `[${document.type}]`;
-      script.push(`const ${baseVar} = actor.itemTypes${typeGet}.getName(${this._getSafeString(document.name)});`, "");
-    }
-    // Selected actors
-    else {
-      const actor = document.actor;
-      const item = document instanceof Item ? document : document.item;
-      const action = document instanceof pf1.models.components.Action ? document : null;
+    switch (config.actor) {
+      // Applicable to any actor
+      case "generic":
+      case "selected": {
+        let typeGet = `.${document.type}`;
+        if (!/^[a-z]+$/i.test(document.type)) typeGet = `[${document.type}]`;
+        script.push(`const ${baseVar} = actor.itemTypes${typeGet}.getName(${this._getSafeString(document.name)});`, "");
+        break;
+      }
+      // Origin actor
+      case "origin": {
+        const actor = document.actor;
+        const item = document instanceof Item ? document : document.item;
+        const action = document instanceof pf1.models.components.Action ? document : null;
 
-      if (actor) script.push(`// Actor: ${actor.name} [${actor.id}]`);
-      if (item) script.push(`// Item: ${item.name} [${item.id}]`);
-      if (action) script.push(`// Action: ${action.name} [${action.id}]`);
-      if (actor || item || action) script.push("");
+        if (actor) script.push(`// Actor: ${actor.name} [${actor.id}]`);
+        if (item) script.push(`// Item: ${item.name} [${item.id}]`);
+        if (action) script.push(`// Action: ${action.name} [${action.id}]`);
+        if (actor || item || action) script.push("");
 
-      script.push(`const ${baseVar} = await fromUuid("${document.uuid}");`, "");
+        script.push(`const ${baseVar} = await fromUuid("${document.uuid}");`, "");
+        break;
+      }
     }
 
     // TODO: Make the output handling prettier
@@ -452,10 +460,13 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     switch (config.type) {
       case "use":
         generateOptionsString({ skip: true });
-        script.push(`${baseVar}.use(${params.join(", ")});`);
+        script.push(`${baseVar}.system.use(${params.join(", ")});`);
         break;
       case "toggle":
-        script.push(`${baseVar}.setActive(!${baseVar}.activeState);`);
+        script.push(
+          `const currentState = ${baseVar}.system.activeState ?? ${baseVar}.system.isActive;`,
+          `${baseVar}.system.setActive(!currentState);`,
+        );
         break;
       case "card":
         script.push(`${baseVar}.system.displayCard();`);
@@ -478,7 +489,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const baseVar = this.document.documentName.toLowerCase();
 
-    if (!config.generic) {
+    if (this.#config.actor === "origin") {
       if (document instanceof Actor) {
         script.push(`// Actor: ${document.name} [${document.id}]`, "");
       }
@@ -569,8 +580,8 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   _generalizeScript(script) {
-    // Wrap macro targeting selected actors
-    if (!this.#config.selected) return;
+    // Wrap macro for selected actors
+    if (this.#config.actor !== "selected") return;
 
     // Indent
     for (let i = 0; i < script.length; i++) {
@@ -610,10 +621,9 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         case "skill": {
           const { skill: skillId } = this.options.dropData;
           const skillInfo = doc.getSkillInfo(skillId);
-          let name = _loc("PF1.Application.MacroWizard.Name.skill", {
+          const name = _loc("PF1.Application.MacroWizard.Name.skill", {
             skill: skillInfo?.fullName || _loc("PF1.Unknown"),
           });
-          if (!this.#config.generic) name += ` (${doc.name})`;
           return name;
         }
         case "cl": {

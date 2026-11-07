@@ -2939,8 +2939,9 @@
         },
         "Options": {
           "SkipDialog": "Skip Dialog",
-          "AnyActor": "Generic (any actor)",
-          "SelectedTokens": "All Selected"
+          "OriginActor": "Origin",
+          "AnyActor": "Selected or Configured",
+          "SelectedTokens": "All Selected Tokens"
         }
       },
       "Changelog": {
