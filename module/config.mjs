@@ -3338,7 +3338,7 @@ export const buffTargets = /** @type {const} */ ({
   },
   vehicleSave: { internal: true, sort: 144_000 },
   // Misc
-  cmb: { label: "PF1.CMB.Label", category: "combatManeuver", sort: 150_000, types: { ...baseTypeFilters() } },
+  cmb: { label: "PF1.CMB.Label", category: "combatManeuver", deferred: true, sort: 150_000, types: { ...baseTypeFilters() } },
   cmd: { label: "PF1.CMD.Label", category: "combatManeuver", sort: 151_000, types: { exclude: ["haste"] } },
   ffcmd: { label: "PF1.CMD.FF.Label", category: "combatManeuver", sort: 152_000, types: { exclude: ["haste"] } },
   init: { label: "PF1.Initiative.Label", category: "misc", sort: 160_000, types: { ...baseTypeFilters() } }, // TODO: Should be deferred
@@ -3400,6 +3400,8 @@ export const buffTargets = /** @type {const} */ ({
   sensesc: { label: "PF1.Sense.scent", category: "senses", sort: 250_600, types: { ...baseTypeFilters() } },
   sensetr: { label: "PF1.Sense.trueseeing", category: "senses", sort: 250_700, types: { ...baseTypeFilters() } },
   senseths: { label: "PF1.Sense.thoughtsense", category: "senses", sort: 250_800, types: { ...baseTypeFilters() } },
+  skillAction: { internal: true, sort: 300_000, deferred: true, types: { ...baseTypeFilters() } },
+  abilityAction: { internal: true, sort: 300_000, deferred: true, types: { ...baseTypeFilters() } },
 });
 
 /**
