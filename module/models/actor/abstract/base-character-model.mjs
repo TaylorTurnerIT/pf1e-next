@@ -3433,8 +3433,7 @@ export class BaseCharacterModel extends BaseActorModel {
       for (const skill of actor.itemTypes.skill) {
         const id = skill.system.fullIdentifier;
 
-        let label = skill.system.fullName;
-        if (skill.system.subskills) label = _loc("PF1.Skill.AllSubskills", { grouping: label });
+        const label = skill.system.fullName;
         targets[`skill.${id}`] = { label, category: "skill", valid: true };
         _addSkillActionTargets(id, skill.system.fullName, targets);
       }
@@ -3444,9 +3443,7 @@ export class BaseCharacterModel extends BaseActorModel {
         if (!import.meta.env.DEV) {
           if (extra && options.extra !== true) continue;
         }
-        let label = fullName;
-        if (subskills) label = _loc("PF1.Skill.AllSubskills", { grouping: label });
-        targets[`skill.${id}`] = { label, category: "skill", valid: true, extra };
+        targets[`skill.${id}`] = { label: fullName, category: "skill", valid: true, extra };
         _addSkillActionTargets(id, fullName, targets);
       }
     }

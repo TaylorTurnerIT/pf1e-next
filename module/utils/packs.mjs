@@ -187,6 +187,9 @@ export async function generateSkillCache() {
       const grouping = skills[skill.grouping]?.label ?? skill.grouping;
       skill.fullName = _loc("PF1.Skill.SubskillLabel", { grouping, skill: skill.label });
     }
+    else if (skill.subskills) {
+      skill.fullName = _loc("PF1.Skill.AllSubskills", { grouping: skill.label });
+    }
     else {
       skill.fullName = skill.label;
     }

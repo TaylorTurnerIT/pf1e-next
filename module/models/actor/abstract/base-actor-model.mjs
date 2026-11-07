@@ -174,6 +174,7 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
    * @category Extension API
    * @param {Reccord<string, pf1.models.components.ChangeTarget>} targets
    * @param {object} [options]
+   * @param {pf1.documents.ActorPF} [options.actor]
    */
   static getChangeTargetOptions(targets, options) {}
 
