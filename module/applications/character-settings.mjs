@@ -22,6 +22,7 @@ export class CharacterSettingsPF extends foundry.applications.api.HandlebarsAppl
       closeOnSubmit: false,
     },
     position: {
+      width: 640,
       height: "auto",
     },
     actions: {
