@@ -191,8 +191,8 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     const details = this.ability ? actor.getSourceDetails(`system.abilities.${this.ability}.mod`) : null;
     if (details) {
       for (const { value, name } of details) {
-      // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
-      // parts.push(`${value}[${name}]`);
+        // TODO: Ability modifier should be restored so these can be set to correctly modify the roll
+        // parts.push(`${value}[${name}]`);
         genericNotes.push({ text: `${value} ${name}` });
       }
     }
@@ -280,6 +280,9 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
         || targets.includes(`system.skills.${mainSkill}.actions.${actionId}`)
       );
     });
+
+    Hooks.callAll("pf1.roll.skill.changes", actor, fid, rollOptions, validChanges);
+
     const changes = getHighestChanges(validChanges);
 
     // Add changes

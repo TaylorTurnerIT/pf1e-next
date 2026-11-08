@@ -562,18 +562,37 @@ export type Events = {
   /* ----- Rolls ----- */
 
   /**
-   * A hook event fired by the system when an {@link ActorPF} rolls a skill.
+   * A hook event fired by the system when an {@link ActorPF} is preparing to roll a skill.
    *
    * Formerly: `pf1PreActorRollSkill`
    *
-   * @remarks Called by {@link Hooks.call}
+   * @remarks Called by {@link Hooks.call} before the skill roll dialog is shown.
    * @group Actor Rolls
    * @param actor - The actor rolling a skill
    * @param skill - The ID of the skill being rolled
-   * @param options - Additional options for the roll
+   * @param options - Initial options for the roll
    * @returns Explicitly return `false` to prevent the actor from rolling the skill.
    */
   "pf1.roll.skill.configure": (actor: pf1.documents.ActorPF, skill: string, options: pf1.dice.D20RollOptions) => boolean;
+
+  /**
+   * A hook event fired by the system after a skill roll's dialog choices have been resolved.
+   *
+   * This hook fires before skill changes are reduced to the highest bonus of each type.
+   *
+   * @remarks Called by {@link Hooks.callAll}
+   * @group Actor Rolls
+   * @param actor - The actor rolling a skill
+   * @param skill - The ID of the skill being rolled
+   * @param options - Roll options, including `formData` when a dialog was used
+   * @param changes - The {@link pf1.models.components.Change Change}s applicable to this skill before reduction
+   */
+  "pf1.roll.skill.changes": (
+    actor: pf1.documents.ActorPF,
+    skill: string,
+    options: pf1.dice.D20RollOptions,
+    changes: Change[],
+  ) => void;
 
   /**
    * A hook event fired by the system after an {@link pf1.documents.ActorPF} rolled a skill.
