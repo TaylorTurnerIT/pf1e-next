@@ -50,8 +50,8 @@ export function getSkillId(identifier, { warn = true, path = false } = {}) {
     foundry.utils.logCompatibilityWarning(
       `Skill ID "${identifier}" is deprecated in favor of "${nid}"`,
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+2",
+        since: "PF1 v12",
+        until: "PF1 v14",
       },
     );
   }

@@ -491,7 +491,7 @@ export function simplifyRange(range, type = "ft") {
 /**
  * Converts what the world is using as a measurement unit to feet.
  *
- * @deprecated - Use {@link pf1.utils.getStandardDistance()} instead. To be removed with PF1 vNEXT+1.
+ * @deprecated - Use {@link pf1.utils.getStandardDistance()} instead. To be removed with PF1 v13.
  * @category Deprecated
  * @param {number} value - The value (in the world's measurement unit) to convert back.
  * @param {"ft" | "mi" | "in"} type - The target type to convert back to. Either 'ft' (feet, default),
@@ -503,8 +503,8 @@ export const convertDistanceBack = (value, type = "ft") => {
   foundry.utils.logCompatibilityWarning(
     "pf1.utils.convertDistanceBack() is deprecated in favor of pf1.utils.getStandardDistance()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
 
@@ -778,7 +778,7 @@ export async function openJournal(uuid, options = {}) {
 /**
  * A simple binary search to be used on sorted arrays
  *
- * @deprecated - With no replacement. To be removed with PF1 vNEXT+1 alongside {@link findInCompendia}.
+ * @deprecated - With no replacement. To be removed with PF1 v13 alongside {@link findInCompendia}.
  * @internal
  * @category Deprecated
  * @template T
@@ -844,7 +844,7 @@ function uniquePermutations(perm) {
  * Searches through compendia quickly using the system generated index caches.
  * Exact matches excluding punctuation and case are prioritized before searching word order permutations.
  *
- * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
+ * @deprecated - With no replacement. To be removed with PF1 v13.
  * @category Deprecated
  * @param {string} searchTerm - The name of the Document being searched for
  * @param {object} [options] - Provides a filter to limit search to specific packs or Document types
@@ -856,8 +856,8 @@ function uniquePermutations(perm) {
  */
 export const findInCompendia = (searchTerm, { packs = [], type, docType, disabled = false } = {}) => {
   foundry.utils.logCompatibilityWarning("pf1.utils.findInCompendia() is deprecated with no replacement", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
 
   if (packs?.length) packs = packs.flatMap((o) => game.packs.get(o) ?? []);
@@ -921,7 +921,7 @@ export const findInCompendia = (searchTerm, { packs = [], type, docType, disable
  * Variant of enrichHTML()
  *
  * @see {@link pf1.ux.TextEditorPF1}
- * @deprecated - Use TextEditor with evaluate:false option instead. To be removed with PF1 vNEXT+1.
+ * @deprecated - Use TextEditor with evaluate:false option instead. To be removed with PF1 v13.
  * @category Deprecated
  * @param {string} content
  * @param {object} options
@@ -931,8 +931,8 @@ export async function enrichHTMLUnrolled(content, options = {}) {
   foundry.utils.logCompatibilityWarning(
     "pf1.utils.enrichHTMLUnrolled() is deprecated in favor of regular TextEditor with evaluate:false set in options.",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
   options.evaluate = false;
@@ -1206,7 +1206,7 @@ export function* getActors({
  *
  * Each alignment is either 0 or 1, except for neutral which can reach 2 for true neutral.
  *
- * @deprecated - Use {@link pf1.utils.Alignment.parse} instead. To be removed with PF1 vNEXT+1.
+ * @deprecated - Use {@link pf1.utils.Alignment.parse} instead. To be removed with PF1 v13.
  * @category Deprecated
  * @param {string} align - Alignment string.
  * @returns {{lawful:number, evil:number, chaotic:number, good:number, neutral:number}}
@@ -1216,8 +1216,8 @@ export function parseAlignment(align) {
   foundry.utils.logCompatibilityWarning(
     "You are accessing pf1.utils.parseAlignment, which is now namespaced under pf1.utils.Alignment.parse",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
   return pf1.utils.Alignment.parse(align);

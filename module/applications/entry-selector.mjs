@@ -3,7 +3,7 @@ import { AbstractListSelector } from "@app/abstract-list-selector.mjs";
 /**
  * An application that allows the user to configure change flags on an item
  *
- * @deprecated - in favor of {@link pf1.applications.SetEditor} and {@link pf1.applications.MapEditor}. To be removed with PF1 vNEXT+1.
+ * @deprecated - in favor of {@link pf1.applications.SetEditor} and {@link pf1.applications.MapEditor}. To be removed with PF1 v13.
  * @category Deprecated
  */
 export class EntrySelector extends AbstractListSelector {
@@ -38,8 +38,8 @@ export class EntrySelector extends AbstractListSelector {
     foundry.utils.logCompatibilityWarning(
       "pf1.applications.EntrySelector is deprecated in favor of pf1.applications.SetEditor and pf1.applications.MapEditor",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 

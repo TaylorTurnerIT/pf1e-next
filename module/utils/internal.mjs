@@ -613,8 +613,8 @@ export function callOldHook(hookId, newHookId, cancelable, ...args) {
   if (!Hooks.events[hookId]?.length) return;
 
   foundry.utils.logCompatibilityWarning(`Hook "${hookId}" is deprecated in favor of "${newHookId}`, {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
     once: true,
   });
 

@@ -748,8 +748,8 @@ export function showAttackReach(token, action) {
   foundry.utils.logCompatibilityWarning(
     "pf1.canvas.attackReach.showAttackReach() is deprecated in favor of pf1.canvas.attackReach.render()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
   render(token, action);
@@ -789,7 +789,7 @@ export function clear() {
 /**
  * Clear attack reach highlight
  *
- * @deprecated - In favor of {@link pf1.canvas.attackReach.clear()}. To be removed with PF1 vNEXT+1.
+ * @deprecated - In favor of {@link pf1.canvas.attackReach.clear()}. To be removed with PF1 v13.
  * @category Deprecated
  * @returns {void}
  */
@@ -797,8 +797,8 @@ export function clearHighlight() {
   foundry.utils.logCompatibilityWarning(
     "pf1.canvas.attackReach.clearHighlight() is deprecated in favor of pf1.canvas.attackReach.clear()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
 

@@ -3,7 +3,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
 /**
  * Context Note Editor
  *
- * @since PF1 vNEXT
+ * @since PF1 v12
  * @hideconstructor
  */
 export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {

@@ -262,7 +262,7 @@ function _migrateConditionalModifier(mod) {
  * @param {object} [options]
  * @param {object} options.itemData
  * @param {boolean} [options.legacy]
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateNotes(action, updateData, { legacy = false } = {}) {
   if (!action.notes) return;

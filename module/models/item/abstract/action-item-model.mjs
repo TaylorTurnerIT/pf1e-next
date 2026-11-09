@@ -39,7 +39,7 @@ export class ActionItemModel extends BaseItemModel {
   }
 
   static migrateData(source, ...args) {
-    // Added with PF1 vNEXT
+    // Added with PF1 v12
     // attackNotes & effectNotes to singular notes record
     if (source.notes === undefined && (source.attackNotes?.length || source.effectNotes?.length)) {
       source.notes = {};
@@ -54,7 +54,7 @@ export class ActionItemModel extends BaseItemModel {
       foundry.utils.setProperty(source, "_pending.notes", true);
     }
 
-    // @since PF1 vNEXT
+    // @since PF1 v12
     // Convert Array<Action> to Record<string,Action>
     if (Array.isArray(source.actions)) {
       const actions = {};
@@ -241,7 +241,7 @@ export class ActionItemModel extends BaseItemModel {
   }
 
   /**
-   * @deprecated Use {@link notes} instead. To be removed with PF1 vNEXT+1.
+   * @deprecated Use {@link notes} instead. To be removed with PF1 v13.
    * @category Deprecated
    * @returns {Array<NoteEntry>}
    */
@@ -249,8 +249,8 @@ export class ActionItemModel extends BaseItemModel {
     foundry.utils.logCompatibilityWarning(
       "ActionItemModel#attackNotes is deprecated in favor of ActionItemModel#notes",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return Object.values(this.notes)
@@ -259,7 +259,7 @@ export class ActionItemModel extends BaseItemModel {
   }
 
   /**
-   * @deprecated - Use {@link notes} instead. To be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link notes} instead. To be removed with PF1 v13.
    * @category Deprecated - use ActionItemModel#notes instead
    * @returns {Array<NoteEntry>}
    */
@@ -267,8 +267,8 @@ export class ActionItemModel extends BaseItemModel {
     foundry.utils.logCompatibilityWarning(
       "ActionItemModel#effectNotes is deprecated in favor of ActionItemModel#notes",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return Object.values(this.notes)

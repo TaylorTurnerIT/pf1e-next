@@ -427,7 +427,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       }
     }
 
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (Array.isArray(source.conditionals)) {
       const conditionals = {};
       for (const cond of source.conditionals) {
@@ -436,7 +436,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       source.conditionals = conditionals;
     }
 
-    // @since PF1 vNEXT
+    // @since PF1 v12
     const omt = foundry.data.operators.DataFieldOperator.get(source.measureTemplate);
     if (omt) {
       source.areaTemplate ??= omt;
@@ -450,7 +450,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         at.texture ||= at.customTexture;
       }
 
-      // @since PF1 vNEXT
+      // @since PF1 v12
       if (at.area) {
         at.expansion ??= at.area;
       }
@@ -737,8 +737,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         autoDeductChargesCost: {
           get() {
             foundry.utils.logCompatibilityWarning("uses.autoDeductChargesCost is deprecated in favor of uses.cost", {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v12",
+              until: "PF1 v13",
             });
             return this.cost;
           },
@@ -1063,8 +1063,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   get measureTemplate() {
     foundry.utils.logCompatibilityWarning("Action#measureTemplate is deprecated in favor of Action#areaTemplate", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     return this.areaTemplate;
@@ -1512,15 +1512,15 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    *
    * @see {@link pf1.documents.ItemPF.getChatData}
    *
-   * @deprecated - With no replacement. To be removed with PF1 vNEXT+1.
+   * @deprecated - With no replacement. To be removed with PF1 v13.
    * @category Deprecated
    * @param {object} [options] - Options passed to {@link pf1.documents.ItemPF.getChatData} affecting the chat data
    * @returns {Promise<ChatData>} Chat data for this action's parent and this action
    */
   async getChatData(options = {}) {
     foundry.utils.logCompatibilityWarning("Action#getChatData() is deprecated with no direct replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.item.system.getChatData?.({ ...options, actionId: this.id }) ?? {};
   }
@@ -2497,8 +2497,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           foundry.utils.logCompatibilityWarning(
             "ExtraAttackConfig#attackName is deprecated in favor of ExtraAttackConfig#attackLabel",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v12",
+              until: "PF1 v13",
             },
           );
           exAtkCfg.attackLabel ||= exAtkCfg.attackName;
@@ -2621,8 +2621,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       foundry.utils.logCompatibilityWarning(
         "`options` parameter of Action#use() is deprecated in favor of including them directly.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         },
       );
       const deprecated = useOptions.options;
@@ -2634,8 +2634,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       foundry.utils.logCompatibilityWarning(
         "`measureTemplate` parameter of Action#use() is deprecated in favor of `areaTemplate`.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         },
       );
       useOptions.areaTemplate ??= useOptions.measureTemplate;
@@ -2643,8 +2643,8 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     if (ev) {
       foundry.utils.logCompatibilityWarning("`ev` parameter of Action#use() is deprecated in favor of `event`", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
       event ??= ev;
     }

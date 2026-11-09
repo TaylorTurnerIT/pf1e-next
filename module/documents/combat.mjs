@@ -74,8 +74,8 @@ export class CombatPF extends foundry.documents.Combat {
 
     if (deprecatedOptions.rollMode) {
       foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
       messageMode ??= Roll._mapLegacyRollMode(deprecatedOptions.rollMode);
     }

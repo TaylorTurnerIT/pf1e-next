@@ -360,7 +360,7 @@ export class PhysicalItemModel extends ActionItemModel {
 
     // price -> price.base
     // Can not do unit conversion in case custom currencies are used.
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (typeof source.price === "number") {
       source.price = { base: source.price };
       foundry.utils.setProperty(source, "_pending.price.id", source.price.base);

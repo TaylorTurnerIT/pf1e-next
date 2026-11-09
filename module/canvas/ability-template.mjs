@@ -3,7 +3,7 @@ import { MeasuredTemplatePF } from "./measure.mjs";
 /**
  * A helper class for building MeasuredTemplates for PF1 spells and abilities
  *
- * @deprecated - Measured templates are going away. To be removed with PF1 vNEXT+1.
+ * @deprecated - Measured templates are going away. To be removed with PF1 v13.
  */
 export class AbilityTemplate extends MeasuredTemplatePF {
   #controller = new AbortController();

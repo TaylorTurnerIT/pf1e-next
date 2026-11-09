@@ -188,8 +188,8 @@ export class HealthConfigModel extends foundry.abstract.DataModel {
 
   get continuous() {
     foundry.utils.logCompatibilityWarning("continuous is now in pc.continuous and npc.continuous", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.pc.continuous;
   }

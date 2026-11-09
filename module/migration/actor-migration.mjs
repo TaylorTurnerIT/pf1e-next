@@ -186,7 +186,7 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
  * @param {pf1.documents.ActorPF} actor
  * @param {object} actorData
  * @param {object[]} itemOps
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 async function _migrateSkills(actor, actorData, itemOps) {
   const skills = actor.system._pending?.skills;
@@ -330,7 +330,7 @@ function _reconstructOldSkill(id, skill, parent) {
  * @param actor
  * @param actorData
  * @param itemOps
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
   const spellcasting = actorData.system._pending?.spells;
@@ -424,7 +424,7 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
  *
  * @param {pf1.documents.ActorPF} actor
  * @returns {Array<object>} - Item updates
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 async function _migrateResourceLinkedItems(actor) {
   const itemUpdates = [];
@@ -639,7 +639,7 @@ function _migrateSensesFromToken(actorData, actorUpdate) {
 /**
  * @param actorData
  * @param updateData
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateLanguages(actorData, updateData) {
   if (!["character", "npc"].includes(actorData.type)) return;
@@ -657,7 +657,7 @@ function _migrateLanguages(actorData, updateData) {
  * @param actor
  * @param actorData
  * @param itemOps
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateMovement(actor, actorData, itemOps) {
   const movement = actorData.system._pending?.movement;

@@ -1,7 +1,7 @@
 /**
  * Item Picker App
  *
- * @deprecated No replacement. To be removed with PF1 vNEXT+1.
+ * @deprecated No replacement. To be removed with PF1 v13.
  * @category Deprecated
  */
 export class Widget_ItemPicker {
@@ -36,8 +36,8 @@ export class Widget_ItemPicker {
     foundry.utils.logCompatibilityWarning(
       "pf1.applications.Widget_ItemPicker is deprecated in favor of pf1.applications.GridPicker",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
   }

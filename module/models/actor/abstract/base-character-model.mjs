@@ -425,7 +425,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     // DR & ER to complex object
     // Converts { custom:"", value:[{amount,operator,types}] } to [{formula,types}]
-    // Since PF1 vNEXT
+    // Since PF1 v12
     if (source.traits) {
       // Transform string format trait
       const transformStringRes = (res) => {
@@ -542,19 +542,19 @@ export class BaseCharacterModel extends BaseActorModel {
     }
 
     // Move .attributes.spells.spellbooks to items
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (source.attributes?.spells?.spellbooks) {
       foundry.utils.setProperty(source, "_pending.spells", source.attributes?.spells?.spellbooks);
     }
 
     // Move .skills to items
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (source.skills) {
       foundry.utils.setProperty(source, "_pending.skills", source.skills);
     }
 
     // Move .attributes.speed to items
-    // @since PF1 vNEXT
+    // @since PF1 v12
     const attribs = foundry.data.operators.DataFieldOperator.get(source.attributes);
     const speed = foundry.data.operators.DataFieldOperator.get(attribs?.speed);
     if (speed) foundry.utils.setProperty(source, "_pending.movement", speed);
@@ -854,8 +854,8 @@ export class BaseCharacterModel extends BaseActorModel {
     Object.defineProperty(this.attributes.spells, "spellbooks", {
       get: () => {
         foundry.utils.logCompatibilityWarning('"attributes.spells.spellbooks" is deprecated in favor of "spells"', {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
           once: true,
         });
         return this.spells;
@@ -865,8 +865,8 @@ export class BaseCharacterModel extends BaseActorModel {
     Object.defineProperty(this.details, "carryCapacity", {
       get: () => {
         foundry.utils.logCompatibilityWarning('"details.carryCapacity" is deprecated in favor of "carryCapacity"', {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         return this.carryCapacity;
       },
@@ -1556,7 +1556,7 @@ export class BaseCharacterModel extends BaseActorModel {
   /**
    * Calculate current carry capacity limits.
    *
-   * @deprecated - Only for backwards compatibiltiy with ActorPF#getCarryCapacity(). To be removed with PF1 vNEXT+1.
+   * @deprecated - Only for backwards compatibiltiy with ActorPF#getCarryCapacity(). To be removed with PF1 v13.
    * @category Deprecated
    * @returns {{light:number,medium:number,heavy:number}} - Capacity info
    */
@@ -3064,8 +3064,8 @@ export class BaseCharacterModel extends BaseActorModel {
 
     if (deprecatedOptions.rollMode) {
       foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
       messageMode ||= Roll._mapLegacyRollMode(deprecatedOptions.rollMode);
     }
@@ -4069,8 +4069,8 @@ export class BaseCharacterModel extends BaseActorModel {
     Object.defineProperty(result.attributes, "speed", {
       get() {
         foundry.utils.logCompatibilityWarning("@attributes.speed is deprecated in favor of @movement", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
           once: true,
         });
 

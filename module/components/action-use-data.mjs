@@ -79,14 +79,14 @@ export class ActionUseData {
    */
   messageData = {};
   /**
-   * @deprecated - In favor of {@link messageData}. To be removed with PF1 vNEXT+2.
+   * @deprecated - In favor of {@link messageData}. To be removed with PF1 v14.
    * @category Deprecated
    * @returns {typeof this.messageData}
    */
   get chatData() {
     foundry.utils.logCompatibilityWarning("ActionUseData#chatData is deprecated in favor of ActionUseData#messageData", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+2",
+      since: "PF1 v12",
+      until: "PF1 v14",
     });
     return this.messageData;
   }
@@ -165,8 +165,8 @@ export class ActionUseData {
    */
   get useMeasureTemplate() {
     foundry.utils.logCompatibilityWarning("ActionUseData#useMeasuredTemplate is deprecated in favor of ActionUseData#config.areaTemplate", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.config.areaTemplate;
   }
@@ -176,8 +176,8 @@ export class ActionUseData {
    */
   set useMeasureTemplate(v) {
     foundry.utils.logCompatibilityWarning("ActionUseData#useMeasuredTemplate is deprecated in favor of ActionUseData#config.areaTemplate", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     this.config.areaTemplate = v;
   }
@@ -255,8 +255,8 @@ export class ActionUseData {
    */
   get formData() {
     foundry.utils.logCompatibilityWarning("ActionUseData#formData is deprecated in favor of ActionUseData#config.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     return this.config;
@@ -320,8 +320,8 @@ export class ActionUseData {
    */
   get scriptData() {
     foundry.utils.logCompatibilityWarning("ActionUseData#scriptData is deprecated, access ActionUseData directly.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this;
   }
@@ -339,24 +339,24 @@ export class ActionUseData {
    */
   get hideChat() {
     foundry.utils.logCompatibilityWarning("ActionUseData#hideChat is deprecated in favor of ActionUseData#chatMessage", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+2",
+      since: "PF1 v12",
+      until: "PF1 v14",
     });
     return this.chatMessage === false;
   }
 
   get rollMode() {
     foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of config.messageMode", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.config.messageMode;
   }
 
   set rollMode(v) {
     foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of config.messageMode", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     this.config.messageMode = Roll._mapLegacyRollMode(v);
   }

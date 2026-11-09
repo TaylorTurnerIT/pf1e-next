@@ -7,7 +7,7 @@ const LANGUAGE_RENAMES = {
  *
  * @param {string[]} langs
  * @returns {string[] | void} - Updated language array, or nothing
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 export function _migrateLanguages(langs) {
   if (!langs?.length) return;

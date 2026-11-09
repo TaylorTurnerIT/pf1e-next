@@ -767,8 +767,8 @@ export class SpellModel extends ActionItemModel {
         foundry.utils.logCompatibilityWarning(
           `ItemSpellPF.toConsumable() should have ${label} override in the overrides parameter instead of item data.`,
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
 
@@ -1390,8 +1390,8 @@ export class SpellModel extends ActionItemModel {
    */
   get spellbook() {
     foundry.utils.logCompatibilityWarning("spell.system.spellbook is deprecated in favor of spell.system.profile", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.profile;
   }

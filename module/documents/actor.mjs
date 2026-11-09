@@ -1438,7 +1438,7 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @deprecated - In favor for {@link items}. Will be removed with PF1 vNEXT+1.
+   * @deprecated - In favor for {@link items}. Will be removed with PF1 v13.
    * @category Deprecated
    * @returns {pf1.documents.ItemPF[]} All items on this actor, including those in containers.
    */
@@ -1446,8 +1446,8 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "Actor#allItems is deprecated in favor of Actor#items",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 
@@ -1523,8 +1523,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   get allSkills() {
     foundry.utils.logCompatibilityWarning("ActorPF#allSkills is deprecated in favor of ActorPF#skills.keys()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return [...this.skills.keys()];
   }
@@ -1550,8 +1550,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   get spellFailure() {
     foundry.utils.logCompatibilityWarning("ActorPF#spellFailure is deprecated in favor of actor.system.asf", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.system.asf.base;
   }
@@ -2070,8 +2070,8 @@ export class ActorPF extends foundry.documents.Actor {
       foundry.utils.logCompatibilityWarning(
         "forceDialog option for ActorPF#applyDamage() is deprecated in favor of dialog option.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         },
       );
       options.dialog ??= options.forceDialog;
@@ -2462,8 +2462,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   getCurrency(category = "currency", { inLowestDenomination = true } = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#getCurrency() is deprecated in favor of actor.system.getCurrency()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     let pool = category;
@@ -2478,7 +2478,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Total coinage in both weighted and weightless.
    *
-   * @deprecated - In favor of `actor.system.getCurrency({pool:"all"})` – Since PF1 vNEXT
+   * @deprecated - In favor of `actor.system.getCurrency({pool:"all"})` – Since PF1 v12
    * @category Deprecated
    * @param {object} [options] - Additional options
    * @param {boolean} [options.inLowestDenomination=true] - Use copper for calculations, otherwise {@link pf1.config.currency.standard standard denomination} is used.
@@ -2486,8 +2486,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   getTotalCurrency(options = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#getTotalCurrency() is deprecated in favor of actor.system.getCurrency({pool:\"all\"})", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     options.pool = "all";
@@ -2499,7 +2499,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * @see {@link pf1.utils.currency.convert}
    *
-   * @deprecated - With no replacement. Will be removed with PF1 vNEXT+1.
+   * @deprecated - With no replacement. Will be removed with PF1 v13.
    * @category Deprecated
    * @param {"currency" | "altCurrency"} [category="currency"] - Currency category, altCurrency is for weightless
    * @param {CoinType} [type="pp"] - Target currency.
@@ -2507,8 +2507,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   convertCurrency(category = "currency", type = "pp") {
     foundry.utils.logCompatibilityWarning("ActorPF#convertCurrency() is deprecated without replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     if (!["currency", "altCurrency"].includes(category)) throw new Error(`Invalid currency category: ${category}`);
@@ -2861,8 +2861,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async rollBAB(options = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#rollBAB() is deprecated in favor of actor.system.rollBAB()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.system.rollBAB(options);
   }
@@ -3001,8 +3001,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async rollCL(profileId, options = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#rollCL() is deprecated in favor of pf1.models.item.SpellcastingModel#rollCasterLevel()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     /** @type {pf1.models.item.SpellcastingModel} */
     const profile = this.system.spells[profileId];
@@ -3020,8 +3020,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async rollConcentration(profileId, options = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#rollConcentration() is deprecated in favor of pf1.models.item.SpellcastingModel#rollConcentration()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     /** @type {pf1.models.item.SpellcastingModel} */
     const profile = this.system.spells[profileId];
@@ -3254,8 +3254,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async rollAbilityTest(abilityId, options = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#rollAbilityTest() is deprecated in favor of actor.system.rollAbility()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     this.system.rollAbility(abilityId, options);
   }
@@ -3481,8 +3481,8 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "Actor#containerItems is deprecated in favor of actor.items.filter(i => i.inContainer)",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 
@@ -3492,7 +3492,7 @@ export class ActorPF extends foundry.documents.Actor {
   /**
    * Helper function for actor energy resistance and damage reduction feedback.
    *
-   * @deprecated - Use {@link pf1.utils.internal.parseResistances} instead. Will be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.utils.internal.parseResistances} instead. Will be removed with PF1 v13.
    * @category Deprecated
    * @param {"dr" | "eres"} resistanceType Value to check resistances for.
    * @returns {Record<string,string>} Entry to label mapping of resistances or reductions.
@@ -3501,8 +3501,8 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "ActorPF#parseResistances() is deprecated in favor of pf1.utils.internal.parseResistances()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 
@@ -3523,7 +3523,7 @@ export class ActorPF extends foundry.documents.Actor {
    *
    * Primarily called from {@link parseResistances}
    *
-   * @deprecated - In favor of {@link pf1.utils.internal.parseResistances()}. Will be removed with PF1 vNEXT+1.
+   * @deprecated - In favor of {@link pf1.utils.internal.parseResistances()}. Will be removed with PF1 v13.
    * @internal
    * @category Deprecated
    * @param {object | string} entry
@@ -3534,8 +3534,8 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "ActorPF#_parseResistanceEntry() is deprecated in favor of pf1.utils.internal.parseResistances()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 
@@ -3544,7 +3544,7 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * @deprecated - Use {@link pf1.models.actor.TrapModel#getPerceptionModifier()} instead. Will be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.actor.TrapModel#getPerceptionModifier()} instead. Will be removed with PF1 v13.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.actor.TrapModel["getPerceptionModifier"]>}
    */
@@ -3552,15 +3552,15 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "ActorTrapPF#getPerceptionModifier() is deprecated in favor of TrapModel#getPerceptionModifier()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return this.system.getPerceptionModifier();
   }
 
   /**
-   * @deprecated - Use {@link pf1.models.actor.TrapModel#rollPerception()} instead. Will be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.actor.TrapModel#rollPerception()} instead. Will be removed with PF1 v13.
    * @category Deprecated
    * @param options
    * @returns {ReturnType<pf1.models.actor.TrapModel["rollPerception"]>}
@@ -3569,15 +3569,15 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "ActorTrapPF#rollPerception() is deprecated in favor of TrapModel#rollPerception()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return this.system.rollPerception(options);
   }
 
   /**
-   * @deprecated - Use {@link pf1.models.actor.HauntModel#auraStrength} instead. Will be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.actor.HauntModel#auraStrength} instead. Will be removed with PF1 v13.
    * @category Deprecated
    * @returns {ReturnType<pf1.models.actor.HauntModel["auraStrength"]>}
    */
@@ -3585,8 +3585,8 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "ActorHauntPF#auraStrength is deprecated in favor of HauntModel#auraStrength",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return this.system.auraStrength || 0;
@@ -3600,7 +3600,7 @@ export class ActorPF extends foundry.documents.Actor {
    * getLevelExp(1); // -> 3000, the XP needed for level 2
    * ```
    *
-   * @deprecated - Use `actor.system.getLevelExp()`  instead. Will be removed with PF1 vNEXT+1.
+   * @deprecated - Use `actor.system.getLevelExp()`  instead. Will be removed with PF1 v13.
    * @category Deprecated
    * @param {number} level - Desired level to level-up.
    * @param {object} [options] - Additional options
@@ -3612,8 +3612,8 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "ActorCharacterPF#getLevelExp() is deprecated in favor of actor.system.getLevelExp()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return this.system.getLevelExp(level, options);
@@ -3640,7 +3640,7 @@ export class ActorPF extends foundry.documents.Actor {
    * pf1.documents.ActorPF.getSpellSlotIncrease(6, 7); // => 0
    * ```
    *
-   * @deprecated - Use {@link pf1.models.item.SpellcastingModel.getAbilitySlotMod()} instead. Will be removed with PF1 vNEXT+1.
+   * @deprecated - Use {@link pf1.models.item.SpellcastingModel.getAbilitySlotMod()} instead. Will be removed with PF1 v13.
    * @category Deprecated
    * @param {number} mod - The associated ability modifier.
    * @param {number} level - Spell level.
@@ -3650,8 +3650,8 @@ export class ActorPF extends foundry.documents.Actor {
     foundry.utils.logCompatibilityWarning(
       "ActorPF.getSpellSlotIncrease() is deprecated in favor of pf1.models.item.SpellcastingModel.getAbilitySlotMod()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 
@@ -3693,8 +3693,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   createSpellbook(casting = {}, { commit = true } = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#createSpellbook() is deprecated in favor of pf1.models.item.SpellcastingModel.fromClassData()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     const profiles = this.itemTypes.spellcasting;
@@ -3773,8 +3773,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   async resetSpellbookUsage({ commit = true } = {}) {
     foundry.utils.logCompatibilityWarning("ActorPF#resetSpellbookUsage() is deprecated in favor of ActorPF#resetSpellcasting()", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.resetSpellcasting({ commit });
   }

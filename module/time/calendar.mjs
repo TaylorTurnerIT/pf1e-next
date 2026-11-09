@@ -94,7 +94,7 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
   }
 
   /**
-   * @deprecated - In favor of {@link setCanonical()}. To be removed with PF1 vNEXT+1.
+   * @deprecated - In favor of {@link setCanonical()}. To be removed with PF1 v13.
    * @category Deprecated
    * @param {typeof this.setCanonical} options
    * @returns {ReturnType<typeof this.setCanonical>}
@@ -103,8 +103,8 @@ export class GolarianCalendarData extends foundry.data.CalendarData {
     foundry.utils.logCompatibilityWarning(
       "GolarianCalendarData#syncCanonical() is deprecated in favor of setCanonical()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return this.setCanonical(options);

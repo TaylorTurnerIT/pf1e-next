@@ -343,7 +343,7 @@ function _migrateMessageData(cmData, { legacy = false } = {}) {
  *
  * @param {pf1.documents.ChatMessagePF} msg
  * @returns {object | null} - Update data
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateCardActions(msg) {
   const dom = document.createElement("div");

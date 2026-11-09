@@ -40,7 +40,7 @@ declare module "./d20roll.mjs" {
     /**
      * An additional bonus to be added to the roll.
      *
-     * @deprecated - Include the bonus in the formula instead. To be removed with PF1 vNEXT+2 at latest.
+     * @deprecated - Include the bonus in the formula instead. To be removed with PF1 v14 at latest.
      */
     bonus?: string | number;
     /**
@@ -131,7 +131,7 @@ declare module "./d20roll.mjs" {
     /**
      * Array of properties to later be added on chat card notes
      *
-     * @deprecated - Use {@link noptes} instead. To be removed with PF1 vNEXT+1.
+     * @deprecated - Use {@link noptes} instead. To be removed with PF1 v13.
      */
     properties?: Array<{ id: string; header: string; value?: Array<{ text: string; source?: string }> }>;
   }

@@ -120,7 +120,7 @@ export class AttackInstance {
   }
 
   /**
-   * @deprecated - In favor of {@link bonuses} and {@link activeBonuses}. To be removed with PF1 vNEXT+1.
+   * @deprecated - In favor of {@link bonuses} and {@link activeBonuses}. To be removed with PF1 v13.
    * @category Deprecated
    * @type {string}
    */
@@ -128,8 +128,8 @@ export class AttackInstance {
     foundry.utils.logCompatibilityWarning(
       "AttackInstance#attackBonus is deprecated in favor of AttackInstance#bonuses and AttackInstance#activeBonuses",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     // Attempt to return what old code expected
@@ -145,8 +145,8 @@ export class AttackInstance {
     foundry.utils.logCompatibilityWarning(
       "AttackInstance#attackBonusTotal is deprecated in favor of AttackInstance#bonus",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     this.bonus = v;
@@ -159,8 +159,8 @@ export class AttackInstance {
     foundry.utils.logCompatibilityWarning(
       "AttackInstance#attackBonusTotal is deprecated in favor of AttackInstance#bonus",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return this.bonus;

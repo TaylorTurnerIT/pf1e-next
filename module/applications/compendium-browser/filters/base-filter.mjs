@@ -119,8 +119,8 @@ export class BaseFilter {
     // @deprecated - Filters must have unique ID
     if (!this.constructor.id) {
       foundry.utils.logCompatibilityWarning(`CompendiumBrowser filter lacks unique ID: ${this.constructor.name}`, {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
     }
 

@@ -30,8 +30,8 @@ export class D20RollPF extends RollPF {
    */
   static set standardRoll(v) {
     foundry.utils.logCompatibilityWarning("D20RollPF.standardRoll is deprecated in favor of D20RollPF.STANDARD_ROLL", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     this.STANDARD_ROLL = v;
   }
@@ -41,8 +41,8 @@ export class D20RollPF extends RollPF {
    */
   static get standardRoll() {
     foundry.utils.logCompatibilityWarning("D20RollPF.standardRoll is deprecated in favor of D20RollPF.STANDARD_ROLL", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.STANDARD_ROLL;
   }
@@ -153,8 +153,8 @@ export class D20RollPF extends RollPF {
 
   static get defaultOptions() {
     foundry.utils.logCompatibilityWarning("D20RollPF.defaultOptions is deprecated in favor of D20RollPF.DEFAULT_OPTIONS", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     return foundry.utils.deepClone(this.DEFAULT_OPTIONS);
@@ -438,7 +438,7 @@ export class D20RollPF extends RollPF {
   }
 
   /**
-   * @deprecated Use {@link pf1.dice.dialog.prompt} instead. To be removed with PF1 vNEXT+1.
+   * @deprecated Use {@link pf1.dice.dialog.prompt} instead. To be removed with PF1 v13.
    * @category Deprecated
    * @param {pf1.dice.dialog.PromptOptions} [options]
    * @returns {Promise<pf1.dice.dialog.PromptFormData | null>}
@@ -447,8 +447,8 @@ export class D20RollPF extends RollPF {
     foundry.utils.logCompatibilityWarning(
       "pf1.dice.D20RollPF#promptDialog() is deprecated in favor of pf1.dice.dialog.prompt()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 
@@ -584,8 +584,8 @@ export class D20RollPF extends RollPF {
       foundry.utils.logCompatibilityWarning(
         "D20RollChatOptions.properties is deprecated in favor of notes",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         },
       );
       const props = options.properties?.filter((prop) => !!prop.value?.length) ?? [];
@@ -617,8 +617,8 @@ export class D20RollPF extends RollPF {
     // @deprecated
     if (options.rollMode) {
       foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
       options.messageMode ??= Roll._mapLegacyRollMode(options.rollMode);
     }

@@ -312,7 +312,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
 
     // Class skills Record<string,boolean> to Set<string>
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (typeof source.classSkills === "object" && !Array.isArray(source.classSkills)) {
       source.classSkills = Object.entries(source.classSkills)
         .filter(([_, v]) => v)
@@ -322,7 +322,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     // Change flags
     if (source.changeFlags) {
       // Record<string,boolean> to Set<string>
-      // @since PF1 vNEXT
+      // @since PF1 v12
       if (source.changeFlags && !Array.isArray(source.changeFlags)) {
         const flags = new Set();
         for (const [k, v] of Object.entries(source.changeFlags)) {
@@ -380,7 +380,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         source.uses.cost ??= "0";
       }
 
-      // Added with PF1 vNEXT
+      // Added with PF1 v12
       if (source.uses.autoDeductChargesCost !== undefined) {
         source.uses.cost ??= source.uses.autoDeductChargesCost;
       }
@@ -391,7 +391,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       source.held = "1h";
     }
 
-    // @since PF vNEXT
+    // @since PF v12
     // Convert ContextNote[] into Record<string,ContextNote>
     if (Array.isArray(source.contextNotes)) {
       const notes = {};
@@ -402,7 +402,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       foundry.utils.setProperty(source, "_pending.contextNotes", true);
     }
 
-    // @since PF vNEXT
+    // @since PF v12
     // Convert ScriptCall[] into Record<string,ScriptCall>
     if (Array.isArray(source.scriptCalls)) {
       const scripts = {};
@@ -413,7 +413,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       foundry.utils.setProperty(source, "_pending.scripts", true);
     }
 
-    // @since PF vNEXT
+    // @since PF v12
     // Convert Array<Change> to Record<string,Change>
     if (Array.isArray(source.changes)) {
       const changes = {};
@@ -1257,8 +1257,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
         autoDeductChargesCost: {
           get() {
             foundry.utils.logCompatibilityWarning("uses.autoDeductChargesCost is deprecated in favor of uses.cost", {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v12",
+              until: "PF1 v13",
             });
             return this.cost;
           },
@@ -1680,8 +1680,8 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     // @deprecated
     if (messageData.rollMode) {
       foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
       messageData.messageMode ||= Roll._mapLegacyRollMode(messageData.rollMode);
     }
@@ -1775,15 +1775,15 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       msgData: messageData,
       get chatData() {
         foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         return this.msgData;
       },
       set chatData(v) {
         foundry.utils.logCompatibilityWarning("chatData is deprecated in pf1DisplayCard hook in favor of msgData", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         this.msgData = v;
       },

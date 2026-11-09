@@ -371,8 +371,8 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
    */
   get journal() {
     foundry.utils.logCompatibilityWarning("skill.journal is deprecated in favor of skill.reference", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.reference;
   }

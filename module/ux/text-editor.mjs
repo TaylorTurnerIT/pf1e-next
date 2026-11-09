@@ -80,8 +80,8 @@ export class TextEditorPF1 extends CONFIG.ux.TextEditor {
       foundry.utils.logCompatibilityWarning(
         "Content link label override with double colon (::) is deprecated with no replacement.",
         {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
           once: true,
         },
       );

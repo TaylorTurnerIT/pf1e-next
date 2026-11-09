@@ -193,7 +193,7 @@ export class ClassModel extends BaseItemModel {
     }
 
     // Move classAssociations to supplements
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (source.links?.classAssociations?.length) {
       foundry.utils.setProperty(source, "_pending.classAssociations", source.links.classAssociations);
     }

@@ -1819,15 +1819,15 @@ export const durationEndEvents = /** @type {const} */ ({
 export const caster = /** @type {const} */ ({
   get type() {
     foundry.utils.logCompatibilityWarning("pf1.config.caster.type is deprecated in favor of pf1.config.spellcasting.type", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return Object.fromEntries(Object.entries(pf1.config.spellcasting.type).map(([key, { label }]) => [key, label]));
   },
   get progression() {
     foundry.utils.logCompatibilityWarning("pf1.config.caster.progression is deprecated in favor of pf1.config.spellcasting.scale", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return Object.fromEntries(Object.entries(pf1.config.spellcasting.scale).map(([key, { label }]) => [key, label]));
   },

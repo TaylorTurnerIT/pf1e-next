@@ -291,7 +291,7 @@ async function _migrateContainer(container, { legacy, actor, pack, reservedIds =
  * @param {Set<string>} ids
  * @param {foundry.utils.Collection} collection
  * @param {number} [_depth] - Internal use only
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _extractEmbeddedContainerContents(container, item, items, ids, collection, _depth = 0) {
   // Mark parent item
@@ -327,7 +327,7 @@ function _extractEmbeddedContainerContents(container, item, items, ids, collecti
  *
  * @param {object} container - Container item data
  * @returns {pf1.documents.ItemData[] | null} - Data for contained items, null if no data was found
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _getOldContainerContents(container) {
   // Convert to temporary document to invoke migrateData()
@@ -517,7 +517,7 @@ function _migrateDefaultAmmo(itemData, systemUpdate, itemUpdate) {
  * @param {object} systemUpdate
  * @param {object} [options] - Additional options
  * @param {boolean} [options.legacy]
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
   if (!itemData.system.changes) return;
@@ -532,7 +532,7 @@ function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
     let target = change.target;
 
     // concn.ID -> concentration.profile.ID
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (change.target?.startsWith("concn.")) {
       const parts = change.target.split(".");
       const newTarget = ["concentration", "profile", parts.at(-1)].join(".");
@@ -548,7 +548,7 @@ function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
     }
     // cl.book.* -> cl.profile.*
     // concentration.book.* -> concentration.profile.*
-    // @since PF1 vNEXT
+    // @since PF1 v12
     else if (change.target?.startsWith("cl.book.") || change.target?.startsWith("concentration.book.")) {
       const parts = change.target.split(".");
       parts[1] = "profile";
@@ -633,7 +633,7 @@ function _migrateSkillJournals(itemData, systemUpdate) {
  *
  * @param itemData
  * @param systemUpdate
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateLegacyIds(itemData, systemUpdate) {
   if (!itemData.system.classSkills?.length) return;
@@ -705,14 +705,14 @@ function _migrateContextNotes(itemData, systemUpdate, { legacy = false } = {}) {
  * @param {object} systemUpdate
  * @param {object} [options]
  * @param {boolean} [options.legacy]
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateNotes(itemData, systemUpdate, { legacy = false } = {}) {
   if (!itemData.system.notes) return;
 
   for (const [key, note] of Object.entries(itemData.system.notes)) {
     // Legacy ID conversion
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (legacy && note.text?.includes("@skill.")) {
       const newText = pf1.utils.compat.replaceSkillPaths(note.text);
       if (newText !== note.text) {
@@ -731,7 +731,7 @@ function _migrateNotes(itemData, systemUpdate, { legacy = false } = {}) {
  * @param {ItemData} itemData - Item data
  * @param {SystemData} systemUpdate - System update data
  *
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateClassAssociationsToSupplements(itemData, systemUpdate) {
   const classAssociations = itemData.system?._pending?.classAssociations;
@@ -813,7 +813,7 @@ function _migrateActiveEffects(itemData, { mutate = false } = {}) {
  * @param {UpdateData} updateData
  * @param {SystemData} systemUpdate
  *
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateLootToAmmo(itemData, updateData, systemUpdate) {
   updateData.type = "ammo";
@@ -844,7 +844,7 @@ function _migrateLootToAmmo(itemData, updateData, systemUpdate) {
 /**
  * @param itemData
  * @param systemUpdate
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateLanguages(itemData, systemUpdate) {
   const langs = itemData.system.languages;
@@ -859,7 +859,7 @@ function _migrateLanguages(itemData, systemUpdate) {
 /**
  * @param itemData
  * @param systemUpdate
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 function _migrateSpellPreparation(itemData, systemUpdate) {
   if (itemData.type !== "spell") return;

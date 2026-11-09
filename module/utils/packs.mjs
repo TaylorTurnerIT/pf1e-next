@@ -25,7 +25,7 @@ let classPromise, skillPromise;
 /**
  * Generate class ID map
  *
- * @deprecated - Use {@link pf1.utils.packs.classes} and {@link pf1.utils.packs.generateClassCache()}. To be removed with PF1 vNEXT+1.
+ * @deprecated - Use {@link pf1.utils.packs.classes} and {@link pf1.utils.packs.generateClassCache()}. To be removed with PF1 v13.
  * @internal
  * @category Deprecated
  * @returns {ReturnType<typeof pf1.utils.packs.generateClassCache>}
@@ -34,8 +34,8 @@ export async function getClassIDMap() {
   foundry.utils.logCompatibilityWarning(
     "pf1.utils.packs.getClassIDMap() is deprecated in favor of pf1.utils.packs.classes and pf1.utils.packs.generateClassCache()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
 

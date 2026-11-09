@@ -380,8 +380,8 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
     foundry.utils.logCompatibilityWarning(
       "pf1.applications.item.CreateDialog.waitPrompt() is deprecated in favor of pf1.applications.item.CreateDialog.wait()",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
     return this.wait(...args);

@@ -38,7 +38,7 @@ export class Conditional extends ReplaceableSourceMixin(CompactingMixin(Prepared
   }
 
   static migrateData(source, ...args) {
-    // @since PF1 vNEXT
+    // @since PF1 v12
     if (Array.isArray(source.modifiers)) {
       const modifiers = {};
       for (const mod of source.modifiers) {

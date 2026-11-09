@@ -476,7 +476,7 @@ export class EquipmentModel extends PhysicalItemModel {
    * @see {@link https://aonprd.com/Rules.aspx?Name=Armor%20for%20Unusual%20Creatures&Category=Armor}
    *
    * @remarks - Only armor and shields get anything besides 1.
-   * @since PF1 vNEXT
+   * @since PF1 v12
    * @inheritdoc
    */
   getSizeCostMultiplier() {

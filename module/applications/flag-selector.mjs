@@ -3,7 +3,7 @@ import { TraitSelector } from "@app/trait-selector.mjs";
 /**
  * A trait selector variant that reads and stores information into an object with boolean values.
  *
- * @deprecated - No replacement. To be removed with PF1 vNEXT+1.
+ * @deprecated - No replacement. To be removed with PF1 v13.
  * @category Deprecated
  */
 export class FlagSelector extends TraitSelector {
@@ -18,8 +18,8 @@ export class FlagSelector extends TraitSelector {
     super(options);
 
     foundry.utils.logCompatibilityWarning("pf1.applications.FlagSelector is deprecated with no replacement.", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     const valueObject = foundry.utils.getProperty(options.document.toObject(), this.path) ?? {};

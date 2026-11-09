@@ -334,14 +334,14 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /* -------------------------------------------- */
 
   /**
-   * @deprecated - In favor of {@link ScriptEditor#promise}. To be removed with PF1 vNEXT.
+   * @deprecated - In favor of {@link ScriptEditor#promise}. To be removed with PF1 v12.
    * @category Deprecated
    * @returns {Promise<unknown>}
    */
   awaitResult() {
     foundry.utils.logCompatibilityWarning("ScriptEditor#awaitResult() is deprecated in favor of ScriptEditor#promise", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     return this.promise;

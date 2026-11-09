@@ -295,8 +295,8 @@ export async function autoMigrate() {
  */
 export async function migrateActor(actor, options) {
   foundry.utils.logCompatibilityWarning("pf1.migrations.migrateActor() is deprecated in favor of pf1.migrations.actor.migrate()", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
   return pf1.migrations.actor.migrate(actor, options); ;
 }
@@ -307,8 +307,8 @@ export async function migrateActor(actor, options) {
  */
 export async function migrateActors(options) {
   foundry.utils.logCompatibilityWarning("pf1.migrations.migrateActors() is deprecated in favor of pf1.migrations.world.migrateActors()", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
   return pf1.migrations.world.migrateActors(options); ;
 }
@@ -320,8 +320,8 @@ export async function migrateActors(options) {
  */
 export async function migrateItem(item, options) {
   foundry.utils.logCompatibilityWarning("pf1.migrations.migrateItem() is deprecated in favor of pf1.migrations.item.migrate()", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
   return pf1.migrations.item.migrate(item, options);
 }
@@ -332,8 +332,8 @@ export async function migrateItem(item, options) {
  */
 export async function migrateItems(options) {
   foundry.utils.logCompatibilityWarning("pf1.migrations.migrateItems() is deprecated in favor of pf1.migrations.world.migrateItems()", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
   return pf1.migrations.world.migrateItems(options);
 }
@@ -345,8 +345,8 @@ export async function migrateItems(options) {
  */
 export async function migrateScene(scene, options) {
   foundry.utils.logCompatibilityWarning("pf1.migrations.migrateScene() is deprecated in favor of pf1.migrations.scene.migrate()", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
   return pf1.migrations.scene.migrate(scene, options);
 }
@@ -357,8 +357,8 @@ export async function migrateScene(scene, options) {
  */
 export async function migrateScenes(options) {
   foundry.utils.logCompatibilityWarning("pf1.migrations.migrateScenes() is deprecated in favor of pf1.migrations.world.migrateScenes()", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
   return pf1.migrations.world.migrateScenes(options);
 }
@@ -370,8 +370,8 @@ export async function migrateScenes(options) {
  */
 export async function migrateToken(token, options) {
   foundry.utils.logCompatibilityWarning("pf1.migrations.migrateToken() is deprecated in favor of pf1.migrations.token.migrate()", {
-    since: "PF1 vNEXT",
-    until: "PF1 vNEXT+1",
+    since: "PF1 v12",
+    until: "PF1 v13",
   });
   return pf1.migrations.token.migrate(token, options);
 }
@@ -379,7 +379,7 @@ export async function migrateToken(token, options) {
 /**
  * Migrate tokens in a single scene.
  *
- * @deprecated - Use {@link pf1.migrations.scene.migrate()} instead. To be removed with PF1 vNEXT+1.
+ * @deprecated - Use {@link pf1.migrations.scene.migrate()} instead. To be removed with PF1 v13.
  * @category Deprecated
  * @param {Scene} scene - The Scene to Update
  * @param {object} [options] - Additional options
@@ -391,8 +391,8 @@ export async function migrateSceneTokens(scene, { fast = true, _state = null, _t
   foundry.utils.logCompatibilityWarning(
     "pf1.migrations.migrateSceneTokens() is deprecated in favor of pf1.migrations.scene.migrate()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
 
@@ -414,7 +414,7 @@ export async function migrateSceneTokens(scene, { fast = true, _state = null, _t
 /**
  * Migrate unlinked actors on a single scene.
  *
- * @deprecated - Use {@link pf1.migrations.scene.migrate()} instead. To be removed with PF1 vNEXT+1.
+ * @deprecated - Use {@link pf1.migrations.scene.migrate()} instead. To be removed with PF1 v13.
  * @category Deprecated
  * @param {Scene} scene - Scene to migrate actors in.
  * @param {object} [options] - Additional options
@@ -428,8 +428,8 @@ export async function migrateSceneActors(scene, { fast = true, marker = true, _s
   foundry.utils.logCompatibilityWarning(
     "pf1.migrations.migrateSceneActors() is deprecated in favor of pf1.migrations.scene.migrate()",
     {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     },
   );
 

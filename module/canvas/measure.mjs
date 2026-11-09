@@ -21,7 +21,7 @@ const withinRect = (point, rect) => {
  *
  * Replacement for `CONFIG.Canvas.layers.templates.layerClass`
  *
- * @deprecated - To be removed with PF1 vNEXT+1
+ * @deprecated - To be removed with PF1 v13
  */
 export class TemplateLayerPF extends foundry.canvas.layers.TemplateLayer {
   /**

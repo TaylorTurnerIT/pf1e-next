@@ -86,8 +86,8 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    */
   get measureTemplate() {
     foundry.utils.logCompatibilityWarning("ChatMessagePF#measureTemplate is deprecated in favor of ChatMessagePF#areaTemplate", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     const templateId = this.system.template;

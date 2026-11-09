@@ -361,8 +361,8 @@ function markDeprecations() {
     helpBrowser: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.applications.helpBrowser is deprecated in favor of ui.pf1Help", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         return ui.pf1Help;
       },
@@ -373,8 +373,8 @@ function markDeprecations() {
     actor: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.documents.actor is deprecated in favor of pf1.documents", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         return pf1.documents;
       },
@@ -382,8 +382,8 @@ function markDeprecations() {
     item: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.documents.item is deprecated in favor of pf1.documents", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         return pf1.documents;
       },
@@ -396,8 +396,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.documents.actor.components is deprecated in favor of pf1.components",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.components;
@@ -408,8 +408,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.documents.actor.changes is deprecated in favor of pf1.utils.changes",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.utils.changes;
@@ -421,8 +421,8 @@ function markDeprecations() {
     sidebar: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.sidebar is deprecated in favor of pf1.applications.sidebar", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         return pf1.applications.sidebar;
       },
@@ -431,8 +431,8 @@ function markDeprecations() {
     actionUse: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.actionUse is deprecated", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
           once: true,
         });
 
@@ -441,8 +441,8 @@ function markDeprecations() {
             foundry.utils.logCompatibilityWarning(
               "pf1.actionUse.ActionUse is deprecated in favor of pf1.components.ActionUse",
               {
-                since: "PF1 vNEXT",
-                until: "PF1 vNEXT+1",
+                since: "PF1 v12",
+                until: "PF1 v13",
               },
             );
             return pf1.components.ActionUse;
@@ -451,8 +451,8 @@ function markDeprecations() {
             foundry.utils.logCompatibilityWarning(
               "pf1.actionUse.ChatAttack is deprecated in favor of pf1.components.ChatAttack",
               {
-                since: "PF1 vNEXT",
-                until: "PF1 vNEXT+1",
+                since: "PF1 v12",
+                until: "PF1 v13",
               },
             );
             return pf1.components.ChatAttack;
@@ -461,8 +461,8 @@ function markDeprecations() {
             foundry.utils.logCompatibilityWarning(
               "pf1.actionUse.ERR_REQUIREMENT is deprecated in favor of pf1.const.ACTION_ERRORS",
               {
-                since: "PF1 vNEXT",
-                until: "PF1 vNEXT+1",
+                since: "PF1 v12",
+                until: "PF1 v13",
               },
             );
 
@@ -479,8 +479,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.applications.component.ItemActionSheet is deprecated in favor of pf1.applications.components.ActionSheet",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.applications.component.ActionSheet;
@@ -494,8 +494,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.components.ItemAction is deprecated in favor of pf1.models.components.Action",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.models.components.Action;
@@ -506,8 +506,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.models.components.Change is deprecated in favor of pf1.models.components.Change",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.models.components.Change;
@@ -518,8 +518,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.models.components.Conditional is deprecated in favor of pf1.models.components.Conditional",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.models.components.Conditional;
@@ -530,8 +530,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.models.components.ConditionalModifier is deprecated in favor of pf1.models.components.ConditionalModifier",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.models.components.ConditionalModifier;
@@ -542,8 +542,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.models.components.ScriptCall is deprecated in favor of pf1.models.components.ScriptCall",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.models.components.ScriptCall;
@@ -554,8 +554,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.models.components.ContextNote is deprecated in favor of pf1.models.components.ContextNote",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return pf1.models.components.ContextNote;
@@ -585,8 +585,8 @@ function markDeprecations() {
     re: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.config.re is deprecated in favor of pf1.const.re", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
 
         return pf1.const.re;
@@ -595,8 +595,8 @@ function markDeprecations() {
     hauntTemplateLabels: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.config.hauntTemplateLabels is deprecated in favor of pf1.const.hauntTemplates", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
         return Object.fromEntries(Object.entries(pf1.config.hauntTemplates).map(([key, { label }]) => [key, label]));
       },
@@ -604,8 +604,8 @@ function markDeprecations() {
     flyManeuverabilityValues: {
       get() {
         foundry.utils.logCompatibilityWarning("pf1.config.flyManeuverabilityValues is deprecated in favor of pf1.const.flyManeuverabilityModifier", {
-          since: "PF1 vNEXT",
-          until: "PF1 vNEXT+1",
+          since: "PF1 v12",
+          until: "PF1 v13",
         });
 
         return {
@@ -625,8 +625,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.applications.AttackDialog is deprecated in favor of pf1.applications.ActionDialog",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return this.ActionDialog;
@@ -637,8 +637,8 @@ function markDeprecations() {
         foundry.utils.logCompatibilityWarning(
           "pf1.applications.ActorTraitSelector is deprecated in favor of pf1.applications.TraitSelector",
           {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           },
         );
         return this.TraitSelector;

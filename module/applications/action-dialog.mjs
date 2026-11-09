@@ -63,8 +63,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   constructor(options, _oldOptions) {
     if (_oldOptions) {
       foundry.utils.logCompatibilityWarning("AttackDialog parameters have changed for AppV2 compatibility.", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
       _oldOptions.actionUse = options;
       options = _oldOptions;
@@ -127,8 +127,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
   get object() {
     foundry.utils.logCompatibilityWarning("AttackDialog#object is deprecated in favor of AttackDialog#action", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.action;
   }
@@ -1285,7 +1285,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   /**
-   * @deprecated - In favor of {@link promise}, {@link wait()} and stanadard AppV2 features. To be removed with PF1 vNEXT+1.
+   * @deprecated - In favor of {@link promise}, {@link wait()} and stanadard AppV2 features. To be removed with PF1 v13.
    * @category Deprecated
    * @returns {Promise<AttackDialogResult | null>} - Attack configuration object or null if rejected
    */
@@ -1293,8 +1293,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     foundry.utils.logCompatibilityWarning(
       "AttackDialog#show() is deprecated in favor of AttackDialog#promise, AttackDialog.wait(), and standard AppV2 features.",
       {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       },
     );
 
@@ -1326,8 +1326,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    */
   get attributes() {
     foundry.utils.logCompatibilityWarning("ActionDialog#attributes is deprecated in favor of ActionUse#shared.config", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     return this.shared.config;

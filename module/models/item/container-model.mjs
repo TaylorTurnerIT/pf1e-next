@@ -95,7 +95,7 @@ export class ContainerModel extends PhysicalItemModel {
     }
 
     // Prevent adding outdated data that results in _pending migration
-    // @since PF1 vNEXT
+    // @since PF1 v12
     for (const key of ["items", "inventoryItems"]) {
       if (key in changed.system) {
         delete changed.system[key];

@@ -269,7 +269,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
-   * @deprecated - Remove with PF1 vNEXT+1
+   * @deprecated - Remove with PF1 v13
    * @hidden
    * @category Deprecated
    */

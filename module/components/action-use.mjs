@@ -73,8 +73,8 @@ export class ActionUse {
     if (useOptions.rollMode) {
       // @deprecated
       foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of messageMode", {
-        since: "PF1 vNEXT",
-        until: "PF1 vNEXT+1",
+        since: "PF1 v12",
+        until: "PF1 v13",
       });
       useOptions.messageMode = Roll._mapLegacyRollMode(useOptions.rollMode);
     }
@@ -276,15 +276,15 @@ export class ActionUse {
       Object.defineProperty(this.shared.config, prior, {
         get() {
           foundry.utils.logCompatibilityWarning(`"${prior}" action flag is deprecated in favor of "${replacement}"`, {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           });
           return this[replacement];
         },
         set(v) {
           foundry.utils.logCompatibilityWarning(`"${prior}" action flag is deprecated in favor of "${replacement}"`, {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           });
           this[replacement] = v;
         },
@@ -2514,14 +2514,14 @@ export class ActionUse {
   /* ----- DEPRECATED ----- */
 
   /**
-   * @deprecated - In favor of {@link ActionUseData#config}. To be removed with PF1 vNEXT+1.
+   * @deprecated - In favor of {@link ActionUseData#config}. To be removed with PF1 v13.
    * @category Deprecated
    * @returns {typeof this.shared.formData}
    */
   get formData() {
     foundry.utils.logCompatibilityWarning("ActionUse#formData is deprecated in favor of ActionUse#shared.config", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     return this.shared.config;

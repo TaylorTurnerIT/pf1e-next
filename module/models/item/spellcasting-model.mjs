@@ -17,7 +17,7 @@ class SpellRanges {
 /**
  * Spellcasting item data model
  *
- * @since PF1 vNEXT
+ * @since PF1 v12
  */
 export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeDataModel) {
   static metadata = Object.freeze({
@@ -353,8 +353,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
           foundry.utils.logCompatibilityWarning(
             "spellbook.cl.autoSpellLevelTotal is deprecated in favor of spellcasting.classOffset",
             {
-              since: "PF1 vNEXT",
-              until: "PF1 vNEXT+1",
+              since: "PF1 v12",
+              until: "PF1 v13",
             },
           );
           return this.class;
@@ -449,8 +449,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       useSystem: {
         get: () => {
           foundry.utils.logCompatibilityWarning("spellcasting.spellPoints.useSystem is deprecated in favor of spellcasting.spellPoints.enabled", {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           });
 
           return this.spellPoints.enabled;
@@ -460,8 +460,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       restoreFormula: {
         get: () => {
           foundry.utils.logCompatibilityWarning("spellcasting.spellPoints.restoreFormula is deprecated in favor of spellcasting.spellPoints.restore", {
-            since: "PF1 vNEXT",
-            until: "PF1 vNEXT+1",
+            since: "PF1 v12",
+            until: "PF1 v13",
           });
           return this.spellPoints.restore;
         },
@@ -1425,8 +1425,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get autoSpellLevelCalculationFormula() {
     foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevelCalculationFormula is deprecated in favor of spellcasting.classOffset", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.classOffset;
   }
@@ -1436,8 +1436,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get casterType() {
     foundry.utils.logCompatibilityWarning("spellcasting.casterType is deprecated in favor of spellcasting.scale", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.scale;
   }
@@ -1454,8 +1454,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get spellPreparationMode() {
     foundry.utils.logCompatibilityWarning("spellcasting.spellPreparationMode is deprecated in favor of spellcasting.type", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.type;
   }
@@ -1465,8 +1465,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get inUse() {
     foundry.utils.logCompatibilityWarning("spellcasting.inUse is deprecated with no replacement", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     return true;
@@ -1515,8 +1515,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get preparedAllOffsetFormula() {
     foundry.utils.logCompatibilityWarning("spellcasting.preparedAllOffsetFormula is deprecated in favor of spellcasting.preparation.formula", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.preparation.formula;
   }
@@ -1526,8 +1526,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get castPerDayAllOffsetFormula() {
     foundry.utils.logCompatibilityWarning("spellcasting.castPerDayAllOffsetFormula is deprecated in favor of spellcasting.casts.formula", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.casts.formula;
   }
@@ -1537,8 +1537,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get arcaneSpellFailure() {
     foundry.utils.logCompatibilityWarning("spellcasting.arcaneSpellFailure is deprecated in favor of spellcasting.asf.enabled", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.asf.enabled;
   }
@@ -1548,8 +1548,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get autoSpellLevelCalculation() {
     foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevelCalculation is deprecated in favor of spellcasting.slots.auto", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.slots.auto;
   }
@@ -1559,8 +1559,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get autoSpellLevels() {
     foundry.utils.logCompatibilityWarning("spellcasting.autoSpellLevels is deprecated in favor of spellcasting.slots.ability.auto", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.slots.ability.auto;
   }
@@ -1570,8 +1570,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get spellSlotAbilityBonusFormula() {
     foundry.utils.logCompatibilityWarning("spellcasting.spellSlotAbilityBonusFormula is deprecated in favor of spellcasting.slots.ability.formula", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.slots.ability.formula;
   }
@@ -1581,8 +1581,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get domainSlotValue() {
     foundry.utils.logCompatibilityWarning("spellcasting.domainSlotValue is deprecated in favor of spellcasting.slots.domain.formula", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.slots.domain.formula;
   }
@@ -1592,8 +1592,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get baseDCFormula() {
     foundry.utils.logCompatibilityWarning("spellcasting.baseDCFormula is deprecated in favor of spellcasting.dc.formula", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
     return this.dc.formula;
   }
@@ -1603,8 +1603,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    */
   get spells() {
     foundry.utils.logCompatibilityWarning("spellcasting.spells is deprecated in favor of spellcasting.levels", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
 
     const result = {};

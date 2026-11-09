@@ -3,14 +3,14 @@
 /**
  * Semantic Version helper class
  *
- * @deprecated - No replacement. To be removed with PF1 vNEXT+1.
+ * @deprecated - No replacement. To be removed with PF1 v13.
  * @category Deprecated
  */
 export class SemanticVersion {
   constructor() {
     foundry.utils.logCompatibilityWarning("SemanticVersion is deprecated with no replacement", {
-      since: "PF1 vNEXT",
-      until: "PF1 vNEXT+1",
+      since: "PF1 v12",
+      until: "PF1 v13",
     });
   }
 
