@@ -3444,20 +3444,31 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} target
    */
   static async _onMigrate(event, target) {
-    this._toggleDisabled(true);
+    const result = await foundry.applications.api.DialogV2.prompt({
+      window: {
+        title: `${_loc("PF1.Migration.Verb")}: ${this.actor.name}`,
+        icon: "fa-solid fa-screwdriver-wrench",
+      },
+      position: {
+        width: 360,
+      },
+      classes: ["pf1", "migration-prompt"],
+      content: await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dialogs/migration-prompt.hbs"),
+      ok: {
+        callback: (event, button, app) => {
+          const form = app.element.querySelector("form");
+          return new foundry.applications.ux.FormDataExtended(form).object;
+        },
+      },
+      modal: true,
+    });
 
-    // TODO: Prompt for Legacy ID conversion
+    if (!result) return;
+    const options = { ...result, prune: true, fast: false };
 
-    let updates;
-    try {
-      updates = await pf1.migrations.actor.migrate(this.document, { prune: true, fast: false });
+    const updates = await pf1.migrations.actor.migrate(this.document, options);
 
-      ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
-    }
-    finally {
-      // No updates, sheet won't refresh on its own
-      if (!updates) this._toggleDisabled(false);
-    }
+    ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
   }
 
   /**

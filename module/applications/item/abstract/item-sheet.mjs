@@ -2313,19 +2313,31 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    * @param {HTMLElement} target
    */
   static async _onMigrate(event, target) {
-    this._toggleDisabled(true);
+    const result = await foundry.applications.api.DialogV2.prompt({
+      window: {
+        title: `${_loc("PF1.Migration.Verb")}: ${this.item.name}`,
+        icon: "fa-solid fa-screwdriver-wrench",
+      },
+      position: {
+        width: 360,
+      },
+      classes: ["pf1", "migration-prompt"],
+      content: await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dialogs/migration-prompt.hbs"),
+      ok: {
+        callback: (event, button, app) => {
+          const form = app.element.querySelector("form");
+          return new foundry.applications.ux.FormDataExtended(form).object;
+        },
+      },
+      modal: true,
+    });
 
-    let updates;
-    try {
-      // TODO: Prompt for Legacy ID conversion
-      updates = await pf1.migrations.item.migrate(this.item, { prune: true, fast: false });
+    if (!result) return;
+    const options = { ...result, prune: true, fast: false };
 
-      ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
-    }
-    finally {
-      // No updates, sheet won't refresh on its own
-      if (!updates) this._toggleDisabled(false);
-    }
+    await pf1.migrations.item.migrate(this.item, options);
+
+    ui.notifications.success("PF1.Migration.Dialog.Completed", { localize: true });
   }
 
   /**
