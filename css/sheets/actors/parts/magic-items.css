@@ -4,6 +4,9 @@
     flex-flow: column nowrap;
     gap: 3px;
 
+    flex: 0 1 40%;
+    overflow: hidden auto;
+
     h2 {
       font-size: var(--font-size-14);
       border: none;
