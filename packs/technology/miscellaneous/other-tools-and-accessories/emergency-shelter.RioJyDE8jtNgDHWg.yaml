@@ -1,7 +1,7 @@
 _id: RioJyDE8jtNgDHWg
 _key: '!items!RioJyDE8jtNgDHWg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095751
 folder: InUvu8pSIVYU8kHo
 img: icons/sundries/misc/bird-house.webp
@@ -60,6 +60,7 @@ system:
   price:
     base: 18000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '44'

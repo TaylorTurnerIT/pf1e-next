@@ -1,7 +1,7 @@
 _id: fmryzxhtejdnzllx
 _key: '!items!fmryzxhtejdnzllx'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310430
 img: icons/commodities/treasure/trinket-totem-bone-green.webp
 name: Dissipating Fan
@@ -32,6 +32,7 @@ system:
   price:
     base: 150
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9481
   subType: gear

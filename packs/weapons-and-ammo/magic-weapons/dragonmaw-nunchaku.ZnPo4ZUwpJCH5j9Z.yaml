@@ -1,7 +1,7 @@
 _id: ZnPo4ZUwpJCH5j9Z
 _key: '!items!ZnPo4ZUwpJCH5j9Z'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081292
 flags:
   pf1:
@@ -158,6 +158,7 @@ system:
     - dis
     - fin
     - mnk
+  quantity: 1
   sources:
     - id: PZO9053
       pages: '60'

@@ -1,7 +1,7 @@
 _id: 51j9ppV7grDGK4oV
 _key: '!items!51j9ppV7grDGK4oV'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095731
 folder: Gm3et0ekwJWNXOw0
 img: icons/weapons/guns/gun-blunderbuss-gold.webp
@@ -68,6 +68,7 @@ system:
     unit: gp
   properties:
     - ato
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '21'

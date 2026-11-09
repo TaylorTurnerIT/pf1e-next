@@ -1,7 +1,7 @@
 _id: MxTsmNfAx9OephZX
 _key: '!items!MxTsmNfAx9OephZX'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310325
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-cloth-heavy-brown.webp
@@ -68,6 +68,7 @@ system:
     base: 8500
     unit: gp
   proficient: true
+  quantity: 1
   scriptCalls:
     fgIEl6g00Kl3sC8A:
       _id: GL5za6QGQxEbw81i

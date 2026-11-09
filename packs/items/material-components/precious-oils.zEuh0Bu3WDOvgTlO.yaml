@@ -1,7 +1,7 @@
 _id: zEuh0Bu3WDOvgTlO
 _key: '!items!zEuh0Bu3WDOvgTlO'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310597
 folder: QZAhyNv4eE7EHL5v
 img: icons/tools/laboratory/vials-blue-pink.webp
@@ -18,5 +18,6 @@ system:
   price:
     base: 1000
     unit: gp
+  quantity: 1
   subType: tradeGoods
 type: loot

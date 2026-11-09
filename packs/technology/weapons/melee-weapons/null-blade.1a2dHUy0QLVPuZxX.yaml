@@ -1,7 +1,7 @@
 _id: 1a2dHUy0QLVPuZxX
 _key: '!items!1a2dHUy0QLVPuZxX'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095727
 flags:
   pf1:
@@ -173,6 +173,7 @@ system:
   price:
     base: 59135
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '20'

@@ -1,7 +1,7 @@
 _id: nvqjwbgxvvdehfxv
 _key: '!items!nvqjwbgxvvdehfxv'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310501
 folder: sXr3Mi0JygaDjcGT
 img: icons/tools/laboratory/powder-red.webp
@@ -23,6 +23,7 @@ system:
   price:
     base: 2
     unit: sp
+  quantity: 1
   sources:
     - id: PZO9445
       pages: '33'

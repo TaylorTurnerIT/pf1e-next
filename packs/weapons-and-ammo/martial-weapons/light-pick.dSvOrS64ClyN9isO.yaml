@@ -1,7 +1,7 @@
 _id: dSvOrS64ClyN9isO
 _key: '!items!dSvOrS64ClyN9isO'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081302
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/pick-light.PNG
@@ -52,6 +52,7 @@ system:
     unit: gp
   properties:
     - fin
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '142'

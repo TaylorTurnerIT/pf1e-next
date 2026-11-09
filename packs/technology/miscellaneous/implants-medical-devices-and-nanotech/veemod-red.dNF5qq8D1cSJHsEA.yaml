@@ -1,7 +1,7 @@
 _id: dNF5qq8D1cSJHsEA
 _key: '!items!dNF5qq8D1cSJHsEA'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095760
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/perception/orb-crystal-ball-scrying-blue.webp
@@ -49,6 +49,7 @@ system:
   price:
     base: 12000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9272

@@ -1,7 +1,7 @@
 _id: 6dixCIl251JU2pJH
 _key: '!items!6dixCIl251JU2pJH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081235
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-pistol-brass.webp
@@ -58,6 +58,7 @@ system:
   price:
     base: 400
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9071
       pages: '64'

@@ -1,7 +1,7 @@
 _id: 5TzaS38RPAx1oj9p
 _key: '!items!5TzaS38RPAx1oj9p'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080329
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/breastplate.PNG
@@ -31,6 +31,7 @@ system:
   price:
     base: 200
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1110

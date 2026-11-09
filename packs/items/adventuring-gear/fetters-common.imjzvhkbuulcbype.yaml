@@ -1,7 +1,7 @@
 _id: imjzvhkbuulcbype
 _key: '!items!imjzvhkbuulcbype'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310456
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/cuffs-shackles-tan.webp
@@ -22,6 +22,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '123'

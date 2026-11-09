@@ -1,7 +1,7 @@
 _id: fzP98SDqURJop5Cw
 _key: '!items!fzP98SDqURJop5Cw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310433
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Golden cardamom
@@ -31,6 +31,7 @@ system:
   price:
     base: 30
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1138
       pages: '14'

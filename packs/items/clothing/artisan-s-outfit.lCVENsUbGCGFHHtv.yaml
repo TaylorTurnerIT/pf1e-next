@@ -1,7 +1,7 @@
 _id: lCVENsUbGCGFHHtv
 _key: '!items!lCVENsUbGCGFHHtv'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310478
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/boots-plain.jpg
@@ -25,6 +25,7 @@ system:
   price:
     base: 1
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO1110

@@ -1,7 +1,7 @@
 _id: BgTqaNqyS3tnLGAg
 _key: '!items!BgTqaNqyS3tnLGAg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081243
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-hand.PNG
@@ -59,6 +59,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 143, 145

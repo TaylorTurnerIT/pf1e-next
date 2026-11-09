@@ -1,7 +1,7 @@
 _id: elBIjWbFLf2Du790
 _key: '!items!elBIjWbFLf2Du790'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310423
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-wood-red.webp
@@ -305,6 +305,7 @@ system:
   price:
     base: 70000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '185'

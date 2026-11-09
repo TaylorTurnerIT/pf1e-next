@@ -1,7 +1,7 @@
 _id: ULCbksaP9uXP7e5M
 _key: '!actors!ULCbksaP9uXP7e5M'
 _stats:
-  coreVersion: '14.369'
+  coreVersion: '14.370'
   createdTime: 1789624798448
 img: systems/pf1/icons/skills/fire_01.jpg
 items:
@@ -9,7 +9,7 @@ items:
     _key: '!actors.items!ULCbksaP9uXP7e5M.NDsOpKu3vouOU59k'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.g3gX00gTvJU478ju
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624804201
     img: systems/pf1/icons/skills/green_05.jpg
     name: Vermin
@@ -79,7 +79,7 @@ items:
     _key: '!actors.items!ULCbksaP9uXP7e5M.ch1Ye5qIAv8KvW0M'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.szjeStouwI3F3WdP
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624804201
     img: systems/pf1/icons/skills/red_29.jpg
     name: Bite
@@ -129,7 +129,7 @@ items:
   - _id: qahEsoY1PKsoWPPX
     _key: '!actors.items!ULCbksaP9uXP7e5M.qahEsoY1PKsoWPPX'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624804202
     img: systems/pf1/icons/spells/light-sky-3.jpg
     name: Luminescence
@@ -149,7 +149,7 @@ items:
     _key: '!actors.items!ULCbksaP9uXP7e5M.p6CcTmUYKQ9l0ozO'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.qe671ZP4ZsO5cbrt
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624804202
     img: icons/creatures/eyes/humanoid-single-yellow.webp
     name: Low-Light Vision
@@ -178,7 +178,7 @@ items:
   - _id: 2sMwjjtQQyrllTNp
     _key: '!actors.items!ULCbksaP9uXP7e5M.2sMwjjtQQyrllTNp'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1792228208775
     img: icons/svg/book.svg
     name: Movement
@@ -210,7 +210,7 @@ items:
   - _id: uCZ1pP8QhvUKwLMB
     _key: '!actors.items!ULCbksaP9uXP7e5M.uCZ1pP8QhvUKwLMB'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1792228208778
     img: icons/svg/book.svg
     name: Defenses

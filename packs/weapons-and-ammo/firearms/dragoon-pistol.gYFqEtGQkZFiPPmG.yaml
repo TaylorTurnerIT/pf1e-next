@@ -1,7 +1,7 @@
 _id: gYFqEtGQkZFiPPmG
 _key: '!items!gYFqEtGQkZFiPPmG'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081306
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-red.webp
@@ -57,6 +57,7 @@ system:
   price:
     base: 1500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1136
       pages: '57'

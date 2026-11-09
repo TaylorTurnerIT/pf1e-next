@@ -1,7 +1,7 @@
 _id: pfhsNOG9sb4ViJ4A
 _key: '!items!pfhsNOG9sb4ViJ4A'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310516
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
@@ -13,6 +13,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1129
       pages: '202'

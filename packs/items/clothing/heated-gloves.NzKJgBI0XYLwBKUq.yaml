@@ -1,7 +1,7 @@
 _id: NzKJgBI0XYLwBKUq
 _key: '!items!NzKJgBI0XYLwBKUq'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310328
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-cuffed-studded-red.webp
@@ -43,6 +43,7 @@ system:
   price:
     base: 2
     unit: gp
+  quantity: 1
   slot: hands
   sources:
     - id: PZO9489

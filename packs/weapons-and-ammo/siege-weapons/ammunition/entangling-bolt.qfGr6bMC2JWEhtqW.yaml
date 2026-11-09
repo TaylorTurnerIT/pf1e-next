@@ -1,7 +1,7 @@
 _id: qfGr6bMC2JWEhtqW
 _key: '!items!qfGr6bMC2JWEhtqW'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081324
 folder: qfsb9ZX9dovZTP5T
 img: systems/pf1/icons/items/potions/magic-green.jpg
@@ -25,6 +25,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9276
       pages: '39'

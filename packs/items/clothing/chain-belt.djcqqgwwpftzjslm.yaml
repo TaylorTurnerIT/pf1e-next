@@ -1,7 +1,7 @@
 _id: djcqqgwwpftzjslm
 _key: '!items!djcqqgwwpftzjslm'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310411
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/waist/belt-ring-steel.webp
@@ -24,6 +24,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO1121

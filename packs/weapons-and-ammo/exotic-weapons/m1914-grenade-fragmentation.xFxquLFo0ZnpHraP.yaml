@@ -1,7 +1,7 @@
 _id: xFxquLFo0ZnpHraP
 _key: '!items!xFxquLFo0ZnpHraP'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081338
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/thrown/bomb-fuse-black.webp
@@ -61,6 +61,7 @@ system:
     unit: gp
   properties:
     - spc
+  quantity: 1
   sources:
     - id: PZO9071
       pages: '64'

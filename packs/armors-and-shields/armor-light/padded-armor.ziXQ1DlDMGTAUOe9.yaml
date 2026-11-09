@@ -1,7 +1,7 @@
 _id: ziXQ1DlDMGTAUOe9
 _key: '!items!ziXQ1DlDMGTAUOe9'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080349
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/padded.png
@@ -29,6 +29,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1110

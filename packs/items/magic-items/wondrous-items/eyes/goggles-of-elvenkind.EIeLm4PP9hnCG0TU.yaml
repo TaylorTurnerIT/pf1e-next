@@ -1,7 +1,7 @@
 _id: EIeLm4PP9hnCG0TU
 _key: '!items!EIeLm4PP9hnCG0TU'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310284
 folder: ywZw8ooLDFYPMHYd
 img: icons/equipment/head/goggles-leather-grey.webp
@@ -42,6 +42,7 @@ system:
   price:
     base: 8500
     unit: gp
+  quantity: 1
   slot: eyes
   sources:
     - id: PZO1123

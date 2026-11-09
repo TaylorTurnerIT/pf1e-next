@@ -1,7 +1,7 @@
 _id: GZtAdQ7gJlCe9z64
 _key: '!items!GZtAdQ7gJlCe9z64'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310295
 img: icons/tools/cooking/knife-chef-steel-brown.webp
 name: Knife
@@ -12,6 +12,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   subType: gear
   tags:
     - Mundane

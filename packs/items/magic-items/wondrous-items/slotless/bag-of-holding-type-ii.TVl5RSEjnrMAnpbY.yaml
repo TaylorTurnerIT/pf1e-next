@@ -1,7 +1,7 @@
 _id: TVl5RSEjnrMAnpbY
 _key: '!items!TVl5RSEjnrMAnpbY'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310350
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-simple-leahter-green.webp
@@ -56,6 +56,7 @@ system:
   price:
     base: 5000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '281'

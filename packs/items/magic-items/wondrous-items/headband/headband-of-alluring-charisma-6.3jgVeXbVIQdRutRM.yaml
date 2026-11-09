@@ -1,7 +1,7 @@
 _id: 3jgVeXbVIQdRutRM
 _key: '!items!3jgVeXbVIQdRutRM'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310226
 folder: LhglMTF2yolyMayX
 img: icons/equipment/finger/ring-cabochon-silver-gold-red.webp
@@ -46,6 +46,7 @@ system:
   price:
     base: 36000
     unit: gp
+  quantity: 1
   resizing: true
   slot: headband
   sources:

@@ -1,7 +1,7 @@
 _id: mybgfzefwpawhvhy
 _key: '!items!mybgfzefwpawhvhy'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310495
 img: icons/sundries/documents/document-symbol-circle-brown.webp
 name: Star Charts
@@ -24,6 +24,7 @@ system:
   price:
     base: 200
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '46'

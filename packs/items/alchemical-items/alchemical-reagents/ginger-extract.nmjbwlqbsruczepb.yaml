@@ -1,7 +1,7 @@
 _id: nmjbwlqbsruczepb
 _key: '!items!nmjbwlqbsruczepb'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310499
 folder: sXr3Mi0JygaDjcGT
 img: icons/consumables/vegetable/root-ginger-yellow.webp
@@ -22,6 +22,7 @@ system:
   price:
     base: 5
     unit: sp
+  quantity: 1
   sources:
     - id: PZO9445
       pages: '25'

@@ -1,7 +1,7 @@
 _id: kusFsJjMtQk7m1ee
 _key: '!items!kusFsJjMtQk7m1ee'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095769
 folder: tfzw8qvCDCdcwsgT
 img: icons/commodities/materials/glass-orb-green.webp
@@ -69,6 +69,7 @@ system:
   price:
     base: 60000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '42'

@@ -1,7 +1,7 @@
 _id: aUmzgpuY9nW2XjCe
 _key: '!items!aUmzgpuY9nW2XjCe'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310380
 folder: hN7XSgK640IpD3iM
 img: icons/tools/laboratory/alembic-glass-ball-blue.webp
@@ -79,6 +79,7 @@ system:
   price:
     base: 400
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9437
       pages: '18'

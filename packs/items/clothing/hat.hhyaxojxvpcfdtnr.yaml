@@ -1,7 +1,7 @@
 _id: hhyaxojxvpcfdtnr
 _key: '!items!hhyaxojxvpcfdtnr'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310448
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hat-belted-simple-brown.webp
@@ -22,6 +22,7 @@ system:
   price:
     base: 1
     unit: sp
+  quantity: 1
   slot: head
   sources:
     - id: PZO9410

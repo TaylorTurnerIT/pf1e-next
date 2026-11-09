@@ -1,7 +1,7 @@
 _id: BuvHkpAGmJsyuySn
 _key: '!items!BuvHkpAGmJsyuySn'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310271
 folder: Xsrr4hrzufdySmSQ
 img: icons/consumables/potions/bottle-pear-corked-labeled-green.webp
@@ -62,6 +62,7 @@ system:
   price:
     base: 2750
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9053

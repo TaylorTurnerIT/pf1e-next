@@ -1,7 +1,7 @@
 _id: gtwonlvknrijuisz
 _key: '!items!gtwonlvknrijuisz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310442
 img: icons/commodities/bones/bone-jaw-white.webp
 name: Poison Caps
@@ -27,6 +27,7 @@ system:
   price:
     base: 25
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

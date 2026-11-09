@@ -1,7 +1,7 @@
 _id: TVn64xloBRisdimC
 _key: '!items!TVn64xloBRisdimC'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095752
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
@@ -41,6 +41,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9090

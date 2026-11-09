@@ -1,7 +1,7 @@
 _id: kbRxOWri3GzpgSx5
 _key: '!actors!kbRxOWri3GzpgSx5'
 _stats:
-  coreVersion: '14.369'
+  coreVersion: '14.370'
   createdTime: 1789624798454
 img: icons/creatures/invertebrates/wasp-swarm-attack.webp
 items:
@@ -9,7 +9,7 @@ items:
     _key: '!actors.items!kbRxOWri3GzpgSx5.pSvEXKEqAjadbkA0'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.g3gX00gTvJU478ju
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624809286
     img: systems/pf1/icons/skills/green_05.jpg
     name: Vermin
@@ -84,7 +84,7 @@ items:
   - _id: GAbLV8OVXrFGtOAD
     _key: '!actors.items!kbRxOWri3GzpgSx5.GAbLV8OVXrFGtOAD'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624809287
     img: systems/pf1/icons/skills/green_23.jpg
     name: Swarm traits
@@ -142,7 +142,7 @@ items:
     _key: '!actors.items!kbRxOWri3GzpgSx5.gaXVwktVkdJKCgME'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.qP52Vv8OelEql6Oq
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624809287
     img: icons/creatures/invertebrates/wasp-swarm-attack.webp
     name: Swarm Attack
@@ -200,7 +200,7 @@ items:
     _key: '!actors.items!kbRxOWri3GzpgSx5.d87C6WS76kg5n92q'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.R4HTn8pmyiBaMTC5
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624809287
     img: systems/pf1/icons/races/drow.png
     name: Poison
@@ -249,7 +249,7 @@ items:
     _key: '!actors.items!kbRxOWri3GzpgSx5.zm5dBJNhAWVkHSP9'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.WMwjQfyTC5BCoZlf
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624809287
     img: systems/pf1/icons/skills/affliction_13.jpg
     name: Distraction
@@ -298,7 +298,7 @@ items:
     _key: '!actors.items!kbRxOWri3GzpgSx5.3RRZ0nxswdGpRIL1'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.abPQPu23CmkfWudq
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624809287
     img: icons/creatures/eyes/humanoid-single-blind.webp
     name: Darkvision
@@ -331,7 +331,7 @@ items:
   - _id: K9sBfzHp5aVyW01c
     _key: '!actors.items!kbRxOWri3GzpgSx5.K9sBfzHp5aVyW01c'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1792228209963
     img: icons/svg/book.svg
     name: Movement

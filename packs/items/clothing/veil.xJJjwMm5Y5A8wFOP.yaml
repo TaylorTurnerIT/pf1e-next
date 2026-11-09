@@ -1,7 +1,7 @@
 _id: xJJjwMm5Y5A8wFOP
 _key: '!items!xJJjwMm5Y5A8wFOP'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310582
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-ringed-leather-red.webp
@@ -32,6 +32,7 @@ system:
   price:
     base: 40
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9476

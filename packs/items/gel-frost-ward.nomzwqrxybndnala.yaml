@@ -1,7 +1,7 @@
 _id: nomzwqrxybndnala
 _key: '!items!nomzwqrxybndnala'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310500
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Gel, Frost Ward
@@ -24,6 +24,7 @@ system:
   price:
     base: 150
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '101'

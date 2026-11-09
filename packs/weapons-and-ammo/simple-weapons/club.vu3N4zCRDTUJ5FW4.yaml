@@ -1,7 +1,7 @@
 _id: vu3N4zCRDTUJ5FW4
 _key: '!items!vu3N4zCRDTUJ5FW4'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081335
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/club.PNG
@@ -77,6 +77,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '142'

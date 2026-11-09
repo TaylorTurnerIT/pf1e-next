@@ -1,7 +1,7 @@
 _id: FQNlET5dTwb8AUfw
 _key: '!items!FQNlET5dTwb8AUfw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310289
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-animal-skull-bull.webp
@@ -33,6 +33,7 @@ system:
   price:
     base: 9000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

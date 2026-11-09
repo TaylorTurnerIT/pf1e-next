@@ -1,7 +1,7 @@
 _id: nvunxxlzfyxidarr
 _key: '!items!nvunxxlzfyxidarr'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310501
 img: icons/sundries/books/book-worn-purple.webp
 name: Tome of Epics
@@ -21,6 +21,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1129
   subType: gear

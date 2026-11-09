@@ -1,7 +1,7 @@
 _id: mDJlmENIJf6IpZFc
 _key: '!items!mDJlmENIJf6IpZFc'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081317
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/sickle.png
@@ -63,6 +63,7 @@ system:
   properties:
     - fin
     - trp
+  quantity: 1
   sources:
     - id: PZO9549
       pages: '13'

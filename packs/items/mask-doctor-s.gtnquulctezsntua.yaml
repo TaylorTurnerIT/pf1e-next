@@ -1,7 +1,7 @@
 _id: gtnquulctezsntua
 _key: '!items!gtnquulctezsntua'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310442
 img: systems/pf1/icons/items/inventory/mask-bird.jpg
 name: Mask, Doctor's
@@ -18,6 +18,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

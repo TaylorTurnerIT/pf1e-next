@@ -1,7 +1,7 @@
 _id: HR0dO8pNmZLlQwaD
 _key: '!items!HR0dO8pNmZLlQwaD'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310298
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-simple-box-blue.webp
@@ -19,6 +19,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1132
       pages: '248'

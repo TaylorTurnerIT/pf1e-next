@@ -1,7 +1,7 @@
 _id: 05rD6YP5sVSrKY28
 _key: '!items!05rD6YP5sVSrKY28'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081222
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/sword-short.PNG
@@ -57,6 +57,7 @@ system:
     unit: gp
   properties:
     - fin
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 142, 148

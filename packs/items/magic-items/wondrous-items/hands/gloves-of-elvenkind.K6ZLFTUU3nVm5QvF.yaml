@@ -1,7 +1,7 @@
 _id: K6ZLFTUU3nVm5QvF
 _key: '!items!K6ZLFTUU3nVm5QvF'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310311
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/glove-belted-leather-blue.webp
@@ -40,6 +40,7 @@ system:
   price:
     base: 7500
     unit: gp
+  quantity: 1
   slot: hands
   sources:
     - id: PZO1121

@@ -1,7 +1,7 @@
 _id: GMYCDQUPxVL0kBWT
 _key: '!items!GMYCDQUPxVL0kBWT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095739
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/dial-meter-gauge-blue.webp
@@ -95,6 +95,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9090
       pages: '60'

@@ -1,7 +1,7 @@
 _id: w20dQkQPOe4sTiRT
 _key: '!items!w20dQkQPOe4sTiRT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081336
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/bullet.png
@@ -19,6 +19,7 @@ system:
   price:
     base: 1
     unit: gp
+  quantity: 1
   recoverChance: 0
   sources:
     - id: PZO1123

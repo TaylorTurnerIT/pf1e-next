@@ -1,7 +1,7 @@
 _id: zJLsDErTaV81BkJM
 _key: '!items!zJLsDErTaV81BkJM'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080348
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/lamellar-cuirass.png
@@ -28,6 +28,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1123

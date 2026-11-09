@@ -1,7 +1,7 @@
 _id: I9IPRFE4DBooAKoy
 _key: '!items!I9IPRFE4DBooAKoy'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310300
 img: icons/sundries/documents/document-symbol-person-brown.webp
 name: Kikuya's Sensu
@@ -160,6 +160,7 @@ system:
   price:
     base: 30840
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9052

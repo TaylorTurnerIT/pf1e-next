@@ -1,7 +1,7 @@
 _id: LhK9F6eKvWKfwQyw
 _key: '!items!LhK9F6eKvWKfwQyw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310318
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/coinpouch-cloth-purple.webp
@@ -47,6 +47,7 @@ system:
   price:
     base: 1400
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

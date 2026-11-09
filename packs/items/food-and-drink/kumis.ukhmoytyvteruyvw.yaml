@@ -1,7 +1,7 @@
 _id: ukhmoytyvteruyvw
 _key: '!items!ukhmoytyvteruyvw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310562
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/dice.jpg
@@ -17,6 +17,7 @@ system:
   price:
     base: 5
     unit: sp
+  quantity: 1
   subType: food
   weight:
     value: 1.5

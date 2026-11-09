@@ -1,7 +1,7 @@
 _id: u2LFMx6DOUSMUqCj
 _key: '!items!u2LFMx6DOUSMUqCj'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081330
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/cannon-engraved-gold.webp
@@ -73,6 +73,7 @@ system:
   price:
     base: 16000
     unit: gp
+  quantity: 1
   size: grg
   sources:
     - id: PZO1118

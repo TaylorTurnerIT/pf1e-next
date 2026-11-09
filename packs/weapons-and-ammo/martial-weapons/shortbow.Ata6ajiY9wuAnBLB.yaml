@@ -1,7 +1,7 @@
 _id: Ata6ajiY9wuAnBLB
 _key: '!items!Ata6ajiY9wuAnBLB'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081242
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/shortbow.PNG
@@ -59,6 +59,7 @@ system:
   price:
     base: 30
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 143, 148

@@ -1,7 +1,7 @@
 _id: t5h6nBc1BuN8Eh5d
 _key: '!items!t5h6nBc1BuN8Eh5d'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081328
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/crossbow-double.PNG
@@ -64,6 +64,7 @@ system:
   price:
     base: 65
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9285
       pages: '12'

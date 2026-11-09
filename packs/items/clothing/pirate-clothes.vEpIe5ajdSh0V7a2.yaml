@@ -1,7 +1,7 @@
 _id: vEpIe5ajdSh0V7a2
 _key: '!items!vEpIe5ajdSh0V7a2'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310567
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hat-tricorn-pirate-black.webp
@@ -22,6 +22,7 @@ system:
   price:
     base: 1
     unit: sp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9422

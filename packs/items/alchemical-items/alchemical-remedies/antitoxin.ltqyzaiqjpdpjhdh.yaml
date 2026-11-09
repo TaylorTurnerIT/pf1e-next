@@ -1,7 +1,7 @@
 _id: ltqyzaiqjpdpjhdh
 _key: '!items!ltqyzaiqjpdpjhdh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310485
 folder: cAy9ZJ6s0itRwD7c
 img: systems/pf1/icons/items/potions/minor-blue.jpg
@@ -43,6 +43,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9445
       pages: '30'

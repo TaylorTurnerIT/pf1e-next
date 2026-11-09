@@ -1,7 +1,7 @@
 _id: x1nte1KpHWKsDlww
 _key: '!items!x1nte1KpHWKsDlww'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081337
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/dwarven-dorn-dergar.png
@@ -55,6 +55,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   subType: exotic
   tags:
     - Dwarf

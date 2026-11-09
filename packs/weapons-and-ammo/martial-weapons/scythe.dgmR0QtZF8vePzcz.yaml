@@ -1,7 +1,7 @@
 _id: dgmR0QtZF8vePzcz
 _key: '!items!dgmR0QtZF8vePzcz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081303
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/scythe.PNG
@@ -59,6 +59,7 @@ system:
     unit: gp
   properties:
     - trp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '143'

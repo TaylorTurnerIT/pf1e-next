@@ -1,7 +1,7 @@
 _id: FSflNkwWnEY8pJuQ
 _key: '!items!FSflNkwWnEY8pJuQ'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081250
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/arrow-simple-brown.webp
@@ -19,6 +19,7 @@ system:
   price:
     base: 40
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9015
       pages: '18'

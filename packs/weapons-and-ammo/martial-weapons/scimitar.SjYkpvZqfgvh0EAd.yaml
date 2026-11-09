@@ -1,7 +1,7 @@
 _id: SjYkpvZqfgvh0EAd
 _key: '!items!SjYkpvZqfgvh0EAd'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081278
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/scimitar.PNG
@@ -51,6 +51,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '142'

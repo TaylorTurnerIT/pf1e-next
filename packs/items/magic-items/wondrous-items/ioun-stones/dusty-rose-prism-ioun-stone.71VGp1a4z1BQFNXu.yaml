@@ -1,7 +1,7 @@
 _id: 71VGp1a4z1BQFNXu
 _key: '!items!71VGp1a4z1BQFNXu'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310243
 folder: E1BfX7H0HjkPZD91
 img: icons/commodities/gems/gem-rough-rose-red.webp
@@ -34,6 +34,7 @@ system:
   price:
     base: 5000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1138

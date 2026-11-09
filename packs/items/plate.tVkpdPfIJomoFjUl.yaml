@@ -1,7 +1,7 @@
 _id: tVkpdPfIJomoFjUl
 _key: '!items!tVkpdPfIJomoFjUl'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310554
 img: icons/consumables/meat/plate-hock-bone-pink.webp
 name: Plate
@@ -12,6 +12,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   subType: tradeGoods
   tags:
     - Mundane

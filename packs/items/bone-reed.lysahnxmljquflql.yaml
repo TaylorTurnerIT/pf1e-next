@@ -1,7 +1,7 @@
 _id: lysahnxmljquflql
 _key: '!items!lysahnxmljquflql'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310487
 img: icons/commodities/flowers/rosaecia-red.webp
 name: Bone Reed
@@ -31,6 +31,7 @@ system:
   price:
     base: 75
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1140
   subType: gear

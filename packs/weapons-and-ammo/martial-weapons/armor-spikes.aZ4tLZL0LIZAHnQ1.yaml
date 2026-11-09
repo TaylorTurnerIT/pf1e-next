@@ -1,7 +1,7 @@
 _id: aZ4tLZL0LIZAHnQ1
 _key: '!items!aZ4tLZL0LIZAHnQ1'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081294
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/spiked-armor.png
@@ -63,6 +63,7 @@ system:
     unit: gp
   properties:
     - fin
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 142, 148, 150, 151

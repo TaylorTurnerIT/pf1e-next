@@ -1,7 +1,7 @@
 _id: zOgD72irWuvqTCUq
 _key: '!items!zOgD72irWuvqTCUq'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081341
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/swords/greatsword-crossguard-curved.webp
@@ -59,6 +59,7 @@ system:
   properties:
     - fin
     - spc
+  quantity: 1
   sources:
     - id: PZO1138
       pages: '114'

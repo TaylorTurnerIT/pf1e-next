@@ -1,7 +1,7 @@
 _id: 8HMp9Ua6E0SyCHVH
 _key: '!items!8HMp9Ua6E0SyCHVH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095733
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/tube-chamber-lightning.webp
@@ -65,6 +65,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '61'

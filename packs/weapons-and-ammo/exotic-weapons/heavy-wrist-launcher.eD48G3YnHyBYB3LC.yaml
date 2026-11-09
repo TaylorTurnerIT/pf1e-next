@@ -1,7 +1,7 @@
 _id: eD48G3YnHyBYB3LC
 _key: '!items!eD48G3YnHyBYB3LC'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081303
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/wrist-launcher.PNG
@@ -53,6 +53,7 @@ system:
   price:
     base: 250
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1134
       pages: '232'

@@ -1,7 +1,7 @@
 _id: WzqXYt6E8wKLhoyb
 _key: '!items!WzqXYt6E8wKLhoyb'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310365
 folder: BzkdxtDgGZ96mdwR
 img: systems/pf1/icons/items/weapons/pickaxe.png
@@ -46,6 +46,7 @@ system:
   price:
     base: 3
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 157, 158

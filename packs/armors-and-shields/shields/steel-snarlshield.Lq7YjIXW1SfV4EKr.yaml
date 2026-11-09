@@ -1,7 +1,7 @@
 _id: Lq7YjIXW1SfV4EKr
 _key: '!items!Lq7YjIXW1SfV4EKr'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080332
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-heavy-metal.png
@@ -52,6 +52,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   slot: shield
   sources:
     - id: PZO9481

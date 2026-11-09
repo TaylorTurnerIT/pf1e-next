@@ -1,7 +1,7 @@
 _id: iy8fnklZlbFWUpHW
 _key: '!items!iy8fnklZlbFWUpHW'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310460
 folder: SbFyTToC7yBBC8Sb
 img: icons/equipment/wrist/bracer-segmented-leather.webp
@@ -48,6 +48,7 @@ system:
   price:
     base: 49000
     unit: gp
+  quantity: 1
   slot: wrists
   sources:
     - id: PZO1123

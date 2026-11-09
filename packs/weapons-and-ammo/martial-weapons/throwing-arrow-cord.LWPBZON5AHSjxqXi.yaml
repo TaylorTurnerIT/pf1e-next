@@ -1,7 +1,7 @@
 _id: LWPBZON5AHSjxqXi
 _key: '!items!LWPBZON5AHSjxqXi'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081263
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/throwing-arrow-cord.PNG
@@ -57,6 +57,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9452
       pages: '19'

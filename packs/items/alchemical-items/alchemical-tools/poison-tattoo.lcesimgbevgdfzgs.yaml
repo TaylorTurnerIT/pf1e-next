@@ -1,7 +1,7 @@
 _id: lcesimgbevgdfzgs
 _key: '!items!lcesimgbevgdfzgs'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310482
 folder: gm8oRtGnrytDCA3z
 img: icons/skills/toxins/symbol-poison-drop-skull-green.webp
@@ -24,6 +24,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '209'

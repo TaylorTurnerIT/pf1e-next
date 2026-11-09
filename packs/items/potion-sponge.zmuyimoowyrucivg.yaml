@@ -1,7 +1,7 @@
 _id: zmuyimoowyrucivg
 _key: '!items!zmuyimoowyrucivg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310600
 img: icons/commodities/biological/suckers-green.webp
 name: Potion Sponge
@@ -26,6 +26,7 @@ system:
   price:
     base: 2
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
   subType: gear

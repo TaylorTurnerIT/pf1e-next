@@ -1,7 +1,7 @@
 _id: 3cF2AyPBjbB8ckon
 _key: '!items!3cF2AyPBjbB8ckon'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310225
 folder: hN7XSgK640IpD3iM
 img: systems/pf1/icons/items/inventory/book-folder.jpg
@@ -21,6 +21,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '77'

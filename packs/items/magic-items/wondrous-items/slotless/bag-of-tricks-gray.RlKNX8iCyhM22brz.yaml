@@ -1,7 +1,7 @@
 _id: RlKNX8iCyhM22brz
 _key: '!items!RlKNX8iCyhM22brz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310343
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-leather-grey.webp
@@ -68,6 +68,7 @@ system:
     base: 3400
     unit: gp
   proficient: true
+  quantity: 1
   scriptCalls:
     i6e6qprIGM0jFmbC:
       _id: GL5za6QGQxEbw81i

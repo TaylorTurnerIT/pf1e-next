@@ -1,7 +1,7 @@
 _id: 48AOiWMRYX2nabgX
 _key: '!items!48AOiWMRYX2nabgX'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310228
 folder: LhglMTF2yolyMayX
 img: icons/equipment/finger/ring-crown-teal-gold.webp
@@ -43,6 +43,7 @@ system:
   price:
     base: 50000
     unit: gp
+  quantity: 1
   slot: headband
   sources:
     - id: PZO1132

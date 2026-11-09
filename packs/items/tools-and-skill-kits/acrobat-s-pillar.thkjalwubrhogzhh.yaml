@@ -1,7 +1,7 @@
 _id: thkjalwubrhogzhh
 _key: '!items!thkjalwubrhogzhh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310555
 folder: hN7XSgK640IpD3iM
 img: icons/commodities/wood/framing-brown.webp
@@ -42,6 +42,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9455
       pages: '20'

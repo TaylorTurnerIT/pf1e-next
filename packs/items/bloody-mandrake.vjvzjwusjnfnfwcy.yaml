@@ -1,7 +1,7 @@
 _id: vjvzjwusjnfnfwcy
 _key: '!items!vjvzjwusjnfnfwcy'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310571
 img: icons/commodities/flowers/flower-grey-orange.webp
 name: Bloody Mandrake
@@ -33,6 +33,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1140
   subType: gear

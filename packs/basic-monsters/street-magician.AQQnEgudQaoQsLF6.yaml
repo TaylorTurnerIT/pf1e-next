@@ -1,7 +1,7 @@
 _id: AQQnEgudQaoQsLF6
 _key: '!actors!AQQnEgudQaoQsLF6'
 _stats:
-  coreVersion: '14.369'
+  coreVersion: '14.370'
   createdTime: 1789624798441
 img: systems/pf1/icons/spells/wind-grasp-eerie-1.jpg
 items:
@@ -9,7 +9,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.xWp4XwrxIygzAicz'
     _stats:
       compendiumSource: Compendium.pf1.races.Item.efwHEwjvL9Z94MJI
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800381
     img: systems/pf1/icons/races/gnome.png
     name: Gnome
@@ -137,7 +137,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.frfPW5cJdWdHHhXF'
     _stats:
       compendiumSource: Compendium.pf1.classes.Item.0c4lYDywj6bQ0i8r
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800381
     flags:
       pf1:
@@ -241,7 +241,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.lo6jrqwYWA1Dd0he'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.pW1PNlDcdGl7KuEa
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     img: systems/pf1/icons/items/inventory/ore-green.jpg
     name: Arcane Bond (Amulet)
@@ -315,7 +315,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.JezeC2NnrhasIH0v'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.20JWTam2dn7jjZFV
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     img: systems/pf1/icons/items/inventory/book-folder.jpg
     name: Arcane School
@@ -362,7 +362,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.TfUKEI8SVQFqKPYu'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.BS9WDbCy2Up3QHw9
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     img: systems/pf1/icons/items/inventory/note-scroll.jpg
     name: Scribe Scroll
@@ -397,7 +397,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.V4M96Hx82E0I6olp'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.IPy4aqFYbOppaqKC
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     img: icons/magic/symbols/rune-sigil-rough-white-teal.webp
     name: Cantrips
@@ -437,7 +437,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.pfB0ooUyR6hDYRTu'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.4wdsdOkgv4uEkS9K
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     img: icons/sundries/books/book-stack.webp
     name: Spellbooks (WIZ)
@@ -477,7 +477,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.vx2GaC8TgVOmPCwF'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.tlRu8SYjzA7WCHN7
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     flags:
       pf1:
@@ -507,7 +507,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.joEbesPWsADOG2wV'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.onurpjwtdogsedsg
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     flags:
       pf1:
@@ -526,6 +526,7 @@ items:
       price:
         base: 15
         unit: gp
+      quantity: 1
       sources:
         - id: PZO1123
           pages: '77'
@@ -538,7 +539,7 @@ items:
   - _id: KEdfzBfGn4jOjJgj
     _key: '!actors.items!AQQnEgudQaoQsLF6.KEdfzBfGn4jOjJgj'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800382
     img: systems/pf1/icons/items/potions/minor-blue.jpg
     name: Potion of Cure Light Wounds
@@ -618,7 +619,7 @@ items:
   - _id: QDld5OMO1r7IsbYh
     _key: '!actors.items!AQQnEgudQaoQsLF6.QDld5OMO1r7IsbYh'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800383
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Disguise Self
@@ -692,7 +693,7 @@ items:
   - _id: f9HTVJ9bJrVOQflb
     _key: '!actors.items!AQQnEgudQaoQsLF6.f9HTVJ9bJrVOQflb'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800383
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Expeditious Retreat
@@ -761,7 +762,7 @@ items:
   - _id: IQeNeiUkGVGl0ikw
     _key: '!actors.items!AQQnEgudQaoQsLF6.IQeNeiUkGVGl0ikw'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800383
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Invisibility
@@ -847,6 +848,7 @@ items:
       price:
         base: 150
         unit: gp
+      quantity: 1
       subType: scroll
       unidentified:
         name: Scroll
@@ -859,7 +861,7 @@ items:
   - _id: 3zJrB8O1zF4ldACN
     _key: '!actors.items!AQQnEgudQaoQsLF6.3zJrB8O1zF4ldACN'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800383
     img: systems/pf1/icons/items/inventory/scroll-magic.jpg
     name: Scroll of Obscuring Mist
@@ -937,7 +939,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.iPQTcs8SVr80IHKR'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.sUw8RMVNvDOCBl4u
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800383
     img: systems/pf1/icons/items/potions/unique-6.jpg
     name: Alchemist's Fire
@@ -1058,7 +1060,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.VcurhT0ChuJAIMDq'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.akgicrcsuznrhvkk
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800383
     img: icons/commodities/stone/stone-chunk-teal.webp
     name: Thunderstone
@@ -1158,7 +1160,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.yqnmKEYj3zjFVAKO'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.fOSuWwRSZLTrROch
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
@@ -1242,6 +1244,7 @@ items:
         unit: gp
       properties:
         - fin
+      quantity: 1
       size: sm
       sources:
         - id: PZO1110
@@ -1263,7 +1266,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.UHTUcn8zcyLvfzKq'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.RWbjRwSPsuPAUDhw
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
@@ -1325,6 +1328,7 @@ items:
       price:
         base: 35
         unit: gp
+      quantity: 1
       size: sm
       sources:
         - id: PZO1110
@@ -1342,7 +1346,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.ubUUwGCkAmuoyjOH'
     _stats:
       compendiumSource: Compendium.pf1.weapons-and-ammo.Item.v04yeRzoqrhYx0G7
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: systems/pf1/icons/items/weapons/bolt.PNG
     name: Masterwork Crossbow Bolt
@@ -1381,7 +1385,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.rApnpZzjsAv83wj5'
     _stats:
       compendiumSource: Compendium.pf1.items.Item.lzupxmcxhslzyiyj
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
     name: Smokestick
@@ -1452,7 +1456,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.J8aLiEIrvj9MJS8N'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.JreaiTHdyWFNj3Tb
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: systems/pf1/icons/feats/dodge.jpg
     name: Dodge
@@ -1483,7 +1487,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.W0AJP3cQ1NXV0WD6'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.DtpcqOC89tTG3QkO
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: systems/pf1/icons/spells/light-blue-1.jpg
     name: Enchantment School
@@ -1514,7 +1518,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.Br13CCr3US2vUB9K'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.wnb7IxOCmhk4SXzR
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: systems/pf1/icons/skills/light_07.jpg
     name: Enchanting Smile
@@ -1565,7 +1569,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.XfTVGJX7y5YfmYFx'
     _stats:
       compendiumSource: Compendium.pf1.class-abilities.Item.rO2rMMlGeDdyIxJv
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800384
     img: systems/pf1/icons/skills/ice_16.jpg
     name: Dazing Touch (WIZ)
@@ -1618,7 +1622,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.s08FVYEyNAxNoFiV'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.tjog6bufg5b08lvq
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800385
     img: icons/skills/social/diplomacy-handshake.webp
     name: Charm Person
@@ -1701,7 +1705,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.GDwx8anm6R7uZUFv'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.qcjskol4ac3eemhy
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800385
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Color Spray
@@ -1781,7 +1785,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.mvTH8dfKt1v7nlQt'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ik9u3eel5vfwrtb5
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800385
     img: icons/magic/control/silhouette-fall-slip-prone.webp
     name: Grease
@@ -1868,7 +1872,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.u6Jin6LoLCKUo2Ne'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.3plb67e51webutdz
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800385
     img: icons/magic/control/sleep-bubble-purple.webp
     name: Sleep
@@ -1950,7 +1954,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.eqrvxWhHw2szaoLm'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800385
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
@@ -2024,7 +2028,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.olKGN6UwKscAYBbt'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800386
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Ghost Sound
@@ -2106,7 +2110,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.u8lOmOgKhhZjrDSU'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.p8lm7khq3ynyif21
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800386
     img: icons/magic/unholy/strike-hand-glow-pink.webp
     name: Mage Hand
@@ -2171,7 +2175,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.pkIQxJG5UvQXnTvZ'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.ct9fhh8uawn8e4md
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800386
     img: icons/creatures/birds/corvid-call-sound-blue.webp
     name: Speak with Animals
@@ -2227,7 +2231,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.wrs2T5woLqRrFqeq'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.zymaptg3vmnvfvxl
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800386
     img: icons/magic/light/orbs-firefly-hand-yellow.webp
     name: Dancing Lights
@@ -2299,7 +2303,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.1ounRIkcVkRe54w4'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.mtxqp85izkb20djq
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800386
     img: icons/magic/defensive/illusion-evasion-echo-purple.webp
     name: Ghost Sound
@@ -2379,7 +2383,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.g2gWfBXAb0VLDkIZ'
     _stats:
       compendiumSource: Compendium.pf1.spells.Item.a6isom7wx0nmhwfp
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800386
     img: systems/pf1/icons/misc/magic-swirl.png
     name: Prestidigitation
@@ -2451,7 +2455,7 @@ items:
   - _id: rRt3SxkzaVCVepWJ
     _key: '!actors.items!AQQnEgudQaoQsLF6.rRt3SxkzaVCVepWJ'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800386
     img: icons/equipment/neck/amulet-geometric-gold-green.webp
     name: Brooch of Shielding
@@ -2485,6 +2489,7 @@ items:
       price:
         base: 1500
         unit: gp
+      quantity: 1
       scriptCalls:
         9bHmy4m4LYxJsvLN:
           _id: cB7CaCPoP42XFzOj
@@ -2527,7 +2532,7 @@ items:
   - _id: FEorOf1vJlPNjpZs
     _key: '!actors.items!AQQnEgudQaoQsLF6.FEorOf1vJlPNjpZs'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800387
     img: systems/pf1/icons/items/weapons/dagger.PNG
     name: Dagger
@@ -2599,7 +2604,7 @@ items:
   - _id: uJzs8AYyFGT5jja0
     _key: '!actors.items!AQQnEgudQaoQsLF6.uJzs8AYyFGT5jja0'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800387
     img: systems/pf1/icons/items/weapons/crossbow-light.PNG
     name: Light Crossbow
@@ -2647,7 +2652,7 @@ items:
   - _id: HJP6cSVUGhWcvDhd
     _key: '!actors.items!AQQnEgudQaoQsLF6.HJP6cSVUGhWcvDhd'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Acrobatics
@@ -2663,7 +2668,7 @@ items:
   - _id: aKzlIhxjjocJ7Hkq
     _key: '!actors.items!AQQnEgudQaoQsLF6.aKzlIhxjjocJ7Hkq'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Artistry
@@ -2679,7 +2684,7 @@ items:
   - _id: rTmE71mOMcG9PsSi
     _key: '!actors.items!AQQnEgudQaoQsLF6.rTmE71mOMcG9PsSi'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Appraise
@@ -2694,7 +2699,7 @@ items:
   - _id: yTg0JjqyGvlakTyA
     _key: '!actors.items!AQQnEgudQaoQsLF6.yTg0JjqyGvlakTyA'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Bluff
@@ -2710,7 +2715,7 @@ items:
   - _id: PfhstHoKj1udo9Z9
     _key: '!actors.items!AQQnEgudQaoQsLF6.PfhstHoKj1udo9Z9'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Climb
@@ -2726,7 +2731,7 @@ items:
   - _id: wx7p8UfOkmnOQiz9
     _key: '!actors.items!AQQnEgudQaoQsLF6.wx7p8UfOkmnOQiz9'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Craft
@@ -2742,7 +2747,7 @@ items:
   - _id: ExqRviyUtJ3YKlXz
     _key: '!actors.items!AQQnEgudQaoQsLF6.ExqRviyUtJ3YKlXz'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Disable Device
@@ -2759,7 +2764,7 @@ items:
   - _id: Ht4qkBlTFvSiNEYh
     _key: '!actors.items!AQQnEgudQaoQsLF6.Ht4qkBlTFvSiNEYh'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800399
     img: icons/svg/light.svg
     name: Diplomacy
@@ -2774,7 +2779,7 @@ items:
   - _id: eGNqzDDOfFKOxkjk
     _key: '!actors.items!AQQnEgudQaoQsLF6.eGNqzDDOfFKOxkjk'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Disguise
@@ -2789,7 +2794,7 @@ items:
   - _id: loBEF6GKZwj2GtHG
     _key: '!actors.items!AQQnEgudQaoQsLF6.loBEF6GKZwj2GtHG'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Fly
@@ -2805,7 +2810,7 @@ items:
   - _id: UFBQbxgu4lI6Y0UK
     _key: '!actors.items!AQQnEgudQaoQsLF6.UFBQbxgu4lI6Y0UK'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Escape Artist
@@ -2821,7 +2826,7 @@ items:
   - _id: PNLJJJU97zdydC2W
     _key: '!actors.items!AQQnEgudQaoQsLF6.PNLJJJU97zdydC2W'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Heal
@@ -2836,7 +2841,7 @@ items:
   - _id: bSAA9k2QTT30r5AM
     _key: '!actors.items!AQQnEgudQaoQsLF6.bSAA9k2QTT30r5AM'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Handle Animal
@@ -2852,7 +2857,7 @@ items:
   - _id: QYGoaRDuQUSn82ry
     _key: '!actors.items!AQQnEgudQaoQsLF6.QYGoaRDuQUSn82ry'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Intimidate
@@ -2867,7 +2872,7 @@ items:
   - _id: NsMnN9tig6GuSsnF
     _key: '!actors.items!AQQnEgudQaoQsLF6.NsMnN9tig6GuSsnF'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Arcana
@@ -2885,7 +2890,7 @@ items:
   - _id: DceBFfY4lfpWroao
     _key: '!actors.items!AQQnEgudQaoQsLF6.DceBFfY4lfpWroao'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Dungeoneering
@@ -2902,7 +2907,7 @@ items:
   - _id: 5DVXlfUr7QQ9LtCv
     _key: '!actors.items!AQQnEgudQaoQsLF6.5DVXlfUr7QQ9LtCv'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800400
     img: icons/svg/light.svg
     name: Engineering
@@ -2919,7 +2924,7 @@ items:
   - _id: jka5HyAqApylx7KZ
     _key: '!actors.items!AQQnEgudQaoQsLF6.jka5HyAqApylx7KZ'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Geography
@@ -2937,7 +2942,7 @@ items:
   - _id: tGcoxiG9mOTGC95w
     _key: '!actors.items!AQQnEgudQaoQsLF6.tGcoxiG9mOTGC95w'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: History
@@ -2955,7 +2960,7 @@ items:
   - _id: PTXZtg5mjFq3X14m
     _key: '!actors.items!AQQnEgudQaoQsLF6.PTXZtg5mjFq3X14m'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Local
@@ -2973,7 +2978,7 @@ items:
   - _id: VQSez2mvmKuHiBbu
     _key: '!actors.items!AQQnEgudQaoQsLF6.VQSez2mvmKuHiBbu'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Nature
@@ -2990,7 +2995,7 @@ items:
   - _id: ujDAcM7dZZlGpdYM
     _key: '!actors.items!AQQnEgudQaoQsLF6.ujDAcM7dZZlGpdYM'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Nobility
@@ -3007,7 +3012,7 @@ items:
   - _id: deKvlo54mju4TEPo
     _key: '!actors.items!AQQnEgudQaoQsLF6.deKvlo54mju4TEPo'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Planes
@@ -3024,7 +3029,7 @@ items:
   - _id: 0ugL2m8NQUgrgtw6
     _key: '!actors.items!AQQnEgudQaoQsLF6.0ugL2m8NQUgrgtw6'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Religion
@@ -3041,7 +3046,7 @@ items:
   - _id: TSyHZvPzX8NbzyxN
     _key: '!actors.items!AQQnEgudQaoQsLF6.TSyHZvPzX8NbzyxN'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Linguistics
@@ -3057,7 +3062,7 @@ items:
   - _id: cphKjtkg63mh9kYU
     _key: '!actors.items!AQQnEgudQaoQsLF6.cphKjtkg63mh9kYU'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800401
     img: icons/svg/light.svg
     name: Lore
@@ -3074,7 +3079,7 @@ items:
   - _id: xsfT5m0ajIsf2cYT
     _key: '!actors.items!AQQnEgudQaoQsLF6.xsfT5m0ajIsf2cYT'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Perception
@@ -3090,7 +3095,7 @@ items:
   - _id: bbGmjtgEbxdsthve
     _key: '!actors.items!AQQnEgudQaoQsLF6.bbGmjtgEbxdsthve'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Perform
@@ -3106,7 +3111,7 @@ items:
   - _id: CuZ6YS5jy2qatimT
     _key: '!actors.items!AQQnEgudQaoQsLF6.CuZ6YS5jy2qatimT'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Profession
@@ -3123,7 +3128,7 @@ items:
   - _id: o9RwN1wOUWm3jEFj
     _key: '!actors.items!AQQnEgudQaoQsLF6.o9RwN1wOUWm3jEFj'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Ride
@@ -3139,7 +3144,7 @@ items:
   - _id: frZH3XURIgqCYH8N
     _key: '!actors.items!AQQnEgudQaoQsLF6.frZH3XURIgqCYH8N'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Sense Motive
@@ -3154,7 +3159,7 @@ items:
   - _id: qBlzZYPTaaVkwbGr
     _key: '!actors.items!AQQnEgudQaoQsLF6.qBlzZYPTaaVkwbGr'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Sleight of Hand
@@ -3171,7 +3176,7 @@ items:
   - _id: 8Zz21bmCM5jegCuz
     _key: '!actors.items!AQQnEgudQaoQsLF6.8Zz21bmCM5jegCuz'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Spellcraft
@@ -3188,7 +3193,7 @@ items:
   - _id: YJ57zRlXP3SLpofC
     _key: '!actors.items!AQQnEgudQaoQsLF6.YJ57zRlXP3SLpofC'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800402
     img: icons/svg/light.svg
     name: Stealth
@@ -3204,7 +3209,7 @@ items:
   - _id: ySkFi8ggk2b7aci5
     _key: '!actors.items!AQQnEgudQaoQsLF6.ySkFi8ggk2b7aci5'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800403
     img: icons/svg/light.svg
     name: Survival
@@ -3219,7 +3224,7 @@ items:
   - _id: 1yXhlq8lY0cQwUer
     _key: '!actors.items!AQQnEgudQaoQsLF6.1yXhlq8lY0cQwUer'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800403
     img: icons/svg/light.svg
     name: Swim
@@ -3235,7 +3240,7 @@ items:
   - _id: wRt4gZuOFDCK5GXx
     _key: '!actors.items!AQQnEgudQaoQsLF6.wRt4gZuOFDCK5GXx'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800403
     img: icons/svg/light.svg
     name: Use Magic Device
@@ -3251,7 +3256,7 @@ items:
     _key: '!actors.items!AQQnEgudQaoQsLF6.cft8dxeJoHnplxgM'
     _stats:
       compendiumSource: Compendium.pf1.skills-core.Item.6JwgxxV2kK12ZN1j
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624800403
     img: icons/svg/light.svg
     name: Knowledge
@@ -3269,7 +3274,7 @@ items:
   - _id: 4UjJHPdPAa8e8FWs
     _key: '!actors.items!AQQnEgudQaoQsLF6.4UjJHPdPAa8e8FWs'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1790093568266
     img: icons/svg/book.svg
     name: Spell-like
@@ -3302,7 +3307,7 @@ items:
   - _id: o0B5RjD7jUizmRsQ
     _key: '!actors.items!AQQnEgudQaoQsLF6.o0B5RjD7jUizmRsQ'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1790093568266
     img: systems/pf1/icons/spells/beam-magenta-3.jpg
     name: Wizard

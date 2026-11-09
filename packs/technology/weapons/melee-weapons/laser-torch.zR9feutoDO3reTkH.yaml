@@ -1,7 +1,7 @@
 _id: zR9feutoDO3reTkH
 _key: '!items!zR9feutoDO3reTkH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095784
 folder: AbsmFRkZuPUQXDbF
 img: icons/tools/smithing/furnace-fire-metal-orange.webp
@@ -68,6 +68,7 @@ system:
   price:
     base: 6000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '20'

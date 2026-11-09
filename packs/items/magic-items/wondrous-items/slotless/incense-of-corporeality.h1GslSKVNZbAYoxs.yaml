@@ -1,7 +1,7 @@
 _id: h1GslSKVNZbAYoxs
 _key: '!items!h1GslSKVNZbAYoxs'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310444
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/laboratory/bowl-liquid-orange.webp
@@ -53,6 +53,7 @@ system:
   price:
     base: 1400
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: wVKTG7gN2I8jalGg
 _key: '!items!wVKTG7gN2I8jalGg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080347
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/mountain-pattern.PNG
@@ -30,6 +30,7 @@ system:
   price:
     base: 250
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1123

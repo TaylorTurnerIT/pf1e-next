@@ -1,7 +1,7 @@
 _id: nrhqlfyafrtjbnks
 _key: '!items!nrhqlfyafrtjbnks'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310500
 img: icons/commodities/wood/wood-pole.webp
 name: Waster
@@ -32,6 +32,7 @@ system:
   price:
     base: 1
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9455
   subType: gear

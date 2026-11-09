@@ -1,7 +1,7 @@
 _id: e97Z2wv4Z2DI9jHa
 _key: '!items!e97Z2wv4Z2DI9jHa'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310417
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/flask-ornate-skull-green.webp
@@ -59,6 +59,7 @@ system:
     base: 20
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO1132
       pages: '251'

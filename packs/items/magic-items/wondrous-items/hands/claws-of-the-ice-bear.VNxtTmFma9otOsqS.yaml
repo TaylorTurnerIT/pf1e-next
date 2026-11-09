@@ -1,7 +1,7 @@
 _id: VNxtTmFma9otOsqS
 _key: '!items!VNxtTmFma9otOsqS'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310357
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/gauntlet-clawed-steel-blue.webp
@@ -93,6 +93,7 @@ system:
   price:
     base: 1300
     unit: gp
+  quantity: 1
   slot: hands
   sources:
     - id: PZO1123

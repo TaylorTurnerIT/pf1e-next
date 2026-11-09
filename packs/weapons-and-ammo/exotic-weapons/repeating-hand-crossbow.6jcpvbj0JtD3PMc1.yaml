@@ -1,7 +1,7 @@
 _id: 6jcpvbj0JtD3PMc1
 _key: '!items!6jcpvbj0JtD3PMc1'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081236
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-repeating.PNG
@@ -56,6 +56,7 @@ system:
   price:
     base: 800
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9452
       pages: '33'

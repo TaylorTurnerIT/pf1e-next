@@ -1,7 +1,7 @@
 _id: If6OouoBlHtNlyPt
 _key: '!items!If6OouoBlHtNlyPt'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310304
 effects:
   - _id: I6212XY6rdJaI5Ox
@@ -64,6 +64,7 @@ system:
   price:
     base: 75
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '305'

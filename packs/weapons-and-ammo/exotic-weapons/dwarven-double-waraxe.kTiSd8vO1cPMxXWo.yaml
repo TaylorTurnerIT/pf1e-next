@@ -1,7 +1,7 @@
 _id: kTiSd8vO1cPMxXWo
 _key: '!items!kTiSd8vO1cPMxXWo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081314
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/waraxe-dwarven-double.png
@@ -54,6 +54,7 @@ system:
     unit: gp
   properties:
     - spc
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '17'

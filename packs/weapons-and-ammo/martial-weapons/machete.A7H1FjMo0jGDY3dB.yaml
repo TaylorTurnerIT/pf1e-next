@@ -1,7 +1,7 @@
 _id: A7H1FjMo0jGDY3dB
 _key: '!items!A7H1FjMo0jGDY3dB'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081241
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/machete.PNG
@@ -54,6 +54,7 @@ system:
     unit: gp
   properties:
     - fin
+  quantity: 1
   sources:
     - id: PZO9455
       pages: '19'

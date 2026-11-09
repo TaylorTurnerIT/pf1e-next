@@ -1,7 +1,7 @@
 _id: 9d4JuiQocfhoMewg
 _key: '!items!9d4JuiQocfhoMewg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080330
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/silken-ceremonial.png
@@ -27,6 +27,7 @@ system:
   price:
     base: 30
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1123

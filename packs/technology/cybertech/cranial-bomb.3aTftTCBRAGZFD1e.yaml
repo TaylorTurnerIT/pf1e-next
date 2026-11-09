@@ -1,7 +1,7 @@
 _id: 3aTftTCBRAGZFD1e
 _key: '!items!3aTftTCBRAGZFD1e'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095729
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/sensor-yellow.webp
@@ -78,6 +78,7 @@ system:
   price:
     base: 4500
     unit: gp
+  quantity: 1
   slot: head
   sources:
     - id: PZO9272

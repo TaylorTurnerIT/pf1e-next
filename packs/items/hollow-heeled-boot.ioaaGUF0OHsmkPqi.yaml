@@ -1,7 +1,7 @@
 _id: ioaaGUF0OHsmkPqi
 _key: '!items!ioaaGUF0OHsmkPqi'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310457
 img: icons/equipment/feet/shoes-rounded-brown.webp
 name: Hollow-heeled boot
@@ -19,6 +19,7 @@ system:
   price:
     base: 10
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9460

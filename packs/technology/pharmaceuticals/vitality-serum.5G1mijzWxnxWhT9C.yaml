@@ -1,7 +1,7 @@
 _id: 5G1mijzWxnxWhT9C
 _key: '!items!5G1mijzWxnxWhT9C'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095731
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/yellow_11.jpg
@@ -42,6 +42,7 @@ system:
   price:
     base: 500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9085
       pages: '61'

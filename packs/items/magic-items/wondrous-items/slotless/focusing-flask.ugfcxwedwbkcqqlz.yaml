@@ -1,7 +1,7 @@
 _id: ugfcxwedwbkcqqlz
 _key: '!items!ugfcxwedwbkcqqlz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310560
 folder: Xsrr4hrzufdySmSQ
 img: icons/consumables/potions/flask-corked-blue-glow.webp
@@ -60,6 +60,7 @@ system:
   price:
     base: 700
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9445

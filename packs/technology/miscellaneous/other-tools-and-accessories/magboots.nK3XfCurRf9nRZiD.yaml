@@ -1,7 +1,7 @@
 _id: nK3XfCurRf9nRZiD
 _key: '!items!nK3XfCurRf9nRZiD'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095771
 folder: InUvu8pSIVYU8kHo
 img: icons/equipment/feet/boots-armored-studded-steel.webp
@@ -49,6 +49,7 @@ system:
   price:
     base: 5000
     unit: gp
+  quantity: 1
   slot: feet
   sources:
     - id: PZO9272

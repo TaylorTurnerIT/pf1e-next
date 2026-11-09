@@ -1,7 +1,7 @@
 _id: jk9EoGeHslLieXsf
 _key: '!items!jk9EoGeHslLieXsf'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081313
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/bows/longbow-leather-green.webp
@@ -68,6 +68,7 @@ system:
     unit: gp
   properties:
     - spc
+  quantity: 1
   sources:
     - id: PZO9489
       pages: '11'

@@ -1,7 +1,7 @@
 _id: sUw8RMVNvDOCBl4u
 _key: '!items!sUw8RMVNvDOCBl4u'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310542
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/unique-6.jpg
@@ -98,6 +98,7 @@ system:
     base: 20
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO9445
       pages: '30'

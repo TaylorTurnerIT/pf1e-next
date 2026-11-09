@@ -1,7 +1,7 @@
 _id: 7Wx6OgcshMS6djwD
 _key: '!items!7Wx6OgcshMS6djwD'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081237
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/polearms/glaive-simple.webp
@@ -58,6 +58,7 @@ system:
     - brc
     - frg
     - rch
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '19'

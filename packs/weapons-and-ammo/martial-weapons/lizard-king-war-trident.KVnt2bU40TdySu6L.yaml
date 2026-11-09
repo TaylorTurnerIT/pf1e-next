@@ -1,7 +1,7 @@
 _id: KVnt2bU40TdySu6L
 _key: '!items!KVnt2bU40TdySu6L'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081259
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/polearms/trident-silver-blue.webp
@@ -89,6 +89,7 @@ system:
     unit: gp
   properties:
     - brc
+  quantity: 1
   sources:
     - id: PZO1107
       pages: '38'

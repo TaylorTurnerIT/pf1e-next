@@ -1,7 +1,7 @@
 _id: 8KCwDN3vuwoF6erS
 _key: '!items!8KCwDN3vuwoF6erS'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081239
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/grappling-hook.png
@@ -69,6 +69,7 @@ system:
     unit: gp
   properties:
     - grp
+  quantity: 1
   sources:
     - id: PZO9422
       pages: '19'

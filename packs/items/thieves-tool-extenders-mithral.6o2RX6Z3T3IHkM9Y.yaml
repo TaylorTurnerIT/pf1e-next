@@ -1,7 +1,7 @@
 _id: 6o2RX6Z3T3IHkM9Y
 _key: '!items!6o2RX6Z3T3IHkM9Y'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310242
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Thieves' tool extenders, mithral
@@ -20,6 +20,7 @@ system:
   price:
     base: 820
     unit: gp
+  quantity: 1
   subType: gear
   weight:
     value: 1.5

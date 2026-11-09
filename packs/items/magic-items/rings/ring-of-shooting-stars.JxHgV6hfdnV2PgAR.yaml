@@ -1,7 +1,7 @@
 _id: JxHgV6hfdnV2PgAR
 _key: '!items!JxHgV6hfdnV2PgAR'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310309
 folder: U5q4LhZ06bCIZWVh
 img: icons/equipment/finger/ring-cabochon-engraved-purple.webp
@@ -341,6 +341,7 @@ system:
   price:
     base: 50000
     unit: gp
+  quantity: 1
   slot: ring
   sources:
     - id: PZO1123

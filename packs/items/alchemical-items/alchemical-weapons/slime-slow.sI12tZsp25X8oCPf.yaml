@@ -1,7 +1,7 @@
 _id: sI12tZsp25X8oCPf
 _key: '!items!sI12tZsp25X8oCPf'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310541
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/flask-corked-blue-glow.webp
@@ -62,6 +62,7 @@ system:
     base: 15
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO9437
       pages: '19'

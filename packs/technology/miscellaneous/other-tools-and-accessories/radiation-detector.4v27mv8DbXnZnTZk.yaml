@@ -1,7 +1,7 @@
 _id: 4v27mv8DbXnZnTZk
 _key: '!items!4v27mv8DbXnZnTZk'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095731
 folder: InUvu8pSIVYU8kHo
 img: icons/commodities/tech/detonator-timer.webp
@@ -54,6 +54,7 @@ system:
   price:
     base: 2000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '51'

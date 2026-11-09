@@ -1,7 +1,7 @@
 _id: dJKjMvwGI7LybfEP
 _key: '!items!dJKjMvwGI7LybfEP'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095760
 folder: AbsmFRkZuPUQXDbF
 img: icons/commodities/tech/metal-jaws.webp
@@ -79,6 +79,7 @@ system:
   properties:
     - dea
     - dst
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '21'

@@ -1,7 +1,7 @@
 _id: eztmvxecbahvbash
 _key: '!items!eztmvxecbahvbash'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310426
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/chest/vest-leather-pink.webp
@@ -23,6 +23,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9481

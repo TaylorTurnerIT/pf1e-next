@@ -1,7 +1,7 @@
 _id: o6KcJwTvbUYlmX3W
 _key: '!items!o6KcJwTvbUYlmX3W'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081320
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/bardiche.PNG
@@ -60,6 +60,7 @@ system:
     - brc
     - rch
     - spc
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '18'

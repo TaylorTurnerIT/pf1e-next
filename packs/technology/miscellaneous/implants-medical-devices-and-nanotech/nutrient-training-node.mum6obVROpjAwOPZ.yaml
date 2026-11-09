@@ -1,7 +1,7 @@
 _id: mum6obVROpjAwOPZ
 _key: '!items!mum6obVROpjAwOPZ'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095770
 folder: tfzw8qvCDCdcwsgT
 img: icons/containers/boxes/crate-wooden-brown.webp
@@ -57,6 +57,7 @@ system:
   price:
     base: 30000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9087
       pages: '61'

@@ -1,7 +1,7 @@
 _id: fivuhxpmzlwsqifk
 _key: '!items!fivuhxpmzlwsqifk'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310430
 img: icons/environment/traps/metal-spikes.webp
 name: Rack
@@ -26,6 +26,7 @@ system:
   price:
     base: 300
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1135
   subType: gear

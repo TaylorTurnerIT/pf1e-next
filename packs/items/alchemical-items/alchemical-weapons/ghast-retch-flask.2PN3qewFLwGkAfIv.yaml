@@ -1,7 +1,7 @@
 _id: 2PN3qewFLwGkAfIv
 _key: '!items!2PN3qewFLwGkAfIv'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310221
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-jug-corked-skull-poison-brown-green.webp
@@ -58,6 +58,7 @@ system:
     base: 50
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '107'

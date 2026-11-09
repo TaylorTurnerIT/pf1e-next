@@ -1,7 +1,7 @@
 _id: z96sUnPZfQ2vVISm
 _key: '!items!z96sUnPZfQ2vVISm'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310596
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/chest/chest-reinforced-steel-tan.webp
@@ -24,6 +24,7 @@ system:
   price:
     base: 37
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9481
       pages: '12'

@@ -1,7 +1,7 @@
 _id: seeyrinkfshzoryl
 _key: '!items!seeyrinkfshzoryl'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310544
 img: icons/weapons/axes/pickaxe-stone-green.webp
 name: Sky Mine
@@ -27,6 +27,7 @@ system:
   price:
     base: 1000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9257
       pages: '40'

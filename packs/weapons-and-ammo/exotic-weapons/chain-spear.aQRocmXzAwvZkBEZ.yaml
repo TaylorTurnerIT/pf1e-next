@@ -1,7 +1,7 @@
 _id: aQRocmXzAwvZkBEZ
 _key: '!items!aQRocmXzAwvZkBEZ'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081294
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/spear.png
@@ -60,6 +60,7 @@ system:
   properties:
     - dbl
     - trp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '20'

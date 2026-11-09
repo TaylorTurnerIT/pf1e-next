@@ -1,7 +1,7 @@
 _id: iuxYdlMGg614xHCF
 _key: '!items!iuxYdlMGg614xHCF'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310459
 folder: JxiJNCFWKCIuIgGJ
 img: icons/equipment/feet/shoes-simple-leaf-green.webp
@@ -39,6 +39,7 @@ system:
   price:
     base: 2500
     unit: gp
+  quantity: 1
   slot: feet
   sources:
     - id: PZO1123

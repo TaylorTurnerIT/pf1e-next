@@ -1,7 +1,7 @@
 _id: PDVR2OAcIJTtYT21
 _key: '!items!PDVR2OAcIJTtYT21'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081270
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/pickaxe.png
@@ -55,6 +55,7 @@ system:
   price:
     base: 14
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9014
       pages: '30'

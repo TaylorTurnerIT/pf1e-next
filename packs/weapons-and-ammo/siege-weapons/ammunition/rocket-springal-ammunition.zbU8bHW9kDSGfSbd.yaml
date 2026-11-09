@@ -1,7 +1,7 @@
 _id: zbU8bHW9kDSGfSbd
 _key: '!items!zbU8bHW9kDSGfSbd'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081342
 folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/thrown/rocket.webp
@@ -19,6 +19,7 @@ system:
   price:
     base: 500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1118
       pages: '163'

@@ -1,7 +1,7 @@
 _id: dthfczwrxurvmcyo
 _key: '!items!dthfczwrxurvmcyo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310416
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/shoulder/shoulderpad-fur-white.webp
@@ -24,6 +24,7 @@ system:
   price:
     base: 12
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1115

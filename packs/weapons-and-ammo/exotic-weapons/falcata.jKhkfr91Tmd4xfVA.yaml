@@ -1,7 +1,7 @@
 _id: jKhkfr91Tmd4xfVA
 _key: '!items!jKhkfr91Tmd4xfVA'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081313
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/falcata.png
@@ -55,6 +55,7 @@ system:
   price:
     base: 18
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '20'

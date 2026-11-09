@@ -1,7 +1,7 @@
 _id: szdqdqibnutahmno
 _key: '!items!szdqdqibnutahmno'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310550
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Unstable Accelerant
@@ -22,6 +22,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
   subType: gear

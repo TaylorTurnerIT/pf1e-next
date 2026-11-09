@@ -1,7 +1,7 @@
 _id: rXxv6Q9b6Px3qhFE
 _key: '!items!rXxv6Q9b6Px3qhFE'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081325
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/thrown/dagger-simple-wood.webp
@@ -57,6 +57,7 @@ system:
   price:
     base: 3
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9452
       pages: '0'

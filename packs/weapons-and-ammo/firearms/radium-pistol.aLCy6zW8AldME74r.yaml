@@ -1,7 +1,7 @@
 _id: aLCy6zW8AldME74r
 _key: '!items!aLCy6zW8AldME74r'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081293
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-pistol-flintlock-metal.webp
@@ -79,6 +79,7 @@ system:
     unit: gp
   properties:
     - spc
+  quantity: 1
   sources:
     - id: DYN0032-E
       pages: '26'

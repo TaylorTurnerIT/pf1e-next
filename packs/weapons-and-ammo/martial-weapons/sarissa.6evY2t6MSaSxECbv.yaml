@@ -1,7 +1,7 @@
 _id: 6evY2t6MSaSxECbv
 _key: '!items!6evY2t6MSaSxECbv'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081235
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/bill.PNG
@@ -66,6 +66,7 @@ system:
     - brc
     - rch
     - spc
+  quantity: 1
   sources:
     - id: PZO9453
       pages: '24'

@@ -1,7 +1,7 @@
 _id: lzupxmcxhslzyiyj
 _key: '!items!lzupxmcxhslzyiyj'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310487
 img: icons/consumables/plants/dried-bundle-tied-stems-sticks-brown.webp
 name: Smokestick
@@ -49,6 +49,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9445
       pages: '30'

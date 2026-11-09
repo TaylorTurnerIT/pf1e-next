@@ -1,7 +1,7 @@
 _id: tPIf3G5a6QZAnM4F
 _key: '!items!tPIf3G5a6QZAnM4F'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310552
 img: icons/commodities/gems/gem-rough-pendeloque-blue.webp
 name: Prismatic Crystal
@@ -21,6 +21,7 @@ system:
   price:
     base: 30
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1132
       pages: '250'

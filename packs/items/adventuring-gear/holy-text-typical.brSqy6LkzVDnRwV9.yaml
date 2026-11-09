@@ -1,7 +1,7 @@
 _id: brSqy6LkzVDnRwV9
 _key: '!items!brSqy6LkzVDnRwV9'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310396
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/books/book-red-cross.webp
@@ -20,6 +20,7 @@ system:
   price:
     base: 25
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '57'

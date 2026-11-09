@@ -1,7 +1,7 @@
 _id: JrPbYnmuqCLdlEFG
 _key: '!items!JrPbYnmuqCLdlEFG'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310309
 folder: hN7XSgK640IpD3iM
 img: icons/sundries/books/book-face-black.webp
@@ -25,6 +25,7 @@ system:
   price:
     base: 80
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1132
       pages: '249'

@@ -1,7 +1,7 @@
 _id: ZDzIeyL6Zc9M6xq5
 _key: '!items!ZDzIeyL6Zc9M6xq5'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081291
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/maulaxe-dwarven.png
@@ -53,6 +53,7 @@ system:
     unit: gp
   properties:
     - fin
+  quantity: 1
   sources:
     - id: PZO9410
       pages: '3'

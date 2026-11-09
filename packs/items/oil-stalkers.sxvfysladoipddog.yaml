@@ -1,7 +1,7 @@
 _id: sxvfysladoipddog
 _key: '!items!sxvfysladoipddog'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310550
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Oil, Stalkers
@@ -24,6 +24,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9487
   subType: gear

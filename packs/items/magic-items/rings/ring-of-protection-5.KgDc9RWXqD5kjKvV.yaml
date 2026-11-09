@@ -1,7 +1,7 @@
 _id: KgDc9RWXqD5kjKvV
 _key: '!items!KgDc9RWXqD5kjKvV'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310314
 folder: U5q4LhZ06bCIZWVh
 img: icons/equipment/finger/ring-shield-silver.webp
@@ -42,6 +42,7 @@ system:
   price:
     base: 50000
     unit: gp
+  quantity: 1
   resizing: true
   slot: ring
   sources:

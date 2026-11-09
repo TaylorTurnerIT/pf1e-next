@@ -1,7 +1,7 @@
 _id: kLUfZ7TJvmP37v3l
 _key: '!items!kLUfZ7TJvmP37v3l'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095768
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
@@ -81,6 +81,7 @@ system:
     unit: gp
   properties:
     - sma
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '21'

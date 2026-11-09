@@ -1,7 +1,7 @@
 _id: ThmwfGsUmtXOL36b
 _key: '!items!ThmwfGsUmtXOL36b'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310351
 folder: 1uDzTmqE6tgpIano
 img: icons/containers/chest/chest-reinforced-steel-red.webp
@@ -13,6 +13,7 @@ system:
   price:
     base: 14
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '56'

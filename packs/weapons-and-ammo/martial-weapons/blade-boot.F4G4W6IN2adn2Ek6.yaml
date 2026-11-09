@@ -1,7 +1,7 @@
 _id: F4G4W6IN2adn2Ek6
 _key: '!items!F4G4W6IN2adn2Ek6'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081249
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/blade-boot.png
@@ -56,6 +56,7 @@ system:
   properties:
     - fin
     - spc
+  quantity: 1
   sources:
     - id: PZO9410
       pages: '2'

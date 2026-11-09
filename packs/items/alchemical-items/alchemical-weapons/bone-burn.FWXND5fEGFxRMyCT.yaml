@@ -1,7 +1,7 @@
 _id: FWXND5fEGFxRMyCT
 _key: '!items!FWXND5fEGFxRMyCT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310290
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-bottle-skull-label-poison-teal.webp
@@ -96,6 +96,7 @@ system:
     base: 25
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO90139
       pages: '63'

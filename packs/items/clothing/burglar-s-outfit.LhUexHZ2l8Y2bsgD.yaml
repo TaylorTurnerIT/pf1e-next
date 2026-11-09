@@ -1,7 +1,7 @@
 _id: LhUexHZ2l8Y2bsgD
 _key: '!items!LhUexHZ2l8Y2bsgD'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310318
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/cowl.jpg
@@ -28,6 +28,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9481

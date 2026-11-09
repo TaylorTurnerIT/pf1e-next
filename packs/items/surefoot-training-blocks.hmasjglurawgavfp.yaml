@@ -1,7 +1,7 @@
 _id: hmasjglurawgavfp
 _key: '!items!hmasjglurawgavfp'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310449
 img: icons/commodities/wood/blocks-cut-brown.webp
 name: Surefoot Training Blocks
@@ -29,6 +29,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9455
   subType: gear

@@ -1,7 +1,7 @@
 _id: dx5t73HKQwvzl7NW
 _key: '!items!dx5t73HKQwvzl7NW'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080337
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/armored-kilt.png
@@ -34,6 +34,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9410

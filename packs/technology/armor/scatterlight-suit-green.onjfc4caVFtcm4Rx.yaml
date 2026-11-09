@@ -1,7 +1,7 @@
 _id: onjfc4caVFtcm4Rx
 _key: '!items!onjfc4caVFtcm4Rx'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095772
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-blue-gold.webp
@@ -58,6 +58,7 @@ system:
   price:
     base: 1000
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9272

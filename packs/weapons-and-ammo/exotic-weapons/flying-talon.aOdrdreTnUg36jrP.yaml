@@ -1,7 +1,7 @@
 _id: aOdrdreTnUg36jrP
 _key: '!items!aOdrdreTnUg36jrP'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081294
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/flying-talon.png
@@ -59,6 +59,7 @@ system:
     - rch
     - spc
     - trp
+  quantity: 1
   sources:
     - id: PZO9481
       pages: '8'

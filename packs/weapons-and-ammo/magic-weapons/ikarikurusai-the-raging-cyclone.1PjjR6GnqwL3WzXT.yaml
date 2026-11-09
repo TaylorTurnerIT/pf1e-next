@@ -1,7 +1,7 @@
 _id: 1PjjR6GnqwL3WzXT
 _key: '!items!1PjjR6GnqwL3WzXT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081225
 flags:
   pf1:
@@ -143,6 +143,7 @@ system:
     - blc
     - dis
     - mnk
+  quantity: 1
   resizing: true
   sources:
     - id: PZO9054

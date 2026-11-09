@@ -1,7 +1,7 @@
 _id: gWk5ED2rKbYgtAil
 _key: '!items!gWk5ED2rKbYgtAil'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310436
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-ornate-orb-steel-red.webp
@@ -155,6 +155,7 @@ system:
   price:
     base: 142000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

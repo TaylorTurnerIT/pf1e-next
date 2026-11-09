@@ -1,7 +1,7 @@
 _id: manvtbznrwjmnrua
 _key: '!items!manvtbznrwjmnrua'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310490
 folder: HgoXgv3wPvnAB4ZR
 img: systems/pf1/icons/items/inventory/meat.jpg
@@ -28,6 +28,7 @@ system:
   price:
     base: 5
     unit: sp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '95'

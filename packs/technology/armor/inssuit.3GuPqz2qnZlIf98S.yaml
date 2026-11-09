@@ -1,7 +1,7 @@
 _id: 3GuPqz2qnZlIf98S
 _key: '!items!3GuPqz2qnZlIf98S'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095728
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-black.webp
@@ -48,6 +48,7 @@ system:
   price:
     base: 19250
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9272

@@ -1,7 +1,7 @@
 _id: htjyhlgplwagqfqg
 _key: '!items!htjyhlgplwagqfqg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310451
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/hood-cloth-pink-red.webp
@@ -23,6 +23,7 @@ system:
   price:
     base: 10
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9410

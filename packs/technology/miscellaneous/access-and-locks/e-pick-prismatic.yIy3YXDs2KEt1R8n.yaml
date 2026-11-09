@@ -1,7 +1,7 @@
 _id: yIy3YXDs2KEt1R8n
 _key: '!items!yIy3YXDs2KEt1R8n'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095783
 folder: J04fmdLYZ0rufV2c
 img: icons/skills/trades/security-locksmith-key-gray.webp
@@ -47,6 +47,7 @@ system:
   price:
     base: 10000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '43'

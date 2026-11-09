@@ -1,7 +1,7 @@
 _id: bxCY36GPxTLTv2r4
 _key: '!items!bxCY36GPxTLTv2r4'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310400
 folder: kB3UEM2uyAcNWHIc
 img: icons/consumables/potions/potion-flask-corked-labeled-pink.webp
@@ -62,6 +62,7 @@ system:
     base: 300
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO90139
       pages: '63'

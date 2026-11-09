@@ -1,7 +1,7 @@
 _id: eappgyqtklhrtvnx
 _key: '!items!eappgyqtklhrtvnx'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310419
 img: systems/pf1/icons/items/potions/unique-9.jpg
 name: Woundweal
@@ -108,6 +108,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

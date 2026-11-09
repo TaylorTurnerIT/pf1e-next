@@ -1,7 +1,7 @@
 _id: Mqwr6WSbeY662Qvb
 _key: '!actors!Mqwr6WSbeY662Qvb'
 _stats:
-  coreVersion: '14.369'
+  coreVersion: '14.370'
   createdTime: 1789624798446
 img: systems/pf1/icons/skills/red_19.jpg
 items:
@@ -9,7 +9,7 @@ items:
     _key: '!actors.items!Mqwr6WSbeY662Qvb.OZQZFUH5KJpfRkye'
     _stats:
       compendiumSource: Compendium.pf1.racial-hd.Item.AjUleVwKSsSaDI4N
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802578
     img: systems/pf1/icons/skills/green_13.jpg
     name: Magical Beast
@@ -85,7 +85,7 @@ items:
     _key: '!actors.items!Mqwr6WSbeY662Qvb.NBzvKVdAYFUQsZNF'
     _stats:
       compendiumSource: Compendium.pf1.feats.Item.vWiTqHC4Y3Xn1Pme
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802579
     img: systems/pf1/icons/feats/weapon-finesse.jpg
     name: Weapon Finesse
@@ -113,7 +113,7 @@ items:
   - _id: fFyyUAIuU5ISR4Px
     _key: '!actors.items!Mqwr6WSbeY662Qvb.fFyyUAIuU5ISR4Px'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802579
     img: systems/pf1/icons/skills/blood_05.jpg
     name: Touch
@@ -141,7 +141,7 @@ items:
   - _id: UwmDYgwda6BGsH7B
     _key: '!actors.items!Mqwr6WSbeY662Qvb.UwmDYgwda6BGsH7B'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802579
     img: systems/pf1/icons/skills/blood_07.jpg
     name: Attach
@@ -170,7 +170,7 @@ items:
   - _id: Cw10hlnmvejJz6mQ
     _key: '!actors.items!Mqwr6WSbeY662Qvb.Cw10hlnmvejJz6mQ'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802579
     img: systems/pf1/icons/skills/blood_09.jpg
     name: Blood Drain
@@ -208,7 +208,7 @@ items:
   - _id: ssjENYwvDD4kZ14H
     _key: '!actors.items!Mqwr6WSbeY662Qvb.ssjENYwvDD4kZ14H'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802579
     img: systems/pf1/icons/skills/affliction_01.jpg
     name: Diseased
@@ -233,7 +233,7 @@ items:
     _key: '!actors.items!Mqwr6WSbeY662Qvb.y5pemrdnq7YuNwAE'
     _stats:
       compendiumSource: Compendium.pf1.monster-abilities.Item.ePCw9eVAidI9uc5I
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802580
     img: icons/creatures/eyes/lizard-single-slit-pink.webp
     name: Scent
@@ -289,7 +289,7 @@ items:
   - _id: zTUybhEvm2X4d1Dt
     _key: '!actors.items!Mqwr6WSbeY662Qvb.zTUybhEvm2X4d1Dt'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802585
     img: icons/svg/light.svg
     name: Acrobatics
@@ -305,7 +305,7 @@ items:
   - _id: QtZzpM79bRHmZTPs
     _key: '!actors.items!Mqwr6WSbeY662Qvb.QtZzpM79bRHmZTPs'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802585
     img: icons/svg/light.svg
     name: Appraise
@@ -320,7 +320,7 @@ items:
   - _id: nLyOn7CuYeAoyweH
     _key: '!actors.items!Mqwr6WSbeY662Qvb.nLyOn7CuYeAoyweH'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802585
     img: icons/svg/light.svg
     name: Artistry
@@ -336,7 +336,7 @@ items:
   - _id: rab6eKtSVMgy6o5Z
     _key: '!actors.items!Mqwr6WSbeY662Qvb.rab6eKtSVMgy6o5Z'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802585
     img: icons/svg/light.svg
     name: Bluff
@@ -351,7 +351,7 @@ items:
   - _id: wMI5sSHj6jQBgCy7
     _key: '!actors.items!Mqwr6WSbeY662Qvb.wMI5sSHj6jQBgCy7'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802585
     img: icons/svg/light.svg
     name: Climb
@@ -367,7 +367,7 @@ items:
   - _id: 7LmaoEVMyIN1p1sf
     _key: '!actors.items!Mqwr6WSbeY662Qvb.7LmaoEVMyIN1p1sf'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802586
     img: icons/svg/light.svg
     name: Craft
@@ -383,7 +383,7 @@ items:
   - _id: Jg7GIE19clnEhP50
     _key: '!actors.items!Mqwr6WSbeY662Qvb.Jg7GIE19clnEhP50'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802586
     img: icons/svg/light.svg
     name: Disable Device
@@ -400,7 +400,7 @@ items:
   - _id: QlKH9MWMHzNJVGuw
     _key: '!actors.items!Mqwr6WSbeY662Qvb.QlKH9MWMHzNJVGuw'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802586
     img: icons/svg/light.svg
     name: Diplomacy
@@ -415,7 +415,7 @@ items:
   - _id: w5Tx2fxs4PyBsCQ1
     _key: '!actors.items!Mqwr6WSbeY662Qvb.w5Tx2fxs4PyBsCQ1'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802586
     img: icons/svg/light.svg
     name: Disguise
@@ -430,7 +430,7 @@ items:
   - _id: BGLo7p89QbUdDT3m
     _key: '!actors.items!Mqwr6WSbeY662Qvb.BGLo7p89QbUdDT3m'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802586
     img: icons/svg/light.svg
     name: Escape Artist
@@ -446,7 +446,7 @@ items:
   - _id: nzAuwkyZ7pGHoVOf
     _key: '!actors.items!Mqwr6WSbeY662Qvb.nzAuwkyZ7pGHoVOf'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802587
     img: icons/svg/light.svg
     name: Fly
@@ -462,7 +462,7 @@ items:
   - _id: pLmLB6wAloeVe1sE
     _key: '!actors.items!Mqwr6WSbeY662Qvb.pLmLB6wAloeVe1sE'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802587
     img: icons/svg/light.svg
     name: Handle Animal
@@ -478,7 +478,7 @@ items:
   - _id: IlUKrWOGHaAM2ITJ
     _key: '!actors.items!Mqwr6WSbeY662Qvb.IlUKrWOGHaAM2ITJ'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802587
     img: icons/svg/light.svg
     name: Heal
@@ -493,7 +493,7 @@ items:
   - _id: TFjHq4zeDgB2b6SH
     _key: '!actors.items!Mqwr6WSbeY662Qvb.TFjHq4zeDgB2b6SH'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802587
     img: icons/svg/light.svg
     name: Intimidate
@@ -508,7 +508,7 @@ items:
   - _id: tXDNFna4rJDhTAMo
     _key: '!actors.items!Mqwr6WSbeY662Qvb.tXDNFna4rJDhTAMo'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802587
     img: icons/svg/light.svg
     name: Arcana
@@ -525,7 +525,7 @@ items:
   - _id: k1UzkyjGAhlpF1U6
     _key: '!actors.items!Mqwr6WSbeY662Qvb.k1UzkyjGAhlpF1U6'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802587
     img: icons/svg/light.svg
     name: Dungeoneering
@@ -542,7 +542,7 @@ items:
   - _id: XKyItWuRlMCrB7ju
     _key: '!actors.items!Mqwr6WSbeY662Qvb.XKyItWuRlMCrB7ju'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802588
     img: icons/svg/light.svg
     name: Engineering
@@ -559,7 +559,7 @@ items:
   - _id: cMqjA66zHfsUBNck
     _key: '!actors.items!Mqwr6WSbeY662Qvb.cMqjA66zHfsUBNck'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802588
     img: icons/svg/light.svg
     name: Geography
@@ -576,7 +576,7 @@ items:
   - _id: mzySsGbJJdUUaP51
     _key: '!actors.items!Mqwr6WSbeY662Qvb.mzySsGbJJdUUaP51'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802588
     img: icons/svg/light.svg
     name: History
@@ -593,7 +593,7 @@ items:
   - _id: rXlzJPEHN4jDMA20
     _key: '!actors.items!Mqwr6WSbeY662Qvb.rXlzJPEHN4jDMA20'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802588
     img: icons/svg/light.svg
     name: Local
@@ -610,7 +610,7 @@ items:
   - _id: jEJKcziy0lRRyU3D
     _key: '!actors.items!Mqwr6WSbeY662Qvb.jEJKcziy0lRRyU3D'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802589
     img: icons/svg/light.svg
     name: Nature
@@ -627,7 +627,7 @@ items:
   - _id: 8MHl4RRCs9zdKf3e
     _key: '!actors.items!Mqwr6WSbeY662Qvb.8MHl4RRCs9zdKf3e'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802589
     img: icons/svg/light.svg
     name: Nobility
@@ -644,7 +644,7 @@ items:
   - _id: mn3UtQ8UkSClr6re
     _key: '!actors.items!Mqwr6WSbeY662Qvb.mn3UtQ8UkSClr6re'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802589
     img: icons/svg/light.svg
     name: Planes
@@ -661,7 +661,7 @@ items:
   - _id: GiRj9RatnW5DQ5qq
     _key: '!actors.items!Mqwr6WSbeY662Qvb.GiRj9RatnW5DQ5qq'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802589
     img: icons/svg/light.svg
     name: Religion
@@ -678,7 +678,7 @@ items:
   - _id: 8vy0R2PPYceZM813
     _key: '!actors.items!Mqwr6WSbeY662Qvb.8vy0R2PPYceZM813'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802589
     img: icons/svg/light.svg
     name: Linguistics
@@ -694,7 +694,7 @@ items:
   - _id: SAvhysN5Dqj5iOOu
     _key: '!actors.items!Mqwr6WSbeY662Qvb.SAvhysN5Dqj5iOOu'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802589
     img: icons/svg/light.svg
     name: Lore
@@ -711,7 +711,7 @@ items:
   - _id: Kcv2HlFSIaXAT45t
     _key: '!actors.items!Mqwr6WSbeY662Qvb.Kcv2HlFSIaXAT45t'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802589
     img: icons/svg/light.svg
     name: Perception
@@ -726,7 +726,7 @@ items:
   - _id: no3D0g7FLwL2eXS0
     _key: '!actors.items!Mqwr6WSbeY662Qvb.no3D0g7FLwL2eXS0'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802590
     img: icons/svg/light.svg
     name: Perform
@@ -742,7 +742,7 @@ items:
   - _id: VXd65xslPBvyNFVB
     _key: '!actors.items!Mqwr6WSbeY662Qvb.VXd65xslPBvyNFVB'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802590
     img: icons/svg/light.svg
     name: Profession
@@ -759,7 +759,7 @@ items:
   - _id: 4WnylnM1NpYDpAZK
     _key: '!actors.items!Mqwr6WSbeY662Qvb.4WnylnM1NpYDpAZK'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802590
     img: icons/svg/light.svg
     name: Ride
@@ -775,7 +775,7 @@ items:
   - _id: QSdev7Wm50vbyE0E
     _key: '!actors.items!Mqwr6WSbeY662Qvb.QSdev7Wm50vbyE0E'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802590
     img: icons/svg/light.svg
     name: Sense Motive
@@ -790,7 +790,7 @@ items:
   - _id: ATdLpB2Zoy3INNpq
     _key: '!actors.items!Mqwr6WSbeY662Qvb.ATdLpB2Zoy3INNpq'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802590
     img: icons/svg/light.svg
     name: Sleight of Hand
@@ -807,7 +807,7 @@ items:
   - _id: CN4SkTispceuQNXc
     _key: '!actors.items!Mqwr6WSbeY662Qvb.CN4SkTispceuQNXc'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802590
     img: icons/svg/light.svg
     name: Spellcraft
@@ -823,7 +823,7 @@ items:
   - _id: ajAWWmjw68qjwkqe
     _key: '!actors.items!Mqwr6WSbeY662Qvb.ajAWWmjw68qjwkqe'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802590
     img: icons/svg/light.svg
     name: Stealth
@@ -840,7 +840,7 @@ items:
   - _id: wgYyhVvWA9bL3bAT
     _key: '!actors.items!Mqwr6WSbeY662Qvb.wgYyhVvWA9bL3bAT'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802591
     img: icons/svg/light.svg
     name: Survival
@@ -855,7 +855,7 @@ items:
   - _id: rt77AjNV7knG16Kw
     _key: '!actors.items!Mqwr6WSbeY662Qvb.rt77AjNV7knG16Kw'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802591
     img: icons/svg/light.svg
     name: Swim
@@ -871,7 +871,7 @@ items:
   - _id: 8KYvzN5wnsBACYOX
     _key: '!actors.items!Mqwr6WSbeY662Qvb.8KYvzN5wnsBACYOX'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802591
     img: icons/svg/light.svg
     name: Use Magic Device
@@ -887,7 +887,7 @@ items:
     _key: '!actors.items!Mqwr6WSbeY662Qvb.8DovSUhtV1gLKgUZ'
     _stats:
       compendiumSource: Compendium.pf1.skills-core.Item.6JwgxxV2kK12ZN1j
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1789624802591
     img: icons/svg/light.svg
     name: Knowledge
@@ -905,7 +905,7 @@ items:
   - _id: 3OqpeZKIq3ihMRlx
     _key: '!actors.items!Mqwr6WSbeY662Qvb.3OqpeZKIq3ihMRlx'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1792228208335
     img: icons/svg/book.svg
     name: Movement
@@ -930,7 +930,7 @@ items:
   - _id: lC2Hq4RNnCXkPY8t
     _key: '!actors.items!Mqwr6WSbeY662Qvb.lC2Hq4RNnCXkPY8t'
     _stats:
-      coreVersion: '14.369'
+      coreVersion: '14.370'
       createdTime: 1792228208343
     img: icons/svg/book.svg
     name: Defenses

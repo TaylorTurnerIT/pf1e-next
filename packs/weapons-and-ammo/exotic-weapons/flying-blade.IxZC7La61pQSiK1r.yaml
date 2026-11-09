@@ -1,7 +1,7 @@
 _id: IxZC7La61pQSiK1r
 _key: '!items!IxZC7La61pQSiK1r'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081256
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/flying-blade.png
@@ -59,6 +59,7 @@ system:
   properties:
     - prf
     - rch
+  quantity: 1
   sources:
     - id: PZO9452
       pages: '33'

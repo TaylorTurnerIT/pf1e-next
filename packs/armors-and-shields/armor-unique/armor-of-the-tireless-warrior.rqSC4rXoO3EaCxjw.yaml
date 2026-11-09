@@ -1,7 +1,7 @@
 _id: rqSC4rXoO3EaCxjw
 _key: '!items!rqSC4rXoO3EaCxjw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080345
 flags:
   pf1:
@@ -96,6 +96,7 @@ system:
   price:
     base: 25900
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9053

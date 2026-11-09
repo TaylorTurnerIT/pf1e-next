@@ -1,7 +1,7 @@
 _id: rzacjhgfmseobulc
 _key: '!items!rzacjhgfmseobulc'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310541
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Powder, Insomnia
@@ -31,6 +31,7 @@ system:
   price:
     base: 60
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9430
   subType: gear

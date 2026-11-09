@@ -1,7 +1,7 @@
 _id: PmiF2bF8uhzghtuz
 _key: '!items!PmiF2bF8uhzghtuz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081271
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/axe-orc-double.png
@@ -60,6 +60,7 @@ system:
     unit: gp
   properties:
     - dbl
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 143, 145

@@ -1,7 +1,7 @@
 _id: v8Ee5Iagp62xsUQZ
 _key: '!items!v8Ee5Iagp62xsUQZ'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081333
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/falchion.PNG
@@ -53,6 +53,7 @@ system:
   price:
     base: 75
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '143'

@@ -1,7 +1,7 @@
 _id: KKVx0R4EH17PZonh
 _key: '!items!KKVx0R4EH17PZonh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310312
 img: icons/commodities/gems/pearl-brown.webp
 name: Ball (10 in)
@@ -16,6 +16,7 @@ system:
   price:
     base: 6
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '92'

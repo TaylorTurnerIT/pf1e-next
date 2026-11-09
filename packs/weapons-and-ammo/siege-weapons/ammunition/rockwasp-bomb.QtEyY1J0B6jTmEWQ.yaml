@@ -1,7 +1,7 @@
 _id: QtEyY1J0B6jTmEWQ
 _key: '!items!QtEyY1J0B6jTmEWQ'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081275
 folder: qfsb9ZX9dovZTP5T
 img: icons/weapons/ammunition/shot-round-brown.webp
@@ -25,6 +25,7 @@ system:
   price:
     base: 2000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9276
       pages: '39'

@@ -1,7 +1,7 @@
 _id: X1UZmjTV5TT0qdl7
 _key: '!items!X1UZmjTV5TT0qdl7'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310366
 folder: Xsrr4hrzufdySmSQ
 img: systems/pf1/icons/items/inventory/rune-purple.jpg
@@ -50,6 +50,7 @@ system:
   price:
     base: 12000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

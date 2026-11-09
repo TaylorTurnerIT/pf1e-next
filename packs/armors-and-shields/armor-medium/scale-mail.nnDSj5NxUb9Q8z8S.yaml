@@ -1,7 +1,7 @@
 _id: nnDSj5NxUb9Q8z8S
 _key: '!items!nnDSj5NxUb9Q8z8S'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080344
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/scale-mail.png
@@ -31,6 +31,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1110

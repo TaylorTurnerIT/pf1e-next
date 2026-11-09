@@ -1,7 +1,7 @@
 _id: oYqTJBovAVQDAUqT
 _key: '!items!oYqTJBovAVQDAUqT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310505
 folder: QZAhyNv4eE7EHL5v
 img: icons/commodities/gems/gem-faceted-radiant-teal.webp
@@ -17,5 +17,6 @@ system:
   price:
     base: 5000
     unit: gp
+  quantity: 1
   subType: tradeGoods
 type: loot

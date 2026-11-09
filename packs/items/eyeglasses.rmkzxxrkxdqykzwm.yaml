@@ -1,7 +1,7 @@
 _id: rmkzxxrkxdqykzwm
 _key: '!items!rmkzxxrkxdqykzwm'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310538
 img: icons/tools/scribal/spectacles-glasses.webp
 name: Eyeglasses
@@ -16,6 +16,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

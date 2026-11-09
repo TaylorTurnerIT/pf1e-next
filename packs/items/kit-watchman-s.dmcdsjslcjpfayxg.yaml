@@ -1,7 +1,7 @@
 _id: dmcdsjslcjpfayxg
 _key: '!items!dmcdsjslcjpfayxg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310413
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Watchman's
@@ -19,6 +19,7 @@ system:
   price:
     base: 3
     unit: gp
+  quantity: 1
   subType: gear
   weight:
     value: 10

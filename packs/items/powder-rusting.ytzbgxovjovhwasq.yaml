@@ -1,7 +1,7 @@
 _id: ytzbgxovjovhwasq
 _key: '!items!ytzbgxovjovhwasq'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310594
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Powder, Rusting
@@ -32,5 +32,6 @@ system:
   price:
     base: 60
     unit: gp
+  quantity: 1
   subType: gear
 type: loot

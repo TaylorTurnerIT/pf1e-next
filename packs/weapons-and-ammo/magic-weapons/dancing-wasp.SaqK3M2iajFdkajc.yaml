@@ -1,7 +1,7 @@
 _id: SaqK3M2iajFdkajc
 _key: '!items!SaqK3M2iajFdkajc'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081278
 flags:
   pf1:
@@ -142,6 +142,7 @@ system:
     - mnk
     - rch
     - trp
+  quantity: 1
   sources:
     - id: PZO9049
       pages: '60'

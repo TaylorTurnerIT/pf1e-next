@@ -1,7 +1,7 @@
 _id: gaDBJ37PmvUG4izQ
 _key: '!items!gaDBJ37PmvUG4izQ'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095765
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-banded-steel.webp
@@ -54,6 +54,7 @@ system:
   price:
     base: 16500
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9272

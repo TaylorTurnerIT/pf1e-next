@@ -1,7 +1,7 @@
 _id: 0cIAkfoDAK5Pq2XU
 _key: '!items!0cIAkfoDAK5Pq2XU'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080327
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/hellknight-half-plate.png
@@ -33,6 +33,7 @@ system:
   price:
     base: 850
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1138

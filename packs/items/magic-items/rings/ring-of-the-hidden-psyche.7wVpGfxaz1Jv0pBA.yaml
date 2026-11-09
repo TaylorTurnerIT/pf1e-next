@@ -1,7 +1,7 @@
 _id: 7wVpGfxaz1Jv0pBA
 _key: '!items!7wVpGfxaz1Jv0pBA'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310250
 folder: U5q4LhZ06bCIZWVh
 img: systems/pf1/icons/items/jewelry/ring-red.jpg
@@ -48,6 +48,7 @@ system:
   price:
     base: 160000
     unit: gp
+  quantity: 1
   slot: ring
   sources:
     - id: PZO1132

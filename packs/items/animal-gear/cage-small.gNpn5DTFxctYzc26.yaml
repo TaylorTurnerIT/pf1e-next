@@ -1,7 +1,7 @@
 _id: gNpn5DTFxctYzc26
 _key: '!items!gNpn5DTFxctYzc26'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310435
 folder: XCkbkkjqiREqRrM6
 img: systems/pf1/icons/items/inventory/cage.jpg
@@ -23,6 +23,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '81'

@@ -1,7 +1,7 @@
 _id: wU8UByas24WFXOMn
 _key: '!items!wU8UByas24WFXOMn'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310577
 folder: TQir6rREbQbhFUtK
 img: systems/pf1/icons/items/equipment/cloak-plain.jpg
@@ -42,6 +42,7 @@ system:
   price:
     base: 25000
     unit: gp
+  quantity: 1
   resizing: true
   slot: shoulders
   sources:

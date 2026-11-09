@@ -1,7 +1,7 @@
 _id: sHm78v9BqUu7pwNS
 _key: '!items!sHm78v9BqUu7pwNS'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095776
 folder: AbsmFRkZuPUQXDbF
 img: icons/weapons/maces/mace-round-studded.webp
@@ -94,6 +94,7 @@ system:
   price:
     base: 2400
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9085
       pages: '60'

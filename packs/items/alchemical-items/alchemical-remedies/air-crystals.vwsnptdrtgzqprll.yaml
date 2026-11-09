@@ -1,7 +1,7 @@
 _id: vwsnptdrtgzqprll
 _key: '!items!vwsnptdrtgzqprll'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310575
 folder: cAy9ZJ6s0itRwD7c
 img: icons/commodities/gems/gem-faceted-cushion-teal-black.webp
@@ -34,6 +34,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9235
       pages: '48'

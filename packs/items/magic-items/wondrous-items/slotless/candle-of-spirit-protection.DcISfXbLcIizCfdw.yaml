@@ -1,7 +1,7 @@
 _id: DcISfXbLcIizCfdw
 _key: '!items!DcISfXbLcIizCfdw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310283
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/lights/candle-lit-yellow.webp
@@ -58,6 +58,7 @@ system:
   price:
     base: 1500
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

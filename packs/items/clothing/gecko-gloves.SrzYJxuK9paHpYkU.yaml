@@ -1,7 +1,7 @@
 _id: SrzYJxuK9paHpYkU
 _key: '!items!SrzYJxuK9paHpYkU'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310346
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-ring-leather-green.webp
@@ -29,6 +29,7 @@ system:
   price:
     base: 300
     unit: gp
+  quantity: 1
   slot: hands
   sources:
     - id: PZO9453

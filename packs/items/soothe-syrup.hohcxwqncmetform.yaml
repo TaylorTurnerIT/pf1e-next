@@ -1,7 +1,7 @@
 _id: hohcxwqncmetform
 _key: '!items!hohcxwqncmetform'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310450
 img: systems/pf1/icons/items/potions/minor-blue.jpg
 name: Soothe Syrup
@@ -22,6 +22,7 @@ system:
   price:
     base: 25
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1115
   subType: gear

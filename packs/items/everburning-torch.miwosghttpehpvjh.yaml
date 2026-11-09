@@ -1,7 +1,7 @@
 _id: miwosghttpehpvjh
 _key: '!items!miwosghttpehpvjh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310492
 effects:
   - _id: 7EONa57kyu2pXi9p
@@ -80,6 +80,7 @@ system:
   price:
     base: 110
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 158, 160

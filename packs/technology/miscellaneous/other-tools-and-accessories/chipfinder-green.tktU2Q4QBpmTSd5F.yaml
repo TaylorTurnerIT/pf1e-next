@@ -1,7 +1,7 @@
 _id: tktU2Q4QBpmTSd5F
 _key: '!items!tktU2Q4QBpmTSd5F'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095777
 folder: InUvu8pSIVYU8kHo
 img: icons/skills/targeting/crosshair-bars-yellow.webp
@@ -56,6 +56,7 @@ system:
   price:
     base: 22500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '40'

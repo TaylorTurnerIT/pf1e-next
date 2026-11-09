@@ -1,7 +1,7 @@
 _id: sauykqffbjdjooko
 _key: '!items!sauykqffbjdjooko'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310543
 folder: BzkdxtDgGZ96mdwR
 img: icons/containers/misc/coffin-wood-brown.webp
@@ -17,6 +17,7 @@ system:
   price:
     base: 10
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '56'

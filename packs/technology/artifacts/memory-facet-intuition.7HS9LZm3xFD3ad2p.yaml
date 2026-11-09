@@ -1,7 +1,7 @@
 _id: 7HS9LZm3xFD3ad2p
 _key: '!items!7HS9LZm3xFD3ad2p'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095733
 folder: XzcgfkYgrzGgkdab
 img: icons/commodities/tech/metal-panel.webp
@@ -48,6 +48,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9090

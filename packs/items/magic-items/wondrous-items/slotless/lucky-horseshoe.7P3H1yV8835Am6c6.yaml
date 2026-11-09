@@ -1,7 +1,7 @@
 _id: 7P3H1yV8835Am6c6
 _key: '!items!7P3H1yV8835Am6c6'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310246
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/smithing/horseshoe-steel-blue.webp
@@ -45,6 +45,7 @@ system:
   price:
     base: 6800
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: 8MBgNjcE2qdluyCF
 _key: '!items!8MBgNjcE2qdluyCF'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310252
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/stone/ore-pile-grey.webp
@@ -76,6 +76,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '135'

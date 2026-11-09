@@ -1,7 +1,7 @@
 _id: Z4OJprJNC300wexB
 _key: '!items!Z4OJprJNC300wexB'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310375
 folder: Xsrr4hrzufdySmSQ
 img: icons/sundries/documents/document-worn-symbol-brown.webp
@@ -88,6 +88,7 @@ system:
   price:
     base: 10000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9043

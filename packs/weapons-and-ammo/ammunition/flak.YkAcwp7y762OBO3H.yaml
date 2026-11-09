@@ -1,7 +1,7 @@
 _id: YkAcwp7y762OBO3H
 _key: '!items!YkAcwp7y762OBO3H'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081290
 folder: 0gW0aJOeBes695zU
 img: icons/weapons/ammunition/shot-round-lead.webp
@@ -24,6 +24,7 @@ system:
   price:
     base: 500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9434
       pages: '27'

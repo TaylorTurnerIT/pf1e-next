@@ -1,7 +1,7 @@
 _id: q0OL5ps7wDeqyUBg
 _key: '!items!q0OL5ps7wDeqyUBg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310520
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Sunrise cinnamon
@@ -28,6 +28,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1138
       pages: '14'

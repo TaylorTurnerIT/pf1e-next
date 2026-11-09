@@ -1,7 +1,7 @@
 _id: 50ofjPm8BcMLQblh
 _key: '!items!50ofjPm8BcMLQblh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310232
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
@@ -22,6 +22,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '107'

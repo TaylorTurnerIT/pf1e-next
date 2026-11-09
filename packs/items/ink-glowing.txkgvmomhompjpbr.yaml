@@ -1,7 +1,7 @@
 _id: txkgvmomhompjpbr
 _key: '!items!txkgvmomhompjpbr'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310558
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Ink, Glowing
@@ -21,6 +21,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '103'

@@ -1,7 +1,7 @@
 _id: oyhumduktbryhebi
 _key: '!items!oyhumduktbryhebi'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310511
 img: icons/commodities/materials/slime-thick-green.webp
 name: Blightburn Paste
@@ -34,6 +34,7 @@ system:
   price:
     base: 5000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9432
   subType: gear

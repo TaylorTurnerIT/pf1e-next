@@ -1,7 +1,7 @@
 _id: gxbmvhmcyfyetnmt
 _key: '!items!gxbmvhmcyfyetnmt'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310443
 img: icons/tools/fishing/bobber-round-green.webp
 name: Flotation Device
@@ -23,6 +23,7 @@ system:
   price:
     base: 1
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9410
       pages: '19'

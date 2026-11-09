@@ -1,7 +1,7 @@
 _id: PMH2RqF2x1X4Baoj
 _key: '!items!PMH2RqF2x1X4Baoj'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081270
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/sling.png
@@ -62,6 +62,7 @@ system:
   properties:
     - dis
     - trp
+  quantity: 1
   sources:
     - id: PZO9415
       pages: '22'

@@ -1,7 +1,7 @@
 _id: Du2nBZfVUxVgU644
 _key: '!items!Du2nBZfVUxVgU644'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081247
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/knife-switchblade.png
@@ -54,6 +54,7 @@ system:
     unit: gp
   properties:
     - fin
+  quantity: 1
   sources:
     - id: PZO9410
       pages: '5'

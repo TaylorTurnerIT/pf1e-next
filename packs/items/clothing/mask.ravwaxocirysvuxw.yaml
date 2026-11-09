@@ -1,7 +1,7 @@
 _id: ravwaxocirysvuxw
 _key: '!items!ravwaxocirysvuxw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310534
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/inventory/mask-bone.jpg
@@ -20,6 +20,7 @@ system:
   price:
     base: 1
     unit: sp
+  quantity: 1
   slot: head
   sources:
     - id: PZO9410

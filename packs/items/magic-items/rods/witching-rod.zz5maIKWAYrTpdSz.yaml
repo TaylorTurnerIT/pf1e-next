@@ -1,7 +1,7 @@
 _id: zz5maIKWAYrTpdSz
 _key: '!items!zz5maIKWAYrTpdSz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310604
 folder: vieW6Xp2GK6wTevp
 img: icons/weapons/staves/staff-forked-wood.webp
@@ -95,6 +95,7 @@ system:
   price:
     base: 31000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

@@ -1,7 +1,7 @@
 _id: N37FFAdWjVV6EolR
 _key: '!items!N37FFAdWjVV6EolR'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081266
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/shortspear.PNG
@@ -77,6 +77,7 @@ system:
   price:
     base: 1
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 142, 148

@@ -1,7 +1,7 @@
 _id: Ot4NtUyqNkKPXujH
 _key: '!items!Ot4NtUyqNkKPXujH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081268
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/dart-jolting.png
@@ -57,6 +57,7 @@ system:
     unit: gp
   properties:
     - spc
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '205'

@@ -1,7 +1,7 @@
 _id: OYYJXfgOuvZwusi3
 _key: '!items!OYYJXfgOuvZwusi3'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310330
 folder: QZAhyNv4eE7EHL5v
 img: icons/commodities/materials/powder-teal.webp
@@ -17,5 +17,6 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   subType: tradeGoods
 type: loot

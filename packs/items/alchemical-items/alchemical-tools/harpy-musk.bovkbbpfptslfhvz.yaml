@@ -1,7 +1,7 @@
 _id: bovkbbpfptslfhvz
 _key: '!items!bovkbbpfptslfhvz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310396
 folder: gm8oRtGnrytDCA3z
 img: icons/creatures/claws/claw-scaled-red.webp
@@ -25,6 +25,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9425
       pages: '15'

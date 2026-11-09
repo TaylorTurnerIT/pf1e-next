@@ -1,7 +1,7 @@
 _id: qMLu16iM64TqyJ6m
 _key: '!items!qMLu16iM64TqyJ6m'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095773
 folder: qNFK7JR5XyV7kUIw
 img: icons/weapons/thrown/bomb-fuse-black-pink.webp
@@ -102,6 +102,7 @@ system:
   price:
     base: 1600
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '46'

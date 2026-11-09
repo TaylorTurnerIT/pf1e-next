@@ -1,7 +1,7 @@
 _id: jjdfqhjenucvwfbt
 _key: '!items!jjdfqhjenucvwfbt'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310464
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/candle-lit-yellow.webp
@@ -45,6 +45,7 @@ system:
   price:
     base: 1
     unit: sp
+  quantity: 1
   scriptCalls:
     OBGErU00u14dxK9C:
       _id: 0BYGlX6CLII8GjkN

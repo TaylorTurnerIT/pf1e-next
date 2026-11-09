@@ -1,7 +1,7 @@
 _id: YrttT8JIjpP3nmgv
 _key: '!items!YrttT8JIjpP3nmgv'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310375
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/neck/collar-rough-stone-cubes.webp
@@ -22,6 +22,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9460

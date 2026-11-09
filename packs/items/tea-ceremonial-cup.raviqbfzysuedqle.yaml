@@ -1,7 +1,7 @@
 _id: raviqbfzysuedqle
 _key: '!items!raviqbfzysuedqle'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310534
 img: icons/consumables/drinks/tea-jug-gourd-brown.webp
 name: Tea, Ceremonial (cup)
@@ -20,6 +20,7 @@ system:
   price:
     base: 4
     unit: cp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

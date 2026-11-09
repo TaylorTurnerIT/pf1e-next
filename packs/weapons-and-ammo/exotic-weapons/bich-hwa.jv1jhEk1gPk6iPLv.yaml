@@ -1,7 +1,7 @@
 _id: jv1jhEk1gPk6iPLv
 _key: '!items!jv1jhEk1gPk6iPLv'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081313
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/swords/scimitar-guard.webp
@@ -57,6 +57,7 @@ system:
   properties:
     - fin
     - mnk
+  quantity: 1
   sources:
     - id: PZO1111
       pages: '209'

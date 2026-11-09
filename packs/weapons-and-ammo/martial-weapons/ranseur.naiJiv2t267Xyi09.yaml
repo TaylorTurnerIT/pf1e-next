@@ -1,7 +1,7 @@
 _id: naiJiv2t267Xyi09
 _key: '!items!naiJiv2t267Xyi09'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081319
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/ranseur.PNG
@@ -55,6 +55,7 @@ system:
   properties:
     - dis
     - rch
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 143, 148

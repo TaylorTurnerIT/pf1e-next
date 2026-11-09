@@ -1,7 +1,7 @@
 _id: Fkt9Z6CdwJpgRqsY
 _key: '!items!Fkt9Z6CdwJpgRqsY'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081251
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/ballista-wood-green.webp
@@ -74,6 +74,7 @@ system:
   price:
     base: 6000
     unit: gp
+  quantity: 1
   size: huge
   sources:
     - id: PZO1118

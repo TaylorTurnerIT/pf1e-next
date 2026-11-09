@@ -1,7 +1,7 @@
 _id: RGgplsDVRbf6svr2
 _key: '!items!RGgplsDVRbf6svr2'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080333
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/hide-shirt.png
@@ -34,6 +34,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9425

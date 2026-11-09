@@ -1,7 +1,7 @@
 _id: V5mf1aZUEknQRJJ1
 _key: '!items!V5mf1aZUEknQRJJ1'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310356
 folder: HgoXgv3wPvnAB4ZR
 img: icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp
@@ -26,6 +26,7 @@ system:
   price:
     base: 2
     unit: cp
+  quantity: 1
   sources:
     - id: PZO9410
     - id: PZO9422

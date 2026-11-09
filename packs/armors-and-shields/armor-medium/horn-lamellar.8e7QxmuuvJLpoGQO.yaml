@@ -1,7 +1,7 @@
 _id: 8e7QxmuuvJLpoGQO
 _key: '!items!8e7QxmuuvJLpoGQO'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080330
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/lamellar-horn.png
@@ -33,6 +33,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1123

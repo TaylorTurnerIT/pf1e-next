@@ -1,7 +1,7 @@
 _id: VkKpnSiSWntTHZXE
 _key: '!items!VkKpnSiSWntTHZXE'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310360
 folder: mRrefz7QXYD1PQgn
 img: icons/equipment/hand/glove-simple-cloth-white.webp
@@ -38,6 +38,7 @@ system:
   price:
     base: 2500
     unit: gp
+  quantity: 1
   slot: hands
   sources:
     - id: PZO1123

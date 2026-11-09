@@ -1,7 +1,7 @@
 _id: lgjsyvvmgsvptqxm
 _key: '!items!lgjsyvvmgsvptqxm'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310482
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Out-of-Towner's
@@ -19,6 +19,7 @@ system:
   price:
     base: 55
     unit: gp
+  quantity: 1
   subType: gear
   weight:
     value: 1

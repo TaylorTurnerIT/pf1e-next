@@ -1,7 +1,7 @@
 _id: xAhUeDVKHgmKi6AM
 _key: '!items!xAhUeDVKHgmKi6AM'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310582
 folder: VOvPhMVX9rdVJGdy
 img: icons/equipment/neck/pendant-rough-gold-purple.webp
@@ -43,6 +43,7 @@ system:
   price:
     base: 12500
     unit: gp
+  quantity: 1
   slot: neck
   sources:
     - id: PZO1132

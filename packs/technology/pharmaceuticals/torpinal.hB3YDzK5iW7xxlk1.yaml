@@ -1,7 +1,7 @@
 _id: hB3YDzK5iW7xxlk1
 _key: '!items!hB3YDzK5iW7xxlk1'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095766
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/light_07.jpg
@@ -52,6 +52,7 @@ system:
   price:
     base: 300
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '34'

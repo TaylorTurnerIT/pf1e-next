@@ -1,7 +1,7 @@
 _id: dhloqorqrxaqghis
 _key: '!items!dhloqorqrxaqghis'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310411
 folder: hN7XSgK640IpD3iM
 img: icons/tools/hand/ruler-steel-grey.webp
@@ -15,6 +15,7 @@ system:
   price:
     base: 2
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '77'

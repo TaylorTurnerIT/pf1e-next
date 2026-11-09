@@ -1,7 +1,7 @@
 _id: gAs85NM90mIR4O4Z
 _key: '!items!gAs85NM90mIR4O4Z'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081306
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/axe-throwing.png
@@ -82,6 +82,7 @@ system:
     unit: gp
   properties:
     - fin
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '142'

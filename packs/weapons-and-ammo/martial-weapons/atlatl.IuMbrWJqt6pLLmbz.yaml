@@ -1,7 +1,7 @@
 _id: IuMbrWJqt6pLLmbz
 _key: '!items!IuMbrWJqt6pLLmbz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081256
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/thrown/dart-feathered.webp
@@ -58,6 +58,7 @@ system:
   price:
     base: 2
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9452
       pages: '0'

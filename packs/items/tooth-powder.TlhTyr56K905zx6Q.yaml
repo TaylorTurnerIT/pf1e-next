@@ -1,7 +1,7 @@
 _id: TlhTyr56K905zx6Q
 _key: '!items!TlhTyr56K905zx6Q'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310351
 img: icons/commodities/materials/powder-grey.webp
 name: Tooth Powder
@@ -12,6 +12,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   subType: gear
   tags:
     - Mundane

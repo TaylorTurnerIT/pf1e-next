@@ -1,7 +1,7 @@
 _id: mkwz0g7RwRwWkFkN
 _key: '!items!mkwz0g7RwRwWkFkN'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081317
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/sap.png
@@ -55,6 +55,7 @@ system:
   properties:
     - fin
     - nnl
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '142'

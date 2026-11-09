@@ -1,7 +1,7 @@
 _id: aXXjidT6mFzdTsNT
 _key: '!items!aXXjidT6mFzdTsNT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080336
 flags:
   pf1:
@@ -39,6 +39,7 @@ system:
   price:
     base: 1150
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1123

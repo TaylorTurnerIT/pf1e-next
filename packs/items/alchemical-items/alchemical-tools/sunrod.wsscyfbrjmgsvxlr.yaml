@@ -1,7 +1,7 @@
 _id: wsscyfbrjmgsvxlr
 _key: '!items!wsscyfbrjmgsvxlr'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310580
 folder: gm8oRtGnrytDCA3z
 img: icons/sundries/lights/torch-brown.webp
@@ -41,6 +41,7 @@ system:
   price:
     base: 2
     unit: gp
+  quantity: 1
   scriptCalls:
     KZZ1yYpfQCgrzpCY:
       _id: s9jObYUxPgbHP1q2

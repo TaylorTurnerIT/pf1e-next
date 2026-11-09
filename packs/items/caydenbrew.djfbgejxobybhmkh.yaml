@@ -1,7 +1,7 @@
 _id: djfbgejxobybhmkh
 _key: '!items!djfbgejxobybhmkh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310412
 img: icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp
 name: Caydenbrew
@@ -19,6 +19,7 @@ system:
   price:
     base: 5
     unit: cp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

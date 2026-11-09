@@ -1,7 +1,7 @@
 _id: 4zQgEV3XyR9zvqwU
 _key: '!items!4zQgEV3XyR9zvqwU'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080328
 folder: cTxChlqZ2nSmuKP5
 img: systems/pf1/icons/items/armor/hellknight-plate.png
@@ -31,6 +31,7 @@ system:
   price:
     base: 2000
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1138

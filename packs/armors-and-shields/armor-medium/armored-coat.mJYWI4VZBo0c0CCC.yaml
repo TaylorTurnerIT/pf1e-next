@@ -1,7 +1,7 @@
 _id: mJYWI4VZBo0c0CCC
 _key: '!items!mJYWI4VZBo0c0CCC'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080343
 folder: 33jGfHlDL34jvwnX
 img: systems/pf1/icons/items/armor/armored-coat.PNG
@@ -34,6 +34,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1123

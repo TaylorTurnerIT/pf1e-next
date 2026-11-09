@@ -1,7 +1,7 @@
 _id: mtzrhfwnuhgjlmbz
 _key: '!items!mtzrhfwnuhgjlmbz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310493
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Censer, Toxic
@@ -21,6 +21,7 @@ system:
   price:
     base: 115
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9487
   subType: gear

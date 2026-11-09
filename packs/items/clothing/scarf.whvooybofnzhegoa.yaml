@@ -1,7 +1,7 @@
 _id: whvooybofnzhegoa
 _key: '!items!whvooybofnzhegoa'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310578
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/back/cloak-collared-blue-iron.webp
@@ -19,6 +19,7 @@ system:
   price:
     base: 1
     unit: sp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9410

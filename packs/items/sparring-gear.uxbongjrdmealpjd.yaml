@@ -1,7 +1,7 @@
 _id: uxbongjrdmealpjd
 _key: '!items!uxbongjrdmealpjd'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310565
 img: icons/equipment/chest/breastplate-layered-leather-studded-brown.webp
 name: Sparring Gear
@@ -20,6 +20,7 @@ system:
   price:
     base: 35
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9481
       pages: '20'

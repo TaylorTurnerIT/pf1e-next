@@ -1,7 +1,7 @@
 _id: PxzomUBW65pkm7QR
 _key: '!items!PxzomUBW65pkm7QR'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095750
 folder: tfzw8qvCDCdcwsgT
 img: icons/skills/trades/smithing-anvil-brown.webp
@@ -39,6 +39,7 @@ system:
   price:
     base: 3600
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9272

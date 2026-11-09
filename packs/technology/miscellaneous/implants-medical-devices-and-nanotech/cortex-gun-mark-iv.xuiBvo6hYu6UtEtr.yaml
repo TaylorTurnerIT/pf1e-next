@@ -1,7 +1,7 @@
 _id: xuiBvo6hYu6UtEtr
 _key: '!items!xuiBvo6hYu6UtEtr'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095782
 folder: tfzw8qvCDCdcwsgT
 img: icons/weapons/guns/rifle-brown.webp
@@ -76,6 +76,7 @@ system:
   price:
     base: 121000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '42'

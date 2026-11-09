@@ -1,7 +1,7 @@
 _id: VktkDAtzYJHWeEUF
 _key: '!items!VktkDAtzYJHWeEUF'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310360
 folder: Xsrr4hrzufdySmSQ
 img: icons/tools/navigation/map-marked-white-red.webp
@@ -40,6 +40,7 @@ system:
   price:
     base: 3000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO9051

@@ -1,7 +1,7 @@
 _id: ypjtcrhqnfrjkkfi
 _key: '!items!ypjtcrhqnfrjkkfi'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310593
 img: icons/commodities/materials/orb-tassle-blue-yellow.webp
 name: Buoyant Balloon
@@ -28,6 +28,7 @@ system:
   price:
     base: 10
     unit: gp
+  quantity: 1
   subType: gear
   weight:
     value: 1

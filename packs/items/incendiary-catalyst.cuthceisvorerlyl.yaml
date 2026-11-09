@@ -1,7 +1,7 @@
 _id: cuthceisvorerlyl
 _key: '!items!cuthceisvorerlyl'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310407
 img: systems/pf1/icons/items/potions/magic-yellow.jpg
 name: Incendiary Catalyst
@@ -23,6 +23,7 @@ system:
   price:
     base: 40
     unit: gp
+  quantity: 1
   sources:
     - id: PZO90115
   subType: gear

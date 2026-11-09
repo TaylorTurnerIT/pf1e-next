@@ -1,7 +1,7 @@
 _id: 9rlo80SFRpzskmjx
 _key: '!items!9rlo80SFRpzskmjx'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081240
 folder: NC6hzyQTx69Ri5NB
 img: icons/commodities/treasure/statue-carved-figurehead.webp
@@ -128,6 +128,7 @@ system:
   price:
     base: 6000
     unit: gp
+  quantity: 1
   size: grg
   sources:
     - id: PZO1118

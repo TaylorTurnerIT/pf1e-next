@@ -1,7 +1,7 @@
 _id: li01iaRoxd4PAmhD
 _key: '!items!li01iaRoxd4PAmhD'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081316
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/waveblade.png
@@ -57,6 +57,7 @@ system:
     - fin
     - mnk
     - spc
+  quantity: 1
   sources:
     - id: PZO9481
       pages: '9'

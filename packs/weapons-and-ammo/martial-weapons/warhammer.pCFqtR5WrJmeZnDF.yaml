@@ -1,7 +1,7 @@
 _id: pCFqtR5WrJmeZnDF
 _key: '!items!pCFqtR5WrJmeZnDF'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081322
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/warhammer.png
@@ -53,6 +53,7 @@ system:
   price:
     base: 12
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: '142'

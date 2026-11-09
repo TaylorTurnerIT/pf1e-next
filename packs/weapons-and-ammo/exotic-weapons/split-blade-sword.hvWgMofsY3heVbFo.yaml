@@ -1,7 +1,7 @@
 _id: hvWgMofsY3heVbFo
 _key: '!items!hvWgMofsY3heVbFo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081310
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/split-blade-sword.png
@@ -59,6 +59,7 @@ system:
     - dis
     - spc
     - trp
+  quantity: 1
   sources:
     - id: PZO9493
       pages: '30'

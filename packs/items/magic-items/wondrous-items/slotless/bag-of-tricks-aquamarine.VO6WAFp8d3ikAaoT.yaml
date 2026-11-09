@@ -1,7 +1,7 @@
 _id: VO6WAFp8d3ikAaoT
 _key: '!items!VO6WAFp8d3ikAaoT'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310358
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-worn-leather-blue.webp
@@ -69,6 +69,7 @@ system:
     base: 4500
     unit: gp
   proficient: true
+  quantity: 1
   scriptCalls:
     uuv5xSm4gzzEYDrh:
       _id: GL5za6QGQxEbw81i

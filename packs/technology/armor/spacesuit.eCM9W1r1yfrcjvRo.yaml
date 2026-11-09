@@ -1,7 +1,7 @@
 _id: eCM9W1r1yfrcjvRo
 _key: '!items!eCM9W1r1yfrcjvRo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095762
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-gorget-steel-white.webp
@@ -54,6 +54,7 @@ system:
   price:
     base: 90000
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9272

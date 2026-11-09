@@ -1,7 +1,7 @@
 _id: uTCFB2ma4tUrfQuY
 _key: '!items!uTCFB2ma4tUrfQuY'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095778
 folder: tfzw8qvCDCdcwsgT
 img: icons/consumables/potions/potion-bottle-corked-white.webp
@@ -44,6 +44,7 @@ system:
   price:
     base: 500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '50'

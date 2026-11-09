@@ -1,7 +1,7 @@
 _id: tjbmqhvqzbqgtemd
 _key: '!items!tjbmqhvqzbqgtemd'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310555
 img: icons/commodities/flowers/lotus-purple.webp
 name: Nightsage
@@ -42,6 +42,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1140
   subType: gear

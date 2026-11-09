@@ -1,7 +1,7 @@
 _id: whnCYXRX3Kf5VLkk
 _key: '!items!whnCYXRX3Kf5VLkk'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095781
 folder: F4gjjlRdF1zLmV9R
 img: icons/commodities/tech/tube-chamber-lightning.webp
@@ -39,6 +39,7 @@ system:
   price:
     base: 8000
     unit: gp
+  quantity: 1
   slot: body
   sources:
     - id: PZO9272

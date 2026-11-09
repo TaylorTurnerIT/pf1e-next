@@ -1,7 +1,7 @@
 _id: I6Ktb02Aj0En0D4F
 _key: '!items!I6Ktb02Aj0En0D4F'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081254
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/crossbow-light.PNG
@@ -57,6 +57,7 @@ system:
   price:
     base: 70
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9452
       pages: '0'

@@ -1,7 +1,7 @@
 _id: V49HtEUf7WDjPJkD
 _key: '!items!V49HtEUf7WDjPJkD'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095752
 folder: MJuhgQnGZJMPbWN6
 img: icons/weapons/guns/gun-purple.webp
@@ -65,6 +65,7 @@ system:
   price:
     base: 3000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '21'

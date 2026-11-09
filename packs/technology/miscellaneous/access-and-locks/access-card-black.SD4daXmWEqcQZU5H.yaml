@@ -1,7 +1,7 @@
 _id: SD4daXmWEqcQZU5H
 _key: '!items!SD4daXmWEqcQZU5H'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095751
 folder: J04fmdLYZ0rufV2c
 img: systems/pf1/icons/items/inventory/bills.jpg
@@ -40,6 +40,7 @@ system:
   price:
     base: 10
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '39'

@@ -1,7 +1,7 @@
 _id: K8dPqxhasxHI3loc
 _key: '!items!K8dPqxhasxHI3loc'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081258
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/dwarven-giant-sticker.PNG
@@ -57,6 +57,7 @@ system:
   properties:
     - brc
     - rch
+  quantity: 1
   sources:
     - id: PZO9491
       pages: '8'

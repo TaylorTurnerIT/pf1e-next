@@ -1,7 +1,7 @@
 _id: HO0CoHWwxce86C8d
 _key: '!items!HO0CoHWwxce86C8d'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095740
 folder: tfzw8qvCDCdcwsgT
 img: icons/magic/life/cross-explosion-burst-green.webp
@@ -108,6 +108,7 @@ system:
   price:
     base: 6000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '50'

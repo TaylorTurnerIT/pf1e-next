@@ -1,7 +1,7 @@
 _id: 62WMCpS2zAVnC5ny
 _key: '!items!62WMCpS2zAVnC5ny'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081233
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/thorn-bow.PNG
@@ -56,6 +56,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9410
       pages: '18'

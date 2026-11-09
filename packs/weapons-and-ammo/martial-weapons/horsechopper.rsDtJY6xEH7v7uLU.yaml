@@ -1,7 +1,7 @@
 _id: rsDtJY6xEH7v7uLU
 _key: '!items!rsDtJY6xEH7v7uLU'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081325
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/horsechopper.png
@@ -57,6 +57,7 @@ system:
   properties:
     - rch
     - trp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '19'

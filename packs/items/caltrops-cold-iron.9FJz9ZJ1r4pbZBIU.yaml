@@ -1,7 +1,7 @@
 _id: 9FJz9ZJ1r4pbZBIU
 _key: '!items!9FJz9ZJ1r4pbZBIU'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310257
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Caltrops (Cold Iron)
@@ -18,6 +18,7 @@ system:
   price:
     base: 2
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9437
       pages: '18'

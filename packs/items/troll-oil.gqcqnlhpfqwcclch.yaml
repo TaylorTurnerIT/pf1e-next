@@ -1,7 +1,7 @@
 _id: gqcqnlhpfqwcclch
 _key: '!items!gqcqnlhpfqwcclch'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310441
 img: icons/consumables/potions/potion-flask-stopped-red.webp
 name: Troll Oil
@@ -22,6 +22,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   subType: gear
   weight:
     value: 1

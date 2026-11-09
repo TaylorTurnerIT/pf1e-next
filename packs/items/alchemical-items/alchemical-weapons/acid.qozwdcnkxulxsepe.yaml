@@ -1,7 +1,7 @@
 _id: qozwdcnkxulxsepe
 _key: '!items!qozwdcnkxulxsepe'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310529
 folder: kB3UEM2uyAcNWHIc
 img: systems/pf1/icons/items/potions/major-green.jpg
@@ -87,6 +87,7 @@ system:
     base: 10
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO9445
       pages: '30'

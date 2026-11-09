@@ -1,7 +1,7 @@
 _id: wUBozJUAb1DYim2w
 _key: '!items!wUBozJUAb1DYim2w'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081336
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-topbarrel.webp
@@ -60,6 +60,7 @@ system:
   price:
     base: 7000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '43'

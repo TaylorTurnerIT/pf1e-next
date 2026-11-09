@@ -1,7 +1,7 @@
 _id: nsdvnijfbvjmamwv
 _key: '!items!nsdvnijfbvjmamwv'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310501
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Tonic, Twitch
@@ -26,5 +26,6 @@ system:
   price:
     base: 45
     unit: gp
+  quantity: 1
   subType: gear
 type: loot

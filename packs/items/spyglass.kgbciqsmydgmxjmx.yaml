@@ -1,7 +1,7 @@
 _id: kgbciqsmydgmxjmx
 _key: '!items!kgbciqsmydgmxjmx'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310473
 img: icons/tools/navigation/spyglass-telescope-brass.webp
 name: Spyglass
@@ -17,6 +17,7 @@ system:
   price:
     base: 1000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 157, 158

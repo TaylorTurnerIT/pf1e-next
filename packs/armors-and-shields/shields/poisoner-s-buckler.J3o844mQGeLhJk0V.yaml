@@ -1,7 +1,7 @@
 _id: J3o844mQGeLhJk0V
 _key: '!items!J3o844mQGeLhJk0V'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080332
 flags:
   pf1:
@@ -39,6 +39,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   slot: shield
   sources:
     - id: PZO9491

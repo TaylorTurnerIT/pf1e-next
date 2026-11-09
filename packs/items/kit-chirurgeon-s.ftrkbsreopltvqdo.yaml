@@ -1,7 +1,7 @@
 _id: ftrkbsreopltvqdo
 _key: '!items!ftrkbsreopltvqdo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310431
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Chirurgeon's
@@ -21,6 +21,7 @@ system:
   price:
     base: 400
     unit: gp
+  quantity: 1
   subType: gear
   weight:
     value: 4

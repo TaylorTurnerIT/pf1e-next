@@ -1,7 +1,7 @@
 _id: ecwjuhlmxkexksfq
 _key: '!items!ecwjuhlmxkexksfq'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310420
 img: icons/commodities/materials/slime-thick-blue.webp
 name: Unguent of Revivification
@@ -21,5 +21,6 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   subType: gear
 type: loot

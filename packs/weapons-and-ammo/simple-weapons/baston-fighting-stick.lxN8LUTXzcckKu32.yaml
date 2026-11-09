@@ -1,7 +1,7 @@
 _id: lxN8LUTXzcckKu32
 _key: '!items!lxN8LUTXzcckKu32'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081316
 folder: 3BIbUnQy7dC6EWdX
 img: systems/pf1/icons/items/weapons/quarterstaff.png
@@ -59,6 +59,7 @@ system:
   properties:
     - mnk
     - spc
+  quantity: 1
   sources:
     - id: PZO9489
       pages: '11'

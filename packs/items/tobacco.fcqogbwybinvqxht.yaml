@@ -1,7 +1,7 @@
 _id: fcqogbwybinvqxht
 _key: '!items!fcqogbwybinvqxht'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310429
 img: icons/commodities/materials/bowl-powder-grey.webp
 name: Tobacco
@@ -19,6 +19,7 @@ system:
   price:
     base: 1
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

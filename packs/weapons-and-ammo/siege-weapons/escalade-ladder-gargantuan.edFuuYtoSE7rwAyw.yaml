@@ -1,7 +1,7 @@
 _id: edFuuYtoSE7rwAyw
 _key: '!items!edFuuYtoSE7rwAyw'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081304
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/sundries/misc/ladder-improvised.webp
@@ -36,6 +36,7 @@ system:
   price:
     base: 50
     unit: gp
+  quantity: 1
   size: grg
   sources:
     - id: PZO1118

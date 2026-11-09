@@ -1,7 +1,7 @@
 _id: dACpW9fBbX7HXcm4
 _key: '!items!dACpW9fBbX7HXcm4'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095759
 folder: gLSEwZjw2Ye98Q9f
 img: systems/pf1/icons/skills/blood_04.jpg
@@ -45,6 +45,7 @@ system:
   price:
     base: 1000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '34'

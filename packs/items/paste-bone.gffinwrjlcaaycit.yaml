@@ -1,7 +1,7 @@
 _id: gffinwrjlcaaycit
 _key: '!items!gffinwrjlcaaycit'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310438
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Paste, Bone
@@ -34,6 +34,7 @@ system:
   price:
     base: 75
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9430
   subType: gear

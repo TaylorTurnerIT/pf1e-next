@@ -1,7 +1,7 @@
 _id: 2lsFhFzBWuXQAl0I
 _key: '!items!2lsFhFzBWuXQAl0I'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310221
 folder: mFjBM3W4qNBiqoaz
 img: icons/commodities/biological/eye-lizard-orange-red.webp
@@ -18,6 +18,7 @@ system:
   price:
     base: 3500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '81'

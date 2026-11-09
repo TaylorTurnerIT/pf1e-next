@@ -1,7 +1,7 @@
 _id: nmzgaxvydqstysvt
 _key: '!items!nmzgaxvydqstysvt'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310500
 img: icons/containers/chest/chest-simple-box-red.webp
 name: Kit, Light
@@ -19,6 +19,7 @@ system:
   price:
     base: 170
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9444
       pages: '11'

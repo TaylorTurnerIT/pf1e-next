@@ -1,7 +1,7 @@
 _id: 4Ljn6CWNcYi1OebL
 _key: '!items!4Ljn6CWNcYi1OebL'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081231
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/bolas.png
@@ -53,6 +53,7 @@ system:
     unit: gp
   properties:
     - trp
+  quantity: 1
   sources:
     - id: PZO9425
       pages: '14'

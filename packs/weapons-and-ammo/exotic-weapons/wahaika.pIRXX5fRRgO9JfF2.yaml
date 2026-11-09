@@ -1,7 +1,7 @@
 _id: pIRXX5fRRgO9JfF2
 _key: '!items!pIRXX5fRRgO9JfF2'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081322
 folder: NC6hzyQTx69Ri5NB
 img: icons/weapons/clubs/club-simple-barbed-black.webp
@@ -83,6 +83,7 @@ system:
     unit: gp
   properties:
     - dis
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '20'

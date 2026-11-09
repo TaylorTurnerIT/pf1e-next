@@ -1,7 +1,7 @@
 _id: 0Mkce8sScFXauUT6
 _key: '!items!0Mkce8sScFXauUT6'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081223
 flags:
   pf1:
@@ -119,6 +119,7 @@ system:
   properties:
     - dea
     - fin
+  quantity: 1
   sources:
     - id: PZO9049
       pages: '61'

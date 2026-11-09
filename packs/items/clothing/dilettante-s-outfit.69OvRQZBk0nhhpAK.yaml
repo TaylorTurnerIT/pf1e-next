@@ -1,7 +1,7 @@
 _id: 69OvRQZBk0nhhpAK
 _key: '!items!69OvRQZBk0nhhpAK'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310238
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/boots-leather.jpg
@@ -39,6 +39,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO1121

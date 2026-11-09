@@ -1,7 +1,7 @@
 _id: ollwxbprzkekqhhf
 _key: '!items!ollwxbprzkekqhhf'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310508
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/fishing/net-simple-tan.webp
@@ -17,6 +17,7 @@ system:
   price:
     base: 4
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '56'

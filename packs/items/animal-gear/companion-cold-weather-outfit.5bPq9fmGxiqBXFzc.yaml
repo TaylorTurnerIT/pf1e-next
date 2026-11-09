@@ -1,7 +1,7 @@
 _id: 5bPq9fmGxiqBXFzc
 _key: '!items!5bPq9fmGxiqBXFzc'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310235
 folder: XCkbkkjqiREqRrM6
 img: systems/pf1/icons/items/equipment/cloak-fur.jpg
@@ -26,6 +26,7 @@ system:
   price:
     base: 15
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1140
       pages: '242'

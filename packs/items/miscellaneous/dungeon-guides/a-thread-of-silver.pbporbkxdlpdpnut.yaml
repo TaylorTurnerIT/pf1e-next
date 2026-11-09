@@ -1,7 +1,7 @@
 _id: pbporbkxdlpdpnut
 _key: '!items!pbporbkxdlpdpnut'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310515
 folder: W20hJm0508cG1hpw
 img: icons/sundries/books/book-embossed-gold-red.webp
@@ -25,6 +25,7 @@ system:
   price:
     base: 6700
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9430
       pages: '15'

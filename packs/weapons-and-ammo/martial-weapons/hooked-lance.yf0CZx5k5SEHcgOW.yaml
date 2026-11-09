@@ -1,7 +1,7 @@
 _id: yf0CZx5k5SEHcgOW
 _key: '!items!yf0CZx5k5SEHcgOW'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081340
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/polearms/spear-simple-crescent.webp
@@ -57,6 +57,7 @@ system:
   properties:
     - rch
     - trp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '19'

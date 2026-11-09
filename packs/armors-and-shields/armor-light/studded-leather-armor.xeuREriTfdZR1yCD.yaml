@@ -1,7 +1,7 @@
 _id: xeuREriTfdZR1yCD
 _key: '!items!xeuREriTfdZR1yCD'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080347
 folder: LQyo9lDGQU29eyig
 img: systems/pf1/icons/items/armor/studded-leather.PNG
@@ -32,6 +32,7 @@ system:
   price:
     base: 25
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO1110

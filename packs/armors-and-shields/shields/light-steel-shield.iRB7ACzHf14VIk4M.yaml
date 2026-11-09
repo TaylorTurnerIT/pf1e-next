@@ -1,7 +1,7 @@
 _id: iRB7ACzHf14VIk4M
 _key: '!items!iRB7ACzHf14VIk4M'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080340
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-light-metal.png
@@ -64,6 +64,7 @@ system:
   price:
     base: 9
     unit: gp
+  quantity: 1
   slot: shield
   sources:
     - id: PZO1110

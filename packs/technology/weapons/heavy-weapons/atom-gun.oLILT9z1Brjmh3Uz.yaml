@@ -1,7 +1,7 @@
 _id: oLILT9z1Brjmh3Uz
 _key: '!items!oLILT9z1Brjmh3Uz'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095771
 folder: qf1RdjYT0eba3ceg
 img: icons/weapons/guns/gun-worn-steel.webp
@@ -79,6 +79,7 @@ system:
   properties:
     - sct
     - slf
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '21'

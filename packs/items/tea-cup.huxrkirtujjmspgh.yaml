@@ -1,7 +1,7 @@
 _id: huxrkirtujjmspgh
 _key: '!items!huxrkirtujjmspgh'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310452
 img: icons/consumables/drinks/tea-jug-glowing-brown-pink.webp
 name: Tea (cup)
@@ -19,6 +19,7 @@ system:
   price:
     base: 2
     unit: cp
+  quantity: 1
   sources:
     - id: PZO9410
   subType: gear

@@ -1,7 +1,7 @@
 _id: QnbMu8d1Sjeiv5GM
 _key: '!items!QnbMu8d1Sjeiv5GM'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081274
 folder: ojvASzhaCGmnx8xQ
 img: icons/weapons/polearms/halberd-crescent-small-spiked.webp
@@ -59,6 +59,7 @@ system:
     - brc
     - rch
     - spc
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '18'

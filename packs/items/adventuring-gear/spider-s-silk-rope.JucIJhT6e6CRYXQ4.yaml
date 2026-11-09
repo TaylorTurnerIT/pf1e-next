@@ -1,7 +1,7 @@
 _id: JucIJhT6e6CRYXQ4
 _key: '!items!JucIJhT6e6CRYXQ4'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310309
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/survival/rope-wrapped-yellow.webp
@@ -21,6 +21,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '58'

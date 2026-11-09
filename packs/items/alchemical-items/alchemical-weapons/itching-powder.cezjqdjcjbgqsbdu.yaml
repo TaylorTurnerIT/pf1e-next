@@ -1,7 +1,7 @@
 _id: cezjqdjcjbgqsbdu
 _key: '!items!cezjqdjcjbgqsbdu'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310404
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/materials/bowl-powder-grey.webp
@@ -77,6 +77,7 @@ system:
     base: 60
     unit: gp
   proficient: true
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '107'

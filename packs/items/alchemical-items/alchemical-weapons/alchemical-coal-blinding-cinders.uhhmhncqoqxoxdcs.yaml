@@ -1,7 +1,7 @@
 _id: uhhmhncqoqxoxdcs
 _key: '!items!uhhmhncqoqxoxdcs'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310561
 folder: kB3UEM2uyAcNWHIc
 img: icons/commodities/stone/ore-chunk-red-brown.webp
@@ -73,6 +73,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '135'

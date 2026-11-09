@@ -1,7 +1,7 @@
 _id: o2QB3nWZWD4wXPU4
 _key: '!items!o2QB3nWZWD4wXPU4'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310502
 folder: ZIrQIpjQl1RX8wqH
 img: systems/pf1/icons/items/equipment/bootsfancy.png
@@ -29,6 +29,7 @@ system:
   price:
     base: 75
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO1110

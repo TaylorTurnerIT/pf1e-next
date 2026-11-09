@@ -1,7 +1,7 @@
 _id: mXFGtrvrQTfHOvDE
 _key: '!items!mXFGtrvrQTfHOvDE'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310489
 folder: BzkdxtDgGZ96mdwR
 img: icons/magic/control/hypnosis-mesmerism-watch.webp
@@ -27,6 +27,7 @@ system:
   price:
     base: 250
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1132
       pages: '249'

@@ -1,7 +1,7 @@
 _id: A05glNSu4zuU7ZsN
 _key: '!items!A05glNSu4zuU7ZsN'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310261
 folder: BzkdxtDgGZ96mdwR
 img: icons/tools/cooking/pot-camping-iron-black.webp
@@ -19,6 +19,7 @@ system:
   price:
     base: 8
     unit: sp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '57'

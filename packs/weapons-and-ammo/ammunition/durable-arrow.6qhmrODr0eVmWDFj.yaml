@@ -1,7 +1,7 @@
 _id: 6qhmrODr0eVmWDFj
 _key: '!items!6qhmrODr0eVmWDFj'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081236
 folder: 0gW0aJOeBes695zU
 img: systems/pf1/icons/items/weapons/arrow-special.PNG
@@ -31,6 +31,7 @@ system:
   price:
     base: 1
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9445
       pages: '20'

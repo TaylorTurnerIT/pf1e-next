@@ -1,7 +1,7 @@
 _id: vSOtYBySOG2Gt4Sb
 _key: '!items!vSOtYBySOG2Gt4Sb'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081334
 folder: 0gW0aJOeBes695zU
 img: icons/containers/bags/coinpouch-leather-grey.webp
@@ -18,6 +18,7 @@ system:
   price:
     base: 6
     unit: gp
+  quantity: 1
   recoverChance: 0
   sources:
     - id: PZO9495

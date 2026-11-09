@@ -1,7 +1,7 @@
 _id: 0yN6JdJN9PV3D8xY
 _key: '!items!0yN6JdJN9PV3D8xY'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095725
 folder: qNFK7JR5XyV7kUIw
 img: icons/commodities/materials/liquid-green.webp
@@ -65,6 +65,7 @@ system:
   price:
     base: 3600
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '43'

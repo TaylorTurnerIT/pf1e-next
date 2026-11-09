@@ -1,7 +1,7 @@
 _id: LHf8L2FLFkiqYmSB
 _key: '!items!LHf8L2FLFkiqYmSB'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095745
 folder: qNFK7JR5XyV7kUIw
 img: icons/commodities/tech/detonator-radio.webp
@@ -42,6 +42,7 @@ system:
   price:
     base: 500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '43'

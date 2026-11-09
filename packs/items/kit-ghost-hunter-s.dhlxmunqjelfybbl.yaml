@@ -1,7 +1,7 @@
 _id: dhlxmunqjelfybbl
 _key: '!items!dhlxmunqjelfybbl'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310411
 img: icons/containers/chest/chest-reinforced-stone.webp
 name: Kit, Ghost Hunter's
@@ -19,6 +19,7 @@ system:
   price:
     base: 670
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9444
       pages: '13'

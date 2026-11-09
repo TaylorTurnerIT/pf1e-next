@@ -1,7 +1,7 @@
 _id: dxgyonpqubjscduu
 _key: '!items!dxgyonpqubjscduu'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310416
 img: icons/tools/hand/needle-grey.webp
 name: Tools, Surgeon's
@@ -19,6 +19,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   subType: gear
   weight:
     value: 5

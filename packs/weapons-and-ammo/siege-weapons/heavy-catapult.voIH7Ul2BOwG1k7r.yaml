@@ -1,7 +1,7 @@
 _id: voIH7Ul2BOwG1k7r
 _key: '!items!voIH7Ul2BOwG1k7r'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081334
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/catapult-simple.webp
@@ -64,6 +64,7 @@ system:
   price:
     base: 1000
     unit: gp
+  quantity: 1
   size: grg
   sources:
     - id: PZO1118

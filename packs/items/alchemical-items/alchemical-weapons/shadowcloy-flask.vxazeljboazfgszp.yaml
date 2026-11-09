@@ -1,7 +1,7 @@
 _id: vxazeljboazfgszp
 _key: '!items!vxazeljboazfgszp'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310575
 folder: kB3UEM2uyAcNWHIc
 img: icons/tools/laboratory/bowl-liquid-black.webp
@@ -47,6 +47,7 @@ system:
   price:
     base: 25
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
       pages: '111'

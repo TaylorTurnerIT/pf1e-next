@@ -1,7 +1,7 @@
 _id: alQVMlHc89hMxK2M
 _key: '!items!alQVMlHc89hMxK2M'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095757
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/shield/heater-steel-segmented-purple.webp
@@ -86,6 +86,7 @@ system:
   price:
     base: 6400
     unit: gp
+  quantity: 1
   slot: wrists
   sources:
     - id: PZO9272

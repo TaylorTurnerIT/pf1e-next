@@ -1,7 +1,7 @@
 _id: pSUwFnrg0b07Jcdf
 _key: '!items!pSUwFnrg0b07Jcdf'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081322
 folder: ojvASzhaCGmnx8xQ
 img: systems/pf1/icons/items/weapons/planson.png
@@ -56,6 +56,7 @@ system:
     unit: gp
   properties:
     - brc
+  quantity: 1
   sources:
     - id: PZO9455
       pages: '19'

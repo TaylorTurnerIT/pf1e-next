@@ -1,7 +1,7 @@
 _id: yvciawsufviwltoq
 _key: '!items!yvciawsufviwltoq'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310594
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/neck/amulet-round-gold-blue.webp
@@ -22,6 +22,7 @@ system:
   price:
     base: 0
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9410

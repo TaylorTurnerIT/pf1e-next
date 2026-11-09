@@ -1,7 +1,7 @@
 _id: kpAmMcXbDZKAtNfy
 _key: '!items!kpAmMcXbDZKAtNfy'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310475
 folder: Xsrr4hrzufdySmSQ
 img: icons/containers/bags/sack-leather-tan.webp
@@ -41,6 +41,7 @@ system:
   price:
     base: 15000
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9093
       pages: '31'

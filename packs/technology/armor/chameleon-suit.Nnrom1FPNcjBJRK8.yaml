@@ -1,7 +1,7 @@
 _id: Nnrom1FPNcjBJRK8
 _key: '!items!Nnrom1FPNcjBJRK8'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095747
 folder: HFLxp79AxYLcggU0
 img: icons/equipment/chest/breastplate-layered-leather-green.webp
@@ -51,6 +51,7 @@ system:
   price:
     base: 15000
     unit: gp
+  quantity: 1
   slot: armor
   sources:
     - id: PZO9272

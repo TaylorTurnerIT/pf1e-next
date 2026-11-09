@@ -1,7 +1,7 @@
 _id: bTmiY6Bkj2kSPUKV
 _key: '!items!bTmiY6Bkj2kSPUKV'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081299
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/dwarven-sphinx-hammer.PNG
@@ -81,6 +81,7 @@ system:
   price:
     base: 45
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9491
       pages: '8'

@@ -1,7 +1,7 @@
 _id: uMKYQeN9RWCuuucG
 _key: '!items!uMKYQeN9RWCuuucG'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081331
 folder: 4xIvyTbh6GAnTnPa
 img: icons/weapons/guns/gun-wood.webp
@@ -59,6 +59,7 @@ system:
   price:
     base: 25
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '43'

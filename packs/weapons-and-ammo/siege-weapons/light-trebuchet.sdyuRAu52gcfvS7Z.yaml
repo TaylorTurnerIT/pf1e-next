@@ -1,7 +1,7 @@
 _id: sdyuRAu52gcfvS7Z
 _key: '!items!sdyuRAu52gcfvS7Z'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081327
 folder: kcvTVAG7Ax7g3UcQ
 img: icons/weapons/artillery/trebuchet-simple.webp
@@ -96,6 +96,7 @@ system:
   price:
     base: 800
     unit: gp
+  quantity: 1
   size: lg
   sources:
     - id: PZO1118

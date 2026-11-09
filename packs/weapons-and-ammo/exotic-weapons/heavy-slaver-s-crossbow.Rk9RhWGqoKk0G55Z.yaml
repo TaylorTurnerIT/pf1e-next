@@ -1,7 +1,7 @@
 _id: Rk9RhWGqoKk0G55Z
 _key: '!items!Rk9RhWGqoKk0G55Z'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081277
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/crossbow-heavy.PNG
@@ -62,6 +62,7 @@ system:
     - nnl
     - spc
     - trp
+  quantity: 1
   sources:
     - id: PZO1130
       pages: '45'

@@ -1,7 +1,7 @@
 _id: 1LZsRYrvic3xABLH
 _key: '!items!1LZsRYrvic3xABLH'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095726
 folder: InUvu8pSIVYU8kHo
 img: icons/magic/water/barrier-ice-shield.webp
@@ -80,6 +80,7 @@ system:
   price:
     base: 140000
     unit: gp
+  quantity: 1
   slot: wrists
   sources:
     - id: PZO9272

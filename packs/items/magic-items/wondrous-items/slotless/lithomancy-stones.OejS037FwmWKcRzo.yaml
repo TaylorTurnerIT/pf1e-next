@@ -1,7 +1,7 @@
 _id: OejS037FwmWKcRzo
 _key: '!items!OejS037FwmWKcRzo'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310331
 folder: Xsrr4hrzufdySmSQ
 img: icons/commodities/gems/gem-fragments-green.webp
@@ -55,6 +55,7 @@ system:
   price:
     base: 12000
     unit: gp
+  quantity: 1
   slot: slotless
   sources:
     - id: PZO1132

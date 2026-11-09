@@ -1,7 +1,7 @@
 _id: 6zjwZeZmhqmAFC82
 _key: '!items!6zjwZeZmhqmAFC82'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626080330
 folder: DtVJVwL87ELQxk7u
 img: systems/pf1/icons/items/armor/shield-heavy-wood.png
@@ -53,6 +53,7 @@ system:
   price:
     base: 7
     unit: gp
+  quantity: 1
   slot: shield
   sources:
     - id: PZO1110

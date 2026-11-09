@@ -1,7 +1,7 @@
 _id: sDdz2OKlwUjRED5Y
 _key: '!items!sDdz2OKlwUjRED5Y'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081326
 flags:
   pf1:
@@ -179,6 +179,7 @@ system:
     unit: gp
   properties:
     - mnk
+  quantity: 1
   sources:
     - id: PZO9051
       pages: '62'

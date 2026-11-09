@@ -1,7 +1,7 @@
 _id: ynceAc4bQZ9j6sJF
 _key: '!items!ynceAc4bQZ9j6sJF'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626095784
 folder: InUvu8pSIVYU8kHo
 img: systems/pf1/icons/skills/blue_35.jpg
@@ -97,6 +97,7 @@ system:
   price:
     base: 500
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9272
       pages: '47'

@@ -1,7 +1,7 @@
 _id: xOb5JuJKdNUsh6kP
 _key: '!items!xOb5JuJKdNUsh6kP'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310583
 img: icons/commodities/gems/pearl-glass-purple.webp
 name: Crystal Ball (Detect Thoughts)
@@ -52,6 +52,7 @@ system:
   price:
     base: 51000
     unit: gp
+  quantity: 1
   subType: misc
   unidentified:
     name: Crystal Ball

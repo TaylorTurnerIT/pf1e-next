@@ -1,7 +1,7 @@
 _id: nxlrjuqliwfghmwp
 _key: '!items!nxlrjuqliwfghmwp'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310502
 folder: cAy9ZJ6s0itRwD7c
 img: icons/tools/laboratory/bowl-liquid-black.webp
@@ -51,6 +51,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '101'

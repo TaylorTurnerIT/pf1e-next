@@ -1,7 +1,7 @@
 _id: dlkhbrdsrxcnrwby
 _key: '!items!dlkhbrdsrxcnrwby'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310412
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/head/crown-feather-brown.webp
@@ -23,6 +23,7 @@ system:
   price:
     base: 5
     unit: gp
+  quantity: 1
   slot: clothing
   sources:
     - id: PZO9410

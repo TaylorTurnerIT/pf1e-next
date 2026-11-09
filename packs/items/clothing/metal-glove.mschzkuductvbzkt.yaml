@@ -1,7 +1,7 @@
 _id: mschzkuductvbzkt
 _key: '!items!mschzkuductvbzkt'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310493
 folder: ZIrQIpjQl1RX8wqH
 img: icons/equipment/hand/glove-reticulated-steel.webp
@@ -32,6 +32,7 @@ system:
   price:
     base: 120
     unit: gp
+  quantity: 1
   slot: hands
   sources:
     - id: PZO9430

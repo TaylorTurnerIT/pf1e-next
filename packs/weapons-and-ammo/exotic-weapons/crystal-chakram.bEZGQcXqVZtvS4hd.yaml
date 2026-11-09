@@ -1,7 +1,7 @@
 _id: bEZGQcXqVZtvS4hd
 _key: '!items!bEZGQcXqVZtvS4hd'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081298
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/chakram.png
@@ -55,6 +55,7 @@ system:
   price:
     base: 20
     unit: gp
+  quantity: 1
   sources:
     - id: PZO9216
       pages: '8'

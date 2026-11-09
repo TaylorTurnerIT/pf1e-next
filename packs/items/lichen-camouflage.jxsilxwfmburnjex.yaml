@@ -1,7 +1,7 @@
 _id: jxsilxwfmburnjex
 _key: '!items!jxsilxwfmburnjex'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310468
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Lichen, Camouflage
@@ -32,6 +32,7 @@ system:
   price:
     base: 100
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1121
   subType: gear

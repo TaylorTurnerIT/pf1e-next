@@ -1,7 +1,7 @@
 _id: krvxjegbdkuyfsjd
 _key: '!items!krvxjegbdkuyfsjd'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310476
 img: systems/pf1/icons/items/inventory/book-purple.jpg
 name: Cypher Books
@@ -23,6 +23,7 @@ system:
   price:
     base: 150
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1123
       pages: '56'

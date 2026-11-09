@@ -1,7 +1,7 @@
 _id: ik99jFlELGHbSryg
 _key: '!items!ik99jFlELGHbSryg'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789626081312
 folder: NC6hzyQTx69Ri5NB
 img: systems/pf1/icons/items/weapons/kama.png
@@ -56,6 +56,7 @@ system:
     - fin
     - mnk
     - trp
+  quantity: 1
   sources:
     - id: PZO1110
       pages: 143, 146

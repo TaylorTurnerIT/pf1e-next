@@ -1,7 +1,7 @@
 _id: deqmopvxcpbtlwdi
 _key: '!items!deqmopvxcpbtlwdi'
 _stats:
-  coreVersion: '14.368'
+  coreVersion: '14.370'
   createdTime: 1789625310410
 img: systems/pf1/icons/items/inventory/dice.jpg
 name: Heretic's Fork
@@ -26,6 +26,7 @@ system:
   price:
     base: 10
     unit: gp
+  quantity: 1
   sources:
     - id: PZO1135
   subType: gear
