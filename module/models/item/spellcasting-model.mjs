@@ -1352,6 +1352,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollCasterLevel(options = {}) {
+    /** @type {pf1.documents.ItemPF<SpellcastingModel>} */
     const item = this.getNearestDocument(),
       actor = item.actor;
 
