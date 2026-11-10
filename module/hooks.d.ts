@@ -691,15 +691,34 @@ export type Events = {
    * @remarks Called by {@link Hooks.call}
    * @group Actor Rolls
    * @param actor - The actor rolling a caster level check
-   * @param profile - The key of the spellbook whose caster level is rolled
+   * @param profile - The {@link pf1.models.item.SpellcastingModel} whose caster level is rolled
    * @param options - Additional options for the roll
    * @returns Explicitly return `false` to prevent the actor from rolling the caster level check.
    */
   "pf1.roll.cl.configure": (
     actor: pf1.documents.ActorPF,
-    profile: string,
+    profile: pf1.models.item.SpellcastingModel,
     options: pf1.dice.D20RollOptions,
   ) => boolean;
+
+  /**
+   * A hook event fired after a caster level roll's dialog choices are resolved and before its changes are reduced.
+   *
+   * @remarks Called by {@link Hooks.callAll}
+   * @group Actor Rolls
+   * @param actor - The actor rolling a caster level check
+   * @param profile - The {@link pf1.models.item.SpellcastingModel} whose caster level is rolled
+   * @param options - Roll options, including `formData` when a dialog was used
+   * @param paths - Change target paths used to build the caster level sources
+   * @param changes - The {@link pf1.models.components.Change Change}s applicable to this caster level check before reduction
+   */
+  "pf1.roll.cl.changes": (
+    actor: pf1.documents.ActorPF,
+    profile: pf1.models.item.SpellcastingModel,
+    options: pf1.dice.D20RollOptions,
+    paths: string[],
+    changes: pf1.models.components.Change[],
+  ) => void;
 
   /**
    * A hook event fired by the system after an {@link pf1.documents.ActorPF} rolled a caster level check.
@@ -709,12 +728,12 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Actor Rolls
    * @param actor - The actor who rolled a caster level check
-   * @param profile - The key of the spellbook whose caster level was rolled
+   * @param profile - The {@link pf1.models.item.SpellcastingModel} whose caster level was rolled
    * @param result - Result from {@link pf1.dice.d20Roll()}.
    */
   "pf1.roll.cl": (
     actor: pf1.documents.ActorPF,
-    profile: string,
+    profile: pf1.models.item.SpellcastingModel,
     result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
   ) => void;
 

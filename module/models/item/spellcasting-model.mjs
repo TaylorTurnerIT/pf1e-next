@@ -1362,19 +1362,6 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     // Set up roll parts
     const parts = [];
 
-    const sources = actor.getSourceDetails(`system.spells.${this.identifier}.cl.total`);
-
-    for (const src of sources) {
-      const label = pf1.utils.formula.safeFlair(src.name);
-      if (src.id === "woundThreshold") {
-        // Adjust WT part to how much WT actually adjusted CL, to account for minimum CL
-        const wt = this.cl.woundPenalty || 0;
-        if (wt) parts.push(`${wt}[${label}]`);
-        continue;
-      }
-      parts.push(`${src.value}[${label}]`);
-    }
-
     // Add contextual caster level string
     const genericNotes = await actor.getContextNotesParsed(`spell.cl.${this.identifier}`, { rollData });
 
@@ -1399,7 +1386,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     };
 
     if (pf1.utils.internal.callOldHook("pf1PreActorRollCl", "pf1.roll.cl.configure", true, actor, rollOptions, this.identifier) === false) return;
-    if (Hooks.call("pf1.roll.cl.configure", actor, this.identifier, rollOptions) === false) return;
+    if (Hooks.call("pf1.roll.cl.configure", actor, this, rollOptions) === false) return;
 
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
@@ -1412,10 +1399,26 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       rollOptions.formData = formData;
     }
 
+    const sources = actor.getSourceDetails(`system.spells.${this.identifier}.cl.total`, {
+      rollData,
+      hookArgs: ["pf1.roll.cl.changes", actor, this, rollOptions],
+    });
+
+    for (const src of sources) {
+      if (src.disabled) continue;
+      if (src.id === "woundThreshold") {
+        // Adjust WT part to how much WT actually adjusted CL, to account for minimum CL
+        const wt = this.cl.woundPenalty || 0;
+        if (wt) parts.push(pf1.utils.formula.combineFlavor(wt, src.name));
+        continue;
+      }
+      parts.push(src.formulaPart);
+    }
+
     const result = await pf1.dice.d20Roll(rollOptions);
     if (result) {
       pf1.utils.internal.callOldHook("pf1ActorRollCl", "pf1.roll.cl", false, actor, result.message, this.identifier);
-      Hooks.callAll("pf1.roll.cl", actor, this.identifier, result);
+      Hooks.callAll("pf1.roll.cl", actor, this, result);
     }
 
     return result;
