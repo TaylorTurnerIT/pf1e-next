@@ -31,6 +31,8 @@ export async function initializeStateAndDialog(state, label, dialog = null) {
  * @returns {boolean} - Migration matches current version
  */
 export function isMigrated(doc) {
+  if (doc.token?.delta) return isMigrated(doc.token.delta);
+
   const migration = doc.flags?.pf1?.migration; // No getFlag() to support pack index entries and raw data
   if (migration) {
     return !foundry.utils.isNewerVersion(game.system.version, migration);
