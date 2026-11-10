@@ -179,7 +179,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       if (source.class) {
         if (source.class === "_hd") source.name = _loc("PF1.Spellbooks.spelllike");
         else {
-        // Get class name
+          // Get class name
           const className = actor.classes[source.class]?.name;
           if (className) source.name = className;
         }
@@ -1277,13 +1277,8 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     rollData.damage = options?.damage ?? 0;
 
     // Set up roll parts
+    /** @type {string[]} */
     const parts = [];
-
-    const describePart = (value, label) => parts.push(`${value}[${pf1.utils.formula.safeFlair(label)}]`);
-    const srcDetails = (/** @type {SourceInfo[]} */ s) => {
-      for (const d of s) describePart(d.value, d.name);
-    };
-    srcDetails(actor.getSourceDetails(`system.spells.${this.identifier}.concentration.total`));
 
     // Add contextual concentration string
     const genericNotes = await actor.getContextNotesParsed(`spell.concentration.${this.identifier}`, { rollData });
@@ -1312,8 +1307,9 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     };
 
     if (pf1.utils.internal.callOldHook("pf1PreActorRollConcentration", "pf1.roll.concentration.configure", true, actor, rollOptions, this.identifier) === false) return;
-    if (Hooks.call("pf1.roll.concentration.configure", actor, this.identifier, rollOptions) === false) return;
+    if (Hooks.call("pf1.roll.concentration.configure", actor, this, rollOptions) === false) return;
 
+    let actionId = options.action;
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -1324,21 +1320,25 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       if (formData === null) return;
       rollOptions.formData = formData;
 
-      if (formData.action) {
-        // Action Changes
-        srcDetails(actor.getSourceDetails(`system.magic.concentration.${formData.action}`));
-
-        // Action Context Notes
-        notes.action.push(...await actor.getContextNotesParsed(`concentration.action.${formData.action}`, {
-          rollData,
-        }));
-      }
+      actionId = formData.action;
     }
+
+    const changePaths = [`system.spells.${this.identifier}.concentration.total`];
+    if (actionId) {
+      changePaths.push(`system.magic.concentration.${actionId}`);
+      notes.action.push(...await actor.getContextNotesParsed(`concentration.action.${actionId}`, { rollData }));
+    }
+
+    const sourceDetails = actor.getSourceDetails(changePaths, {
+      rollData,
+      hookArgs: ["pf1.roll.concentration.changes", actor, this, rollOptions],
+    });
+    parts.push(...sourceDetails.filter((source) => !source.disabled).map((source) => source.formulaPart));
 
     const result = await pf1.dice.d20Roll(rollOptions);
     if (result) {
       pf1.utils.internal.callOldHook("pf1ActorRollConcentration", "pf1.roll.concentration", false, actor, result.message, this.identifier);
-      Hooks.callAll("pf1.roll.concentration", actor, this.identifier, result);
+      Hooks.callAll("pf1.roll.concentration", actor, this, result);
     }
 
     return result;

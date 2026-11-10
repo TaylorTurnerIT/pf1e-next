@@ -728,15 +728,34 @@ export type Events = {
    * @remarks Called by {@link Hooks.call}
    * @group Actor Rolls
    * @param actor - The actor rolling a concentration check
-   * @param profile - The key of the spellbook whose concentration is rolled
+   * @param profile - The {@link pf1.models.item.SpellcastingModel} whose concentration is rolled
    * @param options - Additional options for the roll
    * @returns Explicitly return `false` to prevent the actor from rolling the concentration check.
    */
   "pf1.roll.concentration.configure": (
     actor: pf1.documents.ActorPF,
-    profile: string,
+    profile: pf1.models.item.SpellcastingModel,
     options: pf1.dice.D20RollOptions,
   ) => boolean;
+
+  /**
+   * A hook event fired after a concentration roll's dialog choices are resolved and before its changes are reduced.
+   *
+   * @remarks Called by {@link Hooks.callAll}
+   * @group Actor Rolls
+   * @param actor - The actor rolling a concentration check
+   * @param profile - The {@link pf1.models.item.SpellcastingModel} whose concentration is rolled
+   * @param options - Roll options, including `formData` when a dialog was used
+   * @param paths - Change target paths used to build the concentration sources
+   * @param changes - The {@link pf1.models.components.Change Change}s applicable to this concentration check before reduction
+   */
+  "pf1.roll.concentration.changes": (
+    actor: pf1.documents.ActorPF,
+    profile: pf1.models.item.SpellcastingModel,
+    options: pf1.dice.D20RollOptions,
+    paths: string[],
+    changes: pf1.models.components.Change[],
+  ) => void;
 
   /**
    * Concentration roll
@@ -748,12 +767,12 @@ export type Events = {
    * @remarks Called by {@link Hooks.callAll}
    * @group Actor Rolls
    * @param actor - The actor who rolled a concentration check
-   * @param profile - The key of the spellbook whose concentration was rolled
+   * @param profile - The {@link pf1.models.item.SpellcastingModel} whose concentration was rolled
    * @param result - Result from {@link pf1.dice.d20Roll()}.
    */
   "pf1.roll.concentration": (
     actor: pf1.documents.ActorPF,
-    profile: string,
+    profile: pf1.models.item.SpellcastingModel,
     result: Awaited<ReturnType<typeof pf1.dice.d20Roll>>,
   ) => void;
 

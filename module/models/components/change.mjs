@@ -86,6 +86,15 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
+   * Get change formula part.
+   *
+   * @type {string}
+   */
+  get formulaPart() {
+    return pf1.utils.formula.combineFlavor(this.formula, this.name);
+  }
+
+  /**
    * Quasi-unique ID within actors change set to avoid conflicts
    *
    * This is not actually guaranteed to be unique, just more so than base {@link id}

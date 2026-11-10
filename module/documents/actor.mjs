@@ -767,10 +767,15 @@ export class ActorPF extends foundry.documents.Actor {
    * @todo - Merge `sourceInfo` into the change system to reduce underlying system complexity
    *
    * @category Advanced
-   * @param {string} path - Change target path
+   * @param {string | string[]} paths - Change target path(s)
+   * @param {object} [options]
+   * @param {object} [options.rollData] - Roll data to use when evaluating change formulas
+   * @param {[string, ...unknown[]]} [options.hookArgs] - Hook ID and arguments to pass before processing changes
    * @returns {pf1.components.SourceInfo[]}
    */
-  getSourceDetails(path) {
+  getSourceDetails(paths, { rollData, hookArgs } = {}) {
+    paths = Array.isArray(paths) ? paths : [paths];
+    /** @type {pf1.components.SourceInfo[]} */
     const sources = [];
 
     const dexDenied = this.changeFlags.has("loseDexToAC");
@@ -824,7 +829,7 @@ export class ActorPF extends foundry.documents.Actor {
                 sumValue += oldEntry.value;
                 // Check whether the combined entry should exist, or if another entry is already better than it
                 const hasHighestValue = !group.some((entry) => {
-                  const isSameModifier = entry.modifier === newEntry.type;
+                  const isSameModifier = entry.type === newEntry.type;
                   const target = entry.change?.target;
                   const isSameTarget = target ? target === ch.target : true;
                   const hasHigherValue = entry.value > sumValue;
@@ -859,24 +864,31 @@ export class ActorPF extends foundry.documents.Actor {
       }
     };
 
-    // TODO: Order changes
-    for (const ch of this.changes) {
-      if (ch.isEmpty) continue;
+    const changes = [...this.changes].filter((ch) => {
+      if (ch.isEmpty) return false;
 
       const targets = ch.getSourceInfoTargets(this);
-      if (targets?.includes(path)) {
-        addSource(ch);
-      }
+      return targets?.some((t) => paths.includes(t));
+    });
+
+    if (hookArgs?.length) {
+      Hooks.callAll(...hookArgs, paths, changes);
+    }
+
+    pf1.utils.changes.sortChanges(this, changes);
+
+    for (const ch of changes) {
+      addSource(ch);
     }
 
     // Add extra data
-    const rollData = this.getRollData();
+    rollData ??= this.getRollData();
 
     for (const grp of [positive, negative]) {
       for (const src of grp) {
         let srcValue
           = src.value === undefined
-            ? RollPF.safeRollSync(src.change?.formula || "0", rollData, [path, src, this], {
+            ? RollPF.safeRollSync(src.change?.formula || "0", rollData, [src.change?.target, src, this].filter((x) => !!x), {
               suppressError: !this.isOwner,
             }).total
             : src.value;
@@ -906,44 +918,39 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    this.system.getSourceDetails?.(path, sources);
-
-    pf1.utils.changes.sortChanges(this, sources);
-
-    // Handle stacking
-    const stacking = pf1.config.stackingBonusTypes;
-    /** @type {Record<string, pf1.components.SourceInfo>} */
-    const typeBonuses = Object.create(null);
-
-    for (const src of sources) {
-      const { type } = src;
-      if (stacking.has(type)) continue;
-      typeBonuses[type] ??= [];
-      typeBonuses[type].push(src);
+    if (typeof this.system.getSourceDetails === "function") {
+      for (const path of paths) {
+        this.system.getSourceDetails(path, sources);
+      }
     }
 
-    // Sort and disable entries
-    for (const entries of Object.values(typeBonuses)) {
-      // Build separate lists per target
-      // Solves issue of armor disabling shield entries
-      const targets = Object.create(null);
-      for (const entry of entries) {
-        const t = entry.target || "_untargeted";
-        targets[t] ??= [];
-        targets[t].push(entry);
+    const stacking = pf1.config.stackingBonusTypes;
+    const targetSources = Object.create(null);
+    for (const source of sources) {
+      const target = source.target || "_untargeted";
+      targetSources[target] ??= [];
+      targetSources[target].push(source);
+    }
+
+    for (const targetedEntries of Object.values(targetSources)) {
+      const lastByType = Object.create(null);
+      for (const entry of targetedEntries) {
+        if (!stacking.has(entry.type)) lastByType[entry.type] = entry;
       }
 
-      for (const targetedEntries of Object.values(targets)) {
-        let setEntry = {};
-        for (const entry of targetedEntries) {
+      // Sets are all in positive group before sources are re-merged, preserving priority order. Thus the last set wins.
+      const setIndex = targetedEntries.findLastIndex((entry) => entry.change?.operator === "set");
+
+      for (let i = 0; i < targetedEntries.length; i++) {
+        const entry = targetedEntries[i];
+        const { type } = entry;
+
+        if (!stacking.has(type)) {
           entry.disabled = entry.value >= 0 || typeof entry.value === "string";
-          if (entry.change?.operator === "set") {
-            setEntry.disabled = true; // Disable previous Set
-            setEntry = entry;
-            entry.disabled = false;
-          }
+          if (lastByType[type] === entry) entry.disabled = false;
         }
-        targetedEntries.at(-1).disabled = false; // Last entry is always enabled
+
+        if (i <= setIndex) entry.disabled = i !== setIndex;
       }
     }
 

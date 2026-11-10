@@ -1,5 +1,0 @@
-{
-  "message": "Added `pf1.roll.skill.changes` hook for modifying relevant _Changes_ on skill roll.",
-  "type": "API",
-  "issue": ""
-}

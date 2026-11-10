@@ -1,0 +1,5 @@
+{
+  "message": "Added `pf1.roll.skill.changes` and `pf1.roll.concentration.changes` hook for modifying relevant _Changes_ on associated rolls.",
+  "type": "API",
+  "issue": ""
+}

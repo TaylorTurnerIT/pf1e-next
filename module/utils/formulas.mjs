@@ -12,23 +12,30 @@
 export const unflair = (formula) => formula.replaceAll(/\[[^\]]*]/g, "");
 
 /**
+ * Verifies if the formula represents a number
+ *
+ * @param {string | number} formula
+ * @returns {boolean} - Represents a number
+ */
+export const isNumberFormula = (formula) => Number.isFinite(Number(formula));
+
+/**
  * Combine formula with flair.
  *
  * @experimental
  * @internal
- * @param {string} [formula]
+ * @param {string | number} [formula]
  * @param {string} [flavor]
  * @returns {string}
  */
 export function combineFlavor(formula, flavor) {
-  if (!formula || typeof formula !== "string") return formula;
-  if (!/^[-+]?\d+$/.test(formula)) {
+  if (!formula && formula !== 0) return formula;
+
+  if (!isNumberFormula(formula)) {
     formula = `(${formula})`;
   }
-  if (flavor?.length) {
-    return `${formula}[${flavor}]`;
-  }
-  return formula;
+
+  return flavor ? `${formula}[${flavor}]` : String(formula);
 }
 
 /**

@@ -13,7 +13,7 @@ const CACHE = {
 
 /**
  * @param {pf1.documents.ActorPF} actor
- * @param changes
+ * @param {pf1.models.components.Change[]} changes
  */
 export function sortChanges(actor, changes) {
   const targets = getSortChangePriority(actor);
@@ -23,7 +23,7 @@ export function sortChanges(actor, changes) {
   /**
    * @param {pf1.models.components.Change} a
    * @param {pf1.models.components.Change} b
-   * @returns {boolean}
+   * @returns {number}
    */
   const _sortChanges = (a, b) => {
     const prio = b.priority - a.priority;

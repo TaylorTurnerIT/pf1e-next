@@ -93,6 +93,16 @@ export class SourceInfo {
     this.#name = v;
   }
 
+  /**
+   * Get source formula part.
+   *
+   * @type {string}
+   */
+  get formulaPart() {
+    const formula = this.value ?? this.change?.formula ?? 0;
+    return pf1.utils.formula.combineFlavor(formula, this.name);
+  }
+
   get operator() {
     return this.change?.operator || "add";
   }
@@ -104,10 +114,6 @@ export class SourceInfo {
    */
   get builtIn() {
     return this.#builtIn;
-  }
-
-  get modifier() {
-    throw new Error("MODIFIER!");
   }
 
   get type() {
