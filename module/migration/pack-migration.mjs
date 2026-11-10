@@ -134,7 +134,7 @@ export async function migrate(
 
   progressBar.update({
     message: "PF1.Migration.Compendium.Progress",
-    format: { pack: pack.collection, count: pack.index.size },
+    format: { pack: pack.collection, count: pack.index.size, processed: 0 },
   });
 
   const updateProgressBarLabel = (processed) => {
