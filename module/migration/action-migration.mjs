@@ -4,28 +4,28 @@ import { materialChanges } from "./migration-data.mjs";
  * Migrates a single action within an item.
  *
  * @param {object} actionData - The action's data, which also serves as the update data to pass on.
- * @param {object} [options] - Additional options
- * @param {pf1.documents.ItemPF} [options.item=null] - Parent item document this action is in.
- * @param {object} options.itemData - Parent item data
- * @param {boolean} [options.legacy]
+ * @param {object} [context] - Additional options
+ * @param {pf1.documents.ItemPF} [context.item=null] - Parent item document this action is in.
+ * @param {object} context.itemData - Parent item data
+ * @param {boolean} [context.legacy]
  * @returns {object} The resulting action data.
  */
-export function migrate(actionData, options) {
+export function migrate(actionData, context = {}) {
   if (actionData instanceof pf1.models.components.Action) {
     actionData = actionData.toObject();
   }
 
   const updateData = {};
 
-  const { item = null } = options;
-  options.action ??= item?.actions.get(actionData._id);
+  const { item = null } = context;
+  context.action ??= item?.actions.get(actionData._id);
 
-  _migrateLimitedUses(actionData, updateData, options);
-  _migrateExtraAttacks(actionData, updateData, options);
-  _migrateDuration(actionData, updateData, options);
-  _migrateMaterials(actionData, updateData, options);
-  _migrateConditionals(actionData, updateData, options);
-  _migrateNotes(actionData, updateData, options);
+  _migrateLimitedUses(actionData, updateData, context);
+  _migrateExtraAttacks(actionData, updateData, context);
+  _migrateDuration(actionData, updateData, context);
+  _migrateMaterials(actionData, updateData, context);
+  _migrateConditionals(actionData, updateData, context);
+  _migrateNotes(actionData, updateData, context);
 
   // Misc migrations
 

@@ -78,14 +78,18 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   if (!game.system.documentTypes.Actor[actor.type]) return null;
 
   const actorData = actor.toObject();
-
   const updateData = {};
 
   const isFragile = !foundry.utils.isEmpty(actorData.system?._pending);
+  const fullReplace = prune || isFragile;
+  // HACK: fullReplace triggering delete operator instead of _del is to workaround bug in core
+  // ... which causes unlinked actors to misbehave when base actor is updated, causing the unlinked actor needing second update.
+
+  const options = { fragile: isFragile, replace: fullReplace };
 
   // Handle data models
   const model = CONFIG.Actor.dataModels[actorData.type];
-  if (prune || isFragile) {
+  if (fullReplace) {
     const systemData = actorData.system;
     model.pruneData?.(systemData);
     updateData.system = _replace(systemData);
@@ -145,7 +149,10 @@ async function _migrateData(actor, { prune = false, legacy = false, marker = tru
   _migrateSourceless(actor, actorData, itemOps);
 
   if (actorData.system._pending) {
-    foundry.utils.setProperty(updateData, "system._pending", _del);
+    if (fullReplace)
+      delete updateData.system._pending;
+    else
+      foundry.utils.setProperty(updateData, "system._pending", _del);
   }
 
   if (foundry.utils.isEmpty(updateData.system)) delete updateData.system;

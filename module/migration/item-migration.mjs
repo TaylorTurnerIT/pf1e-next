@@ -114,14 +114,16 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   let systemUpdate = updateData.system;
 
   const isFragile = !foundry.utils.isEmpty(item.system?._pending);
-  let mustReplace = prune || mutate || isFragile;
+  let fullReplace = prune || mutate || isFragile;
+
+  const options = { fragile: isFragile, replace: fullReplace };
 
   const itemData = item.toObject();
 
   // Handle data models
   /** @type {foundry.abstract.TypeDataModel} */
   const model = CONFIG.Item.dataModels[item.type];
-  if (prune || isFragile) {
+  if (fullReplace) {
     systemUpdate = itemData.system;
     model.pruneData(systemUpdate);
     updateData.system = systemUpdate;
@@ -141,11 +143,11 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   _migrateSpellPreparation(itemData, systemUpdate);
 
   if (item.type === "loot" && item.system.subType === "ammo") {
-    _migrateLootToAmmo(itemData, updateData, systemUpdate);
+    _migrateLootToAmmo(itemData, updateData, systemUpdate, options);
   }
 
   if (item.type === "class") {
-    _migrateClassAssociationsToSupplements(itemData, systemUpdate);
+    _migrateClassAssociationsToSupplements(itemData, systemUpdate, options);
   }
 
   // Migrate actions
@@ -160,7 +162,9 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
         newData ??= {};
         newData._id = actionId; // Fix ID drift. Shouldn't be needed, but just in case.
       }
-      if (!foundry.utils.isEmpty(newData)) {
+      if (fullReplace)
+        actionUpdates[actionId] = foundry.utils.mergeObject(actionData, newData, { applyOperators: true, inplace: false });
+      else if (!foundry.utils.isEmpty(newData)) {
         actionUpdates[actionId] = newData;
       }
     }
@@ -172,13 +176,13 @@ async function _migrateData(item, { marker = true, legacy = false, prune = false
   const effectUpdates = _migrateActiveEffects(itemData, { mutate });
 
   // Ensure type shift works
-  if (updateData.type && origType !== updateData.type && !mustReplace) {
-    updateData.system = foundry.utils.mergeObject(itemData.system, systemUpdate, { applyOperators: true });
+  if (updateData.type && origType !== updateData.type && !fullReplace) {
+    updateData.system = foundry.utils.mergeObject(itemData.system, systemUpdate, { applyOperators: true, inplace: false });
     systemUpdate = updateData.system;
-    mustReplace = true;
+    fullReplace = true;
   }
 
-  if (mustReplace) {
+  if (fullReplace) {
     // Remove markers for pending migrations that are completed with forced replacement
     delete systemUpdate._pending?.actions;
     delete systemUpdate._pending?.contextNotes;
@@ -725,16 +729,21 @@ function _migrateNotes(itemData, systemUpdate, { legacy = false } = {}) {
  * @param {ItemData} itemData - Item data
  * @param {SystemData} systemUpdate - System update data
  *
+ * @param options
  * @since PF1 v12
  */
-function _migrateClassAssociationsToSupplements(itemData, systemUpdate) {
+function _migrateClassAssociationsToSupplements(itemData, systemUpdate, options) {
   const classAssociations = itemData.system?._pending?.classAssociations;
   if (!Array.isArray(classAssociations)) return;
 
   systemUpdate.links ??= {};
   const supplements = systemUpdate.links?.supplements ?? [];
   systemUpdate.links.supplements = [...supplements, ...classAssociations];
-  foundry.utils.setProperty(systemUpdate, "_pending.classAssociations", _del);
+
+  if (options.replace)
+    delete systemUpdate._pending.classAssociations;
+  else
+    foundry.utils.setProperty(systemUpdate, "_pending.classAssociations", _del);
 }
 
 /**
@@ -807,24 +816,34 @@ function _migrateActiveEffects(itemData, { mutate = false } = {}) {
  * @param {UpdateData} updateData
  * @param {SystemData} systemUpdate
  *
+ * @param options
  * @since PF1 v12
  */
-function _migrateLootToAmmo(itemData, updateData, systemUpdate) {
+function _migrateLootToAmmo(itemData, updateData, systemUpdate, options) {
   updateData.type = "ammo";
 
   const pending = itemData.system._pending;
   if (pending) {
     if (pending.subType) {
       systemUpdate.subType = pending.subType;
-      foundry.utils.setProperty(systemUpdate, "_pending.subType", _del);
+      if (options.replace)
+        delete systemUpdate._pending.subType;
+      else
+        foundry.utils.setProperty(systemUpdate, "_pending.subType", _del);
     }
     if (pending.abundant) {
       systemUpdate.abundant = pending.abundant;
-      foundry.utils.setProperty(systemUpdate, "_pending.abundant", _del);
+      if (options.replace)
+        delete systemUpdate._pending.abundant;
+      else
+        foundry.utils.setProperty(systemUpdate, "_pending.abundant", _del);
     }
     if (pending.recoverChance) {
       systemUpdate.recoverChance = pending.recoverChance;
-      foundry.utils.setProperty(systemUpdate, "_pending.recoverChance", _del);
+      if (options.replace)
+        delete systemUpdate._pending.recoverChance;
+      else
+        foundry.utils.setProperty(systemUpdate, "_pending.recoverChance", _del);
     }
   }
 
