@@ -29,5 +29,5 @@ export function _migrateAnyTrait(trait) {
     for (const v of trait.custom) all.add(v);
   }
 
-  return [...all].filter((e) => e.length);
+  return [...all].filter((e) => e?.length > 0);
 }
