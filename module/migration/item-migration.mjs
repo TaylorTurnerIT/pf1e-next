@@ -522,13 +522,7 @@ function _migrateDefaultAmmo(itemData, systemUpdate, itemUpdate) {
 function _migrateChanges(itemData, systemUpdate, { legacy = false } = {}) {
   if (!itemData.system.changes) return;
 
-  const operatorMap = { "+": "add", "=": "set", script: "add" };
-
   for (const [key, change] of Object.entries(itemData.system.changes)) {
-    if (change.operator in operatorMap) {
-      foundry.utils.setProperty(systemUpdate, `changes.${key}.operator`, operatorMap[change.operator]);
-    }
-
     let target = change.target;
 
     // concn.ID -> concentration.profile.ID

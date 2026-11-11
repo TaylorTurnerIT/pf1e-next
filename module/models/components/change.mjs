@@ -35,7 +35,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     return {
       _id: new IDField({ initial: () => foundry.utils.randomID(8) }),
       formula: new FormulaField(),
-      operator: new fields.StringField({ blank: false, choices: ["add", "set"], required: false }),
+      operator: new fields.StringField({ blank: false, required: false }),
       target: new fields.StringField({ blank: true, required: false }),
       type: new fields.StringField({ blank: false, required: false, initial: "untyped" }),
       priority: new fields.NumberField({ required: false }),
@@ -71,6 +71,11 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (source.modifier) {
       source.type = source.modifier;
       delete source.modifier;
+    }
+
+    const OLD_OPERATOR_MAP = { "+": "add", "=": "set", script: "add" };
+    if (source.operator in OLD_OPERATOR_MAP) {
+      source.operator = OLD_OPERATOR_MAP[source.operator];
     }
 
     return super.migrateData(source, ...args);
