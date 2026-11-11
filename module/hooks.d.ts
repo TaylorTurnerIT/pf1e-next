@@ -630,6 +630,23 @@ export type Events = {
   ) => boolean;
 
   /**
+   * A hook event fired after a save roll's dialog choices are resolved and before its changes are reduced.
+   *
+   * @remarks Called by {@link Hooks.callAll}
+   * @group Rolls
+   * @param actor - The actor rolling a save
+   * @param save - The key of the save being rolled
+   * @param options - Roll options, including `formData` when a dialog was used
+   * @param changes - The {@link pf1.models.components.Change Change}s applicable to this save before reduction
+   */
+  "pf1.roll.save.changes": (
+    actor: pf1.documents.ActorPF,
+    save: SaveId,
+    options: pf1.dice.D20RollOptions,
+    changes: Change[],
+  ) => void;
+
+  /**
    * A hook event fired by the system after an {@link pf1.documents.ActorPF} rolled a save.
    *
    * Formerly: `pf1ActorRollSave`
@@ -665,6 +682,23 @@ export type Events = {
     ability: string,
     options: pf1.dice.D20RollOptions,
   ) => boolean;
+
+  /**
+   * A hook event fired after an ability roll's dialog choices are resolved and before its changes are reduced.
+   *
+   * @remarks Called by {@link Hooks.callAll}
+   * @group Actor Rolls
+   * @param actor - The actor rolling an ability check
+   * @param ability - The key of the ability being rolled
+   * @param options - Roll options, including `formData` when a dialog was used
+   * @param changes - The {@link pf1.models.components.Change Change}s applicable to this ability check before reduction
+   */
+  "pf1.roll.ability.changes": (
+    actor: pf1.documents.ActorPF,
+    ability: string,
+    options: pf1.dice.D20RollOptions,
+    changes: Change[],
+  ) => void;
 
   /**
    * Ability roll
@@ -709,7 +743,6 @@ export type Events = {
    * @param actor - The actor rolling a caster level check
    * @param profile - The {@link pf1.models.item.SpellcastingModel} whose caster level is rolled
    * @param options - Roll options, including `formData` when a dialog was used
-   * @param paths - Change target paths used to build the caster level sources
    * @param changes - The {@link pf1.models.components.Change Change}s applicable to this caster level check before reduction
    */
   "pf1.roll.cl.changes": (
@@ -764,7 +797,6 @@ export type Events = {
    * @param actor - The actor rolling a concentration check
    * @param profile - The {@link pf1.models.item.SpellcastingModel} whose concentration is rolled
    * @param options - Roll options, including `formData` when a dialog was used
-   * @param paths - Change target paths used to build the concentration sources
    * @param changes - The {@link pf1.models.components.Change Change}s applicable to this concentration check before reduction
    */
   "pf1.roll.concentration.changes": (
@@ -843,6 +875,21 @@ export type Events = {
     actor: pf1.documents.ActorPF,
     options: pf1.dice.D20RollOptions,
   ) => boolean;
+
+  /**
+   * A hook event fired after an initiative roll's dialog choices are resolved and before its changes are reduced.
+   *
+   * @remarks Called by {@link Hooks.callAll}
+   * @group Actor Rolls
+   * @param actor - The actor rolling initiative
+   * @param options - Roll options, including `formData` when a dialog was used
+   * @param changes - The active initiative {@link pf1.models.components.Change Change}s before reduction
+   */
+  "pf1.roll.initiative.changes": (
+    actor: pf1.documents.ActorPF,
+    options: pf1.dice.D20RollOptions,
+    changes: Change[],
+  ) => void;
 
   /**
    * Initiative roll

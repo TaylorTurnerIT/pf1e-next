@@ -2789,22 +2789,6 @@ export class BaseCharacterModel extends BaseActorModel {
     const base = this.attributes.savingThrows[saveId]?.base;
     if (base) parts.push(`${base}[${_loc("PF1.ModifierType.base")}]`);
 
-    // Add changes
-    const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));
-
-    // Get damage bonus
-    const changeBonus = pf1.utils.changes
-      .getHighestChanges(changes.filter((c) => c.operator !== "set"))
-      .filter((c) => c.value)
-      .map((c) => ({
-        value: c.value,
-        source: c.flavor,
-      }));
-
-    for (const c of changeBonus) {
-      parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.source)}]`);
-    }
-
     // Wound Threshold penalty
     if (rollData.attributes.woundThresholds.penalty > 0) {
       const label = pf1.config.woundThresholdConditions[rollData.attributes.woundThresholds.level];
@@ -2851,6 +2835,15 @@ export class BaseCharacterModel extends BaseActorModel {
       if (formData === null) return;
       rollOptions.formData = formData;
     }
+
+    const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));
+    Hooks.callAll("pf1.roll.save.changes", actor, saveId, rollOptions, changes);
+
+    // Add changes
+    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive && c.operator !== "set"))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    parts.push(...changeParts);
 
     const result = await pf1.dice.d20Roll(rollOptions);
 
@@ -2935,6 +2928,7 @@ export class BaseCharacterModel extends BaseActorModel {
     if (pf1.utils.internal.callOldHook("pf1PreActorRollAbility", "pf1.roll.ability.configure", true, actor, rollOptions, abilityId) === false) return;
     if (Hooks.call("pf1.roll.ability.configure", actor, abilityId, rollOptions) === false) return;
 
+    let actionId = options.action;
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -2944,38 +2938,30 @@ export class BaseCharacterModel extends BaseActorModel {
 
       if (formData === null) return;
       rollOptions.formData = formData;
+
+      actionId = formData.action;
     }
 
-    // If the dialog is skipped our source of truth is the given options not the formData
-    const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
-
-    // Gather Skill Actions Context notes
-    notes.action.push(...await actor.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }));
+    // Gather Ability Actions Context notes
+    if (actionId) {
+      notes.action.push(...await actor.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }));
+    }
 
     // Gather changes
-    const changes = pf1.utils.changes.getHighestChanges(
-      actor.changes.filter((c) => {
-        const cf = c.getTargets(actor);
-
-        return (
-          cf.includes(`system.abilities.${abilityId}.checkMod`)
-          || cf.includes(`system.abilities.${abilityId}.${actionId}`)
-        );
-      }),
-    );
+    const changes = actor.changes.filter((c) => {
+      const cf = c.getTargets(actor);
+      return (
+        cf.includes(`system.abilities.${abilityId}.checkMod`)
+        || cf.includes(`system.abilities.${abilityId}.${actionId}`)
+      );
+    });
+    Hooks.callAll("pf1.roll.ability.changes", actor, abilityId, rollOptions, changes);
 
     // Add changes
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      }
-      else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
+    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    parts.push(...changeParts);
 
     rollOptions.parts = parts;
 
@@ -3544,7 +3530,7 @@ export class BaseCharacterModel extends BaseActorModel {
       case "~intDrain":
       case "~wisDrain":
       case "~chaDrain": {
-      // Ability drain
+        // Ability drain
         const ablKey = target.slice(1, -5);
         result.push(`system.abilities.${ablKey}.base`, `system.abilities.${ablKey}.total`);
         break;
@@ -3879,16 +3865,16 @@ export class BaseCharacterModel extends BaseActorModel {
 
     switch (category) {
       case "dc":
-      // Per school DC target
-      // Format: dc.school.ID
+        // Per school DC target
+        // Format: dc.school.ID
         if (parts[0] === "school") {
           const schoolId = parts[1];
           if (schoolId) result.push(`system.magic.school.${schoolId}.dc`);
         }
         break;
       case "cl":
-      // Per school CL target
-      // Format: cl.school.ID
+        // Per school CL target
+        // Format: cl.school.ID
         if (parts[0] === "school") {
           const schoolId = parts[1];
           if (schoolId) result.push(`system.magic.school.${schoolId}.cl`);
@@ -3903,14 +3889,14 @@ export class BaseCharacterModel extends BaseActorModel {
       case "concentration":
         switch (parts[0]) {
           case "action": {
-          // Concentration action for all spells
+            // Concentration action for all spells
             const actionId = parts[1];
             if (actionId) result.push(`system.magic.concentration.${actionId}`);
             break;
           }
           case "profile": {
-          // Per book concentration target
-          // Format: concentration.profile.ID
+            // Per book concentration target
+            // Format: concentration.profile.ID
             const profileId = parts[1];
             if (profileId) result.push(`system.spells.${profileId}.concentration.total`);
             break;
@@ -4106,7 +4092,7 @@ export class BaseCharacterModel extends BaseActorModel {
   }
 
   static BASE_10_VALUES = new Set(
-    /** @type {const} */ ([
+    /** @type {const} */([
       "system.attributes.ac.normal.total",
       "system.attributes.ac.touch.total",
       "system.attributes.ac.flatFooted.total",

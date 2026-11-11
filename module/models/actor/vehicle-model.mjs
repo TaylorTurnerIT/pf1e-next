@@ -529,23 +529,6 @@ export class VehicleModel extends BaseActorModel {
     const base = this.attributes.savingThrows.save.base;
     if (base) parts.push(`${base}[${_loc("PF1.ModifierType.base")}]`);
 
-    // Add changes
-    const changes = actor.changes.filter((c) => ["vehicle", saveId].includes(c.target));
-
-    // Get damage bonus
-    const changeBonus = pf1.utils.changes
-      .getHighestChanges(changes.filter((c) => c.operator !== "set"))
-      .filter((c) => c.value)
-      .map((c) => ({
-        value: c.value,
-        source: c.flavor,
-      }));
-
-    for (const c of changeBonus) {
-      const label = pf1.utils.formula.safeFlair(c.source);
-      parts.push(`${c.value}[${label}]`);
-    }
-
     const notes = {
       genric: genericNotes,
       // Condition resistances
@@ -581,6 +564,15 @@ export class VehicleModel extends BaseActorModel {
       if (formData === null) return;
       rollOptions.formData = formData;
     }
+
+    const changes = actor.changes.filter((c) => ["vehicle", saveId].includes(c.target));
+    Hooks.callAll("pf1.roll.save.changes", actor, saveId, rollOptions, changes);
+
+    // Add changes
+    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive && c.operator !== "set"))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    parts.push(...changeParts);
 
     const result = await pf1.dice.d20Roll(rollOptions);
 

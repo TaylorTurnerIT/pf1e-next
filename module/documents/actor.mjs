@@ -3184,21 +3184,14 @@ export class ActorPF extends foundry.documents.Actor {
       rollOptions.formData = formData;
     }
 
-    const validChanges = this.changes.filter((c) => c.isActive && c.target === "init");
-    const changes = getHighestChanges(validChanges);
+    const changes = this.changes.filter((c) => c.target === "init");
+    Hooks.callAll("pf1.roll.initiative.changes", this, rollOptions, changes);
 
     // Add changes
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      }
-      else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
+    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    parts.push(...changeParts);
 
     if (options.tiebreaker) {
       // BUG: The tiebreaker is not reflective of additional modifiers. Not a true problem.

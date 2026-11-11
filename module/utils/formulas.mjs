@@ -35,7 +35,7 @@ export function combineFlavor(formula, flavor) {
     formula = `(${formula})`;
   }
 
-  return flavor ? `${formula}[${flavor}]` : String(formula);
+  return flavor ? `${formula}[${safeFlair(flavor)}]` : String(formula);
 }
 
 /**

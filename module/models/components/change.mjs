@@ -96,7 +96,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @type {string}
    */
   get formulaPart() {
-    return pf1.utils.formula.combineFlavor(this.formula, this.name);
+    const formula = this.#evaluated ? this.value : this.formula;
+    return pf1.utils.formula.combineFlavor(formula, this.flavor);
   }
 
   /**
