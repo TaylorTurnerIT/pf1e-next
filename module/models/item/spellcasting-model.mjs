@@ -1327,19 +1327,10 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     Hooks.callAll("pf1.roll.concentration.changes", actor, this, rollOptions, validChanges);
 
-    const changes = pf1.utils.changes.getHighestChanges(validChanges);
-
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      }
-      else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
+    const changeParts = pf1.utils.changes.getHighestChanges(validChanges.filter((c) => c.isActive))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    parts.push(...changeParts);
 
     // Add Wound Thresholds info
     if (this.cl.woundPenalty) {
@@ -1416,19 +1407,10 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     Hooks.callAll("pf1.roll.cl.changes", actor, this, rollOptions, validChanges);
 
-    const changes = pf1.utils.changes.getHighestChanges(validChanges);
-
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      }
-      else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
+    const changeParts = pf1.utils.changes.getHighestChanges(validChanges.filter((c) => c.isActive))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    parts.push(...changeParts);
 
     // Add Wound Thresholds info
     if (this.cl.woundPenalty) {
