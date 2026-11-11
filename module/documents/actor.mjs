@@ -1,5 +1,4 @@
 import { RollPF } from "@dice/roll.mjs";
-import { getHighestChanges } from "@root/utils/apply-changes.mjs";
 
 /**
  * Actor Document
@@ -1657,7 +1656,7 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // Bonuses from changes
-    result.changes = getHighestChanges(
+    result.changes = pf1.utils.changes.getHighestChanges(
       this.changes.filter((c) => {
         if (c.target !== "bonusFeats") return false;
         return c.operator !== "set";

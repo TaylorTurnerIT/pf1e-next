@@ -1,4 +1,3 @@
-import { getHighestChanges } from "@root/utils/apply-changes.mjs";
 import { RollPF } from "@dice/roll.mjs";
 import { DamageRoll } from "@dice/damage-roll.mjs";
 
@@ -1306,7 +1305,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
 
     const changes = this.item.getContextChanges(contexts);
     if (changes.length === 0) return changes;
-    return getHighestChanges(changes);
+    return pf1.utils.changes.getHighestChanges(changes);
   }
 
   /**
@@ -1386,7 +1385,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     if (allChanges.length === 0) return allChanges;
-    return getHighestChanges(allChanges);
+    return pf1.utils.changes.getHighestChanges(allChanges);
   }
 
   /**
@@ -1898,7 +1897,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     Hooks.callAll("pf1.action.attack.configure", this, config, rollOptions, { rollData, parts, changes, options });
 
     // Get attack bonus
-    const hightest = getHighestChanges(
+    const hightest = pf1.utils.changes.getHighestChanges(
       changes.filter((c) => {
         // BUG: Potentially alters the actor which should not be desirable here.
         // Should at minimum force reset the actor after action handling to clear out these modifications
@@ -2068,7 +2067,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     Hooks.callAll("pf1.action.damage.configure", this, options, { rollData, parts, changes });
 
     // Get damage bonus
-    for (const c of getHighestChanges(
+    for (const c of pf1.utils.changes.getHighestChanges(
       changes.filter((c) => {
         // BUG: Potentially alters the actor which should not be desirable here.
         // Should at minimum force reset the actor after action handling to clear out these modifications

@@ -1,5 +1,4 @@
 import { RollPF } from "@dice/roll.mjs";
-import { getHighestChanges } from "@root/utils/apply-changes.mjs";
 
 /**
  * Skill Model
@@ -283,7 +282,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
 
     Hooks.callAll("pf1.roll.skill.changes", actor, fid, rollOptions, validChanges);
 
-    const changes = getHighestChanges(validChanges);
+    const changes = pf1.utils.changes.getHighestChanges(validChanges);
 
     // Add changes
     for (const c of changes) {
