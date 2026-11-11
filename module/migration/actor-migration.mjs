@@ -362,6 +362,7 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
     if (spells.length === 0) {
       if (profileData.inUse === false) continue;
       else if (!profileData.class) continue;
+      else if (profileData.class === "_hd") continue;
     }
 
     const items = pf1.models.item.SpellcastingModel.fromActorData(profileId, profileData, actor);
