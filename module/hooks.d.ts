@@ -844,6 +844,23 @@ export type Events = {
   ) => boolean;
 
   /**
+   * Configure BAB changes.
+   *
+   * A hook event fired after the BAB roll dialog choices are resolved and before its changes are reduced.
+   *
+   * @remarks Called by {@link Hooks.callAll}
+   * @group Actor Rolls
+   * @param actor - The actor rolling their BAB
+   * @param options - Roll options, including `formData` when a dialog was used
+   * @param changes - The BAB {@link pf1.models.components.Change Change}s before reduction
+   */
+  "pf1.roll.bab.changes": (
+    actor: pf1.documents.ActorPF,
+    options: pf1.dice.D20RollOptions,
+    changes: Change[],
+  ) => void;
+
+  /**
    * BAB roll
    *
    * A hook event fired by the system after an {@link pf1.documents.ActorPF} rolled their BAB.

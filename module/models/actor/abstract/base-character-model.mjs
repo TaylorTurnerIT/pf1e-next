@@ -2713,21 +2713,7 @@ export class BaseCharacterModel extends BaseActorModel {
     if (!actor.isOwner) {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
     }
-
-    /*
-    // FIXME: This leaks information to players they shouldn't know about NPCs
     const parts = [];
-
-    // Add changes
-    const changes = pf1.utils.changes
-      .getHighestChanges(this.changes.filter((c) => c.target === "bab" && c.operator !== "set" && c.value));
-
-    for (const c of changes) {
-      parts.push(`${c.value}[${pf1.utils.formula.safeFlair(c.flavor)}]`);
-    }
-    */
-    // HACK: To deal with above
-    const parts = [`${this.attributes.bab.total}[${_loc("PF1.BAB.Abbr")}]`];
 
     const token = options.token ?? actor.token;
     const rollOptions = {
@@ -2751,6 +2737,21 @@ export class BaseCharacterModel extends BaseActorModel {
       if (formData === null) return;
       rollOptions.formData = formData;
     }
+
+    const changes = actor.changes.filter((c) => c.target === "bab");
+    Hooks.callAll("pf1.roll.bab.changes", actor, rollOptions, changes);
+
+    // Add changes
+    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive && c.operator !== "set"))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    // FIXME: This leaks information to players they shouldn't know about NPCs
+    // parts.push(...changeParts);
+
+    // HACK: To deal with above
+    const baseBab = Math.floor(actor.itemTypes.class.reduce((total, cls) => total + cls.system.babBase, 0));
+    const simplifiedBabFormula = pf1.utils.formula.simplify([baseBab, ...changeParts].join(" + "));
+    parts.push(pf1.utils.formula.combineFlavor(simplifiedBabFormula, _loc("PF1.BAB.Abbr")));
 
     const result = await pf1.dice.d20Roll(rollOptions);
     if (result) {

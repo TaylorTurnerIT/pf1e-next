@@ -1,5 +1,5 @@
 {
-  "message": "Added `pf1.roll.<rollType>.changes` (ability, cl, concentration, initiative, save, skill) hooks for modifying relevant _Changes_ on associated rolls.",
+  "message": "Added `pf1.roll.<rollType>.changes` (ability, bab, cl, concentration, initiative, save, skill) hooks for modifying relevant _Changes_ on associated rolls.",
   "type": "API",
   "issue": ""
 }
