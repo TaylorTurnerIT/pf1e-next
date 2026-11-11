@@ -716,7 +716,6 @@ export type Events = {
     actor: pf1.documents.ActorPF,
     profile: pf1.models.item.SpellcastingModel,
     options: pf1.dice.D20RollOptions,
-    paths: string[],
     changes: pf1.models.components.Change[],
   ) => void;
 
@@ -772,7 +771,6 @@ export type Events = {
     actor: pf1.documents.ActorPF,
     profile: pf1.models.item.SpellcastingModel,
     options: pf1.dice.D20RollOptions,
-    paths: string[],
     changes: pf1.models.components.Change[],
   ) => void;
 

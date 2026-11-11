@@ -517,6 +517,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
   _prepareDependentData() {
     const actor = this.actor;
 
+    // BUG: This thrashes data from changes
     let classLevel = 0;
 
     // Add HD
@@ -892,7 +893,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       ch.setAliases(aliases);
       ch.constraints = {
         min: 0,
-        max: 20, // TODO: Epic levels
+        // max: 20, // TODO: Epic levels
       };
       changes.push(ch);
     }
@@ -1197,6 +1198,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     result.spellbook = result.spellcasting; // @deprecated
 
     result.ablMod = result.spellcasting?.abilityMod;
+    result.mod = result.ablMod;
 
     // Add `@sp`
     if (this.spellPoints.enabled) {
@@ -1266,35 +1268,26 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollConcentration(options = {}) {
+    options.skipDialog ??= pf1.utils.internal.getSkipDialog("skipRollDialogs", options.event?.shiftKey);
+
     /** @type {pf1.documents.ItemPF} */
     const item = this.getNearestDocument(),
       actor = item.actor;
 
-    const rollData = options.rollData ?? this.getRollData();
-    rollData.cl = this.cl.total;
-    rollData.mod = actor.system.abilities?.[this.ability]?.mod ?? 0;
+    const rollData = options.rollData ? { ...options.rollData } : this.getRollData();
+    if (options.rollData) this.augmentRollData(rollData);
     rollData.sl = options?.sl ?? options.item?.spellLevel;
     rollData.damage = options?.damage ?? 0;
 
-    // Set up roll parts
-    /** @type {string[]} */
-    const parts = [];
-
-    // Add contextual concentration string
-    const genericNotes = await actor.getContextNotesParsed(`spell.concentration.${this.identifier}`, { rollData });
-
-    // Wound Threshold penalty
-    const wT = actor.getWoundThresholdData();
-    if (wT.valid) genericNotes.push({ text: _loc(pf1.config.woundThresholdConditions[wT.level]) });
-    // TODO: Make the penalty show separate of the CL.total.
-
     const notes = {
-      generic: genericNotes,
+      generic: await actor.getContextNotesParsed(`spell.concentration.${this.identifier}`, { rollData }),
       action: [],
     };
 
-    const token = options.token ?? actor.token;
+    /** @type {string[]} */
+    const parts = [];
 
+    const token = options.token ?? actor.token;
     const rollOptions = {
       ...options,
       parts,
@@ -1323,17 +1316,42 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       actionId = formData.action;
     }
 
-    const changePaths = [`system.spells.${this.identifier}.concentration.total`];
+    const targets = [`system.spells.${this.identifier}.concentration.total`];
     if (actionId) {
-      changePaths.push(`system.magic.concentration.${actionId}`);
+      targets.push(`system.magic.concentration.${actionId}`);
       notes.action.push(...await actor.getContextNotesParsed(`concentration.action.${actionId}`, { rollData }));
     }
 
-    const sourceDetails = actor.getSourceDetails(changePaths, {
-      rollData,
-      hookArgs: ["pf1.roll.concentration.changes", actor, this, rollOptions],
-    });
-    parts.push(...sourceDetails.filter((source) => !source.disabled).map((source) => source.formulaPart));
+    // Add changes
+    const validChanges = actor.changes.filter((c) => c.getTargets(actor).some((t) => targets.includes(t)));
+
+    Hooks.callAll("pf1.roll.concentration.changes", actor, this, rollOptions, validChanges);
+
+    const changes = pf1.utils.changes.getHighestChanges(validChanges);
+
+    for (const c of changes) {
+      if (!c.value) continue;
+      // Hide complex change formulas in parenthesis.
+      const label = pf1.utils.formula.safeFlair(c.flavor);
+      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
+        parts.push(`(${c.value})[${label}]`);
+      }
+      else {
+        parts.push(`${c.value}[${label}]`);
+      }
+    }
+
+    // Add Wound Thresholds info
+    if (this.cl.woundPenalty) {
+      const wT = actor.getWoundThresholdData();
+      if (wT.valid) {
+        const label = pf1.config.woundThresholdConditions[wT.level];
+        notes.generic.push({ text: label });
+
+        const penalty = this.cl.woundPenalty || 0;
+        parts.push(pf1.utils.formula.combineFlavor(penalty, label));
+      }
+    }
 
     const result = await pf1.dice.d20Roll(rollOptions);
     if (result) {
@@ -1352,27 +1370,20 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
    * @returns {ReturnType<typeof pf1.dice.d20Roll>} Object with roll and message properties, or null if cancelled.
    */
   async rollCasterLevel(options = {}) {
+    options.skipDialog ??= pf1.utils.internal.getSkipDialog("skipRollDialogs", options.event?.shiftKey);
+
     /** @type {pf1.documents.ItemPF<SpellcastingModel>} */
     const item = this.getNearestDocument(),
       actor = item.actor;
 
-    const rollData = options.rollData ?? actor.getRollData();
-    rollData.cl = this.cl.total;
-
-    // Set up roll parts
-    const parts = [];
-
-    // Add contextual caster level string
-    const genericNotes = await actor.getContextNotesParsed(`spell.cl.${this.identifier}`, { rollData });
-
-    // Wound Threshold penalty
-    const wT = actor.getWoundThresholdData();
-    if (wT.valid) genericNotes.push({ text: pf1.config.woundThresholdConditions[wT.level] });
+    const rollData = options.rollData ? { ...options.rollData } : this.getRollData();
+    if (options.rollData) this.augmentRollData(rollData);
 
     const notes = {
-      generic: genericNotes,
+      generic: await actor.getContextNotesParsed(`spell.cl.${this.identifier}`, { rollData }),
     };
 
+    const parts = [];
     const token = options.token ?? actor.token;
 
     const rollOptions = {
@@ -1399,20 +1410,36 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
       rollOptions.formData = formData;
     }
 
-    const sources = actor.getSourceDetails(`system.spells.${this.identifier}.cl.total`, {
-      rollData,
-      hookArgs: ["pf1.roll.cl.changes", actor, this, rollOptions],
-    });
+    // Add changes
+    const clTarget = `system.spells.${this.identifier}.cl.total`;
+    const validChanges = actor.changes.filter((c) => c.getTargets(actor).includes(clTarget));
 
-    for (const src of sources) {
-      if (src.disabled) continue;
-      if (src.id === "woundThreshold") {
-        // Adjust WT part to how much WT actually adjusted CL, to account for minimum CL
-        const wt = this.cl.woundPenalty || 0;
-        if (wt) parts.push(pf1.utils.formula.combineFlavor(wt, src.name));
-        continue;
+    Hooks.callAll("pf1.roll.cl.changes", actor, this, rollOptions, validChanges);
+
+    const changes = pf1.utils.changes.getHighestChanges(validChanges);
+
+    for (const c of changes) {
+      if (!c.value) continue;
+      // Hide complex change formulas in parenthesis.
+      const label = pf1.utils.formula.safeFlair(c.flavor);
+      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
+        parts.push(`(${c.value})[${label}]`);
       }
-      parts.push(src.formulaPart);
+      else {
+        parts.push(`${c.value}[${label}]`);
+      }
+    }
+
+    // Add Wound Thresholds info
+    if (this.cl.woundPenalty) {
+      const wT = actor.getWoundThresholdData();
+      if (wT.valid) {
+        const label = pf1.config.woundThresholdConditions[wT.level];
+        notes.generic.push({ text: label });
+
+        const penalty = this.cl.woundPenalty || 0;
+        parts.push(pf1.utils.formula.combineFlavor(penalty, label));
+      }
     }
 
     const result = await pf1.dice.d20Roll(rollOptions);

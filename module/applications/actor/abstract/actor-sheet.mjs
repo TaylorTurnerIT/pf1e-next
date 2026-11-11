@@ -2141,9 +2141,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const profileId = target.closest("[data-tab]").dataset.tab;
 
-    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
-
-    this.actor.rollConcentration(profileId, { token: this.activeToken, skipDialog });
+    this.actor.itemTypes.spellcasting
+      .find((sc) => sc.system.identifier === profileId)
+      .system.rollConcentration({ token: this.activeToken, event });
   }
 
   /**
@@ -2157,9 +2157,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const profileId = target.closest("[data-tab]").dataset.tab;
 
-    const skipDialog = pf1.utils.internal.getSkipDialog("skipRollDialogs", event.shiftKey);
-
-    this.actor.rollCL(profileId, { token: this.activeToken, skipDialog });
+    this.actor.itemTypes.spellcasting
+      .find((sc) => sc.system.identifier === profileId)
+      .system.rollCasterLevel({ token: this.activeToken, event });
   }
 
   /**
