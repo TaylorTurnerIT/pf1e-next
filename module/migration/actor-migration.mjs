@@ -351,7 +351,11 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
 
     const spells = actor.itemTypes.spell.filter((s) => s.system.profile === profileId);
 
-    if (profileData.inUse === false && spells.length === 0) continue;
+    // No spells, consider skipping
+    if (spells.length === 0) {
+      if (profileData.inUse === false) continue;
+      else if (!profileData.class) continue;
+    }
 
     const items = pf1.models.item.SpellcastingModel.fromActorData(profileId, profileData, actor);
 
