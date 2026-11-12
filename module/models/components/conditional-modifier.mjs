@@ -77,13 +77,14 @@ export class ConditionalModifier extends ReplaceableSourceMixin(CompactingMixin(
    * @hidden
    */
   static migrateData(source, ...args) {
-    if (source.damageType && !Array.isArray(source.damageType)) {
+    const dt = foundry.data.operators.DataFieldOperator.get(source.damageType);
+    if (dt && !Array.isArray(dt)) {
       const custom
-        = source.damageType.custom
+        = dt.custom
           ?.split(";")
           .map((t) => t?.trim())
           .filter((t) => !!t) ?? [];
-      const standard = source.damageType.values ?? [];
+      const standard = dt.values ?? [];
       source.damageType = [...standard, ...custom];
     }
 
