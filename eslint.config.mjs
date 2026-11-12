@@ -277,6 +277,7 @@ export default [
       "unicorn/no-negated-array-predicate": "warn",
       "unicorn/no-abusive-eslint-disable": "off",
       "unicorn/no-new-array": "off",
+      "unicorn/no-this-assignment": "off",
       // Broken rules
       "unicorn/prefer-minimal-ternary": "off", // Triggers on things with nothing to change
       "unicorn/prefer-export-from": "off", // somewhat broken rule
