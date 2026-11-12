@@ -66,7 +66,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @category Foundry API
    */
   async modifyTokenAttribute(attribute, value, isDelta = false, isBar = true) {
-    let doc = this; // eslint-disable-line unicorn/no-this-assignment
+    let doc = this;
     const current = foundry.utils.getProperty(this.system, attribute),
       updates = {};
 
@@ -372,11 +372,6 @@ export class ActorPF extends foundry.documents.Actor {
    */
   prepareEmbeddedDocuments() {
     super.prepareEmbeddedDocuments();
-
-    Object.defineProperty(this, "_embeddedPrepared", {
-      value: true,
-      writable: false,
-    });
 
     this.skills.clear();
     for (const skl of this.itemTypes.skill) {
@@ -1300,13 +1295,6 @@ export class ActorPF extends foundry.documents.Actor {
     equipment.shield.id = undefined;
 
     Object.defineProperties(this, {
-      // For preventing items accessing other embedded items too early
-      _embeddedPrepared: {
-        value: false,
-        enumerable: false,
-        writable: false,
-        configurable: true,
-      },
       equipment: {
         value: equipment,
         enumerable: false,

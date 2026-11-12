@@ -828,15 +828,13 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
 
     if (!("uses" in this.schema.fields)) return;
 
+    // Don't bother with charge linking if not on actor
+    if (!item.actor) return;
+
     // Linking disabled
     if (!this.uses.source?.length) return;
 
-    // Don't bother with charge linking if not on actor
-    const actor = item.actor;
-    if (actor?._embeddedPrepared !== true) return;
-
     const chargeSource = item.links.charges;
-
     if (chargeSource) {
       this._updateInheritedCharges(chargeSource);
     }

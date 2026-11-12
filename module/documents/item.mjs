@@ -941,7 +941,7 @@ export class ItemPF extends foundry.documents.Item {
 
     // Prepare dependent data only if there's no actor or actor initialization has happened.
     // These are normally called by the actor data prep
-    if (!this.actor || this.actor._embeddedPrepared !== false) {
+    if (!this.actor) {
       this._prepareDependentData();
       this._finalizeData();
     }
