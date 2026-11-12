@@ -986,9 +986,6 @@ export class ItemPF extends foundry.documents.Item {
     }
 
     this.system._prepareDependentData?.();
-
-    // Prepare DR/ER entries
-    this._updateProtectionsAndWeaknesses();
   }
 
   /**
@@ -1043,38 +1040,39 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * Updates protections and weaknesses with processed formulas.
-   *
-   * Called in {@link _prepareDependentData()}
+   * Updates resistances (DR & ER) with processed formulas.
    *
    * @internal
    * @protected
    */
-  _updateProtectionsAndWeaknesses() {
-    const traits = this.system;
+  _updateResistances() {
+    const item = this;
+    const lazy = {
+      _rollData: null,
+      get rollData() {
+        this._rollData ??= item.getRollData();
+        return this._rollData;
+      },
+    };
 
-    const traitsList = ["dr", "eres"];
+    for (const resKey of ["dr", "eres"]) {
+      const res = this.system[resKey];
+      if (!res?.length) continue;
 
-    for (const traitKey of traitsList) {
-      if (!traits[traitKey]) continue;
-
-      const rollData = this.getRollData();
-      traits[traitKey] = traits[traitKey].map((/** @type {pf1.documents.ParsedResistanceEntry} */ e) => {
-        if (!e.formula?.length) {
-          e.amount = 0;
-          return e;
+      for (const e of res) {
+        if (e.formula) {
+          const roll = RollPF.safeRollSync(
+            e.formula,
+            lazy.rollData,
+            { formula: e.formula, item: this, entry: e },
+            { suppressError: !this.isOwner },
+          );
+          e.amount = roll.total;
         }
-
-        const roll = RollPF.safeRollSync(
-          e.formula,
-          rollData,
-          { formula: e.formula, item: this, entry: e },
-          { suppressError: !this.isOwner },
-        );
-        e.amount = roll.total;
-
-        return e;
-      });
+        else {
+          e.amount = 0;
+        }
+      }
     }
   }
 

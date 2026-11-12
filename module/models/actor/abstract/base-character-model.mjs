@@ -2552,9 +2552,20 @@ export class BaseCharacterModel extends BaseActorModel {
     const traits = this.traits;
     const actor = this.parent;
 
-    const validItems = actor.items.filter((i) => i.isActive);
+    const validItems = actor.items.filter((i) => i.isActive && (i.system.dr?.length || i.system.eres?.length));
 
-    const rollData = actor.getRollData();
+    // Ensure items have their resistance data prepared
+    for (const item of validItems) {
+      item._updateResistances();
+    }
+
+    const lazy = {
+      _rollData: null,
+      get rollData() {
+        this._rollData ??= actor.getRollData();
+        return this._rollData;
+      },
+    };
 
     /**
      * Processes a resistance entry and updates the processed and raw arrays.
@@ -2595,7 +2606,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
         const roll = RollPF.safeRollSync(
           e.formula,
-          rollData,
+          lazy.rollData,
           { formula: e.formula, actor, entry: e },
           { suppressError: !actor.isOwner },
         );
