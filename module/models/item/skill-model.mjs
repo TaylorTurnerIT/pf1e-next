@@ -246,6 +246,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     if (pf1.utils.internal.callOldHook("pf1PreActorRollSkill", "pf1.roll.skill.configure", true, actor, rollOptions, fid) === false) return;
     if (Hooks.call("pf1.roll.skill.configure", actor, fid, rollOptions) === false) return;
 
+    let actionId = options.action;
     if (!rollOptions.skipDialog) {
       const formData = await pf1.dice.dialog.prompt({
         ...rollOptions,
@@ -255,47 +256,31 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
 
       if (formData === null) return;
       rollOptions.formData = formData;
+      actionId = formData.action;
     }
 
-    // Gather Skill Actions Context notes
-    // If the dialog is skipped our source of truth is the given options not the formData
-    const actionId = rollOptions.skipDialog ? options.action : rollOptions.formData?.action;
+    const changePaths = [`system.skills.${this.path}.mod`];
+
     if (actionId) {
       const action = pf1.registry.actions.skill.get(`${fid}.${actionId}`);
       if (action) {
         notes.action = await actor.getContextNotesParsed(`skillAction.${fid}.${actionId}`, { rollData });
+
+        const mainSkill = this.grouping || this.identifier;
+        changePaths.push(`system.skills.${mainSkill}.actions.${actionId}`);
       }
     }
 
     // Gather changes
+    const changes = actor.changes.filter((c) => c.getTargets(actor).some((path) => changePaths.includes(path)));
 
-    const mainSkill = this.grouping || this.identifier;
+    Hooks.callAll("pf1.roll.skill.changes", actor, fid, rollOptions, changes);
 
-    const validChanges = actor.changes.filter((c) => {
-      const targets = c.getTargets(actor);
-      return (
-        targets.includes(`system.skills.${this.path}.mod`)
-        // Gather Skill Actions Changes
-        || targets.includes(`system.skills.${mainSkill}.actions.${actionId}`)
-      );
-    });
-
-    Hooks.callAll("pf1.roll.skill.changes", actor, fid, rollOptions, validChanges);
-
-    const changes = pf1.utils.changes.getHighestChanges(validChanges);
-
-    // Add changes
-    for (const c of changes) {
-      if (!c.value) continue;
-      // Hide complex change formulas in parenthesis.
-      const label = pf1.utils.formula.safeFlair(c.flavor);
-      if (typeof c.value === "string" && RollPF.parse(c.value).length > 1) {
-        parts.push(`(${c.value})[${label}]`);
-      }
-      else {
-        parts.push(`${c.value}[${label}]`);
-      }
-    }
+    const changeParts = pf1.utils.changes
+      .getHighestChanges(changes.filter((c) => c.isActive))
+      .filter((c) => c.value)
+      .map((c) => c.formulaPart);
+    parts.push(...changeParts);
 
     const result = await pf1.dice.d20Roll(rollOptions);
 
