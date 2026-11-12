@@ -651,22 +651,16 @@ export class ActorPF extends foundry.documents.Actor {
 
     const settings = game.settings.get("pf1", "skills");
 
-    // Create sets
+    // Create non-default sets
     if (settings.sets) {
       for (const [sid, setInfo] of Object.entries(pf1.config.skillSets)) {
         skillSets[sid] ??= { skills: [], background: setInfo.background, id: sid };
       }
     }
-    else {
-      /*
-      skillSets[pf1.config.defaultSkillSet].skills = skills;
-      return skillSets;
-      */
-    }
 
     const setIds = new Set(Object.keys(skillSets));
 
-    // Put primary skells to each set they're in
+    // Put primary skills to each set they're in
     for (const skl of skills) {
       const currentSets = skl.item.system.sets;
       const targetSets = new Set(currentSets);
