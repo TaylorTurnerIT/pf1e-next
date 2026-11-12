@@ -471,6 +471,7 @@ export class Skill extends Registry {
     },
     ...this.createKnowledgeDefaultData("knowledge.arcana"),
     "knowledge.arcana.hazard": {},
+    ...this.createKnowledgeDefaultData("knowledge.nature"),
     ...this.createKnowledgeDefaultData("knowledge.nobility"),
     "knowledge.nobility.rulers": {
       baseDC: 10,
@@ -481,14 +482,14 @@ export class Skill extends Registry {
     "knowledge.nobility.succession": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("kpl"),
+    ...this.createKnowledgeDefaultData("knowledge.planes"),
     "knowledge.planes.identifyCurrent": {
       baseDC: 15,
     },
     "knowledge.planes.creatureOrigin": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("kre"),
+    ...this.createKnowledgeDefaultData("knowledge.religion"),
     "linguistics.decipher": {
       activation: {
         cost: 1,
@@ -629,7 +630,7 @@ export class Skill extends Registry {
     "spellcraft.identifyProperties": {},
     "spellcraft.decipherScroll": {},
     "spellcraft.craft": {},
-    "ste.sniping": {
+    "stealth.sniping": {
       activation: {
         type: "move",
         unchained: {
@@ -638,7 +639,7 @@ export class Skill extends Registry {
         },
       },
     },
-    "ste.diversion": {},
+    "stealth.diversion": {},
     "survival.subsist": {
       baseDC: 10,
     },
@@ -664,22 +665,22 @@ export class Skill extends Registry {
         },
       },
     },
-    "umd.activateBlindly": {
+    "useMagicDevice.activateBlindly": {
       baseDC: 25,
     },
-    "umd.decipherSpell": {},
-    "umd.useScroll": {},
-    "umd.useTrigger": {
+    "useMagicDevice.decipherSpell": {},
+    "useMagicDevice.useScroll": {},
+    "useMagicDevice.useTrigger": {
       baseDC: 20,
     },
-    "umd.emulateClass": {
+    "useMagicDevice.emulateClass": {
       baseDC: 20,
     },
-    "umd.emulateAbility": {},
-    "umd.emulateRace": {
+    "useMagicDevice.emulateAbility": {},
+    "useMagicDevice.emulateRace": {
       baseDC: 25,
     },
-    "umd.emulateAlignment": {
+    "useMagicDevice.emulateAlignment": {
       baseDC: 30,
     },
   });
