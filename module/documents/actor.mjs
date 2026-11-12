@@ -682,7 +682,8 @@ export class ActorPF extends foundry.documents.Actor {
         for (const setId of targetSets) {
           const set = skillSets[setId];
           if (set) {
-            set.skills.push({ ...skl, children: skl.children.filter((s) => s.item.system.sets.has(setId)).map((s) => ({ ...s })) });
+            const children = settings.sets ? skl.children.filter((s) => s.item.system.sets.has(setId)) : skl.children;
+            set.skills.push({ ...skl, children: children.map((s) => ({ ...s })) });
           }
         }
       }
