@@ -70,6 +70,8 @@ export async function migrate({
     await pf1.utils.yieldRender();
   }
 
+  const t0 = performance.now();
+
   // Migrate World Actors
   const actorMigration = pf1.migrations.world.migrateActors({ _state, fast, legacy, noHooks: true });
 
@@ -104,11 +106,14 @@ export async function migrate({
   // Wait for migrations to finish
   await Promise.allSettled([itemMigration, packMigration, sceneMigration, chatMigration]);
 
+  const t1 = performance.now();
+  const td = Math.floor((t1 - t0) / 100) / 10;
+
   // Remove start message
   ui.notifications.remove(sMsgId);
 
   ui.notifications.success("PF1.Migration.End", { format: { version: game.system.version }, console: false });
-  console.log("PF1 | Migration | Completed!");
+  console.log(`PF1 | Migration | Completed! (in ${td} s)`);
 
   if (isActiveGM) {
     // Set the migration as complete

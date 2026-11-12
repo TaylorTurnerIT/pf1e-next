@@ -114,10 +114,13 @@ export async function migrate(
       format: { pack: pack.collection, count: pack.index.size },
     });
 
+    const t0 = performance.now();
     await pack.migrate({ notify: false });
+    const t1 = performance.now();
+    const td = Math.floor((t1 - t0) / 100) / 10;
 
     await updateProgressBar(workPadding);
-    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done!`);
+    console.debug(`PF1 | Migration | Pack: ${pack.collection} | Server-side migration done! (in ${td} s)`);
   }
   else {
     console.debug(`PF1 | Migration | Pack: ${pack.collection} | Skipped server-side migration`);
