@@ -428,6 +428,8 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    */
   reset() {
     this.#evaluated = false;
+
+    super.reset();
   }
 
   get isEvaluated() {
