@@ -272,7 +272,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     }
 
     // Gather changes
-    const changes = actor.changes.filter((c) => c.getTargets(actor).some((path) => changePaths.includes(path)));
+    const changes = actor.getPathChanges(...changePaths);
 
     Hooks.callAll("pf1.roll.skill.changes", actor, fid, rollOptions, changes);
 

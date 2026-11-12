@@ -565,7 +565,7 @@ export class VehicleModel extends BaseActorModel {
       rollOptions.formData = formData;
     }
 
-    const changes = actor.changes.filter((c) => ["vehicle", saveId].includes(c.target));
+    const changes = actor.getPathChanges("system.attributes.savingThrows.save.total");
     Hooks.callAll("pf1.roll.save.changes", actor, saveId, rollOptions, changes);
 
     // Add changes

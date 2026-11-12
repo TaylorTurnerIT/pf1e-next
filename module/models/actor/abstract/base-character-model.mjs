@@ -2749,7 +2749,7 @@ export class BaseCharacterModel extends BaseActorModel {
       rollOptions.formData = formData;
     }
 
-    const changes = actor.changes.filter((c) => c.target === "bab");
+    const changes = actor.getPathChanges("system.attributes.bab.total");
     Hooks.callAll("pf1.roll.bab.changes", actor, rollOptions, changes);
 
     // Add changes
@@ -2848,7 +2848,7 @@ export class BaseCharacterModel extends BaseActorModel {
       rollOptions.formData = formData;
     }
 
-    const changes = actor.changes.filter((c) => ["allSavingThrows", saveId].includes(c.target));
+    const changes = actor.getPathChanges(`system.attributes.savingThrows.${saveId}.total`);
     Hooks.callAll("pf1.roll.save.changes", actor, saveId, rollOptions, changes);
 
     // Add changes
@@ -2954,19 +2954,16 @@ export class BaseCharacterModel extends BaseActorModel {
       actionId = formData.action;
     }
 
+    const changePaths = [`system.abilities.${abilityId}.checkMod`];
+
     // Gather Ability Actions Context notes
     if (actionId) {
       notes.action.push(...await actor.getContextNotesParsed(`abilityAction.${abilityId}.${actionId}`, { rollData }));
+      changePaths.push(`system.abilities.${abilityId}.${actionId}`);
     }
 
     // Gather changes
-    const changes = actor.changes.filter((c) => {
-      const cf = c.getTargets(actor);
-      return (
-        cf.includes(`system.abilities.${abilityId}.checkMod`)
-        || cf.includes(`system.abilities.${abilityId}.${actionId}`)
-      );
-    });
+    const changes = actor.getPathChanges(...changePaths);
     Hooks.callAll("pf1.roll.ability.changes", actor, abilityId, rollOptions, changes);
 
     // Add changes

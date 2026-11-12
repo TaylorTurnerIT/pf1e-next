@@ -543,6 +543,19 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
+   * Get changes that affect any of the specified target paths.
+   *
+   * @param {...string} paths - Resolved data paths to match.
+   * @returns {pf1.models.components.Change[]} Matching changes.
+   */
+  getPathChanges(...paths) {
+    return this.changes.filter((c) => {
+      const changePaths = c.getTargets(this);
+      return paths.some((path) => changePaths.includes(path));
+    });
+  }
+
+  /**
    * @internal
    * @category Internal
    */
@@ -3166,7 +3179,7 @@ export class ActorPF extends foundry.documents.Actor {
       rollOptions.formData = formData;
     }
 
-    const changes = this.changes.filter((c) => c.target === "init");
+    const changes = this.getPathChanges("system.attributes.init.total");
     Hooks.callAll("pf1.roll.initiative.changes", this, rollOptions, changes);
 
     // Add changes

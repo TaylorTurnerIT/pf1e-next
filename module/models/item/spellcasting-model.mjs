@@ -1323,7 +1323,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
     }
 
     // Add changes
-    const validChanges = actor.changes.filter((c) => c.getTargets(actor).some((t) => targets.includes(t)));
+    const validChanges = actor.getPathChanges(...targets);
 
     Hooks.callAll("pf1.roll.concentration.changes", actor, this, rollOptions, validChanges);
 
@@ -1403,7 +1403,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     // Add changes
     const clTarget = `system.spells.${this.identifier}.cl.total`;
-    const validChanges = actor.changes.filter((c) => c.getTargets(actor).includes(clTarget));
+    const validChanges = actor.getPathChanges(clTarget);
 
     Hooks.callAll("pf1.roll.cl.changes", actor, this, rollOptions, validChanges);
 
