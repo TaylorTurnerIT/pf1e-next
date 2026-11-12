@@ -59,7 +59,7 @@ See the dedicated [module development guide](docs/other/MODULE_DEV.md).
 3. Run `npm run build` to create a `dist` directory containing all files necessary to use the system in Foundry.
    Alternatively, you can run `npm run build:serve` to build the system and start a Vite development server.
 
-For additional information regarding the build process, see the [Setup](CONTRIBUTING.md#setup) section of the [contributing guide](CONTRIBUTING.md).
+For additional information regarding the build process, see the [Dev Env Setup](docs/contributing/DEV_ENV.md) article of [contribution guides](CONTRIBUTING.md).
 
 ## Legal
 
