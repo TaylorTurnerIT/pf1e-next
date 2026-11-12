@@ -83,11 +83,14 @@ export class Skill extends Registry {
    * Get the sub-actions associated to a skill.
    *
    * @param {string} skillId - The skill to which these actions are associated.
-   * @returns {Record<string, SkillAction>} The sub-actions associated to the skill or the action if specified.
+   * @returns {Record<string, SkillAction> | null} The sub-actions associated to the skill or the action if specified.
    */
   getSkill(skillId) {
+    const mainId = skillId.split(".", 1)[0];
+    const ids = new Set([mainId, skillId]);
+
     /** @type {SkillAction[]} */
-    const sklActions = this.filter((/** @type {SkillAction} */ action) => action.skillId === skillId);
+    const sklActions = this.filter((/** @type {SkillAction} */ action) => ids.has(action.skillId));
     return Object.fromEntries(sklActions.map((action) => [action.actionId, action]));
   }
 
