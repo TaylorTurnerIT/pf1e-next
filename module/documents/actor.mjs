@@ -772,10 +772,9 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {string | string[]} paths - Change target path(s)
    * @param {object} [options]
    * @param {object} [options.rollData] - Roll data to use when evaluating change formulas
-   * @param {[string, ...unknown[]]} [options.hookArgs] - Hook ID and arguments to pass before processing changes
    * @returns {pf1.components.SourceInfo[]}
    */
-  getSourceDetails(paths, { rollData, hookArgs } = {}) {
+  getSourceDetails(paths, { rollData } = {}) {
     paths = Array.isArray(paths) ? paths : [paths];
     /** @type {pf1.components.SourceInfo[]} */
     const sources = [];
@@ -872,10 +871,6 @@ export class ActorPF extends foundry.documents.Actor {
       const targets = ch.getSourceInfoTargets(this);
       return targets?.some((t) => paths.includes(t));
     });
-
-    if (hookArgs?.length) {
-      Hooks.callAll(...hookArgs, paths, changes);
-    }
 
     pf1.utils.changes.sortChanges(this, changes);
 
