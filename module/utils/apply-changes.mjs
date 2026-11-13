@@ -264,48 +264,36 @@ export function getChangeFlat(actor, target, modifierType, value) {
 }
 
 /**
- * Filter out changes from a set that would be disabled as per stacking rules
+ * Reduces changes to the highest active values per stacking rules
+ *
+ * Ignores and removes "set" operators
  *
  * @param {pf1.models.components.Change[]} changes - An array containing all changes to check. Must be called after they received a value (by {@link pf1.models.components.Change.applyChange()})
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.includeZeroValues=false] - Whether to include changes with falsy values
  * @returns {pf1.models.components.Change[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
  */
-export function getHighestChanges(changes) {
+export function getHighestChanges(changes, { includeZeroValues = false } = {}) {
+  changes = changes.filter((c) => c.isActive && c.operator !== "set");
+  if (!changes.length) return changes;
+
   const highest = Object.create(null);
 
-  const bonusTypes = Object.keys(pf1.config.bonusTypes);
-
-  for (const k of bonusTypes) {
-    highest[k] = {
-      __proto__: null,
-      value: 0,
-      ids: new Set(),
-      highestID: null,
-    };
-  }
+  /**
+   * To exclude filtering out formulas and stacking values as they're unaffected by highest logic
+   *
+   * @param {pf1.models.components.Change} change
+   */
+  const isNotReducible = (change) => typeof change.value !== "number" || pf1.config.stackingBonusTypes.has(change.type);
 
   for (const c of changes) {
-    if (typeof c.value !== "number") continue;
+    if (isNotReducible(c)) continue;
 
-    const h = highest[c.type];
-
-    h.ids.add(c._id);
-    if (h.value < c.value || !h.highestID) {
-      h.value = c.value;
-      h.highestID = c._id;
+    const previous = highest[c.type];
+    if (!previous || previous.value < c.value) {
+      highest[c.type] = c;
     }
   }
 
-  let type, h;
-  for (type of bonusTypes) {
-    h = highest[type];
-
-    const isStacking = pf1.config.stackingBonusTypes.has(type);
-
-    changes = changes.filter((c) => {
-      if (h.highestID === c._id) return true;
-      return !(!isStacking && h.ids.has(c._id));
-    });
-  }
-
-  return changes;
+  return changes.filter((c) => (includeZeroValues || c.value) && (isNotReducible(c) || highest[c.type] === c));
 }

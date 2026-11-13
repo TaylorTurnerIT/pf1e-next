@@ -2988,7 +2988,7 @@ export class ItemPF extends foundry.documents.Item {
 
     const changeSources = action.attackSources;
 
-    const effectiveChanges = pf1.utils.changes.getHighestChanges(changeSources);
+    const effectiveChanges = pf1.utils.changes.getHighestChanges(changeSources, { includeZeroValues: true });
     for (const ic of effectiveChanges) {
       let value = ic.value;
       // BAB override

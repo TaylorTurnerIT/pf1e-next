@@ -1304,7 +1304,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     if (this.item.subType === "natural") contexts.push("ndamage");
 
     const changes = this.item.getContextChanges(contexts);
-    if (changes.length === 0) return changes;
     return pf1.utils.changes.getHighestChanges(changes);
   }
 
@@ -1384,7 +1383,6 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       });
     }
 
-    if (allChanges.length === 0) return allChanges;
     return pf1.utils.changes.getHighestChanges(allChanges);
   }
 

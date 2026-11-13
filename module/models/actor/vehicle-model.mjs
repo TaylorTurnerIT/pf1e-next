@@ -569,8 +569,7 @@ export class VehicleModel extends BaseActorModel {
     Hooks.callAll("pf1.roll.save.changes", actor, saveId, rollOptions, changes);
 
     // Add changes
-    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive && c.operator !== "set"))
-      .filter((c) => c.value)
+    const changeParts = pf1.utils.changes.getHighestChanges(changes)
       .map((c) => c.formulaPart);
     parts.push(...changeParts);
 

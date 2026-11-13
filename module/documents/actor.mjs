@@ -1653,10 +1653,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Bonuses from changes
     result.changes = pf1.utils.changes.getHighestChanges(
-      this.changes.filter((c) => {
-        if (c.target !== "bonusFeats") return false;
-        return c.operator !== "set";
-      }),
+      this.changes.filter((c) => c.target !== "bonusFeats"),
     ).reduce((cur, c) => cur + c.value, 0);
     result.max += result.changes;
 
@@ -3183,8 +3180,7 @@ export class ActorPF extends foundry.documents.Actor {
     Hooks.callAll("pf1.roll.initiative.changes", this, rollOptions, changes);
 
     // Add changes
-    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive))
-      .filter((c) => c.value)
+    const changeParts = pf1.utils.changes.getHighestChanges(changes)
       .map((c) => c.formulaPart);
     parts.push(...changeParts);
 

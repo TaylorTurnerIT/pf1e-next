@@ -1327,8 +1327,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     Hooks.callAll("pf1.roll.concentration.changes", actor, this, rollOptions, validChanges);
 
-    const changeParts = pf1.utils.changes.getHighestChanges(validChanges.filter((c) => c.isActive))
-      .filter((c) => c.value)
+    const changeParts = pf1.utils.changes.getHighestChanges(validChanges)
       .map((c) => c.formulaPart);
     parts.push(...changeParts);
 
@@ -1407,8 +1406,7 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     Hooks.callAll("pf1.roll.cl.changes", actor, this, rollOptions, validChanges);
 
-    const changeParts = pf1.utils.changes.getHighestChanges(validChanges.filter((c) => c.isActive))
-      .filter((c) => c.value)
+    const changeParts = pf1.utils.changes.getHighestChanges(validChanges)
       .map((c) => c.formulaPart);
     parts.push(...changeParts);
 

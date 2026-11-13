@@ -277,8 +277,7 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     Hooks.callAll("pf1.roll.skill.changes", actor, fid, rollOptions, changes);
 
     const changeParts = pf1.utils.changes
-      .getHighestChanges(changes.filter((c) => c.isActive))
-      .filter((c) => c.value)
+      .getHighestChanges(changes)
       .map((c) => c.formulaPart);
     parts.push(...changeParts);
 

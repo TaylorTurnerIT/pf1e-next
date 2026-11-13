@@ -2753,8 +2753,7 @@ export class BaseCharacterModel extends BaseActorModel {
     Hooks.callAll("pf1.roll.bab.changes", actor, rollOptions, changes);
 
     // Add changes
-    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive && c.operator !== "set"))
-      .filter((c) => c.value)
+    const changeParts = pf1.utils.changes.getHighestChanges(changes)
       .map((c) => c.formulaPart);
     // FIXME: This leaks information to players they shouldn't know about NPCs
     // parts.push(...changeParts);
@@ -2852,8 +2851,7 @@ export class BaseCharacterModel extends BaseActorModel {
     Hooks.callAll("pf1.roll.save.changes", actor, saveId, rollOptions, changes);
 
     // Add changes
-    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive && c.operator !== "set"))
-      .filter((c) => c.value)
+    const changeParts = pf1.utils.changes.getHighestChanges(changes)
       .map((c) => c.formulaPart);
     parts.push(...changeParts);
 
@@ -2967,8 +2965,7 @@ export class BaseCharacterModel extends BaseActorModel {
     Hooks.callAll("pf1.roll.ability.changes", actor, abilityId, rollOptions, changes);
 
     // Add changes
-    const changeParts = pf1.utils.changes.getHighestChanges(changes.filter((c) => c.isActive))
-      .filter((c) => c.value)
+    const changeParts = pf1.utils.changes.getHighestChanges(changes)
       .map((c) => c.formulaPart);
     parts.push(...changeParts);
 
