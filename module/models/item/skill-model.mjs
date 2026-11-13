@@ -262,12 +262,14 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     const changePaths = [`system.skills.${this.path}.mod`];
 
     if (actionId) {
-      const action = pf1.registry.actions.skill.get(`${fid}.${actionId}`);
+      const action = this.getAction(actionId);
       if (action) {
         notes.action = await actor.getContextNotesParsed(`skillAction.${fid}.${actionId}`, { rollData });
+        changePaths.push(`system.skills.${this.fullIdentifier}.actions.${actionId}`);
 
-        const mainSkill = this.grouping || this.identifier;
-        changePaths.push(`system.skills.${mainSkill}.actions.${actionId}`);
+        if (this.grouping) {
+          changePaths.push(`system.skills.${this.grouping}.actions.${actionId}`);
+        }
       }
     }
 
@@ -360,8 +362,21 @@ export class SkillModel extends foundry.abstract.TypeDataModel {
     return this.reference;
   }
 
+  /**
+   * Get actions for this skill.
+   *
+   * @returns {SkillAction[]} The actions for this skill.
+   */
   get actions() {
-    return Object.values(pf1.registry.actions.skill.getSkill(this.fullIdentifier));
+    return Object.values(pf1.registry.actions.skill.getSkill(this.fullIdentifier) || {});
+  }
+
+  /**
+   * @param {string} actionId
+   * @returns {SkillAction | undefined} The action.
+   */
+  getAction(actionId) {
+    return pf1.registry.actions.skill.getSkill(this.fullIdentifier)?.[actionId];
   }
 
   get isBackground() {

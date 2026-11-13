@@ -2589,6 +2589,23 @@ export class ActorPF extends foundry.documents.Actor {
         }
         return result;
       }
+      // skillAction.*
+      case "skillAction": {
+        const action = parts.pop();
+        const skillKey = parts.join(".");
+        const skill = this.skills.get(skillKey)?.system;
+
+        const targets = [context];
+        if (skill?.grouping) targets.push(`skillAction.${skill.grouping}.${action}`);
+
+        for (const note of result) {
+          note.notes = note.notes
+            .filter((o) => targets.includes(o.target))
+            .map((o) => o.text);
+        }
+
+        return result;
+      }
       // savingThrow.*
       case "savingThrow": {
         const saveKey = parts.shift();
@@ -2660,10 +2677,10 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {string} context - The context to draw notes from.
    * @param {object} [options] Additional options
    * @param {boolean} [options.roll=true] Whether to roll inline rolls or not.
-   * @param {boolean} [options.all] - Option to pass to {@link getContextNotes}
+   * @param {boolean} [options.all=true] - Option to pass to {@link getContextNotes}
    * @returns {Promise<Array<ParsedContextNoteEntry>>} The resulting notes, already parsed.
    */
-  async getContextNotesParsed(context, { all, roll = true, rollData } = {}) {
+  async getContextNotesParsed(context, { all = true, roll = true, rollData } = {}) {
     rollData ??= this.getRollData();
 
     const noteObjects = this.getContextNotes(context, all);

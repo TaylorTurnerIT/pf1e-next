@@ -3964,7 +3964,8 @@ export class BaseCharacterModel extends BaseActorModel {
         break;
       }
       case "skillAction": {
-        const [skillId, actionId] = parts;
+        const actionId = parts.pop();
+        const skillId = parts.join(".");
         result.push(`system.skills.${skillId}.actions.${actionId}`);
         break;
       }
