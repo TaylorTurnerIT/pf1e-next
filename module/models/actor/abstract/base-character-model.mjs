@@ -2554,11 +2554,6 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const validItems = actor.items.filter((i) => i.isActive && (i.system.dr?.length || i.system.eres?.length));
 
-    // Ensure items have their resistance data prepared
-    for (const item of validItems) {
-      item._updateResistances();
-    }
-
     const lazy = {
       _rollData: null,
       get rollData() {

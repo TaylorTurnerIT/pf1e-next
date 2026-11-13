@@ -734,6 +734,49 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
    */
   _prepareDependentData() {}
 
+  _preparePostChanges() {
+    if ("dr" in this.schema.fields) {
+      this._updateResistances();
+    }
+  }
+
+  /**
+   * Updates resistances (DR & ER) with processed formulas.
+   *
+   * @internal
+   * @protected
+   */
+  _updateResistances() {
+    const item = this.parent;
+    const lazy = {
+      _rollData: null,
+      get rollData() {
+        this._rollData ??= item.getRollData();
+        return this._rollData;
+      },
+    };
+
+    for (const resKey of ["dr", "eres"]) {
+      const res = this[resKey];
+      if (!res?.length) continue;
+
+      for (const e of res) {
+        if (e.formula) {
+          const roll = RollPF.safeRollSync(
+            e.formula,
+            lazy.rollData,
+            { formula: e.formula, item: this, entry: e },
+            { suppressError: !this.isOwner },
+          );
+          e.amount = roll.total;
+        }
+        else {
+          e.amount = 0;
+        }
+      }
+    }
+  }
+
   /**
    * Finalize data after actor and other items are ready.
    *

@@ -1344,8 +1344,12 @@ export class ActorPF extends foundry.documents.Actor {
     pf1.utils.internal.callOldHook("pf1PrepareDerivedActorData", hookId, false, this);
     pf1.utils.internal.callHook(hookId, this);
 
+    for (const item of this.items) {
+      item.system._preparePostChanges?.();
+    }
+
     this._rollData = null; // Reset again
-    this.system._preparePostChanges();
+    this.system._preparePostChanges?.();
 
     this._finalizeItems();
   }
