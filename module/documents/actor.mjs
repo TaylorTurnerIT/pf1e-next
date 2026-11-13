@@ -1653,7 +1653,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Bonuses from changes
     result.changes = pf1.utils.changes.getHighestChanges(
-      this.changes.filter((c) => c.target !== "bonusFeats"),
+      this.changes.filter((c) => c.target === "bonusFeats"),
     ).reduce((cur, c) => cur + c.value, 0);
     result.max += result.changes;
 
