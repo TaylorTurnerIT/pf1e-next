@@ -470,7 +470,6 @@ export class Skill extends Registry {
       baseDC: 20,
     },
     ...this.createKnowledgeDefaultData("knowledge.arcana"),
-    "knowledge.arcana.hazard": {},
     ...this.createKnowledgeDefaultData("knowledge.nature"),
     ...this.createKnowledgeDefaultData("knowledge.nobility"),
     "knowledge.nobility.rulers": {
