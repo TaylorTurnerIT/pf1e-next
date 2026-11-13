@@ -36,8 +36,12 @@
         }
 
         &.active {
-          background-color: var(--pf1-color-primary);
+          background-color: var(--color-text-selection-bg);
           color: var(--color-text-selection);
+
+          &:hover {
+            background-color: var(--pf1-rust);
+          }
         }
       }
     }
@@ -73,15 +77,24 @@
           }
 
           &.pre-selected {
-            background-color: var(--pf1-color-primary);
+            background-color: var(--color-text-selection-bg);
             color: var(--color-text-selection);
 
             &:hover {
-              background-color: var(--pf1-background-secondary);
+              background-color: var(--pf1-rust);
             }
           }
         }
       }
+    }
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1,
+  :scope.pf1 {
+    &.categorized-item-picker {
+      --color-text-selection-bg: var(--pf1-crimson);
     }
   }
 }
