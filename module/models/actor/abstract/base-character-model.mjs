@@ -4173,8 +4173,6 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
-    const validItems = actor.items.filter((i) => i.isActive);
-
     const addMaxDex = () => {
       let encMaxDex = null;
       switch (this.attributes.encumbrance.level) {
@@ -4235,7 +4233,8 @@ export class BaseCharacterModel extends BaseActorModel {
         // Notify about no Dex to AC
         const flagId = "loseDexToAC";
         if (actor.changeFlags.has(flagId)) {
-          for (const i of validItems) {
+          const flagItems = actor.items.filter((i) => i.isActive && i.system.changeFlags?.size > 0);
+          for (const i of flagItems) {
             if (!i.system.changeFlags.has(flagId)) continue;
 
             sources.push(
