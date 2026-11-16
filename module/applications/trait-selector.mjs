@@ -512,8 +512,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
     let { choices, custom } = foundry.utils.expandObject(formData.object);
 
     choices = Object.values(choices ?? {})
-      .filter((c) => c.selected)
-      .map((c) => c.value);
+      .filter((c) => c?.length);
 
     this._trait.standard = new Set(choices);
 
