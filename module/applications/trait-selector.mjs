@@ -355,6 +355,15 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
       // Redo inherited marks if unchecking a choice
       this._markExternallySourcedChoices();
     }
+
+    const elem = event.target;
+    const { name, value } = elem;
+    if (name && name.startsWith("choices.")) {
+      if (elem.checked)
+        this._trait.standard.add(value);
+      else
+        this._trait.standard.delete(value);
+    }
   }
 
   /**
