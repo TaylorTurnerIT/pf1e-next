@@ -426,7 +426,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     context.abilities = foundry.utils.deepClone(context.system.abilities);
     for (const [a, abl] of Object.entries(context.abilities)) {
       abl.label = pf1.config.abilities[a];
-      abl.enabled = abl.value === null;
+      abl.enabled = abl.value !== null;
       abl.totalLabel = abl.enabled ? abl.total : "—";
     }
 
