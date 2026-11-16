@@ -2663,9 +2663,11 @@ export class BaseCharacterModel extends BaseActorModel {
     if (this.traits.ci.total.has("moraleEffects")) flags.add("immuneToMorale");
 
     for (const [ablKey, abl] of Object.entries(this.abilities)) {
-      if (abl.value === null) {
-        flags.add(`noAblScore.${ablKey}`);
-      }
+      const key = `noAblScore.${ablKey}`;
+      if (flags.has(key))
+        abl.value = null;
+      else if (abl.value === null)
+        flags.add(key);
     }
 
     this._applyConditionImmunities();
