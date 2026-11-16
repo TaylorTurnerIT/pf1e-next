@@ -136,7 +136,7 @@ export class Skill extends Registry {
     const actions = {};
 
     for (const [id, data] of Object.entries(this._knowledgeDefaultData)) {
-      actions[`${skillId}.${id}`] = { ...data, action: skillId };
+      actions[`${skillId}.${id}`] = foundry.utils.deepClone(data);
     }
 
     return actions;
@@ -416,7 +416,7 @@ export class Skill extends Registry {
         },
       },
     },
-    ...this.createKnowledgeDefaultData("knowledge.arcana"),
+    ...this.createKnowledgeDefaultData("knowledge"),
     "knowledge.arcana.identifyAura": {},
     "knowledge.arcana.identifySpell": {},
     "knowledge.arcana.material": {},
@@ -424,7 +424,6 @@ export class Skill extends Registry {
     "knowledge.arcana.spellMaterial": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("knowledge.dungeoneering"),
     "knowledge.dungeoneering.hazard": {},
     "knowledge.dungeoneering.material": {
       baseDC: 10,
@@ -435,7 +434,6 @@ export class Skill extends Registry {
     "knowledge.dungeoneering.depth": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("knowledge.engineering"),
     "knowledge.engineering.hazard": {
       baseDC: 10,
     },
@@ -445,7 +443,6 @@ export class Skill extends Registry {
     "knowledge.engineering.weakness": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("knowledge.geography"),
     "knowledge.geography.ethnicity": {
       baseDC: 10,
     },
@@ -455,11 +452,9 @@ export class Skill extends Registry {
     "knowledge.geography.nearest": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("knowledge.history"),
     "knowledge.history.date": {
       baseDC: 15,
     },
-    ...this.createKnowledgeDefaultData("knowledge.local"),
     "knowledge.local.localKnowledge": {
       baseDC: 10,
     },
@@ -469,9 +464,6 @@ export class Skill extends Registry {
     "knowledge.local.secret": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("knowledge.arcana"),
-    ...this.createKnowledgeDefaultData("knowledge.nature"),
-    ...this.createKnowledgeDefaultData("knowledge.nobility"),
     "knowledge.nobility.rulers": {
       baseDC: 10,
     },
@@ -481,14 +473,12 @@ export class Skill extends Registry {
     "knowledge.nobility.succession": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("knowledge.planes"),
     "knowledge.planes.identifyCurrent": {
       baseDC: 15,
     },
     "knowledge.planes.creatureOrigin": {
       baseDC: 20,
     },
-    ...this.createKnowledgeDefaultData("knowledge.religion"),
     "linguistics.decipher": {
       activation: {
         cost: 1,
