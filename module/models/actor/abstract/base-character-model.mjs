@@ -4531,4 +4531,11 @@ export class BaseCharacterModel extends BaseActorModel {
 
     return inLowestDenomination ? total : total / cc.standardRate;
   }
+
+  /**
+   * @type {boolean}
+   */
+  get mindless() {
+    return this.abilities.int?.value === null;
+  }
 }

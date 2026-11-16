@@ -886,7 +886,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     cls.updateSource({ "system.level": level });
     tempActor.reset();
 
-    const isMindless = tempActor.system.abilities?.int?.value === null;
+    const isMindless = tempActor.system.mindless ?? false;
 
     // Rank counting
     let advSkillRanks = 0;

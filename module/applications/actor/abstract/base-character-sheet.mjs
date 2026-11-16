@@ -852,8 +852,8 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
 
     const abilities = context.system.abilities;
 
-    const isMindless = abilities?.int?.value === null;
-    const intMod = isMindless ? 0 : (abilities?.int?.mod ?? 0);
+    const isMindless = this.actor.system.mindless;
+    const intMod = isMindless ? 0 : (abilities.int?.mod ?? 0);
 
     // Rank counting
     const ranks = { allowed: 0, used: 0, bg: { allowed: 0, used: 0 }, transferred: 0 };
@@ -1739,7 +1739,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       case "skills": {
         const background = this._settings.skills.background;
         const consolidated = this._settings.skills.consolidated;
-        const isMindless = system.abilities?.int?.value === null;
+        const isMindless = system.mindless;
 
         const skillSources = [];
         const isBG = detail === "background";

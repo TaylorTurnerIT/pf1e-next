@@ -1633,7 +1633,7 @@ export class ActorPF extends foundry.documents.Actor {
       },
     };
 
-    const isMindless = this.system.abilities?.int?.value === null;
+    const isMindless = this.system.mindless ?? false;
 
     // Ignore classes for feats with mindless
     // Mindless gets other bonuses to feats beyond these...
