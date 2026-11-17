@@ -285,11 +285,11 @@ export class WeaponModel extends PhysicalItemModel {
 
   /** @inheritDoc */
   get capabilities() {
-    const canFinesse = this.properties.has("fin") ?? this.weaponSubtype === "light";
+    const finesse = this.properties.has("fin") || this.weaponSubtype === "light";
 
     return {
       ...super.capabilities,
-      canFinesse,
+      finesse,
     };
   }
 

@@ -525,7 +525,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       case "msak":
       case "mcman": {
         let abl = this.actor?.system.attributes?.attack?.meleeAbility || "str";
-        if (this.actor?.changeFlags.has("weaponFinesse") && this.item.system.capabilities?.canFinesse) {
+        if (this.actor?.changeFlags.has("weaponFinesse") && this.item.system.capabilities?.finesse) {
           const abilities = this.actor.system.abilities;
           const mod = abilities?.[abl]?.mod ?? 0;
           const dexMod = abilities?.dex?.mod ?? 0;
@@ -1146,7 +1146,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (this.isRanged && !this.isCombatManeuver) {
         type = "deadlyAim";
       }
-      else if (this.item.system.capabilities?.canFinesse && held !== "2h") {
+      else if (this.item.system.capabilities?.finesse && held !== "2h") {
         type = "piranhaStrike";
       }
       else {

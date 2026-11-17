@@ -280,7 +280,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
       switch (f) {
         case "piranhaStrike":
-          if (this.item.system.capabilities?.canFinesse !== true) features[f].enabled = false;
+          if (this.item.system.capabilities?.finesse !== true) features[f].enabled = false;
           if (!this.action.hasDamage) features[f].enabled = false;
           break;
         case "deadlyAim":

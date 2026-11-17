@@ -234,7 +234,7 @@ export class ActionUse {
       config.rapidShot = false;
     }
 
-    if (this.item.system.capabilities?.canFinesse !== true) config.piranhaStrike = false;
+    if (this.item.system.capabilities?.finesse !== true) config.piranhaStrike = false;
     if (config.powerAttack && config.piranhaStrike) config.piranhaStrike = false;
 
     // @experimental
