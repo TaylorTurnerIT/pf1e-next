@@ -1,6 +1,6 @@
 export {};
 
-declare module "./text-enrichers.mjs" {
+declare module "./module/chat/text-enrichers.mjs" {
   type OnToggleData = {
     type: ItemTypes;
   };

@@ -1,6 +1,6 @@
 export {};
 
-declare module "./dialog.mjs" {
+declare module "./module/dice/dialog.mjs" {
   type PromptOptions = Pick<
     pf1.dice.D20RollOptions,
     "bonus" | "dc" | "action" | "actions" | "subject" | "staticRoll" | "flavor" | "speaker"

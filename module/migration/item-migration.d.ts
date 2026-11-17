@@ -1,6 +1,6 @@
 export {};
 
-declare module "./item-migration.mjs" {
+declare module "./module/migration/item-migration.mjs" {
   type ItemMigrateDataResult = {
     document: object;
     effects: Array<object>;

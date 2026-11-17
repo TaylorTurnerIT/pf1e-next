@@ -1,6 +1,6 @@
 export {};
 
-declare module "./containers.mjs" {
+declare module "./module/utils/containers.mjs" {
   type ContainerTreeEntry = {
     id: string;
     name: string;

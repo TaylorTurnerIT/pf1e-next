@@ -1,5 +1,5 @@
 export {};
 
-declare module "./const.mjs" {
+declare module "./module/const.mjs" {
   type MessageModeID = "public" | "gm" | "blind" | "self" | "ic";
 }

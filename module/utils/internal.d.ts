@@ -1,6 +1,6 @@
 export {};
 
-declare module "./internal.mjs" {
+declare module "./module/utils/internal.mjs" {
   type BuffTargetItem = {
     /**
      * The buff target's label.

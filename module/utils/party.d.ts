@@ -1,6 +1,6 @@
 export {};
 
-declare module "./party.mjs" {
+declare module "./module/utils/party.mjs" {
   type RestConfig = {
     actors: Array<pf1.documents.ActorPF>;
     watches: boolean;
