@@ -2678,6 +2678,7 @@
         "emotion": "Exclude spells with emotion component.",
         "thought": "Exclude spells with thought component."
       },
+      "AllSearchResults": "All Search Results",
       "Empty": "Filter out empty sections.",
       "Prepared": "Filter out unprepared.",
       "NoChoices": "No matching choices found.",
@@ -3262,7 +3263,6 @@
           },
           "Dismiss": "Dismiss"
         },
-
         "SkillPresets": {
           "Title": "Skill Preset Configuration",
           "Button": "Configure Skills",

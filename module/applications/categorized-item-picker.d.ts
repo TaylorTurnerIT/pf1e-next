@@ -11,6 +11,10 @@ declare module "./categorized-item-picker.mjs" {
      */
     label?: string;
     /**
+     * Optional search text override to use for filtering instead of label.
+     */
+    searchText?: string;
+    /**
      * Unused.
      */
     icon: string;

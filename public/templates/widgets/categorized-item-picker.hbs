@@ -1,27 +1,35 @@
 <section>
-  <div class="categories tabs" data-group="primary">
-    {{#each categories}}
-      <a class="category {{#if active}}active{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-group="primary" data-tab="{{key}}"
-         data-action="tab"
-           {{#unless validity.valid}}data-tooltip="PF1.Application.ChangeTargetSelector.InvalidChoice"{{/unless}}>
-        {{label}}
-        {{#unless validity.valid}}<i class="warning fa-solid fa-triangle-exclamation"></i>{{/unless}}
-      </a>
-    {{/each}}
+  <div class="picker-search">
+    <input type="search" placeholder="{{localize 'PF1.Filter.Placeholder'}}" autocomplete="off">
   </div>
 
-  <div class="entries">
-    {{#each categories}}
-      <div class="tab {{#if active}}active{{/if}}" data-group="primary" data-tab="{{key}}">
-        {{#each items}}
-          <div class="entry {{#if active}}pre-selected{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-category="{{category}}"
-            data-action="select" data-value="{{key}}"
-               {{#unless validity.valid}}data-tooltip="PF1.Application.ChangeTargetSelector.InvalidChoice"{{/unless}}>
-            {{label}}
-            {{#unless validity.valid}}<i class="warning fa-solid fa-triangle-exclamation"></i>{{/unless}}
-          </div>
-        {{/each}}
-      </div>
-    {{/each}}
+  <div class="picker-body">
+    <div class="categories tabs" data-group="primary">
+      {{#each categories}}
+        <a class="category {{#if active}}active{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-group="primary" data-tab="{{key}}"
+           data-action="tab"
+             {{#unless validity.valid}}data-tooltip="PF1.Application.ChangeTargetSelector.InvalidChoice"{{/unless}}>
+          {{label}}
+          {{#unless validity.valid}}<i class="warning fa-solid fa-triangle-exclamation"></i>{{/unless}}
+        </a>
+      {{/each}}
+    </div>
+
+    <div class="entries">
+      {{#each categories}}
+        <div class="tab {{#if active}}active{{/if}}" data-group="primary" data-tab="{{key}}">
+          <span class="no-choices">{{localize "PF1.Filter.NoChoices"}}</span>
+          {{#each items}}
+            <div class="entry {{#if active}}pre-selected{{/if}} {{#if validity.valid}}valid{{else}}invalid{{/if}}" data-category="{{category}}"
+              data-action="select" data-value="{{key}}"
+                 {{#if searchText}}data-search-text="{{searchText}}"{{/if}}
+                 {{#unless validity.valid}}data-tooltip="PF1.Application.ChangeTargetSelector.InvalidChoice"{{/unless}}>
+              {{label}}
+              {{#unless validity.valid}}<i class="warning fa-solid fa-triangle-exclamation"></i>{{/unless}}
+            </div>
+          {{/each}}
+        </div>
+      {{/each}}
+    </div>
   </div>
 </section>

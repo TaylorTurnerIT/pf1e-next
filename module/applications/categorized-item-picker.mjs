@@ -1,5 +1,7 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+const SEARCH_RESULTS_CATEGORY_KEY = "__searchResults";
+
 /**
  * Target selector for changes
  *
@@ -58,6 +60,13 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
     },
   };
 
+  /** @type {foundry.applications.ux.SearchFilter} */
+  #searchFilter = new pf1.ux.SearchFilterPF1({
+    callback: this.#onSearchFilter.bind(this),
+    contentSelector: ".entries",
+    inputSelector: "input[type='search']",
+  });
+
   /**
    * Open configured picker
    *
@@ -115,6 +124,23 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
       categories.push(cat);
     }
 
+    /** @type { PickerCategory } */
+    const searchResults = {
+      key: SEARCH_RESULTS_CATEGORY_KEY,
+      label: _loc("PF1.Filter.AllSearchResults"),
+      items: categories.flatMap((category) => category.items.map((entry) => ({
+        ...entry,
+        label: `${category.label} - ${entry.label}`,
+        searchText: entry.label,
+      }))),
+      active: false,
+      hasChoices: true,
+      hasVisibleChoices: true,
+      validity: { valid: true, category: true },
+    };
+
+    if (searchResults.items.length) categories.unshift(searchResults);
+
     return { categories };
   }
 
@@ -130,6 +156,13 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    */
   _onRender(context, options) {
     super._onRender(context, options);
+
+    this.#searchFilter.bind(this.element);
+
+    const activeTab = this.tabGroups.primary;
+    if (activeTab) {
+      this.changeTab(activeTab, "primary", { force: true });
+    }
 
     // Cancel dialog
     setTimeout(() => {
@@ -157,6 +190,60 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   _onCancel(event) {
     const isClickInside = this.element.contains(event.target);
     if (!isClickInside) this.close();
+  }
+
+  /**
+   * Filter entries using the search query.
+   *
+   * @private
+   * @param {KeyboardEvent} event
+   * @param {string} query
+   * @param {RegExp} rgx
+   * @param {HTMLElement} content
+   */
+  #onSearchFilter(event, query, rgx, content) {
+    const emptyQuery = !query?.length;
+    const categoryElements = new Map(
+      [...this.element.querySelectorAll(".category")].map((category) => [category.dataset.tab, category]),
+    );
+
+    for (const tab of content.querySelectorAll(".tab")) {
+      let hasResults = false;
+
+      for (const entry of tab.querySelectorAll(".entry")) {
+        const matches = emptyQuery || rgx.test(entry.dataset.searchText ?? entry.textContent);
+        entry.hidden = !matches;
+        hasResults ||= matches;
+      }
+
+      categoryElements.get(tab.dataset.tab)?.classList.toggle(
+        "no-results",
+        tab.dataset.tab !== SEARCH_RESULTS_CATEGORY_KEY && !hasResults,
+      );
+    }
+
+    const searchResultsCategory = categoryElements.get(SEARCH_RESULTS_CATEGORY_KEY);
+    if (searchResultsCategory) {
+      // hide the search results category if the search query is empty
+      searchResultsCategory.hidden = emptyQuery;
+    }
+
+    const searchResultsTab = content.querySelector(`[data-tab="${SEARCH_RESULTS_CATEGORY_KEY}"]`);
+    if (searchResultsTab) searchResultsTab.hidden = emptyQuery;
+    const activeTab = content.querySelector(".tab.active");
+
+    if (!emptyQuery && searchResultsTab) {
+      // swap tab to search results tab if searching, the user can swap to a specific tab if they want
+      this.changeTab(searchResultsTab.dataset.tab, searchResultsTab.dataset.group, { force: true });
+    }
+    else if (activeTab?.dataset.tab === SEARCH_RESULTS_CATEGORY_KEY || !activeTab) {
+      const firstOriginalCategoryTab = [...content.querySelectorAll(".tab")]
+        .find((tab) => tab.dataset.tab !== SEARCH_RESULTS_CATEGORY_KEY);
+
+      if (firstOriginalCategoryTab) {
+        this.changeTab(firstOriginalCategoryTab.dataset.tab, firstOriginalCategoryTab.dataset.group);
+      }
+    }
   }
 
   /**
