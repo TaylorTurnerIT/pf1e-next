@@ -12,7 +12,7 @@ These flags mean that the actor has no score in the selected ability, rather tha
 
 ### Attack options
 
-These flags grant the corresponding feat or combat option. When applicable, the option is enabled by default in the attack dialog and can be toggled for an individual attack.
+These flags apply the effects associated with the corresponding feat or combat option. When applicable, the option is enabled by default in the attack dialog and can be toggled off if desired.
 
 - **Deadly Aim**: Applies the Deadly Aim attack penalty and bonus damage to a qualifying ranged attack.
 - **Double Slice**: Applies the full Strength modifier to off-hand weapon damage instead of half the Strength modifier.
