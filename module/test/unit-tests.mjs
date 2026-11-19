@@ -23,6 +23,7 @@ import { registerSpellSlotTests } from "./spell-slots.test.mjs";
 import { registerMigrationTests } from "./migration.test.mjs";
 import { registerChatMigrationTests } from "./migrate.chat.test.mjs";
 import { registerUnitConversionTests } from "./unit-conversions.test.mjs";
+import { registerAppTests } from "./apps.test.mjs";
 
 // Registers all `Quench` tests
 Hooks.on("quenchReady", () => {
@@ -53,4 +54,6 @@ Hooks.on("quenchReady", () => {
   registerMigrationTests();
   registerChatMigrationTests();
   registerUnitConversionTests();
+
+  registerAppTests();
 });
