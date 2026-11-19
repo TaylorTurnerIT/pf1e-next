@@ -218,7 +218,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     config.damageAbilityMultiplier ??= this.damageMult;
 
     const maxIncrement = action.range.maxIncrements;
-    if (!config.rangeIncrement && maxIncrement > 1 && target) {
+    if (this.shared.overrides.rangeIncrement === undefined && maxIncrement > 1 && target) {
       const increment = action.getRange({ type: "single", rollData: shared.rollData });
       if (increment > 0) {
         const incr = Math.min(Math.floor(tokenTargetDistance / increment), maxIncrement);
