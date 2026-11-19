@@ -1,6 +1,8 @@
 .pf1.categorized-item-picker {
-  min-width: 520px;
-  min-height: 360px;
+  &:not(.minimizing) {
+    min-width: 520px;
+    min-height: 360px;
+  }
 
   :where(.window-content) {
     padding: 0;
