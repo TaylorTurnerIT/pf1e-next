@@ -234,15 +234,22 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
 
     if (!emptyQuery && searchResultsTab) {
       // swap tab to search results tab if searching, the user can swap to a specific tab if they want
-      this.changeTab(searchResultsTab.dataset.tab, searchResultsTab.dataset.group, { force: true });
+      this.changeTab(SEARCH_RESULTS_CATEGORY_KEY, "primary", { force: true });
+      // HACK: Without yieldRender() the scroll into view can fail
+      pf1.utils.yieldRender().then(() => {
+        this.window.content.querySelector(`.category[data-tab="${SEARCH_RESULTS_CATEGORY_KEY}"]`)
+          ?.scrollIntoView(); // BUG? Will repeatedly scroll up.
+      });
     }
-    else if (activeTab?.dataset.tab === SEARCH_RESULTS_CATEGORY_KEY || !activeTab) {
-      const firstOriginalCategoryTab = [...content.querySelectorAll(".tab")]
-        .find((tab) => tab.dataset.tab !== SEARCH_RESULTS_CATEGORY_KEY);
+    else if (!activeTab || activeTab.dataset.tab === SEARCH_RESULTS_CATEGORY_KEY) {
+      // Restore pre-selected or first tab
+      const restoreTabId = this.selected?.category || this.categories[0].key;
+      this.changeTab(restoreTabId, "primary");
 
-      if (firstOriginalCategoryTab) {
-        this.changeTab(firstOriginalCategoryTab.dataset.tab, firstOriginalCategoryTab.dataset.group);
-      }
+      pf1.utils.yieldRender().then(() => {
+        this.window.content.querySelector(`.category[data-tab="${restoreTabId}"]`)
+          ?.scrollIntoView();
+      });
     }
   }
 
@@ -251,11 +258,22 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
    * @hidden
    */
   async _onFirstRender(context, options) {
-    // Scrolling doesn't do anything without the delay
-    requestAnimationFrame(() => {
-      // Scroll previously  selected option into view
-      this.window.content.querySelector(".pre-selected")?.scrollIntoView({ block: "center", behaviour: "instant" });
-    });
+    await super._onFirstRender(context, options);
+
+    this._setScrollPositions(); // Must not await
+  }
+
+  async _setScrollPositions() {
+    await pf1.utils.yieldRender(); // Following has no effect otherwise
+
+    const html = this.window.content;
+
+    const category = html.querySelector(".category.active");
+    if (!category) return;
+    category.scrollIntoView({ block: "center", behavior: "instant" });
+
+    html.querySelector(".tab.active .entry.pre-selected")
+      ?.scrollIntoView({ block: "center", behavior: "instant" });
   }
 
   /* -------------------------------------------- */
