@@ -281,15 +281,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       switch (f) {
         case "piranhaStrike":
           if (this.item.system.capabilities?.finesse !== true) features[f].enabled = false;
-          if (!this.action.hasDamage) features[f].enabled = false;
           break;
         case "deadlyAim":
           if (this.action.isRanged !== true) features[f].enabled = false;
-          if (!this.action.hasDamage) features[f].enabled = false;
           break;
         case "powerAttack":
           if (this.action.isRanged) features[f].enabled = false;
-          if (!this.action.hasDamage) features[f].enabled = false;
           break;
         case "haste":
           // Incompatible action types
@@ -546,7 +543,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     // Feats
     const feats = context.flags.feats.entries;
 
-    if (context.isMelee && context.hasDamage && context.isPhysicalAction) {
+    if (context.isMelee && context.isPhysicalAction) {
       if (features.powerAttack.enabled) {
         feats.push({
           id: "powerAttack",
@@ -569,7 +566,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     if (context.isRanged && context.hasAttack) {
       if (context.isPhysicalAction) {
-        if (features.deadlyAim.enabled && context.hasDamage) {
+        if (features.deadlyAim.enabled) {
           feats.push({
             id: "deadlyAim",
             label: "PF1.ChangeFlags.deadlyAim",

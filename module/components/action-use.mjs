@@ -217,9 +217,6 @@ export class ActionUse {
     }
 
     if (!this.action.hasDamage) {
-      config.piranhaStrike = false;
-      config.powerAttack = false;
-      config.deadlyAim = false;
       config.manyShot = false;
     }
 
