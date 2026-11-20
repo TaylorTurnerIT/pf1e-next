@@ -221,7 +221,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (this.shared.overrides.rangeIncrement === undefined && maxIncrement > 1 && target) {
       const increment = action.getRange({ type: "single", rollData: shared.rollData });
       if (increment > 0) {
-        const incr = Math.min(Math.floor(tokenTargetDistance / increment), maxIncrement);
+        const incr = Math.min(Math.ceil(tokenTargetDistance / increment), maxIncrement);
         this.shared.config.rangeIncrement = incr;
       }
     }
