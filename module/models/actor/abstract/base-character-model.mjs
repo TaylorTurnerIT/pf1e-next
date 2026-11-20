@@ -4147,6 +4147,21 @@ export class BaseCharacterModel extends BaseActorModel {
       }
     }
 
+    /** @type {(flagId: string, options?: Partial<import("@root/components/source-info.mjs").SourceInfoOptions>) => void} */
+    const addChangeFlagSources = (flagId, options = {}) => {
+      const flagLabel = _loc(pf1.config.changeFlags[flagId]);
+      const flagItems = actor.items.filter((i) => i.isActive && i.system.changeFlags?.has(flagId));
+      for (const item of flagItems) {
+        sources.push(
+          new pf1.components.SourceInfo(flagLabel, null, {
+            name: item.name,
+            itemId: item.id,
+            ...options,
+          }),
+        );
+      }
+    };
+
     // Add wound threshold data
     /** @type {pf1.applications.settings.HealthConfigModel} */
     const hpConfig = game.settings.get("pf1", "healthConfig");
@@ -4229,18 +4244,7 @@ export class BaseCharacterModel extends BaseActorModel {
         // Notify about no Dex to AC
         const flagId = "loseDexToAC";
         if (actor.changeFlags.has(flagId)) {
-          const flagItems = actor.items.filter((i) => i.isActive && i.system.changeFlags?.size > 0);
-          for (const i of flagItems) {
-            if (!i.system.changeFlags.has(flagId)) continue;
-
-            sources.push(
-              new pf1.components.SourceInfo(_loc("PF1.ChangeFlags.loseDexToAC"), null, {
-                name: i.name,
-                negative: true,
-                itemId: i.id,
-              }),
-            );
-          }
+          addChangeFlagSources(flagId, { negative: true, builtIn: true });
         }
         else {
           // TODO: Shift this to change system
@@ -4273,6 +4277,25 @@ export class BaseCharacterModel extends BaseActorModel {
         const key = this.attributes.cmd.dexAbility;
         const mod = Math.min(0, this.attributes.cmd.abilityMod);
         sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
+        break;
+      }
+      case "noAblScore.str":
+      case "noAblScore.dex":
+      case "noAblScore.con":
+      case "noAblScore.int":
+      case "noAblScore.wis":
+      case "noAblScore.cha":
+        if (actor.changeFlags.has(path)) addChangeFlagSources(path);
+        break;
+      case "system.traits.senses.ll.enabled":
+      case "system.traits.senses.si":
+      case "system.traits.senses.sid": {
+        const flagId = {
+          "system.traits.senses.ll.enabled": "lowLightVision",
+          "system.traits.senses.si": "seeInvisibility",
+          "system.traits.senses.sid": "seeInDarkness",
+        }[path];
+        if (actor.changeFlags.has(flagId)) addChangeFlagSources(flagId);
         break;
       }
       case "system.traits.eres":

@@ -1422,9 +1422,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
             { path: `@abilities.${abl}.baseMod`, value: ability.baseMod, sign: true },
             { path: `@abilities.${abl}.unmod`, value: ability.unmod, sign: true },
           );
-        }
 
-        if (hasAbility) {
           sources.push(
             { sources: actor.getSourceDetails(`system.abilities.${abl}.total`) },
             { sources: actor.getSourceDetails(`system.abilities.${abl}.penalty`) },
@@ -1437,6 +1435,11 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
               sources: actor.getSourceDetails(`system.abilities.${abl}.checkMod`),
             },
           );
+        }
+        else {
+          // if there's no ability score, just look up the change flag directly
+          const flagId = `noAblScore.${abl}`;
+          sources.push({ sources: actor.getSourceDetails(flagId), untyped: true });
         }
 
         notes = await getNotes(`abilityChecks.${abl}`);
@@ -1578,13 +1581,28 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           { sources: actor.getSourceDetails("system.traits.reach.total.melee") },
         );
         break;
-      case "senses":
+      case "senses": {
+        /** @type {(path: string, value: boolean) => void} */
+        const addChangeFlagSense = (path, value) => {
+          const sourcePath = `system.${path.slice(1)}`;
+          paths.push({ path, value, signed: false });
+          sources.push({
+            sources: actor.getSourceDetails(sourcePath),
+            left: true,
+            untyped: true,
+          });
+        };
+
+        addChangeFlagSense("@traits.senses.ll.enabled", system.traits.senses.ll?.enabled ?? false);
+        addChangeFlagSense("@traits.senses.si", system.traits.senses.si ?? false);
+        addChangeFlagSense("@traits.senses.sid", system.traits.senses.sid ?? false);
+
+        const unit = pf1.settings.distance.metric ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft;
         for (const i of pf1.const.rangedSenses) {
-          const isMetricDist = pf1.settings.distance.metric;
           paths.push({
             path: `@traits.senses.${i}.total`,
             value: pf1.utils.convertDistance(system.traits.senses[i]?.total || 0)[0],
-            unit: isMetricDist ? pf1.config.measureUnitsShort.m : pf1.config.measureUnitsShort.ft,
+            unit,
             signed: false,
           });
           sources.push({
@@ -1595,6 +1613,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
           });
         }
         break;
+      }
       case "aura":
         paths.push({ path: "@traits.aura.custom", empty: true });
         break;
