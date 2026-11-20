@@ -234,6 +234,11 @@ export class ActionUse {
       config.rapidShot = false;
     }
 
+    // Disable haste if not using action capable of iteratives
+    if (pf1.config.extraAttacks[this.action.extraAttacks.type]?.iteratives !== true) {
+      config.haste = false;
+    }
+
     if (this.item.system.capabilities?.finesse !== true) config.piranhaStrike = false;
     if (config.powerAttack && config.piranhaStrike) config.piranhaStrike = false;
 

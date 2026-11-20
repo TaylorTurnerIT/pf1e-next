@@ -292,7 +292,11 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           if (!this.action.hasDamage) features[f].enabled = false;
           break;
         case "haste":
+          // Incompatible action types
           if (!pf1.config.physicalActionTypes.has(this.action.actionType))
+            features[f].enabled = false;
+          // No iteratives
+          else if (pf1.config.extraAttacks[this.action.extraAttacks.type]?.iteratives !== true)
             features[f].enabled = false;
           break;
       }
