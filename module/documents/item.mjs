@@ -2058,11 +2058,12 @@ export class ItemPF extends foundry.documents.Item {
           );
 
           const keep = await foundry.applications.api.DialogV2.confirm({
+            id: "create-duplicated-link-{id}",
+            classes: ["pf1", "duplicate-link"],
             window: {
               title: "PF1.Dialog.DuplicateLink.Title",
               icon: "fa-solid fa-clone",
             },
-            classes: ["pf1", "duplicate-link"],
             content: msg,
             modal: true,
           });

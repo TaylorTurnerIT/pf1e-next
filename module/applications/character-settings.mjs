@@ -144,6 +144,8 @@ export class CharacterSettingsPF extends foundry.applications.api.HandlebarsAppl
       content.innerHTML = _loc("PF1.Skill.Defaults.Reset.Confirm");
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
+        id: "reset-skills-{id}",
+        classes: ["pf1", "reset-skills"],
         window: {
           title: "PF1.Skill.Defaults.Reset.Title",
           icon: "fa-solid fa-arrows-rotate",

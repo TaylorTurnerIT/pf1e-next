@@ -1480,6 +1480,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const skipConfirm = pf1.utils.internal.getSkipDialog("skipDestructivePrompts", event.shiftKey);
     if (!skipConfirm) {
       confirm = await foundry.applications.api.DialogV2.confirm({
+        id: "delete-active-effect-{id}",
+        classes: ["pf1", "delete-active-effect"],
         window: {
           title: _loc("PF1.ActiveEffect.Delete.Title", { name: ae.name }),
           icon: "fa-solid fa-trash",
@@ -1709,11 +1711,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-script-{id}",
+          classes: ["pf1", "delete-prompt", "delete-script-call"],
           window: {
             title: _loc("PF1.ScriptCall.Delete.Title", { script: script.name }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-script-call"],
           content: `<p>${_loc("PF1.ScriptCall.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -1991,11 +1994,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         const preSelectCategory = event.target.closest(".script-calls [data-category]")?.dataset.category;
 
         const result = await foundry.applications.api.DialogV2.wait({
+          id: "select-script-category-{id}",
+          classes: ["pf1", "script-category-select", "standard-form"],
           window: {
             title: _loc("PF1.ScriptCall.SelectCategory"),
             icon: "fa-solid fa-rectangle-list",
           },
-          classes: ["pf1", "script-category-select", "standard-form"],
           content: await foundry.applications.handlebars.renderTemplate(
             "systems/pf1/templates/apps/script-category-select.hbs",
             {
@@ -2004,12 +2008,10 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
               category: preSelectCategory,
             },
           ),
-          buttons: [
-            {
-              label: "PF1.Confirm",
-              callback: (event, button, dialog) => new foundry.applications.ux.FormDataExtended(button.form).object,
-            },
-          ],
+          buttons: [{
+            label: "PF1.Confirm",
+            callback: (event, button, dialog) => new foundry.applications.ux.FormDataExtended(button.form).object,
+          }],
           modal: true,
         });
 
@@ -2314,6 +2316,8 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
    */
   static async _onMigrate(event, target) {
     const result = await foundry.applications.api.DialogV2.prompt({
+      id: "migrate-item-{id}",
+      classes: ["pf1", "migration-prompt"],
       window: {
         title: `${_loc("PF1.Migration.Verb")}: ${this.item.name}`,
         icon: "fa-solid fa-screwdriver-wrench",
@@ -2321,7 +2325,6 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       position: {
         width: 360,
       },
-      classes: ["pf1", "migration-prompt"],
       content: await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dialogs/migration-prompt.hbs"),
       ok: {
         callback: (event, button, app) => {
@@ -2420,11 +2423,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-link-{id}",
+          classes: ["pf1", "delete-prompt", "delete-link"],
           window: {
             title: _loc("PF1.Links.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${_loc("PF1.Links.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2793,11 +2797,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-change-{id}",
+          classes: ["pf1", "delete-prompt", "delete-change"],
           window: {
             title: _loc("PF1.Changes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${_loc("PF1.Changes.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2893,11 +2898,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-context-note-{id}",
+          classes: ["pf1", "delete-prompt", "delete-context-note"],
           window: {
             title: _loc("PF1.ContextNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${_loc("PF1.ContextNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${note?.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
@@ -2982,11 +2988,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = skipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-modification-{id}",
+          classes: ["pf1", "delete-prompt", "delete-modification"],
           window: {
             title: _loc("PF1.Modification.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-modification"],
           content: `<p>${_loc("PF1.Modification.Delete.Confirm", { name: mod.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -3101,11 +3108,12 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-card-note-{id}",
+          classes: ["pf1", "delete-prompt", "delete-card-note"],
           window: {
             title: _loc("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-card-note"],
           content: `<p>${_loc("PF1.CardNotes.Delete.Confirm", { item: this.item.name })}</p><blockquote>${toDeleteNote.text}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });

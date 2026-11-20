@@ -634,11 +634,12 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       target.disabled = true;
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
+        id: "delete-item-{id}",
+        classes: ["pf1", "delete-prompt", "delete-item"],
         window: {
           title: _loc("PF1.Delete.Item.Title", { name: item.name }),
           icon: "fa-solid fa-trash",
         },
-        classes: ["pf1", "delete-prompt", "delete-item"],
         content: `<p>${_loc("PF1.Delete.Item.Confirm")}</p>`,
         modal: true, // Require dialog to be resolved
       });

@@ -791,11 +791,12 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-note-{id}",
+          classes: ["pf1", "delete-prompt", "delete-card-note"],
           window: {
             title: _loc("PF1.CardNotes.Delete.Title"),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-card-note"],
           content: `<p>${_loc("PF1.CardNotes.Delete.Confirm", { item: this.action.name })}</p><blockquote>${toDeleteNote}</blockquote>`,
           modal: true, // Require dialog to be resolved
         });
@@ -866,13 +867,14 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-conditional-{id}",
+          classes: ["pf1", "delete-prompt", "delete-conditional"],
           window: {
             title: _loc("PF1.Conditionals.Delete.Title", {
               conditional: conditional.name ?? _loc("PF1.Unknown"),
             }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${_loc("PF1.Conditionals.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });
@@ -923,13 +925,14 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-modifier-{id}",
+          classes: ["pf1", "delete-prompt", "delete-modifier"],
           window: {
             title: _loc("PF1.Conditionals.Modifiers.Delete.Title", {
               conditional: conditional.name ?? _loc("PF1.Unknown"),
             }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-change"],
           content: `<p>${_loc("PF1.Conditionals.Modifiers.Delete.Confirm", { item: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });

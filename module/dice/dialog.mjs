@@ -57,13 +57,13 @@ export async function prompt(options = {}, context = {}) {
   const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
 
   const dialogData = {
+    id: "d20roll-prompt-{id}-" + subjectIds.join("-"),
+    classes: ["pf1", "roll-prompt", ...subjectIds, ...options.classes],
     window: {
       title,
       icon: "fa-solid fa-dice-d20",
     },
-    id: "d20roll-prompt-{id}-" + subjectIds.join("-"),
     position: { width: 420 },
-    classes: ["pf1", "roll-prompt", ...subjectIds, ...options.classes],
     content,
     actions: {
       journal: _onOpenJournal,

@@ -499,6 +499,8 @@ export class VehicleSheetPF extends ActorSheetPF {
     try {
       /** @type {SaveId} */
       const saveId = await foundry.applications.api.DialogV2.wait({
+        id: "select-save-type-{id}",
+        classes: ["pf1", "select-save-type"],
         window: {
           title: _loc("PF1.Dialog.VehicleSave.Title"),
           icon: "fa-solid fa-receipt",

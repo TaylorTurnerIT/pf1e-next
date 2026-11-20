@@ -403,6 +403,8 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
     const idField = new pf1.models.fields.SlugField();
 
     const newId = await foundry.applications.api.DialogV2.prompt({
+      id: "rename-spellcasting-profile-{id}",
+      classes: ["pf1", "rename-spellcasting-profile"],
       window: {
         title: _loc("PF1.Application.SpellcastingManager.RenameID.Title", { name: profile.name }),
         icon: "fa-regular fa-id-card",
@@ -483,11 +485,11 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
 
     const confirm = await foundry.applications.api.DialogV2.confirm({
       id: "delete-spellcasting-profile",
+      classes: ["pf1", "delete-prompt", "delete-spellcasting-profile"],
       window: {
         title: _loc("PF1.Application.SpellcastingManager.DeleteProfile", { name: `${profile.name} [${profileId}]` }),
         icon: "fa-solid fa-trash",
       },
-      classes: ["pf1", "delete-prompt", "delete-spellcasting-profile"],
       content: content.join("\n"),
       modal: true, // Prevent other interactions until this dialog is resolved,
     });

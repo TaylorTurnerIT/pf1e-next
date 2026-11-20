@@ -275,11 +275,12 @@ export class ActionItemSheetPF extends ItemSheetPF {
     const confirmed = effectiveSkipDialog
       ? true
       : await foundry.applications.api.DialogV2.confirm({
+          id: "delete-action-{id}",
+          classes: ["pf1", "delete-prompt", "delete-action"],
           window: {
             title: _loc("PF1.Delete.Action.Title", { name: action.name }),
             icon: "fa-solid fa-trash",
           },
-          classes: ["pf1", "delete-prompt", "delete-action"],
           content: `<p>${_loc("PF1.Delete.Action.Confirm", { name: this.item.name })}</p>`,
           modal: true, // Require dialog to be resolved
         });

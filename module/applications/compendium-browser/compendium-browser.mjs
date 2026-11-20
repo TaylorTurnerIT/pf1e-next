@@ -1312,6 +1312,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
 
     if (someLocked) {
       unlock = await foundry.applications.api.DialogV2.confirm({
+        id: "regenerate-compendium-cache-{id}",
+        classes: ["pf1", "regenerate-compendium-cache"],
         window: {
           title: "PF1.CompendiumBrowser.Cache.LockedTitle",
           icon: "fa-solid fa-lock",

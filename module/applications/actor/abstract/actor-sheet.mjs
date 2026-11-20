@@ -2779,11 +2779,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       );
 
       const confirm = await foundry.applications.api.DialogV2.confirm({
+        id: "delete-item-{id}",
+        classes: ["pf1", "delete-prompt", "delete-item"],
         window: {
           title: _loc("PF1.Delete.Item.Title", { name: item.name }),
           icon: "fa-solid fa-trash",
         },
-        classes: ["pf1", "delete-prompt", "delete-item"],
         content: msg,
         modal: true, // Require dialog to be resolved
       });
@@ -3445,6 +3446,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    */
   static async _onMigrate(event, target) {
     const result = await foundry.applications.api.DialogV2.prompt({
+      id: "migrate-actor-{id}",
+      classes: ["pf1", "migration-prompt"],
       window: {
         title: `${_loc("PF1.Migration.Verb")}: ${this.actor.name}`,
         icon: "fa-solid fa-screwdriver-wrench",
@@ -3452,7 +3455,6 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       position: {
         width: 360,
       },
-      classes: ["pf1", "migration-prompt"],
       content: await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dialogs/migration-prompt.hbs"),
       ok: {
         callback: (event, button, app) => {
@@ -3649,11 +3651,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       }
 
       dialogResult = await foundry.applications.api.DialogV2.wait({
+        id: "replace-item-{id}",
+        classes: ["pf1", "replace-prompt"],
         window: {
           title: "PF1.Dialog.ReplaceItem.Title",
           icon: "fa-solid fa-arrows-rotate",
         },
-        classes: ["pf1", "replace-prompt"],
         content,
         modal: true, // Prevent other interactions until this dialog is resolved,
         buttons,

@@ -187,6 +187,8 @@ export class ContentSourceEditor extends HandlebarsApplicationMixin(DocumentShee
       = src.title || pf1.registry.sources.get(src.id)?.name || _loc("PF1.ContentSource.NewEntry");
 
     const confirm = await foundry.applications.api.DialogV2.confirm({
+      id: "delete-source-{id}",
+      classes: ["pf1", "delete-prompt", "delete-source"],
       window: {
         title: _loc("PF1.ContentSource.DelTitle", { entry: name }),
         icon: "fa-solid fa-trash",
