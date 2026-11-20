@@ -407,8 +407,8 @@ class SquareGridHighlight extends GridHighlight {
     if (isFeet) {
       // Add range increments
       const ftDistance = pf1.utils.convertDistance(r)[0];
-      const maxSquareRange = Math.min(
-        this.userLimit, // arbitrary limit to enhance performance on large canvases
+      const maxFtRange = Math.min(
+        this.userLimit * 5, // arbitrary limit to enhance performance on large canvases
         Math.max(
           canvas.dimensions.width / canvas.dimensions.distancePixels,
           canvas.dimensions.height / canvas.dimensions.distancePixels,
@@ -416,7 +416,7 @@ class SquareGridHighlight extends GridHighlight {
       );
       const rangeIncrements = this._range.maxIncrements;
       for (let a = 1; a < rangeIncrements; a++) {
-        if ((a + 1) * ftDistance <= maxSquareRange) {
+        if ((a + 1) * ftDistance <= maxFtRange) {
           const range = (a + 1) * r;
           const minRange = a * r;
           squares.extra.push(this.#getReachSquares(range, minRange, this.useReachRule));
@@ -597,7 +597,7 @@ class HexGridHighlight extends GridHighlight {
     if (isFeet) {
       const ftDistance = pf1.utils.convertDistance(r)[0];
       const maxHexRange = Math.min(
-        this.userLimit,
+        this.userLimit * 5,
         Math.max(
           canvas.dimensions.width / canvas.dimensions.distancePixels,
           canvas.dimensions.height / canvas.dimensions.distancePixels,
