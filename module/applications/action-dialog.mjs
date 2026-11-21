@@ -429,7 +429,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @param {object} options
    */
   _prepareMainContext(context, options) {
-    context.attackChoices = Object.fromEntries(this.attacks.map((atk, idx) => [idx, atk.label]));
+    context.attackChoices = [];
+    let index = 0;
+    for (const atk of this.attacks) {
+      if (atk.type == "manyshot") continue;
+      context.attackChoices.push({ value: index++, label: atk.label });
+    }
 
     context.touchToggle = this.action.touch === true || this.item.subType === "firearm" || this.item.system.weaponGroups?.standard?.has("firearms");
 
@@ -763,12 +768,13 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * Dim extra attacks when hovering single attack button
    */
   _visualizeExtraAttacks() {
-    const html = this.window.content;
-    const attacksEl = html.querySelector(".attacks");
+    const attacksEl = this.window.content.querySelector(".attacks");
+    const skipStart = this.shared.config.skipAttacks;
+
     for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
       const index = parseInt(el.dataset.index);
-
-      el.classList.toggle("disabled", index !== this.shared.config.skipAttacks);
+      const isManyshot = el.dataset.type === "manyshot";
+      el.classList.toggle("disabled", index !== skipStart || isManyshot);
     }
   }
 
@@ -778,14 +784,13 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * Undim extra attacks when single attack button hover ends
    */
   _resetExtraAttackVisualization() {
-    const html = this.window.content;
-    const attacksEl = html.querySelector(".attacks");
+    const attacksEl = this.window.content.querySelector(".attacks");
+
+    const skipStart = this.shared.config.skipAttacks;
     for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
       const index = parseInt(el.dataset.index);
 
-      if (index > this.shared.config.skipAttacks) {
-        el.classList.remove("disabled");
-      }
+      el.classList.toggle("disabled", index < skipStart);
     }
   }
 
@@ -1080,9 +1085,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   refreshSkipped() {
-    for (const [idx, atk] of this.attacks.entries()) {
-      atk.skipped = idx < this.shared.config.skipAttacks;
-    }
+    this.actionUse._refreshSkipped();
   }
 
   initAttacks() {

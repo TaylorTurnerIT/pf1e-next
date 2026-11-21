@@ -148,9 +148,11 @@
       {{/if}}
     </div>
     {{#each attacks}}
-    <div class="attack {{#if skipped}}disabled{{/if}}" data-index="{{@index}}">
+    <div class="attack {{#if skipped}}disabled{{/if}}" data-index="{{index}}" data-type="{{type}}">
       <label class="name">{{label}}</label>
-      <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">{{numberFormat bonus sign=true}}</label>
+      <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">
+        {{#if hasAttack}}{{numberFormat bonus sign=true}}{{else}}–{{/if}}
+      </label>
       {{#if @root.usesAmmo}}
         <button type="button" class="ammo flexrow ammo-select" style="anchor-name: --anchor-{{@root.id}}-attack-{{@index}}"
           {{#if skipped}}disabled{{else}}data-action="openAmmoSelect" popovertarget="{{@root.id}}-{{@index}}-ammo-select"{{/if}}>

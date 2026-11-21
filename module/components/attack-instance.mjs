@@ -49,6 +49,8 @@ export class AttackInstance {
   /** @type {pf1.components.ChatAttack | null} */
   chatAttack = null;
 
+  index = null;
+
   /**
    * Roll data overrides specific to this attack
    *
@@ -164,5 +166,9 @@ export class AttackInstance {
       },
     );
     return this.bonus;
+  }
+
+  get hasAttack() {
+    return this.type !== "manyshot";
   }
 }

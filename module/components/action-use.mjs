@@ -619,9 +619,27 @@ export class ActionUse {
       }
     }
 
+    let index = 0;
+    for (const atk of allAttacks) {
+      atk.index = index;
+      if (atk.type !== "manyshot") index++;
+    }
+
     this.shared.attacks = allAttacks;
 
     return allAttacks;
+  }
+
+  _refreshSkipped() {
+    let index = 0;
+    for (const atk of this.shared.attacks) {
+      if (atk.type === "manyshot")
+        atk.index = index - 1;
+      else
+        atk.index = index++;
+
+      atk.skipped = atk.index < this.shared.config.skipAttacks;
+    }
   }
 
   async autoSelectAmmo() {
@@ -2338,6 +2356,7 @@ export class ActionUse {
 
     // Apply configuration
     await this.applyConfig();
+    this._refreshSkipped();
 
     // Filter out attacks without ammo usage (out of ammo)
     if (action.ammo.type && action.ammo?.cost > 0) {
@@ -2354,12 +2373,12 @@ export class ActionUse {
     }
 
     // Limit attacks to 1 if not full rounding
-    const atkSkips = shared.config.skipAttacks;
+    const atkSkipStart = shared.attacks.findIndex((atk) => atk.index === shared.config.skipAttacks);
     if (!shared.fullAttack) {
-      shared.attacks = shared.attacks.slice(atkSkips, atkSkips + 1);
+      shared.attacks = shared.attacks.slice(atkSkipStart, atkSkipStart + 1);
     }
-    else if (atkSkips > 0) {
-      shared.attacks = shared.attacks.slice(atkSkips);
+    else if (atkSkipStart > 0) {
+      shared.attacks = shared.attacks.slice(atkSkipStart);
 
       // Remove the manyshot label if we've skipped the first attack
       if (shared.manyshot && shared.attacks.every((atk) => atk.type !== "manyshot")) {
