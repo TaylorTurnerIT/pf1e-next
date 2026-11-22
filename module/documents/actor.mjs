@@ -570,7 +570,7 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    this.system._prepareChangeFlags();
+    this.system._prepareChangeFlags?.();
   }
 
   /**
