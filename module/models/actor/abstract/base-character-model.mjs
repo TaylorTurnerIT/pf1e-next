@@ -2195,22 +2195,18 @@ export class BaseCharacterModel extends BaseActorModel {
     );
 
     // Add age modifiers to attributes
-    const ageCategories = Object.values(pf1.config.ageCategories);
     for (const key of Object.keys(pf1.config.abilities)) {
-      const ageCategoryIdentifier = pf1.config.physicalAbilityScores.has(key) ? "physical" : "mental";
-      const lookupStatement
-        = `lookup(@ageCategory.${ageCategoryIdentifier} + 1, 0, `
-          + ageCategories.map((c) => c.modifiers[key]).join(", ")
-          + ")";
-      changes.push(
-        new pf1.models.components.MetaChange({
-          formula: `ifelse(gt(@abilities.${key}.base + ${lookupStatement}, 0), ${lookupStatement}, -@abilities.${key}.base + 1)`,
-          target: key,
-          type: "untyped",
-          flavor: _loc("PF1.Age"),
-          priority: 0,
-        }),
-      );
+      const ch = new pf1.models.components.MetaChange({
+        formula: pf1.utils.factory.getAgeFormula(key),
+        target: key,
+        type: "untyped",
+        flavor: _loc("PF1.Age"),
+        priority: 0,
+      });
+      ch.constraints = {
+        min: 1,
+      };
+      changes.push(ch);
     }
 
     // Negative level to hit points and init
