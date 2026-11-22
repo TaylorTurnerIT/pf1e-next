@@ -862,6 +862,20 @@ export class BaseCharacterModel extends BaseActorModel {
       },
     });
 
+    Object.defineProperty(this.attributes, "speed", {
+      get: () => {
+        foundry.utils.logCompatibilityWarning('"system.attributes.speed" is deprecated in favor of "system.movement"', {
+          since: "PF1 v12",
+          until: "PF1 v13",
+          once: true,
+        });
+
+        return this.movement;
+      },
+      enumerable: false,
+      configurable: false,
+    });
+
     Object.defineProperty(this.details, "carryCapacity", {
       get: () => {
         foundry.utils.logCompatibilityWarning('"details.carryCapacity" is deprecated in favor of "carryCapacity"', {
