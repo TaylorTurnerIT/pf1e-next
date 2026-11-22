@@ -1092,8 +1092,9 @@
         },
         "Options": {
           "SkipDialog": "Saltar diálogo",
-          "AnyActor": "Genérico (cualquier actor)",
-          "SelectedTokens": "Todos los seleccionados"
+          "AnyActor": "Seleccionado o configurado",
+          "SelectedTokens": "Todos las fichas (tokens) seleccionadas",
+          "OriginActor": "Origen"
         },
         "Title": "Asistente de macros",
         "ActionName": "{item} ({action})",
@@ -2997,7 +2998,7 @@
           "Title": "Botones de tiradas"
         },
         "OtherCommonButtons": {
-          "Content": "Presta atención también a los siguientes botones, ya que todos comparten la misma funcionalidad en los <em>artículos</em> (raza, clase, arma, dote, habilidad de clase...) en toda la hoja de personaje. Si no eres DJ no podrás ver estos iconos en <strong>esta hoja de personaje en concreto</strong>.<br/><ul class='pf1-tour'><li><i class='fa-solid fa-folder-plus'></i> Busca un <em>artículo</em> en el <code>CompendiumBrowser</code>. </li><li><i class='fa-olids fa-edit'></i> Editar un <em>artículo</em>.</li><li><i class='fa-solid fa-trash'></i> Eliminar un <em>artículo</em>. </li><li><i class='fa-solid fa-copy'></i> Clonar el <em>artículo</em>.</li><li><i class='fa-solid fa-plus'></i> Añadir un <em>artículo</em> desde cero.</li></ul>",
+          "Content": "Presta atención también a los siguientes botones, ya que todos comparten la misma funcionalidad en los <em>artículos</em> (raza, clase, arma, dote, habilidad de clase...) en toda la hoja de personaje. Si no eres DJ no podrás ver estos iconos en <strong>esta hoja de personaje en concreto</strong>.<br/><ul class='pf1-tour'><li><i class='fa-solid fa-search'></i> Busca un <em>artículo</em> en el <code>CompendiumBrowser</code>. </li><li><i class='fa-olids fa-edit'></i> Editar un <em>artículo</em>.</li><li><i class='fa-solid fa-trash'></i> Eliminar un <em>artículo</em>. </li><li><i class='fa-solid fa-copy'></i> Clonar el <em>artículo</em>.</li><li><i class='fa-solid fa-plus'></i> Añadir un <em>artículo</em> desde cero.</li></ul>",
           "Title": "Otros botones comunes"
         },
         "HdCrAndExperience": {
@@ -3044,7 +3045,7 @@
         },
         "Race": {
           "Title": "Raza",
-          "Content": "Aquí se muestra la raza.<br/>Cuando el actor aún no tenga una raza, podrás seleccionar una del <code>CompendiumBrowser</code> haciendo clic en <i class='fa-solid fa-folder-plus'></i> o crear una personalizada haciendo clic en <i class='fa-solid fa-plus'></i>. <br/><br/>Además, puedes editar la raza y añadir las partes que falten (como el +2 de Humano a cualquier puntuación de característica) haciendo clic en <i class='fa-solid fa-edit'></i> o eliminarla haciendo clic en <i class='fa-solid fa-trash'></i>."
+          "Content": "Aquí se muestra la raza.<br/>Cuando el actor aún no tenga una raza, podrás seleccionar una del <code>CompendiumBrowser</code> haciendo clic en <i class='fa-solid fa-search'></i> o crear una personalizada haciendo clic en <i class='fa-solid fa-plus'></i>. <br/><br/>Además, puedes editar la raza y añadir las partes que falten (como el +2 de Humano a cualquier puntuación de característica) haciendo clic en <i class='fa-solid fa-edit'></i> o eliminarla haciendo clic en <i class='fa-solid fa-trash'></i>."
         },
         "HitPointsAndSpeed": {
           "Title": "Puntos de golpe y velocidad",
@@ -3056,7 +3057,7 @@
         },
         "Classes": {
           "Title": "Clases",
-          "Content": "Al igual que con la raza, puedes hacer clic en <i class='fa-solid fa-folder-plus'></i> para añadir una clase desde el <code>CompendiumBrowser</code>, hacer clic en <i class='fa-solid fa-edit'></i> para editar la clase o eliminarla haciendo clic en <i class='fa-solid fa-trash'></i>. <br/><br/>Cada vez que se añada una clase o se suba de nivel una clase existente, aparecerá un cuadro de diálogo del Asistente para subir de nivel que te ayudará a configurar los cambios.<br/><br/>Además, puedes clonar una clase existente haciendo clic en <i class='fa-solid fa-copy'></i>."
+          "Content": "Al igual que con la raza, puedes hacer clic en <i class='fa-solid fa-search'></i> para añadir una clase desde el <code>CompendiumBrowser</code>, hacer clic en <i class='fa-solid fa-edit'></i> para editar la clase o eliminarla haciendo clic en <i class='fa-solid fa-trash'></i>. <br/><br/>Cada vez que se añada una clase o se suba de nivel una clase existente, aparecerá un cuadro de diálogo del Asistente para subir de nivel que te ayudará a configurar los cambios.<br/><br/>Además, puedes clonar una clase existente haciendo clic en <i class='fa-solid fa-copy'></i>."
         },
         "AttributesTab": {
           "Title": "Pestaña de atributos",
@@ -3084,7 +3085,7 @@
         },
         "InventoryTab": {
           "Title": "Pestaña de inventario",
-          "Content": "Aquí podrás ver todos los objetos que tienes en tu inventario.<br/>Al igual que en la <em>pestaña de combate</em> las entradas están agrupadas por tipo.<br/><br/>Puedes añadir objetos desde el <em>Compendium Browser</em> haciendo clic en <i class='fa-solid fa-folder-plus'></i>. <br/>También tienes las opciones <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>."
+          "Content": "Aquí podrás ver todos los objetos que tienes en tu inventario.<br/>Al igual que en la <em>pestaña de combate</em> las entradas están agrupadas por tipo.<br/><br/>Puedes añadir objetos desde el <em>Compendium Browser</em> haciendo clic en <i class='fa-solid fa-search'></i>. <br/>También tienes las opciones <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>."
         },
         "ItemsDetails": {
           "Title": "Detalles y opciones del artículo",
@@ -3092,7 +3093,7 @@
         },
         "FeaturesTab": {
           "Title": "Pestaña de dotes y habilidades de clase",
-          "Content": "Todo lo relacionado con dotes o habilidades otorgadas por clase, dado de raza u otros efectos se puede encontrar aquí. <br/><br/>Como antes, encontrarás el filtro en la parte superior, así como las opciones <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>.<br/><br/>También puedes pasar el ratón por los iconos para obtener información."
+          "Content": "Todo lo relacionado con dotes o habilidades otorgadas por clase, dado de raza u otros efectos se puede encontrar aquí. <br/><br/>Como antes, encontrarás el filtro en la parte superior, así como las opciones <i class='fa-solid fa-search'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>.<br/><br/>También puedes pasar el ratón por los iconos para obtener información."
         },
         "Charges": {
           "Title": "Cargas",
@@ -3108,7 +3109,7 @@
         },
         "BuffsTab": {
           "Title": "Pestaña potenciadores (buffs) y estados",
-          "Content": "Todos los estados y potenciadores se pueden encontrar aquí.<br/>Una vez añadido un potenciador verás las opciones <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>. También puedes crear uno con las opciones <i class='fa-solid fa-folder-plus'></i> y <i class='fa-solid fa-plus'></i>.<br/><br/>La mayoría de los estados de Pathfinder 1e se muestran arriba, si no puedes buscarlas en el <em>Compendium Browser</em>."
+          "Content": "Todos los estados y potenciadores se pueden encontrar aquí.<br/>Una vez añadido un potenciador verás las opciones <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>. También puedes crear uno con las opciones <i class='fa-solid fa-search'></i> y <i class='fa-solid fa-plus'></i>.<br/><br/>La mayoría de los estados de Pathfinder 1e se muestran arriba, si no puedes buscarlas en el <em>Compendium Browser</em>."
         },
         "ConditionDuration": {
           "Title": "Duración del estado",
@@ -3116,7 +3117,7 @@
         },
         "SpellsTab": {
           "Title": "Pestaña de conjuros",
-          "Content": "Si tu clase es un lanzador o has configurado Aptitudes sortílegas se mostrarán aquí.<br/>Como es habitual puedes encontrar las opciones <i class='fa-solid fa-folder-plus'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>."
+          "Content": "Si tu clase es un lanzador o has configurado Aptitudes sortílegas se mostrarán aquí.<br/>Como es habitual puedes encontrar las opciones <i class='fa-solid fa-search'></i>, <i class='fa-solid fa-plus'></i>, <i class='fa-solid fa-edit'></i>, <i class='fa-solid fa-trash'></i> y <i class='fa-solid fa-copy'></i>."
         },
         "SpellbooksTab": {
           "Title": "Libros de Conjuros",
@@ -5077,6 +5078,18 @@
       "Delete": {
         "Title": "¿Borrar Efectivo Activo (AE): {name}?",
         "Prompt": "¿Estás seguro de querer borrar este Efecto de {item}?"
+      }
+    },
+    "MODELS": {
+      "Item": {
+        "container": {
+          "FIELDS": {
+            "quickAccess": {
+              "label": "Acceso rápido",
+              "hint": "Los contenidos son accesibles con una Acción gratuita."
+            }
+          }
+        }
       }
     }
   },
