@@ -440,7 +440,7 @@ export class ActorPF extends foundry.documents.Actor {
     const changes = [];
 
     // From Actor model
-    this.system._prepareChanges(changes);
+    this.system._prepareChanges?.(changes);
 
     // From embedded items
     for (const item of this.items) {
