@@ -2,6 +2,8 @@ export {};
 
 declare module "./token.mjs" {
   interface TokenDocumentPF {
+    constructor: typeof TokenDocumentPF;
+
     /**
      * @hidden
      * @category Foundry API
