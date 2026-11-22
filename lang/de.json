@@ -92,7 +92,8 @@
       "Haunt": "Spukerscheinung",
       "Trap": "Falle",
       "Vehicle": "Fahrzeug",
-      "TextPage": "Textseite (PF1)"
+      "TextPage": "Textseite (PF1)",
+      "Journal": "Journal (PF1)"
     },
     "LevelUp": {
       "Add": "Hinzufügen {class}",
@@ -922,7 +923,12 @@
       "Browse": "Stöbern",
       "Cache": {
         "LockedTitle": "Gesperrte Kompendien",
-        "LockedPrompt": "Einige Kompendium-Pakete sind gesperrt. Sollen sie automatischen entsperrt werden?"
+        "LockedPrompt": "Einige Kompendium-Pakete sind gesperrt. Sollen sie automatischen entsperrt werden?",
+        "Regenerate": "Cache auffrischen",
+        "Collecting": "Cache-Daten aus Kompendiumspaket(en) werden gesammelt …",
+        "Recording": "Kompendiumspaket-Cache wird gespeichert …",
+        "NoCache": "Cache-Erstellung abgebrochen, keine Daten zum Speichern vorhanden.",
+        "Complete": "Cache-Erstellung für den -Browser abgeschlossen!"
       }
     },
     "Troubleshooter": {
@@ -1660,6 +1666,9 @@
           },
           "repeatingBolt": {
             "one": "Bolzen (Repetierarmbrust)"
+          },
+          "siege": {
+            "one": "Belagerung"
           }
         }
       }
@@ -2028,7 +2037,7 @@
       "ng": "Neutral Gut",
       "cg": "Chaotisch Gut",
       "ln": "Rechtschaffend Neutral",
-      "tn": "Neutral",
+      "tn": "Rein Neutral",
       "cn": "Chaotisch Neutral",
       "ne": "Neutral Böse",
       "ce": "Chaotisch Böse",
