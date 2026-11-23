@@ -3,6 +3,41 @@ _key: '!items!jjdfqhjenucvwfbt'
 _stats:
   coreVersion: '14.370'
   createdTime: 1789625310464
+effects:
+  - _id: xGCTxeMH6VWGrCoP
+    _key: '!items.effects!jjdfqhjenucvwfbt.xGCTxeMH6VWGrCoP'
+    _stats:
+      compendiumSource: Compendium.pf1.effects.ActiveEffect.CEd1piFEohvqwwKf
+      coreVersion: '14.370'
+      createdTime: 1795459196548
+    img: icons/sundries/lights/lantern-iron-lit-yellow.webp
+    name: Lantern Light
+    showIcon: 2
+    system:
+      changes:
+        - key: token.light.dim
+          type: upgrade
+          value: 30
+        - key: token.light.bright
+          type: upgrade
+          value: 15
+        - key: token.light.color
+          type: override
+          value: '#fcba03'
+        - key: token.light.alpha
+          type: override
+          value: 0.3
+        - key: token.light.animation.type
+          type: override
+          value: flame
+        - key: token.light.animation.speed
+          type: override
+          value: 2
+        - key: token.light.animation.intensity
+          type: override
+          value: 1
+    transfer: true
+    type: base
 folder: BzkdxtDgGZ96mdwR
 img: icons/sundries/lights/candle-lit-yellow.webp
 name: Lamp
@@ -24,7 +59,7 @@ system:
       activation:
         type: special
         unchained:
-          type: nonaction
+          type: special
       duration:
         units: hour
         value: '6'
@@ -46,32 +81,6 @@ system:
     base: 1
     unit: sp
   quantity: 1
-  scriptCalls:
-    OBGErU00u14dxK9C:
-      _id: 0BYGlX6CLII8GjkN
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn on light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "ignite") return;
-
-        fromUuid("Compendium.pf1.macros.Macro.Pa1s9GAbnGhj4z2A")
-          .then(lm => lm.execute({ token, range: 30 }));
-    vZoNVe4DH9wCZ7dz:
-      _id: 7iHUMxQjuvSm3tPW
-      category: use
-      hidden: false
-      img: icons/svg/dice-target.svg
-      name: Turn off light
-      value: |-
-        if (!token) return;
-        if (action.tag !== "extinguish") return;
-
-        // Lights off as it comes from Foundry default
-        const light = new foundry.data.LightData().toObject();
-        token.document.update({ light });
   sources:
     - id: PZO1110
       pages: 156, 158
