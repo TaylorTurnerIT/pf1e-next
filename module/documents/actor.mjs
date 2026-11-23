@@ -2996,8 +2996,6 @@ export class ActorPF extends foundry.documents.Actor {
       { parent: this },
     );
 
-    atk._prepareTemporary();
-
     return atk.use(options);
   }
 

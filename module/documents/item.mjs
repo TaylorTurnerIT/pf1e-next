@@ -941,7 +941,7 @@ export class ItemPF extends foundry.documents.Item {
 
     // Prepare dependent data only if there's no actor or actor initialization has happened.
     // These are normally called by the actor data prep
-    if (!this.actor) {
+    if (!this.actor || !this.id) {
       this._prepareDependentData();
       this._finalizeData();
     }
@@ -951,6 +951,8 @@ export class ItemPF extends foundry.documents.Item {
    * Prepare temporary item
    *
    * Required to properly prepare an item that is attached to an actor but not part of the actual document.
+   *
+   * Needed only for temporary items that have a fake ID.
    *
    * @experimental
    */
