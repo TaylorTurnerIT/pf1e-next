@@ -54,7 +54,7 @@ system:
       hidden: false
       img: icons/svg/dice-target.svg
       name: Intimidate
-      value: actor.rollSkill("int", {skipDialog:true});
+      value: actor.rollSkill("intimidate", {skipDialog:true});
   sources:
     - id: PZO9491
       pages: '8'

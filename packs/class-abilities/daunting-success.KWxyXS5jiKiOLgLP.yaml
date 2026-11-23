@@ -41,7 +41,7 @@ system:
       category: postUse
       hidden: false
       name: Intimidate Check
-      value: actor.rollSkill("int", { skipDialog:true, action:"demoralize" });
+      value: actor.rollSkill("intimidate", { skipDialog:true, action:"demoralize" });
   sources:
     - id: PZO9447
       pages: '7'

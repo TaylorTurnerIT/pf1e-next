@@ -39,7 +39,7 @@ system:
       category: postUse
       hidden: false
       name: Feint
-      value: 'await actor.rollSkill("blf", { skipDialog: true, action: "feint" });'
+      value: 'await actor.rollSkill("bluff", { skipDialog: true, action: "feint" });'
   sources:
     - id: PZO1131
       pages: '117'

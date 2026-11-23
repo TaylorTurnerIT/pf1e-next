@@ -48,8 +48,7 @@ system:
       name: Add Temporary Hit Points
       value: |-
         if (state) {
-          const tempHP = item.level
-          actor.addTempHP(tempHP);
+          actor.addTempHP(item.system.level);
         }
   sources:
     - id: PZO1110

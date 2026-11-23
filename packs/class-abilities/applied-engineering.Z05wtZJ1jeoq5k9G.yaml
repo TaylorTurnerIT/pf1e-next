@@ -37,7 +37,7 @@ system:
       category: postUse
       hidden: false
       name: Engineering check
-      value: actor.rollSkill("ken", { skipDialog:true });
+      value: actor.rollSkill("knowledge.engineering", { skipDialog:true });
   sources:
     - id: PZO9451
       pages: '15'

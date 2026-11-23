@@ -35,7 +35,7 @@ system:
       category: postUse
       hidden: false
       name: Use
-      value: actor.rollSkill("blf", { skipDialog:true });
+      value: actor.rollSkill("bluff", { skipDialog:true });
   sources:
     - id: PZO1134
       pages: '87'

@@ -52,7 +52,7 @@ system:
       name: Use
       value: |-
         const target = game.user.targets.first();
-        const healMsg = await actor.rollSkill("hea");
+        const healMsg = await actor.rollSkill("heal");
         const check = healMsg.rolls[0].total;
 
         if (check >= 15) {

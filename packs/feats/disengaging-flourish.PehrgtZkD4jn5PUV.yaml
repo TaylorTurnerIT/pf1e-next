@@ -40,7 +40,7 @@ system:
       category: postUse
       hidden: false
       name: Bluff
-      value: 'await actor.rollSkill("blf", { skipDialog: true });'
+      value: 'await actor.rollSkill("bluff", { skipDialog: true });'
   sources:
     - id: PZO1118
       pages: '96'

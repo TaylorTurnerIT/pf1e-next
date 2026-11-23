@@ -39,7 +39,7 @@ system:
       hidden: false
       name: Use
       value: >-
-        await actor.rollSkill("int", { skipDialog: true, action: "demoralize"
+        await actor.rollSkill("intimidate", { skipDialog: true, action: "demoralize"
         });
   sources:
     - id: PZO1118

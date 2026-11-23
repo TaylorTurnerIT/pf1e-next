@@ -56,7 +56,7 @@ system:
         const dc = 15;
 
         /** The skill to use for the check */
-        const skill = "hea";
+        const skill = "heal";
 
         /**
          * A function returning the formula to be used for the heal

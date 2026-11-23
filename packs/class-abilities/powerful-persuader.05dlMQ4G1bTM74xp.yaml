@@ -45,9 +45,9 @@ system:
       name: Roll twice keep highest
       value: |-
         if (action.tag === "diplomacy") {
-        actor.rollSkill("dip", {dice: "2d20kh"});
+        actor.rollSkill("diplomacy", {dice: "2d20kh"});
         } else if (action.tag === "intimidate") {
-        actor.rollSkill("int", {dice: "2d20kh"});
+        actor.rollSkill("intimidate", {dice: "2d20kh"});
         }
   sources:
     - id: PZO1115
