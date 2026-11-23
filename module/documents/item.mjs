@@ -948,6 +948,18 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
+   * Prepare temporary item
+   *
+   * Required to properly prepare an item that is attached to an actor but not part of the actual document.
+   *
+   * @experimental
+   */
+  _prepareTemporary() {
+    this._prepareDependentData();
+    this._finalizeData();
+  }
+
+  /**
    * @override
    * @hidden
    */
