@@ -638,22 +638,17 @@ export class VehicleSheetPF extends ActorSheetPF {
     const driver = fromUuidSync(driverId);
     if (!driver) return {};
 
-    const rollData = driver.getRollData();
-    let driverBonus = driver.getSkillInfo(skillId)?.mod;
-    driverBonus ??= rollData.abilities.wis.mod;
-
     const skills = {};
-    for (const skillId of driver.allSkills) {
-      const skill = driver.getSkillInfo(skillId);
-      skills[skillId] = skill.fullName;
+    for (const [sklId, skill] of driver.skills.entries()) {
+      skills[sklId] = skill.system.fullName;
     }
 
     return {
       name: driver.name,
       img: driver.img,
       uuid: driver.uuid,
-      skills: skills,
-      skillBonus: driverBonus,
+      skills,
+      skillBonus: driver.skills.get(skillId)?.system.mod ?? driver.system.abilities?.wis?.mod ?? 0,
     };
   }
 
