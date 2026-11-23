@@ -141,7 +141,7 @@
         {{#if driver.uuid}}
           <img src="{{driver.img}}" title="{{driver.name}}">
           <h3>{{driver.name}}</h3>
-          {{#if  @root.edit}}
+          {{#if  @root.editable}}
           <div class="controls">
             <a class="edit" data-action="editDriver" data-actor-uuid="{{driver.uuid}}">
               <i class="fa-solid fa-edit fa-fw" inert></i>
@@ -152,7 +152,7 @@
           </div>
           {{/if}}
         {{else}}
-          {{#if @root.edit}}
+          {{#if @root.editable}}
             <button class="select-driver" type="button" data-action="selectDriver">{{localize "PF1.Vehicles.SelectDriver"}}</button>
           {{else}}
             <p>{{localize "PF1.Vehicles.WarnNoDriver"}}</p>
@@ -164,7 +164,7 @@
           {{localize "PF1.Vehicles.DriverSkill"}}
           <span class="skill-mod">({{numberFormat driver.skillBonus decimals=0 sign=true}})</span>
         </label>
-        <select name="system.driver.skill" {{disabled (not @root.edit)}}>
+        <select name="system.driver.skill">
           {{selectOptions driver.skills selected=system.driver.skill blank="PF1.AbilityScores.wis.Label" localize=true}}
         </select>
       </div>
