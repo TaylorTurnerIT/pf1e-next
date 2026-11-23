@@ -2824,6 +2824,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         title: "PF1.GiveItem",
       },
       actors: targets,
+      empty: false,
     });
 
     if (!recipient) return; // No actor chosen
