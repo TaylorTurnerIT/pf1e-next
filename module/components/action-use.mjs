@@ -101,6 +101,7 @@ export class ActionUse {
       rangePenalty: useOptions.rangePenalty,
       rangeIncrement: useOptions.rangeIncrement,
       rangeIncrementPenalty: useOptions.rangeIncrementPenalty,
+      pointBlankShot: useOptions.pointBlankShot,
       areaTemplate: useOptions.areaTemplate,
     };
 
@@ -376,6 +377,53 @@ export class ActionUse {
    */
   async promptUse() {
     return pf1.applications.ActionDialog.wait(this);
+  }
+
+  /**
+   * Set the range values based on the first target.
+   *
+   * @internal
+   */
+  prepareRange() {
+    const targets = game.user.targets;
+    const token = this.shared.token?.object;
+
+    if (!targets.size || !token) return;
+
+    const tokenPos = token.getOccupiedCells();
+
+    const targetDistances = targets.map((target) => {
+      const targetPos = target.getOccupiedCells();
+
+      // Find the shortest path between the token and the target
+      let targetDistance = 0;
+      for (const sPos of tokenPos) {
+        for (const tPos of targetPos) {
+          const distance = canvas.grid.measurePath([sPos, tPos]).distance;
+
+          if (distance < targetDistance || targetDistance === 0) targetDistance = distance;
+          if (targetDistance <= 0) return targetDistance;
+        }
+      }
+
+      return targetDistance;
+    });
+
+    const tokenTargetDistance = Math.min(...targetDistances);
+
+    // Disable PBS if target is too far away
+    if (tokenTargetDistance > 30 && this.shared.overrides.pointBlankShot === undefined) {
+      this.shared.config.pointBlankShot = false;
+    }
+
+    const maxIncrement = this.action.range.maxIncrements;
+    if (this.shared.overrides.rangeIncrement === undefined && maxIncrement > 1) {
+      const increment = this.action.getRange({ type: "single", rollData: this.shared.rollData });
+      if (increment > 0) {
+        const rangeIncrement = Math.min(Math.ceil(tokenTargetDistance / increment), maxIncrement);
+        this.shared.config.rangeIncrement = rangeIncrement;
+      }
+    }
   }
 
   /**
@@ -2330,6 +2378,9 @@ export class ActionUse {
     shared.targetSpacing
       = shared.config.targetSpacing ?? RollPF.safeRollSync(action.targets.spacing || "0", this.rollData).total;
     shared.maxTargets = RollPF.safeRollSync(action.targets?.limit || "0", this.rollData).total;
+
+    // Prepare target-dependent context
+    this.prepareRange();
 
     // let modules modify the ActionUse before attacks are rolled
     pf1.utils.internal.callOldHook("pf1CreateActionUse", "pf1.action.init", false, this);

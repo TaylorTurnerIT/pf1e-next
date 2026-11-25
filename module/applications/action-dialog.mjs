@@ -148,35 +148,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const action = this.action;
     const shared = this.shared;
 
-    /**
-     * Distance between the token and the first target in the measure unit.
-     *
-     * @type {number | undefined}
-     */
-    let tokenTargetDistance;
-    const target = game.user.targets.first();
-
-    if (target) {
-      const targetPos = target.getOccupiedCells();
-      const tokenPos = this.shared.token.object.getOccupiedCells();
-
-      // Find the shortest path between the token and the target
-      tokenTargetDistance = 0;
-      for (const sPos of tokenPos) {
-        for (const tPos of targetPos) {
-          const d = canvas.grid.measurePath([sPos, tPos]).distance;
-
-          if (d < tokenTargetDistance || tokenTargetDistance === 0) tokenTargetDistance = d;
-          if (tokenTargetDistance < 0) break;
-        }
-      }
-
-      // Disable PBS if target is too far away
-      if (tokenTargetDistance > 30) {
-        this.shared.config.pointBlankShot = false;
-      }
-    }
-
     Object.defineProperties(this, {
       rollData: {
         value: shared.rollData,
@@ -216,15 +187,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const { config } = this.shared;
 
     config.damageAbilityMultiplier ??= this.damageMult;
-
-    const maxIncrement = action.range.maxIncrements;
-    if (this.shared.overrides.rangeIncrement === undefined && maxIncrement > 1 && target) {
-      const increment = action.getRange({ type: "single", rollData: shared.rollData });
-      if (increment > 0) {
-        const incr = Math.min(Math.ceil(tokenTargetDistance / increment), maxIncrement);
-        this.shared.config.rangeIncrement = incr;
-      }
-    }
 
     for (const conditional of action.conditionals) {
       this.conditionals[conditional.id] = {
