@@ -106,11 +106,13 @@ export class ActionUse {
    */
   _initialize() {
     // Baseline
+    // Initial state before overrides or configuration
     const baseline = {
       enhancement: this.action.enhancementBonus ?? 0,
     };
 
     // Overrides
+    // For deciding if something should get a new automatically determined value
     const { useOptions } = this.shared;
     const overrides = {
       enhancement: useOptions.enhancement,
@@ -124,6 +126,8 @@ export class ActionUse {
     const chFlags = this.actor?.changeFlags ?? new Set();
 
     // Initialize flags from use options and change flags
+    // General configuration
+    // Some of these have no explicit effect if dialog is not skipped (e.g. full attack)
     const config = {
       dice: useOptions.dice,
       // Base action
@@ -443,7 +447,6 @@ export class ActionUse {
 
     config.fullAttack ??= true;
 
-    if (config.dice?.length) this.shared.dice = config.dice;
     if (config.attackBonus) {
       this.shared.attackBonus.push(config.attackBonus);
     }
@@ -462,29 +465,20 @@ export class ActionUse {
       const label = _loc("PF1.ChangeFlags.pointBlankShot");
       this.shared.attackBonus.push(`1[${label}]`);
       this.shared.damageBonus.push(`1[${label}]`);
-      this.shared.pointBlankShot = true;
     }
 
-    if (config.flanking) {
+    if (config.flanking)
       this.shared.attackBonus.push(`2[${_loc("PF1.Flanking")}]`);
-      this.shared.flanking = true;
-    }
 
-    if (config.highGround) {
+    if (config.highGround)
       this.shared.attackBonus.push(`1[${_loc("PF1.HighGround")}]`);
-      this.shared.highGround = true;
-    }
 
-    if (config.charge) {
+    if (config.charge)
       this.shared.attackBonus.push(`2[${_loc("PF1.Charge.one")}]`);
-      this.shared.charge = true;
-    }
 
-    this.shared.fullAttack = config.fullAttack;
     rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
     // Rapid Shot
-    this.shared.rapidShot = this.shared.fullAttack && config.rapidShot;
     if (this.shared.rapidShot) {
       this.shared.attackBonus.push(`-2[${_loc("PF1.ChangeFlags.rapidShot")}]`);
     }
@@ -497,8 +491,7 @@ export class ActionUse {
     rollData.action.held = held;
 
     // Set touch
-    const touch = config.touch ?? this.action.touch;
-    this.shared.touch = touch;
+    config.touch ??= this.action.touch ?? false;
 
     // Damage multiplier
     const abilityDamageMultOverride = config.damageAbilityMultiplier;
@@ -507,7 +500,7 @@ export class ActionUse {
     }
 
     // Power Attack-likes
-    const powerAttack = config.powerAttack || config.deadlyAim || config.piranhaStrike || false;
+    const powerAttack = this.shared.powerAttack;
     if (powerAttack) {
       const pa = this.getPowerAttack();
 
@@ -524,7 +517,6 @@ export class ActionUse {
 
       // Add bonuses
       this.shared.attackBonus.push(`${pa.attack}[${paLabel}]`);
-      this.shared.powerAttack = true;
     }
     else {
       rollData.powerAttackBonus = 0;
@@ -559,12 +551,6 @@ export class ActionUse {
       this.shared.attackBonus.push(`(${attackBonus})[${_loc("PF1.NaturalAttack.Secondary")}]`);
       rollData.action.ability.damageMult = damageMult;
     }
-
-    // CL check enabled
-    this.shared.casterLevelCheck = config.clCheck;
-
-    // Concentration enabled
-    this.shared.concentrationCheck = config.concentration;
   }
 
   /**
@@ -2095,14 +2081,10 @@ export class ActionUse {
       properties.push(_loc("PF1.ChangeFlags.pointBlankShot"));
     }
 
-    // Add info for Rapid Shot
-    if (this.shared.rapidShot) properties.push(_loc("PF1.ChangeFlags.rapidShot"));
-
-    // Add info for Manyshot
-    if (this.shared.manyshot) properties.push(_loc("PF1.ChangeFlags.manyshot"));
-
-    // Add info for Haste
-    if (this.shared.haste) properties.push(_loc("PF1.ChangeFlags.haste"));
+    // Add tags for extra attacks if they're included (not just enabled)
+    if (this.haveAttackType("rapidShot")) properties.push(_loc("PF1.ChangeFlags.rapidShot"));
+    if (this.haveAttackType("manyshot")) properties.push(_loc("PF1.ChangeFlags.manyshot"));
+    if (this.haveAttackType("haste")) properties.push(_loc("PF1.ChangeFlags.haste"));
 
     // Add Armor Check Penalty's application to attack rolls info
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)
@@ -2119,6 +2101,16 @@ export class ActionUse {
       properties.push(pf1.config.woundThresholdConditions[this.shared.rollData.attributes.woundThresholds.level]);
 
     return properties;
+  }
+
+  /**
+   * Attacks includes one of given type
+   *
+   * @param {string} type
+   * @returns {boolean}
+   */
+  haveAttackType(type) {
+    return this.shared.attacks.some((a) => a.type === type);
   }
 
   /**
@@ -2518,10 +2510,6 @@ export class ActionUse {
         };
       }
     }
-
-    // make sure the shared flags are in sync with any removed attack types
-    shared.haste = shared.attacks.some((attack) => attack.type === "haste");
-    shared.manyshot = shared.attacks.some((attack) => attack.type === "manyshot");
 
     // Check attack requirements, post-dialog
     reqErr = await this.checkAttackRequirements();

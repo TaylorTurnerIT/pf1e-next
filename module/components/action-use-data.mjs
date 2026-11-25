@@ -91,22 +91,7 @@ export class ActionUseData {
     return this.messageData;
   }
 
-  /**
-   * Base Dice
-   *
-   * The base dice used for the action's attack rolls.
-   *
-   * @defaultValue Value of {@link pf1.dice.D20RollPF.STANDARD_ROLL}
-   */
-  dice;
-
   cost = null;
-  /**
-   * Whether the action is a full attack.
-   *
-   * @defaultValue `true`
-   */
-  fullAttack = true;
   /**
    * Bonus values to be added to the attack roll formula
    *
@@ -151,14 +136,6 @@ export class ActionUseData {
    * Common conditionals
    */
   conditionalPartsCommon = {};
-  /**
-   * Will caster level check be needed?
-   */
-  casterLevelCheck = false; // TODO= Move to use-options
-  /**
-   * Will concentration check be needed?
-   */
-  concentrationCheck = false; // TODO= Move to use-options
 
   /**
    * @deprecated
@@ -277,10 +254,10 @@ export class ActionUseData {
 
     this.chatMessage = chatMessage;
 
-    this.dice = useOptions.dice || pf1.dice.D20RollPF.STANDARD_ROLL;
+    this.config.dice = useOptions.dice || pf1.dice.D20RollPF.STANDARD_ROLL;
 
     this.cost = useOptions.cost ?? null;
-    this.fullAttack = useOptions.fullAttack ?? true;
+    this.config.fullAttack = useOptions.fullAttack ?? true;
 
     // Adjust held option
     if (useOptions.held) {
@@ -345,6 +322,9 @@ export class ActionUseData {
     return this.chatMessage === false;
   }
 
+  /**
+   * @deprecated - Use shared.config.messageMode instead
+   */
   get rollMode() {
     foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of config.messageMode", {
       since: "PF1 v12",
@@ -353,11 +333,85 @@ export class ActionUseData {
     return this.config.messageMode;
   }
 
+  /**
+   * @deprecated - Use shared.config.messageMode instead
+   */
   set rollMode(v) {
     foundry.utils.logCompatibilityWarning("rollMode parameter is deprecated in favor of config.messageMode", {
       since: "PF1 v12",
       until: "PF1 v13",
     });
     this.config.messageMode = Roll._mapLegacyRollMode(v);
+  }
+
+  /** @type {boolean} */
+  get fullAttack() {
+    return this.config.fullAttack;
+  }
+
+  /**
+   * @deprecated
+   */
+  set fullAttack(v) {
+    foundry.utils.logCompatibilityWarning("Setting shared.fullAttack is deprecated in favor shared.config.fullAttack", {
+      since: "PF1 v12",
+      until: "PF1 v13",
+    });
+    this.config.fullAttack = Boolean(v);
+  }
+
+  /** @type {boolean} */
+  get rapidShot() {
+    return this.config.rapidShot && this.fullAttack;
+  }
+
+  get haste() {
+    return this.config.haste ?? false;
+  }
+
+  get manyshot() {
+    return this.config.manyshot ?? false;
+  }
+
+  /** @type {boolean} */
+  get charge() {
+    return this.config.charge;
+  }
+
+  get flanking() {
+    return this.config.flanking;
+  }
+
+  get highGround() {
+    return this.config.highGround;
+  }
+
+  get pointBlankShot() {
+    return this.config.pointBlankShot;
+  }
+
+  get dice() {
+    return this.config.dice;
+  }
+
+  get touch() {
+    return this.config.touch;
+  }
+
+  /**
+   * Power Attack-like feature enabled
+   *
+   * @type {boolean}
+   */
+  get powerAttack() {
+    return this.config.powerAttack || this.config.deadlyAim || this.config.piranhaStrike || false;
+  }
+
+  get casterLevelCheck() {
+    return this.config.clCheck;
+  }
+
+  get concentrationCheck() {
+    return this.config.concentration;
   }
 }
