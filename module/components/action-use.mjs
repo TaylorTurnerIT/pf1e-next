@@ -2458,10 +2458,7 @@ export class ActionUse {
     let denied = pf1.utils.internal.callOldHook("pf1PreActionUse", "pf1.action.configure", true, this) === false;
     denied ||= Hooks.call("pf1.action.configure", this) === false;
     if (denied) {
-      await canvas.scene.deleteEmbeddedDocuments(
-        "MeasuredTemplate",
-        shared.templates.map((m) => m.id),
-      );
+      await shared.template?.delete();
       console.debug('PF1 | Action "%s (%s)" cancelled in pre-action use hook.', this.item.name, this.action.name);
       return;
     }
@@ -2470,10 +2467,7 @@ export class ActionUse {
     await this.executeScriptCalls("use");
 
     if (shared.reject) {
-      await canvas.scene.deleteEmbeddedDocuments(
-        "MeasuredTemplate",
-        shared.templates.map((m) => m.id),
-      );
+      await shared.template?.delete();
       console.debug('PF1 | Action "%s (%s)" cancelled by script call.', this.item.name, this.action.name);
       return;
     }
