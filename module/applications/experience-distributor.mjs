@@ -1,8 +1,6 @@
 import { NoAutocomplete } from "./mixins/no-autocomplete.mjs";
 import { DragDrop } from "@app/mixins/drag-drop.mjs";
 
-/** @import { ExperienceDistributorActor } from "./experience-distributor"; */
-
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -87,7 +85,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
 
     this.#combat = combat;
 
-    let combatants = combat.combatants;
+    let combatants = combat?.combatants;
     // Explicitly supplied actors
     if (actors?.length)
       combatants = actors;
@@ -352,26 +350,32 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   static getCombatantData(combatant) {
     if (combatant instanceof Actor) combatant = { actor: combatant, uuid: combatant.uuid };
 
-    const actor = combatant.actor;
+    const { actor } = combatant;
 
     const cr = actor.system.getCR?.() ?? 0;
     const xp = pf1.utils.CR.getXP(cr);
 
-    return {
+    const info = {
       id: foundry.utils.randomID(16),
       isPC: actor.type === "character" && actor.hasPlayerOwner,
       isNPC: actor.type !== "character" && !actor.hasPlayerOwner,
       actor,
       combatant,
-      defeated: combatant.defeated,
+      defeated: combatant.defeated ?? false,
       disposition: combatant.token?.disposition ?? CONST.TOKEN_DISPOSITIONS.NEUTRAL,
       dying: this._isDying(actor),
-      selected: this._shouldCombatantBeSelected(combatant) === true,
+      selected: undefined,
       cr,
       xp,
-      xpLabel: pf1.utils.i18n.numberFormat(xp),
+      get xpLabel() {
+        return pf1.utils.i18n.numberFormat(this.xp);
+      },
       uuid: actor.uuid,
     };
+
+    info.selected = this._isDefaultSelected(info) === true;
+
+    return info;
   }
 
   /* -------------------------------------------- */
@@ -379,11 +383,11 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   /**
    * Should the actor be selected by default.
    *
-   * @param {pf1.documents.CombatantPF} combatant
+   * @param {ExperienceDistributorActor} actorInfo
    * @returns {boolean}
    */
-  static _shouldCombatantBeSelected(combatant) {
-    const { actor, defeated, isPC, disposition } = combatant;
+  static _isDefaultSelected(actorInfo) {
+    const { actor, defeated, isPC, disposition } = actorInfo;
 
     if (isPC) {
       return defeated !== true;

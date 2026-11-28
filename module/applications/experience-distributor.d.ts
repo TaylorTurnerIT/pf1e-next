@@ -5,23 +5,32 @@ declare module "./experience-distributor.mjs" {
     /**
      * Internal ID
      */
-    id: string;
+    readonly id: string;
 
     /**
      * Actor instance
      */
-    actor: pf1.documents.ActorPF;
-    combatant: pf1.documents.CombatantPF;
+    readonly actor: pf1.documents.ActorPF;
+    readonly combatant?: pf1.documents.CombatantPF;
 
     /**
-     * IS this an NPC
+     * Is this an NPC
      */
-    isNPC: boolean;
+    readonly isNPC: boolean;
+
+    /**
+     * Is this a PC
+     */
+    readonly isPC: boolean;
 
     /**
      * Is selected
      */
     selected: boolean;
+
+    disposition: number;
+
+    cr: number;
 
     /**
      * Reward
@@ -32,6 +41,8 @@ declare module "./experience-distributor.mjs" {
      * Formatted XP value
      */
     xpLabel: string;
+
+    readonly uuid: UUID;
   };
 
   interface ExperienceDistributor {

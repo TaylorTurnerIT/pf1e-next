@@ -8,8 +8,6 @@
     {{/if}}
   </header>
 
-  <hr>
-
   <div class="selectors">
     {{!-- PC selector --}}
     <fieldset class="actor-selector character-selector">
@@ -29,6 +27,7 @@
     </fieldset>
 
     {{!-- NPC selector --}}
+    {{#if combatants.npcs}}
     <fieldset class="actor-selector npc-selector">
       <legend>{{localize "PF1.NPCs"}}</legend>
       {{#each combatants.npcs}}
@@ -45,6 +44,7 @@
         </label>
       {{/each}}
     </fieldset>
+    {{/if}}
   </div>
 
   <div class="footer">
