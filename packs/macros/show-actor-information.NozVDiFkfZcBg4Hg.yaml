@@ -118,7 +118,7 @@ command: >-
   };
 
 
-  ChatMessage.applyMode(messageData, game.settings.get("core", "rollMode"));
+  ChatMessage.applyMode(messageData, game.settings.get("core", "messageMode"));
 
   ChatMessage.create(messageData);
 img: systems/pf1/icons/skills/red_25.jpg
