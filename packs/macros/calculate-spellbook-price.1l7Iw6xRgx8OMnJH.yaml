@@ -136,7 +136,10 @@ command: >-
     </tbody>
     <thead>
       <tr>
-        <th colspan="4">Totals</th>
+        <th>Totals</th>
+        <th></th>
+        <th>Pages</th>
+        <th>Value</th>
       </tr>
     </thead>
     <tbody>
