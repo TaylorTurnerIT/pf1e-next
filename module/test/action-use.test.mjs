@@ -419,7 +419,7 @@ export const registerActionUseExtraAttackTests = () => {
         }
       });
     },
-    { displayName: "PF1: Action use – extra attacks" },
+    { displayName: "PF1: Action Use – Extra Attacks" },
   );
 };
 
