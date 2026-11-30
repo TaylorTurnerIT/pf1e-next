@@ -487,7 +487,7 @@ export class ActionUse {
     rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
     // Rapid Shot
-    if (this.haveAttackType("rapidShot")) {
+    if (config.rapidShot && this.shared.fullAttack) {
       this.shared.attackBonus.push(`-2[${_loc("PF1.ChangeFlags.rapidShot")}]`);
     }
 
