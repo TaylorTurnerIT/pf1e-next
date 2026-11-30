@@ -30,7 +30,9 @@ export const registerActionUseExtraAttackTests = () => {
     async (context) => {
       const { it, expect, beforeEach, afterEach } = context;
 
+      /** @type {pf1.documents.ActorPF} */
       let actor;
+      /** @type {pf1.documents.ItemPF<pf1.models.item.WeaponModel>} */
       let bow;
       let arrows;
 
@@ -54,6 +56,7 @@ export const registerActionUseExtraAttackTests = () => {
         const Dialog = pf1.applications.ActionDialog;
         const originalWait = Dialog.wait;
         let dialogAttacks;
+        /** @type {pf1.components.ActionUse} */
         let dialogUse;
         Dialog.wait = async (actionUse) => {
           const dialog = new Dialog({ actionUse });
@@ -71,6 +74,7 @@ export const registerActionUseExtraAttackTests = () => {
 
         await arrows.update({ "system.quantity": 20 });
         await bow.update({ "system.uses.value": 20 });
+        /** @type {pf1.components.ActionUse} */
         const skippedDialogUse = await bow.use({ ...options, skipDialog: true });
 
         expect(dialogAttacks).to.deep.equal(summarizeAttacks(skippedDialogUse.shared.attacks));
@@ -87,9 +91,9 @@ export const registerActionUseExtraAttackTests = () => {
         expect(manyshot.index).to.equal(first.index);
         expect(manyshot.chatAttack.hasAttack).to.equal(false);
         expect(manyshot.chatAttack.hasDamage).to.equal(true);
-        expect(skippedDialogUse.shared.haste).to.equal(true);
-        expect(skippedDialogUse.shared.rapidShot).to.equal(true);
-        expect(skippedDialogUse.shared.manyshot).to.equal(true);
+        expect(skippedDialogUse.haveAttackType("haste")).to.equal(true);
+        expect(skippedDialogUse.haveAttackType("rapidShot")).to.equal(true);
+        expect(skippedDialogUse.haveAttackType("manyshot")).to.equal(true);
         expect(skippedDialogUse.shared.attackBonus).to.include(`-2[${_loc("PF1.ChangeFlags.rapidShot")}]`);
       });
 
@@ -106,6 +110,7 @@ export const registerActionUseExtraAttackTests = () => {
         for (const [options, expected] of cases) {
           await arrows.update({ "system.quantity": 20 });
           await bow.update({ "system.uses.value": 20 });
+          /** @type {pf1.components.ActionUse} */
           const use = await bow.defaultAction.use({ ...options, skipDialog: true, chatMessage: false });
           expect(use.shared.attacks.map((attack) => attack.type)).to.deep.equal(expected);
         }
@@ -120,8 +125,10 @@ export const registerActionUseExtraAttackTests = () => {
         }]);
         for (const flag of extraFlags) expect(actor.changeFlags.has(flag)).to.equal(true);
 
+        /** @type {pf1.components.ActionUse} */
         const use = await bow.defaultAction.use({ skipDialog: true, chatMessage: false });
         expect(use.shared.attacks.map((attack) => attack.type)).to.deep.equal([null, "manyshot", "rapidShot", "haste", "iterative"]);
+        /** @type {pf1.components.ActionUse} */
         const disabled = await bow.defaultAction.use({
           haste: false, rapidShot: false, manyshot: false, skipDialog: true, chatMessage: false,
         });
@@ -288,9 +295,10 @@ export const registerActionUseExtraAttackTests = () => {
         };
 
         try {
+          /** @type {pf1.components.ActionUse} */
           const use = await bow.defaultAction.use({ manyshot: true, rapidShot: true, skipDialog: false, chatMessage: false });
           expect(use.shared.attacks.map((attack) => attack.type)).to.deep.equal(["rapidShot", "iterative"]);
-          expect(use.shared.manyshot).to.equal(false);
+          expect(use.haveAttackType("manyshot")).to.equal(false);
         }
         finally {
           Dialog.wait = originalWait;
@@ -441,6 +449,7 @@ export const registerActionUseChargeTests = () => {
         for (const fullAttack of [false, true]) {
           await arrows.update({ "system.quantity": 2 });
           await bow.update({ "system.uses.value": 1 });
+          /** @type {pf1.components.ActionUse} */
           const use = await bow.defaultAction.use({
             haste: true,
             rapidShot: true,
@@ -456,9 +465,9 @@ export const registerActionUseChargeTests = () => {
           expect(use.shared.ammoUsage[arrows.id]).to.equal(1);
           expect(bow.charges).to.equal(0);
           expect(arrows.system.quantity).to.equal(1);
-          expect(use.shared.haste).to.equal(false);
-          expect(use.shared.manyshot).to.equal(false);
-          expect(use.shared.rapidShot).to.equal(fullAttack);
+          expect(use.haveAttackType("haste"), "haste disabled").to.equal(false);
+          expect(use.haveAttackType("manyshot"), "manyshot disabled").to.equal(false);
+          expect(use.shared.config.rapidShot, "rapidshot enabled in config").to.equal(true);
         }
       });
 
@@ -466,6 +475,7 @@ export const registerActionUseChargeTests = () => {
         await bow.defaultAction.update({ uses: { cost: "2", perAttack: false } });
         await bow.update({ "system.uses.value": 5 });
 
+        /** @type {pf1.components.ActionUse} */
         const use = await bow.defaultAction.use({ fullAttack: true, skipDialog: true, chatMessage: false });
 
         expect(use.shared.chatAttacks).to.have.lengthOf(2);
