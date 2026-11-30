@@ -127,18 +127,6 @@
 
   {{!-- Attacks (preview only, for now) --}}
   {{#if hasAttack}}
-  {{#if canMultiAttack}}
-  <div class="form-group">
-    <label for="{{@root.id}}-skipAttacks">{{localize "PF1.StartingAttack"}}</label>
-    <div class="form-fields">
-      <i class="pf-icon pf-daggers" inert></i>
-      <select id="{{@root.id}}-skipAttacks" name="skipAttacks" data-dtype="Number" {{disabled (eq attacks.length 1)}}>
-        {{selectOptions attackChoices selected=draft.skipAttacks}}
-      </select>
-    </div>
-  </div>
-  {{/if}}
-
   <div class="attacks">
     <div class="attack-header">
       <h4 class="name">{{localize "PF1.Attack.one"}}</h4>
@@ -148,17 +136,15 @@
       {{/if}}
     </div>
     {{#each attacks}}
-    <div class="attack {{#if skipped}}disabled{{/if}}" data-index="{{index}}" data-type="{{type}}">
+    <div class="attack" data-index="{{index}}" data-type="{{type}}">
       <label class="name">{{label}}</label>
       <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">
         {{#if hasAttack}}{{numberFormat bonus sign=true}}{{else}}–{{/if}}
       </label>
       {{#if @root.usesAmmo}}
         <button type="button" class="ammo flexrow ammo-select" style="anchor-name: --anchor-{{@root.id}}-attack-{{@index}}"
-          {{#if skipped}}disabled{{else}}data-action="openAmmoSelect" popovertarget="{{@root.id}}-{{@index}}-ammo-select"{{/if}}>
-          {{#if skipped}}
-            <span class="no-ammo-selected">{{localize "PF1.NonApplicable"}}</span>
-          {{else if ammo}}
+          data-action="openAmmoSelect" popovertarget="{{@root.id}}-{{@index}}-ammo-select">
+          {{#if ammo}}
             <img src="{{ammo.data.img}}">
             <span class="name">{{ammo.data.name}}</span>
           {{else}}

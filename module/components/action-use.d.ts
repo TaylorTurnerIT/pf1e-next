@@ -16,10 +16,6 @@ declare module "./action-use.mjs" {
      */
     fullAttack: boolean;
     /**
-     * How many attacks to skip
-     */
-    skipAttacks?: number;
-    /**
      * Held option
      */
     held: WeaponHoldType;
@@ -29,7 +25,6 @@ declare module "./action-use.mjs" {
 
     primaryAttack: boolean;
     damageAbilityMultiplier: number | null;
-    skipAttacks: number;
 
     powerAttack: boolean;
     piranhaStrike: boolean;

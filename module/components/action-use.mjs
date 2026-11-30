@@ -114,7 +114,6 @@ export class ActionUse {
       fullAttack: useOptions.fullAttack ?? true,
       primaryAttack: useOptions.primaryAttack ?? this.action.naturalAttack.primary,
       damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
-      skipAttacks: useOptions.skipAttacks ?? 0,
       held: useOptions.held ?? this.action._source.held,
       // Attack
       attackBonus: "",
@@ -667,26 +666,16 @@ export class ActionUse {
       }
     }
 
-    let index = 0;
-    for (const atk of allAttacks) {
-      atk.index = index;
-      if (atk.type !== "manyshot") index++;
-    }
-
     this.shared.attacks = allAttacks;
+    this._indexAttacks();
 
     return allAttacks;
   }
 
-  _refreshSkipped() {
+  _indexAttacks() {
     let index = 0;
     for (const atk of this.shared.attacks) {
-      if (atk.type === "manyshot")
-        atk.index = index - 1;
-      else
-        atk.index = index++;
-
-      atk.skipped = atk.index < this.shared.config.skipAttacks;
+      atk.index = atk.type === "manyshot" ? index - 1 : index++;
     }
   }
 
@@ -1068,13 +1057,11 @@ export class ActionUse {
   async addAttacks() {
     const rollData = this.rollData;
 
-    const atkSkips = this.shared.config.skipAttacks;
-
-    for (const [index, atk] of this.shared.attacks.entries()) {
+    for (const atk of this.shared.attacks) {
       // Combine conditional modifiers for attack and damage
-      const conditionalParts = this._getConditionalParts(atk, { index });
+      const conditionalParts = this._getConditionalParts(atk, { index: atk.index });
 
-      rollData.attackCount = index + atkSkips;
+      rollData.attackCount = atk.index;
 
       // Create attack object
       const attack = new pf1.components.ChatAttack(this.action, {
@@ -2407,7 +2394,7 @@ export class ActionUse {
 
     // Apply configuration
     await this.applyConfig();
-    this._refreshSkipped();
+    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(0, 1);
 
     // Filter out attacks without ammo usage (out of ammo)
     if (action.ammo.type && action.ammo?.cost > 0) {
@@ -2420,20 +2407,6 @@ export class ActionUse {
             return this.error;
           },
         };
-      }
-    }
-
-    // Limit attacks to 1 if not full rounding
-    const atkSkipStart = shared.attacks.findIndex((atk) => atk.index === shared.config.skipAttacks);
-    if (!shared.fullAttack) {
-      shared.attacks = shared.attacks.slice(atkSkipStart, atkSkipStart + 1);
-    }
-    else if (atkSkipStart > 0) {
-      shared.attacks = shared.attacks.slice(atkSkipStart);
-
-      // Remove the manyshot label if we've skipped the first attack
-      if (shared.manyshot && shared.attacks.every((atk) => atk.type !== "manyshot")) {
-        shared.manyshot = false;
       }
     }
 

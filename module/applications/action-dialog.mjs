@@ -178,7 +178,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.base.cl = this.rollData.cl ?? 0;
     this.base.sl = this.rollData.sl ?? 0;
 
-    this.refreshSkipped();
     this.refreshAmmoUsage();
     this.initAttacks();
 
@@ -305,11 +304,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         number: new fields.NumberField(),
         boolean: new fields.BooleanField(),
       },
-      canMultiAttack:
-        this.attacks.length > 1
-        || this.features.has("haste")
-        || this.features.has("rapidShot")
-        || this.features.has("manyshot"),
       flags: {
         misc: {
           label: "PF1.Misc.Label",
@@ -391,13 +385,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @param {object} options
    */
   _prepareMainContext(context, options) {
-    context.attackChoices = [];
-    let index = 0;
-    for (const atk of this.attacks) {
-      if (atk.type == "manyshot") continue;
-      context.attackChoices.push({ value: index++, label: atk.label });
-    }
-
     context.touchToggle = this.action.touch === true || this.item.subType === "firearm" || this.item.system.weaponGroups?.standard?.has("firearms");
 
     this._prepareFlags(context, options);
@@ -693,12 +680,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         let value = target.options[target.selectedIndex].value;
         if (target.dataset.dtype === "Number") value = value ? parseFloat(value) : null;
         this.shared.config[target.name] = value;
-        switch (target.name) {
-          case "skipAttacks":
-            this.refreshSkipped();
-            this.refreshAmmoUsage();
-            break;
-        }
         break;
       }
       case "RANGE-PICKER":
@@ -731,12 +712,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    */
   _visualizeExtraAttacks() {
     const attacksEl = this.window.content.querySelector(".attacks");
-    const skipStart = this.shared.config.skipAttacks;
-
-    for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
-      const index = parseInt(el.dataset.index);
-      const isManyshot = el.dataset.type === "manyshot";
-      el.classList.toggle("disabled", index !== skipStart || isManyshot);
+    for (const [index, element] of Array.from(attacksEl.querySelectorAll(".attack")).entries()) {
+      element.classList.toggle("disabled", index !== 0);
     }
   }
 
@@ -748,11 +725,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   _resetExtraAttackVisualization() {
     const attacksEl = this.window.content.querySelector(".attacks");
 
-    const skipStart = this.shared.config.skipAttacks;
-    for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
-      const index = parseInt(el.dataset.index);
-
-      el.classList.toggle("disabled", index < skipStart);
+    for (const element of attacksEl.querySelectorAll(".attack.disabled")) {
+      element.classList.remove("disabled");
     }
   }
 
@@ -822,7 +796,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       this.attacks.findSplice((o) => o.type === type);
     }
 
-    this.refreshSkipped();
+    this.actionUse._indexAttacks();
   }
 
   /**
@@ -1046,10 +1020,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
   }
 
-  refreshSkipped() {
-    this.actionUse._refreshSkipped();
-  }
-
   initAttacks() {
     const rollData = { ...this.rollData, fullAttack: 1 };
 
@@ -1149,7 +1119,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     // Init actual usage
     for (const atk of this.attacks) {
-      if (atk.skipped) continue;
       if (atk.ammo) {
         const ammoUsage = this.ammoUsage[atk.ammo.id];
         if (ammoUsage.abundant) continue;
