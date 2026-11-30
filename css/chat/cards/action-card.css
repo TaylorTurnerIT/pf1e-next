@@ -108,26 +108,31 @@
         height: 24px;
       }
 
-      a {
+      a.inline-action {
         opacity: 0;
-
-        i {
-          /* Forced Recovery  */
-          &.absolute {
-            position: absolute;
-            left: -2px;
-            top: -6px;
-            background: black;
-            color: var(--color-text-selection, white);
-            border-radius: 4px;
-
-            font-size: 80%;
-          }
-        }
       }
-
       &:hover a {
         opacity: 100%;
+      }
+    }
+
+    a.inline-action {
+      position: relative;
+
+      i {
+        /* Secondary icon  */
+        &.absolute {
+          position: absolute;
+          left: 0;
+          top: -6px;
+          background: black;
+          text-shadow: 1px 1px 3px black;
+          color: white;
+          border-radius: 4px;
+          line-height: 1;
+
+          font-size: 80%;
+        }
       }
     }
   }
