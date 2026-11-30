@@ -179,7 +179,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     this.base.sl = this.rollData.sl ?? 0;
 
     this.refreshAmmoUsage();
-    this.initAttacks();
 
     this.features = new Set(this.actor?.changeFlags).intersection(pf1.config.attackFlags);
 
@@ -193,10 +192,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         conditional,
       };
     }
-
-    if (config.haste) this._toggleExtraAttack("haste", true);
-    if (config.manyshot) this._toggleExtraAttack("manyshot", true);
-    if (config.rapidShot) this._toggleExtraAttack("rapidShot", true);
 
     this._refreshAttackBonuses();
   }
@@ -250,12 +245,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
           if (this.action.isRanged) features[f].enabled = false;
           break;
         case "haste":
-          // Incompatible action types
-          if (!pf1.config.physicalActionTypes.has(this.action.actionType))
-            features[f].enabled = false;
-          // No iteratives
-          else if (pf1.config.extraAttacks[this.action.extraAttacks.type]?.iteratives !== true)
-            features[f].enabled = false;
+        case "rapidShot":
+        case "manyshot":
+          features[f].enabled &&= this.actionUse.canUseExtraAttack(f);
           break;
       }
     }
@@ -464,7 +456,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       });
     }
 
-    if (context.hasAttack && features.haste.enabled) {
+    if (features.haste.enabled) {
       misc.push({
         id: "haste",
         label: "PF1.ChangeFlags.haste",
@@ -748,55 +740,22 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       return;
     }
 
-    this.shared.config[flagId] = target.checked === true;
-
-    // Add or remove haste, rapid-shot or manyshot attack
+    const enabled = target.checked === true;
     switch (flagId) {
       case "haste":
       case "rapidShot":
       case "manyshot":
-        this._toggleExtraAttack(flagId, target.checked);
+        this.actionUse.setExtraAttack(flagId, enabled);
+        this.refreshAmmoUsage();
         break;
       case "primaryAttack":
+        this.shared.config[flagId] = enabled;
         // Update damage mult to match primary/secondary default
         this.shared.config.damageAbilityMultiplier = this.damageMult;
         break;
+      default:
+        this.shared.config[flagId] = enabled;
     }
-  }
-
-  LABELS = {
-    haste: _loc("PF1.ChangeFlags.haste"),
-    rapidShot: _loc("PF1.ChangeFlags.rapidShot"),
-    manyshot: _loc("PF1.ChangeFlags.manyshot"),
-  };
-
-  _toggleExtraAttack(type, enabled = true) {
-    if (enabled) {
-      const types = new Set(Object.keys(this.LABELS));
-
-      // Correlate manyshot with the first attack, add place the others after
-      // Final order should always result in manyshot -> rapishot -> haste with this setup
-      let place = 1;
-      switch (type) {
-        case "rapidShot":
-          types.delete("haste"); // Rapid shot can be in front of haste
-        // eslint-disable-next-line no-fallthrough
-        case "haste":
-          // Push place backwards with haste and rapidshot if other choices are present
-          while (types.has(this.attacks[place]?.type)) place++;
-          break;
-      }
-
-      const attack = new pf1.components.AttackInstance(this.LABELS[type], { abstract: true, type });
-      attack.bonus = 0;
-      this.attacks.splice(place, 0, attack);
-      this.setAttackAmmo(place, this.action.item.system.ammo?.default);
-    }
-    else {
-      this.attacks.findSplice((o) => o.type === type);
-    }
-
-    this.actionUse._indexAttacks();
   }
 
   /**
@@ -903,9 +862,12 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     const ammoId = target.closest(".ammo-item[data-ammo-id]").dataset.ammoId;
     const attackIndex = parseInt(target.closest(".attack[data-index]").dataset.index);
+    const attack = this.attacks[attackIndex];
+    if (!attack) return;
 
     // Set ammo
-    this.setAttackAmmo(attackIndex, ammoId === "null" ? null : ammoId);
+    this.actionUse.setAttackAmmo(attack, ammoId === "null" ? null : ammoId);
+    this.refreshAmmoUsage();
 
     this.render({ parts: ["main"] }); // Unnecessary?
   }
@@ -973,9 +935,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     const ammoId = target.closest(".ammo-item[data-ammo-id]").dataset.ammoId;
 
-    for (let atkIndex = 0; atkIndex < this.attacks.length; atkIndex++) {
-      this.setAttackAmmo(atkIndex, ammoId);
+    for (const attack of this.attacks) {
+      this.actionUse.setAttackAmmo(attack, ammoId === "null" ? null : ammoId);
     }
+    this.refreshAmmoUsage();
 
     /** @type {pf1.documents.ItemPF<pf1.models.item.AmmoModel>} */
     const ammo = this.actor.items.get(ammoId);
@@ -1017,27 +980,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       case "held":
         foundry.utils.setProperty(this.rollData, "action.held", target.value);
         break;
-    }
-  }
-
-  initAttacks() {
-    const rollData = { ...this.rollData, fullAttack: 1 };
-
-    for (const atk of this.attacks) {
-      atk.bonus = 0;
-      for (const bonus of atk.activeBonuses) {
-        const roll = RollPF.safeRollSync(bonus, rollData, undefined, undefined, { minimize: true });
-        atk.bonus += roll.total;
-      }
-    }
-
-    // Set ammo usage; this resets the attack ammo association
-    if (this.actionUse.usesAmmo) {
-      const defaultAmmoId = this.action.item.system.ammo?.default;
-      for (let a = 0; a < this.attacks.length; a++) {
-        const ammoId = a.ammo?.id ?? defaultAmmoId;
-        this.setAttackAmmo(a, ammoId);
-      }
     }
   }
 
@@ -1105,66 +1047,15 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     }
   }
 
-  // Initializes ammo usage, which helps avoid being able to overuse ammo
+  // Refresh the displayed ammo after selections change
   refreshAmmoUsage() {
     if (!this.actionUse.usesAmmo) return;
 
-    // Init usage record
+    const usage = this.actionUse.getAmmoUsage();
     for (const ammoData of this.actionUse.getAmmo()) {
-      ammoData.used = 0;
+      ammoData.used = usage[ammoData.id] ?? 0;
       this.ammoUsage[ammoData.id] = ammoData;
     }
-
-    const ammoCost = this.action.ammo.cost ?? 1;
-
-    // Init actual usage
-    for (const atk of this.attacks) {
-      if (atk.ammo) {
-        const ammoUsage = this.ammoUsage[atk.ammo.id];
-        if (ammoUsage.abundant) continue;
-        ammoUsage.used += ammoCost;
-      }
-    }
-  }
-
-  /**
-   * Set ammo type attack at index
-   *
-   * @internal
-   * @param {number} attackIndex
-   * @param {string} ammoId
-   */
-  setAttackAmmo(attackIndex, ammoId = null) {
-    if (!this.actionUse.usesAmmo) return;
-
-    // Check if ammo exists
-    if (!this.ammoUsage[ammoId]) ammoId = null;
-
-    const ammoCost = this.action.ammo.cost ?? 1;
-
-    const atk = this.attacks[attackIndex];
-
-    const oldAbundant = this.action.actor?.items.get(atk.ammo?.id)?.system.abundant ?? false;
-    const abundant = this.action.actor?.items.get(ammoId)?.system.abundant ?? false;
-
-    // Remove old ammo usage
-    if (!oldAbundant && atk.ammo) this.ammoUsage[atk.ammo.id].used -= ammoCost;
-
-    // Don't allow overuse
-    if (ammoId && !abundant) {
-      const newUsage = this.ammoUsage[ammoId].used + ammoCost;
-      if (newUsage > this.ammoUsage[ammoId].quantity) {
-        // TODO: Print warning about not enough ammo
-        ammoId = null;
-      }
-    }
-
-    /// Set or clear selected ammo
-    const availableAmmo = this.actionUse.getAmmo();
-    atk.ammo = availableAmmo.find((o) => o.id === ammoId) ?? null;
-    if (!atk.ammo) return;
-
-    this.refreshAmmoUsage();
   }
 
   /**

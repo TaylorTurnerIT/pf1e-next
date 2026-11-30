@@ -136,7 +136,7 @@
       {{/if}}
     </div>
     {{#each attacks}}
-    <div class="attack" data-index="{{index}}" data-type="{{type}}">
+    <div class="attack" data-index="{{@index}}" data-type="{{type}}">
       <label class="name">{{label}}</label>
       <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">
         {{#if hasAttack}}{{numberFormat bonus sign=true}}{{else}}–{{/if}}

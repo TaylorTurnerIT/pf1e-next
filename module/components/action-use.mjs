@@ -2,6 +2,8 @@ import { RollPF } from "@dice/roll.mjs";
 
 const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
 
+const extraAttackTypes = ["manyshot", "rapidShot", "haste"];
+
 export class ActionUse {
   static TEMPLATES = [
     "systems/pf1/templates/internal/damage-type-visual.hbs",
@@ -81,6 +83,20 @@ export class ActionUse {
   }
 
   /**
+   * Determine whether this action use should open the dialog.
+   *
+   * @internal
+   * @returns {boolean}
+   */
+  _shouldShowDialog() {
+    const { skipDialog } = this.shared.useOptions;
+    if (skipDialog !== undefined) return !skipDialog;
+
+    const skipActionDialog = pf1.utils.internal.getSkipDialog("skipActionDialogs", this.shared.event?.shiftKey);
+    return !skipActionDialog;
+  }
+
+  /**
    * Initial setup
    *
    * @todo Move as much as possibly to {@link pf1.components.ActionUseData}
@@ -111,7 +127,8 @@ export class ActionUse {
     const config = {
       dice: useOptions.dice,
       // Base action
-      fullAttack: useOptions.fullAttack ?? true,
+      // force full action prep if using the dialog -- the user can choose which attacks from there
+      fullAttack: this._shouldShowDialog() || (useOptions.fullAttack ?? true),
       primaryAttack: useOptions.primaryAttack ?? this.action.naturalAttack.primary,
       damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
       held: useOptions.held ?? this.action._source.held,
@@ -212,28 +229,16 @@ export class ActionUse {
     else {
       config.deadlyAim = false;
       config.pointBlankShot = false;
-      config.rapidShot = false;
-      config.manyshot = false;
-    }
-
-    if (!this.action.hasDamage) {
-      config.manyShot = false;
     }
 
     if (!pf1.config.physicalActionTypes.has(this.action.actionType)) {
       config.piranhaStrike = false;
       config.powerAttack = false;
       config.deadlyAim = false;
-
-      config.haste = false;
-
-      config.manyshot = false;
-      config.rapidShot = false;
     }
 
-    // Disable haste if not using action capable of iteratives
-    if (pf1.config.extraAttacks[this.action.extraAttacks.type]?.iteratives !== true) {
-      config.haste = false;
+    for (const type of extraAttackTypes) {
+      if (!this.canUseExtraAttack(type)) config[type] = false;
     }
 
     if (this.item.system.capabilities?.finesse !== true) config.piranhaStrike = false;
@@ -478,15 +483,10 @@ export class ActionUse {
     this.shared.fullAttack = config.fullAttack;
     rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
-    // Many-shot
-    if (this.shared.fullAttack && config.manyshot) {
-      this.shared.manyshot = true;
-    }
-
     // Rapid Shot
-    if (this.shared.fullAttack && config.rapidShot) {
+    this.shared.rapidShot = this.shared.fullAttack && config.rapidShot;
+    if (this.shared.rapidShot) {
       this.shared.attackBonus.push(`-2[${_loc("PF1.ChangeFlags.rapidShot")}]`);
-      this.shared.rapidShot = true;
     }
 
     // Primary attack
@@ -638,38 +638,78 @@ export class ActionUse {
   /**
    * Generates attacks for an item's action.
    *
-   * @param {boolean} [forceFullAttack=false] - Generate full attack data, e.g. as base data for an {@link ActionDialog}
-   * @returns {AttackData[]} The generated default attacks.
+   * @returns {pf1.components.AttackInstance[]} The generated default attacks.
    */
-  generateAttacks(forceFullAttack = false) {
-    const rollData = this.rollData;
-    const action = this.action;
+  generateAttacks() {
+    const { rollData, shared } = this;
+    const full = shared.config.fullAttack;
+    this.shared.attacks = this.action.getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false });
+    if (full) this._updateExtraAttacksFromConfig();
 
-    // Use either natural fullAttack state, or force generation of all attacks via override
-    const full = forceFullAttack || this.shared.fullAttack;
+    this._indexAttacks();
+    this._assignDefaultAmmo(this.shared.attacks);
+    return this.shared.attacks;
+  }
 
-    const allAttacks = this.action.getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false });
+  /**
+   * Determine whether the action supports a given optional attack.
+   *
+   * @internal
+   * @param {"manyshot" | "rapidShot" | "haste"} type
+   * @returns {boolean}
+   */
+  canUseExtraAttack(type) {
+    if (!this.shared.config.fullAttack) return false;
+    const { action } = this;
+    if (!pf1.config.physicalActionTypes.has(action.actionType)) return false;
+    switch (type) {
+      case "haste":
+        return pf1.config.extraAttacks[action.extraAttacks.type]?.iteratives === true;
+      case "rapidShot":
+        return action.isRanged;
+      case "manyshot":
+        return action.isRanged && action.hasDamage;
+      default:
+        return false;
+    }
+  }
 
-    // Set default ammo usage
-    if (this.usesAmmo) {
-      const ammoId = this.item.system.ammo?.default;
-      const availableAmmo = this.getAmmo();
-      const ammo = availableAmmo.find((a) => a.id === ammoId);
-      if (ammo) {
-        const quantity = ammo?.quantity || 0;
-        const ammoCost = action.ammo.cost;
-        const abundant = ammo?.abundant || false;
-        for (const [aIndex, atk] of allAttacks.entries()) {
-          if (abundant || quantity >= (aIndex + 1) * ammoCost) atk.ammo = ammo;
-          else atk.ammo = null;
-        }
+  /**
+   * Update an optional attack and preserve existing ammo selections.
+   *
+   * @internal
+   * @param {"manyshot" | "rapidShot" | "haste"} type
+   * @param {boolean} [enabled] - Defaults to the resolved configuration
+   */
+  setExtraAttack(type, enabled = this.shared.config[type]) {
+    this.shared.config[type] = enabled && this.canUseExtraAttack(type);
+    const added = this._updateExtraAttacksFromConfig();
+    this._indexAttacks();
+    this._assignDefaultAmmo(added);
+  }
+
+  /**
+   * @returns {pf1.components.AttackInstance[]} The newly created attacks
+   */
+  _updateExtraAttacksFromConfig() {
+    const { attacks, config } = this.shared;
+    const added = [];
+    // The optional attacks form an ordered block immediately after the first attack.
+    let position = 1;
+    for (const type of extraAttackTypes) {
+      if (attacks[position]?.type === type) {
+        if (config[type]) position++;
+        else attacks.splice(position, 1);
+      }
+      else if (config[type]) {
+        const attack = new pf1.components.AttackInstance(_loc(`PF1.ChangeFlags.${type}`), { abstract: true, type });
+        attacks.splice(position, 0, attack);
+        added.push(attack);
+        position++;
       }
     }
 
-    this.shared.attacks = allAttacks;
-    this._indexAttacks();
-
-    return allAttacks;
+    return added;
   }
 
   _indexAttacks() {
@@ -677,6 +717,74 @@ export class ActionUse {
     for (const atk of this.shared.attacks) {
       atk.index = atk.type === "manyshot" ? index - 1 : index++;
     }
+  }
+
+  /**
+   * @param {pf1.components.AttackInstance[]} attacks
+   */
+  _assignDefaultAmmo(attacks) {
+    if (!this.usesAmmo || !attacks.length) return;
+    const ammo = this.getAmmo().find((entry) => entry.isDefault);
+    if (!ammo) return;
+
+    const cost = this.action.ammo.cost;
+    let remaining = ammo.abundant ? Infinity : ammo.quantity - (this.getAmmoUsage()[ammo.id] ?? 0);
+    for (const attack of attacks) {
+      if (remaining < cost) break;
+      attack.ammo = ammo;
+      remaining -= cost;
+    }
+  }
+
+  /**
+   * Count the ammunition assigned to attacks.
+   *
+   * @internal
+   * @param {pf1.components.AttackInstance} [exclude] - Ignore this attack when replacing its ammunition
+   * @param {number} [cost] - Ammunition used per attack
+   * @returns {Record<string, number>}
+   */
+  getAmmoUsage(exclude, cost = this.action.ammo.cost) {
+    const usage = {};
+    for (const attack of this.shared.attacks) {
+      if (attack === exclude || !attack.ammo) continue;
+      const item = this.actor?.items.get(attack.ammo.id);
+      if (!item || item.system.abundant) continue;
+      usage[item.id] = (usage[item.id] ?? 0) + cost;
+    }
+    return usage;
+  }
+
+  /**
+   * Set an attack's ammunition if the selected supply can cover it.
+   *
+   * @internal
+   * @param {pf1.components.AttackInstance} attack
+   * @param {string | null} ammoId
+   */
+  setAttackAmmo(attack, ammoId) {
+    const ammo = this.getAmmo().find((entry) => entry.id === ammoId);
+    const cost = this.action.ammo.cost;
+    let used = 0;
+    if (ammo && !ammo.abundant) {
+      used = this.getAmmoUsage(attack)[ammo.id] ?? 0;
+    }
+    attack.ammo = ammo && (ammo.abundant || used + cost <= ammo.quantity) ? ammo : null;
+  }
+
+  /**
+   * @returns {pf1.components.AttackInstance[]} The attacks that can fire
+   */
+  _filterAttacksByAmmo() {
+    const withAmmo = [];
+    for (const attack of this.shared.attacks) {
+      if (attack.type === "manyshot") {
+        // only include manyshot if the first attack is still included
+        if (attack.hasAmmo && withAmmo.at(-1)?.index === attack.index) withAmmo.push(attack);
+      }
+      else if (attack.hasAmmo || this.action.alwaysUsable) withAmmo.push(attack);
+    }
+    return withAmmo;
   }
 
   async autoSelectAmmo() {
@@ -773,37 +881,14 @@ export class ActionUse {
   async subtractAmmo(value = 1) {
     if (!this.usesAmmo) return;
 
-    const actor = this.actor;
-
-    const ammoUsage = {};
-    for (const atk of this.shared.attacks) {
-      if (atk.ammo) {
-        const item = actor.items.get(atk.ammo.id);
-        if (!item) continue;
-        // Don't remove abundant ammunition
-        if (item.system.abundant) continue;
-
-        ammoUsage[atk.ammo.id] ??= 0;
-        ammoUsage[atk.ammo.id] += value;
-      }
-    }
-
+    const ammoUsage = this.getAmmoUsage(undefined, value);
     this.shared.ammoUsage = ammoUsage;
 
-    if (!foundry.utils.isEmpty(ammoUsage)) {
-      const itemUpdates = [];
-      for (const [ammoId, usage] of Object.entries(ammoUsage)) {
-        const quantity = this.actor.items.get(ammoId)?.system.quantity;
-        const obj = {
-          _id: ammoId,
-          "system.quantity": quantity - usage,
-        };
-
-        itemUpdates.push(obj);
-      }
-
-      return this.actor.updateEmbeddedDocuments("Item", itemUpdates);
-    }
+    const itemUpdates = Object.entries(ammoUsage).map(([ammoId, usage]) => ({
+      _id: ammoId,
+      "system.quantity": this.actor.items.get(ammoId).system.quantity - usage,
+    }));
+    if (itemUpdates.length) return this.actor.updateEmbeddedDocuments("Item", itemUpdates);
   }
 
   /**
@@ -1059,8 +1144,10 @@ export class ActionUse {
 
     for (const atk of this.shared.attacks) {
       // Combine conditional modifiers for attack and damage
+      // BUG: Numbered conditional targets can match a different attack when extra attacks are enabled.
       const conditionalParts = this._getConditionalParts(atk, { index: atk.index });
 
+      // BUG: Numbered conditional targets can match a different attack when extra attacks are enabled.
       rollData.attackCount = atk.index;
 
       // Create attack object
@@ -2014,6 +2101,9 @@ export class ActionUse {
     // Add info for Manyshot
     if (this.shared.manyshot) properties.push(_loc("PF1.ChangeFlags.manyshot"));
 
+    // Add info for Haste
+    if (this.shared.haste) properties.push(_loc("PF1.ChangeFlags.haste"));
+
     // Add Armor Check Penalty's application to attack rolls info
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)
       properties.push(_loc("PF1.ACP.Label"));
@@ -2373,18 +2463,9 @@ export class ActionUse {
     pf1.utils.internal.callOldHook("pf1CreateActionUse", "pf1.action.init", false, this);
     Hooks.callAll("pf1.action.init", this);
 
-    // Generate default attacks
-    await this.generateAttacks(true);
+    await this.generateAttacks();
 
-    // Show attack dialog, if appropriate
-    let skipDialog = this.shared.useOptions.skipDialog;
-    // No override
-    if (skipDialog === undefined) {
-      skipDialog = game.settings.get("pf1", "skipActionDialogs");
-      if (this.shared.event?.shiftKey) skipDialog = !skipDialog;
-    }
-
-    if (skipDialog !== true) {
+    if (this._shouldShowDialog()) {
       const result = await this.promptUse();
       if (result === false) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
@@ -2398,7 +2479,7 @@ export class ActionUse {
 
     // Filter out attacks without ammo usage (out of ammo)
     if (action.ammo.type && action.ammo?.cost > 0) {
-      shared.attacks = shared.attacks.filter((o) => o.hasAmmo || this.action.alwaysUsable);
+      shared.attacks = this._filterAttacksByAmmo();
       if (shared.attacks.length === 0) {
         ui.notifications.error(_loc("PF1.AmmoUsage.Depleted"));
         return {
@@ -2426,7 +2507,7 @@ export class ActionUse {
         else atk.chargeCost = null;
       }
 
-      shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null || this.action.alwaysUsable);
+      shared.attacks = shared.attacks.filter((o) => o.chargeCost !== null);
       if (shared.attacks.length === 0) {
         ui.notifications.error(_loc("PF1.Charge.Depleted"));
         return {
@@ -2437,6 +2518,10 @@ export class ActionUse {
         };
       }
     }
+
+    // make sure the shared flags are in sync with any removed attack types
+    shared.haste = shared.attacks.some((attack) => attack.type === "haste");
+    shared.manyshot = shared.attacks.some((attack) => attack.type === "manyshot");
 
     // Check attack requirements, post-dialog
     reqErr = await this.checkAttackRequirements();
@@ -2506,6 +2591,7 @@ export class ActionUse {
 
     let totalCost = rollData.chargeCost;
     if (this.action.uses.perAttack) {
+      totalCost = 0;
       for (const atk of shared.attacks) {
         totalCost += atk.chargeCost || 0;
       }
