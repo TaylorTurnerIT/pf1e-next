@@ -131,6 +131,7 @@ export class ActionUse {
     const config = {
       dice: useOptions.dice,
       // Base action
+      cost: useOptions.cost ?? null,
       // force full action prep if using the dialog -- the user can choose which attacks from there
       fullAttack: this._shouldShowDialog() || (useOptions.fullAttack ?? true),
       primaryAttack: useOptions.primaryAttack ?? this.action.naturalAttack.primary,
@@ -258,9 +259,16 @@ export class ActionUse {
   _validate() {
     const { config } = this.shared;
 
+    if (this.shared.cost !== null && !Number.isSafeInteger(this.shared.cost))
+      throw new TypeError(`Invalid value for cost override: ${this.shared.cost}`);
+
+    if (this.shared.config.held && pf1.config.weaponHoldTypes[this.shared.config.held] === undefined) {
+      throw new Error(`Unrecognized held option: "${this.shared.config.held}"`);
+    }
+
     const { powerAttack, piranhaStrike, deadlyAim } = config;
     if ([powerAttack, piranhaStrike, deadlyAim].filter(Boolean).length > 1) {
-      console.error("Multiple Power Attack-like features enabled:", { powerAttack, piranhaStrike, deadlyAim });
+      console.warn("Multiple Power Attack-like features enabled:", { powerAttack, piranhaStrike, deadlyAim });
     }
   }
 
@@ -479,7 +487,7 @@ export class ActionUse {
     rollData.fullAttack = this.shared.fullAttack ? 1 : 0;
 
     // Rapid Shot
-    if (this.shared.rapidShot) {
+    if (this.haveAttackType("rapidShot")) {
       this.shared.attackBonus.push(`-2[${_loc("PF1.ChangeFlags.rapidShot")}]`);
     }
 
@@ -2007,6 +2015,8 @@ export class ActionUse {
    * @returns {string[]} The resulting property labels.
    */
   addGenericPropertyLabels() {
+    const { config } = this.shared;
+
     const properties = [];
 
     // Add actual cost
@@ -2041,7 +2051,7 @@ export class ActionUse {
     // Splash
     if (this.action.splash) properties.push(_loc("PF1.Splash"));
 
-    if (this.shared.touch) properties.push(_loc("PF1.TouchAttackShort"));
+    if (config.touch) properties.push(_loc("PF1.TouchAttackShort"));
 
     // Add info for material
     const materialId = this.action.normalMaterial;
@@ -2071,13 +2081,13 @@ export class ActionUse {
 
     // Add info for Power Attack to melee, Deadly Aim to ranged attacks
     if (this.shared.powerAttack) {
-      if (this.shared.config.powerAttack) properties.push(_loc("PF1.ChangeFlags.powerAttack"));
-      else if (this.shared.config.piranhaStrike) properties.push(_loc("PF1.ChangeFlags.piranhaStrike"));
-      else if (this.shared.config.deadlyAim) properties.push(_loc("PF1.ChangeFlags.deadlyAim"));
+      if (config.powerAttack) properties.push(_loc("PF1.ChangeFlags.powerAttack"));
+      else if (config.piranhaStrike) properties.push(_loc("PF1.ChangeFlags.piranhaStrike"));
+      else if (config.deadlyAim) properties.push(_loc("PF1.ChangeFlags.deadlyAim"));
     }
 
     // Add info for Point-Blank shot
-    if (this.shared.pointBlankShot) {
+    if (config.pointBlankShot) {
       properties.push(_loc("PF1.ChangeFlags.pointBlankShot"));
     }
 

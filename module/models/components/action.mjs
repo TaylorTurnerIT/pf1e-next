@@ -1932,7 +1932,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     }
 
     const roll = new pf1.dice.D20RollPF(
-      [shared.dice || pf1.dice.D20RollPF.STANDARD_ROLL, ...parts.filter((p) => !!p)].join("+"),
+      [shared.config.dice || pf1.dice.D20RollPF.STANDARD_ROLL, ...parts.filter((p) => !!p)].join("+"),
       rollData,
       rollOptions,
     );

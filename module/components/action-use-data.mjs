@@ -91,7 +91,6 @@ export class ActionUseData {
     return this.messageData;
   }
 
-  cost = null;
   /**
    * Bonus values to be added to the attack roll formula
    *
@@ -254,17 +253,14 @@ export class ActionUseData {
 
     this.chatMessage = chatMessage;
 
-    this.config.dice = useOptions.dice || pf1.dice.D20RollPF.STANDARD_ROLL;
-
-    this.cost = useOptions.cost ?? null;
-    this.config.fullAttack = useOptions.fullAttack ?? true;
-
     // Adjust held option
     if (useOptions.held) {
       // Convert human friendly options to internal types
       if (useOptions.held === "twohanded") useOptions.held = "2h";
       else if (useOptions.held === "offhand") useOptions.held = "oh";
     }
+
+    this.#markDeprecations();
   }
 
   /**
@@ -273,13 +269,6 @@ export class ActionUseData {
    * @internal
    */
   async _prepare() {
-    if (this.cost !== null && !Number.isSafeInteger(this.cost))
-      throw new TypeError(`Invalid value for cost override: ${this.cost}`);
-
-    if (this.useOptions.held && pf1.config.weaponHoldTypes[this.useOptions.held] === undefined) {
-      throw new Error(`Unrecognized held option: "${this.useOptions.held}"`);
-    }
-
     if (this.useOptions.ammo) {
       if (this.item.usesAmmo) {
         // FIXME: This should not change the default for all uses, only this
@@ -360,44 +349,6 @@ export class ActionUseData {
     this.config.fullAttack = Boolean(v);
   }
 
-  /** @type {boolean} */
-  get rapidShot() {
-    return this.config.rapidShot && this.fullAttack;
-  }
-
-  get haste() {
-    return this.config.haste ?? false;
-  }
-
-  get manyshot() {
-    return this.config.manyshot ?? false;
-  }
-
-  /** @type {boolean} */
-  get charge() {
-    return this.config.charge;
-  }
-
-  get flanking() {
-    return this.config.flanking;
-  }
-
-  get highGround() {
-    return this.config.highGround;
-  }
-
-  get pointBlankShot() {
-    return this.config.pointBlankShot;
-  }
-
-  get dice() {
-    return this.config.dice;
-  }
-
-  get touch() {
-    return this.config.touch;
-  }
-
   /**
    * Power Attack-like feature enabled
    *
@@ -407,11 +358,62 @@ export class ActionUseData {
     return this.config.powerAttack || this.config.deadlyAim || this.config.piranhaStrike || false;
   }
 
-  get casterLevelCheck() {
-    return this.config.clCheck;
+  /**
+   * @deprecated Use shared.config.powerAttack instead.
+   */
+  set powerAttack(v) {
+    foundry.utils.logCompatibilityWarning("Setting shared.powerAttack is deprecated in favor shared.config.powerAttack, shared.config.piranhaStrike, or shared.config.deadlyAim", {
+      since: "PF1 v12",
+      until: "PF1 v13",
+    });
+    this.config.powerAttack = Boolean(v);
   }
 
-  get concentrationCheck() {
-    return this.config.concentration;
+  get cost() {
+    return this.config.cost;
+  }
+
+  /**
+   * @deprecated - Use shared.config.cost instead
+   */
+  set cost(v) {
+    foundry.utils.logCompatibilityWarning("Setting shared.cost is deprecated in favor shared.config.cost", {
+      since: "PF1 v12",
+      until: "PF1 v13",
+    });
+    this.config.cost = v;
+  }
+
+  #markDeprecations() {
+    const shared = this;
+
+    const RENAMED = {
+      concentrationCheck: "concentration",
+      casterLevelCheck: "clCheck",
+    };
+
+    const MOVED = ["dice", "touch", "rapidShot", "haste", "manyshot", "charge", "flanking", "highGround", "pointBlankShot"];
+    for (const m of MOVED) RENAMED[m] = m;
+
+    for (const [old, moved] of Object.entries(RENAMED)) {
+      Object.defineProperties(this, {
+        [old]: {
+          get() {
+            foundry.utils.logCompatibilityWarning(`shared.${old} is deprecated in favor shared.config.${moved}`, {
+              since: "PF1 v12",
+              until: "PF1 v13",
+            });
+            return shared.config[moved];
+          },
+          set(v) {
+            foundry.utils.logCompatibilityWarning(`Setting shared.${old} is deprecated in favor shared.config.${moved}`, {
+              since: "PF1 v12",
+              until: "PF1 v13",
+            });
+            shared.config[moved] = v;
+          },
+        },
+      });
+    }
   }
 }
