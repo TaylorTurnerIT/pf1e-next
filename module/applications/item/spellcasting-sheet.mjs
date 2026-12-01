@@ -78,6 +78,7 @@ export class SpellcastingSheetPF extends HandlebarsApplicationMixin(ItemSheetV2)
 
     Object.assign(context, {
       editable: this.isEditable,
+      isOwner: this.item.isOwner,
       actor: this.actor,
       item: this.document,
       system: system,

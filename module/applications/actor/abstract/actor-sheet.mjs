@@ -315,6 +315,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       ...(await super._prepareContext(options)),
       notifications: [],
       editable: safeEditable,
+      isOwner,
       locked: !safeEditable,
       edit: safeEditable && this.isEdit,
       play: safeEditable && this.isPlay,

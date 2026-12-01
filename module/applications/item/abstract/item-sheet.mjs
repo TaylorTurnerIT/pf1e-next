@@ -291,6 +291,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       config: pf1.config,
       embedded: !!actor, // On actor
       editable: this.isSafeEditable,
+      isOwner: this.item.isOwner,
       isGM: game.user.isGM,
       labels: item.getLabels({ rollData, isolated }),
       canClassLink: item.system.constructor.metadata?.classAssociation && !!rollData.classes,

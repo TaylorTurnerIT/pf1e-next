@@ -68,6 +68,7 @@ export class SkillSheetPF extends foundry.applications.api.HandlebarsApplication
 
     Object.assign(context, {
       id: this.id,
+      isOwner: this.item.isOwner,
       embedded: !!actor,
       actor,
       item: skl,
