@@ -86,7 +86,7 @@ export class LootSheetPF extends ActorSheetPF {
    * @category Foundry API
    */
   _configureRenderParts(options) {
-    if (this.actor.limited) {
+    if (this.limited) {
       return {
         limited: {
           // TODO: Custom limited sheet
@@ -104,7 +104,7 @@ export class LootSheetPF extends ActorSheetPF {
    * @category Foundry API
    */
   _configureRenderOptions(options) {
-    if (this.actor.limited) {
+    if (this.limited) {
       options.position ??= {};
       Object.assign(options.position, {
         width: 480,

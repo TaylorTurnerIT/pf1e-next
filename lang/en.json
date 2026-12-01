@@ -96,6 +96,10 @@
       "Journal": "Journal (PF1)",
       "TextPage": "Text Page (PF1)"
     },
+    "Sheets": {
+      "ToggleLimitedView": "Toggle Limited View",
+      "TempLimitedTitle": "{name} [LIMITED]"
+    },
     "LevelUp": {
       "Add": "Add {class}",
       "Increase": "Level up {class}",

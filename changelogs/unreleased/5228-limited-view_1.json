@@ -1,0 +1,5 @@
+{
+  "issue": "5228",
+  "type": "Changelog",
+  "message": "Actor sheets now have _Toggle Limited View_ for owners and GMs so you can easily review what the sheet looks like with limited permissions."
+}

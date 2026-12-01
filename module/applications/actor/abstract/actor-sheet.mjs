@@ -8,6 +8,16 @@ import { RollPF } from "@dice/roll.mjs";
 export class ActorSheetPF extends foundry.applications.api.HandlebarsApplicationMixin(
   foundry.applications.sheets.ActorSheet,
 ) {
+  #limited = this.options.limited;
+  /**
+   * Should limited view be used?
+   *
+   * @type {boolean}
+   */
+  get limited() {
+    return this.#limited || this.actor.limited;
+  }
+
   #controller;
 
   /**
@@ -72,6 +82,12 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
           },
           ownership: "OWNER",
         },
+        {
+          icon: "fa-solid fa-eye-low-vision",
+          label: "PF1.Sheets.ToggleLimitedView",
+          action: "toggleLimitedView",
+          ownership: "OWNER",
+        },
       ],
     },
     position: {
@@ -103,6 +119,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       toggleMode: this._onToggleMode,
       toggleFilter: this._onToggleFilter,
       toggleItemSummary: { handler: this._onItemSummary, buttons: [0, 2] },
+
+      toggleLimitedView: this._toggleLimitedView,
 
       // Actor
       rollSave: this._onRollSavingThrow,
@@ -172,6 +190,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @hidden
    */
   get title() {
+    if (this.#limited && game.user.isGM) {
+      return _loc("PF1.Sheets.TempLimitedTitle", { name: this.document.name });
+    }
     return this.document.name;
   }
 
@@ -182,8 +203,9 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
   _initializeApplicationOptions(options) {
     options = super._initializeApplicationOptions(options);
 
-    if (options.document.limited) {
+    if (options.limited || options.document.limited) {
       options.classes.push("limited");
+      options.limited = true;
     }
 
     options.uniqueId = `${this.constructor.name}-${options.document.uuid.replaceAll(".", "-")}`;
@@ -215,7 +237,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     await super._preRender(context, options);
 
     if (!options.isFirstRender) {
-      if (this.actor.limited !== this.element.classList.contains("limited")) {
+      if (this.limited !== this.element.classList.contains("limited")) {
         this.window.content.replaceChildren();
       }
     }
@@ -329,7 +351,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       effects: actor.effects,
       options: this.options,
       itemTypes: actor.itemTypes,
-      limited: actor.limited,
+      limited: this.limited,
       cssClass: isOwner ? "editable" : "locked",
       hasHD: true,
       config: pf1.config,
@@ -4186,8 +4208,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @category Foundry API
    */
   _updateFrame(options) {
-    this.element.classList.toggle("limited", this.actor.limited);
-
+    this.element.classList.toggle("limited", this.limited);
     return super._updateFrame(options);
   }
 
@@ -4266,5 +4287,14 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     }
 
     return current;
+  }
+
+  /**
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static _toggleLimitedView(event, target) {
+    this.#limited = !this.#limited;
+    this.render({ force: true, window: { title: this.title } });
   }
 }

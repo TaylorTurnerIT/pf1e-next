@@ -221,7 +221,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @hidden
    */
   _configureRenderParts(options) {
-    if (this.actor.limited) {
+    if (this.limited) {
       return {
         limited: {
           template: "systems/pf1/templates/actors/limited-sheet.hbs",
@@ -253,7 +253,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    * @category Foundry API
    */
   _configureRenderOptions(options) {
-    if (this.actor.limited) {
+    if (this.limited) {
       options.position ??= {};
       Object.assign(options.position, {
         width: 480,
@@ -373,7 +373,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
    */
   async _prepareBiography(context) {
     const enrichOptions = {
-      secrets: context.isOwner,
+      secrets: this.limited ? false : context.isOwner,
       rollData: context.rollData,
       relativeTo: this.actor,
       evaluate: false,
