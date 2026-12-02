@@ -4396,7 +4396,7 @@ export const sheetSections = /** @type {const} */ ({
         create: true,
         actions: true,
       },
-      browse: { category: "buffs", subTypes: ["misc"] },
+      browse: { category: "buffs", buffType: ["misc"] },
       create: { type: "buff", system: { subType: "misc" } },
       sort: 10_000,
     },
