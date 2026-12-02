@@ -54,6 +54,68 @@ export const registerActorItemAttackTests = () => {
           expect(actor.itemTypes.attack.find((o) => o === items.aLongsword).name).to.equal("Longsword");
         });
 
+        it("replaces zero or nonzero actor BAB with the action override and preserves other bonuses", async () => {
+          const action = items.wLongsword.defaultAction;
+          const originalBab = action.bab;
+          const options = { fullAttack: false, skipDialog: true, chatMessage: false };
+          const babLabel = _loc("PF1.BAB.Label");
+          const rollAttack = async (bab) => {
+            await action.update({ bab });
+            const use = await action.use(options);
+            return use.shared.attacks[0].chatAttack.attack;
+          };
+          const addedItems = [];
+          expect(actor.system.attributes.bab.total).to.equal(0);
+
+          try {
+            const normalRoll = await rollAttack("");
+            expect(normalRoll.formula).to.not.include(`[${babLabel}]`);
+
+            const overrideRoll = await rollAttack("6");
+            expect(overrideRoll.formula).to.include(`6[${babLabel}]`);
+            expect(overrideRoll.bonus).to.equal(normalRoll.bonus + 6);
+
+            const fighter = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter", { system: { level: 2 } });
+            addedItems.push(fighter.id);
+            const bonusName = "Test morale bonus";
+            const [feat] = await actor.createEmbeddedDocuments("Item", [{
+              type: "feat",
+              name: bonusName,
+              system: {
+                changes: { bonus: { _id: "bonus", formula: "3", operator: "add", target: "attack", type: "morale" } },
+              },
+            }]);
+            addedItems.push(feat.id);
+            expect(actor.system.attributes.bab.total).to.equal(2);
+
+            const trainedRoll = await rollAttack("");
+            expect(trainedRoll.formula).to.include(`2[${babLabel}]`).and.include(`3[${bonusName}]`);
+
+            const trainedOverrideRoll = await rollAttack("6");
+            expect(trainedOverrideRoll.formula).to.include(`6[${babLabel}]`).and.include(`3[${bonusName}]`);
+            expect(trainedOverrideRoll.formula).to.not.include(`2[${babLabel}]`);
+            expect(trainedOverrideRoll.bonus).to.equal(trainedRoll.bonus + 4);
+
+            await feat.update({
+              "system.changes.babBonus": { _id: "babBonus", formula: "1", operator: "add", target: "bab", type: "untyped" },
+            });
+            expect(actor.system.attributes.bab.total).to.equal(3);
+
+            const increasedBabRoll = await rollAttack("");
+            expect(increasedBabRoll.formula).to.include(`3[${babLabel}]`);
+            expect(increasedBabRoll.bonus).to.equal(trainedRoll.bonus + 1);
+
+            const formulaOverrideRoll = await rollAttack("@attributes.bab.total + 2");
+            expect(formulaOverrideRoll.formula).to.include(`5[${babLabel}]`).and.include(`3[${bonusName}]`);
+            expect(formulaOverrideRoll.bonus).to.equal(increasedBabRoll.bonus + 2);
+            expect(actor.system.attributes.bab.total).to.equal(3);
+          }
+          finally {
+            await action.update({ bab: originalBab });
+            if (addedItems.length) await actor.deleteEmbeddedDocuments("Item", addedItems);
+          }
+        });
+
         describe("attack with weapon", () => {
           let msg;
           let rolls;

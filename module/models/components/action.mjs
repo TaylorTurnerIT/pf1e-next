@@ -1894,22 +1894,35 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
     pf1.utils.internal.callOldHook("pf1PreAttackRoll", "", false, this, config, rollData, rollOptions, parts, changes);
     Hooks.callAll("pf1.action.attack.configure", this, config, rollOptions, { rollData, parts, changes, options });
 
-    // Get attack bonus
-    const hightest = pf1.utils.changes.getHighestChanges(
-      changes.filter((c) => {
-        // BUG: Potentially alters the actor which should not be desirable here.
-        // Should at minimum force reset the actor after action handling to clear out these modifications
-        c.applyChange(this.actor);
-        return c.operator !== "set";
-      }),
-    );
+    const filteredChanges = changes.filter((c) => {
+      if (actionData.bab && c._id === "_bab") return false;
+      // BUG: Potentially alters the actor which should not be desirable here.
+      // Should at minimum force reset the actor after action handling to clear out these modifications
+      c.applyChange(this.actor);
+      return c.operator !== "set";
+    });
 
-    for (const c of hightest) {
-      let value = c.value;
-      // BAB override
-      if (actionData.bab && c._id === "_bab") {
-        value = RollPF.safeRollSync(c.formula, data).total || 0;
-      }
+    // Skip the actor's _bab above so it isn't counted alongside the action's BAB override.
+    // use the action's already-calculated rollData.bab value
+    if (actionData.bab) {
+      filteredChanges.push(
+        new pf1.models.components.MetaChange({
+          formula: String(rollData.bab),
+          operator: "add",
+          target: "~attackCore",
+          type: "untyped",
+          value: rollData.bab,
+          flavor: _loc("PF1.BAB.Label"),
+          builtIn: true,
+        }),
+      );
+    }
+
+    // Get attack bonus
+    const highest = pf1.utils.changes.getHighestChanges(filteredChanges);
+
+    for (const c of highest) {
+      const value = c.value;
       if (value === 0) continue;
       parts.push(`${value}[${RollPF.cleanFlavor(c.flavor)}]`);
     }
