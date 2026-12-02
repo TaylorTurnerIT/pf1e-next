@@ -1170,29 +1170,38 @@ export class ActionUse {
   ];
 
   /**
+   * Get the conditional targets for an attack.
+   *
+   * @internal
+   * @param {pf1.components.AttackInstance} attack
+   * @returns {string[]}
+   */
+  getAttackConditionalTargets(attack) {
+    const targets = [`attack_${attack.index}`, "allAttack", "allDamage"];
+    if (attack.type === "rapidShot") {
+      targets.push("rapidShotAttack", "rapidShotDamage");
+    }
+    else if (attack.type === "haste") {
+      targets.push("hasteAttack", "hasteDamage");
+    }
+    return targets;
+  }
+
+  /**
    * Determines conditional parts used in a specific attack.
    *
    * @param {pf1.components.AttackInstance} atk - The attack used.
-   * @param {number} [index=0] - The index of the attack, in order of enabled attacks.
    * @returns {ConditionalParts} The conditional parts used.
    */
-  _getConditionalParts(atk, { index = 0 }) {
+  _getConditionalParts(atk) {
     const result = {};
-
-    const parts = [`attack_${index}`, "allAttack", "allDamage"];
-
-    if (atk.type === "rapidShot") {
-      parts.push("rapidShotAttack", "rapidShotDamage");
-    }
-    else if (atk.type === "haste") {
-      parts.push("hasteAttack", "hasteDamage");
-    }
+    const targets = this.getAttackConditionalTargets(atk);
 
     for (const [templateKey, templateStr] of this.#CONDITIONAL_TEMPLATES) {
       result[templateKey] ??= [];
 
-      for (const part of parts) {
-        const parsedStr = templateStr.replace("<id>", part);
+      for (const target of targets) {
+        const parsedStr = templateStr.replace("<id>", target);
         const conds = this.shared.conditionalPartsCommon[parsedStr];
         if (conds?.length) result[templateKey].push(...conds);
       }
@@ -1210,7 +1219,7 @@ export class ActionUse {
     for (const atk of this.shared.attacks) {
       // Combine conditional modifiers for attack and damage
       // BUG: Numbered conditional targets can match a different attack when extra attacks are enabled.
-      const conditionalParts = this._getConditionalParts(atk, { index: atk.index });
+      const conditionalParts = this._getConditionalParts(atk);
 
       // BUG: Numbered conditional targets can match a different attack when extra attacks are enabled.
       rollData.attackCount = atk.index;

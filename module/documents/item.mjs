@@ -3039,7 +3039,7 @@ export class ItemPF extends foundry.documents.Item {
           const isRng = !bonusRoll.isDeterministic;
           if (bonusRoll.total === 0 && !isRng) continue;
           const value = isRng ? bonusRoll.formula : bonusRoll.total;
-          describePart(value, c.name, cc.type, -5_000, undefined, cc.builtIn);
+          describePart(value, c.name, cc.type, -5_000, `conditional.${c.id}`, cc.builtIn);
         }
       }
     }

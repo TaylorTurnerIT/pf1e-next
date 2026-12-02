@@ -18,6 +18,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /** @type {AbortController} */
   #controller;
 
+  /** @type {number | undefined} */
+  #singleAttackBonus;
+
   /** @hidden */
   static DEFAULT_OPTIONS = {
     tag: "form",
@@ -297,6 +300,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       isHealing: action.isHealing,
       hasTemplate: action.hasTemplate,
       attacks: this.attacks,
+      singleAttackBonus: this.#singleAttackBonus,
       attackSelectionStates: this.attacks.map((attack) => this.shared.config.attacks?.includes(attack.selectionId)),
       hasSelectedAttacks: this.hasSelectedAttacks,
       draft: this.shared.config,
@@ -623,6 +627,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const target = event.target;
 
     if (target.dataset.action === "singleAttack") {
+      this.element.classList.add("preview-single-attack");
       this._visualizeExtraAttacks();
     }
     else if (target.dataset.action === "selectedAttacks") {
@@ -641,6 +646,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const target = event.target;
 
     if (target.dataset.action === "singleAttack") {
+      this.element.classList.remove("preview-single-attack");
       this._resetExtraAttackVisualization();
     }
     else if (target.dataset.action === "selectedAttacks") {
@@ -808,9 +814,6 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (scope !== "conditionals") throw new Error(`Invalid scope: "${scope}"`);
 
     this.conditionals[conditionalId].enabled = target.checked === true;
-
-    // TODO: Apply conditionals to attack bonuses
-    // this.render();
   }
 
   // TODO: Use only one tracker
@@ -1021,14 +1024,36 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   }
 
   _refreshAttackBonuses() {
-    const rollData = this.shared.rollData;
-
     const attacks = this.attacks;
+
+    // currently can't happen, but safety check in case something changes
+    if (!attacks.length) {
+      this.#singleAttackBonus = undefined;
+      return;
+    }
+
+    // getPowerAttack has side effects so we have to call it only once
+    const powerAttack = this.actionUse.getPowerAttack().attack;
+
+    // standard attack bonus
+    const standard = attacks[0];
+    this._calculateAttackBonuses([standard], false, powerAttack);
+    this.#singleAttackBonus = standard.bonus;
+
+    // full attack bonuses
+    this._calculateAttackBonuses(attacks, true, powerAttack);
+  }
+
+  _calculateAttackBonuses(attacks, fullAttack, powerAttack) {
+    if (!attacks.length) return;
+    const rollData = { ...this.shared.rollData, fullAttack: Number(fullAttack) };
 
     // Base Bonus
     let totalBonus = 0;
     const sources = this.item.getAttackSources(this.action.id, { rollData });
     for (const src of sources) {
+      // Skip conditional sources because they are tallied below.
+      if (src.id?.startsWith("conditional.")) continue;
       /** @type {number | string}} */
       let value = src.value;
       if (typeof value === "string") {
@@ -1045,42 +1070,36 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (this.shared.config.flanking) totalBonus += 2;
     if (this.shared.config.highGround) totalBonus += 1;
     if (this.shared.config.charge) totalBonus += 2;
-    if (this.shared.config.rapidShot) totalBonus += -2;
-
-    const pa = this.actionUse.getPowerAttack();
-    totalBonus += pa.attack;
+    if (fullAttack && this.shared.config.rapidShot) totalBonus -= 2;
+    totalBonus += powerAttack;
 
     if (this.shared.config.attackBonus) {
       const bonusRoll = RollPF.safeRollSync(this.shared.config.attackBonus, rollData, undefined, undefined, { minimize: true });
       totalBonus += bonusRoll.total;
     }
 
-    // Conditionals
-    const condBonuses = new Int16Array(attacks.length);
-    // Conditional modifiers
-    const conds = this.action.conditionals.filter((c) => c.default && c.modifiers.find((sc) => sc.target === "attack"));
-    for (const c of conds) {
-      for (const cc of c.modifiers) {
-        const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
-        if (bonusRoll.total === 0) continue;
-        const atkIndex = Number(cc.subTarget?.match(/^attack\.(?<index>\d+)$/)?.groups.index);
-        if (atkIndex in condBonuses) condBonuses[atkIndex] += bonusRoll.total;
-      }
-    }
-
-    rollData.fullAttack = 1;
+    const conditionalModifiers = Object.values(this.conditionals)
+      .filter(({ enabled }) => enabled)
+      .flatMap(({ conditional }) => [...conditional.modifiers])
+      .filter((modifier) => modifier.target === "attack" && modifier.critical === "normal" && modifier.formula);
 
     // Tally
-    for (const [i, atk] of attacks.entries()) {
-      rollData.attackCount = i;
-      atk.bonus = totalBonus + condBonuses[i];
+    for (const atk of attacks) {
+      rollData.attackCount = atk.index;
+      let bonus = totalBonus;
 
-      for (const bonus of atk.bonuses) {
-        const roll = RollPF.safeRollSync(bonus.formula, rollData, undefined, undefined, { minimize: true });
-        atk.bonus += roll.total;
+      const targets = this.actionUse.getAttackConditionalTargets(atk);
+      for (const modifier of conditionalModifiers) {
+        if (!targets.includes(modifier.subTarget)) continue;
+        const roll = RollPF.safeRollSync(modifier.formula, rollData, undefined, undefined, { minimize: true });
+        bonus += roll.total;
       }
 
-      delete rollData.attackCount;
+      for (const { formula } of atk.bonuses) {
+        const roll = RollPF.safeRollSync(formula, rollData, undefined, undefined, { minimize: true });
+        bonus += roll.total;
+      }
+      atk.bonus = bonus;
     }
   }
 

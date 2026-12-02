@@ -1,4 +1,9 @@
 .pf1.application.action-dialog {
+  &:not(.preview-single-attack) .single-attack-bonus,
+  &.preview-single-attack .full-attack-bonus {
+    display: none;
+  }
+
   :where(.window-content) {
     gap: 1rem; /* separate buttons better from content */
 

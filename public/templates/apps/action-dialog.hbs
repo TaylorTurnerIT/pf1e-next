@@ -141,7 +141,14 @@
       <input id="{{@root.id}}-attack-{{@index}}-selection" type="checkbox" class="attack-selection" {{checked (lookup @root.attackSelectionStates @index)}}>
       <label class="name" for="{{@root.id}}-attack-{{@index}}-selection">{{label}}</label>
       <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">
-        {{#if hasAttack}}{{numberFormat bonus sign=true}}{{else}}–{{/if}}
+        {{#if hasAttack}}
+          {{#if @first}}
+            <span class="full-attack-bonus">{{numberFormat bonus sign=true}}</span>
+            <span class="single-attack-bonus">{{numberFormat @root.singleAttackBonus sign=true}}</span>
+          {{else}}
+            {{numberFormat bonus sign=true}}
+          {{/if}}
+        {{else}}–{{/if}}
       </label>
       {{#if @root.usesAmmo}}
         <button type="button" class="ammo flexrow ammo-select" style="anchor-name: --anchor-{{@root.id}}-attack-{{@index}}"

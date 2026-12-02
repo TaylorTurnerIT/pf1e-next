@@ -575,28 +575,59 @@ export const registerActionUseExtraAttackTests = () => {
         }
       });
 
-      it("rolls only the first attack and honors conditional overrides from the rendered dialog", async () => {
+      it("updates conditional bonuses in the rendered dialog and honors the submitted choices", async () => {
+        await bow.defaultAction.update({ bab: "" });
         await actor.createEmbeddedDocuments("Item", [{
           type: "feat",
-          name: "Haste flag",
-          system: { changeFlags: ["haste"] },
+          name: "Haste and Manyshot flags",
+          system: { changeFlags: ["haste", "manyshot"] },
         }]);
         const [conditional] = await pf1.models.components.Conditional.create({
           name: "Optional bonus",
           default: true,
           modifiers: [{ target: "attack", subTarget: "allAttack", formula: "250" }],
         }, { parent: bow.defaultAction });
+        const [hasteConditional] = await pf1.models.components.Conditional.create({
+          name: "Haste attack bonus",
+          default: false,
+          modifiers: [{ target: "attack", subTarget: "hasteAttack", formula: "7 + @attackCount" }],
+        }, { parent: bow.defaultAction });
         const Dialog = pf1.applications.ActionDialog;
         const originalWait = Dialog.wait;
+        let uncheckedBonus;
         Dialog.wait = async (actionUse) => {
           const dialog = new Dialog({ actionUse });
           try {
             await dialog.render({ force: true });
-            expect(dialog.attacks[1].type).to.equal("haste");
-            expect(dialog.attacks[1].ammo?.id).to.equal(arrows.id);
-            expect(dialog.element.querySelector(`input[name="conditionals.${conditional.id}"]`).checked).to.equal(true);
-            dialog.element.querySelector(`input[name="conditionals.${conditional.id}"]`).click();
-            await dialog.render({ parts: ["main"] });
+            expect(dialog.attacks[1].type).to.equal("manyshot");
+            expect(dialog.attacks[2].type).to.equal("haste");
+            expect(dialog.attacks[2].index).to.equal(1);
+            expect(dialog.attacks[2].ammo?.id).to.equal(arrows.id);
+
+            const checkbox = (id) => dialog.element.querySelector(`input[name="conditionals.${id}"]`);
+            const bonuses = () => Array.from(
+              dialog.element.querySelectorAll(".attack .bonus"),
+              (el) => (el.querySelector(".full-attack-bonus") ?? el).textContent.trim(),
+            );
+            const toggle = async (id) => {
+              const rendered = new Promise((resolve) => Hooks.once("renderActionDialog", resolve));
+              checkbox(id).click();
+              await rendered;
+            };
+
+            expect(checkbox(hasteConditional.id).checked).to.equal(false);
+            const originalBonuses = bonuses();
+            await toggle(hasteConditional.id);
+            const updatedBonuses = bonuses();
+            expect(Number(updatedBonuses[2]) - Number(originalBonuses[2])).to.equal(8);
+            expect(updatedBonuses.toSpliced(2, 1)).to.deep.equal(originalBonuses.toSpliced(2, 1));
+            await toggle(hasteConditional.id);
+            expect(bonuses()).to.deep.equal(originalBonuses);
+
+            expect(checkbox(conditional.id).checked).to.equal(true);
+            await toggle(conditional.id);
+            uncheckedBonus = Number(bonuses()[0]);
+            expect(uncheckedBonus).to.equal(Number(originalBonuses[0]) - 250);
             dialog.element.querySelector('[data-action="singleAttack"]').click();
             return await dialog.promise;
           }
@@ -611,6 +642,63 @@ export const registerActionUseExtraAttackTests = () => {
           expect(use.shared.attacks.map((attack) => attack.type)).to.deep.equal([null]);
           expect(use.shared.conditionals).to.not.include(conditional.id);
           expect(use.shared.attacks[0].chatAttack.attack.formula).to.not.include("250");
+          expect(use.shared.attacks[0].chatAttack.attack.bonus).to.equal(uncheckedBonus);
+        }
+        finally {
+          Dialog.wait = originalWait;
+        }
+      });
+
+      it("previews the standard attack bonus while hovering Single Attack", async () => {
+        await bow.defaultAction.update({ bab: "", attackBonus: "4 * @fullAttack" });
+        await pf1.models.components.Conditional.create({
+          name: "Full attack bonus",
+          default: true,
+          modifiers: [{ target: "attack", subTarget: "allAttack", formula: "7 + 3 * @fullAttack" }],
+        }, { parent: bow.defaultAction });
+
+        const Dialog = pf1.applications.ActionDialog;
+        const originalWait = Dialog.wait;
+        let standardBonus;
+        Dialog.wait = async (actionUse) => {
+          const dialog = new Dialog({ actionUse });
+          try {
+            await dialog.render({ force: true });
+            const button = dialog.element.querySelector('[data-action="singleAttack"]');
+            const [first, rapidShot] = dialog.element.querySelectorAll(".attack");
+            expect(rapidShot.dataset.type).to.equal("rapidShot");
+            const displayedBonus = () => {
+              const visible = Array.from(first.querySelector(".bonus").children)
+                .filter((element) => getComputedStyle(element).display !== "none");
+              expect(visible).to.have.lengthOf(1);
+              return Number(visible[0].textContent.trim());
+            };
+            const fullBonus = displayedBonus();
+
+            button.dispatchEvent(new PointerEvent("pointerenter"));
+            standardBonus = displayedBonus();
+            expect(standardBonus, "mode-dependent modifiers in the preview").to.equal(fullBonus - 5);
+            expect(rapidShot.classList.contains("disabled")).to.equal(true);
+            expect(actionUse.shared.config.fullAttack).to.equal(true);
+            expect(actionUse.shared.config.rapidShot).to.equal(true);
+
+            button.dispatchEvent(new PointerEvent("pointerleave"));
+            expect(displayedBonus()).to.equal(fullBonus);
+            expect(rapidShot.classList.contains("disabled")).to.equal(false);
+
+            button.click();
+            return await dialog.promise;
+          }
+          finally {
+            await dialog.close();
+          }
+        };
+
+        try {
+          const use = await bow.defaultAction.use({ rapidShot: true, skipDialog: false, chatMessage: false });
+          expect(use.shared.attacks).to.have.lengthOf(1);
+          const roll = use.shared.attacks[0].chatAttack.attack;
+          expect(roll.bonus, `modifier in ${roll.formula}`).to.equal(standardBonus);
         }
         finally {
           Dialog.wait = originalWait;
