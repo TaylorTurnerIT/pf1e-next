@@ -35,6 +35,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     },
     actions: {
       singleAttack: this._onResolveAttack,
+      selectedAttacks: this._onResolveAttack,
       fullAttack: this._onResolveAttack,
       openAmmoSelect: this._onOpenAmmoMenu,
       selectAmmo: this._onSelectAmmo,
@@ -50,7 +51,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       template: "systems/pf1/templates/apps/action-dialog.hbs",
     },
     footer: {
-      template: "templates/generic/form-footer.hbs",
+      template: "systems/pf1/templates/apps/action-dialog-footer.hbs",
     },
   };
 
@@ -136,6 +137,15 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /** @type {pf1.components.AttackInstance[]} */
   get attacks() {
     return this.shared.attacks;
+  }
+
+  /**
+   * Whether at least one attack row is selected for a selected-attacks roll.
+   *
+   * @type {boolean}
+   */
+  get hasSelectedAttacks() {
+    return (this.shared.config.attacks?.length ?? 0) > 0;
   }
 
   /**
@@ -287,6 +297,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
       isHealing: action.isHealing,
       hasTemplate: action.hasTemplate,
       attacks: this.attacks,
+      attackSelectionStates: this.attacks.map((attack) => this.shared.config.attacks?.includes(attack.selectionId)),
+      hasSelectedAttacks: this.hasSelectedAttacks,
       draft: this.shared.config,
       features,
       usesAmmo: this.actionUse.usesAmmo,
@@ -391,33 +403,7 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
    * @param {object} options
    */
   _prepareFooterContext(context, options) {
-    const defaultFull = this.constructor.DEFAULT_FULL_ATTACK ?? true;
-
-    context.buttons = [];
-    if (context.hasAttack) {
-      context.buttons.push(
-        {
-          type: defaultFull ? "button" : "submit",
-          label: "PF1.SingleAttack",
-          action: "singleAttack",
-          class: "use single",
-        },
-        {
-          type: defaultFull ? "submit" : "button",
-          label: "PF1.FullAttack",
-          action: "fullAttack",
-          class: "use full",
-        },
-      );
-    }
-    else {
-      context.buttons.push({
-        type: "submit",
-        label: "PF1.Use.Verb",
-        action: "fullAttack",
-        class: "use full",
-      });
-    }
+    context.defaultFullAttack = this.constructor.DEFAULT_FULL_ATTACK ?? true;
   }
 
   /**
@@ -639,6 +625,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (target.dataset.action === "singleAttack") {
       this._visualizeExtraAttacks();
     }
+    else if (target.dataset.action === "selectedAttacks") {
+      this._visualizeSelectedAttacks();
+    }
   }
 
   /**
@@ -654,6 +643,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     if (target.dataset.action === "singleAttack") {
       this._resetExtraAttackVisualization();
     }
+    else if (target.dataset.action === "selectedAttacks") {
+      this._resetExtraAttackVisualization();
+    }
   }
 
   /**
@@ -666,6 +658,8 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     super._onChangeForm(formConfig, event);
 
     const target = event.target;
+    const hadSelectedAttacks = this.hasSelectedAttacks;
+    const renderParts = ["main"];
 
     switch (target.tagName) {
       case "SELECT": {
@@ -687,6 +681,9 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
         else if (target.classList.contains("conditional")) {
           this._onToggleConditional(event, target);
         }
+        else if (target.classList.contains("attack-selection")) {
+          this._onToggleAttackSelection(event, target);
+        }
         break;
     }
 
@@ -694,7 +691,31 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
 
     this.actionUse._validate();
 
-    this.render({ parts: ["main"] });
+    if (hadSelectedAttacks !== this.hasSelectedAttacks) renderParts.push("footer");
+    this.render({ parts: renderParts });
+  }
+
+  /**
+   * Toggle an attack row for a selected-attacks roll.
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLInputElement} target
+   */
+  _onToggleAttackSelection(event, target) {
+    event.preventDefault();
+
+    const index = Number(target.closest(".attack[data-index]")?.dataset.index);
+    const attack = this.attacks[index];
+    if (!attack) return;
+
+    const { config } = this.shared;
+    const toggledIds = new Set([attack.selectionId]);
+    if (attack.type === "manyshot") toggledIds.add(0);
+    else if (attack.selectionId === 0 && config.manyshot) toggledIds.add("manyshot");
+
+    const selected = new Set(config.attacks);
+    const updated = target.checked ? selected.union(toggledIds) : selected.difference(toggledIds);
+    config.attacks = [...updated];
   }
 
   /**
@@ -706,6 +727,22 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
     const attacksEl = this.window.content.querySelector(".attacks");
     for (const [index, element] of Array.from(attacksEl.querySelectorAll(".attack")).entries()) {
       element.classList.toggle("disabled", index !== 0);
+    }
+  }
+
+  /**
+   * Visualize Selected Attacks State
+   *
+   * Dim attacks that are not selected when hovering the selected attacks button
+   */
+  _visualizeSelectedAttacks() {
+    if (!this.hasSelectedAttacks) return;
+
+    const attacksEl = this.window.content.querySelector(".attacks");
+    const selected = this.shared.config.attacks;
+    for (const el of attacksEl.querySelectorAll(".attack[data-index]")) {
+      const attack = this.attacks[Number(el.dataset.index)];
+      el.classList.toggle("disabled", !selected?.includes(attack?.selectionId));
     }
   }
 
@@ -1069,10 +1106,14 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   static _onResolveAttack(event, target) {
     event.preventDefault();
 
-    const fullAttack = target.dataset.action === "fullAttack";
+    const mode = target.dataset.action;
+    if (mode === "selectedAttacks" && !this.hasSelectedAttacks) return;
+
+    const fullAttack = mode !== "singleAttack";
 
     const formData = new foundry.applications.ux.FormDataExtended(this.element).object;
     formData.fullAttack = fullAttack;
+    if (mode !== "selectedAttacks") formData.attacks = [];
 
     foundry.utils.mergeObject(this.shared.config, formData);
 

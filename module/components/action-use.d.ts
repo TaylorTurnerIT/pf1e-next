@@ -1,6 +1,12 @@
 export {};
 
 declare module "./action-use.mjs" {
+  /** A zero-based attack number or a named extra attack. */
+  type AttackSelection = number | "haste" | "manyshot" | "rapidShot";
+
+  /** The kind of generated attack, or null for the base attack. */
+  type AttackType = "haste" | "manyshot" | "rapidShot" | "iterative" | "extra" | "manual" | null;
+
   /**
    * Used by ActionUse#applyConfig() and ActionDialog
    *
@@ -15,6 +21,10 @@ declare module "./action-use.mjs" {
      * Full attack
      */
     fullAttack: boolean;
+    /**
+     * Attack numbers and named extra attacks to include when rolling selected attacks.
+     */
+    attacks?: AttackSelection[];
     /**
      * Held option
      */

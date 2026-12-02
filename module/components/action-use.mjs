@@ -2,7 +2,7 @@ import { RollPF } from "@dice/roll.mjs";
 
 const formatTextNotes = (notes) => notes?.map((text) => ({ text })) ?? [];
 
-const extraAttackTypes = ["manyshot", "rapidShot", "haste"];
+const extraAttackTypes = new Set(["manyshot", "rapidShot", "haste"]);
 
 export class ActionUse {
   static TEMPLATES = [
@@ -86,9 +86,9 @@ export class ActionUse {
    * Determine whether this action use should open the dialog.
    *
    * @internal
-   * @returns {boolean}
+   * @type {boolean}
    */
-  _shouldShowDialog() {
+  get _shouldShowDialog() {
     const { skipDialog } = this.shared.useOptions;
     if (skipDialog !== undefined) return !skipDialog;
 
@@ -124,6 +124,11 @@ export class ActionUse {
     };
 
     const chFlags = this.actor?.changeFlags ?? new Set();
+    const attacks = useOptions.attacks ?? [];
+    const skipAttacks = useOptions.skipAttacks ?? 0;
+    // Prepare a full attack for the dialog or when selecting or skipping attacks.
+    const fullAttack = this._shouldShowDialog || attacks.length > 0
+      || skipAttacks > 0 || (useOptions.fullAttack ?? true);
 
     // Initialize flags from use options and change flags
     // General configuration
@@ -131,11 +136,11 @@ export class ActionUse {
     const config = {
       dice: useOptions.dice,
       // Base action
+      fullAttack,
       cost: useOptions.cost ?? null,
-      // force full action prep if using the dialog -- the user can choose which attacks from there
-      fullAttack: this._shouldShowDialog() || (useOptions.fullAttack ?? true),
       primaryAttack: useOptions.primaryAttack ?? this.action.naturalAttack.primary,
       damageAbilityMultiplier: useOptions.abilityMult ?? this.action._source.ability?.damageMult,
+      attacks,
       held: useOptions.held ?? this.action._source.held,
       // Attack
       attackBonus: "",
@@ -144,9 +149,9 @@ export class ActionUse {
       powerAttack: useOptions.powerAttack ?? chFlags.has("powerAttack"),
       deadlyAim: useOptions.deadlyAim ?? chFlags.has("deadlyAim"),
       piranhaStrike: useOptions.piranhaStrike ?? chFlags.has("piranhaStrike"),
-      haste: useOptions.haste ?? chFlags.has("haste"),
-      manyshot: useOptions.manyshot ?? chFlags.has("manyshot"),
-      rapidShot: useOptions.rapidShot ?? chFlags.has("rapidShot"),
+      haste: useOptions.haste ?? (attacks.includes("haste") || chFlags.has("haste")),
+      manyshot: useOptions.manyshot ?? (attacks.includes("manyshot") || chFlags.has("manyshot")),
+      rapidShot: useOptions.rapidShot ?? (attacks.includes("rapidShot") || chFlags.has("rapidShot")),
       pointBlankShot: useOptions.pointBlankShot ?? chFlags.has("pointBlankShot"),
       // Range
       rangePenalty: overrides.rangePenalty,
@@ -559,6 +564,8 @@ export class ActionUse {
       this.shared.attackBonus.push(`(${attackBonus})[${_loc("PF1.NaturalAttack.Secondary")}]`);
       rollData.action.ability.damageMult = damageMult;
     }
+
+    this._applyAttackSelection();
   }
 
   /**
@@ -630,19 +637,37 @@ export class ActionUse {
   }
 
   /**
-   * Generates attacks for an item's action.
+   * Generates available attacks and resolves the initial selection.
    *
-   * @returns {pf1.components.AttackInstance[]} The generated default attacks.
+   * @returns {pf1.components.AttackInstance[]} The generated attacks.
    */
   generateAttacks() {
     const { rollData, shared } = this;
     const full = shared.config.fullAttack;
-    this.shared.attacks = this.action.getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false });
+    shared.attacks = this.action.getAttacks({ full, rollData, conditionals: false, bonuses: false, resolve: false });
     if (full) this._updateExtraAttacksFromConfig();
 
+    // Reserve default ammo in firing order after all extra attacks have been added.
     this._indexAttacks();
-    this._assignDefaultAmmo(this.shared.attacks);
-    return this.shared.attacks;
+    this._assignDefaultAmmo(shared.attacks);
+
+    if (!full) return shared.attacks;
+
+    const skipAttacks = shared.useOptions.skipAttacks ?? 0;
+    if (shared.config.attacks?.length) {
+      const selected = new Set(shared.config.attacks);
+      // Selecting either arrow of the first attack selects both when Manyshot is available.
+      if ((selected.has(0) || selected.has("manyshot")) && this.haveAttackType("manyshot")) {
+        selected.add(0);
+        selected.add("manyshot");
+      }
+      shared.config.attacks = shared.attacks.filter((attack) => selected.has(attack.selectionId)).map((attack) => attack.selectionId);
+    }
+    else if (skipAttacks > 0) {
+      // skipAttacks uses the logical index, which the first attack and Manyshot share.
+      shared.config.attacks = shared.attacks.filter((attack) => attack.index >= skipAttacks).map((attack) => attack.selectionId);
+    }
+    return shared.attacks;
   }
 
   /**
@@ -669,15 +694,24 @@ export class ActionUse {
   }
 
   /**
-   * Update an optional attack and preserve existing ammo selections.
+   * Update an optional attack and its selection without changing existing ammo choices.
    *
    * @internal
    * @param {"manyshot" | "rapidShot" | "haste"} type
    * @param {boolean} [enabled] - Defaults to the resolved configuration
    */
   setExtraAttack(type, enabled = this.shared.config[type]) {
-    this.shared.config[type] = enabled && this.canUseExtraAttack(type);
+    const { config } = this.shared;
+    config[type] = enabled && this.canUseExtraAttack(type);
     const added = this._updateExtraAttacksFromConfig();
+
+    // Remove disabled extras from the selection and keep Manyshot paired with attack 0.
+    const selected = config.attacks ?? [];
+    if (!this.haveAttackType(type)) config.attacks = selected.filter((id) => id !== type);
+    else if (type === "manyshot" && selected.includes(0) && !selected.includes(type)) {
+      config.attacks = [...selected, type];
+    }
+
     this._indexAttacks();
     this._assignDefaultAmmo(added);
   }
@@ -708,8 +742,45 @@ export class ActionUse {
 
   _indexAttacks() {
     let index = 0;
+    let selectionIndex = 0;
     for (const atk of this.shared.attacks) {
       atk.index = atk.type === "manyshot" ? index - 1 : index++;
+      atk.selectionId = extraAttackTypes.has(atk.type) ? atk.type : selectionIndex++;
+    }
+  }
+
+  /**
+   * Limit the generated attacks to the requested selection or a single attack.
+   */
+  _applyAttackSelection() {
+    const { shared } = this;
+    const attackCountBeforeSelection = shared.attacks.length;
+    const selected = shared.config.attacks;
+
+    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(0, 1);
+    else if (selected?.length) {
+      shared.attacks = shared.attacks.filter((attack) => selected.includes(attack.selectionId));
+    }
+    // An empty config.attacks normally means roll everything, including when the dialog's All button clears it.
+    // If the dialog was skipped and the caller requested a selection, the empty list means nothing matched.
+    // Clear shared.attacks in that case so process() warns instead of rolling everything.
+    else if (!this._shouldShowDialog) {
+      const { attacks, skipAttacks } = shared.useOptions;
+      if (attacks?.length || (skipAttacks ?? 0) > 0) {
+        shared.attacks = [];
+        return;
+      }
+    }
+
+    if (shared.attacks.length === attackCountBeforeSelection) return;
+
+    // Removed attacks may have reserved ammo during generation.
+    if (this.action.ammo.cost > 0) {
+      // respect ammo choices made during the dialog
+      if (this._shouldShowDialog) return;
+
+      const attacksWithoutAmmo = shared.attacks.filter((attack) => !attack.hasAmmo);
+      this._assignDefaultAmmo(attacksWithoutAmmo);
     }
   }
 
@@ -2467,7 +2538,7 @@ export class ActionUse {
 
     await this.generateAttacks();
 
-    if (this._shouldShowDialog()) {
+    if (this._shouldShowDialog) {
       const result = await this.promptUse();
       if (result === false) {
         console.debug('PF1 | Action "%s (%s)" use cancelled in attack prompt.', this.item.name, this.action.name);
@@ -2477,7 +2548,11 @@ export class ActionUse {
 
     // Apply configuration
     await this.applyConfig();
-    if (!shared.fullAttack) shared.attacks = shared.attacks.slice(0, 1);
+
+    if (!shared.attacks.length) {
+      ui.notifications.warn("PF1.Application.ActionUse.NoMatchingAttacks", { localize: true });
+      return;
+    }
 
     // Filter out attacks without ammo usage (out of ammo)
     if (action.ammo.type && action.ammo?.cost > 0) {

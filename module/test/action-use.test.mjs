@@ -135,6 +135,193 @@ export const registerActionUseExtraAttackTests = () => {
         expect(disabled.shared.attacks.map((attack) => attack.type)).to.deep.equal([null, "iterative"]);
       });
 
+      it("selects iteratives by number and extra attacks by type in firing order", async () => {
+        const use = await bow.defaultAction.use({
+          attacks: ["haste", 1, 99, 0], rapidShot: true, manyshot: true, skipDialog: true, chatMessage: false,
+        });
+        expect(use.shared.config.attacks).to.deep.equal([0, "manyshot", "haste", 1]);
+        expect(use.shared.attacks.map((attack) => [attack.selectionId, attack.type])).to.deep.equal([
+          [0, null], ["manyshot", "manyshot"], ["haste", "haste"], [1, "iterative"],
+        ]);
+
+        const manyshot = await bow.defaultAction.use({
+          attacks: ["manyshot"], skipDialog: true, chatMessage: false,
+        });
+        expect(manyshot.shared.attacks.map((attack) => attack.type)).to.deep.equal([null, "manyshot"]);
+      });
+
+      it("includes Manyshot with attack zero when enabled by an actor flag", async () => {
+        await actor.createEmbeddedDocuments("Item", [{
+          type: "feat",
+          name: "Manyshot flag",
+          system: { changeFlags: ["manyshot"] },
+        }]);
+        const options = { attacks: [0], skipDialog: true, chatMessage: false };
+        const enabled = await bow.defaultAction.use(options);
+        expect(enabled.shared.attacks.map((attack) => attack.type)).to.deep.equal([null, "manyshot"]);
+        const disabled = await bow.defaultAction.use({ ...options, manyshot: false });
+        expect(disabled.shared.attacks.map((attack) => attack.type)).to.deep.equal([null]);
+      });
+
+      it("translates skipped attacks into selection keys in firing order", async () => {
+        const use = await bow.defaultAction.use({
+          skipAttacks: 2, fullAttack: false, skipDialog: true, haste: true, rapidShot: true, manyshot: true, chatMessage: false,
+        });
+        expect(use.shared.fullAttack).to.equal(true);
+        expect(use.shared.config.attacks).to.deep.equal(["haste", 1]);
+        expect(use.shared.attacks.map((attack) => attack.type)).to.deep.equal(["haste", "iterative"]);
+      });
+
+      it("numbers custom attacks individually for selection and skipping", async () => {
+        const action = bow.defaultAction;
+        await action.update({
+          extraAttacks: {
+            type: "custom",
+            manual: [
+              { name: "First follow-up", formula: "0" },
+              { name: "Second follow-up", formula: "0" },
+            ],
+          },
+        });
+        const options = { skipDialog: true, chatMessage: false };
+
+        const selected = await action.use({ ...options, attacks: [2] });
+        expect(selected.shared.attacks.map((attack) => attack.label)).to.deep.equal(["Second follow-up"]);
+
+        const skipped = await action.use({ ...options, skipAttacks: 2 });
+        expect(skipped.shared.config.attacks).to.deep.equal([2]);
+        expect(skipped.shared.attacks.map((attack) => attack.label)).to.deep.equal(["Second follow-up"]);
+      });
+
+      it("lets an explicit Full Attack selection take precedence over skipping attacks", async () => {
+        const explicit = await bow.defaultAction.use({
+          skipAttacks: 99, fullAttack: false, skipDialog: true, chatMessage: false, attacks: [0],
+        });
+        expect(explicit.shared.fullAttack).to.equal(true);
+        expect(explicit.shared.config.attacks).to.deep.equal([0]);
+        expect(explicit.shared.attacks.map((attack) => attack.type)).to.deep.equal([null]);
+      });
+
+      it("ignores attack selections if Full Attack is turned off", async () => {
+        const hook = Hooks.on("pf1.action.init", (actionUse) => {
+          if (actionUse.item === bow) actionUse.shared.config.fullAttack = false;
+        });
+        try {
+          for (const selection of [{ attacks: [99] }, { skipAttacks: 99 }]) {
+            const use = await bow.defaultAction.use({ ...selection, skipDialog: true, chatMessage: false });
+            expect(use.shared.fullAttack).to.equal(false);
+            expect(use.shared.attacks.map((attack) => attack.selectionId)).to.deep.equal([0]);
+          }
+        }
+        finally {
+          Hooks.off("pf1.action.init", hook);
+        }
+      });
+
+      it("warns without spending ammo or charges when no requested attacks match", async () => {
+        const warnings = [];
+        const originalWarn = ui.notifications.warn;
+        ui.notifications.warn = (message) => warnings.push(message);
+        try {
+          for (const selection of [{ skipAttacks: 99 }, { attacks: [99] }]) {
+            warnings.length = 0;
+            const use = await bow.defaultAction.use({ ...selection, skipDialog: true, chatMessage: false });
+            expect(use).to.equal(undefined);
+            expect(warnings).to.include("PF1.Application.ActionUse.NoMatchingAttacks");
+            expect(arrows.system.quantity).to.equal(20);
+            expect(bow.charges).to.equal(20);
+          }
+        }
+        finally {
+          ui.notifications.warn = originalWarn;
+        }
+      });
+
+      it("rolls every attack when the dialog's All button is clicked with skipAttacks set", async () => {
+        const Dialog = pf1.applications.ActionDialog;
+        const originalWait = Dialog.wait;
+        Dialog.wait = async (actionUse) => {
+          expect(actionUse.shared.config.attacks).to.deep.equal(["haste", 1]);
+          const dialog = new Dialog({ actionUse });
+          try {
+            await dialog.render({ force: true });
+            const checkboxes = dialog.element.querySelectorAll("input.attack-selection:checked");
+            expect(Array.from(checkboxes, (input) => input.closest(".attack").dataset.type)).to.deep.equal(["haste", "iterative"]);
+            dialog.element.querySelector('[data-action="fullAttack"]').click();
+            return await dialog.promise;
+          }
+          finally {
+            await dialog.close();
+          }
+        };
+
+        try {
+          const use = await bow.defaultAction.use({
+            skipAttacks: 2, skipDialog: false, haste: true, rapidShot: true, manyshot: true, chatMessage: false,
+          });
+          expect(use.shared.config.attacks).to.deep.equal([]);
+          expect(use.shared.attacks.map((attack) => attack.type)).to.deep.equal([
+            null, "manyshot", "rapidShot", "haste", "iterative",
+          ]);
+        }
+        finally {
+          Dialog.wait = originalWait;
+        }
+      });
+
+      it("submits iterative numbers and explicit extra attack types from the dialog", async () => {
+        const Dialog = pf1.applications.ActionDialog;
+        const originalWait = Dialog.wait;
+        Dialog.wait = async (actionUse) => {
+          expect(actionUse.shared.config.attacks).to.deep.equal([0, "manyshot"]);
+          const dialog = new Dialog({ actionUse });
+          dialog.features.add("manyshot");
+          try {
+            await dialog.render({ force: true });
+            const firstCheckbox = '.attack[data-index="0"] .attack-selection';
+            const manyshotCheckbox = '.attack[data-type="manyshot"] .attack-selection';
+            expect(dialog.element.querySelector(firstCheckbox).checked).to.equal(true);
+            expect(dialog.element.querySelector(manyshotCheckbox).checked).to.equal(true);
+            dialog.element.querySelector(firstCheckbox).click();
+            await dialog.render({ parts: ["main", "footer"] });
+            expect(dialog.element.querySelector(manyshotCheckbox).checked).to.equal(false);
+            expect(actionUse.shared.config.attacks).to.deep.equal([]);
+            dialog.element.querySelector(manyshotCheckbox).click();
+            await dialog.render({ parts: ["main", "footer"] });
+            expect(dialog.element.querySelector(firstCheckbox).checked).to.equal(true);
+
+            const manyshotFlag = 'input[name="config.manyshot"]';
+            dialog.element.querySelector(manyshotFlag).click();
+            await dialog.render({ parts: ["main", "footer"] });
+            expect(dialog.element.querySelector(manyshotCheckbox)).to.equal(null);
+            expect(dialog.element.querySelector(firstCheckbox).checked).to.equal(true);
+            expect(actionUse.shared.config.attacks).to.deep.equal([0]);
+            dialog.element.querySelector(manyshotFlag).click();
+            await dialog.render({ parts: ["main", "footer"] });
+            expect(dialog.element.querySelector(manyshotCheckbox).checked).to.equal(true);
+
+            dialog.element.querySelector('.attack[data-type="iterative"] .attack-selection').click();
+            await dialog.render({ parts: ["main", "footer"] });
+            dialog.element.querySelector('[data-action="selectedAttacks"]').click();
+            return await dialog.promise;
+          }
+          finally {
+            await dialog.close();
+          }
+        };
+
+        try {
+          const attacks = [0, 99];
+          const use = await bow.defaultAction.use({ attacks, manyshot: true, haste: true, skipDialog: false, chatMessage: false });
+          expect(attacks).to.deep.equal([0, 99]);
+          expect(use.shared.config.attacks).to.deep.equal([0, "manyshot", 1]);
+          expect(use.shared.attacks.map((attack) => attack.type)).to.deep.equal([null, "manyshot", "iterative"]);
+        }
+        finally {
+          Dialog.wait = originalWait;
+        }
+      });
+
       it("assigns default ammo after adding Haste in firing order in both paths", async () => {
         const options = { haste: true, rapidShot: false, manyshot: false, chatMessage: false };
         const expected = [
@@ -162,6 +349,18 @@ export const registerActionUseExtraAttackTests = () => {
         }
         finally {
           Dialog.wait = originalWait;
+        }
+      });
+
+      it("assigns the last arrow to the requested attack when skipping the dialog", async () => {
+        for (const selection of [{ attacks: [1] }, { skipAttacks: 1 }]) {
+          await arrows.update({ "system.quantity": 1 });
+          const use = await bow.defaultAction.use({ ...selection, skipDialog: true, chatMessage: false });
+
+          expect(summarizeAttacks(use.shared.attacks)).to.deep.equal([
+            { type: "iterative", index: 1, ammo: arrows.id },
+          ]);
+          expect(arrows.system.quantity).to.equal(0);
         }
       });
 
@@ -481,6 +680,16 @@ export const registerActionUseChargeTests = () => {
         expect(use.shared.chatAttacks).to.have.lengthOf(2);
         expect(use.shared.totalChargeCost).to.equal(2);
         expect(bow.charges).to.equal(3);
+      });
+
+      it("does not spend charges when no requested attack exists", async () => {
+        await bow.defaultAction.update({ ammo: { cost: 0 }, uses: { cost: "1", perAttack: false } });
+        await bow.update({ "system.uses.value": 5 });
+
+        const use = await bow.defaultAction.use({ attacks: [99], skipDialog: true, chatMessage: false });
+
+        expect(use).to.equal(undefined);
+        expect(bow.charges).to.equal(5);
       });
     },
     { displayName: "PF1: Action Use – Charges" },

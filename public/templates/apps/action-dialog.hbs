@@ -129,6 +129,7 @@
   {{#if hasAttack}}
   <div class="attacks">
     <div class="attack-header">
+      <div class="attack-selection" aria-hidden="true"></div>
       <h4 class="name">{{localize "PF1.Attack.one"}}</h4>
       <h4 class="bonus" data-tooltip="PF1.AttackRollBonus">{{localize "PF1.Modifier.Abbr"}}</h4>
       {{#if @root.usesAmmo}}
@@ -137,7 +138,8 @@
     </div>
     {{#each attacks}}
     <div class="attack" data-index="{{@index}}" data-type="{{type}}">
-      <label class="name">{{label}}</label>
+      <input id="{{@root.id}}-attack-{{@index}}-selection" type="checkbox" class="attack-selection" {{checked (lookup @root.attackSelectionStates @index)}}>
+      <label class="name" for="{{@root.id}}-attack-{{@index}}-selection">{{label}}</label>
       <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">
         {{#if hasAttack}}{{numberFormat bonus sign=true}}{{else}}–{{/if}}
       </label>

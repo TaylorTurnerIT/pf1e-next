@@ -20,7 +20,7 @@ export class AttackInstance {
   /**
    * Special attack type
    *
-   * @type {"haste" | "manyshot" | "rapidShot" | void}
+   * @type {pf1.components.AttackType}
    */
   type;
 
@@ -50,6 +50,9 @@ export class AttackInstance {
   chatAttack = null;
 
   index = null;
+
+  /** @type {pf1.components.AttackSelection} */
+  selectionId;
 
   /**
    * Roll data overrides specific to this attack

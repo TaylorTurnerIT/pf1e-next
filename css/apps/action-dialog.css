@@ -8,6 +8,34 @@
       gap: 3px;
     }
 
+    > .attack-roll-footer {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      gap: 0.25rem 0.5rem;
+
+      .use.selected:disabled {
+        cursor: not-allowed;
+      }
+
+      .attack-mode-options {
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+
+        &.full-attack {
+          grid-column: span 2;
+        }
+
+        > span {
+          grid-column: 1 / -1;
+          text-align: center;
+          font-weight: bold;
+        }
+      }
+    }
+
     .attacks {
       border: 1px solid var(--pf1-border-muted);
       border-radius: 4px;
@@ -47,6 +75,11 @@
         }
         .ammo {
           flex: 0 0 160px;
+        }
+
+        .attack-selection {
+          width: var(--input-height);
+          margin: 0 2px;
         }
       }
 

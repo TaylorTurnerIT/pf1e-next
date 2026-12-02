@@ -15,6 +15,19 @@ export type UseOptions = Partial<{
    * Is this a full attack?
    */
   fullAttack: boolean;
+
+  /**
+   * Attacks to include in a Full Attack, rolled in their generated order.
+   * Attack 0 and Manyshot are selected together when Manyshot is enabled.
+   */
+  attacks: pf1.components.AttackSelection[];
+
+  /**
+   * Number of generated attacks to skip from the start of a Full Attack.
+   * Setting `attacks` overrides this.
+   */
+  skipAttacks: number;
+
   /**
    * Set primary attack state
    */

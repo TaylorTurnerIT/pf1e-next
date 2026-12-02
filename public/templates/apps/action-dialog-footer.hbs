@@ -1,0 +1,21 @@
+<footer class="form-footer{{#if hasAttack}} attack-roll-footer{{/if}}">
+  {{#if hasAttack}}
+  <div class="attack-mode-options" role="group" aria-labelledby="{{id}}-standard-label">
+    <span id="{{id}}-standard-label">{{localize "PF1.Activation.Types.standard.one"}}</span>
+    <button type="{{#if defaultFullAttack}}button{{else}}submit{{/if}}" data-action="singleAttack" class="use single">
+      {{localize "PF1.SingleAttack"}}
+    </button>
+  </div>
+  <div class="attack-mode-options full-attack" role="group" aria-labelledby="{{id}}-full-attack-label">
+    <span id="{{id}}-full-attack-label">{{localize "PF1.FullAttack"}}</span>
+    <button type="button" data-action="selectedAttacks" class="use selected" {{disabled (not hasSelectedAttacks)}}>
+      {{localize "PF1.Selected"}}
+    </button>
+    <button type="{{#if defaultFullAttack}}submit{{else}}button{{/if}}" data-action="fullAttack" class="use full">
+      {{localize "PF1.All"}}
+    </button>
+  </div>
+  {{else}}
+  <button type="submit" data-action="fullAttack" class="use full">{{localize "PF1.Use.Verb"}}</button>
+  {{/if}}
+</footer>
