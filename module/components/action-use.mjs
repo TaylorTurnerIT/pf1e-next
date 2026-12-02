@@ -2162,10 +2162,8 @@ export class ActionUse {
       properties.push(_loc("PF1.ChangeFlags.pointBlankShot"));
     }
 
-    // Add tags for extra attacks if they're included (not just enabled)
-    if (this.haveAttackType("rapidShot")) properties.push(_loc("PF1.ChangeFlags.rapidShot"));
-    if (this.haveAttackType("manyshot")) properties.push(_loc("PF1.ChangeFlags.manyshot"));
-    if (this.haveAttackType("haste")) properties.push(_loc("PF1.ChangeFlags.haste"));
+    // Rapid Shot penalizes the full attack even if its extra attack does not fire.
+    if (config.rapidShot && this.shared.fullAttack) properties.push(_loc("PF1.ChangeFlags.rapidShot"));
 
     // Add Armor Check Penalty's application to attack rolls info
     if (this.item.hasAttack && this.shared.rollData.attributes?.acp?.attackPenalty > 0)

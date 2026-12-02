@@ -504,25 +504,24 @@ export const registerActionUseExtraAttackTests = () => {
         }
       });
 
-      it("shows only the extra attack tags that apply to the roll", async () => {
+      it("shows a Rapid Shot tag for its penalty", async () => {
         const tags = (use) => use.shared.templateData.properties.find((property) => property.id === "common").value.map((tag) => tag.text);
         const haste = _loc("PF1.ChangeFlags.haste");
         const manyshot = _loc("PF1.ChangeFlags.manyshot");
         const rapidShot = _loc("PF1.ChangeFlags.rapidShot");
         const options = { haste: true, manyshot: true, rapidShot: true, skipDialog: true, chatMessage: false };
 
-        await arrows.update({ "system.quantity": 1 });
-        const full = await bow.defaultAction.use(options);
-        expect(full.shared.attacks.map((attack) => attack.type)).to.deep.equal([null]);
+        const penalty = `-2[${rapidShot}]`;
+        const full = await bow.defaultAction.use({ ...options, attacks: [0, "haste"] });
+        expect(full.shared.attacks.map((attack) => attack.type)).to.deep.equal([null, "manyshot", "haste"]);
+        expect(full.shared.attackBonus).to.include(penalty);
         expect(tags(full)).to.include(rapidShot);
         expect(tags(full)).to.not.include(haste);
         expect(tags(full)).to.not.include(manyshot);
 
-        await arrows.update({ "system.quantity": 1 });
         const single = await bow.defaultAction.use({ ...options, fullAttack: false });
-        expect(tags(single)).to.not.include(haste);
+        expect(single.shared.attackBonus).to.not.include(penalty);
         expect(tags(single)).to.not.include(rapidShot);
-        expect(tags(single)).to.not.include(manyshot);
       });
 
       it("uses logical attack indexes for conditionals in both paths and after ammo filtering", async () => {
@@ -666,7 +665,7 @@ export const registerActionUseChargeTests = () => {
           expect(arrows.system.quantity).to.equal(1);
           expect(use.haveAttackType("haste"), "haste disabled").to.equal(false);
           expect(use.haveAttackType("manyshot"), "manyshot disabled").to.equal(false);
-          expect(use.shared.config.rapidShot, "rapidshot enabled in config").to.equal(true);
+          expect(use.shared.config.rapidShot, "Rapid Shot enabled only for Full Attack").to.equal(fullAttack);
         }
       });
 
