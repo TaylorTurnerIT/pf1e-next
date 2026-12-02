@@ -397,6 +397,16 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
   }
 
   /**
+   * @todo Remove with Foundry v15: https://github.com/foundryvtt/foundryvtt/issues/15015
+   * @override
+   * @hidden
+   */
+  _onRelatedUpdate(update, operation) {
+    this.movementAction = this._source.movementAction ?? this._inferMovementAction();
+    super._onRelatedUpdate(update, operation);
+  }
+
+  /**
    * Is this a large token?
    *
    * @type {boolean}
