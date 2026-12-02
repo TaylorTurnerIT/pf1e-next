@@ -2017,9 +2017,9 @@ export class ActionUse {
         }
       }
       // Caster Level Check
-      templateData.casterLevelCheck = this.shared.casterLevelCheck;
+      templateData.casterLevelCheck = this.shared.config.clCheck;
       // Concentration check
-      templateData.concentrationCheck = this.shared.concentrationCheck;
+      templateData.concentrationCheck = this.shared.config.concentration;
     }
 
     // Generate metadata

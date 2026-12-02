@@ -57,6 +57,7 @@ declare module "./action-use.mjs" {
     charge: boolean;
 
     clCheck: boolean;
+    concentration: boolean;
 
     areaTemplate: boolean;
 
