@@ -192,13 +192,17 @@ export async function syncFolder(item) {
 /**
  * Refresh origin and target containers
  *
- * @bug - Does not refresh deeply
- *
  * @internal
  * @param {pf1.documents.ItemPF} item
  * @param {object} context - CRUD context
  */
 export async function refresh(item, context) {
+  const { _seen = new Set(), _depth = 1 } = context;
+  if (_depth > 5) return;
+  const uuid = item.uuid;
+  if (_seen.has(uuid)) return;
+  _seen.add(uuid);
+
   // Update and refresh origin container when moving between containers
   if (context?.pf1?.action === "swapContainer") {
     const origin = item.collection.get(context.pf1.origin);
@@ -208,6 +212,7 @@ export async function refresh(item, context) {
     }
   }
 
+  // Removed from container
   if (!item.inContainer) {
     if (item.collection === game.items) {
       // Re-render items directory as otherwise it will not show the item
@@ -222,6 +227,9 @@ export async function refresh(item, context) {
   // Reset target container
   if (!container.actor) container.reset();
   container.render();
+
+  // Refresh deeply
+  refresh(container, { _seen, pf1: { deepRefresh: true }, _depth: _depth + 1 });
 }
 
 /**
