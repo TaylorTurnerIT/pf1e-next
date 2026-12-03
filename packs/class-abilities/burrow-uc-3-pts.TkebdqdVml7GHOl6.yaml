@@ -13,7 +13,7 @@ system:
   changes:
     mirdwwof:
       _id: mirdwwof
-      formula: floor(@attributes.speed.land.base / 2)
+      formula: floor(@movement.land.base / 2)
       target: burrowSpeed
       type: base
   description:

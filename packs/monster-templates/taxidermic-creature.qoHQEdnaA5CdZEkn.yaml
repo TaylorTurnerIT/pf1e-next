@@ -38,8 +38,8 @@ system:
     ezRL6wmf:
       _id: ezRL6wmf
       formula: >-
-        -ifelse(lte(@attributes.speed.land.base - 10, 20),
-        @attributes.speed.land.base - 20, 10)
+        -ifelse(lte(@movement.land.base - 10, 20),
+        @movement.land.base - 20, 10)
       target: landSpeed
       type: untyped
     hvn360hs:

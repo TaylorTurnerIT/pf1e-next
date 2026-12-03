@@ -22,7 +22,7 @@ system:
       type: untyped
     1e7gm9uk:
       _id: 1e7gm9uk
-      formula: max(@attributes.speed.fly.base, 30)
+      formula: max(@movement.fly.base, 30)
       operator: set
       target: flySpeed
       type: untyped

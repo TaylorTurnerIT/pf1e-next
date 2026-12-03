@@ -13,7 +13,7 @@ system:
   changes:
     zlikyzbw:
       _id: zlikyzbw
-      formula: '@attributes.speed.land.base'
+      formula: '@movement.land.base'
       target: burrowSpeed
       type: base
   description:

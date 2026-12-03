@@ -25,7 +25,7 @@ system:
       type: untyped
     D3xFDTbT:
       _id: D3xFDTbT
-      formula: max(@attributes.speed.fly.total, 2 * @attributes.speed.land.total)
+      formula: max(@movement.fly.total, 2 * @movement.land.total)
       operator: set
       target: flySpeed
       type: base

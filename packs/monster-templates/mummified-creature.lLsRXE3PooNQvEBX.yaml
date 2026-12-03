@@ -36,27 +36,27 @@ system:
       type: untyped
     Irr2lXfz:
       _id: Irr2lXfz
-      formula: -(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.fly.base - 10)))
       target: flySpeed
       type: untyped
     Our3VK1J:
       _id: Our3VK1J
-      formula: -(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.swim.base - 10)))
       target: swimSpeed
       type: untyped
     QGPGQLEh:
       _id: QGPGQLEh
-      formula: -(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.climb.base - 10)))
       target: climbSpeed
       type: untyped
     b6tqna3F:
       _id: b6tqna3F
-      formula: -(10 - max(0, 5 - (@attributes.speed.land.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.land.base - 10)))
       target: landSpeed
       type: untyped
     lq0BkSrA:
       _id: lq0BkSrA
-      formula: -(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.burrow.base - 10)))
       target: burrowSpeed
       type: untyped
     us2vzwj3:

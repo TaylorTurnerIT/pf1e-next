@@ -18,7 +18,7 @@ system:
       type: untyped
     ow8gnugm:
       _id: ow8gnugm
-      formula: if(gte(@class.unlevel, 9), floor(@attributes.speed.land.base / 2))
+      formula: if(gte(@class.unlevel, 9), floor(@movement.land.base / 2))
       target: climbSpeed
       type: base
   description:

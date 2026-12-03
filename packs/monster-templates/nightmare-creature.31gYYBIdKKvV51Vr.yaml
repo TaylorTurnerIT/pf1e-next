@@ -34,7 +34,7 @@ system:
       type: untyped
     x1nRXlJm:
       _id: x1nRXlJm
-      formula: if(@attributes.speed.fly.total, 0, 10)
+      formula: if(@movement.fly.total, 0, 10)
       target: flySpeed
       type: untyped
     zd1br2yn:

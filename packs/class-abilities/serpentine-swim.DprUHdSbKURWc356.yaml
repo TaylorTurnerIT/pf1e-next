@@ -13,7 +13,7 @@ system:
   changes:
     omd2o8ui:
       _id: omd2o8ui
-      formula: '@attributes.speed.land.base'
+      formula: '@movement.land.base'
       target: swimSpeed
       type: base
   description:

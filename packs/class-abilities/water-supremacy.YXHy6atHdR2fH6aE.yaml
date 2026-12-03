@@ -13,7 +13,7 @@ system:
   changes:
     AkFyhVCy:
       _id: AkFyhVCy
-      formula: min(1, floor(@class.unlevel / 10)) * @attributes.speed.land.total
+      formula: min(1, floor(@class.unlevel / 10)) * @movement.land.total
       target: swimSpeed
       type: untyped
     RVa7BO1Z:

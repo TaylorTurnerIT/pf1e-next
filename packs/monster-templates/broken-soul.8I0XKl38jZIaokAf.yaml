@@ -13,7 +13,7 @@ system:
   changes:
     2kaiarg0:
       _id: 2kaiarg0
-      formula: -(10 - max(0, 5 - (@attributes.speed.land.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.land.base - 10)))
       target: landSpeed
       type: untyped
     4okbaqwb:
@@ -28,7 +28,7 @@ system:
       type: racial
     NxfKKaVw:
       _id: NxfKKaVw
-      formula: -(10 - max(0, 5 - (@attributes.speed.climb.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.climb.base - 10)))
       target: climbSpeed
       type: untyped
     cnpI9myt:
@@ -38,7 +38,7 @@ system:
       type: untyped
     dzAB6L1E:
       _id: dzAB6L1E
-      formula: -(10 - max(0, 5 - (@attributes.speed.fly.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.fly.base - 10)))
       target: flySpeed
       type: untyped
     hphbkfe8:
@@ -48,7 +48,7 @@ system:
       type: untyped
     oSy2K1rM:
       _id: oSy2K1rM
-      formula: -(10 - max(0, 5 - (@attributes.speed.swim.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.swim.base - 10)))
       target: swimSpeed
       type: untyped
     q8bn0ygq:
@@ -58,7 +58,7 @@ system:
       type: untyped
     tdcOKk65:
       _id: tdcOKk65
-      formula: -(10 - max(0, 5 - (@attributes.speed.burrow.base - 10)))
+      formula: -(10 - max(0, 5 - (@movement.burrow.base - 10)))
       target: burrowSpeed
       type: untyped
     ui8flvyg:

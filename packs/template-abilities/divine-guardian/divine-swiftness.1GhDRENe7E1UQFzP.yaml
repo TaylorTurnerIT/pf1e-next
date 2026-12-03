@@ -11,7 +11,7 @@ system:
   changes:
     btQNe9Ig:
       _id: btQNe9Ig
-      formula: '@attributes.speed.land.base'
+      formula: '@movement.land.base'
       target: landSpeed
       type: untyped
     x0wXMmps:

@@ -21,7 +21,7 @@ system:
     5Zd13PoE:
       _id: 5Zd13PoE
       formula: >-
-        if(@attributes.speed.swim.total, max(5, @attributes.speed.swim.total -
+        if(@movement.swim.total, max(5, @movement.swim.total -
         10))
       operator: set
       target: swimSpeed
@@ -29,7 +29,7 @@ system:
     PlUfpKQR:
       _id: PlUfpKQR
       formula: >-
-        if(@attributes.speed.burrow.total, max(5, @attributes.speed.burrow.total
+        if(@movement.burrow.total, max(5, @movement.burrow.total
         - 10))
       operator: set
       target: burrowSpeed
@@ -37,7 +37,7 @@ system:
     RVEiehnm:
       _id: RVEiehnm
       formula: >-
-        if(@attributes.speed.land.total, max(5, @attributes.speed.land.total -
+        if(@movement.land.total, max(5, @movement.land.total -
         10))
       operator: set
       target: landSpeed
@@ -55,7 +55,7 @@ system:
     haUr2t7v:
       _id: haUr2t7v
       formula: >-
-        if(@attributes.speed.fly.total, max(5, @attributes.speed.fly.total -
+        if(@movement.fly.total, max(5, @movement.fly.total -
         10))
       operator: set
       target: flySpeed
@@ -63,7 +63,7 @@ system:
     iDoTjTn9:
       _id: iDoTjTn9
       formula: >-
-        if(@attributes.speed.climb.total, max(5, @attributes.speed.climb.total -
+        if(@movement.climb.total, max(5, @movement.climb.total -
         10))
       operator: set
       target: climbSpeed

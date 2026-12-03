@@ -11,7 +11,7 @@ system:
   changes:
     q29xJPK9:
       _id: q29xJPK9
-      formula: '@attributes.speed.land.total'
+      formula: '@movement.land.total'
       target: swimSpeed
       type: untyped
   creatureSubtypes:

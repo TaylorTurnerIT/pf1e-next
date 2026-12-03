@@ -10,7 +10,7 @@ system:
   changes:
     7n1vu2nq:
       _id: 7n1vu2nq
-      formula: if(@attributes.speed.fly.total, 10)
+      formula: if(@movement.fly.total, 10)
       target: flySpeed
       type: enh
     jy6dc40n:
@@ -20,17 +20,17 @@ system:
       type: enh
     naax9jph:
       _id: naax9jph
-      formula: if(@attributes.speed.climb.total, 10)
+      formula: if(@movement.climb.total, 10)
       target: climbSpeed
       type: enh
     ouxx88ez:
       _id: ouxx88ez
-      formula: if(@attributes.speed.swim.total, 10)
+      formula: if(@movement.swim.total, 10)
       target: swimSpeed
       type: enh
     pvfofdzl:
       _id: pvfofdzl
-      formula: if(@attributes.speed.burrow.total, 10)
+      formula: if(@movement.burrow.total, 10)
       target: burrowSpeed
       type: enh
   description:

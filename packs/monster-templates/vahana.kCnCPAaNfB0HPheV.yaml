@@ -10,12 +10,12 @@ system:
   changes:
     7lp6k55t:
       _id: 7lp6k55t
-      formula: min(@attributes.speed.fly.base, 30)
+      formula: min(@movement.fly.base, 30)
       target: flySpeed
       type: untyped
     94zw9odn:
       _id: 94zw9odn
-      formula: min(@attributes.speed.land.base, 30)
+      formula: min(@movement.land.base, 30)
       target: landSpeed
       type: untyped
     9h2fz7qi:
@@ -25,7 +25,7 @@ system:
       type: untyped
     e2xtgxw0:
       _id: e2xtgxw0
-      formula: min(@attributes.speed.climb.base, 30)
+      formula: min(@movement.climb.base, 30)
       target: climbSpeed
       type: untyped
     gejl6fyx:
@@ -40,7 +40,7 @@ system:
       type: untyped
     l366fvqf:
       _id: l366fvqf
-      formula: min(@attributes.speed.swim.base, 30)
+      formula: min(@movement.swim.base, 30)
       target: swimSpeed
       type: untyped
     ndsz9phx:
@@ -60,7 +60,7 @@ system:
       type: untyped
     t3goyg2m:
       _id: t3goyg2m
-      formula: min(@attributes.speed.burrow.base, 30)
+      formula: min(@movement.burrow.base, 30)
       target: burrowSpeed
       type: untyped
     wdl3ulml:

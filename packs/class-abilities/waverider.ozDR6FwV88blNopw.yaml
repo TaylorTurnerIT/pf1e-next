@@ -14,7 +14,7 @@ system:
   changes:
     sehxmYWm:
       _id: sehxmYWm
-      formula: ifelse(@attributes.speed.swim.base, 10, @attributes.speed.land.base)
+      formula: ifelse(@movement.swim.base, 10, @movement.land.base)
       target: swimSpeed
       type: untyped
   description:

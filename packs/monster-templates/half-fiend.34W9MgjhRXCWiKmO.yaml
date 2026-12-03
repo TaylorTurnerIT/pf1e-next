@@ -14,7 +14,7 @@ system:
   changes:
     1XGcn4b4:
       _id: 1XGcn4b4
-      formula: max(@attributes.speed.fly.total, 2 * @attributes.speed.land.total)
+      formula: max(@movement.fly.total, 2 * @movement.land.total)
       operator: set
       target: flySpeed
       type: base

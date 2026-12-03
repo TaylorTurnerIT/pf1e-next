@@ -13,7 +13,7 @@ system:
   changes:
     9g4d00kt:
       _id: 9g4d00kt
-      formula: '@attributes.speed.land.base'
+      formula: '@movement.land.base'
       target: swimSpeed
       type: base
   description:

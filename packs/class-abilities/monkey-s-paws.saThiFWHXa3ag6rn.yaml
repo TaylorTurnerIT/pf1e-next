@@ -18,7 +18,7 @@ system:
       type: competence
     qr4fdp29:
       _id: qr4fdp29
-      formula: '@attributes.speed.land.base'
+      formula: '@movement.land.base'
       target: climbSpeed
       type: base
   description:

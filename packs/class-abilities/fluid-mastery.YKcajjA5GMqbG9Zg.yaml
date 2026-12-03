@@ -37,7 +37,7 @@ system:
   changes:
     xzf6e83n:
       _id: xzf6e83n
-      formula: '@attributes.speed.land.base'
+      formula: '@movement.land.base'
       target: swimSpeed
       type: base
   description:

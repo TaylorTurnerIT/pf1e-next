@@ -32,7 +32,7 @@ system:
     4pmo4e35:
       _id: 4pmo4e35
       formula: >-
-        min(@attributes.speed.land.total, max(10, @attributes.speed.land.base -
+        min(@movement.land.total, max(10, @movement.land.base -
         10))
       operator: set
       target: landSpeed

@@ -13,7 +13,7 @@ system:
   changes:
     64aj3diu:
       _id: 64aj3diu
-      formula: '@attributes.speed.land.base'
+      formula: '@movement.land.base'
       target: climbSpeed
       type: base
   description:

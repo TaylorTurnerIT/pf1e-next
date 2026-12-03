@@ -38,7 +38,7 @@ system:
     tF0pxzbS:
       _id: tF0pxzbS
       formula: >-
-        max(@attributes.speed.fly.base, floor((@attributes.speed.land.base / 5)
+        max(@movement.fly.base, floor((@movement.land.base / 5)
         * 1.5) * 5)
       operator: set
       target: flySpeed
