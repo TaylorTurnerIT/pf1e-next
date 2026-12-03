@@ -192,11 +192,14 @@ export async function syncFolder(item) {
 /**
  * Refresh origin and target containers
  *
+ * @todo - Refactor this into building update list first and then refreshing them
+ *
  * @internal
  * @param {pf1.documents.ItemPF} item
  * @param {object} context - CRUD context
+ * @returns {Promise<void>}
  */
-export async function refresh(item, context) {
+export async function refresh(item, context = {}) {
   const { _seen = new Set(), _depth = 1 } = context;
   if (_depth > 5) return;
   const uuid = item.uuid;
@@ -210,6 +213,13 @@ export async function refresh(item, context) {
       if (!origin.actor) origin.reset();
       origin.render();
     }
+  }
+
+  // Refresh prior container
+  // This likely behaves badly with mass updates
+  if (context.pf1?.priorContainer) {
+    const prior = item.collection.get(context.pf1.priorContainer);
+    if (prior) await refresh(prior, { _seen, pf1: { deepRefresh: true }, _depth: _depth + 1 });
   }
 
   // Removed from container
@@ -229,7 +239,7 @@ export async function refresh(item, context) {
   container.render();
 
   // Refresh deeply
-  refresh(container, { _seen, pf1: { deepRefresh: true }, _depth: _depth + 1 });
+  return refresh(container, { _seen, pf1: { deepRefresh: true }, _depth: _depth + 1 });
 }
 
 /**

@@ -148,6 +148,7 @@ export class PhysicalItemModel extends ActionItemModel {
   _onCreate(data, context, userId) {
     super._onCreate(data, context, userId);
 
+    pf1.utils.container.refresh(this.parent, context);
     if (game.user.id !== userId) return;
 
     const isMigration = context.pf1?.action === "migration";
@@ -196,14 +197,6 @@ export class PhysicalItemModel extends ActionItemModel {
     }
 
     pf1.utils.container.refresh(this.parent, context);
-
-    // Refresh prior container
-    // This likely behaves badly with mass updates
-    if (context.pf1?.priorContainer) {
-      this.parent.collection
-        .get(context.pf1.priorContainer)
-        ?.render?.();
-    }
   }
 
   /**
