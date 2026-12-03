@@ -339,22 +339,6 @@ export class ItemPF extends foundry.documents.Item {
   }
 
   /**
-   * @hidden
-   * @internal
-   */
-  _refresh = foundry.utils.debounce(this.#refreshContainer, 50);
-
-  /**
-   * Refresh Container
-   *
-   * Ensures container displays correct contents.
-   */
-  #refreshContainer() {
-    this.reset();
-    this.render();
-  }
-
-  /**
    * On-Update Operation
    *
    * Post-update processing so awaiting the original operation has all secondary updates completed when it returns.
