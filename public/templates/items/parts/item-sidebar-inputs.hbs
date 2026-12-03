@@ -11,7 +11,7 @@
       {{#if fakeValue}}data-input-value="{{inputValue}}"{{/if}}
       type="text"
       {{#if isNumber}}
-      value="{{value}}"
+      value="{{#if decimals}}{{numberFormat value decimals=decimals}}{{else}}{{value}}{{/if}}"
       {{else}}
       value="{{value}}"
       {{/if}}
