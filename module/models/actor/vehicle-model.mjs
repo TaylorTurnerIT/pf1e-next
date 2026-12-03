@@ -518,6 +518,8 @@ export class VehicleModel extends BaseActorModel {
       return void ui.notifications.warn("PF1.Error.NoActorPermissionAlt", { format: { name: actor.name } });
     }
 
+    options.skipDialog ??= pf1.utils.internal.getSkipDialog("skipRollDialogs", options.event?.shiftKey);
+
     const token = options.token ?? actor.token;
     // Add contextual notes
     const rollData = actor.getRollData();

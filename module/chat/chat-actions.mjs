@@ -135,7 +135,7 @@ export class Actions {
       const actor = Actions._getActor(uuid);
 
       // Roll specific actor
-      return actor.rollSavingThrow(saveId, { event, dc, reference: cm.uuid });
+      return actor.system.rollSave(saveId, { event, dc, reference: cm.uuid });
     }
 
     // Roll relevant actors
@@ -157,7 +157,7 @@ export class Actions {
     let noSound = false,
       errored = false;
     for (const actor of actors) {
-      actor?.rollSavingThrow(saveId, { event, noSound, dc, reference: cm.uuid }).catch((err) => {
+      actor.system.rollSave(saveId, { event, noSound, dc, reference: cm.uuid }).catch((err) => {
         if (!errored) {
           ui.notifications.error("PF1.Error.NoSave", { localize: true, console: false });
           errored = true;
@@ -286,9 +286,11 @@ export class Actions {
     const cm = Actions._getMessage(target);
 
     const item = Actions._getLinkedItem(cm);
+    const profile = item.system.getProfile();
 
     // TODO: Apply bonuses on card if any
-    return item.actor.rollConcentration(item.system.profile, {
+    return profile.system.rollConcentration({
+      event,
       item,
       reference: cm.uuid,
       action: "defensive",
@@ -306,9 +308,10 @@ export class Actions {
     const cm = Actions._getMessage(target);
 
     const item = Actions._getLinkedItem(cm);
+    const profile = item.system.getProfile();
 
     // TODO: Apply bonuses on card (e.g. CL increase in dialog, conditional modifiers, etc.)
-    return item.actor.rollCL(item.system.profile, { item, reference: cm.uuid });
+    return profile.system.rollCasterLevel({ event, item, reference: cm.uuid });
   }
 
   /**
