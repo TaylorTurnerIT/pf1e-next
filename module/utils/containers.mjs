@@ -220,7 +220,7 @@ export async function refresh(item, context) {
   if (!container) return;
 
   // Reset target container
-  if (!origin.actor) container.reset();
+  if (!container.actor) container.reset();
   container.render();
 }
 
