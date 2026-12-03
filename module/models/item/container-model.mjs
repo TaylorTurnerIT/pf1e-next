@@ -268,6 +268,7 @@ export class ContainerModel extends PhysicalItemModel {
     // Prepare inventory
     // Must either be on actor or the game in ready state, otherwise there's no guarantees contained items can be handled
     for (const entry of allItems) {
+      /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
       const item = collection.get(entry._id) ?? entry;
       const container = pf1.documents.ItemPF.getContainer(item, collection);
       if (container?._id !== this.parent.id) continue;
