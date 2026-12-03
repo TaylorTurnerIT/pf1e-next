@@ -888,6 +888,9 @@ export class ItemPF extends foundry.documents.Item {
     const containerId = entry.flags?.pf1?.container;
     if (!containerId) return;
 
+    const isDocument = entry instanceof Item;
+    if (isDocument && !entry.pack) return entry.container;
+
     let container = collection.get(containerId);
     if (collection instanceof foundry.documents.collections.CompendiumCollection) {
       /** @type {object} */
