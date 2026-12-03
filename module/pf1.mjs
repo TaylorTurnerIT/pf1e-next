@@ -594,7 +594,7 @@ function markDeprecations() {
     },
     hauntTemplateLabels: {
       get() {
-        foundry.utils.logCompatibilityWarning("pf1.config.hauntTemplateLabels is deprecated in favor of pf1.const.hauntTemplates", {
+        foundry.utils.logCompatibilityWarning("pf1.config.hauntTemplateLabels is deprecated in favor of pf1.config.hauntTemplates", {
           since: "PF1 v12",
           until: "PF1 v13",
         });

@@ -3414,7 +3414,8 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       choices = entries.map((e) => ({ value: e.id, label: e.name }));
     }
     else {
-      choices = Object.entries(pf1.config[optionId]).map(([k, v]) => ({ value: k, label: v }));
+      const getLabel = (v) => typeof v === "string" ? v : v.label;
+      choices = Object.entries(pf1.config[optionId]).map(([k, v]) => ({ value: k, label: getLabel(v) }));
     }
 
     const collator = pf1.utils.i18n.sortCollator;
