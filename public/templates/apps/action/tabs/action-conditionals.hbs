@@ -2,7 +2,7 @@
   {{!-- Conditionals --}}
   <ol class="conditionals">
     {{#each conditionals}}
-    <li class="conditional" data-conditional="{{_id}}">
+    <li class="conditional draggable" data-conditional="{{_id}}">
       {{! Label }}
       <div class="flexrow conditional-header" data-conditional="{{_id}}">
         <input class="conditional-default" type="checkbox" data-tooltip="PF1.Default" name="{{_path}}.default" {{checked default}}>

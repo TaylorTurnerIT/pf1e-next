@@ -65,12 +65,6 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         group: "primary",
       },
     ],
-    dragDrop: [
-      {
-        dragSelector: "li.conditional",
-        dropSelector: 'div[data-tab="conditionals"]',
-      },
-    ],
     actions: {
       use: this._onUse,
 
@@ -572,6 +566,17 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     return choices;
   }
 
+  #dragDrop = new foundry.applications.ux.DragDrop.implementation({
+    dragSelector: ".draggable",
+    permissions: {
+      drop: this._canDragDrop.bind(this),
+    },
+    callbacks: {
+      dragstart: this._onDragStart.bind(this),
+      drop: this._onDrop.bind(this),
+    },
+  });
+
   /**
    * @override
    * @hidden
@@ -579,10 +584,22 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
 
+    this.#dragDrop.bind(this.window.content);
+
     this.#controllers.content?.abort();
     this.#controllers.content = new AbortController();
 
     if (!this.isEditable) this._toggleDisabled(true);
+  }
+
+  /**
+   * @override
+   * @hidden
+   */
+  _onClose(options) {
+    super._onClose(options);
+
+    this.#dragDrop = null;
   }
 
   /**
@@ -689,8 +706,8 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         const conditional = dropData.data;
         const targets = action.getConditionalTargets();
 
-        // Check targets and other fields for valid values, reset if necessary
-        for (const modifier of conditional.modifiers ?? []) {
+        // Check targets and her fields for valid values, reset if necessary
+        for (const modifier of Object.values(conditional.modifiers ?? {})) {
           if (!(modifier.target in targets)) {
             delete modifier.target;
           }
@@ -711,6 +728,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
         // Renew conditional ID
         delete conditional._id;
 
+        this.changeTab("conditionals", "primary");
         await pf1.models.components.Conditional.create(conditional, { parent: this.action });
       }
     }
