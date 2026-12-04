@@ -44,22 +44,48 @@
     .attacks {
       border: 1px solid var(--pf1-border-muted);
       border-radius: 4px;
-      display: flex;
-      flex-flow: column nowrap;
-      gap: 1px;
+
+      display: grid;
+      grid-template-columns: min-content 6fr 1fr;
+      &.uses-ammo {
+        grid-template-columns: min-content 5fr 2fr 3fr;
+      }
+      grid-template-rows: auto;
+
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      gap: 2px;
 
       background-color: var(--pf1-bg-dark-0);
+
+      label {
+        height: 100%;
+        align-content: center;
+      }
 
       h4 {
         font: bold var(--font-size-14) var(--font-body);
         border: none;
       }
 
-      :is(.attack, .attack-header) {
-        display: flex;
+      > li {
+        height: 26px;
+
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-column: 1 / -1;
+
         gap: 2px;
+
         align-items: center;
         padding: 0 3px;
+
+        border: 1px solid transparent;
+        &:hover {
+          border-color: var(--color-shadow-primary);
+        }
 
         h4 {
           margin: 0;
@@ -68,23 +94,20 @@
           color: var(--color-text-primary);
         }
 
-        .name {
-          flex: 1;
-        }
+        .name {}
+
         .bonus {
-          flex: 0 0 64px;
+          text-align: center;
 
           &.abstract {
             color: var(--pf1-tan);
           }
         }
-        .ammo {
-          flex: 0 0 160px;
-        }
+        .ammo {}
 
         .attack-selection {
-          width: var(--input-height);
-          margin: 0 2px;
+          text-align: center;
+          place-self: center;
         }
       }
 
@@ -94,7 +117,6 @@
       }
 
       .attack {
-        display: flex;
         height: 26px; /* Match ammo select size */
 
         position: relative;
@@ -135,8 +157,6 @@
 
       border-radius: 3px;
       text-overflow: ellipsis;
-      width: 120px;
-      height: 26px;
       min-height: unset;
       padding: 0;
 

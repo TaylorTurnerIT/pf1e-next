@@ -127,18 +127,22 @@
 
   {{!-- Attacks (preview only, for now) --}}
   {{#if hasAttack}}
-  <div class="attacks">
-    <div class="attack-header">
-      <div class="attack-selection" aria-hidden="true"></div>
+  <ol class="attacks {{#if @root.usesAmmo}}uses-ammo{{/if}}">
+    <li class="attack-header">
+      <div class="attack-selection"></div>
       <h4 class="name">{{localize "PF1.Attack.one"}}</h4>
       <h4 class="bonus" data-tooltip="PF1.AttackRollBonus">{{localize "PF1.Modifier.Abbr"}}</h4>
       {{#if @root.usesAmmo}}
       <h4 class="ammo">{{localize "PF1.AmmoUsage.Abbr"}}</h4>
       {{/if}}
-    </div>
+    </li>
     {{#each attacks}}
-    <div class="attack" data-index="{{@index}}" data-type="{{type}}">
+    <li class="attack" data-index="{{@index}}" data-type="{{type}}">
+      {{#if selectable}}
       <input id="{{@root.id}}-attack-{{@index}}-selection" type="checkbox" class="attack-selection" {{checked (lookup @root.attackSelectionStates @index)}}>
+      {{else}}
+      <i class="fa-solid fa-plus placeholder attack-selection"></i>
+      {{/if}}
       <label class="name" for="{{@root.id}}-attack-{{@index}}-selection">{{label}}</label>
       <label class="bonus {{#if abstract}}abstract{{/if}}" data-tooltip="PF1.AttackRollBonus">
         {{#if hasAttack}}
@@ -189,9 +193,9 @@
           {{/each}}
         </ul>
       {{/if}}
-    </div>
+    </li>
     {{/each}}
-  </div>
+  </ol>
   {{/if}}
 
   <section class="options">

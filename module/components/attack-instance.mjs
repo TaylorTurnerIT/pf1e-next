@@ -174,4 +174,8 @@ export class AttackInstance {
   get hasAttack() {
     return this.type !== "manyshot";
   }
+
+  get selectable() {
+    return this.hasAttack;
+  }
 }
