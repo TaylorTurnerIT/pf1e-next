@@ -1177,8 +1177,8 @@ export class ActionUse {
    * @returns {string[]}
    */
   getAttackConditionalTargets(attack) {
-    const targets = ["allAttack", "allDamage"];
-    if (!extraAttackTypes.has(attack.type)) targets.push(`attack_${attack.index}`);
+    // attack_# here will match attacks sequentially, including manyshot and others
+    const targets = [`attack_${attack.index}`, "allAttack", "allDamage"];
 
     if (attack.type === "rapidShot") {
       targets.push("rapidShotAttack", "rapidShotDamage");

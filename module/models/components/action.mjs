@@ -2269,14 +2269,22 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       case "damage":
         // Add specific attacks
         if (this.hasAttack) {
-          entry.choices.attack_0 = `${_loc("PF1.Attack.one")} 1`;
-
           const exAtk = this.extraAttacks;
-          if (exAtk?.manual?.length) {
-            for (const [index, part] of exAtk.manual.entries()) {
-              entry.choices[`attack_${index + 1}`] = part.name;
-            }
+          let maxSequence = 1 + (exAtk?.manual?.length ?? 0);
+
+          if (pf1.config.extraAttacks[exAtk.type]?.iteratives) {
+            maxSequence += Roll.create(pf1.config.iterativeExtraAttacks, { bab: 20 }).evaluateSync().total;
           }
+
+          maxSequence += 1; // Haste possibility
+          // FIXME: Rapidshot and extra attacks from chosen config are missing from potential max sequence size
+
+          // Sequential targets
+          for (let i = 0; i < maxSequence; i++) {
+            entry.choices[`attack_${i}`] = `${_loc("PF1.Attack.one")} #${i + 1}`;
+          }
+
+          // TODO: Add static references for more attacks?
         }
         else {
           delete entry.choices.rapidShotDamage;

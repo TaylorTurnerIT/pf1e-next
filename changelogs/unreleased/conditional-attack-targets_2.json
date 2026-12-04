@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Bug Fixes",
+  "message": "Conditional modifier attack targets no longer lie which attack they target."
+}

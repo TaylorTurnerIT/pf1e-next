@@ -1,0 +1,5 @@
+{
+  "issue": "",
+  "type": "Changelog",
+  "message": "Conditional modifiers can now target larger number of sequential attacks."
+}
