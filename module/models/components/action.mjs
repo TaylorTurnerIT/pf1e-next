@@ -2269,22 +2269,21 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       case "damage":
         // Add specific attacks
         if (this.hasAttack) {
-          const exAtk = this.extraAttacks;
-          let maxSequence = 1 + (exAtk?.manual?.length ?? 0);
+          const attacks = this.getAttacks();
+          let attackCount = attacks.length;
+          attackCount += 1; // Haste possibility
+          if (this.actor?.changeFlags.has("rapidShot")) attackCount += 1;
 
-          if (pf1.config.extraAttacks[exAtk.type]?.iteratives) {
-            maxSequence += Roll.create(pf1.config.iterativeExtraAttacks, { bab: 20 }).evaluateSync().total;
+          const label = _loc("PF1.Attack.one");
+          for (let index = 0; index < attackCount; index++) {
+            entry.choices[`attack_${index}`] = `${label} #${index + 1}`;
           }
-
-          maxSequence += 1; // Haste possibility
-          // FIXME: Rapidshot and extra attacks from chosen config are missing from potential max sequence size
-
-          // Sequential targets
-          for (let i = 0; i < maxSequence; i++) {
-            entry.choices[`attack_${i}`] = `${_loc("PF1.Attack.one")} #${i + 1}`;
+          const manualRows = this.extraAttacks?.manual;
+          for (const { label, manualIndex } of attacks) {
+            if (manualIndex !== null && manualRows?.[manualIndex]?.name) {
+              entry.choices[`manualAttack_${manualIndex}`] = label;
+            }
           }
-
-          // TODO: Add static references for more attacks?
         }
         else {
           delete entry.choices.rapidShotDamage;
@@ -2542,20 +2541,17 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
             addFormulaPart(bonuses, replaceSpecificRollData(bonusToAll, _rollData));
           }
 
-          attacks.push(
-            new pf1.components.AttackInstance(
-              // Use defined label, or fall back to continuously numbered default attack name
-              name || getUniqueName(),
-              { bonuses, type: "manual" },
-            ),
-          );
+          // Use defined label, or fall back to continuously numbered default attack name
+          const attack = new pf1.components.AttackInstance(name || getUniqueName(), { bonuses, type: "manual" });
+          attack.manualIndex = index;
+          attacks.push(attack);
         }
       }
 
       // Add custom extra attack formula
       if (exAtkCfg.formula) {
         const formulaCfg = this.extraAttacks.formula ?? {};
-        parseAttacks(formulaCfg.count, formulaCfg.bonus, formulaCfg.label, undefined, { type: "manual" });
+        parseAttacks(formulaCfg.count, formulaCfg.bonus, formulaCfg.label, undefined, { type: "formulaic" });
       }
     }
 
@@ -2569,8 +2565,13 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           for (const cc of c.modifiers) {
             const bonusRoll = RollPF.safeRollSync(cc.formula, rollData, undefined, undefined, { minimize: true });
             if (bonusRoll.total === 0) continue;
+
             const atkIndex = Number(cc.subTarget?.match(/^attack\.(?<index>\d+)$/)?.groups.index);
             if (atkIndex in condBonuses) condBonuses[atkIndex] += bonusRoll.total;
+
+            const manualIndex = Number(cc.subTarget?.match(/^manualAttack_(?<index>\d+)$/)?.groups.index);
+            const manualAtkIndex = attacks.findIndex((attack) => attack.manualIndex === manualIndex);
+            if (manualAtkIndex in condBonuses) condBonuses[manualAtkIndex] += bonusRoll.total;
           }
         }
       }

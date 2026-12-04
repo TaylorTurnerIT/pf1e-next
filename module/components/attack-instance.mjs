@@ -51,6 +51,13 @@ export class AttackInstance {
 
   index = null;
 
+  /**
+   * Index in the action's manual attack array.
+   *
+   * @type {number | null}
+   */
+  manualIndex = null;
+
   /** @type {pf1.components.AttackSelection} */
   selectionId;
 

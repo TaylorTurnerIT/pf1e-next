@@ -524,6 +524,64 @@ export const registerActionUseExtraAttackTests = () => {
         expect(tags(single)).to.not.include(rapidShot);
       });
 
+      it("targets named manual attack rows by their array index", async () => {
+        const action = bow.defaultAction;
+        const name = "Shield Bash";
+        const manual = [{ name, formula: "0" }, { name: "", formula: "0" }, { name, formula: "0" }];
+        await action.update({
+          extraAttacks: { type: "advanced", manual, formula: { count: "1", label: "Follow-up {0}" } },
+        });
+
+        const { attack, damage } = action.getConditionalTargets();
+        for (const { choices } of [attack, damage]) {
+          expect(choices.attack_2).to.equal(`${_loc("PF1.Attack.one")} #3`);
+          expect(Object.entries(choices).filter(([key]) => key.startsWith("manualAttack_"))).to.deep.equal([
+            ["manualAttack_0", name],
+            ["manualAttack_2", name],
+          ]);
+          expect(Object.keys(choices).slice(-2)).to.deep.equal(["manualAttack_0", "manualAttack_2"]);
+        }
+
+        await pf1.models.components.Conditional.create({
+          name: "Manual attack modifiers",
+          default: true,
+          modifiers: [
+            { target: "attack", subTarget: "manualAttack_0", formula: "101" },
+            { target: "damage", subTarget: "manualAttack_0", formula: "102", damageType: ["fire"] },
+            { target: "damage", subTarget: "attack_2", formula: "103", damageType: ["cold"] },
+            { target: "attack", subTarget: "manualAttack_0", critical: "crit", formula: "104" },
+          ],
+        }, { parent: action });
+
+        const resolved = action.getAttacks({ resolve: true, conditionals: true });
+        const matchingRows = resolved.filter((attack) => attack.label === name);
+        expect(matchingRows.map((attack) => attack.bonus)).to.deep.equal([307, 0]);
+        expect(matchingRows.map((attack) => attack.type)).to.deep.equal(["manual", "manual"]);
+        expect(resolved.find((attack) => attack.label === "Follow-up 1").type).to.equal("formulaic");
+
+        for (const extras of [false, true]) {
+          if (extras) {
+            const renamed = "Pommel Strike";
+            await action.update({ extraAttacks: { manual: [{ ...manual[0], name: renamed }, ...manual.slice(1)] } });
+            expect(action.getConditionalTargets().attack.choices.manualAttack_0).to.equal(renamed);
+          }
+          const use = await action.use({ haste: extras, rapidShot: extras, skipDialog: true, chatMessage: false });
+          const position = extras ? 4 : 2;
+          expect(use.shared.attacks.find((attack) => attack.manualIndex === 0).index).to.equal(position);
+          for (const { chatAttack, index } of use.shared.attacks) {
+            const damageTotals = new Set(chatAttack.damage.rolls.map((roll) => roll.total));
+            expect(/\b101\b/.test(chatAttack.attack.formula)).to.equal(index === position);
+            expect(damageTotals.has(102)).to.equal(index === position);
+            expect(damageTotals.has(103)).to.equal(index === 2);
+          }
+        }
+
+        const selected = await action.use({ attacks: [4], fullAttack: true, skipDialog: true, chatMessage: false });
+        expect(selected.shared.attacks.map((attack) => attack.manualIndex)).to.deep.equal([2]);
+        expect(selected.shared.attacks[0].chatAttack.attack.formula).to.not.match(/\b101\b/);
+        expect(selected.shared.attacks[0].chatAttack.damage.rolls.some((roll) => roll.total === 102)).to.equal(false);
+      });
+
       it("uses logical attack indexes for conditionals in both paths and after ammo filtering", async () => {
         await pf1.models.components.Conditional.create({
           name: "Attack-specific modifiers",

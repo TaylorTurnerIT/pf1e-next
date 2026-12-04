@@ -5,7 +5,7 @@ declare module "./action-use.mjs" {
   type AttackSelection = number | "haste" | "manyshot" | "rapidShot";
 
   /** The kind of generated attack, or null for the base attack. */
-  type AttackType = "haste" | "manyshot" | "rapidShot" | "iterative" | "extra" | "manual" | null;
+  type AttackType = "haste" | "manyshot" | "rapidShot" | "iterative" | "extra" | "manual" | "formulaic" | null;
 
   /**
    * Used by ActionUse#applyConfig() and ActionDialog
