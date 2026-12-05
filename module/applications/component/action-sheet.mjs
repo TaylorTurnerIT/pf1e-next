@@ -566,16 +566,7 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
     return choices;
   }
 
-  #dragDrop = new foundry.applications.ux.DragDrop.implementation({
-    dragSelector: ".draggable",
-    permissions: {
-      drop: this._canDragDrop.bind(this),
-    },
-    callbacks: {
-      dragstart: this._onDragStart.bind(this),
-      drop: this._onDrop.bind(this),
-    },
-  });
+  #dragDrop;
 
   /**
    * @override
@@ -583,6 +574,17 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   _onRender(context, options) {
     super._onRender(context, options);
+
+    this.#dragDrop ??= new foundry.applications.ux.DragDrop.implementation({
+      dragSelector: ".draggable",
+      permissions: {
+        drop: this._canDragDrop.bind(this),
+      },
+      callbacks: {
+        dragstart: this._onDragStart.bind(this),
+        drop: this._onDrop.bind(this),
+      },
+    });
 
     this.#dragDrop.bind(this.window.content);
 
