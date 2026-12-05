@@ -19,7 +19,11 @@
       </div>
 
       {{!-- Portrait --}}
-      <img class="target-image" data-action="focusToken" src="{{img}}">
+      {{#if isVideo}}
+        <video class="target-image" data-action="focusToken" src="{{src}}" autoplay loop muted></video>
+      {{else}}
+        <img class="target-image" data-action="focusToken" src="{{src}}">
+      {{/if}}
 
       {{!-- AC --}}
       {{#if @root.action.isCombatManeuver}}

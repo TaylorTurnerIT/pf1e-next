@@ -81,7 +81,7 @@
         }
       }
 
-      img.target-image {
+      .target-image {
         width: 48px;
         height: 48px;
         object-fit: cover;

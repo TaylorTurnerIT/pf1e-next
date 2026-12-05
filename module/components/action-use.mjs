@@ -2031,12 +2031,16 @@ export class ActionUse {
     // Get target info
     if (!game.settings.get("pf1", "disableAttackCardTargets")) {
       templateData.targets
-        = this.shared.targets?.map((t) => ({
-          img: t.document.texture.src,
-          actor: t.actor,
-          token: t.document,
-          uuid: t.document.uuid,
-        })) || [];
+        = this.shared.targets?.map((t) => {
+          const src = t.document.texture.src;
+          return {
+            src,
+            isVideo: foundry.helpers.media.VideoHelper.hasVideoExtension(src),
+            actor: t.actor,
+            token: t.document,
+            uuid: t.document.uuid,
+          };
+        }) || [];
     }
 
     // TODO: Do not store these things in the message itself.

@@ -1,0 +1,5 @@
+{
+  "issue": "5162",
+  "type": "Bug Fixes",
+  "message": "Animated token artwork now plays in the target list on attack chat cards."
+}
