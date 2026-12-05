@@ -1187,6 +1187,11 @@ export const attackActionTypes = new Set(
 export const spellActionTypes = new Set(/** @type {const} */ (["rsak", "msak", "spellsave"]));
 
 /**
+ * Action types that identify action as weapon or weapon-like.
+ */
+export const weaponActionTypes = new Set(/** @type {const} */ (["mwak", "rwak", "twak"]));
+
+/**
  * Actions that are inherently ranged.
  */
 export const rangedActionTypes = new Set(/** @type {const} */ (["rwak", "twak", "rsak", "rcman"]));

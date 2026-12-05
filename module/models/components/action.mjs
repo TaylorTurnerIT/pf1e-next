@@ -1292,6 +1292,15 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
   }
 
   /**
+   * Is weapon or weapon-like action
+   *
+   * @type {boolean}
+   */
+  get isWeapon() {
+    return pf1.config.weaponActionTypes.has(this.actionType);
+  }
+
+  /**
    * An array of changes affecting this action's damage
    *
    * @type {pf1.models.components.Change[]}

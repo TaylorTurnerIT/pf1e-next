@@ -152,7 +152,7 @@ export class ActionUse {
       haste: useOptions.haste ?? (attacks.includes("haste") || chFlags.has("haste")),
       manyshot: useOptions.manyshot ?? (attacks.includes("manyshot") || chFlags.has("manyshot")),
       rapidShot: useOptions.rapidShot ?? (attacks.includes("rapidShot") || chFlags.has("rapidShot")),
-      pointBlankShot: useOptions.pointBlankShot ?? chFlags.has("pointBlankShot"),
+      pointBlankShot: useOptions.pointBlankShot ?? (chFlags.has("pointBlankShot") && this.action.isWeapon),
       // Range
       rangePenalty: overrides.rangePenalty,
       rangeIncrement: Math.max(overrides.rangeIncrement || 1, 1),
