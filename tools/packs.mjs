@@ -749,7 +749,7 @@ function sanitizePackEntry(entry, documentType = "", { childDocument = false, pa
   // Remove non-system/non-core flags
   if (entry.flags) {
     for (const key of Object.keys(entry.flags)) {
-      if (!["pf1", "core"].includes(key)) delete entry.flags[key];
+      if (!["pf1", "pf1-next", "core"].includes(key)) delete entry.flags[key];
     }
     if (utils.isEmpty(entry.flags)) delete entry.flags;
   }

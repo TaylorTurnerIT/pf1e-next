@@ -1,8 +1,8 @@
 {
-  "id": "pf1",
-  "title": "Pathfinder 1e",
-  "description": "A comprehensive implementation of the Pathfinder 1e tabletop RPG.",
-  "version": "11.11",
+  "id": "pf1-next",
+  "title": "Pathfinder 1e Next (PF1e-Next)",
+  "description": "An independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 (pf1 v11.11) combining Wrath of the Righteous-inspired UI/UX and PF2e-style declarative Rule Elements on strict Paizo 1PP RAW.",
+  "version": "12.0.0-next.0",
   "authors": [
     {
       "name": "Furyspark",
@@ -23,6 +23,9 @@
       "discord": "Mana#4176",
       "ko-fi": "mkahvi",
       "url": "https://gitlab.com/mkahvi"
+    },
+    {
+      "name": "PF1e-Next Maintainers (independent GPL-3.0 + OGL v1.0a fork of foundryvtt-pathfinder1 v11.11)"
     }
   ],
   "esmodules": ["pf1.mjs"],
@@ -465,12 +468,7 @@
   "media": [
     {
       "type": "setup",
-      "thumbnail": "systems/pf1/pf1-logo.webp"
+      "thumbnail": "systems/pf1-next/pf1-logo.webp"
     }
-  ],
-  "changelog": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/blob/master/CHANGELOG.md",
-  "bugs": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/issues",
-  "url": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1",
-  "manifest": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/releases/permalink/latest/downloads/system.json",
-  "download": "https://gitlab.com/foundryvtt_pathfinder1e/foundryvtt-pathfinder1/-/releases/permalink/latest/downloads/pf1.zip"
+  ]
 }

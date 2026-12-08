@@ -4,11 +4,14 @@ import { defineConfig } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
 
 import { resolveUrl, FOUNDRY_CONFIG } from "./tools/foundry-config.mjs";
+import manifest from "./public/system.json" with { type: "json" };
 import handlebarsReload from "./tools/vite/handlebars-reload.mjs";
 import syncStaticFiles from "./tools/vite/sync-static-files.mjs";
 import restartAfterSleep from "./tools/vite/restart-after-sleep.mjs";
 import bundleCSS from "./tools/vite/bundle-css.mjs";
 import langCopy from "./tools/vite/lang-copy.mjs";
+
+const SYSTEM_ID = manifest.id;
 
 // eslint-disable-next-line no-unused-vars
 const config = defineConfig(({ command, mode }) => {
@@ -19,14 +22,14 @@ const config = defineConfig(({ command, mode }) => {
 
   return {
     root: ".",
-    base: resolveUrl("systems/pf1/"),
+    base: resolveUrl(`systems/${SYSTEM_ID}/`),
     publicDir: "public",
     server: {
       port: 30_001,
       strictPort: true,
       open: FOUNDRY_CONFIG.openBrowser,
       proxy: {
-        [`^(?!${resolveUrl("systems/pf1")})`]: `http://localhost:${port}/`,
+        [`^(?!${resolveUrl(`systems/${SYSTEM_ID}`)})`]: `http://localhost:${port}/`,
         [resolveUrl("socket.io/")]: {
           target: `ws://localhost:${port}`,
           ws: true,

@@ -49,6 +49,23 @@ import "@root/hotbar.mjs";
 import { settings, registerSystemSettings } from "@root/settings.mjs";
 import { initialize as initializeRegistries } from "./registry/initialize.mjs";
 
+// PF1e-Next modular seams (Phase 0 scaffold)
+import * as pf1eNextEngine from "./engine/index.ts";
+import * as pf1eNextRules from "./rules/index.ts";
+import * as pf1eNextCombat from "./combat-next/index.ts";
+import * as pf1eNextUx from "./ux-next/index.ts";
+import * as pf1eNextCompat from "./compat/index.ts";
+
+const pf1eNext = Object.freeze({
+  systemId: PF1CONST.SYSTEM_ID,
+  legacySystemId: PF1CONST.LEGACY_SYSTEM_ID,
+  engine: pf1eNextEngine,
+  rules: pf1eNextRules,
+  combat: pf1eNextCombat,
+  ux: pf1eNextUx,
+  compat: pf1eNextCompat,
+});
+
 // ESM exports, to be kept in sync with globalThis.pf1
 export {
   settings,
@@ -61,6 +78,7 @@ export {
   documents,
   models,
   migrations,
+  pf1eNext,
   registry,
   tours,
   utils,
@@ -80,11 +98,15 @@ globalThis.pf1 = moduleToObject({
   documents,
   models,
   migrations,
+  next: pf1eNext,
   registry,
   utils,
   ux,
   chat,
 });
+
+// eslint-disable-next-line unicorn/no-global-object-property-assignment
+globalThis.pf1eNext = pf1eNext;
 
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */

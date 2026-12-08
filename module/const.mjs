@@ -10,6 +10,27 @@
  */
 
 /**
+ * Independent Foundry system ID for PF1e-Next.
+ *
+ * @readonly
+ */
+export const SYSTEM_ID = "pf1-next";
+
+/**
+ * Upstream system ID retained for legacy data and importer compatibility.
+ *
+ * @readonly
+ */
+export const LEGACY_SYSTEM_ID = "pf1";
+
+/**
+ * Base Foundry system asset path for PF1e-Next.
+ *
+ * @readonly
+ */
+export const SYSTEM_PATH = `systems/${SYSTEM_ID}`;
+
+/**
  * @readonly
  */
 export const re = /** @type {const} */ ({
