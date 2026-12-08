@@ -1,13 +1,13 @@
 /**
- * PF1e-Next combat automation seam (Phase 1 stub).
+ * PF1e-Next combat automation seam (Phase 1 implemented).
  *
- * Reserves stable interfaces for Unified Strikes, target-aware ActionResolver,
- * DamagePipeline, AuraManager, and BuffClockManager.
+ * Exports Unified Strikes, target-aware ActionResolver, DamagePipeline,
+ * and AoE Spell/Shadow/Concentration Resolver.
  */
 
 import type { ShadowedModifierDiagnostic } from "../engine/types";
 
-export const COMBAT_NEXT_STATUS = "phase-1-stub" as const;
+export const COMBAT_NEXT_STATUS = "phase-1-implemented" as const;
 
 export type WeaponGrip = "1h" | "2h" | "offhand" | "thrown" | "natural" | "ranged";
 
@@ -38,3 +38,44 @@ export interface ActionResolutionOutcome {
   readonly hitStatus: "hit" | "critical-hit" | "miss" | "mirror-image-popped" | "concealment-miss";
   readonly damage?: DamageResolutionBreakdown;
 }
+
+export * from "./strike-factory";
+export * from "./damage-pipeline";
+export * from "./action-resolver";
+export {
+  type SpellRng,
+  type SpellRngInput,
+  createSequenceRng as createSpellSequenceRng,
+  createSeededRng as createSpellSeededRng,
+  type TargetDisposition,
+  type TargetFilterMode,
+  normalizeDisposition,
+  type TargetSaves,
+  type SpellTargetInput,
+  type SpellSaveSpec,
+  type SpellConditionSpec,
+  type ShadowMagicSpellConfig,
+  type SpellCasterInput,
+  type SpellCastInput,
+  type SpellResistanceOutcome,
+  type ShadowDisbeliefOutcome,
+  type SavingThrowOutcome,
+  type AppliedSpellCondition,
+  type TargetSpellOutcome,
+  type SkippedSpellTarget,
+  type SpellCastResolution,
+  filterTargetsByDisposition,
+  resolveSpellCast,
+  type ConcentrationSituation,
+  type ConcentrationDCInput,
+  type ConcentrationDCResult,
+  computeConcentrationDC,
+  type ConcentrationCheckInput,
+  type ConcentrationCheckResult,
+  resolveConcentrationCheck,
+  type SpellChatCardOptions,
+  type SpellChatTargetRowView,
+  type SpellChatDetailRowView,
+  type SpellChatCardViewModel,
+  buildSpellChatCardViewModel,
+} from "./spell-resolver";

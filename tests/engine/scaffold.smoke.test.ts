@@ -129,8 +129,8 @@ describe("PF1e-Next Wave 0A Scaffold Smoke Tests", () => {
 
     expect(PF1E_NEXT_SYSTEM_ID).toBe("pf1-next");
     expect(PF1E_NEXT_ENGINE_VERSION).toBe("12.0.0-next.0");
-    expect(COMBAT_NEXT_STATUS).toBe("phase-1-stub");
-    expect(UX_NEXT_STATUS).toBe("phase-1-3-stub");
+    expect(COMBAT_NEXT_STATUS).toBe("phase-1-implemented");
+    expect(UX_NEXT_STATUS).toBe("phase-1-implemented");
     expect(COMPAT_SEAM_STATUS).toBe("phase-0a-scaffold");
     expect(LEGACY_SYSTEM_ID).toBe("pf1");
     expect(NEXT_SYSTEM_ID).toBe("pf1-next");

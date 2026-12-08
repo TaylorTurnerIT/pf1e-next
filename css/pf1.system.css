@@ -35,3 +35,5 @@
 @import "vite-hacks.css";
 
 @import "foundry-fixes.css";
+
+@import "next/_index.css";

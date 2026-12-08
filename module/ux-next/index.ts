@@ -1,13 +1,13 @@
 /**
- * PF1e-Next ApplicationV2 UX seam (Phase 1 / Phase 3 stub).
+ * PF1e-Next ApplicationV2 UX seam (Phase 1 implemented).
  *
- * Reserves stable interfaces for WotR-inspired hoverable bonus tooltips,
- * the persistent Roll Options Dock, Guided Builder, and Legality Linter.
+ * Exports Unified Strikes sheet part, Character-Scoped Stance Bar (Roll Options
+ * Dock), and On-Demand Click-to-Inspect Modifier Popover.
  */
 
 import type { PF1BonusType, ShadowedModifierDiagnostic } from "../engine/types";
 
-export const UX_NEXT_STATUS = "phase-1-3-stub" as const;
+export const UX_NEXT_STATUS = "phase-1-implemented" as const;
 
 export type RollOptionDockGroup = "stances-and-feats" | "class-modes" | "tactical-situation";
 
@@ -34,3 +34,7 @@ export interface LegalityLinterSummary {
   readonly errorCount: number;
   readonly shadowed: readonly ShadowedModifierDiagnostic[];
 }
+
+export * from "./sheets/strikes-part";
+export * from "./sheets/roll-options-dock";
+export * from "./components/modifier-popover";
