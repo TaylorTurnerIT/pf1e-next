@@ -6,50 +6,50 @@
 @scope (.theme-dark) to (.themed) {
   .pf1-next-npc-compact,
   .pf1-next-party-monitor {
-    --gm-surface: var(--pf1n-bg-surface, #181b23);
-    --gm-surface-elevated: var(--pf1n-bg-elevated, #20242f);
-    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --gm-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --gm-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --gm-text: var(--pf1n-ink, #f0eee8);
-    --gm-text-muted: var(--pf1n-ink-muted, #9f9c93);
-    --gm-accent: var(--pf1n-gold, #dca650);
-    --gm-accent-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
-    --gm-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
-    --gm-good: var(--pf1n-green, #58cf79);
-    --gm-good-bg: var(--pf1n-green-surface, rgba(88, 207, 121, 0.15));
-    --gm-warn: var(--pf1n-amber, #eeb352);
-    --gm-warn-bg: var(--pf1n-amber-surface, rgba(238, 179, 82, 0.16));
-    --gm-danger: var(--pf1n-red, #f0726b);
-    --gm-danger-bg: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
-    --gm-info: var(--pf1n-blue, #60aef8);
-    --gm-info-bg: var(--pf1n-blue-surface, rgba(96, 174, 248, 0.16));
-    --gm-radius: var(--pf1n-radius-md, 7px);
+    --gm-surface: var(--pf1n-bg-surface, #161b22);
+    --gm-surface-elevated: var(--pf1n-bg-elevated, #1d242e);
+    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --gm-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --gm-border: var(--pf1n-border-subtle, #2a3442);
+    --gm-text: var(--pf1n-ink, #e6edf3);
+    --gm-text-muted: var(--pf1n-ink-muted, #93a5b8);
+    --gm-accent: var(--pf1n-accent, #6eb8cc);
+    --gm-accent-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+    --gm-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+    --gm-good: var(--pf1n-green, #53c987);
+    --gm-good-bg: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
+    --gm-warn: var(--pf1n-slate-info, #7ab8d9);
+    --gm-warn-bg: var(--pf1n-slate-info-surface, rgba(122, 184, 217, 0.16));
+    --gm-danger: var(--pf1n-red, #ec7070);
+    --gm-danger-bg: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
+    --gm-info: var(--pf1n-blue, #6cb8f8);
+    --gm-info-bg: var(--pf1n-blue-surface, rgba(108, 184, 248, 0.16));
+    --gm-radius: var(--pf1n-radius-md, 6px);
   }
 }
 
 @scope (.theme-light) to (.themed) {
   .pf1-next-npc-compact,
   .pf1-next-party-monitor {
-    --gm-surface: var(--pf1n-bg-surface, #f7f4ec);
-    --gm-surface-elevated: var(--pf1n-bg-elevated, #fdfcf8);
-    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --gm-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --gm-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --gm-text: var(--pf1n-ink, #1e1b16);
-    --gm-text-muted: var(--pf1n-ink-muted, #5c564a);
-    --gm-accent: var(--pf1n-gold, #9a5b12);
-    --gm-accent-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
-    --gm-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
-    --gm-good: var(--pf1n-green, #196e31);
-    --gm-good-bg: var(--pf1n-green-surface, rgba(25, 110, 49, 0.11));
-    --gm-warn: var(--pf1n-amber, #9b5508);
-    --gm-warn-bg: var(--pf1n-amber-surface, rgba(155, 85, 8, 0.12));
-    --gm-danger: var(--pf1n-red, #a62323);
-    --gm-danger-bg: var(--pf1n-red-surface, rgba(166, 35, 35, 0.11));
-    --gm-info: var(--pf1n-blue, #1b5fa8);
-    --gm-info-bg: var(--pf1n-blue-surface, rgba(27, 95, 168, 0.11));
-    --gm-radius: var(--pf1n-radius-md, 7px);
+    --gm-surface: var(--pf1n-bg-surface, #f2f5f8);
+    --gm-surface-elevated: var(--pf1n-bg-elevated, #ffffff);
+    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --gm-surface-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --gm-border: var(--pf1n-border-subtle, #cad3de);
+    --gm-text: var(--pf1n-ink, #16202a);
+    --gm-text-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --gm-accent: var(--pf1n-accent, #2c606d);
+    --gm-accent-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+    --gm-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+    --gm-good: var(--pf1n-green, #1e7348);
+    --gm-good-bg: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
+    --gm-warn: var(--pf1n-slate-info, #3a6b8c);
+    --gm-warn-bg: var(--pf1n-slate-info-surface, rgba(58, 107, 140, 0.13));
+    --gm-danger: var(--pf1n-red, #a62a2a);
+    --gm-danger-bg: var(--pf1n-red-surface, rgba(166, 42, 42, 0.11));
+    --gm-info: var(--pf1n-blue, #23629e);
+    --gm-info-bg: var(--pf1n-blue-surface, rgba(35, 98, 158, 0.12));
+    --gm-radius: var(--pf1n-radius-md, 6px);
   }
 }
 

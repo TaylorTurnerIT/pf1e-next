@@ -7,23 +7,24 @@
   <style>
 /* === css/next/tokens.css === */
 /**
- * PF1e-Next Unified Design Token System
+ * PF1e-Next Unified Design Token System — Slate-Grey & Steel-Blue Theme
  *
- * Harmonizes Foundry VTT v14 ApplicationV2 dark and light themes with a calm,
- * Wrath of the Righteous / PF2e-inspired hierarchy: hairline borders, tabular
- * numerals, warm obsidian + burnished brass in dark mode, and archival parchment
- * + iron ink in light mode.
+ * Merges the clean monochrome grey/steel-blue aesthetic of foundryvtt-pf1-alt-sheet
+ * (`theme-default`, GPL-3.0) with PF1e-Next's calm progressive-disclosure hierarchy:
+ * cool charcoal-slate + steel-cyan in dark mode, dove-grey + deep slate-teal in
+ * light mode, hairline borders, subtle zebra rows, and tabular numerals.
+ * Zero yellow, orange, gold, or parchment tones.
  */
 
 :root {
-  --pf1n-font-sans: var(--font-primary, "Inter", "Signika", system-ui, -apple-system, sans-serif);
-  --pf1n-font-display: var(--font-h1, "Modesto Condensed", "Cinzel", Georgia, serif);
+  --pf1n-font-sans: var(--font-primary, "Signika", "Inter", system-ui, -apple-system, sans-serif);
+  --pf1n-font-display: var(--font-h1, "Modesto Condensed", "Signika", Georgia, serif);
   --pf1n-font-mono: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, monospace);
 
   --pf1n-radius-xs: 3px;
   --pf1n-radius-sm: 4px;
-  --pf1n-radius-md: 7px;
-  --pf1n-radius-lg: 10px;
+  --pf1n-radius-md: 6px;
+  --pf1n-radius-lg: 8px;
   --pf1n-radius-pill: 999px;
 
   --pf1n-space-1: 0.25rem;
@@ -36,133 +37,1042 @@
   --pf1n-transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
   --pf1n-transition-med: 180ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Light defaults (overridden inside .theme-dark / .theme-light scopes) */
-  --pf1n-bg-canvas: #efe9dc;
-  --pf1n-bg-surface: #f7f4ec;
-  --pf1n-bg-elevated: #fdfcf8;
-  --pf1n-bg-subtle: rgba(38, 28, 16, 0.045);
-  --pf1n-bg-hover: rgba(38, 28, 16, 0.085);
-  --pf1n-bg-active: rgba(38, 28, 16, 0.13);
+  /* Light defaults (Alt-Sheet Default Grey/Blue — zero parchment, zero yellow/orange) */
+  --pf1n-bg-canvas: #e5e9ef;
+  --pf1n-bg-surface: #f2f5f8;
+  --pf1n-bg-elevated: #ffffff;
+  --pf1n-bg-subtle: rgba(30, 48, 66, 0.048);
+  --pf1n-bg-hover: rgba(44, 96, 109, 0.095);
+  --pf1n-bg-active: rgba(44, 96, 109, 0.16);
 
-  --pf1n-border-subtle: rgba(38, 28, 16, 0.12);
-  --pf1n-border-strong: rgba(38, 28, 16, 0.22);
+  /* Alt-Sheet structural grey/blue surfaces */
+  --pf1n-box-header-bg: #d7dfe8;
+  --pf1n-box-header-ink: #162430;
+  --pf1n-box-content-bg: #eaf0f5;
+  --pf1n-zebra-odd: rgba(212, 220, 230, 0.34);
+  --pf1n-zebra-even: rgba(168, 182, 198, 0.22);
+  --pf1n-charname: #193f48;
+  --pf1n-rollable: #2c606d;
+  --pf1n-rollable-hover: #1d4a58;
+  --pf1n-xp-bar: #5eb8d8;
+  --pf1n-encumbrance-bar: #6c8aa5;
 
-  --pf1n-ink: #1e1b16;
-  --pf1n-ink-muted: #5c564a;
-  --pf1n-ink-faint: #847d70;
+  --pf1n-border-subtle: #cad3de;
+  --pf1n-border-strong: #9fb0c2;
 
-  --pf1n-crimson: #8c281e;
-  --pf1n-crimson-hover: #721f17;
+  --pf1n-ink: #16202a;
+  --pf1n-ink-muted: #4c5d6e;
+  --pf1n-ink-faint: #708294;
+
+  /* Steel-Blue primary & accent controls */
+  --pf1n-primary: #2c606d;
+  --pf1n-primary-hover: #214c57;
+  --pf1n-primary-ink: #ffffff;
+  --pf1n-primary-surface: rgba(44, 96, 109, 0.12);
+
+  --pf1n-accent: #2c606d;
+  --pf1n-accent-hover: #1f4d5b;
+  --pf1n-accent-ink: #ffffff;
+  --pf1n-accent-surface: rgba(48, 107, 121, 0.12);
+  --pf1n-accent-border: rgba(44, 96, 109, 0.48);
+
+  /* Legacy alias mapped cleanly to steel-blue (eliminates all yellow/gold accents) */
+  --pf1n-gold: var(--pf1n-accent);
+  --pf1n-gold-surface: var(--pf1n-accent-surface);
+  --pf1n-gold-border: var(--pf1n-accent-border);
+
+  /* Damage / Destructive crimson (strictly for damage apply, errors, red band) */
+  --pf1n-crimson: #9f2d2d;
+  --pf1n-crimson-hover: #832222;
   --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(140, 40, 30, 0.11);
+  --pf1n-crimson-surface: rgba(159, 45, 45, 0.11);
 
-  --pf1n-gold: #9a5b12;
-  --pf1n-gold-surface: rgba(154, 91, 18, 0.12);
-  --pf1n-gold-border: rgba(154, 91, 18, 0.45);
+  /* Semantic statuses (cool-balanced) */
+  --pf1n-green: #1e7348;
+  --pf1n-green-surface: rgba(30, 115, 72, 0.11);
 
-  --pf1n-green: #196e31;
-  --pf1n-green-surface: rgba(25, 110, 49, 0.11);
+  --pf1n-blue: #23629e;
+  --pf1n-blue-surface: rgba(35, 98, 158, 0.12);
 
-  --pf1n-blue: #1b5fa8;
-  --pf1n-blue-surface: rgba(27, 95, 168, 0.11);
+  --pf1n-slate-info: #3a6b8c;
+  --pf1n-slate-info-surface: rgba(58, 107, 140, 0.13);
 
-  --pf1n-amber: #9b5508;
-  --pf1n-amber-surface: rgba(155, 85, 8, 0.12);
+  --pf1n-amber: #8a5628;
+  --pf1n-amber-surface: rgba(138, 86, 40, 0.11);
 
-  --pf1n-red: #a62323;
-  --pf1n-red-surface: rgba(166, 35, 35, 0.11);
+  --pf1n-red: #a62a2a;
+  --pf1n-red-surface: rgba(166, 42, 42, 0.11);
 
-  --pf1n-violet: #593ca8;
-  --pf1n-violet-surface: rgba(89, 60, 168, 0.11);
+  --pf1n-violet: #4c52a8;
+  --pf1n-violet-surface: rgba(76, 82, 168, 0.11);
 
-  --pf1n-shadow-sm: 0 2px 8px rgba(24, 18, 10, 0.08);
-  --pf1n-shadow-md: 0 10px 28px rgba(24, 18, 10, 0.16);
+  --pf1n-shadow-sm: 0 2px 6px rgba(18, 30, 44, 0.08);
+  --pf1n-shadow-md: 0 10px 26px rgba(18, 30, 44, 0.14);
 }
 
 .theme-dark {
-  --pf1n-bg-canvas: #12141a;
-  --pf1n-bg-surface: #181b23;
-  --pf1n-bg-elevated: #20242f;
-  --pf1n-bg-subtle: rgba(255, 255, 255, 0.048);
-  --pf1n-bg-hover: rgba(255, 255, 255, 0.088);
-  --pf1n-bg-active: rgba(255, 255, 255, 0.14);
+  --pf1n-bg-canvas: #0f1318;
+  --pf1n-bg-surface: #161b22;
+  --pf1n-bg-elevated: #1d242e;
+  --pf1n-bg-subtle: rgba(148, 176, 206, 0.055);
+  --pf1n-bg-hover: rgba(110, 184, 204, 0.12);
+  --pf1n-bg-active: rgba(110, 184, 204, 0.22);
 
-  --pf1n-border-subtle: rgba(255, 255, 255, 0.095);
-  --pf1n-border-strong: rgba(255, 255, 255, 0.17);
+  /* Alt-Sheet structural dark slate-grey/steel-blue surfaces */
+  --pf1n-box-header-bg: #232c38;
+  --pf1n-box-header-ink: #dbe7f3;
+  --pf1n-box-content-bg: #1a212b;
+  --pf1n-zebra-odd: rgba(148, 176, 206, 0.04);
+  --pf1n-zebra-even: rgba(148, 176, 206, 0.095);
+  --pf1n-charname: #8fd3e6;
+  --pf1n-rollable: #6eb8cc;
+  --pf1n-rollable-hover: #9be0f2;
+  --pf1n-xp-bar: #6eb8cc;
+  --pf1n-encumbrance-bar: #6c8aa5;
 
-  --pf1n-ink: #f0eee8;
-  --pf1n-ink-muted: #9f9c93;
-  --pf1n-ink-faint: #706d65;
+  --pf1n-border-subtle: #2a3442;
+  --pf1n-border-strong: #3c4b5e;
 
-  --pf1n-crimson: #b84236;
-  --pf1n-crimson-hover: #cf5144;
+  --pf1n-ink: #e6edf3;
+  --pf1n-ink-muted: #93a5b8;
+  --pf1n-ink-faint: #687a8e;
+
+  /* Steel-Blue primary & accent controls */
+  --pf1n-primary: #2e6e82;
+  --pf1n-primary-hover: #3a859c;
+  --pf1n-primary-ink: #f4f9fc;
+  --pf1n-primary-surface: rgba(92, 155, 171, 0.2);
+
+  --pf1n-accent: #6eb8cc;
+  --pf1n-accent-hover: #9be0f2;
+  --pf1n-accent-ink: #0f1318;
+  --pf1n-accent-surface: rgba(92, 155, 171, 0.18);
+  --pf1n-accent-border: rgba(110, 184, 204, 0.54);
+
+  /* Legacy alias mapped cleanly to steel-blue */
+  --pf1n-gold: var(--pf1n-accent);
+  --pf1n-gold-surface: var(--pf1n-accent-surface);
+  --pf1n-gold-border: var(--pf1n-accent-border);
+
+  /* Damage / Destructive crimson */
+  --pf1n-crimson: #b54343;
+  --pf1n-crimson-hover: #ca5252;
   --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(184, 66, 54, 0.18);
+  --pf1n-crimson-surface: rgba(181, 67, 67, 0.18);
 
-  --pf1n-gold: #dca650;
-  --pf1n-gold-surface: rgba(220, 166, 80, 0.16);
-  --pf1n-gold-border: rgba(220, 166, 80, 0.52);
+  /* Semantic statuses (cool-balanced) */
+  --pf1n-green: #53c987;
+  --pf1n-green-surface: rgba(83, 201, 135, 0.15);
 
-  --pf1n-green: #58cf79;
-  --pf1n-green-surface: rgba(88, 207, 121, 0.15);
+  --pf1n-blue: #6cb8f8;
+  --pf1n-blue-surface: rgba(108, 184, 248, 0.16);
 
-  --pf1n-blue: #60aef8;
-  --pf1n-blue-surface: rgba(96, 174, 248, 0.16);
+  --pf1n-slate-info: #7ab8d9;
+  --pf1n-slate-info-surface: rgba(122, 184, 217, 0.16);
 
-  --pf1n-amber: #eeb352;
-  --pf1n-amber-surface: rgba(238, 179, 82, 0.16);
+  --pf1n-amber: #d49d5a;
+  --pf1n-amber-surface: rgba(212, 157, 90, 0.15);
 
-  --pf1n-red: #f0726b;
-  --pf1n-red-surface: rgba(240, 114, 107, 0.16);
+  --pf1n-red: #ec7070;
+  --pf1n-red-surface: rgba(236, 112, 112, 0.16);
 
-  --pf1n-violet: #b49cfa;
-  --pf1n-violet-surface: rgba(180, 156, 250, 0.18);
+  --pf1n-violet: #9ca4f8;
+  --pf1n-violet-surface: rgba(156, 164, 248, 0.18);
 
-  --pf1n-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --pf1n-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.36);
   --pf1n-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.52);
 }
 
 .theme-light {
-  --pf1n-bg-canvas: #efe9dc;
-  --pf1n-bg-surface: #f7f4ec;
-  --pf1n-bg-elevated: #fdfcf8;
-  --pf1n-bg-subtle: rgba(38, 28, 16, 0.045);
-  --pf1n-bg-hover: rgba(38, 28, 16, 0.085);
-  --pf1n-bg-active: rgba(38, 28, 16, 0.13);
+  --pf1n-bg-canvas: #e5e9ef;
+  --pf1n-bg-surface: #f2f5f8;
+  --pf1n-bg-elevated: #ffffff;
+  --pf1n-bg-subtle: rgba(30, 48, 66, 0.048);
+  --pf1n-bg-hover: rgba(44, 96, 109, 0.095);
+  --pf1n-bg-active: rgba(44, 96, 109, 0.16);
 
-  --pf1n-border-subtle: rgba(38, 28, 16, 0.12);
-  --pf1n-border-strong: rgba(38, 28, 16, 0.22);
+  --pf1n-box-header-bg: #d7dfe8;
+  --pf1n-box-header-ink: #162430;
+  --pf1n-box-content-bg: #eaf0f5;
+  --pf1n-zebra-odd: rgba(212, 220, 230, 0.34);
+  --pf1n-zebra-even: rgba(168, 182, 198, 0.22);
+  --pf1n-charname: #193f48;
+  --pf1n-rollable: #2c606d;
+  --pf1n-rollable-hover: #1d4a58;
+  --pf1n-xp-bar: #5eb8d8;
+  --pf1n-encumbrance-bar: #6c8aa5;
 
-  --pf1n-ink: #1e1b16;
-  --pf1n-ink-muted: #5c564a;
-  --pf1n-ink-faint: #847d70;
+  --pf1n-border-subtle: #cad3de;
+  --pf1n-border-strong: #9fb0c2;
 
-  --pf1n-crimson: #8c281e;
-  --pf1n-crimson-hover: #721f17;
+  --pf1n-ink: #16202a;
+  --pf1n-ink-muted: #4c5d6e;
+  --pf1n-ink-faint: #708294;
+
+  --pf1n-primary: #2c606d;
+  --pf1n-primary-hover: #214c57;
+  --pf1n-primary-ink: #ffffff;
+  --pf1n-primary-surface: rgba(44, 96, 109, 0.12);
+
+  --pf1n-accent: #2c606d;
+  --pf1n-accent-hover: #1f4d5b;
+  --pf1n-accent-ink: #ffffff;
+  --pf1n-accent-surface: rgba(48, 107, 121, 0.12);
+  --pf1n-accent-border: rgba(44, 96, 109, 0.48);
+
+  --pf1n-gold: var(--pf1n-accent);
+  --pf1n-gold-surface: var(--pf1n-accent-surface);
+  --pf1n-gold-border: var(--pf1n-accent-border);
+
+  --pf1n-crimson: #9f2d2d;
+  --pf1n-crimson-hover: #832222;
   --pf1n-crimson-ink: #ffffff;
-  --pf1n-crimson-surface: rgba(140, 40, 30, 0.11);
+  --pf1n-crimson-surface: rgba(159, 45, 45, 0.11);
 
-  --pf1n-gold: #9a5b12;
-  --pf1n-gold-surface: rgba(154, 91, 18, 0.12);
-  --pf1n-gold-border: rgba(154, 91, 18, 0.45);
+  --pf1n-green: #1e7348;
+  --pf1n-green-surface: rgba(30, 115, 72, 0.11);
 
-  --pf1n-green: #196e31;
-  --pf1n-green-surface: rgba(25, 110, 49, 0.11);
+  --pf1n-blue: #23629e;
+  --pf1n-blue-surface: rgba(35, 98, 158, 0.12);
 
-  --pf1n-blue: #1b5fa8;
-  --pf1n-blue-surface: rgba(27, 95, 168, 0.11);
+  --pf1n-slate-info: #3a6b8c;
+  --pf1n-slate-info-surface: rgba(58, 107, 140, 0.13);
 
-  --pf1n-amber: #9b5508;
-  --pf1n-amber-surface: rgba(155, 85, 8, 0.12);
+  --pf1n-amber: #8a5628;
+  --pf1n-amber-surface: rgba(138, 86, 40, 0.11);
 
-  --pf1n-red: #a62323;
-  --pf1n-red-surface: rgba(166, 35, 35, 0.11);
+  --pf1n-red: #a62a2a;
+  --pf1n-red-surface: rgba(166, 42, 42, 0.11);
 
-  --pf1n-violet: #593ca8;
-  --pf1n-violet-surface: rgba(89, 60, 168, 0.11);
+  --pf1n-violet: #4c52a8;
+  --pf1n-violet-surface: rgba(76, 82, 168, 0.11);
 
-  --pf1n-shadow-sm: 0 2px 8px rgba(24, 18, 10, 0.08);
-  --pf1n-shadow-md: 0 10px 28px rgba(24, 18, 10, 0.16);
+  --pf1n-shadow-sm: 0 2px 6px rgba(18, 30, 44, 0.08);
+  --pf1n-shadow-md: 0 10px 26px rgba(18, 30, 44, 0.14);
+}
+
+
+/* === css/next/character-sheet.css === */
+/**
+ * PF1e-Next Merged Character Sheet Styles (`css/next/character-sheet.css`)
+ *
+ * Implements the calm slate-grey & steel-blue aesthetic of foundryvtt-pf1-alt-sheet
+ * (`theme-default`, GPL-3.0) paired with PF1e-Next's progressive-disclosure widgets.
+ * Strictly scoped to `.pf1-next-sheet` across both `.theme-dark` and `.theme-light`.
+ */
+
+@scope (.pf1-next-sheet) {
+  :scope {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid var(--pf1n-border-strong);
+    border-radius: var(--pf1n-radius-lg);
+    background: var(--pf1n-bg-surface);
+    color: var(--pf1n-ink);
+    box-shadow: var(--pf1n-shadow-md);
+    font-family: var(--pf1n-font-sans);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.38;
+    overflow: hidden;
+  }
+
+  :scope.is-sidebar {
+    display: grid;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  /* Persistent Alt-Sheet Header */
+  .pf1ns-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    background: var(--pf1n-bg-elevated);
+  }
+
+  :scope.is-sidebar .pf1ns-header {
+    grid-template-columns: 1fr;
+    align-content: start;
+    border-bottom: none;
+    border-right: 1px solid var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-portrait-wrap {
+    flex: 0 0 auto;
+  }
+
+  .pf1ns-portrait,
+  .pf1ns-monogram {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--pf1n-radius-md);
+    border: 1px solid var(--pf1n-border-strong);
+    object-fit: cover;
+  }
+
+  .pf1ns-monogram {
+    display: grid;
+    place-items: center;
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-charname);
+    font-family: var(--pf1n-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .pf1ns-identity {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .pf1ns-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.9rem;
+  }
+
+  .pf1ns-charname {
+    margin: 0;
+    border: 0;
+    font-family: var(--pf1n-font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    color: var(--pf1n-charname);
+  }
+
+  .pf1ns-level-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 9.5rem;
+  }
+
+  .pf1ns-level-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+  }
+
+  .pf1ns-level-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-xp-text {
+    color: var(--pf1n-ink-muted);
+    font-size: 0.7rem;
+  }
+
+  .pf1ns-xp-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--pf1n-border-subtle);
+    overflow: hidden;
+  }
+
+  .pf1ns-xp-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pf1n-xp-bar);
+  }
+
+  .pf1ns-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.76rem;
+    color: var(--pf1n-ink-muted);
+  }
+
+  .pf1ns-meta-strong {
+    font-weight: 600;
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-subtype-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.05rem 0.4rem;
+    border-radius: var(--pf1n-radius-xs);
+    border: 1px solid var(--pf1n-border-subtle);
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-ink-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .pf1ns-sep {
+    opacity: 0.55;
+  }
+
+  .pf1ns-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .pf1ns-tool-btn,
+  .pf1ns-inline-btn {
+    appearance: none;
+    border: 1px solid var(--pf1n-border-strong);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-bg-subtle);
+    color: var(--pf1n-ink);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.28rem 0.62rem;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .pf1ns-tool-btn:hover,
+  .pf1ns-inline-btn:hover {
+    background: var(--pf1n-bg-hover);
+    border-color: var(--pf1n-accent-border);
+    color: var(--pf1n-rollable-hover);
+  }
+
+  .pf1ns-tool-btn.is-active,
+  .pf1ns-inline-btn--primary {
+    border-color: var(--pf1n-primary);
+    background: var(--pf1n-primary);
+    color: var(--pf1n-primary-ink);
+  }
+
+  .pf1ns-inline-btn--primary:hover {
+    background: var(--pf1n-primary-hover);
+    border-color: var(--pf1n-primary-hover);
+    color: var(--pf1n-primary-ink);
+  }
+
+  /* Primary Navigation Strip (Alt-Sheet Tabs in Crisp Slate/Blue) */
+  .pf1ns-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pf1ns-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0 0.9rem;
+    border-bottom: 1px solid var(--pf1n-border-strong);
+    background: var(--pf1n-box-header-bg);
+  }
+
+  .pf1ns-tab {
+    appearance: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--pf1n-ink-muted);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.72rem;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .pf1ns-tab:hover {
+    color: var(--pf1n-ink);
+    background: var(--pf1n-bg-hover);
+  }
+
+  .pf1ns-tab.is-active {
+    color: var(--pf1n-rollable-hover);
+    border-bottom-color: var(--pf1n-accent);
+    background: var(--pf1n-bg-surface);
+  }
+
+  .pf1ns-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  /* Alt-Sheet Boxed Container Pattern */
+  .pf1ns-box {
+    border: 1px solid var(--pf1n-border-subtle);
+    border-radius: var(--pf1n-radius-md);
+    background: var(--pf1n-box-content-bg);
+    overflow: hidden;
+  }
+
+  .pf1ns-box-head {
+    margin: 0;
+    padding: 0.34rem 0.65rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-box-header-ink);
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .pf1ns-box-head--split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* Summary 3-Column Front Page (Abilities | Vitals | Skills) */
+  .pf1ns-summary-grid {
+    display: grid;
+    grid-template-columns: 9.25rem minmax(14rem, 1.15fr) minmax(13rem, 1.25fr);
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  /* Abilities Column */
+  .pf1ns-abilities,
+  .pf1ns-skills {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pf1ns-ability-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+  }
+
+  .pf1ns-ability-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.38rem 0.6rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-ability-row:nth-child(even) {
+    background: var(--pf1n-zebra-odd);
+  }
+
+  .pf1ns-ability-row:last-child {
+    border-bottom: none;
+  }
+
+  .pf1ns-rollable-label {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--pf1n-rollable);
+    cursor: pointer;
+  }
+
+  .pf1ns-rollable-label:hover {
+    color: var(--pf1n-rollable-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .pf1ns-ability-vals {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--pf1n-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .pf1ns-ability-score {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .pf1ns-ability-mod {
+    color: var(--pf1n-ink-muted);
+    font-weight: 600;
+    min-width: 1.7rem;
+    text-align: right;
+  }
+
+  .pf1ns-ability-row.is-damaged .pf1ns-ability-mod {
+    color: var(--pf1n-red);
+  }
+
+  /* Vitals & Defenses Center Column */
+  .pf1ns-vitals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1ns-rest-btn {
+    appearance: none;
+    width: 100%;
+    padding: 0.34rem 0.65rem;
+    border: 1px solid var(--pf1n-primary);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-primary);
+    color: var(--pf1n-primary-ink);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+
+  .pf1ns-rest-btn:hover {
+    background: var(--pf1n-primary-hover);
+  }
+
+  .pf1ns-health-content {
+    padding: 0.45rem 0.65rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf1ns-hp-fraction {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .pf1ns-hp-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--pf1n-border-subtle);
+    overflow: hidden;
+  }
+
+  .pf1ns-hp-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pf1n-green);
+  }
+
+  .pf1ns-health-box.is-bloodied .pf1ns-hp-fill {
+    background: var(--pf1n-amber);
+  }
+
+  .pf1ns-health-box.is-critical .pf1ns-hp-fill {
+    background: var(--pf1n-red);
+  }
+
+  .pf1ns-hp-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.71rem;
+    color: var(--pf1n-ink-muted);
+  }
+
+  /* Boxed Stat Tiles (Alt Sheet signature dark/grey top strip + clean value) */
+  .pf1ns-tile-row {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .pf1ns-tile-row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf1ns-tile-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pf1ns-tile-row--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pf1ns-stat-box {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid var(--pf1n-border-subtle);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-box-content-bg);
+    color: var(--pf1n-ink);
+    font: inherit;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .pf1ns-stat-box:hover {
+    border-color: var(--pf1n-accent-border);
+    background: var(--pf1n-bg-hover);
+  }
+
+  .pf1ns-stat-box.is-selected {
+    border-color: var(--pf1n-accent);
+    box-shadow: inset 0 0 0 1px var(--pf1n-accent-border);
+  }
+
+  .pf1ns-stat-head {
+    display: block;
+    width: 100%;
+    padding: 0.18rem 0.35rem;
+    background: var(--pf1n-box-header-bg);
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    color: var(--pf1n-ink-muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .pf1ns-stat-head.is-rollable {
+    color: var(--pf1n-rollable);
+  }
+
+  .pf1ns-stat-box:hover .pf1ns-stat-head.is-rollable {
+    color: var(--pf1n-rollable-hover);
+  }
+
+  .pf1ns-stat-val {
+    padding: 0.28rem 0.35rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Quick Skills Panel (Alt-Sheet Zebra List) */
+  .pf1ns-skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pf1ns-skill-row:nth-child(odd) {
+    background: var(--pf1n-zebra-odd);
+  }
+
+  .pf1ns-skill-row:nth-child(even) {
+    background: var(--pf1n-zebra-even);
+  }
+
+  .pf1ns-skill-btn {
+    appearance: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.33rem 0.62rem;
+    border: 0;
+    background: transparent;
+    color: var(--pf1n-ink);
+    font: inherit;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 110ms ease, color 110ms ease;
+  }
+
+  .pf1ns-skill-btn:hover {
+    background: var(--pf1n-bg-hover);
+    color: var(--pf1n-rollable-hover);
+  }
+
+  .pf1ns-skill-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pf1ns-skill-mark {
+    color: var(--pf1n-rollable);
+    font-size: 0.75em;
+  }
+
+  .pf1ns-skill-mod {
+    font-weight: 700;
+    color: var(--pf1n-rollable);
+    flex: 0 0 auto;
+  }
+
+  .pf1ns-skill-row.is-negative .pf1ns-skill-mod {
+    color: var(--pf1n-red);
+  }
+
+  /* Quick Actions & PF1e-Next Strikes Band */
+  .pf1ns-quick-actions-body {
+    padding: 0.55rem 0.75rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    background: var(--pf1n-bg-surface);
+  }
+
+  /* Combat Tab & Section Rules */
+  .pf1ns-combat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pf1ns-combat-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf1ns-group-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--pf1n-ink-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pf1ns-group-rule::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-group-toggle {
+    width: 100%;
+    padding: 0.15rem 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  /* Buffs & Conditions */
+  .pf1ns-conditions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1ns-condition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr));
+    gap: 0.3rem;
+  }
+
+  .pf1ns-cond-btn {
+    appearance: none;
+    padding: 0.28rem 0.5rem;
+    border: 1px solid var(--pf1n-border-subtle);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-box-content-bg);
+    color: var(--pf1n-ink-muted);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .pf1ns-cond-btn:hover {
+    background: var(--pf1n-bg-hover);
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-cond-btn.is-active {
+    border-color: var(--pf1n-accent-border);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-rollable-hover);
+    font-weight: 700;
+  }
+
+  .pf1ns-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  .pf1ns-table th {
+    padding: 0.32rem 0.6rem;
+    text-align: left;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pf1n-ink-muted);
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-table td {
+    padding: 0.38rem 0.6rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    vertical-align: middle;
+  }
+
+  .pf1ns-table tbody tr:nth-child(odd) {
+    background: var(--pf1n-zebra-odd);
+  }
+
+  .pf1ns-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .pf1ns-table .is-num {
+    text-align: right;
+  }
+
+  .pf1ns-table .is-center {
+    text-align: center;
+  }
+
+  .pf1ns-muted {
+    color: var(--pf1n-ink-muted);
+  }
+
+  .pf1ns-buff-name,
+  .pf1ns-spell-name {
+    font-weight: 600;
+  }
+
+  .pf1ns-buff-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.22rem;
+    margin-left: 0.45rem;
+  }
+
+  .pf1ns-tag {
+    display: inline-flex;
+    padding: 0.04rem 0.38rem;
+    border: 1px solid var(--pf1n-accent-border);
+    border-radius: var(--pf1n-radius-xs);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-rollable);
+    font-size: 0.67rem;
+    font-weight: 600;
+  }
+
+  /* Spells Tab & Concentration Panel */
+  .pf1ns-spell-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pf1ns-stat-box--inline {
+    min-width: 7.5rem;
+  }
+
+  .pf1ns-range-strip {
+    margin-inline-start: auto;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    font-size: 0.76rem;
+    color: var(--pf1n-ink-muted);
+  }
+
+  .pf1ns-range-strip strong {
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-conc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pf1ns-conc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.3rem 0.65rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    font-size: 0.77rem;
+  }
+
+  .pf1ns-conc-row:last-child {
+    border-bottom: none;
+  }
+
+  .pf1ns-conc-row.is-auto strong {
+    color: var(--pf1n-green);
+  }
+
+  .pf1ns-dc-badge {
+    padding: 0.06rem 0.42rem;
+    border-radius: var(--pf1n-radius-pill);
+    border: 1px solid var(--pf1n-accent-border);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-rollable-hover);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  .pf1ns-spell-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.3rem;
+  }
+
+  @container (max-width: 640px) {
+    .pf1ns-summary-grid,
+    .pf1ns-combat-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pf1ns-header {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .pf1ns-header-actions {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 
@@ -175,18 +1085,18 @@
 @scope (.theme-dark) to (.themed) {
   .pf1-next-stance-dock,
   .pf1-next-modifier-popover {
-    --pf1-next-surface: var(--pf1n-bg-elevated, #20242f);
-    --pf1-next-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --pf1-next-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --pf1-next-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --pf1-next-border-strong: var(--pf1n-border-strong, rgba(255, 255, 255, 0.17));
-    --pf1-next-text: var(--pf1n-ink, #f0eee8);
-    --pf1-next-text-muted: var(--pf1n-ink-muted, #9f9c93);
-    --pf1-next-accent: var(--pf1n-gold, #dca650);
-    --pf1-next-accent-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
-    --pf1-next-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
-    --pf1-next-bonus: var(--pf1n-green, #58cf79);
-    --pf1-next-penalty: var(--pf1n-red, #f0726b);
+    --pf1-next-surface: var(--pf1n-bg-elevated, #1d242e);
+    --pf1-next-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --pf1-next-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --pf1-next-border: var(--pf1n-border-subtle, #2a3442);
+    --pf1-next-border-strong: var(--pf1n-border-strong, #3c4b5e);
+    --pf1-next-text: var(--pf1n-ink, #e6edf3);
+    --pf1-next-text-muted: var(--pf1n-ink-muted, #93a5b8);
+    --pf1-next-accent: var(--pf1n-accent, #6eb8cc);
+    --pf1-next-accent-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+    --pf1-next-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+    --pf1-next-bonus: var(--pf1n-green, #53c987);
+    --pf1-next-penalty: var(--pf1n-red, #ec7070);
     --pf1-next-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
   }
 }
@@ -194,19 +1104,19 @@
 @scope (.theme-light) to (.themed) {
   .pf1-next-stance-dock,
   .pf1-next-modifier-popover {
-    --pf1-next-surface: var(--pf1n-bg-elevated, #fdfcf8);
-    --pf1-next-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --pf1-next-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --pf1-next-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --pf1-next-border-strong: var(--pf1n-border-strong, rgba(38, 28, 16, 0.22));
-    --pf1-next-text: var(--pf1n-ink, #1e1b16);
-    --pf1-next-text-muted: var(--pf1n-ink-muted, #5c564a);
-    --pf1-next-accent: var(--pf1n-gold, #9a5b12);
-    --pf1-next-accent-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
-    --pf1-next-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
-    --pf1-next-bonus: var(--pf1n-green, #196e31);
-    --pf1-next-penalty: var(--pf1n-red, #a62323);
-    --pf1-next-shadow: var(--pf1n-shadow-md, 0 10px 28px rgba(24, 18, 10, 0.16));
+    --pf1-next-surface: var(--pf1n-bg-elevated, #ffffff);
+    --pf1-next-surface-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --pf1-next-surface-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --pf1-next-border: var(--pf1n-border-subtle, #cad3de);
+    --pf1-next-border-strong: var(--pf1n-border-strong, #9fb0c2);
+    --pf1-next-text: var(--pf1n-ink, #16202a);
+    --pf1-next-text-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --pf1-next-accent: var(--pf1n-accent, #2c606d);
+    --pf1-next-accent-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+    --pf1-next-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+    --pf1-next-bonus: var(--pf1n-green, #1e7348);
+    --pf1-next-penalty: var(--pf1n-red, #a62a2a);
+    --pf1-next-shadow: var(--pf1n-shadow-md, 0 10px 26px rgba(18, 30, 44, 0.14));
   }
 }
 
@@ -263,11 +1173,11 @@
   }
 
   .pf1-next-stance-pill.is-active {
-    background: var(--pf1-next-accent-bg, rgba(220, 166, 80, 0.16));
-    border-color: var(--pf1-next-accent-border, rgba(220, 166, 80, 0.52));
+    background: var(--pf1-next-accent-bg, rgba(92, 155, 171, 0.18));
+    border-color: var(--pf1-next-accent-border, rgba(110, 184, 204, 0.54));
     color: var(--pf1-next-text, inherit);
     font-weight: 600;
-    box-shadow: inset 0 0 0 1px rgba(220, 166, 80, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(110, 184, 204, 0.18);
   }
 
   .pf1-next-stance-pill.is-active::before {
@@ -275,7 +1185,7 @@
     width: 0.375rem;
     height: 0.375rem;
     border-radius: 999px;
-    background: var(--pf1-next-accent, #dca650);
+    background: var(--pf1-next-accent, #6eb8cc);
     flex: 0 0 auto;
   }
 
@@ -551,18 +1461,18 @@
 
 .pf1-next-strikes {
   --strike-surface: transparent;
-  --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(128, 128, 128, 0.06));
-  --strike-surface-hover: var(--pf1n-bg-hover, rgba(128, 128, 128, 0.12));
-  --strike-surface-active: var(--pf1n-bg-active, rgba(128, 128, 128, 0.2));
-  --strike-border: var(--pf1n-border-subtle, rgba(128, 128, 128, 0.18));
-  --strike-border-strong: var(--pf1n-border-strong, rgba(128, 128, 128, 0.28));
+  --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.06));
+  --strike-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+  --strike-surface-active: var(--pf1n-bg-active, rgba(110, 184, 204, 0.22));
+  --strike-border: var(--pf1n-border-subtle, #2a3442);
+  --strike-border-strong: var(--pf1n-border-strong, #3c4b5e);
   --strike-text: var(--pf1n-ink, inherit);
-  --strike-text-muted: var(--pf1n-ink-muted, color-mix(in srgb, currentColor 65%, transparent));
-  --strike-accent: var(--pf1n-crimson, #b84236);
-  --strike-accent-hover: var(--pf1n-crimson-hover, #cf5144);
-  --strike-accent-ink: var(--pf1n-crimson-ink, #ffffff);
-  --strike-penalty: var(--pf1n-amber, #eeb352);
-  --strike-focus: var(--pf1n-gold, #dca650);
+  --strike-text-muted: var(--pf1n-ink-muted, #93a5b8);
+  --strike-accent: var(--pf1n-primary, #2e6e82);
+  --strike-accent-hover: var(--pf1n-primary-hover, #3a859c);
+  --strike-accent-ink: var(--pf1n-primary-ink, #f4f9fc);
+  --strike-penalty: var(--pf1n-red, #ec7070);
+  --strike-focus: var(--pf1n-accent, #6eb8cc);
   --strike-radius: var(--pf1n-radius-sm, 4px);
 
   container-type: inline-size;
@@ -576,27 +1486,27 @@
 
 @scope (.theme-dark) to (.themed) {
   .pf1-next-strikes {
-    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --strike-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --strike-surface-active: var(--pf1n-bg-active, rgba(255, 255, 255, 0.14));
-    --strike-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --strike-border-strong: var(--pf1n-border-strong, rgba(255, 255, 255, 0.17));
-    --strike-text: var(--pf1n-ink, #f0eee8);
-    --strike-text-muted: var(--pf1n-ink-muted, #9f9c93);
-    --strike-penalty: var(--pf1n-amber, #eeb352);
+    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --strike-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --strike-surface-active: var(--pf1n-bg-active, rgba(110, 184, 204, 0.22));
+    --strike-border: var(--pf1n-border-subtle, #2a3442);
+    --strike-border-strong: var(--pf1n-border-strong, #3c4b5e);
+    --strike-text: var(--pf1n-ink, #e6edf3);
+    --strike-text-muted: var(--pf1n-ink-muted, #93a5b8);
+    --strike-penalty: var(--pf1n-red, #ec7070);
   }
 }
 
 @scope (.theme-light) to (.themed) {
   .pf1-next-strikes {
-    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --strike-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --strike-surface-active: var(--pf1n-bg-active, rgba(38, 28, 16, 0.13));
-    --strike-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --strike-border-strong: var(--pf1n-border-strong, rgba(38, 28, 16, 0.22));
-    --strike-text: var(--pf1n-ink, #1e1b16);
-    --strike-text-muted: var(--pf1n-ink-muted, #5c564a);
-    --strike-penalty: var(--pf1n-amber, #9b5508);
+    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --strike-surface-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --strike-surface-active: var(--pf1n-bg-active, rgba(44, 96, 109, 0.16));
+    --strike-border: var(--pf1n-border-subtle, #cad3de);
+    --strike-border-strong: var(--pf1n-border-strong, #9fb0c2);
+    --strike-text: var(--pf1n-ink, #16202a);
+    --strike-text-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --strike-penalty: var(--pf1n-red, #a62a2a);
   }
 }
 
@@ -999,26 +1909,26 @@
 /* ----------------------------------------- */
 
 .pf1-next-card {
-  --pf1n-card-surface: var(--pf1n-bg-surface, #f7f4ec);
-  --pf1n-card-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-  --pf1n-card-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-  --pf1n-card-border-strong: var(--pf1n-border-strong, rgba(38, 28, 16, 0.22));
-  --pf1n-card-text: var(--pf1n-ink, inherit);
-  --pf1n-card-muted: var(--pf1n-ink-muted, #5c564a);
-  --pf1n-card-accent: var(--pf1n-crimson, #8c281e);
-  --pf1n-card-accent-hover: var(--pf1n-crimson-hover, #721f17);
-  --pf1n-card-accent-text: var(--pf1n-crimson-ink, #ffffff);
-  --pf1n-hit-bg: var(--pf1n-green-surface, rgba(25, 110, 49, 0.11));
-  --pf1n-hit-fg: var(--pf1n-green, #196e31);
-  --pf1n-crit-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
-  --pf1n-crit-fg: var(--pf1n-gold, #9a5b12);
-  --pf1n-miss-bg: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-  --pf1n-miss-fg: var(--pf1n-ink-muted, #5c564a);
-  --pf1n-fail-bg: var(--pf1n-red-surface, rgba(166, 35, 35, 0.11));
-  --pf1n-fail-fg: var(--pf1n-red, #a62323);
-  --pf1n-illusion-bg: var(--pf1n-violet-surface, rgba(89, 60, 168, 0.11));
-  --pf1n-illusion-fg: var(--pf1n-violet, #593ca8);
-  --pf1n-radius: var(--pf1n-radius-md, 7px);
+  --pf1n-card-surface: var(--pf1n-bg-surface, #f2f5f8);
+  --pf1n-card-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+  --pf1n-card-border: var(--pf1n-border-subtle, #cad3de);
+  --pf1n-card-border-strong: var(--pf1n-border-strong, #9fb0c2);
+  --pf1n-card-text: var(--pf1n-ink, #16202a);
+  --pf1n-card-muted: var(--pf1n-ink-muted, #4c5d6e);
+  --pf1n-card-accent: var(--pf1n-primary, #2c606d);
+  --pf1n-card-accent-hover: var(--pf1n-primary-hover, #214c57);
+  --pf1n-card-accent-text: var(--pf1n-primary-ink, #ffffff);
+  --pf1n-hit-bg: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
+  --pf1n-hit-fg: var(--pf1n-green, #1e7348);
+  --pf1n-crit-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.14));
+  --pf1n-crit-fg: var(--pf1n-rollable, #2c606d);
+  --pf1n-miss-bg: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+  --pf1n-miss-fg: var(--pf1n-ink-muted, #4c5d6e);
+  --pf1n-fail-bg: var(--pf1n-red-surface, rgba(166, 42, 42, 0.11));
+  --pf1n-fail-fg: var(--pf1n-red, #a62a2a);
+  --pf1n-illusion-bg: var(--pf1n-violet-surface, rgba(76, 82, 168, 0.11));
+  --pf1n-illusion-fg: var(--pf1n-violet, #4c52a8);
+  --pf1n-radius: var(--pf1n-radius-md, 6px);
 
   display: flex;
   flex-direction: column;
@@ -1027,7 +1937,7 @@
   border: 1px solid var(--pf1n-card-border);
   border-radius: var(--pf1n-radius);
   background: var(--pf1n-card-surface);
-  box-shadow: var(--pf1n-shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.2));
+  box-shadow: var(--pf1n-shadow-sm, 0 2px 8px rgba(18, 30, 44, 0.12));
   color: var(--pf1n-card-text);
   font-family: var(--pf1n-font-sans, inherit);
   font-size: 0.8125rem;
@@ -1037,24 +1947,24 @@
 
 @scope (.theme-dark) to (.themed) {
   .pf1-next-card {
-    --pf1n-card-surface: var(--pf1n-bg-surface, #181b23);
-    --pf1n-card-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --pf1n-card-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --pf1n-card-border-strong: var(--pf1n-border-strong, rgba(255, 255, 255, 0.17));
-    --pf1n-card-text: var(--pf1n-ink, #f0eee8);
-    --pf1n-card-muted: var(--pf1n-ink-muted, #9f9c93);
-    --pf1n-card-accent: var(--pf1n-crimson, #b84236);
-    --pf1n-card-accent-hover: var(--pf1n-crimson-hover, #cf5144);
-    --pf1n-hit-bg: var(--pf1n-green-surface, rgba(88, 207, 121, 0.15));
-    --pf1n-hit-fg: var(--pf1n-green, #58cf79);
-    --pf1n-crit-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
-    --pf1n-crit-fg: var(--pf1n-gold, #dca650);
-    --pf1n-miss-bg: rgba(255, 255, 255, 0.08);
-    --pf1n-miss-fg: #b4b1a8;
-    --pf1n-fail-bg: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
-    --pf1n-fail-fg: var(--pf1n-red, #f0726b);
-    --pf1n-illusion-bg: var(--pf1n-violet-surface, rgba(180, 156, 250, 0.18));
-    --pf1n-illusion-fg: var(--pf1n-violet, #b49cfa);
+    --pf1n-card-surface: var(--pf1n-bg-surface, #161b22);
+    --pf1n-card-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --pf1n-card-border: var(--pf1n-border-subtle, #2a3442);
+    --pf1n-card-border-strong: var(--pf1n-border-strong, #3c4b5e);
+    --pf1n-card-text: var(--pf1n-ink, #e6edf3);
+    --pf1n-card-muted: var(--pf1n-ink-muted, #93a5b8);
+    --pf1n-card-accent: var(--pf1n-primary, #2e6e82);
+    --pf1n-card-accent-hover: var(--pf1n-primary-hover, #3a859c);
+    --pf1n-hit-bg: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
+    --pf1n-hit-fg: var(--pf1n-green, #53c987);
+    --pf1n-crit-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.2));
+    --pf1n-crit-fg: var(--pf1n-accent, #6eb8cc);
+    --pf1n-miss-bg: rgba(148, 176, 206, 0.09);
+    --pf1n-miss-fg: #a4b5c7;
+    --pf1n-fail-bg: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
+    --pf1n-fail-fg: var(--pf1n-red, #ec7070);
+    --pf1n-illusion-bg: var(--pf1n-violet-surface, rgba(156, 164, 248, 0.18));
+    --pf1n-illusion-fg: var(--pf1n-violet, #9ca4f8);
   }
 }
 
@@ -1458,23 +2368,23 @@
 @scope (.theme-dark) to (.themed) {
   .pf1-next-disbelief-tracker,
   .pf1-next-creative-hud {
-    --pf1-cm-surface: var(--pf1n-bg-elevated, #20242f);
-    --pf1-cm-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --pf1-cm-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --pf1-cm-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --pf1-cm-text: var(--pf1n-ink, #f0eee8);
-    --pf1-cm-text-muted: var(--pf1n-ink-muted, #9f9c93);
-    --pf1-cm-accent: var(--pf1n-gold, #dca650);
-    --pf1-cm-accent-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
-    --pf1-cm-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
-    --pf1-cm-illusion: var(--pf1n-violet, #b49cfa);
-    --pf1-cm-illusion-bg: var(--pf1n-violet-surface, rgba(180, 156, 250, 0.18));
-    --pf1-cm-illusion-border: rgba(180, 156, 250, 0.48);
-    --pf1-cm-crimson: var(--pf1n-red, #f0726b);
-    --pf1-cm-crimson-bg: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
-    --pf1-cm-crimson-border: rgba(240, 114, 107, 0.52);
-    --pf1-cm-success: var(--pf1n-green, #58cf79);
-    --pf1-cm-success-bg: var(--pf1n-green-surface, rgba(88, 207, 121, 0.15));
+    --pf1-cm-surface: var(--pf1n-bg-elevated, #1d242e);
+    --pf1-cm-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --pf1-cm-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --pf1-cm-border: var(--pf1n-border-subtle, #2a3442);
+    --pf1-cm-text: var(--pf1n-ink, #e6edf3);
+    --pf1-cm-text-muted: var(--pf1n-ink-muted, #93a5b8);
+    --pf1-cm-accent: var(--pf1n-accent, #6eb8cc);
+    --pf1-cm-accent-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+    --pf1-cm-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+    --pf1-cm-illusion: var(--pf1n-violet, #9ca4f8);
+    --pf1-cm-illusion-bg: var(--pf1n-violet-surface, rgba(156, 164, 248, 0.18));
+    --pf1-cm-illusion-border: rgba(156, 164, 248, 0.48);
+    --pf1-cm-crimson: var(--pf1n-red, #ec7070);
+    --pf1-cm-crimson-bg: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
+    --pf1-cm-crimson-border: rgba(236, 112, 112, 0.52);
+    --pf1-cm-success: var(--pf1n-green, #53c987);
+    --pf1-cm-success-bg: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
     --pf1-cm-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
   }
 }
@@ -1482,24 +2392,24 @@
 @scope (.theme-light) to (.themed) {
   .pf1-next-disbelief-tracker,
   .pf1-next-creative-hud {
-    --pf1-cm-surface: var(--pf1n-bg-elevated, #fdfcf8);
-    --pf1-cm-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --pf1-cm-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --pf1-cm-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --pf1-cm-text: var(--pf1n-ink, #1e1b16);
-    --pf1-cm-text-muted: var(--pf1n-ink-muted, #5c564a);
-    --pf1-cm-accent: var(--pf1n-gold, #9a5b12);
-    --pf1-cm-accent-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
-    --pf1-cm-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
-    --pf1-cm-illusion: var(--pf1n-violet, #593ca8);
-    --pf1-cm-illusion-bg: var(--pf1n-violet-surface, rgba(89, 60, 168, 0.11));
-    --pf1-cm-illusion-border: rgba(89, 60, 168, 0.42);
-    --pf1-cm-crimson: var(--pf1n-crimson, #8c281e);
-    --pf1-cm-crimson-bg: var(--pf1n-crimson-surface, rgba(140, 40, 30, 0.11));
-    --pf1-cm-crimson-border: rgba(140, 40, 30, 0.42);
-    --pf1-cm-success: var(--pf1n-green, #196e31);
-    --pf1-cm-success-bg: var(--pf1n-green-surface, rgba(25, 110, 49, 0.11));
-    --pf1-cm-shadow: var(--pf1n-shadow-md, 0 10px 28px rgba(24, 18, 10, 0.16));
+    --pf1-cm-surface: var(--pf1n-bg-elevated, #ffffff);
+    --pf1-cm-surface-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --pf1-cm-surface-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --pf1-cm-border: var(--pf1n-border-subtle, #cad3de);
+    --pf1-cm-text: var(--pf1n-ink, #16202a);
+    --pf1-cm-text-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --pf1-cm-accent: var(--pf1n-accent, #2c606d);
+    --pf1-cm-accent-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+    --pf1-cm-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+    --pf1-cm-illusion: var(--pf1n-violet, #4c52a8);
+    --pf1-cm-illusion-bg: var(--pf1n-violet-surface, rgba(76, 82, 168, 0.11));
+    --pf1-cm-illusion-border: rgba(76, 82, 168, 0.42);
+    --pf1-cm-crimson: var(--pf1n-crimson, #9f2d2d);
+    --pf1-cm-crimson-bg: var(--pf1n-crimson-surface, rgba(159, 45, 45, 0.11));
+    --pf1-cm-crimson-border: rgba(159, 45, 45, 0.42);
+    --pf1-cm-success: var(--pf1n-green, #1e7348);
+    --pf1-cm-success-bg: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
+    --pf1-cm-shadow: var(--pf1n-shadow-md, 0 10px 26px rgba(18, 30, 44, 0.14));
   }
 }
 
@@ -1869,25 +2779,25 @@
 @scope (.theme-dark) to (.themed) {
   .pf1-next-metamagic-drawer,
   .pf1-next-build-inspector {
-    --pf1-insp-surface: var(--pf1n-bg-surface, #181b23);
-    --pf1-insp-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --pf1-insp-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --pf1-insp-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --pf1-insp-text: var(--pf1n-ink, #f0eee8);
-    --pf1-insp-text-muted: var(--pf1n-ink-muted, #9f9c93);
-    --pf1-insp-accent: var(--pf1n-gold, #dca650);
-    --pf1-insp-accent-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
-    --pf1-insp-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
-    --pf1-insp-primary-bg: var(--pf1n-crimson, #b84236);
-    --pf1-insp-primary-hover: var(--pf1n-crimson-hover, #cf5144);
-    --pf1-insp-primary-text: var(--pf1n-crimson-ink, #ffffff);
-    --pf1-insp-alert-bg: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
-    --pf1-insp-alert-border: rgba(240, 114, 107, 0.52);
-    --pf1-insp-alert-text: #f7b8b4;
-    --pf1-insp-band-red: var(--pf1n-red, #f0726b);
-    --pf1-insp-band-orange: var(--pf1n-amber, #eeb352);
-    --pf1-insp-band-green: var(--pf1n-green, #58cf79);
-    --pf1-insp-band-blue: var(--pf1n-blue, #60aef8);
+    --pf1-insp-surface: var(--pf1n-bg-surface, #161b22);
+    --pf1-insp-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --pf1-insp-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --pf1-insp-border: var(--pf1n-border-subtle, #2a3442);
+    --pf1-insp-text: var(--pf1n-ink, #e6edf3);
+    --pf1-insp-text-muted: var(--pf1n-ink-muted, #93a5b8);
+    --pf1-insp-accent: var(--pf1n-accent, #6eb8cc);
+    --pf1-insp-accent-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+    --pf1-insp-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+    --pf1-insp-primary-bg: var(--pf1n-primary, #2e6e82);
+    --pf1-insp-primary-hover: var(--pf1n-primary-hover, #3a859c);
+    --pf1-insp-primary-text: var(--pf1n-primary-ink, #f4f9fc);
+    --pf1-insp-alert-bg: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
+    --pf1-insp-alert-border: rgba(236, 112, 112, 0.52);
+    --pf1-insp-alert-text: #f7b8b8;
+    --pf1-insp-band-red: var(--pf1n-red, #ec7070);
+    --pf1-insp-band-orange: var(--pf1n-amber, #d49d5a);
+    --pf1-insp-band-green: var(--pf1n-green, #53c987);
+    --pf1-insp-band-blue: var(--pf1n-blue, #6cb8f8);
     --pf1-insp-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
   }
 }
@@ -1895,26 +2805,26 @@
 @scope (.theme-light) to (.themed) {
   .pf1-next-metamagic-drawer,
   .pf1-next-build-inspector {
-    --pf1-insp-surface: var(--pf1n-bg-surface, #f7f4ec);
-    --pf1-insp-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --pf1-insp-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --pf1-insp-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --pf1-insp-text: var(--pf1n-ink, #1e1b16);
-    --pf1-insp-text-muted: var(--pf1n-ink-muted, #5c564a);
-    --pf1-insp-accent: var(--pf1n-gold, #9a5b12);
-    --pf1-insp-accent-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
-    --pf1-insp-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
-    --pf1-insp-primary-bg: var(--pf1n-crimson, #8c281e);
-    --pf1-insp-primary-hover: var(--pf1n-crimson-hover, #721f17);
-    --pf1-insp-primary-text: var(--pf1n-crimson-ink, #ffffff);
-    --pf1-insp-alert-bg: var(--pf1n-red-surface, rgba(166, 35, 35, 0.1));
-    --pf1-insp-alert-border: rgba(166, 35, 35, 0.42);
+    --pf1-insp-surface: var(--pf1n-bg-surface, #f2f5f8);
+    --pf1-insp-surface-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --pf1-insp-surface-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --pf1-insp-border: var(--pf1n-border-subtle, #cad3de);
+    --pf1-insp-text: var(--pf1n-ink, #16202a);
+    --pf1-insp-text-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --pf1-insp-accent: var(--pf1n-accent, #2c606d);
+    --pf1-insp-accent-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+    --pf1-insp-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+    --pf1-insp-primary-bg: var(--pf1n-primary, #2c606d);
+    --pf1-insp-primary-hover: var(--pf1n-primary-hover, #214c57);
+    --pf1-insp-primary-text: var(--pf1n-primary-ink, #ffffff);
+    --pf1-insp-alert-bg: var(--pf1n-red-surface, rgba(166, 42, 42, 0.1));
+    --pf1-insp-alert-border: rgba(166, 42, 42, 0.42);
     --pf1-insp-alert-text: #8c1d1d;
-    --pf1-insp-band-red: var(--pf1n-red, #a62323);
-    --pf1-insp-band-orange: var(--pf1n-amber, #9b5508);
-    --pf1-insp-band-green: var(--pf1n-green, #196e31);
-    --pf1-insp-band-blue: var(--pf1n-blue, #1b5fa8);
-    --pf1-insp-shadow: var(--pf1n-shadow-md, 0 10px 28px rgba(24, 18, 10, 0.16));
+    --pf1-insp-band-red: var(--pf1n-red, #a62a2a);
+    --pf1-insp-band-orange: var(--pf1n-amber, #8a5628);
+    --pf1-insp-band-green: var(--pf1n-green, #1e7348);
+    --pf1-insp-band-blue: var(--pf1n-blue, #23629e);
+    --pf1-insp-shadow: var(--pf1n-shadow-md, 0 10px 26px rgba(18, 30, 44, 0.14));
   }
 }
 
@@ -2623,50 +3533,50 @@
 @scope (.theme-dark) to (.themed) {
   .pf1-next-npc-compact,
   .pf1-next-party-monitor {
-    --gm-surface: var(--pf1n-bg-surface, #181b23);
-    --gm-surface-elevated: var(--pf1n-bg-elevated, #20242f);
-    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --gm-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --gm-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --gm-text: var(--pf1n-ink, #f0eee8);
-    --gm-text-muted: var(--pf1n-ink-muted, #9f9c93);
-    --gm-accent: var(--pf1n-gold, #dca650);
-    --gm-accent-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
-    --gm-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
-    --gm-good: var(--pf1n-green, #58cf79);
-    --gm-good-bg: var(--pf1n-green-surface, rgba(88, 207, 121, 0.15));
-    --gm-warn: var(--pf1n-amber, #eeb352);
-    --gm-warn-bg: var(--pf1n-amber-surface, rgba(238, 179, 82, 0.16));
-    --gm-danger: var(--pf1n-red, #f0726b);
-    --gm-danger-bg: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
-    --gm-info: var(--pf1n-blue, #60aef8);
-    --gm-info-bg: var(--pf1n-blue-surface, rgba(96, 174, 248, 0.16));
-    --gm-radius: var(--pf1n-radius-md, 7px);
+    --gm-surface: var(--pf1n-bg-surface, #161b22);
+    --gm-surface-elevated: var(--pf1n-bg-elevated, #1d242e);
+    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --gm-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --gm-border: var(--pf1n-border-subtle, #2a3442);
+    --gm-text: var(--pf1n-ink, #e6edf3);
+    --gm-text-muted: var(--pf1n-ink-muted, #93a5b8);
+    --gm-accent: var(--pf1n-accent, #6eb8cc);
+    --gm-accent-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+    --gm-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
+    --gm-good: var(--pf1n-green, #53c987);
+    --gm-good-bg: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
+    --gm-warn: var(--pf1n-slate-info, #7ab8d9);
+    --gm-warn-bg: var(--pf1n-slate-info-surface, rgba(122, 184, 217, 0.16));
+    --gm-danger: var(--pf1n-red, #ec7070);
+    --gm-danger-bg: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
+    --gm-info: var(--pf1n-blue, #6cb8f8);
+    --gm-info-bg: var(--pf1n-blue-surface, rgba(108, 184, 248, 0.16));
+    --gm-radius: var(--pf1n-radius-md, 6px);
   }
 }
 
 @scope (.theme-light) to (.themed) {
   .pf1-next-npc-compact,
   .pf1-next-party-monitor {
-    --gm-surface: var(--pf1n-bg-surface, #f7f4ec);
-    --gm-surface-elevated: var(--pf1n-bg-elevated, #fdfcf8);
-    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --gm-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --gm-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --gm-text: var(--pf1n-ink, #1e1b16);
-    --gm-text-muted: var(--pf1n-ink-muted, #5c564a);
-    --gm-accent: var(--pf1n-gold, #9a5b12);
-    --gm-accent-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
-    --gm-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
-    --gm-good: var(--pf1n-green, #196e31);
-    --gm-good-bg: var(--pf1n-green-surface, rgba(25, 110, 49, 0.11));
-    --gm-warn: var(--pf1n-amber, #9b5508);
-    --gm-warn-bg: var(--pf1n-amber-surface, rgba(155, 85, 8, 0.12));
-    --gm-danger: var(--pf1n-red, #a62323);
-    --gm-danger-bg: var(--pf1n-red-surface, rgba(166, 35, 35, 0.11));
-    --gm-info: var(--pf1n-blue, #1b5fa8);
-    --gm-info-bg: var(--pf1n-blue-surface, rgba(27, 95, 168, 0.11));
-    --gm-radius: var(--pf1n-radius-md, 7px);
+    --gm-surface: var(--pf1n-bg-surface, #f2f5f8);
+    --gm-surface-elevated: var(--pf1n-bg-elevated, #ffffff);
+    --gm-surface-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --gm-surface-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --gm-border: var(--pf1n-border-subtle, #cad3de);
+    --gm-text: var(--pf1n-ink, #16202a);
+    --gm-text-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --gm-accent: var(--pf1n-accent, #2c606d);
+    --gm-accent-bg: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+    --gm-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
+    --gm-good: var(--pf1n-green, #1e7348);
+    --gm-good-bg: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
+    --gm-warn: var(--pf1n-slate-info, #3a6b8c);
+    --gm-warn-bg: var(--pf1n-slate-info-surface, rgba(58, 107, 140, 0.13));
+    --gm-danger: var(--pf1n-red, #a62a2a);
+    --gm-danger-bg: var(--pf1n-red-surface, rgba(166, 42, 42, 0.11));
+    --gm-info: var(--pf1n-blue, #23629e);
+    --gm-info-bg: var(--pf1n-blue-surface, rgba(35, 98, 158, 0.12));
+    --gm-radius: var(--pf1n-radius-md, 6px);
   }
 }
 
@@ -3821,38 +4731,38 @@
 
 @scope (.theme-dark) to (.themed) {
   .pf1-next-character-builder {
-    --pf1b-bg-canvas: var(--pf1n-bg-canvas, #12141a);
-    --pf1b-bg-surface: var(--pf1n-bg-surface, #181b23);
-    --pf1b-bg-elevated: var(--pf1n-bg-elevated, #20242f);
-    --pf1b-bg-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --pf1b-bg-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --pf1b-bg-active: var(--pf1n-bg-active, rgba(255, 255, 255, 0.14));
+    --pf1b-bg-canvas: var(--pf1n-bg-canvas, #0f1318);
+    --pf1b-bg-surface: var(--pf1n-bg-surface, #161b22);
+    --pf1b-bg-elevated: var(--pf1n-bg-elevated, #1d242e);
+    --pf1b-bg-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --pf1b-bg-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --pf1b-bg-active: var(--pf1n-bg-active, rgba(110, 184, 204, 0.22));
 
-    --pf1b-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --pf1b-border-strong: var(--pf1n-border-strong, rgba(255, 255, 255, 0.17));
+    --pf1b-border: var(--pf1n-border-subtle, #2a3442);
+    --pf1b-border-strong: var(--pf1n-border-strong, #3c4b5e);
 
-    --pf1b-ink: var(--pf1n-ink, #f0eee8);
-    --pf1b-ink-muted: var(--pf1n-ink-muted, #9f9c93);
-    --pf1b-ink-faint: var(--pf1n-ink-faint, #706d65);
+    --pf1b-ink: var(--pf1n-ink, #e6edf3);
+    --pf1b-ink-muted: var(--pf1n-ink-muted, #93a5b8);
+    --pf1b-ink-faint: var(--pf1n-ink-faint, #687a8e);
 
-    --pf1b-primary: var(--pf1n-crimson, #b84236);
-    --pf1b-primary-hover: var(--pf1n-crimson-hover, #cf5144);
-    --pf1b-primary-ink: var(--pf1n-crimson-ink, #ffffff);
+    --pf1b-primary: var(--pf1n-primary, #2e6e82);
+    --pf1b-primary-hover: var(--pf1n-primary-hover, #3a859c);
+    --pf1b-primary-ink: var(--pf1n-primary-ink, #f4f9fc);
 
-    --pf1b-accent: var(--pf1n-gold, #dca650);
-    --pf1b-accent-surface: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
-    --pf1b-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
+    --pf1b-accent: var(--pf1n-accent, #6eb8cc);
+    --pf1b-accent-surface: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.18));
+    --pf1b-accent-border: var(--pf1n-accent-border, rgba(110, 184, 204, 0.54));
 
-    --pf1b-green: var(--pf1n-green, #58cf79);
-    --pf1b-green-surface: var(--pf1n-green-surface, rgba(88, 207, 121, 0.15));
-    --pf1b-amber: var(--pf1n-amber, #eeb352);
-    --pf1b-amber-surface: var(--pf1n-amber-surface, rgba(238, 179, 82, 0.16));
-    --pf1b-red: var(--pf1n-red, #f0726b);
-    --pf1b-red-surface: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
-    --pf1b-blue: var(--pf1n-blue, #60aef8);
-    --pf1b-blue-surface: var(--pf1n-blue-surface, rgba(96, 174, 248, 0.16));
-    --pf1b-violet: var(--pf1n-violet, #b49cfa);
-    --pf1b-violet-surface: var(--pf1n-violet-surface, rgba(180, 156, 250, 0.18));
+    --pf1b-green: var(--pf1n-green, #53c987);
+    --pf1b-green-surface: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
+    --pf1b-amber: var(--pf1n-slate-info, #7ab8d9);
+    --pf1b-amber-surface: var(--pf1n-slate-info-surface, rgba(122, 184, 217, 0.16));
+    --pf1b-red: var(--pf1n-red, #ec7070);
+    --pf1b-red-surface: var(--pf1n-red-surface, rgba(236, 112, 112, 0.16));
+    --pf1b-blue: var(--pf1n-blue, #6cb8f8);
+    --pf1b-blue-surface: var(--pf1n-blue-surface, rgba(108, 184, 248, 0.16));
+    --pf1b-violet: var(--pf1n-violet, #9ca4f8);
+    --pf1b-violet-surface: var(--pf1n-violet-surface, rgba(156, 164, 248, 0.18));
 
     --pf1b-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
   }
@@ -3860,40 +4770,40 @@
 
 @scope (.theme-light) to (.themed) {
   .pf1-next-character-builder {
-    --pf1b-bg-canvas: var(--pf1n-bg-canvas, #efe9dc);
-    --pf1b-bg-surface: var(--pf1n-bg-surface, #f7f4ec);
-    --pf1b-bg-elevated: var(--pf1n-bg-elevated, #fdfcf8);
-    --pf1b-bg-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --pf1b-bg-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --pf1b-bg-active: var(--pf1n-bg-active, rgba(38, 28, 16, 0.13));
+    --pf1b-bg-canvas: var(--pf1n-bg-canvas, #e5e9ef);
+    --pf1b-bg-surface: var(--pf1n-bg-surface, #f2f5f8);
+    --pf1b-bg-elevated: var(--pf1n-bg-elevated, #ffffff);
+    --pf1b-bg-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --pf1b-bg-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --pf1b-bg-active: var(--pf1n-bg-active, rgba(44, 96, 109, 0.16));
 
-    --pf1b-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --pf1b-border-strong: var(--pf1n-border-strong, rgba(38, 28, 16, 0.22));
+    --pf1b-border: var(--pf1n-border-subtle, #cad3de);
+    --pf1b-border-strong: var(--pf1n-border-strong, #9fb0c2);
 
-    --pf1b-ink: var(--pf1n-ink, #1e1b16);
-    --pf1b-ink-muted: var(--pf1n-ink-muted, #5c564a);
-    --pf1b-ink-faint: var(--pf1n-ink-faint, #847d70);
+    --pf1b-ink: var(--pf1n-ink, #16202a);
+    --pf1b-ink-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --pf1b-ink-faint: var(--pf1n-ink-faint, #708294);
 
-    --pf1b-primary: var(--pf1n-crimson, #8c281e);
-    --pf1b-primary-hover: var(--pf1n-crimson-hover, #721f17);
-    --pf1b-primary-ink: var(--pf1n-crimson-ink, #ffffff);
+    --pf1b-primary: var(--pf1n-primary, #2c606d);
+    --pf1b-primary-hover: var(--pf1n-primary-hover, #214c57);
+    --pf1b-primary-ink: var(--pf1n-primary-ink, #ffffff);
 
-    --pf1b-accent: var(--pf1n-gold, #9a5b12);
-    --pf1b-accent-surface: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
-    --pf1b-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
+    --pf1b-accent: var(--pf1n-accent, #2c606d);
+    --pf1b-accent-surface: var(--pf1n-accent-surface, rgba(48, 107, 121, 0.12));
+    --pf1b-accent-border: var(--pf1n-accent-border, rgba(44, 96, 109, 0.48));
 
-    --pf1b-green: var(--pf1n-green, #196e31);
-    --pf1b-green-surface: var(--pf1n-green-surface, rgba(25, 110, 49, 0.11));
-    --pf1b-amber: var(--pf1n-amber, #9b5508);
-    --pf1b-amber-surface: var(--pf1n-amber-surface, rgba(155, 85, 8, 0.12));
-    --pf1b-red: var(--pf1n-red, #a62323);
-    --pf1b-red-surface: var(--pf1n-red-surface, rgba(166, 35, 35, 0.11));
-    --pf1b-blue: var(--pf1n-blue, #1b5fa8);
-    --pf1b-blue-surface: var(--pf1n-blue-surface, rgba(27, 95, 168, 0.11));
-    --pf1b-violet: var(--pf1n-violet, #593ca8);
-    --pf1b-violet-surface: var(--pf1n-violet-surface, rgba(89, 60, 168, 0.11));
+    --pf1b-green: var(--pf1n-green, #1e7348);
+    --pf1b-green-surface: var(--pf1n-green-surface, rgba(30, 115, 72, 0.11));
+    --pf1b-amber: var(--pf1n-slate-info, #3a6b8c);
+    --pf1b-amber-surface: var(--pf1n-slate-info-surface, rgba(58, 107, 140, 0.13));
+    --pf1b-red: var(--pf1n-red, #a62a2a);
+    --pf1b-red-surface: var(--pf1n-red-surface, rgba(166, 42, 42, 0.11));
+    --pf1b-blue: var(--pf1n-blue, #23629e);
+    --pf1b-blue-surface: var(--pf1n-blue-surface, rgba(35, 98, 158, 0.12));
+    --pf1b-violet: var(--pf1n-violet, #4c52a8);
+    --pf1b-violet-surface: var(--pf1n-violet-surface, rgba(76, 82, 168, 0.11));
 
-    --pf1b-shadow: var(--pf1n-shadow-md, 0 10px 28px rgba(24, 18, 10, 0.16));
+    --pf1b-shadow: var(--pf1n-shadow-md, 0 10px 26px rgba(18, 30, 44, 0.14));
   }
 }
 
@@ -5173,9 +6083,15 @@ body.pf1n-standalone {
   padding: 20px;
 }
 body.pf1n-embedded {
-  background: transparent;
+  background: transparent !important;
   color: var(--pf1n-ink);
-  padding: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html.pf1n-embedded-root {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 .pf1n-stage {
   display: flex;
@@ -5227,10 +6143,10 @@ body.pf1n-embedded {
 .pf1n-portrait-mono {
   width: 42px;
   height: 42px;
-  border-radius: 7px;
-  background: var(--pf1n-crimson-surface);
-  border: 1px solid color-mix(in srgb, var(--pf1n-crimson) 45%, var(--pf1n-border-strong));
-  color: var(--pf1n-gold);
+  border-radius: 6px;
+  background: var(--pf1n-box-header-bg);
+  border: 1px solid var(--pf1n-border-strong);
+  color: var(--pf1n-charname);
   display: grid;
   place-items: center;
   font-family: var(--pf1n-font-display);
@@ -5417,8 +6333,8 @@ body.pf1n-embedded {
   height: 28px;
   border-radius: 5px;
   border: 1px solid var(--pf1n-border-strong);
-  background: var(--pf1n-bg-elevated);
-  color: var(--pf1n-gold);
+  background: var(--pf1n-box-header-bg);
+  color: var(--pf1n-rollable);
   display: grid;
   place-items: center;
   font-size: 0.82rem;
@@ -5432,202 +6348,270 @@ body.pf1n-embedded {
   <main class="pf1n-stage">
 
     <header class="pf1n-showcase-nav">
-      <nav class="pf1n-nav-tabs" role="tablist"><button type="button" class="pf1n-nav-tab is-active" data-tab="01_play_sheet">Play Sheet & Popover</button><button type="button" class="pf1n-nav-tab" data-tab="02_chat_cards">Combat & Spell Chat Cards</button><button type="button" class="pf1n-nav-tab" data-tab="03_npc_compact">Compact NPC Sheet</button><button type="button" class="pf1n-nav-tab" data-tab="04_gm_cockpit">GM Cockpit & Tuner</button><button type="button" class="pf1n-nav-tab" data-tab="05_metamagic_and_inspector">Metamagic & Build Inspector</button><button type="button" class="pf1n-nav-tab" data-tab="06_creative_magic">Creative Magic & Illusions</button><button type="button" class="pf1n-nav-tab" data-tab="07_builder_archetypes">Builder: Archetype Diff</button><button type="button" class="pf1n-nav-tab" data-tab="08_builder_feats_advisor">Builder: Feats & Advisor</button></nav>
+      <nav class="pf1n-nav-tabs" role="tablist"><button type="button" class="pf1n-nav-tab is-active" data-tab="01_play_sheet">Play Sheet (Summary)</button><button type="button" class="pf1n-nav-tab" data-tab="09_sheet_buffs_spells">Sheet: Buffs & Spells</button><button type="button" class="pf1n-nav-tab" data-tab="02_chat_cards">Combat & Spell Chat Cards</button><button type="button" class="pf1n-nav-tab" data-tab="03_npc_compact">Compact NPC Sheet</button><button type="button" class="pf1n-nav-tab" data-tab="04_gm_cockpit">GM Cockpit & Tuner</button><button type="button" class="pf1n-nav-tab" data-tab="05_metamagic_and_inspector">Metamagic & Build Inspector</button><button type="button" class="pf1n-nav-tab" data-tab="06_creative_magic">Creative Magic & Illusions</button><button type="button" class="pf1n-nav-tab" data-tab="07_builder_archetypes">Builder: Archetype Diff</button><button type="button" class="pf1n-nav-tab" data-tab="08_builder_feats_advisor">Builder: Feats & Advisor</button></nav>
       <button type="button" class="pf1n-quiet-btn" id="pf1n-theme-toggle">Switch to Light Theme</button>
     </header>
     <section class="pf1n-panel" data-panel="01_play_sheet">
 <div class="pf1n-grid-2">
-  <section class="pf1n-sheet-window" aria-label="Character Play Sheet">
-    <header class="pf1n-sheet-topbar">
-      <div class="pf1n-char-id">
-        <div class="pf1n-portrait-mono" aria-hidden="true">SE</div>
-        <div>
-          <h2 class="pf1n-char-name">Seelah of Kenabres</h2>
-          <p class="pf1n-char-sub">Human Paladin 12 · Lawful Good</p>
+  <section class="pf1-next-sheet" id="pf1n-merged-sheet" data-active-tab="summary" aria-label="Seelah of Kenabres Character Sheet">
+    <header class="pf1ns-header">
+      <div class="pf1ns-portrait-wrap">
+        <div class="pf1ns-monogram" aria-hidden="true">SK</div>
+      </div>
+
+      <div class="pf1ns-identity">
+        <div class="pf1ns-name-row">
+          <h1 class="pf1ns-charname">Seelah of Kenabres</h1>
+          <div class="pf1ns-level-block">
+            <div class="pf1ns-level-line">
+              <span class="pf1ns-level-label">Level 12</span>
+              <span class="pf1ns-xp-text">248,000 / 315,000 XP</span>
+            </div>
+            <div class="pf1ns-xp-track" role="progressbar" aria-valuenow="248000" aria-valuemin="0" aria-valuemax="315000">
+              <span class="pf1ns-xp-fill" style="width: 79%;"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pf1ns-meta-row">
+          <span class="pf1ns-meta-strong">Human</span>
+          <span class="pf1ns-subtype-tag">Humanoid</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>Paladin 12</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>Lawful Good</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>Iomedae</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>30 ft Land</span>
         </div>
       </div>
-      <div class="pf1n-sheet-tools">
-        <button type="button" class="pf1n-quiet-btn">Level Up</button>
-        <button type="button" class="pf1n-quiet-btn">Inspector</button>
+
+      <div class="pf1ns-header-actions">
+        <button type="button" class="pf1ns-tool-btn">Level Up</button>
+        <button type="button" class="pf1ns-tool-btn">Inspector</button>
+        <button type="button" class="pf1ns-tool-btn" id="pf1n-sidebar-toggle" aria-pressed="false">Sidebar</button>
       </div>
     </header>
 
-    <div class="pf1n-stat-ribbon" role="group" aria-label="Core Combat Totals">
-      <div class="pf1n-stat-tile pf1n-stat-tile--hp">
-        <div class="pf1n-hp-top">
-          <span class="pf1n-stat-k">HP</span>
-          <span class="pf1n-hp-nums">124<span>/136</span></span>
+    <div class="pf1ns-workspace">
+      <nav class="pf1ns-nav" role="tablist" aria-label="Character Sheet Sections">
+        <button type="button" role="tab" class="pf1ns-tab is-active" data-sheet-tab="summary" aria-selected="true">Summary</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="combat" aria-selected="false">Combat</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="buffs" aria-selected="false">Buffs</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="spells" aria-selected="false">Spells</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="features" aria-selected="false">Features</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="skills" aria-selected="false">Skills</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="inventory" aria-selected="false">Inventory</button>
+      </nav>
+
+      <div class="pf1ns-body" data-sheet-panel="summary">
+        <div class="pf1ns-summary-grid">
+          <section class="pf1ns-box pf1ns-abilities" aria-label="Abilities">
+            <h2 class="pf1ns-box-head">Abilities</h2>
+            <ul class="pf1ns-ability-list" role="list">
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">STR</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">22</span><span class="pf1ns-ability-mod">+6</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">DEX</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">12</span><span class="pf1ns-ability-mod">+1</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CON</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">16</span><span class="pf1ns-ability-mod">+3</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">INT</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">10</span><span class="pf1ns-ability-mod">+0</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">WIS</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">14</span><span class="pf1ns-ability-mod">+2</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CHA</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">20</span><span class="pf1ns-ability-mod">+5</span></button></li>
+            </ul>
+          </section>
+
+          <section class="pf1ns-vitals" aria-label="Health and Defenses">
+            <button type="button" class="pf1ns-rest-btn">Rest</button>
+
+            <div class="pf1ns-box pf1ns-health-box is-healthy">
+              <div class="pf1ns-box-head pf1ns-box-head--split">
+                <span>Health</span>
+                <span class="pf1ns-hp-fraction"><strong>124</strong> / 136</span>
+              </div>
+              <div class="pf1ns-health-content">
+                <div class="pf1ns-hp-track"><span class="pf1ns-hp-fill" style="width: 91%;"></span></div>
+                <div class="pf1ns-hp-sub">
+                  <span>Temp 0</span>
+                  <span>Nonlethal 0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--2">
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Initiative</span><span class="pf1ns-stat-val">+3</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">BAB</span><span class="pf1ns-stat-val">+12</span></button>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box is-selected" aria-pressed="true"><span class="pf1ns-stat-head">AC</span><span class="pf1ns-stat-val">31</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">Touch</span><span class="pf1ns-stat-val">16</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">FF</span><span class="pf1ns-stat-val">29</span></button>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Fortitude</span><span class="pf1ns-stat-val">+19</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Reflex</span><span class="pf1ns-stat-val">+12</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Will</span><span class="pf1ns-stat-val">+17</span></button>
+            </div>
+          </section>
+
+          <section class="pf1ns-box pf1ns-skills" aria-label="Pinned Skills">
+            <h2 class="pf1ns-box-head">Skills</h2>
+            <ul class="pf1ns-skill-list" role="list">
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Diplomacy<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+20</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Sense Motive<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+16</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Perception</span><span class="pf1ns-skill-mod">+14</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Ride<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+11</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Spellcraft<span class="pf1ns-skill-mark"> ■</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Knowledge (Planes)<span class="pf1ns-skill-mark"> * ■</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Intimidate<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Heal<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
+            </ul>
+          </section>
         </div>
-        <div class="pf1n-hp-bar"><span style="width: 91%;"></span></div>
+
+        <section class="pf1ns-box pf1ns-quick-actions" aria-label="Quick Actions and Strikes">
+          <h2 class="pf1ns-box-head">Quick Actions &amp; Strikes</h2>
+          <div class="pf1ns-quick-actions-body">
+            <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
+              <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
+                <div class="pf1-next-stance-item is-active">
+                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
+                    <span class="pf1-next-stance-label">Power Attack</span>
+                  </button>
+                </div>
+                <div class="pf1-next-stance-item is-active">
+                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
+                    <span class="pf1-next-stance-label">Smite Evil</span>
+                  </button>
+                </div>
+                <div class="pf1-next-stance-item is-active">
+                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
+                    <span class="pf1-next-stance-label">Haste</span>
+                  </button>
+                </div>
+                <div class="pf1-next-stance-item">
+                  <button type="button" class="pf1-next-stance-pill" aria-pressed="false">
+                    <span class="pf1-next-stance-label">Divine Bond</span>
+                  </button>
+                </div>
+              </div>
+              <details class="pf1-next-situational-menu">
+                <summary class="pf1-next-situational-trigger">Situational</summary>
+                <div class="pf1-next-situational-panel">
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Fighting Defensively</span></label>
+                </div>
+              </details>
+            </section>
+
+            <section class="pf1-next-strikes" data-part="strikes">
+              <ol class="pf1-next-strikes-list" role="list">
+                <li class="pf1-next-strike-row is-inspected">
+                  <div class="pf1-next-strike-main">
+                    <div class="pf1-next-strike-identity">
+                      <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg></span>
+                      <button type="button" class="pf1-next-strike-name" aria-expanded="true">
+                        <span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span>
+                      </button>
+                    </div>
+                    <div class="pf1-next-strike-actions">
+                      <div class="pf1-next-strike-chips" role="group">
+                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                      </div>
+                      <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
+                    </div>
+                    <div class="pf1-next-strike-controls">
+                      <div class="pf1-next-grip-group" role="group">
+                        <button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button>
+                      </div>
+                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="true" aria-label="Inspect">
+                        <span class="pf1-next-chevron" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pf1-next-strike-drawer">
+                    <div class="pf1-next-drawer-meta">
+                      <span>Crit 19–20/×2</span>
+                      <span>Reach 5 ft</span>
+                    </div>
+                    <div class="pf1-next-drawer-columns">
+                      <div class="pf1-next-drawer-col">
+                        <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
+                        <dl class="pf1-next-modifier-list">
+                          <div class="pf1-next-modifier-line"><dt>Base Attack Bonus</dt><dd>+12</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Smite Evil <span class="pf1-next-modifier-type">Untyped (Cha)</span></dt><dd>+5</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Weapon Enhancement <span class="pf1-next-modifier-type">Enh</span></dt><dd>+2</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Haste <span class="pf1-next-modifier-type">Untyped</span></dt><dd>+1</dd></div>
+                          <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack <span class="pf1-next-modifier-type">Penalty</span></dt><dd>-4</dd></div>
+                        </dl>
+                      </div>
+                      <div class="pf1-next-drawer-col">
+                        <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
+                        <dl class="pf1-next-modifier-list">
+                          <div class="pf1-next-modifier-line"><dt>Strength (1.5× 2H)</dt><dd>+9</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Power Attack (2H)</dt><dd>+12</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Smite Evil (Pal 12)</dt><dd>+12</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
+                        </dl>
+                      </div>
+                    </div>
+                    <div class="pf1-next-drawer-traits">
+                      <span class="pf1-next-trait-tag">Slashing</span>
+                      <span class="pf1-next-trait-tag">Magic</span>
+                      <span class="pf1-next-trait-tag">Cold Iron</span>
+                      <span class="pf1-next-trait-tag">Good</span>
+                      <span class="pf1-next-trait-tag">Bypasses DR (Smite)</span>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="pf1-next-strike-row">
+                  <div class="pf1-next-strike-main">
+                    <div class="pf1-next-strike-identity">
+                      <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 13-10 14-14"/><path d="M19 5c-1 6-6 13-14 14"/><path d="m14 5 5 0 0 5"/><path d="M19 5 5 19"/></svg></span>
+                      <button type="button" class="pf1-next-strike-name" aria-expanded="false">
+                        <span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span>
+                      </button>
+                    </div>
+                    <div class="pf1-next-strike-actions">
+                      <div class="pf1-next-strike-chips" role="group">
+                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                      </div>
+                      <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
+                    </div>
+                    <div class="pf1-next-strike-controls">
+                      <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
+                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect">
+                        <span class="pf1-next-chevron" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+              </div>
+            </section>
+          </div>
+        </section>
       </div>
-      <button type="button" class="pf1n-stat-tile is-selected" aria-pressed="true">
-        <span class="pf1n-stat-k">AC</span>
-        <span class="pf1n-stat-v">31</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Touch</span>
-        <span class="pf1n-stat-v">16</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">FF</span>
-        <span class="pf1n-stat-v">29</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Fort</span>
-        <span class="pf1n-stat-v">+19</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Ref</span>
-        <span class="pf1n-stat-v">+12</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Will</span>
-        <span class="pf1n-stat-v">+17</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Init</span>
-        <span class="pf1n-stat-v">+3</span>
-      </button>
-    </div>
-
-    <div class="pf1n-sheet-body">
-      <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
-        <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
-          <div class="pf1-next-stance-item is-active">
-            <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-              <span class="pf1-next-stance-label">Power Attack</span>
-            </button>
-          </div>
-          <div class="pf1-next-stance-item is-active">
-            <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-              <span class="pf1-next-stance-label">Smite Evil</span>
-            </button>
-          </div>
-          <div class="pf1-next-stance-item is-active">
-            <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-              <span class="pf1-next-stance-label">Haste</span>
-            </button>
-          </div>
-          <div class="pf1-next-stance-item">
-            <button type="button" class="pf1-next-stance-pill" aria-pressed="false">
-              <span class="pf1-next-stance-label">Divine Bond</span>
-            </button>
-          </div>
-        </div>
-        <details class="pf1-next-situational-menu">
-          <summary class="pf1-next-situational-trigger">Situational</summary>
-          <div class="pf1-next-situational-panel">
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Fighting Defensively</span></label>
-          </div>
-        </details>
-      </section>
-
-      <section class="pf1-next-strikes" data-part="strikes">
-        <ol class="pf1-next-strikes-list" role="list">
-          <li class="pf1-next-strike-row is-inspected">
-            <div class="pf1-next-strike-main">
-              <div class="pf1-next-strike-identity">
-                <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg></span>
-                <button type="button" class="pf1-next-strike-name" aria-expanded="true">
-                  <span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span>
-                </button>
-              </div>
-              <div class="pf1-next-strike-actions">
-                <div class="pf1-next-strike-chips" role="group">
-                  <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                </div>
-                <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
-              </div>
-              <div class="pf1-next-strike-controls">
-                <div class="pf1-next-grip-group" role="group">
-                  <button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button>
-                </div>
-                <button type="button" class="pf1-next-inspect-toggle" aria-expanded="true" aria-label="Inspect">
-                  <span class="pf1-next-chevron" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-            <div class="pf1-next-strike-drawer">
-              <div class="pf1-next-drawer-meta">
-                <span>Crit 19–20/×2</span>
-                <span>Reach 5 ft</span>
-              </div>
-              <div class="pf1-next-drawer-columns">
-                <div class="pf1-next-drawer-col">
-                  <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
-                  <dl class="pf1-next-modifier-list">
-                    <div class="pf1-next-modifier-line"><dt>Base Attack Bonus</dt><dd>+12</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Smite Evil <span class="pf1-next-modifier-type">Untyped (Cha)</span></dt><dd>+5</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Weapon Enhancement <span class="pf1-next-modifier-type">Enh</span></dt><dd>+2</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Haste <span class="pf1-next-modifier-type">Untyped</span></dt><dd>+1</dd></div>
-                    <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack <span class="pf1-next-modifier-type">Penalty</span></dt><dd>-4</dd></div>
-                  </dl>
-                </div>
-                <div class="pf1-next-drawer-col">
-                  <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
-                  <dl class="pf1-next-modifier-list">
-                    <div class="pf1-next-modifier-line"><dt>Strength (1.5× 2H)</dt><dd>+9</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Power Attack (2H)</dt><dd>+12</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Smite Evil (Pal 12)</dt><dd>+12</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="pf1-next-drawer-traits">
-                <span class="pf1-next-trait-tag">Slashing</span>
-                <span class="pf1-next-trait-tag">Magic</span>
-                <span class="pf1-next-trait-tag">Cold Iron</span>
-                <span class="pf1-next-trait-tag">Good</span>
-                <span class="pf1-next-trait-tag">Bypasses DR (Smite)</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="pf1-next-strike-row">
-            <div class="pf1-next-strike-main">
-              <div class="pf1-next-strike-identity">
-                <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 13-10 14-14"/><path d="M19 5c-1 6-6 13-14 14"/><path d="m14 5 5 0 0 5"/><path d="M19 5 5 19"/></svg></span>
-                <button type="button" class="pf1-next-strike-name" aria-expanded="false">
-                  <span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span>
-                </button>
-              </div>
-              <div class="pf1-next-strike-actions">
-                <div class="pf1-next-strike-chips" role="group">
-                  <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                </div>
-                <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
-              </div>
-              <div class="pf1-next-strike-controls">
-                <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
-                <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect">
-                  <span class="pf1-next-chevron" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-        </div>
-      </section>
     </div>
   </section>
 
@@ -5671,6 +6655,142 @@ body.pf1n-embedded {
       </div>
     </section>
   </div>
+</div>
+</section>
+<section class="pf1n-panel" data-panel="09_sheet_buffs_spells" hidden>
+<div class="pf1n-grid-even">
+  <section class="pf1-next-sheet" data-active-tab="buffs" aria-label="Buffs and Conditions Tab">
+    <div class="pf1ns-workspace">
+      <nav class="pf1ns-nav" role="tablist">
+        <button type="button" class="pf1ns-tab">Summary</button>
+        <button type="button" class="pf1ns-tab">Combat</button>
+        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Buffs</button>
+        <button type="button" class="pf1ns-tab">Spells</button>
+      </nav>
+      <div class="pf1ns-body">
+        <section class="pf1ns-conditions-section">
+          <button type="button" class="pf1ns-group-rule pf1ns-group-toggle" aria-expanded="true"><span>Conditions</span></button>
+          <div class="pf1ns-condition-grid">
+            <button type="button" class="pf1ns-cond-btn">Bleed</button>
+            <button type="button" class="pf1ns-cond-btn">Blinded</button>
+            <button type="button" class="pf1ns-cond-btn">Dazed</button>
+            <button type="button" class="pf1ns-cond-btn">Entangled</button>
+            <button type="button" class="pf1ns-cond-btn">Fatigued</button>
+            <button type="button" class="pf1ns-cond-btn">Flat-Footed</button>
+            <button type="button" class="pf1ns-cond-btn">Grappled</button>
+            <button type="button" class="pf1ns-cond-btn">Invisible</button>
+            <button type="button" class="pf1ns-cond-btn">Paralyzed</button>
+            <button type="button" class="pf1ns-cond-btn">Prone</button>
+            <button type="button" class="pf1ns-cond-btn is-active" aria-pressed="true">Shaken</button>
+            <button type="button" class="pf1ns-cond-btn">Sickened</button>
+            <button type="button" class="pf1ns-cond-btn">Staggered</button>
+            <button type="button" class="pf1ns-cond-btn">Stunned</button>
+          </div>
+        </section>
+
+        <section class="pf1ns-box pf1ns-buffs-box">
+          <div class="pf1ns-box-head pf1ns-box-head--split">
+            <span>Buffs &amp; Active Effects</span>
+            <button type="button" class="pf1ns-inline-btn">+1 Round</button>
+          </div>
+          <table class="pf1ns-table">
+            <thead>
+              <tr><th>Effect</th><th>Duration</th><th class="is-num">CL</th><th class="is-center">Active</th></tr>
+            </thead>
+            <tbody>
+              <tr class="pf1ns-buff-row is-active">
+                <td><span class="pf1ns-buff-name">Haste</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+1 Atk</span><span class="pf1ns-tag">+1 Dodge AC</span></span></td>
+                <td class="pf1ns-muted">9 rds</td>
+                <td class="is-num">12</td>
+                <td class="is-center"><input type="checkbox" checked></td>
+              </tr>
+              <tr class="pf1ns-buff-row is-active">
+                <td><span class="pf1ns-buff-name">Barkskin</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+3 Nat Armor Enh</span></span></td>
+                <td class="pf1ns-muted">110 min</td>
+                <td class="is-num">12</td>
+                <td class="is-center"><input type="checkbox" checked></td>
+              </tr>
+              <tr class="pf1ns-buff-row">
+                <td><span class="pf1ns-buff-name">Heroism</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+2 Morale Atk/Saves</span></span></td>
+                <td class="pf1ns-muted">120 min</td>
+                <td class="is-num">12</td>
+                <td class="is-center"><input type="checkbox"></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf1-next-sheet" data-active-tab="spells" aria-label="Spells and Concentration Tab">
+    <div class="pf1ns-workspace">
+      <nav class="pf1ns-nav" role="tablist">
+        <button type="button" class="pf1ns-tab">Summary</button>
+        <button type="button" class="pf1ns-tab">Combat</button>
+        <button type="button" class="pf1ns-tab">Buffs</button>
+        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Spells</button>
+      </nav>
+      <div class="pf1ns-body">
+        <div class="pf1ns-spell-header">
+          <button type="button" class="pf1ns-stat-box pf1ns-stat-box--inline is-selected" aria-pressed="true">
+            <span class="pf1ns-stat-head is-rollable">Concentration</span>
+            <span class="pf1ns-stat-val">+14</span>
+          </button>
+          <div class="pf1ns-stat-box pf1ns-stat-box--inline">
+            <span class="pf1ns-stat-head">Caster Level</span>
+            <span class="pf1ns-stat-val">9</span>
+          </div>
+          <div class="pf1ns-range-strip">
+            <span>Close <strong>45 ft</strong></span>
+            <span>Medium <strong>190 ft</strong></span>
+            <span>Long <strong>760 ft</strong></span>
+          </div>
+        </div>
+
+        <section class="pf1ns-box pf1ns-conc-box">
+          <h3 class="pf1ns-box-head">Needed Concentration Rolls (4th-Level Spell)</h3>
+          <ul class="pf1ns-conc-list" role="list">
+            <li class="pf1ns-conc-row"><span>Defensive Casting</span><strong>9+ (DC 23)</strong></li>
+            <li class="pf1ns-conc-row"><span>Entangled / Vigorous Motion</span><strong>5+ (DC 19)</strong></li>
+            <li class="pf1ns-conc-row"><span>Violent Motion</span><strong>10+ (DC 24)</strong></li>
+            <li class="pf1ns-conc-row is-auto"><span>Weather (Blinding Rain / Sleet)</span><strong>Always succeeds</strong></li>
+          </ul>
+        </section>
+
+        <section class="pf1ns-box pf1ns-spell-group">
+          <div class="pf1ns-box-head pf1ns-box-head--split">
+            <span>4th Level</span>
+            <span class="pf1ns-dc-badge">DC 19</span>
+          </div>
+          <table class="pf1ns-table">
+            <tbody>
+              <tr class="pf1ns-spell-row">
+                <td class="pf1ns-spell-name">Holy Sword</td>
+                <td class="pf1ns-muted">Standard</td>
+                <td class="pf1ns-muted">V, S</td>
+                <td class="is-num">1 / 1</td>
+                <td class="pf1ns-spell-actions">
+                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
+                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
+                </td>
+              </tr>
+              <tr class="pf1ns-spell-row">
+                <td class="pf1ns-spell-name">Death Ward</td>
+                <td class="pf1ns-muted">Standard</td>
+                <td class="pf1ns-muted">V, S, DF</td>
+                <td class="is-num">1 / 1</td>
+                <td class="pf1ns-spell-actions">
+                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
+                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </section>
 </div>
 </section>
 <section class="pf1n-panel" data-panel="02_chat_cards" hidden>
@@ -6616,6 +7736,35 @@ body.pf1n-embedded {
       document.body.classList.toggle('theme-dark', !dark);
       document.body.classList.toggle('theme-light', dark);
       themeBtn.textContent = dark ? 'Switch to Dark Theme' : 'Switch to Light Theme';
+    });
+    const sidebarBtn = document.getElementById('pf1n-sidebar-toggle');
+    const mergedSheet = document.getElementById('pf1n-merged-sheet');
+    if (sidebarBtn && mergedSheet) {
+      sidebarBtn.addEventListener('click', () => {
+        const next = !mergedSheet.classList.contains('is-sidebar');
+        mergedSheet.classList.toggle('is-sidebar', next);
+        sidebarBtn.classList.toggle('is-active', next);
+        sidebarBtn.setAttribute('aria-pressed', String(next));
+      });
+    }
+    document.querySelectorAll('.pf1-next-stance-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const next = !pill.classList.contains('is-active');
+        pill.classList.toggle('is-active', next);
+        pill.setAttribute('aria-pressed', String(next));
+        pill.closest('.pf1-next-stance-item')?.classList.toggle('is-active', next);
+      });
+    });
+    document.querySelectorAll('.pf1-next-inspect-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.pf1-next-strike-row');
+        const drawer = row?.querySelector('.pf1-next-strike-drawer');
+        if (!row || !drawer) return;
+        const next = !row.classList.contains('is-inspected');
+        row.classList.toggle('is-inspected', next);
+        btn.setAttribute('aria-expanded', String(next));
+        drawer.hidden = !next;
+      });
     });
   </script>
 </body>

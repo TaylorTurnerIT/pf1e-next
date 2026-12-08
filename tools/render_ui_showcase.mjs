@@ -18,6 +18,7 @@ const ROOT = path.resolve(__dirname, "..");
 
 const CSS_FILES = [
   "css/next/tokens.css",
+  "css/next/character-sheet.css",
   "css/next/ux-core.css",
   "css/next/strikes.css",
   "css/next/chat-cards.css",
@@ -53,9 +54,15 @@ body.pf1n-standalone {
   padding: 20px;
 }
 body.pf1n-embedded {
-  background: transparent;
+  background: transparent !important;
   color: var(--pf1n-ink);
-  padding: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html.pf1n-embedded-root {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 .pf1n-stage {
   display: flex;
@@ -107,10 +114,10 @@ body.pf1n-embedded {
 .pf1n-portrait-mono {
   width: 42px;
   height: 42px;
-  border-radius: 7px;
-  background: var(--pf1n-crimson-surface);
-  border: 1px solid color-mix(in srgb, var(--pf1n-crimson) 45%, var(--pf1n-border-strong));
-  color: var(--pf1n-gold);
+  border-radius: 6px;
+  background: var(--pf1n-box-header-bg);
+  border: 1px solid var(--pf1n-border-strong);
+  color: var(--pf1n-charname);
   display: grid;
   place-items: center;
   font-family: var(--pf1n-font-display);
@@ -297,8 +304,8 @@ body.pf1n-embedded {
   height: 28px;
   border-radius: 5px;
   border: 1px solid var(--pf1n-border-strong);
-  background: var(--pf1n-bg-elevated);
-  color: var(--pf1n-gold);
+  background: var(--pf1n-box-header-bg);
+  color: var(--pf1n-rollable);
   display: grid;
   place-items: center;
   font-size: 0.82rem;
@@ -313,197 +320,265 @@ const SVG_FLAME = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
 
 const SCREEN_PLAY_SHEET = `
 <div class="pf1n-grid-2">
-  <section class="pf1n-sheet-window" aria-label="Character Play Sheet">
-    <header class="pf1n-sheet-topbar">
-      <div class="pf1n-char-id">
-        <div class="pf1n-portrait-mono" aria-hidden="true">SE</div>
-        <div>
-          <h2 class="pf1n-char-name">Seelah of Kenabres</h2>
-          <p class="pf1n-char-sub">Human Paladin 12 · Lawful Good</p>
+  <section class="pf1-next-sheet" id="pf1n-merged-sheet" data-active-tab="summary" aria-label="Seelah of Kenabres Character Sheet">
+    <header class="pf1ns-header">
+      <div class="pf1ns-portrait-wrap">
+        <div class="pf1ns-monogram" aria-hidden="true">SK</div>
+      </div>
+
+      <div class="pf1ns-identity">
+        <div class="pf1ns-name-row">
+          <h1 class="pf1ns-charname">Seelah of Kenabres</h1>
+          <div class="pf1ns-level-block">
+            <div class="pf1ns-level-line">
+              <span class="pf1ns-level-label">Level 12</span>
+              <span class="pf1ns-xp-text">248,000 / 315,000 XP</span>
+            </div>
+            <div class="pf1ns-xp-track" role="progressbar" aria-valuenow="248000" aria-valuemin="0" aria-valuemax="315000">
+              <span class="pf1ns-xp-fill" style="width: 79%;"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pf1ns-meta-row">
+          <span class="pf1ns-meta-strong">Human</span>
+          <span class="pf1ns-subtype-tag">Humanoid</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>Paladin 12</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>Lawful Good</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>Iomedae</span>
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>30 ft Land</span>
         </div>
       </div>
-      <div class="pf1n-sheet-tools">
-        <button type="button" class="pf1n-quiet-btn">Level Up</button>
-        <button type="button" class="pf1n-quiet-btn">Inspector</button>
+
+      <div class="pf1ns-header-actions">
+        <button type="button" class="pf1ns-tool-btn">Level Up</button>
+        <button type="button" class="pf1ns-tool-btn">Inspector</button>
+        <button type="button" class="pf1ns-tool-btn" id="pf1n-sidebar-toggle" aria-pressed="false">Sidebar</button>
       </div>
     </header>
 
-    <div class="pf1n-stat-ribbon" role="group" aria-label="Core Combat Totals">
-      <div class="pf1n-stat-tile pf1n-stat-tile--hp">
-        <div class="pf1n-hp-top">
-          <span class="pf1n-stat-k">HP</span>
-          <span class="pf1n-hp-nums">124<span>/136</span></span>
+    <div class="pf1ns-workspace">
+      <nav class="pf1ns-nav" role="tablist" aria-label="Character Sheet Sections">
+        <button type="button" role="tab" class="pf1ns-tab is-active" data-sheet-tab="summary" aria-selected="true">Summary</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="combat" aria-selected="false">Combat</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="buffs" aria-selected="false">Buffs</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="spells" aria-selected="false">Spells</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="features" aria-selected="false">Features</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="skills" aria-selected="false">Skills</button>
+        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="inventory" aria-selected="false">Inventory</button>
+      </nav>
+
+      <div class="pf1ns-body" data-sheet-panel="summary">
+        <div class="pf1ns-summary-grid">
+          <section class="pf1ns-box pf1ns-abilities" aria-label="Abilities">
+            <h2 class="pf1ns-box-head">Abilities</h2>
+            <ul class="pf1ns-ability-list" role="list">
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">STR</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">22</span><span class="pf1ns-ability-mod">+6</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">DEX</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">12</span><span class="pf1ns-ability-mod">+1</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CON</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">16</span><span class="pf1ns-ability-mod">+3</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">INT</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">10</span><span class="pf1ns-ability-mod">+0</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">WIS</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">14</span><span class="pf1ns-ability-mod">+2</span></button></li>
+              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CHA</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">20</span><span class="pf1ns-ability-mod">+5</span></button></li>
+            </ul>
+          </section>
+
+          <section class="pf1ns-vitals" aria-label="Health and Defenses">
+            <button type="button" class="pf1ns-rest-btn">Rest</button>
+
+            <div class="pf1ns-box pf1ns-health-box is-healthy">
+              <div class="pf1ns-box-head pf1ns-box-head--split">
+                <span>Health</span>
+                <span class="pf1ns-hp-fraction"><strong>124</strong> / 136</span>
+              </div>
+              <div class="pf1ns-health-content">
+                <div class="pf1ns-hp-track"><span class="pf1ns-hp-fill" style="width: 91%;"></span></div>
+                <div class="pf1ns-hp-sub">
+                  <span>Temp 0</span>
+                  <span>Nonlethal 0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--2">
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Initiative</span><span class="pf1ns-stat-val">+3</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">BAB</span><span class="pf1ns-stat-val">+12</span></button>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box is-selected" aria-pressed="true"><span class="pf1ns-stat-head">AC</span><span class="pf1ns-stat-val">31</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">Touch</span><span class="pf1ns-stat-val">16</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">FF</span><span class="pf1ns-stat-val">29</span></button>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Fortitude</span><span class="pf1ns-stat-val">+19</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Reflex</span><span class="pf1ns-stat-val">+12</span></button>
+              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Will</span><span class="pf1ns-stat-val">+17</span></button>
+            </div>
+          </section>
+
+          <section class="pf1ns-box pf1ns-skills" aria-label="Pinned Skills">
+            <h2 class="pf1ns-box-head">Skills</h2>
+            <ul class="pf1ns-skill-list" role="list">
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Diplomacy<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+20</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Sense Motive<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+16</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Perception</span><span class="pf1ns-skill-mod">+14</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Ride<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+11</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Spellcraft<span class="pf1ns-skill-mark"> ■</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Knowledge (Planes)<span class="pf1ns-skill-mark"> * ■</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Intimidate<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
+              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Heal<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
+            </ul>
+          </section>
         </div>
-        <div class="pf1n-hp-bar"><span style="width: 91%;"></span></div>
+
+        <section class="pf1ns-box pf1ns-quick-actions" aria-label="Quick Actions and Strikes">
+          <h2 class="pf1ns-box-head">Quick Actions &amp; Strikes</h2>
+          <div class="pf1ns-quick-actions-body">
+            <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
+              <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
+                <div class="pf1-next-stance-item is-active">
+                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
+                    <span class="pf1-next-stance-label">Power Attack</span>
+                  </button>
+                </div>
+                <div class="pf1-next-stance-item is-active">
+                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
+                    <span class="pf1-next-stance-label">Smite Evil</span>
+                  </button>
+                </div>
+                <div class="pf1-next-stance-item is-active">
+                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
+                    <span class="pf1-next-stance-label">Haste</span>
+                  </button>
+                </div>
+                <div class="pf1-next-stance-item">
+                  <button type="button" class="pf1-next-stance-pill" aria-pressed="false">
+                    <span class="pf1-next-stance-label">Divine Bond</span>
+                  </button>
+                </div>
+              </div>
+              <details class="pf1-next-situational-menu">
+                <summary class="pf1-next-situational-trigger">Situational</summary>
+                <div class="pf1-next-situational-panel">
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
+                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Fighting Defensively</span></label>
+                </div>
+              </details>
+            </section>
+
+            <section class="pf1-next-strikes" data-part="strikes">
+              <ol class="pf1-next-strikes-list" role="list">
+                <li class="pf1-next-strike-row is-inspected">
+                  <div class="pf1-next-strike-main">
+                    <div class="pf1-next-strike-identity">
+                      <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_SWORD}</span>
+                      <button type="button" class="pf1-next-strike-name" aria-expanded="true">
+                        <span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span>
+                      </button>
+                    </div>
+                    <div class="pf1-next-strike-actions">
+                      <div class="pf1-next-strike-chips" role="group">
+                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                      </div>
+                      <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
+                    </div>
+                    <div class="pf1-next-strike-controls">
+                      <div class="pf1-next-grip-group" role="group">
+                        <button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button>
+                      </div>
+                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="true" aria-label="Inspect">
+                        <span class="pf1-next-chevron" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="pf1-next-strike-drawer">
+                    <div class="pf1-next-drawer-meta">
+                      <span>Crit 19–20/×2</span>
+                      <span>Reach 5 ft</span>
+                    </div>
+                    <div class="pf1-next-drawer-columns">
+                      <div class="pf1-next-drawer-col">
+                        <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
+                        <dl class="pf1-next-modifier-list">
+                          <div class="pf1-next-modifier-line"><dt>Base Attack Bonus</dt><dd>+12</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Smite Evil <span class="pf1-next-modifier-type">Untyped (Cha)</span></dt><dd>+5</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Weapon Enhancement <span class="pf1-next-modifier-type">Enh</span></dt><dd>+2</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Haste <span class="pf1-next-modifier-type">Untyped</span></dt><dd>+1</dd></div>
+                          <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack <span class="pf1-next-modifier-type">Penalty</span></dt><dd>-4</dd></div>
+                        </dl>
+                      </div>
+                      <div class="pf1-next-drawer-col">
+                        <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
+                        <dl class="pf1-next-modifier-list">
+                          <div class="pf1-next-modifier-line"><dt>Strength (1.5× 2H)</dt><dd>+9</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Power Attack (2H)</dt><dd>+12</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Smite Evil (Pal 12)</dt><dd>+12</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
+                          <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
+                        </dl>
+                      </div>
+                    </div>
+                    <div class="pf1-next-drawer-traits">
+                      <span class="pf1-next-trait-tag">Slashing</span>
+                      <span class="pf1-next-trait-tag">Magic</span>
+                      <span class="pf1-next-trait-tag">Cold Iron</span>
+                      <span class="pf1-next-trait-tag">Good</span>
+                      <span class="pf1-next-trait-tag">Bypasses DR (Smite)</span>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="pf1-next-strike-row">
+                  <div class="pf1-next-strike-main">
+                    <div class="pf1-next-strike-identity">
+                      <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_BOW}</span>
+                      <button type="button" class="pf1-next-strike-name" aria-expanded="false">
+                        <span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span>
+                      </button>
+                    </div>
+                    <div class="pf1-next-strike-actions">
+                      <div class="pf1-next-strike-chips" role="group">
+                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
+                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                      </div>
+                      <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
+                    </div>
+                    <div class="pf1-next-strike-controls">
+                      <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
+                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect">
+                        <span class="pf1-next-chevron" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+              </div>
+            </section>
+          </div>
+        </section>
       </div>
-      <button type="button" class="pf1n-stat-tile is-selected" aria-pressed="true">
-        <span class="pf1n-stat-k">AC</span>
-        <span class="pf1n-stat-v">31</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Touch</span>
-        <span class="pf1n-stat-v">16</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">FF</span>
-        <span class="pf1n-stat-v">29</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Fort</span>
-        <span class="pf1n-stat-v">+19</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Ref</span>
-        <span class="pf1n-stat-v">+12</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Will</span>
-        <span class="pf1n-stat-v">+17</span>
-      </button>
-      <button type="button" class="pf1n-stat-tile">
-        <span class="pf1n-stat-k">Init</span>
-        <span class="pf1n-stat-v">+3</span>
-      </button>
-    </div>
-
-    <div class="pf1n-sheet-body">
-      <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
-        <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
-          <div class="pf1-next-stance-item is-active">
-            <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-              <span class="pf1-next-stance-label">Power Attack</span>
-            </button>
-          </div>
-          <div class="pf1-next-stance-item is-active">
-            <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-              <span class="pf1-next-stance-label">Smite Evil</span>
-            </button>
-          </div>
-          <div class="pf1-next-stance-item is-active">
-            <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-              <span class="pf1-next-stance-label">Haste</span>
-            </button>
-          </div>
-          <div class="pf1-next-stance-item">
-            <button type="button" class="pf1-next-stance-pill" aria-pressed="false">
-              <span class="pf1-next-stance-label">Divine Bond</span>
-            </button>
-          </div>
-        </div>
-        <details class="pf1-next-situational-menu">
-          <summary class="pf1-next-situational-trigger">Situational</summary>
-          <div class="pf1-next-situational-panel">
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
-            <label class="pf1-next-situational-row"><input type="checkbox"><span>Fighting Defensively</span></label>
-          </div>
-        </details>
-      </section>
-
-      <section class="pf1-next-strikes" data-part="strikes">
-        <ol class="pf1-next-strikes-list" role="list">
-          <li class="pf1-next-strike-row is-inspected">
-            <div class="pf1-next-strike-main">
-              <div class="pf1-next-strike-identity">
-                <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_SWORD}</span>
-                <button type="button" class="pf1-next-strike-name" aria-expanded="true">
-                  <span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span>
-                </button>
-              </div>
-              <div class="pf1-next-strike-actions">
-                <div class="pf1-next-strike-chips" role="group">
-                  <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                </div>
-                <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
-              </div>
-              <div class="pf1-next-strike-controls">
-                <div class="pf1-next-grip-group" role="group">
-                  <button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button>
-                </div>
-                <button type="button" class="pf1-next-inspect-toggle" aria-expanded="true" aria-label="Inspect">
-                  <span class="pf1-next-chevron" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-            <div class="pf1-next-strike-drawer">
-              <div class="pf1-next-drawer-meta">
-                <span>Crit 19–20/×2</span>
-                <span>Reach 5 ft</span>
-              </div>
-              <div class="pf1-next-drawer-columns">
-                <div class="pf1-next-drawer-col">
-                  <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
-                  <dl class="pf1-next-modifier-list">
-                    <div class="pf1-next-modifier-line"><dt>Base Attack Bonus</dt><dd>+12</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Smite Evil <span class="pf1-next-modifier-type">Untyped (Cha)</span></dt><dd>+5</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Weapon Enhancement <span class="pf1-next-modifier-type">Enh</span></dt><dd>+2</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Haste <span class="pf1-next-modifier-type">Untyped</span></dt><dd>+1</dd></div>
-                    <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack <span class="pf1-next-modifier-type">Penalty</span></dt><dd>-4</dd></div>
-                  </dl>
-                </div>
-                <div class="pf1-next-drawer-col">
-                  <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
-                  <dl class="pf1-next-modifier-list">
-                    <div class="pf1-next-modifier-line"><dt>Strength (1.5× 2H)</dt><dd>+9</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Power Attack (2H)</dt><dd>+12</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Smite Evil (Pal 12)</dt><dd>+12</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
-                    <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="pf1-next-drawer-traits">
-                <span class="pf1-next-trait-tag">Slashing</span>
-                <span class="pf1-next-trait-tag">Magic</span>
-                <span class="pf1-next-trait-tag">Cold Iron</span>
-                <span class="pf1-next-trait-tag">Good</span>
-                <span class="pf1-next-trait-tag">Bypasses DR (Smite)</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="pf1-next-strike-row">
-            <div class="pf1-next-strike-main">
-              <div class="pf1-next-strike-identity">
-                <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_BOW}</span>
-                <button type="button" class="pf1-next-strike-name" aria-expanded="false">
-                  <span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span>
-                </button>
-              </div>
-              <div class="pf1-next-strike-actions">
-                <div class="pf1-next-strike-chips" role="group">
-                  <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
-                  <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                </div>
-                <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
-              </div>
-              <div class="pf1-next-strike-controls">
-                <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
-                <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect">
-                  <span class="pf1-next-chevron" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-          <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-        </div>
-      </section>
     </div>
   </section>
 
@@ -1480,11 +1555,149 @@ const SCREEN_BUILDER_FEATS_ADVISOR = `
 </section>
 `;
 
+const SCREEN_SHEET_BUFFS_SPELLS = `
+<div class="pf1n-grid-even">
+  <section class="pf1-next-sheet" data-active-tab="buffs" aria-label="Buffs and Conditions Tab">
+    <div class="pf1ns-workspace">
+      <nav class="pf1ns-nav" role="tablist">
+        <button type="button" class="pf1ns-tab">Summary</button>
+        <button type="button" class="pf1ns-tab">Combat</button>
+        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Buffs</button>
+        <button type="button" class="pf1ns-tab">Spells</button>
+      </nav>
+      <div class="pf1ns-body">
+        <section class="pf1ns-conditions-section">
+          <button type="button" class="pf1ns-group-rule pf1ns-group-toggle" aria-expanded="true"><span>Conditions</span></button>
+          <div class="pf1ns-condition-grid">
+            <button type="button" class="pf1ns-cond-btn">Bleed</button>
+            <button type="button" class="pf1ns-cond-btn">Blinded</button>
+            <button type="button" class="pf1ns-cond-btn">Dazed</button>
+            <button type="button" class="pf1ns-cond-btn">Entangled</button>
+            <button type="button" class="pf1ns-cond-btn">Fatigued</button>
+            <button type="button" class="pf1ns-cond-btn">Flat-Footed</button>
+            <button type="button" class="pf1ns-cond-btn">Grappled</button>
+            <button type="button" class="pf1ns-cond-btn">Invisible</button>
+            <button type="button" class="pf1ns-cond-btn">Paralyzed</button>
+            <button type="button" class="pf1ns-cond-btn">Prone</button>
+            <button type="button" class="pf1ns-cond-btn is-active" aria-pressed="true">Shaken</button>
+            <button type="button" class="pf1ns-cond-btn">Sickened</button>
+            <button type="button" class="pf1ns-cond-btn">Staggered</button>
+            <button type="button" class="pf1ns-cond-btn">Stunned</button>
+          </div>
+        </section>
+
+        <section class="pf1ns-box pf1ns-buffs-box">
+          <div class="pf1ns-box-head pf1ns-box-head--split">
+            <span>Buffs &amp; Active Effects</span>
+            <button type="button" class="pf1ns-inline-btn">+1 Round</button>
+          </div>
+          <table class="pf1ns-table">
+            <thead>
+              <tr><th>Effect</th><th>Duration</th><th class="is-num">CL</th><th class="is-center">Active</th></tr>
+            </thead>
+            <tbody>
+              <tr class="pf1ns-buff-row is-active">
+                <td><span class="pf1ns-buff-name">Haste</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+1 Atk</span><span class="pf1ns-tag">+1 Dodge AC</span></span></td>
+                <td class="pf1ns-muted">9 rds</td>
+                <td class="is-num">12</td>
+                <td class="is-center"><input type="checkbox" checked></td>
+              </tr>
+              <tr class="pf1ns-buff-row is-active">
+                <td><span class="pf1ns-buff-name">Barkskin</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+3 Nat Armor Enh</span></span></td>
+                <td class="pf1ns-muted">110 min</td>
+                <td class="is-num">12</td>
+                <td class="is-center"><input type="checkbox" checked></td>
+              </tr>
+              <tr class="pf1ns-buff-row">
+                <td><span class="pf1ns-buff-name">Heroism</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+2 Morale Atk/Saves</span></span></td>
+                <td class="pf1ns-muted">120 min</td>
+                <td class="is-num">12</td>
+                <td class="is-center"><input type="checkbox"></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf1-next-sheet" data-active-tab="spells" aria-label="Spells and Concentration Tab">
+    <div class="pf1ns-workspace">
+      <nav class="pf1ns-nav" role="tablist">
+        <button type="button" class="pf1ns-tab">Summary</button>
+        <button type="button" class="pf1ns-tab">Combat</button>
+        <button type="button" class="pf1ns-tab">Buffs</button>
+        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Spells</button>
+      </nav>
+      <div class="pf1ns-body">
+        <div class="pf1ns-spell-header">
+          <button type="button" class="pf1ns-stat-box pf1ns-stat-box--inline is-selected" aria-pressed="true">
+            <span class="pf1ns-stat-head is-rollable">Concentration</span>
+            <span class="pf1ns-stat-val">+14</span>
+          </button>
+          <div class="pf1ns-stat-box pf1ns-stat-box--inline">
+            <span class="pf1ns-stat-head">Caster Level</span>
+            <span class="pf1ns-stat-val">9</span>
+          </div>
+          <div class="pf1ns-range-strip">
+            <span>Close <strong>45 ft</strong></span>
+            <span>Medium <strong>190 ft</strong></span>
+            <span>Long <strong>760 ft</strong></span>
+          </div>
+        </div>
+
+        <section class="pf1ns-box pf1ns-conc-box">
+          <h3 class="pf1ns-box-head">Needed Concentration Rolls (4th-Level Spell)</h3>
+          <ul class="pf1ns-conc-list" role="list">
+            <li class="pf1ns-conc-row"><span>Defensive Casting</span><strong>9+ (DC 23)</strong></li>
+            <li class="pf1ns-conc-row"><span>Entangled / Vigorous Motion</span><strong>5+ (DC 19)</strong></li>
+            <li class="pf1ns-conc-row"><span>Violent Motion</span><strong>10+ (DC 24)</strong></li>
+            <li class="pf1ns-conc-row is-auto"><span>Weather (Blinding Rain / Sleet)</span><strong>Always succeeds</strong></li>
+          </ul>
+        </section>
+
+        <section class="pf1ns-box pf1ns-spell-group">
+          <div class="pf1ns-box-head pf1ns-box-head--split">
+            <span>4th Level</span>
+            <span class="pf1ns-dc-badge">DC 19</span>
+          </div>
+          <table class="pf1ns-table">
+            <tbody>
+              <tr class="pf1ns-spell-row">
+                <td class="pf1ns-spell-name">Holy Sword</td>
+                <td class="pf1ns-muted">Standard</td>
+                <td class="pf1ns-muted">V, S</td>
+                <td class="is-num">1 / 1</td>
+                <td class="pf1ns-spell-actions">
+                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
+                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
+                </td>
+              </tr>
+              <tr class="pf1ns-spell-row">
+                <td class="pf1ns-spell-name">Death Ward</td>
+                <td class="pf1ns-muted">Standard</td>
+                <td class="pf1ns-muted">V, S, DF</td>
+                <td class="is-num">1 / 1</td>
+                <td class="pf1ns-spell-actions">
+                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
+                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>
+`;
+
 function renderPage({ title, bodyHtml, theme = "dark", embedded = false, extraScript = "" }) {
   const nextCss = loadBundledNextCss();
   const themeClass = theme === "light" ? "theme-light" : "theme-dark";
+  const htmlClass = embedded ? `${themeClass} pf1n-embedded-root` : themeClass;
   return `<!DOCTYPE html>
-<html lang="en" class="${themeClass}">
+<html lang="en" class="${htmlClass}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1509,7 +1722,8 @@ export function generateShowcases() {
   fs.mkdirSync(previewsDir, { recursive: true });
 
   const screens = [
-    { id: "01_play_sheet", label: "Play Sheet & Popover", html: SCREEN_PLAY_SHEET },
+    { id: "01_play_sheet", label: "Play Sheet (Summary)", html: SCREEN_PLAY_SHEET },
+    { id: "09_sheet_buffs_spells", label: "Sheet: Buffs & Spells", html: SCREEN_SHEET_BUFFS_SPELLS },
     { id: "02_chat_cards", label: "Combat & Spell Chat Cards", html: SCREEN_CHAT_CARDS },
     { id: "03_npc_compact", label: "Compact NPC Sheet", html: SCREEN_NPC_COMPACT },
     { id: "04_gm_cockpit", label: "GM Cockpit & Tuner", html: SCREEN_GM_COCKPIT },
@@ -1574,6 +1788,35 @@ export function generateShowcases() {
       document.body.classList.toggle('theme-light', dark);
       themeBtn.textContent = dark ? 'Switch to Dark Theme' : 'Switch to Light Theme';
     });
+    const sidebarBtn = document.getElementById('pf1n-sidebar-toggle');
+    const mergedSheet = document.getElementById('pf1n-merged-sheet');
+    if (sidebarBtn && mergedSheet) {
+      sidebarBtn.addEventListener('click', () => {
+        const next = !mergedSheet.classList.contains('is-sidebar');
+        mergedSheet.classList.toggle('is-sidebar', next);
+        sidebarBtn.classList.toggle('is-active', next);
+        sidebarBtn.setAttribute('aria-pressed', String(next));
+      });
+    }
+    document.querySelectorAll('.pf1-next-stance-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const next = !pill.classList.contains('is-active');
+        pill.classList.toggle('is-active', next);
+        pill.setAttribute('aria-pressed', String(next));
+        pill.closest('.pf1-next-stance-item')?.classList.toggle('is-active', next);
+      });
+    });
+    document.querySelectorAll('.pf1-next-inspect-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.pf1-next-strike-row');
+        const drawer = row?.querySelector('.pf1-next-strike-drawer');
+        if (!row || !drawer) return;
+        const next = !row.classList.contains('is-inspected');
+        row.classList.toggle('is-inspected', next);
+        btn.setAttribute('aria-expanded', String(next));
+        drawer.hidden = !next;
+      });
+    });
   `;
 
   const outPath = path.join(sandboxDir, "ui-showcase.html");
@@ -1588,7 +1831,20 @@ export function generateShowcases() {
     "utf8",
   );
 
-  return { outPath, screenCount: screens.length };
+  const inlinePath = path.join(previewsDir, "inline_showcase.html");
+  fs.writeFileSync(
+    inlinePath,
+    renderPage({
+      title: "PF1e-Next — Slate-Blue Merged UI Showcase",
+      bodyHtml: interactiveHtml,
+      theme: "dark",
+      embedded: true,
+      extraScript: interactiveJs,
+    }),
+    "utf8",
+  );
+
+  return { outPath, inlinePath, screenCount: screens.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

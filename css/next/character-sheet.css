@@ -1,0 +1,821 @@
+/**
+ * PF1e-Next Merged Character Sheet Styles (`css/next/character-sheet.css`)
+ *
+ * Implements the calm slate-grey & steel-blue aesthetic of foundryvtt-pf1-alt-sheet
+ * (`theme-default`, GPL-3.0) paired with PF1e-Next's progressive-disclosure widgets.
+ * Strictly scoped to `.pf1-next-sheet` across both `.theme-dark` and `.theme-light`.
+ */
+
+@scope (.pf1-next-sheet) {
+  :scope {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid var(--pf1n-border-strong);
+    border-radius: var(--pf1n-radius-lg);
+    background: var(--pf1n-bg-surface);
+    color: var(--pf1n-ink);
+    box-shadow: var(--pf1n-shadow-md);
+    font-family: var(--pf1n-font-sans);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.38;
+    overflow: hidden;
+  }
+
+  :scope.is-sidebar {
+    display: grid;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  /* Persistent Alt-Sheet Header */
+  .pf1ns-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    background: var(--pf1n-bg-elevated);
+  }
+
+  :scope.is-sidebar .pf1ns-header {
+    grid-template-columns: 1fr;
+    align-content: start;
+    border-bottom: none;
+    border-right: 1px solid var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-portrait-wrap {
+    flex: 0 0 auto;
+  }
+
+  .pf1ns-portrait,
+  .pf1ns-monogram {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--pf1n-radius-md);
+    border: 1px solid var(--pf1n-border-strong);
+    object-fit: cover;
+  }
+
+  .pf1ns-monogram {
+    display: grid;
+    place-items: center;
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-charname);
+    font-family: var(--pf1n-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .pf1ns-identity {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .pf1ns-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.9rem;
+  }
+
+  .pf1ns-charname {
+    margin: 0;
+    border: 0;
+    font-family: var(--pf1n-font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    color: var(--pf1n-charname);
+  }
+
+  .pf1ns-level-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 9.5rem;
+  }
+
+  .pf1ns-level-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.74rem;
+  }
+
+  .pf1ns-level-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-xp-text {
+    color: var(--pf1n-ink-muted);
+    font-size: 0.7rem;
+  }
+
+  .pf1ns-xp-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--pf1n-border-subtle);
+    overflow: hidden;
+  }
+
+  .pf1ns-xp-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pf1n-xp-bar);
+  }
+
+  .pf1ns-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.76rem;
+    color: var(--pf1n-ink-muted);
+  }
+
+  .pf1ns-meta-strong {
+    font-weight: 600;
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-subtype-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.05rem 0.4rem;
+    border-radius: var(--pf1n-radius-xs);
+    border: 1px solid var(--pf1n-border-subtle);
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-ink-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+
+  .pf1ns-sep {
+    opacity: 0.55;
+  }
+
+  .pf1ns-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .pf1ns-tool-btn,
+  .pf1ns-inline-btn {
+    appearance: none;
+    border: 1px solid var(--pf1n-border-strong);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-bg-subtle);
+    color: var(--pf1n-ink);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.28rem 0.62rem;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .pf1ns-tool-btn:hover,
+  .pf1ns-inline-btn:hover {
+    background: var(--pf1n-bg-hover);
+    border-color: var(--pf1n-accent-border);
+    color: var(--pf1n-rollable-hover);
+  }
+
+  .pf1ns-tool-btn.is-active,
+  .pf1ns-inline-btn--primary {
+    border-color: var(--pf1n-primary);
+    background: var(--pf1n-primary);
+    color: var(--pf1n-primary-ink);
+  }
+
+  .pf1ns-inline-btn--primary:hover {
+    background: var(--pf1n-primary-hover);
+    border-color: var(--pf1n-primary-hover);
+    color: var(--pf1n-primary-ink);
+  }
+
+  /* Primary Navigation Strip (Alt-Sheet Tabs in Crisp Slate/Blue) */
+  .pf1ns-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pf1ns-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0 0.9rem;
+    border-bottom: 1px solid var(--pf1n-border-strong);
+    background: var(--pf1n-box-header-bg);
+  }
+
+  .pf1ns-tab {
+    appearance: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--pf1n-ink-muted);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.72rem;
+    cursor: pointer;
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .pf1ns-tab:hover {
+    color: var(--pf1n-ink);
+    background: var(--pf1n-bg-hover);
+  }
+
+  .pf1ns-tab.is-active {
+    color: var(--pf1n-rollable-hover);
+    border-bottom-color: var(--pf1n-accent);
+    background: var(--pf1n-bg-surface);
+  }
+
+  .pf1ns-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  /* Alt-Sheet Boxed Container Pattern */
+  .pf1ns-box {
+    border: 1px solid var(--pf1n-border-subtle);
+    border-radius: var(--pf1n-radius-md);
+    background: var(--pf1n-box-content-bg);
+    overflow: hidden;
+  }
+
+  .pf1ns-box-head {
+    margin: 0;
+    padding: 0.34rem 0.65rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    background: var(--pf1n-box-header-bg);
+    color: var(--pf1n-box-header-ink);
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .pf1ns-box-head--split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* Summary 3-Column Front Page (Abilities | Vitals | Skills) */
+  .pf1ns-summary-grid {
+    display: grid;
+    grid-template-columns: 9.25rem minmax(14rem, 1.15fr) minmax(13rem, 1.25fr);
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  /* Abilities Column */
+  .pf1ns-abilities,
+  .pf1ns-skills {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pf1ns-ability-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+  }
+
+  .pf1ns-ability-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.38rem 0.6rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-ability-row:nth-child(even) {
+    background: var(--pf1n-zebra-odd);
+  }
+
+  .pf1ns-ability-row:last-child {
+    border-bottom: none;
+  }
+
+  .pf1ns-rollable-label {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--pf1n-rollable);
+    cursor: pointer;
+  }
+
+  .pf1ns-rollable-label:hover {
+    color: var(--pf1n-rollable-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .pf1ns-ability-vals {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--pf1n-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .pf1ns-ability-score {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .pf1ns-ability-mod {
+    color: var(--pf1n-ink-muted);
+    font-weight: 600;
+    min-width: 1.7rem;
+    text-align: right;
+  }
+
+  .pf1ns-ability-row.is-damaged .pf1ns-ability-mod {
+    color: var(--pf1n-red);
+  }
+
+  /* Vitals & Defenses Center Column */
+  .pf1ns-vitals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1ns-rest-btn {
+    appearance: none;
+    width: 100%;
+    padding: 0.34rem 0.65rem;
+    border: 1px solid var(--pf1n-primary);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-primary);
+    color: var(--pf1n-primary-ink);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color 120ms ease;
+  }
+
+  .pf1ns-rest-btn:hover {
+    background: var(--pf1n-primary-hover);
+  }
+
+  .pf1ns-health-content {
+    padding: 0.45rem 0.65rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf1ns-hp-fraction {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .pf1ns-hp-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--pf1n-border-subtle);
+    overflow: hidden;
+  }
+
+  .pf1ns-hp-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pf1n-green);
+  }
+
+  .pf1ns-health-box.is-bloodied .pf1ns-hp-fill {
+    background: var(--pf1n-amber);
+  }
+
+  .pf1ns-health-box.is-critical .pf1ns-hp-fill {
+    background: var(--pf1n-red);
+  }
+
+  .pf1ns-hp-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.71rem;
+    color: var(--pf1n-ink-muted);
+  }
+
+  /* Boxed Stat Tiles (Alt Sheet signature dark/grey top strip + clean value) */
+  .pf1ns-tile-row {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .pf1ns-tile-row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf1ns-tile-row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pf1ns-tile-row--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pf1ns-stat-box {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid var(--pf1n-border-subtle);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-box-content-bg);
+    color: var(--pf1n-ink);
+    font: inherit;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .pf1ns-stat-box:hover {
+    border-color: var(--pf1n-accent-border);
+    background: var(--pf1n-bg-hover);
+  }
+
+  .pf1ns-stat-box.is-selected {
+    border-color: var(--pf1n-accent);
+    box-shadow: inset 0 0 0 1px var(--pf1n-accent-border);
+  }
+
+  .pf1ns-stat-head {
+    display: block;
+    width: 100%;
+    padding: 0.18rem 0.35rem;
+    background: var(--pf1n-box-header-bg);
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    color: var(--pf1n-ink-muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .pf1ns-stat-head.is-rollable {
+    color: var(--pf1n-rollable);
+  }
+
+  .pf1ns-stat-box:hover .pf1ns-stat-head.is-rollable {
+    color: var(--pf1n-rollable-hover);
+  }
+
+  .pf1ns-stat-val {
+    padding: 0.28rem 0.35rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Quick Skills Panel (Alt-Sheet Zebra List) */
+  .pf1ns-skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pf1ns-skill-row:nth-child(odd) {
+    background: var(--pf1n-zebra-odd);
+  }
+
+  .pf1ns-skill-row:nth-child(even) {
+    background: var(--pf1n-zebra-even);
+  }
+
+  .pf1ns-skill-btn {
+    appearance: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.33rem 0.62rem;
+    border: 0;
+    background: transparent;
+    color: var(--pf1n-ink);
+    font: inherit;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 110ms ease, color 110ms ease;
+  }
+
+  .pf1ns-skill-btn:hover {
+    background: var(--pf1n-bg-hover);
+    color: var(--pf1n-rollable-hover);
+  }
+
+  .pf1ns-skill-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pf1ns-skill-mark {
+    color: var(--pf1n-rollable);
+    font-size: 0.75em;
+  }
+
+  .pf1ns-skill-mod {
+    font-weight: 700;
+    color: var(--pf1n-rollable);
+    flex: 0 0 auto;
+  }
+
+  .pf1ns-skill-row.is-negative .pf1ns-skill-mod {
+    color: var(--pf1n-red);
+  }
+
+  /* Quick Actions & PF1e-Next Strikes Band */
+  .pf1ns-quick-actions-body {
+    padding: 0.55rem 0.75rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    background: var(--pf1n-bg-surface);
+  }
+
+  /* Combat Tab & Section Rules */
+  .pf1ns-combat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pf1ns-combat-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf1ns-group-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--pf1n-ink-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pf1ns-group-rule::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-group-toggle {
+    width: 100%;
+    padding: 0.15rem 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  /* Buffs & Conditions */
+  .pf1ns-conditions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1ns-condition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr));
+    gap: 0.3rem;
+  }
+
+  .pf1ns-cond-btn {
+    appearance: none;
+    padding: 0.28rem 0.5rem;
+    border: 1px solid var(--pf1n-border-subtle);
+    border-radius: var(--pf1n-radius-sm);
+    background: var(--pf1n-box-content-bg);
+    color: var(--pf1n-ink-muted);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .pf1ns-cond-btn:hover {
+    background: var(--pf1n-bg-hover);
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-cond-btn.is-active {
+    border-color: var(--pf1n-accent-border);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-rollable-hover);
+    font-weight: 700;
+  }
+
+  .pf1ns-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  .pf1ns-table th {
+    padding: 0.32rem 0.6rem;
+    text-align: left;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pf1n-ink-muted);
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+  }
+
+  .pf1ns-table td {
+    padding: 0.38rem 0.6rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    vertical-align: middle;
+  }
+
+  .pf1ns-table tbody tr:nth-child(odd) {
+    background: var(--pf1n-zebra-odd);
+  }
+
+  .pf1ns-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .pf1ns-table .is-num {
+    text-align: right;
+  }
+
+  .pf1ns-table .is-center {
+    text-align: center;
+  }
+
+  .pf1ns-muted {
+    color: var(--pf1n-ink-muted);
+  }
+
+  .pf1ns-buff-name,
+  .pf1ns-spell-name {
+    font-weight: 600;
+  }
+
+  .pf1ns-buff-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.22rem;
+    margin-left: 0.45rem;
+  }
+
+  .pf1ns-tag {
+    display: inline-flex;
+    padding: 0.04rem 0.38rem;
+    border: 1px solid var(--pf1n-accent-border);
+    border-radius: var(--pf1n-radius-xs);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-rollable);
+    font-size: 0.67rem;
+    font-weight: 600;
+  }
+
+  /* Spells Tab & Concentration Panel */
+  .pf1ns-spell-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pf1ns-stat-box--inline {
+    min-width: 7.5rem;
+  }
+
+  .pf1ns-range-strip {
+    margin-inline-start: auto;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    font-size: 0.76rem;
+    color: var(--pf1n-ink-muted);
+  }
+
+  .pf1ns-range-strip strong {
+    color: var(--pf1n-ink);
+  }
+
+  .pf1ns-conc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pf1ns-conc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.3rem 0.65rem;
+    border-bottom: 1px solid var(--pf1n-border-subtle);
+    font-size: 0.77rem;
+  }
+
+  .pf1ns-conc-row:last-child {
+    border-bottom: none;
+  }
+
+  .pf1ns-conc-row.is-auto strong {
+    color: var(--pf1n-green);
+  }
+
+  .pf1ns-dc-badge {
+    padding: 0.06rem 0.42rem;
+    border-radius: var(--pf1n-radius-pill);
+    border: 1px solid var(--pf1n-accent-border);
+    background: var(--pf1n-accent-surface);
+    color: var(--pf1n-rollable-hover);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  .pf1ns-spell-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.3rem;
+  }
+
+  @container (max-width: 640px) {
+    .pf1ns-summary-grid,
+    .pf1ns-combat-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pf1ns-header {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .pf1ns-header-actions {
+      grid-column: 1 / -1;
+    }
+  }
+}

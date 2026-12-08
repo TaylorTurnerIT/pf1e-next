@@ -273,3 +273,7 @@ These people contributed to the system in the past somehow, though their contrib
 #### Adam
 
 - Added a Wild Shape macro
+
+### PF1e-Next Design & UX Inspirations
+
+- [foundryvtt-pf1-alt-sheet](https://gitlab.com/Tryss_Farron/foundryvtt-pf1-alt-sheet) (GPL-3.0, Tryss Farron / Fair Strides / Zenvy) — inspiration for the PF1e-Next slate-grey and steel-blue (`theme-default`) design tokens, persistent XP header, optional sidebar-header layout, 3-column Summary dashboard, boxed Combat stat strip, collapsible Conditions grid, Familiar master-ranks linking, and Needed Concentration Rolls breakdown.

@@ -13,8 +13,9 @@ describe("PF1e-Next UI Design System & Visual Showcase Integrity", () => {
       .map((m) => m[1])
       .filter((rel): rel is string => typeof rel === "string");
 
-    expect(imports.length).toBeGreaterThanOrEqual(8);
+    expect(imports.length).toBeGreaterThanOrEqual(9);
     expect(imports[0]).toBe("tokens.css");
+    expect(imports).toContain("character-sheet.css");
     expect(imports).toContain("builder.css");
     expect(imports).toContain("gm-cockpit.css");
     expect(imports).toContain("creative-magic.css");
@@ -24,14 +25,20 @@ describe("PF1e-Next UI Design System & Visual Showcase Integrity", () => {
       const full = path.join(ROOT, "css/next", rel);
       expect(fs.existsSync(full), `Missing CSS stylesheet: ${rel}`).toBe(true);
     }
+
+    const tokensCss = fs.readFileSync(path.join(ROOT, "css/next/tokens.css"), "utf8");
+    expect(tokensCss).toContain("--pf1n-rollable: #6eb8cc");
+    expect(tokensCss).toContain("--pf1n-charname: #193f48");
+    expect(tokensCss).not.toContain("#efe9dc");
+    expect(tokensCss).not.toContain("#dca650");
   });
 
-  it("generates all 8 dark and light UI screens with zero clutter on the default Play Sheet", () => {
+  it("generates all 9 dark and light UI screens with zero clutter on the default Play Sheet", () => {
     const stdout = execFileSync(process.execPath, [path.join(ROOT, "tools/render_ui_showcase.mjs")], {
       cwd: ROOT,
       encoding: "utf8",
     });
-    expect(stdout).toContain("8 screens");
+    expect(stdout).toContain("9 screens");
     expect(fs.existsSync(path.join(ROOT, "sandbox/ui-showcase.html"))).toBe(true);
 
     const previewsDir = path.join(ROOT, "sandbox/previews");
@@ -44,6 +51,7 @@ describe("PF1e-Next UI Design System & Visual Showcase Integrity", () => {
       "06_creative_magic",
       "07_builder_archetypes",
       "08_builder_feats_advisor",
+      "09_sheet_buffs_spells",
     ];
 
     for (const id of expectedScreens) {

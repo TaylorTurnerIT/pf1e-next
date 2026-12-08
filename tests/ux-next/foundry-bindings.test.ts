@@ -43,12 +43,32 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(result.registered).toBe(true);
     expect(result.templateCount).toBe(PF1_NEXT_TEMPLATE_PATHS.length);
     expect(result.enricherIds).toEqual(["pf1-next-inline-enrichers"]);
+    expect(result.registeredCharacterSheet).toBe(true);
     expect(result.registeredNpcSheet).toBe(true);
     expect(result.registeredChatHook).toBe(true);
     expect(loadTemplates).toHaveBeenCalledWith(PF1_NEXT_TEMPLATE_PATHS);
-    expect(registerSheet).toHaveBeenCalledTimes(1);
+    expect(registerSheet).toHaveBeenCalledTimes(2);
     expect(hooksOn).toHaveBeenCalledWith("renderChatMessageHTML", expect.any(Function));
     expect(enrichers).toHaveLength(1);
+
+    // Registered merged Character Sheet builds its view model without Foundry globals
+    const charSheetCtor = registerSheet.mock.calls[0]?.[2] as new () => {
+      document?: Record<string, unknown>;
+      _prepareContext: () => Promise<Record<string, unknown>>;
+    };
+    const charSheetInstance = new charSheetCtor();
+    charSheetInstance.document = {
+      name: "Seelah",
+      system: {
+        abilities: { str: { total: 22, mod: 6 } },
+        attributes: { hp: { value: 124, max: 136 }, ac: { normal: { total: 31 } } },
+        details: { level: { value: 12 }, alignment: "LG" },
+      },
+    };
+    const preparedCharCtx = await charSheetInstance._prepareContext();
+    expect(preparedCharCtx.name).toBe("Seelah");
+    expect((preparedCharCtx.hp as { current: number }).current).toBe(124);
+    expect((preparedCharCtx.defenses as { ac: number }).ac).toBe(31);
 
     // Enricher hides DC for player in gm-only privacy mode
     const match = "@Check[will;dc=21;traits=illusion]".match(/@(Check|Damage|Effect|Template)\[([^\]]+)\](?:\{([^}]*)\})?/);

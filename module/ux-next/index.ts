@@ -35,6 +35,7 @@ export interface LegalityLinterSummary {
   readonly shadowed: readonly ShadowedModifierDiagnostic[];
 }
 
+export * from "./sheets/character-sheet";
 export * from "./sheets/strikes-part";
 export * from "./sheets/roll-options-dock";
 export * from "./sheets/npc-compact-sheet";

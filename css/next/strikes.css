@@ -5,18 +5,18 @@
 
 .pf1-next-strikes {
   --strike-surface: transparent;
-  --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(128, 128, 128, 0.06));
-  --strike-surface-hover: var(--pf1n-bg-hover, rgba(128, 128, 128, 0.12));
-  --strike-surface-active: var(--pf1n-bg-active, rgba(128, 128, 128, 0.2));
-  --strike-border: var(--pf1n-border-subtle, rgba(128, 128, 128, 0.18));
-  --strike-border-strong: var(--pf1n-border-strong, rgba(128, 128, 128, 0.28));
+  --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.06));
+  --strike-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+  --strike-surface-active: var(--pf1n-bg-active, rgba(110, 184, 204, 0.22));
+  --strike-border: var(--pf1n-border-subtle, #2a3442);
+  --strike-border-strong: var(--pf1n-border-strong, #3c4b5e);
   --strike-text: var(--pf1n-ink, inherit);
-  --strike-text-muted: var(--pf1n-ink-muted, color-mix(in srgb, currentColor 65%, transparent));
-  --strike-accent: var(--pf1n-crimson, #b84236);
-  --strike-accent-hover: var(--pf1n-crimson-hover, #cf5144);
-  --strike-accent-ink: var(--pf1n-crimson-ink, #ffffff);
-  --strike-penalty: var(--pf1n-amber, #eeb352);
-  --strike-focus: var(--pf1n-gold, #dca650);
+  --strike-text-muted: var(--pf1n-ink-muted, #93a5b8);
+  --strike-accent: var(--pf1n-primary, #2e6e82);
+  --strike-accent-hover: var(--pf1n-primary-hover, #3a859c);
+  --strike-accent-ink: var(--pf1n-primary-ink, #f4f9fc);
+  --strike-penalty: var(--pf1n-red, #ec7070);
+  --strike-focus: var(--pf1n-accent, #6eb8cc);
   --strike-radius: var(--pf1n-radius-sm, 4px);
 
   container-type: inline-size;
@@ -30,27 +30,27 @@
 
 @scope (.theme-dark) to (.themed) {
   .pf1-next-strikes {
-    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
-    --strike-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
-    --strike-surface-active: var(--pf1n-bg-active, rgba(255, 255, 255, 0.14));
-    --strike-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
-    --strike-border-strong: var(--pf1n-border-strong, rgba(255, 255, 255, 0.17));
-    --strike-text: var(--pf1n-ink, #f0eee8);
-    --strike-text-muted: var(--pf1n-ink-muted, #9f9c93);
-    --strike-penalty: var(--pf1n-amber, #eeb352);
+    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(148, 176, 206, 0.055));
+    --strike-surface-hover: var(--pf1n-bg-hover, rgba(110, 184, 204, 0.12));
+    --strike-surface-active: var(--pf1n-bg-active, rgba(110, 184, 204, 0.22));
+    --strike-border: var(--pf1n-border-subtle, #2a3442);
+    --strike-border-strong: var(--pf1n-border-strong, #3c4b5e);
+    --strike-text: var(--pf1n-ink, #e6edf3);
+    --strike-text-muted: var(--pf1n-ink-muted, #93a5b8);
+    --strike-penalty: var(--pf1n-red, #ec7070);
   }
 }
 
 @scope (.theme-light) to (.themed) {
   .pf1-next-strikes {
-    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
-    --strike-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
-    --strike-surface-active: var(--pf1n-bg-active, rgba(38, 28, 16, 0.13));
-    --strike-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
-    --strike-border-strong: var(--pf1n-border-strong, rgba(38, 28, 16, 0.22));
-    --strike-text: var(--pf1n-ink, #1e1b16);
-    --strike-text-muted: var(--pf1n-ink-muted, #5c564a);
-    --strike-penalty: var(--pf1n-amber, #9b5508);
+    --strike-surface-subtle: var(--pf1n-bg-subtle, rgba(30, 48, 66, 0.048));
+    --strike-surface-hover: var(--pf1n-bg-hover, rgba(44, 96, 109, 0.095));
+    --strike-surface-active: var(--pf1n-bg-active, rgba(44, 96, 109, 0.16));
+    --strike-border: var(--pf1n-border-subtle, #cad3de);
+    --strike-border-strong: var(--pf1n-border-strong, #9fb0c2);
+    --strike-text: var(--pf1n-ink, #16202a);
+    --strike-text-muted: var(--pf1n-ink-muted, #4c5d6e);
+    --strike-penalty: var(--pf1n-red, #a62a2a);
   }
 }
 

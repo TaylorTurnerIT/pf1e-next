@@ -1,0 +1,400 @@
+{{! PF1e-Next Merged Character Sheet (Alt-Sheet Slate/Blue Structure + PF1e-Next Progressive Disclosure) }}
+<section
+  class="pf1-next-sheet{{#if headerSidebar}} is-sidebar{{/if}}"
+  data-active-tab="{{activeTab}}"
+  aria-label="{{name}} Character Sheet"
+>
+  <header class="pf1ns-header">
+    <div class="pf1ns-portrait-wrap">
+      {{#if portraitImg}}
+        <img src="{{portraitImg}}" alt="{{name}}" class="pf1ns-portrait" />
+      {{else}}
+        <div class="pf1ns-monogram" aria-hidden="true">{{monogram}}</div>
+      {{/if}}
+    </div>
+
+    <div class="pf1ns-identity">
+      <div class="pf1ns-name-row">
+        <h1 class="pf1ns-charname">{{name}}</h1>
+        <div class="pf1ns-level-block">
+          <div class="pf1ns-level-line">
+            <span class="pf1ns-level-label">Level {{level}}</span>
+            {{#if hasXp}}
+              <span class="pf1ns-xp-text">{{xpCurrent}} / {{xpMax}} XP</span>
+            {{/if}}
+          </div>
+          {{#if hasXp}}
+            <div class="pf1ns-xp-track" role="progressbar" aria-valuenow="{{xpCurrent}}" aria-valuemin="0" aria-valuemax="{{xpMax}}">
+              <span class="pf1ns-xp-fill" style="width: {{xpPct}}%;"></span>
+            </div>
+          {{/if}}
+        </div>
+      </div>
+
+      <div class="pf1ns-meta-row">
+        <span class="pf1ns-meta-strong">{{raceName}}</span>
+        {{#each subtypes}}
+          <span class="pf1ns-subtype-tag">{{this}}</span>
+        {{/each}}
+        <span class="pf1ns-sep" aria-hidden="true">·</span>
+        <span>{{classSummary}}</span>
+        <span class="pf1ns-sep" aria-hidden="true">·</span>
+        <span>{{alignment}}</span>
+        {{#if deity}}
+          <span class="pf1ns-sep" aria-hidden="true">·</span>
+          <span>{{deity}}</span>
+        {{/if}}
+        <span class="pf1ns-sep" aria-hidden="true">·</span>
+        <span>{{speedLabel}}</span>
+      </div>
+    </div>
+
+    <div class="pf1ns-header-actions">
+      <button type="button" class="pf1ns-tool-btn" data-action="openCharacterBuilder">Level Up</button>
+      <button type="button" class="pf1ns-tool-btn" data-action="openBuildInspector">Inspector</button>
+      <button
+        type="button"
+        class="pf1ns-tool-btn{{#if headerSidebar}} is-active{{/if}}"
+        data-action="toggleHeaderSidebar"
+        aria-pressed="{{#if headerSidebar}}true{{else}}false{{/if}}"
+      >
+        Sidebar
+      </button>
+    </div>
+  </header>
+
+  <div class="pf1ns-workspace">
+    <nav class="pf1ns-nav" role="tablist" aria-label="Character Sheet Sections">
+      {{#each tabs}}
+        <button
+          type="button"
+          role="tab"
+          class="pf1ns-tab{{#if active}} is-active{{/if}}"
+          data-action="selectSheetTab"
+          data-tab="{{id}}"
+          aria-selected="{{#if active}}true{{else}}false{{/if}}"
+        >
+          {{label}}
+        </button>
+      {{/each}}
+    </nav>
+
+    <div class="pf1ns-body">
+      {{! SUMMARY TAB: Alt-Sheet 3-Column Front Page + PF1e-Next Stances & Unified Strikes }}
+      {{#if isSummaryTab}}
+        <div class="pf1ns-summary-grid">
+          <section class="pf1ns-box pf1ns-abilities" aria-label="Abilities">
+            <h2 class="pf1ns-box-head">Abilities</h2>
+            <ul class="pf1ns-ability-list" role="list">
+              {{#each abilities}}
+                <li class="pf1ns-ability-row{{#if damaged}} is-damaged{{/if}}">
+                  <button type="button" class="pf1ns-rollable-label" data-action="rollAbility" data-ability="{{key}}">
+                    {{labelShort}}
+                  </button>
+                  <button type="button" class="pf1ns-ability-vals" data-action="inspectStat" data-stat="ability.{{key}}">
+                    <span class="pf1ns-ability-score">{{total}}</span>
+                    <span class="pf1ns-ability-mod">{{modFormatted}}</span>
+                  </button>
+                </li>
+              {{/each}}
+            </ul>
+          </section>
+
+          <section class="pf1ns-vitals" aria-label="Health and Defenses">
+            <button type="button" class="pf1ns-rest-btn" data-action="restActor">Rest</button>
+
+            <div class="pf1ns-box pf1ns-health-box is-{{hp.status}}">
+              <div class="pf1ns-box-head pf1ns-box-head--split">
+                <span>Health</span>
+                <span class="pf1ns-hp-fraction"><strong>{{hp.current}}</strong> / {{hp.max}}</span>
+              </div>
+              <div class="pf1ns-health-content">
+                <div class="pf1ns-hp-track" role="progressbar" aria-valuenow="{{hp.current}}" aria-valuemin="0" aria-valuemax="{{hp.max}}">
+                  <span class="pf1ns-hp-fill" style="width: {{hp.pct}}%;"></span>
+                </div>
+                <div class="pf1ns-hp-sub">
+                  <span>Temp {{#if hp.temp}}+{{hp.temp}}{{else}}0{{/if}}</span>
+                  <span>Nonlethal {{hp.nonlethal}}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--2">
+              <button type="button" class="pf1ns-stat-box" data-action="rollInitiative">
+                <span class="pf1ns-stat-head is-rollable">Initiative</span>
+                <span class="pf1ns-stat-val">{{defenses.initFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="bab">
+                <span class="pf1ns-stat-head is-rollable">BAB</span>
+                <span class="pf1ns-stat-val">{{defenses.babFormatted}}</span>
+              </button>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="ac">
+                <span class="pf1ns-stat-head">AC</span>
+                <span class="pf1ns-stat-val">{{defenses.ac}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="ac.touch">
+                <span class="pf1ns-stat-head">Touch</span>
+                <span class="pf1ns-stat-val">{{defenses.touch}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="ac.flatFooted">
+                <span class="pf1ns-stat-head">FF</span>
+                <span class="pf1ns-stat-val">{{defenses.flatFooted}}</span>
+              </button>
+            </div>
+
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box" data-action="rollSave" data-save="fort">
+                <span class="pf1ns-stat-head is-rollable">Fortitude</span>
+                <span class="pf1ns-stat-val">{{defenses.fortFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="rollSave" data-save="ref">
+                <span class="pf1ns-stat-head is-rollable">Reflex</span>
+                <span class="pf1ns-stat-val">{{defenses.refFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="rollSave" data-save="will">
+                <span class="pf1ns-stat-head is-rollable">Will</span>
+                <span class="pf1ns-stat-val">{{defenses.willFormatted}}</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="pf1ns-box pf1ns-skills" aria-label="Pinned Skills">
+            <h2 class="pf1ns-box-head">Skills</h2>
+            <ul class="pf1ns-skill-list" role="list">
+              {{#each summarySkills}}
+                <li class="pf1ns-skill-row{{#if negative}} is-negative{{/if}}">
+                  <button type="button" class="pf1ns-skill-btn" data-action="rollSkill" data-skill="{{key}}">
+                    <span class="pf1ns-skill-name">
+                      {{name}}{{#if classSkill}}<span class="pf1ns-skill-mark" aria-hidden="true"> *</span>{{/if}}{{#if trainedOnly}}<span class="pf1ns-skill-mark" aria-hidden="true"> ■</span>{{/if}}
+                    </span>
+                    <span class="pf1ns-skill-mod">{{totalFormatted}}</span>
+                  </button>
+                </li>
+              {{/each}}
+            </ul>
+          </section>
+        </div>
+
+        <section class="pf1ns-box pf1ns-quick-actions" aria-label="Quick Actions and Strikes">
+          <h2 class="pf1ns-box-head">Quick Actions &amp; Strikes</h2>
+          <div class="pf1ns-quick-actions-body">
+            {{#if stanceDock}}
+              {{> "systems/pf1-next/templates/actors/parts/roll-options-dock.hbs" stanceDock}}
+            {{/if}}
+            {{#if strikes}}
+              {{> "systems/pf1-next/templates/actors/parts/strikes-next.hbs" strikes}}
+            {{/if}}
+          </div>
+        </section>
+      {{/if}}
+
+      {{! COMBAT TAB: Alt-Sheet 2-Row Boxed Combat Header + PF1e-Next Strikes }}
+      {{#if isCombatTab}}
+        <div class="pf1ns-combat-grid">
+          <div class="pf1ns-combat-group">
+            <h3 class="pf1ns-group-rule">Armor Class</h3>
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="ac">
+                <span class="pf1ns-stat-head">AC</span>
+                <span class="pf1ns-stat-val">{{defenses.ac}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="ac.touch">
+                <span class="pf1ns-stat-head">Touch</span>
+                <span class="pf1ns-stat-val">{{defenses.touch}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="ac.flatFooted">
+                <span class="pf1ns-stat-head">FF</span>
+                <span class="pf1ns-stat-val">{{defenses.flatFooted}}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pf1ns-combat-group">
+            <h3 class="pf1ns-group-rule">Saving Throws</h3>
+            <div class="pf1ns-tile-row pf1ns-tile-row--3">
+              <button type="button" class="pf1ns-stat-box" data-action="rollSave" data-save="fort">
+                <span class="pf1ns-stat-head is-rollable">Fortitude</span>
+                <span class="pf1ns-stat-val">{{defenses.fortFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="rollSave" data-save="ref">
+                <span class="pf1ns-stat-head is-rollable">Reflex</span>
+                <span class="pf1ns-stat-val">{{defenses.refFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="rollSave" data-save="will">
+                <span class="pf1ns-stat-head is-rollable">Will</span>
+                <span class="pf1ns-stat-val">{{defenses.willFormatted}}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pf1ns-combat-group">
+            <h3 class="pf1ns-group-rule">Base Combat</h3>
+            <div class="pf1ns-tile-row pf1ns-tile-row--2">
+              <button type="button" class="pf1ns-stat-box" data-action="rollInitiative">
+                <span class="pf1ns-stat-head is-rollable">Initiative</span>
+                <span class="pf1ns-stat-val">{{defenses.initFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="bab">
+                <span class="pf1ns-stat-head is-rollable">BAB</span>
+                <span class="pf1ns-stat-val">{{defenses.babFormatted}}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pf1ns-combat-group">
+            <h3 class="pf1ns-group-rule">Maneuvers &amp; Attack Bonuses</h3>
+            <div class="pf1ns-tile-row pf1ns-tile-row--4">
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="cmd">
+                <span class="pf1ns-stat-head">CMD (FF)</span>
+                <span class="pf1ns-stat-val">{{defenses.cmd}} ({{defenses.cmdFlatFooted}})</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="cmb">
+                <span class="pf1ns-stat-head is-rollable">CMB</span>
+                <span class="pf1ns-stat-val">{{defenses.cmbFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="melee">
+                <span class="pf1ns-stat-head is-rollable">Melee</span>
+                <span class="pf1ns-stat-val">{{defenses.meleeFormatted}}</span>
+              </button>
+              <button type="button" class="pf1ns-stat-box" data-action="inspectStat" data-stat="ranged">
+                <span class="pf1ns-stat-head is-rollable">Ranged</span>
+                <span class="pf1ns-stat-val">{{defenses.rangedFormatted}}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      {{/if}}
+
+      {{! BUFFS TAB: Alt-Sheet Collapsible Conditions Grid + PF1e-Next Buff Clock Table }}
+      {{#if isBuffsTab}}
+        <section class="pf1ns-conditions-section">
+          <button
+            type="button"
+            class="pf1ns-group-rule pf1ns-group-toggle"
+            data-action="toggleConditions"
+            aria-expanded="{{#if conditionsExpanded}}true{{else}}false{{/if}}"
+          >
+            <span>Conditions</span>
+          </button>
+          {{#if conditionsExpanded}}
+            <div class="pf1ns-condition-grid" role="group" aria-label="RAW Conditions">
+              {{#each conditions}}
+                <button
+                  type="button"
+                  class="pf1ns-cond-btn{{#if active}} is-active{{/if}}"
+                  data-action="toggleCondition"
+                  data-condition-id="{{id}}"
+                  aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+                >
+                  {{label}}
+                </button>
+              {{/each}}
+            </div>
+          {{/if}}
+        </section>
+
+        <section class="pf1ns-box pf1ns-buffs-box" aria-label="Active Buffs and Duration Clock">
+          <div class="pf1ns-box-head pf1ns-box-head--split">
+            <span>Buffs &amp; Active Effects</span>
+            <button type="button" class="pf1ns-inline-btn" data-action="advanceBuffRound">+1 Round</button>
+          </div>
+          <table class="pf1ns-table">
+            <thead>
+              <tr>
+                <th scope="col">Effect</th>
+                <th scope="col">Duration</th>
+                <th scope="col" class="is-num">CL</th>
+                <th scope="col" class="is-center">Active</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each buffs}}
+                <tr class="pf1ns-buff-row{{#if active}} is-active{{/if}}">
+                  <td>
+                    <span class="pf1ns-buff-name">{{name}}</span>
+                    {{#if summaryTags.length}}
+                      <span class="pf1ns-buff-tags">
+                        {{#each summaryTags}}
+                          <span class="pf1ns-tag">{{this}}</span>
+                        {{/each}}
+                      </span>
+                    {{/if}}
+                  </td>
+                  <td class="pf1ns-muted">{{durationLabel}}</td>
+                  <td class="is-num">{{casterLevel}}</td>
+                  <td class="is-center">
+                    <input type="checkbox" data-action="toggleBuff" data-buff-id="{{id}}" {{#if active}}checked{{/if}} />
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </section>
+      {{/if}}
+
+      {{! SPELLS TAB: Alt-Sheet Spellbook Sub-Tabs + Concentration DC Inspector + Metamagic Trigger }}
+      {{#if isSpellsTab}}
+        {{#if activeSpellbook}}
+          <div class="pf1ns-spell-header">
+            <button type="button" class="pf1ns-stat-box pf1ns-stat-box--inline" data-action="toggleConcentrationPanel">
+              <span class="pf1ns-stat-head is-rollable">Concentration</span>
+              <span class="pf1ns-stat-val">{{activeSpellbook.concentrationFormatted}}</span>
+            </button>
+            <div class="pf1ns-stat-box pf1ns-stat-box--inline">
+              <span class="pf1ns-stat-head">Caster Level</span>
+              <span class="pf1ns-stat-val">{{activeSpellbook.casterLevel}}</span>
+            </div>
+            <div class="pf1ns-range-strip">
+              <span>Close <strong>{{activeSpellbook.rangeCloseFt}} ft</strong></span>
+              <span>Medium <strong>{{activeSpellbook.rangeMediumFt}} ft</strong></span>
+              <span>Long <strong>{{activeSpellbook.rangeLongFt}} ft</strong></span>
+            </div>
+          </div>
+
+          {{#if concentrationOpen}}
+            <section class="pf1ns-box pf1ns-conc-box" aria-label="Needed Concentration Rolls">
+              <h3 class="pf1ns-box-head">Needed Concentration Rolls</h3>
+              <ul class="pf1ns-conc-list" role="list">
+                {{#each activeSpellbook.neededConcentration}}
+                  <li class="pf1ns-conc-row{{#if alwaysSucceeds}} is-auto{{/if}}">
+                    <span>{{label}}</span>
+                    <strong>{{display}}</strong>
+                  </li>
+                {{/each}}
+              </ul>
+            </section>
+          {{/if}}
+
+          {{#each activeSpellbook.levelGroups}}
+            <section class="pf1ns-box pf1ns-spell-group">
+              <div class="pf1ns-box-head pf1ns-box-head--split">
+                <span>{{label}}</span>
+                {{#if dcLabel}}<span class="pf1ns-dc-badge">{{dcLabel}}</span>{{/if}}
+              </div>
+              <table class="pf1ns-table">
+                <tbody>
+                  {{#each spells}}
+                    <tr class="pf1ns-spell-row">
+                      <td class="pf1ns-spell-name">{{name}}</td>
+                      <td class="pf1ns-muted">{{actionType}}</td>
+                      <td class="pf1ns-muted">{{components}}</td>
+                      <td class="pf1ns-muted">{{school}}</td>
+                      <td class="is-num">{{#if atWill}}At-will{{else}}{{prepared}} / {{maxPrepared}}{{/if}}</td>
+                      <td class="pf1ns-spell-actions">
+                        <button type="button" class="pf1ns-inline-btn" data-action="openMetamagic" data-spell-id="{{id}}">Metamagic</button>
+                        <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary" data-action="castSpell" data-spell-id="{{id}}">Cast</button>
+                      </td>
+                    </tr>
+                  {{/each}}
+                </tbody>
+              </table>
+            </section>
+          {{/each}}
+        {{/if}}
+      {{/if}}
+    </div>
+  </div>
+</section>
