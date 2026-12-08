@@ -1,0 +1,115 @@
+{{! GM-Only On-Demand Illusion Disbelief Tracker (Progressive Disclosure & Zero Clutter) }}
+{{#if visible}}
+<section
+  class="pf1-next-disbelief-tracker"
+  role="dialog"
+  aria-label="{{marker.spellName}} Disbelief Tracker"
+  data-marker-id="{{marker.id}}"
+>
+  <header class="pf1-next-dt-header">
+    <div class="pf1-next-dt-heading">
+      <h4 class="pf1-next-dt-title">{{marker.spellName}}</h4>
+      <div class="pf1-next-dt-meta">
+        <span class="pf1-next-dt-tag">{{marker.subschoolLabel}}</span>
+        <span class="pf1-next-dt-dc">Will DC {{marker.dc}}</span>
+        {{#if marker.isFleeting}}
+        <span class="pf1-next-dt-tag is-fleeting">Fleeting</span>
+        {{/if}}
+        {{#if marker.mindBlankProtected}}
+        <span class="pf1-next-dt-tag is-warded">Mind Blank</span>
+        {{/if}}
+        {{#if marker.shadowRealityLabel}}
+        <span class="pf1-next-dt-tag is-shadow">{{marker.shadowRealityLabel}}</span>
+        {{/if}}
+      </div>
+    </div>
+    <button
+      type="button"
+      class="pf1-next-dt-close"
+      data-action="closeDisbeliefTracker"
+      aria-label="Close"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  {{#if marker.statusLine}}
+  <div class="pf1-next-dt-status">{{marker.statusLine}}</div>
+  {{/if}}
+
+  <div class="pf1-next-dt-body">
+    {{#if hasObservers}}
+    <ul class="pf1-next-dt-list">
+      {{#each observers}}
+      <li
+        class="pf1-next-dt-row {{#if isGhosted}}is-ghosted{{/if}} {{#if isSelected}}is-selected{{/if}}"
+        data-observer-id="{{observerId}}"
+        data-belief="{{beliefState}}"
+      >
+        <div class="pf1-next-dt-row-head">
+          <span class="pf1-next-dt-name">{{name}}</span>
+          <button
+            type="button"
+            class="pf1-next-dt-roll-btn"
+            data-action="rollObserverDisbelief"
+            data-observer-id="{{observerId}}"
+            aria-label="Roll Will disbelief for {{name}}"
+          >
+            Roll Will
+          </button>
+        </div>
+
+        <div class="pf1-next-dt-chips" role="group" aria-label="Belief state for {{name}}">
+          {{#each chips}}
+          <button
+            type="button"
+            class="pf1-next-dt-chip is-{{state}} {{#if active}}is-active{{/if}}"
+            data-action="setBeliefState"
+            data-observer-id="{{../observerId}}"
+            data-belief-state="{{state}}"
+            aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+          >
+            {{label}}
+          </button>
+          {{/each}}
+        </div>
+
+        {{#if note}}
+        <div class="pf1-next-dt-note">{{note}}</div>
+        {{/if}}
+        {{#if lastRollSummary}}
+        <div class="pf1-next-dt-roll-result">{{lastRollSummary}}</div>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="pf1-next-dt-empty">No nearby observers.</p>
+    {{/if}}
+
+    {{#if hasMetaDetails}}
+    <details class="pf1-next-dt-details">
+      <summary class="pf1-next-dt-summary">Rules Notes</summary>
+      <ul class="pf1-next-dt-details-list">
+        {{#each metaDetails}}
+        <li>{{this}}</li>
+        {{/each}}
+      </ul>
+    </details>
+    {{/if}}
+  </div>
+
+  {{#if hasBatchAction}}
+  <footer class="pf1-next-dt-footer">
+    <button
+      type="button"
+      class="pf1-next-dt-batch-btn"
+      data-action="rollBatchDisbelief"
+      data-enricher="{{marker.checkEnricherCommand}}"
+    >
+      Roll Disbelief
+    </button>
+  </footer>
+  {{/if}}
+</section>
+{{/if}}

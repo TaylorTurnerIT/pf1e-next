@@ -1,0 +1,2671 @@
+/**
+ * Pure-TypeScript PF1e Tier-C Creative Magic & Illusion State Machine.
+ *
+ * Zero Foundry VTT globals — executes purely in the domain layer with
+ * deterministic injectable RNG for headless Vitest testing and Foundry v14
+ * ApplicationV2 / Canvas marker integration.
+ *
+ * Covers PF1e RAW (original_book_verified: false):
+ * - Placed Figment & Illusion Markers (`Silent Image`, `Minor Image`,
+ *   `Major Image`, `Hallucinatory Terrain`, `Mirage Arcana`, `Programmed Image`,
+ *   `Persistent Image`) with per-observer belief states
+ *   (`"unseen" | "believes" | "interacted" | "disbelieved"`), per-observer
+ *   canvas opacity (`1.0` for believers, `0.3` ghosted ONLY for owners of
+ *   disbelieving observers), and `True Seeing` vs `Mind Blank` + Shadow Magic
+ *   integration wired directly into `module/engine/shadow-disbelief.ts`.
+ * - Swift-Concentration (`Effortless Trickery` Gnome feat) & `Extended Illusions`
+ *   Wizard school power linger (`+floor(wizardLevel/2)` or `+2`, `0` if dismissed)
+ *   plus automatic `10 + damage + SL` Concentration prompts on caster damage
+ *   (CRB p. 206, fixing RE-010).
+ * - `Fleeting Spell` (+0 metamagic, 50% base duration, `canSwiftDismiss: true`,
+ *   1-click dismiss removing marker + linked effects without triggering linger).
+ * - `Shadow Gambit` snap attack (requires feat + caster-owned active figment,
+ *   prompts `acid | cold | electricity | fire`, rolls `1d6 * spellLevel` + Will
+ *   disbelief for `0` damage on disbelief, consumes figment atomically).
+ * - `Conceal Spell` / `Cunning Caster` secret opposed Bluff + Sleight of Hand
+ *   checks producing GM-only opposed card payloads (never leaking caster rolls
+ *   to non-GM viewers) with per-observer Perception / Sense Motive / Spellcraft.
+ * - `Contingency` trigger watcher enforcing `min(6, floor(CL / 3))` companion
+ *   spell level cap (CRB p. 259), max 1 active contingency per caster, and
+ *   1-click firing without consuming an additional daily slot.
+ */
+
+import {
+  normalizeMetamagicKey,
+  resolveMetamagic,
+  type MetamagicResolutionResult,
+  type OwnedMetamagicRod,
+} from "../engine/metamagic-resolver";
+import {
+  resolveDamage,
+  type DamageResolutionResult,
+  type TargetDefenseProfile,
+} from "../engine/resistance-dr";
+import {
+  computeShadowDC,
+  disbeliefProbability,
+  effectiveRealityFraction,
+  evaluateShadowCast,
+  type ShadowCastResult,
+  type ShadowSpellKey,
+} from "../engine/shadow-disbelief";
+import { createRuleCitation, type RuleCitation } from "../engine/types";
+import {
+  computeConcentrationDC,
+  resolveConcentrationCheck,
+  type ConcentrationCheckResult,
+  type ConcentrationDCResult,
+  type SpellRng,
+  type SpellRngInput,
+} from "./spell-resolver";
+
+// ============================================================================
+// Constants & Illusion Spell Catalog
+// ============================================================================
+
+export const BELIEVED_OPACITY = 1.0 as const;
+export const DISBELIEVED_OPACITY = 0.3 as const;
+export const TRUE_SEEING_DEFAULT_RANGE_FT = 120 as const;
+export const INFORMED_DISBELIEF_BONUS = 4 as const;
+export const CONTINGENCY_MAX_SPELL_LEVEL_CAP = 6 as const;
+
+export const SHADOW_GAMBIT_ENERGY_TYPES = [
+  "acid",
+  "cold",
+  "electricity",
+  "fire",
+] as const;
+
+export type ShadowGambitEnergyType = (typeof SHADOW_GAMBIT_ENERGY_TYPES)[number];
+
+export const ILLUSION_BELIEF_STATES = [
+  "unseen",
+  "believes",
+  "interacted",
+  "disbelieved",
+] as const;
+
+export type IllusionBeliefState = (typeof ILLUSION_BELIEF_STATES)[number];
+
+export type IllusionSubschool = "figment" | "glamer" | "shadow" | "pattern" | "phantasm";
+
+export type ConcentrationActionCost = "standard" | "swift";
+export type DismissActionCost = "standard" | "swift" | "none";
+
+export type IllusionMarkerSpellKey =
+  | "silent_image"
+  | "minor_image"
+  | "major_image"
+  | "hallucinatory_terrain"
+  | "mirage_arcana"
+  | "programmed_image"
+  | "persistent_image";
+
+export type IllusionDurationKind =
+  | "concentration"
+  | "concentration-plus-rounds"
+  | "concentration-plus-hours-per-level"
+  | "minutes-per-level"
+  | "hours-per-level"
+  | "triggered-rounds-per-level";
+
+export interface IllusionSpellSpec {
+  readonly key: IllusionMarkerSpellKey;
+  readonly name: string;
+  readonly spellLevel: number;
+  readonly subschool: IllusionSubschool;
+  readonly requiresConcentration: boolean;
+  readonly durationKind: IllusionDurationKind;
+  /** Fixed post-concentration linger rounds (e.g. Minor Image +2, Major Image +3). */
+  readonly baseLingerRounds: number;
+  /** Rounds per caster level for non-concentration or post-concentration duration. */
+  readonly roundsPerCasterLevel: number;
+  readonly dismissibleByDefault: boolean;
+  readonly citation: RuleCitation;
+  readonly originalBookVerified: false;
+}
+
+export const ILLUSION_MARKER_SPELLS: Readonly<Record<IllusionMarkerSpellKey, IllusionSpellSpec>> =
+  Object.freeze({
+    silent_image: Object.freeze({
+      key: "silent_image",
+      name: "Silent Image",
+      spellLevel: 1,
+      subschool: "figment",
+      requiresConcentration: true,
+      durationKind: "concentration",
+      baseLingerRounds: 0,
+      roundsPerCasterLevel: 0,
+      dismissibleByDefault: false,
+      citation: createRuleCitation("CRB", { page: 343 }),
+      originalBookVerified: false,
+    }),
+    minor_image: Object.freeze({
+      key: "minor_image",
+      name: "Minor Image",
+      spellLevel: 2,
+      subschool: "figment",
+      requiresConcentration: true,
+      durationKind: "concentration-plus-rounds",
+      baseLingerRounds: 2,
+      roundsPerCasterLevel: 0,
+      dismissibleByDefault: false,
+      citation: createRuleCitation("CRB", { page: 314 }),
+      originalBookVerified: false,
+    }),
+    major_image: Object.freeze({
+      key: "major_image",
+      name: "Major Image",
+      spellLevel: 3,
+      subschool: "figment",
+      requiresConcentration: true,
+      durationKind: "concentration-plus-rounds",
+      baseLingerRounds: 3,
+      roundsPerCasterLevel: 0,
+      dismissibleByDefault: false,
+      citation: createRuleCitation("CRB", { page: 309 }),
+      originalBookVerified: false,
+    }),
+    hallucinatory_terrain: Object.freeze({
+      key: "hallucinatory_terrain",
+      name: "Hallucinatory Terrain",
+      spellLevel: 4,
+      subschool: "glamer",
+      requiresConcentration: false,
+      durationKind: "hours-per-level",
+      baseLingerRounds: 0,
+      roundsPerCasterLevel: 1200, // 2 hours/level = 120 min/level = 1200 rounds/level
+      dismissibleByDefault: false,
+      citation: createRuleCitation("CRB", { page: 293 }),
+      originalBookVerified: false,
+    }),
+    mirage_arcana: Object.freeze({
+      key: "mirage_arcana",
+      name: "Mirage Arcana",
+      spellLevel: 5,
+      subschool: "glamer",
+      requiresConcentration: true,
+      durationKind: "concentration-plus-hours-per-level",
+      baseLingerRounds: 0,
+      roundsPerCasterLevel: 600, // concentration + 1 hour/level = 600 rounds/level
+      dismissibleByDefault: false,
+      citation: createRuleCitation("CRB", { page: 314 }),
+      originalBookVerified: false,
+    }),
+    programmed_image: Object.freeze({
+      key: "programmed_image",
+      name: "Programmed Image",
+      spellLevel: 6,
+      subschool: "figment",
+      requiresConcentration: false,
+      durationKind: "triggered-rounds-per-level",
+      baseLingerRounds: 0,
+      roundsPerCasterLevel: 1, // permanent until triggered, then 1 round/level
+      dismissibleByDefault: false,
+      citation: createRuleCitation("CRB", { page: 326 }),
+      originalBookVerified: false,
+    }),
+    persistent_image: Object.freeze({
+      key: "persistent_image",
+      name: "Persistent Image",
+      spellLevel: 5,
+      subschool: "figment",
+      requiresConcentration: false,
+      durationKind: "minutes-per-level",
+      baseLingerRounds: 0,
+      roundsPerCasterLevel: 10, // 1 minute/level = 10 rounds/level
+      dismissibleByDefault: false,
+      citation: createRuleCitation("CRB", { page: 319 }),
+      originalBookVerified: false,
+    }),
+  });
+
+// ============================================================================
+// RNG & Normalization Utilities
+// ============================================================================
+
+function normalizeRng(rng?: SpellRngInput): SpellRng {
+  if (!rng) {
+    return {
+      rollDie(sides: number): number {
+        return Math.floor(Math.random() * sides) + 1;
+      },
+    };
+  }
+  if (typeof rng === "function") {
+    return {
+      rollDie(sides: number): number {
+        const u = Math.max(0, Math.min(0.999999999999, rng()));
+        return Math.floor(u * sides) + 1;
+      },
+    };
+  }
+  return rng;
+}
+
+export function normalizeFeatureKey(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/^(feat|class_feature|feature|spell):/, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ");
+}
+
+export function resolveIllusionSpellKey(raw: string): IllusionMarkerSpellKey | null {
+  const key = normalizeFeatureKey(raw).replace(/\s+/g, "_");
+  if (key in ILLUSION_MARKER_SPELLS) {
+    return key as IllusionMarkerSpellKey;
+  }
+  return null;
+}
+
+function rollWillSave(
+  dc: number,
+  bonus: number,
+  rng: SpellRng,
+  preRolled?: number,
+): WillSaveRollOutcome {
+  const natural = preRolled !== undefined ? Math.trunc(preRolled) : rng.rollDie(20);
+  const total = natural + Math.trunc(bonus);
+  if (natural === 1) {
+    return Object.freeze({
+      natural,
+      bonus: Math.trunc(bonus),
+      total,
+      dc: Math.trunc(dc),
+      passed: false,
+      autoResult: "nat1-fail" as const,
+    });
+  }
+  if (natural === 20) {
+    return Object.freeze({
+      natural,
+      bonus: Math.trunc(bonus),
+      total,
+      dc: Math.trunc(dc),
+      passed: true,
+      autoResult: "nat20-pass" as const,
+    });
+  }
+  return Object.freeze({
+    natural,
+    bonus: Math.trunc(bonus),
+    total,
+    dc: Math.trunc(dc),
+    passed: total >= Math.trunc(dc),
+    autoResult: null,
+  });
+}
+
+// ============================================================================
+// Core State & Entity Types
+// ============================================================================
+
+export interface CreativeCasterProfile {
+  readonly id: string;
+  readonly name: string;
+  readonly userId?: string;
+  readonly casterLevel: number;
+  readonly castingAbilityMod: number;
+  /** Wizard class level (used for Extended Illusions linger = floor(wizardLevel/2)). */
+  readonly wizardLevel?: number;
+  readonly race?: string;
+  readonly feats?: readonly string[];
+  readonly classFeatures?: readonly string[];
+  readonly ownedRods?: readonly OwnedMetamagicRod[];
+  /** Explicit overrides for convenience in fixtures/sheets. */
+  readonly hasEffortlessTrickery?: boolean;
+  readonly hasExtendedIllusions?: boolean;
+  /** Optional explicit override for Extended Illusions linger rounds. */
+  readonly extendedIllusionsBonusRounds?: number;
+  readonly hasShadowGambit?: boolean;
+  readonly hasFleetingSpell?: boolean;
+  readonly hasConcealSpell?: boolean;
+  readonly hasCunningCaster?: boolean;
+  readonly bluffBonus?: number;
+  readonly sleightOfHandBonus?: number;
+  readonly concentrationBonus?: number;
+}
+
+export interface MarkerShadowConfig {
+  readonly spellKey: ShadowSpellKey;
+  readonly solidShadows?: boolean;
+  readonly casterStatMod?: number;
+  readonly spellFocusBonus?: number;
+  readonly extraDcBonus?: number;
+  readonly dcOverride?: number;
+  readonly mimickedSpellLevel?: number;
+  readonly metamagicReducer?: number;
+  readonly metamagicRod?: boolean;
+}
+
+export interface IllusionObserverInput {
+  readonly observerId: string;
+  readonly name: string;
+  /** Foundry user IDs owning this observer token (used for per-observer canvas opacity). */
+  readonly ownerUserIds?: readonly string[];
+  readonly ownerUserId?: string;
+  readonly willSaveBonus: number;
+  readonly initialBeliefState?: IllusionBeliefState;
+  readonly hasTrueSeeing?: boolean;
+  /** Defaults to 120 ft per CRB p. 363. */
+  readonly trueSeeingRangeFt?: number;
+  /** Distance from observer to illusion marker in feet (omit if within line of sight / range). */
+  readonly distanceFt?: number;
+  readonly informedByDisbeliever?: boolean;
+}
+
+export interface WillSaveRollOutcome {
+  readonly natural: number;
+  readonly bonus: number;
+  readonly total: number;
+  readonly dc: number;
+  readonly passed: boolean;
+  readonly autoResult: "nat1-fail" | "nat20-pass" | null;
+}
+
+export interface ObserverBeliefRecord {
+  readonly observerId: string;
+  readonly name: string;
+  readonly ownerUserIds: readonly string[];
+  readonly willSaveBonus: number;
+  readonly beliefState: IllusionBeliefState;
+  readonly hasTrueSeeing: boolean;
+  readonly trueSeeingRangeFt: number;
+  readonly distanceFt: number | null;
+  readonly trueSeeingPierced: boolean;
+  readonly trueSeeingBlockedByMindBlank: boolean;
+  readonly disbeliefAttempted: boolean;
+  readonly informedByDisbeliever: boolean;
+  readonly lastWillRoll: WillSaveRollOutcome | null;
+  /** 1.0 for non-disbelievers; 0.3 ghosted ONLY for disbelieving observers. */
+  readonly opacity: number;
+  /** Shadow Magic reality multiplier (1.0 if believed or non-shadow; effectiveReality if disbelieved shadow). */
+  readonly realityMultiplier: number;
+  readonly realityPercent: number;
+  readonly shadowAnalytics: ShadowCastResult | null;
+}
+
+export type FigmentMarkerStatus =
+  | "active"
+  | "lingering"
+  | "dismissed"
+  | "expired"
+  | "consumed-shadow-gambit";
+
+export interface FigmentMarker {
+  readonly id: string;
+  readonly spellKey: IllusionMarkerSpellKey | "custom";
+  readonly spellUuid: string;
+  readonly spellName: string;
+  readonly spellLevel: number;
+  readonly effectiveSlotLevel: number;
+  readonly subschool: IllusionSubschool;
+  readonly casterId: string;
+  readonly casterName: string;
+  readonly casterUserId: string | null;
+  readonly casterLevel: number;
+  readonly dc: number;
+  readonly status: FigmentMarkerStatus;
+  /** True when the illusion/subject is protected by Mind Blank (foils True Seeing). */
+  readonly mindBlankProtected: boolean;
+  /** True when Fleeting Spell metamagic was applied. */
+  readonly isFleeting: boolean;
+  readonly canSwiftDismiss: boolean;
+  readonly dismissActionCost: DismissActionCost;
+  /** True if the spell uses concentration maintenance. */
+  readonly requiresConcentration: boolean;
+  /** True while caster is actively maintaining concentration. */
+  readonly concentrationActive: boolean;
+  /** Action cost to maintain concentration ("swift" with Effortless Trickery, else "standard"). */
+  readonly actionCost: ConcentrationActionCost;
+  readonly usesEffortlessTrickery: boolean;
+  readonly maintainedThisRound: boolean;
+  readonly roundsMaintained: number;
+  /** Base duration in rounds before Fleeting Spell halving (null if pure concentration). */
+  readonly baseDurationRounds: number | null;
+  /** Effective duration in rounds after Fleeting Spell 50% halving (null if pure concentration). */
+  readonly effectiveDurationRounds: number | null;
+  readonly remainingDurationRounds: number | null;
+  /** True for Programmed Image while permanent and awaiting its trigger condition (CRB p. 326). */
+  readonly awaitingTrigger: boolean;
+  readonly durationHalvedByFleeting: boolean;
+  /** Post-concentration linger rounds (0 default; includes Extended Illusions when active; never triggered on dismiss). */
+  readonly lingerRounds: number;
+  readonly extendedIllusionsBonusRounds: number;
+  readonly extendedIllusionsPermanentEligible: boolean;
+  readonly lingerRemainingRounds: number;
+  /** Linked active effect UUIDs/IDs removed atomically on dismiss or Shadow Gambit consumption. */
+  readonly linkedEffectIds: readonly string[];
+  /** Optional Shadow Magic configuration wired to module/engine/shadow-disbelief.ts. */
+  readonly shadowMagic: {
+    readonly spellKey: ShadowSpellKey;
+    readonly solidShadows: boolean;
+    readonly baseReality: number;
+    readonly effectiveReality: number;
+    readonly effectiveRealityPercent: number;
+    readonly disbeliefDc: number;
+  } | null;
+  readonly metamagicResolution: MetamagicResolutionResult | null;
+  /** Per-observer belief map keyed by observerId. */
+  readonly observers: Readonly<Record<string, ObserverBeliefRecord>>;
+  readonly checkEnricherCommand: string;
+  readonly originalBookVerified: false;
+}
+
+export interface ContingencyRecord {
+  readonly id: string;
+  readonly casterId: string;
+  readonly casterName: string;
+  readonly casterLevel: number;
+  readonly maxAllowedSpellLevel: number;
+  readonly companionSpellUuid: string;
+  readonly companionSpellName: string;
+  readonly companionSpellLevel: number;
+  readonly triggerCondition: string;
+  readonly durationDays: number;
+  readonly status: "armed" | "fired" | "dispelled";
+  readonly slotAlreadyPaidAtCast: true;
+  readonly citation: RuleCitation;
+  readonly originalBookVerified: false;
+}
+
+export interface FigmentManagerState {
+  readonly round: number;
+  readonly markers: Readonly<Record<string, FigmentMarker>>;
+  readonly contingencies: Readonly<Record<string, ContingencyRecord>>;
+}
+
+// ============================================================================
+// Feature & Metamagic Detection Helpers
+// ============================================================================
+
+export function casterHasFeature(caster: CreativeCasterProfile, targetName: string): boolean {
+  const norm = normalizeFeatureKey(targetName);
+  const featMatch = (caster.feats ?? []).some((f) => normalizeFeatureKey(f) === norm);
+  if (featMatch) return true;
+  const featureMatch = (caster.classFeatures ?? []).some((f) => normalizeFeatureKey(f) === norm);
+  return featureMatch;
+}
+
+export function casterHasEffortlessTrickery(caster: CreativeCasterProfile): boolean {
+  return Boolean(caster.hasEffortlessTrickery || casterHasFeature(caster, "Effortless Trickery"));
+}
+
+export function casterHasExtendedIllusions(caster: CreativeCasterProfile): boolean {
+  return Boolean(caster.hasExtendedIllusions || casterHasFeature(caster, "Extended Illusions"));
+}
+
+export function casterHasShadowGambit(caster: CreativeCasterProfile): boolean {
+  return Boolean(caster.hasShadowGambit || casterHasFeature(caster, "Shadow Gambit"));
+}
+
+export function casterHasFleetingSpell(caster: CreativeCasterProfile): boolean {
+  return Boolean(caster.hasFleetingSpell || casterHasFeature(caster, "Fleeting Spell"));
+}
+
+export function casterHasConcealSpell(caster: CreativeCasterProfile): boolean {
+  return Boolean(caster.hasConcealSpell || casterHasFeature(caster, "Conceal Spell"));
+}
+
+export function casterHasCunningCaster(caster: CreativeCasterProfile): boolean {
+  return Boolean(caster.hasCunningCaster || casterHasFeature(caster, "Cunning Caster"));
+}
+
+/**
+ * Computes Extended Illusions additional linger rounds (CRB p. 81):
+ * - `+floor(wizardLevel / 2)` (minimum +1) when wizardLevel > 0,
+ * - `+2` fallback when Extended Illusions is flagged without an explicit wizardLevel,
+ * - `0` when Extended Illusions is inactive or spell does not use concentration.
+ */
+export function computeExtendedIllusionsBonus(
+  caster: CreativeCasterProfile,
+  requiresConcentration: boolean,
+): number {
+  if (!requiresConcentration || !casterHasExtendedIllusions(caster)) {
+    return 0;
+  }
+  if (caster.extendedIllusionsBonusRounds !== undefined) {
+    return Math.max(0, Math.trunc(caster.extendedIllusionsBonusRounds));
+  }
+  if (caster.wizardLevel !== undefined && caster.wizardLevel > 0) {
+    return Math.max(1, Math.floor(Math.trunc(caster.wizardLevel) / 2));
+  }
+  return 2;
+}
+
+// ============================================================================
+// Initial State & Marker Deployment
+// ============================================================================
+
+export function createFigmentManagerState(round = 1): FigmentManagerState {
+  return Object.freeze({
+    round: Math.max(1, Math.trunc(round)),
+    markers: Object.freeze({}),
+    contingencies: Object.freeze({}),
+  });
+}
+
+export interface PlaceFigmentMarkerInput {
+  readonly id?: string;
+  readonly spellKey?: IllusionMarkerSpellKey | "custom";
+  readonly spellUuid?: string;
+  readonly spellName?: string;
+  readonly spellLevel?: number;
+  readonly subschool?: IllusionSubschool;
+  readonly caster: CreativeCasterProfile;
+  /** Will disbelief save DC (defaults to 10 + effectiveDcSpellLevel + caster.castingAbilityMod + extraDcBonus). */
+  readonly dc?: number;
+  readonly extraDcBonus?: number;
+  readonly mindBlankProtected?: boolean;
+  /** Explicitly apply Fleeting Spell (also detected if "Fleeting Spell" is in appliedMetamagic). */
+  readonly isFleeting?: boolean;
+  readonly appliedMetamagic?: readonly string[];
+  readonly requiresConcentration?: boolean;
+  /** Optional base fixed duration in rounds (overrides catalog default when provided). */
+  readonly baseDurationRounds?: number;
+  /** Optional base post-concentration linger rounds (overrides catalog default when provided). */
+  readonly baseLingerRounds?: number;
+  readonly linkedEffectIds?: readonly string[];
+  readonly shadowMagic?: MarkerShadowConfig;
+  readonly observers?: readonly IllusionObserverInput[];
+  /** Auto-evaluate True Seeing for non-unseen initial observers (default: true). */
+  readonly autoEvaluateTrueSeeing?: boolean;
+}
+
+export interface PlaceFigmentMarkerResult {
+  readonly state: FigmentManagerState;
+  readonly marker: FigmentMarker;
+  readonly metamagicWarnings: readonly string[];
+}
+
+function buildObserverRecord(
+  obsInput: IllusionObserverInput,
+  markerCtx: {
+    readonly dc: number;
+    readonly mindBlankProtected: boolean;
+    readonly shadowConfig: MarkerShadowConfig | null;
+    readonly shadowEffectiveReality: number;
+  },
+  autoEvaluateTrueSeeing: boolean,
+): ObserverBeliefRecord {
+  const ownerSet = new Set<string>();
+  if (obsInput.ownerUserId) ownerSet.add(obsInput.ownerUserId);
+  for (const uid of obsInput.ownerUserIds ?? []) {
+    if (uid) ownerSet.add(uid);
+  }
+  const ownerUserIds = Object.freeze([...ownerSet]);
+  const hasTrueSeeing = Boolean(obsInput.hasTrueSeeing);
+  const trueSeeingRangeFt = Math.max(0, Math.trunc(obsInput.trueSeeingRangeFt ?? TRUE_SEEING_DEFAULT_RANGE_FT));
+  const distanceFt = obsInput.distanceFt !== undefined ? Math.max(0, obsInput.distanceFt) : null;
+  const inTrueSeeingRange = distanceFt === null || distanceFt <= trueSeeingRangeFt;
+
+  let beliefState: IllusionBeliefState = obsInput.initialBeliefState ?? "believes";
+  let trueSeeingPierced = false;
+  let trueSeeingBlockedByMindBlank = false;
+
+  if (autoEvaluateTrueSeeing && hasTrueSeeing && inTrueSeeingRange && beliefState !== "unseen") {
+    if (markerCtx.mindBlankProtected) {
+      trueSeeingBlockedByMindBlank = true;
+    } else {
+      beliefState = "disbelieved";
+      trueSeeingPierced = true;
+    }
+  }
+
+  const shadowAnalytics = markerCtx.shadowConfig
+    ? evaluateShadowCast({
+      spellKey: markerCtx.shadowConfig.spellKey,
+      targetWillMod: obsInput.willSaveBonus,
+      casterStatMod: markerCtx.shadowConfig.casterStatMod,
+      spellFocusBonus: markerCtx.shadowConfig.spellFocusBonus,
+      solidShadows: markerCtx.shadowConfig.solidShadows,
+      extraDcBonus: markerCtx.shadowConfig.extraDcBonus,
+      dcOverride: markerCtx.dc,
+      mimickedSpellLevel: markerCtx.shadowConfig.mimickedSpellLevel,
+      metamagicReducer: markerCtx.shadowConfig.metamagicReducer,
+      metamagicRod: markerCtx.shadowConfig.metamagicRod,
+    })
+    : null;
+
+  const realityMultiplier =
+    beliefState === "disbelieved" && markerCtx.shadowConfig
+      ? markerCtx.shadowEffectiveReality
+      : 1.0;
+
+  return Object.freeze({
+    observerId: obsInput.observerId,
+    name: obsInput.name,
+    ownerUserIds,
+    willSaveBonus: Math.trunc(obsInput.willSaveBonus),
+    beliefState,
+    hasTrueSeeing,
+    trueSeeingRangeFt,
+    distanceFt,
+    trueSeeingPierced,
+    trueSeeingBlockedByMindBlank,
+    disbeliefAttempted: beliefState === "disbelieved" || beliefState === "interacted",
+    informedByDisbeliever: Boolean(obsInput.informedByDisbeliever),
+    lastWillRoll: null,
+    opacity: beliefState === "disbelieved" ? DISBELIEVED_OPACITY : BELIEVED_OPACITY,
+    realityMultiplier,
+    realityPercent: Math.round(realityMultiplier * 100),
+    shadowAnalytics,
+  });
+}
+
+function hasActiveEffortlessTrickeryMarker(
+  state: FigmentManagerState,
+  casterId: string,
+): boolean {
+  return Object.values(state.markers).some(
+    (m) =>
+      m.casterId === casterId &&
+      m.status === "active" &&
+      m.concentrationActive &&
+      m.usesEffortlessTrickery,
+  );
+}
+
+/**
+ * Places a new Figment / Illusion / Shadow marker into the state machine.
+ */
+export function placeFigmentMarker(
+  state: FigmentManagerState,
+  input: PlaceFigmentMarkerInput,
+): PlaceFigmentMarkerResult {
+  const inferredKey =
+    input.spellKey && input.spellKey !== "custom"
+      ? input.spellKey
+      : input.spellName
+        ? resolveIllusionSpellKey(input.spellName)
+        : null;
+  const spec = inferredKey ? ILLUSION_MARKER_SPELLS[inferredKey] : null;
+
+  const spellKey: IllusionMarkerSpellKey | "custom" = spec ? spec.key : "custom";
+  const spellName = input.spellName ?? spec?.name ?? "Illusion";
+  const baseSpellLevel = Math.max(0, Math.trunc(input.spellLevel ?? spec?.spellLevel ?? 1));
+  const subschool: IllusionSubschool =
+    input.subschool ?? (input.shadowMagic ? "shadow" : spec?.subschool ?? "figment");
+  const casterLevel = Math.max(1, Math.trunc(input.caster.casterLevel));
+
+  // Collect metamagic applied (including Fleeting Spell & Solid Shadows)
+  const appliedMmSet = new Set<string>(
+    (input.appliedMetamagic ?? []).map(normalizeMetamagicKey).filter((k) => k.length > 0),
+  );
+  if (input.isFleeting) {
+    appliedMmSet.add("fleeting spell");
+  }
+  if (input.shadowMagic?.solidShadows) {
+    appliedMmSet.add("solid shadows");
+  }
+  const appliedMetamagic = [...appliedMmSet];
+
+  const isFleeting = appliedMmSet.has("fleeting spell");
+  const ownedMetamagicFeats = [...(input.caster.feats ?? [])];
+  if (input.caster.hasFleetingSpell) ownedMetamagicFeats.push("Fleeting Spell");
+  if (input.shadowMagic?.solidShadows && !ownedMetamagicFeats.some((f) => normalizeMetamagicKey(f) === "solid shadows")) {
+    // Include owned feats strictly as declared; MetamagicResolver will report if unbacked unless owned/rod.
+  }
+
+  let metamagicResolution: MetamagicResolutionResult | null = null;
+  const metamagicWarnings: string[] = [];
+  if (appliedMetamagic.length > 0) {
+    metamagicResolution = resolveMetamagic({
+      spellName,
+      baseSpellLevel,
+      appliedMetamagic,
+      ownedMetamagicFeats,
+      ownedRods: input.caster.ownedRods,
+    });
+    for (const v of metamagicResolution.violations) {
+      metamagicWarnings.push(v.message);
+    }
+  }
+
+  const effectiveSlotLevel = metamagicResolution
+    ? metamagicResolution.effectiveSlotLevel
+    : baseSpellLevel;
+  const dcSpellLevel = metamagicResolution
+    ? metamagicResolution.effectiveDcSpellLevel
+    : baseSpellLevel;
+
+  // Shadow magic configuration wired directly to module/engine/shadow-disbelief.ts
+  let shadowMeta: FigmentMarker["shadowMagic"] = null;
+  let computedDc: number;
+  if (input.shadowMagic) {
+    const sm = input.shadowMagic;
+    const solid = Boolean(sm.solidShadows);
+    const effReality = effectiveRealityFraction(sm.spellKey, solid);
+    const baseReality = effectiveRealityFraction(sm.spellKey, false);
+    const shadowDc = computeShadowDC({
+      spellKey: sm.spellKey,
+      casterStatMod: sm.casterStatMod ?? input.caster.castingAbilityMod,
+      spellFocusBonus: sm.spellFocusBonus ?? 0,
+      extraDcBonus: sm.extraDcBonus ?? input.extraDcBonus ?? 0,
+      dcOverride: input.dc ?? sm.dcOverride,
+    });
+    computedDc = shadowDc;
+    shadowMeta = Object.freeze({
+      spellKey: sm.spellKey,
+      solidShadows: solid,
+      baseReality,
+      effectiveReality: effReality,
+      effectiveRealityPercent: Math.round(effReality * 100),
+      disbeliefDc: shadowDc,
+    });
+  } else {
+    computedDc =
+      input.dc !== undefined
+        ? Math.trunc(input.dc)
+        : 10 + dcSpellLevel + Math.trunc(input.caster.castingAbilityMod) + Math.trunc(input.extraDcBonus ?? 0);
+  }
+
+  const requiresConcentration =
+    input.requiresConcentration !== undefined
+      ? input.requiresConcentration
+      : spec
+        ? spec.requiresConcentration
+        : false;
+
+  // Effortless Trickery (Gnome feat): 1 active illusion spell maintained as a swift action
+  const qualifiesForEffortless =
+    requiresConcentration &&
+    casterHasEffortlessTrickery(input.caster) &&
+    !hasActiveEffortlessTrickeryMarker(state, input.caster.id);
+  const actionCost: ConcentrationActionCost = qualifiesForEffortless ? "swift" : "standard";
+
+  // Base duration & Fleeting Spell 50% halving
+  let baseDurationRounds: number | null = null;
+  if (input.baseDurationRounds !== undefined) {
+    baseDurationRounds = Math.max(0, Math.trunc(input.baseDurationRounds));
+  } else if (spec && !spec.requiresConcentration && spec.roundsPerCasterLevel > 0) {
+    baseDurationRounds = spec.roundsPerCasterLevel * casterLevel;
+  } else if (spec && spec.durationKind === "concentration-plus-hours-per-level") {
+    baseDurationRounds = spec.roundsPerCasterLevel * casterLevel;
+  }
+
+  const effectiveDurationRounds =
+    baseDurationRounds !== null
+      ? isFleeting
+        ? Math.floor(baseDurationRounds * 0.5)
+        : baseDurationRounds
+      : null;
+
+  // Linger rounds: base spell linger (halved if Fleeting) + Extended Illusions bonus (when concentration)
+  const rawBaseLinger =
+    input.baseLingerRounds !== undefined
+      ? Math.max(0, Math.trunc(input.baseLingerRounds))
+      : spec
+        ? spec.durationKind === "concentration-plus-hours-per-level"
+          ? spec.roundsPerCasterLevel * casterLevel
+          : spec.baseLingerRounds
+        : 0;
+  const effectiveBaseLinger = isFleeting ? Math.floor(rawBaseLinger * 0.5) : rawBaseLinger;
+  const extendedIllusionsBonusRounds = computeExtendedIllusionsBonus(
+    input.caster,
+    requiresConcentration,
+  );
+  const lingerRounds = requiresConcentration
+    ? effectiveBaseLinger + extendedIllusionsBonusRounds
+    : 0;
+  const extendedIllusionsPermanentEligible =
+    requiresConcentration &&
+    casterHasExtendedIllusions(input.caster) &&
+    (input.caster.wizardLevel ?? 0) >= 20;
+
+  const canSwiftDismiss = isFleeting;
+  const dismissActionCost: DismissActionCost = canSwiftDismiss
+    ? "swift"
+    : spec?.dismissibleByDefault || requiresConcentration
+      ? "standard"
+      : "none";
+
+  const mindBlankProtected = Boolean(input.mindBlankProtected);
+  const autoEvalTrueSeeing = input.autoEvaluateTrueSeeing ?? true;
+  const observerRecords: Record<string, ObserverBeliefRecord> = {};
+  for (const obs of input.observers ?? []) {
+    observerRecords[obs.observerId] = buildObserverRecord(
+      obs,
+      {
+        dc: computedDc,
+        mindBlankProtected,
+        shadowConfig: input.shadowMagic ?? null,
+        shadowEffectiveReality: shadowMeta?.effectiveReality ?? 1.0,
+      },
+      autoEvalTrueSeeing,
+    );
+  }
+
+  const markerCount = Object.keys(state.markers).length;
+  const id =
+    input.id ??
+    `figment:${spellKey}:${input.caster.id}:${markerCount + 1}`;
+  const spellUuid =
+    input.spellUuid ?? `Compendium.pf1.spells.Item.${spellKey}`;
+
+  const marker: FigmentMarker = Object.freeze({
+    id,
+    spellKey,
+    spellUuid,
+    spellName,
+    spellLevel: baseSpellLevel,
+    effectiveSlotLevel,
+    subschool,
+    casterId: input.caster.id,
+    casterName: input.caster.name,
+    casterUserId: input.caster.userId ?? null,
+    casterLevel,
+    dc: computedDc,
+    status: "active",
+    mindBlankProtected,
+    isFleeting,
+    canSwiftDismiss,
+    dismissActionCost,
+    requiresConcentration,
+    concentrationActive: requiresConcentration,
+    actionCost,
+    usesEffortlessTrickery: qualifiesForEffortless,
+    maintainedThisRound: requiresConcentration,
+    roundsMaintained: requiresConcentration ? 1 : 0,
+    baseDurationRounds,
+    effectiveDurationRounds,
+    remainingDurationRounds: requiresConcentration ? null : effectiveDurationRounds,
+    awaitingTrigger: spec?.durationKind === "triggered-rounds-per-level",
+    durationHalvedByFleeting: isFleeting && (baseDurationRounds !== null || rawBaseLinger > 0),
+    lingerRounds,
+    extendedIllusionsBonusRounds,
+    extendedIllusionsPermanentEligible,
+    lingerRemainingRounds: 0,
+    linkedEffectIds: Object.freeze([...(input.linkedEffectIds ?? [])]),
+    shadowMagic: shadowMeta,
+    metamagicResolution,
+    observers: Object.freeze(observerRecords),
+    checkEnricherCommand: `@Check[will;dc=${computedDc};traits=illusion,disbelief]`,
+    originalBookVerified: false,
+  });
+
+  const nextState: FigmentManagerState = Object.freeze({
+    ...state,
+    markers: Object.freeze({
+      ...state.markers,
+      [marker.id]: marker,
+    }),
+  });
+
+  return {
+    state: nextState,
+    marker,
+    metamagicWarnings,
+  };
+}
+
+// ============================================================================
+// Per-Observer Belief, Canvas Opacity & True Seeing vs Mind Blank
+// ============================================================================
+
+/**
+ * Returns the canvas opacity for a single observer token (`0.3` ONLY if disbelieved, else `1.0`).
+ */
+export function getObserverOpacity(
+  marker: FigmentMarker,
+  observerId: string,
+): number {
+  const obs = marker.observers[observerId];
+  if (!obs) return BELIEVED_OPACITY;
+  return obs.beliefState === "disbelieved" ? DISBELIEVED_OPACITY : BELIEVED_OPACITY;
+}
+
+/**
+ * Returns the canvas opacity rendered for a specific Foundry user.
+ *
+ * Strictly enforces: `0.3` ghosted ONLY for owners of disbelieving observers;
+ * `1.0` solid for believers, allies who have not disbelieved, and observers
+ * whose state is `unseen` / `believes` / `interacted`.
+ */
+export function getUserCanvasOpacity(
+  marker: FigmentMarker,
+  userId: string,
+  options?: {
+    readonly isGm?: boolean;
+    readonly controlledObserverIds?: readonly string[];
+  },
+): number {
+  if (options?.isGm) {
+    // GMs see full marker visibility on the canvas (never hidden/ghosted out of sight).
+    return BELIEVED_OPACITY;
+  }
+  const allOwned = Object.values(marker.observers).filter((obs) =>
+    obs.ownerUserIds.includes(userId),
+  );
+  if (allOwned.length === 0) {
+    return BELIEVED_OPACITY;
+  }
+
+  const controlled = options?.controlledObserverIds;
+  const relevant =
+    controlled && controlled.length > 0
+      ? allOwned.filter((obs) => controlled.includes(obs.observerId))
+      : allOwned;
+
+  if (relevant.length === 0) {
+    return BELIEVED_OPACITY;
+  }
+
+  // Ghost to 0.3 ONLY when every relevant observer owned by this user has disbelieved.
+  const allDisbelieved = relevant.every((obs) => obs.beliefState === "disbelieved");
+  return allDisbelieved ? DISBELIEVED_OPACITY : BELIEVED_OPACITY;
+}
+
+export interface ObserverSightEvaluation {
+  readonly observerId: string;
+  readonly hasTrueSeeing: boolean;
+  readonly inTrueSeeingRange: boolean;
+  readonly mindBlankProtected: boolean;
+  readonly trueSeeingPierces: boolean;
+  readonly trueSeeingBlockedByMindBlank: boolean;
+  readonly expectedDisbeliefProbability: number;
+  readonly shadowEffectiveReality: number;
+  readonly effectiveOpacity: number;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Read-only evaluation of how an observer perceives a placed illusion marker,
+ * integrating `True Seeing` range (120 ft), `Mind Blank` protection, and
+ * `module/engine/shadow-disbelief.ts` probabilities and reality scaling.
+ */
+export function evaluateObserverSight(
+  marker: FigmentMarker,
+  observerId: string,
+): ObserverSightEvaluation {
+  const obs = marker.observers[observerId];
+  if (!obs) {
+    throw new Error(`Observer "${observerId}" is not registered on marker "${marker.id}".`);
+  }
+
+  const inTrueSeeingRange =
+    obs.distanceFt === null || obs.distanceFt <= obs.trueSeeingRangeFt;
+  const trueSeeingPierces =
+    obs.hasTrueSeeing && inTrueSeeingRange && !marker.mindBlankProtected;
+  const trueSeeingBlockedByMindBlank =
+    obs.hasTrueSeeing && inTrueSeeingRange && marker.mindBlankProtected;
+
+  const expectedDisbeliefProb = trueSeeingPierces
+    ? 1.0
+    : disbeliefProbability(
+      marker.dc,
+      obs.willSaveBonus + (obs.informedByDisbeliever ? INFORMED_DISBELIEF_BONUS : 0),
+    );
+
+  const shadowEffectiveReality = marker.shadowMagic
+    ? effectiveRealityFraction(
+      marker.shadowMagic.spellKey,
+      marker.shadowMagic.solidShadows,
+    )
+    : 1.0;
+
+  return Object.freeze({
+    observerId: obs.observerId,
+    hasTrueSeeing: obs.hasTrueSeeing,
+    inTrueSeeingRange,
+    mindBlankProtected: marker.mindBlankProtected,
+    trueSeeingPierces,
+    trueSeeingBlockedByMindBlank,
+    expectedDisbeliefProbability: expectedDisbeliefProb,
+    shadowEffectiveReality,
+    effectiveOpacity:
+      obs.beliefState === "disbelieved" || trueSeeingPierces
+        ? DISBELIEVED_OPACITY
+        : BELIEVED_OPACITY,
+    originalBookVerified: false,
+  });
+}
+
+/**
+ * Registers or updates an observer on an active marker.
+ */
+export function registerObserverOnMarker(
+  state: FigmentManagerState,
+  markerId: string,
+  observer: IllusionObserverInput,
+  options?: { readonly autoEvaluateTrueSeeing?: boolean },
+): FigmentManagerState {
+  const marker = state.markers[markerId];
+  if (!marker) {
+    throw new Error(`Figment marker "${markerId}" not found.`);
+  }
+
+  const shadowConfig: MarkerShadowConfig | null = marker.shadowMagic
+    ? {
+      spellKey: marker.shadowMagic.spellKey,
+      solidShadows: marker.shadowMagic.solidShadows,
+      dcOverride: marker.dc,
+    }
+    : null;
+
+  const record = buildObserverRecord(
+    observer,
+    {
+      dc: marker.dc,
+      mindBlankProtected: marker.mindBlankProtected,
+      shadowConfig,
+      shadowEffectiveReality: marker.shadowMagic?.effectiveReality ?? 1.0,
+    },
+    options?.autoEvaluateTrueSeeing ?? true,
+  );
+
+  const updatedMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    observers: Object.freeze({
+      ...marker.observers,
+      [record.observerId]: record,
+    }),
+  });
+
+  return Object.freeze({
+    ...state,
+    markers: Object.freeze({
+      ...state.markers,
+      [markerId]: updatedMarker,
+    }),
+  });
+}
+
+/**
+ * Manually sets an observer's belief state (GM Disbelief Tracker state chip click).
+ */
+export function setObserverBeliefState(
+  state: FigmentManagerState,
+  markerId: string,
+  observerId: string,
+  beliefState: IllusionBeliefState,
+): FigmentManagerState {
+  const marker = state.markers[markerId];
+  if (!marker) {
+    throw new Error(`Figment marker "${markerId}" not found.`);
+  }
+  const existing = marker.observers[observerId];
+  if (!existing) {
+    throw new Error(`Observer "${observerId}" not found on marker "${markerId}".`);
+  }
+
+  const realityMultiplier =
+    beliefState === "disbelieved" && marker.shadowMagic
+      ? marker.shadowMagic.effectiveReality
+      : 1.0;
+
+  const updatedObserver: ObserverBeliefRecord = Object.freeze({
+    ...existing,
+    beliefState,
+    opacity: beliefState === "disbelieved" ? DISBELIEVED_OPACITY : BELIEVED_OPACITY,
+    realityMultiplier,
+    realityPercent: Math.round(realityMultiplier * 100),
+  });
+
+  const updatedMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    observers: Object.freeze({
+      ...marker.observers,
+      [observerId]: updatedObserver,
+    }),
+  });
+
+  return Object.freeze({
+    ...state,
+    markers: Object.freeze({
+      ...state.markers,
+      [markerId]: updatedMarker,
+    }),
+  });
+}
+
+export interface ResolveObserverDisbeliefOptions {
+  /** True if another disbelieving ally informed this observer (+4 Will bonus per CRB p. 173). */
+  readonly informedByDisbeliever?: boolean;
+  /** True if incontrovertible proof was presented (automatic disbelief per CRB p. 173). */
+  readonly proofProvided?: boolean;
+  /** Optional pre-rolled d20 natural result for deterministic table play/tests. */
+  readonly preRolled?: number;
+  readonly rng?: SpellRngInput;
+}
+
+export interface ObserverDisbeliefResult {
+  readonly state: FigmentManagerState;
+  readonly marker: FigmentMarker;
+  readonly observer: ObserverBeliefRecord;
+  readonly disbelieved: boolean;
+  readonly method: "true-seeing" | "proof" | "will-save";
+  readonly trueSeeingBlockedByMindBlank: boolean;
+  readonly willRoll: WillSaveRollOutcome | null;
+  readonly opacity: number;
+  readonly realityMultiplier: number;
+  readonly realityPercent: number;
+  readonly shadowAnalytics: ShadowCastResult | null;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Resolves an observer's interaction / Will disbelief attempt against an illusion
+ * or Shadow Magic marker, checking `True Seeing` vs `Mind Blank` first and
+ * wiring residual Shadow reality through `module/engine/shadow-disbelief.ts`.
+ */
+export function resolveObserverDisbelief(
+  state: FigmentManagerState,
+  markerId: string,
+  observerId: string,
+  options: ResolveObserverDisbeliefOptions = {},
+): ObserverDisbeliefResult {
+  const marker = state.markers[markerId];
+  if (!marker) {
+    throw new Error(`Figment marker "${markerId}" not found.`);
+  }
+  const existing = marker.observers[observerId];
+  if (!existing) {
+    throw new Error(`Observer "${observerId}" not found on marker "${markerId}".`);
+  }
+
+  const inTrueSeeingRange =
+    existing.distanceFt === null || existing.distanceFt <= existing.trueSeeingRangeFt;
+  const trueSeeingBlockedByMindBlank =
+    existing.hasTrueSeeing && inTrueSeeingRange && marker.mindBlankProtected;
+  const trueSeeingPierces =
+    existing.hasTrueSeeing && inTrueSeeingRange && !marker.mindBlankProtected;
+
+  const informed = options.informedByDisbeliever ?? existing.informedByDisbeliever;
+  const effectiveWillMod = existing.willSaveBonus + (informed ? INFORMED_DISBELIEF_BONUS : 0);
+
+  let method: ObserverDisbeliefResult["method"];
+  let disbelieved: boolean;
+  let nextBelief: IllusionBeliefState;
+  let willRoll: WillSaveRollOutcome | null = null;
+
+  if (trueSeeingPierces) {
+    method = "true-seeing";
+    disbelieved = true;
+    nextBelief = "disbelieved";
+  } else if (options.proofProvided) {
+    method = "proof";
+    disbelieved = true;
+    nextBelief = "disbelieved";
+  } else {
+    method = "will-save";
+    const rng = normalizeRng(options.rng);
+    willRoll = rollWillSave(marker.dc, effectiveWillMod, rng, options.preRolled);
+    disbelieved = willRoll.passed;
+    nextBelief = disbelieved ? "disbelieved" : "interacted";
+  }
+
+  const shadowAnalytics = marker.shadowMagic
+    ? evaluateShadowCast({
+      spellKey: marker.shadowMagic.spellKey,
+      targetWillMod: effectiveWillMod,
+      solidShadows: marker.shadowMagic.solidShadows,
+      dcOverride: marker.dc,
+    })
+    : null;
+
+  const realityMultiplier =
+    disbelieved && marker.shadowMagic
+      ? effectiveRealityFraction(
+        marker.shadowMagic.spellKey,
+        marker.shadowMagic.solidShadows,
+      )
+      : 1.0;
+  const realityPercent = Math.round(realityMultiplier * 100);
+  const opacity = disbelieved ? DISBELIEVED_OPACITY : BELIEVED_OPACITY;
+
+  const updatedObserver: ObserverBeliefRecord = Object.freeze({
+    ...existing,
+    beliefState: nextBelief,
+    trueSeeingPierced: trueSeeingPierces,
+    trueSeeingBlockedByMindBlank,
+    disbeliefAttempted: true,
+    informedByDisbeliever: informed,
+    lastWillRoll: willRoll,
+    opacity,
+    realityMultiplier,
+    realityPercent,
+    shadowAnalytics,
+  });
+
+  const updatedMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    observers: Object.freeze({
+      ...marker.observers,
+      [observerId]: updatedObserver,
+    }),
+  });
+
+  const nextState: FigmentManagerState = Object.freeze({
+    ...state,
+    markers: Object.freeze({
+      ...state.markers,
+      [markerId]: updatedMarker,
+    }),
+  });
+
+  return {
+    state: nextState,
+    marker: updatedMarker,
+    observer: updatedObserver,
+    disbelieved,
+    method,
+    trueSeeingBlockedByMindBlank,
+    willRoll,
+    opacity,
+    realityMultiplier,
+    realityPercent,
+    shadowAnalytics,
+    originalBookVerified: false,
+  };
+}
+
+/**
+ * Batch-rolls Will disbelief checks for multiple selected observers from the GM Disbelief Tracker.
+ */
+export function batchResolveObserverDisbelief(
+  state: FigmentManagerState,
+  markerId: string,
+  observerIds: readonly string[],
+  options: Omit<ResolveObserverDisbeliefOptions, "preRolled"> = {},
+): {
+  readonly state: FigmentManagerState;
+  readonly results: readonly ObserverDisbeliefResult[];
+} {
+  let currentState = state;
+  const results: ObserverDisbeliefResult[] = [];
+  for (const observerId of observerIds) {
+    const res = resolveObserverDisbelief(currentState, markerId, observerId, options);
+    currentState = res.state;
+    results.push(res);
+  }
+  return { state: currentState, results };
+}
+
+// ============================================================================
+// Concentration Maintenance, Extended Illusions Linger & Injury Prompts
+// ============================================================================
+
+export interface MaintainConcentrationResult {
+  readonly state: FigmentManagerState;
+  readonly marker: FigmentMarker;
+  readonly maintained: boolean;
+  readonly actionCost: ConcentrationActionCost;
+  readonly usesEffortlessTrickery: boolean;
+  readonly reason: string | null;
+}
+
+/**
+ * Maintains concentration on an active illusion marker for the current round,
+ * consuming a swift action with `Effortless Trickery` or a standard action by default.
+ */
+export function maintainConcentration(
+  state: FigmentManagerState,
+  markerId: string,
+): MaintainConcentrationResult {
+  const marker = state.markers[markerId];
+  if (!marker) {
+    throw new Error(`Figment marker "${markerId}" not found.`);
+  }
+  if (marker.status !== "active" || !marker.concentrationActive) {
+    return {
+      state,
+      marker,
+      maintained: false,
+      actionCost: marker.actionCost,
+      usesEffortlessTrickery: marker.usesEffortlessTrickery,
+      reason: "Marker is not actively sustained by concentration.",
+    };
+  }
+
+  const updatedMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    maintainedThisRound: true,
+    roundsMaintained: marker.roundsMaintained + 1,
+  });
+
+  return {
+    state: Object.freeze({
+      ...state,
+      markers: Object.freeze({
+        ...state.markers,
+        [markerId]: updatedMarker,
+      }),
+    }),
+    marker: updatedMarker,
+    maintained: true,
+    actionCost: updatedMarker.actionCost,
+    usesEffortlessTrickery: updatedMarker.usesEffortlessTrickery,
+    reason: null,
+  };
+}
+
+/**
+ * Explicitly ceases concentration on a marker (entering linger if `lingerRounds > 0`,
+ * or expiring immediately if `lingerRounds === 0`).
+ */
+export function stopConcentration(
+  state: FigmentManagerState,
+  markerId: string,
+): {
+  readonly state: FigmentManagerState;
+  readonly marker: FigmentMarker;
+  readonly enteredLinger: boolean;
+  readonly lingerRemainingRounds: number;
+  readonly expired: boolean;
+  readonly removedEffectIds: readonly string[];
+} {
+  const marker = state.markers[markerId];
+  if (!marker) {
+    throw new Error(`Figment marker "${markerId}" not found.`);
+  }
+  if (marker.status !== "active" || !marker.concentrationActive) {
+    return {
+      state,
+      marker,
+      enteredLinger: marker.status === "lingering",
+      lingerRemainingRounds: marker.lingerRemainingRounds,
+      expired: marker.status === "expired",
+      removedEffectIds: [],
+    };
+  }
+
+  if (marker.lingerRounds > 0) {
+    const lingeringMarker: FigmentMarker = Object.freeze({
+      ...marker,
+      status: "lingering",
+      concentrationActive: false,
+      maintainedThisRound: false,
+      lingerRemainingRounds: marker.lingerRounds,
+    });
+    return {
+      state: Object.freeze({
+        ...state,
+        markers: Object.freeze({
+          ...state.markers,
+          [markerId]: lingeringMarker,
+        }),
+      }),
+      marker: lingeringMarker,
+      enteredLinger: true,
+      lingerRemainingRounds: lingeringMarker.lingerRemainingRounds,
+      expired: false,
+      removedEffectIds: [],
+    };
+  }
+
+  const expiredMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    status: "expired",
+    concentrationActive: false,
+    maintainedThisRound: false,
+    lingerRemainingRounds: 0,
+  });
+  return {
+    state: Object.freeze({
+      ...state,
+      markers: Object.freeze({
+        ...state.markers,
+        [markerId]: expiredMarker,
+      }),
+    }),
+    marker: expiredMarker,
+    enteredLinger: false,
+    lingerRemainingRounds: 0,
+    expired: true,
+    removedEffectIds: expiredMarker.linkedEffectIds,
+  };
+}
+
+export interface AdvanceRoundResult {
+  readonly state: FigmentManagerState;
+  readonly round: number;
+  readonly enteredLingerMarkerIds: readonly string[];
+  readonly expiredMarkerIds: readonly string[];
+  readonly removedEffectIds: readonly string[];
+}
+
+/**
+ * Triggers an armed `Programmed Image` marker so its 1 round/level countdown begins (CRB p. 326).
+ */
+export function triggerProgrammedImage(
+  state: FigmentManagerState,
+  markerId: string,
+): { readonly state: FigmentManagerState; readonly marker: FigmentMarker; readonly triggered: boolean } {
+  const marker = state.markers[markerId];
+  if (!marker) {
+    throw new Error(`Figment marker "${markerId}" not found.`);
+  }
+  if (!marker.awaitingTrigger || marker.status !== "active") {
+    return { state, marker, triggered: false };
+  }
+  const updatedMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    awaitingTrigger: false,
+  });
+  return {
+    state: Object.freeze({
+      ...state,
+      markers: Object.freeze({
+        ...state.markers,
+        [markerId]: updatedMarker,
+      }),
+    }),
+    marker: updatedMarker,
+    triggered: true,
+  };
+}
+
+/**
+ * Advances combat by 1 round:
+ * - Unmaintained concentration markers stop concentrating (entering linger or expiring).
+ * - Maintained concentration markers reset `maintainedThisRound = false` for the new round.
+ * - Lingering markers decrement `lingerRemainingRounds` and expire cleanly at 0.
+ * - Fixed-duration non-concentration markers decrement `remainingDurationRounds`.
+ */
+export function advanceCreativeMagicRound(state: FigmentManagerState): AdvanceRoundResult {
+  const nextRound = state.round + 1;
+  const nextMarkers: Record<string, FigmentMarker> = {};
+  const enteredLingerMarkerIds: string[] = [];
+  const expiredMarkerIds: string[] = [];
+  const removedEffectIds: string[] = [];
+
+  for (const [id, marker] of Object.entries(state.markers)) {
+    if (marker.status === "dismissed" || marker.status === "expired" || marker.status === "consumed-shadow-gambit") {
+      nextMarkers[id] = marker;
+      continue;
+    }
+
+    if (marker.status === "lingering") {
+      const remaining = Math.max(0, marker.lingerRemainingRounds - 1);
+      if (remaining === 0) {
+        nextMarkers[id] = Object.freeze({
+          ...marker,
+          status: "expired",
+          lingerRemainingRounds: 0,
+        });
+        expiredMarkerIds.push(id);
+        removedEffectIds.push(...marker.linkedEffectIds);
+      } else {
+        nextMarkers[id] = Object.freeze({
+          ...marker,
+          lingerRemainingRounds: remaining,
+        });
+      }
+      continue;
+    }
+
+    // status === "active"
+    if (marker.concentrationActive) {
+      if (!marker.maintainedThisRound) {
+        if (marker.lingerRounds > 0) {
+          nextMarkers[id] = Object.freeze({
+            ...marker,
+            status: "lingering",
+            concentrationActive: false,
+            maintainedThisRound: false,
+            lingerRemainingRounds: marker.lingerRounds,
+          });
+          enteredLingerMarkerIds.push(id);
+        } else {
+          nextMarkers[id] = Object.freeze({
+            ...marker,
+            status: "expired",
+            concentrationActive: false,
+            maintainedThisRound: false,
+            lingerRemainingRounds: 0,
+          });
+          expiredMarkerIds.push(id);
+          removedEffectIds.push(...marker.linkedEffectIds);
+        }
+      } else {
+        nextMarkers[id] = Object.freeze({
+          ...marker,
+          maintainedThisRound: false,
+        });
+      }
+      continue;
+    }
+
+    // Active non-concentration marker with fixed remaining rounds (Programmed Image waits until triggered)
+    if (marker.awaitingTrigger) {
+      nextMarkers[id] = marker;
+      continue;
+    }
+
+    if (marker.remainingDurationRounds !== null) {
+      const remaining = Math.max(0, marker.remainingDurationRounds - 1);
+      if (remaining === 0) {
+        nextMarkers[id] = Object.freeze({
+          ...marker,
+          status: "expired",
+          remainingDurationRounds: 0,
+        });
+        expiredMarkerIds.push(id);
+        removedEffectIds.push(...marker.linkedEffectIds);
+      } else {
+        nextMarkers[id] = Object.freeze({
+          ...marker,
+          remainingDurationRounds: remaining,
+        });
+      }
+      continue;
+    }
+
+    nextMarkers[id] = marker;
+  }
+
+  return {
+    state: Object.freeze({
+      ...state,
+      round: nextRound,
+      markers: Object.freeze(nextMarkers),
+    }),
+    round: nextRound,
+    enteredLingerMarkerIds,
+    expiredMarkerIds,
+    removedEffectIds,
+  };
+}
+
+export interface ConcentrationDamagePrompt {
+  readonly markerId: string;
+  readonly casterId: string;
+  readonly spellName: string;
+  readonly spellLevel: number;
+  readonly damageTaken: number;
+  readonly continuousDamage: boolean;
+  readonly dcResult: ConcentrationDCResult;
+  readonly dc: number;
+  readonly formula: string;
+  readonly enricherCommand: string;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Automatically generates exact PF1e `10 + damage + SL` (or `10 + floor(damage/2) + SL`
+ * for continuous damage) Concentration prompts whenever a concentrating caster takes damage.
+ * Lingering or non-concentration markers never generate false prompts.
+ */
+export function generateConcentrationPromptsOnDamage(
+  state: FigmentManagerState,
+  casterId: string,
+  damageTaken: number,
+  options?: { readonly continuousDamage?: boolean },
+): readonly ConcentrationDamagePrompt[] {
+  const dmg = Math.max(0, Math.trunc(damageTaken));
+  if (dmg <= 0) {
+    return Object.freeze([]);
+  }
+  const continuous = Boolean(options?.continuousDamage);
+  const prompts: ConcentrationDamagePrompt[] = [];
+
+  for (const marker of Object.values(state.markers)) {
+    if (
+      marker.casterId !== casterId ||
+      marker.status !== "active" ||
+      !marker.concentrationActive
+    ) {
+      continue;
+    }
+    const dcResult = computeConcentrationDC({
+      situation: continuous ? "continuous-damage" : "injury",
+      spellLevel: marker.spellLevel,
+      damageTaken: dmg,
+    });
+    prompts.push(
+      Object.freeze({
+        markerId: marker.id,
+        casterId: marker.casterId,
+        spellName: marker.spellName,
+        spellLevel: marker.spellLevel,
+        damageTaken: dmg,
+        continuousDamage: continuous,
+        dcResult,
+        dc: dcResult.dc,
+        formula: dcResult.formula,
+        enricherCommand: `@Check[concentration;dc=${dcResult.dc};spellLevel=${marker.spellLevel}]`,
+        originalBookVerified: false,
+      }),
+    );
+  }
+
+  return Object.freeze(prompts);
+}
+
+/**
+ * Resolves a Concentration check on an actively concentrated marker; if failed,
+ * breaks concentration (transitioning to linger if `lingerRounds > 0` or expiring).
+ */
+export function resolveMarkerInjuryConcentration(
+  state: FigmentManagerState,
+  input: {
+    readonly markerId: string;
+    readonly caster: CreativeCasterProfile;
+    readonly damageTaken: number;
+    readonly continuousDamage?: boolean;
+    readonly preRolled?: number;
+    readonly rng?: SpellRngInput;
+  },
+): {
+  readonly state: FigmentManagerState;
+  readonly check: ConcentrationCheckResult;
+  readonly marker: FigmentMarker;
+  readonly concentrationBroken: boolean;
+  readonly enteredLinger: boolean;
+} {
+  const marker = state.markers[input.markerId];
+  if (!marker) {
+    throw new Error(`Figment marker "${input.markerId}" not found.`);
+  }
+  const check = resolveConcentrationCheck({
+    situation: input.continuousDamage ? "continuous-damage" : "injury",
+    spellLevel: marker.spellLevel,
+    damageTaken: input.damageTaken,
+    casterLevel: input.caster.casterLevel,
+    castingAbilityMod: input.caster.castingAbilityMod,
+    bonus: input.caster.concentrationBonus ?? 0,
+    preRolled: input.preRolled,
+    rng: input.rng,
+  });
+
+  if (check.passed) {
+    return {
+      state,
+      check,
+      marker,
+      concentrationBroken: false,
+      enteredLinger: false,
+    };
+  }
+
+  const stopped = stopConcentration(state, input.markerId);
+  return {
+    state: stopped.state,
+    check,
+    marker: stopped.marker,
+    concentrationBroken: true,
+    enteredLinger: stopped.enteredLinger,
+  };
+}
+
+// ============================================================================
+// Fleeting Spell One-Click Swift Dismiss (Zero Linger)
+// ============================================================================
+
+export interface DismissMarkerResult {
+  readonly ok: boolean;
+  readonly state: FigmentManagerState;
+  readonly marker: FigmentMarker | null;
+  readonly actionCostUsed: DismissActionCost;
+  readonly lingerTriggered: false;
+  readonly lingerRemainingRounds: 0;
+  readonly removedMarkerId: string | null;
+  readonly removedEffectIds: readonly string[];
+  readonly error: string | null;
+}
+
+/**
+ * Dismisses a placed illusion marker and collects all linked effects for 1-click removal.
+ * Explicitly NEVER triggers `Extended Illusions` or base spell linger (`lingerRemainingRounds === 0`).
+ * Passing `swift: true` enforces `Fleeting Spell` (`canSwiftDismiss === true`).
+ */
+export function dismissFigmentMarker(
+  state: FigmentManagerState,
+  markerId: string,
+  options?: { readonly swift?: boolean },
+): DismissMarkerResult {
+  const marker = state.markers[markerId];
+  if (!marker) {
+    return {
+      ok: false,
+      state,
+      marker: null,
+      actionCostUsed: "none",
+      lingerTriggered: false,
+      lingerRemainingRounds: 0,
+      removedMarkerId: null,
+      removedEffectIds: [],
+      error: `Figment marker "${markerId}" not found.`,
+    };
+  }
+  if (marker.status !== "active" && marker.status !== "lingering") {
+    return {
+      ok: false,
+      state,
+      marker,
+      actionCostUsed: "none",
+      lingerTriggered: false,
+      lingerRemainingRounds: 0,
+      removedMarkerId: null,
+      removedEffectIds: [],
+      error: `Figment marker "${markerId}" is already ${marker.status}.`,
+    };
+  }
+
+  const wantsSwift = Boolean(options?.swift);
+  if (wantsSwift && !marker.canSwiftDismiss) {
+    return {
+      ok: false,
+      state,
+      marker,
+      actionCostUsed: "none",
+      lingerTriggered: false,
+      lingerRemainingRounds: 0,
+      removedMarkerId: null,
+      removedEffectIds: [],
+      error: "Swift dismiss requires Fleeting Spell metamagic.",
+    };
+  }
+
+  const actionCostUsed: DismissActionCost = marker.canSwiftDismiss
+    ? "swift"
+    : marker.dismissActionCost === "none"
+      ? "standard"
+      : marker.dismissActionCost;
+
+  const dismissedMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    status: "dismissed",
+    concentrationActive: false,
+    maintainedThisRound: false,
+    lingerRemainingRounds: 0,
+    remainingDurationRounds: 0,
+  });
+
+  const nextState: FigmentManagerState = Object.freeze({
+    ...state,
+    markers: Object.freeze({
+      ...state.markers,
+      [markerId]: dismissedMarker,
+    }),
+  });
+
+  return {
+    ok: true,
+    state: nextState,
+    marker: dismissedMarker,
+    actionCostUsed,
+    lingerTriggered: false,
+    lingerRemainingRounds: 0,
+    removedMarkerId: markerId,
+    removedEffectIds: dismissedMarker.linkedEffectIds,
+    error: null,
+  };
+}
+
+// ============================================================================
+// Shadow Gambit Snap Attack (Inner Sea Magic)
+// ============================================================================
+
+export function canUseShadowGambit(
+  caster: CreativeCasterProfile,
+  marker: FigmentMarker,
+): { readonly eligible: boolean; readonly reason: string | null } {
+  if (!casterHasShadowGambit(caster)) {
+    return { eligible: false, reason: "Caster does not own the Shadow Gambit feat." };
+  }
+  if (marker.casterId !== caster.id) {
+    return { eligible: false, reason: "Shadow Gambit can only snap a figment created by the caster." };
+  }
+  if (marker.subschool !== "figment") {
+    return {
+      eligible: false,
+      reason: `Shadow Gambit requires a figment illusion (got subschool "${marker.subschool}").`,
+    };
+  }
+  if (marker.status !== "active" && marker.status !== "lingering") {
+    return { eligible: false, reason: `Figment marker is no longer active (${marker.status}).` };
+  }
+  return { eligible: true, reason: null };
+}
+
+export interface ShadowGambitInput {
+  readonly markerId: string;
+  readonly caster: CreativeCasterProfile;
+  readonly energyType: ShadowGambitEnergyType;
+  readonly target: {
+    readonly id: string;
+    readonly name: string;
+    readonly willSaveBonus: number;
+    readonly defenses?: TargetDefenseProfile;
+  };
+  /** Optional pre-rolled d6 damage dice (length must match spellLevel if provided). */
+  readonly preRolledDamageDice?: readonly number[];
+  /** Optional pre-rolled d20 Will disbelief save. */
+  readonly preRolledWillSave?: number;
+  readonly rng?: SpellRngInput;
+}
+
+export interface ShadowGambitResult {
+  readonly ok: boolean;
+  readonly state: FigmentManagerState;
+  readonly marker: FigmentMarker | null;
+  readonly error: string | null;
+  readonly energyType: ShadowGambitEnergyType;
+  readonly diceFormula: string;
+  readonly rolledDice: readonly number[];
+  readonly rawDamage: number;
+  readonly alreadyDisbelieved: boolean;
+  readonly willSave: WillSaveRollOutcome | null;
+  readonly disbelieved: boolean;
+  readonly damageResolution: DamageResolutionResult | null;
+  readonly finalHpDamage: number;
+  readonly figmentConsumed: boolean;
+  readonly removedMarkerId: string | null;
+  readonly removedEffectIds: readonly string[];
+  readonly citation: RuleCitation;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Resolves a `Shadow Gambit` snap attack against a target:
+ * - Gated strictly on owning the `Shadow Gambit` feat AND owning an active figment.
+ * - Rolls `1d6 * spellLevel` of the chosen energy type (`acid | cold | electricity | fire`).
+ * - Resolves Will disbelief save (0 damage on disbelief per feat RAW).
+ * - Consumes and removes the figment atomically in all resolved outcomes.
+ */
+export function resolveShadowGambit(
+  state: FigmentManagerState,
+  input: ShadowGambitInput,
+): ShadowGambitResult {
+  const citation = createRuleCitation("Inner Sea Magic", { page: 15 });
+  const marker = state.markers[input.markerId];
+  if (!marker) {
+    return {
+      ok: false,
+      state,
+      marker: null,
+      error: `Figment marker "${input.markerId}" not found.`,
+      energyType: input.energyType,
+      diceFormula: "0d6",
+      rolledDice: [],
+      rawDamage: 0,
+      alreadyDisbelieved: false,
+      willSave: null,
+      disbelieved: false,
+      damageResolution: null,
+      finalHpDamage: 0,
+      figmentConsumed: false,
+      removedMarkerId: null,
+      removedEffectIds: [],
+      citation,
+      originalBookVerified: false,
+    };
+  }
+
+  const gate = canUseShadowGambit(input.caster, marker);
+  if (!gate.eligible) {
+    return {
+      ok: false,
+      state,
+      marker,
+      error: gate.reason,
+      energyType: input.energyType,
+      diceFormula: `${marker.spellLevel}d6`,
+      rolledDice: [],
+      rawDamage: 0,
+      alreadyDisbelieved: false,
+      willSave: null,
+      disbelieved: false,
+      damageResolution: null,
+      finalHpDamage: 0,
+      figmentConsumed: false,
+      removedMarkerId: null,
+      removedEffectIds: [],
+      citation,
+      originalBookVerified: false,
+    };
+  }
+
+  if (!SHADOW_GAMBIT_ENERGY_TYPES.includes(input.energyType)) {
+    return {
+      ok: false,
+      state,
+      marker,
+      error: `Invalid Shadow Gambit energy type "${String(input.energyType)}".`,
+      energyType: input.energyType,
+      diceFormula: `${marker.spellLevel}d6`,
+      rolledDice: [],
+      rawDamage: 0,
+      alreadyDisbelieved: false,
+      willSave: null,
+      disbelieved: false,
+      damageResolution: null,
+      finalHpDamage: 0,
+      figmentConsumed: false,
+      removedMarkerId: null,
+      removedEffectIds: [],
+      citation,
+      originalBookVerified: false,
+    };
+  }
+
+  const rng = normalizeRng(input.rng);
+  const diceCount = Math.max(1, marker.spellLevel);
+  const rolledDice: number[] = [];
+  for (let i = 0; i < diceCount; i += 1) {
+    const pre = input.preRolledDamageDice?.[i];
+    rolledDice.push(pre !== undefined ? Math.trunc(pre) : rng.rollDie(6));
+  }
+  const rawDamage = rolledDice.reduce((acc, d) => acc + d, 0);
+
+  // Check if observer already disbelieved this figment
+  const existingObserver = marker.observers[input.target.id];
+  const alreadyDisbelieved = existingObserver?.beliefState === "disbelieved";
+
+  let willSave: WillSaveRollOutcome | null = null;
+  let disbelieved: boolean;
+  if (alreadyDisbelieved) {
+    disbelieved = true;
+  } else {
+    const effectiveWill =
+      input.target.willSaveBonus +
+      (existingObserver?.informedByDisbeliever ? INFORMED_DISBELIEF_BONUS : 0);
+    willSave = rollWillSave(marker.dc, effectiveWill, rng, input.preRolledWillSave);
+    disbelieved = willSave.passed;
+  }
+
+  let damageResolution: DamageResolutionResult | null = null;
+  let finalHpDamage = 0;
+
+  if (!disbelieved) {
+    damageResolution = resolveDamage(
+      {
+        parts: [{ amount: rawDamage, damageType: input.energyType }],
+        isSpellOrSupernatural: true,
+        isMagical: true,
+      },
+      input.target.defenses ?? {},
+    );
+    finalHpDamage = damageResolution.finalHpDamage;
+  }
+
+  // Consume and remove the figment atomically!
+  const consumedMarker: FigmentMarker = Object.freeze({
+    ...marker,
+    status: "consumed-shadow-gambit",
+    concentrationActive: false,
+    maintainedThisRound: false,
+    lingerRemainingRounds: 0,
+    remainingDurationRounds: 0,
+  });
+
+  const nextState: FigmentManagerState = Object.freeze({
+    ...state,
+    markers: Object.freeze({
+      ...state.markers,
+      [marker.id]: consumedMarker,
+    }),
+  });
+
+  return {
+    ok: true,
+    state: nextState,
+    marker: consumedMarker,
+    error: null,
+    energyType: input.energyType,
+    diceFormula: `${diceCount}d6`,
+    rolledDice: Object.freeze(rolledDice),
+    rawDamage,
+    alreadyDisbelieved,
+    willSave,
+    disbelieved,
+    damageResolution,
+    finalHpDamage,
+    figmentConsumed: true,
+    removedMarkerId: marker.id,
+    removedEffectIds: consumedMarker.linkedEffectIds,
+    citation,
+    originalBookVerified: false,
+  };
+}
+
+// ============================================================================
+// Conceal Spell / Cunning Caster Secret Opposed Checks (GM-Only Payload)
+// ============================================================================
+
+export type ConcealSpellVariant = "conceal-spell" | "cunning-caster";
+
+export interface SkillRollDetail {
+  readonly skill: "bluff" | "sleight-of-hand" | "perception" | "sense-motive" | "spellcraft";
+  readonly natural: number;
+  readonly bonus: number;
+  readonly total: number;
+}
+
+export interface ConcealObserverInput {
+  readonly observerId: string;
+  readonly name: string;
+  readonly perceptionBonus: number;
+  readonly senseMotiveBonus: number;
+  /** Omit or pass null if observer is untrained in Spellcraft. */
+  readonly spellcraftBonus?: number | null;
+  readonly preRolled?: {
+    readonly perception?: number;
+    readonly senseMotive?: number;
+    readonly spellcraft?: number;
+  };
+}
+
+export interface ConcealSpellInput {
+  readonly variant?: ConcealSpellVariant;
+  readonly spellName: string;
+  readonly spellLevel: number;
+  readonly caster: {
+    readonly id: string;
+    readonly name: string;
+    readonly bluffBonus: number;
+    readonly sleightOfHandBonus: number;
+    /** Optional Cunning Caster component penalty (e.g. -4 per verbal/somatic/material). */
+    readonly cunningCasterPenalty?: number;
+  };
+  readonly observers: readonly ConcealObserverInput[];
+  /** When false, observer rolls stay pending for 1-click GM triggers on the opposed card. */
+  readonly rollObserversImmediately?: boolean;
+  readonly preRolledCaster?: {
+    readonly bluff?: number;
+    readonly sleightOfHand?: number;
+  };
+  readonly rng?: SpellRngInput;
+}
+
+export interface ConcealObserverResolution {
+  readonly observerId: string;
+  readonly name: string;
+  readonly rolled: boolean;
+  readonly perception: (SkillRollDetail & { readonly beatSleightOfHand: boolean }) | null;
+  readonly senseMotive: (SkillRollDetail & { readonly beatBluff: boolean }) | null;
+  readonly spellcraft:
+    | (SkillRollDetail & {
+      readonly beatConcealment: boolean;
+      readonly identifiedSpell: boolean;
+      readonly identifyDc: number;
+    })
+    | null;
+  readonly detectedCasting: boolean;
+  readonly identifiedSpell: boolean;
+  readonly pendingCheckButtons: readonly {
+    readonly skill: "perception" | "sense-motive" | "spellcraft";
+    readonly label: string;
+    readonly dc: number;
+  }[];
+}
+
+export interface ConcealSpellResolution {
+  readonly gmOnly: true;
+  readonly whisperToGmOnly: true;
+  readonly variant: ConcealSpellVariant;
+  readonly spellName: string;
+  readonly spellLevel: number;
+  readonly casterId: string;
+  readonly casterName: string;
+  readonly secretCasterRolls: {
+    readonly bluff: SkillRollDetail;
+    readonly sleightOfHand: SkillRollDetail;
+    readonly highestConcealDc: number;
+  };
+  readonly observers: readonly ConcealObserverResolution[];
+  readonly anyObserverDetected: boolean;
+  readonly citation: RuleCitation;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Rolls caster's `Bluff` + `Sleight of Hand` secretly and resolves (or stages)
+ * per-observer Perception / Sense Motive / Spellcraft opposed checks.
+ */
+export function resolveConcealSpellCheck(input: ConcealSpellInput): ConcealSpellResolution {
+  const variant: ConcealSpellVariant = input.variant ?? "conceal-spell";
+  const rng = normalizeRng(input.rng);
+  const spellLevel = Math.max(0, Math.trunc(input.spellLevel));
+  const cunningPenalty =
+    variant === "cunning-caster" ? Math.trunc(input.caster.cunningCasterPenalty ?? 0) : 0;
+
+  const bluffNat = input.preRolledCaster?.bluff ?? rng.rollDie(20);
+  const bluffBonus = Math.trunc(input.caster.bluffBonus) + cunningPenalty;
+  const bluffRoll: SkillRollDetail = Object.freeze({
+    skill: "bluff",
+    natural: Math.trunc(bluffNat),
+    bonus: bluffBonus,
+    total: Math.trunc(bluffNat) + bluffBonus,
+  });
+
+  const sleightNat = input.preRolledCaster?.sleightOfHand ?? rng.rollDie(20);
+  const sleightBonus = Math.trunc(input.caster.sleightOfHandBonus);
+  const sleightRoll: SkillRollDetail = Object.freeze({
+    skill: "sleight-of-hand",
+    natural: Math.trunc(sleightNat),
+    bonus: sleightBonus,
+    total: Math.trunc(sleightNat) + sleightBonus,
+  });
+
+  const highestConcealDc = Math.max(bluffRoll.total, sleightRoll.total);
+  const identifyDc = 15 + spellLevel;
+  const rollNow = input.rollObserversImmediately ?? true;
+
+  const observerResults: ConcealObserverResolution[] = [];
+
+  for (const obs of input.observers) {
+    const pendingButtons: {
+      readonly skill: "perception" | "sense-motive" | "spellcraft";
+      readonly label: string;
+      readonly dc: number;
+    }[] = [
+      { skill: "perception", label: `Perception (vs ${sleightRoll.total})`, dc: sleightRoll.total },
+      { skill: "sense-motive", label: `Sense Motive (vs ${bluffRoll.total})`, dc: bluffRoll.total },
+    ];
+    if (obs.spellcraftBonus !== undefined && obs.spellcraftBonus !== null) {
+      pendingButtons.push({
+        skill: "spellcraft",
+        label: `Spellcraft (vs ${highestConcealDc})`,
+        dc: highestConcealDc,
+      });
+    }
+
+    if (!rollNow) {
+      observerResults.push(
+        Object.freeze({
+          observerId: obs.observerId,
+          name: obs.name,
+          rolled: false,
+          perception: null,
+          senseMotive: null,
+          spellcraft: null,
+          detectedCasting: false,
+          identifiedSpell: false,
+          pendingCheckButtons: Object.freeze(pendingButtons),
+        }),
+      );
+      continue;
+    }
+
+    const perNat = obs.preRolled?.perception ?? rng.rollDie(20);
+    const perBonus = Math.trunc(obs.perceptionBonus);
+    const perTotal = Math.trunc(perNat) + perBonus;
+    const beatSleightOfHand = perTotal >= sleightRoll.total;
+
+    const smNat = obs.preRolled?.senseMotive ?? rng.rollDie(20);
+    const smBonus = Math.trunc(obs.senseMotiveBonus);
+    const smTotal = Math.trunc(smNat) + smBonus;
+    const beatBluff = smTotal >= bluffRoll.total;
+
+    let spellcraftRes: ConcealObserverResolution["spellcraft"] = null;
+    if (obs.spellcraftBonus !== undefined && obs.spellcraftBonus !== null) {
+      const scNat = obs.preRolled?.spellcraft ?? rng.rollDie(20);
+      const scBonus = Math.trunc(obs.spellcraftBonus);
+      const scTotal = Math.trunc(scNat) + scBonus;
+      const beatConcealment = scTotal >= highestConcealDc;
+      const detectedPre = beatSleightOfHand || beatBluff || beatConcealment;
+      const identifiedSpell = detectedPre && scTotal >= identifyDc;
+      spellcraftRes = Object.freeze({
+        skill: "spellcraft" as const,
+        natural: Math.trunc(scNat),
+        bonus: scBonus,
+        total: scTotal,
+        beatConcealment,
+        identifiedSpell,
+        identifyDc,
+      });
+    }
+
+    const detectedCasting =
+      beatSleightOfHand || beatBluff || Boolean(spellcraftRes?.beatConcealment);
+    const identifiedSpell = Boolean(spellcraftRes?.identifiedSpell);
+
+    observerResults.push(
+      Object.freeze({
+        observerId: obs.observerId,
+        name: obs.name,
+        rolled: true,
+        perception: Object.freeze({
+          skill: "perception" as const,
+          natural: Math.trunc(perNat),
+          bonus: perBonus,
+          total: perTotal,
+          beatSleightOfHand,
+        }),
+        senseMotive: Object.freeze({
+          skill: "sense-motive" as const,
+          natural: Math.trunc(smNat),
+          bonus: smBonus,
+          total: smTotal,
+          beatBluff,
+        }),
+        spellcraft: spellcraftRes,
+        detectedCasting,
+        identifiedSpell,
+        pendingCheckButtons: Object.freeze(pendingButtons),
+      }),
+    );
+  }
+
+  return Object.freeze({
+    gmOnly: true,
+    whisperToGmOnly: true,
+    variant,
+    spellName: input.spellName,
+    spellLevel,
+    casterId: input.caster.id,
+    casterName: input.caster.name,
+    secretCasterRolls: Object.freeze({
+      bluff: bluffRoll,
+      sleightOfHand: sleightRoll,
+      highestConcealDc,
+    }),
+    observers: Object.freeze(observerResults),
+    anyObserverDetected: observerResults.some((o) => o.detectedCasting),
+    citation:
+      variant === "cunning-caster"
+        ? createRuleCitation("Heroes of the Streets", { page: 22 })
+        : createRuleCitation("Ultimate Intrigue", { page: 80 }),
+    originalBookVerified: false,
+  });
+}
+
+export interface ConcealSpellCardPayload {
+  readonly visible: boolean;
+  readonly gmOnly: true;
+  readonly variant: ConcealSpellVariant;
+  readonly spellName: string | null;
+  readonly casterName: string | null;
+  readonly casterRolls: ConcealSpellResolution["secretCasterRolls"] | null;
+  readonly observers: readonly ConcealObserverResolution[];
+  readonly anyObserverDetected: boolean | null;
+}
+
+/**
+ * Builds the opposed chat-card payload for `Conceal Spell` / `Cunning Caster`.
+ * Strictly enforces GM-only secrecy: non-GM viewers NEVER receive caster Bluff
+ * or Sleight of Hand rolls, DCs, concealed spell identity, or NPC observer rolls.
+ */
+export function buildConcealSpellCardPayload(
+  resolution: ConcealSpellResolution,
+  options: { readonly viewer: "gm" | "player" },
+): ConcealSpellCardPayload {
+  if (options.viewer !== "gm") {
+    return Object.freeze({
+      visible: false,
+      gmOnly: true,
+      variant: resolution.variant,
+      spellName: null,
+      casterName: null,
+      casterRolls: null,
+      observers: Object.freeze([]),
+      anyObserverDetected: null,
+    });
+  }
+
+  return Object.freeze({
+    visible: true,
+    gmOnly: true,
+    variant: resolution.variant,
+    spellName: resolution.spellName,
+    casterName: resolution.casterName,
+    casterRolls: resolution.secretCasterRolls,
+    observers: resolution.observers,
+    anyObserverDetected: resolution.anyObserverDetected,
+  });
+}
+
+// ============================================================================
+// Contingency Trigger Watcher (CRB p. 259)
+// ============================================================================
+
+/**
+ * Exact PF1e RAW maximum companion spell level for `Contingency` (CRB p. 259):
+ * `min(6, floor(CL / 3))`.
+ */
+export function computeContingencyMaxSpellLevel(casterLevel: number): number {
+  const cl = Math.max(0, Math.trunc(casterLevel));
+  return Math.min(CONTINGENCY_MAX_SPELL_LEVEL_CAP, Math.floor(cl / 3));
+}
+
+export interface ContingencyValidationResult {
+  readonly legal: boolean;
+  readonly maxAllowedSpellLevel: number;
+  readonly violations: readonly string[];
+}
+
+export function validateContingencyLegality(input: {
+  readonly casterLevel: number;
+  readonly companionSpellLevel: number;
+  readonly triggerCondition: string;
+  readonly affectsCasterPerson?: boolean;
+}): ContingencyValidationResult {
+  const maxAllowedSpellLevel = computeContingencyMaxSpellLevel(input.casterLevel);
+  const violations: string[] = [];
+  const compLvl = Math.trunc(input.companionSpellLevel);
+
+  if (compLvl < 0) {
+    violations.push(`Companion spell level (${compLvl}) cannot be negative.`);
+  }
+  if (compLvl > maxAllowedSpellLevel) {
+    violations.push(
+      `Companion spell level ${compLvl} exceeds Contingency cap of ${maxAllowedSpellLevel} at CL ${Math.trunc(input.casterLevel)} (min(6, floor(CL / 3)); CRB p. 259).`,
+    );
+  }
+  if (input.affectsCasterPerson === false) {
+    violations.push("Contingency companion spell must affect the caster's person (CRB p. 259).");
+  }
+  if (input.triggerCondition.trim().length === 0) {
+    violations.push("Contingency requires a non-empty plain-text trigger condition.");
+  }
+
+  return Object.freeze({
+    legal: violations.length === 0,
+    maxAllowedSpellLevel,
+    violations: Object.freeze(violations),
+  });
+}
+
+export interface RegisterContingencyInput {
+  readonly id?: string;
+  readonly caster: Pick<CreativeCasterProfile, "id" | "name" | "casterLevel">;
+  readonly companionSpellUuid: string;
+  readonly companionSpellName: string;
+  readonly companionSpellLevel: number;
+  readonly triggerCondition: string;
+  readonly affectsCasterPerson?: boolean;
+}
+
+export interface RegisterContingencyResult {
+  readonly ok: boolean;
+  readonly state: FigmentManagerState;
+  readonly contingency: ContingencyRecord | null;
+  readonly replacedContingencyId: string | null;
+  readonly maxAllowedSpellLevel: number;
+  readonly violations: readonly string[];
+}
+
+/**
+ * Registers a `Contingency` trigger watcher for a caster, enforcing CRB p. 259
+ * level cap `min(6, floor(CL / 3))` and replacing any prior active Contingency.
+ */
+export function registerContingency(
+  state: FigmentManagerState,
+  input: RegisterContingencyInput,
+): RegisterContingencyResult {
+  const check = validateContingencyLegality({
+    casterLevel: input.caster.casterLevel,
+    companionSpellLevel: input.companionSpellLevel,
+    triggerCondition: input.triggerCondition,
+    affectsCasterPerson: input.affectsCasterPerson,
+  });
+
+  if (!check.legal) {
+    return {
+      ok: false,
+      state,
+      contingency: null,
+      replacedContingencyId: null,
+      maxAllowedSpellLevel: check.maxAllowedSpellLevel,
+      violations: check.violations,
+    };
+  }
+
+  // CRB p. 259: Max 1 active Contingency per caster; a second dispels the first.
+  let replacedContingencyId: string | null = null;
+  const nextContingencies: Record<string, ContingencyRecord> = {};
+  for (const [cid, existing] of Object.entries(state.contingencies)) {
+    if (existing.casterId === input.caster.id && existing.status === "armed") {
+      replacedContingencyId = cid;
+      nextContingencies[cid] = Object.freeze({
+        ...existing,
+        status: "dispelled",
+      });
+    } else {
+      nextContingencies[cid] = existing;
+    }
+  }
+
+  const id =
+    input.id ??
+    `contingency:${input.caster.id}:${Object.keys(state.contingencies).length + 1}`;
+  const casterLevel = Math.max(1, Math.trunc(input.caster.casterLevel));
+
+  const record: ContingencyRecord = Object.freeze({
+    id,
+    casterId: input.caster.id,
+    casterName: input.caster.name,
+    casterLevel,
+    maxAllowedSpellLevel: check.maxAllowedSpellLevel,
+    companionSpellUuid: input.companionSpellUuid,
+    companionSpellName: input.companionSpellName,
+    companionSpellLevel: Math.trunc(input.companionSpellLevel),
+    triggerCondition: input.triggerCondition.trim(),
+    durationDays: casterLevel,
+    status: "armed",
+    slotAlreadyPaidAtCast: true,
+    citation: createRuleCitation("CRB", { page: 259 }),
+    originalBookVerified: false,
+  });
+
+  nextContingencies[record.id] = record;
+
+  return {
+    ok: true,
+    state: Object.freeze({
+      ...state,
+      contingencies: Object.freeze(nextContingencies),
+    }),
+    contingency: record,
+    replacedContingencyId,
+    maxAllowedSpellLevel: check.maxAllowedSpellLevel,
+    violations: Object.freeze([]),
+  };
+}
+
+export interface FireContingencyResult {
+  readonly ok: boolean;
+  readonly fired: boolean;
+  readonly state: FigmentManagerState;
+  readonly contingency: ContingencyRecord | null;
+  readonly companionSpellUuid: string | null;
+  readonly companionSpellName: string | null;
+  readonly companionSpellLevel: number | null;
+  readonly triggerCondition: string | null;
+  /** Always false: both Contingency and the companion spell slots were paid at cast time (CRB p. 259). */
+  readonly consumesAdditionalDailySlot: false;
+  readonly dailySlotDelta: 0;
+  readonly actionCost: "none";
+  readonly error: string | null;
+}
+
+/**
+ * Fires an armed `Contingency` in 1 click, discharging the stored companion spell
+ * instantaneously without spending an additional daily spell slot.
+ */
+export function fireContingency(
+  state: FigmentManagerState,
+  contingencyId: string,
+): FireContingencyResult {
+  const existing = state.contingencies[contingencyId];
+  if (!existing) {
+    return {
+      ok: false,
+      fired: false,
+      state,
+      contingency: null,
+      companionSpellUuid: null,
+      companionSpellName: null,
+      companionSpellLevel: null,
+      triggerCondition: null,
+      consumesAdditionalDailySlot: false,
+      dailySlotDelta: 0,
+      actionCost: "none",
+      error: `Contingency "${contingencyId}" not found.`,
+    };
+  }
+  if (existing.status !== "armed") {
+    return {
+      ok: false,
+      fired: false,
+      state,
+      contingency: existing,
+      companionSpellUuid: existing.companionSpellUuid,
+      companionSpellName: existing.companionSpellName,
+      companionSpellLevel: existing.companionSpellLevel,
+      triggerCondition: existing.triggerCondition,
+      consumesAdditionalDailySlot: false,
+      dailySlotDelta: 0,
+      actionCost: "none",
+      error: `Contingency "${contingencyId}" is already ${existing.status}.`,
+    };
+  }
+
+  const firedRecord: ContingencyRecord = Object.freeze({
+    ...existing,
+    status: "fired",
+  });
+
+  const nextState: FigmentManagerState = Object.freeze({
+    ...state,
+    contingencies: Object.freeze({
+      ...state.contingencies,
+      [contingencyId]: firedRecord,
+    }),
+  });
+
+  return {
+    ok: true,
+    fired: true,
+    state: nextState,
+    contingency: firedRecord,
+    companionSpellUuid: firedRecord.companionSpellUuid,
+    companionSpellName: firedRecord.companionSpellName,
+    companionSpellLevel: firedRecord.companionSpellLevel,
+    triggerCondition: firedRecord.triggerCondition,
+    consumesAdditionalDailySlot: false,
+    dailySlotDelta: 0,
+    actionCost: "none",
+    error: null,
+  };
+}
+
+// ============================================================================
+// Query Helpers & Stateful OO Facade
+// ============================================================================
+
+export function getActiveMarkersForCaster(
+  state: FigmentManagerState,
+  casterId: string,
+): readonly FigmentMarker[] {
+  return Object.freeze(
+    Object.values(state.markers).filter(
+      (m) => m.casterId === casterId && (m.status === "active" || m.status === "lingering"),
+    ),
+  );
+}
+
+export function getArmedContingencyForCaster(
+  state: FigmentManagerState,
+  casterId: string,
+): ContingencyRecord | null {
+  return (
+    Object.values(state.contingencies).find(
+      (c) => c.casterId === casterId && c.status === "armed",
+    ) ?? null
+  );
+}
+
+/**
+ * OO facade wrapping the immutable PF1e Creative Magic state machine.
+ */
+export class FigmentManager {
+  private _state: FigmentManagerState;
+
+  constructor(initialState?: FigmentManagerState) {
+    this._state = initialState ?? createFigmentManagerState(1);
+  }
+
+  get state(): FigmentManagerState {
+    return this._state;
+  }
+
+  placeMarker(input: PlaceFigmentMarkerInput): PlaceFigmentMarkerResult {
+    const res = placeFigmentMarker(this._state, input);
+    this._state = res.state;
+    return res;
+  }
+
+  registerObserver(
+    markerId: string,
+    observer: IllusionObserverInput,
+    options?: { readonly autoEvaluateTrueSeeing?: boolean },
+  ): FigmentManagerState {
+    this._state = registerObserverOnMarker(this._state, markerId, observer, options);
+    return this._state;
+  }
+
+  setObserverBelief(
+    markerId: string,
+    observerId: string,
+    beliefState: IllusionBeliefState,
+  ): FigmentManagerState {
+    this._state = setObserverBeliefState(this._state, markerId, observerId, beliefState);
+    return this._state;
+  }
+
+  resolveDisbelief(
+    markerId: string,
+    observerId: string,
+    options?: ResolveObserverDisbeliefOptions,
+  ): ObserverDisbeliefResult {
+    const res = resolveObserverDisbelief(this._state, markerId, observerId, options);
+    this._state = res.state;
+    return res;
+  }
+
+  maintain(markerId: string): MaintainConcentrationResult {
+    const res = maintainConcentration(this._state, markerId);
+    this._state = res.state;
+    return res;
+  }
+
+  stopConcentration(markerId: string) {
+    const res = stopConcentration(this._state, markerId);
+    this._state = res.state;
+    return res;
+  }
+
+  advanceRound(): AdvanceRoundResult {
+    const res = advanceCreativeMagicRound(this._state);
+    this._state = res.state;
+    return res;
+  }
+
+  onCasterDamage(
+    casterId: string,
+    damageTaken: number,
+    options?: { readonly continuousDamage?: boolean },
+  ): readonly ConcentrationDamagePrompt[] {
+    return generateConcentrationPromptsOnDamage(this._state, casterId, damageTaken, options);
+  }
+
+  dismiss(markerId: string, options?: { readonly swift?: boolean }): DismissMarkerResult {
+    const res = dismissFigmentMarker(this._state, markerId, options);
+    this._state = res.state;
+    return res;
+  }
+
+  shadowGambit(input: ShadowGambitInput): ShadowGambitResult {
+    const res = resolveShadowGambit(this._state, input);
+    this._state = res.state;
+    return res;
+  }
+
+  registerContingency(input: RegisterContingencyInput): RegisterContingencyResult {
+    const res = registerContingency(this._state, input);
+    this._state = res.state;
+    return res;
+  }
+
+  fireContingency(contingencyId: string): FireContingencyResult {
+    const res = fireContingency(this._state, contingencyId);
+    this._state = res.state;
+    return res;
+  }
+}
