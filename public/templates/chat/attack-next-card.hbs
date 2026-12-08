@@ -1,0 +1,216 @@
+{{!--
+  PF1e-Next Target-Aware Attack & Damage Chat Card (Phase 1-3)
+  Progressive Disclosure & Zero Clutter:
+  - Default view shows crisp outcome pills, final damage headline, and 1-click Apply actions.
+  - All roll, modifier, DR, Resistance, Vulnerability, and pool math stays collapsed inside
+    a single quiet <details> chevron.
+  - Strictly respects GM Privacy Mode (`showDefenseDetails === false` hides NPC AC/DR/ER math).
+--}}
+<article
+  class="pf1-next-card"
+  data-target-token-id="{{#if targetTokenId}}{{targetTokenId}}{{/if}}"
+  data-privacy-mode="{{#if gmPrivacyMode}}true{{else}}false{{/if}}"
+>
+  <header class="pf1-next-card__header">
+    {{#if attackerImg}}
+      <img class="pf1-next-card__avatar" src="{{attackerImg}}" alt="{{#if attackerName}}{{attackerName}}{{else}}{{actionName}}{{/if}}" width="32" height="32">
+    {{/if}}
+    <div class="pf1-next-card__title-group">
+      <h3 class="pf1-next-card__title">{{actionName}}</h3>
+      {{#if hasTarget}}
+        <p class="pf1-next-card__subtitle">
+          {{#if attackerName}}<span>{{attackerName}}</span><span class="pf1-next-card__sep" aria-hidden="true">→</span>{{/if}}
+          <span class="pf1-next-card__target">{{targetName}}</span>
+        </p>
+      {{else if attackerName}}
+        <p class="pf1-next-card__subtitle">{{attackerName}}</p>
+      {{/if}}
+    </div>
+  </header>
+
+  <section class="pf1-next-card__outcomes" aria-label="Attack outcomes">
+    {{#each attacks}}
+      <div class="pf1-next-card__row" data-attack-index="{{this.index}}" data-status="{{this.statusKey}}">
+        <div class="pf1-next-card__row-main">
+          <span class="pf1-next-card__attack-label">{{this.label}}</span>
+          <span class="pf1-next-card__badge pf1-next-card__badge--{{this.statusKey}}">
+            {{#if (eq this.statusKey "untargeted")}}
+              {{this.statusBadge}} {{this.rollText}}
+            {{else}}
+              {{this.statusBadge}}
+            {{/if}}
+          </span>
+        </div>
+
+        {{#if this.hasDamage}}
+          <div class="pf1-next-card__damage-row">
+            <span class="pf1-next-card__damage-headline">{{this.damageHeadline}}</span>
+            {{#if this.canApply}}
+              <div class="pf1-next-card__actions">
+                <button
+                  type="button"
+                  class="pf1-next-card__btn pf1-next-card__btn--apply"
+                  data-action="applyDamageNext"
+                  data-attack-index="{{this.index}}"
+                  data-target-id="{{../targetTokenId}}"
+                  data-value="{{this.finalDamage}}"
+                  data-ratio="1"
+                >Apply</button>
+                <button
+                  type="button"
+                  class="pf1-next-card__btn pf1-next-card__btn--subtle"
+                  data-action="applyDamageNext"
+                  data-attack-index="{{this.index}}"
+                  data-target-id="{{../targetTokenId}}"
+                  data-value="{{this.halfDamage}}"
+                  data-ratio="0.5"
+                  aria-label="Apply half damage"
+                >½</button>
+              </div>
+            {{/if}}
+          </div>
+        {{/if}}
+
+        {{#if this.critPreviewText}}
+          <p class="pf1-next-card__crit-preview">{{this.critPreviewText}}</p>
+        {{/if}}
+      </div>
+    {{/each}}
+  </section>
+
+  {{#if isClustered}}
+    {{#with clusteredSummary}}
+      <section class="pf1-next-card__clustered" aria-label="Clustered Shots total damage">
+        <div class="pf1-next-card__damage-row">
+          <div class="pf1-next-card__clustered-copy">
+            <span class="pf1-next-card__damage-headline">{{this.headline}}</span>
+            <span class="pf1-next-card__clustered-meta">Clustered Shots ({{this.arrowCount}} hits)</span>
+          </div>
+          {{#if this.canApply}}
+            <div class="pf1-next-card__actions">
+              <button
+                type="button"
+                class="pf1-next-card__btn pf1-next-card__btn--apply"
+                data-action="applyDamageNext"
+                data-clustered="true"
+                data-target-id="{{../targetTokenId}}"
+                data-value="{{this.finalDamage}}"
+                data-ratio="1"
+              >Apply</button>
+              <button
+                type="button"
+                class="pf1-next-card__btn pf1-next-card__btn--subtle"
+                data-action="applyDamageNext"
+                data-clustered="true"
+                data-target-id="{{../targetTokenId}}"
+                data-value="{{this.halfDamage}}"
+                data-ratio="0.5"
+                aria-label="Apply half damage"
+              >½</button>
+            </div>
+          {{/if}}
+        </div>
+      </section>
+    {{/with}}
+  {{/if}}
+
+  {{#if conditions.length}}
+    <section class="pf1-next-card__conditions" aria-label="On-hit conditions">
+      {{#each conditions}}
+        <button
+          type="button"
+          class="pf1-next-card__btn pf1-next-card__btn--condition"
+          data-action="applyConditionNext"
+          data-condition-id="{{this.conditionId}}"
+          data-target-id="{{../targetTokenId}}"
+          {{#if this.duration}}data-duration="{{this.duration}}"{{/if}}
+        >
+          Apply {{this.label}}{{#if this.saveLabel}} ({{this.saveLabel}}){{/if}}
+        </button>
+      {{/each}}
+    </section>
+  {{/if}}
+
+  {{#if details.hasContent}}
+    <details class="pf1-next-card__details">
+      <summary class="pf1-next-card__summary">
+        <span class="pf1-next-card__chevron" aria-hidden="true"></span>
+        <span>Details</span>
+      </summary>
+
+      <div class="pf1-next-card__details-body">
+        {{#if details.attackRollLines.length}}
+          <div class="pf1-next-card__audit-group">
+            <h4 class="pf1-next-card__audit-heading">Attack Rolls</h4>
+            <ul class="pf1-next-card__audit-list">
+              {{#each details.attackRollLines}}
+                <li class="pf1-next-card__audit-item">{{this}}</li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        {{#if details.damagePartLines.length}}
+          <div class="pf1-next-card__audit-group">
+            <h4 class="pf1-next-card__audit-heading">Damage Breakdown</h4>
+            <ul class="pf1-next-card__audit-list">
+              {{#each details.damagePartLines}}
+                <li class="pf1-next-card__audit-part">
+                  <span class="pf1-next-card__part-label">
+                    {{this.label}}
+                    <span class="pf1-next-card__part-meta">({{this.rollSummary}}, {{this.damageType}})</span>
+                  </span>
+                  <span class="pf1-next-card__part-value">{{this.amountText}}</span>
+                </li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        {{#if showDefenseDetails}}
+          {{#if details.defenseMathLines.length}}
+            <div class="pf1-next-card__audit-group">
+              <h4 class="pf1-next-card__audit-heading">Target Defenses</h4>
+              <ul class="pf1-next-card__audit-list">
+                {{#each details.defenseMathLines}}
+                  <li class="pf1-next-card__audit-item">{{this}}</li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/if}}
+
+          {{#if details.poolUpdateLines.length}}
+            <div class="pf1-next-card__audit-group">
+              <h4 class="pf1-next-card__audit-heading">Absorption Pools</h4>
+              <ul class="pf1-next-card__audit-list">
+                {{#each details.poolUpdateLines}}
+                  <li class="pf1-next-card__audit-item">{{this}}</li>
+                {{/each}}
+              </ul>
+            </div>
+          {{/if}}
+        {{else if details.qualitativeLines.length}}
+          <div class="pf1-next-card__audit-group">
+            <h4 class="pf1-next-card__audit-heading">Observations</h4>
+            <ul class="pf1-next-card__audit-list">
+              {{#each details.qualitativeLines}}
+                <li class="pf1-next-card__audit-item">{{this}}</li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+
+        {{#if details.shadowedLines.length}}
+          <div class="pf1-next-card__audit-group">
+            <h4 class="pf1-next-card__audit-heading">Shadowed Modifiers</h4>
+            <ul class="pf1-next-card__audit-list">
+              {{#each details.shadowedLines}}
+                <li class="pf1-next-card__audit-item pf1-next-card__audit-item--muted">{{this}}</li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/if}}
+      </div>
+    </details>
+  {{/if}}
+</article>

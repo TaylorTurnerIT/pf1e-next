@@ -1,0 +1,1847 @@
+/**
+ * Pure-TypeScript Stage-5 Target-Aware Action Resolver (Phase 1-3).
+ *
+ * Zero Foundry VTT globals — supports deterministic injectable RNG for 100% reproducible
+ * unit and E2E tests.
+ *
+ * Enforced PF1e RAW combat rules (original_book_verified: false):
+ * - Natural 1 auto-miss, Natural 20 auto-hit, comparison vs AC / Touch AC / Flat-Footed AC / CMD.
+ * - Concealment (20% / 50%) miss chance with melee `Blind-Fight` single reroll (CRB pp. 118, 185).
+ * - Exact `Mirror Image` resolution (random figment vs real target on hit; miss by <= 5 pops a
+ *   figment; Natural 1 does not trigger near-miss pop; disabled if target invisible or attacker blind).
+ * - Automatic Critical Threat & Confirmation roll respecting Crit Immunity and Fortification
+ *   (25% / 50% / 75% / 100% negating both critical bonus and Sneak Attack precision damage).
+ * - Manyshot dual-arrow first attack (crit + precision on Arrow 1 only; Arrow 2 weapon + elemental).
+ * - `Clustered Shots` (UC p. 91) full-attack physical damage aggregation before applying DR once.
+ * - Graceful zero-target fallback for theater-of-the-mind tables.
+ * - Strict GM Privacy Mode redaction so player views never leak NPC AC, DR, ER, or Hardness numbers.
+ */
+
+import {
+  resolveBonusLedger,
+  type BonusLedgerEntry,
+  type BonusResolution,
+} from "../engine/bonus-ledger";
+import {
+  createRollContext,
+  evaluatePredicate,
+  mergeRollContexts,
+} from "../engine/predicate-evaluator";
+import {
+  computeEffectiveBypassTraits,
+  type PoolUpdate,
+  type TargetDefenseProfile,
+} from "../engine/resistance-dr";
+import type {
+  PredicateStatement,
+  RollContext,
+  SaveKey,
+  ShadowedModifierDiagnostic,
+} from "../engine/types";
+import {
+  applyPoolUpdatesToDefense,
+  createDefaultRng,
+  createSeededRng,
+  createSequenceRng,
+  formatDamageHeadline,
+  resolveClusteredDamagePipeline,
+  resolveDamagePipeline,
+  type ClusteredHitDamageInput,
+  type CombatRng,
+  type DamageApplicationResult,
+  type DamageInstanceSpec,
+  type PredicatedDamageModifier,
+} from "./damage-pipeline";
+import type { ActionResolutionOutcome, WeaponGrip } from "./index";
+
+export { createDefaultRng, createSeededRng, createSequenceRng, type CombatRng };
+
+/* -------------------------------------------------------------------------- */
+/*  Action Resolver Input & Output Types                                      */
+/* -------------------------------------------------------------------------- */
+
+export type AttackKind = "melee" | "ranged" | "melee-touch" | "ranged-touch" | "maneuver";
+export type TargetDefenseKind = "ac" | "touch" | "flat-footed" | "cmd";
+
+export type DetailedHitStatus =
+  | "hit"
+  | "critical-hit"
+  | "miss"
+  | "mirror-image-popped"
+  | "concealment-miss"
+  | "untargeted";
+
+export interface PredicatedAttackModifier extends BonusLedgerEntry {
+  readonly predicate?: readonly PredicateStatement[];
+}
+
+export interface ActionConditionSpec {
+  readonly conditionId: string;
+  readonly label?: string;
+  readonly duration?: string;
+  readonly save?: { readonly type: SaveKey; readonly dc: number };
+}
+
+export interface ActionTacticalToggles {
+  readonly powerAttack?: boolean;
+  readonly deadlyAim?: boolean;
+  readonly flanking?: boolean;
+  readonly haste?: boolean;
+  readonly rapidShot?: boolean;
+  readonly manyshot?: boolean;
+  readonly clusteredShots?: boolean;
+  readonly blindFight?: boolean;
+  readonly charge?: boolean;
+  readonly highGround?: boolean;
+  readonly pointBlankShot?: boolean;
+}
+
+export interface AttackSlotSpec {
+  readonly label?: string;
+  /** Iterative step penalty (e.g. `0`, `-5`, `-10`, `-15`). */
+  readonly iterativePenalty?: number;
+  /** Optional per-attack extra modifier (e.g. secondary natural attack `-5`). */
+  readonly extraModifier?: number;
+  readonly isManyshot?: boolean;
+  readonly isHaste?: boolean;
+  readonly isRapidShot?: boolean;
+}
+
+export interface TargetCombatProfile {
+  readonly tokenId: string;
+  readonly name: string;
+  readonly ac: number;
+  readonly touchAc: number;
+  readonly flatFootedAc: number;
+  readonly cmd?: number;
+  readonly flatFootedCmd?: number;
+  readonly isFlatFooted?: boolean;
+  readonly hasUncannyDodge?: boolean;
+  /** Concealment miss chance percentage (e.g. `20` for Blur/Dim Light, `50` for Total/Displacement). */
+  readonly concealmentPercent?: number;
+  /** Invisible targets grant 50% concealment and disable Mirror Image (CRB p. 314). */
+  readonly invisible?: boolean;
+  /** Active Mirror Image figment count (`0..8`). */
+  readonly mirrorImages?: number;
+  /** Fortification percentage (`25`, `50`, `75`, `100`). */
+  readonly fortificationPercent?: number;
+  /** Target DR, Hardness, Energy Resistance, Immunity, Vulnerability, and Incorporeal defenses. */
+  readonly defense?: TargetDefenseProfile;
+  readonly rollOptions?: readonly string[];
+  readonly rollValues?: Readonly<Record<string, number | string>>;
+}
+
+export interface ActionAttackInput {
+  readonly actionName: string;
+  readonly attackerName?: string;
+  readonly attackerImg?: string;
+  readonly attackKind: AttackKind;
+  readonly defenseKind?: TargetDefenseKind;
+  readonly weaponGrip?: WeaponGrip;
+  /** Attacker BAB (used for Power Attack/Deadly Aim scaling and iterative generation). */
+  readonly bab?: number;
+  /** Base attack bonus before Stage-5 tactical toggles and iterative penalties. */
+  readonly baseAttackBonus: number;
+  /** When true (and `attacks` is omitted), auto-generates iteratives + Haste + Rapid Shot + Manyshot. */
+  readonly fullAttack?: boolean;
+  /** Explicit attack slots (overrides automatic iterative generation when provided). */
+  readonly attacks?: readonly AttackSlotSpec[];
+  /** Minimum natural d20 roll that threatens a critical hit (default `20`). */
+  readonly critThreatMin?: number;
+  /** Weapon critical multiplier (default `2`). */
+  readonly critMultiplier?: number;
+  /** Extra flat bonus applied only to critical confirmation rolls (e.g. Critical Focus `+4`). */
+  readonly critConfirmBonus?: number;
+  /** Multi-instance damage components (weapon base, precision/Sneak Attack, elemental/Flaming, crit-burst). */
+  readonly damageInstances: readonly DamageInstanceSpec[];
+  readonly enhancementBonus?: number;
+  readonly traits?: readonly string[];
+  readonly isActualAdamantine?: boolean;
+  readonly isNaturalAttack?: boolean;
+  readonly attackerDrTraits?: readonly string[];
+  readonly isMagical?: boolean;
+  readonly isSpellOrSupernatural?: boolean;
+  readonly ignoresDR?: boolean;
+  readonly ignoresHardness?: boolean;
+  /** True Seeing / Seeking bow bypasses concealment miss chance. */
+  readonly ignoresConcealment?: boolean;
+  /** Shadow Strike / True Seeing allows Sneak Attack through concealment. */
+  readonly canPrecisionThroughConcealment?: boolean;
+  /** True Seeing / Blindsight ignores Mirror Image figments. */
+  readonly ignoresMirrorImage?: boolean;
+  /** Blind attacker suffers 50% concealment and cannot see Mirror Image figments. */
+  readonly attackerBlind?: boolean;
+  readonly toggles?: ActionTacticalToggles;
+  readonly attackModifiers?: readonly PredicatedAttackModifier[];
+  readonly critConfirmModifiers?: readonly PredicatedAttackModifier[];
+  readonly damageModifiers?: readonly PredicatedDamageModifier[];
+  readonly rollContext?: RollContext;
+  readonly rollOptions?: readonly string[];
+  readonly rollValues?: Readonly<Record<string, number | string>>;
+  readonly onHitConditions?: readonly ActionConditionSpec[];
+  readonly onCritConditions?: readonly ActionConditionSpec[];
+  /** Null or omitted triggers graceful zero-target theater-of-the-mind fallback. */
+  readonly target?: TargetCombatProfile | null;
+  /** When true, player-facing views redact exact NPC AC, DR, ER, Hardness, Fortification, and Concealment numbers. */
+  readonly gmPrivacyMode?: boolean;
+  /** Injectable deterministic RNG for reproducible tests. */
+  readonly rng?: CombatRng;
+}
+
+export interface ConcealmentCheckResult {
+  readonly requiredPercent: number;
+  readonly roll: number;
+  readonly blindFightReroll: number | null;
+  readonly missed: boolean;
+}
+
+export interface MirrorImageCheckResult {
+  readonly imagesBefore: number;
+  readonly imagesAfter: number;
+  readonly roll: number | null;
+  readonly dieSides: number | null;
+  readonly popped: boolean;
+  readonly popReason: "hit-figment" | "near-miss" | null;
+}
+
+export interface CritConfirmCheckResult {
+  readonly threatened: boolean;
+  readonly naturalRoll: number | null;
+  readonly confirmBonus: number;
+  readonly total: number | null;
+  readonly confirmed: boolean;
+  readonly blockedReason: "none" | "immune-critical" | "fortification" | "failed-confirm" | "untargeted";
+}
+
+export interface FortificationCheckResult {
+  readonly fortificationPercent: number;
+  readonly roll: number;
+  readonly negated: boolean;
+}
+
+export interface AttackStepResult {
+  readonly index: number;
+  readonly label: string;
+  readonly isManyshot: boolean;
+  readonly arrowCount: number;
+  readonly naturalRoll: number;
+  readonly isNaturalOne: boolean;
+  readonly isNaturalTwenty: boolean;
+  readonly attackBonus: number;
+  readonly iterativePenalty: number;
+  readonly totalAttack: number;
+  readonly defenseKind: TargetDefenseKind | null;
+  readonly targetDefenseValue: number | null;
+  readonly margin: number | null;
+  readonly hitStatus: DetailedHitStatus;
+  readonly concealment: ConcealmentCheckResult | null;
+  readonly mirrorImage: MirrorImageCheckResult | null;
+  readonly critConfirm: CritConfirmCheckResult | null;
+  readonly fortification: FortificationCheckResult | null;
+  /** Per-attack damage (null on miss/image-pop or when aggregated under Clustered Shots). */
+  readonly damage: DamageApplicationResult | null;
+  /** Secondary Manyshot arrow damage when non-clustered Manyshot hits. */
+  readonly manyshotSecondaryDamage: DamageApplicationResult | null;
+  /** Combined final HP damage from this attack (0 if clustered or missed). */
+  readonly finalHpDamage: number;
+  readonly rawRolledDamage: number;
+  /** Untargeted fallback crit damage preview when a threat occurs with no target. */
+  readonly untargetedCritDamage: DamageApplicationResult | null;
+  readonly triggeredConditions: readonly ActionConditionSpec[];
+}
+
+export interface FullAttackResolutionResult {
+  readonly actionName: string;
+  readonly attackerName: string | null;
+  readonly attackerImg: string | null;
+  readonly attackKind: AttackKind;
+  readonly hasTarget: boolean;
+  readonly targetTokenId: string | null;
+  readonly targetName: string | null;
+  readonly isFullAttack: boolean;
+  readonly clusteredShotsApplied: boolean;
+  readonly gmPrivacyMode: boolean;
+  readonly attacks: readonly AttackStepResult[];
+  /** Aggregated Clustered Shots damage result (non-null only when `clusteredShotsApplied` and >= 1 hit). */
+  readonly clusteredDamage: DamageApplicationResult | null;
+  readonly hitCount: number;
+  readonly critCount: number;
+  readonly missCount: number;
+  readonly mirrorImagesPopped: number;
+  readonly finalMirrorImagesRemaining: number;
+  readonly totalRawDamage: number;
+  readonly totalFinalHpDamage: number;
+  readonly cumulativePoolUpdates: readonly PoolUpdate[];
+  readonly finalTargetDefense: TargetDefenseProfile | null;
+  readonly attackLedger: BonusResolution;
+  readonly shadowedModifiers: readonly ShadowedModifierDiagnostic[];
+  readonly triggeredConditions: readonly ActionConditionSpec[];
+}
+
+export interface AttackNextCardRow {
+  readonly index: number;
+  readonly label: string;
+  readonly statusKey: DetailedHitStatus;
+  readonly statusBadge: string;
+  readonly rollText: string;
+  readonly hasDamage: boolean;
+  readonly damageHeadline: string | null;
+  readonly finalDamage: number;
+  readonly rawDamage: number;
+  readonly halfDamage: number;
+  readonly canApply: boolean;
+  readonly critPreviewText: string | null;
+  readonly qualitativeNotes: readonly string[];
+}
+
+export interface AttackNextCardContext {
+  readonly actionName: string;
+  readonly attackerName: string | null;
+  readonly attackerImg: string | null;
+  readonly hasTarget: boolean;
+  readonly targetName: string | null;
+  readonly targetTokenId: string | null;
+  readonly isGM: boolean;
+  readonly gmPrivacyMode: boolean;
+  readonly showDefenseDetails: boolean;
+  readonly isClustered: boolean;
+  readonly attacks: readonly AttackNextCardRow[];
+  readonly clusteredSummary: {
+    readonly headline: string;
+    readonly finalDamage: number;
+    readonly rawDamage: number;
+    readonly halfDamage: number;
+    readonly canApply: boolean;
+    readonly hitCount: number;
+    readonly arrowCount: number;
+    readonly qualitativeNotes: readonly string[];
+  } | null;
+  readonly conditions: readonly {
+    readonly conditionId: string;
+    readonly label: string;
+    readonly duration: string | null;
+    readonly saveLabel: string | null;
+  }[];
+  readonly details: {
+    readonly hasContent: boolean;
+    readonly attackRollLines: readonly string[];
+    readonly defenseMathLines: readonly string[];
+    readonly qualitativeLines: readonly string[];
+    readonly damagePartLines: readonly {
+      readonly label: string;
+      readonly damageType: string;
+      readonly rollSummary: string;
+      readonly amountText: string;
+      readonly tags: readonly string[];
+    }[];
+    readonly poolUpdateLines: readonly string[];
+    readonly shadowedLines: readonly string[];
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Iterative Sequence & Tactical Modifier Synthesis                          */
+/* -------------------------------------------------------------------------- */
+
+function isMeleeKind(kind: AttackKind): boolean {
+  return kind === "melee" || kind === "melee-touch" || kind === "maneuver";
+}
+
+function isRangedKind(kind: AttackKind): boolean {
+  return kind === "ranged" || kind === "ranged-touch";
+}
+
+function resolveDefaultDefenseKind(
+  attackKind: AttackKind,
+  explicitKind?: TargetDefenseKind,
+): TargetDefenseKind {
+  if (explicitKind) {
+    return explicitKind;
+  }
+  if (attackKind === "melee-touch" || attackKind === "ranged-touch") {
+    return "touch";
+  }
+  if (attackKind === "maneuver") {
+    return "cmd";
+  }
+  return "ac";
+}
+
+function resolveTargetDefenseValue(
+  target: TargetCombatProfile,
+  defenseKind: TargetDefenseKind,
+): { readonly value: number; readonly effectiveKind: TargetDefenseKind; readonly label: string } {
+  const flatFootedActive = Boolean(target.isFlatFooted) && !Boolean(target.hasUncannyDodge);
+  switch (defenseKind) {
+    case "touch":
+      return { value: target.touchAc, effectiveKind: "touch", label: "Touch AC" };
+    case "flat-footed":
+      return {
+        value: target.hasUncannyDodge ? target.ac : target.flatFootedAc,
+        effectiveKind: target.hasUncannyDodge ? "ac" : "flat-footed",
+        label: target.hasUncannyDodge ? "AC" : "Flat-Footed AC",
+      };
+    case "cmd": {
+      if (flatFootedActive && target.flatFootedCmd !== undefined) {
+        return { value: target.flatFootedCmd, effectiveKind: "cmd", label: "FF CMD" };
+      }
+      return { value: target.cmd ?? target.ac, effectiveKind: "cmd", label: "CMD" };
+    }
+    case "ac":
+    default:
+      if (flatFootedActive) {
+        return { value: target.flatFootedAc, effectiveKind: "flat-footed", label: "Flat-Footed AC" };
+      }
+      return { value: target.ac, effectiveKind: "ac", label: "AC" };
+  }
+}
+
+/**
+ * Generates PF1e iterative attack slots from BAB and active full-attack toggles
+ * (`haste`, `rapidShot`, `manyshot`).
+ */
+export function buildFullAttackSequence(options: {
+  readonly bab: number;
+  readonly fullAttack: boolean;
+  readonly attackKind: AttackKind;
+  readonly toggles?: ActionTacticalToggles;
+}): readonly AttackSlotSpec[] {
+  const toggles = options.toggles ?? {};
+  const isRanged = isRangedKind(options.attackKind);
+
+  if (!options.fullAttack) {
+    return [{ label: "Attack", iterativePenalty: 0 }];
+  }
+
+  const bab = Math.max(0, Math.floor(options.bab));
+  const iterativeCount = Math.max(1, Math.min(4, Math.floor((Math.max(1, bab) - 1) / 5) + 1));
+
+  const slots: AttackSlotSpec[] = [];
+
+  // Primary attack (becomes Manyshot 2-arrow shot on ranged full attack if enabled).
+  slots.push({
+    label: toggles.manyshot && isRanged ? "Manyshot" : "Iterative 1",
+    iterativePenalty: 0,
+    isManyshot: Boolean(toggles.manyshot && isRanged),
+  });
+
+  // Haste bonus attack at highest BAB.
+  if (toggles.haste) {
+    slots.push({
+      label: "Haste",
+      iterativePenalty: 0,
+      isHaste: true,
+    });
+  }
+
+  // Rapid Shot bonus ranged attack at highest BAB.
+  if (toggles.rapidShot && isRanged) {
+    slots.push({
+      label: "Rapid Shot",
+      iterativePenalty: 0,
+      isRapidShot: true,
+    });
+  }
+
+  // Remaining BAB iteratives (-5, -10, -15).
+  for (let i = 1; i < iterativeCount; i += 1) {
+    slots.push({
+      label: `Iterative ${i + 1}`,
+      iterativePenalty: -(i * 5),
+    });
+  }
+
+  return slots;
+}
+
+function buildStage5RollContext(input: ActionAttackInput): RollContext {
+  const options: string[] = [];
+  const values: Record<string, number | string> = {};
+
+  if (isMeleeKind(input.attackKind)) options.push("attack:melee");
+  if (isRangedKind(input.attackKind)) options.push("attack:ranged");
+  if (input.attackKind === "melee-touch" || input.attackKind === "ranged-touch") {
+    options.push("attack:touch");
+  }
+  if (input.fullAttack) options.push("action:full-attack");
+  if (input.weaponGrip) options.push(`item:held:${input.weaponGrip}`);
+
+  const toggles = input.toggles ?? {};
+  if (toggles.powerAttack) options.push("self:mode:power-attack");
+  if (toggles.deadlyAim) options.push("self:mode:deadly-aim");
+  if (toggles.flanking && isMeleeKind(input.attackKind)) options.push("attack:flanking");
+  if (toggles.haste) options.push("self:buff:haste");
+  if (toggles.rapidShot && isRangedKind(input.attackKind)) options.push("self:mode:rapid-shot");
+  if (toggles.manyshot && isRangedKind(input.attackKind)) options.push("self:mode:manyshot");
+  if (toggles.clusteredShots && isRangedKind(input.attackKind)) options.push("self:feat:clustered-shots");
+  if (toggles.blindFight) options.push("self:feat:blind-fight");
+  if (toggles.charge && isMeleeKind(input.attackKind)) options.push("attack:charge");
+  if (toggles.highGround && isMeleeKind(input.attackKind)) options.push("attack:high-ground");
+  if (toggles.pointBlankShot && isRangedKind(input.attackKind)) options.push("attack:point-blank-shot");
+
+  if (input.bab !== undefined) {
+    values["actor:bab"] = input.bab;
+  }
+
+  if (input.target) {
+    if (input.target.isFlatFooted && !input.target.hasUncannyDodge) {
+      options.push("target:condition:flat-footed", "target:condition:denied-dex");
+    }
+    if (input.target.rollOptions) {
+      options.push(...input.target.rollOptions);
+    }
+    if (input.target.rollValues) {
+      Object.assign(values, input.target.rollValues);
+    }
+  }
+
+  if (input.rollOptions) {
+    options.push(...input.rollOptions);
+  }
+  if (input.rollValues) {
+    Object.assign(values, input.rollValues);
+  }
+
+  const derivedCtx = createRollContext(options, values);
+  return input.rollContext ? mergeRollContexts(input.rollContext, derivedCtx) : derivedCtx;
+}
+
+function synthesizeTacticalModifiers(input: ActionAttackInput): {
+  readonly attackEntries: PredicatedAttackModifier[];
+  readonly damageEntries: PredicatedDamageModifier[];
+} {
+  const toggles = input.toggles ?? {};
+  const isMelee = isMeleeKind(input.attackKind);
+  const isRanged = isRangedKind(input.attackKind);
+  const isTouch = input.attackKind === "melee-touch" || input.attackKind === "ranged-touch";
+  const bab = Math.max(0, Math.floor(input.bab ?? Math.max(0, input.baseAttackBonus)));
+  const scaleTier = 1 + Math.floor(bab / 4);
+  const attackTarget = isMelee ? "melee" : "ranged";
+
+  const attackEntries: PredicatedAttackModifier[] = [];
+  const damageEntries: PredicatedDamageModifier[] = [];
+
+  if (toggles.powerAttack && isMelee) {
+    const grip = input.weaponGrip ?? "1h";
+    const dmgBonus = grip === "2h" ? scaleTier * 3 : grip === "offhand" ? scaleTier : scaleTier * 2;
+    attackEntries.push({
+      target: attackTarget,
+      bonusType: "penalty",
+      value: -scaleTier,
+      sourceTag: "feat:power-attack",
+      sourceLabel: "Power Attack",
+    });
+    damageEntries.push({
+      target: "damage",
+      bonusType: "untyped",
+      value: dmgBonus,
+      sourceTag: "feat:power-attack",
+      sourceLabel: "Power Attack",
+      multiplyOnCrit: true,
+    });
+  }
+
+  if (toggles.deadlyAim && isRanged && !isTouch) {
+    attackEntries.push({
+      target: attackTarget,
+      bonusType: "penalty",
+      value: -scaleTier,
+      sourceTag: "feat:deadly-aim",
+      sourceLabel: "Deadly Aim",
+    });
+    damageEntries.push({
+      target: "damage",
+      bonusType: "untyped",
+      value: scaleTier * 2,
+      sourceTag: "feat:deadly-aim",
+      sourceLabel: "Deadly Aim",
+      multiplyOnCrit: true,
+    });
+  }
+
+  if (toggles.flanking && isMelee) {
+    attackEntries.push({
+      target: attackTarget,
+      bonusType: "untyped",
+      value: 2,
+      sourceTag: "tactical:flanking",
+      sourceLabel: "Flanking",
+    });
+  }
+
+  if (toggles.haste) {
+    attackEntries.push({
+      target: "attack",
+      bonusType: "untyped",
+      value: 1,
+      sourceTag: "spell:haste",
+      sourceLabel: "Haste",
+    });
+  }
+
+  if (toggles.rapidShot && isRanged && input.fullAttack) {
+    attackEntries.push({
+      target: "ranged",
+      bonusType: "penalty",
+      value: -2,
+      sourceTag: "feat:rapid-shot",
+      sourceLabel: "Rapid Shot",
+    });
+  }
+
+  if (toggles.charge && isMelee) {
+    attackEntries.push({
+      target: attackTarget,
+      bonusType: "untyped",
+      value: 2,
+      sourceTag: "tactical:charge",
+      sourceLabel: "Charge",
+    });
+  }
+
+  if (toggles.highGround && isMelee) {
+    attackEntries.push({
+      target: attackTarget,
+      bonusType: "untyped",
+      value: 1,
+      sourceTag: "tactical:high-ground",
+      sourceLabel: "Higher Ground",
+    });
+  }
+
+  if (toggles.pointBlankShot && isRanged) {
+    attackEntries.push({
+      target: "ranged",
+      bonusType: "untyped",
+      value: 1,
+      sourceTag: "feat:point-blank-shot",
+      sourceLabel: "Point-Blank Shot",
+    });
+    damageEntries.push({
+      target: "damage",
+      bonusType: "untyped",
+      value: 1,
+      sourceTag: "feat:point-blank-shot",
+      sourceLabel: "Point-Blank Shot",
+      multiplyOnCrit: true,
+    });
+  }
+
+  return { attackEntries, damageEntries };
+}
+
+function hasEligiblePrecisionDamage(
+  instances: readonly DamageInstanceSpec[],
+  damageModifiers: readonly PredicatedDamageModifier[],
+  rollContext: RollContext,
+): boolean {
+  for (const inst of instances) {
+    if (inst.category !== "precision") continue;
+    if (inst.predicate && inst.predicate.length > 0 && !evaluatePredicate(inst.predicate, rollContext)) {
+      continue;
+    }
+    return true;
+  }
+  for (const mod of damageModifiers) {
+    if (!mod.isPrecision) continue;
+    if (mod.predicate && mod.predicate.length > 0 && !evaluatePredicate(mod.predicate, rollContext)) {
+      continue;
+    }
+    return true;
+  }
+  return false;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Core Stage-5 Action Resolution                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Resolves a single attack or full-attack sequence with full PF1e Stage-5 targeting,
+ * Concealment (`Blind-Fight`), `Mirror Image`, Critical Confirmation, `Fortification`,
+ * `Manyshot`, `Clustered Shots`, and `ResistanceDRResolver` defense mitigation.
+ */
+export function resolveAction(input: ActionAttackInput): FullAttackResolutionResult {
+  const rng = input.rng ?? createDefaultRng();
+  const isMelee = isMeleeKind(input.attackKind);
+  const isRanged = isRangedKind(input.attackKind);
+  const gmPrivacyMode = Boolean(input.gmPrivacyMode);
+  const toggles = input.toggles ?? {};
+  const target = input.target ?? null;
+  const hasTarget = target !== null;
+
+  const rollContext = buildStage5RollContext(input);
+  const { attackEntries: toggleAttackEntries, damageEntries: toggleDamageEntries } =
+    synthesizeTacticalModifiers(input);
+
+  // Resolve attack modifiers via BonusLedger (order-independent, same-source deduplicated).
+  const attackLedgerTarget = isMelee ? "melee" : "ranged";
+  const allAttackEntries: BonusLedgerEntry[] = [];
+  for (const mod of [...toggleAttackEntries, ...(input.attackModifiers ?? [])]) {
+    if (mod.predicate && mod.predicate.length > 0 && !evaluatePredicate(mod.predicate, rollContext)) {
+      continue;
+    }
+    allAttackEntries.push(mod);
+  }
+  const attackLedger = resolveBonusLedger(attackLedgerTarget, allAttackEntries);
+
+  // Resolve crit confirmation modifiers via BonusLedger.
+  const critConfirmEntries: BonusLedgerEntry[] = [];
+  for (const mod of input.critConfirmModifiers ?? []) {
+    if (mod.predicate && mod.predicate.length > 0 && !evaluatePredicate(mod.predicate, rollContext)) {
+      continue;
+    }
+    critConfirmEntries.push(mod);
+  }
+  const critConfirmLedger = resolveBonusLedger("crit-confirm", critConfirmEntries);
+  const totalCritConfirmBonus = (input.critConfirmBonus ?? 0) + critConfirmLedger.total;
+
+  // Combine damage modifiers (toggles + caller).
+  const combinedDamageModifiers: PredicatedDamageModifier[] = [
+    ...toggleDamageEntries,
+    ...(input.damageModifiers ?? []),
+  ];
+
+  // Determine effective attack slots.
+  const slots: readonly AttackSlotSpec[] =
+    input.attacks && input.attacks.length > 0
+      ? input.attacks
+      : buildFullAttackSequence({
+          bab: input.bab ?? Math.max(0, input.baseAttackBonus),
+          fullAttack: Boolean(input.fullAttack),
+          attackKind: input.attackKind,
+          toggles,
+        });
+
+  const isFullAttack = Boolean(input.fullAttack) || slots.length > 1;
+  const clusteredShotsApplied = Boolean(hasTarget && toggles.clusteredShots && isRanged && isFullAttack);
+
+  const critThreatMin = Math.max(2, Math.min(20, Math.floor(input.critThreatMin ?? 20)));
+  const critMultiplier = Math.max(2, Math.floor(input.critMultiplier ?? 2));
+  const defenseKind = resolveDefaultDefenseKind(input.attackKind, input.defenseKind);
+
+  // Precompute weapon bypass traits for Ghost Touch / Incorporeal crit immunity checks.
+  const attackTraits = computeEffectiveBypassTraits({
+    parts: input.damageInstances.map((d) => ({
+      amount: 1,
+      damageType: d.damageType,
+      secondaryDamageTypes: d.secondaryDamageTypes,
+    })),
+    enhancementBonus: input.enhancementBonus,
+    traits: input.traits,
+    isActualAdamantine: input.isActualAdamantine,
+    isNaturalAttack: input.isNaturalAttack,
+    attackerDrTraits: input.attackerDrTraits,
+    isMagical: input.isMagical,
+    isSpellOrSupernatural: input.isSpellOrSupernatural,
+  });
+  const hasGhostTouch = attackTraits.has("ghostTouch");
+
+  // Mutable live state tracked cleanly across iteratives in this full attack (input is never mutated).
+  let currentDefense: TargetDefenseProfile = target?.defense ? { ...target.defense } : {};
+  let mirrorImagesRemaining = Math.max(0, Math.floor(target?.mirrorImages ?? 0));
+  const canSeeFigments = Boolean(
+    hasTarget && !input.attackerBlind && !target.invisible && !input.ignoresMirrorImage,
+  );
+
+  // Effective concealment (CRB p. 185: multiple concealments do not stack; take max).
+  let effectiveConcealment = 0;
+  if (hasTarget && !input.ignoresConcealment) {
+    effectiveConcealment = Math.max(0, Math.min(100, Math.floor(target.concealmentPercent ?? 0)));
+    if (target.invisible || input.attackerBlind) {
+      effectiveConcealment = Math.max(effectiveConcealment, 50);
+    }
+  }
+
+  const fortificationPercent = hasTarget
+    ? Math.max(0, Math.min(100, Math.floor(target.fortificationPercent ?? 0)))
+    : 0;
+
+  const targetCritImmune = hasTarget
+    ? Boolean(currentDefense.immuneCritical) || (Boolean(currentDefense.incorporeal) && !hasGhostTouch)
+    : false;
+
+  const hasPrecisionCapability = hasEligiblePrecisionDamage(
+    input.damageInstances,
+    combinedDamageModifiers,
+    rollContext,
+  );
+
+  const primaryDamageType =
+    input.damageInstances.find((d) => d.category === "weapon-base")?.damageType ??
+    input.damageInstances[0]?.damageType ??
+    "untyped";
+
+  const attacks: AttackStepResult[] = [];
+  const clusteredHits: ClusteredHitDamageInput[] = [];
+  const cumulativePoolUpdates: PoolUpdate[] = [];
+  const allShadowed: ShadowedModifierDiagnostic[] = [
+    ...attackLedger.shadowedModifiers,
+    ...critConfirmLedger.shadowedModifiers,
+  ];
+  const allTriggeredConditions: ActionConditionSpec[] = [];
+
+  let hitCount = 0;
+  let critCount = 0;
+  let missCount = 0;
+  let mirrorImagesPopped = 0;
+  let totalRawDamage = 0;
+  let totalFinalHpDamage = 0;
+
+  for (let i = 0; i < slots.length; i += 1) {
+    const slot = slots[i]!;
+    const label = slot.label ?? (slots.length === 1 ? "Attack" : `Attack ${i + 1}`);
+    const iterativePenalty = slot.iterativePenalty ?? 0;
+    const attackBonus =
+      input.baseAttackBonus + attackLedger.total + iterativePenalty + (slot.extraModifier ?? 0);
+    const naturalRoll = rng.rollDie(20, `${label}:attack`);
+    const isNaturalOne = naturalRoll === 1;
+    const isNaturalTwenty = naturalRoll === 20;
+    const totalAttack = naturalRoll + attackBonus;
+    const isManyshot = Boolean(slot.isManyshot);
+
+    // ------------------------------------------------------------------
+    // Zero-Target Theater-of-the-Mind Fallback
+    // ------------------------------------------------------------------
+    if (!hasTarget) {
+      const threatened = !isNaturalOne && (isNaturalTwenty || naturalRoll >= critThreatMin);
+      let critConfirm: CritConfirmCheckResult | null = null;
+      if (threatened) {
+        const confirmNat = rng.rollDie(20, `${label}:crit-confirm`);
+        critConfirm = {
+          threatened: true,
+          naturalRoll: confirmNat,
+          confirmBonus: totalCritConfirmBonus,
+          total: confirmNat + attackBonus + totalCritConfirmBonus,
+          confirmed: false,
+          blockedReason: "untargeted",
+        };
+      }
+
+      const normalDamage = isNaturalOne
+        ? null
+        : resolveDamagePipeline({
+            instances: input.damageInstances,
+            targetDefense: {},
+            isCritical: false,
+            critMultiplier: 1,
+            enhancementBonus: input.enhancementBonus,
+            traits: input.traits,
+            isActualAdamantine: input.isActualAdamantine,
+            isNaturalAttack: input.isNaturalAttack,
+            attackerDrTraits: input.attackerDrTraits,
+            isMagical: input.isMagical,
+            isSpellOrSupernatural: input.isSpellOrSupernatural,
+            isRanged,
+            ignoresDR: input.ignoresDR,
+            ignoresHardness: input.ignoresHardness,
+            damageModifiers: combinedDamageModifiers,
+            rollContext,
+            primaryDamageType,
+            gmPrivacyMode: false,
+            rng,
+          });
+
+      let secondaryDamage: DamageApplicationResult | null = null;
+      if (!isNaturalOne && isManyshot) {
+        secondaryDamage = resolveDamagePipeline({
+          instances: input.damageInstances.filter((d) => d.category !== "precision"),
+          targetDefense: {},
+          isCritical: false,
+          critMultiplier: 1,
+          enhancementBonus: input.enhancementBonus,
+          traits: input.traits,
+          isActualAdamantine: input.isActualAdamantine,
+          isNaturalAttack: input.isNaturalAttack,
+          attackerDrTraits: input.attackerDrTraits,
+          isMagical: input.isMagical,
+          isSpellOrSupernatural: input.isSpellOrSupernatural,
+          isRanged,
+          damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
+          rollContext,
+          primaryDamageType,
+          gmPrivacyMode: false,
+          rng,
+        });
+      }
+
+      const untargetedCritDamage = threatened
+        ? resolveDamagePipeline({
+            instances: input.damageInstances,
+            targetDefense: {},
+            isCritical: true,
+            critMultiplier,
+            enhancementBonus: input.enhancementBonus,
+            traits: input.traits,
+            isActualAdamantine: input.isActualAdamantine,
+            isNaturalAttack: input.isNaturalAttack,
+            attackerDrTraits: input.attackerDrTraits,
+            isMagical: input.isMagical,
+            isSpellOrSupernatural: input.isSpellOrSupernatural,
+            isRanged,
+            damageModifiers: combinedDamageModifiers,
+            rollContext,
+            primaryDamageType,
+            gmPrivacyMode: false,
+            rng,
+          })
+        : null;
+
+      const stepRaw =
+        (normalDamage?.totalRawDamage ?? 0) + (secondaryDamage?.totalRawDamage ?? 0);
+      const stepFinal =
+        (normalDamage?.finalHpDamage ?? 0) + (secondaryDamage?.finalHpDamage ?? 0);
+      totalRawDamage += stepRaw;
+      totalFinalHpDamage += stepFinal;
+      if (isNaturalOne) {
+        missCount += 1;
+      }
+
+      const stepConditions = !isNaturalOne ? [...(input.onHitConditions ?? [])] : [];
+      allTriggeredConditions.push(...stepConditions);
+
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne,
+        isNaturalTwenty,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: null,
+        targetDefenseValue: null,
+        margin: null,
+        hitStatus: isNaturalOne ? "miss" : "untargeted",
+        concealment: null,
+        mirrorImage: null,
+        critConfirm,
+        fortification: null,
+        damage: normalDamage,
+        manyshotSecondaryDamage: secondaryDamage,
+        finalHpDamage: stepFinal,
+        rawRolledDamage: stepRaw,
+        untargetedCritDamage,
+        triggeredConditions: stepConditions,
+      });
+      continue;
+    }
+
+    // ------------------------------------------------------------------
+    // Target-Aware Stage-5 Resolution
+    // ------------------------------------------------------------------
+    const resolvedDef = resolveTargetDefenseValue(target, defenseKind);
+    const targetDefenseValue = resolvedDef.value;
+    const margin = totalAttack - targetDefenseValue;
+
+    // 1. Natural 1 Auto-Miss
+    if (isNaturalOne) {
+      missCount += 1;
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne: true,
+        isNaturalTwenty: false,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: resolvedDef.effectiveKind,
+        targetDefenseValue,
+        margin,
+        hitStatus: "miss",
+        concealment: null,
+        mirrorImage: null,
+        critConfirm: null,
+        fortification: null,
+        damage: null,
+        manyshotSecondaryDamage: null,
+        finalHpDamage: 0,
+        rawRolledDamage: 0,
+        untargetedCritDamage: null,
+        triggeredConditions: [],
+      });
+      continue;
+    }
+
+    // 2. AC / Touch / FF / CMD Comparison (Natural 20 Auto-Hits)
+    const hitsDefense = isNaturalTwenty || totalAttack >= targetDefenseValue;
+
+    if (!hitsDefense) {
+      // Exact PF1e Mirror Image near-miss rule (CRB p. 314): missing by <= 5 pops a figment!
+      const missBy = targetDefenseValue - totalAttack;
+      if (mirrorImagesRemaining > 0 && canSeeFigments && missBy > 0 && missBy <= 5) {
+        const before = mirrorImagesRemaining;
+        mirrorImagesRemaining -= 1;
+        mirrorImagesPopped += 1;
+        attacks.push({
+          index: i,
+          label,
+          isManyshot,
+          arrowCount: isManyshot ? 2 : 1,
+          naturalRoll,
+          isNaturalOne: false,
+          isNaturalTwenty: false,
+          attackBonus,
+          iterativePenalty,
+          totalAttack,
+          defenseKind: resolvedDef.effectiveKind,
+          targetDefenseValue,
+          margin,
+          hitStatus: "mirror-image-popped",
+          concealment: null,
+          mirrorImage: {
+            imagesBefore: before,
+            imagesAfter: mirrorImagesRemaining,
+            roll: null,
+            dieSides: null,
+            popped: true,
+            popReason: "near-miss",
+          },
+          critConfirm: null,
+          fortification: null,
+          damage: null,
+          manyshotSecondaryDamage: null,
+          finalHpDamage: 0,
+          rawRolledDamage: 0,
+          untargetedCritDamage: null,
+          triggeredConditions: [],
+        });
+        continue;
+      }
+
+      missCount += 1;
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne: false,
+        isNaturalTwenty: false,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: resolvedDef.effectiveKind,
+        targetDefenseValue,
+        margin,
+        hitStatus: "miss",
+        concealment: null,
+        mirrorImage: null,
+        critConfirm: null,
+        fortification: null,
+        damage: null,
+        manyshotSecondaryDamage: null,
+        finalHpDamage: 0,
+        rawRolledDamage: 0,
+        untargetedCritDamage: null,
+        triggeredConditions: [],
+      });
+      continue;
+    }
+
+    // 3. Concealment Miss Chance (CRB p. 185) + Melee Blind-Fight Reroll (CRB p. 118)
+    let concealment: ConcealmentCheckResult | null = null;
+    if (effectiveConcealment > 0) {
+      const roll1 = rng.rollDie(100, `${label}:concealment`);
+      let missed = roll1 <= effectiveConcealment;
+      let reroll: number | null = null;
+
+      if (missed && toggles.blindFight && isMelee) {
+        reroll = rng.rollDie(100, `${label}:concealment-blind-fight`);
+        missed = reroll <= effectiveConcealment;
+      }
+
+      concealment = {
+        requiredPercent: effectiveConcealment,
+        roll: roll1,
+        blindFightReroll: reroll,
+        missed,
+      };
+
+      if (missed) {
+        missCount += 1;
+        attacks.push({
+          index: i,
+          label,
+          isManyshot,
+          arrowCount: isManyshot ? 2 : 1,
+          naturalRoll,
+          isNaturalOne: false,
+          isNaturalTwenty,
+          attackBonus,
+          iterativePenalty,
+          totalAttack,
+          defenseKind: resolvedDef.effectiveKind,
+          targetDefenseValue,
+          margin,
+          hitStatus: "concealment-miss",
+          concealment,
+          mirrorImage: null,
+          critConfirm: null,
+          fortification: null,
+          damage: null,
+          manyshotSecondaryDamage: null,
+          finalHpDamage: 0,
+          rawRolledDamage: 0,
+          untargetedCritDamage: null,
+          triggeredConditions: [],
+        });
+        continue;
+      }
+    }
+
+    // 4. Mirror Image Hit Selection (CRB p. 314): roll 1d(images + 1); 1 = real target, >1 = figment
+    let mirrorImage: MirrorImageCheckResult | null = null;
+    if (mirrorImagesRemaining > 0 && canSeeFigments) {
+      const before = mirrorImagesRemaining;
+      const dieSides = before + 1;
+      const imgRoll = rng.rollDie(dieSides, `${label}:mirror-image`);
+      const popped = imgRoll > 1;
+      if (popped) {
+        mirrorImagesRemaining -= 1;
+        mirrorImagesPopped += 1;
+        mirrorImage = {
+          imagesBefore: before,
+          imagesAfter: mirrorImagesRemaining,
+          roll: imgRoll,
+          dieSides,
+          popped: true,
+          popReason: "hit-figment",
+        };
+        attacks.push({
+          index: i,
+          label,
+          isManyshot,
+          arrowCount: isManyshot ? 2 : 1,
+          naturalRoll,
+          isNaturalOne: false,
+          isNaturalTwenty,
+          attackBonus,
+          iterativePenalty,
+          totalAttack,
+          defenseKind: resolvedDef.effectiveKind,
+          targetDefenseValue,
+          margin,
+          hitStatus: "mirror-image-popped",
+          concealment,
+          mirrorImage,
+          critConfirm: null,
+          fortification: null,
+          damage: null,
+          manyshotSecondaryDamage: null,
+          finalHpDamage: 0,
+          rawRolledDamage: 0,
+          untargetedCritDamage: null,
+          triggeredConditions: [],
+        });
+        continue;
+      }
+
+      mirrorImage = {
+        imagesBefore: before,
+        imagesAfter: before,
+        roll: imgRoll,
+        dieSides,
+        popped: false,
+        popReason: null,
+      };
+    }
+
+    // 5. Critical Threat & Confirmation Roll
+    const threatened = isNaturalTwenty || naturalRoll >= critThreatMin;
+    let critConfirm: CritConfirmCheckResult | null = null;
+    let critConfirmed = false;
+
+    if (threatened) {
+      if (targetCritImmune) {
+        critConfirm = {
+          threatened: true,
+          naturalRoll: null,
+          confirmBonus: totalCritConfirmBonus,
+          total: null,
+          confirmed: false,
+          blockedReason: "immune-critical",
+        };
+      } else {
+        const confirmNat = rng.rollDie(20, `${label}:crit-confirm`);
+        const confirmTotal = confirmNat + attackBonus + totalCritConfirmBonus;
+        const confirmed =
+          confirmNat === 20 || (confirmNat !== 1 && confirmTotal >= targetDefenseValue);
+        critConfirmed = confirmed;
+        critConfirm = {
+          threatened: true,
+          naturalRoll: confirmNat,
+          confirmBonus: totalCritConfirmBonus,
+          total: confirmTotal,
+          confirmed,
+          blockedReason: confirmed ? "none" : "failed-confirm",
+        };
+      }
+    }
+
+    // 6. Concealment blocks Sneak Attack / Precision unless bypassed (CRB p. 68)
+    let suppressPrecision = false;
+    let precisionSuppressionReason: string | undefined;
+    if (effectiveConcealment > 0 && !input.canPrecisionThroughConcealment) {
+      suppressPrecision = true;
+      precisionSuppressionReason = "target has concealment";
+    }
+
+    // 7. Fortification (25% / 50% / 75% / 100%, CRB p. 469) negates Critical Hits AND Sneak Attack
+    let fortification: FortificationCheckResult | null = null;
+    const fortificationRelevant = critConfirmed || (hasPrecisionCapability && !suppressPrecision);
+    if (fortificationPercent > 0 && fortificationRelevant) {
+      const fortRoll = rng.rollDie(100, `${label}:fortification`);
+      const negated = fortRoll <= fortificationPercent;
+      fortification = {
+        fortificationPercent,
+        roll: fortRoll,
+        negated,
+      };
+
+      if (negated) {
+        if (critConfirmed && critConfirm) {
+          critConfirmed = false;
+          critConfirm = {
+            ...critConfirm,
+            confirmed: false,
+            blockedReason: "fortification",
+          };
+        }
+        suppressPrecision = true;
+        precisionSuppressionReason = `negated by Fortification (${fortificationPercent}%)`;
+      }
+    }
+
+    const hitStatus: DetailedHitStatus = critConfirmed ? "critical-hit" : "hit";
+    hitCount += 1;
+    if (critConfirmed) {
+      critCount += 1;
+    }
+
+    const stepConditions: ActionConditionSpec[] = [
+      ...(input.onHitConditions ?? []),
+      ...(critConfirmed ? (input.onCritConditions ?? []) : []),
+    ];
+    allTriggeredConditions.push(...stepConditions);
+
+    // 8. Damage Resolution (Clustered Shots vs Immediate Per-Hit Defense Pipeline)
+    if (clusteredShotsApplied) {
+      if (isManyshot) {
+        // PF1e CRB p. 130: Arrow 1 gets crit & precision; Arrow 2 gets weapon + elemental only.
+        clusteredHits.push({
+          hitLabel: `${label} (Arrow 1)`,
+          instances: input.damageInstances,
+          isCritical: critConfirmed,
+          critMultiplier,
+          suppressPrecision,
+          precisionSuppressionReason,
+          damageModifiers: combinedDamageModifiers,
+        });
+        clusteredHits.push({
+          hitLabel: `${label} (Arrow 2)`,
+          instances: input.damageInstances.filter((d) => d.category !== "precision"),
+          isCritical: false,
+          critMultiplier: 1,
+          suppressPrecision: true,
+          damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
+        });
+      } else {
+        clusteredHits.push({
+          hitLabel: label,
+          instances: input.damageInstances,
+          isCritical: critConfirmed,
+          critMultiplier,
+          suppressPrecision,
+          precisionSuppressionReason,
+          damageModifiers: combinedDamageModifiers,
+        });
+      }
+
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne: false,
+        isNaturalTwenty,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: resolvedDef.effectiveKind,
+        targetDefenseValue,
+        margin,
+        hitStatus,
+        concealment,
+        mirrorImage,
+        critConfirm,
+        fortification,
+        damage: null,
+        manyshotSecondaryDamage: null,
+        finalHpDamage: 0,
+        rawRolledDamage: 0,
+        untargetedCritDamage: null,
+        triggeredConditions: stepConditions,
+      });
+    } else {
+      const primaryDamage = resolveDamagePipeline({
+        instances: input.damageInstances,
+        targetDefense: currentDefense,
+        isCritical: critConfirmed,
+        critMultiplier,
+        enhancementBonus: input.enhancementBonus,
+        traits: input.traits,
+        isActualAdamantine: input.isActualAdamantine,
+        isNaturalAttack: input.isNaturalAttack,
+        attackerDrTraits: input.attackerDrTraits,
+        isMagical: input.isMagical,
+        isSpellOrSupernatural: input.isSpellOrSupernatural,
+        isRanged,
+        ignoresDR: input.ignoresDR,
+        ignoresHardness: input.ignoresHardness,
+        suppressPrecision,
+        precisionSuppressionReason,
+        damageModifiers: combinedDamageModifiers,
+        rollContext,
+        primaryDamageType,
+        gmPrivacyMode,
+        rng,
+      });
+      currentDefense = primaryDamage.updatedDefenseProfile;
+      cumulativePoolUpdates.push(...primaryDamage.poolUpdates);
+      allShadowed.push(...primaryDamage.shadowedModifiers);
+
+      let secondaryDamage: DamageApplicationResult | null = null;
+      if (isManyshot) {
+        // Non-clustered Manyshot: DR & ER apply separately to Arrow 2; no crit/precision on Arrow 2.
+        secondaryDamage = resolveDamagePipeline({
+          instances: input.damageInstances.filter((d) => d.category !== "precision"),
+          targetDefense: currentDefense,
+          isCritical: false,
+          critMultiplier: 1,
+          enhancementBonus: input.enhancementBonus,
+          traits: input.traits,
+          isActualAdamantine: input.isActualAdamantine,
+          isNaturalAttack: input.isNaturalAttack,
+          attackerDrTraits: input.attackerDrTraits,
+          isMagical: input.isMagical,
+          isSpellOrSupernatural: input.isSpellOrSupernatural,
+          isRanged,
+          ignoresDR: input.ignoresDR,
+          ignoresHardness: input.ignoresHardness,
+          suppressPrecision: true,
+          damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
+          rollContext,
+          primaryDamageType,
+          gmPrivacyMode,
+          rng,
+        });
+        currentDefense = secondaryDamage.updatedDefenseProfile;
+        cumulativePoolUpdates.push(...secondaryDamage.poolUpdates);
+        allShadowed.push(...secondaryDamage.shadowedModifiers);
+      }
+
+      const stepRaw =
+        primaryDamage.totalRawDamage + (secondaryDamage?.totalRawDamage ?? 0);
+      const stepFinal =
+        primaryDamage.finalHpDamage + (secondaryDamage?.finalHpDamage ?? 0);
+      totalRawDamage += stepRaw;
+      totalFinalHpDamage += stepFinal;
+
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne: false,
+        isNaturalTwenty,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: resolvedDef.effectiveKind,
+        targetDefenseValue,
+        margin,
+        hitStatus,
+        concealment,
+        mirrorImage,
+        critConfirm,
+        fortification,
+        damage: primaryDamage,
+        manyshotSecondaryDamage: secondaryDamage,
+        finalHpDamage: stepFinal,
+        rawRolledDamage: stepRaw,
+        untargetedCritDamage: null,
+        triggeredConditions: stepConditions,
+      });
+    }
+  }
+
+  // Finalize Clustered Shots pooled damage resolution against DR ONCE.
+  let clusteredDamage: DamageApplicationResult | null = null;
+  if (clusteredShotsApplied && clusteredHits.length > 0) {
+    clusteredDamage = resolveClusteredDamagePipeline({
+      hits: clusteredHits,
+      targetDefense: currentDefense,
+      enhancementBonus: input.enhancementBonus,
+      traits: input.traits,
+      isActualAdamantine: input.isActualAdamantine,
+      isNaturalAttack: input.isNaturalAttack,
+      attackerDrTraits: input.attackerDrTraits,
+      isMagical: input.isMagical,
+      isSpellOrSupernatural: input.isSpellOrSupernatural,
+      isRanged: true,
+      ignoresDR: input.ignoresDR,
+      ignoresHardness: input.ignoresHardness,
+      rollContext,
+      primaryDamageType,
+      gmPrivacyMode,
+      rng,
+    });
+    currentDefense = clusteredDamage.updatedDefenseProfile;
+    cumulativePoolUpdates.push(...clusteredDamage.poolUpdates);
+    allShadowed.push(...clusteredDamage.shadowedModifiers);
+    totalRawDamage = clusteredDamage.totalRawDamage;
+    totalFinalHpDamage = clusteredDamage.finalHpDamage;
+  }
+
+  return {
+    actionName: input.actionName,
+    attackerName: input.attackerName ?? null,
+    attackerImg: input.attackerImg ?? null,
+    attackKind: input.attackKind,
+    hasTarget,
+    targetTokenId: target?.tokenId ?? null,
+    targetName: target?.name ?? null,
+    isFullAttack,
+    clusteredShotsApplied,
+    gmPrivacyMode,
+    attacks,
+    clusteredDamage,
+    hitCount,
+    critCount,
+    missCount,
+    mirrorImagesPopped,
+    finalMirrorImagesRemaining: mirrorImagesRemaining,
+    totalRawDamage,
+    totalFinalHpDamage,
+    cumulativePoolUpdates,
+    finalTargetDefense: hasTarget ? currentDefense : null,
+    attackLedger,
+    shadowedModifiers: allShadowed,
+    triggeredConditions: deduplicateConditions(allTriggeredConditions),
+  };
+}
+
+/**
+ * Convenience wrapper for single-attack resolution (`fullAttack: false`).
+ */
+export function resolveSingleAttack(
+  input: Omit<ActionAttackInput, "fullAttack">,
+): FullAttackResolutionResult {
+  return resolveAction({ ...input, fullAttack: false });
+}
+
+/**
+ * Converts a targeted `FullAttackResolutionResult` into the phase-1 `ActionResolutionOutcome[]`
+ * contract from `module/combat-next/index.ts`.
+ */
+export function toActionResolutionOutcomes(
+  result: FullAttackResolutionResult,
+): readonly ActionResolutionOutcome[] {
+  if (!result.hasTarget || !result.targetTokenId) {
+    return [];
+  }
+  const targetTokenId = result.targetTokenId;
+  return result.attacks.map((atk): ActionResolutionOutcome => {
+    const hitStatus: ActionResolutionOutcome["hitStatus"] =
+      atk.hitStatus === "untargeted" ? "hit" : atk.hitStatus;
+    if (!atk.damage) {
+      return { targetTokenId, hitStatus };
+    }
+    return {
+      targetTokenId,
+      hitStatus,
+      damage: atk.damage.breakdown,
+    };
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  PF2e-Style Progressive Disclosure Chat Card Context Builder               */
+/* -------------------------------------------------------------------------- */
+
+function statusLabelFor(status: DetailedHitStatus): string {
+  switch (status) {
+    case "critical-hit":
+      return "Critical Hit";
+    case "hit":
+      return "Hit";
+    case "miss":
+      return "Miss";
+    case "mirror-image-popped":
+      return "Mirror Image Popped";
+    case "concealment-miss":
+      return "Concealment Miss";
+    case "untargeted":
+      return "Attack Roll";
+  }
+}
+
+function defenseShortLabel(kind: TargetDefenseKind | null): string {
+  switch (kind) {
+    case "touch":
+      return "Touch AC";
+    case "flat-footed":
+      return "FF AC";
+    case "cmd":
+      return "CMD";
+    case "ac":
+    default:
+      return "AC";
+  }
+}
+
+function formatSigned(n: number): string {
+  return n >= 0 ? `+${n}` : `${n}`;
+}
+
+function deduplicateConditions(
+  conditions: readonly ActionConditionSpec[],
+): readonly ActionConditionSpec[] {
+  const seen = new Set<string>();
+  const out: ActionConditionSpec[] = [];
+  for (const cond of conditions) {
+    if (!seen.has(cond.conditionId)) {
+      seen.add(cond.conditionId);
+      out.push(cond);
+    }
+  }
+  return out;
+}
+
+/**
+ * Builds the Handlebars render context for `public/templates/chat/attack-next-card.hbs`.
+ *
+ * Strictly enforces:
+ * - Progressive Disclosure & Zero Clutter: crisp default outcomes + collapsed `<details>` audit.
+ * - GM Privacy Mode: when `result.gmPrivacyMode` is true and `options.isGM` is false, ALL exact
+ *   NPC AC, Touch/FF/CMD, margin, DR, bypass traits, Energy Resistance, Hardness, Fortification %,
+ *   Concealment %, and Stoneskin pool values are stripped from every string and field!
+ */
+export function buildAttackChatCardContext(
+  result: FullAttackResolutionResult,
+  options: { readonly isGM?: boolean } = {},
+): AttackNextCardContext {
+  const isGM = Boolean(options.isGM);
+  const showDefenseDetails = isGM || !result.gmPrivacyMode;
+
+  const attackRollLines: string[] = [];
+  const defenseMathLines: string[] = [];
+  const qualitativeLines: string[] = [];
+  const damagePartLines: Array<{
+    readonly label: string;
+    readonly damageType: string;
+    readonly rollSummary: string;
+    readonly amountText: string;
+    readonly tags: readonly string[];
+  }> = [];
+  const poolUpdateLines: string[] = [];
+
+  const pushDamageAudit = (dmg: DamageApplicationResult): void => {
+    const view = showDefenseDetails ? dmg.gmView : dmg.playerView;
+
+    for (const line of view.auditLines) {
+      const tags: string[] = [];
+      if (line.isPrecision) tags.push("precision");
+      if (line.isCritBonus) tags.push("crit");
+
+      const diceText =
+        line.formula && line.rolls.length > 0
+          ? `${line.formula} [${line.rolls.join(", ")}]`
+          : line.formula ?? "flat";
+
+      const amountText =
+        showDefenseDetails && line.finalAmount !== null && line.finalAmount !== line.rawAmount
+          ? `${line.rawAmount} → ${line.finalAmount}`
+          : `${line.rawAmount}`;
+
+      damagePartLines.push({
+        label: line.label,
+        damageType: line.damageType,
+        rollSummary: diceText,
+        amountText,
+        tags,
+      });
+    }
+
+    if (showDefenseDetails && view.defenseAudit) {
+      const da = view.defenseAudit;
+      if (da.drApplied > 0) {
+        defenseMathLines.push(
+          `${da.drSourceLabel ?? "DR"}: -${da.drApplied} physical damage`,
+        );
+      } else if (da.drBypassed) {
+        defenseMathLines.push(
+          `DR bypassed (${da.effectiveBypassTraits.join(", ")})`,
+        );
+      }
+      if (da.energyResistedTotal > 0) {
+        defenseMathLines.push(`Energy Resistance: -${da.energyResistedTotal}`);
+      }
+      if (da.vulnerabilityBonusTotal > 0) {
+        defenseMathLines.push(`Energy Vulnerability (+50%): +${da.vulnerabilityBonusTotal}`);
+      }
+      if (da.hardnessApplied > 0) {
+        defenseMathLines.push(`Hardness: -${da.hardnessApplied}`);
+      } else if (da.hardnessBypassedByAdamantine) {
+        defenseMathLines.push("Hardness bypassed by Adamantine");
+      }
+      if (da.incorporealReducedTotal > 0) {
+        defenseMathLines.push(`Incorporeal: -${da.incorporealReducedTotal}`);
+      }
+      if (da.precisionStripped > 0) {
+        defenseMathLines.push(`Precision immune: -${da.precisionStripped}`);
+      }
+      if (da.criticalStripped > 0) {
+        defenseMathLines.push(`Critical immune: -${da.criticalStripped}`);
+      }
+      for (const pool of da.poolUpdates) {
+        poolUpdateLines.push(
+          `${pool.sourceLabel}: absorbed ${pool.absorbed} (${pool.remainingBefore} → ${pool.remainingAfter} remaining)`,
+        );
+      }
+    } else if (view.qualitativeNotes.length > 0) {
+      for (const note of view.qualitativeNotes) {
+        if (!qualitativeLines.includes(note)) {
+          qualitativeLines.push(note);
+        }
+      }
+    }
+  };
+
+  const rows: AttackNextCardRow[] = result.attacks.map((atk) => {
+    const statusBadge = statusLabelFor(atk.hitStatus);
+    const rollCore = `d20(${atk.naturalRoll}) ${formatSigned(atk.attackBonus)} = ${atk.totalAttack}`;
+
+    if (showDefenseDetails && atk.targetDefenseValue !== null && atk.margin !== null) {
+      attackRollLines.push(
+        `${atk.label}: ${rollCore} vs ${defenseShortLabel(atk.defenseKind)} ${atk.targetDefenseValue} (${formatSigned(atk.margin)}) — ${statusBadge}`,
+      );
+    } else {
+      attackRollLines.push(`${atk.label}: ${rollCore} — ${statusBadge}`);
+    }
+
+    if (atk.concealment) {
+      if (showDefenseDetails) {
+        const rerollPart =
+          atk.concealment.blindFightReroll !== null
+            ? `, Blind-Fight reroll ${atk.concealment.blindFightReroll}`
+            : "";
+        attackRollLines.push(
+          `  Concealment ${atk.concealment.requiredPercent}%: d100(${atk.concealment.roll}${rerollPart}) — ${atk.concealment.missed ? "missed" : "overcome"}`,
+        );
+      } else {
+        attackRollLines.push(
+          `  Concealment check — ${atk.concealment.missed ? "missed" : "overcome"}`,
+        );
+      }
+    }
+
+    if (atk.mirrorImage) {
+      if (showDefenseDetails) {
+        if (atk.mirrorImage.popReason === "near-miss") {
+          attackRollLines.push(
+            `  Mirror Image: near miss popped 1 figment (${atk.mirrorImage.imagesBefore} → ${atk.mirrorImage.imagesAfter})`,
+          );
+        } else {
+          attackRollLines.push(
+            `  Mirror Image: d${atk.mirrorImage.dieSides}(${atk.mirrorImage.roll}) — ${atk.mirrorImage.popped ? `figment popped (${atk.mirrorImage.imagesBefore} → ${atk.mirrorImage.imagesAfter})` : "struck real target"}`,
+          );
+        }
+      } else if (atk.mirrorImage.popped) {
+        attackRollLines.push("  Mirror Image: figment destroyed");
+      }
+    }
+
+    if (atk.critConfirm) {
+      if (showDefenseDetails) {
+        if (atk.critConfirm.blockedReason === "immune-critical") {
+          attackRollLines.push("  Critical threat negated (target immune to critical hits)");
+        } else if (atk.critConfirm.naturalRoll !== null && atk.critConfirm.total !== null) {
+          attackRollLines.push(
+            `  Crit Confirm: d20(${atk.critConfirm.naturalRoll}) = ${atk.critConfirm.total} — ${atk.critConfirm.confirmed ? "confirmed" : atk.critConfirm.blockedReason}`,
+          );
+        }
+      } else if (atk.critConfirm.confirmed) {
+        attackRollLines.push("  Critical threat confirmed");
+      } else if (atk.critConfirm.blockedReason === "fortification" || atk.critConfirm.blockedReason === "immune-critical") {
+        attackRollLines.push("  Critical threat negated");
+      } else if (atk.critConfirm.blockedReason === "untargeted" && atk.critConfirm.total !== null) {
+        attackRollLines.push(`  Crit Confirm roll: ${atk.critConfirm.total}`);
+      }
+    }
+
+    if (atk.fortification) {
+      if (showDefenseDetails) {
+        attackRollLines.push(
+          `  Fortification ${atk.fortification.fortificationPercent}%: d100(${atk.fortification.roll}) — ${atk.fortification.negated ? "negated" : "bypassed"}`,
+        );
+      } else if (atk.fortification.negated) {
+        attackRollLines.push("  Critical/precision effect negated");
+      }
+    }
+
+    // Per-attack damage view (omitted here when clustered, since clusteredSummary displays the pooled result).
+    let damageHeadline: string | null = null;
+    let displayedFinal = 0;
+    let displayedRaw = 0;
+    let rowQualNotes: readonly string[] = [];
+
+    if (!result.clusteredShotsApplied && atk.damage) {
+      pushDamageAudit(atk.damage);
+      if (atk.manyshotSecondaryDamage) {
+        pushDamageAudit(atk.manyshotSecondaryDamage);
+      }
+
+      const view1 = showDefenseDetails ? atk.damage.gmView : atk.damage.playerView;
+      const view2 = atk.manyshotSecondaryDamage
+        ? showDefenseDetails
+          ? atk.manyshotSecondaryDamage.gmView
+          : atk.manyshotSecondaryDamage.playerView
+        : null;
+
+      displayedFinal = view1.displayedDamage + (view2?.displayedDamage ?? 0);
+      displayedRaw = view1.rawRolledDamage + (view2?.rawRolledDamage ?? 0);
+      const combinedTypes = [...view1.displayTypes, ...(view2?.displayTypes ?? [])];
+      damageHeadline = formatDamageHeadline(displayedFinal, combinedTypes);
+      rowQualNotes = [
+        ...view1.qualitativeNotes,
+        ...(view2?.qualitativeNotes ?? []).filter((n) => !view1.qualitativeNotes.includes(n)),
+      ];
+    }
+
+    const critPreviewText =
+      !result.hasTarget && atk.untargetedCritDamage
+        ? `If confirmed: ${atk.untargetedCritDamage.summary.headline}`
+        : null;
+
+    const hasDamage = damageHeadline !== null && (displayedFinal > 0 || displayedRaw > 0);
+    const canApply = hasDamage && displayedFinal > 0 && (isGM || !result.gmPrivacyMode);
+
+    return {
+      index: atk.index,
+      label: atk.label,
+      statusKey: atk.hitStatus,
+      statusBadge,
+      rollText: `${atk.totalAttack}`,
+      hasDamage,
+      damageHeadline,
+      finalDamage: displayedFinal,
+      rawDamage: displayedRaw,
+      halfDamage: Math.floor(displayedFinal * 0.5),
+      canApply,
+      critPreviewText,
+      qualitativeNotes: rowQualNotes,
+    };
+  });
+
+  let clusteredSummary: AttackNextCardContext["clusteredSummary"] = null;
+  if (result.clusteredShotsApplied && result.clusteredDamage) {
+    pushDamageAudit(result.clusteredDamage);
+    const view = showDefenseDetails
+      ? result.clusteredDamage.gmView
+      : result.clusteredDamage.playerView;
+    const arrowCount = result.attacks.reduce(
+      (sum, a) => (a.hitStatus === "hit" || a.hitStatus === "critical-hit" ? sum + a.arrowCount : sum),
+      0,
+    );
+
+    clusteredSummary = {
+      headline: view.headline,
+      finalDamage: view.displayedDamage,
+      rawDamage: view.rawRolledDamage,
+      halfDamage: Math.floor(view.displayedDamage * 0.5),
+      canApply: view.displayedDamage > 0 && (isGM || !result.gmPrivacyMode),
+      hitCount: result.hitCount,
+      arrowCount,
+      qualitativeNotes: view.qualitativeNotes,
+    };
+  }
+
+  const shadowedLines = result.shadowedModifiers.map(
+    (s) => `${s.sourceLabel} (${formatSigned(s.lostValue)} ${s.bonusType}) shadowed by ${s.shadowedByLabel}`,
+  );
+
+  const conditions = result.triggeredConditions.map((c) => ({
+    conditionId: c.conditionId,
+    label: c.label ?? c.conditionId,
+    duration: c.duration ?? null,
+    saveLabel: c.save ? `${c.save.type.toUpperCase()} DC ${c.save.dc}` : null,
+  }));
+
+  const hasContent =
+    attackRollLines.length > 0 ||
+    damagePartLines.length > 0 ||
+    defenseMathLines.length > 0 ||
+    qualitativeLines.length > 0 ||
+    poolUpdateLines.length > 0 ||
+    shadowedLines.length > 0;
+
+  return {
+    actionName: result.actionName,
+    attackerName: result.attackerName,
+    attackerImg: result.attackerImg,
+    hasTarget: result.hasTarget,
+    targetName: result.targetName,
+    targetTokenId: result.targetTokenId,
+    isGM,
+    gmPrivacyMode: result.gmPrivacyMode,
+    showDefenseDetails,
+    isClustered: result.clusteredShotsApplied && clusteredSummary !== null,
+    attacks: rows,
+    clusteredSummary,
+    conditions,
+    details: {
+      hasContent,
+      attackRollLines,
+      defenseMathLines,
+      qualitativeLines,
+      damagePartLines,
+      poolUpdateLines,
+      shadowedLines,
+    },
+  };
+}
+
+/**
+ * OO facade over the Stage-5 target-aware combat action resolver.
+ */
+export class ActionResolver {
+  static resolve = resolveAction;
+  static resolveSingle = resolveSingleAttack;
+  static buildSequence = buildFullAttackSequence;
+  static buildCardContext = buildAttackChatCardContext;
+  static toOutcomes = toActionResolutionOutcomes;
+
+  resolve(input: ActionAttackInput): FullAttackResolutionResult {
+    return resolveAction(input);
+  }
+
+  resolveSingle(input: Omit<ActionAttackInput, "fullAttack">): FullAttackResolutionResult {
+    return resolveSingleAttack(input);
+  }
+
+  buildCardContext(
+    result: FullAttackResolutionResult,
+    options?: { readonly isGM?: boolean },
+  ): AttackNextCardContext {
+    return buildAttackChatCardContext(result, options);
+  }
+}
