@@ -1,0 +1,413 @@
+/* PF1e-Next Unified Strikes & Actions Tab
+ * Scoped strictly to `.pf1-next-strikes`.
+ * Follows PF2e Progressive Disclosure & Zero Clutter visual standards.
+ */
+
+.pf1-next-strikes {
+  --strike-surface: transparent;
+  --strike-surface-subtle: var(--pf1-background-fade-10, rgba(128, 128, 128, 0.08));
+  --strike-surface-hover: var(--pf1-background-fade-15, rgba(128, 128, 128, 0.14));
+  --strike-surface-active: var(--pf1-background-fade-20, rgba(128, 128, 128, 0.22));
+  --strike-border: var(--pf1-border-muted, rgba(128, 128, 128, 0.22));
+  --strike-text: inherit;
+  --strike-text-muted: color-mix(in srgb, currentColor 65%, transparent);
+  --strike-accent: var(--color-warm-2, #9b4b2a);
+  --strike-penalty: var(--pf1-text-warning, #b45309);
+  --strike-focus: var(--color-warm-2, #c96a2b);
+  --strike-radius: 4px;
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-next-strikes {
+    --strike-surface-subtle: var(--pf1-background-fade-10, rgba(255, 255, 255, 0.06));
+    --strike-surface-hover: var(--pf1-background-fade-15, rgba(255, 255, 255, 0.11));
+    --strike-surface-active: var(--pf1-background-fade-20, rgba(255, 255, 255, 0.17));
+    --strike-border: var(--pf1-border-muted, rgba(255, 255, 255, 0.12));
+    --strike-text-muted: rgba(255, 255, 255, 0.62);
+    --strike-penalty: var(--pf1-text-warning, #ee9b3a);
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1-next-strikes {
+    --strike-surface-subtle: var(--pf1-background-fade-10, rgba(0, 0, 0, 0.05));
+    --strike-surface-hover: var(--pf1-background-fade-15, rgba(0, 0, 0, 0.1));
+    --strike-surface-active: var(--pf1-background-fade-20, rgba(0, 0, 0, 0.16));
+    --strike-border: var(--pf1-border-muted, rgba(0, 0, 0, 0.16));
+    --strike-text-muted: rgba(0, 0, 0, 0.58);
+    --strike-penalty: var(--pf1-text-warning, #9e3203);
+  }
+}
+
+.pf1-next-strikes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pf1-next-strike-row {
+  border-bottom: 1px solid var(--strike-border);
+  padding: 0.375rem 0.25rem;
+}
+
+.pf1-next-strike-row:last-child {
+  border-bottom: none;
+}
+
+.pf1-next-strike-main {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 1.1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pf1-next-strike-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.pf1-next-strike-icon {
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: var(--strike-radius);
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid var(--strike-border);
+}
+
+.pf1-next-strike-name {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--strike-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.125rem 0;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf1-next-strike-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pf1-next-strike-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+}
+
+.pf1-next-strike-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pf1-next-chip,
+.pf1-next-damage-btn,
+.pf1-next-grip-btn,
+.pf1-next-ammo-btn,
+.pf1-next-inspect-toggle,
+.pf1-next-maneuver-chip {
+  appearance: none;
+  background: var(--strike-surface-subtle);
+  border: 1px solid var(--strike-border);
+  border-radius: var(--strike-radius);
+  color: var(--strike-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85em;
+  line-height: 1.25;
+  padding: 0.2rem 0.45rem;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.pf1-next-chip:hover,
+.pf1-next-damage-btn:hover,
+.pf1-next-grip-btn:hover,
+.pf1-next-ammo-btn:hover,
+.pf1-next-inspect-toggle:hover,
+.pf1-next-maneuver-chip:hover {
+  background: var(--strike-surface-hover);
+}
+
+.pf1-next-chip:focus-visible,
+.pf1-next-damage-btn:focus-visible,
+.pf1-next-grip-btn:focus-visible,
+.pf1-next-ammo-btn:focus-visible,
+.pf1-next-inspect-toggle:focus-visible,
+.pf1-next-strike-name:focus-visible,
+.pf1-next-maneuver-chip:focus-visible {
+  outline: 2px solid var(--strike-focus);
+  outline-offset: 1px;
+}
+
+.pf1-next-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  font-weight: 600;
+}
+
+.pf1-next-chip-suffix {
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--strike-text-muted);
+}
+
+.pf1-next-chip--full {
+  background: transparent;
+  font-weight: 500;
+  color: var(--strike-text-muted);
+}
+
+.pf1-next-chip--full:hover {
+  color: var(--strike-text);
+}
+
+.pf1-next-damage-btn {
+  background: transparent;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pf1-next-strike-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.pf1-next-grip-group {
+  display: inline-flex;
+  border: 1px solid var(--strike-border);
+  border-radius: var(--strike-radius);
+  overflow: hidden;
+}
+
+.pf1-next-grip-btn {
+  border: none;
+  border-right: 1px solid var(--strike-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--strike-text-muted);
+  font-size: 0.78em;
+  padding: 0.18rem 0.35rem;
+}
+
+.pf1-next-grip-btn:last-child {
+  border-right: none;
+}
+
+.pf1-next-grip-btn.is-active {
+  background: var(--strike-surface-active);
+  color: var(--strike-text);
+  font-weight: 600;
+}
+
+.pf1-next-ammo-btn {
+  font-size: 0.8em;
+  padding: 0.18rem 0.4rem;
+}
+
+.pf1-next-ammo-btn.is-empty {
+  color: var(--strike-penalty);
+  border-color: var(--strike-penalty);
+}
+
+.pf1-next-inspect-toggle {
+  background: transparent;
+  border-color: transparent;
+  color: var(--strike-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+}
+
+.pf1-next-chevron {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 120ms ease;
+}
+
+.pf1-next-strike-row.is-inspected .pf1-next-chevron {
+  transform: rotate(-135deg) translateY(-1px);
+}
+
+/* Quiet Click-to-Inspect Drawer */
+.pf1-next-strike-drawer {
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--strike-radius);
+  background: var(--strike-surface-subtle);
+  border: 1px solid var(--strike-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.86em;
+}
+
+.pf1-next-drawer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: var(--strike-text-muted);
+}
+
+.pf1-next-drawer-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--strike-penalty);
+}
+
+.pf1-next-drawer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+.pf1-next-drawer-heading {
+  margin: 0 0 0.25rem;
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--strike-text-muted);
+}
+
+.pf1-next-modifier-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.pf1-next-modifier-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pf1-next-modifier-line dt {
+  margin: 0;
+  font-weight: 400;
+}
+
+.pf1-next-modifier-line dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.pf1-next-modifier-line.is-penalty dd {
+  color: var(--strike-penalty);
+}
+
+.pf1-next-modifier-type {
+  color: var(--strike-text-muted);
+  font-size: 0.9em;
+}
+
+.pf1-next-drawer-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pf1-next-trait-tag {
+  font-size: 0.8em;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--strike-radius);
+  border: 1px solid var(--strike-border);
+  color: var(--strike-text-muted);
+}
+
+.pf1-next-shadowed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  color: var(--strike-text-muted);
+}
+
+.pf1-next-shadowed-source {
+  text-decoration: line-through;
+  margin-right: 0.35rem;
+}
+
+.pf1-next-strikes-empty {
+  margin: 0.5rem 0;
+  color: var(--strike-text-muted);
+  font-size: 0.9em;
+}
+
+.pf1-next-maneuvers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--strike-border);
+}
+
+.pf1-next-maneuver-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.pf1-next-maneuver-bonus {
+  font-weight: 600;
+}
+
+@container (max-width: 520px) {
+  .pf1-next-strike-main {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pf1-next-strike-actions {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1-next-chip,
+  .pf1-next-damage-btn,
+  .pf1-next-grip-btn,
+  .pf1-next-ammo-btn,
+  .pf1-next-inspect-toggle,
+  .pf1-next-maneuver-chip,
+  .pf1-next-chevron {
+    transition: none;
+  }
+}
