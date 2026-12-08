@@ -1,0 +1,1231 @@
+/**
+ * Pure-TypeScript PF1e-Next Spatial Canvas Aura Engine (Phase 2-3).
+ *
+ * Zero Foundry VTT globals. Implements exact PF1e RAW spatial aura propagation:
+ * - Exact 2D and 3D PF1e `1-2-1-2` alternating 5 ft / 10 ft diagonal grid math (CRB p. 193),
+ *   supporting multi-square footprints (e.g. Large 2x2 tokens) and vertical elevation.
+ * - Wall / obstacle Line-of-Effect (LoE) occlusion (fixing upstream `RE-021`, `RE-022`).
+ * - Built-in canonical PF1e auras (all valid `AuraRule` Rule Elements):
+ *   - `Paladin Aura of Courage` (10 ft, self fear immunity, allies +4 morale vs fear)
+ *   - `Paladin Aura of Resolve` (10 ft, self charm immunity, allies +4 morale vs charm)
+ *   - `Paladin Aura of Justice` (10 ft, allies share Smite Evil bonuses)
+ *   - `Antipaladin Aura of Cowardice` (10 ft, -4 vs fear & strips fear immunity!)
+ *   - `Bardic Performance: Inspire Courage` (+N morale vs charm/fear, +N competence atk/dmg)
+ *   - `Bardic Performance: Dirge of Doom` (30 ft, enemies shaken, non-escalating)
+ *   - `Magic Circle against Evil` (10 ft, +2 deflection AC & +2 resistance saves vs evil)
+ *   - `Antimagic Field` (10 ft, suppresses `Su`, `Sp`, `spell`, and `magic-item` bonuses
+ *     and auras while preserving `Ex` abilities and `mundane` bonuses intact!)
+ * - Guaranteed 100% enter/exit symmetry via pure evaluation + diff engine (`AuraManager`).
+ *
+ * Provenance: original_book_verified: false.
+ */
+
+import {
+  SpecificityTier,
+  createRuleCitation,
+  type AuraRule,
+  type PF1RuleElementSource,
+  type RuleCitation,
+} from "../engine/types";
+import type { PF1ConditionId } from "./conditions-next";
+
+/* -------------------------------------------------------------------------- */
+/*  Spatial Token, Wall Blocker & Aura Types                                  */
+/* -------------------------------------------------------------------------- */
+
+export type TokenDisposition = "friendly" | "neutral" | "hostile";
+
+/**
+ * PF1e ability/effect source category governing Antimagic Field suppression (CRB p. 241):
+ * - Suppressed by AMF: `"Su"`, `"Sp"`, `"spell"`, `"magic-item"`.
+ * - Unaffected by AMF: `"Ex"`, `"mundane"`.
+ */
+export type AuraPowerType = "Ex" | "Su" | "Sp" | "spell" | "magic-item" | "mundane";
+
+const ANTIMAGIC_SUPPRESSED_TYPES: ReadonlySet<AuraPowerType> = new Set<AuraPowerType>([
+  "Su",
+  "Sp",
+  "spell",
+  "magic-item",
+]);
+
+export interface SpatialToken {
+  readonly id: string;
+  readonly name: string;
+  /** Grid X coordinate (in squares, top-left square for multi-square tokens). */
+  readonly x: number;
+  /** Grid Y coordinate (in squares, top-left square for multi-square tokens). */
+  readonly y: number;
+  /** Vertical elevation in feet (defaults to `0`). */
+  readonly elevationFt?: number;
+  /** Token footprint width/height in grid squares (default `1` for Medium/Small, `2` for Large). */
+  readonly footprintSquares?: number;
+  readonly disposition: TokenDisposition;
+  /** Optional explicit faction/team identifier (tokens with same team are allies). */
+  readonly faction?: string;
+  /** Optional base immunities carried by this token before aura resolution (e.g. `["fear"]`). */
+  readonly baseImmunities?: readonly string[];
+}
+
+export interface LineOfEffectBlocker {
+  readonly id: string;
+  /** Segment endpoints in grid square coordinates (token center is `x + footprint/2, y + footprint/2`). */
+  readonly x1: number;
+  readonly y1: number;
+  readonly x2: number;
+  readonly y2: number;
+  /** Defaults to `true`. */
+  readonly blocksLineOfEffect?: boolean;
+  /** Optional vertical wall bounds in feet (defaults to `-Infinity`..`+Infinity`). */
+  readonly minElevationFt?: number;
+  readonly maxElevationFt?: number;
+}
+
+export interface SpatialAuraSource {
+  /** Unique instance ID for this active aura on the canvas. */
+  readonly id: string;
+  /** Emitter token ID. */
+  readonly emitterTokenId: string;
+  /** Declarative `Aura` Rule Element backing this spatial emanation. */
+  readonly rule: AuraRule;
+  /** Ability/effect category (`"Su"`, `"Sp"`, `"spell"`, `"Ex"`, `"magic-item"`, `"mundane"`). */
+  readonly powerType: AuraPowerType;
+  /** Optional explicit numeric radius override in feet (used when `rule.radiusFt` is a formula). */
+  readonly resolvedRadiusFt?: number;
+  /** Optional condition IDs applied to affected tokens (e.g. `["shaken"]` for Dirge of Doom). */
+  readonly appliedConditions?: readonly PF1ConditionId[];
+  /** Optional condition immunities stripped from affected tokens (e.g. `["fear"]` for Aura of Cowardice). */
+  readonly stripsImmunities?: readonly string[];
+  /** Optional condition immunities granted ONLY to the emitter (`self`). */
+  readonly selfImmunities?: readonly string[];
+  /** Optional condition immunities granted to all affected targets. */
+  readonly grantedImmunities?: readonly string[];
+  /** When false (e.g. Dirge of Doom), fear conditions from this aura cannot escalate existing fear. */
+  readonly allowFearEscalation?: boolean;
+  readonly active?: boolean;
+}
+
+export interface SpatialAuraEvaluationOptions {
+  readonly blockers?: readonly LineOfEffectBlocker[];
+  /** Optional external LoE predicate (e.g. Foundry wall collision adapter). */
+  readonly checkLineOfEffect?: (
+    emitter: SpatialToken,
+    target: SpatialToken,
+    aura: SpatialAuraSource,
+  ) => boolean;
+}
+
+export interface ActiveAuraApplication {
+  readonly auraId: string;
+  readonly slug: string;
+  readonly label: string;
+  readonly emitterTokenId: string;
+  readonly distanceFt: number;
+  readonly powerType: AuraPowerType;
+  readonly suppressesMagic: boolean;
+  readonly isOrigin: boolean;
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly appliedConditions: readonly PF1ConditionId[];
+  readonly grantedImmunities: readonly string[];
+  readonly strippedImmunities: readonly string[];
+}
+
+export interface SuppressedAuraRecord {
+  readonly auraId: string;
+  readonly slug: string;
+  readonly emitterTokenId: string;
+  readonly reason: "emitter-in-antimagic-field" | "target-in-antimagic-field";
+}
+
+export interface BlockedAuraRecord {
+  readonly auraId: string;
+  readonly slug: string;
+  readonly emitterTokenId: string;
+  readonly blockerId: string | null;
+}
+
+export interface TokenAuraState {
+  readonly tokenId: string;
+  readonly activeAuras: readonly ActiveAuraApplication[];
+  readonly suppressedAuras: readonly SuppressedAuraRecord[];
+  readonly blockedByLineOfEffect: readonly BlockedAuraRecord[];
+  readonly activeRules: readonly PF1RuleElementSource[];
+  readonly appliedConditions: readonly PF1ConditionId[];
+  readonly grantedImmunities: readonly string[];
+  readonly strippedImmunities: readonly string[];
+  /** Net active immunities after combining base + aura grants minus stripped immunities (e.g. Cowardice). */
+  readonly effectiveImmunities: readonly string[];
+  readonly inAntimagicField: boolean;
+}
+
+export interface SpatialAuraEvaluation {
+  readonly gridFeetPerSquare: number;
+  readonly byTokenId: Readonly<Record<string, TokenAuraState>>;
+  readonly antimagicTokenIds: ReadonlySet<string>;
+}
+
+export interface TokenAuraDiff {
+  readonly tokenId: string;
+  readonly enteredAuraIds: readonly string[];
+  readonly exitedAuraIds: readonly string[];
+  readonly persistedAuraIds: readonly string[];
+}
+
+/* -------------------------------------------------------------------------- */
+/*  PF1e 2D/3D 1-2-1-2 Diagonal Distance Math (CRB p. 193)                    */
+/* -------------------------------------------------------------------------- */
+
+function axisSquareGap(aPos: number, aSize: number, bPos: number, bSize: number): number {
+  const aEnd = aPos + aSize - 1;
+  const bEnd = bPos + bSize - 1;
+  if (bPos > aEnd) return bPos - aEnd;
+  if (aPos > bEnd) return aPos - bEnd;
+  return 0;
+}
+
+/**
+ * Computes exact PF1e 2D/3D grid distance in feet using alternating `1-2-1-2`
+ * (5 ft / 10 ft / 5 ft / 10 ft) diagonal movement math (CRB p. 193):
+ *
+ * - 2D: `max(dx, dy) + floor(min(dx, dy) / 2)` squares * `gridFeetPerSquare`
+ *   - 1 diagonal square = 5 ft
+ *   - 2 diagonal squares = 15 ft (outside a 10 ft aura!)
+ *   - 3 diagonal squares = 20 ft
+ *   - 4 diagonal squares = 30 ft
+ * - 3D: sort `[dx, dy, dz]` descending into `[a, b, c]`, then
+ *   `a + floor((b + c) / 2)` squares * `gridFeetPerSquare`.
+ *   Reduces identically to 2D when `dz = 0`.
+ */
+export function measurePF1eDistanceFt(
+  a: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares">,
+  b: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares">,
+  gridFeetPerSquare = 5,
+): number {
+  const stepFt = gridFeetPerSquare > 0 ? gridFeetPerSquare : 5;
+  const aSize = Math.max(1, Math.floor(a.footprintSquares ?? 1));
+  const bSize = Math.max(1, Math.floor(b.footprintSquares ?? 1));
+
+  const dx = axisSquareGap(a.x, aSize, b.x, bSize);
+  const dy = axisSquareGap(a.y, aSize, b.y, bSize);
+  const dz = Math.abs((b.elevationFt ?? 0) - (a.elevationFt ?? 0)) / stepFt;
+
+  const deltas = [dx, dy, dz].sort((u, v) => v - u);
+  const aMax = deltas[0]!;
+  const bMid = deltas[1]!;
+  const cMin = deltas[2]!;
+
+  const squares = aMax + Math.floor((bMid + cMin) / 2);
+  return squares * stepFt;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Line-of-Effect (LoE) Segment Occlusion                                    */
+/* -------------------------------------------------------------------------- */
+
+function tokenCenter(token: SpatialToken): { readonly x: number; readonly y: number; readonly z: number } {
+  const size = Math.max(1, Math.floor(token.footprintSquares ?? 1));
+  return {
+    x: token.x + size / 2,
+    y: token.y + size / 2,
+    z: token.elevationFt ?? 0,
+  };
+}
+
+/**
+ * Tests 2D line segment intersection between `(ax, ay)-(bx, by)` and `(cx, cy)-(dx, dy)`.
+ * Returns intersection parameter `t in [0, 1]` along segment AB if they intersect, or `null`.
+ */
+function segmentIntersectionT(
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+  cx: number,
+  cy: number,
+  dx: number,
+  dy: number,
+): number | null {
+  const rX = bx - ax;
+  const rY = by - ay;
+  const sX = dx - cx;
+  const sY = dy - cy;
+
+  const denom = rX * sY - rY * sX;
+  const eps = 1e-9;
+
+  if (Math.abs(denom) < eps) {
+    return null;
+  }
+
+  const qpx = cx - ax;
+  const qpy = cy - ay;
+  const t = (qpx * sY - qpy * sX) / denom;
+  const u = (qpx * rY - qpy * rX) / denom;
+
+  if (t >= -eps && t <= 1 + eps && u >= -eps && u <= 1 + eps) {
+    return Math.max(0, Math.min(1, t));
+  }
+  return null;
+}
+
+/**
+ * Returns the first blocking `LineOfEffectBlocker` intersecting the ray between
+ * `emitter` and `target`, or `null` when Line of Effect is clear.
+ */
+export function findLineOfEffectBlocker(
+  emitter: SpatialToken,
+  target: SpatialToken,
+  blockers: readonly LineOfEffectBlocker[],
+): LineOfEffectBlocker | null {
+  if (emitter.id === target.id || blockers.length === 0) {
+    return null;
+  }
+
+  const p1 = tokenCenter(emitter);
+  const p2 = tokenCenter(target);
+
+  for (const wall of blockers) {
+    if (wall.blocksLineOfEffect === false) continue;
+    const t = segmentIntersectionT(p1.x, p1.y, p2.x, p2.y, wall.x1, wall.y1, wall.x2, wall.y2);
+    if (t === null) continue;
+
+    const zAtIntersection = p1.z + t * (p2.z - p1.z);
+    const minZ = wall.minElevationFt ?? -Infinity;
+    const maxZ = wall.maxElevationFt ?? Infinity;
+    if (zAtIntersection >= minZ && zAtIntersection <= maxZ) {
+      return wall;
+    }
+  }
+
+  return null;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Antimagic Field Effect Suppression Filter                                 */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Returns true if an ability/effect of `powerType` is suppressed inside an Antimagic Field (CRB p. 241).
+ * `Su`, `Sp`, `spell`, and `magic-item` are suppressed; `Ex` and `mundane` remain 100% active.
+ */
+export function isSuppressedByAntimagic(powerType: AuraPowerType): boolean {
+  return ANTIMAGIC_SUPPRESSED_TYPES.has(powerType);
+}
+
+/**
+ * Filters a list of tagged actor effects/bonuses against Antimagic Field suppression.
+ * Leaves `Ex` abilities and `mundane` bonuses intact while suppressing `Su`, `Sp`, `spell`,
+ * and `magic-item` entries when `inAntimagicField` is true.
+ */
+export function filterEffectsForAntimagic<T extends { readonly powerType: AuraPowerType }>(
+  effects: readonly T[],
+  inAntimagicField: boolean,
+): { readonly active: readonly T[]; readonly suppressed: readonly T[] } {
+  if (!inAntimagicField) {
+    return { active: [...effects], suppressed: [] };
+  }
+  const active: T[] = [];
+  const suppressed: T[] = [];
+  for (const eff of effects) {
+    if (isSuppressedByAntimagic(eff.powerType)) {
+      suppressed.push(eff);
+    } else {
+      active.push(eff);
+    }
+  }
+  return { active, suppressed };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Built-In Canonical PF1e Spatial Auras                                     */
+/* -------------------------------------------------------------------------- */
+
+const CRB = (page: number): RuleCitation => createRuleCitation("Core Rulebook", { page });
+const APG = (page: number): RuleCitation => createRuleCitation("Advanced Player's Guide", { page });
+
+export function createPaladinAuraOfCourage(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:paladin-courage:${emitterTokenId}`,
+    label: "Paladin Aura of Courage",
+    sourceTag: "class:paladin:aura-of-courage",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "paladin-aura-of-courage",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    citation: CRB(61),
+    effects: [
+      {
+        predicate: ["self:is-aura-origin"],
+        inlineRules: [
+          {
+            key: "ResistanceDR",
+            id: "aura:paladin-courage:self-fear-immunity",
+            label: "Aura of Courage (Immune to Fear)",
+            sourceTag: "class:paladin:aura-of-courage",
+            kind: "immunity",
+            conditionOrTraitImmunities: ["fear"],
+            citation: CRB(61),
+          },
+        ],
+      },
+      {
+        predicate: [{ not: "self:is-aura-origin" }],
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:paladin-courage:ally-save",
+            label: "Aura of Courage (+4 Morale vs Fear)",
+            sourceTag: "class:paladin:aura-of-courage",
+            selector: "all-saves",
+            value: 4,
+            bonusType: "morale",
+            predicate: ["save:against:fear"],
+            deferred: true,
+            citation: CRB(61),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    selfImmunities: ["fear"],
+  };
+}
+
+export function createPaladinAuraOfResolve(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:paladin-resolve:${emitterTokenId}`,
+    label: "Paladin Aura of Resolve",
+    sourceTag: "class:paladin:aura-of-resolve",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "paladin-aura-of-resolve",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    citation: CRB(62),
+    effects: [
+      {
+        predicate: ["self:is-aura-origin"],
+        inlineRules: [
+          {
+            key: "ResistanceDR",
+            id: "aura:paladin-resolve:self-charm-immunity",
+            label: "Aura of Resolve (Immune to Charm)",
+            sourceTag: "class:paladin:aura-of-resolve",
+            kind: "immunity",
+            conditionOrTraitImmunities: ["charm"],
+            citation: CRB(62),
+          },
+        ],
+      },
+      {
+        predicate: [{ not: "self:is-aura-origin" }],
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:paladin-resolve:ally-save",
+            label: "Aura of Resolve (+4 Morale vs Charm)",
+            sourceTag: "class:paladin:aura-of-resolve",
+            selector: "all-saves",
+            value: 4,
+            bonusType: "morale",
+            predicate: ["save:against:charm"],
+            deferred: true,
+            citation: CRB(62),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    selfImmunities: ["charm"],
+  };
+}
+
+export function createPaladinAuraOfJustice(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number; readonly paladinChaMod?: number; readonly paladinLevel?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const chaBonus = Math.max(0, Math.floor(options.paladinChaMod ?? 3));
+  const dmgBonus = Math.max(1, Math.floor(options.paladinLevel ?? 11));
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:paladin-justice:${emitterTokenId}`,
+    label: "Paladin Aura of Justice",
+    sourceTag: "class:paladin:aura-of-justice",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "paladin-aura-of-justice",
+    radiusFt,
+    shape: "emanation",
+    affects: "allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    citation: CRB(62),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: "aura:paladin-justice:opt",
+            label: "Aura of Justice (Shared Smite Evil)",
+            sourceTag: "class:paladin:aura-of-justice",
+            domain: "aura",
+            option: "self:aura:paladin-justice:smite-evil",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(62),
+          },
+          ...(chaBonus > 0
+            ? [
+              {
+                key: "FlatModifier" as const,
+                id: "aura:paladin-justice:smite-atk",
+                label: "Aura of Justice (Smite Attack vs Evil)",
+                sourceTag: "class:paladin:aura-of-justice",
+                selector: "attack",
+                value: chaBonus,
+                bonusType: "untyped" as const,
+                predicate: ["target:smite-evil-target"],
+                deferred: true,
+                citation: CRB(62),
+              },
+              {
+                key: "FlatModifier" as const,
+                id: "aura:paladin-justice:smite-ac",
+                label: "Aura of Justice (Smite Deflection AC vs Evil)",
+                sourceTag: "class:paladin:aura-of-justice",
+                selector: "ac",
+                value: chaBonus,
+                bonusType: "deflection" as const,
+                predicate: ["target:smite-evil-target"],
+                deferred: true,
+                citation: CRB(62),
+              },
+            ]
+            : []),
+          {
+            key: "FlatModifier",
+            id: "aura:paladin-justice:smite-dmg",
+            label: "Aura of Justice (Smite Damage vs Evil)",
+            sourceTag: "class:paladin:aura-of-justice",
+            selector: "damage",
+            value: dmgBonus,
+            bonusType: "untyped",
+            predicate: ["target:smite-evil-target"],
+            deferred: true,
+            citation: CRB(62),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+  };
+}
+
+export function createAntipaladinAuraOfCowardice(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:antipaladin-cowardice:${emitterTokenId}`,
+    label: "Antipaladin Aura of Cowardice",
+    sourceTag: "class:antipaladin:aura-of-cowardice",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "antipaladin-aura-of-cowardice",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    citation: APG(119),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: "aura:antipaladin-cowardice:strip-fear-immunity",
+            label: "Aura of Cowardice (Fear Immunity Stripped)",
+            sourceTag: "class:antipaladin:aura-of-cowardice",
+            domain: "aura",
+            option: "self:aura:cowardice:fear-immunity-stripped",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: APG(119),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:antipaladin-cowardice:fear-save-penalty",
+            label: "Aura of Cowardice (-4 vs Fear)",
+            sourceTag: "class:antipaladin:aura-of-cowardice",
+            selector: "all-saves",
+            value: -4,
+            bonusType: "penalty",
+            predicate: ["save:against:fear"],
+            deferred: true,
+            citation: APG(119),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    stripsImmunities: ["fear"],
+  };
+}
+
+export function createBardicInspireCourage(
+  emitterTokenId: string,
+  bonus = 1,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const clampedBonus = Math.max(1, Math.min(4, Math.floor(bonus)));
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:bard-inspire-courage:${emitterTokenId}`,
+    label: `Inspire Courage (+${clampedBonus})`,
+    sourceTag: "class:bard:inspire-courage",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "bard-inspire-courage",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    citation: CRB(37),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "FlatModifier",
+            id: "aura:bard-inspire-courage:charm-fear",
+            label: `Inspire Courage (+${clampedBonus} Morale vs Charm/Fear)`,
+            sourceTag: "class:bard:inspire-courage",
+            selector: "all-saves",
+            value: clampedBonus,
+            bonusType: "morale",
+            predicate: [{ or: ["save:against:charm", "save:against:fear"] }],
+            deferred: true,
+            citation: CRB(37),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:bard-inspire-courage:atk-dmg",
+            label: `Inspire Courage (+${clampedBonus} Competence Attack & Weapon Damage)`,
+            sourceTag: "class:bard:inspire-courage",
+            selector: ["attack", "damage"],
+            value: clampedBonus,
+            bonusType: "competence",
+            citation: CRB(37),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+  };
+}
+
+export function createBardicDirgeOfDoom(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 30;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:bard-dirge-of-doom:${emitterTokenId}`,
+    label: "Bardic Performance: Dirge of Doom",
+    sourceTag: "class:bard:dirge-of-doom",
+    specificityTier: SpecificityTier.CLASS_FEATURE,
+    slug: "bard-dirge-of-doom",
+    radiusFt,
+    shape: "emanation",
+    affects: "enemies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    citation: CRB(38),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: "aura:bard-dirge-of-doom:shaken",
+            label: "Dirge of Doom (Shaken, Non-Escalating)",
+            sourceTag: "class:bard:dirge-of-doom",
+            domain: "aura",
+            option: "self:aura:dirge-of-doom:shaken",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(38),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:bard-dirge-of-doom:penalties",
+            label: "Dirge of Doom (Shaken -2 Attacks, Saves, Skills, Checks)",
+            sourceTag: "class:bard:dirge-of-doom",
+            selector: ["attack", "all-saves", "all-skills", "all-checks"],
+            value: -2,
+            bonusType: "penalty",
+            citation: CRB(38),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "Su",
+    appliedConditions: ["shaken"],
+    allowFearEscalation: false,
+  };
+}
+
+export function createMagicCircleAgainstEvil(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:magic-circle-evil:${emitterTokenId}`,
+    label: "Magic Circle against Evil",
+    sourceTag: "spell:magic-circle-against-evil",
+    specificityTier: SpecificityTier.FEAT_OR_SPELL_EXCEPTION,
+    slug: "magic-circle-against-evil",
+    radiusFt,
+    shape: "emanation",
+    affects: "self-and-allies",
+    requiresLineOfEffect: true,
+    suppressesMagic: false,
+    citation: CRB(308),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: "aura:magic-circle-evil:opt",
+            label: "Magic Circle against Evil",
+            sourceTag: "spell:magic-circle-against-evil",
+            domain: "aura",
+            option: "self:aura:magic-circle-against-evil",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(308),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:magic-circle-evil:ac",
+            label: "Magic Circle against Evil (+2 Deflection AC vs Evil)",
+            sourceTag: "spell:magic-circle-against-evil",
+            selector: "ac",
+            value: 2,
+            bonusType: "deflection",
+            predicate: ["source:alignment:evil"],
+            deferred: true,
+            citation: CRB(308),
+          },
+          {
+            key: "FlatModifier",
+            id: "aura:magic-circle-evil:saves",
+            label: "Magic Circle against Evil (+2 Resistance Saves vs Evil)",
+            sourceTag: "spell:magic-circle-against-evil",
+            selector: "all-saves",
+            value: 2,
+            bonusType: "resistance",
+            predicate: ["source:alignment:evil"],
+            deferred: true,
+            citation: CRB(308),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "spell",
+  };
+}
+
+export function createAntimagicField(
+  emitterTokenId: string,
+  options: { readonly id?: string; readonly radiusFt?: number } = {},
+): SpatialAuraSource {
+  const radiusFt = options.radiusFt ?? 10;
+  const rule: AuraRule = {
+    key: "Aura",
+    id: options.id ?? `aura:antimagic-field:${emitterTokenId}`,
+    label: "Antimagic Field",
+    sourceTag: "spell:antimagic-field",
+    specificityTier: SpecificityTier.EXPLICIT_PROHIBITION_OR_ERRATA,
+    slug: "antimagic-field",
+    radiusFt,
+    shape: "emanation",
+    affects: "all",
+    requiresLineOfEffect: true,
+    suppressesMagic: true,
+    citation: CRB(241),
+    effects: [
+      {
+        inlineRules: [
+          {
+            key: "RollOption",
+            id: "aura:antimagic-field:active",
+            label: "Inside Antimagic Field (Su/Sp/Spells/Magic Items Suppressed; Ex Intact)",
+            sourceTag: "spell:antimagic-field",
+            domain: "aura",
+            option: "self:in-antimagic-field",
+            toggleable: false,
+            defaultValue: true,
+            placement: "hidden",
+            citation: CRB(241),
+          },
+        ],
+      },
+    ],
+  };
+
+  return {
+    id: rule.id!,
+    emitterTokenId,
+    rule,
+    powerType: "spell",
+  };
+}
+
+/**
+ * Reference templates of all 8 canonical PF1e spatial auras (useful for schema validation & UI catalogs).
+ */
+export const CANONICAL_AURA_TEMPLATES: readonly AuraRule[] = Object.freeze([
+  createPaladinAuraOfCourage("template").rule,
+  createPaladinAuraOfResolve("template").rule,
+  createPaladinAuraOfJustice("template").rule,
+  createAntipaladinAuraOfCowardice("template").rule,
+  createBardicInspireCourage("template", 1).rule,
+  createBardicDirgeOfDoom("template").rule,
+  createMagicCircleAgainstEvil("template").rule,
+  createAntimagicField("template").rule,
+]);
+
+/* -------------------------------------------------------------------------- */
+/*  Core Spatial Aura Evaluator                                               */
+/* -------------------------------------------------------------------------- */
+
+function areAllies(emitter: SpatialToken, target: SpatialToken): boolean {
+  if (emitter.id === target.id) return true;
+  if (emitter.faction && target.faction) {
+    return emitter.faction === target.faction;
+  }
+  return emitter.disposition === target.disposition;
+}
+
+function auraAffectsTarget(
+  affects: AuraRule["affects"],
+  emitter: SpatialToken,
+  target: SpatialToken,
+): boolean {
+  const isSelf = emitter.id === target.id;
+  switch (affects) {
+    case "all":
+      return true;
+    case "self-and-allies":
+      return isSelf || areAllies(emitter, target);
+    case "allies":
+      return !isSelf && areAllies(emitter, target);
+    case "enemies":
+      return !isSelf && !areAllies(emitter, target);
+  }
+}
+
+function resolveAuraRadiusFt(aura: SpatialAuraSource): number {
+  if (aura.resolvedRadiusFt !== undefined && Number.isFinite(aura.resolvedRadiusFt)) {
+    return Math.max(0, aura.resolvedRadiusFt);
+  }
+  if (typeof aura.rule.radiusFt === "number" && Number.isFinite(aura.rule.radiusFt)) {
+    return Math.max(0, aura.rule.radiusFt);
+  }
+  const parsed = Number(aura.rule.radiusFt);
+  return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+}
+
+function collectRulesForTarget(aura: SpatialAuraSource, isOrigin: boolean): readonly PF1RuleElementSource[] {
+  const rules: PF1RuleElementSource[] = [];
+  for (const eff of aura.rule.effects) {
+    if (!eff.inlineRules || eff.inlineRules.length === 0) continue;
+
+    // Evaluate simple origin-scoped predicates cleanly so self-only vs ally-only aura clauses never leak
+    let predicateMatches = true;
+    if (eff.predicate && eff.predicate.length > 0) {
+      for (const stmt of eff.predicate) {
+        if (stmt === "self:is-aura-origin") {
+          if (!isOrigin) predicateMatches = false;
+        } else if (typeof stmt === "object" && "not" in stmt && stmt.not === "self:is-aura-origin") {
+          if (isOrigin) predicateMatches = false;
+        }
+      }
+    }
+
+    if (predicateMatches) {
+      for (const r of eff.inlineRules) {
+        rules.push(r);
+      }
+    }
+  }
+  return rules;
+}
+
+/**
+ * Evaluates all active spatial auras across all canvas tokens with exact PF1e 1-2-1-2
+ * 2D/3D diagonal distance, Line-of-Effect blocker occlusion, disposition filtering, and
+ * two-pass Antimagic Field suppression (`Su`/`Sp`/`spell`/`magic-item` suppressed, `Ex`/`mundane` kept).
+ */
+export function evaluateSpatialAuras(
+  tokens: readonly SpatialToken[],
+  auras: readonly SpatialAuraSource[],
+  gridFeetPerSquare = 5,
+  options: SpatialAuraEvaluationOptions = {},
+): SpatialAuraEvaluation {
+  const tokenById = new Map<string, SpatialToken>();
+  for (const token of tokens) {
+    tokenById.set(token.id, token);
+  }
+
+  const blockers = options.blockers ?? [];
+  const activeSources = auras.filter((a) => a.active !== false && !a.rule.ignored);
+
+  const hasClearLoE = (
+    emitter: SpatialToken,
+    target: SpatialToken,
+    aura: SpatialAuraSource,
+  ): { readonly clear: boolean; readonly blockerId: string | null } => {
+    if (aura.rule.requiresLineOfEffect === false || emitter.id === target.id) {
+      return { clear: true, blockerId: null };
+    }
+    if (options.checkLineOfEffect && !options.checkLineOfEffect(emitter, target, aura)) {
+      return { clear: false, blockerId: "custom-loe-check" };
+    }
+    const wall = findLineOfEffectBlocker(emitter, target, blockers);
+    if (wall) {
+      return { clear: false, blockerId: wall.id };
+    }
+    return { clear: true, blockerId: null };
+  };
+
+  // Pass 1: Identify all tokens covered by an active Antimagic Field (`suppressesMagic === true`)
+  const antimagicTokenIds = new Set<string>();
+  const amfSources = activeSources.filter((a) => a.rule.suppressesMagic === true);
+  const nonAmfSources = activeSources.filter((a) => a.rule.suppressesMagic !== true);
+
+  interface MutableTokenBucket {
+    readonly activeAuras: ActiveAuraApplication[];
+    readonly suppressedAuras: SuppressedAuraRecord[];
+    readonly blockedByLineOfEffect: BlockedAuraRecord[];
+  }
+  const buckets = new Map<string, MutableTokenBucket>();
+  for (const token of tokens) {
+    buckets.set(token.id, {
+      activeAuras: [],
+      suppressedAuras: [],
+      blockedByLineOfEffect: [],
+    });
+  }
+
+  for (const amf of amfSources) {
+    const emitter = tokenById.get(amf.emitterTokenId);
+    if (!emitter) continue;
+    const radiusFt = resolveAuraRadiusFt(amf);
+    if (radiusFt <= 0) continue;
+
+    for (const target of tokens) {
+      if (!auraAffectsTarget(amf.rule.affects, emitter, target)) continue;
+      const distanceFt = measurePF1eDistanceFt(emitter, target, gridFeetPerSquare);
+      if (distanceFt > radiusFt) continue;
+
+      const loe = hasClearLoE(emitter, target, amf);
+      const bucket = buckets.get(target.id)!;
+      if (!loe.clear) {
+        bucket.blockedByLineOfEffect.push({
+          auraId: amf.id,
+          slug: amf.rule.slug,
+          emitterTokenId: emitter.id,
+          blockerId: loe.blockerId,
+        });
+        continue;
+      }
+
+      const isOrigin = emitter.id === target.id;
+      antimagicTokenIds.add(target.id);
+      bucket.activeAuras.push({
+        auraId: amf.id,
+        slug: amf.rule.slug,
+        label: amf.rule.label ?? amf.rule.slug,
+        emitterTokenId: emitter.id,
+        distanceFt,
+        powerType: amf.powerType,
+        suppressesMagic: true,
+        isOrigin,
+        rules: collectRulesForTarget(amf, isOrigin),
+        appliedConditions: amf.appliedConditions ? [...amf.appliedConditions] : [],
+        grantedImmunities: [
+          ...(isOrigin ? (amf.selfImmunities ?? []) : []),
+          ...(amf.grantedImmunities ?? []),
+        ],
+        strippedImmunities: amf.stripsImmunities ? [...amf.stripsImmunities] : [],
+      });
+    }
+  }
+
+  // Pass 2: Evaluate all non-AMF auras (suppressing magical auras inside AMF while leaving Ex/mundane intact)
+  for (const aura of nonAmfSources) {
+    const emitter = tokenById.get(aura.emitterTokenId);
+    if (!emitter) continue;
+    const radiusFt = resolveAuraRadiusFt(aura);
+    if (radiusFt <= 0) continue;
+
+    const magical = isSuppressedByAntimagic(aura.powerType);
+    const emitterInAmf = antimagicTokenIds.has(emitter.id);
+
+    for (const target of tokens) {
+      if (!auraAffectsTarget(aura.rule.affects, emitter, target)) continue;
+      const distanceFt = measurePF1eDistanceFt(emitter, target, gridFeetPerSquare);
+      if (distanceFt > radiusFt) continue;
+
+      const loe = hasClearLoE(emitter, target, aura);
+      const bucket = buckets.get(target.id)!;
+      if (!loe.clear) {
+        bucket.blockedByLineOfEffect.push({
+          auraId: aura.id,
+          slug: aura.rule.slug,
+          emitterTokenId: emitter.id,
+          blockerId: loe.blockerId,
+        });
+        continue;
+      }
+
+      if (magical && emitterInAmf) {
+        bucket.suppressedAuras.push({
+          auraId: aura.id,
+          slug: aura.rule.slug,
+          emitterTokenId: emitter.id,
+          reason: "emitter-in-antimagic-field",
+        });
+        continue;
+      }
+
+      if (magical && antimagicTokenIds.has(target.id)) {
+        bucket.suppressedAuras.push({
+          auraId: aura.id,
+          slug: aura.rule.slug,
+          emitterTokenId: emitter.id,
+          reason: "target-in-antimagic-field",
+        });
+        continue;
+      }
+
+      const isOrigin = emitter.id === target.id;
+      bucket.activeAuras.push({
+        auraId: aura.id,
+        slug: aura.rule.slug,
+        label: aura.rule.label ?? aura.rule.slug,
+        emitterTokenId: emitter.id,
+        distanceFt,
+        powerType: aura.powerType,
+        suppressesMagic: false,
+        isOrigin,
+        rules: collectRulesForTarget(aura, isOrigin),
+        appliedConditions: aura.appliedConditions ? [...aura.appliedConditions] : [],
+        grantedImmunities: [
+          ...(isOrigin ? (aura.selfImmunities ?? []) : []),
+          ...(aura.grantedImmunities ?? []),
+        ],
+        strippedImmunities: aura.stripsImmunities ? [...aura.stripsImmunities] : [],
+      });
+    }
+  }
+
+  // Finalize immutable per-token states
+  const byTokenId: Record<string, TokenAuraState> = {};
+  for (const token of tokens) {
+    const bucket = buckets.get(token.id)!;
+    const activeRules: PF1RuleElementSource[] = [];
+    const conditionSet = new Set<PF1ConditionId>();
+    const grantedImmunitySet = new Set<string>();
+    const strippedImmunitySet = new Set<string>();
+
+    for (const app of bucket.activeAuras) {
+      for (const r of app.rules) activeRules.push(r);
+      for (const c of app.appliedConditions) conditionSet.add(c);
+      for (const imm of app.grantedImmunities) grantedImmunitySet.add(imm.trim().toLowerCase());
+      for (const strip of app.strippedImmunities) strippedImmunitySet.add(strip.trim().toLowerCase());
+    }
+
+    const effectiveImmunitySet = new Set<string>();
+    for (const baseImm of token.baseImmunities ?? []) {
+      effectiveImmunitySet.add(baseImm.trim().toLowerCase());
+    }
+    for (const granted of grantedImmunitySet) {
+      effectiveImmunitySet.add(granted);
+    }
+    for (const stripped of strippedImmunitySet) {
+      effectiveImmunitySet.delete(stripped);
+    }
+
+    byTokenId[token.id] = Object.freeze({
+      tokenId: token.id,
+      activeAuras: Object.freeze(bucket.activeAuras),
+      suppressedAuras: Object.freeze(bucket.suppressedAuras),
+      blockedByLineOfEffect: Object.freeze(bucket.blockedByLineOfEffect),
+      activeRules: Object.freeze(activeRules),
+      appliedConditions: Object.freeze([...conditionSet]),
+      grantedImmunities: Object.freeze([...grantedImmunitySet]),
+      strippedImmunities: Object.freeze([...strippedImmunitySet]),
+      effectiveImmunities: Object.freeze([...effectiveImmunitySet]),
+      inAntimagicField: antimagicTokenIds.has(token.id),
+    });
+  }
+
+  return Object.freeze({
+    gridFeetPerSquare,
+    byTokenId: Object.freeze(byTokenId),
+    antimagicTokenIds,
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Enter / Exit Symmetry Diff & Stateful AuraManager                         */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Computes exact per-token aura enter/exit/persist diffs between two evaluations.
+ */
+export function diffSpatialAuraEvaluations(
+  previous: SpatialAuraEvaluation | null,
+  next: SpatialAuraEvaluation,
+): Readonly<Record<string, TokenAuraDiff>> {
+  const tokenIds = new Set<string>(Object.keys(next.byTokenId));
+  if (previous) {
+    for (const id of Object.keys(previous.byTokenId)) {
+      tokenIds.add(id);
+    }
+  }
+
+  const diffs: Record<string, TokenAuraDiff> = {};
+  for (const tokenId of tokenIds) {
+    const prevIds = new Set(previous?.byTokenId[tokenId]?.activeAuras.map((a) => a.auraId) ?? []);
+    const nextIds = new Set(next.byTokenId[tokenId]?.activeAuras.map((a) => a.auraId) ?? []);
+
+    const enteredAuraIds: string[] = [];
+    const exitedAuraIds: string[] = [];
+    const persistedAuraIds: string[] = [];
+
+    for (const id of nextIds) {
+      if (prevIds.has(id)) {
+        persistedAuraIds.push(id);
+      } else {
+        enteredAuraIds.push(id);
+      }
+    }
+    for (const id of prevIds) {
+      if (!nextIds.has(id)) {
+        exitedAuraIds.push(id);
+      }
+    }
+
+    diffs[tokenId] = Object.freeze({
+      tokenId,
+      enteredAuraIds: Object.freeze(enteredAuraIds),
+      exitedAuraIds: Object.freeze(exitedAuraIds),
+      persistedAuraIds: Object.freeze(persistedAuraIds),
+    });
+  }
+
+  return Object.freeze(diffs);
+}
+
+export class AuraManager {
+  private lastEvaluation: SpatialAuraEvaluation | null = null;
+
+  static measureDistanceFt = measurePF1eDistanceFt;
+  static evaluate = evaluateSpatialAuras;
+  static filterEffectsForAntimagic = filterEffectsForAntimagic;
+
+  get state(): SpatialAuraEvaluation | null {
+    return this.lastEvaluation;
+  }
+
+  /**
+   * Synchronizes spatial aura coverage for the current canvas token positions and
+   * returns both the new evaluation and exact enter/exit/persist diffs per token.
+   */
+  sync(
+    tokens: readonly SpatialToken[],
+    auras: readonly SpatialAuraSource[],
+    gridFeetPerSquare = 5,
+    options?: SpatialAuraEvaluationOptions,
+  ): {
+    readonly evaluation: SpatialAuraEvaluation;
+    readonly diffs: Readonly<Record<string, TokenAuraDiff>>;
+  } {
+    const next = evaluateSpatialAuras(tokens, auras, gridFeetPerSquare, options);
+    const diffs = diffSpatialAuraEvaluations(this.lastEvaluation, next);
+    this.lastEvaluation = next;
+    return { evaluation: next, diffs };
+  }
+
+  reset(): void {
+    this.lastEvaluation = null;
+  }
+}
