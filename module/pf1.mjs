@@ -272,6 +272,9 @@ Hooks.once("init", function pf1Init() {
     DocumentSheetConfig.registerSheet(Actor, "pf1", app, { ...app.SHEET_CONFIG });
   }
 
+  // Register PF1e-Next runtime bindings (optional Compact NPC Sheet, enrichers, chat delegates)
+  pf1eNextUx.registerPF1NextRuntime({ systemId: PF1CONST.SYSTEM_ID });
+
   for (const app of Object.values(applications.item)) {
     if (!app.SHEET_CONFIG) continue;
     const label = app.SHEET_CONFIG.label || `TYPES.Item.${app.SHEET_CONFIG.types[0]}`;

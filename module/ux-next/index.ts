@@ -44,3 +44,4 @@ export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";
 export * from "./apps/party-monitor";
 export * from "./canvas/tactical-overlays";
+export * from "./foundry-bindings";
