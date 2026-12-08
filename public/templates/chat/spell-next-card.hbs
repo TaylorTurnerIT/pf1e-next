@@ -1,0 +1,85 @@
+{{!-- PF1e-Next Target-Aware Spell Chat Card (PF2e-grade progressive disclosure, zero clutter) --}}
+<div class="pf1-next-card pf1-next-spell-card" data-spell-id="{{spell.id}}" data-caster-id="{{caster.id}}">
+  <header class="card-header">
+    {{#if spell.img}}
+      <img class="spell-icon" src="{{spell.img}}" alt="{{spell.name}}" width="32" height="32">
+    {{/if}}
+    <div class="spell-heading">
+      <h3 class="spell-name">{{spell.name}}</h3>
+      <span class="spell-meta">
+        {{caster.name}}
+        {{#if spell.school}} · L{{spell.level}} {{spell.school}}{{else}} · Level {{spell.level}}{{/if}}
+        {{#if spell.shadowTag}} · {{spell.shadowTag}}{{/if}}
+      </span>
+    </div>
+  </header>
+
+  {{#if (or actions.save actions.srCheck actions.damage actions.effect actions.template actions.concentration)}}
+    <div class="card-actions">
+      {{#if actions.save}}
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-save" data-save="{{actions.save.saveType}}"{{#if actions.save.dc}} data-dc="{{actions.save.dc}}"{{/if}}>
+          {{actions.save.label}}
+        </button>
+      {{/if}}
+      {{#if actions.srCheck}}
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-sr">
+          {{actions.srCheck.label}}
+        </button>
+      {{/if}}
+      {{#if actions.damage}}
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-damage" data-total="{{actions.damage.totalRaw}}">
+          {{actions.damage.label}}
+        </button>
+      {{/if}}
+      {{#if actions.effect}}
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-effect" data-uuid="{{actions.effect.uuid}}">
+          {{actions.effect.label}}
+        </button>
+      {{/if}}
+      {{#if actions.template}}
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-template" data-template-type="{{actions.template.type}}" data-distance="{{actions.template.distance}}">
+          {{actions.template.label}}
+        </button>
+      {{/if}}
+      {{#if actions.concentration}}
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-concentration" data-situation="{{actions.concentration.situation}}" data-dc="{{actions.concentration.dc}}">
+          {{actions.concentration.label}}
+        </button>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{#if targets.length}}
+    <ul class="target-results">
+      {{#each targets as |target|}}
+        <li class="target-row status-{{target.statusClass}}" data-target-id="{{target.targetId}}">
+          <span class="target-name">{{target.targetName}}</span>
+          <span class="target-outcome">{{target.summaryText}}</span>
+          {{#if target.canApplyDamage}}
+            <button type="button" class="target-apply-btn" data-action="pf1-next-apply-target-damage" data-target-id="{{target.targetId}}" data-damage="{{target.finalHpDamage}}" aria-label="Apply {{target.finalHpDamage}} damage to {{target.targetName}}">
+              Apply
+            </button>
+          {{/if}}
+        </li>
+      {{/each}}
+    </ul>
+  {{/if}}
+
+  {{#if hasDetails}}
+    <details class="pf1-next-disclosure">
+      <summary>Details</summary>
+      <div class="disclosure-body">
+        {{#each detailRows as |row|}}
+          <div class="detail-group">
+            <strong class="detail-target">{{row.targetName}}</strong>
+            <ul class="detail-lines">
+              {{#each row.lines as |line|}}
+                <li>{{line}}</li>
+              {{/each}}
+            </ul>
+          </div>
+        {{/each}}
+      </div>
+    </details>
+  {{/if}}
+</div>

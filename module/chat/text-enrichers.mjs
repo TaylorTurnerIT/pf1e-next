@@ -997,10 +997,12 @@ export async function onApply(event, target) {
 
   // Apply
   for (const actor of actors) {
+    const actorItemData = foundry.utils.deepClone(itemData);
+
     if (targetRollData && level?.length) {
       rollData = actor.getRollData();
       roll = await RollPF.safeRoll(level, rollData);
-      itemData.system.level = roll.total;
+      actorItemData.system.level = roll.total;
     }
 
     // Activate existing item with same source
@@ -1028,14 +1030,14 @@ export async function onApply(event, target) {
     }
     // Add new
     else {
-      pf1.utils.internal.callOldHook("pf1ApplyEnricher", "pf1.enricher.apply", false, itemData, context);
-      const p = Item.implementation.create(itemData, { parent: actor });
-      Hooks.callAll("pf1.enricher.apply", itemData, context);
+      pf1.utils.internal.callOldHook("pf1ApplyEnricher", "pf1.enricher.apply", false, actorItemData, context);
+      const p = Item.implementation.create(actorItemData, { parent: actor });
+      Hooks.callAll("pf1.enricher.apply", actorItemData, context);
       promises.push(p);
     }
-
-    return Promise.all(promises);
   }
+
+  return Promise.all(promises);
 }
 
 /**
