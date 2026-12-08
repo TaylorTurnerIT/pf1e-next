@@ -17,8 +17,9 @@
   - Visual **Archetype Comparison Matrix** (red-strikethrough replaced features, green added features, instant conflict blocker).
   - Live **Prerequisite-Filtered Feat Picker** (`Recommended / Available / Unavailable` with red unmet prerequisites) powered by our `2,929`-node feat DAG and optional **EitR 2021** toggle.
   - Zero manual formula editing: choosing `Power Attack`, `Smite Evil`, `Wild Shape`, `Weapon Focus`, `Effortless Trickery`, or `Solid Shadows` automatically wires live rules and toggles.
-- **Live Power Level & Table-Band Meter:**
-  - Benchmarks any character sheet in real time against our **Standard 30** middle-bound yardstick (and full Level `1–20` career curves) across Short (`6` rd), Normal (`16` rd), and Grueling Crawl (`32` rd) adventuring days.
+- **Live Power Level, Role-Aware Bench-Pressing & Defense-Balance Suite (`docs/BENCHPRESSING_BUILDER_SPEC.md`):**
+  - Benchmarks any character sheet in real time against our **Empirical 3,658-Bestiary Role-Aware Bench-Pressing** bands (`Red / Orange / Green / Blue`, exempting irrelevant stats like sword To-Hit for Wizards and Spell DC for Fighters, crediting concealment/`Mirror Image` AC equivalence), our **Standard 30** middle-bound yardstick, and full Level `1–20` career curves across Short / Normal / Crawl days.
+  - **Defense-Imbalance Guard ("Glass Fortress" Blocker):** Automatically marks further investment in a `BLUE` defense as **`NOT RECOMMENDED`** with exact CR-tier failure math whenever another core defense (especially `Will` or `Fort`) sits in `RED` or low `ORANGE`, recommending concrete WBL/feat reallocations instead.
   - Live **Overlap & Errata Linter:** instantly highlights shadowed bonuses (`Barkskin` vs `Amulet of Natural Armor`, `Greater Magic Fang` vs `AoMF`), post-2016 `Jingasa`, Level 12 quadratic WBL cliffs (`Belt +6`, `Ring +3`), and legality-verified upgrade ideas.
 
 ### Pillar C: Party-Aware GM Encounter & Campaign Balance Suite
