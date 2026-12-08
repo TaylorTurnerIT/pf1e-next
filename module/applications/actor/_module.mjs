@@ -1,6 +1,12 @@
 export * as abstract from "./abstract/_module.mjs";
 
 export * from "./character-sheet.mjs";
+export * from "./alt-character-sheet.mjs";
+export * from "./alt-npc-sheet.mjs";
+export * from "./alt-sheet-mixin.mjs";
+export * from "./alt-note-editor.mjs";
+export * from "./alt-settings.mjs";
+export { registerAltSheetHandlebarsHelpers } from "./alt-helpers.mjs";
 export * from "./npc-lite-sheet.mjs";
 export * from "./npc-loot-sheet.mjs";
 export * from "./haunt-sheet.mjs";

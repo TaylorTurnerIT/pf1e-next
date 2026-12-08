@@ -11,7 +11,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
   static SHEET_CONFIG = {
     label: "PF1.Sheet.PC",
     types: ["character"],
-    makeDefault: true,
+    makeDefault: false,
   };
 
   /**

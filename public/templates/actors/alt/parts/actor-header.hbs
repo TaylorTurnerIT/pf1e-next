@@ -1,0 +1,151 @@
+{{!--
+  Pathfinder 1e Alt Sheet Persistent Header — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<header class="sheet-header flexrow">
+  <div class="profile">
+    <img src="{{actor.img}}" class="profile" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
+    {{#if (eq altSheet.headerSidebar "true")}}
+      <div class="settings">
+        <a class="settings-button" data-action="openAltSettings" data-tooltip="{{localize "PF1AS.Config.SheetSettings"}}"><i class="fa-solid fa-cog"></i></a>
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="header-details flexcol">
+    <div class="{{#if (eq altSheet.headerSidebar "true")}}flexcol{{else}}flexrow{{/if}}">
+      <h1 class="charname">
+        <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize "PF1.CharacterName"}}" {{disabled (not @root.edit)}} />
+      </h1>
+
+      <div class="charlevel">
+        <div class="flexrow" style="align-items: center; gap: 4px;">
+          <div class="level {{#if disableExperience}}noxp{{/if}}" data-tooltip-extended="level">
+            <span>
+              {{localize "PF1.Level"}} {{system.details.level.value}}
+              {{#if system.details.mythicTier}}
+                | {{localize "PF1.Tier"}} {{system.details.mythicTier}}
+              {{/if}}
+            </span>
+          </div>
+
+          <div class="pf1alt-next-header-tools">
+            {{#if isCharacter}}
+              <button type="button" class="pf1alt-next-tool" data-action="openBuilder">
+                <i class="fa-solid fa-hammer" aria-hidden="true"></i>
+                <span>{{localize "PF1AS.Next.Builder"}}</span>
+              </button>
+              <button type="button" class="pf1alt-next-tool" data-action="openInspector">
+                <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                <span>{{localize "PF1AS.Next.Inspector"}}</span>
+              </button>
+            {{/if}}
+            <button type="button" class="pf1alt-next-tool {{#if (eq altSheet.headerSidebar "true")}}is-active{{/if}}" data-action="toggleHeaderSidebar">
+              <span>{{localize "PF1AS.Config.Sidebar"}}</span>
+            </button>
+            {{#unless (eq altSheet.headerSidebar "true")}}
+              <div class="settings">
+                <a class="settings-button" data-action="openAltSettings" data-tooltip="{{localize "PF1AS.Config.SheetSettings"}}"><i class="fa-solid fa-cog"></i></a>
+              </div>
+            {{/unless}}
+          </div>
+        </div>
+
+        {{#if isCharacter}}
+          {{#unless disableExperience}}
+            <div class="experience">
+              <span class="text-box direct allow-relative no-value-cap" name="system.details.xp.value" data-dtype="Number">{{system.details.xp.value}}</span>
+              <span class="max"> / {{system.details.xp.max}}</span>
+            </div>
+            <div class="xpbar">
+              <span class="bar" style="width: {{system.details.xp.pct}}%"></span>
+            </div>
+          {{/unless}}
+        {{else}}
+          <div class="flexrow">
+            <span style="flex: 0;">{{localize "PF1.ChallengeRatingShort"}}</span>
+            <span class="text-box cr-input" name="system.details.cr.offset">{{labels.cr}}</span>
+            <span>{{localize "PF1AS.ExperienceShort"}} {{system.details.xp.value}}</span>
+          </div>
+        {{/if}}
+      </div>
+    </div>
+
+    {{!-- Character Summary Fields --}}
+    <div class="flexcol">
+      <ul class="summary">
+        <li>
+          <input type="text" name="system.details.gender" value="{{system.details.gender}}" placeholder="{{localize "PF1.Gender"}}" {{disabled (not @root.edit)}} />
+        </li>
+        <li>
+          <select name="system.details.alignment" data-dtype="String" {{disabled (not @root.edit)}}>
+            {{selectOptions @root.config.alignments selected=system.details.alignment}}
+          </select>
+        </li>
+        <li>
+          <input type="text" name="system.details.deity" value="{{system.details.deity}}" placeholder="{{localize "PF1.Deity"}}" {{disabled (not @root.edit)}} />
+        </li>
+        <li>
+          <input type="text" name="system.details.age" value="{{system.details.age}}" placeholder="{{localize "PF1.Age"}}" {{disabled (not @root.edit)}} />
+        </li>
+        <li>
+          <input type="text" name="system.details.height" value="{{system.details.height}}" placeholder="{{localize "PF1.Height"}}" {{disabled (not @root.edit)}} />
+        </li>
+        <li>
+          <input type="text" name="system.details.weight" value="{{system.details.weight}}" placeholder="{{localize "PF1.Weight.Label"}}" {{disabled (not @root.edit)}} />
+        </li>
+
+        <li class="flexrow race-container item {{#unless race}}norace{{/unless}}" {{#if race}}data-item-id="{{race._id}}"{{/if}}>
+          <div class="race item-image rollable {{#unless race}}norace{{/unless}}" data-action="displayItemCard" style="background-image: url({{race.img}});"></div>
+
+          {{#if race}}
+            <div>
+              <span style="margin-right: 10px;">{{race.name}}</span>
+              <div>
+                {{#each traits.creatureTypes.selected}}
+                  <span class="race-info tag {{cssId}}">{{label}}</span>
+                {{/each}}
+                {{#each traits.creatureSubtypes.selected}}
+                  <span class="race-info tag {{cssId}}">{{label}}</span>
+                {{/each}}
+              </div>
+            </div>
+          {{else}}
+            <div>{{localize "PF1.Race"}}</div>
+          {{/if}}
+
+          <div class="item-controls flexrow" style="flex: 0 40px;">
+            {{#if @root.edit}}
+              {{#unless race}}
+                <a class="item-control item-create" data-action="createItem" data-create="misc.race" data-tooltip="{{localize "PF1.Create.Item.Verb"}}">
+                  <i class="fa-solid fa-plus"></i>
+                </a>
+                <a data-action="browse" data-category="races" data-tooltip="PF1.CompendiumBrowser.Browse">
+                  <i class="fa-solid fa-folder-plus"></i>
+                </a>
+              {{/unless}}
+              {{#if race}}
+                <a class="item-control item-edit" data-action="editItem" data-tooltip="{{localize "PF1.Edit.Item"}}">
+                  <i class="fa-solid fa-edit"></i>
+                </a>
+                <a class="item-control item-delete" data-action="deleteItem" data-tooltip="{{localize "PF1.Delete.Item.Verb"}}">
+                  <i class="fa-solid fa-trash"></i>
+                </a>
+              {{/if}}
+            {{/if}}
+          </div>
+        </li>
+
+        <li data-tooltip-extended="speed.land">
+          <span style="margin-left: 4px">{{convertDistance system.movement.land.total}}{{units.distance.tactical}} {{localize "PF1.Movement.Mode.land"}}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="summary-classes">
+    {{#each classes.0.items}}
+      <img src="{{img}}" alt="{{name}}" class="summary-class-icon" data-tooltip-extended="item.{{id}}.level" />
+    {{/each}}
+  </div>
+</header>

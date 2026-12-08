@@ -4724,5 +4724,99 @@
   "EFFECT": {
     "StatusSwim": "Nuotare",
     "StatusClimb": "Scalare"
+  },
+  "PF1AS": {
+    "InfoMissingClass": "Al tuo personaggio manca una classe. Vai alla sezione Capacità e aggiungine una.",
+    "CharacterSheetLabel": "Alternative character sheet",
+    "NPCSheetLabel": "Alternative NPC character sheet",
+    "ExperienceShort": "PE",
+    "Abilities": "Caratteristiche",
+    "AbilityScores": "Modificatori Caratteristiche",
+    "ACShort": "C.A.",
+    "FFShort": "Imprep.",
+    "NatAC": "CA Naturale",
+    "SpellRes": "Res. Inc.",
+    "Levels": "Levelli",
+    "TouchShort": "Contatto",
+    "PointBuy": "Usa Point Buy",
+    "SpeedAndMovement": "Velocità e Movimento",
+    "AttackBonuses": "Bonus Attacco",
+    "BaseCombatStats": "Stat.Base Combattimento",
+    "ClassNoFeatures": "Classe non ha talenti",
+    "DieLetter": "D",
+    "NoFeatures": "Crea (+) o trascina da un compendio in questa lista",
+    "SpecialQualities": "Qualità Speciali",
+    "CombatManeuvers": "Manovre in Combattimento",
+    "CasterLevel": "LIvello Incantatore",
+    "Roll": "Lancia",
+    "Level0": "0.",
+    "Level1": "1.",
+    "Level2": "2.",
+    "Level3": "3.",
+    "Level4": "4.",
+    "Level5": "5.",
+    "Level6": "6.",
+    "Level7": "7.",
+    "Level8": "8.",
+    "Level9": "9.",
+    "FastHealingAbbr": "Guarigione Rapida",
+    "SortItems": "Sort Items",
+    "Chat": {
+      "addAttackChatCardTemplateN": "Change attack roll chat card to alternative",
+      "addAttackChatCardTemplateH": "Changes attack roll chat card to an alternate version."
+    },
+    "Spells": {
+      "CannotCast": "Non puoi lanciare incantesimi di questo livello perche:",
+      "CannotCastAbilityScore": "- il tuo punteggio di caratteristica non è sufficiente",
+      "NoSpellsLeft": "No spells left",
+      "NeededConcentration": "Needed concentration rolls",
+      "Defensive": "Defensive",
+      "VigorousMotion": "Vigorous Motion",
+      "ViolentMotion": "Violent Motion",
+      "ExtremeMotion": "Extremely Violent Motion",
+      "ViolentWeather1": "High wind carrying blinding rain/sleet",
+      "ViolentWeather2": "Wind-driven hail/dust/debris",
+      "AlwaysSucceeds": "Always succeeds"
+    },
+    "Skill": {
+      "AlwaysShow": "MS",
+      "AlwaysShowTooltip": "Mostra sempre nella sezione Sommario",
+      "TooManyRanks": "Used too many skill ranks",
+      "AddSkill": "Add New Skill"
+    },
+    "Features": {
+      "MinimizeClasses": "Riduci visualizzazione Classi"
+    },
+    "Config": {
+      "Reset": "Reset configurazione scheda",
+      "ResetTooltip": "Cancella la config specifica del modulo per questo attore e ripristina a default. Consigliato quando qualcosa sembra essersi rotto.",
+      "SheetSettings": "Sheet Settings",
+      "Sidebar": "Sidebar",
+      "SidebarTooltip": "Display sheet header as a sidebar instead",
+      "Theme": "Theme",
+      "ThemeTooltip": "Choose the theme for the sheet"
+    },
+    "Links": {
+      "Header": "Actor Link",
+      "Mode": "Mode",
+      "ModeNone": "None",
+      "ModeFamiliar": "Familiar",
+      "MasterRankPlural": "Master Ranks"
+    },
+    "MetricSpeeds": "Stai usando il sistema metrico.\nSi prega inserire comunque dati in ft.\nValori tipici:\n20 ft = 6 m\n30 ft = 9 m",
+    "Themes": {
+      "Default": "Default",
+      "Pathfinder": "Pathfinder",
+      "Riseotrl": "Rise of the Runelords"
+    },
+    "Next": {
+      "Stances": "Combat Stances",
+      "Strikes": "Strikes",
+      "Builder": "Character Builder",
+      "Inspector": "Build Inspector",
+      "Metamagic": "Metamagic",
+      "AdvanceRound": "+1 Round",
+      "InspectBreakdown": "Inspect Modifiers"
+    }
   }
 }

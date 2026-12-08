@@ -274,6 +274,6 @@ These people contributed to the system in the past somehow, though their contrib
 
 - Added a Wild Shape macro
 
-### PF1e-Next Design & UX Inspirations
+### PF1e-Next Ported Modules & Design
 
-- [foundryvtt-pf1-alt-sheet](https://gitlab.com/Tryss_Farron/foundryvtt-pf1-alt-sheet) (GPL-3.0, Tryss Farron / Fair Strides / Zenvy) — inspiration for the PF1e-Next slate-grey and steel-blue (`theme-default`) design tokens, persistent XP header, optional sidebar-header layout, 3-column Summary dashboard, boxed Combat stat strip, collapsible Conditions grid, Familiar master-ranks linking, and Needed Concentration Rolls breakdown.
+- [foundryvtt-pf1-alt-sheet](https://gitlab.com/Tryss_Farron/foundryvtt-pf1-alt-sheet) (GPL-3.0, Copyright (C) 2021 Nico Weichbrodt, Tryss Farron / Fair Strides, and Zenvy) — ported directly into PF1e-Next (`module/applications/actor/alt-*.mjs`, `public/templates/actors/alt/**/*.hbs`, `css/alt-sheet/pf1-alt-sheet.css`, `css/alt-sheet/pf1-alt-chat.css`, `public/fonts/alt-sheet/` under SIL OFL, and `PF1AS` locale keys), modified on 2026-12-07 for Foundry VTT v14 ApplicationV2, grey/steel-blue `theme-default` dark and light parity (yellow/orange themes removed), and integrated PF1e-Next combat, stance, modifier inspection, buff clock, metamagic, builder, and build inspector features.

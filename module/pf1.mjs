@@ -263,6 +263,25 @@ Hooks.once("init", function pf1Init() {
   utils.handlebars.preload();
   // Register helpers
   utils.handlebars.helpers.register();
+  applications.actor.registerAltSheetHandlebarsHelpers();
+
+  // Register ported Alt-Sheet OFL display fonts
+  CONFIG.fontDefinitions.NewRocker = {
+    editor: true,
+    fonts: [{ urls: [`${PF1CONST.SYSTEM_PATH}/fonts/alt-sheet/Newrocker-Gy5a.ttf`] }],
+  };
+  CONFIG.fontDefinitions.ModernAntiqua = {
+    editor: true,
+    fonts: [{ urls: [`${PF1CONST.SYSTEM_PATH}/fonts/alt-sheet/ModernAntiqua-Regular.ttf`] }],
+  };
+  CONFIG.fontDefinitions.EagleLake = {
+    editor: true,
+    fonts: [{ urls: [`${PF1CONST.SYSTEM_PATH}/fonts/alt-sheet/EagleLake-Regular.ttf`] }],
+  };
+  CONFIG.fontDefinitions["Medieval Sharp Regular"] = {
+    editor: true,
+    fonts: [{ urls: [`${PF1CONST.SYSTEM_PATH}/fonts/alt-sheet/MedievalSharp-Regular.ttf`] }],
+  };
 
   const { DocumentSheetConfig } = foundry.applications.apps;
 

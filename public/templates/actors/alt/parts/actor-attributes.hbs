@@ -1,0 +1,261 @@
+{{!--
+  Pathfinder 1e Alt Sheet Attributes Tab — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<section class="tab attributes flexcol {{@root.tabs.primary.attributes.cssClass}}" data-group="primary" data-tab="attributes">
+  <div class="attributes-body" style="overflow-y: auto;">
+    <div class="flexrow">
+      <h2 class="block-header" style="flex: 1">{{localize "PF1AS.AbilityScores"}}</h2>
+      {{#if @root.inCharacterGeneration}}
+        <button type="button" class="btn point-buy point-buy-button pointbuy-calculator" data-action="pointBuy">{{localize "PF1AS.PointBuy"}}</button>
+      {{/if}}
+    </div>
+
+    {{!-- Ability Score Cards --}}
+    <ul class="ability-scores flexrow">
+      {{#each altAbilities as |ability id|}}
+        <li class="ability" data-ability="{{id}}" data-tooltip-extended="abilityScore.{{id}}">
+          <h4 class="ability-name box-title rollable" data-action="rollAbility" data-ability="{{id}}">{{ability.label}}</h4>
+          <span class="ability-score" data-action="inspectStat" data-stat-key="ability.{{id}}">{{ability.totalLabel}}</span>
+          <div class="ability-modifiers flexrow">
+            <span class="ability-mod {{#if (abilityDamaged ability)}}ability-damaged{{/if}}">{{numberFormat ability.mod decimals=0 sign=true}}</span>
+            <span class="text-box direct ability-base" name="system.abilities.{{id}}.value" data-dtype="String">{{ability.value}}</span>
+          </div>
+          <div class="ability-footer flexcol">
+            <div class="flexrow">
+              <input class="ability-damage allow-relative" name="system.abilities.{{id}}.damage" type="text" value="{{ability.damage}}" data-dtype="Number" {{disabled (not @root.edit)}} />
+              <input class="ability-penalty allow-relative" name="system.abilities.{{id}}.userPenalty" type="text" value="{{ability.userPenalty}}" data-dtype="Number" {{disabled (not @root.edit)}} />
+              <input class="ability-drain allow-relative" name="system.abilities.{{id}}.drain" type="text" value="{{ability.drain}}" data-dtype="Number" {{disabled (not @root.edit)}} />
+            </div>
+            <div class="ability-damages flexrow">
+              <span>{{localize "PF1AS.AbilityDamage"}}</span>
+              <span>{{localize "PF1AS.AbilityPenalty"}}</span>
+              <span>{{localize "PF1AS.AbilityDrain"}}</span>
+            </div>
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+
+    <h2 class="block-header">{{localize "PF1AS.SpeedAndMovement"}}</h2>
+    <ul class="attributes misc-base flexrow">
+      {{#each altMovementModes as |m|}}
+        <li class="attribute speed flexrow">
+          <div class="attribute-speed" data-tooltip-extended="speed.{{m.key}}">
+            <h4 class="attribute-name box-title">{{localize m.labelKey}}</h4>
+            <div class="attribute-value">
+              <div class="attribute">
+                {{#if m.total}}{{convertDistance m.total}} {{@root.units.distance.tactical}}{{/if}}
+              </div>
+            </div>
+            <footer class="attribute-footer">
+              <input class="select-on-click" style="width: 75%;" name="system.movement.{{m.key}}.base" type="text" value="{{m.base}}" data-dtype="Number" placeholder="{{localize "PF1.Base"}}" {{disabled (not @root.edit)}} />
+              <span>{{@root.units.distance.tactical}}</span>
+            </footer>
+          </div>
+        </li>
+      {{/each}}
+      <li class="attribute speed flexrow">
+        <div class="attribute-speed" data-tooltip-extended="flyManeuverability">
+          <h4 class="attribute-name box-title">{{localize "PF1.Movement.FlyManeuverability.Abbr"}}</h4>
+          <div class="attribute-value"><div class="attribute">{{labels.flyManeuverability}}</div></div>
+          <footer class="attribute-footer">
+            <select name="system.movement.fly.maneuverability" {{disabled (not @root.edit)}}>
+              {{selectOptions config.flyManeuverabilities selected=system.movement.fly.maneuverability}}
+            </select>
+          </footer>
+        </div>
+      </li>
+    </ul>
+
+    <h2 class="block-header">{{localize "PF1AS.SpecialQualities"}}</h2>
+    <ul class="attributes misc-base flexrow">
+      <li class="attribute size high" data-attribute="size" data-tooltip-extended="size">
+        <h4 class="attribute-name box-title">{{localize "PF1.Size"}}</h4>
+        <div class="attribute-value">
+          <select class="actor-size" name="system.traits.size" style="width: 90%" {{disabled (not @root.edit)}}>
+            {{selectOptions config.actorSizes selected=system.traits.size}}
+          </select>
+        </div>
+        <div class="attribute-footer" data-tooltip-extended="stature">
+          <select class="actor-stature" name="system.traits.stature" {{disabled (not @root.edit)}}>
+            {{selectOptions config.actorStatures selected=system.traits.stature}}
+          </select>
+        </div>
+      </li>
+      <li class="attribute nac high" data-attribute="nac">
+        <h4 class="attribute-name box-title">{{localize "PF1.NaturalArmor"}}</h4>
+        <div class="attribute-value"><div class="attribute">{{system.attributes.naturalAC}}</div></div>
+        <div class="attribute-footer">
+          <input class="select-on-click" name="system.attributes.naturalAC" type="text" placeholder="{{localize "PF1.Formula"}}" value="{{system.attributes.naturalAC}}" {{disabled (not @root.edit)}} />
+        </div>
+      </li>
+      <li class="attribute sr high" data-attribute="sr" data-tooltip-extended="sr">
+        <h4 class="attribute-name box-title">
+          {{localize "PF1.SpellResistance"}}
+          <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.srNotes" data-title="{{localize "PF1.SpellResistanceNotes"}}"><i class="fa-solid fa-edit"></i></a>
+        </h4>
+        <div class="attribute-value"><div class="attribute">{{system.attributes.sr.total}}</div></div>
+        <footer class="attribute-footer">
+          <input class="select-on-click" name="system.attributes.sr.formula" type="text" placeholder="{{localize "PF1.Formula"}}" value="{{system.attributes.sr.formula}}" {{disabled (not @root.edit)}} />
+        </footer>
+      </li>
+      <li class="attribute negLevels high" data-tooltip-extended="negativeLevels">
+        <h4 class="attribute-name box-title">{{localize "PF1.NegativeLevels"}}</h4>
+        <div class="attribute-value">
+          <span>{{#if (isPositive system.attributes.energyDrain)}}{{system.attributes.energyDrain}}{{else}}0{{/if}} {{localize "PF1AS.Levels"}}</span>
+        </div>
+        <div class="attribute-footer">
+          <input class="select-on-click" type="text" name="system.attributes.energyDrain" value="{{system.attributes.energyDrain}}" placeholder="0" data-dtype="Number" {{disabled (not @root.edit)}} />
+        </div>
+      </li>
+      <li class="attribute acp high" data-attribute="acp" data-tooltip-extended="acp">
+        <h4 class="attribute-name box-title">{{localize "PF1.ACP.Abbr"}}</h4>
+        <div class="attribute-value"><div class="attribute">{{system.attributes.acp.total}}</div></div>
+        <div class="attribute-footer empty"></div>
+      </li>
+    </ul>
+
+    <ul class="attributes misc-base flexrow">
+      <li class="attribute reach" data-tooltip-extended="reach">
+        <h4 class="attribute-name box-title">{{localize "PF1.Reach"}}</h4>
+        <div class="attribute-value">
+          <span class="distance">{{convertDistance system.traits.reach.total.melee}}</span>
+          <span class="unit">{{units.distance.tactical}}</span>
+        </div>
+      </li>
+      <li class="attribute fh" data-tooltip-extended="fastHeal">
+        <h4 class="attribute-name box-title">{{localize "PF1.FastHealing"}}</h4>
+        <div class="attribute-value">
+          <input class="select-on-click" name="system.traits.fastHealing" type="text" placeholder="0" value="{{system.traits.fastHealing}}" {{disabled (not @root.edit)}} />
+        </div>
+      </li>
+      <li class="attribute reg" data-tooltip-extended="regen">
+        <h4 class="attribute-name box-title">{{localize "PF1.Regeneration"}}</h4>
+        <div class="attribute-value">
+          <input class="select-on-click" name="system.traits.regen" type="text" placeholder="0" value="{{system.traits.regen}}" {{disabled (not @root.edit)}} />
+        </div>
+      </li>
+      <li class="attribute hardness" data-attribute="hardness" data-tooltip-extended="hardness">
+        <h4 class="attribute-name box-title">{{localize "PF1.Hardness"}}</h4>
+        <div class="attribute-value">
+          <input class="select-on-click" type="number" name="system.traits.hardness" value="{{system.traits.hardness}}" placeholder="{{localize "PF1.None"}}" {{disabled (not @root.edit)}} />
+        </div>
+      </li>
+      <li class="attribute maxdex" data-attribute="maxdex" data-tooltip-extended="max-dex">
+        <h4 class="attribute-name box-title">{{localize "PF1.MaxDex.Short"}}</h4>
+        <div class="attribute-value">
+          <span>{{#if (ne system.attributes.maxDexBonus null)}}{{system.attributes.maxDexBonus}}{{else}}∞{{/if}}</span>
+        </div>
+      </li>
+    </ul>
+
+    <ul class="attributes misc-base flexrow">
+      <li class="attribute dr high-mid double">
+        <h4 class="attribute-name box-title" data-tooltip-extended="damageReduction">
+          <label>{{localize "PF1.DamRed"}}</label>
+          <a class="resistance-selector small" data-action="editResistances" data-for="system.traits.dr" data-options="dr"><i class="fa-solid fa-edit"></i></a>
+        </h4>
+        <div class="attribute-value high">
+          <ul class="resistance-list">
+            {{#each traits.dr}}
+              <li class="tag {{@key}}">{{this}}</li>
+            {{else}}
+              <li class="tag">{{localize "PF1.None"}}</li>
+            {{/each}}
+          </ul>
+        </div>
+        <div class="attribute-footer flexrow">
+          <div data-tooltip-extended="damageImmunity">
+            <label style="margin-right: 5px">{{localize "PF1.DamImm"}}</label>
+            <a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes"><i class="fa-solid fa-edit"></i></a>
+          </div>
+          <div data-tooltip-extended="damageVulnerability">
+            <label style="margin-right: 5px">{{localize "PF1.DamVuln"}}</label>
+            <a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes"><i class="fa-solid fa-edit"></i></a>
+          </div>
+        </div>
+      </li>
+
+      <li class="attribute eres high-mid double" data-tooltip-extended="energyResistance">
+        <h4 class="attribute-name box-title">
+          <label>{{localize "PF1.EnRes"}}</label>
+          <a class="resistance-selector small" data-action="editResistances" data-for="system.traits.eres" data-options="eres"><i class="fa-solid fa-edit"></i></a>
+        </h4>
+        <div class="attribute-value high">
+          <ul class="resistance-list">
+            {{#each traits.eres}}
+              <li class="tag {{@key}}">{{this}}</li>
+            {{else}}
+              <li class="tag">{{localize "PF1.None"}}</li>
+            {{/each}}
+          </ul>
+        </div>
+      </li>
+    </ul>
+
+    <ul class="attributes misc-base flexrow">
+      <li class="attribute cres high-mid double">
+        <h4 class="attribute-name box-title">{{localize "PF1.ConRes"}}</h4>
+        <div class="attribute-value" data-tooltip-extended="conditionResistance">
+          <input type="text" name="system.traits.cres" value="{{system.traits.cres}}" placeholder="{{localize "PF1.None"}}" {{disabled (not @root.edit)}} />
+        </div>
+        <div class="attribute-footer flexrow">
+          <div data-tooltip-extended="conditionImmunity">
+            <label style="margin-right: 5px">{{localize "PF1.ConImm"}}</label>
+            <a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes"><i class="fa-solid fa-edit"></i></a>
+          </div>
+        </div>
+      </li>
+      <li class="attribute senses high-mid double">
+        <h4 class="attribute-name box-title">
+          <label>{{localize "PF1.Senses"}}</label>
+          <a class="senses-selector small" data-action="editSenses"><i class="fa-solid fa-edit"></i></a>
+        </h4>
+        <div class="attribute-value">
+          {{#each labels.senses}}
+            <span class="tag tag-id-{{cssId}}">{{label}}</span>
+          {{/each}}
+        </div>
+      </li>
+    </ul>
+
+    <ul class="attributes misc-base flexrow">
+      <li class="attribute languages higher" data-tooltip-extended="proficiency.language">
+        <h4 class="attribute-name box-title">
+          <label>{{localize "PF1.Languages"}}</label>
+          <a class="trait-selector small" data-action="editTraits" data-for="system.traits.languages" data-options="languages"><i class="fa-solid fa-edit"></i></a>
+        </h4>
+        <div class="attribute-value scroll high">
+          {{#each traits.languages.selected}}
+            <span class="tag tag-id-{{cssId}}">{{label}}</span>
+          {{/each}}
+        </div>
+      </li>
+      {{#if isCharacter}}
+        <li class="attribute weaponprofs higher" data-tooltip-extended="proficiency.weapon">
+          <h4 class="attribute-name box-title">
+            <label>{{localize "PF1.Proficiency.Weapon.LabelPlural"}}</label>
+            <a class="trait-selector small" data-action="editTraits" data-for="system.traits.weaponProf" data-options="weaponProficiencies"><i class="fa-solid fa-edit"></i></a>
+          </h4>
+          <div class="attribute-value scroll high">
+            {{#each traits.weaponProf.selected}}
+              <span class="tag tag-id-{{cssId}}">{{label}}</span>
+            {{/each}}
+          </div>
+        </li>
+        <li class="attribute armorprofs higher" data-tooltip-extended="proficiency.armor">
+          <h4 class="attribute-name box-title">
+            <label>{{localize "PF1.Proficiency.Armor.LabelPlural"}}</label>
+            <a class="trait-selector small" data-action="editTraits" data-for="system.traits.armorProf" data-options="armorProficiencies"><i class="fa-solid fa-edit"></i></a>
+          </h4>
+          <div class="attribute-value scroll high">
+            {{#each traits.armorProf.selected}}
+              <span class="tag tag-id-{{cssId}}">{{label}}</span>
+            {{/each}}
+          </div>
+        </li>
+      {{/if}}
+    </ul>
+  </div>
+</section>

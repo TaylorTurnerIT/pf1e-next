@@ -1,0 +1,43 @@
+{{!--
+  Pathfinder 1e Alt Sheet Skills Tab Wrapper — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<section class="tab skills flexcol {{@root.tabs.primary.skills.cssClass}}" data-group="primary" data-tab="skills">
+  <div class="flexcol skill-rank" style="padding: 4px 6px;">
+    <ol class="form-group">
+      <li class="flexrow skill-rank-formula" style="align-items: center;">
+        <label>{{localize "PF1.SkillBonusRankFormula"}}</label>
+        <input type="text" name="system.details.bonusSkillRankFormula" value="{{system.details.bonusSkillRankFormula}}" placeholder="{{localize "PF1.Formula"}}" style="width: 180px; margin: 0 16px 0 8px;" {{disabled (not @root.edit)}} />
+        <div>
+          <label>{{localize "PF1.Skill.Rank.many"}}</label>
+          <span style="margin: 0 10px; font-weight: 700;" data-tooltip-extended="skills.adventure">
+            {{skills.ranks.used}} / {{skills.ranks.allowed}}
+            {{#if skills.background}}
+              <span data-tooltip-extended="skills.background">&nbsp;— {{skills.ranks.bg.used}} / {{skills.ranks.bg.allowed}}</span>
+            {{/if}}
+          </span>
+        </div>
+        <div data-tooltip-extended="acp.skill">
+          <label>{{localize "PF1.ACP.Abbr"}}</label>
+          <span class="value">{{system.attributes.acp.skill}}</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  {{#if (gt skills.groups 1)}}
+    <nav class="sheet-navigation tabs" data-group="skills">
+      {{#each @root.tabs.skills}}
+        <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skills" data-action="tab">{{localize label}}</a>
+      {{/each}}
+    </nav>
+  {{/if}}
+
+  <section class="skillset-body">
+    {{#each @root.tabs.skills}}
+      <div class="tab flexcol {{cssClass}}" data-group="skills" data-tab="{{@key}}">
+        {{> "systems/pf1-next/templates/actors/alt/parts/actor-skills.hbs" skillset=(lookup @root.altSkillsSets @key) skillGroup=@key}}
+      </div>
+    {{/each}}
+  </section>
+</section>

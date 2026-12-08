@@ -1,0 +1,35 @@
+{{!--
+  Pathfinder 1e Alt Sheet Settings Dialog — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Keeps grey/steel-blue theme-default only (no yellow/orange themes).
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<div class="pf1alt app settings-editor {{altSheet.theme}}" style="padding: 10px;">
+  <div class="form-group stacked">
+    <div class="flexrow"><h2>{{localize "PF1AS.Config.SheetSettings"}}</h2></div>
+    <div class="flexrow" style="margin: 6px 0;">
+      <label class="cell left-label half">{{localize "PF1AS.Config.Sidebar"}}</label>
+      <select class="cell midsize half" name="altSheet.headerSidebar">
+        {{selectOptions altSheet.sidebarOptions selected=altSheet.headerSidebar}}
+      </select>
+    </div>
+    <div class="flexrow" style="margin: 6px 0;">
+      <label class="cell left-label half">{{localize "PF1AS.Links.Mode"}}</label>
+      <select class="cell midsize half" name="altSheet.links.mode">
+        {{selectOptions altSheet.links.options selected=altSheet.links.mode}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group stacked">
+    <div class="flexrow"><h2>{{localize "PF1.Misc"}}</h2></div>
+    <label class="checkbox">
+      <input type="checkbox" name="system.config.noManeuvers" {{checked system.config.noManeuvers}} />
+      {{localize "PF1.SETTINGS.NoManeuvers"}}
+    </label>
+  </div>
+
+  <div class="flexrow" style="gap: 8px; margin-top: 12px;">
+    <button type="submit" name="submit" value="1"><i class="fa-regular fa-floppy-disk"></i> {{localize "PF1.Save"}}</button>
+    <button type="button" data-action="resetAltConfig"><i class="fa-solid fa-rotate-left"></i> {{localize "PF1AS.Config.Reset"}}</button>
+  </div>
+</div>

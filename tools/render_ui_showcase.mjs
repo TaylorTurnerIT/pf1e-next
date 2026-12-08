@@ -18,6 +18,8 @@ const ROOT = path.resolve(__dirname, "..");
 
 const CSS_FILES = [
   "css/next/tokens.css",
+  "css/alt-sheet/pf1-alt-sheet.css",
+  "css/alt-sheet/pf1-alt-chat.css",
   "css/next/character-sheet.css",
   "css/next/ux-core.css",
   "css/next/strikes.css",
@@ -28,18 +30,371 @@ const CSS_FILES = [
   "css/next/builder.css",
 ];
 
+const INLINE_D20_DATA_URI
+  = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E")`;
+
 function loadBundledNextCss() {
   const chunks = [];
   for (const rel of CSS_FILES) {
     const abs = path.join(ROOT, rel);
     if (fs.existsSync(abs)) {
-      chunks.push(`/* === ${rel} === */\n${fs.readFileSync(abs, "utf8")}`);
+      let css = fs.readFileSync(abs, "utf8");
+      css = css
+        .replaceAll(/url\(["']?\/icons\/dice\/d20black\.svg["']?\)/g, INLINE_D20_DATA_URI)
+        .replaceAll(/url\(["']?\/icons\/svg\/d20-black\.svg["']?\)/g, INLINE_D20_DATA_URI);
+      chunks.push(`/* === ${rel} === */\n${css}`);
     }
   }
   return chunks.join("\n\n");
 }
 
 const SHELL_CSS = `
+/* Foundry VTT Base Layout Utilities & Showcase Shell */
+:root {
+  --font-size-10: 0.625rem;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+  --line-height-20: 1.25rem;
+  --line-height-30: 1.875rem;
+}
+.flexrow { display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; }
+.flexrow > * { flex: 1; }
+.flexcol { display: flex; flex-direction: column; flex-wrap: nowrap; }
+.flexcol > * { flex: 1; }
+.pf1alt.sheet {
+  --pf1alt-simple-text-font: "Inter", system-ui, -apple-system, sans-serif;
+  --pf1alt-sheet-nav-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-charname-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-sheet-header-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-sheet-header-simple-font: "Inter", system-ui, -apple-system, sans-serif;
+  --pf1alt-sheet-section-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-ability-header-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-block-header-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-ability-score-font: "Inter", system-ui, -apple-system, sans-serif;
+  --pf1alt-attribute-font: "Inter", system-ui, -apple-system, sans-serif;
+  border: 1px solid var(--pf1alt-border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--pf1alt-card-shadow);
+  background: var(--pf1alt-window-bg);
+}
+.pf1alt.sheet .window-content {
+  background: var(--pf1alt-window-bg);
+  color: var(--pf1alt-font-color);
+}
+.pf1alt.sheet .window-content .tab {
+  height: auto;
+  overflow-y: visible;
+  background: var(--pf1alt-window-bg);
+}
+.pf1alt.sheet.actor .rollable.image-d20,
+.pf1alt.sheet.actor .skills-list .image-d20,
+.pf1alt.sheet.actor .item-detail.item-actions .image-d20 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  filter: none;
+}
+.theme-dark .pf1alt.sheet.actor .rollable.image-d20,
+.theme-dark .pf1alt.sheet.actor .skills-list .image-d20,
+.theme-dark .pf1alt.sheet.actor .item-detail.item-actions .image-d20 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236eb8cc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+  filter: none;
+}
+.pf1alt-portrait-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-border-color);
+  background: var(--pf1alt-attribute-header-bg);
+  color: var(--pf1alt-charname-color);
+  display: grid;
+  place-items: center;
+  font-family: var(--pf1alt-charname-font);
+  font-size: 2rem;
+  font-weight: 700;
+  flex: 0 0 96px;
+}
+.pf1alt-class-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-rollable-color);
+  background: var(--pf1alt-condition-active);
+  color: var(--pf1alt-charname-color);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+.pf1alt.sheet.actor .sheet-header {
+  flex: none;
+  padding: 6px 8px;
+  gap: 8px;
+  align-items: flex-start;
+}
+.pf1alt.sheet.actor .sheet-header div.profile {
+  flex: 0 0 96px;
+  max-width: 96px;
+  min-height: 96px;
+}
+.pf1alt.sheet.actor .sheet-header h1 {
+  height: auto;
+  max-height: none;
+}
+.pf1alt.sheet.actor .sheet-header h1 input {
+  height: 34px;
+  font-size: 1.55rem;
+  margin: 0 4px 4px 0;
+  padding: 0 6px;
+  width: 100%;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel {
+  flex: 0 0 auto;
+  height: auto;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .level {
+  height: auto;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .experience {
+  height: auto;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .experience span.text-box {
+  width: auto;
+  padding: 0 6px;
+  min-height: 18px;
+  line-height: 18px;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .xpbar {
+  width: 100%;
+  height: 8px;
+}
+.pf1alt.sheet.actor .sheet-header .summary {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px 6px;
+  margin-top: 2px;
+}
+.pf1alt.sheet.actor .sheet-header .summary li {
+  width: auto;
+  float: none;
+  height: auto;
+  margin-bottom: 0;
+  padding: 0;
+  font-size: 0.78rem;
+}
+.pf1alt.sheet.actor .sheet-header .summary li.race-container {
+  grid-column: span 2;
+  width: auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  background: var(--pf1alt-panel-bg);
+  border-radius: 3px;
+}
+.pf1alt.sheet.actor .sheet-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  height: auto;
+  flex: none;
+  padding: 4px 6px 0;
+  font-size: 0.95rem;
+  gap: 2px;
+}
+.pf1alt.sheet.actor .sheet-navigation .item {
+  flex: 1 1 auto;
+  text-align: center;
+  height: 28px;
+  line-height: 26px;
+  padding: 0 8px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--pf1alt-font-color-muted);
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple {
+  display: flex;
+  flex-direction: column;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple .ability-simple {
+  flex: 1;
+  height: auto;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  margin: 0 4px;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4 {
+  margin: 0;
+  line-height: 1.2;
+  font-size: 0.95rem;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-value-text {
+  font-size: 1rem;
+  height: auto;
+  line-height: 1.2;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-mod-text {
+  font-size: 0.88rem;
+  height: auto;
+  line-height: 1.2;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats > li {
+  margin-top: 0;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats li.attribute.health {
+  height: auto;
+  padding-bottom: 5px;
+  margin: 0;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats ul.attributes {
+  margin: 0;
+  gap: 5px;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats ul.attributes li.attribute {
+  margin: 0;
+  height: auto !important;
+  cursor: pointer;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats .attribute-value {
+  min-height: 24px;
+  padding: 2px 4px;
+  font-size: 1.05rem;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list {
+  margin: 6px;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list .skills-list .skill {
+  align-items: center;
+  padding: 0 8px 0 4px;
+  height: 26px;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list .skills-list .skill h4 {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list .skills-list .skill > h4 {
+  flex: 0 0 38px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--pf1alt-rollable-color);
+}
+.pf1alt.sheet.actor .tab.attacks ul.attributes {
+  margin: 4px 6px 0;
+  gap: 6px;
+}
+.pf1alt.sheet.actor .tab.attacks ul.attributes li.attribute {
+  margin: 0;
+}
+.pf1alt.sheet.actor .tab.attacks .attribute-value span.large {
+  font-size: 1.2rem;
+  line-height: 28px;
+}
+.pf1alt.sheet.actor .tab.buffs ol.conditions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 4px 6px 8px;
+  padding: 0 0 6px;
+}
+.pf1alt.sheet.actor .tab.buffs li.condition {
+  flex-basis: auto;
+  margin: 0;
+}
+.pf1alt.sheet.actor .tab.buffs a.checkbox {
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-border-color);
+  font-size: 0.78rem;
+  width: 100%;
+  cursor: pointer;
+}
+.pf1alt.sheet.actor .tab.spellbook .spell-range {
+  display: flex;
+  justify-content: space-around;
+  margin: 4px 6px 8px;
+  font-size: 0.8rem;
+}
+.pf1alt.sheet.actor .tab.spellbook .spell-range > div {
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+}
+.pf1alt.sheet.actor .tab.spellbook .spell-range label {
+  flex: none;
+  margin: 0;
+  color: var(--pf1alt-font-color-muted);
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 6px;
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores .ability {
+  margin: 0;
+  height: auto;
+  padding-bottom: 4px;
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores .ability .ability-modifiers {
+  height: auto;
+  margin: 2px 4px;
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores .ability .ability-footer input {
+  height: 20px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+.pf1alt.sheet.actor .tab.feats .item-list {
+  margin: 4px 6px;
+}
+.pf1alt.sheet.actor .pf1-next-stance-dock {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.pf1alt.sheet.actor .pf1-next-strike-row {
+  background: var(--pf1alt-surface-bg);
+  border-color: var(--pf1alt-border-color);
+}
+.pf1alt.sheet.actor .pf1-next-strike-main {
+  padding: 6px 8px;
+}
+.pf1alt.sheet.actor .pf1-next-strike-label {
+  font-size: 0.8rem;
+}
 /* Showcase Frame & Foundry Sheet Chrome Shell (Strictly Minimal) */
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
@@ -320,264 +675,382 @@ const SVG_FLAME = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" s
 
 const SCREEN_PLAY_SHEET = `
 <div class="pf1n-grid-2">
-  <section class="pf1-next-sheet" id="pf1n-merged-sheet" data-active-tab="summary" aria-label="Seelah of Kenabres Character Sheet">
-    <header class="pf1ns-header">
-      <div class="pf1ns-portrait-wrap">
-        <div class="pf1ns-monogram" aria-hidden="true">SK</div>
-      </div>
-
-      <div class="pf1ns-identity">
-        <div class="pf1ns-name-row">
-          <h1 class="pf1ns-charname">Seelah of Kenabres</h1>
-          <div class="pf1ns-level-block">
-            <div class="pf1ns-level-line">
-              <span class="pf1ns-level-label">Level 12</span>
-              <span class="pf1ns-xp-text">248,000 / 315,000 XP</span>
-            </div>
-            <div class="pf1ns-xp-track" role="progressbar" aria-valuenow="248000" aria-valuemin="0" aria-valuemax="315000">
-              <span class="pf1ns-xp-fill" style="width: 79%;"></span>
-            </div>
+  <section class="pf1alt sheet actor character theme-default" id="pf1n-merged-sheet" aria-label="Seelah of Kenabres Alt Character Sheet">
+    <div class="window-content">
+      <div class="pf1alt-root flexcol" id="pf1alt-root-shell">
+        <header class="sheet-header flexrow">
+          <div class="profile">
+            <div class="pf1alt-portrait-box" aria-hidden="true">SK</div>
           </div>
-        </div>
 
-        <div class="pf1ns-meta-row">
-          <span class="pf1ns-meta-strong">Human</span>
-          <span class="pf1ns-subtype-tag">Humanoid</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>Paladin 12</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>Lawful Good</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>Iomedae</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>30 ft Land</span>
-        </div>
-      </div>
+          <div class="header-details flexcol">
+            <div class="flexrow" style="align-items: center; gap: 8px;">
+              <h1 class="charname" style="flex: 1 1 200px;">
+                <input name="name" type="text" value="Seelah of Kenabres" readonly />
+              </h1>
 
-      <div class="pf1ns-header-actions">
-        <button type="button" class="pf1ns-tool-btn">Level Up</button>
-        <button type="button" class="pf1ns-tool-btn">Inspector</button>
-        <button type="button" class="pf1ns-tool-btn" id="pf1n-sidebar-toggle" aria-pressed="false">Sidebar</button>
-      </div>
-    </header>
+              <div class="charlevel">
+                <div class="flexrow" style="align-items: center; gap: 6px;">
+                  <div class="level"><span>Level 12</span></div>
+                  <div class="pf1alt-next-header-tools">
+                    <button type="button" class="pf1alt-next-tool">Builder</button>
+                    <button type="button" class="pf1alt-next-tool">Inspector</button>
+                    <button type="button" class="pf1alt-next-tool" id="pf1n-sidebar-toggle" aria-pressed="false">Sidebar</button>
+                  </div>
+                </div>
+                <div class="experience">
+                  <span class="text-box">248,000</span>
+                  <span class="max">/ 315,000 XP</span>
+                </div>
+                <div class="xpbar"><span class="bar" style="width: 79%;"></span></div>
+              </div>
+            </div>
 
-    <div class="pf1ns-workspace">
-      <nav class="pf1ns-nav" role="tablist" aria-label="Character Sheet Sections">
-        <button type="button" role="tab" class="pf1ns-tab is-active" data-sheet-tab="summary" aria-selected="true">Summary</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="combat" aria-selected="false">Combat</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="buffs" aria-selected="false">Buffs</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="spells" aria-selected="false">Spells</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="features" aria-selected="false">Features</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="skills" aria-selected="false">Skills</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="inventory" aria-selected="false">Inventory</button>
-      </nav>
-
-      <div class="pf1ns-body" data-sheet-panel="summary">
-        <div class="pf1ns-summary-grid">
-          <section class="pf1ns-box pf1ns-abilities" aria-label="Abilities">
-            <h2 class="pf1ns-box-head">Abilities</h2>
-            <ul class="pf1ns-ability-list" role="list">
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">STR</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">22</span><span class="pf1ns-ability-mod">+6</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">DEX</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">12</span><span class="pf1ns-ability-mod">+1</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CON</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">16</span><span class="pf1ns-ability-mod">+3</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">INT</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">10</span><span class="pf1ns-ability-mod">+0</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">WIS</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">14</span><span class="pf1ns-ability-mod">+2</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CHA</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">20</span><span class="pf1ns-ability-mod">+5</span></button></li>
+            <ul class="summary">
+              <li><input type="text" value="Female" readonly /></li>
+              <li><input type="text" value="Lawful Good" readonly /></li>
+              <li><input type="text" value="Iomedae" readonly /></li>
+              <li><input type="text" value="28" readonly /></li>
+              <li><input type="text" value="5'10&quot;" readonly /></li>
+              <li><input type="text" value="175 lb" readonly /></li>
+              <li class="flexrow race-container">
+                <strong style="flex: 0 0 auto;">Human</strong>
+                <span class="race-info tag" style="flex: 0 0 auto;">Humanoid</span>
+                <span style="flex: 1; color: var(--pf1alt-font-color-muted); font-size: 0.74rem;">Paladin 12</span>
+              </li>
+              <li style="display: flex; align-items: center; padding-left: 4px;">
+                <span>30 ft Land</span>
+              </li>
             </ul>
-          </section>
-
-          <section class="pf1ns-vitals" aria-label="Health and Defenses">
-            <button type="button" class="pf1ns-rest-btn">Rest</button>
-
-            <div class="pf1ns-box pf1ns-health-box is-healthy">
-              <div class="pf1ns-box-head pf1ns-box-head--split">
-                <span>Health</span>
-                <span class="pf1ns-hp-fraction"><strong>124</strong> / 136</span>
-              </div>
-              <div class="pf1ns-health-content">
-                <div class="pf1ns-hp-track"><span class="pf1ns-hp-fill" style="width: 91%;"></span></div>
-                <div class="pf1ns-hp-sub">
-                  <span>Temp 0</span>
-                  <span>Nonlethal 0</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pf1ns-tile-row pf1ns-tile-row--2">
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Initiative</span><span class="pf1ns-stat-val">+3</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">BAB</span><span class="pf1ns-stat-val">+12</span></button>
-            </div>
-
-            <div class="pf1ns-tile-row pf1ns-tile-row--3">
-              <button type="button" class="pf1ns-stat-box is-selected" aria-pressed="true"><span class="pf1ns-stat-head">AC</span><span class="pf1ns-stat-val">31</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">Touch</span><span class="pf1ns-stat-val">16</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">FF</span><span class="pf1ns-stat-val">29</span></button>
-            </div>
-
-            <div class="pf1ns-tile-row pf1ns-tile-row--3">
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Fortitude</span><span class="pf1ns-stat-val">+19</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Reflex</span><span class="pf1ns-stat-val">+12</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Will</span><span class="pf1ns-stat-val">+17</span></button>
-            </div>
-          </section>
-
-          <section class="pf1ns-box pf1ns-skills" aria-label="Pinned Skills">
-            <h2 class="pf1ns-box-head">Skills</h2>
-            <ul class="pf1ns-skill-list" role="list">
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Diplomacy<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+20</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Sense Motive<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+16</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Perception</span><span class="pf1ns-skill-mod">+14</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Ride<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+11</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Spellcraft<span class="pf1ns-skill-mark"> ■</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Knowledge (Planes)<span class="pf1ns-skill-mark"> * ■</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Intimidate<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Heal<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
-            </ul>
-          </section>
-        </div>
-
-        <section class="pf1ns-box pf1ns-quick-actions" aria-label="Quick Actions and Strikes">
-          <h2 class="pf1ns-box-head">Quick Actions &amp; Strikes</h2>
-          <div class="pf1ns-quick-actions-body">
-            <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
-              <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
-                <div class="pf1-next-stance-item is-active">
-                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-                    <span class="pf1-next-stance-label">Power Attack</span>
-                  </button>
-                </div>
-                <div class="pf1-next-stance-item is-active">
-                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-                    <span class="pf1-next-stance-label">Smite Evil</span>
-                  </button>
-                </div>
-                <div class="pf1-next-stance-item is-active">
-                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-                    <span class="pf1-next-stance-label">Haste</span>
-                  </button>
-                </div>
-                <div class="pf1-next-stance-item">
-                  <button type="button" class="pf1-next-stance-pill" aria-pressed="false">
-                    <span class="pf1-next-stance-label">Divine Bond</span>
-                  </button>
-                </div>
-              </div>
-              <details class="pf1-next-situational-menu">
-                <summary class="pf1-next-situational-trigger">Situational</summary>
-                <div class="pf1-next-situational-panel">
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Fighting Defensively</span></label>
-                </div>
-              </details>
-            </section>
-
-            <section class="pf1-next-strikes" data-part="strikes">
-              <ol class="pf1-next-strikes-list" role="list">
-                <li class="pf1-next-strike-row is-inspected">
-                  <div class="pf1-next-strike-main">
-                    <div class="pf1-next-strike-identity">
-                      <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_SWORD}</span>
-                      <button type="button" class="pf1-next-strike-name" aria-expanded="true">
-                        <span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span>
-                      </button>
-                    </div>
-                    <div class="pf1-next-strike-actions">
-                      <div class="pf1-next-strike-chips" role="group">
-                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                      </div>
-                      <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
-                    </div>
-                    <div class="pf1-next-strike-controls">
-                      <div class="pf1-next-grip-group" role="group">
-                        <button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button>
-                      </div>
-                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="true" aria-label="Inspect">
-                        <span class="pf1-next-chevron" aria-hidden="true"></span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="pf1-next-strike-drawer">
-                    <div class="pf1-next-drawer-meta">
-                      <span>Crit 19–20/×2</span>
-                      <span>Reach 5 ft</span>
-                    </div>
-                    <div class="pf1-next-drawer-columns">
-                      <div class="pf1-next-drawer-col">
-                        <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
-                        <dl class="pf1-next-modifier-list">
-                          <div class="pf1-next-modifier-line"><dt>Base Attack Bonus</dt><dd>+12</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Smite Evil <span class="pf1-next-modifier-type">Untyped (Cha)</span></dt><dd>+5</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Weapon Enhancement <span class="pf1-next-modifier-type">Enh</span></dt><dd>+2</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Haste <span class="pf1-next-modifier-type">Untyped</span></dt><dd>+1</dd></div>
-                          <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack <span class="pf1-next-modifier-type">Penalty</span></dt><dd>-4</dd></div>
-                        </dl>
-                      </div>
-                      <div class="pf1-next-drawer-col">
-                        <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
-                        <dl class="pf1-next-modifier-list">
-                          <div class="pf1-next-modifier-line"><dt>Strength (1.5× 2H)</dt><dd>+9</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Power Attack (2H)</dt><dd>+12</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Smite Evil (Pal 12)</dt><dd>+12</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
-                        </dl>
-                      </div>
-                    </div>
-                    <div class="pf1-next-drawer-traits">
-                      <span class="pf1-next-trait-tag">Slashing</span>
-                      <span class="pf1-next-trait-tag">Magic</span>
-                      <span class="pf1-next-trait-tag">Cold Iron</span>
-                      <span class="pf1-next-trait-tag">Good</span>
-                      <span class="pf1-next-trait-tag">Bypasses DR (Smite)</span>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="pf1-next-strike-row">
-                  <div class="pf1-next-strike-main">
-                    <div class="pf1-next-strike-identity">
-                      <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_BOW}</span>
-                      <button type="button" class="pf1-next-strike-name" aria-expanded="false">
-                        <span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span>
-                      </button>
-                    </div>
-                    <div class="pf1-next-strike-actions">
-                      <div class="pf1-next-strike-chips" role="group">
-                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                      </div>
-                      <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
-                    </div>
-                    <div class="pf1-next-strike-controls">
-                      <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
-                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect">
-                        <span class="pf1-next-chevron" aria-hidden="true"></span>
-                      </button>
-                    </div>
-                  </div>
-                </li>
-              </ol>
-
-              <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-              </div>
-            </section>
           </div>
-        </section>
+
+          <div class="summary-classes" style="flex: 0 0 32px;">
+            <div class="pf1alt-class-badge" aria-label="Paladin 12">P12</div>
+          </div>
+        </header>
+
+        <div class="sidebar-body" style="width: 100%;">
+          <nav class="sheet-navigation tabs" data-group="primary" role="tablist">
+            <a class="item active" data-alt-tab="details" role="tab" aria-selected="true">Summary</a>
+            <a class="item" data-alt-tab="attributes" role="tab" aria-selected="false">Attributes</a>
+            <a class="item" data-alt-tab="attacks" role="tab" aria-selected="false">Combat</a>
+            <a class="item" data-alt-tab="feats" role="tab" aria-selected="false">Features</a>
+            <a class="item" data-alt-tab="buffs" role="tab" aria-selected="false">Buffs</a>
+            <a class="item" data-alt-tab="spellbook" role="tab" aria-selected="false">Spells</a>
+          </nav>
+
+          <section class="primary-body">
+            <!-- ALT-SHEET SUMMARY TAB (WITH EMBEDDED PF1E-NEXT STANCES & STRIKES) -->
+            <div class="tab details active" data-alt-panel="details">
+              <div class="tri-column">
+                <div class="ability-scores-simple">
+                  <h4 class="ability-box-name">Abilities</h4>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">STR</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">22</h4><h4 class="ability-mod-text">+6</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">DEX</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">12</h4><h4 class="ability-mod-text">+1</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">CON</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">16</h4><h4 class="ability-mod-text">+3</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">INT</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">10</h4><h4 class="ability-mod-text">+0</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">WIS</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">14</h4><h4 class="ability-mod-text">+2</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">CHA</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">20</h4><h4 class="ability-mod-text">+5</h4></div></div>
+                </div>
+
+                <ul class="attributes nomargin hp-and-stats">
+                  <li><button type="button" class="rest">Rest</button></li>
+                  <li class="attribute health">
+                    <h4 class="attribute-name box-title high">Health</h4>
+                    <div class="attribute-value multiple" style="align-items: center; gap: 6px;">
+                      <span class="text-box hp-current-input">124</span>
+                      <span class="sep">/</span>
+                      <div class="attribute" style="font-size: 1.1rem;">136</div>
+                    </div>
+                    <footer class="attribute-footer multiple" style="margin-top: 3px;">
+                      <span class="text-box hp-temp-input">Temp.</span>
+                      <span class="text-box hp-nonlethal-input">Nonlethal</span>
+                    </footer>
+                  </li>
+                  <li>
+                    <ul class="attributes armor-class flexrow">
+                      <li class="attribute initiative"><h4 class="attribute-name box-title rollable">Initiative</h4><div class="attribute-value"><span>+3</span></div></li>
+                      <li class="attribute bab"><h4 class="attribute-name box-title rollable">BAB</h4><div class="attribute-value"><span>+12</span></div></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <ul class="attributes armor-class flexrow">
+                      <li class="attribute armor-class ac-details is-inspected"><h4 class="attribute-name box-title">AC</h4><div class="attribute-value"><span>31</span></div></li>
+                      <li class="attribute armor-class ac-details"><h4 class="attribute-name box-title">Touch</h4><div class="attribute-value"><span>16</span></div></li>
+                      <li class="attribute armor-class ac-details"><h4 class="attribute-name box-title">FF</h4><div class="attribute-value"><span>29</span></div></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <ul class="attributes saving-throws flexrow">
+                      <li class="attribute saving-throw st-details"><h4 class="attribute-name box-title rollable">Fortitude</h4><div class="attribute-value"><span>+19</span></div></li>
+                      <li class="attribute saving-throw st-details"><h4 class="attribute-name box-title rollable">Reflex</h4><div class="attribute-value"><span>+12</span></div></li>
+                      <li class="attribute saving-throw st-details"><h4 class="attribute-name box-title rollable">Will</h4><div class="attribute-value"><span>+17</span></div></li>
+                    </ul>
+                  </li>
+                </ul>
+
+                <div class="details-attack-simple inventory-group">
+                  <h4 class="box-name box-title">Quick Actions &amp; Strikes</h4>
+                  <div class="pf1alt-next-quick-stances">
+                    <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
+                      <div class="pf1-next-stance-strip" role="group">
+                        <div class="pf1-next-stance-item is-active"><button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true"><span class="pf1-next-stance-label">Power Attack</span></button></div>
+                        <div class="pf1-next-stance-item is-active"><button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true"><span class="pf1-next-stance-label">Smite Evil</span></button></div>
+                        <div class="pf1-next-stance-item is-active"><button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true"><span class="pf1-next-stance-label">Haste</span></button></div>
+                        <div class="pf1-next-stance-item"><button type="button" class="pf1-next-stance-pill" aria-pressed="false"><span class="pf1-next-stance-label">Divine Bond</span></button></div>
+                      </div>
+                      <details class="pf1-next-situational-menu">
+                        <summary class="pf1-next-situational-trigger">Situational</summary>
+                        <div class="pf1-next-situational-panel">
+                          <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
+                          <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
+                          <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
+                        </div>
+                      </details>
+                    </section>
+                  </div>
+
+                  <div class="pf1alt-next-quick-strikes">
+                    <section class="pf1-next-strikes" data-part="strikes">
+                      <ol class="pf1-next-strikes-list" role="list">
+                        <li class="pf1-next-strike-row">
+                          <div class="pf1-next-strike-main">
+                            <div class="pf1-next-strike-identity" style="justify-content: space-between;">
+                              <span style="display: inline-flex; align-items: center; gap: 6px; min-width: 0;">
+                                <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_SWORD}</span>
+                                <button type="button" class="pf1-next-strike-name" aria-expanded="false"><span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span></button>
+                              </span>
+                              <span class="pf1-next-strike-controls" style="flex: 0 0 auto;">
+                                <span class="pf1-next-grip-group"><button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button></span>
+                                <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect"><span class="pf1-next-chevron" aria-hidden="true"></span></button>
+                              </span>
+                            </div>
+                            <div class="pf1-next-strike-actions">
+                              <div class="pf1-next-strike-chips" role="group">
+                                <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                              </div>
+                              <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
+                            </div>
+                          </div>
+                          <div class="pf1-next-strike-drawer" hidden>
+                            <div class="pf1-next-drawer-meta"><span>Crit 19–20/×2</span><span>Reach 5 ft</span></div>
+                            <div class="pf1-next-drawer-columns">
+                              <div class="pf1-next-drawer-col">
+                                <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
+                                <dl class="pf1-next-modifier-list">
+                                  <div class="pf1-next-modifier-line"><dt>BAB</dt><dd>+12</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Smite Evil</dt><dd>+5</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Haste</dt><dd>+1</dd></div>
+                                  <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack</dt><dd>-4</dd></div>
+                                </dl>
+                              </div>
+                              <div class="pf1-next-drawer-col">
+                                <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
+                                <dl class="pf1-next-modifier-list">
+                                  <div class="pf1-next-modifier-line"><dt>Str (1.5× 2H)</dt><dd>+9</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Power Attack</dt><dd>+12</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Smite Evil</dt><dd>+12</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
+                                </dl>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="pf1-next-strike-row">
+                          <div class="pf1-next-strike-main">
+                            <div class="pf1-next-strike-identity" style="justify-content: space-between;">
+                              <span style="display: inline-flex; align-items: center; gap: 6px; min-width: 0;">
+                                <span class="pf1n-weapon-svg" aria-hidden="true">${SVG_BOW}</span>
+                                <button type="button" class="pf1-next-strike-name" aria-expanded="false"><span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span></button>
+                              </span>
+                              <span class="pf1-next-strike-controls" style="flex: 0 0 auto;">
+                                <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
+                              </span>
+                            </div>
+                            <div class="pf1-next-strike-actions">
+                              <div class="pf1-next-strike-chips" role="group">
+                                <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                              </div>
+                              <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
+                            </div>
+                          </div>
+                        </li>
+                      </ol>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ALT-SHEET 2-COLUMN KNOWN SKILLS LIST -->
+              <div class="details-skills-list" data-group="skillsets">
+                <h4 class="box-name box-title">Skills</h4>
+                <div class="noborder skills-list">
+                  <div class="skill-header flexrow first-column">
+                    <h3 class="item-name">Name</h3>
+                    <h3 class="item-name" style="flex: 0 0 64px; text-align: right; padding-right: 6px;">Mod</h3>
+                  </div>
+                  <div class="skill-header flexrow second-column">
+                    <h3 class="item-name">Name</h3>
+                    <h3 class="item-name" style="flex: 0 0 64px; text-align: right; padding-right: 6px;">Mod</h3>
+                  </div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Diplomacy *</h4></div><h4>+20</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Sense Motive *</h4></div><h4>+16</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Perception</h4></div><h4>+14</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Ride *</h4></div><h4>+11</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Spellcraft ■</h4></div><h4>+9</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Intimidate *</h4></div><h4>+9</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Knowledge (Planes) * ■</h4></div><h4>+8</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Heal *</h4></div><h4>+8</h4></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET ATTRIBUTES TAB -->
+            <div class="tab attributes" data-alt-panel="attributes">
+              <div style="padding: 6px;">
+                <div class="flexrow" style="align-items: center;">
+                  <h2 class="block-header" style="flex: 1;">Ability Scores</h2>
+                  <button type="button" class="btn point-buy-button" style="flex: 0 0 auto; padding: 0 10px;">Use Point Buy</button>
+                </div>
+                <ul class="ability-scores">
+                  <li class="ability"><h4 class="ability-name box-title rollable">Strength</h4><span class="ability-score">22</span><div class="ability-modifiers flexrow"><span class="ability-mod">+6</span><span class="text-box ability-base">18</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Dexterity</h4><span class="ability-score">12</span><div class="ability-modifiers flexrow"><span class="ability-mod">+1</span><span class="text-box ability-base">12</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Constitution</h4><span class="ability-score">16</span><div class="ability-modifiers flexrow"><span class="ability-mod">+3</span><span class="text-box ability-base">14</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Intelligence</h4><span class="ability-score">10</span><div class="ability-modifiers flexrow"><span class="ability-mod">+0</span><span class="text-box ability-base">10</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Wisdom</h4><span class="ability-score">14</span><div class="ability-modifiers flexrow"><span class="ability-mod">+2</span><span class="text-box ability-base">14</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Charisma</h4><span class="ability-score">20</span><div class="ability-modifiers flexrow"><span class="ability-mod">+5</span><span class="text-box ability-base">16</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET COMBAT TAB -->
+            <div class="tab attacks" data-alt-panel="attacks">
+              <div style="padding: 6px;">
+                <ul class="attributes armor-class flexrow">
+                  <li><h3 class="block-header">Armor Class</h3></li>
+                  <li><h3 class="block-header">Saving Throws</h3></li>
+                </ul>
+                <ul class="attributes armor-class flexrow">
+                  <li class="attribute armor-class"><h4 class="attribute-name box-title">AC</h4><div class="attribute-value"><span class="large">31</span></div></li>
+                  <li class="attribute armor-class"><h4 class="attribute-name box-title">Touch</h4><div class="attribute-value"><span class="large">16</span></div></li>
+                  <li class="attribute armor-class"><h4 class="attribute-name box-title">FF</h4><div class="attribute-value"><span class="large">29</span></div></li>
+                  <li class="attribute saving-throw"><h4 class="attribute-name box-title rollable">Fortitude</h4><div class="attribute-value"><span class="large">+19</span></div></li>
+                  <li class="attribute saving-throw"><h4 class="attribute-name box-title rollable">Reflex</h4><div class="attribute-value"><span class="large">+12</span></div></li>
+                  <li class="attribute saving-throw"><h4 class="attribute-name box-title rollable">Will</h4><div class="attribute-value"><span class="large">+17</span></div></li>
+                </ul>
+                <ul class="attributes armor-class flexrow" style="margin-top: 8px;">
+                  <div class="flexcol">
+                    <h3 class="block-header">Base Combat Stats</h3>
+                    <ul class="attributes misc-base flexrow">
+                      <li class="attribute initiative"><h4 class="attribute-name box-title rollable">Initiative</h4><div class="attribute-value"><span class="large">+3</span></div></li>
+                      <li class="attribute bab"><h4 class="attribute-name box-title rollable">BAB</h4><div class="attribute-value"><span class="large">+12</span></div></li>
+                    </ul>
+                  </div>
+                  <div class="flexcol">
+                    <h3 class="block-header">Combat Maneuvers</h3>
+                    <ul class="attributes misc-base flexrow">
+                      <li class="attribute cmd"><h4 class="attribute-name box-title">CMD (FF)</h4><div class="attribute-value"><span class="large">29 (28)</span></div></li>
+                      <li class="attribute cmb"><h4 class="attribute-name box-title rollable">CMB</h4><div class="attribute-value"><span class="large">+18</span></div></li>
+                    </ul>
+                  </div>
+                  <div class="flexcol">
+                    <h3 class="block-header">Attack Bonuses</h3>
+                    <ul class="attributes misc-base flexrow">
+                      <li class="attribute melee"><h4 class="attribute-name box-title rollable">Melee</h4><div class="attribute-value"><span class="large">+18</span></div></li>
+                      <li class="attribute ranged"><h4 class="attribute-name box-title rollable">Ranged</h4><div class="attribute-value"><span class="large">+13</span></div></li>
+                    </ul>
+                  </div>
+                </ul>
+                <div class="pf1-next-maneuvers" style="margin: 8px 6px 2px;" role="group" aria-label="Combat Maneuvers">
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET FEATURES TAB -->
+            <div class="tab feats" data-alt-panel="feats">
+              <div style="padding: 6px;">
+                <ol class="item-list">
+                  <li class="item-list-header flexrow"><h3 class="item-name">Classes</h3><div class="item-detail item-feat-level">Level</div></li>
+                  <li class="item flexrow" style="padding: 6px;">
+                    <div class="item-name flexrow" style="align-items: center; gap: 10px;">
+                      <div class="pf1alt-class-badge" style="width: 44px; height: 44px; font-size: 1rem;">P</div>
+                      <div class="flexcol">
+                        <h2 class="block-header" style="margin: 0; font-size: 1.35rem;">Paladin</h2>
+                        <div class="flexrow class-view" style="gap: 12px; font-size: 0.78rem;">
+                          <span><strong>HD:</strong> D10</span>
+                          <span><strong>HP:</strong> 112 / 120</span>
+                          <span><strong>Skills/Level:</strong> 2</span>
+                          <span><strong>BAB:</strong> High</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="class-level-box" style="flex: 0 0 60px; text-align: center;">
+                      <div style="font-size: 0.72rem;">Level</div>
+                      <div style="font-size: 1.4rem;">12</div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET BUFFS TAB -->
+            <div class="tab buffs" data-alt-panel="buffs">
+              <div style="padding: 6px;">
+                <h2 class="block-header">Conditions</h2>
+                <ol class="conditions">
+                  <li class="condition"><a class="checkbox">Bleed</a></li>
+                  <li class="condition"><a class="checkbox">Blinded</a></li>
+                  <li class="condition"><a class="checkbox">Entangled</a></li>
+                  <li class="condition"><a class="checkbox">Fatigued</a></li>
+                  <li class="condition"><a class="checkbox">Flat-Footed</a></li>
+                  <li class="condition"><a class="checkbox">Grappled</a></li>
+                  <li class="condition"><a class="checkbox">Prone</a></li>
+                  <li class="condition"><a class="checkbox active">Shaken</a></li>
+                </ol>
+                <div class="pf1alt-next-buff-clock">
+                  <span class="pf1alt-next-buff-clock-meta">Buff Clock · Haste (9 rds) · Barkskin (110 min)</span>
+                  <button type="button" class="pf1alt-next-tool">+1 Round</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET SPELLBOOK TAB -->
+            <div class="tab spellbook" data-alt-panel="spellbook">
+              <div style="padding: 6px;">
+                <div class="flexrow" style="align-items: center; gap: 14px; padding: 4px 6px;">
+                  <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Concentration +14</strong></div>
+                  <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Caster Level 9</strong></div>
+                </div>
+                <div class="spell-range">
+                  <div class="flexrow"><label>Close</label><strong>45 ft</strong></div>
+                  <div class="flexrow"><label>Medium</label><strong>190 ft</strong></div>
+                  <div class="flexrow"><label>Long</label><strong>760 ft</strong></div>
+                </div>
+                <ol class="item-list" style="margin: 4px 6px;">
+                  <li class="item-list-header flexrow"><h3 class="item-name">4th Level · DC 19</h3><div class="item-detail spell-uses">Slots</div><div class="item-detail item-actions" style="flex: 0 0 110px;">Cast</div></li>
+                  <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Holy Sword</h4></div><div class="item-detail spell-uses">1 / 1</div><div class="item-detail item-actions" style="flex: 0 0 110px; gap: 6px;"><button type="button" class="pf1alt-next-meta-btn">Metamagic</button><span class="rollable image-d20"></span></div></li>
+                  <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Death Ward</h4></div><div class="item-detail spell-uses">1 / 1</div><div class="item-detail item-actions" style="flex: 0 0 110px; gap: 6px;"><button type="button" class="pf1alt-next-meta-btn">Metamagic</button><span class="rollable image-d20"></span></div></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   </section>
@@ -1557,135 +2030,117 @@ const SCREEN_BUILDER_FEATS_ADVISOR = `
 
 const SCREEN_SHEET_BUFFS_SPELLS = `
 <div class="pf1n-grid-even">
-  <section class="pf1-next-sheet" data-active-tab="buffs" aria-label="Buffs and Conditions Tab">
-    <div class="pf1ns-workspace">
-      <nav class="pf1ns-nav" role="tablist">
-        <button type="button" class="pf1ns-tab">Summary</button>
-        <button type="button" class="pf1ns-tab">Combat</button>
-        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Buffs</button>
-        <button type="button" class="pf1ns-tab">Spells</button>
+  <section class="pf1alt sheet actor character theme-default" aria-label="Alt Sheet Buffs and Conditions Tab">
+    <div class="window-content">
+      <nav class="sheet-navigation tabs">
+        <a class="item">Summary</a>
+        <a class="item">Combat</a>
+        <a class="item active">Buffs</a>
+        <a class="item">Spells</a>
       </nav>
-      <div class="pf1ns-body">
-        <section class="pf1ns-conditions-section">
-          <button type="button" class="pf1ns-group-rule pf1ns-group-toggle" aria-expanded="true"><span>Conditions</span></button>
-          <div class="pf1ns-condition-grid">
-            <button type="button" class="pf1ns-cond-btn">Bleed</button>
-            <button type="button" class="pf1ns-cond-btn">Blinded</button>
-            <button type="button" class="pf1ns-cond-btn">Dazed</button>
-            <button type="button" class="pf1ns-cond-btn">Entangled</button>
-            <button type="button" class="pf1ns-cond-btn">Fatigued</button>
-            <button type="button" class="pf1ns-cond-btn">Flat-Footed</button>
-            <button type="button" class="pf1ns-cond-btn">Grappled</button>
-            <button type="button" class="pf1ns-cond-btn">Invisible</button>
-            <button type="button" class="pf1ns-cond-btn">Paralyzed</button>
-            <button type="button" class="pf1ns-cond-btn">Prone</button>
-            <button type="button" class="pf1ns-cond-btn is-active" aria-pressed="true">Shaken</button>
-            <button type="button" class="pf1ns-cond-btn">Sickened</button>
-            <button type="button" class="pf1ns-cond-btn">Staggered</button>
-            <button type="button" class="pf1ns-cond-btn">Stunned</button>
-          </div>
-        </section>
+      <div class="tab buffs active" style="padding: 6px;">
+        <h2 class="block-header">Conditions</h2>
+        <ol class="conditions">
+          <li class="condition"><a class="checkbox">Bleed</a></li>
+          <li class="condition"><a class="checkbox">Blinded</a></li>
+          <li class="condition"><a class="checkbox">Dazed</a></li>
+          <li class="condition"><a class="checkbox">Entangled</a></li>
+          <li class="condition"><a class="checkbox">Fatigued</a></li>
+          <li class="condition"><a class="checkbox">Flat-Footed</a></li>
+          <li class="condition"><a class="checkbox">Grappled</a></li>
+          <li class="condition"><a class="checkbox">Invisible</a></li>
+          <li class="condition"><a class="checkbox">Paralyzed</a></li>
+          <li class="condition"><a class="checkbox">Prone</a></li>
+          <li class="condition"><a class="checkbox active">Shaken</a></li>
+          <li class="condition"><a class="checkbox">Sickened</a></li>
+        </ol>
 
-        <section class="pf1ns-box pf1ns-buffs-box">
-          <div class="pf1ns-box-head pf1ns-box-head--split">
-            <span>Buffs &amp; Active Effects</span>
-            <button type="button" class="pf1ns-inline-btn">+1 Round</button>
-          </div>
-          <table class="pf1ns-table">
-            <thead>
-              <tr><th>Effect</th><th>Duration</th><th class="is-num">CL</th><th class="is-center">Active</th></tr>
-            </thead>
-            <tbody>
-              <tr class="pf1ns-buff-row is-active">
-                <td><span class="pf1ns-buff-name">Haste</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+1 Atk</span><span class="pf1ns-tag">+1 Dodge AC</span></span></td>
-                <td class="pf1ns-muted">9 rds</td>
-                <td class="is-num">12</td>
-                <td class="is-center"><input type="checkbox" checked></td>
-              </tr>
-              <tr class="pf1ns-buff-row is-active">
-                <td><span class="pf1ns-buff-name">Barkskin</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+3 Nat Armor Enh</span></span></td>
-                <td class="pf1ns-muted">110 min</td>
-                <td class="is-num">12</td>
-                <td class="is-center"><input type="checkbox" checked></td>
-              </tr>
-              <tr class="pf1ns-buff-row">
-                <td><span class="pf1ns-buff-name">Heroism</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+2 Morale Atk/Saves</span></span></td>
-                <td class="pf1ns-muted">120 min</td>
-                <td class="is-num">12</td>
-                <td class="is-center"><input type="checkbox"></td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+        <div class="pf1alt-next-buff-clock">
+          <span class="pf1alt-next-buff-clock-meta">Buff Clock · Active Timers</span>
+          <button type="button" class="pf1alt-next-tool">+1 Round</button>
+        </div>
+
+        <ol class="item-list" style="margin: 4px;">
+          <li class="item-list-header flexrow">
+            <div class="item-name"><h3>Temporary &amp; Spell Buffs</h3></div>
+            <div class="item-detail item-duration">Duration</div>
+            <div class="item-detail item-level">CL</div>
+            <div class="item-detail item-active">Active</div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Haste <span class="tag">+1 Atk</span> <span class="tag">+1 Dodge AC</span></h4></div>
+            <div class="item-detail item-duration">9 rds</div>
+            <div class="item-detail item-level">12</div>
+            <div class="item-detail item-active"><input type="checkbox" checked /></div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Barkskin <span class="tag">+3 Nat Armor</span></h4></div>
+            <div class="item-detail item-duration">110 min</div>
+            <div class="item-detail item-level">12</div>
+            <div class="item-detail item-active"><input type="checkbox" checked /></div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Heroism <span class="tag">+2 Morale</span></h4></div>
+            <div class="item-detail item-duration">120 min</div>
+            <div class="item-detail item-level">12</div>
+            <div class="item-detail item-active"><input type="checkbox" /></div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="pf1-next-sheet" data-active-tab="spells" aria-label="Spells and Concentration Tab">
-    <div class="pf1ns-workspace">
-      <nav class="pf1ns-nav" role="tablist">
-        <button type="button" class="pf1ns-tab">Summary</button>
-        <button type="button" class="pf1ns-tab">Combat</button>
-        <button type="button" class="pf1ns-tab">Buffs</button>
-        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Spells</button>
+  <section class="pf1alt sheet actor character theme-default" aria-label="Alt Sheet Spells and Concentration Tab">
+    <div class="window-content">
+      <nav class="sheet-navigation tabs">
+        <a class="item">Summary</a>
+        <a class="item">Combat</a>
+        <a class="item">Buffs</a>
+        <a class="item active">Spells</a>
       </nav>
-      <div class="pf1ns-body">
-        <div class="pf1ns-spell-header">
-          <button type="button" class="pf1ns-stat-box pf1ns-stat-box--inline is-selected" aria-pressed="true">
-            <span class="pf1ns-stat-head is-rollable">Concentration</span>
-            <span class="pf1ns-stat-val">+14</span>
-          </button>
-          <div class="pf1ns-stat-box pf1ns-stat-box--inline">
-            <span class="pf1ns-stat-head">Caster Level</span>
-            <span class="pf1ns-stat-val">9</span>
-          </div>
-          <div class="pf1ns-range-strip">
-            <span>Close <strong>45 ft</strong></span>
-            <span>Medium <strong>190 ft</strong></span>
-            <span>Long <strong>760 ft</strong></span>
-          </div>
+      <div class="tab spellbook active" style="padding: 6px;">
+        <div class="flexrow" style="align-items: center; gap: 14px; padding: 4px 6px;">
+          <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Concentration +14</strong></div>
+          <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Caster Level 9</strong></div>
         </div>
 
-        <section class="pf1ns-box pf1ns-conc-box">
-          <h3 class="pf1ns-box-head">Needed Concentration Rolls (4th-Level Spell)</h3>
-          <ul class="pf1ns-conc-list" role="list">
-            <li class="pf1ns-conc-row"><span>Defensive Casting</span><strong>9+ (DC 23)</strong></li>
-            <li class="pf1ns-conc-row"><span>Entangled / Vigorous Motion</span><strong>5+ (DC 19)</strong></li>
-            <li class="pf1ns-conc-row"><span>Violent Motion</span><strong>10+ (DC 24)</strong></li>
-            <li class="pf1ns-conc-row is-auto"><span>Weather (Blinding Rain / Sleet)</span><strong>Always succeeds</strong></li>
-          </ul>
-        </section>
+        <div class="spell-range">
+          <div class="flexrow"><label>Close</label><strong>45 ft</strong></div>
+          <div class="flexrow"><label>Medium</label><strong>190 ft</strong></div>
+          <div class="flexrow"><label>Long</label><strong>760 ft</strong></div>
+        </div>
 
-        <section class="pf1ns-box pf1ns-spell-group">
-          <div class="pf1ns-box-head pf1ns-box-head--split">
-            <span>4th Level</span>
-            <span class="pf1ns-dc-badge">DC 19</span>
-          </div>
-          <table class="pf1ns-table">
-            <tbody>
-              <tr class="pf1ns-spell-row">
-                <td class="pf1ns-spell-name">Holy Sword</td>
-                <td class="pf1ns-muted">Standard</td>
-                <td class="pf1ns-muted">V, S</td>
-                <td class="is-num">1 / 1</td>
-                <td class="pf1ns-spell-actions">
-                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
-                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
-                </td>
-              </tr>
-              <tr class="pf1ns-spell-row">
-                <td class="pf1ns-spell-name">Death Ward</td>
-                <td class="pf1ns-muted">Standard</td>
-                <td class="pf1ns-muted">V, S, DF</td>
-                <td class="is-num">1 / 1</td>
-                <td class="pf1ns-spell-actions">
-                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
-                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+        <ol class="item-list" style="margin: 4px 4px 8px;">
+          <li class="item-list-header flexrow"><h3 class="item-name">Needed Concentration Rolls (4th Level)</h3><div class="item-detail" style="flex: 0 0 110px;">Roll / DC</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Defensive Casting</h4></div><div class="item-detail" style="flex: 0 0 110px;">9+ (DC 23)</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Entangled / Vigorous Motion</h4></div><div class="item-detail" style="flex: 0 0 110px;">5+ (DC 19)</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Violent Motion</h4></div><div class="item-detail" style="flex: 0 0 110px;">10+ (DC 24)</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Blinding Rain / Sleet</h4></div><div class="item-detail" style="flex: 0 0 110px; color: var(--pf1n-green); font-weight: 700;">Always succeeds</div></li>
+        </ol>
+
+        <ol class="item-list" style="margin: 4px;">
+          <li class="item-list-header flexrow">
+            <h3 class="item-name">4th Level · DC 19</h3>
+            <div class="item-detail spell-uses">Prepared</div>
+            <div class="item-detail item-actions" style="flex: 0 0 112px;">Cast</div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Holy Sword</h4></div>
+            <div class="item-detail spell-uses">1 / 1</div>
+            <div class="item-detail item-actions" style="flex: 0 0 112px; gap: 6px;">
+              <button type="button" class="pf1alt-next-meta-btn">Metamagic</button>
+              <span class="rollable image-d20"></span>
+            </div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Death Ward</h4></div>
+            <div class="item-detail spell-uses">1 / 1</div>
+            <div class="item-detail item-actions" style="flex: 0 0 112px; gap: 6px;">
+              <button type="button" class="pf1alt-next-meta-btn">Metamagic</button>
+              <span class="rollable image-d20"></span>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -1789,15 +2244,32 @@ export function generateShowcases() {
       themeBtn.textContent = dark ? 'Switch to Dark Theme' : 'Switch to Light Theme';
     });
     const sidebarBtn = document.getElementById('pf1n-sidebar-toggle');
-    const mergedSheet = document.getElementById('pf1n-merged-sheet');
-    if (sidebarBtn && mergedSheet) {
+    const altRoot = document.getElementById('pf1alt-root-shell');
+    if (sidebarBtn && altRoot) {
       sidebarBtn.addEventListener('click', () => {
-        const next = !mergedSheet.classList.contains('is-sidebar');
-        mergedSheet.classList.toggle('is-sidebar', next);
+        const next = !altRoot.classList.contains('sidebar');
+        altRoot.classList.toggle('sidebar', next);
+        altRoot.classList.toggle('flexrow', next);
+        altRoot.classList.toggle('flexcol', !next);
         sidebarBtn.classList.toggle('is-active', next);
         sidebarBtn.setAttribute('aria-pressed', String(next));
       });
     }
+    const altTabs = document.querySelectorAll('[data-alt-tab]');
+    const altPanels = document.querySelectorAll('[data-alt-panel]');
+    altTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.altTab;
+        altTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        altPanels.forEach((p) => {
+          p.classList.toggle('active', p.dataset.altPanel === target);
+        });
+      });
+    });
     document.querySelectorAll('.pf1-next-stance-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         const next = !pill.classList.contains('is-active');

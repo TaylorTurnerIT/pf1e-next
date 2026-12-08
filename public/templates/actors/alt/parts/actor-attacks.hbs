@@ -1,0 +1,203 @@
+{{!--
+  Pathfinder 1e Alt Sheet Combat Tab — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Preserves Alt-Sheet boxed Defense/Combat Stat strips and integrates PF1e-Next
+  Stance Dock + Unified Strikes & Iterative Chips above the grouped attack list.
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<section class="tab attacks combat flexcol {{@root.tabs.primary.combat.cssClass}}" data-group="primary" data-tab="combat">
+  {{!-- Row 1: Armor Class | Saving Throws --}}
+  <ul class="attributes armor-class flexrow" style="flex: none">
+    <li>
+      <h3 class="block-header">{{localize "PF1.ArmorClass"}}
+        <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.acNotes" data-title="{{localize "PF1.ACNotes"}}"><i class="fa-solid fa-edit"></i></a>
+      </h3>
+    </li>
+    <li>
+      <h3 class="block-header">{{localize "PF1.SavingThrowPlural"}}
+        <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.saveNotes" data-title="{{localize "PF1.SaveNotes"}}"><i class="fa-solid fa-edit"></i></a>
+      </h3>
+    </li>
+  </ul>
+  <ul class="attributes armor-class flexrow" style="flex: none">
+    {{#each altAc as |entry id|}}
+      <li class="attribute armor-class {{#if (eq @root.pf1Next.inspectedStatKey (concat "ac." id))}}is-inspected{{/if}}" data-armorclass="{{id}}" data-action="inspectStat" data-stat-key="ac.{{id}}" data-tooltip-extended="ac.{{id}}">
+        <h4 class="attribute-name box-title">{{entry.labelShort}}</h4>
+        <div class="attribute-value">
+          <span class="large">{{numberFormat entry.total decimals=0 sign=false}}</span>
+        </div>
+      </li>
+    {{/each}}
+    {{#each saves as |savingThrow id|}}
+      <li class="attribute saving-throw" data-save="{{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
+        <h4 class="attribute-name box-title rollable" data-action="rollSave" data-save="{{id}}">{{savingThrow.label}}</h4>
+        <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}">
+          <span class="large">{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+
+  {{!-- Row 2: Base Combat Stats | Combat Maneuvers | Attack Bonuses --}}
+  <ul class="attributes armor-class flexrow" style="flex: none">
+    <div class="flexcol">
+      <li><h3 class="block-header">{{localize "PF1AS.BaseCombatStats"}}</h3></li>
+      <ul class="attributes misc-base flexrow" style="flex: 0 0 40px">
+        <li class="attribute initiative" data-attribute="init" data-tooltip-extended="init">
+          <h4 class="attribute-name box-title rollable" data-action="rollInit">{{localize "PF1.Initiative.Label"}}</h4>
+          <div class="attribute-value" data-action="inspectStat" data-stat-key="init">
+            <span class="large">{{numberFormat system.attributes.init.total decimals=0 sign=true}}</span>
+          </div>
+        </li>
+        <li class="attribute bab" data-attribute="bab" data-tooltip-extended="bab">
+          <h4 class="attribute-name box-title rollable" data-action="rollBAB">{{localize "PF1.BAB.Abbr"}}</h4>
+          <div class="attribute-value" data-action="inspectStat" data-stat-key="bab">
+            <span class="large">{{numberFormat system.attributes.bab.total decimals=0 sign=true}}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flexcol">
+      <li><h3 class="block-header">{{localize "PF1AS.CombatManeuvers"}}</h3></li>
+      <ul class="attributes misc-base flexrow" style="flex: 0 0 40px">
+        <li class="attribute cmd" data-attribute="cmd">
+          <h4 class="attribute-name box-title">{{localize "PF1.CMD.Abbr"}} ({{localize "PF1AS.FFShort"}})
+            <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.cmdNotes" data-title="{{localize "PF1.CMDNotes"}}"><i class="fa-solid fa-edit"></i></a>
+          </h4>
+          <div class="attribute-value">
+            <span class="large" data-tooltip-extended="cmd.total">{{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{system.attributes.cmd.total}}{{/if}}</span>
+            <span class="large" data-tooltip-extended="cmd.flatFootedTotal"> ({{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{system.attributes.cmd.flatFootedTotal}}{{/if}})</span>
+          </div>
+        </li>
+        <li class="attribute cmb attack" data-attribute="cmb">
+          <h4 class="attribute-name box-title">
+            <span class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}" {{#unless system.config.noManeuvers}}data-action="useGenericAttack"{{/unless}} data-type="cmb" data-range="melee">{{localize "PF1.CMB.Abbr"}}</span>
+          </h4>
+          <div class="attribute-value" data-tooltip-extended="cmb">
+            <span class="large">{{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{numberFormat system.attributes.cmb.total decimals=0 sign=true}}{{/if}}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="flexcol">
+      <li><h3 class="block-header">{{localize "PF1AS.AttackBonuses"}}</h3></li>
+      <ul class="attributes misc-base flexrow" style="flex: 0 0 40px">
+        <li class="attribute attack melee" data-attribute="melee" data-tooltip-extended="generic.attack.melee">
+          <h4 class="attribute-name box-title rollable" data-action="useGenericAttack" data-type="weapon" data-range="melee">{{localize "PF1.Melee"}}</h4>
+          <div class="attribute-value">
+            <span class="large">{{numberFormat genericAttacks.melee.modifier decimals=0 sign=true}}</span>
+          </div>
+        </li>
+        <li class="attribute attack ranged" data-attribute="ranged" data-tooltip-extended="generic.attack.ranged">
+          <h4 class="attribute-name box-title rollable" data-action="useGenericAttack" data-type="weapon" data-range="ranged">{{localize "PF1.Ranged"}}</h4>
+          <div class="attribute-value">
+            <span class="large">{{numberFormat genericAttacks.ranged.modifier decimals=0 sign=true}}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </ul>
+
+  {{!-- PF1e-Next Stance Dock & Unified Strikes Strip --}}
+  {{#if (or pf1Next.stanceDock pf1Next.strikes.strikes.length)}}
+    <div class="pf1alt-next-combat-strip">
+      {{#if pf1Next.stanceDock}}
+        {{> "systems/pf1-next/templates/actors/parts/roll-options-dock.hbs" pf1Next.stanceDock}}
+      {{/if}}
+      {{#if pf1Next.strikes.strikes.length}}
+        {{> "systems/pf1-next/templates/actors/parts/strikes-next.hbs" pf1Next.strikes}}
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{!-- Alt-Sheet Attack Filters & Full Attack Groups --}}
+  {{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="attacks" sections=attacks noEmpty=attacks.noEmpty}}
+
+  <div class="combat-attacks" style="overflow-y: auto;">
+    <section class="attacks-body">
+      {{#each attacks as |section sid|}}
+        {{#unless section._hidden}}
+          <div class="inventory-group flexcol">
+            <ol class="item-list sub-scroll scroll-attacks" data-list="{{section.id}}" data-type="{{section.create.type}}" data-subtype="{{section.create.system.subType}}">
+              <li class="item-list-header flexrow">
+                <h3 class="item-name flexrow">{{section.label}}</h3>
+                {{#if section.showTypes}}<div class="item-detail item-type"><i class="pf-icon pf-magic-palm" data-tooltip="{{localize "PF1.Type"}}"></i></div>{{/if}}
+                <div class="item-detail item-attacks"><label>{{localize "PF1.Attack.many"}}</label></div>
+                <div class="item-detail item-damage"><label>{{localize "PF1.Damage.Label"}}</label></div>
+                <div class="item-detail item-range"><label>{{localize "PF1.Range.Label"}}</label></div>
+                <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="{{localize "PF1.Action.many"}}"></i></div>
+                <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="{{localize "PF1.Charge.many"}}"></i></div>
+                {{#if @root.edit}}
+                  <div class="item-controls">
+                    {{#if section.interface.create}}
+                      <a class="item-control item-sort" data-action="sortSectionItems" data-tooltip="PF1AS.SortItems"><i class="fa-solid fa-bars-staggered"></i></a>
+                      <a class="item-control item-create" data-action="createItem" data-create="{{section.path}}" data-tooltip="PF1.Create.Item.Verb"><i class="fa-solid fa-plus"></i></a>
+                    {{/if}}
+                  </div>
+                {{/if}}
+              </li>
+
+              {{#each section.items as |item|}}
+                <li class="item flexrow draggable" data-item-id="{{item.id}}">
+                  <div class="item-name flexrow rollable" data-action="toggleItemSummary">
+                    <div class="item-image" data-action="displayItemCard" style="background-image: url('{{item.img}}')" data-tooltip="PF1.DisplayInChat"></div>
+                    <h4 class="item-name-text">
+                      {{item.name}}
+                      {{#if item.isBroken}}<i class="fa-solid fa-heart-crack"></i>{{/if}}
+                    </h4>
+                  </div>
+
+                  {{#if section.showTypes}}
+                    <div class="item-detail item-type"><span>{{item.labels.type}}</span></div>
+                  {{/if}}
+
+                  <div class="item-detail item-attacks" data-tooltip-extended="item.{{item.id}}.attacks">
+                    {{#if item.hasAttack}}<label>{{item.attackSummary}}</label>{{/if}}
+                  </div>
+
+                  <div class="item-detail item-damage" data-tooltip-extended="item.{{item.id}}.damage">
+                    {{#if item.defaultAction.hasDamage}}<label class="resolved-formula">{{actionDamage item.defaultAction}}</label>{{/if}}
+                  </div>
+
+                  <div class="item-detail item-range" data-tooltip-extended="item.{{item.id}}.range">
+                    {{#if item.hasRange}}<label>{{actionRange item.defaultAction null}}</label>{{/if}}
+                  </div>
+
+                  <div class="item-detail item-actions">
+                    <div class="item-action">
+                      {{#if item.hasAction}}
+                        <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.Use.Item.attack">
+                          <i class="fa-solid fa-dice-d20"></i>
+                        </a>
+                      {{/if}}
+                    </div>
+                  </div>
+
+                  <div class="item-detail item-uses flexrow" data-tooltip-extended="item.{{item.id}}.resources">
+                    {{#if item.isCharged}}
+                      <span class="text-box value allow-relative wheel-adjust" data-wheel-step="1" data-for="item.{{item.id}}.uses" data-dtype="Number">{{item.uses.value}}</span>
+                      {{#unless item.uses.unlimited}}<span class="sep"> / </span><span class="max">{{item.uses.max}}</span>{{/unless}}
+                    {{else if item.ammo.used}}
+                      <span class="ammo-remaining">{{item.ammo.left}}</span>
+                    {{/if}}
+                  </div>
+
+                  {{#if @root.edit}}
+                    <div class="item-controls">
+                      <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit"></i></a>
+                      {{#if section.interface.create}}
+                        <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy"></i></a>
+                        <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash"></i></a>
+                      {{/if}}
+                    </div>
+                  {{/if}}
+                </li>
+              {{/each}}
+            </ol>
+          </div>
+        {{/unless}}
+      {{/each}}
+    </section>
+  </div>
+</section>

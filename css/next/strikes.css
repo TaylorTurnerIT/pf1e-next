@@ -286,6 +286,10 @@
 }
 
 /* Quiet Click-to-Inspect Drawer */
+.pf1-next-strike-drawer[hidden] {
+  display: none !important;
+}
+
 .pf1-next-strike-drawer {
   margin-top: 0.5rem;
   padding: 0.65rem 0.75rem;

@@ -1,0 +1,194 @@
+{{!--
+  Pathfinder 1e Alt Sheet Summary Tab — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Integrates PF1e-Next Stance Dock, Unified Strikes, and Click-to-Inspect Modifier Popover
+  directly into the Alt-Sheet tri-column layout + 2-column Known Skills grid.
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<section class="tab details summary {{@root.tabs.primary.summary.cssClass}}" data-group="primary" data-tab="summary">
+  <div class="tri-column">
+    {{!-- Column 1: Ability Scores --}}
+    <div class="ability-scores-simple">
+      <h4 class="ability-box-name">{{localize "PF1AS.Abilities"}}</h4>
+      {{#each altAbilities as |ability id|}}
+        <div class="ability-simple flexrow ability {{#if (eq @root.pf1Next.inspectedStatKey (concat "ability." id))}}is-inspected{{/if}}" data-ability="{{id}}" data-tooltip-extended="abilityScore.{{id}}">
+          <h4 class="ability-name rollable" data-action="rollAbility" data-ability="{{id}}">{{ability.labelShort}}</h4>
+          <div class="flexrow" data-action="inspectStat" data-stat-key="ability.{{id}}">
+            <span class="ability-score">
+              <h4 class="ability-value-text">{{ability.totalLabel}}</h4>
+            </span>
+            <h4 class="ability-mod-text {{#if (abilityDamaged ability)}}ability-damaged{{/if}}">{{numberFormat ability.mod decimals=0 sign=true}}</h4>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    {{!-- Column 2: Rest, Health, Init/BAB, AC/Touch/FF, Saves --}}
+    <ul class="attributes nomargin hp-and-stats">
+      <li>
+        <button type="button" class="rest" data-action="rest"><i class="fa-solid fa-bed"></i> {{localize "PF1.Rest.Verb"}}</button>
+      </li>
+
+      <li class="attribute health {{#if useWoundsAndVigor}}vigor{{/if}}">
+        {{#if useWoundsAndVigor}}
+          <div data-tooltip-extended="vigor">
+            <h4 class="attribute-name box-title">{{localize "PF1.Health.Vigor"}}</h4>
+            <div class="attribute-value multiple">
+              <input name="system.attributes.vigor.value" type="text" value="{{system.attributes.vigor.value}}" data-dtype="Number" placeholder="0" />
+              <span class="sep"> / </span>
+              <div class="attribute">{{system.attributes.vigor.max}}</div>
+            </div>
+            <footer class="attribute-footer">
+              <input name="system.attributes.vigor.temp" type="text" class="temphp" placeholder="{{localize "PF1.Health.Temp.Short"}}" value="{{#if system.attributes.vigor.temp}}{{system.attributes.vigor.temp}}{{/if}}" data-dtype="Number" />
+            </footer>
+          </div>
+        </li>
+        <li class="attribute health wounds">
+          <div data-tooltip-extended="wounds">
+            <h4 class="attribute-name box-title">{{localize "PF1.Health.Wounds"}}</h4>
+            <div class="attribute-value multiple">
+              <input name="system.attributes.wounds.value" type="text" value="{{system.attributes.wounds.value}}" data-dtype="Number" placeholder="0" />
+              <span class="sep"> / </span>
+              <div class="attribute">{{system.attributes.wounds.max}}</div>
+            </div>
+          </div>
+        {{else}}
+          <div data-tooltip-extended="hit-points">
+            <h4 class="attribute-name box-title high">{{localize "PF1.Health.HitPoints.Label"}}</h4>
+            <div class="attribute-value multiple">
+              <span class="text-box direct allow-relative hp-current-input" name="system.attributes.hp.value" data-dtype="Number">{{system.attributes.hp.value}}</span>
+              <span class="sep"> / </span>
+              <div class="attribute">{{system.attributes.hp.max}}</div>
+            </div>
+            <footer class="attribute-footer multiple">
+              <span class="text-box direct allow-relative hp-temp-input" name="system.attributes.hp.temp" data-dtype="Number">{{#if system.attributes.hp.temp}}{{system.attributes.hp.temp}}{{else}}{{localize "PF1.Health.Temp.Short"}}{{/if}}</span>
+              <span class="text-box direct allow-relative hp-nonlethal-input" name="system.attributes.hp.nonlethal" data-dtype="Number">{{#if system.attributes.hp.nonlethal}}{{system.attributes.hp.nonlethal}}{{else}}{{localize "PF1.Nonlethal"}}{{/if}}</span>
+            </footer>
+          </div>
+        {{/if}}
+      </li>
+
+      <li>
+        <ul class="attributes armor-class flexrow">
+          <li class="attribute initiative {{#if (eq @root.pf1Next.inspectedStatKey "init")}}is-inspected{{/if}}" style="height: 50px" data-attribute="init" data-tooltip-extended="init">
+            <h4 class="attribute-name box-title rollable" data-action="rollInit">{{localize "PF1.Initiative.Label"}}</h4>
+            <div class="attribute-value" data-action="inspectStat" data-stat-key="init">
+              <span>{{numberFormat system.attributes.init.total decimals=0 sign=true}}</span>
+            </div>
+          </li>
+          <li class="attribute bab {{#if (eq @root.pf1Next.inspectedStatKey "bab")}}is-inspected{{/if}}" style="height: 50px" data-attribute="bab" data-tooltip-extended="bab">
+            <h4 class="attribute-name box-title rollable" data-action="rollBAB">{{localize "PF1.BAB.Abbr"}}</h4>
+            <div class="attribute-value" data-action="inspectStat" data-stat-key="bab">
+              <span>{{numberFormat system.attributes.bab.total decimals=0 sign=true}}</span>
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <ul class="attributes armor-class flexrow">
+          {{#each altAc as |entry id|}}
+            <li class="attribute armor-class ac-details {{#if (eq @root.pf1Next.inspectedStatKey (concat "ac." id))}}is-inspected{{/if}}" data-armorclass="{{id}}" data-action="inspectStat" data-stat-key="ac.{{id}}" data-tooltip-extended="ac.{{id}}">
+              <h4 class="attribute-name box-title">{{entry.labelShort}}</h4>
+              <div class="attribute-value">
+                <span>{{numberFormat entry.total decimals=0 sign=false}}</span>
+              </div>
+            </li>
+          {{/each}}
+        </ul>
+      </li>
+
+      <li>
+        <ul class="attributes saving-throws flexrow">
+          {{#each saves as |savingThrow id|}}
+            <li class="attribute saving-throw st-details {{#if (eq @root.pf1Next.inspectedStatKey (concat "save." id))}}is-inspected{{/if}}" data-save="{{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
+              <h4 class="attribute-name box-title rollable" data-action="rollSave" data-save="{{id}}">{{savingThrow.label}}</h4>
+              <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}">
+                <span>{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
+              </div>
+            </li>
+          {{/each}}
+        </ul>
+      </li>
+    </ul>
+
+    {{!-- Column 3: Quick Actions upgraded with PF1e-Next Stance Dock & Unified Strikes --}}
+    <div class="details-attack-simple inventory-group" data-group="attacks">
+      <h4 class="box-name box-title">{{localize "PF1.QuickActions"}}</h4>
+
+      {{#if pf1Next.stanceDock}}
+        <div class="pf1alt-next-quick-stances">
+          {{> "systems/pf1-next/templates/actors/parts/roll-options-dock.hbs" pf1Next.stanceDock}}
+        </div>
+      {{/if}}
+
+      {{#if pf1Next.strikes.strikes.length}}
+        <div class="pf1alt-next-quick-strikes">
+          {{> "systems/pf1-next/templates/actors/parts/strikes-next.hbs" pf1Next.strikes}}
+        </div>
+      {{else}}
+        <ol class="item-list borderless sub-scroll scroll-attacks">
+          <li class="item-list-header flexrow">
+            <h3 class="item-name flexrow">{{localize "PF1.Name"}}</h3>
+            <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="{{localize "PF1.Action.many"}}"></i></div>
+            <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="{{localize "PF1.Charge.many"}}"></i></div>
+          </li>
+          {{#each quickActions as |i|}}
+            <li class="item flexrow" data-item-id="{{i.id}}">
+              <div class="item-name flexrow rollable" data-action="useQuickItem">
+                <div class="item-image" style="background-image: url('{{i.img}}')"></div>
+                <h4>{{i.name}}</h4>
+              </div>
+              <div class="item-detail item-actions">
+                <div class="item-attack">
+                  <a class="item-control item-action action roll" data-action="useQuickItem"><i class="fa-solid fa-dice-d20"></i></a>
+                </div>
+              </div>
+              <div class="item-detail item-uses flexrow">
+                {{#if i.isCharged}}
+                  <charges>
+                    {{#if i.recharging}}<span class="recharge">+{{i.uses}}</span>{{else}}<span class="remaining">{{i.uses}}</span>{{#if i.max}}<span class="delimiter"> / </span><span class="max">{{i.max}}</span>{{/if}}{{/if}}
+                  </charges>
+                {{/if}}
+              </div>
+            </li>
+          {{/each}}
+        </ol>
+      {{/if}}
+    </div>
+  </div>
+
+  {{!-- Click-to-Inspect PF1e-Next Modifier Popover (shown on demand when user clicks a stat) --}}
+  {{#if pf1Next.modifierPopover}}
+    <div class="pf1alt-next-summary-popover">
+      {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
+    </div>
+  {{/if}}
+
+  {{!-- 2-Column Known Skills Grid (Alt-Sheet signature front-page skills) --}}
+  <div class="details-skills-list" data-group="skillsets">
+    <h4 class="box-name box-title">{{localize "PF1.Skill.many"}}</h4>
+    <div class="noborder skills-list sub-scroll scroll-skillset">
+      <div class="skill-header flexrow first-column">
+        <h3 class="item-name flexrow">{{localize "PF1.Name"}}</h3>
+        <h3 class="item-name flexrow">{{localize "PF1.Skill.one"}} {{localize "PF1.Modifier.Abbr"}}</h3>
+      </div>
+      <div class="skill-header flexrow second-column">
+        <h3 class="item-name flexrow">{{localize "PF1.Name"}}</h3>
+        <h3 class="item-name flexrow">{{localize "PF1.Skill.one"}} {{localize "PF1.Modifier.Abbr"}}</h3>
+      </div>
+      {{#each altKnownSkills as |skill|}}
+        <div class="skill flexrow" data-skill="{{skill.fullIdentifier}}" data-tooltip-extended="skill.{{skill.fullIdentifier}}">
+          <div class="skill-name" data-skill="{{skill.fullIdentifier}}">
+            <a class="rollable image-d20" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}"></a>
+            <h4 data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" class="rollable">
+              {{skill.displayName}}
+              {{#if skill.rt}}<span>■</span>{{/if}}
+              {{#if skill.cs}}<span>*</span>{{/if}}
+            </h4>
+          </div>
+          <h4>{{numberFormat skill.mod decimals=0 sign=true}}</h4>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+</section>

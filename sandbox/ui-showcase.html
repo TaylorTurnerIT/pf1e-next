@@ -252,6 +252,3528 @@
 }
 
 
+/* === css/alt-sheet/pf1-alt-sheet.css === */
+/**
+ * Pathfinder 1e Alt Sheet — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+ *
+ * Original work: foundryvtt-pf1-alt-sheet (GPL-3.0)
+ * Copyright (C) 2021 Nico Weichbrodt, Tryss Farron (Fair Strides), and Zenvy
+ * Modified for PF1e-Next on 2026-12-07:
+ *  - Retained grey/steel-blue theme-default aesthetic and removed yellow/orange/parchment themes
+ *  - Added Foundry v14 dark-theme (.theme-dark) grey/steel-blue parity
+ *  - Added native integration hooks for PF1e-Next Stance Dock, Unified Strikes, Modifier Popover,
+ *    Buff Clock, Metamagic Drawer, Guided Builder, and Build Inspector
+ */
+
+@font-face {
+  font-family: "NewRocker";
+  src: url("./fonts/alt-sheet/Newrocker-Gy5a.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "ModernAntiqua";
+  src: url("./fonts/alt-sheet/ModernAntiqua-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "EagleLake";
+  src: url("./fonts/alt-sheet/EagleLake-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* ----------------------------------------- */
+/*  Basic Structure                          */
+/* ----------------------------------------- */
+/*
+@font-face {
+  font-family: "Modesto Condensed Bold";
+  src: url("../../fonts/signika/signika-bold.woff2") format("woff2");
+  unicode-range: U+00DF;
+}
+*/
+
+@font-face {
+  font-family: "ModernAntiquaNumbers";
+  src: url("./fonts/alt-sheet/MedievalSharp-Regular.ttf") format("truetype");
+  unicode-range: U+0030-0039;
+}
+
+/*@font-face {
+  font-family: "ModernAntiquaNumbers";
+  src: url("../fonts/Newrocker-gy5a.ttf") format("truetype");
+  unicode-range: U+0030-0039;
+}*/
+
+.pf1alt.note-editor button {
+  height: 32px;
+}
+
+.pf1alt.sheet,
+.pf1alt.app {
+  --pf1alt-simple-text-font: "Signika", sans-serif;
+  --pf1alt-sheet-nav-font: "Modesto Condensed Bold", "Signika", serif;
+  --pf1alt-charname-font: "NewRocker", "Signika", serif;
+  --pf1alt-sheet-header-font: "ModernAntiquaNumbers", "ModernAntiqua", "Signika", serif;
+  --pf1alt-sheet-header-simple-font: "ModernAntiquaNumbers", "ModernAntiqua", "Nodesto", "Signika", serif;
+  --pf1alt-sheet-section-font: "ModernAntiquaNumbers", "EagleLake", "Signika", serif;
+  --pf1alt-ability-header-font: "ModernAntiquaNumbers", "ModernAntiqua", "Nodesto", "Signika", serif;
+  --pf1alt-block-header-font: "ModernAntiquaNumbers", "EagleLake", "Signika", serif;
+  --pf1alt-ability-score-font: "ModernAntiquaNumbers", "Nodesto", "Signika", serif;
+  --pf1alt-attribute-font: "ModernAntiquaNumbers", "EagleLake", "Signika", serif;
+  /* Grey & Steel-Blue Theme (theme-default — Light Mode) */
+  &,
+  &.theme-default,
+  .theme-default {
+    --pf1alt-window-bg: #e9eef3;
+    --pf1alt-surface-bg: #f4f7fa;
+    --pf1alt-attribute-header-bg: rgb(189 199 210 / 48%);
+    --pf1alt-attribute-header-color: #162530;
+    --pf1alt-attribute-content-bg: rgb(225 232 239 / 55%);
+    --pf1alt-rollable-color: #306b79;
+    --pf1alt-rollable-control-color: #306b79cc;
+    --pf1alt-rollable-control-color-disabled: #2c606d38;
+    --pf1alt-rollable-color-disabled: #2c606d38;
+    --pf1alt-rollable-hover-color: #1f4c58;
+    --pf1alt-input-color: #2c606d;
+    --pf1alt-hover-shadow: rgb(92 155 171 / 55%);
+    --pf1alt-border-color: #c2ccd6;
+    --pf1alt-divider-color: #c8d2dc;
+    --pf1alt-select-option-color: #dfe6ed;
+    --pf1alt-img-border-color-inverted: #3d6d8c;
+    --pf1alt-line-shading-odd: rgb(222 229 236 / 52%);
+    --pf1alt-line-shading-even: rgb(196 207 218 / 40%);
+    --pf1alt-gradient-shade1: rgb(233 238 243 / 88%);
+    --pf1alt-gradient-shade2: rgb(243 246 250 / 96%);
+    --pf1alt-filter-border-color: #8899aa;
+    --pf1alt-item-header-bg: rgb(189 199 210 / 48%);
+    --pf1alt-nav-border-color: #8ea3b5;
+    --pf1alt-nav-border-active-color: #2c606d;
+    --pf1alt-nav-hover-shade: rgb(92 155 171 / 28%);
+    --pf1alt-nav-active-shade: rgb(44 96 109 / 16%);
+    --pf1alt-encumbered-bg: #7a262c;
+    --pf1alt-encumbered-border-color: #be4a4c;
+    --pf1alt-encumbrance-bar-bg: #5c84a3;
+    --pf1alt-encumbrance-bar-border-color: #cde4ff;
+    --pf1alt-negative-skill-mod: #9e2a30;
+    --pf1alt-buttonbg: rgb(44 96 109 / 14%);
+    --pf1alt-buttoncolor: #172733;
+    --pf1alt-panel-bg: rgb(214 223 232 / 46%);
+    --pf1alt-header-bg: #264857;
+    --pf1alt-item-name-hover-color: #2c606d;
+    --pf1alt-font-color: #16212b;
+    --pf1alt-font-color-muted: rgb(22 33 43 / 70%);
+    --pf1alt-xpbar-color: #6bc4e4;
+    --pf1alt-header-border-color: #8ea3b5;
+    --pf1alt-default-font-color: #16212b;
+    --pf1alt-default-border-color: #b7c4d0;
+    --pf1alt-buttonbg-active: rgb(44 96 109 / 32%);
+    --pf1alt-tag-color: rgb(191 205 218 / 78%);
+    --pf1alt-condition-active: rgb(92 155 171 / 34%);
+    --pf1alt-checkbox-color: #306b79;
+    --pf1alt-disabled-input-color: #5b6977;
+    --pf1alt-label-list-color: #3d4f5f;
+    --pf1alt-rollable-header-hover-color: #5c9bab;
+    --pf1alt-summary-bg: rgb(255 255 255 / 45%);
+    --pf1alt-charname-color: #193f48;
+    --pf1alt-card-shadow: 0 1px 3px rgb(15 28 40 / 18%);
+    --pf1alt-rule-line: rgb(44 96 109 / 35%);
+  }
+  * {
+    scrollbar-color: var(--pf1alt-header-bg) var(--color-scrollbar-track);
+  }
+
+  .tri-column {
+    display: grid;
+    grid-auto-columns: 33.34%;
+    grid-auto-rows: auto;
+  }
+
+  span,
+  .attribute-value {
+    color: var(--pf1alt-font-color);
+  }
+
+  textarea {
+    color: var(--pf1alt-font-color);
+    font-family: var(--pf1alt-simple-text-font);
+  }
+
+  .tabs > * {
+    flex: 1 1 auto;
+  }
+
+  .item-list-search {
+    display: flex;
+    flex-wrap: nowrap;
+    max-height: 1.8em;
+    max-width: 120px;
+
+    .search-input {
+      border: 1px solid var(--pf1alt-font-color-muted);
+      background-color: var(--pf1alt-panel-bg);
+      max-width: 120px;
+    }
+
+    ~ .clear-search {
+      margin-left: -1.45em;
+      margin-right: 0.1em;
+      margin-top: 1px;
+      color: var(--pf1alt-font-color-muted);
+      align-self: center;
+      padding: 2px;
+    }
+  }
+
+  li {
+    align-items: center;
+  }
+
+  .window-content {
+    background: linear-gradient(var(--pf1alt-gradient-shade2) 25%, var(--pf1alt-gradient-shade1) 150%);
+    font-size: var(--font-size-13);
+    color: var(--pf1alt-default-font-color);
+  }
+
+  input[type="text"],
+  select {
+    border: 1px solid var(--pf1alt-font-color-muted);
+    background: var(--pf1alt-panel-bg);
+    color: var(--pf1alt-default-font-color);
+
+    option {
+      background-color: var(--pf1alt-select-option-color);
+    }
+  }
+
+  input[type="text"]:hover,
+  input[type="text"]:focus {
+    border: 1px solid #111;
+    box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
+  }
+
+  input[type="number"] {
+    width: calc(100% - 2px);
+    min-width: 20px;
+    height: 24px;
+    padding: 1px 3px;
+    margin: 0;
+    color: var(--pf1alt-default-font-color);
+    font-family: inherit;
+    font-size: inherit;
+    text-align: inherit;
+    line-height: inherit;
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    border-radius: 3px;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    background-color: var(--pf1alt-panel-bg);
+
+    &:disabled {
+      background-color: var(--pf1alt-select-option-color);
+    }
+
+    &:hover,
+    &:focus {
+      border: 1px solid #111;
+      box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
+    }
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    color: var(--pf1alt-disabled-input-color);
+  }
+
+  input:disabled:hover,
+  select:disabled:hover,
+  textarea:disabled:hover,
+  input:disabled:focus,
+  select:disabled:focus,
+  textarea:disabled:focus {
+    box-shadow: none !important;
+  }
+
+  input[type="text"]:hover,
+  input[type="search"]:hover,
+  input:hover,
+  input:active,
+  input:focus,
+  span.text-box:hover,
+  select:not(disabled):hover,
+  select:not(disabled):active,
+  select:not(disabled):focus {
+    border: 1px solid var(--pf1alt-input-color) !important;
+    box-shadow: 0 0 8px #4d8d9d;
+  }
+
+  button:not([class*="pf1-next-"]):not([class*="pf1alt-next-"]) {
+    background: var(--pf1alt-buttonbg);
+    color: var(--pf1alt-buttoncolor);
+    border: 2px groove var(--pf1alt-border-color);
+
+    &:active {
+      background: var(--pf1alt-buttonbg-active);
+    }
+  }
+
+  label.checkbox {
+    flex: auto;
+    margin: 0;
+    line-height: 20px;
+    font-size: var(--font-size-13);
+
+    input[type="checkbox"] {
+      height: auto;
+      margin: 0px 5px 0px;
+      vertical-align: top;
+      accent-color: var(--pf1alt-checkbox-color);
+    }
+  }
+
+  /* ----------------------------------------- */
+  /*  Form Groups                              */
+  /* ----------------------------------------- */
+  .form-group {
+    flex: 0 0 24px;
+
+    label {
+      flex: 2;
+      color: var(--pf1alt-label-list-color);
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    span {
+      flex: 0 0 1px;
+    }
+
+    &.stacked {
+      .flexrow .half {
+        flex: 0 0 50%;
+      }
+
+      label {
+        flex: 0 0 100%;
+        color: var(--pf1alt-font-color);
+
+        &.checkbox {
+          flex: auto;
+          text-align: left;
+        }
+      }
+
+      .data-selector {
+        flex: 1;
+
+        label {
+          font-weight: normal;
+          flex: 1;
+        }
+      }
+    }
+  }
+
+  .tag {
+    display: inline-block;
+    margin: 0 2px 0 0;
+    padding: 0 3px;
+    font-size: var(--font-size-12);
+    line-height: 16px;
+    border: 1px solid var(--pf1alt-tag-color);
+    border-radius: 3px;
+    background: var(--pf1alt-tag-color);
+    /* font-family: var(--pf1alt-simple-text-font); */
+    font-family: var(--pf1alt-sheet-section-font);
+    font-weight: bold;
+  }
+
+  span.text-box:empty:before {
+    content: "\a0";
+  }
+
+  .type-color {
+    --primary: #fff;
+    --secondary: #c1c1c1;
+    --foreground: black;
+
+    &.type-buff {
+      --primary: #5c9bab;
+      --secondary: #306b79;
+      --foreground: black;
+    }
+
+    &.type-feat {
+      --primary: #8900ea;
+      --secondary: #5f00a3;
+      --foreground: white;
+    }
+
+    &.type-spell {
+      --primary: #5c37ff;
+      --secondary: #4026b2;
+      --foreground: white;
+    }
+
+    &.type-class {
+      --primary: #85b1d2;
+      --secondary: #6a8da8;
+      --foreground: black;
+    }
+
+    &.type-race {
+      --primary: #00bd29;
+      --secondary: #00841c;
+      --foreground: black;
+    }
+
+    &.type-attack {
+      --primary: #f21b1b;
+      --secondary: #a91212;
+      --foreground: white;
+    }
+
+    &.type-weapon,
+    &.type-equipment,
+    &.type-consumable,
+    &.type-loot {
+      --primary: #e5e5e5;
+      --secondary: #b7b7b7;
+      --foreground: black;
+    }
+
+    &.defenses {
+      --foreground: black;
+    }
+
+    &.card-header {
+      color: var(--foreground);
+      background-image: linear-gradient(to right, var(--primary), var(--secondary));
+
+      .item-name {
+        color: var(--foreground);
+      }
+    }
+  }
+}
+
+/* ----------------------------------------- */
+/*  Sheet                                    */
+/* ----------------------------------------- */
+.pf1alt.sheet {
+  select {
+    width: -webkit-fill-available;
+    width: -moz-available;
+    width: stretch;
+  }
+
+  .icon-pf {
+    background-color: var(--pf1alt-font-color-muted);
+  }
+
+  .icon-pf.large {
+    width: 24px;
+    height: 24px;
+  }
+
+  .race-info.type3 {
+    background: rgba(0, 0, 255, 0.1);
+  }
+
+  .race-info.tag {
+    font-size: var(--font-size-14);
+    font-variant: normal;
+    font-weight: bold;
+    font-family: var(--pf1alt-sheet-header-font);
+    color: var(--pf1alt-font-color);
+  }
+
+  .ability-damaged {
+    color: #ac3638 !important;
+  }
+
+  div.settings {
+    flex: 2;
+  }
+
+  span.cr-input,
+  input.cr-input {
+    flex: 0 0 50px;
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .action.roll {
+    justify-self: center;
+    display: inline-flex;
+  }
+
+  .action.roll > i {
+    font-size: var(--font-size-16);
+  }
+
+  .action.roll > i:hover {
+    animation: dice-spin 250ms cubic-bezier(0.6, -0.28, 0.735, 0.045) 1 forwards;
+    color: var(--pf1-color-text-hover);
+  }
+
+  span.text-box {
+    display: inline-block;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    color: var(--pf1alt-font-color);
+    min-width: 20px;
+    width: calc(100% - 2px);
+    padding: 1px 3px;
+    cursor: text;
+    min-height: 20px;
+
+    background-color: var(--pf1alt-panel-bg);
+
+    &:disabled {
+      background-color: var(--pf1alt-select-option-color);
+    }
+  }
+
+  .window-content {
+    overflow-y: hidden;
+    padding: 0px;
+    background: var(--pf1alt-window-bg);
+    font-size: var(--font-size-13);
+    color: var(--pf1alt-default-font-color);
+  }
+
+  .window-content form {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .window-content .tab {
+    height: 100%;
+    overflow-y: auto;
+    align-content: flex-start;
+    background: linear-gradient(var(--pf1alt-gradient-shade2) 0%, var(--pf1alt-gradient-shade1) 300%);
+  }
+
+  input[type="text"],
+  textarea {
+    background: none;
+    border: 1px solid transparent;
+    background-color: var(--pf1alt-panel-bg);
+
+    &:disabled {
+      background-color: var(--pf1alt-select-option-color);
+    }
+  }
+
+  input[type="text"]:hover,
+  textarea:hover,
+  input[type="text"]:focus,
+  textarea:focus {
+    border: 1px solid #111;
+  }
+
+  select {
+    flex: 1;
+    font-size: var(--font-size-12);
+    height: 22px;
+    background-color: var(--pf1alt-panel-bg);
+
+    &:disabled {
+      background-color: var(--pf1alt-select-option-color);
+    }
+  }
+
+  .editable .rollable:hover {
+    color: var(--pf1alt-rollable-hover-color);
+    text-shadow: 0 0 10px var(--pf1alt-hover-shadow);
+    cursor: pointer;
+  }
+
+  .editor {
+    height: 100%;
+  }
+
+  .editor .tox-toolbar-overlord,
+  .editor .tox-toolbar__primary {
+    background: none;
+  }
+
+  /* ----------------------------------------- */
+  /*  Navigation and Filters                   */
+  /* ----------------------------------------- */
+  .sheet-navigation {
+    flex: 0 0 30px;
+    margin-bottom: 5px;
+    font-family: var(--pf1alt-sheet-nav-font);
+    font-variant: small-caps;
+    font-size: var(--font-size-24);
+
+    .item {
+      height: 30px;
+      line-height: 2rem;
+      margin: 0 2px;
+      white-space: nowrap;
+      border-bottom: 3px solid var(--pf1alt-nav-border-color);
+
+      &.active {
+        border-bottom: 3px solid var(--pf1alt-nav-border-active-color);
+      }
+
+      &:hover {
+        background: linear-gradient(var(--pf1alt-gradient-shade2), var(--pf1alt-nav-hover-shade));
+        border-top-right-radius: 15px;
+        border-top-left-radius: 15px;
+        text-shadow: 0 0 4px var(--pf1alt-attribute-header-color);
+      }
+    }
+
+    &.tabs {
+      border-bottom: 2px groove var(--pf1alt-border-color);
+    }
+
+    &.subtabs {
+      font-size: var(--font-size-18);
+    }
+  }
+
+  .filter-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    line-height: 16px;
+
+    .filter-rule {
+      text-align: center;
+      font-size: var(--font-size-12);
+      margin: 0 6px;
+      border-bottom: 3px solid var(--pf1alt-filter-border-color);
+      white-space: nowrap;
+
+      &:hover {
+        text-shadow: 0 0 4px var(--pf1alt-hover-shadow);
+        border-bottom: 3px solid var(--pf1alt-font-color-muted);
+      }
+
+      &.active {
+        border-bottom: 3px solid var(--pf1alt-nav-border-active-color);
+      }
+    }
+  }
+
+  &.actor {
+    .sheet-navigation {
+      margin-bottom: 0;
+      padding-bottom: 5px;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      background: linear-gradient(var(--pf1alt-gradient-shade1) -50%, var(--pf1alt-gradient-shade2) 75%);
+      color: var(--pf1alt-font-color);
+      border-bottom: rgba(0, 0, 0, 0.2);
+
+      .item {
+        &.active {
+          color: var(--pf1alt-nav-border-active-color);
+          background: linear-gradient(var(--pf1alt-gradient-shade1) -50%, var(--pf1alt-nav-active-shade) 100%);
+          border: 1px solid var(--pf1alt-nav-border-color);
+          border-top-right-radius: 15px;
+          border-top-left-radius: 15px;
+          border-bottom: 3px solid var(--pf1alt-nav-border-active-color);
+        }
+      }
+
+      &.subtabs {
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 2px;
+        margin: 5px 0px 1px;
+      }
+    }
+
+    .sheet-warning {
+      flex: 0;
+      background-color: var(--pf1alt-condition-active);
+      border: 1px solid var(--pf1alt-rollable-color);
+      padding: 4px;
+      position: absolute;
+      z-index: 100;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      border-top: 0;
+      border-radius: 0 0 2px 2px;
+    }
+
+    .block-header {
+      position: relative;
+      border: none;
+      display: flex;
+      align-items: center;
+      color: var(--pf1alt-header-bg);
+      font-family: var(--pf1alt-block-header-font);
+      font-variant: small-caps;
+      margin: 0.25rem;
+      font-weight: bold;
+
+      &::after {
+        content: "";
+        flex: 1;
+        margin-left: 0.5rem;
+        height: 0px;
+        background-color: transparent;
+        border-top: 2px groove var(--pf1alt-header-bg);
+      }
+    }
+
+    h2.block-header {
+      flex: 0 0 35px;
+      margin-top: 0.5rem;
+      font-size: var(--font-size-20);
+    }
+
+    h3.block-header {
+      flex: 0 0 20px;
+      font-size: var(--font-size-18);
+
+      &::before {
+        content: "";
+        flex: 1;
+        height: 0px;
+        margin-right: 0.5rem;
+        background-color: transparent;
+        border-top: 2px groove var(--pf1alt-header-bg);
+      }
+    }
+
+    .note-editor.small,
+    .trait-selector.small,
+    .resistance-selector.small,
+    .senses-selector.small {
+      margin-left: 5px;
+      font-size: var(--font-size-12);
+    }
+
+    .tab.features,
+    .tab.inventory,
+    .tab.spellbook {
+      overflow-y: hidden;
+    }
+
+    .tab.features label.checkbox,
+    .tab.inventory label.checkbox,
+    .tab.spellbook label.checkbox,
+    .tab.spellbook div.radios {
+      text-align: left;
+      flex: 0;
+      margin: 0 0 0 4px;
+    }
+
+    .tab.features label.checkbox:first-child,
+    .tab.inventory label.checkbox:first-child,
+    .tab.spellbook label.checkbox:first-child {
+      margin-top: 4px;
+    }
+
+    .inventory-filters {
+      margin: 0 8px;
+      flex: 0 0 20px;
+
+      h3 {
+        font-family: var(--pf1alt-sheet-section-font);
+        color: var(--pf1alt-label-list-color);
+        font-size: var(--font-size-16);
+        margin: 0;
+        font-variant: small-caps;
+        font-weight: bold;
+      }
+    }
+
+    .item-list-header:is(.disabled, .empty, .destroyed) .item-name h4,
+    .item:is(.disabled, .empty, .destroyed) .item-name h4 {
+      text-decoration: line-through;
+      color: var(--pf1-tan);
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      background: var(--pf1alt-panel-bg);
+      border: 2px groove var(--pf1alt-border-color);
+      border-radius: 4px;
+
+      .item,
+      .fake-item {
+        line-height: 1.5rem;
+        padding: 0 2px;
+        border-bottom: 1px solid var(--pf1alt-divider-color);
+        background-color: var(--pf1alt-line-shading-even);
+      }
+
+      .item:last-child,
+      .fake-item:last-child {
+        border-bottom: none;
+      }
+
+      .item:nth-child(2n+1),
+      .fake-item:nth-child(2n+1) {
+        background-color: var(--pf1alt-line-shading-odd);
+      }
+
+      .fake-item h3.sublist-empty {
+        text-align: center;
+        padding: 0.5rem;
+        opacity: 0.6;
+      }
+
+      .item {
+        :is(.item-name, .item-name-ne) {
+          cursor: inherit;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          color: var(--pf1alt-font-color);
+
+          .melded {
+            color: var(--pf1alt-label-list-color);
+            text-decoration: line-through;
+          }
+
+          .item-image {
+            flex: 0 0 24px;
+            background-size: 24px;
+            margin-right: 5px;
+
+            &.class-icon {
+              border-radius: 4px;
+              flex: 0 0 64px;
+              background-size: 64px;
+              height: 64px;
+              margin-right: 5px;
+            }
+          }
+
+          h4 {
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-wrap: nowrap;
+
+            &:hover {
+              color: var(--pf1alt-rollable-hover-color);
+              text-shadow: 0 0 4px var(--pf1alt-rollable-color);
+            }
+          }
+        }
+
+        :is(.item-name:hover, .item-name-ne:hover) .item-image {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+
+          &:hover {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+          }
+        }
+
+        .class-level-box {
+          /* opacity: 0.7; */
+          color: var(--pf1alt-font-color-muted);
+          font-family: var(--pf1alt-ability-score-font);
+          font-variant: small-caps;
+          font-weight: bold;
+        }
+
+        input[type="checkbox"] {
+          height: 12px;
+        }
+
+        .item-properties {
+          margin-top: 3px;
+        }
+
+        .item-recharge {
+          flex: 0 0 80px;
+          text-align: right;
+          font-size: var(--font-size-11);
+          color: var(--pf1alt-font-color-muted);
+        }
+
+        .item-actions > div a {
+          display: flex;
+          flex: 0 0 16px;
+          padding: 0;
+          margin-right: 1px;
+          height: 16px;
+
+          &:last-child {
+            margin-right: 0;
+          }
+        }
+      }
+
+      .item-list-header {
+        margin: 1px 0;
+        padding: 0;
+        background: var(--pf1alt-item-header-bg);
+        border: 2px groove var(--pf1alt-border-color);
+        font-weight: bold;
+        line-height: 1.5rem;
+
+        h3 {
+          margin: 0;
+          padding-left: 5px;
+          font-size: var(--font-size-13);
+          font-weight: bold;
+          color: var(--pf1alt-header-bg);
+          gap: 0 10px;
+        }
+
+        .item-detail > * {
+          flex: unset;
+          margin-left: auto;
+          margin-right: auto;
+          color: var(--pf1alt-header-bg);
+        }
+      }
+
+      .item-detail {
+        height: 24px;
+        flex: 0 0 80px;
+        font-size: var(--font-size-12);
+        color: var(--pf1alt-font-color);
+        text-align: center;
+        position: relative;
+        border-right: 1px solid var(--pf1alt-header-bg);
+        overflow: hidden;
+        white-space: nowrap;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+
+        > * {
+          font-family: var(--pf1alt-sheet-header-simple-font);
+          flex: 1;
+          cursor: inherit;
+        }
+
+        span.text-box,
+        input.text-box {
+          line-height: var(--line-height-20);
+          height: 1.5rem;
+          width: 100%;
+        }
+
+        &.item-actions {
+          flex: 0 0 32px;
+          padding: 0 1px 0 1px;
+          justify-content: center;
+
+          > div {
+            flex: 0 0 16px;
+          }
+
+          .image-d20 {
+            flex: 0 0 20px;
+            display: inline-block;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E");
+            background-size: 100%;
+            height: 20px;
+          }
+        }
+
+        &.item-usage {
+          flex: 0 0 96px;
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-type {
+          flex: 0 0 96px;
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-weight {
+          flex: 0 0 54px;
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-identified {
+          flex: 0 0 32px;
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-carried {
+          flex: 0 0 32px;
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-container {
+          flex: 0 0 80px;
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-equipped {
+          flex: 0 0 32px;
+          padding: 0 1px 0 1px;
+        }
+
+        &.item-uses {
+          flex: 0 0 64px;
+          padding: 0 1px 0 1px;
+
+          span {
+            /* font-weight: bold; */
+            font-family: var(--pf1alt-simple-text-font);
+            font-size: var(--font-size-15);
+          }
+        }
+
+        &:nth-child(2) {
+          border-left: 1px solid var(--pf1alt-header-bg);
+        }
+
+        &:last-child {
+          border-right: none;
+        }
+      }
+
+      a.item-control {
+        height: 100%;
+
+        &:hover {
+          text-shadow: 0 0 4px var(--pf1alt-rollable-color);
+          color: var(--pf1alt-rollable-hover-color);
+          background: radial-gradient(var(--pf1alt-rollable-color), transparent);
+        }
+      }
+
+      .item-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .item-controls {
+        flex: 0 0 120px;
+        display: flex;
+        flex-direction: row;
+        /* flex-wrap: wrap; */
+        justify-content: flex-start;
+        overflow-x: hidden;
+        white-space: nowrap;
+        justify-content: center;
+
+        > * {
+          flex: 1;
+          margin: 0 1px;
+        }
+
+        a {
+          flex: 0 0 16px;
+          text-align: center;
+          color: var(--pf1alt-rollable-control-color);
+        }
+      }
+
+      .item-summary,
+      .item-class-features {
+        flex: 0 0 100%;
+        font-size: var(--font-size-12);
+        line-height: 16px;
+        padding: 0.25em 0.5em;
+        border-top: 1px solid var(--pf1alt-divider-color);
+      }
+
+      .item-summary {
+        .description {
+          padding: 0.2rem 0.5rem;
+          border-radius: 0.5rem;
+          border: 1px solid var(--color-border-light-2);
+          background: var(--pf1alt-summary-bg);
+        }
+      }
+
+      &.borderless {
+        border: none;
+        border-top: 1px solid rgba(0, 0, 0, 0.3);
+        border-radius: 0;
+      }
+
+      .item-list-header {
+        border: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+        gap: 0 0.5px;
+      }
+
+      .item:nth-child(2n+1):not(.mythic-path),
+      .fake-item:nth-child(2n+1):not(.mythic-path) {
+        background-color: var(--pf1alt-line-shading-odd);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .item:nth-child(2n):not(.mythic-path),
+      .fake-item:nth-child(2n):not(.mythic-path) {
+        background-color: var(--pf1alt-line-shading-even);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    .rollable.image-d20 {
+      flex: 0 0 24px;
+      display: inline-block;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E");
+      background-size: 100%;
+      height: 24px;
+    }
+
+    .editor {
+      padding: 0 8px;
+    }
+
+    hr {
+      margin: 4px 0 4px 0;
+    }
+
+    &.character {
+      min-width: 0;
+      min-height: 0;
+
+      div.skill-rank label {
+        flex: 0;
+        white-space: nowrap;
+        margin-right: 10px;
+      }
+
+      div.skill-rank li.skill-rank-formula input[type="text"] {
+        flex: 1 1 0;
+      }
+    }
+  }
+
+  /* ----------------------------------------- */
+  /*  Sheet Links                              */
+  /* ----------------------------------------- */
+  a > i,
+  a > i::before {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+  }
+
+  a > i:hover {
+    /* opacity: 0.5; */
+    color: var(--pf1alt-rollable-hover-color);
+    text-shadow: 0 0 4px var(--pf1alt-rollable-hover-color);
+  }
+
+  a > .icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+
+    &:hover {
+      opacity: 0.5;
+    }
+  }
+
+  h3.block-header::before {
+    border-top: 2px solid var(--pf1alt-header-bg) !important;
+  }
+
+  h3.block-header::after {
+    border-top: 2px solid var(--pf1alt-header-bg) !important;
+  }
+
+  h2.block-header::after {
+    border-top: 2px solid var(--pf1alt-header-bg);
+  }
+
+  h3 {
+    border-bottom: unset;
+  }
+
+  ul.attributes li.attribute {
+    border: none !important;
+    background: var(--pf1alt-attribute-content-bg);
+    -webkit-box-shadow: var(--pf1alt-card-shadow);
+    -moz-box-shadow: var(--pf1alt-card-shadow);
+    box-shadow: var(--pf1alt-card-shadow);
+  }
+
+  h4.box-title.high {
+    line-height: 1.5rem;
+  }
+
+  input[type="text"] {
+    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    height: 24px;
+
+    &:focus {
+      border: 1px solid var(--pf1alt-input-color) !important;
+      box-shadow: 0 0 8px var(--pf1alt-input-color);
+    }
+  }
+
+  .rollable {
+    color: var(--pf1alt-rollable-color);
+
+    &:hover {
+      text-shadow: 0 0 10px var(--pf1alt-rollable-color);
+      color: var(--pf1alt-rollable-color);
+    }
+  }
+
+  .item-controls a {
+    color: var(--pf1alt-rollable-control-color);
+
+    &.disabled {
+      color: var(--pf1alt-rollable-control-color-disabled) !important;
+
+      &:hover {
+        text-shadow: 0 0 0px !important;
+        color: var(--pf1alt-rollable-control-color-disabled) !important;
+      }
+    }
+
+    &:hover {
+      text-shadow: 0 0 10px var(--pf1alt-rollable-color) !important;
+      color: var(--pf1alt-rollable-control-color) !important;
+    }
+  }
+
+  .item-list-header .item-detail .icon-pf,
+  .item-list .item-detail .icon-pf {
+    background-color: var(--pf1alt-header-bg);
+    opacity: 0.7;
+  }
+
+  .notification-box {
+    gap: 0px 5px;
+    background-color: var(--pf1alt-panel-bg);
+    border-radius: 5px;
+    border: 1px solid;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    padding-left: 2px;
+    padding-right: 2px;
+
+    label {
+      font-size: var(--font-size-10);
+      font-weight: bold;
+    }
+
+    span.value {
+      background-color: var(--pf1alt-attribute-header-bg);
+      flex: 1;
+      padding: 0;
+      line-height: 1.4rem;
+      border-top-right-radius: 5px;
+      border-bottom-right-radius: 5px;
+      border-left-color: var(--pf1alt-font-color);
+      border-left-width: 1px;
+      border-left-style: groove;
+      margin-right: -2px;
+    }
+  }
+}
+
+/* ----------------------------------------- */
+/*  Sheet Header                             */
+/* ----------------------------------------- */
+.pf1alt.sheet {
+  .sheet-header {
+    flex: 0 0 100px;
+    font-family: var(--pf1alt-sheet-header-font);
+    font-weight: bold;
+    font-variant: small-caps;
+    font-size: var(--font-size-16);
+    align-items: center;
+    border-bottom: none;
+    margin: 0;
+    padding: 4px 4px 0px 4px;
+    background: linear-gradient(var(--pf1alt-gradient-shade2) 0%, var(--pf1alt-gradient-shade1) 200%);
+    border-radius: 2px;
+
+    input[type="text"],
+    select {
+      font-weight: bold;
+    }
+
+    select {
+      padding: 0;
+    }
+
+    span.text-box,
+    input[type="number"] {
+      font-family: var(--pf1alt-sheet-header-simple-font);
+      /* font-weight: normal; */
+    }
+
+    h1 {
+      flex: 1;
+      border-bottom: none;
+      height: 60px;
+      max-height: 60px;
+      margin: 0;
+      padding: 0;
+
+      input {
+        height: 50px;
+        font-size: var(--font-size-32);
+        font-family: var(--pf1alt-charname-font);
+        color: var(--pf1alt-charname-color);
+        margin: 8px 3px;
+      }
+    }
+
+    .profile {
+      position: relative;
+    }
+
+    img.profile {
+      flex: 0 0 100px;
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border: none;
+      border-right: 2px groove var(--pf1alt-border-color);
+    }
+
+    .summary {
+      flex: 0 0 100%;
+      height: 60px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-bottom: none;
+      border-top: none;
+
+      li {
+        width: 33.33%;
+        float: left;
+        height: 24px;
+        padding: 0 3px;
+        line-height: 1.5rem;
+        color: var(--pf1alt-label-list-color);
+        border: none !important;
+        margin-bottom: 4px;
+
+        input {
+          vertical-align: top;
+          border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+      }
+    }
+
+    .header-details {
+      border-left: none !important;
+
+      .attribute {
+        border: none !important;
+      }
+    }
+
+    .attributes input {
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+.pf1alt.sheet.actor {
+  .sheet-header {
+    .header-details {
+      height: 100%;
+      border-left: 2px groove var(--pf1alt-border-color);
+    }
+
+    div.profile {
+      flex: 0 0 120px;
+      max-width: 120px;
+      min-height: 120px;
+      max-height: 136px;
+      overflow: hidden;
+      object-fit: contain;
+      border: none;
+      background-size: cover;
+      background-position: center;
+
+      img {
+        width: 120px;
+        min-height: 120px;
+        height: 100%;
+        object-fit: contain;
+        border: none;
+      }
+    }
+
+    .charlevel {
+      flex: 0 0 120px;
+      height: 60px;
+      margin: 0;
+      padding: 2px;
+
+      .level {
+        flex: 8;
+        height: 20px;
+        font-size: var(--font-size-24);
+        line-height: 20px;
+
+        label {
+          display: inline;
+          font-size: var(--font-size-24);
+          text-align: right;
+        }
+
+        input {
+          display: inline;
+          width: 36px;
+          font-size: var(--font-size-24);
+          text-align: center;
+        }
+
+        &.noxp {
+          margin-top: 10px;
+
+          > label {
+            font-size: var(--font-size-32);
+          }
+
+          > input {
+            font-size: var(--font-size-32);
+            flex: 0 0 40px;
+            height: 44px;
+          }
+        }
+      }
+
+      .experience {
+        width: 100%;
+        height: 22px;
+        padding-right: 5px;
+        font-size: var(--font-size-16);
+        color: var(--pf1alt-label-list-color);
+      }
+    }
+  }
+
+  .attributes input[type="text"] {
+    height: 24px;
+  }
+
+  .attributes input.temphp {
+    width: 48%;
+  }
+
+  &.character {
+    .sheet-header {
+      .charlevel {
+        flex: 0 0 240px;
+        padding: 0 5px 2px;
+
+        .level {
+          height: 28px;
+        }
+
+        .experience input[type="text"],
+        .experience span.text-box {
+          width: 80px;
+        }
+
+        .xpbar {
+          width: calc(100% - 100px);
+          flex: 0 0 8px;
+          background: #666;
+          border: 1px solid #000;
+          border-radius: 3px;
+
+          .bar {
+            height: 6px;
+            margin: 1px;
+            display: block;
+            background: var(--pf1alt-xpbar-color);
+            border: 1px solid #000;
+            border-radius: 2px;
+          }
+        }
+      }
+
+      .race-container {
+        flex: 1;
+        padding: 0 0 0 4px;
+        width: 66.6%;
+        height: auto;
+
+        > div:nth-last-of-type(2) {
+          display: flex;
+          align-items: stretch;
+          flex-wrap: wrap;
+          align-content: flex-start;
+
+          > span:first {
+            font-size: var(--font-size-16);
+          }
+        }
+
+        .item-controls {
+          align-items: flex-start;
+
+          a {
+            flex: 0 0 16px;
+            font-size: var(--font-size-10);
+            text-align: center;
+            color: var(--pf1alt-rollable-control-color);
+          }
+        }
+
+        &.norace {
+          padding: 0 0 0 6px;
+        }
+
+        .race {
+          flex: 0 0 auto;
+          background-size: contain;
+          line-height: 1.5rem;
+          text-align: center;
+          vertical-align: baseline;
+          margin-right: 4px;
+          height: 40px;
+          width: 40px;
+
+          &.norace {
+            width: 0px;
+          }
+
+          &.rollable:hover {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+          }
+        }
+      }
+
+      .summary {
+        li:nth-last-child(1),
+        li:nth-last-child(2) {
+          border-bottom: none;
+        }
+      }
+
+      .summary-classes {
+        display: flex;
+        flex: 0 0 32px;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        margin-left: 3px;
+
+        .summary-class-icon {
+          flex: 0 0 32px;
+          height: 32px;
+          margin-right: unset;
+          margin-bottom: 1px;
+        }
+      }
+    }
+  }
+
+  .summary li select {
+    font-size: var(--font-size-16);
+    height: 24px;
+    vertical-align: top;
+    border-color: rgba(0, 0, 0, 0.2);
+    width: calc(100% - 2px);
+  }
+}
+
+/* ----------------------------------------- */
+/*  Sheet Body                               */
+/* ----------------------------------------- */
+.pf1alt.sheet.actor {
+  .form-group label {
+    line-height: unset;
+  }
+
+  ol.item-list li.item.disabled .item-name h4 {
+    text-decoration: line-through;
+  }
+
+  .tab-footer {
+    flex: 0;
+  }
+
+  h4.box-title {
+    margin: 0px 0px 0px;
+    font-size: var(--font-size-16);
+    border-bottom: 1px solid var(--pf1alt-default-border-color);
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    background-color: var(--pf1alt-attribute-header-bg);
+    color: var(--pf1alt-attribute-header-color);
+    font-family: var(--pf1alt-sheet-section-font);
+
+    &.rollable {
+      color: var(--pf1alt-rollable-color);
+
+      &:hover {
+        text-shadow: 0 0 10px var(--pf1alt-rollable-header-hover-color);
+        color: var(--pf1alt-rollable-color);
+      }
+    }
+
+    a > i:hover {
+      /* opacity: 0.5; */
+      color: var(--pf1alt-rollable-color);
+      text-shadow: 0 0 4px var(--pf1alt-rollable-hover-color);
+    }
+  }
+
+  section {
+    overflow-y: auto;
+  }
+
+  .attributes-root {
+    flex: 0 0 30%;
+  }
+
+  ul.attributes {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    height: fit-content;
+
+    &.nomargin {
+      margin: 0;
+    }
+
+    li.attribute {
+      /*height: 100%;*/
+      margin: 0 5px;
+      border: 2px groove var(--pf1alt-border-color);
+      border-radius: 5px;
+      font-family: var(--pf1alt-attribute-font);
+      font-weight: bold;
+      font-size: var(--font-size-20);
+      text-align: center;
+
+      :last-child {
+        border-bottom-left-radius: 5px;
+        border-bottom-right-radius: 5px;
+      }
+
+      &.ac-details {
+        height: 50px;
+      }
+
+      &.st-details {
+        height: 50px;
+      }
+
+      &.speed {
+        /* height: 79px; */
+      }
+
+      .attribute-name {
+        flex: 0 0 18px;
+      }
+
+      &.high {
+        /*height: 100%;*/
+      }
+
+      &.high-mid {
+        /*height: 100px;*/
+      }
+
+      &.higher {
+        /*height: 120px;*/
+
+        .attribute-value.high {
+          /*height: 90px;*/
+        }
+      }
+
+      .attribute-value {
+        min-height: 28px;
+        line-height: var(--line-height-20);
+
+        &.high {
+          height: 50px;
+        }
+
+        input {
+          display: inline;
+          max-width: 80%;
+          margin: 0;
+          font-size: var(--font-size-13);
+          font-weight: bold;
+        }
+
+        div.attribute {
+          display: inline-block;
+          min-width: 24px;
+          font-size: var(--font-size-24);
+          width: calc(100% - 2px);
+          background-color: unset;
+        }
+
+        &.multiple {
+          div.sep {
+            margin-left: 2.5%;
+          }
+
+          div.attribute {
+            max-width: 40%;
+          }
+
+          span.sep {
+            display: inline;
+            position: relative;
+            top: 2px;
+            font-size: var(--font-size-28);
+            color: var(--pf1alt-font-color-muted);
+          }
+
+          input {
+            max-width: 33%;
+          }
+        }
+
+        span.large {
+          line-height: 40px;
+          font-size: 1.8rem;
+          font-size: var(--font-size-28);
+        }
+
+        /* margin-right: auto; */
+        /* margin-left: auto; */
+      }
+
+      .attribute-footer {
+        flex: 0 0 18px;
+        margin-top: -1px;
+        line-height: 18px;
+        font-family: var(--pf1alt-attribute-font);
+        font-size: var(--font-size-12);
+        font-weight: bold;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+
+        input {
+          font-weight: bold;
+          width: 90%;
+        }
+
+        select {
+          height: 24px;
+          width: 90%;
+        }
+
+        align-items: center;
+
+        &.empty {
+          height: 24px;
+        }
+      }
+    }
+  }
+}
+
+/* ----------------------------------------- */
+/*  Summary/Details Tab                      */
+/* ----------------------------------------- */
+.pf1alt.sheet {
+  .tab.details {
+    span.hp-current-input {
+      width: 40%;
+    }
+
+    span.hp-temp-input,
+    input.hp-temp-input {
+      width: 42.5% !important;
+    }
+
+    span.hp-nonlethal-input,
+    input.hp-nonlethal-input {
+      width: 42.5% !important;
+    }
+
+    .ability-scores-simple,
+    .details-attack-simple,
+    .details-skills-list,
+    .ability-scores .ability {
+      border: none !important;
+      -webkit-box-shadow: var(--pf1alt-card-shadow);
+      -moz-box-shadow: var(--pf1alt-card-shadow);
+      box-shadow: var(--pf1alt-card-shadow);
+      background: var(--pf1alt-panel-bg);
+    }
+  }
+
+  &.actor {
+    .tab.details {
+      .ability-scores-simple .ability-simple.ability {
+        border-bottom: 1px solid var(--pf1alt-default-border-color);
+        margin: 0 10px;
+      }
+
+      .ability-scores-simple div.ability-simple:last-child {
+        border-bottom: unset;
+      }
+
+      .details-skills-list {
+        list-style: none;
+        margin: 2px;
+        margin-top: 10px;
+        padding: 0;
+        overflow-y: auto;
+        /* background: rgba(255, 255, 255, 0.2); */
+        border: 1px solid rgba(0, 0, 0, 0.3);
+        border-radius: 4px;
+
+        .skills-list {
+          margin: 0;
+          padding: 0;
+          display: grid;
+          grid-template-columns: 50% 50%;
+          grid-auto-flow: row dense;
+        }
+
+        .skill-header {
+          border: 2px groove var(--pf1alt-border-color);
+          border-right: none;
+          border-left: none;
+          border-top: none;
+          display: flex;
+          background: var(--pf1alt-item-header-bg);
+
+          h3 {
+            margin: 0;
+            padding-left: 5px;
+            font-size: var(--font-size-16);
+            font-weight: bold;
+            color: var(--pf1alt-header-bg);
+            gap: 0 10px;
+
+            &:first-of-type {
+              flex: 2;
+              border-right: 1px solid var(--pf1alt-divider-color);
+            }
+          }
+
+          gap: 0 3px;
+        }
+
+        .box-name {
+          margin: 0px 0px 2px;
+        }
+
+        .skills-list .skill,
+        .skills-list .sub-skill {
+          padding: 0;
+          height: 25px;
+          gap: 0 5px;
+
+          .skill-name {
+            flex: 2;
+            border-right: 1px solid var(--pf1alt-divider-color);
+          }
+        }
+
+        .skill-name {
+          flex: 2;
+          border-right: 1px solid var(--pf1alt-divider-color);
+        }
+
+        .skill:nth-child(2n+1) {
+          background-color: rgba(255, 255, 255, 0.1);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill:nth-child(2n) {
+          background-color: var(--pf1alt-line-shading-even);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+      }
+
+      .box-name {
+        text-align: center;
+        flex: none;
+        height: 24px;
+        line-height: 1.5rem;
+        font-size: var(--font-size-18);
+        margin: 0px 0px 0px;
+        font-family: var(--pf1alt-sheet-section-font);
+        font-variant: small-caps;
+      }
+
+      .ability-scores-simple {
+        border: 2px groove var(--pf1alt-border-color);
+        border-radius: 4px;
+        margin: 2px;
+        grid-column: 1;
+
+        .ability-box-name {
+          text-align: center;
+          flex: none;
+          border-bottom: 1px solid var(--pf1alt-default-border-color);
+          height: 24px;
+          line-height: 1.5rem;
+          font-size: var(--font-size-18);
+          margin: 0px 0px 2px;
+          border-top-left-radius: 5px;
+          border-top-right-radius: 5px;
+          background-color: var(--pf1alt-attribute-header-bg);
+          color: var(--pf1alt-attribute-header-color);
+          font-family: var(--pf1alt-sheet-section-font);
+        }
+
+        .ability-simple {
+          height: 40px;
+          flex: none;
+          text-align: center;
+        }
+
+        h4 {
+          line-height: 40px;
+          font-size: 22px;
+          font-family: var(--pf1alt-ability-header-font);
+          font-variant: small-caps;
+
+          &.ability-name,
+          &.ability-value-text,
+          &.ability-mod-text {
+            font-weight: bold;
+          }
+
+          &.box-title {
+            border-bottom: none;
+          }
+
+          &.box-ability {
+            text-align: center;
+            border: 2px groove var(--pf1alt-border-color);
+            border-radius: 4px;
+            height: 34px;
+          }
+
+          &.ability-value-text {
+            text-align: center;
+            height: 34px;
+            font-size: 22px;
+            line-height: 40px;
+          }
+
+          &.ability-mod-text {
+            text-align: center;
+            height: 34px;
+            line-height: 40px;
+            font-size: var(--font-size-18);
+            color: var(--pf1alt-font-color-muted);
+          }
+        }
+
+        .ability-base-simple {
+          text-align: center;
+          line-height: 30px;
+          font-size: 22px;
+          font-family: var(--pf1alt-sheet-header-font);
+          border: 2px groove var(--pf1alt-border-color);
+          border-radius: 4px;
+          height: 34px;
+          margin: 4px 0;
+        }
+      }
+
+      .hp-and-stats {
+        grid-column: 2;
+
+        li {
+          margin-top: -1px;
+        }
+
+        button.rest {
+          border-radius: 7px;
+          width: 95%;
+          margin-left: 2.5%;
+          margin-top: 2px;
+        }
+
+        li.attribute.health {
+          height: 73px;
+          margin-top: 3px;
+
+          .attribute-value.multiple {
+            display: flex;
+            justify-content: center;
+
+            .sep {
+              margin-left: 2.5%;
+            }
+          }
+
+          &.vigor {
+            height: 80px;
+          }
+
+          &.wounds {
+            height: 54px;
+          }
+        }
+      }
+
+      .details-attack-simple {
+        border: 2px groove var(--pf1alt-border-color);
+        border-radius: 4px;
+        margin: 2px;
+        margin-top: 2px;
+        grid-column: 3;
+
+        .item-list {
+          margin: 0;
+          padding: 0;
+
+          .item-list-header {
+            border-right: none;
+            border-left: none;
+            gap: 0 3px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ----------------------------------------- */
+/*  Attributes Tab                           */
+/* ----------------------------------------- */
+.pf1alt.sheet.actor .tab.attributes {
+  .point-buy-button {
+    flex: 0 100px;
+    border-radius: 4px;
+    height: 30px;
+    display: block;
+    margin: 0 5px 4px;
+    line-height: 30px;
+    text-align: center;
+    font-size: var(--font-size-12);
+    float: right;
+    font-family: var(--pf1alt-sheet-header-font);
+    font-variant: small-caps;
+    font-weight: bold;
+  }
+
+  .attribute {
+    background-color: var(--pf1alt-attribute-content-bg);
+  }
+
+  ul.attributes li.attribute.double {
+    flex-grow: 2;
+  }
+
+  .attribute-value {
+    margin-top: 5px;
+
+    &.scroll {
+      overflow-y: scroll;
+    }
+
+    .tag:first-child {
+      margin-left: 5px;
+    }
+  }
+
+  .ability-scores {
+    flex: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--pf1alt-ability-score-font);
+    font-size: var(--font-size-20);
+    font-weight: bold;
+
+    .ability {
+      height: 120px;
+      margin: 0 5px;
+      text-align: center;
+      border: 2px groove var(--pf1alt-border-color);
+      border-radius: 5px;
+
+      /* Hide modifier box on hover */
+      input.ability-total {
+        height: 30px;
+        width: 50px;
+        margin: 0 auto;
+        line-height: 32px;
+        font-size: var(--font-size-24);
+      }
+
+      .ability-modifiers {
+        height: 24px;
+        margin: -4px 0 7px;
+
+        span.ability-mod,
+        .ability-base {
+          flex: 0 0 32px;
+          height: 32px;
+          border-top: 2px groove var(--pf1alt-border-color);
+        }
+
+        div.ability-center {
+          height: 0;
+        }
+
+        .ability-base,
+        .ability-mod {
+          border-left: 2px groove var(--pf1alt-border-color);
+          border-bottom: 0;
+          border-right: 2px groove var(--pf1alt-border-color);
+          margin-right: 0;
+          margin-bottom: 0;
+          padding: 0;
+          line-height: var(--line-height-30);
+        }
+
+        justify-content: space-between;
+      }
+
+      .ability-header {
+        height: 24px;
+        margin: 0;
+
+        input[type="text"].ability-damage {
+          flex: 1;
+          height: 24px;
+          border-bottom: 2px groove var(--pf1alt-border-color);
+          border-right: 2px groove var(--pf1alt-border-color);
+        }
+
+        input[type="text"].ability-penalty {
+          flex: 1;
+          height: 24px;
+          border-bottom: 2px groove var(--pf1alt-border-color);
+        }
+
+        input[type="text"].ability-drain {
+          flex: 1;
+          height: 24px;
+          border-bottom: 2px groove var(--pf1alt-border-color);
+          border-left: 2px groove var(--pf1alt-border-color);
+        }
+      }
+
+      input.ability-total:hover + .ability-modifiers {
+        visibility: hidden;
+      }
+
+      .ability-damages span {
+        font-size: var(--font-size-14);
+        color: var(--pf1alt-font-color-muted);
+      }
+
+      background-color: var(--pf1alt-attribute-content-bg);
+    }
+  }
+
+  ul.resistance-list {
+    margin: 0 0;
+    overflow-y: overlay;
+    height: 100%;
+  }
+}
+
+/* ----------------------------------------- */
+/*  Combat Tab                               */
+/* ----------------------------------------- */
+/* .pf1alt.sheet .tab.attacks {
+} */
+/* ----------------------------------------- */
+/*  Inventory Tab                            */
+/* ----------------------------------------- */
+.pf1alt.sheet .tab.inventory {
+  .currency .convert-currency {
+    flex: 0;
+    margin-left: 5px;
+    line-height: 1.5rem;
+  }
+
+  .currency h3 {
+    flex: 0 0 180px;
+  }
+}
+
+.pf1alt.sheet.actor .tab.inventory {
+  .encumbrance {
+    height: 13px;
+    background: var(--pf1alt-font-color-muted);
+    margin: 1px 15px 0 1px;
+    border: 1px solid var(--pf1alt-default-font-color);
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .encumbrance {
+    .encumbrance-bar {
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      background: var(--pf1alt-encumbrance-bar-bg);
+      height: 9px;
+      border: 1px solid var(--pf1alt-encumbrance-bar-border-color);
+      border-radius: 2px;
+
+      &.encumbered {
+        background: var(--pf1alt-encumbered-bg);
+        border: 1px solid var(--pf1alt-encumbered-border-color);
+
+        .arrow-up {
+          border-bottom: 4px solid #000;
+        }
+
+        .arrow-down {
+          border-top: 4px solid #000;
+        }
+      }
+    }
+
+    .encumbrance-label {
+      height: 10px;
+      padding: 0 5px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: var(--font-size-13);
+      line-height: 12px;
+      text-align: left;
+      color: #eee;
+      text-shadow: 0 0 5px #000;
+    }
+
+    .encumbrance-value {
+      height: 10px;
+      padding: 0 5px;
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: var(--font-size-13);
+      line-height: 12px;
+      text-align: right;
+      color: #eee;
+      text-shadow: 0 0 5px #000;
+    }
+
+    .encumbrance-breakpoint {
+      position: absolute;
+      left: 66%;
+    }
+
+    .arrow-up {
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 4px solid #666;
+    }
+
+    .arrow-down {
+      top: 0;
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid #666;
+    }
+  }
+
+  .carry-label,
+  .inventory-total-value {
+    flex: 0;
+  }
+
+  .inventory-filters .currency {
+    list-style: none;
+    margin: 4px 0 8px;
+    padding: 0;
+    font-size: var(--font-size-12);
+
+    label {
+      flex: 0;
+      margin-left: 8px;
+      text-align: right;
+      line-height: 20px;
+      color: var(--pf1alt-font-color-muted);
+    }
+
+    input[type="text"],
+    span {
+      flex: 0 0 64px;
+      text-align: center;
+      margin-left: 8px;
+      padding-top: 4px;
+    }
+  }
+
+  .carry-bonus {
+    > div {
+      flex: 1;
+
+      &:last-of-type {
+        flex: 2;
+        text-align: right;
+        margin-right: 12%;
+      }
+    }
+
+    label {
+      flex: 0;
+      margin-left: 8px;
+      text-align: right;
+      line-height: var(--line-height-20);
+      color: var(--pf1alt-font-color-muted);
+      white-space: nowrap;
+    }
+
+    input[type="text"] {
+      flex: 0 0 48px;
+      text-align: center;
+      margin-left: 8px;
+      border-bottom: 2px groove var(--pf1alt-border-color);
+    }
+  }
+}
+
+/* ----------------------------------------- */
+/*  Features Tab                             */
+/* ----------------------------------------- */
+.pf1alt.sheet .tab.feats {
+  .altsheet-minimize-classes-checkbox {
+    width: 15px;
+    height: 15px;
+  }
+
+  .class-view {
+    justify-content: flex-start;
+
+    .class-view-info {
+      flex: 0;
+      margin-right: 10px;
+    }
+  }
+
+  h3.block-header.class-features-toggle {
+    line-height: 0px;
+    margin-top: -3px;
+  }
+}
+
+.pf1alt.sheet.actor .tab.feats {
+  section.feats-body .feats-group .item-detail.item-type {
+    flex: 0 0 40px;
+  }
+
+  .item-list .item-list .item.mythic-path {
+    background-color: rgb(92 155 171 / 22%);
+  }
+
+  .feats-class[data-type="class"] {
+    .item-feat-level {
+      flex: 0 0 60px;
+      border-right: 1px solid var(--pf1alt-header-bg);
+    }
+
+    .item .item-feat-level {
+      /* margin-left: 6px; */
+      /* flex: 0 0 60px; */
+      margin-right: -2px;
+    }
+  }
+
+  .issues {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+
+    .info-box {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin-right: 10%;
+
+      .value {
+        margin-left: 20%;
+      }
+    }
+  }
+}
+
+/* ----------------------------------------- */
+/*  Skills Tab                               */
+/* ----------------------------------------- */
+.pf1alt.sheet .tab.skills {
+  .pf1alt.sheet .skill-mod-total span.negative,
+  .pf1alt.sheet .skill-master-mod-total span.negative {
+    color: var(--pf1alt-negative-skill-mod);
+  }
+}
+
+.pf1alt.sheet.actor .tab.skills,
+.pf1alt.sheet.actor .tab.details {
+  .skills-list li.skill.untrained .skill-name,
+  .skills-list li.sub-skill.untrained .skill-name,
+  .item-list li.item.disabled .item-name {
+    color: var(--pf1alt-font-color-muted);
+
+    h4 {
+      text-decoration: line-through;
+    }
+  }
+
+  /* ul.skills-list li:is(.skill.untrained, .sub-skill.untrained) .skill-name h4 {
+    text-decoration: line-through;
+  } */
+
+  div.skill-rank {
+    flex: 0;
+  }
+
+  .skills-list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    margin: 5px 5px 0;
+    padding: 2px 2px 0;
+    border: 2px groove var(--pf1alt-border-color);
+    border-radius: 3px;
+
+    &.noborder {
+      border: none;
+    }
+
+    .skill,
+    .sub-skill {
+      height: 28px;
+      /* padding: 3px 0; */
+      background-color: var(--pf1alt-line-shading-even);
+
+      .controls {
+        flex: 0 0 40px;
+      }
+
+      .skill-name {
+        display: flex;
+        flex: 1 0 315px;
+        margin: 0;
+        font-size: var(--font-size-13);
+        align-items: center;
+
+        .controls {
+          flex: unset;
+        }
+
+        .compendium-icon {
+          margin-right: 5px;
+          margin-left: 10px;
+          width: 12px;
+        }
+
+        .image-d20 {
+          display: inline-block;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E");
+          background-size: 100%;
+          width: 24px;
+          height: 24px;
+        }
+
+        h4 {
+          display: inline-block;
+          margin: 0 0 0.25rem;
+        }
+
+        input[type="text"] {
+          display: inline-block;
+          margin: 0;
+          height: 24px;
+          width: initial;
+          padding: 0;
+          padding-left: 8px;
+        }
+
+        .control {
+          display: flex;
+          align-items: center;
+
+          .fas {
+            display: inline-block;
+            text-align: center;
+            width: 24px;
+          }
+        }
+      }
+
+      .checkbox {
+        flex: 0 0 60px;
+        /* vertical-align: text-bottom; */
+      }
+
+      .skill-ability {
+        flex: 0 0 25px;
+        margin: 0 2px;
+      }
+
+      .skill-mod {
+        flex: 1 0 20px;
+      }
+
+      .skill-notes {
+        flex: 1 0 160px;
+      }
+
+      .skill-rank {
+        flex: 0 0 50px;
+        margin-right: 10px;
+        margin-bottom: 4px;
+        text-align: center;
+      }
+
+      .skill-mod-total {
+        flex: 0 60px;
+        margin-right: 12px;
+        border: 1px dashed var(--pf1alt-border-color);
+        margin-bottom: 4px;
+        text-align: right;
+        border-radius: 3px;
+        height: 24px;
+
+        .image-d20 {
+          margin-top: 1px;
+        }
+
+        span {
+          border: none;
+          margin-bottom: 4px;
+          margin-top: 3px;
+          margin-right: 4px;
+          font-weight: 800;
+
+          &.rollable {
+            color: var(--pf1alt-rollable-hover-color);
+
+            &:hover {
+              color: var(--pf1alt-rollable-control-color);
+            }
+          }
+        }
+      }
+
+      .skill-master-mod-total {
+        flex: 0 80px;
+        margin-right: 12px;
+        border: 1px dashed var(--pf1alt-border-color);
+        margin-bottom: 4px;
+        text-align: right;
+        border-radius: 3px;
+        height: 24px;
+
+        .image-d20 {
+          margin-top: 1px;
+        }
+
+        span {
+          border: none !important;
+          margin-bottom: 4px;
+          margin-top: 3px;
+          margin-right: 4px;
+          font-weight: 800;
+        }
+      }
+
+      .skill-passive {
+        flex: 1 0 26px;
+        text-align: center;
+        color: var(--pf1alt-font-color-muted);
+      }
+
+      .skill-details {
+        display: flex;
+        justify-content: flex-end;
+        align-items: baseline;
+        flex: 1 0 55%;
+      }
+    }
+
+    .skill:nth-child(2n+1),
+    .sub-skill:nth-child(2n+1) {
+      background-color: var(--pf1alt-line-shading-odd);
+    }
+
+    > .controls.skills {
+      display: flex;
+      justify-content: center;
+    }
+
+    background: var(--pf1alt-panel-bg);
+  }
+}
+
+/* ----------------------------------------- */
+/*  Buffs Tab                                */
+/* ----------------------------------------- */
+.pf1alt.sheet .tab.buffs {
+  li.condition {
+    img {
+      width: 26px;
+      height: 26px;
+      margin-right: 5px;
+    }
+
+    a.compendium-entry {
+      margin-right: 5px;
+      margin-top: 5px;
+      flex: 0;
+      font-size: var(--font-size-14);
+    }
+
+    a.compendium-entry-disabled {
+      margin-right: 5px;
+      margin-top: 5px;
+      flex: 0;
+      font-size: var(--font-size-14);
+      color: rgba(0, 0, 0, 0);
+    }
+  }
+}
+
+.pf1alt.sheet.actor .tab.buffs {
+  .conditions-down,
+  .conditions-up {
+    margin-left: 5px;
+  }
+
+  .conditions {
+    margin-bottom: 8px;
+    padding-left: 5px;
+    padding-bottom: 5px;
+    border-bottom: 2px groove var(--pf1alt-border-color);
+    list-style: none;
+  }
+
+  li.condition {
+    flex: 0;
+    align-content: center;
+    margin: 2px;
+    flex-basis: calc(25% - 4px);
+    display: flex;
+
+    label {
+      line-height: 20px;
+      flex: 0;
+      white-space: nowrap;
+
+      span {
+        font-size: var(--font-size-12);
+      }
+    }
+  }
+
+  a.checkbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: var(--pf1alt-default-font-color);
+    font-family: var(--pf1alt-sheet-section-font);
+    font-weight: bold;
+
+    &.active {
+      background-color: var(--pf1alt-condition-active);
+      border: 1px transparent;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      text-shadow: 0 0 8px var(--pf1alt-hover-shadow);
+      flex: 1;
+
+      > img {
+        border: 1px var(--pf1alt-border-color) solid;
+      }
+    }
+
+    &:not(.active) > img {
+      opacity: 0.72;
+      border-color: var(--pf1alt-img-border-color-inverted);
+    }
+  }
+
+  .item-list .item-level {
+    flex: 0 0 40px;
+  }
+
+  .item-list .item-active {
+    flex: 0 0 68px;
+    justify-content: center;
+  }
+
+  .item-list .item-active .checkmark {
+    left: 20px;
+    top: 2px;
+  }
+}
+
+/* ----------------------------------------- */
+/*  Spellbook Tab                            */
+/* ----------------------------------------- */
+.pf1alt.sheet .tab.spellbook {
+  div.spellcasting-concentration.flexrow {
+    margin-right: 10px;
+  }
+
+  .caster-preferences-list {
+    flex: 1 0 50%;
+  }
+}
+
+.pf1alt.sheet.actor .tab.spellbook {
+  .item-list a.item-control.enabled[data-name="data.preparation.spontaneousPrepared"] {
+    color: var(--pf1alt-font-color);
+  }
+
+  .spellbook-group .spell-points-current {
+    flex: 0;
+    margin-top: 0.5rem;
+
+    span.sep {
+      font-size: var(--font-size-12);
+    }
+
+    .value,
+    .max {
+      flex: 0 0 1rem;
+    }
+
+    .filler {
+      flex: 1 0;
+    }
+
+    span.sep {
+      text-align: center;
+      flex: 0 0 8px;
+    }
+  }
+
+  .spellbook-group .spell-level-message {
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .inventory-filters.spellbook-filters {
+    flex: 0 0 40px;
+  }
+
+  .spell-uses {
+    flex: 0 0 90px;
+    font-size: var(--font-size-12);
+    text-align: center;
+    color: var(--pf1alt-font-color-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    input,
+    span.sep {
+      text-align: center;
+    }
+
+    span.sep {
+      flex: 0 0 8px;
+    }
+
+    input {
+      flex: 0 0 24px;
+    }
+  }
+
+  .spell-slots {
+    flex: 0.5;
+  }
+
+  .spell-school {
+    flex: 0 0 120px;
+    font-size: var(--font-size-12);
+    color: var(--pf1alt-font-color-muted);
+    text-align: center;
+  }
+
+  .spell-failure input[type="text"] {
+    flex: 1;
+  }
+
+  .spell-range {
+    flex: 0;
+    padding: 4px 0 4px;
+    border-top: 2px groove var(--pf1alt-border-color);
+    border-bottom: 2px groove var(--pf1alt-border-color);
+    margin-bottom: 8px;
+
+    label {
+      flex: 1 1 48px;
+      text-align: right;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+
+    input[type="text"] {
+      flex: 1 1 48px;
+    }
+  }
+
+  .spell-notifications {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 5px;
+  }
+
+  .icon-spell-no-charges {
+    display: flex;
+    height: 16px;
+    flex: 0 0 16px;
+    padding: 0;
+    opacity: 0.3;
+    width: 16px;
+  }
+}
+
+.pf1alt.sheet.actor.character .tab.spellbook .item-controls {
+  flex: 0 0 68px;
+}
+
+/* ----------------------------------------- */
+/*  Biography Tab                            */
+/* ----------------------------------------- */
+/* .pf1alt.sheet .tab.biography {
+} */
+
+/* ----------------------------------------- */
+/*  Notes Tab                                */
+/* ----------------------------------------- */
+/* .pf1alt.sheet .tab.actor-notes {
+} */
+
+/* ----------------------------------------- */
+/*  Settings Window                          */
+/* ----------------------------------------- */
+.pf1alt.app .form-group.stacked .flexrow h2 {
+  font-size: var(--font-size-24);
+  border-bottom: 2px solid var(--pf1alt-header-border-color);
+  color: var(--pf1alt-header-bg);
+  font-family: var(--pf1alt-sheet-header-font);
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+.pf1alt.app .form-group.stacked .flexrow h3 {
+  font-size: var(--font-size-20);
+  border-bottom: 2px solid var(--pf1alt-header-border-color);
+  color: var(--pf1alt-header-bg);
+  font-family: var(--pf1alt-sheet-header-font);
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+/* ----------------------------------------- */
+/*  Notes Window                             */
+/* ----------------------------------------- */
+
+.pf1alt.sheet.actor {
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
+
+  &.character {
+    min-width: 0;
+  }
+
+  .sidebar {
+    .sheet-header {
+      flex-direction: column;
+      /* width: 25%; */
+      flex: 0.05 0 150px;
+      background: linear-gradient(var(--pf1alt-gradient-shade2) 0%, var(--pf1alt-gradient-shade1) 350%);
+
+      .header-details {
+        flex: 0 0 55%;
+
+        & > .flexrow {
+          flex: 0;
+          margin-bottom: 20px;
+        }
+      }
+
+      .profile {
+        display: flex;
+        flex-direction: row;
+        overflow: unset;
+        max-width: unset;
+      }
+
+      .summary li {
+        width: 100%;
+        float: none;
+      }
+
+      .summary-classes {
+        flex-direction: row;
+        width: 100%;
+      }
+
+      & .charlevel {
+        flex: 0 0 70px;
+
+        .xpbar {
+          width: 95%;
+          margin-top: 5px;
+        }
+      }
+
+      & h1 input {
+        height: 30px;
+        font-size: var(--font-size-18);
+        text-overflow: ellipsis;
+      }
+    }
+
+    .sidebar-body {
+      height: 100%;
+      width: 75%;
+
+      .sheet-navigation {
+        font-size: var(--font-size-18);
+      }
+
+      .primary-body {
+        height: 95%;
+
+        .tab.attacks {
+          .attribute-value {
+            height: 48px;
+          }
+        }
+
+        .tab.skills {
+          .skill-name {
+            flex: 1 0 225px;
+          }
+        }
+
+        .tab.details {
+          .skill-name {
+            flex: 2;
+          }
+        }
+      }
+    }
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ----------------------------------------- */
+/*  Foundry v14 Dark Theme Parity (Slate-Blue)*/
+/* ----------------------------------------- */
+.theme-dark .pf1alt.sheet,
+.theme-dark .pf1alt.sheet.theme-default,
+.theme-dark .pf1alt.sheet .theme-default,
+.theme-dark .pf1alt.app,
+.theme-dark .pf1alt.app.theme-default,
+.theme-dark .pf1alt.app .theme-default,
+.pf1alt.sheet.theme-dark,
+.pf1alt.app.theme-dark {
+  --pf1alt-window-bg: #141920;
+  --pf1alt-surface-bg: #1b222c;
+  --pf1alt-attribute-header-bg: #242e3b;
+  --pf1alt-attribute-header-color: #dce6f0;
+  --pf1alt-attribute-content-bg: #1b222c;
+  --pf1alt-rollable-color: #6eb8cc;
+  --pf1alt-rollable-control-color: #6eb8cccc;
+  --pf1alt-rollable-control-color-disabled: #6eb8cc38;
+  --pf1alt-rollable-color-disabled: #6eb8cc38;
+  --pf1alt-rollable-hover-color: #93d4e6;
+  --pf1alt-input-color: #6eb8cc;
+  --pf1alt-hover-shadow: rgb(110 184 204 / 45%);
+  --pf1alt-border-color: #2f3c4c;
+  --pf1alt-divider-color: #293544;
+  --pf1alt-select-option-color: #1f2733;
+  --pf1alt-img-border-color-inverted: #6eb8cc;
+  --pf1alt-line-shading-odd: rgb(255 255 255 / 3%);
+  --pf1alt-line-shading-even: rgb(255 255 255 / 7%);
+  --pf1alt-gradient-shade1: #141920;
+  --pf1alt-gradient-shade2: #192029;
+  --pf1alt-filter-border-color: #46586e;
+  --pf1alt-item-header-bg: #232d3a;
+  --pf1alt-nav-border-color: #364759;
+  --pf1alt-nav-border-active-color: #6eb8cc;
+  --pf1alt-nav-hover-shade: rgb(110 184 204 / 20%);
+  --pf1alt-nav-active-shade: rgb(110 184 204 / 16%);
+  --pf1alt-encumbered-bg: #6b2228;
+  --pf1alt-encumbered-border-color: #d96b6b;
+  --pf1alt-encumbrance-bar-bg: #4c7ea0;
+  --pf1alt-encumbrance-bar-border-color: #8fd3e6;
+  --pf1alt-negative-skill-mod: #f08080;
+  --pf1alt-buttonbg: #253342;
+  --pf1alt-buttoncolor: #e4edf5;
+  --pf1alt-panel-bg: #1b222c;
+  --pf1alt-header-bg: #8fc7d9;
+  --pf1alt-item-name-hover-color: #93d4e6;
+  --pf1alt-font-color: #e4ebf2;
+  --pf1alt-font-color-muted: #98a9bb;
+  --pf1alt-xpbar-color: #6bc4e4;
+  --pf1alt-header-border-color: #3a4c60;
+  --pf1alt-default-font-color: #e4ebf2;
+  --pf1alt-default-border-color: #2f3c4c;
+  --pf1alt-buttonbg-active: #2f4b5e;
+  --pf1alt-tag-color: #263342;
+  --pf1alt-condition-active: rgb(110 184 204 / 26%);
+  --pf1alt-checkbox-color: #6eb8cc;
+  --pf1alt-disabled-input-color: #7c8d9f;
+  --pf1alt-label-list-color: #9fb2c5;
+  --pf1alt-rollable-header-hover-color: #9ce0f2;
+  --pf1alt-summary-bg: rgb(0 0 0 / 22%);
+  --pf1alt-charname-color: #8fd3e6;
+  --pf1alt-card-shadow: 0 1px 4px rgb(0 0 0 / 48%);
+  --pf1alt-rule-line: rgb(110 184 204 / 32%);
+}
+
+.theme-dark .pf1alt.sheet input[type="text"],
+.theme-dark .pf1alt.sheet input[type="number"],
+.theme-dark .pf1alt.sheet select,
+.theme-dark .pf1alt.sheet span.text-box {
+  border-color: var(--pf1alt-border-color) !important;
+  color: var(--pf1alt-font-color);
+}
+
+.theme-dark .pf1alt.sheet .rollable.image-d20,
+.theme-dark .pf1alt.sheet .skills-list .image-d20,
+.theme-dark .pf1alt.sheet .item-detail.item-actions .image-d20 {
+  filter: invert(88%) hue-rotate(175deg) brightness(105%);
+}
+
+/* ----------------------------------------- */
+/*  PF1e-Next Embedded Feature Integration   */
+/* ----------------------------------------- */
+.pf1alt.sheet.actor {
+  /* Quiet PF1e-Next tool links in Alt-Sheet header (Builder / Inspector / Sidebar) */
+  .pf1alt-next-header-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .pf1alt-next-tool {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 3px;
+    border: 1px solid var(--pf1alt-border-color);
+    background: var(--pf1alt-buttonbg);
+    color: var(--pf1alt-buttoncolor);
+    font-family: var(--pf1alt-simple-text-font);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant: normal;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .pf1alt-next-tool:hover {
+    border-color: var(--pf1alt-rollable-color);
+    color: var(--pf1alt-rollable-hover-color);
+    background: var(--pf1alt-nav-hover-shade);
+  }
+
+  .pf1alt-next-tool.is-active {
+    border-color: var(--pf1alt-rollable-color);
+    background: var(--pf1alt-condition-active);
+    color: var(--pf1alt-font-color);
+  }
+
+  /* Click-to-inspect highlight on AC / Saves / Abilities / Init / BAB */
+  .attribute.is-inspected,
+  .ability-simple.is-inspected {
+    outline: 2px solid var(--pf1alt-rollable-color);
+    outline-offset: -1px;
+  }
+
+  /* Embedded PF1e-Next Stance Dock + Unified Strikes inside Alt-Sheet Summary & Combat */
+  .pf1alt-next-combat-strip {
+    margin: 6px 4px 4px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--pf1alt-border-color);
+    background: var(--pf1alt-panel-bg);
+    box-shadow: var(--pf1alt-card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pf1alt-next-quick-stances {
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--pf1alt-divider-color);
+    background: var(--pf1alt-attribute-content-bg);
+  }
+
+  .pf1alt-next-quick-strikes {
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Compact two-tier Strike card inside narrow Quick Actions column so full weapon names never truncate */
+  .details-attack-simple .pf1-next-strike-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .details-attack-simple .pf1-next-strike-identity {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .details-attack-simple .pf1-next-strike-name {
+    max-width: none;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .details-attack-simple .pf1-next-strike-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .details-attack-simple .pf1-next-strike-controls {
+    margin-left: auto;
+  }
+
+  /* Buff Clock compact strip inside Alt-Sheet Buffs tab */
+  .pf1alt-next-buff-clock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 4px 6px;
+    padding: 5px 8px;
+    border: 1px solid var(--pf1alt-border-color);
+    border-radius: 4px;
+    background: var(--pf1alt-attribute-content-bg);
+    font-family: var(--pf1alt-simple-text-font);
+    font-size: 12px;
+  }
+
+  .pf1alt-next-buff-clock-meta {
+    color: var(--pf1alt-font-color-muted);
+    font-weight: 600;
+  }
+
+  /* Compact Metamagic button inside Alt-Sheet Spells tab */
+  .pf1alt-next-meta-btn {
+    appearance: none;
+    border: 1px solid var(--pf1alt-border-color);
+    border-radius: 3px;
+    background: var(--pf1alt-buttonbg);
+    color: var(--pf1alt-rollable-color);
+    font-family: var(--pf1alt-simple-text-font);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    height: 20px;
+    line-height: 16px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .pf1alt-next-meta-btn:hover {
+    border-color: var(--pf1alt-rollable-color);
+    color: var(--pf1alt-rollable-hover-color);
+    background: var(--pf1alt-nav-hover-shade);
+  }
+
+  /* Make Alt-Sheet responsive below 900px inside previews / narrow viewports */
+  .tri-column {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.78fr) minmax(205px, 0.98fr) minmax(245px, 1.45fr);
+    gap: 6px;
+    padding: 6px;
+    align-items: stretch;
+  }
+
+  /* Ensure tabs inside Foundry v14 AppV2 display cleanly */
+  .window-content .tab:not(.active) {
+    display: none;
+  }
+
+  .pf1alt-next-summary-popover {
+    margin: 6px;
+  }
+
+  @container (max-width: 740px) {
+    .tri-column {
+      grid-template-columns: minmax(135px, 0.85fr) minmax(195px, 1.15fr);
+    }
+
+    .tri-column .details-attack-simple {
+      grid-column: 1 / -1;
+    }
+
+    .sheet-header {
+      flex-wrap: wrap;
+    }
+
+    .sheet-navigation {
+      font-size: var(--font-size-16);
+    }
+  }
+}
+
+
+/* === css/alt-sheet/pf1-alt-chat.css === */
+/**
+ * Pathfinder 1e Alt Sheet Chat Styles — Ported to PF1e-Next (GPL-3.0)
+ * Original Copyright (C) 2021 Nico Weichbrodt, Tryss Farron, and Zenvy. Modified 2026-12-07.
+ */
+
+.pf1alt {
+  .type-color {
+    --primary: #fff;
+    --secondary: #c1c1c1;
+    --foreground: black;
+
+    &.type-buff {
+      --primary: #5c9bab;
+      --secondary: #306b79;
+      --foreground: black;
+    }
+
+    &.type-feat {
+      --primary: #8900ea;
+      --secondary: #5f00a3;
+      --foreground: white;
+    }
+
+    &.type-spell {
+      --primary: #5c37ff;
+      --secondary: #4026b2;
+      --foreground: white;
+    }
+
+    &.type-class {
+      --primary: #85b1d2;
+      --secondary: #6a8da8;
+      --foreground: black;
+    }
+
+    &.type-race {
+      --primary: #00bd29;
+      --secondary: #00841c;
+      --foreground: black;
+    }
+
+    &.type-attack {
+      --primary: #f21b1b;
+      --secondary: #a91212;
+      --foreground: white;
+    }
+
+    &.type-weapon,
+    &.type-equipment,
+    &.type-consumable,
+    &.type-loot {
+      --primary: #e5e5e5;
+      --secondary: #b7b7b7;
+      --foreground: black;
+    }
+
+    &.defenses {
+      --foreground: black;
+    }
+
+    &.card-header {
+      color: var(--foreground);
+      background-image: linear-gradient(to right, var(--primary), var(--secondary));
+
+      .item-name {
+        color: var(--foreground);
+      }
+    }
+  }
+
+  .fake-inline-roll {
+    background: #ddd;
+    padding: 1px 4px;
+    border: 1px solid #4b4a44;
+    border-radius: 2px;
+    white-space: nowrap;
+    word-break: break-all;
+  }
+}
+
+.pf1alt.chat-card {
+  font-style: normal;
+  font-size: 12px;
+
+  .card-header {
+    padding: 3px 0;
+    border-top: 2px groove #fff;
+    border-bottom: 2px groove #fff;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+
+    img {
+      flex: 0 0 36px;
+      margin-right: 5px;
+    }
+
+    h3 {
+      flex: 1;
+      margin: 0;
+      line-height: 28px;
+      font-family: "Nodesto", "Signika", "Palatino Linotype", serif;
+      font-size: 22px;
+      font-variant: small-caps;
+      color: #4b4a44;
+    }
+  }
+
+  .card-content {
+    margin: 5px 0;
+
+    h3 {
+      font-size: 12px;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    > * {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+  }
+
+  .card-range {
+    display: block;
+    margin: 0 2px 1px 0;
+    padding: 1px 3px;
+    font-size: 14px;
+    line-height: 20px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.05);
+    flex: 0 1 auto;
+    text-align: center;
+
+    &:hover {
+      border-color: blue;
+    }
+  }
+
+  .nat20-text {
+    flex: 0 0 auto;
+    margin-right: 5px;
+    border-bottom: unset;
+    box-shadow: inset 0px -2px 0px 0px #2c606d;
+    font-size: 1.5em;
+    color: #4c964c;
+    font-weight: bold;
+  }
+
+  .card-buttons {
+    margin: 2px 0;
+    flex: 0 0 auto;
+
+    .card-button-group label {
+      text-align: center;
+    }
+
+    button {
+      font-size: 12px;
+      height: 20px;
+      line-height: 16px;
+      margin: 2px 0;
+      min-width: 35px;
+      padding-left: 2px;
+      padding-right: 2px;
+    }
+
+    button[data-action="save"] {
+      height: 34px;
+      font-size: 14px;
+    }
+
+    &.save {
+      height: 35px;
+    }
+
+    span {
+      display: block;
+      line-height: 20px;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+  }
+
+  .card-footer {
+    padding: 3px 0 0;
+    border-top: 2px groove #fff;
+
+    .spell-failure {
+      padding: 4px;
+      margin-bottom: 4px;
+      border: 1px solid #999;
+      border-radius: 3px;
+
+      h3 {
+        color: #4c6d9f;
+        font-size: 16px;
+        text-align: center;
+      }
+
+      &.dice-roll,
+      &.dice-total {
+        padding: 0;
+      }
+    }
+  }
+
+  .attack-row,
+  .damage-row {
+    align-items: baseline;
+
+    h1 {
+      margin-bottom: 4px;
+      font-size: 1.5em;
+      font-weight: bold;
+      border-bottom: unset;
+      box-shadow: inset 0px -2px 0px 0px #2c606d;
+    }
+
+    h2 {
+      font-size: 1.3em;
+      margin-bottom: 4px;
+      margin-top: 4px;
+    }
+  }
+
+  .attack-row a.inline-result,
+  .crit-confirm a.inline-result,
+  .damage-row a.inline-result {
+    border-radius: 2px;
+    font-size: 1.3em;
+  }
+
+  .fake-inline-roll {
+    padding: 1px 4px 0 4px;
+    color: black;
+    text-shadow: none;
+    font-weight: normal;
+
+    i {
+      color: #7a7971;
+    }
+  }
+
+  .damage-row .fake-inline-roll {
+    font-size: 1.3em;
+    margin-left: 5px;
+  }
+
+  .inline-roll,
+  .fake-inline-roll {
+    flex: 0;
+    height: 100%;
+
+    .dice-tooltip {
+      z-index: 1;
+
+      .part-header .part-formula {
+        text-align: left;
+      }
+    }
+
+    &.success {
+      background-color: #7897c0;
+    }
+
+    &.nat20 {
+      background-color: #60c060;
+    }
+
+    &.failure {
+      background-color: #c06060;
+    }
+  }
+}
+
+.pf1alt.chat-card .alt-damage-type-visual {
+  display: flex;
+  height: 25px;
+  border: none;
+  background: initial;
+
+  .alt-damage-type {
+    display: flex;
+    align-items: center;
+
+    .icon {
+      padding-right: 5px;
+      background-color: initial;
+      font-size: 1.7rem;
+    }
+
+    .name {
+      font-size: 1.2em;
+    }
+  }
+
+  .ammo.group-container {
+    position: relative;
+    border: 1px solid var(--color-border-dark-2);
+    border-radius: 4px;
+    padding: 4px;
+    margin: 2px;
+  }
+
+  .group-title {
+    margin-right: 5%;
+    align-items: center;
+    display: flex;
+  }
+
+  .ammo .name {
+    margin-right: 5%;
+  }
+
+  .ammo a {
+    opacity: 1;
+    margin: 0px 5px;
+  }
+}
+
+
 /* === css/next/character-sheet.css === */
 /**
  * PF1e-Next Merged Character Sheet Styles (`css/next/character-sheet.css`)
@@ -1742,6 +5264,10 @@
 }
 
 /* Quiet Click-to-Inspect Drawer */
+.pf1-next-strike-drawer[hidden] {
+  display: none !important;
+}
+
 .pf1-next-strike-drawer {
   margin-top: 0.5rem;
   padding: 0.65rem 0.75rem;
@@ -6069,6 +9595,352 @@
 }
 
 
+/* Foundry VTT Base Layout Utilities & Showcase Shell */
+:root {
+  --font-size-10: 0.625rem;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+  --line-height-20: 1.25rem;
+  --line-height-30: 1.875rem;
+}
+.flexrow { display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; }
+.flexrow > * { flex: 1; }
+.flexcol { display: flex; flex-direction: column; flex-wrap: nowrap; }
+.flexcol > * { flex: 1; }
+.pf1alt.sheet {
+  --pf1alt-simple-text-font: "Inter", system-ui, -apple-system, sans-serif;
+  --pf1alt-sheet-nav-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-charname-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-sheet-header-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-sheet-header-simple-font: "Inter", system-ui, -apple-system, sans-serif;
+  --pf1alt-sheet-section-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-ability-header-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-block-header-font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --pf1alt-ability-score-font: "Inter", system-ui, -apple-system, sans-serif;
+  --pf1alt-attribute-font: "Inter", system-ui, -apple-system, sans-serif;
+  border: 1px solid var(--pf1alt-border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--pf1alt-card-shadow);
+  background: var(--pf1alt-window-bg);
+}
+.pf1alt.sheet .window-content {
+  background: var(--pf1alt-window-bg);
+  color: var(--pf1alt-font-color);
+}
+.pf1alt.sheet .window-content .tab {
+  height: auto;
+  overflow-y: visible;
+  background: var(--pf1alt-window-bg);
+}
+.pf1alt.sheet.actor .rollable.image-d20,
+.pf1alt.sheet.actor .skills-list .image-d20,
+.pf1alt.sheet.actor .item-detail.item-actions .image-d20 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  filter: none;
+}
+.theme-dark .pf1alt.sheet.actor .rollable.image-d20,
+.theme-dark .pf1alt.sheet.actor .skills-list .image-d20,
+.theme-dark .pf1alt.sheet.actor .item-detail.item-actions .image-d20 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236eb8cc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+  filter: none;
+}
+.pf1alt-portrait-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-border-color);
+  background: var(--pf1alt-attribute-header-bg);
+  color: var(--pf1alt-charname-color);
+  display: grid;
+  place-items: center;
+  font-family: var(--pf1alt-charname-font);
+  font-size: 2rem;
+  font-weight: 700;
+  flex: 0 0 96px;
+}
+.pf1alt-class-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-rollable-color);
+  background: var(--pf1alt-condition-active);
+  color: var(--pf1alt-charname-color);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+.pf1alt.sheet.actor .sheet-header {
+  flex: none;
+  padding: 6px 8px;
+  gap: 8px;
+  align-items: flex-start;
+}
+.pf1alt.sheet.actor .sheet-header div.profile {
+  flex: 0 0 96px;
+  max-width: 96px;
+  min-height: 96px;
+}
+.pf1alt.sheet.actor .sheet-header h1 {
+  height: auto;
+  max-height: none;
+}
+.pf1alt.sheet.actor .sheet-header h1 input {
+  height: 34px;
+  font-size: 1.55rem;
+  margin: 0 4px 4px 0;
+  padding: 0 6px;
+  width: 100%;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel {
+  flex: 0 0 auto;
+  height: auto;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .level {
+  height: auto;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .experience {
+  height: auto;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .experience span.text-box {
+  width: auto;
+  padding: 0 6px;
+  min-height: 18px;
+  line-height: 18px;
+}
+.pf1alt.sheet.actor.character .sheet-header .charlevel .xpbar {
+  width: 100%;
+  height: 8px;
+}
+.pf1alt.sheet.actor .sheet-header .summary {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px 6px;
+  margin-top: 2px;
+}
+.pf1alt.sheet.actor .sheet-header .summary li {
+  width: auto;
+  float: none;
+  height: auto;
+  margin-bottom: 0;
+  padding: 0;
+  font-size: 0.78rem;
+}
+.pf1alt.sheet.actor .sheet-header .summary li.race-container {
+  grid-column: span 2;
+  width: auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  background: var(--pf1alt-panel-bg);
+  border-radius: 3px;
+}
+.pf1alt.sheet.actor .sheet-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  height: auto;
+  flex: none;
+  padding: 4px 6px 0;
+  font-size: 0.95rem;
+  gap: 2px;
+}
+.pf1alt.sheet.actor .sheet-navigation .item {
+  flex: 1 1 auto;
+  text-align: center;
+  height: 28px;
+  line-height: 26px;
+  padding: 0 8px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--pf1alt-font-color-muted);
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple {
+  display: flex;
+  flex-direction: column;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple .ability-simple {
+  flex: 1;
+  height: auto;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  margin: 0 4px;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4 {
+  margin: 0;
+  line-height: 1.2;
+  font-size: 0.95rem;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-value-text {
+  font-size: 1rem;
+  height: auto;
+  line-height: 1.2;
+}
+.pf1alt.sheet.actor .tab.details .ability-scores-simple h4.ability-mod-text {
+  font-size: 0.88rem;
+  height: auto;
+  line-height: 1.2;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats > li {
+  margin-top: 0;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats li.attribute.health {
+  height: auto;
+  padding-bottom: 5px;
+  margin: 0;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats ul.attributes {
+  margin: 0;
+  gap: 5px;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats ul.attributes li.attribute {
+  margin: 0;
+  height: auto !important;
+  cursor: pointer;
+}
+.pf1alt.sheet.actor .tab.details .hp-and-stats .attribute-value {
+  min-height: 24px;
+  padding: 2px 4px;
+  font-size: 1.05rem;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list {
+  margin: 6px;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list .skills-list .skill {
+  align-items: center;
+  padding: 0 8px 0 4px;
+  height: 26px;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list .skills-list .skill h4 {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.pf1alt.sheet.actor .tab.details .details-skills-list .skills-list .skill > h4 {
+  flex: 0 0 38px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--pf1alt-rollable-color);
+}
+.pf1alt.sheet.actor .tab.attacks ul.attributes {
+  margin: 4px 6px 0;
+  gap: 6px;
+}
+.pf1alt.sheet.actor .tab.attacks ul.attributes li.attribute {
+  margin: 0;
+}
+.pf1alt.sheet.actor .tab.attacks .attribute-value span.large {
+  font-size: 1.2rem;
+  line-height: 28px;
+}
+.pf1alt.sheet.actor .tab.buffs ol.conditions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 4px 6px 8px;
+  padding: 0 0 6px;
+}
+.pf1alt.sheet.actor .tab.buffs li.condition {
+  flex-basis: auto;
+  margin: 0;
+}
+.pf1alt.sheet.actor .tab.buffs a.checkbox {
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-border-color);
+  font-size: 0.78rem;
+  width: 100%;
+  cursor: pointer;
+}
+.pf1alt.sheet.actor .tab.spellbook .spell-range {
+  display: flex;
+  justify-content: space-around;
+  margin: 4px 6px 8px;
+  font-size: 0.8rem;
+}
+.pf1alt.sheet.actor .tab.spellbook .spell-range > div {
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+}
+.pf1alt.sheet.actor .tab.spellbook .spell-range label {
+  flex: none;
+  margin: 0;
+  color: var(--pf1alt-font-color-muted);
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 6px;
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores .ability {
+  margin: 0;
+  height: auto;
+  padding-bottom: 4px;
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores .ability .ability-modifiers {
+  height: auto;
+  margin: 2px 4px;
+}
+.pf1alt.sheet.actor .tab.attributes .ability-scores .ability .ability-footer input {
+  height: 20px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+.pf1alt.sheet.actor .tab.feats .item-list {
+  margin: 4px 6px;
+}
+.pf1alt.sheet.actor .pf1-next-stance-dock {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.pf1alt.sheet.actor .pf1-next-strike-row {
+  background: var(--pf1alt-surface-bg);
+  border-color: var(--pf1alt-border-color);
+}
+.pf1alt.sheet.actor .pf1-next-strike-main {
+  padding: 6px 8px;
+}
+.pf1alt.sheet.actor .pf1-next-strike-label {
+  font-size: 0.8rem;
+}
 /* Showcase Frame & Foundry Sheet Chrome Shell (Strictly Minimal) */
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
@@ -6353,264 +10225,382 @@ html.pf1n-embedded-root {
     </header>
     <section class="pf1n-panel" data-panel="01_play_sheet">
 <div class="pf1n-grid-2">
-  <section class="pf1-next-sheet" id="pf1n-merged-sheet" data-active-tab="summary" aria-label="Seelah of Kenabres Character Sheet">
-    <header class="pf1ns-header">
-      <div class="pf1ns-portrait-wrap">
-        <div class="pf1ns-monogram" aria-hidden="true">SK</div>
-      </div>
-
-      <div class="pf1ns-identity">
-        <div class="pf1ns-name-row">
-          <h1 class="pf1ns-charname">Seelah of Kenabres</h1>
-          <div class="pf1ns-level-block">
-            <div class="pf1ns-level-line">
-              <span class="pf1ns-level-label">Level 12</span>
-              <span class="pf1ns-xp-text">248,000 / 315,000 XP</span>
-            </div>
-            <div class="pf1ns-xp-track" role="progressbar" aria-valuenow="248000" aria-valuemin="0" aria-valuemax="315000">
-              <span class="pf1ns-xp-fill" style="width: 79%;"></span>
-            </div>
+  <section class="pf1alt sheet actor character theme-default" id="pf1n-merged-sheet" aria-label="Seelah of Kenabres Alt Character Sheet">
+    <div class="window-content">
+      <div class="pf1alt-root flexcol" id="pf1alt-root-shell">
+        <header class="sheet-header flexrow">
+          <div class="profile">
+            <div class="pf1alt-portrait-box" aria-hidden="true">SK</div>
           </div>
-        </div>
 
-        <div class="pf1ns-meta-row">
-          <span class="pf1ns-meta-strong">Human</span>
-          <span class="pf1ns-subtype-tag">Humanoid</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>Paladin 12</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>Lawful Good</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>Iomedae</span>
-          <span class="pf1ns-sep" aria-hidden="true">·</span>
-          <span>30 ft Land</span>
-        </div>
-      </div>
+          <div class="header-details flexcol">
+            <div class="flexrow" style="align-items: center; gap: 8px;">
+              <h1 class="charname" style="flex: 1 1 200px;">
+                <input name="name" type="text" value="Seelah of Kenabres" readonly />
+              </h1>
 
-      <div class="pf1ns-header-actions">
-        <button type="button" class="pf1ns-tool-btn">Level Up</button>
-        <button type="button" class="pf1ns-tool-btn">Inspector</button>
-        <button type="button" class="pf1ns-tool-btn" id="pf1n-sidebar-toggle" aria-pressed="false">Sidebar</button>
-      </div>
-    </header>
+              <div class="charlevel">
+                <div class="flexrow" style="align-items: center; gap: 6px;">
+                  <div class="level"><span>Level 12</span></div>
+                  <div class="pf1alt-next-header-tools">
+                    <button type="button" class="pf1alt-next-tool">Builder</button>
+                    <button type="button" class="pf1alt-next-tool">Inspector</button>
+                    <button type="button" class="pf1alt-next-tool" id="pf1n-sidebar-toggle" aria-pressed="false">Sidebar</button>
+                  </div>
+                </div>
+                <div class="experience">
+                  <span class="text-box">248,000</span>
+                  <span class="max">/ 315,000 XP</span>
+                </div>
+                <div class="xpbar"><span class="bar" style="width: 79%;"></span></div>
+              </div>
+            </div>
 
-    <div class="pf1ns-workspace">
-      <nav class="pf1ns-nav" role="tablist" aria-label="Character Sheet Sections">
-        <button type="button" role="tab" class="pf1ns-tab is-active" data-sheet-tab="summary" aria-selected="true">Summary</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="combat" aria-selected="false">Combat</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="buffs" aria-selected="false">Buffs</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="spells" aria-selected="false">Spells</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="features" aria-selected="false">Features</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="skills" aria-selected="false">Skills</button>
-        <button type="button" role="tab" class="pf1ns-tab" data-sheet-tab="inventory" aria-selected="false">Inventory</button>
-      </nav>
-
-      <div class="pf1ns-body" data-sheet-panel="summary">
-        <div class="pf1ns-summary-grid">
-          <section class="pf1ns-box pf1ns-abilities" aria-label="Abilities">
-            <h2 class="pf1ns-box-head">Abilities</h2>
-            <ul class="pf1ns-ability-list" role="list">
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">STR</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">22</span><span class="pf1ns-ability-mod">+6</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">DEX</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">12</span><span class="pf1ns-ability-mod">+1</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CON</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">16</span><span class="pf1ns-ability-mod">+3</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">INT</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">10</span><span class="pf1ns-ability-mod">+0</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">WIS</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">14</span><span class="pf1ns-ability-mod">+2</span></button></li>
-              <li class="pf1ns-ability-row"><button type="button" class="pf1ns-rollable-label">CHA</button><button type="button" class="pf1ns-ability-vals"><span class="pf1ns-ability-score">20</span><span class="pf1ns-ability-mod">+5</span></button></li>
+            <ul class="summary">
+              <li><input type="text" value="Female" readonly /></li>
+              <li><input type="text" value="Lawful Good" readonly /></li>
+              <li><input type="text" value="Iomedae" readonly /></li>
+              <li><input type="text" value="28" readonly /></li>
+              <li><input type="text" value="5'10&quot;" readonly /></li>
+              <li><input type="text" value="175 lb" readonly /></li>
+              <li class="flexrow race-container">
+                <strong style="flex: 0 0 auto;">Human</strong>
+                <span class="race-info tag" style="flex: 0 0 auto;">Humanoid</span>
+                <span style="flex: 1; color: var(--pf1alt-font-color-muted); font-size: 0.74rem;">Paladin 12</span>
+              </li>
+              <li style="display: flex; align-items: center; padding-left: 4px;">
+                <span>30 ft Land</span>
+              </li>
             </ul>
-          </section>
-
-          <section class="pf1ns-vitals" aria-label="Health and Defenses">
-            <button type="button" class="pf1ns-rest-btn">Rest</button>
-
-            <div class="pf1ns-box pf1ns-health-box is-healthy">
-              <div class="pf1ns-box-head pf1ns-box-head--split">
-                <span>Health</span>
-                <span class="pf1ns-hp-fraction"><strong>124</strong> / 136</span>
-              </div>
-              <div class="pf1ns-health-content">
-                <div class="pf1ns-hp-track"><span class="pf1ns-hp-fill" style="width: 91%;"></span></div>
-                <div class="pf1ns-hp-sub">
-                  <span>Temp 0</span>
-                  <span>Nonlethal 0</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pf1ns-tile-row pf1ns-tile-row--2">
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Initiative</span><span class="pf1ns-stat-val">+3</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">BAB</span><span class="pf1ns-stat-val">+12</span></button>
-            </div>
-
-            <div class="pf1ns-tile-row pf1ns-tile-row--3">
-              <button type="button" class="pf1ns-stat-box is-selected" aria-pressed="true"><span class="pf1ns-stat-head">AC</span><span class="pf1ns-stat-val">31</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">Touch</span><span class="pf1ns-stat-val">16</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head">FF</span><span class="pf1ns-stat-val">29</span></button>
-            </div>
-
-            <div class="pf1ns-tile-row pf1ns-tile-row--3">
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Fortitude</span><span class="pf1ns-stat-val">+19</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Reflex</span><span class="pf1ns-stat-val">+12</span></button>
-              <button type="button" class="pf1ns-stat-box"><span class="pf1ns-stat-head is-rollable">Will</span><span class="pf1ns-stat-val">+17</span></button>
-            </div>
-          </section>
-
-          <section class="pf1ns-box pf1ns-skills" aria-label="Pinned Skills">
-            <h2 class="pf1ns-box-head">Skills</h2>
-            <ul class="pf1ns-skill-list" role="list">
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Diplomacy<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+20</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Sense Motive<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+16</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Perception</span><span class="pf1ns-skill-mod">+14</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Ride<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+11</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Spellcraft<span class="pf1ns-skill-mark"> ■</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Knowledge (Planes)<span class="pf1ns-skill-mark"> * ■</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Intimidate<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+9</span></button></li>
-              <li class="pf1ns-skill-row"><button type="button" class="pf1ns-skill-btn"><span class="pf1ns-skill-name">Heal<span class="pf1ns-skill-mark"> *</span></span><span class="pf1ns-skill-mod">+8</span></button></li>
-            </ul>
-          </section>
-        </div>
-
-        <section class="pf1ns-box pf1ns-quick-actions" aria-label="Quick Actions and Strikes">
-          <h2 class="pf1ns-box-head">Quick Actions &amp; Strikes</h2>
-          <div class="pf1ns-quick-actions-body">
-            <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
-              <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
-                <div class="pf1-next-stance-item is-active">
-                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-                    <span class="pf1-next-stance-label">Power Attack</span>
-                  </button>
-                </div>
-                <div class="pf1-next-stance-item is-active">
-                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-                    <span class="pf1-next-stance-label">Smite Evil</span>
-                  </button>
-                </div>
-                <div class="pf1-next-stance-item is-active">
-                  <button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true">
-                    <span class="pf1-next-stance-label">Haste</span>
-                  </button>
-                </div>
-                <div class="pf1-next-stance-item">
-                  <button type="button" class="pf1-next-stance-pill" aria-pressed="false">
-                    <span class="pf1-next-stance-label">Divine Bond</span>
-                  </button>
-                </div>
-              </div>
-              <details class="pf1-next-situational-menu">
-                <summary class="pf1-next-situational-trigger">Situational</summary>
-                <div class="pf1-next-situational-panel">
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
-                  <label class="pf1-next-situational-row"><input type="checkbox"><span>Fighting Defensively</span></label>
-                </div>
-              </details>
-            </section>
-
-            <section class="pf1-next-strikes" data-part="strikes">
-              <ol class="pf1-next-strikes-list" role="list">
-                <li class="pf1-next-strike-row is-inspected">
-                  <div class="pf1-next-strike-main">
-                    <div class="pf1-next-strike-identity">
-                      <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg></span>
-                      <button type="button" class="pf1-next-strike-name" aria-expanded="true">
-                        <span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span>
-                      </button>
-                    </div>
-                    <div class="pf1-next-strike-actions">
-                      <div class="pf1-next-strike-chips" role="group">
-                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                      </div>
-                      <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
-                    </div>
-                    <div class="pf1-next-strike-controls">
-                      <div class="pf1-next-grip-group" role="group">
-                        <button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button>
-                      </div>
-                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="true" aria-label="Inspect">
-                        <span class="pf1-next-chevron" aria-hidden="true"></span>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="pf1-next-strike-drawer">
-                    <div class="pf1-next-drawer-meta">
-                      <span>Crit 19–20/×2</span>
-                      <span>Reach 5 ft</span>
-                    </div>
-                    <div class="pf1-next-drawer-columns">
-                      <div class="pf1-next-drawer-col">
-                        <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
-                        <dl class="pf1-next-modifier-list">
-                          <div class="pf1-next-modifier-line"><dt>Base Attack Bonus</dt><dd>+12</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Smite Evil <span class="pf1-next-modifier-type">Untyped (Cha)</span></dt><dd>+5</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Weapon Enhancement <span class="pf1-next-modifier-type">Enh</span></dt><dd>+2</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Haste <span class="pf1-next-modifier-type">Untyped</span></dt><dd>+1</dd></div>
-                          <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack <span class="pf1-next-modifier-type">Penalty</span></dt><dd>-4</dd></div>
-                        </dl>
-                      </div>
-                      <div class="pf1-next-drawer-col">
-                        <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
-                        <dl class="pf1-next-modifier-list">
-                          <div class="pf1-next-modifier-line"><dt>Strength (1.5× 2H)</dt><dd>+9</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Power Attack (2H)</dt><dd>+12</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Smite Evil (Pal 12)</dt><dd>+12</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
-                          <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
-                        </dl>
-                      </div>
-                    </div>
-                    <div class="pf1-next-drawer-traits">
-                      <span class="pf1-next-trait-tag">Slashing</span>
-                      <span class="pf1-next-trait-tag">Magic</span>
-                      <span class="pf1-next-trait-tag">Cold Iron</span>
-                      <span class="pf1-next-trait-tag">Good</span>
-                      <span class="pf1-next-trait-tag">Bypasses DR (Smite)</span>
-                    </div>
-                  </div>
-                </li>
-
-                <li class="pf1-next-strike-row">
-                  <div class="pf1-next-strike-main">
-                    <div class="pf1-next-strike-identity">
-                      <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 13-10 14-14"/><path d="M19 5c-1 6-6 13-14 14"/><path d="m14 5 5 0 0 5"/><path d="M19 5 5 19"/></svg></span>
-                      <button type="button" class="pf1-next-strike-name" aria-expanded="false">
-                        <span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span>
-                      </button>
-                    </div>
-                    <div class="pf1-next-strike-actions">
-                      <div class="pf1-next-strike-chips" role="group">
-                        <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
-                        <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
-                      </div>
-                      <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
-                    </div>
-                    <div class="pf1-next-strike-controls">
-                      <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
-                      <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect">
-                        <span class="pf1-next-chevron" aria-hidden="true"></span>
-                      </button>
-                    </div>
-                  </div>
-                </li>
-              </ol>
-
-              <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-                <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
-              </div>
-            </section>
           </div>
-        </section>
+
+          <div class="summary-classes" style="flex: 0 0 32px;">
+            <div class="pf1alt-class-badge" aria-label="Paladin 12">P12</div>
+          </div>
+        </header>
+
+        <div class="sidebar-body" style="width: 100%;">
+          <nav class="sheet-navigation tabs" data-group="primary" role="tablist">
+            <a class="item active" data-alt-tab="details" role="tab" aria-selected="true">Summary</a>
+            <a class="item" data-alt-tab="attributes" role="tab" aria-selected="false">Attributes</a>
+            <a class="item" data-alt-tab="attacks" role="tab" aria-selected="false">Combat</a>
+            <a class="item" data-alt-tab="feats" role="tab" aria-selected="false">Features</a>
+            <a class="item" data-alt-tab="buffs" role="tab" aria-selected="false">Buffs</a>
+            <a class="item" data-alt-tab="spellbook" role="tab" aria-selected="false">Spells</a>
+          </nav>
+
+          <section class="primary-body">
+            <!-- ALT-SHEET SUMMARY TAB (WITH EMBEDDED PF1E-NEXT STANCES & STRIKES) -->
+            <div class="tab details active" data-alt-panel="details">
+              <div class="tri-column">
+                <div class="ability-scores-simple">
+                  <h4 class="ability-box-name">Abilities</h4>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">STR</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">22</h4><h4 class="ability-mod-text">+6</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">DEX</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">12</h4><h4 class="ability-mod-text">+1</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">CON</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">16</h4><h4 class="ability-mod-text">+3</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">INT</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">10</h4><h4 class="ability-mod-text">+0</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">WIS</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">14</h4><h4 class="ability-mod-text">+2</h4></div></div>
+                  <div class="ability-simple flexrow ability"><h4 class="ability-name rollable">CHA</h4><div class="flexrow" style="justify-content: flex-end; gap: 8px;"><h4 class="ability-value-text">20</h4><h4 class="ability-mod-text">+5</h4></div></div>
+                </div>
+
+                <ul class="attributes nomargin hp-and-stats">
+                  <li><button type="button" class="rest">Rest</button></li>
+                  <li class="attribute health">
+                    <h4 class="attribute-name box-title high">Health</h4>
+                    <div class="attribute-value multiple" style="align-items: center; gap: 6px;">
+                      <span class="text-box hp-current-input">124</span>
+                      <span class="sep">/</span>
+                      <div class="attribute" style="font-size: 1.1rem;">136</div>
+                    </div>
+                    <footer class="attribute-footer multiple" style="margin-top: 3px;">
+                      <span class="text-box hp-temp-input">Temp.</span>
+                      <span class="text-box hp-nonlethal-input">Nonlethal</span>
+                    </footer>
+                  </li>
+                  <li>
+                    <ul class="attributes armor-class flexrow">
+                      <li class="attribute initiative"><h4 class="attribute-name box-title rollable">Initiative</h4><div class="attribute-value"><span>+3</span></div></li>
+                      <li class="attribute bab"><h4 class="attribute-name box-title rollable">BAB</h4><div class="attribute-value"><span>+12</span></div></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <ul class="attributes armor-class flexrow">
+                      <li class="attribute armor-class ac-details is-inspected"><h4 class="attribute-name box-title">AC</h4><div class="attribute-value"><span>31</span></div></li>
+                      <li class="attribute armor-class ac-details"><h4 class="attribute-name box-title">Touch</h4><div class="attribute-value"><span>16</span></div></li>
+                      <li class="attribute armor-class ac-details"><h4 class="attribute-name box-title">FF</h4><div class="attribute-value"><span>29</span></div></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <ul class="attributes saving-throws flexrow">
+                      <li class="attribute saving-throw st-details"><h4 class="attribute-name box-title rollable">Fortitude</h4><div class="attribute-value"><span>+19</span></div></li>
+                      <li class="attribute saving-throw st-details"><h4 class="attribute-name box-title rollable">Reflex</h4><div class="attribute-value"><span>+12</span></div></li>
+                      <li class="attribute saving-throw st-details"><h4 class="attribute-name box-title rollable">Will</h4><div class="attribute-value"><span>+17</span></div></li>
+                    </ul>
+                  </li>
+                </ul>
+
+                <div class="details-attack-simple inventory-group">
+                  <h4 class="box-name box-title">Quick Actions &amp; Strikes</h4>
+                  <div class="pf1alt-next-quick-stances">
+                    <section class="pf1-next-stance-dock" data-ruleset="paizo_1pp" aria-label="Combat Stances">
+                      <div class="pf1-next-stance-strip" role="group">
+                        <div class="pf1-next-stance-item is-active"><button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true"><span class="pf1-next-stance-label">Power Attack</span></button></div>
+                        <div class="pf1-next-stance-item is-active"><button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true"><span class="pf1-next-stance-label">Smite Evil</span></button></div>
+                        <div class="pf1-next-stance-item is-active"><button type="button" class="pf1-next-stance-pill is-active" aria-pressed="true"><span class="pf1-next-stance-label">Haste</span></button></div>
+                        <div class="pf1-next-stance-item"><button type="button" class="pf1-next-stance-pill" aria-pressed="false"><span class="pf1-next-stance-label">Divine Bond</span></button></div>
+                      </div>
+                      <details class="pf1-next-situational-menu">
+                        <summary class="pf1-next-situational-trigger">Situational</summary>
+                        <div class="pf1-next-situational-panel">
+                          <label class="pf1-next-situational-row"><input type="checkbox"><span>Flanking (+2)</span></label>
+                          <label class="pf1-next-situational-row"><input type="checkbox"><span>Charge (+2 / -2 AC)</span></label>
+                          <label class="pf1-next-situational-row"><input type="checkbox"><span>Higher Ground (+1)</span></label>
+                        </div>
+                      </details>
+                    </section>
+                  </div>
+
+                  <div class="pf1alt-next-quick-strikes">
+                    <section class="pf1-next-strikes" data-part="strikes">
+                      <ol class="pf1-next-strikes-list" role="list">
+                        <li class="pf1-next-strike-row">
+                          <div class="pf1-next-strike-main">
+                            <div class="pf1-next-strike-identity" style="justify-content: space-between;">
+                              <span style="display: inline-flex; align-items: center; gap: 6px; min-width: 0;">
+                                <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg></span>
+                                <button type="button" class="pf1-next-strike-name" aria-expanded="false"><span class="pf1-next-strike-label">+2 Holy Cold Iron Greatsword</span></button>
+                              </span>
+                              <span class="pf1-next-strike-controls" style="flex: 0 0 auto;">
+                                <span class="pf1-next-grip-group"><button type="button" class="pf1-next-grip-btn is-active" aria-pressed="true">2H</button></span>
+                                <button type="button" class="pf1-next-inspect-toggle" aria-expanded="false" aria-label="Inspect"><span class="pf1-next-chevron" aria-hidden="true"></span></button>
+                              </span>
+                            </div>
+                            <div class="pf1-next-strike-actions">
+                              <div class="pf1-next-strike-chips" role="group">
+                                <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+22</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+22</span><span class="pf1-next-chip-suffix">H</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+17</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+12</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                              </div>
+                              <button type="button" class="pf1-next-damage-btn">2d6+37 S + 2d6 Good</button>
+                            </div>
+                          </div>
+                          <div class="pf1-next-strike-drawer" hidden>
+                            <div class="pf1-next-drawer-meta"><span>Crit 19–20/×2</span><span>Reach 5 ft</span></div>
+                            <div class="pf1-next-drawer-columns">
+                              <div class="pf1-next-drawer-col">
+                                <h4 class="pf1-next-drawer-heading">Attack (+22)</h4>
+                                <dl class="pf1-next-modifier-list">
+                                  <div class="pf1-next-modifier-line"><dt>BAB</dt><dd>+12</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Strength</dt><dd>+6</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Smite Evil</dt><dd>+5</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Haste</dt><dd>+1</dd></div>
+                                  <div class="pf1-next-modifier-line is-penalty"><dt>Power Attack</dt><dd>-4</dd></div>
+                                </dl>
+                              </div>
+                              <div class="pf1-next-drawer-col">
+                                <h4 class="pf1-next-drawer-heading">Damage (2d6+37)</h4>
+                                <dl class="pf1-next-modifier-list">
+                                  <div class="pf1-next-modifier-line"><dt>Str (1.5× 2H)</dt><dd>+9</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Power Attack</dt><dd>+12</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Smite Evil</dt><dd>+12</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Enhancement</dt><dd>+2</dd></div>
+                                  <div class="pf1-next-modifier-line"><dt>Holy (vs Evil)</dt><dd>+2d6</dd></div>
+                                </dl>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="pf1-next-strike-row">
+                          <div class="pf1-next-strike-main">
+                            <div class="pf1-next-strike-identity" style="justify-content: space-between;">
+                              <span style="display: inline-flex; align-items: center; gap: 6px; min-width: 0;">
+                                <span class="pf1n-weapon-svg" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c4-1 13-10 14-14"/><path d="M19 5c-1 6-6 13-14 14"/><path d="m14 5 5 0 0 5"/><path d="M19 5 5 19"/></svg></span>
+                                <button type="button" class="pf1-next-strike-name" aria-expanded="false"><span class="pf1-next-strike-label">+1 Adaptive Composite Longbow</span></button>
+                              </span>
+                              <span class="pf1-next-strike-controls" style="flex: 0 0 auto;">
+                                <button type="button" class="pf1-next-ammo-btn">18 / 20</button>
+                              </span>
+                            </div>
+                            <div class="pf1-next-strike-actions">
+                              <div class="pf1-next-strike-chips" role="group">
+                                <button type="button" class="pf1-next-chip pf1-next-chip--primary"><span class="pf1-next-chip-bonus">+15</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--haste"><span class="pf1-next-chip-bonus">+15</span><span class="pf1-next-chip-suffix">H</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+10</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--iterative"><span class="pf1-next-chip-bonus">+5</span></button>
+                                <button type="button" class="pf1-next-chip pf1-next-chip--full">Full</button>
+                              </div>
+                              <button type="button" class="pf1-next-damage-btn">1d8+7 P</button>
+                            </div>
+                          </div>
+                        </li>
+                      </ol>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ALT-SHEET 2-COLUMN KNOWN SKILLS LIST -->
+              <div class="details-skills-list" data-group="skillsets">
+                <h4 class="box-name box-title">Skills</h4>
+                <div class="noborder skills-list">
+                  <div class="skill-header flexrow first-column">
+                    <h3 class="item-name">Name</h3>
+                    <h3 class="item-name" style="flex: 0 0 64px; text-align: right; padding-right: 6px;">Mod</h3>
+                  </div>
+                  <div class="skill-header flexrow second-column">
+                    <h3 class="item-name">Name</h3>
+                    <h3 class="item-name" style="flex: 0 0 64px; text-align: right; padding-right: 6px;">Mod</h3>
+                  </div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Diplomacy *</h4></div><h4>+20</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Sense Motive *</h4></div><h4>+16</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Perception</h4></div><h4>+14</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Ride *</h4></div><h4>+11</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Spellcraft ■</h4></div><h4>+9</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Intimidate *</h4></div><h4>+9</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Knowledge (Planes) * ■</h4></div><h4>+8</h4></div>
+                  <div class="skill flexrow"><div class="skill-name"><div class="rollable image-d20"></div><h4>Heal *</h4></div><h4>+8</h4></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET ATTRIBUTES TAB -->
+            <div class="tab attributes" data-alt-panel="attributes">
+              <div style="padding: 6px;">
+                <div class="flexrow" style="align-items: center;">
+                  <h2 class="block-header" style="flex: 1;">Ability Scores</h2>
+                  <button type="button" class="btn point-buy-button" style="flex: 0 0 auto; padding: 0 10px;">Use Point Buy</button>
+                </div>
+                <ul class="ability-scores">
+                  <li class="ability"><h4 class="ability-name box-title rollable">Strength</h4><span class="ability-score">22</span><div class="ability-modifiers flexrow"><span class="ability-mod">+6</span><span class="text-box ability-base">18</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Dexterity</h4><span class="ability-score">12</span><div class="ability-modifiers flexrow"><span class="ability-mod">+1</span><span class="text-box ability-base">12</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Constitution</h4><span class="ability-score">16</span><div class="ability-modifiers flexrow"><span class="ability-mod">+3</span><span class="text-box ability-base">14</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Intelligence</h4><span class="ability-score">10</span><div class="ability-modifiers flexrow"><span class="ability-mod">+0</span><span class="text-box ability-base">10</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Wisdom</h4><span class="ability-score">14</span><div class="ability-modifiers flexrow"><span class="ability-mod">+2</span><span class="text-box ability-base">14</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                  <li class="ability"><h4 class="ability-name box-title rollable">Charisma</h4><span class="ability-score">20</span><div class="ability-modifiers flexrow"><span class="ability-mod">+5</span><span class="text-box ability-base">16</span></div><div class="ability-damages flexrow"><span>DMG 0</span><span>PNL 0</span><span>DRN 0</span></div></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET COMBAT TAB -->
+            <div class="tab attacks" data-alt-panel="attacks">
+              <div style="padding: 6px;">
+                <ul class="attributes armor-class flexrow">
+                  <li><h3 class="block-header">Armor Class</h3></li>
+                  <li><h3 class="block-header">Saving Throws</h3></li>
+                </ul>
+                <ul class="attributes armor-class flexrow">
+                  <li class="attribute armor-class"><h4 class="attribute-name box-title">AC</h4><div class="attribute-value"><span class="large">31</span></div></li>
+                  <li class="attribute armor-class"><h4 class="attribute-name box-title">Touch</h4><div class="attribute-value"><span class="large">16</span></div></li>
+                  <li class="attribute armor-class"><h4 class="attribute-name box-title">FF</h4><div class="attribute-value"><span class="large">29</span></div></li>
+                  <li class="attribute saving-throw"><h4 class="attribute-name box-title rollable">Fortitude</h4><div class="attribute-value"><span class="large">+19</span></div></li>
+                  <li class="attribute saving-throw"><h4 class="attribute-name box-title rollable">Reflex</h4><div class="attribute-value"><span class="large">+12</span></div></li>
+                  <li class="attribute saving-throw"><h4 class="attribute-name box-title rollable">Will</h4><div class="attribute-value"><span class="large">+17</span></div></li>
+                </ul>
+                <ul class="attributes armor-class flexrow" style="margin-top: 8px;">
+                  <div class="flexcol">
+                    <h3 class="block-header">Base Combat Stats</h3>
+                    <ul class="attributes misc-base flexrow">
+                      <li class="attribute initiative"><h4 class="attribute-name box-title rollable">Initiative</h4><div class="attribute-value"><span class="large">+3</span></div></li>
+                      <li class="attribute bab"><h4 class="attribute-name box-title rollable">BAB</h4><div class="attribute-value"><span class="large">+12</span></div></li>
+                    </ul>
+                  </div>
+                  <div class="flexcol">
+                    <h3 class="block-header">Combat Maneuvers</h3>
+                    <ul class="attributes misc-base flexrow">
+                      <li class="attribute cmd"><h4 class="attribute-name box-title">CMD (FF)</h4><div class="attribute-value"><span class="large">29 (28)</span></div></li>
+                      <li class="attribute cmb"><h4 class="attribute-name box-title rollable">CMB</h4><div class="attribute-value"><span class="large">+18</span></div></li>
+                    </ul>
+                  </div>
+                  <div class="flexcol">
+                    <h3 class="block-header">Attack Bonuses</h3>
+                    <ul class="attributes misc-base flexrow">
+                      <li class="attribute melee"><h4 class="attribute-name box-title rollable">Melee</h4><div class="attribute-value"><span class="large">+18</span></div></li>
+                      <li class="attribute ranged"><h4 class="attribute-name box-title rollable">Ranged</h4><div class="attribute-value"><span class="large">+13</span></div></li>
+                    </ul>
+                  </div>
+                </ul>
+                <div class="pf1-next-maneuvers" style="margin: 8px 6px 2px;" role="group" aria-label="Combat Maneuvers">
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Trip</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Disarm</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Bull Rush</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Sunder</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                  <button type="button" class="pf1-next-maneuver-chip"><span class="pf1-next-maneuver-name">Grapple</span><span class="pf1-next-maneuver-bonus">+18</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET FEATURES TAB -->
+            <div class="tab feats" data-alt-panel="feats">
+              <div style="padding: 6px;">
+                <ol class="item-list">
+                  <li class="item-list-header flexrow"><h3 class="item-name">Classes</h3><div class="item-detail item-feat-level">Level</div></li>
+                  <li class="item flexrow" style="padding: 6px;">
+                    <div class="item-name flexrow" style="align-items: center; gap: 10px;">
+                      <div class="pf1alt-class-badge" style="width: 44px; height: 44px; font-size: 1rem;">P</div>
+                      <div class="flexcol">
+                        <h2 class="block-header" style="margin: 0; font-size: 1.35rem;">Paladin</h2>
+                        <div class="flexrow class-view" style="gap: 12px; font-size: 0.78rem;">
+                          <span><strong>HD:</strong> D10</span>
+                          <span><strong>HP:</strong> 112 / 120</span>
+                          <span><strong>Skills/Level:</strong> 2</span>
+                          <span><strong>BAB:</strong> High</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="class-level-box" style="flex: 0 0 60px; text-align: center;">
+                      <div style="font-size: 0.72rem;">Level</div>
+                      <div style="font-size: 1.4rem;">12</div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET BUFFS TAB -->
+            <div class="tab buffs" data-alt-panel="buffs">
+              <div style="padding: 6px;">
+                <h2 class="block-header">Conditions</h2>
+                <ol class="conditions">
+                  <li class="condition"><a class="checkbox">Bleed</a></li>
+                  <li class="condition"><a class="checkbox">Blinded</a></li>
+                  <li class="condition"><a class="checkbox">Entangled</a></li>
+                  <li class="condition"><a class="checkbox">Fatigued</a></li>
+                  <li class="condition"><a class="checkbox">Flat-Footed</a></li>
+                  <li class="condition"><a class="checkbox">Grappled</a></li>
+                  <li class="condition"><a class="checkbox">Prone</a></li>
+                  <li class="condition"><a class="checkbox active">Shaken</a></li>
+                </ol>
+                <div class="pf1alt-next-buff-clock">
+                  <span class="pf1alt-next-buff-clock-meta">Buff Clock · Haste (9 rds) · Barkskin (110 min)</span>
+                  <button type="button" class="pf1alt-next-tool">+1 Round</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ALT-SHEET SPELLBOOK TAB -->
+            <div class="tab spellbook" data-alt-panel="spellbook">
+              <div style="padding: 6px;">
+                <div class="flexrow" style="align-items: center; gap: 14px; padding: 4px 6px;">
+                  <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Concentration +14</strong></div>
+                  <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Caster Level 9</strong></div>
+                </div>
+                <div class="spell-range">
+                  <div class="flexrow"><label>Close</label><strong>45 ft</strong></div>
+                  <div class="flexrow"><label>Medium</label><strong>190 ft</strong></div>
+                  <div class="flexrow"><label>Long</label><strong>760 ft</strong></div>
+                </div>
+                <ol class="item-list" style="margin: 4px 6px;">
+                  <li class="item-list-header flexrow"><h3 class="item-name">4th Level · DC 19</h3><div class="item-detail spell-uses">Slots</div><div class="item-detail item-actions" style="flex: 0 0 110px;">Cast</div></li>
+                  <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Holy Sword</h4></div><div class="item-detail spell-uses">1 / 1</div><div class="item-detail item-actions" style="flex: 0 0 110px; gap: 6px;"><button type="button" class="pf1alt-next-meta-btn">Metamagic</button><span class="rollable image-d20"></span></div></li>
+                  <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Death Ward</h4></div><div class="item-detail spell-uses">1 / 1</div><div class="item-detail item-actions" style="flex: 0 0 110px; gap: 6px;"><button type="button" class="pf1alt-next-meta-btn">Metamagic</button><span class="rollable image-d20"></span></div></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   </section>
@@ -6659,135 +10649,117 @@ html.pf1n-embedded-root {
 </section>
 <section class="pf1n-panel" data-panel="09_sheet_buffs_spells" hidden>
 <div class="pf1n-grid-even">
-  <section class="pf1-next-sheet" data-active-tab="buffs" aria-label="Buffs and Conditions Tab">
-    <div class="pf1ns-workspace">
-      <nav class="pf1ns-nav" role="tablist">
-        <button type="button" class="pf1ns-tab">Summary</button>
-        <button type="button" class="pf1ns-tab">Combat</button>
-        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Buffs</button>
-        <button type="button" class="pf1ns-tab">Spells</button>
+  <section class="pf1alt sheet actor character theme-default" aria-label="Alt Sheet Buffs and Conditions Tab">
+    <div class="window-content">
+      <nav class="sheet-navigation tabs">
+        <a class="item">Summary</a>
+        <a class="item">Combat</a>
+        <a class="item active">Buffs</a>
+        <a class="item">Spells</a>
       </nav>
-      <div class="pf1ns-body">
-        <section class="pf1ns-conditions-section">
-          <button type="button" class="pf1ns-group-rule pf1ns-group-toggle" aria-expanded="true"><span>Conditions</span></button>
-          <div class="pf1ns-condition-grid">
-            <button type="button" class="pf1ns-cond-btn">Bleed</button>
-            <button type="button" class="pf1ns-cond-btn">Blinded</button>
-            <button type="button" class="pf1ns-cond-btn">Dazed</button>
-            <button type="button" class="pf1ns-cond-btn">Entangled</button>
-            <button type="button" class="pf1ns-cond-btn">Fatigued</button>
-            <button type="button" class="pf1ns-cond-btn">Flat-Footed</button>
-            <button type="button" class="pf1ns-cond-btn">Grappled</button>
-            <button type="button" class="pf1ns-cond-btn">Invisible</button>
-            <button type="button" class="pf1ns-cond-btn">Paralyzed</button>
-            <button type="button" class="pf1ns-cond-btn">Prone</button>
-            <button type="button" class="pf1ns-cond-btn is-active" aria-pressed="true">Shaken</button>
-            <button type="button" class="pf1ns-cond-btn">Sickened</button>
-            <button type="button" class="pf1ns-cond-btn">Staggered</button>
-            <button type="button" class="pf1ns-cond-btn">Stunned</button>
-          </div>
-        </section>
+      <div class="tab buffs active" style="padding: 6px;">
+        <h2 class="block-header">Conditions</h2>
+        <ol class="conditions">
+          <li class="condition"><a class="checkbox">Bleed</a></li>
+          <li class="condition"><a class="checkbox">Blinded</a></li>
+          <li class="condition"><a class="checkbox">Dazed</a></li>
+          <li class="condition"><a class="checkbox">Entangled</a></li>
+          <li class="condition"><a class="checkbox">Fatigued</a></li>
+          <li class="condition"><a class="checkbox">Flat-Footed</a></li>
+          <li class="condition"><a class="checkbox">Grappled</a></li>
+          <li class="condition"><a class="checkbox">Invisible</a></li>
+          <li class="condition"><a class="checkbox">Paralyzed</a></li>
+          <li class="condition"><a class="checkbox">Prone</a></li>
+          <li class="condition"><a class="checkbox active">Shaken</a></li>
+          <li class="condition"><a class="checkbox">Sickened</a></li>
+        </ol>
 
-        <section class="pf1ns-box pf1ns-buffs-box">
-          <div class="pf1ns-box-head pf1ns-box-head--split">
-            <span>Buffs &amp; Active Effects</span>
-            <button type="button" class="pf1ns-inline-btn">+1 Round</button>
-          </div>
-          <table class="pf1ns-table">
-            <thead>
-              <tr><th>Effect</th><th>Duration</th><th class="is-num">CL</th><th class="is-center">Active</th></tr>
-            </thead>
-            <tbody>
-              <tr class="pf1ns-buff-row is-active">
-                <td><span class="pf1ns-buff-name">Haste</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+1 Atk</span><span class="pf1ns-tag">+1 Dodge AC</span></span></td>
-                <td class="pf1ns-muted">9 rds</td>
-                <td class="is-num">12</td>
-                <td class="is-center"><input type="checkbox" checked></td>
-              </tr>
-              <tr class="pf1ns-buff-row is-active">
-                <td><span class="pf1ns-buff-name">Barkskin</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+3 Nat Armor Enh</span></span></td>
-                <td class="pf1ns-muted">110 min</td>
-                <td class="is-num">12</td>
-                <td class="is-center"><input type="checkbox" checked></td>
-              </tr>
-              <tr class="pf1ns-buff-row">
-                <td><span class="pf1ns-buff-name">Heroism</span><span class="pf1ns-buff-tags"><span class="pf1ns-tag">+2 Morale Atk/Saves</span></span></td>
-                <td class="pf1ns-muted">120 min</td>
-                <td class="is-num">12</td>
-                <td class="is-center"><input type="checkbox"></td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+        <div class="pf1alt-next-buff-clock">
+          <span class="pf1alt-next-buff-clock-meta">Buff Clock · Active Timers</span>
+          <button type="button" class="pf1alt-next-tool">+1 Round</button>
+        </div>
+
+        <ol class="item-list" style="margin: 4px;">
+          <li class="item-list-header flexrow">
+            <div class="item-name"><h3>Temporary &amp; Spell Buffs</h3></div>
+            <div class="item-detail item-duration">Duration</div>
+            <div class="item-detail item-level">CL</div>
+            <div class="item-detail item-active">Active</div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Haste <span class="tag">+1 Atk</span> <span class="tag">+1 Dodge AC</span></h4></div>
+            <div class="item-detail item-duration">9 rds</div>
+            <div class="item-detail item-level">12</div>
+            <div class="item-detail item-active"><input type="checkbox" checked /></div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Barkskin <span class="tag">+3 Nat Armor</span></h4></div>
+            <div class="item-detail item-duration">110 min</div>
+            <div class="item-detail item-level">12</div>
+            <div class="item-detail item-active"><input type="checkbox" checked /></div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Heroism <span class="tag">+2 Morale</span></h4></div>
+            <div class="item-detail item-duration">120 min</div>
+            <div class="item-detail item-level">12</div>
+            <div class="item-detail item-active"><input type="checkbox" /></div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="pf1-next-sheet" data-active-tab="spells" aria-label="Spells and Concentration Tab">
-    <div class="pf1ns-workspace">
-      <nav class="pf1ns-nav" role="tablist">
-        <button type="button" class="pf1ns-tab">Summary</button>
-        <button type="button" class="pf1ns-tab">Combat</button>
-        <button type="button" class="pf1ns-tab">Buffs</button>
-        <button type="button" class="pf1ns-tab is-active" aria-selected="true">Spells</button>
+  <section class="pf1alt sheet actor character theme-default" aria-label="Alt Sheet Spells and Concentration Tab">
+    <div class="window-content">
+      <nav class="sheet-navigation tabs">
+        <a class="item">Summary</a>
+        <a class="item">Combat</a>
+        <a class="item">Buffs</a>
+        <a class="item active">Spells</a>
       </nav>
-      <div class="pf1ns-body">
-        <div class="pf1ns-spell-header">
-          <button type="button" class="pf1ns-stat-box pf1ns-stat-box--inline is-selected" aria-pressed="true">
-            <span class="pf1ns-stat-head is-rollable">Concentration</span>
-            <span class="pf1ns-stat-val">+14</span>
-          </button>
-          <div class="pf1ns-stat-box pf1ns-stat-box--inline">
-            <span class="pf1ns-stat-head">Caster Level</span>
-            <span class="pf1ns-stat-val">9</span>
-          </div>
-          <div class="pf1ns-range-strip">
-            <span>Close <strong>45 ft</strong></span>
-            <span>Medium <strong>190 ft</strong></span>
-            <span>Long <strong>760 ft</strong></span>
-          </div>
+      <div class="tab spellbook active" style="padding: 6px;">
+        <div class="flexrow" style="align-items: center; gap: 14px; padding: 4px 6px;">
+          <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Concentration +14</strong></div>
+          <div class="flexrow" style="align-items: center; gap: 6px; flex: 0 0 auto;"><span class="rollable image-d20"></span><strong>Caster Level 9</strong></div>
         </div>
 
-        <section class="pf1ns-box pf1ns-conc-box">
-          <h3 class="pf1ns-box-head">Needed Concentration Rolls (4th-Level Spell)</h3>
-          <ul class="pf1ns-conc-list" role="list">
-            <li class="pf1ns-conc-row"><span>Defensive Casting</span><strong>9+ (DC 23)</strong></li>
-            <li class="pf1ns-conc-row"><span>Entangled / Vigorous Motion</span><strong>5+ (DC 19)</strong></li>
-            <li class="pf1ns-conc-row"><span>Violent Motion</span><strong>10+ (DC 24)</strong></li>
-            <li class="pf1ns-conc-row is-auto"><span>Weather (Blinding Rain / Sleet)</span><strong>Always succeeds</strong></li>
-          </ul>
-        </section>
+        <div class="spell-range">
+          <div class="flexrow"><label>Close</label><strong>45 ft</strong></div>
+          <div class="flexrow"><label>Medium</label><strong>190 ft</strong></div>
+          <div class="flexrow"><label>Long</label><strong>760 ft</strong></div>
+        </div>
 
-        <section class="pf1ns-box pf1ns-spell-group">
-          <div class="pf1ns-box-head pf1ns-box-head--split">
-            <span>4th Level</span>
-            <span class="pf1ns-dc-badge">DC 19</span>
-          </div>
-          <table class="pf1ns-table">
-            <tbody>
-              <tr class="pf1ns-spell-row">
-                <td class="pf1ns-spell-name">Holy Sword</td>
-                <td class="pf1ns-muted">Standard</td>
-                <td class="pf1ns-muted">V, S</td>
-                <td class="is-num">1 / 1</td>
-                <td class="pf1ns-spell-actions">
-                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
-                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
-                </td>
-              </tr>
-              <tr class="pf1ns-spell-row">
-                <td class="pf1ns-spell-name">Death Ward</td>
-                <td class="pf1ns-muted">Standard</td>
-                <td class="pf1ns-muted">V, S, DF</td>
-                <td class="is-num">1 / 1</td>
-                <td class="pf1ns-spell-actions">
-                  <button type="button" class="pf1ns-inline-btn">Metamagic</button>
-                  <button type="button" class="pf1ns-inline-btn pf1ns-inline-btn--primary">Cast</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+        <ol class="item-list" style="margin: 4px 4px 8px;">
+          <li class="item-list-header flexrow"><h3 class="item-name">Needed Concentration Rolls (4th Level)</h3><div class="item-detail" style="flex: 0 0 110px;">Roll / DC</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Defensive Casting</h4></div><div class="item-detail" style="flex: 0 0 110px;">9+ (DC 23)</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Entangled / Vigorous Motion</h4></div><div class="item-detail" style="flex: 0 0 110px;">5+ (DC 19)</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Violent Motion</h4></div><div class="item-detail" style="flex: 0 0 110px;">10+ (DC 24)</div></li>
+          <li class="item flexrow"><div class="item-name"><h4 style="padding-left: 6px;">Blinding Rain / Sleet</h4></div><div class="item-detail" style="flex: 0 0 110px; color: var(--pf1n-green); font-weight: 700;">Always succeeds</div></li>
+        </ol>
+
+        <ol class="item-list" style="margin: 4px;">
+          <li class="item-list-header flexrow">
+            <h3 class="item-name">4th Level · DC 19</h3>
+            <div class="item-detail spell-uses">Prepared</div>
+            <div class="item-detail item-actions" style="flex: 0 0 112px;">Cast</div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Holy Sword</h4></div>
+            <div class="item-detail spell-uses">1 / 1</div>
+            <div class="item-detail item-actions" style="flex: 0 0 112px; gap: 6px;">
+              <button type="button" class="pf1alt-next-meta-btn">Metamagic</button>
+              <span class="rollable image-d20"></span>
+            </div>
+          </li>
+          <li class="item flexrow">
+            <div class="item-name"><h4 style="padding-left: 6px;">Death Ward</h4></div>
+            <div class="item-detail spell-uses">1 / 1</div>
+            <div class="item-detail item-actions" style="flex: 0 0 112px; gap: 6px;">
+              <button type="button" class="pf1alt-next-meta-btn">Metamagic</button>
+              <span class="rollable image-d20"></span>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -7738,15 +11710,32 @@ html.pf1n-embedded-root {
       themeBtn.textContent = dark ? 'Switch to Dark Theme' : 'Switch to Light Theme';
     });
     const sidebarBtn = document.getElementById('pf1n-sidebar-toggle');
-    const mergedSheet = document.getElementById('pf1n-merged-sheet');
-    if (sidebarBtn && mergedSheet) {
+    const altRoot = document.getElementById('pf1alt-root-shell');
+    if (sidebarBtn && altRoot) {
       sidebarBtn.addEventListener('click', () => {
-        const next = !mergedSheet.classList.contains('is-sidebar');
-        mergedSheet.classList.toggle('is-sidebar', next);
+        const next = !altRoot.classList.contains('sidebar');
+        altRoot.classList.toggle('sidebar', next);
+        altRoot.classList.toggle('flexrow', next);
+        altRoot.classList.toggle('flexcol', !next);
         sidebarBtn.classList.toggle('is-active', next);
         sidebarBtn.setAttribute('aria-pressed', String(next));
       });
     }
+    const altTabs = document.querySelectorAll('[data-alt-tab]');
+    const altPanels = document.querySelectorAll('[data-alt-panel]');
+    altTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.altTab;
+        altTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        altPanels.forEach((p) => {
+          p.classList.toggle('active', p.dataset.altPanel === target);
+        });
+      });
+    });
     document.querySelectorAll('.pf1-next-stance-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         const next = !pill.classList.contains('is-active');

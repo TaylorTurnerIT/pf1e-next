@@ -1,0 +1,4 @@
+{{!-- Pathfinder 1e Alt Sheet Notes Tab (Foundry VTT v14 AppV2) --}}
+<section class="tab actor-notes flexcol {{@root.tabs.primary.notes.cssClass}}" data-group="primary" data-tab="notes">
+  {{formInput @root.schema.fields.details.fields.notes.fields.value value=system.details.notes.value enriched=notesHTML toggled=true disabled=(not @root.editable)}}
+</section>

@@ -1,0 +1,78 @@
+{{!--
+  Pathfinder 1e Alt Sheet Skill Rows — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Preserves Alt-Sheet dashed d20 skill roll box, Familiar master ranks box, and CS/ACP/RT/AS toggles.
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<ul class="skills-list {{skillGroup}}">
+  {{#each skillset as |skill|}}
+    <li class="skill flexrow{{#if skill.subskills}} arbitrary{{/if}}{{#if skill.isSubskill}} sub-skill{{/if}}{{#if skill.untrained}} untrained{{/if}} draggable" data-skill="{{skill.fullIdentifier}}" data-item-id="{{skill.itemId}}">
+      <div class="skill-name" data-tooltip-extended="skill.{{skill.fullIdentifier}}">
+        <div style="display: flex; justify-content: space-between; flex: 1;">
+          {{#if skill.reference}}
+            <a class="compendium-entry" data-action="journal" data-uuid="{{skill.reference}}">
+              <i class="fa-solid fa-book compendium-icon"></i>
+              <h4>{{skill.displayName}}</h4>
+            </a>
+          {{else}}
+            <a><i class="compendium-icon"></i><h4>{{skill.displayName}}</h4></a>
+          {{/if}}
+        </div>
+      </div>
+
+      {{#if skill.hasMasterRank}}
+        <div class="skill-master-mod-total flexrow skill-roll" data-skill="{{skill.fullIdentifier}}">
+          <a class="action rollable image-d20" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}"></a>
+          <a class="action rollable {{#if (isNegative skill.masterMod)}}negative{{/if}}" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.masterMod decimals=0 sign=true}}</a>
+          <span data-tooltip="{{localize "PF1AS.Links.MasterRankPlural"}}">{{skill.masterRank}}</span>
+        </div>
+      {{/if}}
+
+      <div class="skill-mod-total flexrow skill-roll">
+        <a class="action rollable image-d20" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}"></a>
+        <a class="action rollable {{#if (isNegative skill.mod)}}negative{{/if}}" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.mod decimals=0 sign=true}}</a>
+      </div>
+
+      <div class="skill-details">
+        {{#if skill.subskills}}
+          <a class="control skill-create" data-action="createSkill" data-grouping="{{skill.identifier}}" data-set="{{../skillGroup}}" data-tooltip="{{localize "PF1AS.Skill.AddSkill"}}">
+            <i class="fa-solid fa-plus"></i>
+          </a>
+        {{else}}
+          <span class="skill-rank {{#if @root.edit}}text-box direct allow-relative{{else}}disabled{{/if}}" data-for="item.{{skill.itemId}}.rank" data-min="0" data-step="1" data-dtype="Number">{{skill.rank}}</span>
+          <label class="checkbox skill-cs" data-tooltip="PF1.Skill.CS.Label">
+            <abbr>{{localize "PF1.Skill.CS.Abbr"}}</abbr>
+            <input type="checkbox" disabled {{checked skill.cs}} />
+          </label>
+          <label class="checkbox skill-acp" data-tooltip="PF1.ACP.Label">
+            <abbr>{{localize "PF1.ACP.Abbr"}}</abbr>
+            <input type="checkbox" disabled {{checked skill.acp}} />
+          </label>
+          <label class="checkbox skill-rt" data-tooltip="PF1.Skill.RT.Label">
+            <abbr>{{localize "PF1.Skill.RT.Abbr"}}</abbr>
+            <input type="checkbox" disabled {{checked skill.rt}} />
+          </label>
+          <label class="checkbox skill-as" data-tooltip="{{localize "PF1AS.Skill.AlwaysShowTooltip"}}">
+            <abbr>{{localize "PF1AS.Skill.AlwaysShow"}}</abbr>
+            <input type="checkbox" class="altsheet-skill-checkbox" data-action="toggleAltConfig" data-altsheet-config-path="skills.{{skill.fullIdentifier}}.as" {{checked skill.alwaysShown}} />
+          </label>
+          <div class="controls">
+            {{#if @root.edit}}
+              <a class="skill-edit" data-action="editItem" data-item-id="{{skill.itemId}}" data-tooltip="PF1.Edit.Skill"><i class="fa-solid fa-edit"></i></a>
+              {{#if skill.custom}}
+                <a class="skill-delete" data-action="deleteItem" data-item-id="{{skill.itemId}}" data-tooltip="PF1.Delete.Skill.Verb"><i class="fa-solid fa-trash"></i></a>
+              {{/if}}
+            {{/if}}
+          </div>
+        {{/if}}
+      </div>
+    </li>
+  {{/each}}
+
+  <div class="controls skills" style="padding: 4px 0;">
+    {{#if @root.edit}}
+      <a class="control skill-create" data-action="createSkill" data-set="{{skillGroup}}" data-tooltip="PF1.AddSkill">
+        <i class="fa-solid fa-plus"></i> {{localize "PF1AS.Skill.AddSkill"}}
+      </a>
+    {{/if}}
+  </div>
+</ul>

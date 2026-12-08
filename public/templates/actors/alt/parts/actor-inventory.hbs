@@ -1,0 +1,116 @@
+{{!--
+  Pathfinder 1e Alt Sheet Inventory Tab — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Preserves Alt-Sheet currency rows, item groups, and 3-bar color-blended encumbrance footer.
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<section class="tab inventory flexcol {{@root.tabs.primary.inventory.cssClass}}" data-group="primary" data-tab="inventory">
+  <div class="inventory-filters">
+    <ol class="currency flexrow">
+      <h3>{{localize "PF1.Currency.Label"}}</h3>
+      {{#each system.currency as |v k|}}
+        <label class="denomination {{k}}">{{lookup @root.config.currencies k}}</label>
+        <span class="text-box direct allow-relative" name="system.currency.{{k}}">{{v}}</span>
+        <a class="convert-currency" data-action="convertCurrency" data-type="{{k}}" data-category="currency" data-tooltip="PF1.ConvertCurrency"><i class="fa-solid fa-left-long"></i></a>
+      {{/each}}
+    </ol>
+    {{#if isCharacter}}
+      <ol class="currency flexrow">
+        <h3>{{localize "PF1.Currency.Weightless"}}</h3>
+        {{#each system.altCurrency as |v k|}}
+          <label class="denomination {{k}}">{{lookup @root.config.currencies k}}</label>
+          <span class="text-box direct allow-relative" name="system.altCurrency.{{k}}">{{v}}</span>
+          <a class="convert-currency" data-action="convertCurrency" data-type="{{k}}" data-category="altCurrency" data-tooltip="PF1.ConvertCurrency"><i class="fa-solid fa-left-long"></i></a>
+        {{/each}}
+      </ol>
+    {{/if}}
+  </div>
+
+  {{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="inventory" sections=inventory}}
+
+  <section class="inventory-body">
+    {{#each inventory as |section|}}
+      {{#unless section._hidden}}
+        <div class="item-list inventory-group flexcol" data-list="{{section.id}}" data-type="{{section.create.type}}" data-subtype="{{section.create.system.subType}}">
+          <li class="item-list-header flexrow items-{{section.id}}">
+            <div class="item-name"><h3>{{section.label}}</h3></div>
+            {{#if section.interface.slots}}<div class="item-detail item-slot"><i class="pf-icon pf-inventory-slot" data-tooltip="PF1.Slot"></i></div>{{/if}}
+            {{#if section.interface.actions}}<div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>{{/if}}
+            {{#if section.interface.value}}<div class="item-detail item-value"><i class="pf-icon pf-coins" data-tooltip="PF1.Value"></i></div>{{/if}}
+            <div class="item-detail item-weight"><i class="pf-icon pf-weight" data-tooltip="PF1.ItemWeight"></i></div>
+            {{#if @root.isGM}}<div class="item-detail item-identified"><i class="pf-icon pf-quill-ink" data-tooltip="PF1.Identified"></i></div>{{/if}}
+            <div class="item-detail item-carried"><i class="pf-icon pf-wheelbarrow" data-tooltip="PF1.Carried"></i></div>
+            {{#if section.interface.equip}}<div class="item-detail item-equipped"><i class="pf-icon pf-battle-gear" data-tooltip="PF1.Equipped"></i></div>{{/if}}
+            <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
+            {{#if @root.edit}}
+              <div class="item-controls">
+                {{#if section.interface.create}}
+                  <a class="item-control item-sort" data-action="sortSectionItems" data-tooltip="PF1AS.SortItems"><i class="fa-solid fa-bars-staggered"></i></a>
+                  <a class="item-control item-create" data-action="createItem" data-create="{{section.path}}" data-tooltip="PF1.Create.Item.Verb"><i class="fa-solid fa-plus"></i></a>
+                {{/if}}
+                <a data-action="browse" data-source="{{section.path}}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i></a>
+              </div>
+            {{/if}}
+          </li>
+
+          {{#each section.items as |item|}}
+            <li class="item flexrow{{#if item.disabled}} disabled{{/if}}{{#if item.isBroken}} broken{{/if}} draggable" data-item-id="{{item.id}}">
+              <div class="item-name flexrow rollable" data-action="toggleItemSummary">
+                <div class="item-image" data-action="displayItemCard" style="background-image: url({{item.img}})"></div>
+                <h4 class="item-name-text">{{#if item.isStack}}({{item.system.quantity}}) {{/if}}{{item.name}}</h4>
+              </div>
+              {{#if section.interface.slots}}<div class="item-detail item-slot"><span>{{item.labels.slot}}</span></div>{{/if}}
+              {{#if section.interface.actions}}
+                <div class="item-detail item-actions">
+                  {{#if item.hasAction}}<a class="item-control item-action action roll" data-action="useItem"><i class="fa-solid fa-dice-d20"></i></a>{{/if}}
+                </div>
+              {{/if}}
+              {{#if section.interface.value}}<div class="item-detail item-value"><span>{{item.price.value}}</span></div>{{/if}}
+              <div class="item-detail item-weight"><span>{{item.weight.converted.total}} {{@root.units.weight}}</span></div>
+              {{#if @root.isGM}}
+                <div class="item-detail item-identified"><a class="item-control item-identify" data-action="toggleIdentified">{{{item.labels.identified}}}</a></div>
+              {{/if}}
+              <div class="item-detail item-carried"><a class="item-control item-carry" data-action="carryItem">{{{item.labels.carried}}}</a></div>
+              {{#if section.interface.equip}}
+                <div class="item-detail item-equipped"><a class="item-control item-equip" data-action="equipItem">{{{item.labels.equipped}}}</a></div>
+              {{/if}}
+              <div class="item-detail item-uses flexrow">
+                {{#if item.hasResource}}<span class="text-box value">{{item.uses.value}}</span><span class="sep"> / </span><span class="max">{{item.uses.max}}</span>{{/if}}
+              </div>
+              {{#if @root.edit}}
+                <div class="item-controls">
+                  <a class="item-control item-quantity-add" data-action="adjustQuantity" data-delta="1"><i class="fa-solid fa-plus"></i></a>
+                  <a class="item-control item-quantity-subtract" data-action="adjustQuantity" data-delta="-1"><i class="fa-solid fa-minus"></i></a>
+                  <a class="item-control item-edit" data-action="editItem"><i class="fa-solid fa-edit"></i></a>
+                  <a class="item-control item-duplicate" data-action="dupeItem"><i class="fa-solid fa-copy"></i></a>
+                  <a class="item-control item-delete" data-action="deleteItem"><i class="fa-solid fa-trash"></i></a>
+                </div>
+              {{/if}}
+            </li>
+          {{/each}}
+        </div>
+      {{/unless}}
+    {{/each}}
+  </section>
+
+  {{#with encumbrance}}
+    <div class="flexcol tab-footer" data-tooltip-extended="carryCapacity" data-tooltip-direction="UP" style="padding: 4px 6px;">
+      <div class="flexrow">
+        <div class="encumbrance {{#if encumbered.light}}encumbered{{/if}}">
+          <span class="encumbrance-bar {{#if encumbered.light}}encumbered{{/if}}" style="width: {{pct.light}}%; background: {{colors.light}}"></span>
+          <span class="encumbrance-label">{{localize "PF1.CarryLightLoad"}}</span>
+          <span class="encumbrance-value">{{carryLabel}}</span>
+        </div>
+        <div class="encumbrance {{#if encumbered.medium}}encumbered{{/if}}">
+          <span class="encumbrance-bar {{#if encumbered.medium}}encumbered{{/if}}" style="width: {{pct.medium}}%; background: {{colors.medium}}"></span>
+          <span class="encumbrance-label">{{localize "PF1.CarryMediumLoad"}}</span>
+          <span class="encumbrance-value">{{medium}} {{@root.units.weight}}</span>
+        </div>
+        <div class="encumbrance {{#if encumbered.heavy}}encumbered{{/if}}">
+          <span class="encumbrance-bar {{#if encumbered.heavy}}encumbered{{/if}}" style="width: {{pct.heavy}}%; background: {{colors.heavy}}"></span>
+          <span class="encumbrance-label">{{localize "PF1.CarryHeavyLoad"}}</span>
+          <span class="encumbrance-value">{{heavy}} {{@root.units.weight}}</span>
+        </div>
+      </div>
+    </div>
+  {{/with}}
+</section>

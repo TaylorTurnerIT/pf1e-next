@@ -1,0 +1,137 @@
+{{!--
+  Pathfinder 1e Alt Sheet Spellbook Profile — Ported to PF1e-Next (Foundry VTT v14 AppV2)
+  Preserves Alt-Sheet Concentration/CL bar, Close/Medium/Long ranges, Needed Concentration Rolls
+  wand tooltip, and adds PF1e-Next Metamagic Drawer launch button on each spell row.
+  Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
+--}}
+<div class="inventory-filters spellbook-configuration">
+  <div class="flexrow spellcasting-misc" style="align-items: center; gap: 10px; padding: 4px 0;">
+    {{#if @root.edit}}
+      <a data-action="editItem" data-item-id="{{itemId}}" data-tooltip="PF1.Edit.Verb" style="flex: 0 0 22px;">
+        <i class="fa-solid fa-cogs"></i>
+      </a>
+    {{/if}}
+
+    <div class="spellcasting-concentration flexrow" data-drag="concentration" data-tooltip-extended="spellcasting.{{identifier}}.concentration" style="align-items: center; gap: 6px;">
+      <a class="rollable image-d20" data-action="rollConcentration"></a>
+      <h3>{{localize "PF1.Concentration.Label"}}: <strong>{{numberFormat concentration.total sign=true decimals=0}}</strong></h3>
+    </div>
+
+    <div class="spellcasting-cl flexrow" data-drag="cl" data-tooltip-extended="spellcasting.{{identifier}}.level" style="align-items: center; gap: 6px;">
+      <a class="rollable image-d20" data-action="rollCasterLevel"></a>
+      <h3>{{localize "PF1.CasterLevel.Label"}}: <strong>{{cl.total}}</strong></h3>
+    </div>
+
+    {{#if asf.enabled}}
+      <div class="flexrow" style="flex: 0 0 auto; gap: 4px;">
+        <h3>{{localize "PF1.ASF.Abbr"}}:</h3>
+        <span>{{asf.total}}%</span>
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="flexrow spell-range">
+    <div class="flexrow" data-tooltip-extended="spellcasting.{{identifier}}.range.close">
+      <label>{{localize "PF1.Distance.close"}}</label>
+      <span>{{range.close}} {{@root.units.distance.tactical}}</span>
+    </div>
+    <div class="flexrow" data-tooltip-extended="spellcasting.{{identifier}}.range.medium">
+      <label>{{localize "PF1.Distance.medium"}}</label>
+      <span>{{range.medium}} {{@root.units.distance.tactical}}</span>
+    </div>
+    <div class="flexrow" data-tooltip-extended="spellcasting.{{identifier}}.range.long">
+      <label>{{localize "PF1.Distance.long"}}</label>
+      <span>{{range.long}} {{@root.units.distance.tactical}}</span>
+    </div>
+  </div>
+</div>
+
+{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spellcasting-" profileId) sections=sections prepared=true}}
+
+<section class="spells_{{profileId}}-body">
+  {{#each sections as |section|}}
+    {{#unless section._hidden}}
+      <div class="inventory-group flexcol">
+        <ol class="item-list" data-list="spell-{{../profileId}}-{{section.level}}" data-type="spell" data-level="{{section.level}}">
+          <li class="flexrow item-list-header spellbook-header" data-level="{{section.level}}">
+            <div class="item-name flexrow">
+              <h3>{{section.label}}</h3>
+              <span style="flex: 0 0 26px; cursor: help;" data-tooltip-extended="spellcasting.{{../identifier}}.concentrationDCs.{{section.level}}">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </span>
+            </div>
+
+            {{#unless ../spellPoints.enabled}}
+              <div class="item-detail spell-uses">
+                {{#if section.usesSlots}}
+                  <span>{{section.uses}} / {{numberFormatAlt section.slots.total}}</span>
+                {{else}}
+                  <span>{{section.uses}} / {{section.slots}}</span>
+                {{/if}}
+              </div>
+            {{/unless}}
+
+            <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
+            <div class="item-detail spell-activation"><i class="pf-icon pf-hourglass" data-tooltip="PF1.ActivationTime"></i></div>
+            <div class="item-detail spell-components"><i class="pf-icon pf-expense" data-tooltip="PF1.SpellComponents.Short"></i></div>
+            <div class="item-detail spell-school"><i class="pf-icon pf-spell-book" data-tooltip="PF1.SpellSchool"></i></div>
+
+            <div class="item-controls">
+              {{#if @root.edit}}
+                <a class="item-control item-sort" data-action="sortSectionItems" data-tooltip="PF1AS.SortItems"><i class="fa-solid fa-bars-staggered"></i></a>
+                {{#if section.interface.create}}
+                  <a class="item-control item-create" data-action="createItem" data-create="{{section.path}}" data-level="{{section.level}}" data-profile="{{../profileId}}" data-tooltip="PF1.Create.Item.Verb"><i class="fa-solid fa-plus"></i></a>
+                {{/if}}
+                <a data-action="browse" data-source="spells.spell" data-level="{{section.level}}" data-tooltip="PF1.CompendiumBrowser.Browse"><i class="fa-solid fa-folder-plus"></i></a>
+              {{/if}}
+            </div>
+          </li>
+
+          {{#each section.items as |item|}}
+            <li class="item flexrow {{#if item.document.canUse}}prepared{{else}}unprepared{{/if}} draggable" data-item-id="{{item.id}}">
+              <div class="item-name flexrow rollable" data-action="toggleItemSummary">
+                <div class="item-image" data-action="displayItemCard" style="background-image: url({{item.img}})"></div>
+                <h4 class="item-name-text">{{item.name}}</h4>
+              </div>
+
+              <div class="item-detail spell-uses flexrow">
+                {{#if item.atWill}}
+                  {{localize "PF1.SpellPrepAtWill"}}
+                {{else if (or ../../spontaneous ../../unlimitedCasts)}}
+                  <a class="item-control item-toggle-prepared {{#if item.system.preparation.max}}enabled{{/if}}" data-action="togglePrepared">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </a>
+                {{else}}
+                  <span class="text-box wheel-adjust" data-for="item.{{item.id}}" data-path="system.preparation.value" data-wheel-step="1" data-min="0" data-dtype="Number">{{item.system.preparation.value}}</span>
+                  <span class="sep"> / </span>
+                  <span class="text-box wheel-adjust" data-for="item.{{item.id}}" data-path="system.preparation.max" data-wheel-step="1" data-min="0" data-dtype="Number">{{item.system.preparation.max}}</span>
+                {{/if}}
+              </div>
+
+              <div class="item-detail item-actions" style="flex: 0 0 92px; gap: 4px;">
+                <button type="button" class="pf1alt-next-meta-btn" data-action="openMetamagic" data-item-id="{{item.id}}">
+                  {{localize "PF1AS.Next.Metamagic"}}
+                </button>
+                <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.Use.Item.spell">
+                  <i class="fa-solid fa-dice-d20"></i>
+                </a>
+              </div>
+
+              <div class="item-detail spell-activation"><span>{{item.labels.activation}}</span></div>
+              <div class="item-detail spell-components"><span>{{item.labels.components}}</span></div>
+              <div class="item-detail spell-school"><span>{{item.labels.school}}</span></div>
+
+              {{#if @root.edit}}
+                <div class="item-controls">
+                  <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit"></i></a>
+                  <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy"></i></a>
+                  <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash"></i></a>
+                </div>
+              {{/if}}
+            </li>
+          {{/each}}
+        </ol>
+      </div>
+    {{/unless}}
+  {{/each}}
+</section>
