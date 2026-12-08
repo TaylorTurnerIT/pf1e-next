@@ -555,3 +555,4 @@ export function validateRuleElement(
 
 export * from "./templates/core-mechanics";
 export * from "./eitr-ruleset";
+export * from "./compiled-index";
