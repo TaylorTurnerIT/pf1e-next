@@ -9,3 +9,11 @@ export const PF1E_NEXT_SYSTEM_ID = "pf1-next" as const;
 export const PF1E_NEXT_ENGINE_VERSION = "12.0.0-next.0" as const;
 
 export * from "./types";
+export * from "./bonus-ledger";
+export * from "./predicate-evaluator";
+export * from "./resistance-dr";
+export * from "./prerequisite-dag";
+export * from "./polymorph-engine";
+export * from "./metamagic-resolver";
+export * from "./shadow-disbelief";
+export * from "./benchpressing-advisor";
