@@ -1,0 +1,1096 @@
+/**
+ * PF1e-Next Opt-In Role-Aware Build Inspector (Phase 3-2).
+ *
+ * Pure-TypeScript `ApplicationV2`-compatible view-model and controller wired
+ * directly to `module/engine/benchpressing-advisor.ts`, `module/engine/bonus-ledger.ts`,
+ * and `module/rules/pipeline.ts`.
+ *
+ * Progressive Disclosure & Zero Clutter Invariants:
+ * - Strictly opt-in drawer/window opened when the player clicks "Build Inspector"
+ *   in the sheet header or character builder — NEVER rendered on the active combat
+ *   play sheet and NEVER opened on hover.
+ * - Role-aware Bestiary (n = 3,658) Bench-Pressing calibration exempting irrelevant
+ *   metrics (e.g., Wizard exempt from weapon To-Hit/EDV; Fighter exempt from Spell DC).
+ * - Concise, unmistakable `NOT RECOMMENDED (Defense Imbalance)` notice whenever
+ *   an over-invested BLUE defense coexists with a RED or lethal low-ORANGE defense,
+ *   naming exact CR failure probability and concrete WBL/feat fixes.
+ * - BonusLedger Stacking & Errata Audit surfacing ONLY active shadowed bonuses,
+ *   Paizo June 2013 FAQ double-ability conflicts (`Trap_118`), and same-source
+ *   duplicates (`Trap_135`), collapsing cleanly when zero issues exist.
+ * - Transparent Standard-30 Table Band comparison (`Low-Op`, `Standard Table`,
+ *   `High-Op`) with `"original_book_verified": false` provenance.
+ * - Zero Foundry VTT globals, zero DOM dependencies.
+ */
+
+import {
+  EMPIRICAL_BENCHPRESSING_BY_CR,
+  TABLE_1_1_BY_CR,
+  evaluateBuilderUpgrade,
+  evaluateCharacterBenchpressing,
+  type BenchpressingColor,
+  type BenchpressingMetric,
+  type BenchpressingRole,
+  type BuilderUpgradeAdvice,
+  type BuilderUpgradeCandidate,
+  type CharacterBenchpressingEvaluation,
+  type DefenseImbalanceWarning,
+  type GradedMetricResult,
+  type MetricRelevance,
+  type TargetBand,
+} from "../../engine/benchpressing-advisor";
+import { BonusLedger, type BonusResolution } from "../../engine/bonus-ledger";
+import type { PF1BonusType, ShadowedModifierDiagnostic } from "../../engine/types";
+import type {
+  PipelineStage4State,
+  PreparedActorState,
+} from "../../rules/pipeline";
+
+export const BUILD_INSPECTOR_TEMPLATE =
+  "systems/pf1-next/templates/ux-next/build-inspector.hbs" as const;
+
+/**
+ * Foundry v14 `ApplicationV2` options contract for the opt-in Build Inspector.
+ */
+export const BUILD_INSPECTOR_APP_OPTIONS = Object.freeze({
+  id: "pf1-next-build-inspector",
+  tag: "section",
+  classes: Object.freeze(["pf1-next-drawer", "pf1-next-build-inspector"]),
+  window: Object.freeze({
+    title: "Build Inspector",
+    resizable: true,
+  }),
+  position: Object.freeze({
+    width: 560,
+    height: "auto" as const,
+  }),
+  template: BUILD_INSPECTOR_TEMPLATE,
+  optInOnly: true as const,
+  renderOnCombatSheet: false as const,
+});
+
+export const INSPECTOR_PRIMARY_ROLES = [
+  "primary-caster",
+  "melee-martial",
+  "ranged-martial",
+  "gish",
+  "skill-support",
+] as const;
+
+export type InspectorRoleId = (typeof INSPECTOR_PRIMARY_ROLES)[number];
+
+/**
+ * Accepts both the 5 Inspector role archetypes and all 7 canonical engine roles.
+ */
+export type BuildInspectorRoleInput = InspectorRoleId | BenchpressingRole;
+
+export type InspectorOpenInteraction = "click" | "keyboard" | "hover";
+
+export type TableBandId = "low-op" | "standard-table" | "high-op";
+
+export type OverallTableBand =
+  | "Low-Op"
+  | "Standard Table"
+  | "High-Op"
+  | "Mixed (Skewed)";
+
+export type StackingAuditCategory =
+  | "shadowed-bonus"
+  | "faq-double-ability"
+  | "same-source-stack"
+  | "inherent-cap";
+
+export interface BuildInspectorProvenance {
+  readonly original_book_verified: false;
+  readonly originalBookVerified: false;
+  readonly bestiarySampleSize: 3658;
+  readonly crSampleSize: number;
+  readonly standardCohortSize: 30;
+  readonly calibrationSummary: string;
+}
+
+export interface BuildInspectorState {
+  readonly open: boolean;
+  readonly selectedRole: BuildInspectorRoleInput | null;
+  readonly stackingAuditExpanded: boolean | null;
+  readonly tableBandsExpanded: boolean;
+}
+
+export interface PrepareBuildInspectorContextInput {
+  readonly name: string;
+  readonly level?: number;
+  readonly role?: BuildInspectorRoleInput;
+  readonly preparedActor?: PreparedActorState | PipelineStage4State;
+  readonly stats?: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
+  /** Active concealment / Mirror Image / Displacement miss chance percentage (0..100). */
+  readonly missChancePct?: number;
+  /** True for touch-attack chassis (Alchemist Bombers, Kineticists, Ray Casters). */
+  readonly isTouchAttacker?: boolean;
+  /** Optional sustainable peak rounds/day for 3-regime attrition overlay. */
+  readonly sustainablePeakRoundsPerDay?: number;
+  /** Optional standalone BonusLedger or resolved bonus slices for stacking & errata audit. */
+  readonly bonusLedger?: BonusLedger;
+  readonly bonusResolutions?: readonly BonusResolution[];
+  readonly shadowedDiagnostics?: readonly ShadowedModifierDiagnostic[];
+  /** Optional candidate feats/items evaluated against the Defense-Imbalance Linter. */
+  readonly upgradeCandidates?: readonly BuilderUpgradeCandidate[];
+  /** Optional controller UI state (defaults to closed/opt-in). */
+  readonly uiState?: BuildInspectorState;
+}
+
+export interface InspectorRoleChoiceView {
+  readonly id: InspectorRoleId;
+  readonly label: string;
+  readonly engineRole: BenchpressingRole;
+  readonly active: boolean;
+}
+
+export interface InspectorMetricRowView {
+  readonly metric: BenchpressingMetric;
+  readonly label: string;
+  readonly relevance: MetricRelevance;
+  readonly relevanceLabel: string;
+  readonly rawValue: number;
+  readonly effectiveValue: number;
+  readonly formattedValue: string;
+  readonly grade: BenchpressingColor;
+  readonly gradeClass: string;
+  readonly gradeLabel: string;
+  readonly targetOrangeLabel: string;
+  readonly targetGreenLabel: string;
+  readonly targetBlueLabel: string;
+  readonly bestiaryMedianLabel: string | null;
+  readonly probabilitySummary: string | null;
+  readonly note: string | null;
+  readonly isOverInvested: boolean;
+}
+
+export interface DefenseImbalanceNoticeView {
+  readonly badge: "NOT RECOMMENDED (Defense Imbalance)";
+  readonly severity: DefenseImbalanceWarning["severity"];
+  readonly vulnerableDefense: BenchpressingMetric;
+  readonly vulnerableDefenseLabel: string;
+  readonly vulnerableValueLabel: string;
+  readonly vulnerableGrade: BenchpressingColor;
+  readonly overInvestedDefenses: readonly BenchpressingMetric[];
+  readonly overInvestedSummary: string;
+  readonly failureProbability: number | null;
+  readonly failureProbabilityPct: number | null;
+  readonly crTargetSummary: string;
+  readonly summary: string;
+  readonly suggestedFixes: readonly string[];
+  readonly fixSummary: string;
+}
+
+export interface StackingAuditIssueView {
+  readonly id: string;
+  readonly category: StackingAuditCategory;
+  readonly tag: string;
+  readonly targetLabel: string;
+  readonly targets: readonly string[];
+  readonly bonusType: PF1BonusType;
+  readonly bonusTypeLabel: string;
+  readonly shadowedLabel: string;
+  readonly shadowedValueLabel: string;
+  readonly winnerLabel: string;
+  readonly winnerValueLabel: string;
+  readonly summary: string;
+  readonly errataCode: "Trap_118" | "Trap_135" | null;
+}
+
+export interface Standard30BandRowView {
+  readonly metric: BenchpressingMetric;
+  readonly label: string;
+  readonly formattedValue: string;
+  readonly bandId: TableBandId;
+  readonly bandLabel: "Low-Op" | "Standard Table" | "High-Op";
+  readonly lowOpRange: string;
+  readonly standardTableRange: string;
+  readonly highOpRange: string;
+  readonly bestiaryMedianLabel: string | null;
+}
+
+export interface BuildInspectorContext {
+  readonly open: boolean;
+  readonly optInOnly: true;
+  readonly template: typeof BUILD_INSPECTOR_TEMPLATE;
+  readonly name: string;
+  readonly level: number;
+  readonly inspectorRole: InspectorRoleId;
+  readonly inspectorRoleLabel: string;
+  readonly engineRole: BenchpressingRole;
+  readonly roleChoices: readonly InspectorRoleChoiceView[];
+  readonly exemptMetrics: readonly BenchpressingMetric[];
+  readonly exemptMetricLabels: readonly string[];
+  readonly hasExemptMetrics: boolean;
+  readonly metricRows: readonly InspectorMetricRowView[];
+  readonly hasMetrics: boolean;
+  readonly defenseBalanceScore: number;
+  readonly hasDefenseImbalance: boolean;
+  readonly defenseImbalanceHeadline: "NOT RECOMMENDED (Defense Imbalance)" | null;
+  readonly defenseImbalanceNotices: readonly DefenseImbalanceNoticeView[];
+  readonly upgradeAdvice: readonly BuilderUpgradeAdvice[];
+  readonly hasUpgradeAdvice: boolean;
+  readonly attritionWarning: string | null;
+  readonly stackingIssues: readonly StackingAuditIssueView[];
+  readonly hasStackingIssues: boolean;
+  readonly stackingAuditExpanded: boolean;
+  readonly tableBandSummary: OverallTableBand;
+  readonly tableBandRows: readonly Standard30BandRowView[];
+  readonly hasTableBandRows: boolean;
+  readonly tableBandsExpanded: boolean;
+  readonly evaluation: CharacterBenchpressingEvaluation;
+  readonly provenance: BuildInspectorProvenance;
+  readonly original_book_verified: false;
+  readonly originalBookVerified: false;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Static Lookup Tables                                                      */
+/* -------------------------------------------------------------------------- */
+
+const INSPECTOR_ROLE_META: Readonly<
+  Record<InspectorRoleId, { readonly label: string; readonly engineRole: BenchpressingRole }>
+> = Object.freeze({
+  "primary-caster": Object.freeze({ label: "Primary Caster", engineRole: "controller" }),
+  "melee-martial": Object.freeze({ label: "Melee Martial", engineRole: "frontliner" }),
+  "ranged-martial": Object.freeze({ label: "Ranged Martial", engineRole: "ranged" }),
+  gish: Object.freeze({ label: "Gish", engineRole: "gish" }),
+  "skill-support": Object.freeze({ label: "Skill / Support", engineRole: "support" }),
+});
+
+const ENGINE_TO_INSPECTOR_ROLE: Readonly<Record<BenchpressingRole, InspectorRoleId>> = Object.freeze({
+  controller: "primary-caster",
+  frontliner: "melee-martial",
+  tank: "melee-martial",
+  flanker: "melee-martial",
+  ranged: "ranged-martial",
+  gish: "gish",
+  support: "skill-support",
+});
+
+const METRIC_LABELS: Readonly<Record<BenchpressingMetric, string>> = Object.freeze({
+  attack_bonus: "Attack Bonus",
+  edv: "Weapon EDV",
+  spell_dc: "Spell Save DC",
+  ac: "Armor Class",
+  touch_ac: "Touch AC",
+  fort: "Fortitude",
+  ref: "Reflex",
+  will: "Will",
+  hp: "Hit Points",
+  initiative: "Initiative",
+});
+
+const SIGNED_METRICS: ReadonlySet<BenchpressingMetric> = new Set<BenchpressingMetric>([
+  "attack_bonus",
+  "fort",
+  "ref",
+  "will",
+  "initiative",
+]);
+
+const RELEVANCE_LABELS: Readonly<Record<MetricRelevance, string>> = Object.freeze({
+  PRIMARY: "Primary",
+  SECONDARY: "Secondary",
+  DEFENSE_CORE: "Core Defense",
+  DEFENSE_FLEX: "Flex Defense",
+  EXEMPT: "Exempt",
+});
+
+const GRADE_LABELS: Readonly<Record<BenchpressingColor, string>> = Object.freeze({
+  RED: "Red",
+  ORANGE: "Orange",
+  GREEN: "Green",
+  BLUE: "Blue",
+});
+
+const BONUS_TYPE_LABELS: Readonly<Record<PF1BonusType, string>> = Object.freeze({
+  dodge: "Dodge",
+  untyped: "Untyped",
+  circumstance: "Circumstance",
+  racial: "Racial",
+  enhancement: "Enhancement",
+  armorEnhancement: "Armor Enh.",
+  shieldEnhancement: "Shield Enh.",
+  naturalArmorEnhancement: "Natural Armor Enh.",
+  deflection: "Deflection",
+  naturalArmor: "Natural Armor",
+  armor: "Armor",
+  shield: "Shield",
+  resistance: "Resistance",
+  morale: "Morale",
+  luck: "Luck",
+  sacred: "Sacred",
+  profane: "Profane",
+  insight: "Insight",
+  competence: "Competence",
+  alchemical: "Alchemical",
+  size: "Size",
+  trait: "Trait",
+  inherent: "Inherent",
+  penalty: "Penalty",
+});
+
+const TARGET_DISPLAY_LABELS: Readonly<Record<string, string>> = Object.freeze({
+  ac: "Armor Class",
+  "ac-normal": "Armor Class",
+  "ac-touch": "Touch AC",
+  touch: "Touch AC",
+  "ac-ff": "Flat-Footed AC",
+  flatFooted: "Flat-Footed AC",
+  fort: "Fortitude",
+  ref: "Reflex",
+  will: "Will",
+  allsaves: "All Saves",
+  "all-saves": "All Saves",
+  attack: "Attack",
+  melee: "Melee Attack",
+  "melee-attack": "Melee Attack",
+  ranged: "Ranged Attack",
+  "ranged-attack": "Ranged Attack",
+  damage: "Damage",
+  "melee-damage": "Melee Damage",
+  "ranged-damage": "Ranged Damage",
+  cmd: "CMD",
+  "cmd-ff": "Flat-Footed CMD",
+  cmb: "CMB",
+  init: "Initiative",
+  cl: "Caster Level",
+  str: "Strength",
+  dex: "Dexterity",
+  con: "Constitution",
+  int: "Intelligence",
+  wis: "Wisdom",
+  cha: "Charisma",
+});
+
+const CONCRETE_FIXES_BY_DEFENSE: Readonly<Record<BenchpressingMetric, readonly string[]>> = Object.freeze({
+  will: Object.freeze([
+    "Cloak of Resistance",
+    "Clear Spindle Ioun Stone (Wayfinder)",
+    "Amber Spindle Ioun Stone",
+    "Iron Will",
+  ]),
+  fort: Object.freeze([
+    "Cloak of Resistance",
+    "Amber Spindle Ioun Stone",
+    "Belt of Mighty Constitution",
+    "Great Fortitude",
+  ]),
+  ref: Object.freeze([
+    "Cloak of Resistance",
+    "Amber Spindle Ioun Stone",
+    "Belt of Incredible Dexterity",
+    "Lightning Reflexes",
+  ]),
+  ac: Object.freeze([
+    "Dusty Rose Prism Ioun Stone",
+    "Ring of Protection",
+    "Amulet of Natural Armor",
+  ]),
+  touch_ac: Object.freeze([
+    "Ring of Protection",
+    "Dusty Rose Prism Ioun Stone",
+    "Dodge",
+  ]),
+  hp: Object.freeze([
+    "Belt of Mighty Constitution",
+    "Toughness",
+  ]),
+  attack_bonus: Object.freeze(["Weapon Enhancement", "Belt of Physical Might"]),
+  edv: Object.freeze(["Weapon Enhancement", "Boots of Speed"]),
+  spell_dc: Object.freeze(["Primary Casting Headband", "Spell Focus"]),
+  initiative: Object.freeze(["Cracked Dusty Rose Prism Ioun Stone", "Improved Initiative"]),
+});
+
+const CLASS_ROLE_HINTS: Readonly<Record<string, InspectorRoleId>> = Object.freeze({
+  wizard: "primary-caster",
+  sorcerer: "primary-caster",
+  witch: "primary-caster",
+  arcanist: "primary-caster",
+  psychic: "primary-caster",
+  fighter: "melee-martial",
+  barbarian: "melee-martial",
+  paladin: "melee-martial",
+  cavalier: "melee-martial",
+  monk: "melee-martial",
+  unchained_monk: "melee-martial",
+  bloodrager: "melee-martial",
+  warpriest: "melee-martial",
+  swashbuckler: "melee-martial",
+  brawler: "melee-martial",
+  slayer: "melee-martial",
+  ranger: "ranged-martial",
+  gunslinger: "ranged-martial",
+  alchemist: "ranged-martial",
+  kineticist: "ranged-martial",
+  magus: "gish",
+  inquisitor: "gish",
+  druid: "gish",
+  hunter: "gish",
+  bard: "skill-support",
+  cleric: "skill-support",
+  oracle: "skill-support",
+  shaman: "skill-support",
+  summoner: "skill-support",
+  unchained_summoner: "skill-support",
+  rogue: "skill-support",
+  unchained_rogue: "skill-support",
+  investigator: "skill-support",
+  mesmerist: "skill-support",
+  skald: "skill-support",
+});
+
+/* -------------------------------------------------------------------------- */
+/*  Formatting & Normalization Helpers                                        */
+/* -------------------------------------------------------------------------- */
+
+function formatSigned(value: number): string {
+  const rounded = Number.isInteger(value) ? value : Math.round(value * 10) / 10;
+  return rounded >= 0 ? `+${rounded}` : `${rounded}`;
+}
+
+function formatMetricValue(metric: BenchpressingMetric, value: number): string {
+  const rounded = Number.isInteger(value) ? value : Math.round(value * 10) / 10;
+  return SIGNED_METRICS.has(metric) ? formatSigned(rounded) : `${rounded}`;
+}
+
+function formatTargetDisplay(target: string): string {
+  const exact = TARGET_DISPLAY_LABELS[target];
+  if (exact) return exact;
+  return target
+    .split(/[-_:]+/)
+    .filter((s) => s.length > 0)
+    .map((s) => `${s[0]!.toUpperCase()}${s.slice(1)}`)
+    .join(" ");
+}
+
+/**
+ * Resolves any Inspector role alias or canonical engine role into both forms.
+ */
+export function resolveInspectorRole(
+  role: BuildInspectorRoleInput,
+): { readonly inspectorRole: InspectorRoleId; readonly engineRole: BenchpressingRole } {
+  if (role in INSPECTOR_ROLE_META) {
+    const id = role as InspectorRoleId;
+    return { inspectorRole: id, engineRole: INSPECTOR_ROLE_META[id].engineRole };
+  }
+  const engineRole = role as BenchpressingRole;
+  return {
+    inspectorRole: ENGINE_TO_INSPECTOR_ROLE[engineRole] ?? "melee-martial",
+    engineRole,
+  };
+}
+
+/**
+ * Infers the most likely Inspector role from prepared actor class levels.
+ */
+export function inferBuildInspectorRole(
+  preparedActor?: PreparedActorState | PipelineStage4State,
+): InspectorRoleId {
+  if (!preparedActor) return "melee-martial";
+  const stage1 = "stage1" in preparedActor ? preparedActor.stage1 : preparedActor._stage1;
+  const classes = stage1._inputSnapshot.classes;
+
+  let bestClass: string | null = null;
+  let bestLevel = -1;
+  for (const [cls, lvl] of Object.entries(classes)) {
+    if (lvl > bestLevel) {
+      bestLevel = lvl;
+      bestClass = cls.trim().toLowerCase().replace(/[\s-]+/g, "_");
+    }
+  }
+  if (bestClass && bestClass in CLASS_ROLE_HINTS) {
+    return CLASS_ROLE_HINTS[bestClass]!;
+  }
+  return "melee-martial";
+}
+
+function extractStatsFromPreparedActor(
+  preparedActor: PreparedActorState | PipelineStage4State,
+  engineRole: BenchpressingRole,
+): Partial<Record<BenchpressingMetric, number>> {
+  const stage4 = "stage4" in preparedActor ? preparedActor.stage4 : preparedActor;
+  const d = stage4.derived;
+  const primaryAttack = engineRole === "ranged" ? d.attack.ranged : d.attack.melee;
+
+  return {
+    ac: d.ac.normal,
+    touch_ac: d.ac.touch,
+    fort: d.saves.fort,
+    ref: d.saves.ref,
+    will: d.saves.will,
+    initiative: d.init,
+    attack_bonus: primaryAttack,
+  };
+}
+
+function collectShadowedDiagnostics(
+  input: PrepareBuildInspectorContextInput,
+): readonly ShadowedModifierDiagnostic[] {
+  const raw: ShadowedModifierDiagnostic[] = [];
+
+  if (input.preparedActor) {
+    const stage4 = "stage4" in input.preparedActor ? input.preparedActor.stage4 : input.preparedActor;
+    for (const diag of stage4.derived.diagnostics.shadowed) {
+      raw.push(diag);
+    }
+  }
+
+  if (input.bonusLedger) {
+    for (const diag of input.bonusLedger.getShadowedDiagnostics()) {
+      raw.push(diag);
+    }
+  }
+
+  if (input.bonusResolutions) {
+    for (const res of input.bonusResolutions) {
+      for (const diag of res.shadowedModifiers) {
+        raw.push(diag);
+      }
+    }
+  }
+
+  if (input.shadowedDiagnostics) {
+    for (const diag of input.shadowedDiagnostics) {
+      raw.push(diag);
+    }
+  }
+
+  return raw;
+}
+
+function canonicalAuditTargetGroup(target: string): string {
+  if (target === "ac" || target === "ac-normal" || target === "ac-ff" || target === "flatFooted" || target === "ac-touch" || target === "touch") {
+    return "ac";
+  }
+  if (target === "cmd" || target === "cmd-ff") {
+    return "cmd";
+  }
+  return target;
+}
+
+function buildStackingAuditIssues(
+  diagnostics: readonly ShadowedModifierDiagnostic[],
+): readonly StackingAuditIssueView[] {
+  // Collapse identical conflicts projected across AC sub-targets (ac-normal / ac-ff) or duplicate sources.
+  interface GroupedDiag {
+    readonly sample: ShadowedModifierDiagnostic;
+    readonly targets: Set<string>;
+  }
+
+  const groups = new Map<string, GroupedDiag>();
+  for (const diag of diagnostics) {
+    const targetGroup = canonicalAuditTargetGroup(diag.target);
+    const key = [
+      targetGroup,
+      diag.reason,
+      diag.bonusType,
+      diag.sourceTag.trim().toLowerCase(),
+      diag.shadowedByTag.trim().toLowerCase(),
+      diag.lostValue,
+      diag.winningValue,
+    ].join("|");
+
+    const existing = groups.get(key);
+    if (existing) {
+      existing.targets.add(diag.target);
+    } else {
+      groups.set(key, { sample: diag, targets: new Set([diag.target]) });
+    }
+  }
+
+  const issues: StackingAuditIssueView[] = [];
+  let idx = 0;
+
+  for (const { sample, targets } of groups.values()) {
+    const targetList = [...targets].sort();
+    const displayTargetKey =
+      targetList.includes("ac") || targetList.includes("ac-normal")
+        ? "ac"
+        : (targetList[0] ?? sample.target);
+    const targetLabel = formatTargetDisplay(displayTargetKey);
+    const bonusTypeLabel = BONUS_TYPE_LABELS[sample.bonusType] ?? sample.bonusType;
+    const shadowedValueLabel = formatSigned(sample.lostValue);
+    const winnerValueLabel = formatSigned(sample.winningValue);
+
+    let category: StackingAuditCategory;
+    let tag: string;
+    let summary: string;
+    let errataCode: "Trap_118" | "Trap_135" | null = null;
+
+    switch (sample.reason) {
+      case "non-stacking-type":
+        category = "shadowed-bonus";
+        tag = "Shadowed Bonus";
+        summary = `${sample.shadowedByLabel} (${winnerValueLabel}) shadows ${sample.sourceLabel} (${shadowedValueLabel}) — non-stacking ${bonusTypeLabel.toLowerCase()} bonus.`;
+        break;
+      case "same-ability-untyped":
+        category = "faq-double-ability";
+        tag = "Trap_118 · Paizo FAQ";
+        errataCode = "Trap_118";
+        summary = `${sample.sourceLabel} (${shadowedValueLabel}) blocked by ${sample.shadowedByLabel} (${winnerValueLabel}) — Paizo June 2013 FAQ forbids adding the same ability modifier twice as untyped.`;
+        break;
+      case "same-source":
+        category = "same-source-stack";
+        tag = "Trap_135 · Same Source";
+        errataCode = "Trap_135";
+        summary = `${sample.sourceLabel} (${shadowedValueLabel}) does not stack with ${sample.shadowedByLabel} (${winnerValueLabel}) — same source (CRB p. 208).`;
+        break;
+      case "inherent-cap":
+        category = "inherent-cap";
+        tag = "Inherent +5 Cap";
+        summary = `${sample.sourceLabel} loses ${shadowedValueLabel} — inherent bonuses to an ability score cap at +5 (CRB p. 15).`;
+        break;
+    }
+
+    issues.push(
+      Object.freeze({
+        id: `audit-${idx}`,
+        category,
+        tag,
+        targetLabel,
+        targets: Object.freeze(targetList),
+        bonusType: sample.bonusType,
+        bonusTypeLabel,
+        shadowedLabel: sample.sourceLabel,
+        shadowedValueLabel,
+        winnerLabel: sample.shadowedByLabel,
+        winnerValueLabel,
+        summary,
+        errataCode,
+      }),
+    );
+    idx += 1;
+  }
+
+  return Object.freeze(issues);
+}
+
+function buildDefenseImbalanceNotices(
+  evaluation: CharacterBenchpressingEvaluation,
+): readonly DefenseImbalanceNoticeView[] {
+  if (evaluation.defenseImbalanceWarnings.length === 0) {
+    return Object.freeze([]);
+  }
+
+  const t11 = TABLE_1_1_BY_CR[evaluation.level]!;
+
+  return Object.freeze(
+    evaluation.defenseImbalanceWarnings.map((warning) => {
+      const vulnMetric = warning.abandonedDefense;
+      const vulnGradeObj = evaluation.grades[vulnMetric];
+      const vulnLabel = METRIC_LABELS[vulnMetric];
+      const vulnValueLabel = vulnGradeObj
+        ? formatMetricValue(vulnMetric, vulnGradeObj.rawValue)
+        : "—";
+
+      const overSummary = warning.overInvestedDefenses
+        .map((m) => {
+          const g = evaluation.grades[m];
+          return g ? `${METRIC_LABELS[m]} ${formatMetricValue(m, g.effectiveValue)} (BLUE)` : METRIC_LABELS[m];
+        })
+        .join(", ");
+
+      const failPct =
+        warning.failureProbability !== null
+          ? Math.round(warning.failureProbability * 100)
+          : null;
+
+      let crTargetSummary: string;
+      if (vulnMetric === "fort" || vulnMetric === "ref" || vulnMetric === "will") {
+        crTargetSummary = `${failPct ?? 0}% failure vs CR ${evaluation.level} primary DC ${t11.primaryDc}`;
+      } else if (vulnMetric === "ac") {
+        crTargetSummary = `${failPct ?? 0}% hit rate vs CR ${evaluation.level} high attack +${t11.highAtk}`;
+      } else {
+        crTargetSummary = `Below CR ${evaluation.level} floor (Orange ${vulnGradeObj?.targets.orange ?? "—"})`;
+      }
+
+      const suggestedFixes = CONCRETE_FIXES_BY_DEFENSE[vulnMetric] ?? Object.freeze(["Cloak of Resistance"]);
+      const orangeTarget = vulnGradeObj ? formatMetricValue(vulnMetric, vulnGradeObj.targets.orange) : "";
+      const greenTarget = vulnGradeObj ? formatMetricValue(vulnMetric, vulnGradeObj.targets.green) : "";
+
+      const summary = `${vulnLabel} ${vulnValueLabel} (${warning.abandonedGrade}) faces ${crTargetSummary} while ${overSummary} is over-invested.`;
+      const fixSummary = `Shift resources from ${warning.overInvestedDefenses.map((m) => METRIC_LABELS[m]).join(" / ")} into ${suggestedFixes.slice(0, 3).join(", ")} until ${vulnLabel} reaches ${orangeTarget} (Orange) or ${greenTarget} (Green).`;
+
+      return Object.freeze({
+        badge: "NOT RECOMMENDED (Defense Imbalance)" as const,
+        severity: warning.severity,
+        vulnerableDefense: vulnMetric,
+        vulnerableDefenseLabel: vulnLabel,
+        vulnerableValueLabel: vulnValueLabel,
+        vulnerableGrade: warning.abandonedGrade,
+        overInvestedDefenses: warning.overInvestedDefenses,
+        overInvestedSummary: overSummary,
+        failureProbability: warning.failureProbability,
+        failureProbabilityPct: failPct,
+        crTargetSummary,
+        summary,
+        suggestedFixes,
+        fixSummary,
+      });
+    }),
+  );
+}
+
+function classifyTableBand(
+  value: number,
+  band: TargetBand,
+): { readonly id: TableBandId; readonly label: "Low-Op" | "Standard Table" | "High-Op" } {
+  if (value >= band.blue) {
+    return { id: "high-op", label: "High-Op" };
+  }
+  if (value >= band.orange) {
+    return { id: "standard-table", label: "Standard Table" };
+  }
+  return { id: "low-op", label: "Low-Op" };
+}
+
+function formatTableBandRange(
+  metric: BenchpressingMetric,
+  band: TargetBand,
+): {
+  readonly lowOpRange: string;
+  readonly standardTableRange: string;
+  readonly highOpRange: string;
+} {
+  const fmt = (v: number): string => formatMetricValue(metric, v);
+  const stdUpper = Number.isInteger(band.blue) ? band.blue - 1 : Math.round((band.blue - 0.1) * 10) / 10;
+  return {
+    lowOpRange: `< ${fmt(band.orange)}`,
+    standardTableRange: `${fmt(band.orange)}–${fmt(stdUpper)}`,
+    highOpRange: `${fmt(band.blue)}+`,
+  };
+}
+
+function buildMetricRowView(
+  grade: GradedMetricResult,
+  level: number,
+): InspectorMetricRowView {
+  const t11 = TABLE_1_1_BY_CR[level]!;
+  let probabilitySummary: string | null = null;
+  if (grade.metric === "fort" || grade.metric === "ref" || grade.metric === "will") {
+    if (grade.tooltip.primaryFailureOrHitPct !== null) {
+      probabilitySummary = `${Math.round(grade.tooltip.primaryFailureOrHitPct)}% fail vs DC ${t11.primaryDc}`;
+    }
+  } else if (grade.metric === "ac" && grade.tooltip.primaryFailureOrHitPct !== null) {
+    probabilitySummary = `${Math.round(grade.tooltip.primaryFailureOrHitPct)}% hit (avg)`;
+  }
+
+  return Object.freeze({
+    metric: grade.metric,
+    label: METRIC_LABELS[grade.metric],
+    relevance: grade.relevance,
+    relevanceLabel: RELEVANCE_LABELS[grade.relevance],
+    rawValue: grade.rawValue,
+    effectiveValue: grade.effectiveValue,
+    formattedValue: formatMetricValue(grade.metric, grade.effectiveValue),
+    grade: grade.grade,
+    gradeClass: `is-${grade.grade.toLowerCase()}`,
+    gradeLabel: GRADE_LABELS[grade.grade],
+    targetOrangeLabel: formatMetricValue(grade.metric, grade.targets.orange),
+    targetGreenLabel: formatMetricValue(grade.metric, grade.targets.green),
+    targetBlueLabel: formatMetricValue(grade.metric, grade.targets.blue),
+    bestiaryMedianLabel:
+      grade.tooltip.bestiaryMedian !== null
+        ? formatMetricValue(grade.metric, grade.tooltip.bestiaryMedian)
+        : null,
+    probabilitySummary,
+    note: grade.note.length > 0 ? grade.note : null,
+    isOverInvested: grade.tooltip.diminishingReturnsAdvisory !== null,
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  State Lifecycle Helpers                                                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Creates the default closed state for the opt-in Build Inspector.
+ * Never opens automatically on the active play sheet.
+ */
+export function createBuildInspectorState(
+  initialRole: BuildInspectorRoleInput | null = null,
+): BuildInspectorState {
+  return Object.freeze({
+    open: false,
+    selectedRole: initialRole,
+    stackingAuditExpanded: null,
+    tableBandsExpanded: false,
+  });
+}
+
+/**
+ * Opens the Build Inspector strictly on explicit click or keyboard interaction.
+ * Hover events are ignored to prevent unsolicited UI popups.
+ */
+export function openBuildInspector(
+  state: BuildInspectorState,
+  interaction: InspectorOpenInteraction = "click",
+): BuildInspectorState {
+  if (interaction === "hover") {
+    return state;
+  }
+  return Object.freeze({
+    ...state,
+    open: true,
+  });
+}
+
+/**
+ * Closes the Build Inspector cleanly.
+ */
+export function closeBuildInspector(state: BuildInspectorState): BuildInspectorState {
+  return Object.freeze({
+    ...state,
+    open: false,
+  });
+}
+
+/**
+ * Switches the evaluated role inside the Build Inspector.
+ */
+export function setBuildInspectorRole(
+  state: BuildInspectorState,
+  role: BuildInspectorRoleInput,
+): BuildInspectorState {
+  return Object.freeze({
+    ...state,
+    selectedRole: role,
+  });
+}
+
+/**
+ * Toggles progressive-disclosure sections inside the Build Inspector.
+ */
+export function toggleBuildInspectorSection(
+  state: BuildInspectorState,
+  section: "stackingAudit" | "tableBands",
+  expanded?: boolean,
+): BuildInspectorState {
+  if (section === "stackingAudit") {
+    const next = expanded ?? !(state.stackingAuditExpanded ?? false);
+    return Object.freeze({ ...state, stackingAuditExpanded: next });
+  }
+  const next = expanded ?? !state.tableBandsExpanded;
+  return Object.freeze({ ...state, tableBandsExpanded: next });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Primary View-Model Context Builder                                        */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Prepares the complete `ApplicationV2` Handlebars context for `build-inspector.hbs`,
+ * wired directly to `evaluateCharacterBenchpressing` and `PreparedActorState` / `BonusLedger`.
+ */
+export function prepareBuildInspectorContext(
+  input: PrepareBuildInspectorContextInput,
+): BuildInspectorContext {
+  const uiState = input.uiState ?? createBuildInspectorState();
+
+  const effectiveRoleInput: BuildInspectorRoleInput =
+    uiState.selectedRole
+    ?? input.role
+    ?? inferBuildInspectorRole(input.preparedActor);
+
+  const { inspectorRole, engineRole } = resolveInspectorRole(effectiveRoleInput);
+
+  let derivedLevel = input.level;
+  let mergedStats: Partial<Record<BenchpressingMetric, number | null>> = {};
+
+  if (input.preparedActor) {
+    const stage1 =
+      "stage1" in input.preparedActor
+        ? input.preparedActor.stage1
+        : input.preparedActor._stage1;
+    if (derivedLevel === undefined) {
+      derivedLevel = stage1._inputSnapshot.level;
+    }
+    mergedStats = extractStatsFromPreparedActor(input.preparedActor, engineRole);
+  }
+
+  if (input.stats) {
+    mergedStats = { ...mergedStats, ...input.stats };
+  }
+
+  const level = Math.max(1, Math.min(20, Math.trunc(derivedLevel ?? 1)));
+  const crBench = EMPIRICAL_BENCHPRESSING_BY_CR[level]!;
+
+  const evaluation = evaluateCharacterBenchpressing({
+    name: input.name,
+    level,
+    role: engineRole,
+    stats: mergedStats,
+    ...(input.missChancePct !== undefined ? { missChancePct: input.missChancePct } : {}),
+    ...(input.isTouchAttacker !== undefined ? { isTouchAttacker: input.isTouchAttacker } : {}),
+    ...(input.sustainablePeakRoundsPerDay !== undefined
+      ? { sustainablePeakRoundsPerDay: input.sustainablePeakRoundsPerDay }
+      : {}),
+  });
+
+  const metricRows: InspectorMetricRowView[] = [];
+  const tableBandRows: Standard30BandRowView[] = [];
+  let lowOpCount = 0;
+  let standardCount = 0;
+  let highOpCount = 0;
+
+  for (const grade of Object.values(evaluation.grades)) {
+    if (!grade) continue;
+    metricRows.push(buildMetricRowView(grade, level));
+
+    const bandClass = classifyTableBand(grade.effectiveValue, grade.targets);
+    if (bandClass.id === "low-op") lowOpCount += 1;
+    else if (bandClass.id === "standard-table") standardCount += 1;
+    else highOpCount += 1;
+
+    const ranges = formatTableBandRange(grade.metric, grade.targets);
+    tableBandRows.push(
+      Object.freeze({
+        metric: grade.metric,
+        label: METRIC_LABELS[grade.metric],
+        formattedValue: formatMetricValue(grade.metric, grade.effectiveValue),
+        bandId: bandClass.id,
+        bandLabel: bandClass.label,
+        lowOpRange: ranges.lowOpRange,
+        standardTableRange: ranges.standardTableRange,
+        highOpRange: ranges.highOpRange,
+        bestiaryMedianLabel:
+          grade.tooltip.bestiaryMedian !== null
+            ? formatMetricValue(grade.metric, grade.tooltip.bestiaryMedian)
+            : null,
+      }),
+    );
+  }
+
+  let tableBandSummary: OverallTableBand = "Standard Table";
+  if (evaluation.defenseImbalanceWarnings.length > 0 || (highOpCount > 0 && lowOpCount > 0)) {
+    tableBandSummary = "Mixed (Skewed)";
+  } else if (highOpCount > 0 && highOpCount >= standardCount) {
+    tableBandSummary = "High-Op";
+  } else if (lowOpCount > 0 && lowOpCount > standardCount) {
+    tableBandSummary = "Low-Op";
+  }
+
+  const defenseImbalanceNotices = buildDefenseImbalanceNotices(evaluation);
+  const hasDefenseImbalance = defenseImbalanceNotices.length > 0;
+
+  const upgradeAdvice: readonly BuilderUpgradeAdvice[] = Object.freeze(
+    (input.upgradeCandidates ?? []).map((candidate) =>
+      evaluateBuilderUpgrade(evaluation, candidate),
+    ),
+  );
+
+  const stackingIssues = buildStackingAuditIssues(collectShadowedDiagnostics(input));
+  const hasStackingIssues = stackingIssues.length > 0;
+  // Collapses cleanly when there are zero issues!
+  const stackingAuditExpanded = hasStackingIssues
+    ? (uiState.stackingAuditExpanded ?? true)
+    : false;
+
+  const roleChoices: readonly InspectorRoleChoiceView[] = Object.freeze(
+    INSPECTOR_PRIMARY_ROLES.map((id) =>
+      Object.freeze({
+        id,
+        label: INSPECTOR_ROLE_META[id].label,
+        engineRole: INSPECTOR_ROLE_META[id].engineRole,
+        active: id === inspectorRole,
+      }),
+    ),
+  );
+
+  const exemptMetricLabels = Object.freeze(
+    evaluation.exemptMetrics.map((m) => METRIC_LABELS[m]),
+  );
+
+  const provenance: BuildInspectorProvenance = Object.freeze({
+    original_book_verified: false as const,
+    originalBookVerified: false as const,
+    bestiarySampleSize: 3658 as const,
+    crSampleSize: crBench.sampleSize,
+    standardCohortSize: 30 as const,
+    calibrationSummary: `Empirical 3,658-creature Bestiary audit (CR ${level}, n=${crBench.sampleSize}) & Standard-30 table bands (original_book_verified: false).`,
+  });
+
+  return Object.freeze({
+    open: uiState.open,
+    optInOnly: true as const,
+    template: BUILD_INSPECTOR_TEMPLATE,
+    name: evaluation.name,
+    level: evaluation.level,
+    inspectorRole,
+    inspectorRoleLabel: INSPECTOR_ROLE_META[inspectorRole].label,
+    engineRole: evaluation.role,
+    roleChoices,
+    exemptMetrics: evaluation.exemptMetrics,
+    exemptMetricLabels,
+    hasExemptMetrics: evaluation.exemptMetrics.length > 0,
+    metricRows: Object.freeze(metricRows),
+    hasMetrics: metricRows.length > 0,
+    defenseBalanceScore: evaluation.defenseBalanceScore,
+    hasDefenseImbalance,
+    defenseImbalanceHeadline: hasDefenseImbalance
+      ? ("NOT RECOMMENDED (Defense Imbalance)" as const)
+      : null,
+    defenseImbalanceNotices,
+    upgradeAdvice,
+    hasUpgradeAdvice: upgradeAdvice.length > 0,
+    attritionWarning: evaluation.attritionOverlay?.warning ?? null,
+    stackingIssues,
+    hasStackingIssues,
+    stackingAuditExpanded,
+    tableBandSummary,
+    tableBandRows: Object.freeze(tableBandRows),
+    hasTableBandRows: tableBandRows.length > 0,
+    tableBandsExpanded: uiState.tableBandsExpanded,
+    evaluation,
+    provenance,
+    original_book_verified: false as const,
+    originalBookVerified: false as const,
+  });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  ApplicationV2 Action Handlers                                             */
+/* -------------------------------------------------------------------------- */
+
+export interface BuildInspectorActionTargetLike {
+  readonly dataset?: Readonly<Record<string, string | undefined>>;
+}
+
+export interface BuildInspectorActionCallbacks {
+  readonly onSelectRole?: (role: InspectorRoleId) => void | Promise<void>;
+  readonly onToggleSection?: (section: "stackingAudit" | "tableBands") => void | Promise<void>;
+  readonly onClose?: () => void | Promise<void>;
+}
+
+export type BuildInspectorActionHandler = (
+  event: unknown,
+  target: BuildInspectorActionTargetLike,
+) => void | Promise<void>;
+
+/**
+ * Builds Foundry v14 `ApplicationV2` `DEFAULT_OPTIONS.actions` handlers for `build-inspector.hbs`.
+ */
+export function createBuildInspectorActionHandlers(
+  callbacks: BuildInspectorActionCallbacks,
+): Readonly<Record<string, BuildInspectorActionHandler>> {
+  return Object.freeze({
+    selectInspectorRole: (_event, target) => {
+      const role = target.dataset?.role as InspectorRoleId | undefined;
+      if (!role || !(role in INSPECTOR_ROLE_META) || !callbacks.onSelectRole) return;
+      return callbacks.onSelectRole(role);
+    },
+    toggleInspectorSection: (_event, target) => {
+      const section = target.dataset?.section;
+      if (
+        (section !== "stackingAudit" && section !== "tableBands")
+        || !callbacks.onToggleSection
+      ) {
+        return;
+      }
+      return callbacks.onToggleSection(section);
+    },
+    closeBuildInspector: () => callbacks.onClose?.(),
+  });
+}
