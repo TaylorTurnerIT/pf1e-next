@@ -14,7 +14,13 @@ These guidelines govern all engineering, UX design, compendium compilation, lice
 
 - **Strict Paizo 1PP RAW by default:** Never adopt Owlcat *Wrath of the Righteous* (WotR) mechanical rule changes (such as loose 2-melee flanking, non-RAW bonus stacking, or altered spell mechanics). Preserve exact PF1e RAW: opposite-sides flanking, 23-type bonus stacking algebra, same-source non-stacking, Paizo June 2013 FAQ double-ability-mod bans, `DR/X and Y` conjunction bypasses, `+1/+3/+4/+5` enhancement DR bypass, `10 + damage + SL` Concentration, polymorph melded-gear rules, and exact Shadow Magic reality scaling.
 - **Optional EitR 2021 world setting:** Gate *The Elephant in the Room* (2021) overrides cleanly behind an explicit world setting (`rulesetVariant: "paizo_1pp" | "eitr_2021"`), keeping 1PP untouched when off.
-- **WotR UI/UX + PF2e Rule Elements:** Borrow WotR's ergonomics for handling complexity — hoverable itemized bonus/shadowed-duplicate breakdowns, persistent glowing stance/ability bar, guided prerequisite-filtered level-up & archetype diff matrix, battlefield AoO/flank/cover previews, token duration-ring buff badges, and metamagic spellbook drawer — backed by PF2e-style declarative Rule Elements (`system.rules`) rather than plain-text `contextNotes` or fragile `scriptCalls`.
+- **Non-Negotiable UX Rule — Progressive Disclosure & Zero Clutter (PF2e Standard):**
+  - **Never clutter the screen** with pointless tooltips, arbitrary counts (`"14 rules loaded"`, `"37 modifiers"`), unsolicited warning banners, or unused toggles.
+  - **Keep complexity out of the user's face unless they explicitly ask for it** (like FoundryVTT PF2e).
+  - Show only clean final totals and actions relevant to *this* character on the default sheet (never display `Smite Evil` or `Rage` toggles on a character who does not have them, and never put red/orange/blue Bench-Pressing badges on the active play sheet).
+  - Put modifier/stacking breakdowns, shadowed-bonus notes, DR/ER/Vulnerability math, and Bench-Pressing/Defense-Imbalance advice behind **explicit click-to-expand disclosures, collapsed chat-card chevrons, or the dedicated Level-Up / Inspector drawer**.
+  - Make canvas visual helpers (AoO/Flanking/Cover/Reach) subtle and opt-in rather than permanent screen noise.
+- **WotR Ergonomics + PF2e Rule Elements:** Let the engine handle numerical math silently in the background via declarative Rule Elements (`system.rules`) rather than plain-text `contextNotes` or fragile `scriptCalls`.
 
 ## 3. Architectural & Quality Invariants
 

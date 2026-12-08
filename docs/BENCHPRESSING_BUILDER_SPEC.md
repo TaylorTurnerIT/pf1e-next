@@ -43,7 +43,4 @@ Implement inside `module/engine/benchpressing-advisor.ts` (pure TypeScript, zero
    - When **both** an over-invested defense (`BLUE`) and an abandoned defense (`RED` or lethal low `ORANGE`) exist simultaneously:
      - Any feat, trait, or magic item in the Level-Up / Gear Advisor that pushes the **`BLUE`** defense even higher is automatically downgraded to **`NOT RECOMMENDED (Defense Imbalance)`** with a plain-English reason (for example: *"AC 38 is already Blue, while Will +6 fails 70% of CR 12 abilities (DC 21). Shift WBL from Ring/Amulet +3 into Cloak of Resistance +5 or Iron Will."*).
      - Any option that patches the abandoned defense is automatically promoted to **`RECOMMENDED (Closes Defense Hole)`**.
-4. **Hoverable Explanation (WotR Style):** Every Bench-Pressing pill on the character sheet and Level-Up wizard expands on hover to show:
-   - Exact empirical CR-L monster median (`n` Bestiary sample size);
-   - Exact failure/hit percentage (`d20` math);
-   - Which active buffs, items, and shadowed bonuses contribute to the current value.
+4. **Progressive Disclosure Only (Zero Combat-Sheet Clutter):** Never display red/orange/blue Bench-Pressing grades, arbitrary counts, or warning banners on the normal play sheet. Surface Bench-Pressing grades and Defense-Imbalance advice **only** inside the Level-Up Wizard, Character Builder, or an explicit opt-in Inspector drawer when the user asks to inspect their build. Expandable breakdown rows show exact CR-L medians, failure percentages, and shadowed bonuses only when clicked.
