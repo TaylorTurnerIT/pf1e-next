@@ -44,7 +44,8 @@ export class Concentration extends Registry {
    */
   static _defaultData = /** @type {const} */ ({
     damage: {
-      baseDC: "15[Base] + @sl[Spell Level] + @damage[Damage]",
+      // PF1e CRB p. 206 (RE-010 fix): Injury concentration DC is 10 + damage + SL (not 15 + SL + damage)
+      baseDC: "10[Base] + @sl[Spell Level] + @damage[Damage]",
     },
     spell: {},
     grappled: {},
