@@ -43,5 +43,6 @@ export * from "./apps/disbelief-tracker";
 export * from "./apps/metamagic-drawer";
 export * from "./apps/build-inspector";
 export * from "./apps/party-monitor";
+export * from "./apps/character-builder";
 export * from "./canvas/tactical-overlays";
 export * from "./foundry-bindings";

@@ -74,6 +74,18 @@ export default function syncStaticFiles() {
         await copyFile(f, f, { logger, outDir: config.build.outDir, verbosity: 1 });
       }
 
+      const overridesDir = "packs/next-overrides";
+      if (fs.existsSync(overridesDir)) {
+        for (const entry of await fs.promises.readdir(overridesDir)) {
+          if (!entry.endsWith(".json")) continue;
+          await copyFile(
+            path.join(overridesDir, entry),
+            path.join("next-overrides", entry),
+            { logger, outDir: config.build.outDir, verbosity: 0 },
+          );
+        }
+      }
+
       const t1 = performance.now();
       const t = Math.floor((t1 - t0) * 10) / 10;
       logger.info("Synced static files", pc.dim(`(in ${t} ms)`));

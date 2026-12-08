@@ -3809,6 +3809,1356 @@
 }
 
 
+/* === css/next/builder.css === */
+/**
+ * PF1e-Next Guided Character Builder & Archetype Diff Swapper (Phase 3-1).
+ *
+ * Harmonized with `css/next/tokens.css` variables across both dark and light
+ * Foundry v14 ApplicationV2 themes. Strictly scoped with `@scope` to prevent
+ * global style leakage; tabular numerals, hairline borders, and calm visual
+ * hierarchy inspired by Wrath of the Righteous and PF2e.
+ */
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-next-character-builder {
+    --pf1b-bg-canvas: var(--pf1n-bg-canvas, #12141a);
+    --pf1b-bg-surface: var(--pf1n-bg-surface, #181b23);
+    --pf1b-bg-elevated: var(--pf1n-bg-elevated, #20242f);
+    --pf1b-bg-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
+    --pf1b-bg-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
+    --pf1b-bg-active: var(--pf1n-bg-active, rgba(255, 255, 255, 0.14));
+
+    --pf1b-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
+    --pf1b-border-strong: var(--pf1n-border-strong, rgba(255, 255, 255, 0.17));
+
+    --pf1b-ink: var(--pf1n-ink, #f0eee8);
+    --pf1b-ink-muted: var(--pf1n-ink-muted, #9f9c93);
+    --pf1b-ink-faint: var(--pf1n-ink-faint, #706d65);
+
+    --pf1b-primary: var(--pf1n-crimson, #b84236);
+    --pf1b-primary-hover: var(--pf1n-crimson-hover, #cf5144);
+    --pf1b-primary-ink: var(--pf1n-crimson-ink, #ffffff);
+
+    --pf1b-accent: var(--pf1n-gold, #dca650);
+    --pf1b-accent-surface: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
+    --pf1b-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
+
+    --pf1b-green: var(--pf1n-green, #58cf79);
+    --pf1b-green-surface: var(--pf1n-green-surface, rgba(88, 207, 121, 0.15));
+    --pf1b-amber: var(--pf1n-amber, #eeb352);
+    --pf1b-amber-surface: var(--pf1n-amber-surface, rgba(238, 179, 82, 0.16));
+    --pf1b-red: var(--pf1n-red, #f0726b);
+    --pf1b-red-surface: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
+    --pf1b-blue: var(--pf1n-blue, #60aef8);
+    --pf1b-blue-surface: var(--pf1n-blue-surface, rgba(96, 174, 248, 0.16));
+    --pf1b-violet: var(--pf1n-violet, #b49cfa);
+    --pf1b-violet-surface: var(--pf1n-violet-surface, rgba(180, 156, 250, 0.18));
+
+    --pf1b-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1-next-character-builder {
+    --pf1b-bg-canvas: var(--pf1n-bg-canvas, #efe9dc);
+    --pf1b-bg-surface: var(--pf1n-bg-surface, #f7f4ec);
+    --pf1b-bg-elevated: var(--pf1n-bg-elevated, #fdfcf8);
+    --pf1b-bg-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
+    --pf1b-bg-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
+    --pf1b-bg-active: var(--pf1n-bg-active, rgba(38, 28, 16, 0.13));
+
+    --pf1b-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
+    --pf1b-border-strong: var(--pf1n-border-strong, rgba(38, 28, 16, 0.22));
+
+    --pf1b-ink: var(--pf1n-ink, #1e1b16);
+    --pf1b-ink-muted: var(--pf1n-ink-muted, #5c564a);
+    --pf1b-ink-faint: var(--pf1n-ink-faint, #847d70);
+
+    --pf1b-primary: var(--pf1n-crimson, #8c281e);
+    --pf1b-primary-hover: var(--pf1n-crimson-hover, #721f17);
+    --pf1b-primary-ink: var(--pf1n-crimson-ink, #ffffff);
+
+    --pf1b-accent: var(--pf1n-gold, #9a5b12);
+    --pf1b-accent-surface: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
+    --pf1b-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
+
+    --pf1b-green: var(--pf1n-green, #196e31);
+    --pf1b-green-surface: var(--pf1n-green-surface, rgba(25, 110, 49, 0.11));
+    --pf1b-amber: var(--pf1n-amber, #9b5508);
+    --pf1b-amber-surface: var(--pf1n-amber-surface, rgba(155, 85, 8, 0.12));
+    --pf1b-red: var(--pf1n-red, #a62323);
+    --pf1b-red-surface: var(--pf1n-red-surface, rgba(166, 35, 35, 0.11));
+    --pf1b-blue: var(--pf1n-blue, #1b5fa8);
+    --pf1b-blue-surface: var(--pf1n-blue-surface, rgba(27, 95, 168, 0.11));
+    --pf1b-violet: var(--pf1n-violet, #593ca8);
+    --pf1b-violet-surface: var(--pf1n-violet-surface, rgba(89, 60, 168, 0.11));
+
+    --pf1b-shadow: var(--pf1n-shadow-md, 0 10px 28px rgba(24, 18, 10, 0.16));
+  }
+}
+
+@scope (.pf1-next-character-builder) {
+  :scope {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: 36rem;
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    border-radius: var(--pf1n-radius-lg, 10px);
+    background: var(--pf1b-bg-surface, var(--pf1n-bg-surface));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    box-shadow: var(--pf1b-shadow, var(--pf1n-shadow-md));
+    font-family: var(--pf1n-font-sans, system-ui, sans-serif);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .pf1b-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pf1n-space-4, 1rem);
+    padding: var(--pf1n-space-3, 0.75rem) var(--pf1n-space-5, 1.25rem);
+    border-bottom: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-heading {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pf1b-title {
+    margin: 0;
+    border: 0;
+    font-family: var(--pf1n-font-display, Georgia, serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+
+  .pf1b-subtitle {
+    margin: 0.15rem 0 0;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.75rem;
+  }
+
+  .pf1b-sep {
+    margin: 0 0.35rem;
+    opacity: 0.65;
+  }
+
+  .pf1b-header-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--pf1n-space-2, 0.5rem);
+    flex: 0 0 auto;
+  }
+
+  .pf1b-segmented {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+  }
+
+  .pf1b-seg-btn {
+    min-height: 1.65rem;
+    padding: 0.15rem 0.65rem;
+    border: 0;
+    border-radius: var(--pf1n-radius-sm, 4px);
+    background: transparent;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--pf1n-transition-fast, 120ms ease), color var(--pf1n-transition-fast, 120ms ease);
+  }
+
+  .pf1b-seg-btn.is-active {
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+  }
+
+  .pf1b-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border: 0;
+    border-radius: var(--pf1n-radius-sm, 4px);
+    background: transparent;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    cursor: pointer;
+    transition: background-color var(--pf1n-transition-fast, 120ms ease), color var(--pf1n-transition-fast, 120ms ease);
+  }
+
+  .pf1b-close-btn:hover {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+  }
+
+  /* Guided 5-Step Rail */
+  .pf1b-step-rail {
+    border-bottom: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    background: var(--pf1b-bg-canvas, var(--pf1n-bg-canvas));
+    padding: var(--pf1n-space-2, 0.5rem) var(--pf1n-space-5, 1.25rem);
+  }
+
+  .pf1b-step-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--pf1n-space-2, 0.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pf1b-step-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-surface, var(--pf1n-bg-surface));
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color var(--pf1n-transition-fast, 120ms ease),
+      background-color var(--pf1n-transition-fast, 120ms ease),
+      color var(--pf1n-transition-fast, 120ms ease);
+  }
+
+  .pf1b-step-btn:hover {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+  }
+
+  .pf1b-step-btn.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    font-weight: 600;
+  }
+
+  .pf1b-step-btn.has-warning {
+    border-color: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  .pf1b-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: 0 0 auto;
+    border-radius: var(--pf1n-radius-pill, 999px);
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    font-size: 0.6875rem;
+    font-weight: 700;
+  }
+
+  .pf1b-step-btn.is-active .pf1b-step-num {
+    border-color: var(--pf1b-accent, var(--pf1n-gold));
+    background: var(--pf1b-accent, var(--pf1n-gold));
+    color: var(--pf1b-bg-canvas, #12141a);
+  }
+
+  .pf1b-step-btn.is-completed .pf1b-step-num {
+    border-color: var(--pf1b-green, var(--pf1n-green));
+    color: var(--pf1b-green, var(--pf1n-green));
+  }
+
+  .pf1b-step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Main Stage */
+  .pf1b-stage {
+    flex: 1 1 auto;
+    padding: var(--pf1n-space-5, 1.25rem);
+  }
+
+  .pf1b-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--pf1n-space-5, 1.25rem);
+    align-items: start;
+  }
+
+  .pf1b-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--pf1n-space-5, 1.25rem);
+    align-items: start;
+  }
+
+  .pf1b-advisor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.9fr);
+    gap: var(--pf1n-space-5, 1.25rem);
+    align-items: start;
+  }
+
+  .pf1b-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pf1n-space-3, 0.75rem);
+    min-width: 0;
+  }
+
+  .pf1b-section-heading {
+    margin: 0;
+    border: 0;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pf1b-sub-heading {
+    margin: 0 0 var(--pf1n-space-2, 0.5rem);
+    border: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--pf1b-ink, var(--pf1n-ink));
+  }
+
+  .pf1b-class-header,
+  .pf1b-diff-header,
+  .pf1b-advisor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pf1n-space-2, 0.5rem);
+    flex-wrap: wrap;
+  }
+
+  /* Form Inputs & Pills */
+  .pf1b-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf1b-label {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .pf1b-input,
+  .pf1b-select {
+    height: 2rem;
+    padding: 0 0.65rem;
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    border-radius: var(--pf1n-radius-sm, 4px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    font: inherit;
+    font-size: 0.8125rem;
+  }
+
+  .pf1b-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .pf1b-alignment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 4rem));
+    gap: 0.35rem;
+  }
+
+  .pf1b-pill,
+  .pf1b-spell-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 1.75rem;
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-pill, 999px);
+    background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--pf1n-transition-fast, 120ms ease),
+      border-color var(--pf1n-transition-fast, 120ms ease),
+      color var(--pf1n-transition-fast, 120ms ease);
+  }
+
+  .pf1b-pill:hover,
+  .pf1b-spell-pill:hover {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+  }
+
+  .pf1b-pill.is-active,
+  .pf1b-spell-pill.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    font-weight: 600;
+  }
+
+  /* Race & Class Cards */
+  .pf1b-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pf1n-space-2, 0.5rem);
+  }
+
+  .pf1b-choice-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color var(--pf1n-transition-fast, 120ms ease),
+      background-color var(--pf1n-transition-fast, 120ms ease);
+  }
+
+  .pf1b-choice-card:hover {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+  }
+
+  .pf1b-choice-card.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  }
+
+  .pf1b-choice-card-title {
+    font-weight: 600;
+  }
+
+  .pf1b-choice-card-meta,
+  .pf1b-choice-card-sub {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+  }
+
+  .pf1b-class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .pf1b-class-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-sm, 4px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .pf1b-class-chip.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+    font-weight: 600;
+  }
+
+  .pf1b-class-chip-hd {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+  }
+
+  /* Archetype Picker & Level 1–20 Diff Matrix */
+  .pf1b-arch-list,
+  .pf1b-timeline,
+  .pf1b-diff-entries,
+  .pf1b-conflict-list,
+  .pf1b-compact-list,
+  .pf1b-feat-list,
+  .pf1b-prereq-list,
+  .pf1b-band-list,
+  .pf1b-choiceset-list,
+  .pf1b-selected-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pf1b-arch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1b-arch-item {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-arch-item.is-active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
+  }
+
+  .pf1b-arch-item.is-conflict {
+    border-color: var(--pf1b-red, var(--pf1n-red));
+    background: var(--pf1b-red-surface, var(--pf1n-red-surface));
+  }
+
+  .pf1b-arch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pf1b-arch-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pf1b-arch-name {
+    font-weight: 600;
+  }
+
+  .pf1b-arch-source {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+  }
+
+  .pf1b-arch-conflict-note {
+    margin: 0.3rem 0 0;
+    color: var(--pf1b-red, var(--pf1n-red));
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .pf1b-arch-details {
+    margin-top: 0.35rem;
+  }
+
+  .pf1b-arch-details-summary {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.72rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pf1b-arch-diff-meta {
+    margin-top: 0.35rem;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.72rem;
+  }
+
+  .pf1b-arch-diff-meta p {
+    margin: 0.2rem 0;
+  }
+
+  .pf1b-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  .pf1b-legend-item.is-added {
+    color: var(--pf1b-green, var(--pf1n-green));
+  }
+
+  .pf1b-legend-item.is-altered {
+    color: var(--pf1b-amber, var(--pf1n-amber));
+  }
+
+  .pf1b-legend-item.is-replaced {
+    color: var(--pf1b-red, var(--pf1n-red));
+    text-decoration: line-through;
+  }
+
+  .pf1b-legend-item.is-conflict {
+    color: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  .pf1b-conflict-blocker,
+  .pf1b-imbalance-card {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--pf1b-red, var(--pf1n-red));
+    border-left: 3px solid var(--pf1b-red, var(--pf1n-red));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-red-surface, var(--pf1n-red-surface));
+  }
+
+  .pf1b-conflict-heading,
+  .pf1b-imbalance-title {
+    margin: 0 0 0.3rem;
+    border: 0;
+    color: var(--pf1b-red, var(--pf1n-red));
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pf1b-conflict-item,
+  .pf1b-imbalance-reason {
+    margin: 0.2rem 0 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .pf1b-imbalance-fix {
+    margin: 0.25rem 0 0;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.72rem;
+  }
+
+  .pf1b-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .pf1b-timeline-level {
+    display: grid;
+    grid-template-columns: 2.35rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: start;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+  }
+
+  .pf1b-timeline-level:not(.is-unlocked) {
+    opacity: 0.68;
+  }
+
+  .pf1b-level-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0.35rem;
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    border-radius: var(--pf1n-radius-sm, 4px);
+    background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    font-size: 0.6875rem;
+    font-weight: 700;
+  }
+
+  .pf1b-timeline-level.is-current .pf1b-level-badge {
+    border-color: var(--pf1b-accent, var(--pf1n-gold));
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+    color: var(--pf1b-accent, var(--pf1n-gold));
+  }
+
+  .pf1b-diff-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .pf1b-diff-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-left-width: 3px;
+    border-radius: var(--pf1n-radius-sm, 4px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-diff-row.is-added {
+    border-left-color: var(--pf1b-green, var(--pf1n-green));
+    background: var(--pf1b-green-surface, var(--pf1n-green-surface));
+  }
+
+  .pf1b-diff-row.is-altered {
+    border-left-color: var(--pf1b-amber, var(--pf1n-amber));
+    background: var(--pf1b-amber-surface, var(--pf1n-amber-surface));
+  }
+
+  .pf1b-diff-row.is-replaced {
+    border-left-color: var(--pf1b-red, var(--pf1n-red));
+    opacity: 0.72;
+  }
+
+  .pf1b-diff-row.is-replaced .pf1b-diff-name {
+    text-decoration: line-through;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+  }
+
+  .pf1b-diff-row.is-conflict {
+    border-color: var(--pf1b-red, var(--pf1n-red));
+    border-left-color: var(--pf1b-red, var(--pf1n-red));
+    background: var(--pf1b-red-surface, var(--pf1n-red-surface));
+  }
+
+  .pf1b-diff-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pf1b-diff-name {
+    font-weight: 600;
+  }
+
+  .pf1b-diff-detail {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.7rem;
+  }
+
+  .pf1b-diff-tag {
+    flex: 0 0 auto;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pf1b-diff-tag.is-base {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+  }
+
+  .pf1b-diff-tag.is-added {
+    color: var(--pf1b-green, var(--pf1n-green));
+  }
+
+  .pf1b-diff-tag.is-altered {
+    color: var(--pf1b-amber, var(--pf1n-amber));
+  }
+
+  .pf1b-diff-tag.is-replaced,
+  .pf1b-diff-tag.is-conflict {
+    color: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  /* Tables, Steppers & Skills */
+  .pf1b-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+  }
+
+  .pf1b-table th,
+  .pf1b-table td {
+    padding: 0.4rem 0.45rem;
+    border-bottom: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .pf1b-table thead th {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pf1b-table .is-num {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .pf1b-stepper,
+  .pf1b-inline-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .pf1b-step-adj {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    border-radius: var(--pf1n-radius-xs, 3px);
+    background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pf1b-step-adj:hover {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+  }
+
+  .pf1b-num-val,
+  .pf1b-stepper-val {
+    min-width: 1.6rem;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .pf1b-strong {
+    font-weight: 700;
+  }
+
+  .pf1b-accent-num {
+    color: var(--pf1b-accent, var(--pf1n-gold));
+    font-weight: 700;
+  }
+
+  .pf1b-muted {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+  }
+
+  .pf1b-ab-short {
+    display: inline-block;
+    min-width: 2.3rem;
+    font-weight: 700;
+  }
+
+  .pf1b-ab-name {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+  }
+
+  .pf1b-budget-pill {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    border-radius: var(--pf1n-radius-pill, 999px);
+    background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .pf1b-budget-pill.is-over {
+    border-color: var(--pf1b-red, var(--pf1n-red));
+    color: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  .pf1b-scroll-panel {
+    max-height: 24rem;
+    overflow-y: auto;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-md, 7px);
+  }
+
+  .pf1b-cs-dot {
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline-end: 0.35rem;
+    border-radius: 50%;
+    background: var(--pf1b-accent, var(--pf1n-gold));
+    vertical-align: middle;
+  }
+
+  /* Feat Browser, ChoiceSets & Bench-Pressing Advisor Rail */
+  .pf1b-selected-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .pf1b-selected-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.18rem 0.55rem;
+    border: 1px solid var(--pf1b-accent-border, var(--pf1n-gold-border));
+    border-radius: var(--pf1n-radius-pill, 999px);
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .pf1b-chip-remove {
+    border: 0;
+    background: transparent;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pf1b-choiceset-panel {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--pf1b-accent-border, var(--pf1n-gold-border));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-choiceset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1b-choiceset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pf1b-choiceset-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .pf1b-choiceset-label {
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  .pf1b-eitr-tag {
+    color: var(--pf1b-violet, var(--pf1n-violet));
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  .pf1b-browser-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1b-feat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: 28rem;
+    overflow-y: auto;
+  }
+
+  .pf1b-feat-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-feat-row.is-promoted {
+    border-color: var(--pf1b-green, var(--pf1n-green));
+  }
+
+  .pf1b-feat-row.is-downgraded {
+    border-color: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  .pf1b-feat-row.is-unavailable,
+  .pf1b-feat-row.is-eitr-removed {
+    opacity: 0.72;
+  }
+
+  .pf1b-feat-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pf1b-feat-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .pf1b-feat-name {
+    font-weight: 600;
+  }
+
+  .pf1b-feat-status {
+    font-size: 0.6875rem;
+    font-weight: 700;
+  }
+
+  .pf1b-feat-status.is-recommended {
+    color: var(--pf1b-green, var(--pf1n-green));
+  }
+
+  .pf1b-feat-status.is-available {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+  }
+
+  .pf1b-feat-status.is-unavailable {
+    color: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  .pf1b-feat-status.is-eitr-removed,
+  .pf1b-feat-status.is-eitr-consolidated {
+    color: var(--pf1b-violet, var(--pf1n-violet));
+  }
+
+  .pf1b-feat-advisory {
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  .pf1b-feat-advisory.is-imbalance {
+    color: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  .pf1b-feat-advisory.is-fix {
+    color: var(--pf1b-green, var(--pf1n-green));
+  }
+
+  .pf1b-feat-eitr {
+    margin: 0;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.72rem;
+  }
+
+  .pf1b-prereq-missing {
+    color: var(--pf1b-amber, var(--pf1n-amber));
+    font-size: 0.72rem;
+  }
+
+  /* Bench-Pressing Advisor Rail */
+  .pf1b-advisor-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pf1n-space-3, 0.75rem);
+    padding: var(--pf1n-space-3, 0.75rem);
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-balance-score {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--pf1b-accent, var(--pf1n-gold));
+  }
+
+  .pf1b-band-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf1b-band-row {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+  }
+
+  .pf1b-band-top {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .pf1b-band-name {
+    font-weight: 600;
+  }
+
+  .pf1b-band-val {
+    font-weight: 700;
+  }
+
+  .pf1b-band-sub {
+    margin: 0.15rem 0 0;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+  }
+
+  .pf1b-grade-dot {
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-end: 0.25rem;
+    border-radius: 50%;
+    vertical-align: middle;
+  }
+
+  .pf1b-grade-dot.is-red {
+    background: var(--pf1b-red, var(--pf1n-red));
+  }
+
+  .pf1b-grade-dot.is-orange {
+    background: var(--pf1b-amber, var(--pf1n-amber));
+  }
+
+  .pf1b-grade-dot.is-green {
+    background: var(--pf1b-green, var(--pf1n-green));
+  }
+
+  .pf1b-grade-dot.is-blue {
+    background: var(--pf1b-blue, var(--pf1n-blue));
+  }
+
+  .pf1b-band-grade.is-red,
+  .pf1b-bench-row.is-red .pf1b-grade-label {
+    color: var(--pf1b-red, var(--pf1n-red));
+    font-weight: 700;
+  }
+
+  .pf1b-band-grade.is-orange,
+  .pf1b-bench-row.is-orange .pf1b-grade-label {
+    color: var(--pf1b-amber, var(--pf1n-amber));
+    font-weight: 700;
+  }
+
+  .pf1b-band-grade.is-green,
+  .pf1b-bench-row.is-green .pf1b-grade-label {
+    color: var(--pf1b-green, var(--pf1n-green));
+    font-weight: 700;
+  }
+
+  .pf1b-band-grade.is-blue,
+  .pf1b-bench-row.is-blue .pf1b-grade-label {
+    color: var(--pf1b-blue, var(--pf1n-blue));
+    font-weight: 700;
+  }
+
+  .pf1b-exempt-note,
+  .pf1b-faq-note {
+    margin: 0;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.72rem;
+  }
+
+  /* Summary Step */
+  .pf1b-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: var(--pf1n-space-2, 0.5rem);
+    margin-bottom: var(--pf1n-space-4, 1rem);
+  }
+
+  .pf1b-stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    border-radius: var(--pf1n-radius-md, 7px);
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-stat-label {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .pf1b-stat-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .pf1b-tradition-line {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .pf1b-spell-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .pf1b-spell-lvl {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+  }
+
+  .pf1b-rel-label {
+    display: block;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.6875rem;
+    font-weight: 400;
+  }
+
+  /* Disclosures */
+  .pf1b-disclosure {
+    border-top: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    padding-top: 0.5rem;
+  }
+
+  .pf1b-disclosure-summary {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pf1b-compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.4rem;
+  }
+
+  .pf1b-compact-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .pf1b-item-meta {
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.7rem;
+  }
+
+  /* Buttons & Footer */
+  .pf1b-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.85rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--pf1b-border-strong, var(--pf1n-border-strong));
+    border-radius: var(--pf1n-radius-sm, 4px);
+    background: var(--pf1b-bg-subtle, var(--pf1n-bg-subtle));
+    color: var(--pf1b-ink, var(--pf1n-ink));
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--pf1n-transition-fast, 120ms ease),
+      border-color var(--pf1n-transition-fast, 120ms ease);
+  }
+
+  .pf1b-btn:hover:not(:disabled) {
+    background: var(--pf1b-bg-hover, var(--pf1n-bg-hover));
+  }
+
+  .pf1b-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .pf1b-btn--primary {
+    border-color: var(--pf1b-primary, var(--pf1n-crimson));
+    background: var(--pf1b-primary, var(--pf1n-crimson));
+    color: var(--pf1b-primary-ink, var(--pf1n-crimson-ink));
+  }
+
+  .pf1b-btn--primary:hover:not(:disabled) {
+    border-color: var(--pf1b-primary-hover, var(--pf1n-crimson-hover));
+    background: var(--pf1b-primary-hover, var(--pf1n-crimson-hover));
+  }
+
+  .pf1b-btn--active {
+    border-color: var(--pf1b-accent-border, var(--pf1n-gold-border));
+    background: var(--pf1b-accent-surface, var(--pf1n-gold-surface));
+  }
+
+  .pf1b-btn--subtle {
+    background: transparent;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+  }
+
+  .pf1b-btn:focus-visible,
+  .pf1b-step-btn:focus-visible,
+  .pf1b-pill:focus-visible,
+  .pf1b-choice-card:focus-visible,
+  .pf1b-class-chip:focus-visible,
+  .pf1b-seg-btn:focus-visible,
+  .pf1b-close-btn:focus-visible,
+  .pf1b-input:focus-visible,
+  .pf1b-select:focus-visible {
+    outline: 2px solid var(--pf1b-accent, var(--pf1n-gold));
+    outline-offset: 2px;
+  }
+
+  .pf1b-empty {
+    margin: 0.25rem 0;
+    color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
+    font-size: 0.75rem;
+  }
+
+  .pf1b-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pf1n-space-3, 0.75rem);
+    padding: var(--pf1n-space-3, 0.75rem) var(--pf1n-space-5, 1.25rem);
+    border-top: 1px solid var(--pf1b-border, var(--pf1n-border-subtle));
+    background: var(--pf1b-bg-elevated, var(--pf1n-bg-elevated));
+  }
+
+  .pf1b-provenance {
+    margin: 0;
+    color: var(--pf1b-ink-faint, var(--pf1n-ink-faint));
+    font-size: 0.6875rem;
+  }
+
+  .pf1b-footer-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pf1n-space-2, 0.5rem);
+  }
+
+  @container (max-width: 720px) {
+    .pf1b-step-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pf1b-two-col,
+    .pf1b-split-layout,
+    .pf1b-advisor-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pf1b-card-grid,
+    .pf1b-class-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1-next-character-builder * {
+    transition: none;
+  }
+}
+
+
 /* Showcase Frame & Foundry Sheet Chrome Shell (Strictly Minimal) */
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
@@ -4082,7 +5432,7 @@ body.pf1n-embedded {
   <main class="pf1n-stage">
 
     <header class="pf1n-showcase-nav">
-      <nav class="pf1n-nav-tabs" role="tablist"><button type="button" class="pf1n-nav-tab is-active" data-tab="01_play_sheet">Play Sheet & Popover</button><button type="button" class="pf1n-nav-tab" data-tab="02_chat_cards">Combat & Spell Chat Cards</button><button type="button" class="pf1n-nav-tab" data-tab="03_npc_compact">Compact NPC Sheet</button><button type="button" class="pf1n-nav-tab" data-tab="04_gm_cockpit">GM Cockpit & Tuner</button><button type="button" class="pf1n-nav-tab" data-tab="05_metamagic_and_inspector">Metamagic & Build Inspector</button><button type="button" class="pf1n-nav-tab" data-tab="06_creative_magic">Creative Magic & Illusions</button></nav>
+      <nav class="pf1n-nav-tabs" role="tablist"><button type="button" class="pf1n-nav-tab is-active" data-tab="01_play_sheet">Play Sheet & Popover</button><button type="button" class="pf1n-nav-tab" data-tab="02_chat_cards">Combat & Spell Chat Cards</button><button type="button" class="pf1n-nav-tab" data-tab="03_npc_compact">Compact NPC Sheet</button><button type="button" class="pf1n-nav-tab" data-tab="04_gm_cockpit">GM Cockpit & Tuner</button><button type="button" class="pf1n-nav-tab" data-tab="05_metamagic_and_inspector">Metamagic & Build Inspector</button><button type="button" class="pf1n-nav-tab" data-tab="06_creative_magic">Creative Magic & Illusions</button><button type="button" class="pf1n-nav-tab" data-tab="07_builder_archetypes">Builder: Archetype Diff</button><button type="button" class="pf1n-nav-tab" data-tab="08_builder_feats_advisor">Builder: Feats & Advisor</button></nav>
       <button type="button" class="pf1n-quiet-btn" id="pf1n-theme-toggle">Switch to Light Theme</button>
     </header>
     <section class="pf1n-panel" data-panel="01_play_sheet">
@@ -4927,6 +6277,324 @@ body.pf1n-embedded {
     </div>
   </div>
 </div>
+</section>
+<section class="pf1n-panel" data-panel="07_builder_archetypes" hidden>
+<section class="pf1-next-character-builder" role="dialog" aria-label="Character Builder — Lini of the Deep" data-step="class-archetypes" data-ruleset="paizo_1pp">
+  <header class="pf1b-header">
+    <div class="pf1b-heading">
+      <h2 class="pf1b-title">Lini of the Deep</h2>
+      <p class="pf1b-subtitle">
+        <span>Gnome</span><span class="pf1b-sep">·</span><span>Druid (Cave Druid) 5</span><span class="pf1b-sep">·</span><span>Level 5</span><span class="pf1b-sep">·</span><span>NG</span>
+      </p>
+    </div>
+    <div class="pf1b-header-controls">
+      <div class="pf1b-segmented" role="group" aria-label="Ruleset Variant">
+        <button type="button" class="pf1b-seg-btn is-active" aria-pressed="true">Paizo 1PP</button>
+        <button type="button" class="pf1b-seg-btn" aria-pressed="false">EitR 2021</button>
+      </div>
+      <button type="button" class="pf1b-close-btn" aria-label="Close">×</button>
+    </div>
+  </header>
+
+  <nav class="pf1b-step-rail" aria-label="Character Creation Steps">
+    <ol class="pf1b-step-list">
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">1</span><span class="pf1b-step-label">Identity &amp; Race</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-active" aria-current="step"><span class="pf1b-step-num">2</span><span class="pf1b-step-label">Class &amp; Archetypes</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">3</span><span class="pf1b-step-label">Abilities &amp; Skills</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">4</span><span class="pf1b-step-label">Feats &amp; Choices</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">5</span><span class="pf1b-step-label">Spells &amp; Summary</span></button></li>
+    </ol>
+  </nav>
+
+  <main class="pf1b-stage">
+    <section class="pf1b-panel" data-section="class-archetypes">
+      <div class="pf1b-split-layout">
+        <div class="pf1b-col">
+          <div class="pf1b-class-header">
+            <h3 class="pf1b-section-heading">Class &amp; Level</h3>
+            <div class="pf1b-stepper">
+              <button type="button" class="pf1b-step-adj" aria-label="Decrease level">−</button>
+              <span class="pf1b-stepper-val">Lv 5</span>
+              <button type="button" class="pf1b-step-adj" aria-label="Increase level">+</button>
+            </div>
+          </div>
+
+          <div class="pf1b-class-grid">
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Fighter</span><span class="pf1b-class-chip-hd">d10</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Paladin</span><span class="pf1b-class-chip-hd">d10</span></button>
+            <button type="button" class="pf1b-class-chip is-active" aria-pressed="true"><span class="pf1b-class-chip-name">Druid</span><span class="pf1b-class-chip-hd">d8</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Wizard</span><span class="pf1b-class-chip-hd">d6</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Alchemist</span><span class="pf1b-class-chip-hd">d8</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Inquisitor</span><span class="pf1b-class-chip-hd">d8</span></button>
+          </div>
+
+          <div class="pf1b-archetype-picker">
+            <h3 class="pf1b-section-heading">Druid Archetypes</h3>
+            <ul class="pf1b-arch-list" role="list">
+              <li class="pf1b-arch-item is-active">
+                <div class="pf1b-arch-row">
+                  <div class="pf1b-arch-main">
+                    <span class="pf1b-arch-name">Cave Druid</span>
+                    <span class="pf1b-arch-source">Advanced Player's Guide</span>
+                  </div>
+                  <button type="button" class="pf1b-btn pf1b-btn--active" aria-pressed="true">Remove</button>
+                </div>
+                <details class="pf1b-arch-details" open>
+                  <summary class="pf1b-arch-details-summary">Feature changes</summary>
+                  <div class="pf1b-arch-diff-meta">
+                    <p><strong>Replaces:</strong> Nature Sense, Woodland Stride, Trackless Step</p>
+                    <p><strong>Alters:</strong> Wild Shape (delayed from Lv 4 → Lv 6, adds Ooze shape)</p>
+                    <p><strong>Adds:</strong> Cavesense, Tunnelrunner, Lightfoot</p>
+                  </div>
+                </details>
+              </li>
+              <li class="pf1b-arch-item is-conflict">
+                <div class="pf1b-arch-row">
+                  <div class="pf1b-arch-main">
+                    <span class="pf1b-arch-name">Goliath Druid</span>
+                    <span class="pf1b-arch-source">Giant Hunter's Handbook</span>
+                  </div>
+                  <button type="button" class="pf1b-btn" aria-pressed="false">Apply</button>
+                </div>
+                <p class="pf1b-arch-conflict-note">Conflicts with Cave Druid (both alter Wild Shape)</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pf1b-col pf1b-diff-panel">
+          <div class="pf1b-diff-header">
+            <h3 class="pf1b-section-heading">Progression Diff (Levels 1–6)</h3>
+            <div class="pf1b-legend">
+              <span class="pf1b-legend-item is-added">Added</span>
+              <span class="pf1b-legend-item is-altered">Altered</span>
+              <span class="pf1b-legend-item is-replaced">Replaced</span>
+              <span class="pf1b-legend-item is-conflict">Conflict</span>
+            </div>
+          </div>
+
+          <ol class="pf1b-timeline" role="list">
+            <li class="pf1b-timeline-level is-unlocked">
+              <span class="pf1b-level-badge">L1</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-base"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Nature Bond</span><span class="pf1b-diff-detail">Animal Companion or Caves Domain</span></div><span class="pf1b-diff-tag is-base">Base</span></li>
+                <li class="pf1b-diff-row is-replaced"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Nature Sense</span><span class="pf1b-diff-detail">Replaced by Cave Druid</span></div><span class="pf1b-diff-tag is-replaced">Replaced</span></li>
+                <li class="pf1b-diff-row is-added"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Cavesense</span><span class="pf1b-diff-detail">+2 Knowledge (dungeoneering) &amp; Survival underground</span></div><span class="pf1b-diff-tag is-added">Added</span></li>
+              </ul>
+            </li>
+            <li class="pf1b-timeline-level is-unlocked">
+              <span class="pf1b-level-badge">L2</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-replaced"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Woodland Stride</span></div><span class="pf1b-diff-tag is-replaced">Replaced</span></li>
+                <li class="pf1b-diff-row is-added"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Tunnelrunner</span><span class="pf1b-diff-detail">Move through rubble and steep slopes at full speed</span></div><span class="pf1b-diff-tag is-added">Added</span></li>
+              </ul>
+            </li>
+            <li class="pf1b-timeline-level is-unlocked">
+              <span class="pf1b-level-badge">L4</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-replaced"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Wild Shape (Base Lv 4)</span><span class="pf1b-diff-detail">Delayed to Lv 6 by Cave Druid — blocks Natural Spell at Lv 5</span></div><span class="pf1b-diff-tag is-replaced">Delayed</span></li>
+                <li class="pf1b-diff-row is-added"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Resist Subterranean Corruption</span></div><span class="pf1b-diff-tag is-added">Added</span></li>
+              </ul>
+            </li>
+            <li class="pf1b-timeline-level">
+              <span class="pf1b-level-badge">L6</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-altered"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Wild Shape (Cave Druid)</span><span class="pf1b-diff-detail">Unlocks at Lv 6 · includes Ooze forms at Lv 10</span></div><span class="pf1b-diff-tag is-altered">Altered</span></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf1b-footer">
+    <p class="pf1b-provenance">Compiled from PF1e-Next Rule Index · original_book_verified: false</p>
+    <div class="pf1b-footer-actions">
+      <button type="button" class="pf1b-btn pf1b-btn--subtle">Back</button>
+      <button type="button" class="pf1b-btn pf1b-btn--primary">Next</button>
+    </div>
+  </footer>
+</section>
+</section>
+<section class="pf1n-panel" data-panel="08_builder_feats_advisor" hidden>
+<section class="pf1-next-character-builder" role="dialog" aria-label="Character Builder — Valeros" data-step="feats-choices" data-ruleset="eitr_2021">
+  <header class="pf1b-header">
+    <div class="pf1b-heading">
+      <h2 class="pf1b-title">Valeros</h2>
+      <p class="pf1b-subtitle">
+        <span>Human</span><span class="pf1b-sep">·</span><span>Fighter 12</span><span class="pf1b-sep">·</span><span>Level 12</span><span class="pf1b-sep">·</span><span>NG</span>
+      </p>
+    </div>
+    <div class="pf1b-header-controls">
+      <div class="pf1b-segmented" role="group" aria-label="Ruleset Variant">
+        <button type="button" class="pf1b-seg-btn" aria-pressed="false">Paizo 1PP</button>
+        <button type="button" class="pf1b-seg-btn is-active" aria-pressed="true">EitR 2021</button>
+      </div>
+      <button type="button" class="pf1b-close-btn" aria-label="Close">×</button>
+    </div>
+  </header>
+
+  <nav class="pf1b-step-rail" aria-label="Character Creation Steps">
+    <ol class="pf1b-step-list">
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">1</span><span class="pf1b-step-label">Identity &amp; Race</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">2</span><span class="pf1b-step-label">Class &amp; Archetypes</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">3</span><span class="pf1b-step-label">Abilities &amp; Skills</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-active has-warning" aria-current="step"><span class="pf1b-step-num">4</span><span class="pf1b-step-label">Feats &amp; Choices</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">5</span><span class="pf1b-step-label">Spells &amp; Summary</span></button></li>
+    </ol>
+  </nav>
+
+  <main class="pf1b-stage">
+    <section class="pf1b-panel" data-section="feats-choices">
+      <div class="pf1b-advisor-layout">
+        <div class="pf1b-col pf1b-feat-browser">
+          <div class="pf1b-class-header">
+            <h3 class="pf1b-section-heading">Feats &amp; Choices</h3>
+            <span class="pf1b-budget-pill">6 / 7 slots</span>
+          </div>
+
+          <section class="pf1b-choiceset-panel">
+            <h4 class="pf1b-sub-heading">Required Feat Choices</h4>
+            <ul class="pf1b-choiceset-list" role="list">
+              <li class="pf1b-choiceset-row">
+                <div class="pf1b-choiceset-info">
+                  <label class="pf1b-choiceset-label" for="pf1b-choice-wf">Weapon Focus — Fighter Weapon Group</label>
+                  <span class="pf1b-eitr-tag">EitR Fighter Weapon Group</span>
+                </div>
+                <select id="pf1b-choice-wf" class="pf1b-select">
+                  <option value="heavy-blades" selected>Heavy Blades</option>
+                  <option value="light-blades">Light Blades</option>
+                  <option value="bows">Bows</option>
+                </select>
+              </li>
+            </ul>
+          </section>
+
+          <div class="pf1b-browser-controls">
+            <input type="search" class="pf1b-input pf1b-search" placeholder="Search 2,938 compiled feats…" aria-label="Search feats" />
+            <div class="pf1b-pill-row">
+              <button type="button" class="pf1b-pill is-active" aria-pressed="true">Available</button>
+              <button type="button" class="pf1b-pill" aria-pressed="false">Recommended</button>
+              <button type="button" class="pf1b-pill" aria-pressed="false">Unavailable</button>
+            </div>
+          </div>
+
+          <ul class="pf1b-feat-list" role="list">
+            <li class="pf1b-feat-row is-recommended is-promoted">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Iron Will</span>
+                  <span class="pf1b-feat-status is-recommended">Recommended</span>
+                </div>
+                <p class="pf1b-feat-advisory is-fix">
+                  <strong>Closes Defense Hole</strong> — Lifts Will from +4 (RED) toward CR 12 target (+14 Green).
+                </p>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn">Pick</button></div>
+            </li>
+
+            <li class="pf1b-feat-row is-available is-downgraded">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Dodge</span>
+                  <span class="pf1b-feat-status is-available">Available</span>
+                </div>
+                <p class="pf1b-feat-advisory is-imbalance" role="alert">
+                  <strong>NOT RECOMMENDED (Defense Imbalance)</strong> — AC 39 is already BLUE while Will +4 is RED (fails 75% of CR 12 Will DC 20).
+                </p>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn">Pick</button></div>
+            </li>
+
+            <li class="pf1b-feat-row is-eitr-removed">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Power Attack</span>
+                  <span class="pf1b-feat-status is-eitr-removed">Free in EitR</span>
+                </div>
+                <p class="pf1b-feat-eitr">Replaced by universal Risky Strike combat option (unlocked at BAB +1).</p>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn" disabled>Pick</button></div>
+            </li>
+
+            <li class="pf1b-feat-row is-unavailable">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Natural Spell</span>
+                  <span class="pf1b-feat-status is-unavailable">Locked</span>
+                </div>
+                <ul class="pf1b-prereq-list" role="list">
+                  <li class="pf1b-prereq-missing">Missing: Wild Shape class feature</li>
+                  <li class="pf1b-prereq-missing">Missing: Wisdom 13 (current: 10)</li>
+                </ul>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn" disabled>Pick</button></div>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="pf1b-advisor-rail" aria-label="Role-Aware Bench-Pressing Advisor">
+          <div class="pf1b-advisor-header">
+            <h3 class="pf1b-section-heading">Build Balance (Melee Martial)</h3>
+            <span class="pf1b-balance-score">48/100</span>
+          </div>
+
+          <section class="pf1b-imbalance-card" role="alert">
+            <h4 class="pf1b-imbalance-title">NOT RECOMMENDED (Defense Imbalance)</h4>
+            <p class="pf1b-imbalance-reason">AC 39 is BLUE (+4 over CR 12 Blue) while Will +4 is RED (fails 75% vs DC 20).</p>
+            <p class="pf1b-imbalance-fix">Take Iron Will or upgrade Cloak of Resistance before adding more AC.</p>
+          </section>
+
+          <ul class="pf1b-band-list" role="list">
+            <li class="pf1b-band-row is-blue">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Armor Class</span>
+                <span class="pf1b-band-val">39</span>
+                <span class="pf1b-band-grade is-blue"><span class="pf1b-grade-dot is-blue"></span>Blue</span>
+              </div>
+              <p class="pf1b-band-sub">95% evade avg CR 12 · O 27 / G 31 / B 35</p>
+            </li>
+            <li class="pf1b-band-row is-green">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Fortitude</span>
+                <span class="pf1b-band-val">+15</span>
+                <span class="pf1b-band-grade is-green"><span class="pf1b-grade-dot is-green"></span>Green</span>
+              </div>
+              <p class="pf1b-band-sub">80% pass CR 12 DC 20 · O 10 / G 14 / B 18</p>
+            </li>
+            <li class="pf1b-band-row is-red">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Will</span>
+                <span class="pf1b-band-val">+4</span>
+                <span class="pf1b-band-grade is-red"><span class="pf1b-grade-dot is-red"></span>Red</span>
+              </div>
+              <p class="pf1b-band-sub">25% pass CR 12 DC 20 · O 10 / G 14 / B 18</p>
+            </li>
+            <li class="pf1b-band-row is-green">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Attack Bonus</span>
+                <span class="pf1b-band-val">+23</span>
+                <span class="pf1b-band-grade is-green"><span class="pf1b-grade-dot is-green"></span>Green</span>
+              </div>
+              <p class="pf1b-band-sub">85% hit CR 12 AC 27 · O 17 / G 21 / B 25</p>
+            </li>
+          </ul>
+
+          <p class="pf1b-exempt-note">Exempt for Melee Martial: Spell Save DC.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf1b-footer">
+    <p class="pf1b-provenance">Calibrated against 3,658 Bestiary creatures · original_book_verified: false</p>
+    <div class="pf1b-footer-actions">
+      <button type="button" class="pf1b-btn pf1b-btn--subtle">Back</button>
+      <button type="button" class="pf1b-btn pf1b-btn--primary">Next</button>
+    </div>
+  </footer>
+</section>
 </section>
   
   </main>

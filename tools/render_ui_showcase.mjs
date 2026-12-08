@@ -1160,6 +1160,326 @@ const SCREEN_CREATIVE_MAGIC = `
 </div>
 `;
 
+const SCREEN_BUILDER_ARCHETYPES = `
+<section class="pf1-next-character-builder" role="dialog" aria-label="Character Builder — Lini of the Deep" data-step="class-archetypes" data-ruleset="paizo_1pp">
+  <header class="pf1b-header">
+    <div class="pf1b-heading">
+      <h2 class="pf1b-title">Lini of the Deep</h2>
+      <p class="pf1b-subtitle">
+        <span>Gnome</span><span class="pf1b-sep">·</span><span>Druid (Cave Druid) 5</span><span class="pf1b-sep">·</span><span>Level 5</span><span class="pf1b-sep">·</span><span>NG</span>
+      </p>
+    </div>
+    <div class="pf1b-header-controls">
+      <div class="pf1b-segmented" role="group" aria-label="Ruleset Variant">
+        <button type="button" class="pf1b-seg-btn is-active" aria-pressed="true">Paizo 1PP</button>
+        <button type="button" class="pf1b-seg-btn" aria-pressed="false">EitR 2021</button>
+      </div>
+      <button type="button" class="pf1b-close-btn" aria-label="Close">×</button>
+    </div>
+  </header>
+
+  <nav class="pf1b-step-rail" aria-label="Character Creation Steps">
+    <ol class="pf1b-step-list">
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">1</span><span class="pf1b-step-label">Identity &amp; Race</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-active" aria-current="step"><span class="pf1b-step-num">2</span><span class="pf1b-step-label">Class &amp; Archetypes</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">3</span><span class="pf1b-step-label">Abilities &amp; Skills</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">4</span><span class="pf1b-step-label">Feats &amp; Choices</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">5</span><span class="pf1b-step-label">Spells &amp; Summary</span></button></li>
+    </ol>
+  </nav>
+
+  <main class="pf1b-stage">
+    <section class="pf1b-panel" data-section="class-archetypes">
+      <div class="pf1b-split-layout">
+        <div class="pf1b-col">
+          <div class="pf1b-class-header">
+            <h3 class="pf1b-section-heading">Class &amp; Level</h3>
+            <div class="pf1b-stepper">
+              <button type="button" class="pf1b-step-adj" aria-label="Decrease level">−</button>
+              <span class="pf1b-stepper-val">Lv 5</span>
+              <button type="button" class="pf1b-step-adj" aria-label="Increase level">+</button>
+            </div>
+          </div>
+
+          <div class="pf1b-class-grid">
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Fighter</span><span class="pf1b-class-chip-hd">d10</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Paladin</span><span class="pf1b-class-chip-hd">d10</span></button>
+            <button type="button" class="pf1b-class-chip is-active" aria-pressed="true"><span class="pf1b-class-chip-name">Druid</span><span class="pf1b-class-chip-hd">d8</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Wizard</span><span class="pf1b-class-chip-hd">d6</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Alchemist</span><span class="pf1b-class-chip-hd">d8</span></button>
+            <button type="button" class="pf1b-class-chip"><span class="pf1b-class-chip-name">Inquisitor</span><span class="pf1b-class-chip-hd">d8</span></button>
+          </div>
+
+          <div class="pf1b-archetype-picker">
+            <h3 class="pf1b-section-heading">Druid Archetypes</h3>
+            <ul class="pf1b-arch-list" role="list">
+              <li class="pf1b-arch-item is-active">
+                <div class="pf1b-arch-row">
+                  <div class="pf1b-arch-main">
+                    <span class="pf1b-arch-name">Cave Druid</span>
+                    <span class="pf1b-arch-source">Advanced Player's Guide</span>
+                  </div>
+                  <button type="button" class="pf1b-btn pf1b-btn--active" aria-pressed="true">Remove</button>
+                </div>
+                <details class="pf1b-arch-details" open>
+                  <summary class="pf1b-arch-details-summary">Feature changes</summary>
+                  <div class="pf1b-arch-diff-meta">
+                    <p><strong>Replaces:</strong> Nature Sense, Woodland Stride, Trackless Step</p>
+                    <p><strong>Alters:</strong> Wild Shape (delayed from Lv 4 → Lv 6, adds Ooze shape)</p>
+                    <p><strong>Adds:</strong> Cavesense, Tunnelrunner, Lightfoot</p>
+                  </div>
+                </details>
+              </li>
+              <li class="pf1b-arch-item is-conflict">
+                <div class="pf1b-arch-row">
+                  <div class="pf1b-arch-main">
+                    <span class="pf1b-arch-name">Goliath Druid</span>
+                    <span class="pf1b-arch-source">Giant Hunter's Handbook</span>
+                  </div>
+                  <button type="button" class="pf1b-btn" aria-pressed="false">Apply</button>
+                </div>
+                <p class="pf1b-arch-conflict-note">Conflicts with Cave Druid (both alter Wild Shape)</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pf1b-col pf1b-diff-panel">
+          <div class="pf1b-diff-header">
+            <h3 class="pf1b-section-heading">Progression Diff (Levels 1–6)</h3>
+            <div class="pf1b-legend">
+              <span class="pf1b-legend-item is-added">Added</span>
+              <span class="pf1b-legend-item is-altered">Altered</span>
+              <span class="pf1b-legend-item is-replaced">Replaced</span>
+              <span class="pf1b-legend-item is-conflict">Conflict</span>
+            </div>
+          </div>
+
+          <ol class="pf1b-timeline" role="list">
+            <li class="pf1b-timeline-level is-unlocked">
+              <span class="pf1b-level-badge">L1</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-base"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Nature Bond</span><span class="pf1b-diff-detail">Animal Companion or Caves Domain</span></div><span class="pf1b-diff-tag is-base">Base</span></li>
+                <li class="pf1b-diff-row is-replaced"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Nature Sense</span><span class="pf1b-diff-detail">Replaced by Cave Druid</span></div><span class="pf1b-diff-tag is-replaced">Replaced</span></li>
+                <li class="pf1b-diff-row is-added"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Cavesense</span><span class="pf1b-diff-detail">+2 Knowledge (dungeoneering) &amp; Survival underground</span></div><span class="pf1b-diff-tag is-added">Added</span></li>
+              </ul>
+            </li>
+            <li class="pf1b-timeline-level is-unlocked">
+              <span class="pf1b-level-badge">L2</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-replaced"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Woodland Stride</span></div><span class="pf1b-diff-tag is-replaced">Replaced</span></li>
+                <li class="pf1b-diff-row is-added"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Tunnelrunner</span><span class="pf1b-diff-detail">Move through rubble and steep slopes at full speed</span></div><span class="pf1b-diff-tag is-added">Added</span></li>
+              </ul>
+            </li>
+            <li class="pf1b-timeline-level is-unlocked">
+              <span class="pf1b-level-badge">L4</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-replaced"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Wild Shape (Base Lv 4)</span><span class="pf1b-diff-detail">Delayed to Lv 6 by Cave Druid — blocks Natural Spell at Lv 5</span></div><span class="pf1b-diff-tag is-replaced">Delayed</span></li>
+                <li class="pf1b-diff-row is-added"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Resist Subterranean Corruption</span></div><span class="pf1b-diff-tag is-added">Added</span></li>
+              </ul>
+            </li>
+            <li class="pf1b-timeline-level">
+              <span class="pf1b-level-badge">L6</span>
+              <ul class="pf1b-diff-entries" role="list">
+                <li class="pf1b-diff-row is-altered"><div class="pf1b-diff-main"><span class="pf1b-diff-name">Wild Shape (Cave Druid)</span><span class="pf1b-diff-detail">Unlocks at Lv 6 · includes Ooze forms at Lv 10</span></div><span class="pf1b-diff-tag is-altered">Altered</span></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf1b-footer">
+    <p class="pf1b-provenance">Compiled from PF1e-Next Rule Index · original_book_verified: false</p>
+    <div class="pf1b-footer-actions">
+      <button type="button" class="pf1b-btn pf1b-btn--subtle">Back</button>
+      <button type="button" class="pf1b-btn pf1b-btn--primary">Next</button>
+    </div>
+  </footer>
+</section>
+`;
+
+const SCREEN_BUILDER_FEATS_ADVISOR = `
+<section class="pf1-next-character-builder" role="dialog" aria-label="Character Builder — Valeros" data-step="feats-choices" data-ruleset="eitr_2021">
+  <header class="pf1b-header">
+    <div class="pf1b-heading">
+      <h2 class="pf1b-title">Valeros</h2>
+      <p class="pf1b-subtitle">
+        <span>Human</span><span class="pf1b-sep">·</span><span>Fighter 12</span><span class="pf1b-sep">·</span><span>Level 12</span><span class="pf1b-sep">·</span><span>NG</span>
+      </p>
+    </div>
+    <div class="pf1b-header-controls">
+      <div class="pf1b-segmented" role="group" aria-label="Ruleset Variant">
+        <button type="button" class="pf1b-seg-btn" aria-pressed="false">Paizo 1PP</button>
+        <button type="button" class="pf1b-seg-btn is-active" aria-pressed="true">EitR 2021</button>
+      </div>
+      <button type="button" class="pf1b-close-btn" aria-label="Close">×</button>
+    </div>
+  </header>
+
+  <nav class="pf1b-step-rail" aria-label="Character Creation Steps">
+    <ol class="pf1b-step-list">
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">1</span><span class="pf1b-step-label">Identity &amp; Race</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">2</span><span class="pf1b-step-label">Class &amp; Archetypes</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-completed"><span class="pf1b-step-num">3</span><span class="pf1b-step-label">Abilities &amp; Skills</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn is-active has-warning" aria-current="step"><span class="pf1b-step-num">4</span><span class="pf1b-step-label">Feats &amp; Choices</span></button></li>
+      <li class="pf1b-step-item"><button type="button" class="pf1b-step-btn"><span class="pf1b-step-num">5</span><span class="pf1b-step-label">Spells &amp; Summary</span></button></li>
+    </ol>
+  </nav>
+
+  <main class="pf1b-stage">
+    <section class="pf1b-panel" data-section="feats-choices">
+      <div class="pf1b-advisor-layout">
+        <div class="pf1b-col pf1b-feat-browser">
+          <div class="pf1b-class-header">
+            <h3 class="pf1b-section-heading">Feats &amp; Choices</h3>
+            <span class="pf1b-budget-pill">6 / 7 slots</span>
+          </div>
+
+          <section class="pf1b-choiceset-panel">
+            <h4 class="pf1b-sub-heading">Required Feat Choices</h4>
+            <ul class="pf1b-choiceset-list" role="list">
+              <li class="pf1b-choiceset-row">
+                <div class="pf1b-choiceset-info">
+                  <label class="pf1b-choiceset-label" for="pf1b-choice-wf">Weapon Focus — Fighter Weapon Group</label>
+                  <span class="pf1b-eitr-tag">EitR Fighter Weapon Group</span>
+                </div>
+                <select id="pf1b-choice-wf" class="pf1b-select">
+                  <option value="heavy-blades" selected>Heavy Blades</option>
+                  <option value="light-blades">Light Blades</option>
+                  <option value="bows">Bows</option>
+                </select>
+              </li>
+            </ul>
+          </section>
+
+          <div class="pf1b-browser-controls">
+            <input type="search" class="pf1b-input pf1b-search" placeholder="Search 2,938 compiled feats…" aria-label="Search feats" />
+            <div class="pf1b-pill-row">
+              <button type="button" class="pf1b-pill is-active" aria-pressed="true">Available</button>
+              <button type="button" class="pf1b-pill" aria-pressed="false">Recommended</button>
+              <button type="button" class="pf1b-pill" aria-pressed="false">Unavailable</button>
+            </div>
+          </div>
+
+          <ul class="pf1b-feat-list" role="list">
+            <li class="pf1b-feat-row is-recommended is-promoted">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Iron Will</span>
+                  <span class="pf1b-feat-status is-recommended">Recommended</span>
+                </div>
+                <p class="pf1b-feat-advisory is-fix">
+                  <strong>Closes Defense Hole</strong> — Lifts Will from +4 (RED) toward CR 12 target (+14 Green).
+                </p>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn">Pick</button></div>
+            </li>
+
+            <li class="pf1b-feat-row is-available is-downgraded">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Dodge</span>
+                  <span class="pf1b-feat-status is-available">Available</span>
+                </div>
+                <p class="pf1b-feat-advisory is-imbalance" role="alert">
+                  <strong>NOT RECOMMENDED (Defense Imbalance)</strong> — AC 39 is already BLUE while Will +4 is RED (fails 75% of CR 12 Will DC 20).
+                </p>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn">Pick</button></div>
+            </li>
+
+            <li class="pf1b-feat-row is-eitr-removed">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Power Attack</span>
+                  <span class="pf1b-feat-status is-eitr-removed">Free in EitR</span>
+                </div>
+                <p class="pf1b-feat-eitr">Replaced by universal Risky Strike combat option (unlocked at BAB +1).</p>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn" disabled>Pick</button></div>
+            </li>
+
+            <li class="pf1b-feat-row is-unavailable">
+              <div class="pf1b-feat-main">
+                <div class="pf1b-feat-title-row">
+                  <span class="pf1b-feat-name">Natural Spell</span>
+                  <span class="pf1b-feat-status is-unavailable">Locked</span>
+                </div>
+                <ul class="pf1b-prereq-list" role="list">
+                  <li class="pf1b-prereq-missing">Missing: Wild Shape class feature</li>
+                  <li class="pf1b-prereq-missing">Missing: Wisdom 13 (current: 10)</li>
+                </ul>
+              </div>
+              <div class="pf1b-feat-action"><button type="button" class="pf1b-btn" disabled>Pick</button></div>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="pf1b-advisor-rail" aria-label="Role-Aware Bench-Pressing Advisor">
+          <div class="pf1b-advisor-header">
+            <h3 class="pf1b-section-heading">Build Balance (Melee Martial)</h3>
+            <span class="pf1b-balance-score">48/100</span>
+          </div>
+
+          <section class="pf1b-imbalance-card" role="alert">
+            <h4 class="pf1b-imbalance-title">NOT RECOMMENDED (Defense Imbalance)</h4>
+            <p class="pf1b-imbalance-reason">AC 39 is BLUE (+4 over CR 12 Blue) while Will +4 is RED (fails 75% vs DC 20).</p>
+            <p class="pf1b-imbalance-fix">Take Iron Will or upgrade Cloak of Resistance before adding more AC.</p>
+          </section>
+
+          <ul class="pf1b-band-list" role="list">
+            <li class="pf1b-band-row is-blue">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Armor Class</span>
+                <span class="pf1b-band-val">39</span>
+                <span class="pf1b-band-grade is-blue"><span class="pf1b-grade-dot is-blue"></span>Blue</span>
+              </div>
+              <p class="pf1b-band-sub">95% evade avg CR 12 · O 27 / G 31 / B 35</p>
+            </li>
+            <li class="pf1b-band-row is-green">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Fortitude</span>
+                <span class="pf1b-band-val">+15</span>
+                <span class="pf1b-band-grade is-green"><span class="pf1b-grade-dot is-green"></span>Green</span>
+              </div>
+              <p class="pf1b-band-sub">80% pass CR 12 DC 20 · O 10 / G 14 / B 18</p>
+            </li>
+            <li class="pf1b-band-row is-red">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Will</span>
+                <span class="pf1b-band-val">+4</span>
+                <span class="pf1b-band-grade is-red"><span class="pf1b-grade-dot is-red"></span>Red</span>
+              </div>
+              <p class="pf1b-band-sub">25% pass CR 12 DC 20 · O 10 / G 14 / B 18</p>
+            </li>
+            <li class="pf1b-band-row is-green">
+              <div class="pf1b-band-top">
+                <span class="pf1b-band-name">Attack Bonus</span>
+                <span class="pf1b-band-val">+23</span>
+                <span class="pf1b-band-grade is-green"><span class="pf1b-grade-dot is-green"></span>Green</span>
+              </div>
+              <p class="pf1b-band-sub">85% hit CR 12 AC 27 · O 17 / G 21 / B 25</p>
+            </li>
+          </ul>
+
+          <p class="pf1b-exempt-note">Exempt for Melee Martial: Spell Save DC.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pf1b-footer">
+    <p class="pf1b-provenance">Calibrated against 3,658 Bestiary creatures · original_book_verified: false</p>
+    <div class="pf1b-footer-actions">
+      <button type="button" class="pf1b-btn pf1b-btn--subtle">Back</button>
+      <button type="button" class="pf1b-btn pf1b-btn--primary">Next</button>
+    </div>
+  </footer>
+</section>
+`;
+
 function renderPage({ title, bodyHtml, theme = "dark", embedded = false, extraScript = "" }) {
   const nextCss = loadBundledNextCss();
   const themeClass = theme === "light" ? "theme-light" : "theme-dark";
@@ -1195,6 +1515,8 @@ export function generateShowcases() {
     { id: "04_gm_cockpit", label: "GM Cockpit & Tuner", html: SCREEN_GM_COCKPIT },
     { id: "05_metamagic_and_inspector", label: "Metamagic & Build Inspector", html: SCREEN_METAMAGIC_INSPECTOR },
     { id: "06_creative_magic", label: "Creative Magic & Illusions", html: SCREEN_CREATIVE_MAGIC },
+    { id: "07_builder_archetypes", label: "Builder: Archetype Diff", html: SCREEN_BUILDER_ARCHETYPES },
+    { id: "08_builder_feats_advisor", label: "Builder: Feats & Advisor", html: SCREEN_BUILDER_FEATS_ADVISOR },
   ];
 
   // Write individual standalone dark & light previews for pixel inspection

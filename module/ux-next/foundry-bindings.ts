@@ -23,6 +23,7 @@ import { DISBELIEF_TRACKER_TEMPLATE } from "./apps/disbelief-tracker";
 import { METAMAGIC_DRAWER_TEMPLATE } from "./apps/metamagic-drawer";
 import { BUILD_INSPECTOR_TEMPLATE } from "./apps/build-inspector";
 import { PARTY_MONITOR_TEMPLATE } from "./apps/party-monitor";
+import { CHARACTER_BUILDER_TEMPLATE } from "./apps/character-builder";
 
 export const PF1_NEXT_TEMPLATE_PATHS = Object.freeze([
   STRIKES_NEXT_TEMPLATE,
@@ -33,7 +34,7 @@ export const PF1_NEXT_TEMPLATE_PATHS = Object.freeze([
   METAMAGIC_DRAWER_TEMPLATE,
   BUILD_INSPECTOR_TEMPLATE,
   PARTY_MONITOR_TEMPLATE,
-  "systems/pf1-next/templates/ux-next/character-builder.hbs",
+  CHARACTER_BUILDER_TEMPLATE,
   "systems/pf1-next/templates/chat/attack-next-card.hbs",
   "systems/pf1-next/templates/chat/spell-next-card.hbs",
 ] as const);

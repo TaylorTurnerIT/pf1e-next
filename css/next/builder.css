@@ -1004,11 +1004,11 @@
     color: var(--pf1b-ink-muted, var(--pf1n-ink-muted));
   }
 
-  .pf1b-feat-status.is-unavailable,
-  .pf1b-feat-status.is-eitr-removed {
+  .pf1b-feat-status.is-unavailable {
     color: var(--pf1b-red, var(--pf1n-red));
   }
 
+  .pf1b-feat-status.is-eitr-removed,
   .pf1b-feat-status.is-eitr-consolidated {
     color: var(--pf1b-violet, var(--pf1n-violet));
   }
