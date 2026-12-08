@@ -97,6 +97,8 @@ export {
   type StatblockLibraryEntryInput,
 } from "./pf1-importer";
 
+export * from "./roguelike-bridge";
+
 /**
  * Documented upstream compatibility seams deferred past Wave 0A to keep
  * upstream merge churn near zero until Foundry runtime cutover.

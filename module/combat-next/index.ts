@@ -79,3 +79,9 @@ export {
   type SpellChatCardViewModel,
   buildSpellChatCardViewModel,
 } from "./spell-resolver";
+export * from "./conditions-next";
+export * from "./buff-clock-manager";
+export * from "./polymorph-manager";
+export * from "./aura-manager";
+export * from "./figment-manager";
+export * from "./encounter-tuner";
