@@ -875,6 +875,81 @@ export function registerSystemSettings() {
     config: false,
   });
 
+  // PF1E-NEXT
+
+  /**
+   * Active ruleset variant (strict Paizo 1PP RAW default vs optional EitR 2021)
+   */
+  game.settings.register("pf1", "rulesetVariant", {
+    name: "PF1.SETTINGS.Next.RulesetVariant.Label",
+    hint: "PF1.SETTINGS.Next.RulesetVariant.Hint",
+    scope: "world",
+    type: new fields.StringField({
+      initial: "paizo_1pp",
+      required: true,
+      blank: false,
+      choices: {
+        paizo_1pp: "PF1.SETTINGS.Next.RulesetVariant.Paizo1PP",
+        eitr_2021: "PF1.SETTINGS.Next.RulesetVariant.EitR2021",
+      },
+    }),
+    config: true,
+    onChange: (value) => {
+      pf1.settings.rulesetVariant = value;
+      pf1.utils.refreshActors();
+    },
+  });
+
+  /**
+   * Visibility of NPC DCs and AC on combat cards
+   */
+  game.settings.register("pf1", "showNpcDcAndAc", {
+    name: "PF1.SETTINGS.Next.ShowNpcDcAndAc.Label",
+    hint: "PF1.SETTINGS.Next.ShowNpcDcAndAc.Hint",
+    scope: "world",
+    type: new fields.StringField({
+      initial: "gm-only",
+      required: true,
+      blank: false,
+      choices: {
+        "gm-only": "PF1.SETTINGS.Next.ShowNpcDcAndAc.GmOnly",
+        always: "PF1.SETTINGS.Next.ShowNpcDcAndAc.Always",
+      },
+    }),
+    config: true,
+    onChange: (value) => {
+      pf1.settings.showNpcDcAndAc = value;
+    },
+  });
+
+  /**
+   * Automatically apply resolved damage from combat cards
+   */
+  game.settings.register("pf1", "autoApplyDamage", {
+    name: "PF1.SETTINGS.Next.AutoApplyDamage.Label",
+    hint: "PF1.SETTINGS.Next.AutoApplyDamage.Hint",
+    scope: "world",
+    type: new fields.BooleanField({ initial: false }),
+    config: true,
+    onChange: (value) => {
+      pf1.settings.autoApplyDamage = value;
+    },
+  });
+
+  /**
+   * Opt-in canvas tactical overlays (AoO, flanking, cover, reach)
+   */
+  game.settings.register("pf1", "tacticalOverlaysEnabled", {
+    name: "PF1.SETTINGS.Next.TacticalOverlays.Label",
+    hint: "PF1.SETTINGS.Next.TacticalOverlays.Hint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: false }),
+    config: true,
+    onChange: (value) => {
+      pf1.settings.tacticalOverlaysEnabled = value;
+    },
+  });
+
   // Define setting cache
   Object.defineProperty(pf1, "settings", {
     value: {
@@ -898,6 +973,14 @@ export function registerSystemSettings() {
       hideConditions: game.settings.get("pf1", "hideTokenConditions"),
       // Elephant in the Room
       eitr: game.settings.get("pf1", "eitr"),
+      // PF1e-Next ruleset variant
+      rulesetVariant: game.settings.get("pf1", "rulesetVariant"),
+      // PF1e-Next NPC DC & AC visibility
+      showNpcDcAndAc: game.settings.get("pf1", "showNpcDcAndAc"),
+      // PF1e-Next auto-apply damage
+      autoApplyDamage: game.settings.get("pf1", "autoApplyDamage"),
+      // PF1e-Next opt-in canvas tactical overlays
+      tacticalOverlaysEnabled: game.settings.get("pf1", "tacticalOverlaysEnabled"),
     },
     enumerable: false,
     writable: false,
