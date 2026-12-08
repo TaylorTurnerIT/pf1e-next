@@ -1,0 +1,156 @@
+<section class="pf1-next-strikes" data-part="strikes">
+  {{#if hasStrikes}}
+    <ol class="pf1-next-strikes-list" role="list">
+      {{#each strikes}}
+        <li class="pf1-next-strike-row{{#if isInspected}} is-inspected{{/if}}" data-strike-id="{{id}}" data-item-id="{{sourceItemId}}" data-category="{{category}}">
+          <div class="pf1-next-strike-main">
+            <div class="pf1-next-strike-identity">
+              {{#if img}}
+                <img class="pf1-next-strike-icon" src="{{img}}" alt="" loading="lazy">
+              {{/if}}
+              <button type="button" class="pf1-next-strike-name" data-action="inspect-strike" data-strike-id="{{id}}" aria-expanded="{{#if isInspected}}true{{else}}false{{/if}}">
+                <span class="pf1-next-strike-label">{{label}}</span>
+              </button>
+            </div>
+
+            <div class="pf1-next-strike-actions">
+              <div class="pf1-next-strike-chips" role="group" aria-label="{{label}} attacks">
+                {{#each chips}}
+                  <button type="button" class="pf1-next-chip pf1-next-chip--{{kind}}" data-action="roll-strike-attack" data-strike-id="{{../id}}" data-attack-index="{{index}}" aria-label="{{ariaLabel}}">
+                    <span class="pf1-next-chip-bonus">{{label}}</span>{{#if suffix}}<span class="pf1-next-chip-suffix">{{suffix}}</span>{{/if}}
+                  </button>
+                {{/each}}
+                {{#if showFullAttackButton}}
+                  <button type="button" class="pf1-next-chip pf1-next-chip--full" data-action="roll-strike-full" data-strike-id="{{id}}" aria-label="Full attack with {{label}}">
+                    Full
+                  </button>
+                {{/if}}
+              </div>
+
+              {{#if hasDamage}}
+                <button type="button" class="pf1-next-damage-btn" data-action="roll-strike-damage" data-strike-id="{{id}}" aria-label="Roll damage for {{label}}: {{damageSummary}}">
+                  {{damageSummary}}
+                </button>
+              {{/if}}
+            </div>
+
+            <div class="pf1-next-strike-controls">
+              {{#if showGripControl}}
+                <div class="pf1-next-grip-group" role="group" aria-label="{{label}} grip">
+                  {{#each gripButtons}}
+                    <button type="button" class="pf1-next-grip-btn{{#if active}} is-active{{/if}}" data-action="set-strike-grip" data-strike-id="{{../id}}" data-item-id="{{../sourceItemId}}" data-grip="{{value}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+                      {{label}}
+                    </button>
+                  {{/each}}
+                </div>
+              {{/if}}
+
+              {{#if showAmmoControl}}
+                <button type="button" class="pf1-next-ammo-btn{{#if ammoOutOfStock}} is-empty{{/if}}" data-action="reload-strike-ammo" data-strike-id="{{id}}" data-item-id="{{sourceItemId}}" aria-label="{{label}} ammunition: {{ammoLabel}}">
+                  {{ammoLabel}}
+                </button>
+              {{/if}}
+
+              <button type="button" class="pf1-next-inspect-toggle" data-action="inspect-strike" data-strike-id="{{id}}" aria-expanded="{{#if isInspected}}true{{else}}false{{/if}}" aria-label="Inspect {{label}}">
+                <span class="pf1-next-chevron" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          {{#if isInspected}}
+            {{#if inspect}}
+              <div class="pf1-next-strike-drawer" data-strike-drawer="{{id}}">
+                <div class="pf1-next-drawer-meta">
+                  <span class="pf1-next-drawer-meta-item">Crit {{inspect.critSummary}}</span>
+                  {{#if inspect.critConfirmLabel}}
+                    <span class="pf1-next-drawer-meta-item">{{inspect.critConfirmLabel}}</span>
+                  {{/if}}
+                  {{#if inspect.reachOrRangeLabel}}
+                    <span class="pf1-next-drawer-meta-item">{{inspect.reachOrRangeLabel}}</span>
+                  {{/if}}
+                </div>
+
+                {{#if inspect.hasStatusNotes}}
+                  <ul class="pf1-next-drawer-notes" role="list">
+                    {{#each inspect.statusNotes}}
+                      <li>{{this}}</li>
+                    {{/each}}
+                  </ul>
+                {{/if}}
+
+                <div class="pf1-next-drawer-columns">
+                  <div class="pf1-next-drawer-col">
+                    <h4 class="pf1-next-drawer-heading">Attack ({{inspect.attackTotalLabel}})</h4>
+                    <dl class="pf1-next-modifier-list">
+                      {{#each inspect.attackModifiers}}
+                        <div class="pf1-next-modifier-line{{#if isPenalty}} is-penalty{{/if}}">
+                          <dt>{{label}} <span class="pf1-next-modifier-type">{{typeLabel}}</span></dt>
+                          <dd>{{value}}</dd>
+                        </div>
+                      {{/each}}
+                    </dl>
+                  </div>
+
+                  {{#if inspect.hasDamageBreakdown}}
+                    <div class="pf1-next-drawer-col">
+                      <h4 class="pf1-next-drawer-heading">Damage ({{inspect.damageTotalLabel}})</h4>
+                      <dl class="pf1-next-modifier-list">
+                        {{#each inspect.damageModifiers}}
+                          <div class="pf1-next-modifier-line{{#if isPenalty}} is-penalty{{/if}}">
+                            <dt>{{label}} <span class="pf1-next-modifier-type">{{typeLabel}}</span></dt>
+                            <dd>{{value}}</dd>
+                          </div>
+                        {{/each}}
+                        {{#each inspect.extraDamageParts}}
+                          <div class="pf1-next-modifier-line">
+                            <dt>{{label}}</dt>
+                            <dd>+{{formula}}</dd>
+                          </div>
+                        {{/each}}
+                      </dl>
+                    </div>
+                  {{/if}}
+                </div>
+
+                {{#if inspect.hasTraits}}
+                  <div class="pf1-next-drawer-traits">
+                    {{#each inspect.traitLabels}}
+                      <span class="pf1-next-trait-tag">{{this}}</span>
+                    {{/each}}
+                  </div>
+                {{/if}}
+
+                {{#if inspect.hasShadowed}}
+                  <div class="pf1-next-drawer-shadowed">
+                    <h4 class="pf1-next-drawer-heading">Non-Stacking</h4>
+                    <ul class="pf1-next-shadowed-list" role="list">
+                      {{#each inspect.shadowed}}
+                        <li>
+                          <span class="pf1-next-shadowed-source">{{label}} ({{value}} {{typeLabel}})</span>
+                          <span class="pf1-next-shadowed-note">{{note}}</span>
+                        </li>
+                      {{/each}}
+                    </ul>
+                  </div>
+                {{/if}}
+              </div>
+            {{/if}}
+          {{/if}}
+        </li>
+      {{/each}}
+    </ol>
+  {{else}}
+    <p class="pf1-next-strikes-empty">Equip a weapon to add it to Strikes.</p>
+  {{/if}}
+
+  {{#if hasManeuvers}}
+    <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
+      {{#each maneuvers}}
+        <button type="button" class="pf1-next-maneuver-chip" data-action="roll-maneuver" data-strike-id="{{id}}" data-maneuver-id="{{maneuverId}}" aria-label="{{ariaLabel}}">
+          <span class="pf1-next-maneuver-name">{{label}}</span>
+          <span class="pf1-next-maneuver-bonus">{{formattedBonus}}</span>
+        </button>
+      {{/each}}
+    </div>
+  {{/if}}
+</section>
