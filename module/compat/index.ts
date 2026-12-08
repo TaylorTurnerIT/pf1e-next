@@ -1,67 +1,101 @@
 /**
- * PF1e-Next compatibility seam: LegacyChangeAdapter & official `pf1` Importer.
+ * PF1e-Next compatibility seam: LegacyChangeAdapter, UuidRewriter, and
+ * reversible official `pf1` World/Actor/Item/Pack Importer.
  *
- * Preserves side-by-side operation with official `pf1` worlds while documenting
- * upstream path and namespace seams to migrate incrementally without churn.
+ * Preserves side-by-side operation with official `pf1` worlds while lifting
+ * legacy data into canonical PF1e-Next Rule Elements without mutating legacy fields.
+ *
+ * Pure TypeScript only — imports shared types from `../engine/types` ONLY.
  */
 
-import { DEFAULT_PROVENANCE, type PF1RuleElementSource } from "../engine/types";
+import { DEFAULT_PROVENANCE } from "../engine/types";
 
 export const COMPAT_SEAM_STATUS = "phase-0a-scaffold" as const;
+export const COMPAT_IMPORTER_STATUS = "phase-0b-importer-ready" as const;
 export const LEGACY_SYSTEM_ID = "pf1" as const;
 export const NEXT_SYSTEM_ID = "pf1-next" as const;
 export { DEFAULT_PROVENANCE };
 
-export interface LegacyChangeInput {
-  readonly id?: string;
-  readonly formula: string;
-  readonly target: string;
-  readonly type: string;
-  readonly operator?: "add" | "set";
-  readonly priority?: number | null;
-}
+export {
+  LegacyChangeAdapter,
+  defaultLegacyChangeAdapter,
+  adaptLegacyItem,
+  adaptLegacyItemChanges,
+  normalizeLegacyBonusType,
+  normalizeLegacyTarget,
+  parseStaticNumericFormula,
+  slugifyItemTag,
+  type LegacyActorTraitsInput,
+  type LegacyAdapterDiagnostic,
+  type LegacyChangeAdapterResult,
+  type LegacyChangeFlagsInput,
+  type LegacyChangeInput,
+  type LegacyContextNoteInput,
+  type LegacyDiagnosticCode,
+  type LegacyDiagnosticSeverity,
+  type LegacyItemDocumentInput,
+  type LegacyItemSystemInput,
+  type LegacyResistanceEntryInput,
+  type LegacyResistanceFieldInput,
+  type LegacyScriptCallInput,
+  type LegacyTraitListInput,
+  type NormalizedBonusTypeResult,
+  type NormalizedTargetResult,
+} from "./legacy-change-adapter";
 
-export interface LegacyChangeAdapterResult {
-  readonly rules: PF1RuleElementSource[];
-  readonly warnings: string[];
-}
+export {
+  KNOWN_PF1_NEXT_PACKS,
+  LEGACY_PF1_PACK_RENAMES,
+  PF1_PACK_DOCUMENT_TYPES,
+  UuidRewriter,
+  defaultUuidRewriter,
+  rewriteDocumentUuids,
+  rewriteStringReferences,
+  type BrokenLegacyLink,
+  type BrokenLegacyLinkReason,
+  type PreservedExternalRef,
+  type RewriteKind,
+  type UuidRewriteRecord,
+  type UuidRewriteResult,
+  type UuidRewriterOptions,
+} from "./uuid-rewriter";
 
-/**
- * Contract for lifting legacy `pf1` item `system.changes`, `changeFlags`,
- * `dr`, and `eres` into ephemeral Rule Elements during Stage 1.
- */
-export interface LegacyChangeAdapter {
-  adaptItemChanges(
-    itemTag: string,
-    itemName: string,
-    changes: readonly LegacyChangeInput[],
-  ): LegacyChangeAdapterResult;
-}
-
-export type Pf1ImportKind = "world" | "actor" | "item" | "pack";
-
-export interface Pf1ImportPlan {
-  readonly kind: Pf1ImportKind;
-  readonly sourceSystemId: typeof LEGACY_SYSTEM_ID;
-  readonly targetSystemId: typeof NEXT_SYSTEM_ID;
-  readonly preserveLegacyBackupFlag: true;
-  readonly dryRun: boolean;
-}
-
-export interface Pf1ImportResult {
-  readonly importedCount: number;
-  readonly rewrittenUuidCount: number;
-  readonly warnings: readonly string[];
-  readonly original_book_verified: false;
-}
-
-/**
- * Contract for the reversible `pf1` -> `pf1-next` world/actor/pack importer.
- */
-export interface Pf1WorldImporter {
-  planImport(kind: Pf1ImportKind, dryRun?: boolean): Pf1ImportPlan;
-  executeImport(plan: Pf1ImportPlan, documents: readonly Record<string, unknown>[]): Pf1ImportResult;
-}
+export {
+  IMPORTER_SCHEMA_VERSION,
+  LEGACY_BACKUP_NAMESPACE,
+  Pf1Importer,
+  canRollbackDocument,
+  defaultPf1Importer,
+  importPf1Actor,
+  importPf1ContentItems,
+  importPf1Document,
+  importPf1Item,
+  importPf1World,
+  importStatblockLibraryEntry,
+  previewImportMigration,
+  rollbackImportedDocument,
+  rollbackImportedWorld,
+  type ActorMigrationPreview,
+  type ImportMigrationPreview,
+  type ImportSourceFormat,
+  type ImportStatSnapshot,
+  type ImportStatSummary,
+  type ImportedDocumentResult,
+  type ImportedWorldResult,
+  type LegacyBackupMetadata,
+  type MigrationAlert,
+  type MigrationAlertCategory,
+  type MigrationAlertSeverity,
+  type Pf1ImportExecutionResult,
+  type Pf1ImportKind,
+  type Pf1ImportOptions,
+  type Pf1ImportPlan,
+  type Pf1ImportResult,
+  type Pf1NextBackupFlagEnvelope,
+  type Pf1WorldBundleInput,
+  type Pf1WorldImporter,
+  type StatblockLibraryEntryInput,
+} from "./pf1-importer";
 
 /**
  * Documented upstream compatibility seams deferred past Wave 0A to keep
