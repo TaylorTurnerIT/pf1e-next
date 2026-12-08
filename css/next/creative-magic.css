@@ -7,48 +7,48 @@
 @scope (.theme-dark) to (.themed) {
   .pf1-next-disbelief-tracker,
   .pf1-next-creative-hud {
-    --pf1-cm-surface: var(--color-cool-5-90, rgba(24, 26, 32, 0.96));
-    --pf1-cm-surface-subtle: var(--pf1-background-fade-10, rgba(255, 255, 255, 0.06));
-    --pf1-cm-surface-hover: var(--pf1-background-fade-15, rgba(255, 255, 255, 0.12));
-    --pf1-cm-border: var(--pf1-border-muted, rgba(255, 255, 255, 0.14));
-    --pf1-cm-text: var(--color-light-1, #f0efe9);
-    --pf1-cm-text-muted: var(--color-light-4, #a8a69e);
-    --pf1-cm-accent: var(--color-warm-2, #d48c3e);
-    --pf1-cm-accent-bg: rgba(212, 140, 62, 0.2);
-    --pf1-cm-accent-border: rgba(212, 140, 62, 0.6);
-    --pf1-cm-illusion: #cbbef8;
-    --pf1-cm-illusion-bg: rgba(154, 130, 232, 0.2);
-    --pf1-cm-illusion-border: rgba(154, 130, 232, 0.55);
-    --pf1-cm-crimson: #f28b8b;
-    --pf1-cm-crimson-bg: rgba(204, 56, 56, 0.22);
-    --pf1-cm-crimson-border: rgba(224, 86, 86, 0.62);
-    --pf1-cm-success: #7be294;
-    --pf1-cm-success-bg: rgba(52, 199, 89, 0.18);
-    --pf1-cm-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --pf1-cm-surface: var(--pf1n-bg-elevated, #20242f);
+    --pf1-cm-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
+    --pf1-cm-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
+    --pf1-cm-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
+    --pf1-cm-text: var(--pf1n-ink, #f0eee8);
+    --pf1-cm-text-muted: var(--pf1n-ink-muted, #9f9c93);
+    --pf1-cm-accent: var(--pf1n-gold, #dca650);
+    --pf1-cm-accent-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
+    --pf1-cm-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
+    --pf1-cm-illusion: var(--pf1n-violet, #b49cfa);
+    --pf1-cm-illusion-bg: var(--pf1n-violet-surface, rgba(180, 156, 250, 0.18));
+    --pf1-cm-illusion-border: rgba(180, 156, 250, 0.48);
+    --pf1-cm-crimson: var(--pf1n-red, #f0726b);
+    --pf1-cm-crimson-bg: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
+    --pf1-cm-crimson-border: rgba(240, 114, 107, 0.52);
+    --pf1-cm-success: var(--pf1n-green, #58cf79);
+    --pf1-cm-success-bg: var(--pf1n-green-surface, rgba(88, 207, 121, 0.15));
+    --pf1-cm-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
   }
 }
 
 @scope (.theme-light) to (.themed) {
   .pf1-next-disbelief-tracker,
   .pf1-next-creative-hud {
-    --pf1-cm-surface: var(--color-light-1, #f7f4ec);
-    --pf1-cm-surface-subtle: var(--pf1-background-fade-10, rgba(0, 0, 0, 0.05));
-    --pf1-cm-surface-hover: var(--pf1-background-fade-15, rgba(0, 0, 0, 0.1));
-    --pf1-cm-border: var(--pf1-border-muted, rgba(0, 0, 0, 0.18));
-    --pf1-cm-text: var(--color-dark-1, #1e1c18);
-    --pf1-cm-text-muted: var(--color-dark-4, #5c574d);
-    --pf1-cm-accent: var(--color-warm-2, #9e4b16);
-    --pf1-cm-accent-bg: rgba(158, 75, 22, 0.14);
-    --pf1-cm-accent-border: rgba(158, 75, 22, 0.52);
-    --pf1-cm-illusion: #4b3690;
-    --pf1-cm-illusion-bg: rgba(94, 72, 168, 0.14);
-    --pf1-cm-illusion-border: rgba(94, 72, 168, 0.48);
-    --pf1-cm-crimson: #9b1c1c;
-    --pf1-cm-crimson-bg: rgba(185, 28, 28, 0.12);
-    --pf1-cm-crimson-border: rgba(185, 28, 28, 0.48);
-    --pf1-cm-success: #1d6b2d;
-    --pf1-cm-success-bg: rgba(38, 138, 58, 0.14);
-    --pf1-cm-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    --pf1-cm-surface: var(--pf1n-bg-elevated, #fdfcf8);
+    --pf1-cm-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
+    --pf1-cm-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
+    --pf1-cm-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
+    --pf1-cm-text: var(--pf1n-ink, #1e1b16);
+    --pf1-cm-text-muted: var(--pf1n-ink-muted, #5c564a);
+    --pf1-cm-accent: var(--pf1n-gold, #9a5b12);
+    --pf1-cm-accent-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
+    --pf1-cm-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
+    --pf1-cm-illusion: var(--pf1n-violet, #593ca8);
+    --pf1-cm-illusion-bg: var(--pf1n-violet-surface, rgba(89, 60, 168, 0.11));
+    --pf1-cm-illusion-border: rgba(89, 60, 168, 0.42);
+    --pf1-cm-crimson: var(--pf1n-crimson, #8c281e);
+    --pf1-cm-crimson-bg: var(--pf1n-crimson-surface, rgba(140, 40, 30, 0.11));
+    --pf1-cm-crimson-border: rgba(140, 40, 30, 0.42);
+    --pf1-cm-success: var(--pf1n-green, #196e31);
+    --pf1-cm-success-bg: var(--pf1n-green-surface, rgba(25, 110, 49, 0.11));
+    --pf1-cm-shadow: var(--pf1n-shadow-md, 0 10px 28px rgba(24, 18, 10, 0.16));
   }
 }
 
@@ -330,22 +330,28 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.2rem 0;
+    gap: 0.45rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--pf1-cm-border, rgba(128, 128, 128, 0.22));
+    border-radius: var(--pf1n-radius-lg, 10px);
+    background: var(--pf1-cm-surface, #20242f);
+    box-shadow: var(--pf1-cm-shadow, 0 10px 24px rgba(0, 0, 0, 0.35));
     color: var(--pf1-cm-text, inherit);
+    font-family: var(--pf1n-font-sans, inherit);
     font-size: var(--font-size-12, 0.75rem);
   }
 
   .pf1-next-cm-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 1.75rem;
-    padding: 0.15rem 0.6rem;
+    gap: 0.4rem;
+    min-height: 1.9rem;
+    padding: 0.22rem 0.72rem;
     border: 1px solid var(--pf1-cm-border, rgba(128, 128, 128, 0.25));
     border-radius: 999px;
     background: var(--pf1-cm-surface-subtle, rgba(128, 128, 128, 0.1));
     color: var(--pf1-cm-text, inherit);
+    font: inherit;
     font-size: var(--font-size-12, 0.75rem);
     font-weight: 500;
     line-height: 1.2;

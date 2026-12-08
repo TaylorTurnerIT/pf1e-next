@@ -6,52 +6,52 @@
 @scope (.theme-dark) to (.themed) {
   .pf1-next-metamagic-drawer,
   .pf1-next-build-inspector {
-    --pf1-insp-surface: var(--color-cool-5-90, rgba(22, 24, 30, 0.97));
-    --pf1-insp-surface-subtle: var(--pf1-background-fade-10, rgba(255, 255, 255, 0.05));
-    --pf1-insp-surface-hover: var(--pf1-background-fade-15, rgba(255, 255, 255, 0.1));
-    --pf1-insp-border: var(--pf1-border-muted, rgba(255, 255, 255, 0.13));
-    --pf1-insp-text: var(--color-light-1, #f0efe9);
-    --pf1-insp-text-muted: var(--color-light-4, #a7a49a);
-    --pf1-insp-accent: var(--color-warm-2, #d48c3e);
-    --pf1-insp-accent-bg: rgba(212, 140, 62, 0.18);
-    --pf1-insp-accent-border: rgba(212, 140, 62, 0.62);
-    --pf1-insp-primary-bg: #b85c28;
-    --pf1-insp-primary-hover: #cf6b32;
-    --pf1-insp-primary-text: #ffffff;
-    --pf1-insp-alert-bg: rgba(209, 67, 67, 0.14);
-    --pf1-insp-alert-border: rgba(227, 106, 106, 0.55);
-    --pf1-insp-alert-text: #f6b0b0;
-    --pf1-insp-band-red: #e56b6f;
-    --pf1-insp-band-orange: #e6a145;
-    --pf1-insp-band-green: #57c978;
-    --pf1-insp-band-blue: #63a8f5;
-    --pf1-insp-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --pf1-insp-surface: var(--pf1n-bg-surface, #181b23);
+    --pf1-insp-surface-subtle: var(--pf1n-bg-subtle, rgba(255, 255, 255, 0.048));
+    --pf1-insp-surface-hover: var(--pf1n-bg-hover, rgba(255, 255, 255, 0.088));
+    --pf1-insp-border: var(--pf1n-border-subtle, rgba(255, 255, 255, 0.095));
+    --pf1-insp-text: var(--pf1n-ink, #f0eee8);
+    --pf1-insp-text-muted: var(--pf1n-ink-muted, #9f9c93);
+    --pf1-insp-accent: var(--pf1n-gold, #dca650);
+    --pf1-insp-accent-bg: var(--pf1n-gold-surface, rgba(220, 166, 80, 0.16));
+    --pf1-insp-accent-border: var(--pf1n-gold-border, rgba(220, 166, 80, 0.52));
+    --pf1-insp-primary-bg: var(--pf1n-crimson, #b84236);
+    --pf1-insp-primary-hover: var(--pf1n-crimson-hover, #cf5144);
+    --pf1-insp-primary-text: var(--pf1n-crimson-ink, #ffffff);
+    --pf1-insp-alert-bg: var(--pf1n-red-surface, rgba(240, 114, 107, 0.16));
+    --pf1-insp-alert-border: rgba(240, 114, 107, 0.52);
+    --pf1-insp-alert-text: #f7b8b4;
+    --pf1-insp-band-red: var(--pf1n-red, #f0726b);
+    --pf1-insp-band-orange: var(--pf1n-amber, #eeb352);
+    --pf1-insp-band-green: var(--pf1n-green, #58cf79);
+    --pf1-insp-band-blue: var(--pf1n-blue, #60aef8);
+    --pf1-insp-shadow: var(--pf1n-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.52));
   }
 }
 
 @scope (.theme-light) to (.themed) {
   .pf1-next-metamagic-drawer,
   .pf1-next-build-inspector {
-    --pf1-insp-surface: var(--color-light-1, #f7f4ec);
-    --pf1-insp-surface-subtle: var(--pf1-background-fade-10, rgba(0, 0, 0, 0.045));
-    --pf1-insp-surface-hover: var(--pf1-background-fade-15, rgba(0, 0, 0, 0.095));
-    --pf1-insp-border: var(--pf1-border-muted, rgba(0, 0, 0, 0.16));
-    --pf1-insp-text: var(--color-dark-1, #1e1c18);
-    --pf1-insp-text-muted: var(--color-dark-4, #5c574d);
-    --pf1-insp-accent: var(--color-warm-2, #9e4b16);
-    --pf1-insp-accent-bg: rgba(158, 75, 22, 0.12);
-    --pf1-insp-accent-border: rgba(158, 75, 22, 0.52);
-    --pf1-insp-primary-bg: #8f3d16;
-    --pf1-insp-primary-hover: #75300f;
-    --pf1-insp-primary-text: #ffffff;
-    --pf1-insp-alert-bg: rgba(176, 38, 38, 0.09);
-    --pf1-insp-alert-border: rgba(176, 38, 38, 0.45);
+    --pf1-insp-surface: var(--pf1n-bg-surface, #f7f4ec);
+    --pf1-insp-surface-subtle: var(--pf1n-bg-subtle, rgba(38, 28, 16, 0.045));
+    --pf1-insp-surface-hover: var(--pf1n-bg-hover, rgba(38, 28, 16, 0.085));
+    --pf1-insp-border: var(--pf1n-border-subtle, rgba(38, 28, 16, 0.12));
+    --pf1-insp-text: var(--pf1n-ink, #1e1b16);
+    --pf1-insp-text-muted: var(--pf1n-ink-muted, #5c564a);
+    --pf1-insp-accent: var(--pf1n-gold, #9a5b12);
+    --pf1-insp-accent-bg: var(--pf1n-gold-surface, rgba(154, 91, 18, 0.12));
+    --pf1-insp-accent-border: var(--pf1n-gold-border, rgba(154, 91, 18, 0.45));
+    --pf1-insp-primary-bg: var(--pf1n-crimson, #8c281e);
+    --pf1-insp-primary-hover: var(--pf1n-crimson-hover, #721f17);
+    --pf1-insp-primary-text: var(--pf1n-crimson-ink, #ffffff);
+    --pf1-insp-alert-bg: var(--pf1n-red-surface, rgba(166, 35, 35, 0.1));
+    --pf1-insp-alert-border: rgba(166, 35, 35, 0.42);
     --pf1-insp-alert-text: #8c1d1d;
-    --pf1-insp-band-red: #b4232c;
-    --pf1-insp-band-orange: #a65b00;
-    --pf1-insp-band-green: #1b7a37;
-    --pf1-insp-band-blue: #1a5fb4;
-    --pf1-insp-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    --pf1-insp-band-red: var(--pf1n-red, #a62323);
+    --pf1-insp-band-orange: var(--pf1n-amber, #9b5508);
+    --pf1-insp-band-green: var(--pf1n-green, #196e31);
+    --pf1-insp-band-blue: var(--pf1n-blue, #1b5fa8);
+    --pf1-insp-shadow: var(--pf1n-shadow-md, 0 10px 28px rgba(24, 18, 10, 0.16));
   }
 }
 

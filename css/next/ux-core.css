@@ -342,7 +342,7 @@
 
   .pf1-next-mod-row.is-muted {
     color: var(--pf1-next-text-muted, #9f9c93);
-    opacity: 0.82;
+    opacity: 0.94;
   }
 
   .pf1-next-mod-row.is-muted .pf1-next-mod-value {
