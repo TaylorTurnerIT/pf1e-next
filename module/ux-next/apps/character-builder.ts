@@ -1,0 +1,5322 @@
+/**
+ * PF1e-Next Guided WotR-Style Character Builder & Archetype Diff Swapper (Phase 3-1).
+ *
+ * Pure-TypeScript `ApplicationV2`-compatible state machine and view-model wired
+ * directly to:
+ * - `module/rules/compiled-index.ts` (2,938-feat DAG, 41 compiled archetypes, EitR manifest)
+ * - `module/rules/elements/archetype-replace.ts` (A_ARCH_01–A_ARCH_03 diff & conflict engine)
+ * - `module/rules/elements/choice-set.ts` (1PP single-weapon vs EitR Fighter Weapon Group prompts)
+ * - `module/engine/prerequisite-dag.ts` (prereq checks, archetype delays, Paizo FAQ 2013)
+ * - `module/rules/eitr-ruleset.ts` (strict 1PP vs optional EitR 2021 ruleset isolation)
+ * - `module/engine/benchpressing-advisor.ts` (role-aware Bestiary n = 3,658 advisor & imbalance guard)
+ *
+ * Progressive Disclosure & Zero Clutter Invariants:
+ * - Guided 5-step rail: one focused decision screen at a time.
+ * - Bench-Pressing & Defense-Imbalance Advisor appears ONLY on Steps 4 & 5 inside
+ *   the Builder (`renderOnCombatSheet: false`, `optInOnly: true`).
+ * - Zero Foundry VTT globals, zero DOM dependencies, zero Node-only imports.
+ * - Honest provenance: `"original_book_verified": false` on all contexts and finalized specs.
+ */
+
+import {
+  BENCHPRESSING_ROLES,
+  TABLE_1_1_BY_CR,
+  evaluateBuilderUpgrade,
+  evaluateCharacterBenchpressing,
+  getEmpiricalCRBenchmark,
+  type BenchpressingColor,
+  type BenchpressingMetric,
+  type BenchpressingRole,
+  type BuilderRecommendationBadge,
+  type BuilderUpgradeAdvice,
+  type CharacterBenchpressingEvaluation,
+  type MetricRelevance,
+} from "../../engine/benchpressing-advisor";
+import {
+  EITR_WEAPON_GROUP_SCOPED_FEATS,
+  PF1_ALIGNMENTS,
+  computeAutoGrantedProficienciesAndFeats,
+  isEitrRemovedFeat,
+  normalizeClassTag,
+  normalizeFeatId,
+  normalizeFeatureTag,
+  parseAlignmentRequirement,
+  resolveClassFeaturesWithArchetypes,
+  type ActorPrerequisiteState,
+  type BaseClassFeatureUnlock,
+  type PF1Alignment,
+  type PrerequisiteClause,
+} from "../../engine/prerequisite-dag";
+import {
+  ABILITY_KEYS,
+  DEFAULT_PROVENANCE,
+  SAVE_KEYS,
+  type AbilityKey,
+  type ArchetypeReplaceRule,
+  type ChoiceSetRule,
+  type PF1RuleElementSource,
+  type RollContext,
+  type RulesetVariant,
+  type SaveKey,
+  type SizeKey,
+} from "../../engine/types";
+import {
+  CompiledRuleIndex,
+  getDefaultCompiledRuleIndex,
+  toFeatDefinition,
+  type CompiledArchetypeEntry,
+  type CompiledFeatPrereqNode,
+  type CompiledRacialTraitRuleEntry,
+  type CompiledSpellEffectLinkEntry,
+} from "../../rules/compiled-index";
+import {
+  EITR_EXCLUSIVE_FEAT_IDS,
+  EITR_EXTENDED_FEAT_ALIASES,
+  adaptRulesForRulesetVariant,
+  buildEitrSyntheticRules,
+  checkEitrFeatLegality,
+  evaluateEitrActorCapabilities,
+  isWeaponGroupScopedUnderEitr,
+  upgradeChoiceSetForRuleset,
+  type EitrActorCapabilities,
+} from "../../rules/eitr-ruleset";
+import {
+  evaluateArchetypeReplacements,
+  type ClassFeatureDescriptor,
+} from "../../rules/elements/archetype-replace";
+import { evaluateChoiceSet, type EvaluatedChoiceSet } from "../../rules/elements/choice-set";
+import type { ActorItemInput, ActorPipelineInput } from "../../rules/pipeline";
+
+/* -------------------------------------------------------------------------- */
+/*  ApplicationV2 Metadata & Guided 5-Step Rail                               */
+/* -------------------------------------------------------------------------- */
+
+export const CHARACTER_BUILDER_TEMPLATE =
+  "systems/pf1-next/templates/ux-next/character-builder.hbs" as const;
+
+export const CHARACTER_BUILDER_APP_OPTIONS = Object.freeze({
+  id: "pf1-next-character-builder",
+  tag: "section",
+  classes: Object.freeze(["pf1-next-app", "pf1-next-character-builder"]),
+  window: Object.freeze({
+    title: "Character Builder",
+    resizable: true,
+  }),
+  position: Object.freeze({
+    width: 920,
+    height: "auto" as const,
+  }),
+  template: CHARACTER_BUILDER_TEMPLATE,
+  optInOnly: true as const,
+  renderOnCombatSheet: false as const,
+});
+
+export const BUILDER_STEPS = [
+  { id: "identity-race", number: 1, title: "1. Identity & Race", shortLabel: "Identity & Race" },
+  {
+    id: "class-archetypes",
+    number: 2,
+    title: "2. Class & Archetypes",
+    shortLabel: "Class & Archetypes",
+  },
+  {
+    id: "abilities-skills",
+    number: 3,
+    title: "3. Abilities & Skills",
+    shortLabel: "Abilities & Skills",
+  },
+  { id: "feats-choices", number: 4, title: "4. Feats & Choices", shortLabel: "Feats & Choices" },
+  { id: "spells-summary", number: 5, title: "5. Spells & Summary", shortLabel: "Spells & Summary" },
+] as const;
+
+export type BuilderStepId = (typeof BUILDER_STEPS)[number]["id"];
+
+export type ArchetypeTimelineStatus =
+  | "base"
+  | "added"
+  | "altered"
+  | "replaced"
+  | "conflict";
+
+export type BuilderFeatStatus =
+  | "recommended"
+  | "available"
+  | "unavailable"
+  | "eitr-consolidated"
+  | "eitr-removed";
+
+export type FeatStatusFilter = "all" | BuilderFeatStatus;
+
+/* -------------------------------------------------------------------------- */
+/*  Built-In PF1e Race, Class, Skill & ChoiceSet Catalogs                     */
+/* -------------------------------------------------------------------------- */
+
+export interface BuilderRaceDefinition {
+  readonly id: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly size: SizeKey;
+  readonly speedFt: number;
+  readonly abilityMods: Readonly<Partial<Record<AbilityKey, number>>>;
+  readonly flexibleBonusCount: number;
+  readonly bonusFeatAtLevel1: boolean;
+  readonly bonusSkillRankPerLevel: boolean;
+  readonly senses: readonly string[];
+  readonly baseTraits: readonly string[];
+}
+
+export interface BuilderClassSpellcastingSpec {
+  readonly tradition: "arcane" | "divine" | "psychic" | "extracts";
+  readonly ability: AbilityKey;
+  readonly progression: "full9-prep" | "full9-spont" | "mid6" | "low4";
+  readonly preparation: "prepared" | "spontaneous" | "formulae";
+}
+
+export interface BuilderBaseClassFeature {
+  readonly featureTag: string;
+  readonly name: string;
+  readonly minLevel: number;
+}
+
+export interface BuilderClassDefinition {
+  readonly tag: string;
+  readonly name: string;
+  readonly hd: number;
+  readonly babRate: "high" | "med" | "low";
+  readonly goodSaves: Readonly<Record<SaveKey, boolean>>;
+  readonly skillsPerLevel: number;
+  readonly classSkills: readonly string[];
+  readonly alignmentRequirement?: string;
+  readonly defaultRole: BenchpressingRole;
+  readonly isTouchAttacker?: boolean;
+  readonly spellcasting: BuilderClassSpellcastingSpec | null;
+  readonly bonusFeatLevels?: readonly number[];
+  readonly baseFeatures: readonly BuilderBaseClassFeature[];
+}
+
+export interface BuilderSkillDefinition {
+  readonly key: string;
+  readonly name: string;
+  readonly ability: AbilityKey;
+  readonly trainedOnly: boolean;
+}
+
+export interface BuilderChoiceOption {
+  readonly value: string;
+  readonly label: string;
+}
+
+function bf(classTag: string, slug: string, name: string, minLevel: number): BuilderBaseClassFeature {
+  return Object.freeze({
+    featureTag: `class_feature:${classTag}:${slug}`,
+    name,
+    minLevel,
+  });
+}
+
+export const BUILDER_RACES: readonly BuilderRaceDefinition[] = Object.freeze([
+  Object.freeze({
+    id: "human",
+    slug: "human",
+    name: "Human",
+    size: "med",
+    speedFt: 30,
+    abilityMods: Object.freeze({}),
+    flexibleBonusCount: 1,
+    bonusFeatAtLevel1: true,
+    bonusSkillRankPerLevel: true,
+    senses: Object.freeze([]),
+    baseTraits: Object.freeze(["Bonus Feat", "Skilled"]),
+  }),
+  Object.freeze({
+    id: "elf",
+    slug: "elf",
+    name: "Elf",
+    size: "med",
+    speedFt: 30,
+    abilityMods: Object.freeze({ dex: 2, int: 2, con: -2 }),
+    flexibleBonusCount: 0,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze(["Low-Light Vision"]),
+    baseTraits: Object.freeze(["Elven Immunities", "Elven Magic", "Keen Senses"]),
+  }),
+  Object.freeze({
+    id: "dwarf",
+    slug: "dwarf",
+    name: "Dwarf",
+    size: "med",
+    speedFt: 20,
+    abilityMods: Object.freeze({ con: 2, wis: 2, cha: -2 }),
+    flexibleBonusCount: 0,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze(["Darkvision 60 ft."]),
+    baseTraits: Object.freeze(["Hardy", "Stability", "Stonecunning", "Slow and Steady"]),
+  }),
+  Object.freeze({
+    id: "gnome",
+    slug: "gnome",
+    name: "Gnome",
+    size: "sm",
+    speedFt: 20,
+    abilityMods: Object.freeze({ con: 2, cha: 2, str: -2 }),
+    flexibleBonusCount: 0,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze(["Low-Light Vision"]),
+    baseTraits: Object.freeze(["Defensive Training", "Gnome Magic", "Illusion Resistance"]),
+  }),
+  Object.freeze({
+    id: "half-elf",
+    slug: "half_elf",
+    name: "Half-Elf",
+    size: "med",
+    speedFt: 30,
+    abilityMods: Object.freeze({}),
+    flexibleBonusCount: 1,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze(["Low-Light Vision"]),
+    baseTraits: Object.freeze(["Adaptability", "Elven Immunities", "Multitalented"]),
+  }),
+  Object.freeze({
+    id: "half-orc",
+    slug: "half_orc",
+    name: "Half-Orc",
+    size: "med",
+    speedFt: 30,
+    abilityMods: Object.freeze({}),
+    flexibleBonusCount: 1,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze(["Darkvision 60 ft."]),
+    baseTraits: Object.freeze(["Intimidating", "Orc Ferocity", "Weapon Familiarity"]),
+  }),
+  Object.freeze({
+    id: "halfling",
+    slug: "halfling",
+    name: "Halfling",
+    size: "sm",
+    speedFt: 20,
+    abilityMods: Object.freeze({ dex: 2, cha: 2, str: -2 }),
+    flexibleBonusCount: 0,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze([]),
+    baseTraits: Object.freeze(["Fearless", "Halfling Luck", "Sure-Footed"]),
+  }),
+  Object.freeze({
+    id: "aasimar",
+    slug: "aasimar",
+    name: "Aasimar",
+    size: "med",
+    speedFt: 30,
+    abilityMods: Object.freeze({ wis: 2, cha: 2 }),
+    flexibleBonusCount: 0,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze(["Darkvision 60 ft."]),
+    baseTraits: Object.freeze(["Celestial Resistance", "Skilled", "Spell-Like Ability"]),
+  }),
+  Object.freeze({
+    id: "tiefling",
+    slug: "tiefling",
+    name: "Tiefling",
+    size: "med",
+    speedFt: 30,
+    abilityMods: Object.freeze({ dex: 2, int: 2, cha: -2 }),
+    flexibleBonusCount: 0,
+    bonusFeatAtLevel1: false,
+    bonusSkillRankPerLevel: false,
+    senses: Object.freeze(["Darkvision 60 ft."]),
+    baseTraits: Object.freeze(["Fiendish Resistance", "Fiendish Sorcery", "Skilled"]),
+  }),
+]);
+
+export const BUILDER_CLASSES: readonly BuilderClassDefinition[] = Object.freeze([
+  Object.freeze({
+    tag: "fighter",
+    name: "Fighter",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: false }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Climb",
+      "Craft",
+      "Handle Animal",
+      "Intimidate",
+      "Knowledge (dungeoneering)",
+      "Knowledge (engineering)",
+      "Profession",
+      "Ride",
+      "Survival",
+      "Swim",
+    ]),
+    defaultRole: "frontliner",
+    spellcasting: null,
+    bonusFeatLevels: Object.freeze([1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20]),
+    baseFeatures: Object.freeze([
+      bf("fighter", "bonus_feats", "Bonus Feats", 1),
+      bf("fighter", "bravery", "Bravery", 2),
+      bf("fighter", "armor_training", "Armor Training", 3),
+      bf("fighter", "weapon_training", "Weapon Training", 5),
+      bf("fighter", "armor_mastery", "Armor Mastery", 19),
+      bf("fighter", "weapon_mastery", "Weapon Mastery", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "druid",
+    name: "Druid",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: true }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Climb",
+      "Craft",
+      "Fly",
+      "Handle Animal",
+      "Heal",
+      "Knowledge (geography)",
+      "Knowledge (nature)",
+      "Perception",
+      "Profession",
+      "Ride",
+      "Spellcraft",
+      "Survival",
+      "Swim",
+    ]),
+    alignmentRequirement: "neutral",
+    defaultRole: "gish",
+    spellcasting: Object.freeze({
+      tradition: "divine",
+      ability: "wis",
+      progression: "full9-prep",
+      preparation: "prepared",
+    }),
+    baseFeatures: Object.freeze([
+      bf("druid", "nature_bond", "Nature Bond", 1),
+      bf("druid", "animal_companion", "Animal Companion", 1),
+      bf("druid", "nature_sense", "Nature Sense", 1),
+      bf("druid", "wild_empathy", "Wild Empathy", 1),
+      bf("druid", "spellcasting", "Spellcasting", 1),
+      bf("druid", "spontaneous_casting", "Spontaneous Casting", 1),
+      bf("druid", "woodland_stride", "Woodland Stride", 2),
+      bf("druid", "trackless_step", "Trackless Step", 3),
+      bf("druid", "resist_natures_lure", "Resist Nature's Lure", 4),
+      bf("druid", "wild_shape", "Wild Shape", 4),
+      bf("druid", "venom_immunity", "Venom Immunity", 9),
+      bf("druid", "a_thousand_faces", "A Thousand Faces", 13),
+      bf("druid", "timeless_body", "Timeless Body", 15),
+    ]),
+  }),
+  Object.freeze({
+    tag: "wizard",
+    name: "Wizard",
+    hd: 6,
+    babRate: "low",
+    goodSaves: Object.freeze({ fort: false, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Appraise",
+      "Craft",
+      "Fly",
+      "Knowledge (arcana)",
+      "Knowledge (dungeoneering)",
+      "Knowledge (engineering)",
+      "Knowledge (geography)",
+      "Knowledge (history)",
+      "Knowledge (local)",
+      "Knowledge (nature)",
+      "Knowledge (nobility)",
+      "Knowledge (planes)",
+      "Knowledge (religion)",
+      "Linguistics",
+      "Profession",
+      "Spellcraft",
+    ]),
+    defaultRole: "controller",
+    spellcasting: Object.freeze({
+      tradition: "arcane",
+      ability: "int",
+      progression: "full9-prep",
+      preparation: "prepared",
+    }),
+    bonusFeatLevels: Object.freeze([5, 10, 15, 20]),
+    baseFeatures: Object.freeze([
+      bf("wizard", "arcane_bond", "Arcane Bond", 1),
+      bf("wizard", "arcane_school", "Arcane School", 1),
+      bf("wizard", "cantrips", "Cantrips", 1),
+      bf("wizard", "scribe_scroll", "Scribe Scroll", 1),
+      bf("wizard", "spells", "Spells", 1),
+      bf("wizard", "bonus_feats", "Bonus Feats", 5),
+    ]),
+  }),
+  Object.freeze({
+    tag: "alchemist",
+    name: "Alchemist",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: true, ref: true, will: false }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Appraise",
+      "Craft",
+      "Disable Device",
+      "Fly",
+      "Heal",
+      "Knowledge (arcana)",
+      "Knowledge (nature)",
+      "Perception",
+      "Profession",
+      "Sleight of Hand",
+      "Spellcraft",
+      "Survival",
+      "Use Magic Device",
+    ]),
+    defaultRole: "ranged",
+    isTouchAttacker: true,
+    spellcasting: Object.freeze({
+      tradition: "extracts",
+      ability: "int",
+      progression: "mid6",
+      preparation: "formulae",
+    }),
+    baseFeatures: Object.freeze([
+      bf("alchemist", "alchemy", "Alchemy", 1),
+      bf("alchemist", "bombs", "Bombs", 1),
+      bf("alchemist", "brew_potion", "Brew Potion", 1),
+      bf("alchemist", "extracts", "Extracts", 1),
+      bf("alchemist", "mutagen", "Mutagen", 1),
+      bf("alchemist", "throw_anything", "Throw Anything", 1),
+      bf("alchemist", "discoveries", "Discoveries", 2),
+      bf("alchemist", "poison_resistance", "Poison Resistance", 2),
+      bf("alchemist", "poison_use", "Poison Use", 2),
+      bf("alchemist", "swift_alchemy", "Swift Alchemy", 3),
+      bf("alchemist", "swift_poisoning", "Swift Poisoning", 6),
+      bf("alchemist", "poison_immunity", "Poison Immunity", 10),
+      bf("alchemist", "persistent_mutagen", "Persistent Mutagen", 14),
+      bf("alchemist", "instant_alchemy", "Instant Alchemy", 18),
+      bf("alchemist", "grand_discovery", "Grand Discovery", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "barbarian",
+    name: "Barbarian",
+    hd: 12,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: false }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Climb",
+      "Craft",
+      "Handle Animal",
+      "Intimidate",
+      "Knowledge (nature)",
+      "Perception",
+      "Ride",
+      "Survival",
+      "Swim",
+    ]),
+    alignmentRequirement: "non-lawful",
+    defaultRole: "frontliner",
+    spellcasting: null,
+    baseFeatures: Object.freeze([
+      bf("barbarian", "fast_movement", "Fast Movement", 1),
+      bf("barbarian", "rage", "Rage", 1),
+      bf("barbarian", "rage_powers", "Rage Powers", 2),
+      bf("barbarian", "uncanny_dodge", "Uncanny Dodge", 2),
+      bf("barbarian", "trap_sense", "Trap Sense", 3),
+      bf("barbarian", "improved_uncanny_dodge", "Improved Uncanny Dodge", 5),
+      bf("barbarian", "damage_reduction", "Damage Reduction", 7),
+      bf("barbarian", "greater_rage", "Greater Rage", 11),
+      bf("barbarian", "indomitable_will", "Indomitable Will", 14),
+      bf("barbarian", "tireless_rage", "Tireless Rage", 17),
+      bf("barbarian", "mighty_rage", "Mighty Rage", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "bard",
+    name: "Bard",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: false, ref: true, will: true }),
+    skillsPerLevel: 6,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Appraise",
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Diplomacy",
+      "Disguise",
+      "Escape Artist",
+      "Intimidate",
+      "Knowledge (arcana)",
+      "Knowledge (dungeoneering)",
+      "Knowledge (engineering)",
+      "Knowledge (geography)",
+      "Knowledge (history)",
+      "Knowledge (local)",
+      "Knowledge (nature)",
+      "Knowledge (nobility)",
+      "Knowledge (planes)",
+      "Knowledge (religion)",
+      "Linguistics",
+      "Perception",
+      "Perform",
+      "Profession",
+      "Sense Motive",
+      "Sleight of Hand",
+      "Spellcraft",
+      "Stealth",
+      "Use Magic Device",
+    ]),
+    defaultRole: "support",
+    spellcasting: Object.freeze({
+      tradition: "arcane",
+      ability: "cha",
+      progression: "mid6",
+      preparation: "spontaneous",
+    }),
+    baseFeatures: Object.freeze([
+      bf("bard", "bardic_knowledge", "Bardic Knowledge", 1),
+      bf("bard", "bardic_performance", "Bardic Performance", 1),
+      bf("bard", "spells", "Spells", 1),
+      bf("bard", "versatile_performance", "Versatile Performance", 2),
+      bf("bard", "well_versed", "Well-Versed", 2),
+      bf("bard", "lore_master", "Lore Master", 5),
+    ]),
+  }),
+  Object.freeze({
+    tag: "cleric",
+    name: "Cleric",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Appraise",
+      "Craft",
+      "Diplomacy",
+      "Heal",
+      "Knowledge (arcana)",
+      "Knowledge (history)",
+      "Knowledge (nobility)",
+      "Knowledge (planes)",
+      "Knowledge (religion)",
+      "Linguistics",
+      "Profession",
+      "Sense Motive",
+      "Spellcraft",
+    ]),
+    defaultRole: "support",
+    spellcasting: Object.freeze({
+      tradition: "divine",
+      ability: "wis",
+      progression: "full9-prep",
+      preparation: "prepared",
+    }),
+    baseFeatures: Object.freeze([
+      bf("cleric", "aura", "Aura", 1),
+      bf("cleric", "channel_energy", "Channel Energy", 1),
+      bf("cleric", "domains", "Domains", 1),
+      bf("cleric", "spells", "Spells", 1),
+      bf("cleric", "spontaneous_casting", "Spontaneous Casting", 1),
+      bf("cleric", "weapon_armor_proficiency", "Weapon & Armor Proficiency", 1),
+    ]),
+  }),
+  Object.freeze({
+    tag: "gunslinger",
+    name: "Gunslinger",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: true, will: false }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Handle Animal",
+      "Heal",
+      "Intimidate",
+      "Knowledge (engineering)",
+      "Knowledge (local)",
+      "Perception",
+      "Profession",
+      "Ride",
+      "Sleight of Hand",
+      "Survival",
+      "Swim",
+    ]),
+    defaultRole: "ranged",
+    isTouchAttacker: true,
+    spellcasting: null,
+    bonusFeatLevels: Object.freeze([4, 8, 12, 16, 20]),
+    baseFeatures: Object.freeze([
+      bf("gunslinger", "deeds", "Deeds", 1),
+      bf("gunslinger", "grit_panache", "Grit", 1),
+      bf("gunslinger", "gunsmith", "Gunsmith", 1),
+      bf("gunslinger", "quick_clear", "Quick Clear", 1),
+      bf("gunslinger", "nimble", "Nimble", 2),
+      bf("gunslinger", "bonus_feats", "Bonus Feats", 4),
+      bf("gunslinger", "gun_training", "Gun Training", 5),
+      bf("gunslinger", "true_grit", "True Grit", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "inquisitor",
+    name: "Inquisitor",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: true }),
+    skillsPerLevel: 6,
+    classSkills: Object.freeze([
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Diplomacy",
+      "Disguise",
+      "Heal",
+      "Intimidate",
+      "Knowledge (arcana)",
+      "Knowledge (dungeoneering)",
+      "Knowledge (nature)",
+      "Knowledge (planes)",
+      "Knowledge (religion)",
+      "Perception",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Spellcraft",
+      "Stealth",
+      "Survival",
+      "Swim",
+    ]),
+    defaultRole: "gish",
+    spellcasting: Object.freeze({
+      tradition: "divine",
+      ability: "wis",
+      progression: "mid6",
+      preparation: "spontaneous",
+    }),
+    baseFeatures: Object.freeze([
+      bf("inquisitor", "domain", "Domain", 1),
+      bf("inquisitor", "judgment", "Judgment", 1),
+      bf("inquisitor", "monster_lore", "Monster Lore", 1),
+      bf("inquisitor", "spellcasting", "Spellcasting", 1),
+      bf("inquisitor", "stern_gaze", "Stern Gaze", 1),
+      bf("inquisitor", "cunning_initiative", "Cunning Initiative", 2),
+      bf("inquisitor", "solo_tactics", "Solo Tactics", 3),
+      bf("inquisitor", "teamwork_feat", "Teamwork Feat", 3),
+      bf("inquisitor", "bane", "Bane", 5),
+      bf("inquisitor", "second_judgment", "Second Judgment", 8),
+      bf("inquisitor", "stalwart", "Stalwart", 11),
+      bf("inquisitor", "greater_bane", "Greater Bane", 12),
+      bf("inquisitor", "exploit_weakness", "Exploit Weakness", 14),
+      bf("inquisitor", "third_judgment", "Third Judgment", 16),
+      bf("inquisitor", "true_judgment", "True Judgment", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "magus",
+    name: "Magus",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Climb",
+      "Craft",
+      "Fly",
+      "Intimidate",
+      "Knowledge (arcana)",
+      "Knowledge (dungeoneering)",
+      "Knowledge (planes)",
+      "Profession",
+      "Ride",
+      "Spellcraft",
+      "Swim",
+      "Use Magic Device",
+    ]),
+    defaultRole: "gish",
+    spellcasting: Object.freeze({
+      tradition: "arcane",
+      ability: "int",
+      progression: "mid6",
+      preparation: "prepared",
+    }),
+    bonusFeatLevels: Object.freeze([5, 11, 17]),
+    baseFeatures: Object.freeze([
+      bf("magus", "arcane_pool", "Arcane Pool", 1),
+      bf("magus", "spell_combat", "Spell Combat", 1),
+      bf("magus", "spellcasting", "Spellcasting", 1),
+      bf("magus", "spell_progression", "Spell Progression", 1),
+      bf("magus", "weapon_armor_proficiency", "Weapon & Armor Proficiency", 1),
+      bf("magus", "spellstrike", "Spellstrike", 2),
+      bf("magus", "magus_arcana", "Magus Arcana", 3),
+      bf("magus", "spell_recall", "Spell Recall", 4),
+      bf("magus", "bonus_feats", "Bonus Feats", 5),
+      bf("magus", "knowledge_pool", "Knowledge Pool", 7),
+      bf("magus", "medium_armor", "Medium Armor", 7),
+      bf("magus", "improved_spell_combat", "Improved Spell Combat", 8),
+      bf("magus", "fighter_training", "Fighter Training", 10),
+      bf("magus", "improved_spell_recall", "Improved Spell Recall", 11),
+      bf("magus", "heavy_armor", "Heavy Armor", 13),
+      bf("magus", "greater_spell_combat", "Greater Spell Combat", 14),
+      bf("magus", "counterstrike", "Counterstrike", 16),
+      bf("magus", "greater_spell_access", "Greater Spell Access", 19),
+      bf("magus", "true_magus", "True Magus", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "monk",
+    name: "Monk",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: true, ref: true, will: true }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Climb",
+      "Craft",
+      "Escape Artist",
+      "Intimidate",
+      "Knowledge (history)",
+      "Knowledge (religion)",
+      "Perception",
+      "Perform",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Stealth",
+      "Swim",
+    ]),
+    alignmentRequirement: "lawful",
+    defaultRole: "frontliner",
+    spellcasting: null,
+    bonusFeatLevels: Object.freeze([1, 2, 6, 10, 14, 18]),
+    baseFeatures: Object.freeze([
+      bf("monk", "ac_bonus", "AC Bonus", 1),
+      bf("monk", "bonus_feats", "Bonus Feats", 1),
+      bf("monk", "flurry_of_blows", "Flurry of Blows", 1),
+      bf("monk", "stunning_fist", "Stunning Fist", 1),
+      bf("monk", "unarmed_strike", "Unarmed Strike", 1),
+      bf("monk", "evasion", "Evasion", 2),
+      bf("monk", "fast_movement", "Fast Movement", 3),
+      bf("monk", "maneuver_training", "Maneuver Training", 3),
+      bf("monk", "still_mind", "Still Mind", 3),
+      bf("monk", "ki_pool", "Ki Pool", 4),
+      bf("monk", "slow_fall", "Slow Fall", 4),
+      bf("monk", "purity_of_body", "Purity of Body", 5),
+      bf("monk", "wholeness_of_body", "Wholeness of Body", 7),
+      bf("monk", "improved_evasion", "Improved Evasion", 9),
+      bf("monk", "diamond_body", "Diamond Body", 11),
+      bf("monk", "abundant_step", "Abundant Step", 12),
+      bf("monk", "diamond_soul", "Diamond Soul", 13),
+      bf("monk", "quivering_palm", "Quivering Palm", 15),
+      bf("monk", "timeless_body", "Timeless Body", 17),
+      bf("monk", "empty_body", "Empty Body", 19),
+      bf("monk", "perfect_self", "Perfect Self", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "unchained_monk",
+    name: "Unchained Monk",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: true, will: false }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Climb",
+      "Craft",
+      "Escape Artist",
+      "Intimidate",
+      "Knowledge (history)",
+      "Knowledge (religion)",
+      "Perception",
+      "Perform",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Stealth",
+      "Swim",
+    ]),
+    alignmentRequirement: "lawful",
+    defaultRole: "frontliner",
+    spellcasting: null,
+    bonusFeatLevels: Object.freeze([1, 2, 6, 10, 14, 18]),
+    baseFeatures: Object.freeze([
+      bf("monk", "ac_bonus", "AC Bonus", 1),
+      bf("monk", "bonus_feats", "Bonus Feats", 1),
+      bf("monk", "flurry_of_blows", "Flurry of Blows", 1),
+      bf("monk", "stunning_fist", "Stunning Fist", 1),
+      bf("monk", "unarmed_strike", "Unarmed Strike", 1),
+      bf("monk", "evasion", "Evasion", 2),
+      bf("monk", "fast_movement", "Fast Movement", 3),
+      bf("monk", "ki_pool", "Ki Pool", 4),
+      bf("monk", "still_mind", "Still Mind", 4),
+      bf("unchained_monk", "style_strikes", "Style Strikes", 5),
+      bf("monk", "purity_of_body", "Purity of Body", 5),
+      bf("monk", "improved_evasion", "Improved Evasion", 9),
+      bf("monk", "perfect_self", "Perfect Self", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "oracle",
+    name: "Oracle",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: false, ref: false, will: true }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Craft",
+      "Diplomacy",
+      "Heal",
+      "Knowledge (history)",
+      "Knowledge (planes)",
+      "Knowledge (religion)",
+      "Profession",
+      "Sense Motive",
+      "Spellcraft",
+    ]),
+    defaultRole: "support",
+    spellcasting: Object.freeze({
+      tradition: "divine",
+      ability: "cha",
+      progression: "full9-spont",
+      preparation: "spontaneous",
+    }),
+    baseFeatures: Object.freeze([
+      bf("oracle", "mystery", "Mystery", 1),
+      bf("oracle", "oracles_curse", "Oracle's Curse", 1),
+      bf("oracle", "revelation", "Revelation", 1),
+      bf("oracle", "spells", "Spells", 1),
+      bf("oracle", "bonus_spells", "Bonus Spells", 2),
+      bf("oracle", "final_revelation", "Final Revelation", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "paladin",
+    name: "Paladin",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Craft",
+      "Diplomacy",
+      "Handle Animal",
+      "Heal",
+      "Knowledge (nobility)",
+      "Knowledge (religion)",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Spellcraft",
+    ]),
+    alignmentRequirement: "LG",
+    defaultRole: "frontliner",
+    spellcasting: Object.freeze({
+      tradition: "divine",
+      ability: "cha",
+      progression: "low4",
+      preparation: "prepared",
+    }),
+    baseFeatures: Object.freeze([
+      bf("paladin", "aura_of_good", "Aura of Good", 1),
+      bf("paladin", "detect_evil", "Detect Evil", 1),
+      bf("paladin", "smite_evil", "Smite Evil", 1),
+      bf("paladin", "divine_grace", "Divine Grace", 2),
+      bf("paladin", "lay_on_hands", "Lay on Hands", 2),
+      bf("paladin", "aura_of_courage", "Aura of Courage", 3),
+      bf("paladin", "divine_health", "Divine Health", 3),
+      bf("paladin", "mercy", "Mercy", 3),
+      bf("paladin", "channel_positive_energy", "Channel Positive Energy", 4),
+      bf("paladin", "spells", "Spells", 4),
+      bf("paladin", "divine_bond", "Divine Bond", 5),
+      bf("paladin", "aura_of_resolve", "Aura of Resolve", 8),
+      bf("paladin", "aura_of_justice", "Aura of Justice", 11),
+      bf("paladin", "aura_of_faith", "Aura of Faith", 14),
+      bf("paladin", "aura_of_righteousness", "Aura of Righteousness", 17),
+      bf("paladin", "holy_champion", "Holy Champion", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "ranger",
+    name: "Ranger",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: true, will: false }),
+    skillsPerLevel: 6,
+    classSkills: Object.freeze([
+      "Climb",
+      "Craft",
+      "Handle Animal",
+      "Heal",
+      "Intimidate",
+      "Knowledge (dungeoneering)",
+      "Knowledge (geography)",
+      "Knowledge (nature)",
+      "Perception",
+      "Profession",
+      "Ride",
+      "Spellcraft",
+      "Stealth",
+      "Survival",
+      "Swim",
+    ]),
+    defaultRole: "ranged",
+    spellcasting: Object.freeze({
+      tradition: "divine",
+      ability: "wis",
+      progression: "low4",
+      preparation: "prepared",
+    }),
+    baseFeatures: Object.freeze([
+      bf("ranger", "favored_enemy", "Favored Enemy", 1),
+      bf("ranger", "track", "Track", 1),
+      bf("ranger", "wild_empathy", "Wild Empathy", 1),
+      bf("ranger", "combat_style", "Combat Style Feat", 2),
+      bf("ranger", "endurance", "Endurance", 3),
+      bf("ranger", "favored_terrain", "Favored Terrain", 3),
+      bf("ranger", "hunters_bond", "Hunter's Bond", 4),
+      bf("ranger", "spells", "Spells", 4),
+      bf("ranger", "woodland_stride", "Woodland Stride", 7),
+      bf("ranger", "swift_tracker", "Swift Tracker", 8),
+      bf("ranger", "evasion", "Evasion", 9),
+      bf("ranger", "camouflage", "Camouflage", 12),
+      bf("ranger", "hide_in_plain_sight", "Hide in Plain Sight", 17),
+    ]),
+  }),
+  Object.freeze({
+    tag: "rogue",
+    name: "Rogue",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: false, ref: true, will: false }),
+    skillsPerLevel: 8,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Appraise",
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Diplomacy",
+      "Disable Device",
+      "Disguise",
+      "Escape Artist",
+      "Intimidate",
+      "Knowledge (dungeoneering)",
+      "Knowledge (local)",
+      "Linguistics",
+      "Perception",
+      "Perform",
+      "Profession",
+      "Sense Motive",
+      "Sleight of Hand",
+      "Stealth",
+      "Swim",
+      "Use Magic Device",
+    ]),
+    defaultRole: "flanker",
+    spellcasting: null,
+    baseFeatures: Object.freeze([
+      bf("rogue", "sneak_attack", "Sneak Attack", 1),
+      bf("rogue", "trapfinding", "Trapfinding", 1),
+      bf("rogue", "evasion", "Evasion", 2),
+      bf("rogue", "rogue_talents", "Rogue Talents", 2),
+      bf("rogue", "trap_sense", "Trap Sense", 3),
+      bf("rogue", "uncanny_dodge", "Uncanny Dodge", 4),
+      bf("rogue", "improved_uncanny_dodge", "Improved Uncanny Dodge", 8),
+      bf("rogue", "advanced_talents", "Advanced Talents", 10),
+      bf("rogue", "master_strike", "Master Strike", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "unchained_rogue",
+    name: "Unchained Rogue",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: false, ref: true, will: false }),
+    skillsPerLevel: 8,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Appraise",
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Diplomacy",
+      "Disable Device",
+      "Disguise",
+      "Escape Artist",
+      "Intimidate",
+      "Knowledge (dungeoneering)",
+      "Knowledge (local)",
+      "Linguistics",
+      "Perception",
+      "Perform",
+      "Profession",
+      "Sense Motive",
+      "Sleight of Hand",
+      "Stealth",
+      "Swim",
+      "Use Magic Device",
+    ]),
+    defaultRole: "flanker",
+    spellcasting: null,
+    baseFeatures: Object.freeze([
+      bf("rogue", "sneak_attack", "Sneak Attack", 1),
+      bf("rogue", "trapfinding", "Trapfinding", 1),
+      bf("unchained_rogue", "weapon_finesse", "Finesse Training (Weapon Finesse)", 1),
+      bf("rogue", "evasion", "Evasion", 2),
+      bf("rogue", "rogue_talents", "Rogue Talents", 2),
+      bf("rogue", "trap_sense", "Danger Sense", 3),
+      bf("unchained_rogue", "finesse_training", "Finesse Training", 3),
+      bf("unchained_rogue", "debilitating_injury", "Debilitating Injury", 4),
+      bf("rogue", "uncanny_dodge", "Uncanny Dodge", 4),
+      bf("unchained_rogue", "rogues_edge", "Rogue's Edge", 5),
+      bf("rogue", "improved_uncanny_dodge", "Improved Uncanny Dodge", 8),
+      bf("rogue", "advanced_talents", "Advanced Talents", 10),
+      bf("rogue", "master_strike", "Master Strike", 20),
+    ]),
+  }),
+  Object.freeze({
+    tag: "sorcerer",
+    name: "Sorcerer",
+    hd: 6,
+    babRate: "low",
+    goodSaves: Object.freeze({ fort: false, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Appraise",
+      "Bluff",
+      "Craft",
+      "Fly",
+      "Intimidate",
+      "Knowledge (arcana)",
+      "Profession",
+      "Spellcraft",
+      "Use Magic Device",
+    ]),
+    defaultRole: "controller",
+    spellcasting: Object.freeze({
+      tradition: "arcane",
+      ability: "cha",
+      progression: "full9-spont",
+      preparation: "spontaneous",
+    }),
+    bonusFeatLevels: Object.freeze([7, 13, 19]),
+    baseFeatures: Object.freeze([
+      bf("sorcerer", "bloodline", "Bloodline", 1),
+      bf("sorcerer", "bloodline_arcana", "Bloodline Arcana", 1),
+      bf("sorcerer", "eschew_materials", "Eschew Materials", 1),
+      bf("sorcerer", "spells", "Spells", 1),
+      bf("sorcerer", "bloodline_spells", "Bloodline Spells", 3),
+      bf("sorcerer", "bloodline_bonus_feats", "Bloodline Bonus Feats", 7),
+    ]),
+  }),
+  Object.freeze({
+    tag: "summoner",
+    name: "Summoner",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: false, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Craft",
+      "Fly",
+      "Handle Animal",
+      "Knowledge (arcana)",
+      "Knowledge (planes)",
+      "Linguistics",
+      "Profession",
+      "Ride",
+      "Spellcraft",
+      "Use Magic Device",
+    ]),
+    defaultRole: "support",
+    spellcasting: Object.freeze({
+      tradition: "arcane",
+      ability: "cha",
+      progression: "mid6",
+      preparation: "spontaneous",
+    }),
+    baseFeatures: Object.freeze([
+      bf("summoner", "eidolon", "Eidolon", 1),
+      bf("summoner", "life_link", "Life Link", 1),
+      bf("summoner", "spells", "Spells", 1),
+      bf("summoner", "summon_monster", "Summon Monster", 1),
+      bf("summoner", "bond_senses", "Bond Senses", 2),
+      bf("summoner", "shield_ally", "Shield Ally", 4),
+      bf("summoner", "makers_call", "Maker's Call", 6),
+      bf("summoner", "transposition", "Transposition", 8),
+      bf("summoner", "aspect", "Aspect", 10),
+      bf("summoner", "greater_shield_ally", "Greater Shield Ally", 12),
+      bf("summoner", "life_bond", "Life Bond", 14),
+    ]),
+  }),
+  Object.freeze({
+    tag: "swashbuckler",
+    name: "Swashbuckler",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: false, ref: true, will: false }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Diplomacy",
+      "Escape Artist",
+      "Intimidate",
+      "Knowledge (local)",
+      "Knowledge (nobility)",
+      "Perception",
+      "Perform",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Sleight of Hand",
+      "Swim",
+    ]),
+    defaultRole: "frontliner",
+    spellcasting: null,
+    bonusFeatLevels: Object.freeze([4, 8, 12, 16, 20]),
+    baseFeatures: Object.freeze([
+      bf("swashbuckler", "deeds", "Deeds", 1),
+      bf("swashbuckler", "panache", "Panache", 1),
+      bf("swashbuckler", "swashbuckler_finesse", "Swashbuckler Finesse", 1),
+      bf("swashbuckler", "opportune_parry_and_riposte", "Opportune Parry & Riposte", 1),
+      bf("swashbuckler", "charmed_life", "Charmed Life", 2),
+      bf("swashbuckler", "nimble", "Nimble", 3),
+      bf("swashbuckler", "swashbuckler_weapon_training", "Swashbuckler Weapon Training", 5),
+    ]),
+  }),
+  Object.freeze({
+    tag: "brawler",
+    name: "Brawler",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: true, will: false }),
+    skillsPerLevel: 4,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Climb",
+      "Craft",
+      "Escape Artist",
+      "Handle Animal",
+      "Intimidate",
+      "Knowledge (dungeoneering)",
+      "Knowledge (local)",
+      "Perception",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Swim",
+    ]),
+    defaultRole: "frontliner",
+    spellcasting: null,
+    bonusFeatLevels: Object.freeze([2, 5, 8, 11, 14, 17, 20]),
+    baseFeatures: Object.freeze([
+      bf("brawler", "martial_flexibility", "Martial Flexibility", 1),
+      bf("brawler", "martial_training", "Martial Training", 1),
+      bf("brawler", "unarmed_strike", "Unarmed Strike", 1),
+      bf("brawler", "brawlers_flurry", "Brawler's Flurry", 2),
+      bf("brawler", "ac_bonus", "AC Bonus", 4),
+      bf("brawler", "knockout", "Knockout", 4),
+    ]),
+  }),
+  Object.freeze({
+    tag: "witch",
+    name: "Witch",
+    hd: 6,
+    babRate: "low",
+    goodSaves: Object.freeze({ fort: false, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Craft",
+      "Fly",
+      "Heal",
+      "Intimidate",
+      "Knowledge (arcana)",
+      "Knowledge (history)",
+      "Knowledge (nature)",
+      "Knowledge (planes)",
+      "Profession",
+      "Spellcraft",
+      "Use Magic Device",
+    ]),
+    defaultRole: "controller",
+    spellcasting: Object.freeze({
+      tradition: "arcane",
+      ability: "int",
+      progression: "full9-prep",
+      preparation: "prepared",
+    }),
+    baseFeatures: Object.freeze([
+      bf("witch", "hex", "Hex", 1),
+      bf("witch", "patron_spells", "Patron Spells", 1),
+      bf("witch", "spells", "Spells", 1),
+      bf("witch", "witchs_familiar", "Witch's Familiar", 1),
+      bf("witch", "major_hex", "Major Hex", 10),
+      bf("witch", "grand_hex", "Grand Hex", 18),
+    ]),
+  }),
+  Object.freeze({
+    tag: "arcanist",
+    name: "Arcanist",
+    hd: 6,
+    babRate: "low",
+    goodSaves: Object.freeze({ fort: false, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Appraise",
+      "Craft",
+      "Fly",
+      "Knowledge (arcana)",
+      "Knowledge (dungeoneering)",
+      "Knowledge (engineering)",
+      "Knowledge (geography)",
+      "Knowledge (history)",
+      "Knowledge (local)",
+      "Knowledge (nature)",
+      "Knowledge (nobility)",
+      "Knowledge (planes)",
+      "Knowledge (religion)",
+      "Linguistics",
+      "Profession",
+      "Spellcraft",
+      "Use Magic Device",
+    ]),
+    defaultRole: "controller",
+    spellcasting: Object.freeze({
+      tradition: "arcane",
+      ability: "int",
+      progression: "full9-spont",
+      preparation: "prepared",
+    }),
+    baseFeatures: Object.freeze([
+      bf("arcanist", "arcane_reservoir", "Arcane Reservoir", 1),
+      bf("arcanist", "arcanist_exploits", "Arcanist Exploits", 1),
+      bf("arcanist", "consume_spells", "Consume Spells", 1),
+      bf("arcanist", "spellcasting", "Spellcasting", 1),
+      bf("arcanist", "greater_exploits", "Greater Exploits", 11),
+    ]),
+  }),
+  Object.freeze({
+    tag: "warpriest",
+    name: "Warpriest",
+    hd: 8,
+    babRate: "med",
+    goodSaves: Object.freeze({ fort: true, ref: false, will: true }),
+    skillsPerLevel: 2,
+    classSkills: Object.freeze([
+      "Climb",
+      "Craft",
+      "Diplomacy",
+      "Handle Animal",
+      "Heal",
+      "Intimidate",
+      "Knowledge (engineering)",
+      "Knowledge (religion)",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Spellcraft",
+      "Survival",
+      "Swim",
+    ]),
+    defaultRole: "frontliner",
+    spellcasting: Object.freeze({
+      tradition: "divine",
+      ability: "wis",
+      progression: "mid6",
+      preparation: "prepared",
+    }),
+    bonusFeatLevels: Object.freeze([3, 6, 9, 12, 15, 18]),
+    baseFeatures: Object.freeze([
+      bf("warpriest", "blessings", "Blessings", 1),
+      bf("warpriest", "sacred_weapon", "Sacred Weapon", 1),
+      bf("warpriest", "spellcasting", "Spellcasting", 1),
+      bf("warpriest", "fervor", "Fervor", 2),
+      bf("warpriest", "bonus_feats", "Bonus Feats", 3),
+      bf("warpriest", "channel_energy", "Channel Energy", 4),
+      bf("warpriest", "sacred_armor", "Sacred Armor", 7),
+    ]),
+  }),
+  Object.freeze({
+    tag: "slayer",
+    name: "Slayer",
+    hd: 10,
+    babRate: "high",
+    goodSaves: Object.freeze({ fort: true, ref: true, will: false }),
+    skillsPerLevel: 6,
+    classSkills: Object.freeze([
+      "Acrobatics",
+      "Bluff",
+      "Climb",
+      "Craft",
+      "Disguise",
+      "Heal",
+      "Intimidate",
+      "Knowledge (dungeoneering)",
+      "Knowledge (geography)",
+      "Knowledge (local)",
+      "Perception",
+      "Profession",
+      "Ride",
+      "Sense Motive",
+      "Stealth",
+      "Survival",
+      "Swim",
+    ]),
+    defaultRole: "frontliner",
+    spellcasting: null,
+    baseFeatures: Object.freeze([
+      bf("slayer", "studied_target", "Studied Target", 1),
+      bf("slayer", "track", "Track", 1),
+      bf("slayer", "slayer_talents", "Slayer Talents", 2),
+      bf("slayer", "sneak_attack", "Sneak Attack", 3),
+      bf("slayer", "quarry", "Quarry", 11),
+    ]),
+  }),
+]);
+
+export const BUILDER_SKILLS: readonly BuilderSkillDefinition[] = Object.freeze([
+  Object.freeze({ key: "acrobatics", name: "Acrobatics", ability: "dex", trainedOnly: false }),
+  Object.freeze({ key: "appraise", name: "Appraise", ability: "int", trainedOnly: false }),
+  Object.freeze({ key: "bluff", name: "Bluff", ability: "cha", trainedOnly: false }),
+  Object.freeze({ key: "climb", name: "Climb", ability: "str", trainedOnly: false }),
+  Object.freeze({ key: "craft", name: "Craft", ability: "int", trainedOnly: false }),
+  Object.freeze({ key: "diplomacy", name: "Diplomacy", ability: "cha", trainedOnly: false }),
+  Object.freeze({ key: "disable_device", name: "Disable Device", ability: "dex", trainedOnly: true }),
+  Object.freeze({ key: "disguise", name: "Disguise", ability: "cha", trainedOnly: false }),
+  Object.freeze({ key: "escape_artist", name: "Escape Artist", ability: "dex", trainedOnly: false }),
+  Object.freeze({ key: "fly", name: "Fly", ability: "dex", trainedOnly: false }),
+  Object.freeze({ key: "handle_animal", name: "Handle Animal", ability: "cha", trainedOnly: true }),
+  Object.freeze({ key: "heal", name: "Heal", ability: "wis", trainedOnly: false }),
+  Object.freeze({ key: "intimidate", name: "Intimidate", ability: "cha", trainedOnly: false }),
+  Object.freeze({ key: "knowledge_arcana", name: "Knowledge (arcana)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_dungeoneering", name: "Knowledge (dungeoneering)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_engineering", name: "Knowledge (engineering)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_geography", name: "Knowledge (geography)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_history", name: "Knowledge (history)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_local", name: "Knowledge (local)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_nature", name: "Knowledge (nature)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_nobility", name: "Knowledge (nobility)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_planes", name: "Knowledge (planes)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "knowledge_religion", name: "Knowledge (religion)", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "linguistics", name: "Linguistics", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "perception", name: "Perception", ability: "wis", trainedOnly: false }),
+  Object.freeze({ key: "perform", name: "Perform", ability: "cha", trainedOnly: false }),
+  Object.freeze({ key: "profession", name: "Profession", ability: "wis", trainedOnly: true }),
+  Object.freeze({ key: "ride", name: "Ride", ability: "dex", trainedOnly: false }),
+  Object.freeze({ key: "sense_motive", name: "Sense Motive", ability: "wis", trainedOnly: false }),
+  Object.freeze({ key: "sleight_of_hand", name: "Sleight of Hand", ability: "dex", trainedOnly: true }),
+  Object.freeze({ key: "spellcraft", name: "Spellcraft", ability: "int", trainedOnly: true }),
+  Object.freeze({ key: "stealth", name: "Stealth", ability: "dex", trainedOnly: false }),
+  Object.freeze({ key: "survival", name: "Survival", ability: "wis", trainedOnly: false }),
+  Object.freeze({ key: "swim", name: "Swim", ability: "str", trainedOnly: false }),
+  Object.freeze({ key: "use_magic_device", name: "Use Magic Device", ability: "cha", trainedOnly: true }),
+]);
+
+export const FIGHTER_WEAPON_GROUPS: readonly BuilderChoiceOption[] = Object.freeze([
+  Object.freeze({ value: "axes", label: "Axes" }),
+  Object.freeze({ value: "blades_heavy", label: "Heavy Blades" }),
+  Object.freeze({ value: "blades_light", label: "Light Blades" }),
+  Object.freeze({ value: "bows", label: "Bows" }),
+  Object.freeze({ value: "close", label: "Close" }),
+  Object.freeze({ value: "crossbows", label: "Crossbows" }),
+  Object.freeze({ value: "double", label: "Double" }),
+  Object.freeze({ value: "firearms", label: "Firearms" }),
+  Object.freeze({ value: "flails", label: "Flails" }),
+  Object.freeze({ value: "hammers", label: "Hammers" }),
+  Object.freeze({ value: "monk", label: "Monk" }),
+  Object.freeze({ value: "natural", label: "Natural" }),
+  Object.freeze({ value: "polearms", label: "Polearms" }),
+  Object.freeze({ value: "spears", label: "Spears" }),
+  Object.freeze({ value: "thrown", label: "Thrown" }),
+]);
+
+export const COMMON_PF1_WEAPONS: readonly BuilderChoiceOption[] = Object.freeze([
+  Object.freeze({ value: "longsword", label: "Longsword" }),
+  Object.freeze({ value: "greatsword", label: "Greatsword" }),
+  Object.freeze({ value: "falchion", label: "Falchion" }),
+  Object.freeze({ value: "scimitar", label: "Scimitar" }),
+  Object.freeze({ value: "rapier", label: "Rapier" }),
+  Object.freeze({ value: "dagger", label: "Dagger" }),
+  Object.freeze({ value: "kukri", label: "Kukri" }),
+  Object.freeze({ value: "longbow", label: "Longbow" }),
+  Object.freeze({ value: "composite_longbow", label: "Composite Longbow" }),
+  Object.freeze({ value: "shortbow", label: "Shortbow" }),
+  Object.freeze({ value: "light_crossbow", label: "Light Crossbow" }),
+  Object.freeze({ value: "heavy_crossbow", label: "Heavy Crossbow" }),
+  Object.freeze({ value: "greataxe", label: "Greataxe" }),
+  Object.freeze({ value: "battleaxe", label: "Battleaxe" }),
+  Object.freeze({ value: "warhammer", label: "Warhammer" }),
+  Object.freeze({ value: "earth_breaker", label: "Earth Breaker" }),
+  Object.freeze({ value: "glaive", label: "Glaive" }),
+  Object.freeze({ value: "fauchard", label: "Fauchard" }),
+  Object.freeze({ value: "longspear", label: "Longspear" }),
+  Object.freeze({ value: "lance", label: "Lance" }),
+  Object.freeze({ value: "unarmed_strike", label: "Unarmed Strike" }),
+  Object.freeze({ value: "elven_curve_blade", label: "Elven Curve Blade" }),
+  Object.freeze({ value: "pistol", label: "Pistol" }),
+  Object.freeze({ value: "musket", label: "Musket" }),
+]);
+
+export const PF1_SPELL_SCHOOLS: readonly BuilderChoiceOption[] = Object.freeze([
+  Object.freeze({ value: "abjuration", label: "Abjuration" }),
+  Object.freeze({ value: "conjuration", label: "Conjuration" }),
+  Object.freeze({ value: "divination", label: "Divination" }),
+  Object.freeze({ value: "enchantment", label: "Enchantment" }),
+  Object.freeze({ value: "evocation", label: "Evocation" }),
+  Object.freeze({ value: "illusion", label: "Illusion" }),
+  Object.freeze({ value: "necromancy", label: "Necromancy" }),
+  Object.freeze({ value: "transmutation", label: "Transmutation" }),
+]);
+
+export const PF1_ENERGY_TYPES: readonly BuilderChoiceOption[] = Object.freeze([
+  Object.freeze({ value: "acid", label: "Acid" }),
+  Object.freeze({ value: "cold", label: "Cold" }),
+  Object.freeze({ value: "electricity", label: "Electricity" }),
+  Object.freeze({ value: "fire", label: "Fire" }),
+  Object.freeze({ value: "sonic", label: "Sonic" }),
+]);
+
+const RACE_BY_ID = new Map<string, BuilderRaceDefinition>(
+  BUILDER_RACES.map((r) => [r.id, r]),
+);
+
+const CLASS_BY_TAG = new Map<string, BuilderClassDefinition>(
+  BUILDER_CLASSES.map((c) => [c.tag, c]),
+);
+
+const EITR_EXCLUSIVE_SET: ReadonlySet<string> = new Set(EITR_EXCLUSIVE_FEAT_IDS);
+const EITR_WEAPON_GROUP_SET: ReadonlySet<string> = new Set(EITR_WEAPON_GROUP_SCOPED_FEATS);
+
+const POINT_BUY_COSTS: Readonly<Record<number, number>> = Object.freeze({
+  7: -4,
+  8: -2,
+  9: -1,
+  10: 0,
+  11: 1,
+  12: 2,
+  13: 3,
+  14: 5,
+  15: 7,
+  16: 10,
+  17: 13,
+  18: 17,
+});
+
+const ABILITY_LABELS: Readonly<Record<AbilityKey, string>> = Object.freeze({
+  str: "Strength",
+  dex: "Dexterity",
+  con: "Constitution",
+  int: "Intelligence",
+  wis: "Wisdom",
+  cha: "Charisma",
+});
+
+const METRIC_LABELS: Readonly<Record<BenchpressingMetric, string>> = Object.freeze({
+  attack_bonus: "Attack Bonus",
+  edv: "Weapon EDV",
+  spell_dc: "Spell Save DC",
+  ac: "Armor Class",
+  touch_ac: "Touch AC",
+  fort: "Fortitude",
+  ref: "Reflex",
+  will: "Will",
+  hp: "Hit Points",
+  initiative: "Initiative",
+});
+
+const ROLE_LABELS: Readonly<Record<BenchpressingRole, string>> = Object.freeze({
+  frontliner: "Frontliner",
+  tank: "Tank",
+  ranged: "Ranged",
+  flanker: "Flanker",
+  gish: "Gish",
+  support: "Support",
+  controller: "Controller",
+});
+
+const GRADE_LABELS: Readonly<Record<BenchpressingColor, string>> = Object.freeze({
+  RED: "Red",
+  ORANGE: "Orange",
+  GREEN: "Green",
+  BLUE: "Blue",
+});
+
+const RELEVANCE_LABELS: Readonly<Record<MetricRelevance, string>> = Object.freeze({
+  PRIMARY: "Primary",
+  SECONDARY: "Secondary",
+  DEFENSE_CORE: "Core Defense",
+  DEFENSE_FLEX: "Flex Defense",
+  EXEMPT: "Exempt",
+});
+
+const SIGNED_METRICS: ReadonlySet<BenchpressingMetric> = new Set<BenchpressingMetric>([
+  "attack_bonus",
+  "fort",
+  "ref",
+  "will",
+  "initiative",
+]);
+
+/**
+ * Curated metric-impact map for core PF1e feats so BenchpressingAdvisor evaluates
+ * defense-imbalance downgrades and defense-hole promotions accurately even when
+ * `compiled_item_rules.json` is not loaded into `CompiledRuleIndex`.
+ */
+const FEAT_METRIC_IMPACTS: Readonly<Record<string, readonly BenchpressingMetric[]>> = Object.freeze({
+  "feat:dodge": ["ac", "touch_ac"] as const,
+  "feat:shield_focus": ["ac"] as const,
+  "feat:greater_shield_focus": ["ac"] as const,
+  "feat:two_weapon_defense": ["ac"] as const,
+  "feat:armor_focus": ["ac"] as const,
+  "feat:heavy_armor_proficiency": ["ac"] as const,
+  "feat:medium_armor_proficiency": ["ac"] as const,
+  "feat:shield_proficiency": ["ac"] as const,
+  "feat:tower_shield_proficiency": ["ac"] as const,
+  "feat:iron_will": ["will"] as const,
+  "feat:improved_iron_will": ["will"] as const,
+  "feat:steadfast_personality": ["will"] as const,
+  "feat:great_fortitude": ["fort"] as const,
+  "feat:improved_great_fortitude": ["fort"] as const,
+  "feat:lightning_reflexes": ["ref"] as const,
+  "feat:improved_lightning_reflexes": ["ref"] as const,
+  "feat:toughness": ["hp"] as const,
+  "feat:improved_initiative": ["initiative"] as const,
+  "feat:spell_focus": ["spell_dc"] as const,
+  "feat:greater_spell_focus": ["spell_dc"] as const,
+  "feat:elemental_focus": ["spell_dc"] as const,
+  "feat:greater_elemental_focus": ["spell_dc"] as const,
+  "feat:heighten_spell": ["spell_dc"] as const,
+  "feat:persistent_spell": ["spell_dc"] as const,
+  "feat:weapon_focus": ["attack_bonus"] as const,
+  "feat:greater_weapon_focus": ["attack_bonus"] as const,
+  "feat:point_blank_shot": ["attack_bonus", "edv"] as const,
+  "feat:precise_shot": ["attack_bonus"] as const,
+  "feat:weapon_specialization": ["edv"] as const,
+  "feat:greater_weapon_specialization": ["edv"] as const,
+  "feat:power_attack": ["edv"] as const,
+  "feat:deadly_aim": ["edv"] as const,
+  "feat:rapid_shot": ["edv"] as const,
+  "feat:manyshot": ["edv"] as const,
+  "feat:improved_critical": ["edv"] as const,
+  "feat:clustered_shots": ["edv"] as const,
+  "feat:vital_strike": ["edv"] as const,
+  "feat:furious_focus": ["attack_bonus", "edv"] as const,
+  "feat:two_weapon_fighting": ["edv"] as const,
+  "feat:greater_two_weapon_fighting": ["edv"] as const,
+  "feat:natural_spell": ["spell_dc"] as const,
+});
+
+const ROLE_CORE_RECOMMENDED_FEATS: Readonly<Record<BenchpressingRole, ReadonlySet<string>>> =
+  Object.freeze({
+    frontliner: new Set([
+      "feat:power_attack",
+      "feat:weapon_focus",
+      "feat:greater_weapon_focus",
+      "feat:weapon_specialization",
+      "feat:improved_critical",
+      "feat:toughness",
+      "feat:iron_will",
+      "feat:improved_initiative",
+      "feat:powerful_maneuvers",
+      "feat:furious_focus",
+    ]),
+    tank: new Set([
+      "feat:toughness",
+      "feat:iron_will",
+      "feat:great_fortitude",
+      "feat:shield_focus",
+      "feat:dodge",
+      "feat:weapon_focus",
+      "feat:power_attack",
+    ]),
+    ranged: new Set([
+      "feat:point_blank_shot",
+      "feat:precise_shot",
+      "feat:rapid_shot",
+      "feat:manyshot",
+      "feat:deadly_aim",
+      "feat:clustered_shots",
+      "feat:improved_initiative",
+      "feat:weapon_focus",
+      "feat:iron_will",
+    ]),
+    flanker: new Set([
+      "feat:weapon_finesse",
+      "feat:two_weapon_fighting",
+      "feat:greater_two_weapon_fighting",
+      "feat:improved_initiative",
+      "feat:iron_will",
+      "feat:deft_maneuvers",
+      "feat:weapon_focus",
+    ]),
+    gish: new Set([
+      "feat:natural_spell",
+      "feat:weapon_focus",
+      "feat:improved_initiative",
+      "feat:combat_casting",
+      "feat:toughness",
+      "feat:iron_will",
+      "feat:spell_focus",
+      "feat:power_attack",
+    ]),
+    support: new Set([
+      "feat:improved_initiative",
+      "feat:spell_focus",
+      "feat:toughness",
+      "feat:iron_will",
+      "feat:great_fortitude",
+      "feat:extend_spell",
+    ]),
+    controller: new Set([
+      "feat:improved_initiative",
+      "feat:spell_focus",
+      "feat:greater_spell_focus",
+      "feat:persistent_spell",
+      "feat:quicken_spell",
+      "feat:spell_penetration",
+      "feat:toughness",
+      "feat:great_fortitude",
+    ]),
+  });
+
+/* -------------------------------------------------------------------------- */
+/*  State & View-Model Contracts                                              */
+/* -------------------------------------------------------------------------- */
+
+export interface SelectedBuilderFeat {
+  readonly featId: string;
+  readonly name: string;
+  readonly takenLevel: number;
+}
+
+export interface FeatBrowserFilterState {
+  readonly search: string;
+  readonly featType: string;
+  readonly statusFilter: FeatStatusFilter;
+  readonly maxVisible: number;
+}
+
+export interface BuilderFeedbackMessage {
+  readonly kind: "accepted" | "blocked" | "info" | "conflict";
+  readonly code: string;
+  readonly message: string;
+  readonly reasons: readonly string[];
+}
+
+export interface CharacterBuilderState {
+  readonly id: string;
+  readonly name: string;
+  readonly rulesetVariant: RulesetVariant;
+  readonly activeStep: BuilderStepId;
+  readonly alignment: PF1Alignment;
+  readonly raceId: string;
+  readonly racialAbilityBonus: AbilityKey | null;
+  readonly classLevels: Readonly<Record<string, number>>;
+  readonly primaryClassTag: string;
+  readonly activeArchetypeIds: readonly string[];
+  readonly baseAbilities: Readonly<Record<AbilityKey, number>>;
+  readonly levelAbilityIncreases: Readonly<Record<AbilityKey, number>>;
+  readonly pointBuyBudget: number;
+  readonly skillRanks: Readonly<Record<string, number>>;
+  readonly selectedFeats: readonly SelectedBuilderFeat[];
+  readonly choiceSelections: Readonly<Record<string, string>>;
+  readonly selectedSpellIds: readonly string[];
+  readonly roleOverride: BenchpressingRole | null;
+  readonly featFilter: FeatBrowserFilterState;
+  readonly statOverrides: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
+  readonly missChancePct?: number;
+  readonly sustainablePeakRoundsPerDay?: number;
+  readonly lastFeedback: BuilderFeedbackMessage | null;
+}
+
+export interface CreateCharacterBuilderStateInput {
+  readonly id?: string;
+  readonly name?: string;
+  readonly rulesetVariant?: RulesetVariant;
+  readonly activeStep?: BuilderStepId;
+  readonly alignment?: PF1Alignment;
+  readonly raceId?: string;
+  readonly racialAbilityBonus?: AbilityKey | null;
+  readonly primaryClassTag?: string;
+  readonly classLevels?: Readonly<Record<string, number>>;
+  readonly level?: number;
+  readonly activeArchetypeIds?: readonly string[];
+  readonly baseAbilities?: Partial<Record<AbilityKey, number>>;
+  readonly levelAbilityIncreases?: Partial<Record<AbilityKey, number>>;
+  readonly pointBuyBudget?: number;
+  readonly skillRanks?: Readonly<Record<string, number>>;
+  readonly selectedFeats?: readonly (SelectedBuilderFeat | string)[];
+  readonly choiceSelections?: Readonly<Record<string, string>>;
+  readonly selectedSpellIds?: readonly string[];
+  readonly roleOverride?: BenchpressingRole | null;
+  readonly featFilter?: Partial<FeatBrowserFilterState>;
+  readonly statOverrides?: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
+  readonly missChancePct?: number;
+  readonly sustainablePeakRoundsPerDay?: number;
+}
+
+export interface BuilderStepRailItem {
+  readonly id: BuilderStepId;
+  readonly number: number;
+  readonly title: string;
+  readonly shortLabel: string;
+  readonly active: boolean;
+  readonly completed: boolean;
+  readonly hasWarning: boolean;
+}
+
+export interface DelayedFeatureNotice {
+  readonly baseClassTag: string;
+  readonly featureTag: string;
+  readonly featureLabel: string;
+  readonly fromLevel: number;
+  readonly toLevel: number;
+  readonly archetypeId: string;
+  readonly archetypeName: string;
+}
+
+export interface ReplacedFeatureNotice {
+  readonly baseClassTag: string;
+  readonly featureTag: string;
+  readonly featureLabel: string;
+  readonly archetypeId: string;
+  readonly archetypeName: string;
+}
+
+export interface ArchetypeDiffConflictView {
+  readonly baseClassTag: string;
+  readonly featureTag: string;
+  readonly featureLabel: string;
+  readonly archetypeAId: string;
+  readonly archetypeAName: string;
+  readonly archetypeBId: string;
+  readonly archetypeBName: string;
+  readonly reason: "overlap-replace-replace" | "overlap-replace-alter" | "overlap-alter-alter" | "mutually-exclusive";
+  readonly axiomRef: "A_ARCH_01–A_ARCH_03";
+  readonly message: string;
+}
+
+export interface ArchetypeTimelineEntryView {
+  readonly level: number;
+  readonly baseClassTag: string;
+  readonly featureTag: string;
+  readonly label: string;
+  readonly status: ArchetypeTimelineStatus;
+  readonly statusClass: string;
+  readonly statusLabel: string;
+  readonly sourceArchetypeName: string | null;
+  readonly delayedFromLevel: number | null;
+  readonly delayedToLevel: number | null;
+  readonly detail: string | null;
+  readonly unlockedAtCurrentLevel: boolean;
+}
+
+export interface ArchetypeTimelineLevelRow {
+  readonly level: number;
+  readonly unlockedAtCurrentLevel: boolean;
+  readonly isCurrentLevel: boolean;
+  readonly entries: readonly ArchetypeTimelineEntryView[];
+  readonly hasEntries: boolean;
+  readonly hasConflict: boolean;
+}
+
+export interface ArchetypeChoiceView {
+  readonly archetypeId: string;
+  readonly name: string;
+  readonly baseClassTag: string;
+  readonly sourceBook: string;
+  readonly stackingNotes: string;
+  readonly active: boolean;
+  readonly conflictsWithActive: boolean;
+  readonly conflictingWithNames: readonly string[];
+  readonly replacesSummary: string | null;
+  readonly altersSummary: string | null;
+  readonly addsSummary: string | null;
+}
+
+export interface ArchetypeDiffMatrixView {
+  readonly baseClassTag: string;
+  readonly baseClassName: string;
+  readonly currentClassLevel: number;
+  readonly availableArchetypes: readonly ArchetypeChoiceView[];
+  readonly hasAvailableArchetypes: boolean;
+  readonly activeArchetypes: readonly CompiledArchetypeEntry[];
+  readonly conflicts: readonly ArchetypeDiffConflictView[];
+  readonly hasConflicts: boolean;
+  readonly delayedFeatures: readonly DelayedFeatureNotice[];
+  readonly replacedFeatures: readonly ReplacedFeatureNotice[];
+  readonly timeline: readonly ArchetypeTimelineLevelRow[];
+  readonly nonEmptyTimeline: readonly ArchetypeTimelineLevelRow[];
+}
+
+export interface BuilderChoiceSetPromptView {
+  readonly key: string;
+  readonly featId: string;
+  readonly featName: string;
+  readonly flag: string;
+  readonly prompt: string;
+  readonly effectiveQuery: string;
+  readonly upgradedToWeaponGroup: boolean;
+  readonly selectedValue: string | null;
+  readonly selectedLabel: string | null;
+  readonly adjustedFeatName: string | null;
+  readonly emittedRollOption: string | null;
+  readonly unresolved: boolean;
+  readonly options: readonly (BuilderChoiceOption & { readonly selected: boolean })[];
+}
+
+export interface BuilderFeatRowView {
+  readonly featId: string;
+  readonly name: string;
+  readonly types: readonly string[];
+  readonly primaryType: string;
+  readonly status: BuilderFeatStatus;
+  readonly statusClass: string;
+  readonly statusLabel: string;
+  readonly selected: boolean;
+  readonly selectable: boolean;
+  readonly legal: boolean;
+  readonly missingPrerequisites: readonly string[];
+  readonly hasMissingPrerequisites: boolean;
+  readonly eitrStatus: CompiledFeatPrereqNode["eitrStatus"];
+  readonly eitrNote: string | null;
+  readonly eitrWeaponGroupUpgrade: boolean;
+  readonly improvesMetrics: readonly BenchpressingMetric[];
+  readonly recommendationBadge: BuilderRecommendationBadge;
+  readonly recommendationReason: string | null;
+  readonly isDowngradedForImbalance: boolean;
+  readonly isPromotedForDefenseHole: boolean;
+  readonly hasChoiceSet: boolean;
+  readonly choiceSetPrompt: BuilderChoiceSetPromptView | null;
+  readonly sourceBook: string | null;
+}
+
+export interface BuilderBenchpressingRowView {
+  readonly metric: BenchpressingMetric;
+  readonly label: string;
+  readonly relevance: MetricRelevance;
+  readonly relevanceLabel: string;
+  readonly formattedValue: string;
+  readonly grade: BenchpressingColor;
+  readonly gradeClass: string;
+  readonly gradeLabel: string;
+  readonly targetSummary: string;
+  readonly probabilitySummary: string | null;
+  readonly bestiaryMedianLabel: string | null;
+  readonly note: string | null;
+}
+
+export interface BuilderBenchpressingPanelView {
+  readonly visible: boolean;
+  readonly role: BenchpressingRole;
+  readonly roleLabel: string;
+  readonly level: number;
+  readonly defenseBalanceScore: number;
+  readonly hasDefenseImbalance: boolean;
+  readonly imbalanceHeadline: "NOT RECOMMENDED (Defense Imbalance)" | null;
+  readonly imbalanceReasons: readonly string[];
+  readonly imbalanceRecommendations: readonly string[];
+  readonly metricRows: readonly BuilderBenchpressingRowView[];
+  readonly exemptMetrics: readonly BenchpressingMetric[];
+  readonly exemptMetricLabels: readonly string[];
+  readonly hasExemptMetrics: boolean;
+  readonly attritionWarning: string | null;
+  readonly evaluation: CharacterBenchpressingEvaluation;
+}
+
+export interface BuilderAbilityRowView {
+  readonly key: AbilityKey;
+  readonly shortLabel: string;
+  readonly label: string;
+  readonly base: number;
+  readonly racial: number;
+  readonly levelBonus: number;
+  readonly total: number;
+  readonly modifier: number;
+  readonly formattedModifier: string;
+  readonly pointCost: number | null;
+  readonly isFlexibleSelected: boolean;
+}
+
+export interface BuilderSkillRowView {
+  readonly key: string;
+  readonly name: string;
+  readonly ability: AbilityKey;
+  readonly abilityShort: string;
+  readonly isClassSkill: boolean;
+  readonly trainedOnly: boolean;
+  readonly ranks: number;
+  readonly abilityMod: number;
+  readonly classBonus: number;
+  readonly total: number;
+  readonly formattedTotal: string;
+  readonly exceedsMaxRank: boolean;
+}
+
+export interface BuilderSpellOptionView {
+  readonly spellId: string;
+  readonly name: string;
+  readonly level: number;
+  readonly school: string;
+  readonly selected: boolean;
+  readonly linkKind: string;
+}
+
+export interface CharacterBuilderContext {
+  readonly template: typeof CHARACTER_BUILDER_TEMPLATE;
+  readonly appOptions: typeof CHARACTER_BUILDER_APP_OPTIONS;
+  readonly id: string;
+  readonly characterName: string;
+  readonly rulesetVariant: RulesetVariant;
+  readonly isPaizo1pp: boolean;
+  readonly isEitr2021: boolean;
+  readonly activeStep: BuilderStepId;
+  readonly isStepIdentityRace: boolean;
+  readonly isStepClassArchetypes: boolean;
+  readonly isStepAbilitiesSkills: boolean;
+  readonly isStepFeatsChoices: boolean;
+  readonly isStepSpellsSummary: boolean;
+  readonly steps: readonly BuilderStepRailItem[];
+  readonly canGoBack: boolean;
+  readonly canGoNext: boolean;
+  readonly canFinalize: boolean;
+  readonly blockingReasons: readonly string[];
+  readonly hasBlockingReasons: boolean;
+  readonly lastFeedback: BuilderFeedbackMessage | null;
+
+  // Step 1: Identity & Race
+  readonly alignment: PF1Alignment;
+  readonly alignments: readonly { readonly code: PF1Alignment; readonly active: boolean }[];
+  readonly race: BuilderRaceDefinition;
+  readonly raceName: string;
+  readonly races: readonly (BuilderRaceDefinition & { readonly active: boolean; readonly modsSummary: string })[];
+  readonly hasFlexibleAbilityBonus: boolean;
+  readonly racialAbilityBonus: AbilityKey | null;
+  readonly racialAbilityChoices: readonly { readonly key: AbilityKey; readonly label: string; readonly active: boolean }[];
+  readonly alternateRacialTraits: readonly CompiledRacialTraitRuleEntry[];
+  readonly hasAlternateRacialTraits: boolean;
+  readonly role: BenchpressingRole;
+  readonly roleLabel: string;
+  readonly roles: readonly { readonly id: BenchpressingRole; readonly label: string; readonly active: boolean }[];
+
+  // Step 2: Class & Archetypes
+  readonly level: number;
+  readonly classSummary: string;
+  readonly primaryClass: BuilderClassDefinition;
+  readonly classes: readonly (BuilderClassDefinition & { readonly active: boolean; readonly currentLevel: number })[];
+  readonly classLevels: Readonly<Record<string, number>>;
+  readonly archetypeDiff: ArchetypeDiffMatrixView;
+
+  // Step 3: Abilities & Skills
+  readonly abilityRows: readonly BuilderAbilityRowView[];
+  readonly pointBuy: {
+    readonly budget: number;
+    readonly spent: number;
+    readonly remaining: number;
+    readonly overBudget: boolean;
+    readonly customRange: boolean;
+  };
+  readonly skillRows: readonly BuilderSkillRowView[];
+  readonly skillsBudget: {
+    readonly total: number;
+    readonly spent: number;
+    readonly remaining: number;
+    readonly maxRankPerSkill: number;
+    readonly overBudget: boolean;
+  };
+
+  // Step 4: Feats & Choices
+  readonly featFilter: FeatBrowserFilterState;
+  readonly featStatusFilterOptions: readonly {
+    readonly id: FeatStatusFilter;
+    readonly label: string;
+    readonly active: boolean;
+  }[];
+  readonly featBudget: {
+    readonly totalSlots: number;
+    readonly usedSlots: number;
+    readonly remainingSlots: number;
+  };
+  readonly selectedFeats: readonly BuilderFeatRowView[];
+  readonly hasSelectedFeats: boolean;
+  readonly activeChoiceSets: readonly BuilderChoiceSetPromptView[];
+  readonly hasActiveChoiceSets: boolean;
+  readonly unresolvedChoiceSetCount: number;
+  readonly visibleFeats: readonly BuilderFeatRowView[];
+  readonly hasVisibleFeats: boolean;
+  readonly featById: ReadonlyMap<string, BuilderFeatRowView>;
+  readonly eitrCapabilities: EitrActorCapabilities;
+
+  // Step 5: Spells & Summary
+  readonly spellcasting: {
+    readonly isCaster: boolean;
+    readonly isExtractUser: boolean;
+    readonly traditionLabel: string;
+    readonly castingAbility: AbilityKey | null;
+    readonly maxSpellLevelByTradition: Readonly<{
+      readonly arcane: number;
+      readonly divine: number;
+      readonly psychic: number;
+    }>;
+    readonly maxExtractLevel: number;
+    readonly extractFaqNote: string | null;
+    readonly availableSpells: readonly BuilderSpellOptionView[];
+    readonly selectedSpells: readonly BuilderSpellOptionView[];
+    readonly hasAvailableSpells: boolean;
+    readonly hasSelectedSpells: boolean;
+  };
+  readonly summary: {
+    readonly bab: number;
+    readonly formattedBab: string;
+    readonly hpMax: number;
+    readonly acNormal: number;
+    readonly acTouch: number;
+    readonly acFlatFooted: number;
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+    readonly formattedFort: string;
+    readonly formattedRef: string;
+    readonly formattedWill: string;
+    readonly initiative: number;
+    readonly formattedInitiative: string;
+    readonly spellDc: number | null;
+    readonly activeClassFeatures: readonly string[];
+  };
+
+  // Progressive Disclosure Advisor (ONLY Steps 4 & 5!)
+  readonly showBenchpressingAdvisor: boolean;
+  readonly benchpressing: BuilderBenchpressingPanelView;
+
+  readonly provenance: {
+    readonly original_book_verified: false;
+    readonly originalBookVerified: false;
+    readonly bestiarySampleSize: 3658;
+    readonly summary: string;
+  };
+  readonly original_book_verified: false;
+  readonly originalBookVerified: false;
+}
+
+export interface FinalizedFeatSpec {
+  readonly featId: string;
+  readonly name: string;
+  readonly adjustedName: string;
+  readonly takenLevel: number;
+  readonly choiceSelections: Readonly<Record<string, string>>;
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface FinalizedSpellSpec {
+  readonly spellId: string;
+  readonly name: string;
+  readonly level: number;
+  readonly school: string;
+  readonly uuid: string;
+}
+
+export interface FinalizedBuilderActorSpec {
+  readonly legal: boolean;
+  readonly blocked: boolean;
+  readonly blockingReasons: readonly string[];
+  readonly actorId: string;
+  readonly name: string;
+  readonly rulesetVariant: RulesetVariant;
+  readonly alignment: PF1Alignment;
+  readonly raceId: string;
+  readonly raceName: string;
+  readonly size: SizeKey;
+  readonly speedFt: number;
+  readonly level: number;
+  readonly role: BenchpressingRole;
+  readonly classes: Readonly<Record<string, number>>;
+  readonly archetypes: readonly string[];
+  readonly archetypeConflicts: readonly ArchetypeDiffConflictView[];
+  readonly baseAbilities: Readonly<Record<AbilityKey, number>>;
+  readonly abilities: Readonly<Record<AbilityKey, number>>;
+  readonly abilityMods: Readonly<Record<AbilityKey, number>>;
+  readonly bab: number;
+  readonly baseSaves: Readonly<Record<SaveKey, number>>;
+  readonly saves: Readonly<Record<SaveKey, number>>;
+  readonly hpMax: number;
+  readonly ac: {
+    readonly normal: number;
+    readonly touch: number;
+    readonly flatFooted: number;
+  };
+  readonly skillRanks: Readonly<Record<string, number>>;
+  readonly feats: readonly FinalizedFeatSpec[];
+  readonly choiceSelections: Readonly<Record<string, string>>;
+  readonly classFeatures: readonly string[];
+  readonly delayedClassFeatures: readonly DelayedFeatureNotice[];
+  readonly spells: readonly FinalizedSpellSpec[];
+  readonly maxSpellLevelByTradition: Readonly<{
+    readonly arcane: number;
+    readonly divine: number;
+    readonly psychic: number;
+  }>;
+  readonly maxExtractLevel: number;
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly items: readonly ActorItemInput[];
+  readonly pipelineInput: ActorPipelineInput;
+  readonly benchpressing: CharacterBenchpressingEvaluation;
+  readonly provenance: {
+    readonly original_book_verified: false;
+    readonly originalBookVerified: false;
+    readonly rulesetVariant: RulesetVariant;
+    readonly bestiarySampleSize: 3658;
+  };
+  readonly original_book_verified: false;
+  readonly originalBookVerified: false;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Internal Helpers                                                          */
+/* -------------------------------------------------------------------------- */
+
+function emptyRollContext(): RollContext {
+  return {
+    options: new Set<string>(),
+    values: new Map<string, number | string>(),
+  };
+}
+
+function clampInt(value: number, min: number, max: number): number {
+  if (!Number.isFinite(value)) return min;
+  return Math.max(min, Math.min(max, Math.trunc(value)));
+}
+
+function abilityMod(score: number): number {
+  return Math.floor((score - 10) / 2);
+}
+
+function formatSigned(value: number): string {
+  const rounded = Number.isInteger(value) ? value : Math.round(value * 10) / 10;
+  return rounded >= 0 ? `+${rounded}` : `${rounded}`;
+}
+
+function formatOrdinal(n: number): string {
+  const abs = Math.abs(Math.trunc(n));
+  const mod100 = abs % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${abs}th`;
+  const mod10 = abs % 10;
+  if (mod10 === 1) return `${abs}st`;
+  if (mod10 === 2) return `${abs}nd`;
+  if (mod10 === 3) return `${abs}rd`;
+  return `${abs}th`;
+}
+
+function humanizeSlug(raw: string): string {
+  const cleaned = raw.includes(":") ? raw.split(":").pop() ?? raw : raw;
+  const spaced = cleaned
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!spaced) return raw;
+  return spaced
+    .split(" ")
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (lower === "of" || lower === "the" || lower === "and" || lower === "in" || lower === "to") {
+        return lower;
+      }
+      if (lower === "ac" || lower === "bab" || lower === "cmb" || lower === "cmd" || lower === "dr") {
+        return lower.toUpperCase();
+      }
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join(" ")
+    .replace(/^[a-z]/, (ch) => ch.toUpperCase());
+}
+
+function resolveRaceDef(raceId: string): BuilderRaceDefinition {
+  const norm = raceId.trim().toLowerCase().replace(/[_\s]+/g, "-");
+  return RACE_BY_ID.get(norm) ?? BUILDER_RACES[0]!;
+}
+
+function resolveClassDef(classTag: string): BuilderClassDefinition {
+  const norm = normalizeClassTag(classTag);
+  const direct = CLASS_BY_TAG.get(norm);
+  if (direct) return direct;
+  // Fallback generic definition for any custom/unlisted class tag
+  return {
+    tag: norm || "fighter",
+    name: humanizeSlug(norm || "fighter"),
+    hd: 8,
+    babRate: "med",
+    goodSaves: { fort: false, ref: false, will: true },
+    skillsPerLevel: 2,
+    classSkills: [],
+    defaultRole: "support",
+    spellcasting: null,
+    baseFeatures: [],
+  };
+}
+
+function computeClassBab(rate: "high" | "med" | "low", level: number): number {
+  if (level <= 0) return 0;
+  if (rate === "high") return level;
+  if (rate === "med") return Math.floor((level * 3) / 4);
+  return Math.floor(level / 2);
+}
+
+function computeClassSave(isGood: boolean, level: number): number {
+  if (level <= 0) return 0;
+  return isGood ? 2 + Math.floor(level / 2) : Math.floor(level / 3);
+}
+
+function computeMaxSpellLevelForClass(
+  spec: BuilderClassSpellcastingSpec | null,
+  classLevel: number,
+  castingAbilityScore: number,
+): number {
+  if (!spec || classLevel <= 0) return 0;
+  let tableMax = 0;
+  switch (spec.progression) {
+    case "full9-prep":
+      tableMax = Math.min(9, Math.ceil(classLevel / 2));
+      break;
+    case "full9-spont":
+      tableMax = classLevel < 4 ? 1 : Math.min(9, Math.floor(classLevel / 2));
+      break;
+    case "mid6":
+      tableMax =
+        classLevel < 4
+          ? 1
+          : classLevel < 7
+            ? 2
+            : classLevel < 10
+              ? 3
+              : classLevel < 13
+                ? 4
+                : classLevel < 16
+                  ? 5
+                  : 6;
+      break;
+    case "low4":
+      tableMax =
+        classLevel < 4
+          ? 0
+          : classLevel < 7
+            ? 1
+            : classLevel < 10
+              ? 2
+              : classLevel < 13
+                ? 3
+                : 4;
+      break;
+  }
+  const abilityCap = Math.max(0, castingAbilityScore - 10);
+  return Math.min(tableMax, abilityCap);
+}
+
+function getChoiceStorageKey(featId: string, flag: string): string {
+  return `${normalizeFeatId(featId)}::${flag.trim()}`;
+}
+
+function resolveChoiceOptionsForQuery(query: string): readonly BuilderChoiceOption[] {
+  switch (query) {
+    case "weapon-groups":
+      return FIGHTER_WEAPON_GROUPS;
+    case "weapons":
+      return COMMON_PF1_WEAPONS;
+    case "spell-schools":
+      return PF1_SPELL_SCHOOLS;
+    case "energy-types":
+      return PF1_ENERGY_TYPES;
+    case "skills":
+      return BUILDER_SKILLS.map((s) => ({ value: s.key, label: s.name }));
+    default:
+      return COMMON_PF1_WEAPONS;
+  }
+}
+
+function normalizeChoiceValue(rawValue: string, options: readonly BuilderChoiceOption[]): string {
+  const trimmed = rawValue.trim();
+  if (!trimmed) return "";
+  const lower = trimmed.toLowerCase();
+  const byValue = options.find((o) => o.value.toLowerCase() === lower);
+  if (byValue) return byValue.value;
+  const byLabel = options.find((o) => o.label.toLowerCase() === lower);
+  if (byLabel) return byLabel.value;
+  const snake = lower.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  const bySnake = options.find((o) => o.value.toLowerCase() === snake);
+  if (bySnake) return bySnake.value;
+  return trimmed;
+}
+
+function getChoiceSetRuleForFeat(
+  featId: string,
+  featName: string,
+  rulesetVariant: RulesetVariant,
+  index: CompiledRuleIndex,
+): ChoiceSetRule | null {
+  const normId = normalizeFeatId(featId);
+
+  // 1. Check compiled item rules first
+  const itemRules = index.getCompiledItemRules(normId);
+  for (let i = 0; i < itemRules.length; i += 1) {
+    const rule = itemRules[i]!;
+    if (rule.key === "ChoiceSet") {
+      return upgradeChoiceSetForRuleset(rule, rulesetVariant);
+    }
+  }
+
+  // 2. Check EitR weapon-group upgrade manifest (works even when itemRules pack is omitted!)
+  const wgUpgrade = index.getEitrWeaponGroupUpgrade(normId);
+  if (wgUpgrade) {
+    const baseRule: ChoiceSetRule = {
+      ...wgUpgrade.choiceSetRule,
+      rulesetScope: "always",
+      flag: rulesetVariant === "eitr_2021" ? wgUpgrade.choiceSetRule.flag : "weapon",
+      prompt:
+        rulesetVariant === "eitr_2021"
+          ? wgUpgrade.choiceSetRule.prompt
+          : `Choose a weapon for ${featName}`,
+      rollOptionPrefix:
+        rulesetVariant === "eitr_2021"
+          ? wgUpgrade.choiceSetRule.rollOptionPrefix
+          : `self:choice:${normId.slice(5).replace(/_/g, "-")}`,
+    };
+    return upgradeChoiceSetForRuleset(baseRule, rulesetVariant);
+  }
+
+  // 3. Fallback for all 13 canonical EitR weapon-group feats when manifest is absent
+  if (EITR_WEAPON_GROUP_SET.has(normId)) {
+    const slug = normId.slice(5).replace(/_/g, "-");
+    const fallbackRule: ChoiceSetRule = {
+      key: "ChoiceSet",
+      flag: rulesetVariant === "eitr_2021" ? "weaponGroup" : "weapon",
+      prompt:
+        rulesetVariant === "eitr_2021"
+          ? `Choose a Fighter Weapon Group for ${featName}`
+          : `Choose a weapon for ${featName}`,
+      choices: { query: "weapons" },
+      adjustName: true,
+      rollOptionPrefix:
+        rulesetVariant === "eitr_2021" ? `self:eitr-group:${slug}` : `self:choice:${slug}`,
+      eitrGroupUpgrade: true,
+      rulesetScope: "always",
+      label: featName,
+      sourceTag: normId,
+    };
+    return upgradeChoiceSetForRuleset(fallbackRule, rulesetVariant);
+  }
+
+  // 4. Common non-weapon ChoiceSet feats fallback
+  if (normId === "feat:spell_focus" || normId === "feat:greater_spell_focus") {
+    return {
+      key: "ChoiceSet",
+      flag: "spellSchool",
+      prompt: `Choose a school of magic for ${featName}`,
+      choices: { query: "spell-schools" },
+      adjustName: true,
+      rollOptionPrefix: `self:choice:${normId.slice(5).replace(/_/g, "-")}`,
+      rulesetScope: "always",
+      label: featName,
+      sourceTag: normId,
+    };
+  }
+  if (normId === "feat:skill_focus") {
+    return {
+      key: "ChoiceSet",
+      flag: "skill",
+      prompt: "Choose a skill for Skill Focus",
+      choices: { query: "skills" },
+      adjustName: true,
+      rollOptionPrefix: "self:choice:skill-focus",
+      rulesetScope: "always",
+      label: featName,
+      sourceTag: normId,
+    };
+  }
+  if (normId === "feat:elemental_focus" || normId === "feat:greater_elemental_focus") {
+    return {
+      key: "ChoiceSet",
+      flag: "energyType",
+      prompt: `Choose an energy type for ${featName}`,
+      choices: { query: "energy-types" },
+      adjustName: true,
+      rollOptionPrefix: `self:choice:${normId.slice(5).replace(/_/g, "-")}`,
+      rulesetScope: "always",
+      label: featName,
+      sourceTag: normId,
+    };
+  }
+
+  return null;
+}
+
+function buildChoiceSetPromptView(
+  featId: string,
+  featName: string,
+  rulesetVariant: RulesetVariant,
+  choiceSelections: Readonly<Record<string, string>>,
+  index: CompiledRuleIndex,
+): BuilderChoiceSetPromptView | null {
+  const rule = getChoiceSetRuleForFeat(featId, featName, rulesetVariant, index);
+  if (!rule) return null;
+
+  const normId = normalizeFeatId(featId);
+  const upgradedToWeaponGroup =
+    rulesetVariant === "eitr_2021" &&
+    !Array.isArray(rule.choices) &&
+    rule.choices.query === "weapon-groups";
+
+  const effectiveQuery = Array.isArray(rule.choices) ? "static" : rule.choices.query;
+  const options: readonly BuilderChoiceOption[] = Array.isArray(rule.choices)
+    ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
+    : resolveChoiceOptionsForQuery(rule.choices.query);
+
+  // Look up stored selection under feat::flag, feat::weapon/weaponGroup alias, or bare featId
+  const key = getChoiceStorageKey(normId, rule.flag);
+  const rawStored =
+    choiceSelections[key] ??
+    choiceSelections[getChoiceStorageKey(normId, "weaponGroup")] ??
+    choiceSelections[getChoiceStorageKey(normId, "weapon")] ??
+    choiceSelections[normId] ??
+    "";
+
+  // Ensure a stored single-weapon value does not silently satisfy an EitR weapon-group ChoiceSet
+  const validOptionValues = new Set(options.map((o) => o.value));
+  const normalizedStored = rawStored ? normalizeChoiceValue(rawStored, options) : "";
+  const matchedOption = normalizedStored && validOptionValues.has(normalizedStored)
+    ? options.find((o) => o.value === normalizedStored) ?? null
+    : null;
+
+  const storedMap: Record<string, string> = matchedOption
+    ? { [rule.flag]: matchedOption.value }
+    : {};
+  const evaluated: EvaluatedChoiceSet | null = evaluateChoiceSet(
+    rule,
+    storedMap,
+    rulesetVariant,
+    emptyRollContext(),
+    featName,
+  );
+
+  const selectedLabel = matchedOption?.label ?? evaluated?.selectionLabel ?? null;
+  const adjustedFeatName =
+    selectedLabel && rule.adjustName ? `${featName} (${selectedLabel})` : evaluated?.adjustedItemName ?? null;
+
+  const prompt = upgradedToWeaponGroup
+    ? `Choose a Fighter Weapon Group for ${featName}`
+    : rule.prompt;
+
+  const optionsWithSelected = options.map((o) => ({
+    ...o,
+    selected: matchedOption !== null && o.value === matchedOption.value,
+  }));
+
+  return {
+    key,
+    featId: normId,
+    featName,
+    flag: rule.flag,
+    prompt,
+    effectiveQuery: evaluated?.effectiveQuery ?? effectiveQuery,
+    upgradedToWeaponGroup,
+    selectedValue: matchedOption?.value ?? null,
+    selectedLabel,
+    adjustedFeatName,
+    emittedRollOption: evaluated?.emittedRollOption ?? null,
+    unresolved: matchedOption === null,
+    options: optionsWithSelected,
+  };
+}
+
+function inferFeatMetricImpacts(
+  featId: string,
+  index: CompiledRuleIndex,
+): readonly BenchpressingMetric[] {
+  const normId = normalizeFeatId(featId);
+  const metrics = new Set<BenchpressingMetric>();
+
+  const curated = FEAT_METRIC_IMPACTS[normId];
+  if (curated) {
+    for (const m of curated) metrics.add(m);
+  }
+
+  const itemRules = index.getCompiledItemRules(normId);
+  for (let i = 0; i < itemRules.length; i += 1) {
+    const r = itemRules[i]!;
+    if (r.key !== "FlatModifier") continue;
+    const selectors = Array.isArray(r.selector) ? r.selector : [r.selector];
+    for (const selRaw of selectors) {
+      const sel = selRaw.trim().toLowerCase();
+      if (sel === "ac" || sel === "ac-normal") metrics.add("ac");
+      else if (sel === "ac-touch" || sel === "touch") metrics.add("touch_ac");
+      else if (sel === "fort") metrics.add("fort");
+      else if (sel === "ref") metrics.add("ref");
+      else if (sel === "will") metrics.add("will");
+      else if (sel === "all-saves" || sel === "allsaves") {
+        metrics.add("fort");
+        metrics.add("ref");
+        metrics.add("will");
+      } else if (sel === "hp-max" || sel === "hp") metrics.add("hp");
+      else if (sel === "init" || sel === "initiative") metrics.add("initiative");
+      else if (
+        sel === "attack" ||
+        sel === "weapon-attack" ||
+        sel === "melee-attack" ||
+        sel === "ranged-attack"
+      ) {
+        metrics.add("attack_bonus");
+      } else if (
+        sel === "damage" ||
+        sel === "weapon-damage" ||
+        sel === "melee-damage" ||
+        sel === "ranged-damage"
+      ) {
+        metrics.add("edv");
+      } else if (sel === "spell-dc" || sel === "dc") {
+        metrics.add("spell_dc");
+      }
+    }
+  }
+
+  return [...metrics];
+}
+
+function computeTotalCharacterLevel(classLevels: Readonly<Record<string, number>>): number {
+  let total = 0;
+  for (const lvl of Object.values(classLevels)) {
+    if (Number.isFinite(lvl) && lvl > 0) total += Math.trunc(lvl);
+  }
+  return Math.max(1, total);
+}
+
+function getEffectiveAbilities(state: CharacterBuilderState): {
+  readonly totals: Readonly<Record<AbilityKey, number>>;
+  readonly mods: Readonly<Record<AbilityKey, number>>;
+  readonly racial: Readonly<Record<AbilityKey, number>>;
+} {
+  const race = resolveRaceDef(state.raceId);
+  const racial: Record<AbilityKey, number> = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+  for (const key of ABILITY_KEYS) {
+    racial[key] = race.abilityMods[key] ?? 0;
+  }
+  if (race.flexibleBonusCount > 0 && state.racialAbilityBonus) {
+    racial[state.racialAbilityBonus] += 2;
+  }
+
+  const totals: Record<AbilityKey, number> = { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 };
+  const mods: Record<AbilityKey, number> = { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 };
+  for (const key of ABILITY_KEYS) {
+    totals[key] =
+      (state.baseAbilities[key] ?? 10) +
+      racial[key] +
+      (state.levelAbilityIncreases[key] ?? 0);
+    mods[key] = abilityMod(totals[key]);
+  }
+  return { totals, mods, racial };
+}
+
+function computeArchetypeDiffMatrix(
+  state: CharacterBuilderState,
+  index: CompiledRuleIndex,
+): {
+  readonly primaryDiff: ArchetypeDiffMatrixView;
+  readonly allActiveArchetypes: readonly CompiledArchetypeEntry[];
+  readonly allConflicts: readonly ArchetypeDiffConflictView[];
+  readonly allDelayed: readonly DelayedFeatureNotice[];
+  readonly allReplaced: readonly ReplacedFeatureNotice[];
+  readonly baseFeatureUnlocks: readonly BaseClassFeatureUnlock[];
+  readonly baseFeatureDescriptors: readonly ClassFeatureDescriptor[];
+  readonly castingAbilityOverrides: ReadonlyMap<string, AbilityKey>;
+} {
+  const primaryClass = resolveClassDef(state.primaryClassTag);
+  const activeIdSet = new Set(state.activeArchetypeIds.map((id) => id.trim().toLowerCase()));
+
+  const allActiveArchetypes: CompiledArchetypeEntry[] = [];
+  for (const rawId of state.activeArchetypeIds) {
+    const entry = index.getCompiledArchetype(rawId);
+    if (entry && !allActiveArchetypes.some((a) => a.archetypeId === entry.archetypeId)) {
+      allActiveArchetypes.push(entry);
+    }
+  }
+
+  // Collect base class features across all active classes
+  const baseFeatureUnlocks: BaseClassFeatureUnlock[] = [];
+  const baseFeatureDescriptors: ClassFeatureDescriptor[] = [];
+  const featureNameMap = new Map<string, string>();
+  const featureBaseLevelMap = new Map<string, number>();
+
+  for (const [clsKey, lvl] of Object.entries(state.classLevels)) {
+    if (lvl <= 0) continue;
+    const def = resolveClassDef(clsKey);
+    for (const feat of def.baseFeatures) {
+      const fClass = feat.featureTag.startsWith("class_feature:")
+        ? feat.featureTag.split(":")[1] ?? def.tag
+        : def.tag;
+      baseFeatureUnlocks.push({
+        classTag: fClass,
+        featureTag: feat.featureTag,
+        unlockLevel: feat.minLevel,
+      });
+      baseFeatureDescriptors.push({
+        classTag: fClass,
+        featureTag: feat.featureTag,
+        minLevel: feat.minLevel,
+      });
+      featureNameMap.set(normalizeFeatureTag(feat.featureTag), feat.name);
+      const shortTag = feat.featureTag.includes(":")
+        ? feat.featureTag.split(":").pop()!
+        : feat.featureTag;
+      featureNameMap.set(normalizeFeatureTag(shortTag), feat.name);
+      featureBaseLevelMap.set(`${fClass}::${normalizeFeatureTag(feat.featureTag)}`, feat.minLevel);
+    }
+  }
+
+  // Evaluate rules via the canonical Rule Element 6 engine (`evaluateArchetypeReplacements`)
+  const activeRules: ArchetypeReplaceRule[] = allActiveArchetypes.map((a) => a.rule);
+  const expandedClassLevels: Record<string, number> = {};
+  for (const [k, v] of Object.entries(state.classLevels)) {
+    const norm = normalizeClassTag(k);
+    expandedClassLevels[norm] = v;
+    // Unchained classes map base archetype tags too (e.g. unchained_monk -> monk)
+    if (norm.startsWith("unchained_")) {
+      const baseEq = norm.slice("unchained_".length);
+      expandedClassLevels[baseEq] = Math.max(expandedClassLevels[baseEq] ?? 0, v);
+    }
+  }
+
+  const ruleEval = evaluateArchetypeReplacements(
+    activeRules,
+    baseFeatureDescriptors,
+    expandedClassLevels,
+    emptyRollContext(),
+    state.rulesetVariant,
+  );
+
+  // Build archetype name lookup by rule tag/id
+  const archByTag = new Map<string, CompiledArchetypeEntry>();
+  for (const arch of allActiveArchetypes) {
+    archByTag.set(arch.archetypeId, arch);
+    if (arch.rule.id) archByTag.set(arch.rule.id, arch);
+    if (arch.rule.sourceTag) archByTag.set(arch.rule.sourceTag, arch);
+    if (arch.rule.label) archByTag.set(arch.rule.label, arch);
+  }
+
+  // Convert ruleEval conflicts + explicit mutuallyExclusiveWith conflicts
+  const allConflicts: ArchetypeDiffConflictView[] = [];
+  const conflictFeatureKeys = new Set<string>();
+  const conflictPairSeen = new Set<string>();
+
+  for (const c of ruleEval.conflicts) {
+    const aEntry = archByTag.get(c.archetypeA);
+    const bEntry = archByTag.get(c.archetypeB);
+    const aName = aEntry?.name ?? humanizeSlug(c.archetypeA);
+    const bName = bEntry?.name ?? humanizeSlug(c.archetypeB);
+    const fNorm = normalizeFeatureTag(c.featureTag);
+    const featureLabel = featureNameMap.get(fNorm) ?? humanizeSlug(c.featureTag);
+    const pairKey = [c.baseClassTag, fNorm, [aName, bName].sort().join("|")].join("::");
+    if (conflictPairSeen.has(pairKey)) continue;
+    conflictPairSeen.add(pairKey);
+
+    conflictFeatureKeys.add(`${normalizeClassTag(c.baseClassTag)}::${fNorm}`);
+
+    const actionVerb =
+      c.reason === "overlap-replace-replace"
+        ? "both replace"
+        : c.reason === "overlap-alter-alter"
+          ? "both alter"
+          : "overlap on";
+
+    allConflicts.push({
+      baseClassTag: normalizeClassTag(c.baseClassTag),
+      featureTag: c.featureTag,
+      featureLabel,
+      archetypeAId: aEntry?.archetypeId ?? c.archetypeA,
+      archetypeAName: aName,
+      archetypeBId: bEntry?.archetypeId ?? c.archetypeB,
+      archetypeBName: bName,
+      reason: c.reason,
+      axiomRef: "A_ARCH_01–A_ARCH_03",
+      message: `${aName} and ${bName} ${actionVerb} ${featureLabel} (illegal archetype stacking, A_ARCH_01–A_ARCH_03).`,
+    });
+  }
+
+  // Also check explicit mutuallyExclusiveWith metadata on compiled archetypes
+  for (let i = 0; i < allActiveArchetypes.length; i += 1) {
+    const archA = allActiveArchetypes[i]!;
+    if (!archA.mutuallyExclusiveWith || archA.mutuallyExclusiveWith.length === 0) continue;
+    for (let j = i + 1; j < allActiveArchetypes.length; j += 1) {
+      const archB = allActiveArchetypes[j]!;
+      const exclusive =
+        archA.mutuallyExclusiveWith.includes(archB.archetypeId) ||
+        (archB.mutuallyExclusiveWith?.includes(archA.archetypeId) ?? false);
+      if (!exclusive) continue;
+
+      const alreadyRecorded = allConflicts.some(
+        (c) =>
+          (c.archetypeAId === archA.archetypeId && c.archetypeBId === archB.archetypeId) ||
+          (c.archetypeAId === archB.archetypeId && c.archetypeBId === archA.archetypeId),
+      );
+      if (alreadyRecorded) continue;
+
+      allConflicts.push({
+        baseClassTag: normalizeClassTag(archA.baseClassTag),
+        featureTag: `archetype_mutual_exclusion:${archA.baseClassTag}`,
+        featureLabel: "Class Archetype Chassis",
+        archetypeAId: archA.archetypeId,
+        archetypeAName: archA.name,
+        archetypeBId: archB.archetypeId,
+        archetypeBName: archB.name,
+        reason: "mutually-exclusive",
+        axiomRef: "A_ARCH_01–A_ARCH_03",
+        message: `${archA.name} and ${archB.name} are mutually exclusive archetypes (A_ARCH_01–A_ARCH_03).`,
+      });
+    }
+  }
+
+  // Collect delayed & replaced feature notices across all active archetypes
+  const allDelayed: DelayedFeatureNotice[] = [];
+  const allReplaced: ReplacedFeatureNotice[] = [];
+  const castingAbilityOverrides = new Map<string, AbilityKey>();
+
+  for (const arch of allActiveArchetypes) {
+    const cls = normalizeClassTag(arch.baseClassTag);
+    if (arch.rule.overrides?.castingAbility) {
+      castingAbilityOverrides.set(cls, arch.rule.overrides.castingAbility);
+    }
+    for (const rep of arch.rule.replaces) {
+      const fNorm = normalizeFeatureTag(rep.featureTag);
+      const label = featureNameMap.get(fNorm) ?? humanizeSlug(rep.featureTag);
+      allReplaced.push({
+        baseClassTag: cls,
+        featureTag: rep.featureTag,
+        featureLabel: label,
+        archetypeId: arch.archetypeId,
+        archetypeName: arch.name,
+      });
+    }
+    for (const alt of arch.rule.alters) {
+      if (alt.delayToLevel === undefined) continue;
+      const fNorm = normalizeFeatureTag(alt.featureTag);
+      const fromLvl = featureBaseLevelMap.get(`${cls}::${fNorm}`) ?? 1;
+      if (alt.delayToLevel > fromLvl) {
+        const label = featureNameMap.get(fNorm) ?? humanizeSlug(alt.featureTag);
+        allDelayed.push({
+          baseClassTag: cls,
+          featureTag: alt.featureTag,
+          featureLabel: label,
+          fromLevel: fromLvl,
+          toLevel: alt.delayToLevel,
+          archetypeId: arch.archetypeId,
+          archetypeName: arch.name,
+        });
+      }
+    }
+  }
+
+  // Build primary class Archetype Picker choices (with proactive conflict detection)
+  const primaryNorm = normalizeClassTag(primaryClass.tag);
+  const primaryLevel = state.classLevels[primaryClass.tag] ?? expandedClassLevels[primaryNorm] ?? 1;
+  const availableEntries = index.getCompiledArchetypesForClass(primaryNorm);
+  const primaryActiveEntries = allActiveArchetypes.filter(
+    (a) =>
+      normalizeClassTag(a.baseClassTag) === primaryNorm ||
+      (primaryNorm.startsWith("unchained_") &&
+        normalizeClassTag(a.baseClassTag) === primaryNorm.slice("unchained_".length)),
+  );
+
+  const availableArchetypes: ArchetypeChoiceView[] = availableEntries.map((entry) => {
+    const active = activeIdSet.has(entry.archetypeId.toLowerCase());
+    const conflictingWithNames: string[] = [];
+
+    for (const other of primaryActiveEntries) {
+      if (other.archetypeId === entry.archetypeId) continue;
+      const pairEval = evaluateArchetypeReplacements(
+        [other.rule, entry.rule],
+        baseFeatureDescriptors,
+        expandedClassLevels,
+        emptyRollContext(),
+        state.rulesetVariant,
+      );
+      const mutual =
+        (entry.mutuallyExclusiveWith?.includes(other.archetypeId) ?? false) ||
+        (other.mutuallyExclusiveWith?.includes(entry.archetypeId) ?? false);
+      if (pairEval.conflicts.length > 0 || mutual) {
+        conflictingWithNames.push(other.name);
+      }
+    }
+
+    const replacesLabels = entry.rule.replaces.map(
+      (r) => featureNameMap.get(normalizeFeatureTag(r.featureTag)) ?? humanizeSlug(r.featureTag),
+    );
+    const altersLabels = entry.rule.alters.map((a) => {
+      const name = featureNameMap.get(normalizeFeatureTag(a.featureTag)) ?? humanizeSlug(a.featureTag);
+      return a.delayToLevel ? `${name} (→ L${a.delayToLevel})` : name;
+    });
+    const addsLabels = entry.rule.adds.map((ad) => `${humanizeSlug(ad.featureTag)} (L${ad.level})`);
+
+    return {
+      archetypeId: entry.archetypeId,
+      name: entry.name,
+      baseClassTag: entry.baseClassTag,
+      sourceBook: entry.sourceBook,
+      stackingNotes: entry.stackingNotes,
+      active,
+      conflictsWithActive: conflictingWithNames.length > 0,
+      conflictingWithNames,
+      replacesSummary: replacesLabels.length > 0 ? replacesLabels.join(", ") : null,
+      altersSummary: altersLabels.length > 0 ? altersLabels.join(", ") : null,
+      addsSummary: addsLabels.length > 0 ? addsLabels.join(", ") : null,
+    };
+  });
+
+  // Build Level 1..20 Visual Archetype Diff Matrix for primary class
+  const entriesByLevel = new Map<number, ArchetypeTimelineEntryView[]>();
+  for (let lv = 1; lv <= 20; lv += 1) {
+    entriesByLevel.set(lv, []);
+  }
+
+  const pushEntry = (lv: number, item: ArchetypeTimelineEntryView) => {
+    const clamped = clampInt(lv, 1, 20);
+    entriesByLevel.get(clamped)!.push(item);
+  };
+
+  // Map primary active archetypes' touches per featureTag
+  const primaryReplacesByFeat = new Map<string, CompiledArchetypeEntry[]>();
+  const primaryAltersByFeat = new Map<
+    string,
+    Array<{ readonly arch: CompiledArchetypeEntry; readonly delayToLevel?: number }>
+  >();
+
+  for (const arch of primaryActiveEntries) {
+    for (const rep of arch.rule.replaces) {
+      const fNorm = normalizeFeatureTag(rep.featureTag);
+      const list = primaryReplacesByFeat.get(fNorm) ?? [];
+      list.push(arch);
+      primaryReplacesByFeat.set(fNorm, list);
+    }
+    for (const alt of arch.rule.alters) {
+      const fNorm = normalizeFeatureTag(alt.featureTag);
+      const list = primaryAltersByFeat.get(fNorm) ?? [];
+      list.push({ arch, ...(alt.delayToLevel !== undefined ? { delayToLevel: alt.delayToLevel } : {}) });
+      primaryAltersByFeat.set(fNorm, list);
+    }
+  }
+
+  // 1. Place base class features with diff status
+  const processedBaseTags = new Set<string>();
+  for (const feat of primaryClass.baseFeatures) {
+    const fNorm = normalizeFeatureTag(feat.featureTag);
+    processedBaseTags.add(fNorm);
+    const fClass = feat.featureTag.startsWith("class_feature:")
+      ? normalizeClassTag(feat.featureTag.split(":")[1] ?? primaryClass.tag)
+      : primaryNorm;
+
+    const replacers = primaryReplacesByFeat.get(fNorm) ?? [];
+    const alterers = primaryAltersByFeat.get(fNorm) ?? [];
+    const isConflict =
+      conflictFeatureKeys.has(`${fClass}::${fNorm}`) ||
+      replacers.length + alterers.length > 1;
+
+    if (isConflict) {
+      const names = [
+        ...replacers.map((a) => a.name),
+        ...alterers.map((a) => a.arch.name),
+      ].filter((v, idx, arr) => arr.indexOf(v) === idx);
+      pushEntry(feat.minLevel, {
+        level: feat.minLevel,
+        baseClassTag: fClass,
+        featureTag: feat.featureTag,
+        label: feat.name,
+        status: "conflict",
+        statusClass: "is-conflict",
+        statusLabel: "Conflict",
+        sourceArchetypeName: names.join(" & "),
+        delayedFromLevel: null,
+        delayedToLevel: null,
+        detail: `Blocked: ${names.join(" and ")} overlap on ${feat.name}`,
+        unlockedAtCurrentLevel: feat.minLevel <= primaryLevel,
+      });
+      continue;
+    }
+
+    if (replacers.length === 1) {
+      const arch = replacers[0]!;
+      pushEntry(feat.minLevel, {
+        level: feat.minLevel,
+        baseClassTag: fClass,
+        featureTag: feat.featureTag,
+        label: feat.name,
+        status: "replaced",
+        statusClass: "is-replaced",
+        statusLabel: "Replaced",
+        sourceArchetypeName: arch.name,
+        delayedFromLevel: null,
+        delayedToLevel: null,
+        detail: `Replaced by ${arch.name}`,
+        unlockedAtCurrentLevel: feat.minLevel <= primaryLevel,
+      });
+      continue;
+    }
+
+    if (alterers.length === 1) {
+      const alt = alterers[0]!;
+      if (alt.delayToLevel !== undefined && alt.delayToLevel > feat.minLevel) {
+        // Original slot: delayed marker
+        pushEntry(feat.minLevel, {
+          level: feat.minLevel,
+          baseClassTag: fClass,
+          featureTag: feat.featureTag,
+          label: feat.name,
+          status: "altered",
+          statusClass: "is-altered",
+          statusLabel: `Delayed → L${alt.delayToLevel}`,
+          sourceArchetypeName: alt.arch.name,
+          delayedFromLevel: feat.minLevel,
+          delayedToLevel: alt.delayToLevel,
+          detail: `Delayed from Level ${feat.minLevel} to Level ${alt.delayToLevel} by ${alt.arch.name}`,
+          unlockedAtCurrentLevel: false,
+        });
+        // New unlock slot: altered unlock
+        pushEntry(alt.delayToLevel, {
+          level: alt.delayToLevel,
+          baseClassTag: fClass,
+          featureTag: feat.featureTag,
+          label: feat.name,
+          status: "altered",
+          statusClass: "is-altered",
+          statusLabel: `Altered (from L${feat.minLevel})`,
+          sourceArchetypeName: alt.arch.name,
+          delayedFromLevel: feat.minLevel,
+          delayedToLevel: alt.delayToLevel,
+          detail: `Unlocks at Level ${alt.delayToLevel} (delayed from Level ${feat.minLevel} by ${alt.arch.name})`,
+          unlockedAtCurrentLevel: alt.delayToLevel <= primaryLevel,
+        });
+      } else {
+        pushEntry(feat.minLevel, {
+          level: feat.minLevel,
+          baseClassTag: fClass,
+          featureTag: feat.featureTag,
+          label: feat.name,
+          status: "altered",
+          statusClass: "is-altered",
+          statusLabel: "Altered",
+          sourceArchetypeName: alt.arch.name,
+          delayedFromLevel: null,
+          delayedToLevel: null,
+          detail: `Altered by ${alt.arch.name}`,
+          unlockedAtCurrentLevel: feat.minLevel <= primaryLevel,
+        });
+      }
+      continue;
+    }
+
+    pushEntry(feat.minLevel, {
+      level: feat.minLevel,
+      baseClassTag: fClass,
+      featureTag: feat.featureTag,
+      label: feat.name,
+      status: "base",
+      statusClass: "is-base",
+      statusLabel: "Base",
+      sourceArchetypeName: null,
+      delayedFromLevel: null,
+      delayedToLevel: null,
+      detail: null,
+      unlockedAtCurrentLevel: feat.minLevel <= primaryLevel,
+    });
+  }
+
+  // 2. Surface any conflict/replaced/altered feature tags not in primaryClass.baseFeatures (safety net)
+  const extraTouched = new Set<string>([
+    ...primaryReplacesByFeat.keys(),
+    ...primaryAltersByFeat.keys(),
+  ]);
+  for (const fNorm of extraTouched) {
+    if (processedBaseTags.has(fNorm)) continue;
+    const replacers = primaryReplacesByFeat.get(fNorm) ?? [];
+    const alterers = primaryAltersByFeat.get(fNorm) ?? [];
+    const label = featureNameMap.get(fNorm) ?? humanizeSlug(fNorm);
+    const isConflict = replacers.length + alterers.length > 1;
+    if (isConflict) {
+      const names = [...replacers.map((a) => a.name), ...alterers.map((a) => a.arch.name)];
+      pushEntry(1, {
+        level: 1,
+        baseClassTag: primaryNorm,
+        featureTag: fNorm,
+        label,
+        status: "conflict",
+        statusClass: "is-conflict",
+        statusLabel: "Conflict",
+        sourceArchetypeName: names.join(" & "),
+        delayedFromLevel: null,
+        delayedToLevel: null,
+        detail: `Blocked: ${names.join(" and ")} overlap on ${label}`,
+        unlockedAtCurrentLevel: true,
+      });
+    } else if (replacers.length === 1) {
+      pushEntry(1, {
+        level: 1,
+        baseClassTag: primaryNorm,
+        featureTag: fNorm,
+        label,
+        status: "replaced",
+        statusClass: "is-replaced",
+        statusLabel: "Replaced",
+        sourceArchetypeName: replacers[0]!.name,
+        delayedFromLevel: null,
+        delayedToLevel: null,
+        detail: `Replaced by ${replacers[0]!.name}`,
+        unlockedAtCurrentLevel: true,
+      });
+    } else if (alterers.length === 1) {
+      const targetLvl = alterers[0]!.delayToLevel ?? 1;
+      pushEntry(targetLvl, {
+        level: targetLvl,
+        baseClassTag: primaryNorm,
+        featureTag: fNorm,
+        label,
+        status: "altered",
+        statusClass: "is-altered",
+        statusLabel: "Altered",
+        sourceArchetypeName: alterers[0]!.arch.name,
+        delayedFromLevel: null,
+        delayedToLevel: alterers[0]!.delayToLevel ?? null,
+        detail: `Altered by ${alterers[0]!.arch.name}`,
+        unlockedAtCurrentLevel: targetLvl <= primaryLevel,
+      });
+    }
+  }
+
+  // 3. Place archetype-added features
+  for (const arch of primaryActiveEntries) {
+    for (const added of arch.rule.adds) {
+      pushEntry(added.level, {
+        level: added.level,
+        baseClassTag: normalizeClassTag(arch.baseClassTag),
+        featureTag: added.featureTag,
+        label: humanizeSlug(added.featureTag),
+        status: "added",
+        statusClass: "is-added",
+        statusLabel: "Added",
+        sourceArchetypeName: arch.name,
+        delayedFromLevel: null,
+        delayedToLevel: null,
+        detail: `Added by ${arch.name}`,
+        unlockedAtCurrentLevel: added.level <= primaryLevel,
+      });
+    }
+  }
+
+  // Order entries within each level deterministically: conflict -> added -> altered -> base -> replaced
+  const statusOrder: Record<ArchetypeTimelineStatus, number> = {
+    conflict: 0,
+    added: 1,
+    altered: 2,
+    base: 3,
+    replaced: 4,
+  };
+
+  const timeline: ArchetypeTimelineLevelRow[] = [];
+  for (let lv = 1; lv <= 20; lv += 1) {
+    const entries = [...(entriesByLevel.get(lv) ?? [])].sort((a, b) => {
+      const diff = statusOrder[a.status] - statusOrder[b.status];
+      return diff !== 0 ? diff : a.label.localeCompare(b.label);
+    });
+    timeline.push({
+      level: lv,
+      unlockedAtCurrentLevel: lv <= primaryLevel,
+      isCurrentLevel: lv === primaryLevel,
+      entries,
+      hasEntries: entries.length > 0,
+      hasConflict: entries.some((e) => e.status === "conflict"),
+    });
+  }
+
+  const primaryDiff: ArchetypeDiffMatrixView = {
+    baseClassTag: primaryClass.tag,
+    baseClassName: primaryClass.name,
+    currentClassLevel: primaryLevel,
+    availableArchetypes,
+    hasAvailableArchetypes: availableArchetypes.length > 0,
+    activeArchetypes: primaryActiveEntries,
+    conflicts: allConflicts,
+    hasConflicts: allConflicts.length > 0,
+    delayedFeatures: allDelayed,
+    replacedFeatures: allReplaced,
+    timeline,
+    nonEmptyTimeline: timeline.filter((row) => row.hasEntries),
+  };
+
+  return {
+    primaryDiff,
+    allActiveArchetypes,
+    allConflicts,
+    allDelayed,
+    allReplaced,
+    baseFeatureUnlocks,
+    baseFeatureDescriptors,
+    castingAbilityOverrides,
+  };
+}
+
+interface BuilderDerivedMechanics {
+  readonly level: number;
+  readonly bab: number;
+  readonly abilities: Readonly<Record<AbilityKey, number>>;
+  readonly abilityMods: Readonly<Record<AbilityKey, number>>;
+  readonly racialMods: Readonly<Record<AbilityKey, number>>;
+  readonly baseSaves: Readonly<Record<SaveKey, number>>;
+  readonly saves: Readonly<Record<SaveKey, number>>;
+  readonly hpMax: number;
+  readonly ac: { readonly normal: number; readonly touch: number; readonly flatFooted: number };
+  readonly initiative: number;
+  readonly attackBonus: number;
+  readonly edv: number;
+  readonly spellDc: number | null;
+  readonly maxSpellLevelByTradition: Readonly<{
+    readonly arcane: number;
+    readonly divine: number;
+    readonly psychic: number;
+  }>;
+  readonly maxExtractLevel: number;
+  readonly maxTrueCasterLevel: number;
+  readonly hasAlchemistExtracts: boolean;
+  readonly primaryCastingAbility: AbilityKey | null;
+  readonly primaryCastingTradition: "arcane" | "divine" | "psychic" | "extracts" | null;
+  readonly role: BenchpressingRole;
+  readonly isTouchAttacker: boolean;
+  readonly featSlotsTotal: number;
+  readonly skillRanksTotal: number;
+  readonly actorPrereqState: ActorPrerequisiteState;
+  readonly activeFeatureTags: ReadonlySet<string>;
+  readonly activeFeatureLabels: readonly string[];
+  readonly eitrCapabilities: EitrActorCapabilities;
+}
+
+function computeDerivedMechanics(
+  state: CharacterBuilderState,
+  archInfo: ReturnType<typeof computeArchetypeDiffMatrix>,
+): BuilderDerivedMechanics {
+  const race = resolveRaceDef(state.raceId);
+  const { totals: abilities, mods: abilityMods, racial: racialMods } = getEffectiveAbilities(state);
+  const level = computeTotalCharacterLevel(state.classLevels);
+  const primaryClass = resolveClassDef(state.primaryClassTag);
+
+  let bab = 0;
+  let baseFort = 0;
+  let baseRef = 0;
+  let baseWill = 0;
+  let hpMax = 0;
+  let skillRanksTotal = 0;
+  let bonusFeatCount = race.bonusFeatAtLevel1 ? 1 : 0;
+  let isFirstClass = true;
+
+  let maxArcane = 0;
+  let maxDivine = 0;
+  let maxPsychic = 0;
+  let maxExtractLevel = 0;
+  let maxTrueCasterLevel = 0;
+  let hasAlchemistExtracts = false;
+  let bestSpellDc: number | null = null;
+  let primaryCastingAbility: AbilityKey | null = null;
+  let primaryCastingTradition: "arcane" | "divine" | "psychic" | "extracts" | null = null;
+
+  const classEntries = Object.entries(state.classLevels).filter(([, lv]) => lv > 0);
+  if (classEntries.length === 0) {
+    classEntries.push([primaryClass.tag, 1]);
+  }
+
+  for (const [clsTag, clsLevelRaw] of classEntries) {
+    const clsLevel = Math.max(1, Math.trunc(clsLevelRaw));
+    const def = resolveClassDef(clsTag);
+
+    bab += computeClassBab(def.babRate, clsLevel);
+    baseFort += computeClassSave(def.goodSaves.fort, clsLevel);
+    baseRef += computeClassSave(def.goodSaves.ref, clsLevel);
+    baseWill += computeClassSave(def.goodSaves.will, clsLevel);
+
+    const avgPerLevel = Math.floor(def.hd / 2) + 1;
+    if (isFirstClass) {
+      hpMax += def.hd + abilityMods.con + Math.max(0, clsLevel - 1) * (avgPerLevel + abilityMods.con);
+      isFirstClass = false;
+    } else {
+      hpMax += clsLevel * (avgPerLevel + abilityMods.con);
+    }
+
+    const perLevelSkills = Math.max(1, def.skillsPerLevel + abilityMods.int);
+    skillRanksTotal += perLevelSkills * clsLevel;
+
+    if (def.bonusFeatLevels) {
+      for (const lv of def.bonusFeatLevels) {
+        if (lv <= clsLevel) bonusFeatCount += 1;
+      }
+    }
+
+    if (def.spellcasting) {
+      const castAb =
+        archInfo.castingAbilityOverrides.get(def.tag) ?? def.spellcasting.ability;
+      const castScore = abilities[castAb];
+      const maxSl = computeMaxSpellLevelForClass(def.spellcasting, clsLevel, castScore);
+      if (def.spellcasting.tradition === "extracts") {
+        // Paizo FAQ 2013: Alchemist/Investigator extracts NEVER count as arcane/divine/psychic spells!
+        hasAlchemistExtracts = true;
+        maxExtractLevel = Math.max(maxExtractLevel, maxSl);
+        if (!primaryCastingTradition) {
+          primaryCastingTradition = "extracts";
+          primaryCastingAbility = castAb;
+        }
+      } else {
+        if (def.spellcasting.tradition === "arcane") maxArcane = Math.max(maxArcane, maxSl);
+        else if (def.spellcasting.tradition === "divine") maxDivine = Math.max(maxDivine, maxSl);
+        else if (def.spellcasting.tradition === "psychic") maxPsychic = Math.max(maxPsychic, maxSl);
+
+        if (maxSl > 0) {
+          maxTrueCasterLevel = Math.max(maxTrueCasterLevel, clsLevel);
+          const dc = 10 + maxSl + abilityMods[castAb];
+          if (bestSpellDc === null || dc > bestSpellDc) {
+            bestSpellDc = dc;
+          }
+        }
+        primaryCastingTradition = def.spellcasting.tradition;
+        primaryCastingAbility = castAb;
+      }
+    }
+  }
+
+  if (race.bonusSkillRankPerLevel) {
+    skillRanksTotal += level;
+  }
+
+  const ownedFeatIds = state.selectedFeats.map((f) => normalizeFeatId(f.featId));
+  const ownedFeatSet = new Set<string>(ownedFeatIds);
+
+  // Add EitR weapon-group synthetic prereq aliases so e.g. Greater Weapon Focus (which requires
+  // `feat:weapon_focus_selected_weapon_group` in compiled_feats_prereqs.json) resolves cleanly
+  // once `feat:weapon_focus` is owned under EitR 2021.
+  const prereqOwnedFeats = [...ownedFeatIds];
+  if (state.rulesetVariant === "eitr_2021") {
+    if (ownedFeatSet.has("feat:weapon_focus")) {
+      prereqOwnedFeats.push("feat:weapon_focus_selected_weapon_group");
+    }
+    if (ownedFeatSet.has("feat:greater_weapon_focus")) {
+      prereqOwnedFeats.push("feat:greater_weapon_focus_selected_weapon_group");
+    }
+    if (ownedFeatSet.has("feat:weapon_specialization")) {
+      prereqOwnedFeats.push("feat:weapon_specialization_selected_weapon_group");
+    }
+  }
+
+  // Feat derived stat contributions
+  const fortBonus = ownedFeatSet.has("feat:great_fortitude") ? 2 : 0;
+  const refBonus = ownedFeatSet.has("feat:lightning_reflexes") ? 2 : 0;
+  const willBonus = ownedFeatSet.has("feat:iron_will") ? 2 : 0;
+  const dodgeAcBonus = ownedFeatSet.has("feat:dodge") ? 1 : 0;
+  const shieldFocusAcBonus = ownedFeatSet.has("feat:shield_focus") ? 1 : 0;
+  const toughnessHp = ownedFeatSet.has("feat:toughness") ? Math.max(3, level) : 0;
+  const initBonus = ownedFeatSet.has("feat:improved_initiative") ? 4 : 0;
+  const wfBonus =
+    (ownedFeatSet.has("feat:weapon_focus") ? 1 : 0) +
+    (ownedFeatSet.has("feat:greater_weapon_focus") ? 1 : 0);
+  const wsBonus =
+    (ownedFeatSet.has("feat:weapon_specialization") ? 2 : 0) +
+    (ownedFeatSet.has("feat:greater_weapon_specialization") ? 2 : 0);
+  const sfBonus =
+    (ownedFeatSet.has("feat:spell_focus") ? 1 : 0) +
+    (ownedFeatSet.has("feat:greater_spell_focus") ? 1 : 0);
+
+  const finalHp = Math.max(1, hpMax + toughnessHp);
+  const sizeAcMod = race.size === "sm" ? 1 : race.size === "lg" ? -1 : 0;
+  const acNormal = 10 + abilityMods.dex + sizeAcMod + dodgeAcBonus + shieldFocusAcBonus;
+  const acTouch = 10 + abilityMods.dex + sizeAcMod + dodgeAcBonus;
+  const acFlatFooted = 10 + sizeAcMod + shieldFocusAcBonus;
+
+  const baseSaves: Record<SaveKey, number> = { fort: baseFort, ref: baseRef, will: baseWill };
+  const saves: Record<SaveKey, number> = {
+    fort: baseFort + abilityMods.con + fortBonus,
+    ref: baseRef + abilityMods.dex + refBonus,
+    will: baseWill + abilityMods.wis + willBonus,
+  };
+  const initiative = abilityMods.dex + initBonus;
+  const attackAbilityMod =
+    primaryClass.defaultRole === "ranged"
+      ? abilityMods.dex
+      : Math.max(abilityMods.str, abilityMods.dex);
+  const attackBonus = bab + attackAbilityMod + sizeAcMod + wfBonus;
+  const iterativeHits = Math.max(1, 1 + Math.floor(Math.max(0, bab - 1) / 5));
+  const perHitDamage = Math.max(1, 4.5 + Math.max(0, abilityMods.str) + wsBonus);
+  const edv = Math.round(iterativeHits * perHitDamage * 10) / 10;
+  const spellDc = bestSpellDc !== null ? bestSpellDc + sfBonus : null;
+
+  const baseProgressionFeats = Math.floor((level + 1) / 2); // L1,3,5,7,9,11,13,15,17,19
+  const featSlotsTotal = baseProgressionFeats + bonusFeatCount;
+
+  const expandedClassLevels: Record<string, number> = {};
+  for (const [k, v] of classEntries) {
+    expandedClassLevels[normalizeClassTag(k)] = v;
+  }
+
+  const maxSpellLevelByTradition = Object.freeze({
+    arcane: maxArcane,
+    divine: maxDivine,
+    psychic: maxPsychic,
+  });
+
+  const actorPrereqState: ActorPrerequisiteState = {
+    rulesetVariant: state.rulesetVariant,
+    characterLevel: level,
+    bab,
+    alignment: state.alignment,
+    abilities,
+    classLevels: expandedClassLevels,
+    skillRanks: state.skillRanks,
+    ownedFeats: prereqOwnedFeats,
+    baseClassFeatures: archInfo.baseFeatureUnlocks,
+    archetypes: archInfo.allActiveArchetypes.map((a) => a.rule),
+    archetypeIds: archInfo.allActiveArchetypes.map((a) => a.archetypeId),
+    maxSpellLevelByTradition,
+  };
+
+  const resolvedFeatures = resolveClassFeaturesWithArchetypes(
+    expandedClassLevels,
+    archInfo.baseFeatureUnlocks,
+    archInfo.allActiveArchetypes.map((a) => a.rule),
+  );
+
+  // Build readable active class feature labels (deduplicated)
+  const activeLabelSet = new Set<string>();
+  for (const fTag of resolvedFeatures.activeFeatures) {
+    if (!fTag.includes(":")) continue; // avoid duplicate short tags when namespaced tag exists
+    activeLabelSet.add(humanizeSlug(fTag));
+  }
+  const activeFeatureLabels = [...activeLabelSet].sort((a, b) => a.localeCompare(b));
+
+  const eitrCapabilities = evaluateEitrActorCapabilities(
+    {
+      bab,
+      level,
+      abilities,
+      ownedFeats: ownedFeatIds,
+      classLevels: expandedClassLevels,
+    },
+    state.rulesetVariant,
+  );
+
+  return {
+    level,
+    bab,
+    abilities,
+    abilityMods,
+    racialMods,
+    baseSaves,
+    saves,
+    hpMax: finalHp,
+    ac: { normal: acNormal, touch: acTouch, flatFooted: acFlatFooted },
+    initiative,
+    attackBonus,
+    edv,
+    spellDc,
+    maxSpellLevelByTradition,
+    maxExtractLevel,
+    maxTrueCasterLevel,
+    hasAlchemistExtracts,
+    primaryCastingAbility,
+    primaryCastingTradition,
+    role: state.roleOverride ?? primaryClass.defaultRole,
+    isTouchAttacker: Boolean(primaryClass.isTouchAttacker),
+    featSlotsTotal,
+    skillRanksTotal,
+    actorPrereqState,
+    activeFeatureTags: resolvedFeatures.activeFeatures,
+    activeFeatureLabels,
+    eitrCapabilities,
+  };
+}
+
+/**
+ * Formats a single failed prerequisite clause into crisp plain English, citing:
+ * - Exact Fighter/class levels (`Requires Fighter level 8`)
+ * - Archetype feature delays (`Requires Wild Shape — delayed to Level 6 by Cave Druid`)
+ * - Archetype feature replacements (`Requires Bombs — replaced by Vivisectionist`)
+ * - BAB requirements (`Requires BAB +6`)
+ * - Paizo FAQ 2013 Alchemist extract exclusion (`Requires 3rd-level arcane spells — Alchemist extracts do not qualify`)
+ */
+function formatMissingClausePlainEnglish(
+  clause: PrerequisiteClause,
+  derived: BuilderDerivedMechanics,
+  archInfo: ReturnType<typeof computeArchetypeDiffMatrix>,
+  index: CompiledRuleIndex,
+): string {
+  switch (clause.kind) {
+    case "bab":
+      return `Requires BAB +${clause.min}`;
+    case "ability":
+      return `Requires ${clause.ability.toUpperCase()} ${clause.min}`;
+    case "skill":
+      return `Requires ${clause.skill} ${clause.minRanks} ${clause.minRanks === 1 ? "rank" : "ranks"}`;
+    case "class-level": {
+      const def = resolveClassDef(clause.classTag);
+      return `Requires ${def.name} level ${clause.minLevel}`;
+    }
+    case "character-level":
+      return `Requires Character level ${clause.minLevel}`;
+    case "feat": {
+      const normId = normalizeFeatId(clause.featId);
+      if (normId === "feat:weapon_focus_selected_weapon_group") {
+        return "Requires Weapon Focus (selected weapon group)";
+      }
+      if (normId === "feat:greater_weapon_focus_selected_weapon_group") {
+        return "Requires Greater Weapon Focus (selected weapon group)";
+      }
+      if (normId === "feat:weapon_specialization_selected_weapon_group") {
+        return "Requires Weapon Specialization (selected weapon group)";
+      }
+      const node = index.getCompiledFeatPrereq(normId);
+      return `Requires ${node?.name ?? humanizeSlug(normId)}`;
+    }
+    case "class-feature": {
+      const norm = normalizeFeatureTag(clause.featureTag);
+      const shortName = norm.includes(":") ? norm.split(":").pop()! : norm;
+      const featureLabel = humanizeSlug(shortName);
+
+      // 1. Delayed by an active archetype (e.g. Cave Druid delaying Wild Shape L4 -> L6)
+      const delayed = archInfo.allDelayed.find((d) => {
+        const dNorm = normalizeFeatureTag(d.featureTag);
+        const dShort = dNorm.includes(":") ? dNorm.split(":").pop()! : dNorm;
+        return dNorm === norm || dShort === shortName;
+      });
+      if (delayed) {
+        return `Requires ${delayed.featureLabel} — delayed to Level ${delayed.toLevel} by ${delayed.archetypeName}`;
+      }
+
+      // 2. Replaced by an active archetype
+      const replaced = archInfo.allReplaced.find((r) => {
+        const rNorm = normalizeFeatureTag(r.featureTag);
+        const rShort = rNorm.includes(":") ? rNorm.split(":").pop()! : rNorm;
+        return rNorm === norm || rShort === shortName;
+      });
+      if (replaced) {
+        return `Requires ${replaced.featureLabel} — replaced by ${replaced.archetypeName}`;
+      }
+
+      // 3. Base feature of an active class that unlocks at a higher level
+      const futureBase = archInfo.baseFeatureUnlocks.find((bfu) => {
+        const bNorm = normalizeFeatureTag(bfu.featureTag);
+        const bShort = bNorm.includes(":") ? bNorm.split(":").pop()! : bNorm;
+        return bNorm === norm || bShort === shortName;
+      });
+      if (futureBase) {
+        const clsDef = resolveClassDef(futureBase.classTag);
+        return `Requires ${featureLabel} (unlocks at ${clsDef.name} level ${futureBase.unlockLevel})`;
+      }
+
+      return `Requires ${featureLabel} class feature`;
+    }
+    case "proficiency":
+      return `Requires ${humanizeSlug(clause.proficiency)} proficiency`;
+    case "alignment": {
+      const cleaned = clause.requirement.replace(/^,\s*/, "").trim();
+      const allowed = parseAlignmentRequirement(cleaned);
+      const label = cleaned.length > 0 ? humanizeSlug(cleaned) : [...allowed].join("/");
+      return `Requires ${label}`;
+    }
+    case "spell-level": {
+      const ord = formatOrdinal(clause.minSpellLevel);
+      const trad = clause.tradition ?? "any";
+      const tradPrefix = trad === "any" ? "" : `${trad} `;
+      const baseText = `Requires ${ord}-level ${tradPrefix}spells`;
+      if (derived.hasAlchemistExtracts && (trad === "arcane" || trad === "any")) {
+        return `${baseText} — Alchemist extracts do not qualify`;
+      }
+      return baseText;
+    }
+    case "any-of": {
+      const parts = clause.clauses.map((sub) =>
+        formatMissingClausePlainEnglish(sub, derived, archInfo, index).replace(/^Requires\s+/i, ""),
+      );
+      return `Requires ${parts.join(" or ")}`;
+    }
+    case "all-of": {
+      const parts = clause.clauses.map((sub) =>
+        formatMissingClausePlainEnglish(sub, derived, archInfo, index).replace(/^Requires\s+/i, ""),
+      );
+      return `Requires ${parts.join(" and ")}`;
+    }
+  }
+}
+
+function collectPlainEnglishMissingPrereqs(
+  node: CompiledFeatPrereqNode,
+  derived: BuilderDerivedMechanics,
+  archInfo: ReturnType<typeof computeArchetypeDiffMatrix>,
+  rulesetVariant: RulesetVariant,
+  index: CompiledRuleIndex,
+): string[] {
+  const clauses =
+    rulesetVariant === "eitr_2021" && node.eitrPrerequisites !== undefined
+      ? node.eitrPrerequisites
+      : node.prerequisites;
+
+  const missing: string[] = [];
+  for (let i = 0; i < clauses.length; i += 1) {
+    const clause = clauses[i]!;
+    const singleCheck = checkEitrFeatLegality(
+      {
+        id: node.featId,
+        name: node.name,
+        prerequisites: [clause],
+        ...(rulesetVariant === "eitr_2021" ? { eitrPrerequisites: [clause] } : {}),
+      },
+      derived.actorPrereqState,
+    );
+    // Ignore archetypeConflicts here because we surface conflicts separately on the archetype banner
+    if (singleCheck.missingPrerequisites.length > 0) {
+      missing.push(formatMissingClausePlainEnglish(clause, derived, archInfo, index));
+    }
+  }
+
+  if (node.casterLevelMin !== undefined && derived.maxTrueCasterLevel < node.casterLevelMin) {
+    const clText = `Requires Caster Level ${node.casterLevelMin}`;
+    missing.push(
+      derived.hasAlchemistExtracts
+        ? `${clText} — Alchemist extracts do not qualify`
+        : clText,
+    );
+  }
+
+  return missing;
+}
+
+function evaluateBenchpressingForBuilder(
+  state: CharacterBuilderState,
+  derived: BuilderDerivedMechanics,
+): CharacterBenchpressingEvaluation {
+  const baseStats: Partial<Record<BenchpressingMetric, number | null>> = {
+    attack_bonus: derived.attackBonus,
+    edv: derived.edv,
+    spell_dc: derived.spellDc,
+    ac: derived.ac.normal,
+    touch_ac: derived.ac.touch,
+    fort: derived.saves.fort,
+    ref: derived.saves.ref,
+    will: derived.saves.will,
+    hp: derived.hpMax,
+    initiative: derived.initiative,
+  };
+
+  const mergedStats: Partial<Record<BenchpressingMetric, number | null>> = {
+    ...baseStats,
+    ...state.statOverrides,
+  };
+
+  return evaluateCharacterBenchpressing({
+    name: state.name,
+    level: derived.level,
+    role: derived.role,
+    stats: mergedStats,
+    ...(state.missChancePct !== undefined ? { missChancePct: state.missChancePct } : {}),
+    isTouchAttacker: derived.isTouchAttacker,
+    ...(state.sustainablePeakRoundsPerDay !== undefined
+      ? { sustainablePeakRoundsPerDay: state.sustainablePeakRoundsPerDay }
+      : {}),
+  });
+}
+
+function buildFeatRow(
+  node: CompiledFeatPrereqNode,
+  state: CharacterBuilderState,
+  derived: BuilderDerivedMechanics,
+  archInfo: ReturnType<typeof computeArchetypeDiffMatrix>,
+  benchEval: CharacterBenchpressingEvaluation,
+  selectedIds: ReadonlySet<string>,
+  index: CompiledRuleIndex,
+): BuilderFeatRowView {
+  const normId = normalizeFeatId(node.featId);
+  const selected = selectedIds.has(normId);
+  const improvesMetrics = inferFeatMetricImpacts(normId, index);
+  const choiceSetPrompt = buildChoiceSetPromptView(
+    normId,
+    node.name,
+    state.rulesetVariant,
+    state.choiceSelections,
+    index,
+  );
+  const eitrWeaponGroupUpgrade =
+    Boolean(node.eitrWeaponGroupUpgrade) || isWeaponGroupScopedUnderEitr(normId, "eitr_2021");
+
+  // 1. EitR 2021 Removed Feats (19 Appendix I removed feat taxes)
+  if (
+    state.rulesetVariant === "eitr_2021" &&
+    (node.eitrStatus === "removed" || isEitrRemovedFeat(normId))
+  ) {
+    const eitrManifest = index.getEitrOverrides();
+    const removedMeta = eitrManifest?.removedFeats.find(
+      (r) => normalizeFeatId(r.featId) === normId,
+    );
+    const eitrNote = removedMeta
+      ? `Removed under EitR 2021 — replaced by ${removedMeta.replacedBy}.`
+      : `Removed under Elephant in the Room (2021).`;
+
+    return {
+      featId: normId,
+      name: node.name,
+      types: node.types,
+      primaryType: node.types[0] ?? "general",
+      status: "eitr-removed",
+      statusClass: "is-eitr-removed",
+      statusLabel: "EitR Removed",
+      selected,
+      selectable: false,
+      legal: false,
+      missingPrerequisites: [eitrNote],
+      hasMissingPrerequisites: true,
+      eitrStatus: "removed",
+      eitrNote,
+      eitrWeaponGroupUpgrade: false,
+      improvesMetrics,
+      recommendationBadge: "NEUTRAL",
+      recommendationReason: null,
+      isDowngradedForImbalance: false,
+      isPromotedForDefenseHole: false,
+      hasChoiceSet: false,
+      choiceSetPrompt: null,
+      sourceBook: node.sourceBook ?? null,
+    };
+  }
+
+  // 2. Evaluate Prerequisite DAG legality via `checkEitrFeatLegality`
+  const featDef = toFeatDefinition(node);
+  const check = checkEitrFeatLegality(featDef, derived.actorPrereqState);
+  const missingPrerequisites = check.missingPrerequisites.length > 0
+    ? collectPlainEnglishMissingPrereqs(node, derived, archInfo, state.rulesetVariant, index)
+    : [];
+
+  // Also check casterLevelMin if present on compiled node
+  if (
+    missingPrerequisites.length === 0 &&
+    node.casterLevelMin !== undefined &&
+    derived.maxTrueCasterLevel < node.casterLevelMin
+  ) {
+    const clText = `Requires Caster Level ${node.casterLevelMin}`;
+    missingPrerequisites.push(
+      derived.hasAlchemistExtracts
+        ? `${clText} — Alchemist extracts do not qualify`
+        : clText,
+    );
+  }
+
+  const prereqsSatisfied = missingPrerequisites.length === 0;
+  const legal = prereqsSatisfied && check.archetypeConflicts.length === 0;
+
+  // 3. Evaluate Role-Aware Bench-Pressing & Defense-Imbalance Upgrade Advice
+  const advice: BuilderUpgradeAdvice =
+    improvesMetrics.length > 0
+      ? evaluateBuilderUpgrade(benchEval, {
+          id: normId,
+          name: node.name,
+          improvesMetrics,
+        })
+      : {
+          candidateId: normId,
+          candidateName: node.name,
+          badge: "NEUTRAL",
+          reason: "",
+        };
+
+  const isDowngradedForImbalance = advice.badge === "NOT RECOMMENDED (Defense Imbalance)";
+  const isPromotedForDefenseHole = advice.badge === "RECOMMENDED (Closes Defense Hole)";
+  const isDiminishingReturns = advice.badge === "DIMINISHING RETURNS";
+
+  // 4. Determine EitR consolidated metadata
+  let eitrNote: string | null = null;
+  const isEitrConsolidated =
+    state.rulesetVariant === "eitr_2021" &&
+    (node.eitrStatus === "consolidated" ||
+      Boolean(EITR_EXTENDED_FEAT_ALIASES[normId]));
+
+  if (state.rulesetVariant === "eitr_2021") {
+    const eitrManifest = index.getEitrOverrides();
+    const mergedMeta = eitrManifest?.mergedAndNewFeats.find(
+      (m) => normalizeFeatId(m.featId) === normId,
+    );
+    const alteredMeta = eitrManifest?.alteredFeats.find(
+      (a) => normalizeFeatId(a.featId) === normId,
+    );
+    if (mergedMeta) {
+      eitrNote = mergedMeta.summary;
+    } else if (alteredMeta && alteredMeta.effectNote) {
+      eitrNote = alteredMeta.effectNote;
+    } else if (eitrWeaponGroupUpgrade) {
+      eitrNote = "Applies to an entire Fighter Weapon Training group under EitR 2021.";
+    }
+  }
+
+  // 5. Assign final BuilderFeatStatus
+  let status: BuilderFeatStatus;
+  let statusClass: string;
+  let statusLabel: string;
+
+  if (!prereqsSatisfied) {
+    status = "unavailable";
+    statusClass = "is-unavailable";
+    statusLabel = "Unavailable";
+  } else if (isEitrConsolidated) {
+    status = "eitr-consolidated";
+    statusClass = "is-eitr-consolidated";
+    statusLabel = "EitR Consolidated";
+  } else if (
+    isPromotedForDefenseHole ||
+    (!isDowngradedForImbalance &&
+      !isDiminishingReturns &&
+      ROLE_CORE_RECOMMENDED_FEATS[derived.role].has(normId))
+  ) {
+    status = "recommended";
+    statusClass = "is-recommended";
+    statusLabel = "Recommended";
+  } else {
+    status = "available";
+    statusClass = "is-available";
+    statusLabel = "Available";
+  }
+
+  const recommendationReason =
+    advice.badge !== "NEUTRAL" ? advice.reason : null;
+
+  return {
+    featId: normId,
+    name: node.name,
+    types: node.types,
+    primaryType: node.types[0] ?? "general",
+    status,
+    statusClass,
+    statusLabel,
+    selected,
+    selectable: legal && !selected,
+    legal,
+    missingPrerequisites,
+    hasMissingPrerequisites: missingPrerequisites.length > 0,
+    eitrStatus: node.eitrStatus,
+    eitrNote,
+    eitrWeaponGroupUpgrade,
+    improvesMetrics,
+    recommendationBadge: advice.badge,
+    recommendationReason,
+    isDowngradedForImbalance,
+    isPromotedForDefenseHole,
+    hasChoiceSet: choiceSetPrompt !== null,
+    choiceSetPrompt,
+    sourceBook: node.sourceBook ?? null,
+  };
+}
+
+function buildBenchpressingPanel(
+  state: CharacterBuilderState,
+  derived: BuilderDerivedMechanics,
+  benchEval: CharacterBenchpressingEvaluation,
+): BuilderBenchpressingPanelView {
+  const visible =
+    state.activeStep === "feats-choices" || state.activeStep === "spells-summary";
+  const crBench = getEmpiricalCRBenchmark(benchEval.level);
+  const t11 = TABLE_1_1_BY_CR[benchEval.level]!;
+
+  const metricRows: BuilderBenchpressingRowView[] = [];
+  for (const metricKey of Object.keys(benchEval.grades) as BenchpressingMetric[]) {
+    const graded = benchEval.grades[metricKey];
+    if (!graded) continue;
+    const isSigned = SIGNED_METRICS.has(metricKey);
+    const fmt = (n: number) => (isSigned ? formatSigned(n) : `${n}`);
+
+    let probabilitySummary: string | null = null;
+    if (graded.tooltip.primaryFailureOrHitPct !== null) {
+      if (metricKey === "fort" || metricKey === "ref" || metricKey === "will") {
+        probabilitySummary = `Fails ${graded.tooltip.primaryFailureOrHitPct.toFixed(0)}% vs CR ${benchEval.level} DC ${t11.primaryDc}`;
+      } else if (metricKey === "ac") {
+        probabilitySummary = `Hit ${graded.tooltip.primaryFailureOrHitPct.toFixed(0)}% avg (${graded.tooltip.brutePeakHitPct?.toFixed(0) ?? "?"}% brute)`;
+      }
+    }
+
+    metricRows.push({
+      metric: metricKey,
+      label: METRIC_LABELS[metricKey],
+      relevance: graded.relevance,
+      relevanceLabel: RELEVANCE_LABELS[graded.relevance],
+      formattedValue: fmt(graded.effectiveValue),
+      grade: graded.grade,
+      gradeClass: `is-${graded.grade.toLowerCase()}`,
+      gradeLabel: GRADE_LABELS[graded.grade],
+      targetSummary: `${fmt(graded.targets.orange)} / ${fmt(graded.targets.green)} / ${fmt(graded.targets.blue)}`,
+      probabilitySummary,
+      bestiaryMedianLabel:
+        graded.tooltip.bestiaryMedian !== null
+          ? `Bestiary median ${graded.tooltip.bestiaryMedian} (n = ${crBench.sampleSize})`
+          : null,
+      note: graded.note || graded.tooltip.diminishingReturnsAdvisory || null,
+    });
+  }
+
+  const hasDefenseImbalance = benchEval.defenseImbalanceWarnings.length > 0;
+
+  return {
+    visible,
+    role: benchEval.role,
+    roleLabel: ROLE_LABELS[benchEval.role],
+    level: benchEval.level,
+    defenseBalanceScore: benchEval.defenseBalanceScore,
+    hasDefenseImbalance,
+    imbalanceHeadline: hasDefenseImbalance ? "NOT RECOMMENDED (Defense Imbalance)" : null,
+    imbalanceReasons: benchEval.defenseImbalanceWarnings.map((w) => w.reason),
+    imbalanceRecommendations: benchEval.defenseImbalanceWarnings.map((w) => w.recommendation),
+    metricRows,
+    exemptMetrics: benchEval.exemptMetrics,
+    exemptMetricLabels: benchEval.exemptMetrics.map((m) => METRIC_LABELS[m]),
+    hasExemptMetrics: benchEval.exemptMetrics.length > 0,
+    attritionWarning: benchEval.attritionOverlay?.warning ?? null,
+    evaluation: benchEval,
+  };
+}
+
+function buildClassSummary(classLevels: Readonly<Record<string, number>>): string {
+  const parts: string[] = [];
+  for (const [clsTag, lv] of Object.entries(classLevels)) {
+    if (lv <= 0) continue;
+    const def = resolveClassDef(clsTag);
+    parts.push(`${def.name} ${lv}`);
+  }
+  return parts.length > 0 ? parts.join(" / ") : "Fighter 1";
+}
+
+function formatRaceModsSummary(race: BuilderRaceDefinition): string {
+  const parts: string[] = [];
+  for (const key of ABILITY_KEYS) {
+    const mod = race.abilityMods[key];
+    if (mod !== undefined && mod !== 0) {
+      parts.push(`${formatSigned(mod)} ${key.toUpperCase()}`);
+    }
+  }
+  if (race.flexibleBonusCount > 0) {
+    parts.push("+2 Any");
+  }
+  return parts.join(", ") || "Flexible";
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Public Guided Builder State Machine API                                   */
+/* -------------------------------------------------------------------------- */
+
+export function createCharacterBuilderState(
+  input: CreateCharacterBuilderStateInput = {},
+): CharacterBuilderState {
+  const race = resolveRaceDef(input.raceId ?? "human");
+  const initialClassLevels: Record<string, number> = {};
+
+  if (input.classLevels && Object.keys(input.classLevels).length > 0) {
+    for (const [k, v] of Object.entries(input.classLevels)) {
+      const norm = normalizeClassTag(k);
+      if (norm && v > 0) {
+        initialClassLevels[norm] = clampInt(v, 1, 20);
+      }
+    }
+  } else {
+    const primary = normalizeClassTag(input.primaryClassTag ?? "fighter") || "fighter";
+    initialClassLevels[primary] = clampInt(input.level ?? 1, 1, 20);
+  }
+
+  const primaryClassTag =
+    normalizeClassTag(input.primaryClassTag ?? Object.keys(initialClassLevels)[0] ?? "fighter") ||
+    "fighter";
+
+  const baseAbilities: Record<AbilityKey, number> = {
+    str: clampInt(input.baseAbilities?.str ?? 10, 3, 30),
+    dex: clampInt(input.baseAbilities?.dex ?? 10, 3, 30),
+    con: clampInt(input.baseAbilities?.con ?? 10, 3, 30),
+    int: clampInt(input.baseAbilities?.int ?? 10, 3, 30),
+    wis: clampInt(input.baseAbilities?.wis ?? 10, 3, 30),
+    cha: clampInt(input.baseAbilities?.cha ?? 10, 3, 30),
+  };
+
+  const levelAbilityIncreases: Record<AbilityKey, number> = {
+    str: clampInt(input.levelAbilityIncreases?.str ?? 0, 0, 10),
+    dex: clampInt(input.levelAbilityIncreases?.dex ?? 0, 0, 10),
+    con: clampInt(input.levelAbilityIncreases?.con ?? 0, 0, 10),
+    int: clampInt(input.levelAbilityIncreases?.int ?? 0, 0, 10),
+    wis: clampInt(input.levelAbilityIncreases?.wis ?? 0, 0, 10),
+    cha: clampInt(input.levelAbilityIncreases?.cha ?? 0, 0, 10),
+  };
+
+  const totalLevel = computeTotalCharacterLevel(initialClassLevels);
+  const selectedFeats: SelectedBuilderFeat[] = (input.selectedFeats ?? []).map((entry) => {
+    if (typeof entry === "string") {
+      const normId = normalizeFeatId(entry);
+      return { featId: normId, name: humanizeSlug(normId), takenLevel: totalLevel };
+    }
+    return {
+      featId: normalizeFeatId(entry.featId),
+      name: entry.name || humanizeSlug(entry.featId),
+      takenLevel: clampInt(entry.takenLevel, 1, 20),
+    };
+  });
+
+  const skillRanks: Record<string, number> = {};
+  if (input.skillRanks) {
+    for (const [k, v] of Object.entries(input.skillRanks)) {
+      if (v > 0) skillRanks[k] = clampInt(v, 0, 20);
+    }
+  }
+
+  return {
+    id: input.id?.trim() || "builder-character-1",
+    name: input.name?.trim() || "New Character",
+    rulesetVariant: input.rulesetVariant ?? "paizo_1pp",
+    activeStep: input.activeStep ?? "identity-race",
+    alignment: input.alignment ?? "N",
+    raceId: race.id,
+    racialAbilityBonus:
+      race.flexibleBonusCount > 0 ? (input.racialAbilityBonus ?? "str") : null,
+    classLevels: initialClassLevels,
+    primaryClassTag,
+    activeArchetypeIds: [...(input.activeArchetypeIds ?? [])],
+    baseAbilities,
+    levelAbilityIncreases,
+    pointBuyBudget: clampInt(input.pointBuyBudget ?? 20, 10, 40),
+    skillRanks,
+    selectedFeats,
+    choiceSelections: { ...(input.choiceSelections ?? {}) },
+    selectedSpellIds: [...(input.selectedSpellIds ?? [])],
+    roleOverride: input.roleOverride ?? null,
+    featFilter: {
+      search: input.featFilter?.search ?? "",
+      featType: input.featFilter?.featType ?? "",
+      statusFilter: input.featFilter?.statusFilter ?? "all",
+      maxVisible: clampInt(input.featFilter?.maxVisible ?? 60, 1, 3000),
+    },
+    statOverrides: { ...(input.statOverrides ?? {}) },
+    ...(input.missChancePct !== undefined ? { missChancePct: input.missChancePct } : {}),
+    ...(input.sustainablePeakRoundsPerDay !== undefined
+      ? { sustainablePeakRoundsPerDay: input.sustainablePeakRoundsPerDay }
+      : {}),
+    lastFeedback: null,
+  };
+}
+
+export function setBuilderStep(
+  state: CharacterBuilderState,
+  step: BuilderStepId,
+): CharacterBuilderState {
+  if (!BUILDER_STEPS.some((s) => s.id === step)) return state;
+  return { ...state, activeStep: step };
+}
+
+export function nextBuilderStep(state: CharacterBuilderState): CharacterBuilderState {
+  const idx = BUILDER_STEPS.findIndex((s) => s.id === state.activeStep);
+  if (idx < 0 || idx >= BUILDER_STEPS.length - 1) return state;
+  return { ...state, activeStep: BUILDER_STEPS[idx + 1]!.id };
+}
+
+export function prevBuilderStep(state: CharacterBuilderState): CharacterBuilderState {
+  const idx = BUILDER_STEPS.findIndex((s) => s.id === state.activeStep);
+  if (idx <= 0) return state;
+  return { ...state, activeStep: BUILDER_STEPS[idx - 1]!.id };
+}
+
+export function setCharacterIdentity(
+  state: CharacterBuilderState,
+  patch: {
+    readonly name?: string;
+    readonly alignment?: PF1Alignment;
+    readonly roleOverride?: BenchpressingRole | null;
+  },
+): CharacterBuilderState {
+  return {
+    ...state,
+    ...(patch.name !== undefined ? { name: patch.name.trim() || state.name } : {}),
+    ...(patch.alignment !== undefined ? { alignment: patch.alignment } : {}),
+    ...(patch.roleOverride !== undefined ? { roleOverride: patch.roleOverride } : {}),
+  };
+}
+
+export function selectRace(
+  state: CharacterBuilderState,
+  raceId: string,
+  options?: { readonly flexibleAbility?: AbilityKey | null },
+): CharacterBuilderState {
+  const race = resolveRaceDef(raceId);
+  const nextFlexible =
+    race.flexibleBonusCount > 0
+      ? (options?.flexibleAbility ?? state.racialAbilityBonus ?? "str")
+      : null;
+
+  return {
+    ...state,
+    raceId: race.id,
+    racialAbilityBonus: nextFlexible,
+    lastFeedback: {
+      kind: "accepted",
+      code: "race-selected",
+      message: `Selected race ${race.name}.`,
+      reasons: [],
+    },
+  };
+}
+
+export function selectClass(
+  state: CharacterBuilderState,
+  classTag: string,
+  level = 1,
+  options?: { readonly mode?: "replace" | "set"; readonly index?: CompiledRuleIndex },
+): CharacterBuilderState {
+  const normTag = normalizeClassTag(classTag);
+  if (!normTag) return state;
+  const clampedLevel = clampInt(level, 1, 20);
+  const mode = options?.mode ?? "replace";
+
+  let nextClassLevels: Record<string, number>;
+  if (mode === "set") {
+    nextClassLevels = { ...state.classLevels, [normTag]: clampedLevel };
+  } else {
+    nextClassLevels = { [normTag]: clampedLevel };
+  }
+
+  // Keep archetypes belonging to any class still present in nextClassLevels
+  const activeClassSet = new Set(Object.keys(nextClassLevels));
+  for (const c of [...activeClassSet]) {
+    if (c.startsWith("unchained_")) activeClassSet.add(c.slice("unchained_".length));
+  }
+  const index = options?.index ?? getDefaultCompiledRuleIndex();
+  const nextArchetypes = state.activeArchetypeIds.filter((archId) => {
+    const compiled = index.getCompiledArchetype(archId);
+    if (compiled) {
+      return activeClassSet.has(normalizeClassTag(compiled.baseClassTag));
+    }
+    const parts = archId.split(":");
+    return parts.length >= 2 && activeClassSet.has(normalizeClassTag(parts[1]!));
+  });
+
+  const def = resolveClassDef(normTag);
+  return {
+    ...state,
+    primaryClassTag: normTag,
+    classLevels: nextClassLevels,
+    activeArchetypeIds: nextArchetypes,
+    lastFeedback: {
+      kind: "accepted",
+      code: "class-selected",
+      message: `Set class to ${def.name} ${clampedLevel}.`,
+      reasons: [],
+    },
+  };
+}
+
+export function toggleArchetype(
+  state: CharacterBuilderState,
+  archetypeIdOrName: string,
+  index: CompiledRuleIndex = getDefaultCompiledRuleIndex(),
+): CharacterBuilderState {
+  const compiled = index.getCompiledArchetype(archetypeIdOrName);
+  const canonicalId = compiled?.archetypeId ?? archetypeIdOrName.trim();
+  if (!canonicalId) return state;
+
+  const lowerId = canonicalId.toLowerCase();
+  const exists = state.activeArchetypeIds.some((id) => id.toLowerCase() === lowerId);
+
+  const nextArchetypes = exists
+    ? state.activeArchetypeIds.filter((id) => id.toLowerCase() !== lowerId)
+    : [...state.activeArchetypeIds, canonicalId];
+
+  const draft: CharacterBuilderState = {
+    ...state,
+    activeArchetypeIds: nextArchetypes,
+  };
+
+  const diffInfo = computeArchetypeDiffMatrix(draft, index);
+  const label = compiled?.name ?? humanizeSlug(canonicalId);
+
+  if (diffInfo.allConflicts.length > 0) {
+    return {
+      ...draft,
+      lastFeedback: {
+        kind: "conflict",
+        code: "archetype-conflict",
+        message: `Archetype conflict detected after toggling ${label}.`,
+        reasons: diffInfo.allConflicts.map((c) => c.message),
+      },
+    };
+  }
+
+  return {
+    ...draft,
+    lastFeedback: {
+      kind: "accepted",
+      code: exists ? "archetype-removed" : "archetype-added",
+      message: exists ? `Removed archetype ${label}.` : `Applied archetype ${label}.`,
+      reasons: [],
+    },
+  };
+}
+
+export function setAbilityScores(
+  state: CharacterBuilderState,
+  scores: Partial<Record<AbilityKey, number>>,
+  options?: {
+    readonly racialAbilityBonus?: AbilityKey | null;
+    readonly levelAbilityIncreases?: Partial<Record<AbilityKey, number>>;
+    readonly pointBuyBudget?: number;
+  },
+): CharacterBuilderState {
+  const nextBase: Record<AbilityKey, number> = { ...state.baseAbilities };
+  for (const key of ABILITY_KEYS) {
+    const val = scores[key];
+    if (val !== undefined && Number.isFinite(val)) {
+      nextBase[key] = clampInt(val, 3, 30);
+    }
+  }
+
+  const nextLevelInc: Record<AbilityKey, number> = { ...state.levelAbilityIncreases };
+  if (options?.levelAbilityIncreases) {
+    for (const key of ABILITY_KEYS) {
+      const val = options.levelAbilityIncreases[key];
+      if (val !== undefined && Number.isFinite(val)) {
+        nextLevelInc[key] = clampInt(val, 0, 10);
+      }
+    }
+  }
+
+  const race = resolveRaceDef(state.raceId);
+  const nextRacialBonus =
+    options?.racialAbilityBonus !== undefined
+      ? (race.flexibleBonusCount > 0 ? options.racialAbilityBonus : null)
+      : state.racialAbilityBonus;
+
+  return {
+    ...state,
+    baseAbilities: nextBase,
+    levelAbilityIncreases: nextLevelInc,
+    racialAbilityBonus: nextRacialBonus,
+    ...(options?.pointBuyBudget !== undefined
+      ? { pointBuyBudget: clampInt(options.pointBuyBudget, 10, 40) }
+      : {}),
+  };
+}
+
+export function allocateSkillRanks(
+  state: CharacterBuilderState,
+  ranks: Readonly<Record<string, number>>,
+): CharacterBuilderState {
+  const nextRanks: Record<string, number> = { ...state.skillRanks };
+  for (const [skillKey, rawVal] of Object.entries(ranks)) {
+    const trimmed = skillKey.trim();
+    if (!trimmed) continue;
+    const val = clampInt(rawVal, 0, 20);
+    if (val <= 0) {
+      delete nextRanks[trimmed];
+    } else {
+      nextRanks[trimmed] = val;
+    }
+  }
+
+  return {
+    ...state,
+    skillRanks: nextRanks,
+  };
+}
+
+export function setRulesetVariant(
+  state: CharacterBuilderState,
+  variant: RulesetVariant,
+  index: CompiledRuleIndex = getDefaultCompiledRuleIndex(),
+): CharacterBuilderState {
+  if (state.rulesetVariant === variant) return state;
+
+  const removedNames: string[] = [];
+  const nextSelectedFeats: SelectedBuilderFeat[] = [];
+
+  for (const feat of state.selectedFeats) {
+    const normId = normalizeFeatId(feat.featId);
+    if (variant === "eitr_2021" && isEitrRemovedFeat(normId)) {
+      removedNames.push(feat.name);
+      continue;
+    }
+    if (variant === "paizo_1pp" && EITR_EXCLUSIVE_SET.has(normId)) {
+      removedNames.push(feat.name);
+      continue;
+    }
+    nextSelectedFeats.push(feat);
+  }
+
+  // Re-validate stored ChoiceSet selections for weapon-group <-> single-weapon transitions
+  const nextChoices: Record<string, string> = {};
+  for (const [k, v] of Object.entries(state.choiceSelections)) {
+    const featIdPart = k.includes("::") ? k.split("::")[0]! : k;
+    const normFeat = normalizeFeatId(featIdPart);
+    if (!nextSelectedFeats.some((f) => normalizeFeatId(f.featId) === normFeat)) {
+      continue;
+    }
+    const rule = getChoiceSetRuleForFeat(normFeat, humanizeSlug(normFeat), variant, index);
+    if (!rule) {
+      nextChoices[k] = v;
+      continue;
+    }
+    const options = Array.isArray(rule.choices)
+      ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
+      : resolveChoiceOptionsForQuery(rule.choices.query);
+    const normalizedVal = normalizeChoiceValue(v, options);
+    if (options.some((o) => o.value === normalizedVal)) {
+      nextChoices[getChoiceStorageKey(normFeat, rule.flag)] = normalizedVal;
+    }
+    // Incompatible single-weapon selection under EitR weapon-group upgrade is intentionally cleared
+    // so the builder prompts the player to choose a Fighter Weapon Group.
+  }
+
+  const label = variant === "eitr_2021" ? "Elephant in the Room (2021)" : "Paizo 1PP RAW";
+  return {
+    ...state,
+    rulesetVariant: variant,
+    selectedFeats: nextSelectedFeats,
+    choiceSelections: nextChoices,
+    lastFeedback: {
+      kind: "info",
+      code: "ruleset-changed",
+      message: `Switched ruleset to ${label}.`,
+      reasons:
+        removedNames.length > 0
+          ? [`Removed incompatible feats: ${removedNames.join(", ")}.`]
+          : [],
+    },
+  };
+}
+
+export function pickFeat(
+  state: CharacterBuilderState,
+  featIdOrName: string,
+  options?: {
+    readonly takenLevel?: number;
+    readonly choiceValue?: string;
+    readonly index?: CompiledRuleIndex;
+    readonly force?: boolean;
+  },
+): CharacterBuilderState {
+  const index = options?.index ?? getDefaultCompiledRuleIndex();
+  const compiled = index.getCompiledFeatPrereq(featIdOrName);
+  const normId = compiled ? normalizeFeatId(compiled.featId) : normalizeFeatId(featIdOrName);
+  const featName = compiled?.name ?? humanizeSlug(normId);
+
+  if (state.selectedFeats.some((f) => normalizeFeatId(f.featId) === normId)) {
+    return {
+      ...state,
+      lastFeedback: {
+        kind: "info",
+        code: "feat-already-selected",
+        message: `${featName} is already selected.`,
+        reasons: [],
+      },
+    };
+  }
+
+  // Strict 1PP isolation: reject EitR-exclusive feats under paizo_1pp
+  if (
+    !options?.force &&
+    state.rulesetVariant === "paizo_1pp" &&
+    (compiled?.rulesetScope === "eitr_2021" || EITR_EXCLUSIVE_SET.has(normId))
+  ) {
+    const reason = `${featName} is exclusive to optional Elephant in the Room (2021) and unavailable under Paizo 1PP RAW.`;
+    return {
+      ...state,
+      lastFeedback: {
+        kind: "blocked",
+        code: "eitr-exclusive-in-1pp",
+        message: `Cannot pick ${featName}.`,
+        reasons: [reason],
+      },
+    };
+  }
+
+  // EitR 2021 removal block
+  if (
+    !options?.force &&
+    state.rulesetVariant === "eitr_2021" &&
+    (compiled?.eitrStatus === "removed" || isEitrRemovedFeat(normId))
+  ) {
+    const removedMeta = index
+      .getEitrOverrides()
+      ?.removedFeats.find((r) => normalizeFeatId(r.featId) === normId);
+    const reason = removedMeta
+      ? `${featName} is removed under EitR 2021 — replaced by ${removedMeta.replacedBy}.`
+      : `${featName} is removed under Elephant in the Room (2021).`;
+    return {
+      ...state,
+      lastFeedback: {
+        kind: "blocked",
+        code: "eitr-removed",
+        message: `Cannot pick ${featName}.`,
+        reasons: [reason],
+      },
+    };
+  }
+
+  const archInfo = computeArchetypeDiffMatrix(state, index);
+  const derived = computeDerivedMechanics(state, archInfo);
+
+  if (!options?.force && compiled) {
+    const check = checkEitrFeatLegality(toFeatDefinition(compiled), derived.actorPrereqState);
+    const missing = check.missingPrerequisites.length > 0
+      ? collectPlainEnglishMissingPrereqs(compiled, derived, archInfo, state.rulesetVariant, index)
+      : [];
+
+    if (
+      missing.length === 0 &&
+      compiled.casterLevelMin !== undefined &&
+      derived.maxTrueCasterLevel < compiled.casterLevelMin
+    ) {
+      const clText = `Requires Caster Level ${compiled.casterLevelMin}`;
+      missing.push(
+        derived.hasAlchemistExtracts
+          ? `${clText} — Alchemist extracts do not qualify`
+          : clText,
+      );
+    }
+
+    if (missing.length > 0) {
+      return {
+        ...state,
+        lastFeedback: {
+          kind: "blocked",
+          code: "feat-prereq-unmet",
+          message: `Cannot pick ${featName}: prerequisites not met.`,
+          reasons: missing,
+        },
+      };
+    }
+
+    if (check.archetypeConflicts.length > 0 || archInfo.allConflicts.length > 0) {
+      return {
+        ...state,
+        lastFeedback: {
+          kind: "blocked",
+          code: "archetype-conflict",
+          message: `Resolve archetype conflicts before selecting ${featName}.`,
+          reasons: archInfo.allConflicts.map((c) => c.message),
+        },
+      };
+    }
+  }
+
+  const takenLevel = clampInt(options?.takenLevel ?? derived.level, 1, 20);
+  let nextState: CharacterBuilderState = {
+    ...state,
+    selectedFeats: [
+      ...state.selectedFeats,
+      { featId: normId, name: featName, takenLevel },
+    ],
+    lastFeedback: {
+      kind: "accepted",
+      code: "feat-picked",
+      message: `Added feat ${featName}.`,
+      reasons: [],
+    },
+  };
+
+  if (options?.choiceValue) {
+    nextState = resolveChoiceSet(nextState, normId, options.choiceValue, { index });
+  }
+
+  return nextState;
+}
+
+export function unpickFeat(
+  state: CharacterBuilderState,
+  featIdOrName: string,
+): CharacterBuilderState {
+  const normId = normalizeFeatId(featIdOrName);
+  const nextFeats = state.selectedFeats.filter((f) => normalizeFeatId(f.featId) !== normId);
+  if (nextFeats.length === state.selectedFeats.length) return state;
+
+  const nextChoices: Record<string, string> = {};
+  for (const [k, v] of Object.entries(state.choiceSelections)) {
+    const prefix = k.includes("::") ? k.split("::")[0]! : k;
+    if (normalizeFeatId(prefix) !== normId) {
+      nextChoices[k] = v;
+    }
+  }
+
+  return {
+    ...state,
+    selectedFeats: nextFeats,
+    choiceSelections: nextChoices,
+  };
+}
+
+export function resolveChoiceSet(
+  state: CharacterBuilderState,
+  featIdOrKey: string,
+  value: string,
+  options?: { readonly flag?: string; readonly index?: CompiledRuleIndex },
+): CharacterBuilderState {
+  const index = options?.index ?? getDefaultCompiledRuleIndex();
+  const [rawFeat, embeddedFlag] = featIdOrKey.includes("::")
+    ? featIdOrKey.split("::")
+    : [featIdOrKey, undefined];
+  const normFeat = normalizeFeatId(rawFeat ?? featIdOrKey);
+  const compiled = index.getCompiledFeatPrereq(normFeat);
+  const featName = compiled?.name ?? humanizeSlug(normFeat);
+
+  const rule = getChoiceSetRuleForFeat(normFeat, featName, state.rulesetVariant, index);
+  const flag = options?.flag ?? rule?.flag ?? embeddedFlag ?? "choice";
+
+  let normalizedValue = value.trim();
+  let displayLabel = normalizedValue;
+
+  if (rule) {
+    const choiceOptions = Array.isArray(rule.choices)
+      ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
+      : resolveChoiceOptionsForQuery(rule.choices.query);
+    normalizedValue = normalizeChoiceValue(normalizedValue, choiceOptions);
+    const matched = choiceOptions.find((o) => o.value === normalizedValue);
+    if (matched) {
+      displayLabel = matched.label;
+    }
+  }
+
+  const key = getChoiceStorageKey(normFeat, flag);
+  const nextSelections: Record<string, string> = { ...state.choiceSelections };
+  // Clean older flag aliases for the same feat (e.g. weapon vs weaponGroup)
+  for (const existingKey of Object.keys(nextSelections)) {
+    const existingFeat = existingKey.includes("::") ? existingKey.split("::")[0]! : existingKey;
+    if (normalizeFeatId(existingFeat) === normFeat) {
+      delete nextSelections[existingKey];
+    }
+  }
+  if (normalizedValue.length > 0) {
+    nextSelections[key] = normalizedValue;
+  }
+
+  return {
+    ...state,
+    choiceSelections: nextSelections,
+    lastFeedback: {
+      kind: "accepted",
+      code: "choice-resolved",
+      message: `Selected ${displayLabel} for ${featName}.`,
+      reasons: [],
+    },
+  };
+}
+
+export function setFeatBrowserFilter(
+  state: CharacterBuilderState,
+  patch: Partial<FeatBrowserFilterState>,
+): CharacterBuilderState {
+  return {
+    ...state,
+    featFilter: {
+      ...state.featFilter,
+      ...patch,
+      maxVisible: clampInt(patch.maxVisible ?? state.featFilter.maxVisible, 1, 3000),
+    },
+  };
+}
+
+export function toggleBuilderSpell(
+  state: CharacterBuilderState,
+  spellId: string,
+): CharacterBuilderState {
+  const trimmed = spellId.trim();
+  if (!trimmed) return state;
+  const exists = state.selectedSpellIds.includes(trimmed);
+  return {
+    ...state,
+    selectedSpellIds: exists
+      ? state.selectedSpellIds.filter((s) => s !== trimmed)
+      : [...state.selectedSpellIds, trimmed],
+  };
+}
+
+export function setBenchpressingStatOverrides(
+  state: CharacterBuilderState,
+  overrides: Readonly<Partial<Record<BenchpressingMetric, number | null>>>,
+): CharacterBuilderState {
+  return {
+    ...state,
+    statOverrides: { ...state.statOverrides, ...overrides },
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Prepare ApplicationV2 Render Context                                      */
+/* -------------------------------------------------------------------------- */
+
+export function prepareCharacterBuilderContext(
+  state: CharacterBuilderState,
+  index: CompiledRuleIndex = getDefaultCompiledRuleIndex(),
+): CharacterBuilderContext {
+  const race = resolveRaceDef(state.raceId);
+  const primaryClass = resolveClassDef(state.primaryClassTag);
+  const archInfo = computeArchetypeDiffMatrix(state, index);
+  const derived = computeDerivedMechanics(state, archInfo);
+  const benchEval = evaluateBenchpressingForBuilder(state, derived);
+  const benchPanel = buildBenchpressingPanel(state, derived, benchEval);
+
+  // Ability score rows & Point Buy calculation
+  let pointBuySpent = 0;
+  let customRange = false;
+  const abilityRows: BuilderAbilityRowView[] = ABILITY_KEYS.map((key) => {
+    const base = state.baseAbilities[key];
+    const racial = derived.racialMods[key];
+    const levelBonus = state.levelAbilityIncreases[key];
+    const total = derived.abilities[key];
+    const modifier = derived.abilityMods[key];
+    const cost = POINT_BUY_COSTS[base] ?? null;
+    if (cost === null) {
+      customRange = true;
+    } else {
+      pointBuySpent += cost;
+    }
+    return {
+      key,
+      shortLabel: key.toUpperCase(),
+      label: ABILITY_LABELS[key],
+      base,
+      racial,
+      levelBonus,
+      total,
+      modifier,
+      formattedModifier: formatSigned(modifier),
+      pointCost: cost,
+      isFlexibleSelected: race.flexibleBonusCount > 0 && state.racialAbilityBonus === key,
+    };
+  });
+
+  // Class skills union across all active classes
+  const classSkillSet = new Set<string>();
+  for (const [clsTag, lv] of Object.entries(state.classLevels)) {
+    if (lv <= 0) continue;
+    const def = resolveClassDef(clsTag);
+    for (const sk of def.classSkills) {
+      classSkillSet.add(sk.toLowerCase());
+    }
+  }
+
+  // Skill rows
+  let skillsSpent = 0;
+  const skillRows: BuilderSkillRowView[] = BUILDER_SKILLS.map((sk) => {
+    const ranks = state.skillRanks[sk.key] ?? state.skillRanks[sk.name] ?? 0;
+    skillsSpent += ranks;
+    const isClassSkill = classSkillSet.has(sk.name.toLowerCase());
+    const classBonus = isClassSkill && ranks > 0 ? 3 : 0;
+    const abMod = derived.abilityMods[sk.ability];
+    const total = ranks + abMod + classBonus;
+    return {
+      key: sk.key,
+      name: sk.name,
+      ability: sk.ability,
+      abilityShort: sk.ability.toUpperCase(),
+      isClassSkill,
+      trainedOnly: sk.trainedOnly,
+      ranks,
+      abilityMod: abMod,
+      classBonus,
+      total,
+      formattedTotal: formatSigned(total),
+      exceedsMaxRank: ranks > derived.level,
+    };
+  });
+
+  // Evaluate the live 2,938-feat DAG catalog
+  const selectedIds = new Set(state.selectedFeats.map((f) => normalizeFeatId(f.featId)));
+  const catalogNodes = index.getAllCompiledFeatPrereqs().filter((node) => {
+    if (state.rulesetVariant === "paizo_1pp" && node.rulesetScope === "eitr_2021") {
+      return false;
+    }
+    return true;
+  });
+
+  const featById = new Map<string, BuilderFeatRowView>();
+  const allFeatRows: BuilderFeatRowView[] = new Array(catalogNodes.length);
+  for (let i = 0; i < catalogNodes.length; i += 1) {
+    const row = buildFeatRow(
+      catalogNodes[i]!,
+      state,
+      derived,
+      archInfo,
+      benchEval,
+      selectedIds,
+      index,
+    );
+    allFeatRows[i] = row;
+    featById.set(row.featId, row);
+  }
+
+  // Selected feats & active ChoiceSet prompts
+  const selectedFeats: BuilderFeatRowView[] = state.selectedFeats.map((sf) => {
+    const normId = normalizeFeatId(sf.featId);
+    const existing = featById.get(normId);
+    if (existing) return existing;
+    const prompt = buildChoiceSetPromptView(
+      normId,
+      sf.name,
+      state.rulesetVariant,
+      state.choiceSelections,
+      index,
+    );
+    return {
+      featId: normId,
+      name: sf.name,
+      types: ["general"],
+      primaryType: "general",
+      status: "available",
+      statusClass: "is-available",
+      statusLabel: "Selected",
+      selected: true,
+      selectable: false,
+      legal: true,
+      missingPrerequisites: [],
+      hasMissingPrerequisites: false,
+      eitrStatus: "retained",
+      eitrNote: null,
+      eitrWeaponGroupUpgrade: isWeaponGroupScopedUnderEitr(normId, "eitr_2021"),
+      improvesMetrics: inferFeatMetricImpacts(normId, index),
+      recommendationBadge: "NEUTRAL",
+      recommendationReason: null,
+      isDowngradedForImbalance: false,
+      isPromotedForDefenseHole: false,
+      hasChoiceSet: prompt !== null,
+      choiceSetPrompt: prompt,
+      sourceBook: null,
+    };
+  });
+
+  const activeChoiceSets: BuilderChoiceSetPromptView[] = [];
+  for (const sf of selectedFeats) {
+    if (sf.choiceSetPrompt) {
+      activeChoiceSets.push(sf.choiceSetPrompt);
+    }
+  }
+  const unresolvedChoiceSetCount = activeChoiceSets.filter((c) => c.unresolved).length;
+
+  // Filter & prioritize visible feat rows:
+  // Defense-hole fixes (e.g. Iron Will on AC-39/Will+4) sort FIRST;
+  // Imbalance-downgraded feats (e.g. Dodge/Shield Focus) sort BELOW healthy recommendations!
+  const searchLower = state.featFilter.search.trim().toLowerCase();
+  const typeLower = state.featFilter.featType.trim().toLowerCase();
+  const statusFilter = state.featFilter.statusFilter;
+
+  const filteredFeats = allFeatRows.filter((row) => {
+    if (statusFilter !== "all" && row.status !== statusFilter) return false;
+    if (typeLower && !row.types.some((t) => t.toLowerCase() === typeLower)) return false;
+    if (searchLower && !row.name.toLowerCase().includes(searchLower) && !row.featId.includes(searchLower)) {
+      return false;
+    }
+    return true;
+  });
+
+  const featPriorityRank = (row: BuilderFeatRowView): number => {
+    if (row.isPromotedForDefenseHole && row.legal) return 0;
+    if (row.status === "recommended") return 1;
+    if (row.status === "eitr-consolidated" && !row.isDowngradedForImbalance) return 2;
+    if (row.status === "available" && !row.isDowngradedForImbalance) return 3;
+    if (row.isDowngradedForImbalance) return 4;
+    if (row.status === "unavailable") return 5;
+    return 6; // eitr-removed
+  };
+
+  filteredFeats.sort((a, b) => {
+    const rankDiff = featPriorityRank(a) - featPriorityRank(b);
+    if (rankDiff !== 0) return rankDiff;
+    return a.name.localeCompare(b.name);
+  });
+
+  const visibleFeats = filteredFeats.slice(0, state.featFilter.maxVisible);
+
+  // Step 5: Spells & Extracts
+  const maxTrueSpellLevel = Math.max(
+    derived.maxSpellLevelByTradition.arcane,
+    derived.maxSpellLevelByTradition.divine,
+    derived.maxSpellLevelByTradition.psychic,
+  );
+  const isCaster = maxTrueSpellLevel > 0;
+  const maxSelectableSpellLevel = Math.max(maxTrueSpellLevel, derived.maxExtractLevel);
+  const selectedSpellSet = new Set(state.selectedSpellIds);
+
+  const spellPool: CompiledSpellEffectLinkEntry[] =
+    maxSelectableSpellLevel > 0
+      ? index
+          .getAllCompiledSpellEffectLinks()
+          .filter((sp) => sp.level >= 0 && sp.level <= maxSelectableSpellLevel)
+      : [];
+
+  const availableSpells: BuilderSpellOptionView[] = spellPool.slice(0, 40).map((sp) => ({
+    spellId: sp.spellId,
+    name: sp.name,
+    level: sp.level,
+    school: sp.school,
+    selected: selectedSpellSet.has(sp.spellId),
+    linkKind: sp.linkKind,
+  }));
+
+  const selectedSpells: BuilderSpellOptionView[] = state.selectedSpellIds.map((id) => {
+    const found = index.getCompiledSpellEffectLink(id);
+    return {
+      spellId: found?.spellId ?? id,
+      name: found?.name ?? humanizeSlug(id),
+      level: found?.level ?? 1,
+      school: found?.school ?? "universal",
+      selected: true,
+      linkKind: found?.linkKind ?? "manual",
+    };
+  });
+
+  const traditionLabel =
+    derived.primaryCastingTradition === "extracts"
+      ? "Alchemical Extracts (Non-Spellcasting)"
+      : derived.primaryCastingTradition === "arcane"
+        ? "Arcane Spellcasting"
+        : derived.primaryCastingTradition === "divine"
+          ? "Divine Spellcasting"
+          : derived.primaryCastingTradition === "psychic"
+            ? "Psychic Spellcasting"
+            : "Non-Caster";
+
+  const extractFaqNote = derived.hasAlchemistExtracts
+    ? `Alchemist formulae unlock up to ${formatOrdinal(derived.maxExtractLevel)}-level extracts, which do not count as arcane spellcasting for feat prerequisites (Paizo FAQ 2013).`
+    : null;
+
+  // Blocking validation reasons
+  const blockingReasons: string[] = [];
+  if (archInfo.allConflicts.length > 0) {
+    for (const c of archInfo.allConflicts) {
+      blockingReasons.push(c.message);
+    }
+  }
+  if (unresolvedChoiceSetCount > 0) {
+    blockingReasons.push(
+      `Resolve ${unresolvedChoiceSetCount} pending ChoiceSet ${unresolvedChoiceSetCount === 1 ? "selection" : "selections"} before creating the character.`,
+    );
+  }
+  if (primaryClass.alignmentRequirement) {
+    const allowed = parseAlignmentRequirement(primaryClass.alignmentRequirement);
+    if (!allowed.has(state.alignment)) {
+      blockingReasons.push(
+        `${primaryClass.name} requires ${primaryClass.alignmentRequirement} alignment (currently ${state.alignment}).`,
+      );
+    }
+  }
+
+  // Step rail state
+  const activeStepIdx = BUILDER_STEPS.findIndex((s) => s.id === state.activeStep);
+  const steps: BuilderStepRailItem[] = BUILDER_STEPS.map((step, idx) => ({
+    id: step.id,
+    number: step.number,
+    title: step.title,
+    shortLabel: step.shortLabel,
+    active: step.id === state.activeStep,
+    completed: idx < activeStepIdx,
+    hasWarning:
+      (step.id === "class-archetypes" && archInfo.allConflicts.length > 0) ||
+      (step.id === "feats-choices" && (unresolvedChoiceSetCount > 0 || benchPanel.hasDefenseImbalance)),
+  }));
+
+  const alternateRacialTraits = index.getCompiledRacialTraitsForRace(race.slug);
+
+  return {
+    template: CHARACTER_BUILDER_TEMPLATE,
+    appOptions: CHARACTER_BUILDER_APP_OPTIONS,
+    id: state.id,
+    characterName: state.name,
+    rulesetVariant: state.rulesetVariant,
+    isPaizo1pp: state.rulesetVariant === "paizo_1pp",
+    isEitr2021: state.rulesetVariant === "eitr_2021",
+    activeStep: state.activeStep,
+    isStepIdentityRace: state.activeStep === "identity-race",
+    isStepClassArchetypes: state.activeStep === "class-archetypes",
+    isStepAbilitiesSkills: state.activeStep === "abilities-skills",
+    isStepFeatsChoices: state.activeStep === "feats-choices",
+    isStepSpellsSummary: state.activeStep === "spells-summary",
+    steps,
+    canGoBack: activeStepIdx > 0,
+    canGoNext:
+      activeStepIdx >= 0 &&
+      activeStepIdx < BUILDER_STEPS.length - 1 &&
+      !(state.activeStep === "class-archetypes" && archInfo.allConflicts.length > 0),
+    canFinalize: blockingReasons.length === 0,
+    blockingReasons,
+    hasBlockingReasons: blockingReasons.length > 0,
+    lastFeedback: state.lastFeedback,
+
+    alignment: state.alignment,
+    alignments: PF1_ALIGNMENTS.map((code) => ({ code, active: code === state.alignment })),
+    race,
+    raceName: race.name,
+    races: BUILDER_RACES.map((r) => ({
+      ...r,
+      active: r.id === race.id,
+      modsSummary: formatRaceModsSummary(r),
+    })),
+    hasFlexibleAbilityBonus: race.flexibleBonusCount > 0,
+    racialAbilityBonus: state.racialAbilityBonus,
+    racialAbilityChoices: ABILITY_KEYS.map((key) => ({
+      key,
+      label: key.toUpperCase(),
+      active: state.racialAbilityBonus === key,
+    })),
+    alternateRacialTraits,
+    hasAlternateRacialTraits: alternateRacialTraits.length > 0,
+    role: derived.role,
+    roleLabel: ROLE_LABELS[derived.role],
+    roles: BENCHPRESSING_ROLES.map((r) => ({
+      id: r,
+      label: ROLE_LABELS[r],
+      active: r === derived.role,
+    })),
+
+    level: derived.level,
+    classSummary: buildClassSummary(state.classLevels),
+    primaryClass,
+    classes: BUILDER_CLASSES.map((c) => ({
+      ...c,
+      active: c.tag === primaryClass.tag,
+      currentLevel: state.classLevels[c.tag] ?? 0,
+    })),
+    classLevels: state.classLevels,
+    archetypeDiff: archInfo.primaryDiff,
+
+    abilityRows,
+    pointBuy: {
+      budget: state.pointBuyBudget,
+      spent: pointBuySpent,
+      remaining: state.pointBuyBudget - pointBuySpent,
+      overBudget: !customRange && pointBuySpent > state.pointBuyBudget,
+      customRange,
+    },
+    skillRows,
+    skillsBudget: {
+      total: derived.skillRanksTotal,
+      spent: skillsSpent,
+      remaining: derived.skillRanksTotal - skillsSpent,
+      maxRankPerSkill: derived.level,
+      overBudget: skillsSpent > derived.skillRanksTotal,
+    },
+
+    featFilter: state.featFilter,
+    featStatusFilterOptions: [
+      { id: "all" as const, label: "All", active: state.featFilter.statusFilter === "all" },
+      {
+        id: "recommended" as const,
+        label: "Recommended",
+        active: state.featFilter.statusFilter === "recommended",
+      },
+      {
+        id: "available" as const,
+        label: "Available",
+        active: state.featFilter.statusFilter === "available",
+      },
+      {
+        id: "unavailable" as const,
+        label: "Unavailable",
+        active: state.featFilter.statusFilter === "unavailable",
+      },
+      ...(state.rulesetVariant === "eitr_2021"
+        ? [
+            {
+              id: "eitr-consolidated" as const,
+              label: "Consolidated",
+              active: state.featFilter.statusFilter === "eitr-consolidated",
+            },
+            {
+              id: "eitr-removed" as const,
+              label: "Removed",
+              active: state.featFilter.statusFilter === "eitr-removed",
+            },
+          ]
+        : []),
+    ],
+    featBudget: {
+      totalSlots: derived.featSlotsTotal,
+      usedSlots: state.selectedFeats.length,
+      remainingSlots: derived.featSlotsTotal - state.selectedFeats.length,
+    },
+    selectedFeats,
+    hasSelectedFeats: selectedFeats.length > 0,
+    activeChoiceSets,
+    hasActiveChoiceSets: activeChoiceSets.length > 0,
+    unresolvedChoiceSetCount,
+    visibleFeats,
+    hasVisibleFeats: visibleFeats.length > 0,
+    featById,
+    eitrCapabilities: derived.eitrCapabilities,
+
+    spellcasting: {
+      isCaster,
+      isExtractUser: derived.hasAlchemistExtracts,
+      traditionLabel,
+      castingAbility: derived.primaryCastingAbility,
+      maxSpellLevelByTradition: derived.maxSpellLevelByTradition,
+      maxExtractLevel: derived.maxExtractLevel,
+      extractFaqNote,
+      availableSpells,
+      selectedSpells,
+      hasAvailableSpells: availableSpells.length > 0,
+      hasSelectedSpells: selectedSpells.length > 0,
+    },
+    summary: {
+      bab: derived.bab,
+      formattedBab: formatSigned(derived.bab),
+      hpMax: derived.hpMax,
+      acNormal: derived.ac.normal,
+      acTouch: derived.ac.touch,
+      acFlatFooted: derived.ac.flatFooted,
+      fort: derived.saves.fort,
+      ref: derived.saves.ref,
+      will: derived.saves.will,
+      formattedFort: formatSigned(derived.saves.fort),
+      formattedRef: formatSigned(derived.saves.ref),
+      formattedWill: formatSigned(derived.saves.will),
+      initiative: derived.initiative,
+      formattedInitiative: formatSigned(derived.initiative),
+      spellDc: derived.spellDc,
+      activeClassFeatures: derived.activeFeatureLabels,
+    },
+
+    showBenchpressingAdvisor: benchPanel.visible,
+    benchpressing: benchPanel,
+
+    provenance: {
+      original_book_verified: DEFAULT_PROVENANCE.original_book_verified,
+      originalBookVerified: DEFAULT_PROVENANCE.originalBookVerified,
+      bestiarySampleSize: 3658,
+      summary: "Calibrated against 3,658 Bestiary creatures · original_book_verified: false",
+    },
+    original_book_verified: DEFAULT_PROVENANCE.original_book_verified,
+    originalBookVerified: DEFAULT_PROVENANCE.originalBookVerified,
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Finalize Builder State to Deterministic Actor Spec & Pipeline Input       */
+/* -------------------------------------------------------------------------- */
+
+export function finalizeBuilderToActorSpec(
+  state: CharacterBuilderState,
+  index: CompiledRuleIndex = getDefaultCompiledRuleIndex(),
+): FinalizedBuilderActorSpec {
+  const ctx = prepareCharacterBuilderContext(state, index);
+  const archInfo = computeArchetypeDiffMatrix(state, index);
+  const derived = computeDerivedMechanics(state, archInfo);
+  const race = resolveRaceDef(state.raceId);
+
+  const blockingReasons = [...ctx.blockingReasons];
+  const featSpecs: FinalizedFeatSpec[] = [];
+  const items: ActorItemInput[] = [];
+  const storedChoices: Record<string, string> = {};
+
+  for (const sf of state.selectedFeats) {
+    const normId = normalizeFeatId(sf.featId);
+    const featRow = ctx.featById.get(normId);
+    const compiledNode = index.getCompiledFeatPrereq(normId);
+
+    if (featRow && !featRow.legal) {
+      blockingReasons.push(
+        `Feat "${sf.name}" is illegal: ${featRow.missingPrerequisites.join("; ")}.`,
+      );
+    }
+
+    const prompt = buildChoiceSetPromptView(
+      normId,
+      sf.name,
+      state.rulesetVariant,
+      state.choiceSelections,
+      index,
+    );
+
+    const featChoices: Record<string, string> = {};
+    if (prompt && prompt.selectedValue) {
+      featChoices[prompt.flag] = prompt.selectedValue;
+      storedChoices[prompt.flag] = prompt.selectedValue;
+      storedChoices[prompt.key] = prompt.selectedValue;
+    }
+
+    const rawRules = index.getCompiledItemRules(normId);
+    const adaptedRules = adaptRulesForRulesetVariant(rawRules, state.rulesetVariant);
+    const choiceRule = getChoiceSetRuleForFeat(normId, sf.name, state.rulesetVariant, index);
+    const hasChoiceRuleAlready = adaptedRules.some((r) => r.key === "ChoiceSet");
+    const finalFeatRules: PF1RuleElementSource[] =
+      choiceRule && !hasChoiceRuleAlready ? [choiceRule, ...adaptedRules] : adaptedRules;
+
+    const adjustedName = prompt?.adjustedFeatName ?? sf.name;
+    featSpecs.push({
+      featId: normId,
+      name: sf.name,
+      adjustedName,
+      takenLevel: sf.takenLevel,
+      choiceSelections: featChoices,
+      rules: finalFeatRules,
+    });
+
+    items.push({
+      id: normId,
+      name: adjustedName,
+      tag: normId,
+      type: "feat",
+      ...(compiledNode?.uuid ? { uuid: compiledNode.uuid } : {}),
+      enabled: true,
+      rules: finalFeatRules,
+      choices: featChoices,
+    });
+  }
+
+  // Add active archetypes as rules/items
+  const archetypeRules: PF1RuleElementSource[] = archInfo.allActiveArchetypes.map((a) => a.rule);
+  for (const arch of archInfo.allActiveArchetypes) {
+    items.push({
+      id: arch.archetypeId,
+      name: arch.name,
+      tag: arch.archetypeId,
+      type: "archetype",
+      enabled: true,
+      rules: [arch.rule],
+    });
+  }
+
+  // Synthesize EitR universal rules (strictly [] when paizo_1pp!)
+  const eitrSyntheticRules = buildEitrSyntheticRules(
+    {
+      bab: derived.bab,
+      level: derived.level,
+      abilities: derived.abilities,
+      ownedFeats: state.selectedFeats.map((f) => f.featId),
+      classLevels: state.classLevels,
+    },
+    state.rulesetVariant,
+  );
+
+  const actorRules: PF1RuleElementSource[] = [...archetypeRules, ...eitrSyntheticRules];
+
+  const spells: FinalizedSpellSpec[] = state.selectedSpellIds.map((id) => {
+    const sp = index.getCompiledSpellEffectLink(id);
+    return {
+      spellId: sp?.spellId ?? id,
+      name: sp?.name ?? humanizeSlug(id),
+      level: sp?.level ?? 1,
+      school: sp?.school ?? "universal",
+      uuid: sp?.uuid ?? "",
+    };
+  });
+
+  const pipelineInput: ActorPipelineInput = {
+    actorId: state.id,
+    rulesetVariant: state.rulesetVariant,
+    rules: actorRules,
+    baseRollContext: emptyRollContext(),
+    items,
+    baseAbilities: { ...derived.abilities },
+    baseSize: race.size,
+    level: derived.level,
+    bab: derived.bab,
+    baseSaves: { ...derived.baseSaves },
+    classes: { ...state.classLevels },
+    baseClassFeatures: archInfo.baseFeatureDescriptors,
+    storedChoices,
+    knownSkills: Object.keys(state.skillRanks),
+  };
+
+  // Deduplicate blocking reasons cleanly
+  const dedupedBlockers = [...new Set(blockingReasons)];
+  const blocked = dedupedBlockers.length > 0;
+
+  return {
+    legal: !blocked,
+    blocked,
+    blockingReasons: dedupedBlockers,
+    actorId: state.id,
+    name: state.name,
+    rulesetVariant: state.rulesetVariant,
+    alignment: state.alignment,
+    raceId: race.id,
+    raceName: race.name,
+    size: race.size,
+    speedFt: race.speedFt,
+    level: derived.level,
+    role: derived.role,
+    classes: { ...state.classLevels },
+    archetypes: archInfo.allActiveArchetypes.map((a) => a.archetypeId),
+    archetypeConflicts: archInfo.allConflicts,
+    baseAbilities: { ...state.baseAbilities },
+    abilities: { ...derived.abilities },
+    abilityMods: { ...derived.abilityMods },
+    bab: derived.bab,
+    baseSaves: { ...derived.baseSaves },
+    saves: { ...derived.saves },
+    hpMax: derived.hpMax,
+    ac: derived.ac,
+    skillRanks: { ...state.skillRanks },
+    feats: featSpecs,
+    choiceSelections: { ...state.choiceSelections },
+    classFeatures: derived.activeFeatureLabels,
+    delayedClassFeatures: archInfo.allDelayed,
+    spells,
+    maxSpellLevelByTradition: derived.maxSpellLevelByTradition,
+    maxExtractLevel: derived.maxExtractLevel,
+    rules: actorRules,
+    items,
+    pipelineInput,
+    benchpressing: ctx.benchpressing.evaluation,
+    provenance: {
+      original_book_verified: DEFAULT_PROVENANCE.original_book_verified,
+      originalBookVerified: DEFAULT_PROVENANCE.originalBookVerified,
+      rulesetVariant: state.rulesetVariant,
+      bestiarySampleSize: 3658,
+    },
+    original_book_verified: DEFAULT_PROVENANCE.original_book_verified,
+    originalBookVerified: DEFAULT_PROVENANCE.originalBookVerified,
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  ApplicationV2 Action Handler Adapter (Zero Foundry Globals)               */
+/* -------------------------------------------------------------------------- */
+
+export interface BuilderActionTarget {
+  readonly dataset?: Readonly<Record<string, string | undefined>>;
+  readonly value?: string;
+}
+
+export interface CharacterBuilderActionCallbacks {
+  readonly onSetStep?: (step: BuilderStepId) => void;
+  readonly onNextStep?: () => void;
+  readonly onPrevStep?: () => void;
+  readonly onSetRulesetVariant?: (variant: RulesetVariant) => void;
+  readonly onSelectRace?: (raceId: string) => void;
+  readonly onSelectRacialAbility?: (ability: AbilityKey) => void;
+  readonly onSelectAlignment?: (alignment: PF1Alignment) => void;
+  readonly onSelectRole?: (role: BenchpressingRole) => void;
+  readonly onSelectClass?: (classTag: string) => void;
+  readonly onAdjustClassLevel?: (delta: number) => void;
+  readonly onToggleArchetype?: (archetypeId: string) => void;
+  readonly onAdjustAbility?: (ability: AbilityKey, delta: number) => void;
+  readonly onAdjustSkillRank?: (skillKey: string, delta: number) => void;
+  readonly onFilterFeatStatus?: (status: FeatStatusFilter) => void;
+  readonly onPickFeat?: (featId: string) => void;
+  readonly onUnpickFeat?: (featId: string) => void;
+  readonly onResolveChoiceSet?: (featId: string, value: string, flag?: string) => void;
+  readonly onToggleSpell?: (spellId: string) => void;
+  readonly onFinalize?: () => void;
+  readonly onClose?: () => void;
+}
+
+export type BuilderActionHandler = (event: unknown, target: BuilderActionTarget) => void;
+
+export function createCharacterBuilderActionHandlers(
+  callbacks: CharacterBuilderActionCallbacks,
+): Readonly<Record<string, BuilderActionHandler>> {
+  return Object.freeze({
+    setBuilderStep: (_event, target) => {
+      const step = target.dataset?.step as BuilderStepId | undefined;
+      if (step && BUILDER_STEPS.some((s) => s.id === step)) {
+        callbacks.onSetStep?.(step);
+      }
+    },
+    nextBuilderStep: () => {
+      callbacks.onNextStep?.();
+    },
+    prevBuilderStep: () => {
+      callbacks.onPrevStep?.();
+    },
+    setRulesetVariant: (_event, target) => {
+      const variant = target.dataset?.ruleset;
+      if (variant === "paizo_1pp" || variant === "eitr_2021") {
+        callbacks.onSetRulesetVariant?.(variant);
+      }
+    },
+    selectRace: (_event, target) => {
+      const raceId = target.dataset?.raceId;
+      if (raceId) callbacks.onSelectRace?.(raceId);
+    },
+    selectRacialAbility: (_event, target) => {
+      const ab = target.dataset?.ability as AbilityKey | undefined;
+      if (ab && ABILITY_KEYS.includes(ab)) {
+        callbacks.onSelectRacialAbility?.(ab);
+      }
+    },
+    selectAlignment: (_event, target) => {
+      const alignment = target.dataset?.alignment as PF1Alignment | undefined;
+      if (alignment && PF1_ALIGNMENTS.includes(alignment)) {
+        callbacks.onSelectAlignment?.(alignment);
+      }
+    },
+    selectRole: (_event, target) => {
+      const role = target.dataset?.role as BenchpressingRole | undefined;
+      if (role && BENCHPRESSING_ROLES.includes(role)) {
+        callbacks.onSelectRole?.(role);
+      }
+    },
+    selectClass: (_event, target) => {
+      const classTag = target.dataset?.classTag;
+      if (classTag) callbacks.onSelectClass?.(classTag);
+    },
+    adjustClassLevel: (_event, target) => {
+      const delta = Number(target.dataset?.delta ?? "0");
+      if (Number.isFinite(delta) && delta !== 0) {
+        callbacks.onAdjustClassLevel?.(Math.trunc(delta));
+      }
+    },
+    toggleArchetype: (_event, target) => {
+      const archetypeId = target.dataset?.archetypeId;
+      if (archetypeId) callbacks.onToggleArchetype?.(archetypeId);
+    },
+    adjustAbility: (_event, target) => {
+      const ab = target.dataset?.ability as AbilityKey | undefined;
+      const delta = Number(target.dataset?.delta ?? "0");
+      if (ab && ABILITY_KEYS.includes(ab) && Number.isFinite(delta) && delta !== 0) {
+        callbacks.onAdjustAbility?.(ab, Math.trunc(delta));
+      }
+    },
+    adjustSkillRank: (_event, target) => {
+      const skill = target.dataset?.skill;
+      const delta = Number(target.dataset?.delta ?? "0");
+      if (skill && Number.isFinite(delta) && delta !== 0) {
+        callbacks.onAdjustSkillRank?.(skill, Math.trunc(delta));
+      }
+    },
+    filterFeatStatus: (_event, target) => {
+      const status = target.dataset?.status as FeatStatusFilter | undefined;
+      if (status) callbacks.onFilterFeatStatus?.(status);
+    },
+    pickFeat: (_event, target) => {
+      const featId = target.dataset?.featId;
+      if (featId) callbacks.onPickFeat?.(featId);
+    },
+    unpickFeat: (_event, target) => {
+      const featId = target.dataset?.featId;
+      if (featId) callbacks.onUnpickFeat?.(featId);
+    },
+    resolveChoiceSet: (_event, target) => {
+      const featId = target.dataset?.featId;
+      const flag = target.dataset?.flag;
+      const value = target.value ?? target.dataset?.value ?? "";
+      if (featId && value) {
+        callbacks.onResolveChoiceSet?.(featId, value, flag);
+      }
+    },
+    toggleSpell: (_event, target) => {
+      const spellId = target.dataset?.spellId;
+      if (spellId) callbacks.onToggleSpell?.(spellId);
+    },
+    finalizeBuilder: () => {
+      callbacks.onFinalize?.();
+    },
+    closeCharacterBuilder: () => {
+      callbacks.onClose?.();
+    },
+  });
+}
+
+// Re-export convenience constants for downstream UX consumers
+export { SAVE_KEYS, computeAutoGrantedProficienciesAndFeats };
