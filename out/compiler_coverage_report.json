@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "compiler": "tools/compile_pf1_next_packs.py",
+  "irVersion": "3.4.0",
+  "irTotalRecords": 20484,
+  "original_book_verified": false,
+  "validationGate": {
+    "totalRuleElementsValidated": 15088,
+    "invalidRuleElements": 0,
+    "danglingLegacyPf1Uuids": 0,
+    "ruleElementCountsByKey": {
+      "ActionTrigger": 8,
+      "ArchetypeReplace": 41,
+      "Aura": 80,
+      "ChoiceSet": 89,
+      "CriticalSpec": 27,
+      "DamageDice": 96,
+      "FlatModifier": 6808,
+      "MetamagicModifier": 93,
+      "PolymorphForm": 111,
+      "ResistanceDR": 621,
+      "RollOption": 4826,
+      "SpellEffectLink": 2274,
+      "StatReplacement": 14
+    }
+  },
+  "semanticParityGate": {
+    "passed": 11,
+    "total": 11,
+    "checks": {
+      "greater_weapon_focus_fighter_8": true,
+      "natural_spell_wild_shape_feature": true,
+      "chokehold_disjunctive_bab6_or_monk5": true,
+      "major_spell_expertise_9th_level_spells": true,
+      "cave_druid_l6_wild_shape_delay": true,
+      "shadow_conjuration_20pct_reality": true,
+      "shades_80pct_reality": true,
+      "shield_personal_range_guard": true,
+      "stoneskin_dr_pool": true,
+      "barkskin_natural_armor_enhancement": true,
+      "eitr_187_feats_13_weapon_groups": true
+    }
+  },
+  "domains": {
+    "featPrerequisites": {
+      "base1ppNodes": 2928,
+      "eitrNewNodes": 10,
+      "totalNodes": 2938,
+      "shapeCounts": {
+        "ability": 743,
+        "alignment": 41,
+        "any-of": 216,
+        "bab": 450,
+        "character-level": 72,
+        "class-feature": 428,
+        "class-level": 103,
+        "feat": 2141,
+        "or:bab": 105,
+        "or:class-feature": 153,
+        "or:class-level": 110,
+        "or:feat": 30,
+        "or:skill": 59,
+        "or:spell-level": 1,
+        "proficiency": 7,
+        "skill": 643,
+        "spell-level": 15
+      },
+      "excludesAlchemistExtracts": true
+    },
+    "spellEffectLinks": {
+      "totalCoreSpells": 3028,
+      "baselineCoreBuffs": 185,
+      "baselineCoveragePct": 6.11,
+      "applicableSpells": 2780,
+      "compiledSpellLinks": 2274,
+      "applicableCoveragePct": 81.8,
+      "allCoreSpellsCoveragePct": 75.1,
+      "skippedInstantaneousNonEffect": 248,
+      "byLinkKind": {
+        "buff-defense": 423,
+        "content-buff-inline": 114,
+        "core-buff-uuid": 70,
+        "debuff-condition": 1352,
+        "figment-illusion": 206,
+        "polymorph": 104,
+        "shadow-magic": 5
+      },
+      "validationErrors": 0
+    },
+    "itemsFeatsBuffs": {
+      "totalDocs": 7151,
+      "baselineStructuredChanges": 536,
+      "baselineStructuredChangesPct": 7.5,
+      "primaryProseOnlyBacklog": 6192,
+      "primaryProseOnlyAutomated": 3868,
+      "primaryProseOnlyAutomationPct": 62.47,
+      "overallAutomatedDocs": 4711,
+      "overallAutomationPct": 65.88,
+      "perPack": {
+        "pf1-core/magic-items": {
+          "totalDocs": 220,
+          "baselineStructuredChanges": 85,
+          "baselineProseOnly": 49,
+          "automatedTotal": 181,
+          "automatedTotalPct": 82.27,
+          "proseOnlyAutomated": 24,
+          "proseOnlyAutomationPct": 48.98
+        },
+        "pf1-content/pf-wondrous": {
+          "totalDocs": 2851,
+          "baselineStructuredChanges": 92,
+          "baselineProseOnly": 2646,
+          "automatedTotal": 1957,
+          "automatedTotalPct": 68.64,
+          "proseOnlyAutomated": 1775,
+          "proseOnlyAutomationPct": 67.08
+        },
+        "pf1-core/feats": {
+          "totalDocs": 390,
+          "baselineStructuredChanges": 46,
+          "baselineProseOnly": 255,
+          "automatedTotal": 236,
+          "automatedTotalPct": 60.51,
+          "proseOnlyAutomated": 121,
+          "proseOnlyAutomationPct": 47.45
+        },
+        "pf1-content/pf-feats": {
+          "totalDocs": 3251,
+          "baselineStructuredChanges": 40,
+          "baselineProseOnly": 3203,
+          "automatedTotal": 1976,
+          "automatedTotalPct": 60.78,
+          "proseOnlyAutomated": 1931,
+          "proseOnlyAutomationPct": 60.29
+        },
+        "pf1-core/buffs": {
+          "totalDocs": 185,
+          "baselineStructuredChanges": 131,
+          "baselineProseOnly": 30,
+          "automatedTotal": 152,
+          "automatedTotalPct": 82.16,
+          "proseOnlyAutomated": 16,
+          "proseOnlyAutomationPct": 53.33
+        },
+        "pf1-content/pf-buffs": {
+          "totalDocs": 254,
+          "baselineStructuredChanges": 142,
+          "baselineProseOnly": 9,
+          "automatedTotal": 209,
+          "automatedTotalPct": 82.28,
+          "proseOnlyAutomated": 1,
+          "proseOnlyAutomationPct": 11.11
+        }
+      },
+      "ruleTypeCounts": {
+        "ActionTrigger": 6,
+        "ChoiceSet": 68,
+        "CriticalSpec": 12,
+        "DamageDice": 63,
+        "FlatModifier": 3229,
+        "MetamagicModifier": 91,
+        "ResistanceDR": 344,
+        "RollOption": 3079,
+        "StatReplacement": 8
+      },
+      "validationErrors": 0
+    },
+    "traitsAndRacialTraits": {
+      "totalIrTraits": 1986,
+      "totalFoundryTraits": 1983,
+      "compiledTraits": 1524,
+      "traitsAutomationPct": 76.85,
+      "totalIrRacialTraits": 1523,
+      "totalFoundryRacialTraits": 1642,
+      "compiledRacialTraits": 1112,
+      "racialTraitsAutomationPct": 67.72,
+      "ruleTypeCounts": {
+        "ChoiceSet": 7,
+        "CriticalSpec": 14,
+        "DamageDice": 2,
+        "FlatModifier": 2613,
+        "MetamagicModifier": 2,
+        "ResistanceDR": 102,
+        "RollOption": 697,
+        "StatReplacement": 4
+      },
+      "validationErrors": 0
+    },
+    "archetypes": {
+      "totalArchetypes": 41,
+      "delayedFeaturesCompiled": 1,
+      "validationErrors": 0
+    },
+    "eitr2021": {
+      "totalFeatsCovered": 187,
+      "universalCombatOptionsCount": 3,
+      "weaponGroupUpgradesCount": 13,
+      "removedFeatsCount": 19,
+      "mergedAndNewFeatsCount": 13,
+      "alteredFeatsCount": 50,
+      "addedApgFeatsCount": 6,
+      "classOverridesCount": 8,
+      "validationErrors": 0
+    }
+  },
+  "outputFileSizesBytes": {
+    "compiled_archetype_rules.json": 39171,
+    "compiled_feats_prereqs.json": 887926,
+    "compiled_item_rules.json": 2382110,
+    "compiled_spell_effect_links.json": 1543365,
+    "compiled_trait_rules.json": 1233513,
+    "eitr_2021_overrides.json": 40692,
+    "manifest.json": 1006
+  }
+}

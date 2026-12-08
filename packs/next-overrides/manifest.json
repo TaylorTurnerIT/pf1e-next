@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "compiler": "tools/compile_pf1_next_packs.py",
+  "irVersion": "3.4.0",
+  "irTotalRecords": 20484,
+  "original_book_verified": false,
+  "counts": {
+    "featPrereqNodes": 2938,
+    "featPrereqBase1ppNodes": 2928,
+    "featPrereqEitrNewNodes": 10,
+    "spellEffectLinks": 2274,
+    "itemFeatBuffEntries": 4711,
+    "traitEntries": 1524,
+    "racialTraitEntries": 1112,
+    "archetypes": 41,
+    "eitrFeatsCovered": 187,
+    "totalValidatedRuleElements": 15088,
+    "invalidRuleElements": 0,
+    "danglingLegacyPf1Uuids": 0,
+    "curatedOverridesApplied": 0
+  },
+  "files": {
+    "compiled_archetype_rules.json": {
+      "bytes": 39171
+    },
+    "compiled_feats_prereqs.json": {
+      "bytes": 887926
+    },
+    "compiled_item_rules.json": {
+      "bytes": 2382110
+    },
+    "compiled_spell_effect_links.json": {
+      "bytes": 1543365
+    },
+    "compiled_trait_rules.json": {
+      "bytes": 1233513
+    },
+    "eitr_2021_overrides.json": {
+      "bytes": 40692
+    }
+  }
+}
