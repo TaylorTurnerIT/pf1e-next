@@ -1,0 +1,56 @@
+{{! Character-Scoped Stance Bar & Compact Situational Menu (Progressive Disclosure) }}
+<section class="pf1-next-stance-dock" data-ruleset="{{rulesetVariant}}" aria-label="Combat Stances">
+  {{#if hasTopBarToggles}}
+  <div class="pf1-next-stance-strip" role="group" aria-label="Active Stances">
+    {{#each topBarToggles}}
+    <div class="pf1-next-stance-item{{#if active}} is-active{{/if}}{{#if suppressedBy}} is-suppressed{{/if}}">
+      <button
+        type="button"
+        class="pf1-next-stance-pill{{#if active}} is-active{{/if}}{{#if isUniversal}} is-situational{{/if}}"
+        data-action="toggleRollOption"
+        data-option="{{option}}"
+        data-group="{{group}}"
+        aria-pressed="{{#if active}}true{{else}}false{{/if}}"
+        {{#if suppressedBy}}disabled{{/if}}
+      >
+        <span class="pf1-next-stance-label">{{label}}</span>
+      </button>
+      {{#if active}}
+      {{#if suboptions.length}}
+      <select
+        class="pf1-next-stance-suboption"
+        data-action="selectRollSuboption"
+        data-option="{{option}}"
+        aria-label="{{label}} Option"
+      >
+        {{#each suboptions}}
+        <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+      {{/if}}
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if hasSituationalToggles}}
+  <details class="pf1-next-situational-menu"{{#if situationalMenuOpen}} open{{/if}}>
+    <summary class="pf1-next-situational-trigger">Situational</summary>
+    <div class="pf1-next-situational-panel" role="group" aria-label="Situational Combat States">
+      {{#each situationalToggles}}
+      <label class="pf1-next-situational-row{{#if active}} is-active{{/if}}">
+        <input
+          type="checkbox"
+          data-action="toggleRollOption"
+          data-option="{{option}}"
+          data-group="{{group}}"
+          {{#if active}}checked{{/if}}
+        >
+        <span>{{label}}</span>
+      </label>
+      {{/each}}
+    </div>
+  </details>
+  {{/if}}
+</section>

@@ -1,0 +1,80 @@
+{{! On-Demand Click-to-Inspect Modifier Breakdown Popover }}
+<section
+  class="pf1-next-modifier-popover"
+  role="dialog"
+  aria-label="{{targetLabel}} Modifier Breakdown"
+  data-target="{{target}}"
+>
+  <header class="pf1-next-popover-header">
+    <h4 class="pf1-next-popover-title">{{targetLabel}}</h4>
+    <span class="pf1-next-popover-total">{{formattedTotal}}</span>
+    <button
+      type="button"
+      class="pf1-next-popover-close"
+      data-action="closeModifierPopover"
+      aria-label="Close"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <div class="pf1-next-popover-body">
+    {{#if baseLabel}}
+    <div class="pf1-next-mod-row is-base">
+      <span class="pf1-next-mod-label">{{baseLabel}}</span>
+      <span class="pf1-next-mod-type"></span>
+      <span class="pf1-next-mod-value">{{baseValue}}</span>
+    </div>
+    {{/if}}
+
+    {{#if hasApplied}}
+    <div class="pf1-next-mod-section" data-section="applied">
+      {{#each applied}}
+      <div class="pf1-next-mod-row is-bonus" data-source="{{sourceTag}}">
+        <span class="pf1-next-mod-label">{{label}}</span>
+        <span class="pf1-next-mod-type">{{typeLabel}}</span>
+        <span class="pf1-next-mod-value">{{formattedValue}}</span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if hasPenalties}}
+    <div class="pf1-next-mod-section" data-section="penalties">
+      {{#each penalties}}
+      <div class="pf1-next-mod-row is-penalty" data-source="{{sourceTag}}">
+        <span class="pf1-next-mod-label">{{label}}</span>
+        <span class="pf1-next-mod-type">{{typeLabel}}</span>
+        <span class="pf1-next-mod-value">{{formattedValue}}</span>
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if hasSuppressed}}
+    <div class="pf1-next-mod-section is-suppressed-group" data-section="suppressed">
+      <h5 class="pf1-next-mod-heading">Not Applied</h5>
+      {{#each suppressed}}
+      <div class="pf1-next-mod-row is-muted is-{{kind}}" data-source="{{sourceTag}}">
+        <span class="pf1-next-mod-label">{{label}}</span>
+        <span class="pf1-next-mod-type">{{typeLabel}}</span>
+        <span class="pf1-next-mod-value">{{formattedValue}}</span>
+        {{#if reason}}
+        <span class="pf1-next-mod-reason">{{reason}}</span>
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#unless hasApplied}}
+    {{#unless hasPenalties}}
+    {{#unless hasSuppressed}}
+    {{#unless baseLabel}}
+    <p class="pf1-next-mod-empty">No active modifiers.</p>
+    {{/unless}}
+    {{/unless}}
+    {{/unless}}
+    {{/unless}}
+  </div>
+</section>
