@@ -1,0 +1,389 @@
+{{! PF1e-Next Compact Single-Screen NPC Sheet (Progressive Disclosure & Zero Clutter) }}
+<article class="pf1-next-npc-compact" data-actor-id="{{actorId}}">
+  <header class="pf1-npc-header">
+    <div class="pf1-npc-identity">
+      {{#if img}}
+        <img class="pf1-npc-portrait" src="{{img}}" alt="" loading="lazy">
+      {{/if}}
+      <div class="pf1-npc-title-block">
+        <div class="pf1-npc-title-row">
+          <h1 class="pf1-npc-name">{{name}}</h1>
+          <span class="pf1-npc-cr">{{crLabel}}</span>
+        </div>
+        <p class="pf1-npc-subtitle">
+          <span>{{traitsSubtitle}}</span>
+          <span class="pf1-npc-sep" aria-hidden="true">·</span>
+          <span>{{xpLabel}}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="pf1-npc-quick-checks" role="group" aria-label="Quick Checks">
+      <button
+        type="button"
+        class="pf1-npc-check-btn"
+        data-action="roll-npc-init"
+        aria-label="Roll Initiative ({{initFormatted}})"
+      >
+        <span class="pf1-npc-check-label">Init</span>
+        <span class="pf1-npc-check-val">{{initFormatted}}</span>
+      </button>
+      {{#if perceptionFormatted}}
+        <button
+          type="button"
+          class="pf1-npc-check-btn"
+          data-action="roll-npc-perception"
+          aria-label="Roll Perception ({{perceptionFormatted}})"
+        >
+          <span class="pf1-npc-check-label">Perc</span>
+          <span class="pf1-npc-check-val">{{perceptionFormatted}}</span>
+        </button>
+      {{/if}}
+    </div>
+  </header>
+
+  <section class="pf1-npc-defense-bar" aria-label="Defenses">
+    <div class="pf1-npc-defense-primary">
+      <div class="pf1-npc-hp-box is-{{hp.status}}">
+        <div class="pf1-npc-hp-head">
+          <span class="pf1-npc-stat-k">HP</span>
+          <span class="pf1-npc-hp-nums">
+            <strong>{{hp.current}}</strong>/{{hp.max}}{{#if hp.hasTemp}} <span class="pf1-npc-hp-temp">+{{hp.temp}}</span>{{/if}}
+          </span>
+        </div>
+        <div class="pf1-npc-hp-track" role="progressbar" aria-valuenow="{{hp.current}}" aria-valuemin="0" aria-valuemax="{{hp.max}}">
+          <span class="pf1-npc-hp-fill" style="width: {{hp.pct}}%;"></span>
+        </div>
+      </div>
+
+      <div class="pf1-npc-ac-group" role="group" aria-label="Armor Class and CMD">
+        <button type="button" class="pf1-npc-stat-cell" data-action="inspect-npc-stat" data-target="ac">
+          <span class="pf1-npc-stat-k">AC</span>
+          <span class="pf1-npc-stat-v">{{defenses.ac}}</span>
+        </button>
+        <button type="button" class="pf1-npc-stat-cell" data-action="inspect-npc-stat" data-target="touch">
+          <span class="pf1-npc-stat-k">Touch</span>
+          <span class="pf1-npc-stat-v">{{defenses.touch}}</span>
+        </button>
+        <button type="button" class="pf1-npc-stat-cell" data-action="inspect-npc-stat" data-target="flatFooted">
+          <span class="pf1-npc-stat-k">FF</span>
+          <span class="pf1-npc-stat-v">{{defenses.flatFooted}}</span>
+        </button>
+        <button type="button" class="pf1-npc-stat-cell" data-action="inspect-npc-stat" data-target="cmd">
+          <span class="pf1-npc-stat-k">CMD</span>
+          <span class="pf1-npc-stat-v">{{defenses.cmd}}</span>
+        </button>
+      </div>
+
+      <div class="pf1-npc-saves-group" role="group" aria-label="Saving Throws">
+        {{#each defenses.saves}}
+          <button
+            type="button"
+            class="pf1-npc-save-btn"
+            data-action="roll-npc-save"
+            data-save="{{key}}"
+            aria-label="{{ariaLabel}}"
+          >
+            <span class="pf1-npc-stat-k">{{label}}</span>
+            <span class="pf1-npc-stat-v">{{formatted}}</span>
+          </button>
+        {{/each}}
+      </div>
+    </div>
+
+    {{#if hasDefensePills}}
+      <div class="pf1-npc-defense-pills" role="list" aria-label="Special Defenses">
+        {{#each defensePills}}
+          <span class="pf1-npc-pill pf1-npc-pill--{{kind}}" role="listitem">
+            <span class="pf1-npc-pill-k">{{label}}</span>
+            <span class="pf1-npc-pill-v">{{value}}</span>
+          </span>
+        {{/each}}
+      </div>
+    {{/if}}
+  </section>
+
+  {{#if speedLine}}
+    <div class="pf1-npc-movement-strip">
+      <span><strong>Speed</strong> {{speedLine}}</span>
+      {{#if reachLine}}
+        <span class="pf1-npc-sep" aria-hidden="true">·</span>
+        <span>{{reachLine}}</span>
+      {{/if}}
+      {{#if sensesLine}}
+        <span class="pf1-npc-sep" aria-hidden="true">·</span>
+        <span><strong>Senses</strong> {{sensesLine}}</span>
+      {{/if}}
+    </div>
+  {{else if sensesLine}}
+    <div class="pf1-npc-movement-strip">
+      <span><strong>Senses</strong> {{sensesLine}}</span>
+      {{#if reachLine}}
+        <span class="pf1-npc-sep" aria-hidden="true">·</span>
+        <span>{{reachLine}}</span>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{#if hasStrikes}}
+    <section class="pf1-npc-section pf1-npc-strikes" aria-label="Strikes">
+      {{#if hasMeleeStrikes}}
+        <div class="pf1-npc-strike-group" data-strike-group="melee">
+          <h2 class="pf1-npc-section-heading">Melee</h2>
+          <ol class="pf1-npc-strike-list" role="list">
+            {{#each meleeStrikes}}
+              <li class="pf1-npc-strike-row" data-strike-id="{{id}}">
+                <span class="pf1-npc-strike-name">
+                  {{label}}{{#if rangeOrReachNote}} <span class="pf1-npc-strike-meta">({{rangeOrReachNote}})</span>{{/if}}
+                </span>
+                <div class="pf1-npc-strike-controls">
+                  <div class="pf1-npc-chip-group" role="group" aria-label="{{label}} attacks">
+                    {{#each chips}}
+                      <button
+                        type="button"
+                        class="pf1-npc-chip"
+                        data-action="roll-npc-strike"
+                        data-strike-id="{{../id}}"
+                        data-attack-index="{{index}}"
+                        aria-label="{{ariaLabel}}"
+                      >
+                        {{label}}
+                      </button>
+                    {{/each}}
+                    {{#if showFullAttack}}
+                      <button
+                        type="button"
+                        class="pf1-npc-chip pf1-npc-chip--full"
+                        data-action="roll-npc-full-attack"
+                        data-strike-id="{{id}}"
+                        aria-label="Full attack with {{label}}"
+                      >
+                        Full
+                      </button>
+                    {{/if}}
+                  </div>
+                  {{#if hasDamage}}
+                    <button
+                      type="button"
+                      class="pf1-npc-dmg-btn"
+                      data-action="roll-npc-damage"
+                      data-strike-id="{{id}}"
+                      aria-label="Roll damage for {{label}}: {{damageSummary}}"
+                    >
+                      {{damageSummary}}{{#if critNote}} <span class="pf1-npc-crit">{{critNote}}</span>{{/if}}
+                    </button>
+                  {{/if}}
+                </div>
+              </li>
+            {{/each}}
+          </ol>
+        </div>
+      {{/if}}
+
+      {{#if hasRangedStrikes}}
+        <div class="pf1-npc-strike-group" data-strike-group="ranged">
+          <h2 class="pf1-npc-section-heading">Ranged</h2>
+          <ol class="pf1-npc-strike-list" role="list">
+            {{#each rangedStrikes}}
+              <li class="pf1-npc-strike-row" data-strike-id="{{id}}">
+                <span class="pf1-npc-strike-name">
+                  {{label}}{{#if rangeOrReachNote}} <span class="pf1-npc-strike-meta">({{rangeOrReachNote}})</span>{{/if}}
+                </span>
+                <div class="pf1-npc-strike-controls">
+                  <div class="pf1-npc-chip-group" role="group" aria-label="{{label}} attacks">
+                    {{#each chips}}
+                      <button
+                        type="button"
+                        class="pf1-npc-chip"
+                        data-action="roll-npc-strike"
+                        data-strike-id="{{../id}}"
+                        data-attack-index="{{index}}"
+                        aria-label="{{ariaLabel}}"
+                      >
+                        {{label}}
+                      </button>
+                    {{/each}}
+                    {{#if showFullAttack}}
+                      <button
+                        type="button"
+                        class="pf1-npc-chip pf1-npc-chip--full"
+                        data-action="roll-npc-full-attack"
+                        data-strike-id="{{id}}"
+                        aria-label="Full attack with {{label}}"
+                      >
+                        Full
+                      </button>
+                    {{/if}}
+                  </div>
+                  {{#if hasDamage}}
+                    <button
+                      type="button"
+                      class="pf1-npc-dmg-btn"
+                      data-action="roll-npc-damage"
+                      data-strike-id="{{id}}"
+                      aria-label="Roll damage for {{label}}: {{damageSummary}}"
+                    >
+                      {{damageSummary}}{{#if critNote}} <span class="pf1-npc-crit">{{critNote}}</span>{{/if}}
+                    </button>
+                  {{/if}}
+                </div>
+              </li>
+            {{/each}}
+          </ol>
+        </div>
+      {{/if}}
+    </section>
+  {{/if}}
+
+  {{#if hasSpellsSection}}
+    <section class="pf1-npc-section pf1-npc-spells" aria-label="Spells and Spell-Like Abilities">
+      <div class="pf1-npc-section-head">
+        <h2 class="pf1-npc-section-heading">Spells &amp; SLAs</h2>
+        {{#if spellsMetaLine}}
+          <span class="pf1-npc-section-meta">{{spellsMetaLine}}</span>
+        {{/if}}
+      </div>
+
+      {{#if hasSlas}}
+        <div class="pf1-npc-spell-tier" data-spell-tier="sla">
+          <span class="pf1-npc-tier-label">SLA</span>
+          <div class="pf1-npc-spell-chips">
+            {{#each slas}}
+              <button
+                type="button"
+                class="pf1-npc-spell-chip{{#if depleted}} is-depleted{{/if}}"
+                data-action="cast-npc-spell"
+                data-spell-id="{{id}}"
+                data-spell-kind="sla"
+                aria-label="{{ariaLabel}}"
+                {{#if depleted}}disabled{{/if}}
+              >
+                <span class="pf1-npc-spell-name">{{name}}</span>
+                {{#if dcLabel}}<span class="pf1-npc-spell-dc">{{dcLabel}}</span>{{/if}}
+                {{#if usesLabel}}<span class="pf1-npc-spell-uses">{{usesLabel}}</span>{{/if}}
+              </button>
+            {{/each}}
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if hasSpells}}
+        {{#each spellGroups}}
+          <div class="pf1-npc-spell-tier" data-spell-tier="{{key}}">
+            <span class="pf1-npc-tier-label">{{heading}}</span>
+            <div class="pf1-npc-spell-chips">
+              {{#each entries}}
+                <button
+                  type="button"
+                  class="pf1-npc-spell-chip{{#if depleted}} is-depleted{{/if}}"
+                  data-action="cast-npc-spell"
+                  data-spell-id="{{id}}"
+                  data-spell-kind="spell"
+                  aria-label="{{ariaLabel}}"
+                  {{#if depleted}}disabled{{/if}}
+                >
+                  <span class="pf1-npc-spell-name">{{name}}</span>
+                  {{#if dcLabel}}<span class="pf1-npc-spell-dc">{{dcLabel}}</span>{{/if}}
+                  {{#if usesLabel}}<span class="pf1-npc-spell-uses">{{usesLabel}}</span>{{/if}}
+                </button>
+              {{/each}}
+            </div>
+          </div>
+        {{/each}}
+      {{/if}}
+    </section>
+  {{/if}}
+
+  {{#if hasSpecialAbilities}}
+    <details class="pf1-npc-disclosure" data-section="special-abilities">
+      <summary class="pf1-npc-disclosure-summary">Special Abilities &amp; Universal Monster Rules</summary>
+      <ul class="pf1-npc-ability-list" role="list">
+        {{#each specialAbilities}}
+          <li class="pf1-npc-ability-item" data-ability-id="{{id}}">
+            <div class="pf1-npc-ability-head">
+              <span class="pf1-npc-ability-name">
+                {{name}}{{#if tagLabel}} <span class="pf1-npc-ability-tag">({{tagLabel}})</span>{{/if}}
+              </span>
+              <div class="pf1-npc-ability-actions">
+                {{#if metaLabel}}<span class="pf1-npc-ability-meta">{{metaLabel}}</span>{{/if}}
+                {{#if actionable}}
+                  <button
+                    type="button"
+                    class="pf1-npc-ability-btn"
+                    data-action="use-special-ability"
+                    data-ability-id="{{id}}"
+                  >
+                    {{actionLabel}}
+                  </button>
+                {{/if}}
+              </div>
+            </div>
+            <p class="pf1-npc-ability-summary">{{summary}}</p>
+          </li>
+        {{/each}}
+      </ul>
+    </details>
+  {{/if}}
+
+  {{#if hasTacticsOrStats}}
+    <details class="pf1-npc-disclosure" data-section="tactics-stats">
+      <summary class="pf1-npc-disclosure-summary">Tactics &amp; Statistics</summary>
+      <div class="pf1-npc-disclosure-body">
+        {{#if tactics.hasAny}}
+          <dl class="pf1-npc-dl">
+            {{#if tactics.beforeCombat}}
+              <div class="pf1-npc-dl-row"><dt>Before Combat</dt><dd>{{tactics.beforeCombat}}</dd></div>
+            {{/if}}
+            {{#if tactics.duringCombat}}
+              <div class="pf1-npc-dl-row"><dt>During Combat</dt><dd>{{tactics.duringCombat}}</dd></div>
+            {{/if}}
+            {{#if tactics.morale}}
+              <div class="pf1-npc-dl-row"><dt>Morale</dt><dd>{{tactics.morale}}</dd></div>
+            {{/if}}
+          </dl>
+        {{/if}}
+
+        {{#if hasAbilityScores}}
+          <div class="pf1-npc-abilities-strip" role="list" aria-label="Ability Scores">
+            {{#each abilityScores}}
+              <span class="pf1-npc-ability-score" role="listitem">
+                <span class="pf1-npc-stat-k">{{label}}</span>
+                <span class="pf1-npc-stat-v">{{score}} ({{modFormatted}})</span>
+              </span>
+            {{/each}}
+          </div>
+        {{/if}}
+
+        <dl class="pf1-npc-dl">
+          {{#if babFormatted}}
+            <div class="pf1-npc-dl-row">
+              <dt>Base Atk / CMB</dt>
+              <dd>{{babFormatted}}{{#if cmbFormatted}} / {{cmbFormatted}}{{/if}}</dd>
+            </div>
+          {{/if}}
+          {{#if skillsLine}}
+            <div class="pf1-npc-dl-row"><dt>Skills</dt><dd>{{skillsLine}}</dd></div>
+          {{/if}}
+          {{#if featsLine}}
+            <div class="pf1-npc-dl-row"><dt>Feats</dt><dd>{{featsLine}}</dd></div>
+          {{/if}}
+          {{#if gearLine}}
+            <div class="pf1-npc-dl-row"><dt>Gear</dt><dd>{{gearLine}}</dd></div>
+          {{/if}}
+          {{#if languagesLine}}
+            <div class="pf1-npc-dl-row"><dt>Languages</dt><dd>{{languagesLine}}</dd></div>
+          {{/if}}
+        </dl>
+      </div>
+    </details>
+  {{/if}}
+
+  {{#if hasBio}}
+    <details class="pf1-npc-disclosure" data-section="bio">
+      <summary class="pf1-npc-disclosure-summary">Notes &amp; Biography</summary>
+      <div class="pf1-npc-disclosure-body">
+        <p class="pf1-npc-bio">{{bio}}</p>
+      </div>
+    </details>
+  {{/if}}
+</article>

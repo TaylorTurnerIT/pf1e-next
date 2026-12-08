@@ -1,0 +1,1169 @@
+/**
+ * PF1e-Next GM Combat Cockpit — Compact Single-Screen NPC Sheet & Party Monitor HUD.
+ * Strictly scoped for Foundry v14 ApplicationV2 dark and light themes with zero global leaks.
+ */
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-next-npc-compact,
+  .pf1-next-party-monitor {
+    --gm-surface: var(--color-cool-5-90, rgba(24, 26, 32, 0.96));
+    --gm-surface-elevated: rgba(32, 35, 44, 0.96);
+    --gm-surface-subtle: var(--pf1-background-fade-10, rgba(255, 255, 255, 0.06));
+    --gm-surface-hover: var(--pf1-background-fade-15, rgba(255, 255, 255, 0.12));
+    --gm-border: var(--pf1-border-muted, rgba(255, 255, 255, 0.14));
+    --gm-text: var(--color-light-1, #f0efe9);
+    --gm-text-muted: var(--color-light-4, #a8a69e);
+    --gm-accent: var(--color-warm-2, #d48c3e);
+    --gm-accent-bg: rgba(212, 140, 62, 0.2);
+    --gm-accent-border: rgba(212, 140, 62, 0.58);
+    --gm-good: #4fd165;
+    --gm-good-bg: rgba(79, 209, 101, 0.16);
+    --gm-warn: #ebb34b;
+    --gm-warn-bg: rgba(235, 179, 75, 0.18);
+    --gm-danger: #e57373;
+    --gm-danger-bg: rgba(229, 115, 115, 0.2);
+    --gm-info: #7bb8f5;
+    --gm-info-bg: rgba(123, 184, 245, 0.16);
+    --gm-radius: var(--pf1-border-radius, 6px);
+  }
+}
+
+@scope (.theme-light) to (.themed) {
+  .pf1-next-npc-compact,
+  .pf1-next-party-monitor {
+    --gm-surface: var(--color-light-1, #f7f4ec);
+    --gm-surface-elevated: rgba(247, 244, 236, 0.96);
+    --gm-surface-subtle: var(--pf1-background-fade-10, rgba(0, 0, 0, 0.05));
+    --gm-surface-hover: var(--pf1-background-fade-15, rgba(0, 0, 0, 0.1));
+    --gm-border: var(--pf1-border-muted, rgba(0, 0, 0, 0.16));
+    --gm-text: var(--color-dark-1, #1e1c18);
+    --gm-text-muted: var(--color-dark-4, #5c574d);
+    --gm-accent: var(--color-warm-2, #9e4b16);
+    --gm-accent-bg: rgba(158, 75, 22, 0.13);
+    --gm-accent-border: rgba(158, 75, 22, 0.5);
+    --gm-good: #1f7a32;
+    --gm-good-bg: rgba(31, 122, 50, 0.12);
+    --gm-warn: #945d05;
+    --gm-warn-bg: rgba(148, 93, 5, 0.13);
+    --gm-danger: #a82828;
+    --gm-danger-bg: rgba(168, 40, 40, 0.13);
+    --gm-info: #1d5b96;
+    --gm-info-bg: rgba(29, 91, 150, 0.12);
+    --gm-radius: var(--pf1-border-radius, 6px);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Compact Single-Screen NPC Sheet (~620px calm statblock)                   */
+/* -------------------------------------------------------------------------- */
+
+@scope (.pf1-next-npc-compact) {
+  :scope {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 620px;
+    color: var(--gm-text, inherit);
+    font-size: var(--font-size-13, 0.8125rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+
+  .pf1-npc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .pf1-npc-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .pf1-npc-portrait {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    border-radius: var(--gm-radius, 6px);
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.25));
+    object-fit: cover;
+  }
+
+  .pf1-npc-title-block {
+    min-width: 0;
+  }
+
+  .pf1-npc-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .pf1-npc-name {
+    margin: 0;
+    border: 0;
+    font-size: var(--font-size-16, 1rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .pf1-npc-cr {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--gm-accent-border, rgba(212, 140, 62, 0.55));
+    background: var(--gm-accent-bg, rgba(212, 140, 62, 0.16));
+    color: var(--gm-text, inherit);
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pf1-npc-subtitle {
+    margin: 0.1rem 0 0;
+    color: var(--gm-text-muted, #888);
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-npc-sep {
+    margin: 0 0.25rem;
+    opacity: 0.6;
+  }
+
+  .pf1-npc-quick-checks {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex: 0 0 auto;
+  }
+
+  .pf1-npc-check-btn,
+  .pf1-npc-stat-cell,
+  .pf1-npc-save-btn,
+  .pf1-npc-chip,
+  .pf1-npc-dmg-btn,
+  .pf1-npc-spell-chip,
+  .pf1-npc-ability-btn {
+    appearance: none;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.24));
+    border-radius: 4px;
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.08));
+    color: var(--gm-text, inherit);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .pf1-npc-check-btn:hover,
+  .pf1-npc-stat-cell:hover,
+  .pf1-npc-save-btn:hover,
+  .pf1-npc-chip:hover,
+  .pf1-npc-dmg-btn:hover,
+  .pf1-npc-spell-chip:hover:not(:disabled),
+  .pf1-npc-ability-btn:hover {
+    background: var(--gm-surface-hover, rgba(128, 128, 128, 0.16));
+  }
+
+  .pf1-npc-check-btn:focus-visible,
+  .pf1-npc-stat-cell:focus-visible,
+  .pf1-npc-save-btn:focus-visible,
+  .pf1-npc-chip:focus-visible,
+  .pf1-npc-dmg-btn:focus-visible,
+  .pf1-npc-spell-chip:focus-visible,
+  .pf1-npc-ability-btn:focus-visible {
+    outline: 2px solid var(--gm-accent, #d48c3e);
+    outline-offset: 1px;
+  }
+
+  .pf1-npc-check-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 2.9rem;
+    padding: 0.2rem 0.45rem;
+    line-height: 1.15;
+  }
+
+  .pf1-npc-check-label,
+  .pf1-npc-stat-k {
+    font-size: var(--font-size-10, 0.65rem);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-check-val,
+  .pf1-npc-stat-v {
+    font-weight: 700;
+    font-size: var(--font-size-13, 0.8125rem);
+  }
+
+  /* Sticky Defense Bar */
+  .pf1-npc-defense-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.24));
+    border-radius: var(--gm-radius, 6px);
+    background: var(--gm-surface-elevated, rgba(28, 30, 38, 0.96));
+    backdrop-filter: blur(6px);
+  }
+
+  .pf1-npc-defense-primary {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 1.15fr) auto auto;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .pf1-npc-hp-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.22rem;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.2));
+    border-radius: 4px;
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.08));
+  }
+
+  .pf1-npc-hp-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  .pf1-npc-hp-nums {
+    font-size: var(--font-size-13, 0.8125rem);
+  }
+
+  .pf1-npc-hp-temp {
+    color: var(--gm-info, #7bb8f5);
+    font-weight: 600;
+  }
+
+  .pf1-npc-hp-track {
+    height: 4px;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--gm-border, rgba(128, 128, 128, 0.25));
+    overflow: hidden;
+  }
+
+  .pf1-npc-hp-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gm-good, #4fd165);
+  }
+
+  .pf1-npc-hp-box.is-bloodied .pf1-npc-hp-fill {
+    background: var(--gm-warn, #ebb34b);
+  }
+
+  .pf1-npc-hp-box.is-critical .pf1-npc-hp-fill,
+  .pf1-npc-hp-box.is-down .pf1-npc-hp-fill {
+    background: var(--gm-danger, #e57373);
+  }
+
+  .pf1-npc-ac-group,
+  .pf1-npc-saves-group {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 0.22rem;
+  }
+
+  .pf1-npc-stat-cell,
+  .pf1-npc-save-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.55rem;
+    padding: 0.18rem 0.35rem;
+    line-height: 1.15;
+  }
+
+  .pf1-npc-defense-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+  }
+
+  .pf1-npc-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    padding: 0.1rem 0.42rem;
+    border-radius: 999px;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.24));
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.08));
+    font-size: var(--font-size-11, 0.6875rem);
+  }
+
+  .pf1-npc-pill-k {
+    font-weight: 700;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-pill--sr {
+    border-color: var(--gm-info, #7bb8f5);
+    background: var(--gm-info-bg, rgba(123, 184, 245, 0.15));
+  }
+
+  .pf1-npc-pill--weak {
+    border-color: var(--gm-danger, #e57373);
+    background: var(--gm-danger-bg, rgba(229, 115, 115, 0.16));
+  }
+
+  .pf1-npc-movement-strip {
+    color: var(--gm-text-muted, #888);
+    font-size: var(--font-size-12, 0.75rem);
+    padding: 0 0.15rem;
+  }
+
+  .pf1-npc-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--gm-border, rgba(128, 128, 128, 0.2));
+  }
+
+  .pf1-npc-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pf1-npc-section-heading {
+    margin: 0;
+    border: 0;
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-section-meta {
+    font-size: var(--font-size-11, 0.6875rem);
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-strike-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pf1-npc-strike-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pf1-npc-strike-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    padding: 0.2rem 0.1rem;
+  }
+
+  .pf1-npc-strike-name {
+    font-weight: 600;
+  }
+
+  .pf1-npc-strike-meta,
+  .pf1-npc-crit {
+    font-weight: 400;
+    font-size: 0.88em;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-strike-controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .pf1-npc-chip-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+
+  .pf1-npc-chip {
+    padding: 0.14rem 0.42rem;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: 700;
+  }
+
+  .pf1-npc-chip--full {
+    background: transparent;
+    font-weight: 500;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-dmg-btn {
+    background: transparent;
+    padding: 0.14rem 0.42rem;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Spells & SLAs */
+  .pf1-npc-spell-tier {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .pf1-npc-tier-label {
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 700;
+    color: var(--gm-text-muted, #888);
+    text-transform: uppercase;
+  }
+
+  .pf1-npc-spell-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .pf1-npc-spell-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.15rem 0.45rem;
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-npc-spell-name {
+    font-weight: 600;
+  }
+
+  .pf1-npc-spell-dc {
+    font-size: 0.85em;
+    color: var(--gm-accent, #d48c3e);
+    font-weight: 600;
+  }
+
+  .pf1-npc-spell-uses {
+    font-size: 0.85em;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-spell-chip.is-depleted {
+    opacity: 0.45;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  /* Collapsed Progressive Disclosures */
+  .pf1-npc-disclosure {
+    border-top: 1px solid var(--gm-border, rgba(128, 128, 128, 0.2));
+    padding-top: 0.35rem;
+  }
+
+  .pf1-npc-disclosure-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: 600;
+    color: var(--gm-text-muted, #888);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    padding: 0.15rem 0;
+  }
+
+  .pf1-npc-disclosure-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pf1-npc-disclosure-summary::after {
+    content: "";
+    display: inline-block;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 120ms ease;
+    margin-right: 0.25rem;
+  }
+
+  .pf1-npc-disclosure[open] > .pf1-npc-disclosure-summary::after {
+    transform: rotate(-135deg);
+  }
+
+  .pf1-npc-disclosure-summary:hover {
+    color: var(--gm-text, inherit);
+  }
+
+  .pf1-npc-ability-list {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf1-npc-ability-item {
+    padding: 0.35rem 0.45rem;
+    border-radius: 4px;
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.06));
+  }
+
+  .pf1-npc-ability-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .pf1-npc-ability-name {
+    font-weight: 600;
+  }
+
+  .pf1-npc-ability-tag,
+  .pf1-npc-ability-meta {
+    font-size: var(--font-size-11, 0.6875rem);
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-ability-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .pf1-npc-ability-btn {
+    padding: 0.1rem 0.4rem;
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 600;
+  }
+
+  .pf1-npc-ability-summary,
+  .pf1-npc-bio {
+    margin: 0.2rem 0 0;
+    font-size: var(--font-size-12, 0.75rem);
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-disclosure-body {
+    margin-top: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .pf1-npc-abilities-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .pf1-npc-ability-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.2rem;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.2));
+    border-radius: 4px;
+  }
+
+  .pf1-npc-dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-npc-dl-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .pf1-npc-dl-row dt {
+    margin: 0;
+    font-weight: 600;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-npc-dl-row dd {
+    margin: 0;
+  }
+
+  @container (max-width: 500px) {
+    .pf1-npc-defense-primary {
+      grid-template-columns: 1fr;
+    }
+
+    .pf1-npc-abilities-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  GM-Only Party Monitor HUD & Encounter Balance Analyzer                    */
+/* -------------------------------------------------------------------------- */
+
+@scope (.pf1-next-party-monitor) {
+  :scope {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    color: var(--gm-text, inherit);
+    font-size: var(--font-size-13, 0.8125rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+
+  .pf1-pm-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--gm-border, rgba(128, 128, 128, 0.22));
+  }
+
+  .pf1-pm-tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+
+  .pf1-pm-tab,
+  .pf1-pm-roll-btn,
+  .pf1-pm-tweak-btn,
+  .pf1-pm-dismiss-btn {
+    appearance: none;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.24));
+    border-radius: 4px;
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.08));
+    color: var(--gm-text, inherit);
+    font: inherit;
+    font-size: var(--font-size-12, 0.75rem);
+    font-weight: 600;
+    padding: 0.22rem 0.55rem;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .pf1-pm-tab:hover,
+  .pf1-pm-roll-btn:hover,
+  .pf1-pm-tweak-btn:hover,
+  .pf1-pm-dismiss-btn:hover {
+    background: var(--gm-surface-hover, rgba(128, 128, 128, 0.16));
+  }
+
+  .pf1-pm-tab:focus-visible,
+  .pf1-pm-roll-btn:focus-visible,
+  .pf1-pm-tweak-btn:focus-visible,
+  .pf1-pm-dismiss-btn:focus-visible,
+  .pf1-pm-pc-name:focus-visible {
+    outline: 2px solid var(--gm-accent, #d48c3e);
+    outline-offset: 1px;
+  }
+
+  .pf1-pm-tab.is-active {
+    background: var(--gm-accent-bg, rgba(212, 140, 62, 0.2));
+    border-color: var(--gm-accent-border, rgba(212, 140, 62, 0.6));
+  }
+
+  .pf1-pm-roll-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .pf1-pm-roll-caption {
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gm-text-muted, #888);
+    margin-right: 0.15rem;
+  }
+
+  /* Secret Group Roll Results Tray */
+  .pf1-pm-roll-tray {
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--gm-accent-border, rgba(212, 140, 62, 0.5));
+    border-radius: var(--gm-radius, 6px);
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.08));
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf1-pm-roll-tray-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pf1-pm-roll-tray-title {
+    font-weight: 700;
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-pm-gm-badge {
+    margin-inline-start: auto;
+    font-size: var(--font-size-10, 0.65rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.08rem 0.35rem;
+    border-radius: 999px;
+    background: var(--gm-accent-bg, rgba(212, 140, 62, 0.2));
+    color: var(--gm-accent, #d48c3e);
+  }
+
+  .pf1-pm-dismiss-btn {
+    padding: 0.05rem 0.4rem;
+    line-height: 1.2;
+  }
+
+  .pf1-pm-roll-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 0.25rem 0.55rem;
+  }
+
+  .pf1-pm-roll-entry {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-pm-roll-pc {
+    font-weight: 600;
+    margin-inline-end: auto;
+  }
+
+  .pf1-pm-roll-total {
+    font-weight: 700;
+  }
+
+  .pf1-pm-roll-die {
+    font-size: 0.88em;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-pm-roll-outcome {
+    font-size: 0.85em;
+    font-weight: 700;
+  }
+
+  .pf1-pm-roll-entry.is-pass .pf1-pm-roll-outcome {
+    color: var(--gm-good, #4fd165);
+  }
+
+  .pf1-pm-roll-entry.is-fail .pf1-pm-roll-outcome {
+    color: var(--gm-danger, #e57373);
+  }
+
+  /* Scannable Party Table */
+  .pf1-pm-table-wrap {
+    overflow-x: auto;
+  }
+
+  .pf1-pm-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .pf1-pm-table th {
+    text-align: left;
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--gm-text-muted, #888);
+    padding: 0.25rem 0.4rem;
+    border-bottom: 1px solid var(--gm-border, rgba(128, 128, 128, 0.22));
+    white-space: nowrap;
+  }
+
+  .pf1-pm-table td {
+    padding: 0.35rem 0.4rem;
+    border-bottom: 1px solid var(--gm-border, rgba(128, 128, 128, 0.14));
+    vertical-align: middle;
+  }
+
+  .pf1-pm-row:last-child td {
+    border-bottom: none;
+  }
+
+  .pf1-pm-pc-main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .pf1-pm-pc-name {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--gm-text, inherit);
+    font: inherit;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .pf1-pm-pc-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .pf1-pm-pc-level {
+    font-size: var(--font-size-11, 0.6875rem);
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-pm-conditions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin-top: 0.2rem;
+  }
+
+  .pf1-pm-cond-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.04rem 0.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--gm-warn, #ebb34b);
+    background: var(--gm-warn-bg, rgba(235, 179, 75, 0.16));
+    font-size: var(--font-size-10, 0.65rem);
+    font-weight: 600;
+  }
+
+  .pf1-pm-cell-hp {
+    min-width: 6rem;
+  }
+
+  .pf1-pm-hp-nums {
+    font-size: var(--font-size-12, 0.75rem);
+    margin-bottom: 0.15rem;
+  }
+
+  .pf1-pm-hp-temp {
+    color: var(--gm-info, #7bb8f5);
+    font-weight: 600;
+  }
+
+  .pf1-pm-hp-track {
+    height: 4px;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--gm-border, rgba(128, 128, 128, 0.24));
+    overflow: hidden;
+  }
+
+  .pf1-pm-hp-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gm-good, #4fd165);
+  }
+
+  .pf1-pm-row.is-bloodied .pf1-pm-hp-fill {
+    background: var(--gm-warn, #ebb34b);
+  }
+
+  .pf1-pm-row.is-critical .pf1-pm-hp-fill,
+  .pf1-pm-row.is-down .pf1-pm-hp-fill {
+    background: var(--gm-danger, #e57373);
+  }
+
+  .pf1-pm-cell-num {
+    white-space: nowrap;
+  }
+
+  .pf1-pm-primary-num {
+    font-weight: 700;
+  }
+
+  .pf1-pm-sub-num,
+  .pf1-pm-sep {
+    color: var(--gm-text-muted, #888);
+  }
+
+  /* Opt-In Encounter Balance Analyzer Tab */
+  .pf1-pm-tuner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pf1-pm-tuner-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .pf1-pm-tuner-title {
+    margin: 0;
+    border: 0;
+    font-size: var(--font-size-14, 0.875rem);
+    font-weight: 700;
+  }
+
+  .pf1-pm-tuner-subtitle {
+    margin: 0.1rem 0 0;
+    font-size: var(--font-size-12, 0.75rem);
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-pm-verdict {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .pf1-pm-verdict--cakewalk,
+  .pf1-pm-verdict--easy {
+    background: var(--gm-info-bg, rgba(123, 184, 245, 0.16));
+    color: var(--gm-info, #7bb8f5);
+  }
+
+  .pf1-pm-verdict--balanced {
+    background: var(--gm-good-bg, rgba(79, 209, 101, 0.16));
+    color: var(--gm-good, #4fd165);
+  }
+
+  .pf1-pm-verdict--hard {
+    background: var(--gm-warn-bg, rgba(235, 179, 75, 0.18));
+    color: var(--gm-warn, #ebb34b);
+  }
+
+  .pf1-pm-verdict--lethal {
+    background: var(--gm-danger-bg, rgba(229, 115, 115, 0.2));
+    color: var(--gm-danger, #e57373);
+  }
+
+  .pf1-pm-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .pf1-pm-kpi {
+    display: flex;
+    flex-direction: column;
+    padding: 0.35rem 0.45rem;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.2));
+    border-radius: 4px;
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.06));
+  }
+
+  .pf1-pm-kpi.is-flagged {
+    border-color: var(--gm-warn, #ebb34b);
+    background: var(--gm-warn-bg, rgba(235, 179, 75, 0.14));
+  }
+
+  .pf1-pm-kpi-label {
+    font-size: var(--font-size-10, 0.65rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-pm-kpi-value {
+    font-size: var(--font-size-14, 0.875rem);
+    font-weight: 700;
+  }
+
+  .pf1-pm-tuner-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .pf1-pm-block-heading {
+    margin: 0;
+    border: 0;
+    font-size: var(--font-size-11, 0.6875rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-pm-risk-list,
+  .pf1-pm-spotlight-list,
+  .pf1-pm-tips-list,
+  .pf1-pm-tweak-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pf1-pm-risk-item {
+    padding: 0.28rem 0.45rem;
+    border-radius: 4px;
+    border-left: 3px solid var(--gm-warn, #ebb34b);
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.06));
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-pm-risk-item.is-CRITICAL,
+  .pf1-pm-risk-item.is-HIGH {
+    border-left-color: var(--gm-danger, #e57373);
+  }
+
+  .pf1-pm-spotlight-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-pm-spotlight-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--gm-border, rgba(128, 128, 128, 0.24));
+    overflow: hidden;
+  }
+
+  .pf1-pm-spotlight-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gm-accent, #d48c3e);
+  }
+
+  .pf1-pm-spotlight-row.is-SPOTLIGHT_HOG .pf1-pm-spotlight-fill {
+    background: var(--gm-danger, #e57373);
+  }
+
+  .pf1-pm-spotlight-pct {
+    text-align: right;
+    font-weight: 600;
+  }
+
+  .pf1-pm-tips-list {
+    font-size: var(--font-size-12, 0.75rem);
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-pm-tweak-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--gm-border, rgba(128, 128, 128, 0.22));
+    border-radius: 4px;
+    background: var(--gm-surface-subtle, rgba(128, 128, 128, 0.06));
+  }
+
+  .pf1-pm-tweak-card.is-target-hit {
+    border-color: var(--gm-good, #4fd165);
+  }
+
+  .pf1-pm-tweak-label {
+    font-weight: 700;
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-pm-tweak-desc,
+  .pf1-pm-tweak-proj {
+    margin: 0.1rem 0 0;
+    font-size: var(--font-size-11, 0.6875rem);
+    color: var(--gm-text-muted, #888);
+  }
+
+  .pf1-pm-tweak-proj {
+    color: var(--gm-text, inherit);
+    font-weight: 600;
+  }
+
+  .pf1-pm-empty {
+    margin: 0.35rem 0;
+    color: var(--gm-text-muted, #888);
+    font-size: var(--font-size-12, 0.75rem);
+  }
+
+  .pf1-pm-tuner-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  @container (max-width: 500px) {
+    .pf1-pm-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf1-next-npc-compact .pf1-npc-check-btn,
+  .pf1-next-npc-compact .pf1-npc-stat-cell,
+  .pf1-next-npc-compact .pf1-npc-save-btn,
+  .pf1-next-npc-compact .pf1-npc-chip,
+  .pf1-next-npc-compact .pf1-npc-dmg-btn,
+  .pf1-next-npc-compact .pf1-npc-spell-chip,
+  .pf1-next-npc-compact .pf1-npc-ability-btn,
+  .pf1-next-npc-compact .pf1-npc-disclosure-summary::after,
+  .pf1-next-party-monitor .pf1-pm-tab,
+  .pf1-next-party-monitor .pf1-pm-roll-btn,
+  .pf1-next-party-monitor .pf1-pm-tweak-btn,
+  .pf1-next-party-monitor .pf1-pm-dismiss-btn {
+    transition: none;
+  }
+}
