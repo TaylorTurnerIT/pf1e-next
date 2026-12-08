@@ -1,6 +1,9 @@
 import { BaseActorModel } from "./base-actor-model.mjs";
 import { RollPF } from "@dice/roll.mjs";
 
+/* Modified by PF1e-Next (2026-12-07): fixed RE-005 reach clobbering, RE-006 AC-penalty CMD omission,
+ * RE-014 Reflex refAbl check, RE-015 loseDexToAC CMD clamping/dodge stripping, and RE-025 multi-armor AC mixing. */
+
 /**
  * Base data model for character-type actors (Character & NPC)
  *
@@ -1261,12 +1264,69 @@ export class BaseCharacterModel extends BaseActorModel {
   _prepareNaturalReach() {
     // Prepare base natural reach
     const { reach } = this.traits;
+    const prevMelee = Number.isFinite(reach.total?.melee) ? reach.total.melee : 0;
+    const prevReach = Number.isFinite(reach.total?.reach) ? reach.total.reach : 0;
+    const prevBaseMelee = Number.isFinite(reach.base?.melee) ? reach.base.melee : 0;
+    const prevBaseReach = Number.isFinite(reach.base?.reach) ? reach.base.reach : 0;
 
     reach.base = pf1.documents.ActorPF.getReach(this.traits.size.value, this.traits.stature);
 
-    // Reset values
-    reach.natural = reach.base;
-    reach.total = { ...reach.base };
+    const hasSetOverride = (path) => {
+      const setMap = this.parent?.changeOverrides?.[path]?.set;
+      if (!setMap) return false;
+      return Object.values(setMap).some((entry) => entry?.value !== null && entry?.value !== undefined);
+    };
+
+    // Preserve reach modifiers applied during change resolution (RE-005: Long Arm, Lunge, Fluid Form)
+    const meleeDelta = prevMelee - prevBaseMelee;
+    const reachDelta = prevReach - prevBaseReach;
+
+    reach.natural = { ...reach.base };
+    reach.total = {
+      melee: hasSetOverride("system.traits.reach.total.melee") ? prevMelee : reach.base.melee + meleeDelta,
+      reach: hasSetOverride("system.traits.reach.total.reach") ? prevReach : reach.base.reach + reachDelta,
+    };
+  }
+
+  /**
+   * Propagate evaluated negative AC changes to CMD and Flat-Footed CMD (RE-006).
+   *
+   * Upstream applyChanges() resolves change.getTargets() prior to change.evaluate(),
+   * so negative AC changes with non-CMD-default types miss CMD during change application.
+   *
+   * @protected
+   */
+  _propagateAcPenaltiesToCmd() {
+    const changes = this.parent?.changes;
+    if (!changes) return;
+
+    const preEvaluated = this.parent._preEvaluatedNegativeAc;
+    const cmdAlwaysBoth = new Set([
+      "deflection",
+      "circumstance",
+      "insight",
+      "luck",
+      "morale",
+      "profane",
+      "sacred",
+      "penalty",
+    ]);
+    const cmdOnlyTypes = new Set(["dodge", "haste"]);
+
+    for (const ch of changes) {
+      if (ch.target !== "ac" || ch.operator !== "add") continue;
+      if (typeof ch.value !== "number" || !Number.isFinite(ch.value) || !(ch.value < 0)) continue;
+      if (preEvaluated?.has(ch.uniqueId)) continue;
+      if (cmdAlwaysBoth.has(ch.type) || ch.type === undefined) continue;
+
+      if (cmdOnlyTypes.has(ch.type)) {
+        this.attributes.cmd.flatFootedTotal += ch.value;
+      }
+      else {
+        this.attributes.cmd.total += ch.value;
+        this.attributes.cmd.flatFootedTotal += ch.value;
+      }
+    }
   }
 
   /**
@@ -1986,9 +2046,9 @@ export class BaseCharacterModel extends BaseActorModel {
         }),
       );
     }
-    // Ability Mod to Reflex
+    // Ability Mod to Reflex (RE-014: check refAbl, not Initiative abl)
     const refAbl = this.attributes.savingThrows.ref.ability;
-    if (abl) {
+    if (refAbl) {
       changes.push(
         new pf1.models.components.MetaChange({
           formula: `@abilities.${refAbl}.mod`,
@@ -2054,7 +2114,8 @@ export class BaseCharacterModel extends BaseActorModel {
       }),
     );
 
-    // Add armor bonuses from equipment
+    // Add armor bonuses from equipment (RE-025: prevent multi-armor max(base)+max(enh) mixing)
+    const bestArmorByTarget = { aac: null, sac: null };
     for (const item of this.parent.itemTypes.equipment) {
       if (!item.system.equipped) continue;
       // TODO: Move most of this processing to armors
@@ -2065,35 +2126,27 @@ export class BaseCharacterModel extends BaseActorModel {
       if (!(normalAC + enhAC)) continue;
 
       const isBroken = item.system.isBroken;
-      let armorTarget = "aac";
-      if (item.system.subType === "shield") armorTarget = "sac";
-      // Push base armor
+      const armorTarget = item.system.subType === "shield" ? "sac" : "aac";
+      // Compute broken-adjusted base and enhancement for this specific armor or shield
       const baseAC = isBroken ? Math.floor(normalAC / 2) : normalAC;
       const enhACEffective = isBroken ? Math.floor(enhAC / 2) : enhAC;
       // Adjust broken AC to not cause extra reduction from halving both
       // Proof: 5 / 2 base + 3 / 2 enh = 3, when it should be 8 / 2 = 4
       const brokenAdjust = isBroken ? Math.floor(((normalAC % 2) + (enhAC % 2)) / 2) : 0;
+      const finalEnhAC = enhACEffective + brokenAdjust;
+      const totalAC = baseAC + finalEnhAC;
 
-      // Add changes
+      const currentBest = bestArmorByTarget[armorTarget];
+      if (
+        !currentBest
+        || totalAC > currentBest.totalAC
+        || (totalAC === currentBest.totalAC && finalEnhAC > currentBest.finalEnhAC)
+      ) {
+        bestArmorByTarget[armorTarget] = { item, baseAC, finalEnhAC, totalAC, armorTarget };
+      }
+
+      // Arcane Spell Failure still applies from all equipped armor and shields
       changes.push(
-        new pf1.models.components.MetaChange(
-          {
-            formula: baseAC,
-            value: baseAC,
-            target: armorTarget,
-            type: "base",
-          },
-          { parent: item },
-        ),
-        new pf1.models.components.MetaChange(
-          {
-            formula: enhACEffective + brokenAdjust,
-            value: enhACEffective + brokenAdjust,
-            target: armorTarget,
-            type: "enh",
-          },
-          { parent: item },
-        ),
         new pf1.models.components.MetaChange(
           {
             formula: item.system.spellFailure || 0,
@@ -2101,6 +2154,30 @@ export class BaseCharacterModel extends BaseActorModel {
             type: "untyped",
           },
           { parent: item },
+        ),
+      );
+    }
+
+    for (const best of Object.values(bestArmorByTarget)) {
+      if (!best) continue;
+      changes.push(
+        new pf1.models.components.MetaChange(
+          {
+            formula: best.baseAC,
+            value: best.baseAC,
+            target: best.armorTarget,
+            type: "base",
+          },
+          { parent: best.item },
+        ),
+        new pf1.models.components.MetaChange(
+          {
+            formula: best.finalEnhAC,
+            value: best.finalEnhAC,
+            target: best.armorTarget,
+            type: "enh",
+          },
+          { parent: best.item },
         ),
       );
     }
@@ -2448,6 +2525,9 @@ export class BaseCharacterModel extends BaseActorModel {
     // Update wound threshold
     this.parent.updateWoundThreshold();
 
+    // Propagate evaluated negative AC penalties to CMD & FF-CMD (RE-006)
+    this._propagateAcPenaltiesToCmd();
+
     // Add Dexterity to AC
     // TODO: Move to actual changes
     {
@@ -2457,10 +2537,26 @@ export class BaseCharacterModel extends BaseActorModel {
       const cmdDexAbl = this.attributes.cmd.dexAbility ?? "dex";
       let acAblMod = this.abilities[acAbl]?.mod ?? 0;
       let acTouchAblMod = this.abilities[acTouchAbl]?.mod ?? 0;
-      const cmdDexAblMod = this.abilities[cmdDexAbl]?.mod ?? 0;
+      let cmdDexAblMod = this.abilities[cmdDexAbl]?.mod ?? 0;
       if (chFlags.has("loseDexToAC")) {
         acAblMod = Math.min(acAblMod, 0);
         acTouchAblMod = Math.min(acTouchAblMod, 0);
+        // RE-015: losing Dex to AC also clamps positive Dex and strips positive Dodge bonuses on CMD
+        cmdDexAblMod = Math.min(cmdDexAblMod, 0);
+
+        if (this.parent?.changes) {
+          for (const ch of this.parent.changes) {
+            if (
+              ch.target === "cmd"
+              && ch.operator === "add"
+              && ch.type === "dodge"
+              && typeof ch.value === "number"
+              && ch.value > 0
+            ) {
+              this.attributes.cmd.total -= ch.value;
+            }
+          }
+        }
       }
       const maxDex = this.attributes.maxDexBonus ?? null;
       const ac = {
@@ -3730,6 +3826,10 @@ export class BaseCharacterModel extends BaseActorModel {
           case "dodge":
           case "haste":
             result.push("system.attributes.cmd.total");
+            // RE-006: AC penalties also apply to flat-footed CMD (CRB p. 199)
+            if (value < 0) {
+              result.push("system.attributes.cmd.flatFootedTotal");
+            }
             break;
           case "deflection":
           case "circumstance":
@@ -3738,6 +3838,7 @@ export class BaseCharacterModel extends BaseActorModel {
           case "morale":
           case "profane":
           case "sacred":
+          case "penalty":
             result.push(
               "system.attributes.ac.flatFooted.total",
               "system.attributes.cmd.total",
@@ -3753,7 +3854,7 @@ export class BaseCharacterModel extends BaseActorModel {
             break;
           default:
             result.push("system.attributes.ac.flatFooted.total");
-            // Other penalties also apply to CMD, but not bonuses
+            // Other penalties also apply to CMD, but not bonuses (RE-006)
             if (value < 0) {
               result.push("system.attributes.cmd.total", "system.attributes.cmd.flatFootedTotal");
             }
