@@ -1,0 +1,473 @@
+/**
+ * Pure-TypeScript PF1e Shadow Magic Disbelief & Expected Reality Engine.
+ *
+ * Zero Foundry VTT globals. Exact analytical port of
+ * `pf1e-algebraic-engine/engine/shadow_magic.py` matching to `< 1e-9`:
+ * - CRB pp. 340-341: Shadow Conjuration (20%, L4, max 3), Shadow Evocation (20%, L5, max 4),
+ *   Greater Shadow Conjuration (60%, L7, max 6), Greater Shadow Evocation (60%, L8, max 7),
+ *   Shades (80%, L9, max 8).
+ * - UM p. 156: Solid Shadows (+20% reality capped at 100%, +1 slot level unless rod/reducer).
+ *
+ * Provenance: original_book_verified: false.
+ */
+
+export type ShadowSpellKey =
+  | "shadow_conjuration"
+  | "shadow_evocation"
+  | "greater_shadow_conjuration"
+  | "greater_shadow_evocation"
+  | "shades";
+
+export interface ShadowSpellSpec {
+  readonly key: ShadowSpellKey;
+  readonly name: string;
+  readonly schoolMimicked: string;
+  readonly spellLevel: number;
+  readonly maxMimickedLevel: number;
+  readonly baseReality: number;
+  readonly citation: string;
+  readonly originalBookVerified: false;
+}
+
+export const SHADOW_SPELLS: Readonly<Record<ShadowSpellKey, ShadowSpellSpec>> = Object.freeze({
+  shadow_conjuration: Object.freeze({
+    key: "shadow_conjuration",
+    name: "Shadow Conjuration",
+    schoolMimicked: "Conjuration (summoning/creation)",
+    spellLevel: 4,
+    maxMimickedLevel: 3,
+    baseReality: 0.2,
+    citation: "CRB p. 340",
+    originalBookVerified: false,
+  }),
+  shadow_evocation: Object.freeze({
+    key: "shadow_evocation",
+    name: "Shadow Evocation",
+    schoolMimicked: "Evocation",
+    spellLevel: 5,
+    maxMimickedLevel: 4,
+    baseReality: 0.2,
+    citation: "CRB p. 340-341",
+    originalBookVerified: false,
+  }),
+  greater_shadow_conjuration: Object.freeze({
+    key: "greater_shadow_conjuration",
+    name: "Greater Shadow Conjuration",
+    schoolMimicked: "Conjuration (summoning/creation)",
+    spellLevel: 7,
+    maxMimickedLevel: 6,
+    baseReality: 0.6,
+    citation: "CRB p. 340",
+    originalBookVerified: false,
+  }),
+  greater_shadow_evocation: Object.freeze({
+    key: "greater_shadow_evocation",
+    name: "Greater Shadow Evocation",
+    schoolMimicked: "Evocation",
+    spellLevel: 8,
+    maxMimickedLevel: 7,
+    baseReality: 0.6,
+    citation: "CRB p. 341",
+    originalBookVerified: false,
+  }),
+  shades: Object.freeze({
+    key: "shades",
+    name: "Shades",
+    schoolMimicked: "Conjuration (summoning/creation)",
+    spellLevel: 9,
+    maxMimickedLevel: 8,
+    baseReality: 0.8,
+    citation: "CRB p. 340",
+    originalBookVerified: false,
+  }),
+});
+
+export function clampNumber(val: number, lo: number, hi: number): number {
+  return Math.max(lo, Math.min(hi, val));
+}
+
+export function getShadowSpell(spellKey: ShadowSpellKey): ShadowSpellSpec {
+  const spec = SHADOW_SPELLS[spellKey];
+  if (!spec) {
+    throw new Error(`Unknown shadow spell "${String(spellKey)}".`);
+  }
+  return spec;
+}
+
+/**
+ * Computes PF1e Will disbelief save DC (`10 + base_spell_level + stat + focus + extra`).
+ */
+export function computeShadowDC(input: {
+  readonly spellKey: ShadowSpellKey;
+  readonly casterStatMod: number;
+  readonly spellFocusBonus?: number;
+  readonly extraDcBonus?: number;
+  readonly dcOverride?: number;
+}): number {
+  if (input.dcOverride !== undefined) {
+    return Math.trunc(input.dcOverride);
+  }
+  const spec = getShadowSpell(input.spellKey);
+  return (
+    10 +
+    spec.spellLevel +
+    Math.trunc(input.casterStatMod) +
+    Math.trunc(input.spellFocusBonus ?? 0) +
+    Math.trunc(input.extraDcBonus ?? 0)
+  );
+}
+
+/**
+ * Returns effective shadow reality fraction, accounting for Solid Shadows (+0.20, cap 1.0).
+ */
+export function effectiveRealityFraction(
+  spellKey: ShadowSpellKey,
+  solidShadows = false,
+): number {
+  const spec = getShadowSpell(spellKey);
+  const bonus = solidShadows ? 0.2 : 0.0;
+  return Math.min(1.0, spec.baseReality + bonus);
+}
+
+/**
+ * Returns effective spell slot level (+1 for Solid Shadows metamagic unless rod/reducer).
+ */
+export function effectiveShadowSlotLevel(input: {
+  readonly spellKey: ShadowSpellKey;
+  readonly solidShadows?: boolean;
+  readonly metamagicReducer?: number;
+  readonly metamagicRod?: boolean;
+}): number {
+  const spec = getShadowSpell(input.spellKey);
+  if (!input.solidShadows || input.metamagicRod) {
+    return spec.spellLevel;
+  }
+  const adj = Math.max(0, 1 - Math.max(0, Math.trunc(input.metamagicReducer ?? 0)));
+  return spec.spellLevel + adj;
+}
+
+/**
+ * Exact PF1e d20 Will disbelief save probability (nat 1 always fails, nat 20 always succeeds).
+ */
+export function disbeliefProbability(dc: number, targetWillMod: number): number {
+  return clampNumber((21.0 - (dc - targetWillMod)) / 20.0, 0.05, 0.95);
+}
+
+function discreteCvarTail(
+  outcomes: readonly (readonly [number, number])[],
+  alpha = 0.1,
+): number {
+  if (alpha <= 0.0 || alpha > 1.0) {
+    throw new Error(`alpha must be in (0, 1], got ${alpha}`);
+  }
+  const ordered = [...outcomes].sort((a, b) => a[1] - b[1]);
+  let remaining = alpha;
+  let weightedSum = 0.0;
+  for (const [prob, val] of ordered) {
+    if (prob <= 0.0) continue;
+    const take = Math.min(remaining, prob);
+    weightedSum += take * val;
+    remaining -= take;
+    if (remaining <= 1e-15) break;
+  }
+  return weightedSum / alpha;
+}
+
+export interface ShadowCastInput {
+  readonly spellKey: ShadowSpellKey;
+  readonly targetWillMod: number;
+  readonly baseValue?: number;
+  readonly casterStatMod?: number;
+  readonly spellFocusBonus?: number;
+  readonly solidShadows?: boolean;
+  readonly extraDcBonus?: number;
+  readonly dcOverride?: number;
+  readonly secondarySaveFailProb?: number;
+  readonly secondaryPartialMult?: number;
+  readonly mimickedSpellLevel?: number;
+  readonly metamagicReducer?: number;
+  readonly metamagicRod?: boolean;
+}
+
+export interface ShadowCastResult {
+  readonly spellKey: ShadowSpellKey;
+  readonly spellName: string;
+  readonly baseSpellLevel: number;
+  readonly maxMimickedLevel: number;
+  readonly mimickedSpellLevel: number | null;
+  readonly effectiveSlotLevel: number;
+  readonly requiresRodOrReducerAbove9th: boolean;
+  readonly legal: boolean;
+  readonly blockedReason: string | null;
+  readonly solidShadows: boolean;
+  readonly baseReality: number;
+  readonly effectiveReality: number;
+  readonly dc: number;
+  readonly targetWillMod: number;
+  readonly pDisbelieve: number;
+  readonly baseValue: number;
+  readonly secondarySaveFailProb: number;
+  readonly secondaryPartialMult: number;
+  readonly expectedMultiplier: number;
+  readonly expectedValue: number;
+  readonly variance: number;
+  readonly stdDev: number;
+  readonly disbelievedFloorValue: number;
+  readonly cvarTail10Pct: number;
+  readonly breakEvenVersatilityFactor: number;
+  readonly outcomes: readonly (readonly [number, number])[];
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Computes exact analytical distribution of a Shadow Magic cast against a single target.
+ * Matches `pf1e-algebraic-engine/engine/shadow_magic.py::evaluate_shadow_cast` to < 1e-9.
+ */
+export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
+  const spec = getShadowSpell(input.spellKey);
+  const solidShadows = Boolean(input.solidShadows);
+  const casterStatMod = input.casterStatMod ?? 6;
+  const spellFocusBonus = input.spellFocusBonus ?? 0;
+  const extraDcBonus = input.extraDcBonus ?? 0;
+  const v = input.baseValue ?? 1.0;
+  const pSecFail = clampNumber(input.secondarySaveFailProb ?? 1.0, 0.0, 1.0);
+  const secPart = clampNumber(input.secondaryPartialMult ?? 0.5, 0.0, 1.0);
+
+  const dc = computeShadowDC({
+    spellKey: input.spellKey,
+    casterStatMod,
+    spellFocusBonus,
+    extraDcBonus,
+    dcOverride: input.dcOverride,
+  });
+  const pDisbelieve = disbeliefProbability(dc, input.targetWillMod);
+  const r = effectiveRealityFraction(input.spellKey, solidShadows);
+  const slotLvl = effectiveShadowSlotLevel({
+    spellKey: input.spellKey,
+    solidShadows,
+    metamagicReducer: input.metamagicReducer ?? 0,
+    metamagicRod: input.metamagicRod ?? false,
+  });
+
+  let legal = true;
+  let blockedReason: string | null = null;
+  if (slotLvl > 9) {
+    legal = false;
+    blockedReason = `effective_slot_level_${slotLvl}_exceeds_9_requires_reducer_or_rod`;
+  }
+  if (
+    input.mimickedSpellLevel !== undefined &&
+    (Math.trunc(input.mimickedSpellLevel) < 0 ||
+      Math.trunc(input.mimickedSpellLevel) > spec.maxMimickedLevel)
+  ) {
+    legal = false;
+    blockedReason = `mimicked_spell_level_${input.mimickedSpellLevel}_exceeds_cap_${spec.maxMimickedLevel}`;
+  }
+
+  let expectedMult: number;
+  let expectedValue: number;
+  let variance: number;
+  let stdDev: number;
+  let disbelievedFloorValue: number;
+  let cvarTail10Pct: number;
+  let outcomes: Array<readonly [number, number]>;
+
+  if (input.mimickedSpellLevel !== undefined && !legal) {
+    expectedMult = 0.0;
+    expectedValue = 0.0;
+    variance = 0.0;
+    stdDev = 0.0;
+    disbelievedFloorValue = 0.0;
+    cvarTail10Pct = 0.0;
+    outcomes = [[1.0, 0.0]];
+  } else if (Math.abs(pSecFail - 1.0) < 1e-12) {
+    expectedMult = 1.0 - pDisbelieve + pDisbelieve * r;
+    expectedValue = expectedMult * v;
+    variance = pDisbelieve * (1.0 - pDisbelieve) * ((1.0 - r) * v) ** 2;
+    stdDev = Math.sqrt(Math.max(0.0, variance));
+    disbelievedFloorValue = r * v;
+    if (pDisbelieve >= 0.1) {
+      cvarTail10Pct = r * v;
+    } else {
+      cvarTail10Pct = (pDisbelieve * r * v + (0.1 - pDisbelieve) * v) / 0.1;
+    }
+    outcomes = [
+      [1.0 - pDisbelieve, v],
+      [pDisbelieve, r * v],
+    ];
+  } else {
+    outcomes = [
+      [(1.0 - pDisbelieve) * pSecFail, v],
+      [(1.0 - pDisbelieve) * (1.0 - pSecFail), secPart * v],
+      [pDisbelieve * pSecFail, r * v],
+      [pDisbelieve * (1.0 - pSecFail), r * secPart * v],
+    ];
+    expectedValue = outcomes.reduce((acc, [p, val]) => acc + p * val, 0.0);
+    expectedMult = v !== 0.0 ? expectedValue / v : 0.0;
+    variance = outcomes.reduce((acc, [p, val]) => acc + p * (val - expectedValue) ** 2, 0.0);
+    stdDev = Math.sqrt(Math.max(0.0, variance));
+    let minPositiveVal = Number.POSITIVE_INFINITY;
+    for (const [p, val] of outcomes) {
+      if (p > 0.0 && val < minPositiveVal) {
+        minPositiveVal = val;
+      }
+    }
+    disbelievedFloorValue = Number.isFinite(minPositiveVal) ? minPositiveVal : 0.0;
+    cvarTail10Pct = discreteCvarTail(outcomes, 0.1);
+  }
+
+  const breakEvenVersatilityFactor =
+    expectedMult > 0.0 ? 1.0 / expectedMult : Number.POSITIVE_INFINITY;
+
+  return {
+    spellKey: spec.key,
+    spellName: spec.name,
+    baseSpellLevel: spec.spellLevel,
+    maxMimickedLevel: spec.maxMimickedLevel,
+    mimickedSpellLevel: input.mimickedSpellLevel ?? null,
+    effectiveSlotLevel: slotLvl,
+    requiresRodOrReducerAbove9th: slotLvl > 9,
+    legal,
+    blockedReason,
+    solidShadows,
+    baseReality: spec.baseReality,
+    effectiveReality: r,
+    dc,
+    targetWillMod: input.targetWillMod,
+    pDisbelieve,
+    baseValue: v,
+    secondarySaveFailProb: pSecFail,
+    secondaryPartialMult: secPart,
+    expectedMultiplier: expectedMult,
+    expectedValue,
+    variance,
+    stdDev,
+    disbelievedFloorValue,
+    cvarTail10Pct,
+    breakEvenVersatilityFactor,
+    outcomes,
+    originalBookVerified: false,
+  };
+}
+
+export interface ShadowToolboxInput extends ShadowCastInput {
+  readonly kTools?: number;
+  readonly pSingle?: number;
+  readonly perToolProbs?: readonly number[];
+}
+
+export interface ShadowToolboxResult {
+  readonly spellKey: ShadowSpellKey;
+  readonly solidShadows: boolean;
+  readonly kTools: number;
+  readonly pSingleReference: number;
+  readonly pApplicableToolbox: number;
+  readonly expectedMultiplier: number;
+  readonly shadowPerCastEv: number;
+  readonly toolboxExpectedValue: number;
+  readonly singleRealSpellEv: number;
+  readonly versatilityNetLift: number;
+  readonly toolboxVsSingleRatio: number;
+  readonly breakEvenVersatilityFactor: number;
+  readonly breakEvenPApplicable: number;
+  readonly breakEvenKTools: number | null;
+  readonly originalBookVerified: false;
+}
+
+/**
+ * Exact port of `pf1e-algebraic-engine/engine/shadow_magic.py::toolbox_expected_value`.
+ */
+export function evaluateShadowToolbox(input: ShadowToolboxInput): ShadowToolboxResult {
+  const castRes = evaluateShadowCast(input);
+  const v = input.baseValue ?? 1.0;
+
+  let probs: number[];
+  let kEff: number;
+  let pSingleRef: number;
+
+  if (input.perToolProbs !== undefined) {
+    probs = input.perToolProbs.map((p) => clampNumber(p, 0.0, 1.0));
+    kEff = probs.length;
+    pSingleRef = probs.length > 0 ? Math.max(...probs) : 0.0;
+  } else {
+    const kTools = input.kTools ?? 6;
+    if (kTools < 1) {
+      throw new Error(`kTools must be >= 1, got ${kTools}`);
+    }
+    const pS = clampNumber(input.pSingle ?? 0.12, 0.0, 1.0);
+    probs = Array.from({ length: kTools }, () => pS);
+    kEff = kTools;
+    pSingleRef = pS;
+  }
+
+  let pNone = 1.0;
+  for (const p of probs) {
+    pNone *= 1.0 - p;
+  }
+  const pApplicableToolbox = 1.0 - pNone;
+
+  const shadowToolboxEv = pApplicableToolbox * castRes.expectedValue;
+  const singleRealSpellEv = pSingleRef * v;
+  const versatilityLift = shadowToolboxEv - singleRealSpellEv;
+  const versatilityRatio =
+    singleRealSpellEv > 0.0 ? shadowToolboxEv / singleRealSpellEv : Number.POSITIVE_INFINITY;
+
+  const expMult = castRes.expectedMultiplier;
+  const breakEvenPApplicable =
+    expMult > 0.0 ? pSingleRef / expMult : Number.POSITIVE_INFINITY;
+
+  let breakEvenK: number | null;
+  if (pSingleRef > 0.0 && pSingleRef < 1.0 && breakEvenPApplicable < 1.0) {
+    if (breakEvenPApplicable <= pSingleRef) {
+      breakEvenK = 1;
+    } else {
+      breakEvenK = Math.ceil(
+        Math.log(1.0 - breakEvenPApplicable) / Math.log(1.0 - pSingleRef),
+      );
+    }
+  } else if (breakEvenPApplicable >= 1.0) {
+    breakEvenK = null;
+  } else {
+    breakEvenK = 1;
+  }
+
+  return {
+    spellKey: input.spellKey,
+    solidShadows: Boolean(input.solidShadows),
+    kTools: kEff,
+    pSingleReference: pSingleRef,
+    pApplicableToolbox,
+    expectedMultiplier: expMult,
+    shadowPerCastEv: castRes.expectedValue,
+    toolboxExpectedValue: shadowToolboxEv,
+    singleRealSpellEv,
+    versatilityNetLift: versatilityLift,
+    toolboxVsSingleRatio: versatilityRatio,
+    breakEvenVersatilityFactor: castRes.breakEvenVersatilityFactor,
+    breakEvenPApplicable,
+    breakEvenKTools: breakEvenK,
+    originalBookVerified: false,
+  };
+}
+
+/**
+ * OO facade over the pure PF1e Shadow Magic disbelief & expected reality engine.
+ */
+export class ShadowDisbeliefResolver {
+  static readonly SPELLS = SHADOW_SPELLS;
+  static getSpell = getShadowSpell;
+  static computeDC = computeShadowDC;
+  static effectiveReality = effectiveRealityFraction;
+  static effectiveSlotLevel = effectiveShadowSlotLevel;
+  static disbeliefProbability = disbeliefProbability;
+  static evaluateCast = evaluateShadowCast;
+  static evaluateToolbox = evaluateShadowToolbox;
+
+  evaluateCast(input: ShadowCastInput): ShadowCastResult {
+    return evaluateShadowCast(input);
+  }
+
+  evaluateToolbox(input: ShadowToolboxInput): ShadowToolboxResult {
+    return evaluateShadowToolbox(input);
+  }
+}
