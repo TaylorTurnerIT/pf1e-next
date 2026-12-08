@@ -33,3 +33,7 @@ foundryconfig.json
 
 # Potential other package managers
 bun.lock
+
+# PF1e-Next local private campaign assets (never redistribute)
+local_assets/
+private_campaigns/
