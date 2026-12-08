@@ -1,0 +1,827 @@
+/**
+ * PF1e-Next Pure-TypeScript Compiled Rule Index (`module/rules/compiled-index.ts`).
+ *
+ * Loads, indexes, and serves O(1) lookups over the deterministically compiled
+ * `packs/next-overrides/*.json` Rule Element overlays produced by
+ * `tools/compile_pf1_next_packs.py`.
+ *
+ * Design invariants:
+ * - Zero Foundry VTT globals, zero DOM dependencies, zero Node-only top-level imports.
+ * - Supports direct JSON bundle injection (Vitest / unit tests), custom sync/async
+ *   loaders, and browser/Foundry asset loading via `fetch`.
+ * - Bridges directly into `PrerequisiteDAG` (`toFeatDefinition`) and the 14
+ *   PF1e-Next Rule Element schemas for Phase 3 Character Builder, Spellbook,
+ *   and Actor preparation.
+ *
+ * Provenance: `original_book_verified: false`.
+ */
+
+import {
+  DEFAULT_PROVENANCE,
+  type ArchetypeReplaceRule,
+  type ChoiceSetRule,
+  type PF1RuleElementSource,
+  type RulesetScope,
+  type RulesetVariant,
+  type SpellEffectLinkRule,
+} from "../engine/types";
+import {
+  normalizeClassTag,
+  normalizeFeatId,
+  type FeatDefinition,
+  type PrerequisiteClause,
+} from "../engine/prerequisite-dag";
+
+/* -------------------------------------------------------------------------- */
+/*  Compiled Pack Filenames & JSON Contracts                                  */
+/* -------------------------------------------------------------------------- */
+
+export const COMPILED_PACK_FILENAMES = Object.freeze({
+  featsPrereqs: "compiled_feats_prereqs.json",
+  spellEffectLinks: "compiled_spell_effect_links.json",
+  itemRules: "compiled_item_rules.json",
+  traitRules: "compiled_trait_rules.json",
+  archetypeRules: "compiled_archetype_rules.json",
+  eitrOverrides: "eitr_2021_overrides.json",
+  manifest: "manifest.json",
+} as const);
+
+export type CompiledPackKey = keyof typeof COMPILED_PACK_FILENAMES;
+export type CompiledPackFilename = (typeof COMPILED_PACK_FILENAMES)[CompiledPackKey];
+
+export type CompiledEitrStatus =
+  | "retained"
+  | "removed"
+  | "consolidated"
+  | "altered"
+  | "new";
+
+export interface CompiledFeatPrereqNode {
+  readonly featId: string;
+  readonly name: string;
+  readonly types: readonly string[];
+  readonly prerequisites: readonly PrerequisiteClause[];
+  readonly eitrPrerequisites?: readonly PrerequisiteClause[];
+  readonly eitrStatus: CompiledEitrStatus;
+  readonly eitrWeaponGroupUpgrade?: boolean;
+  readonly firstLevelOnly?: boolean;
+  readonly casterLevelMin?: number;
+  readonly rulesetScope?: RulesetScope;
+  readonly uuid?: string;
+  readonly sourceBook?: string;
+}
+
+export interface CompiledFeatsPrereqsPack {
+  readonly schemaVersion: string;
+  readonly original_book_verified: false;
+  readonly excludesAlchemistExtractsForSpellCastingPrereqs?: boolean;
+  readonly base1ppCount: number;
+  readonly eitrNewCount: number;
+  readonly totalCount: number;
+  readonly shapeCounts?: Readonly<Record<string, number>>;
+  readonly feats: readonly CompiledFeatPrereqNode[];
+}
+
+export interface CompiledSpellEffectLinkEntry {
+  readonly spellId: string;
+  readonly name: string;
+  readonly uuid: string;
+  readonly school: string;
+  readonly level: number;
+  readonly linkKind: string;
+  readonly effectLink: SpellEffectLinkRule;
+}
+
+export interface CompiledSpellEffectLinksPack {
+  readonly schemaVersion: string;
+  readonly original_book_verified: false;
+  readonly totalCoreSpells: number;
+  readonly applicableSpells: number;
+  readonly compiledCount: number;
+  readonly applicableCoveragePct: number;
+  readonly allCoreSpellsCoveragePct: number;
+  readonly spells: readonly CompiledSpellEffectLinkEntry[];
+}
+
+export interface CompiledItemRuleEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly uuid: string;
+  readonly pack: string;
+  readonly kind: "item" | "feat" | "buff";
+  readonly wasProseOnly: boolean;
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface CompiledItemRulesPack {
+  readonly schemaVersion: string;
+  readonly original_book_verified: false;
+  readonly totalDocsAudited: number;
+  readonly compiledCount: number;
+  readonly primaryProseOnlyAutomationPct: number;
+  readonly overallAutomationPct: number;
+  readonly items: readonly CompiledItemRuleEntry[];
+}
+
+export interface CompiledTraitRuleEntry {
+  readonly traitId: string;
+  readonly name: string;
+  readonly uuid?: string;
+  readonly category: string;
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface CompiledRacialTraitRuleEntry {
+  readonly traitId: string;
+  readonly name: string;
+  readonly uuid?: string;
+  readonly race: string;
+  readonly raceSlug: string;
+  readonly isAlternate: boolean;
+  readonly replacesTraits: readonly string[];
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface CompiledTraitRulesPack {
+  readonly schemaVersion: string;
+  readonly original_book_verified: false;
+  readonly compiledTraitsCount: number;
+  readonly compiledRacialTraitsCount: number;
+  readonly traits: readonly CompiledTraitRuleEntry[];
+  readonly racialTraits: readonly CompiledRacialTraitRuleEntry[];
+}
+
+export interface CompiledArchetypeEntry {
+  readonly archetypeId: string;
+  readonly name: string;
+  readonly baseClass: string;
+  readonly baseClassTag: string;
+  readonly sourceBook: string;
+  readonly stackingNotes: string;
+  readonly mutuallyExclusiveWith?: readonly string[];
+  readonly unchainedMonkCompatible?: boolean;
+  readonly rule: ArchetypeReplaceRule;
+}
+
+export interface CompiledArchetypeRulesPack {
+  readonly schemaVersion: string;
+  readonly original_book_verified: false;
+  readonly totalCount: number;
+  readonly archetypes: readonly CompiledArchetypeEntry[];
+}
+
+export interface CompiledEitrUniversalOption {
+  readonly optionId: string;
+  readonly name: string;
+  readonly minBab: number;
+  readonly replaces1ppFeats: readonly string[];
+  readonly rules: readonly PF1RuleElementSource[];
+}
+
+export interface CompiledEitrWeaponGroupUpgrade {
+  readonly featId: string;
+  readonly name: string;
+  readonly groupConstraint: string;
+  readonly choiceSetRule: ChoiceSetRule;
+}
+
+export interface CompiledEitrRemovedFeat {
+  readonly featId: string;
+  readonly name: string;
+  readonly replacedBy: string;
+  readonly satisfiesDownstreamPrereqs: readonly string[];
+}
+
+export interface CompiledEitrMergedOrNewFeat {
+  readonly featId: string;
+  readonly name: string;
+  readonly status: string;
+  readonly absorbs1ppFeats: readonly string[];
+  readonly prerequisites: readonly PrerequisiteClause[];
+  readonly summary: string;
+}
+
+export interface CompiledEitrAlteredFeat {
+  readonly featId: string;
+  readonly name: string;
+  readonly afterPrerequisites: readonly PrerequisiteClause[];
+  readonly effectNote: string;
+}
+
+export interface CompiledEitrAddedApgFeat {
+  readonly featId: string;
+  readonly name: string;
+  readonly note: string;
+}
+
+export interface CompiledEitrClassOverride {
+  readonly classId: string;
+  readonly overrideKind: string;
+  readonly replacedOrCompensatedFeature: string;
+  readonly replacement: string;
+}
+
+export interface CompiledEitrOverridesManifest {
+  readonly schemaVersion: string;
+  readonly rulesetId: "elephant_in_the_room_2021";
+  readonly sourceTitle: string;
+  readonly printingEdition: string;
+  readonly original_book_verified: false;
+  readonly totalFeatsCovered: number;
+  readonly catalogScope: {
+    readonly totalFeatsInPdf: number;
+    readonly chapter1FeatsCount: number;
+    readonly appendixVMonsterFeatsCount: number;
+  };
+  readonly universalCombatOptions: readonly CompiledEitrUniversalOption[];
+  readonly weaponGroupUpgrades: readonly CompiledEitrWeaponGroupUpgrade[];
+  readonly removedFeats: readonly CompiledEitrRemovedFeat[];
+  readonly consolidatedFeatAliases: Readonly<Record<string, readonly string[]>>;
+  readonly mergedAndNewFeats: readonly CompiledEitrMergedOrNewFeat[];
+  readonly alteredFeats: readonly CompiledEitrAlteredFeat[];
+  readonly addedApgFeats: readonly CompiledEitrAddedApgFeat[];
+  readonly classOverrides: readonly CompiledEitrClassOverride[];
+}
+
+export interface CompiledOverridesManifest {
+  readonly schemaVersion: string;
+  readonly compiler: string;
+  readonly irVersion: string;
+  readonly irTotalRecords: number;
+  readonly original_book_verified: false;
+  readonly counts: Readonly<Record<string, number>>;
+  readonly files: Readonly<Record<string, { readonly bytes: number }>>;
+}
+
+export interface CompiledRuleIndexBundle {
+  readonly featsPrereqs?: CompiledFeatsPrereqsPack;
+  readonly spellEffectLinks?: CompiledSpellEffectLinksPack;
+  readonly itemRules?: CompiledItemRulesPack;
+  readonly traitRules?: CompiledTraitRulesPack;
+  readonly archetypeRules?: CompiledArchetypeRulesPack;
+  readonly eitrOverrides?: CompiledEitrOverridesManifest;
+  readonly manifest?: CompiledOverridesManifest;
+}
+
+export interface CompiledFeatFilter {
+  readonly rulesetVariant?: RulesetVariant;
+  readonly featType?: string;
+  readonly eitrStatus?: CompiledEitrStatus;
+}
+
+export interface CompiledRuleIndexStats {
+  readonly featPrereqCount: number;
+  readonly spellEffectLinkCount: number;
+  readonly itemRuleEntryCount: number;
+  readonly traitEntryCount: number;
+  readonly racialTraitEntryCount: number;
+  readonly archetypeCount: number;
+  readonly eitrFeatsCovered: number;
+  readonly original_book_verified: false;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Normalization Helpers                                                     */
+/* -------------------------------------------------------------------------- */
+
+const UNCHAINED_TO_BASE_CLASS: Readonly<Record<string, string>> = Object.freeze({
+  unchained_barbarian: "barbarian",
+  unchained_monk: "monk",
+  unchained_rogue: "rogue",
+  unchained_summoner: "summoner",
+});
+
+function normalizeLookupName(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function normalizeSpellId(raw: string): string {
+  const lower = raw.trim().toLowerCase();
+  const stripped = lower.startsWith("spell:") ? lower.slice(6) : lower;
+  const snake = stripped.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  return `spell:${snake}`;
+}
+
+function normalizeEntityId(raw: string): string {
+  return raw.trim().toLowerCase();
+}
+
+function normalizeUuidKey(raw: string): string {
+  const trimmed = raw.trim();
+  // Transparently accept legacy Compendium.pf1.<pack>.* lookups by mapping to pf1-next
+  if (trimmed.startsWith("Compendium.pf1.")) {
+    return `Compendium.pf1-next.${trimmed.slice("Compendium.pf1.".length)}`;
+  }
+  return trimmed;
+}
+
+/**
+ * Convert a compiled feat prerequisite node directly into a `FeatDefinition`
+ * consumable by `checkFeatPrerequisites()` in `module/engine/prerequisite-dag.ts`.
+ */
+export function toFeatDefinition(node: CompiledFeatPrereqNode): FeatDefinition {
+  return {
+    id: node.featId,
+    name: node.name,
+    prerequisites: node.prerequisites,
+    ...(node.eitrPrerequisites !== undefined
+      ? { eitrPrerequisites: node.eitrPrerequisites }
+      : {}),
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  O(1) CompiledRuleIndex                                                    */
+/* -------------------------------------------------------------------------- */
+
+export class CompiledRuleIndex {
+  readonly original_book_verified = DEFAULT_PROVENANCE.original_book_verified;
+
+  private readonly manifest?: CompiledOverridesManifest;
+  private readonly eitrOverrides?: CompiledEitrOverridesManifest;
+
+  private readonly allFeats: readonly CompiledFeatPrereqNode[];
+  private readonly featById = new Map<string, CompiledFeatPrereqNode>();
+  private readonly featByNormName = new Map<string, CompiledFeatPrereqNode>();
+  private readonly featByUuid = new Map<string, CompiledFeatPrereqNode>();
+
+  private readonly allSpells: readonly CompiledSpellEffectLinkEntry[];
+  private readonly spellById = new Map<string, CompiledSpellEffectLinkEntry>();
+  private readonly spellByNormName = new Map<string, CompiledSpellEffectLinkEntry>();
+  private readonly spellByUuid = new Map<string, CompiledSpellEffectLinkEntry>();
+
+  private readonly allItems: readonly CompiledItemRuleEntry[];
+  private readonly itemByUuid = new Map<string, CompiledItemRuleEntry>();
+  private readonly itemById = new Map<string, CompiledItemRuleEntry>();
+  private readonly itemByNormName = new Map<string, CompiledItemRuleEntry>();
+
+  private readonly allTraits: readonly CompiledTraitRuleEntry[];
+  private readonly allRacialTraits: readonly CompiledRacialTraitRuleEntry[];
+  private readonly traitById = new Map<string, CompiledTraitRuleEntry | CompiledRacialTraitRuleEntry>();
+  private readonly traitByUuid = new Map<string, CompiledTraitRuleEntry | CompiledRacialTraitRuleEntry>();
+  private readonly traitByNormName = new Map<string, CompiledTraitRuleEntry | CompiledRacialTraitRuleEntry>();
+  private readonly racialTraitsByRace = new Map<string, CompiledRacialTraitRuleEntry[]>();
+
+  private readonly allArchetypes: readonly CompiledArchetypeEntry[];
+  private readonly archetypeById = new Map<string, CompiledArchetypeEntry>();
+  private readonly archetypeByNormName = new Map<string, CompiledArchetypeEntry>();
+  private readonly archetypesByClass = new Map<string, CompiledArchetypeEntry[]>();
+
+  private readonly eitrRemovedSet = new Set<string>();
+  private readonly eitrWeaponGroupByFeatId = new Map<string, CompiledEitrWeaponGroupUpgrade>();
+
+  constructor(bundle: CompiledRuleIndexBundle = {}) {
+    this.manifest = bundle.manifest;
+    this.eitrOverrides = bundle.eitrOverrides;
+
+    // 1. Index Feat Prerequisites DAG
+    this.allFeats = bundle.featsPrereqs?.feats ?? [];
+    for (let i = 0; i < this.allFeats.length; i += 1) {
+      const f = this.allFeats[i]!;
+      this.featById.set(normalizeFeatId(f.featId), f);
+      const nn = normalizeLookupName(f.name);
+      if (nn && !this.featByNormName.has(nn)) {
+        this.featByNormName.set(nn, f);
+      }
+      if (f.uuid) {
+        this.featByUuid.set(f.uuid, f);
+      }
+    }
+
+    // 2. Index SpellEffectLinks
+    this.allSpells = bundle.spellEffectLinks?.spells ?? [];
+    for (let i = 0; i < this.allSpells.length; i += 1) {
+      const sp = this.allSpells[i]!;
+      this.spellById.set(normalizeSpellId(sp.spellId), sp);
+      const nn = normalizeLookupName(sp.name);
+      if (nn && !this.spellByNormName.has(nn)) {
+        this.spellByNormName.set(nn, sp);
+      }
+      if (sp.uuid) {
+        this.spellByUuid.set(sp.uuid, sp);
+      }
+    }
+
+    // 3. Index Item / Feat / Buff Rule Elements (preferring pf1-next core pack entries on name/id collision)
+    this.allItems = bundle.itemRules?.items ?? [];
+    for (let i = 0; i < this.allItems.length; i += 1) {
+      const it = this.allItems[i]!;
+      this.itemByUuid.set(it.uuid, it);
+
+      const idKey = normalizeEntityId(it.id);
+      const existingById = this.itemById.get(idKey);
+      const isCore = it.pack.startsWith("pf1-core/");
+      if (!existingById || (isCore && !existingById.pack.startsWith("pf1-core/"))) {
+        this.itemById.set(idKey, it);
+      }
+
+      const nn = normalizeLookupName(it.name);
+      const existingByName = this.itemByNormName.get(nn);
+      if (nn && (!existingByName || (isCore && !existingByName.pack.startsWith("pf1-core/")))) {
+        this.itemByNormName.set(nn, it);
+      }
+    }
+
+    // 4. Index Traits & Alternate Racial Traits
+    this.allTraits = bundle.traitRules?.traits ?? [];
+    for (let i = 0; i < this.allTraits.length; i += 1) {
+      const tr = this.allTraits[i]!;
+      this.traitById.set(normalizeEntityId(tr.traitId), tr);
+      if (tr.uuid) {
+        this.traitByUuid.set(tr.uuid, tr);
+      }
+      const nn = normalizeLookupName(tr.name);
+      if (nn && !this.traitByNormName.has(nn)) {
+        this.traitByNormName.set(nn, tr);
+      }
+    }
+
+    this.allRacialTraits = bundle.traitRules?.racialTraits ?? [];
+    for (let i = 0; i < this.allRacialTraits.length; i += 1) {
+      const rt = this.allRacialTraits[i]!;
+      this.traitById.set(normalizeEntityId(rt.traitId), rt);
+      if (rt.uuid) {
+        this.traitByUuid.set(rt.uuid, rt);
+      }
+      const nn = normalizeLookupName(rt.name);
+      if (nn && !this.traitByNormName.has(nn)) {
+        this.traitByNormName.set(nn, rt);
+      }
+      const rSlug = rt.raceSlug ? normalizeClassTag(rt.raceSlug) : normalizeClassTag(rt.race);
+      if (rSlug) {
+        let list = this.racialTraitsByRace.get(rSlug);
+        if (!list) {
+          list = [];
+          this.racialTraitsByRace.set(rSlug, list);
+        }
+        list.push(rt);
+      }
+    }
+
+    // 5. Index Archetypes
+    this.allArchetypes = bundle.archetypeRules?.archetypes ?? [];
+    for (let i = 0; i < this.allArchetypes.length; i += 1) {
+      const arch = this.allArchetypes[i]!;
+      this.archetypeById.set(normalizeEntityId(arch.archetypeId), arch);
+      const nn = normalizeLookupName(arch.name);
+      if (nn && !this.archetypeByNormName.has(nn)) {
+        this.archetypeByNormName.set(nn, arch);
+      }
+      const clsTag = normalizeClassTag(arch.baseClassTag);
+      let list = this.archetypesByClass.get(clsTag);
+      if (!list) {
+        list = [];
+        this.archetypesByClass.set(clsTag, list);
+      }
+      list.push(arch);
+    }
+
+    // 6. Index EitR 2021 Overrides
+    if (this.eitrOverrides) {
+      for (const rem of this.eitrOverrides.removedFeats) {
+        this.eitrRemovedSet.add(normalizeFeatId(rem.featId));
+      }
+      for (const wg of this.eitrOverrides.weaponGroupUpgrades) {
+        this.eitrWeaponGroupByFeatId.set(normalizeFeatId(wg.featId), wg);
+      }
+    }
+  }
+
+  getManifest(): CompiledOverridesManifest | undefined {
+    return this.manifest;
+  }
+
+  getStats(): CompiledRuleIndexStats {
+    return {
+      featPrereqCount: this.allFeats.length,
+      spellEffectLinkCount: this.allSpells.length,
+      itemRuleEntryCount: this.allItems.length,
+      traitEntryCount: this.allTraits.length,
+      racialTraitEntryCount: this.allRacialTraits.length,
+      archetypeCount: this.allArchetypes.length,
+      eitrFeatsCovered: this.eitrOverrides?.totalFeatsCovered ?? 0,
+      original_book_verified: false,
+    };
+  }
+
+  getCompiledFeatPrereq(idOrNameOrUuid: string): CompiledFeatPrereqNode | undefined {
+    if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
+    const raw = idOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.featByUuid.get(normalizeUuidKey(raw));
+    }
+    const byId = this.featById.get(normalizeFeatId(raw));
+    if (byId) return byId;
+    return this.featByNormName.get(normalizeLookupName(raw));
+  }
+
+  getAllCompiledFeatPrereqs(filter?: CompiledFeatFilter): readonly CompiledFeatPrereqNode[] {
+    if (!filter) return this.allFeats;
+    const typeLower = filter.featType?.trim().toLowerCase();
+    return this.allFeats.filter((feat) => {
+      if (filter.rulesetVariant === "paizo_1pp" && feat.rulesetScope === "eitr_2021") {
+        return false;
+      }
+      if (filter.rulesetVariant === "eitr_2021" && feat.eitrStatus === "removed") {
+        return false;
+      }
+      if (filter.eitrStatus !== undefined && feat.eitrStatus !== filter.eitrStatus) {
+        return false;
+      }
+      if (typeLower && !feat.types.some((t) => t.toLowerCase() === typeLower)) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  getCompiledSpellEffectLink(idOrNameOrUuid: string): CompiledSpellEffectLinkEntry | undefined {
+    if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
+    const raw = idOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.spellByUuid.get(normalizeUuidKey(raw));
+    }
+    const byId = this.spellById.get(normalizeSpellId(raw));
+    if (byId) return byId;
+    return this.spellByNormName.get(normalizeLookupName(raw));
+  }
+
+  getAllCompiledSpellEffectLinks(): readonly CompiledSpellEffectLinkEntry[] {
+    return this.allSpells;
+  }
+
+  getCompiledArchetypesForClass(baseClassTag: string): readonly CompiledArchetypeEntry[] {
+    if (!baseClassTag || !baseClassTag.trim()) return [];
+    const norm = normalizeClassTag(baseClassTag);
+    const direct = this.archetypesByClass.get(norm);
+    if (direct && direct.length > 0) return direct;
+
+    // Official Unchained-to-base archetype lookup (filtering Monk archetypes by unchainedMonkCompatible)
+    const baseEq = UNCHAINED_TO_BASE_CLASS[norm];
+    if (!baseEq) return [];
+    const baseList = this.archetypesByClass.get(baseEq) ?? [];
+    if (norm === "unchained_monk") {
+      return baseList.filter((a) => a.unchainedMonkCompatible === true);
+    }
+    return baseList;
+  }
+
+  getCompiledArchetype(idOrName: string): CompiledArchetypeEntry | undefined {
+    if (!idOrName || !idOrName.trim()) return undefined;
+    const byId = this.archetypeById.get(normalizeEntityId(idOrName));
+    if (byId) return byId;
+    return this.archetypeByNormName.get(normalizeLookupName(idOrName));
+  }
+
+  getAllCompiledArchetypes(): readonly CompiledArchetypeEntry[] {
+    return this.allArchetypes;
+  }
+
+  getCompiledItemEntry(idOrNameOrUuid: string): CompiledItemRuleEntry | undefined {
+    if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
+    const raw = idOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.itemByUuid.get(normalizeUuidKey(raw));
+    }
+    const byId = this.itemById.get(normalizeEntityId(raw));
+    if (byId) return byId;
+    return this.itemByNormName.get(normalizeLookupName(raw));
+  }
+
+  getCompiledItemRules(idOrNameOrUuid: string): readonly PF1RuleElementSource[] {
+    return this.getCompiledItemEntry(idOrNameOrUuid)?.rules ?? [];
+  }
+
+  getAllCompiledItemEntries(): readonly CompiledItemRuleEntry[] {
+    return this.allItems;
+  }
+
+  getCompiledTraitEntry(
+    idOrNameOrUuid: string,
+  ): CompiledTraitRuleEntry | CompiledRacialTraitRuleEntry | undefined {
+    if (!idOrNameOrUuid || !idOrNameOrUuid.trim()) return undefined;
+    const raw = idOrNameOrUuid.trim();
+    if (raw.startsWith("Compendium.")) {
+      return this.traitByUuid.get(normalizeUuidKey(raw));
+    }
+    const byId = this.traitById.get(normalizeEntityId(raw));
+    if (byId) return byId;
+    return this.traitByNormName.get(normalizeLookupName(raw));
+  }
+
+  getCompiledTraitRules(idOrNameOrUuid: string): readonly PF1RuleElementSource[] {
+    return this.getCompiledTraitEntry(idOrNameOrUuid)?.rules ?? [];
+  }
+
+  getCompiledRacialTraitsForRace(raceSlug: string): readonly CompiledRacialTraitRuleEntry[] {
+    if (!raceSlug || !raceSlug.trim()) return [];
+    return this.racialTraitsByRace.get(normalizeClassTag(raceSlug)) ?? [];
+  }
+
+  getAllCompiledTraits(): readonly CompiledTraitRuleEntry[] {
+    return this.allTraits;
+  }
+
+  getAllCompiledRacialTraits(): readonly CompiledRacialTraitRuleEntry[] {
+    return this.allRacialTraits;
+  }
+
+  getEitrOverrides(): CompiledEitrOverridesManifest | undefined {
+    return this.eitrOverrides;
+  }
+
+  isEitrRemovedFeat(featId: string): boolean {
+    return this.eitrRemovedSet.has(normalizeFeatId(featId));
+  }
+
+  getEitrWeaponGroupUpgrade(featId: string): CompiledEitrWeaponGroupUpgrade | undefined {
+    return this.eitrWeaponGroupByFeatId.get(normalizeFeatId(featId));
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Factory, Asset Loaders & Default Singleton Accessors                      */
+/* -------------------------------------------------------------------------- */
+
+export function createCompiledRuleIndex(bundle: CompiledRuleIndexBundle): CompiledRuleIndex {
+  return new CompiledRuleIndex(bundle);
+}
+
+/**
+ * Load all compiled rule packs using any custom synchronous or asynchronous JSON loader
+ * (e.g., `fs.readFileSync` in headless Node/Vitest or custom asset cache in Foundry).
+ */
+export async function loadCompiledRuleIndex(
+  loader: (filename: CompiledPackFilename) => Promise<unknown> | unknown,
+): Promise<CompiledRuleIndex> {
+  const [
+    featsPrereqs,
+    spellEffectLinks,
+    itemRules,
+    traitRules,
+    archetypeRules,
+    eitrOverrides,
+    manifest,
+  ] = await Promise.all([
+    loader(COMPILED_PACK_FILENAMES.featsPrereqs),
+    loader(COMPILED_PACK_FILENAMES.spellEffectLinks),
+    loader(COMPILED_PACK_FILENAMES.itemRules),
+    loader(COMPILED_PACK_FILENAMES.traitRules),
+    loader(COMPILED_PACK_FILENAMES.archetypeRules),
+    loader(COMPILED_PACK_FILENAMES.eitrOverrides),
+    loader(COMPILED_PACK_FILENAMES.manifest),
+  ]);
+
+  return new CompiledRuleIndex({
+    featsPrereqs: featsPrereqs as CompiledFeatsPrereqsPack,
+    spellEffectLinks: spellEffectLinks as CompiledSpellEffectLinksPack,
+    itemRules: itemRules as CompiledItemRulesPack,
+    traitRules: traitRules as CompiledTraitRulesPack,
+    archetypeRules: archetypeRules as CompiledArchetypeRulesPack,
+    eitrOverrides: eitrOverrides as CompiledEitrOverridesManifest,
+    manifest: manifest as CompiledOverridesManifest,
+  });
+}
+
+export type FetchLike = (input: string) => Promise<{
+  readonly ok: boolean;
+  readonly status: number;
+  json(): Promise<unknown>;
+}>;
+
+/**
+ * Load all compiled rule packs over HTTP / Foundry VTT static assets
+ * (e.g. `loadCompiledRuleIndexFromBaseUrl("systems/pf1-next/packs/next-overrides")`).
+ * Zero Foundry globals required.
+ */
+export async function loadCompiledRuleIndexFromBaseUrl(
+  baseUrl = "systems/pf1-next/packs/next-overrides",
+  fetchImpl?: FetchLike,
+): Promise<CompiledRuleIndex> {
+  const fetcher: FetchLike | undefined = fetchImpl ?? (typeof globalThis.fetch === "function"
+    ? (url: string) => globalThis.fetch(url)
+    : undefined);
+  if (!fetcher) {
+    throw new Error("No fetch implementation available for loadCompiledRuleIndexFromBaseUrl");
+  }
+
+  const normalizedBase = baseUrl.replace(/\/+$/, "");
+  return loadCompiledRuleIndex(async (filename) => {
+    const url = `${normalizedBase}/${filename}`;
+    const res = await fetcher(url);
+    if (!res.ok) {
+      throw new Error(`Failed to fetch compiled rule pack "${url}" (HTTP ${res.status})`);
+    }
+    return res.json();
+  });
+}
+
+let defaultCompiledRuleIndex: CompiledRuleIndex = new CompiledRuleIndex();
+let defaultIndexInitialized = false;
+
+export function setDefaultCompiledRuleIndex(
+  indexOrBundle: CompiledRuleIndex | CompiledRuleIndexBundle,
+): CompiledRuleIndex {
+  defaultCompiledRuleIndex = indexOrBundle instanceof CompiledRuleIndex
+    ? indexOrBundle
+    : new CompiledRuleIndex(indexOrBundle);
+  defaultIndexInitialized = true;
+  return defaultCompiledRuleIndex;
+}
+
+export function getDefaultCompiledRuleIndex(): CompiledRuleIndex {
+  return defaultCompiledRuleIndex;
+}
+
+export function hasDefaultCompiledRuleIndex(): boolean {
+  return defaultIndexInitialized;
+}
+
+export function resetDefaultCompiledRuleIndex(): void {
+  defaultCompiledRuleIndex = new CompiledRuleIndex();
+  defaultIndexInitialized = false;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Top-Level Convenience Lookup APIs                                         */
+/* -------------------------------------------------------------------------- */
+
+export function getCompiledFeatPrereq(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledFeatPrereqNode | undefined {
+  return index.getCompiledFeatPrereq(idOrNameOrUuid);
+}
+
+export function getAllCompiledFeatPrereqs(
+  filter?: CompiledFeatFilter,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledFeatPrereqNode[] {
+  return index.getAllCompiledFeatPrereqs(filter);
+}
+
+export function getCompiledSpellEffectLink(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledSpellEffectLinkEntry | undefined {
+  return index.getCompiledSpellEffectLink(idOrNameOrUuid);
+}
+
+export function getCompiledArchetypesForClass(
+  baseClassTag: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledArchetypeEntry[] {
+  return index.getCompiledArchetypesForClass(baseClassTag);
+}
+
+export function getCompiledArchetype(
+  idOrName: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledArchetypeEntry | undefined {
+  return index.getCompiledArchetype(idOrName);
+}
+
+export function getCompiledItemRules(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly PF1RuleElementSource[] {
+  return index.getCompiledItemRules(idOrNameOrUuid);
+}
+
+export function getCompiledItemEntry(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledItemRuleEntry | undefined {
+  return index.getCompiledItemEntry(idOrNameOrUuid);
+}
+
+export function getCompiledTraitRules(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly PF1RuleElementSource[] {
+  return index.getCompiledTraitRules(idOrNameOrUuid);
+}
+
+export function getCompiledTraitEntry(
+  idOrNameOrUuid: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledTraitRuleEntry | CompiledRacialTraitRuleEntry | undefined {
+  return index.getCompiledTraitEntry(idOrNameOrUuid);
+}
+
+export function getCompiledRacialTraitsForRace(
+  raceSlug: string,
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): readonly CompiledRacialTraitRuleEntry[] {
+  return index.getCompiledRacialTraitsForRace(raceSlug);
+}
+
+export function getEitrOverrides(
+  index: CompiledRuleIndex = defaultCompiledRuleIndex,
+): CompiledEitrOverridesManifest | undefined {
+  return index.getEitrOverrides();
+}
