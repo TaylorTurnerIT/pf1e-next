@@ -1,4 +1,11 @@
 import { RollPF } from "@dice/roll.mjs";
+import {
+  DEFAULT_ACTOR_PREPARATION_PIPELINE,
+  resolveIncomingDamage,
+} from "@root/rules/index.ts";
+
+/* Modified by PF1e-Next (2026-12-07): wired non-breaking actor.pf1eNext 5-stage preparation hook,
+ * RE-006 pre-evaluated negative AC tracking, and server-side resolveDamageDefenses seam. */
 
 /**
  * Actor Document
@@ -182,6 +189,20 @@ export class ActorPF extends foundry.documents.Actor {
         writable: false,
         enumerable: false,
         configurable: true, // Needed to reset
+      },
+      // PF1e-Next 5-stage pipeline snapshot & roll/defense seam
+      pf1eNext: {
+        value: null,
+        writable: true,
+        enumerable: false,
+        configurable: true,
+      },
+      // Tracks AC changes that were already negative prior to applyChanges() (RE-006 guard)
+      _preEvaluatedNegativeAc: {
+        value: null,
+        writable: true,
+        enumerable: false,
+        configurable: true,
       },
     });
   }
@@ -1252,6 +1273,8 @@ export class ActorPF extends foundry.documents.Actor {
 
     this.itemFlags.boolean = Object.create(null);
     this.itemFlags.dictionary = Object.create(null);
+    this.pf1eNext = null;
+    this._preEvaluatedNegativeAc = null;
   }
 
   /**
@@ -1338,6 +1361,15 @@ export class ActorPF extends foundry.documents.Actor {
   prepareDerivedData() {
     super.prepareDerivedData();
 
+    // Snapshot any AC changes already evaluated negative prior to applyChanges() (RE-006 dedupe guard)
+    const preEvaluatedNegativeAc = new Set();
+    for (const ch of this.changes) {
+      if (ch.target === "ac" && ch.operator === "add" && typeof ch.value === "number" && ch.value < 0) {
+        preEvaluatedNegativeAc.add(ch.uniqueId);
+      }
+    }
+    this._preEvaluatedNegativeAc = preEvaluatedNegativeAc;
+
     pf1.utils.changes.applyChanges(this);
 
     const hookId = "pf1.actor.prepareDerivedData";
@@ -1352,6 +1384,233 @@ export class ActorPF extends foundry.documents.Actor {
     this.system._preparePostChanges?.();
 
     this._finalizeItems();
+    this._preparePf1eNext();
+  }
+
+  /**
+   * Prepare non-breaking PF1e-Next 5-stage acyclic rule-element pipeline state on `actor.pf1eNext`.
+   *
+   * @internal
+   * @category PF1e-Next
+   */
+  _preparePf1eNext() {
+    let rulesetVariant = "paizo_1pp";
+    try {
+      const configured = globalThis.game?.settings?.get?.("pf1", "rulesetVariant");
+      if (configured === "eitr_2021" || configured === "paizo_1pp") {
+        rulesetVariant = configured;
+      }
+    }
+    catch {
+      // Setting may not yet be registered during Phase 0 ramp
+    }
+
+    const baseAbilities = {};
+    const abilityDamage = {};
+    const abilityPenalty = {};
+    if (this.system?.abilities) {
+      for (const abl of ["str", "dex", "con", "int", "wis", "cha"]) {
+        const entry = this.system.abilities[abl];
+        if (!entry) continue;
+        baseAbilities[abl] = entry.total ?? entry.value ?? 10;
+        abilityDamage[abl] = entry.damage ?? 0;
+        abilityPenalty[abl] = entry.penalty ?? 0;
+      }
+    }
+
+    const classes = {};
+    if (this.classes) {
+      for (const [tag, clsItem] of Object.entries(this.classes)) {
+        const lvl = clsItem?.system?.level ?? 0;
+        if (lvl > 0) classes[tag] = lvl;
+      }
+    }
+
+    const items = [];
+    const equippedArmors = [];
+    if (this.items) {
+      for (const item of this.items) {
+        const sys = item.system ?? {};
+        const itemRules = Array.isArray(sys.rules) ? sys.rules : [];
+        const isEquipment = item.type === "equipment";
+        const isArmorOrShield = isEquipment && (sys.subType === "armor" || sys.subType === "shield");
+
+        if (isArmorOrShield && sys.equipped) {
+          equippedArmors.push({
+            id: item.id,
+            name: item.name,
+            kind: sys.subType === "shield" ? "shield" : "armor",
+            baseAC: sys.armor?.value || 0,
+            enhAC: sys.armor?.enh || 0,
+            maxDex: sys.armor?.dex ?? null,
+            isBroken: Boolean(sys.isBroken),
+            equipped: true,
+          });
+        }
+
+        if (itemRules.length > 0 || item.isPhysical) {
+          items.push({
+            id: item.id,
+            name: item.name,
+            tag: sys.tag || item.id,
+            type: item.type,
+            uuid: item.uuid,
+            enabled: item.isActive !== false,
+            rules: itemRules,
+            choices: item.flags?.pf1?.choices ?? {},
+            isPhysicalGear: Boolean(item.isPhysical),
+            isArmorOrShield,
+          });
+        }
+      }
+    }
+
+    const sizeKey = this.system?.traits?.size?.value ?? "med";
+    const stature = this.system?.traits?.stature === "long" ? "long" : "tall";
+    const saves = this.system?.attributes?.savingThrows;
+    const baseSaves = {
+      fort: saves?.fort?.base ?? 0,
+      ref: saves?.ref?.base ?? 0,
+      will: saves?.will?.base ?? 0,
+    };
+
+    const prepared = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
+      actorId: this.id ?? "actor",
+      rulesetVariant,
+      rules: [],
+      baseRollContext: { options: new Set(), values: new Map() },
+      items,
+      baseAbilities,
+      abilityDamage,
+      abilityPenalty,
+      baseSize: sizeKey,
+      stature,
+      level: this.system?.details?.level?.value ?? 1,
+      bab: this.system?.attributes?.bab?.total ?? 0,
+      baseSaves,
+      classes,
+      armorMaxDex: this.system?.attributes?.maxDexBonus ?? null,
+      equippedArmors,
+      loseDexToAC: Boolean(this.changeFlags?.has?.("loseDexToAC")),
+      conditions: this.statuses ? [...this.statuses] : [],
+      rollOptionToggles: this.flags?.pf1?.rollOptions ?? {},
+      storedChoices: this.flags?.pf1?.choices ?? {},
+    });
+
+    this.pf1eNext = Object.freeze({
+      pipeline: DEFAULT_ACTOR_PREPARATION_PIPELINE,
+      stage1: prepared.stage1,
+      stage2: prepared.stage2,
+      stage3: prepared.stage3,
+      stage4: prepared.stage4,
+      derived: prepared.stage4.derived,
+      diagnostics: prepared.stage4.derived.diagnostics,
+      evaluateRollContext: (domain, extraPredicates) =>
+        DEFAULT_ACTOR_PREPARATION_PIPELINE.evaluateRollContext(prepared.stage4, domain, extraPredicates),
+      resolveDamageDefenses: (instances, options) => this.resolveDamageDefenses(instances, options),
+    });
+
+    globalThis.Hooks?.callAll?.("pf1.actor.preparePf1eNext", this, this.pf1eNext);
+  }
+
+  /**
+   * Domain-layer PF1e RAW damage defense resolution seam (DR, ER, Hardness, Immunity, Vulnerability).
+   *
+   * Evaluates incoming typed damage instances against both PF1e-Next `ResistanceDR` rule elements
+   * and legacy `actor.system.traits` defenses without UI dialog coupling (RE-001, RE-002, RE-008).
+   *
+   * @category PF1e-Next
+   * @param {Array<object>} instances - Typed incoming damage instances.
+   * @returns {import("@root/rules/index.ts").ResolvedIncomingDamage}
+   */
+  resolveDamageDefenses(instances = []) {
+    const nextDefenses = this.pf1eNext?.stage4?.derived?.defenses;
+    const dr = nextDefenses ? [...nextDefenses.dr] : [];
+    const energyResistance = new Map(nextDefenses?.energyResistance);
+    let hardness = nextDefenses?.hardness ?? 0;
+    const damageImmunities = new Set(nextDefenses?.damageImmunities);
+    const conditionImmunities = new Set(nextDefenses?.conditionImmunities);
+    const vulnerabilities = new Set(nextDefenses?.vulnerabilities);
+
+    // Merge legacy actor.system.traits defenses if present
+    const traits = this.system?.traits;
+    if (traits) {
+      if (Array.isArray(traits.dr)) {
+        for (const entry of traits.dr) {
+          const amount = Number(entry?.amount ?? 0);
+          if (!(amount > 0)) continue;
+          const bypassTraits = Array.isArray(entry.types)
+            ? entry.types.map((t) => (typeof t === "string" ? t : t?.id)).filter(Boolean)
+            : [];
+          const bypassLogic = bypassTraits.length === 0
+            ? "none"
+            : (entry.operator === false || entry.logic === "and" ? "and" : "or");
+          dr.push({
+            value: amount,
+            bypassLogic,
+            bypassTraits,
+            poolMax: null,
+            sourceLabel: "Actor DR",
+          });
+        }
+      }
+      if (Array.isArray(traits.eres)) {
+        for (const entry of traits.eres) {
+          const amount = Number(entry?.amount ?? 0);
+          if (!(amount > 0)) continue;
+          const types = Array.isArray(entry.types) ? entry.types : [];
+          for (const t of types) {
+            const key = String(typeof t === "string" ? t : t?.id ?? "").toLowerCase();
+            if (!key) continue;
+            energyResistance.set(key, Math.max(energyResistance.get(key) ?? 0, amount));
+          }
+        }
+      }
+      const addTraitSet = (traitField, targetSet) => {
+        const iterable = traitField?.total ?? traitField?.standard ?? traitField;
+        if (!iterable || typeof iterable[Symbol.iterator] !== "function") return;
+        for (const v of iterable) {
+          if (typeof v === "string" && v.length > 0) targetSet.add(v.toLowerCase());
+        }
+      };
+      addTraitSet(traits.di, damageImmunities);
+      addTraitSet(traits.dv, vulnerabilities);
+      addTraitSet(traits.ci, conditionImmunities);
+      if (typeof traits.hardness === "number" && traits.hardness > hardness) {
+        hardness = traits.hardness;
+      }
+    }
+
+    const normalized = instances.map((inst) => {
+      const amount = Number(inst?.amount ?? inst?.value ?? 0);
+      const damageType = String(
+        inst?.damageType
+        ?? (inst?.types ? [...inst.types][0] : undefined)
+        ?? "untyped",
+      );
+      const traitsList = Array.isArray(inst?.traits)
+        ? inst.traits
+        : (inst?.materials ? [...inst.materials] : []);
+      return {
+        amount,
+        damageType,
+        traits: traitsList,
+        enhancementBonus: Number(inst?.enhancementBonus ?? 0),
+        ...(typeof inst?.isPhysical === "boolean" ? { isPhysical: inst.isPhysical } : {}),
+      };
+    });
+
+    return resolveIncomingDamage(
+      {
+        dr,
+        energyResistance,
+        hardness,
+        damageImmunities,
+        conditionImmunities,
+        vulnerabilities,
+      },
+      normalized,
+    );
   }
 
   /**
@@ -1908,6 +2167,25 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Re-establish value in case the hooks modified it
     value = options.value;
+
+    // PF1e-Next server-side damage defense seam (RE-001, RE-002, RE-008)
+    if (
+      value > 0
+      && options.resolveDefenses !== false
+      && !options._defensesResolved
+      && Array.isArray(options.damageInstances)
+      && options.damageInstances.length > 0
+    ) {
+      const breakdown = this.resolveDamageDefenses(options.damageInstances);
+      options.defenseBreakdown = breakdown;
+      options._defensesResolved = true;
+      options.value = breakdown.totalDamage;
+      value = breakdown.totalDamage;
+    }
+    else if (value > 0 && typeof options.amplification === "number" && options.amplification > 0) {
+      // Preserve vulnerability amplification passed from callers (RE-001)
+      value += Math.floor(options.amplification);
+    }
 
     const { asWounds, asNonlethal, critMult, dualHeal, reduction, ratio } = options;
     const isHealing = value < 0;

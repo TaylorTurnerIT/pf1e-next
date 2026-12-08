@@ -1,5 +1,8 @@
 import { CompactingMixin } from "@models/mixins/compacting-mixin.mjs";
 import { RollPF } from "@dice/roll.mjs";
+import { validateRuleElement } from "@root/rules/index.ts";
+
+/* Modified by PF1e-Next (2026-12-07): added validated optional `system.rules` array field. */
 
 /**
  * Base Item Model
@@ -87,6 +90,18 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       scriptCalls: new fields.TypedObjectField(new fields.EmbeddedDataField(pf1.models.components.ScriptCall), {
         required: false,
       }),
+      // PF1e-Next declarative Rule Elements (optional array, defaults to [])
+      rules: new fields.ArrayField(
+        new fields.ObjectField({
+          nullable: false,
+          validate: (value) => validateRuleElement(value).valid,
+          validationError: "must be a valid PF1e-Next Rule Element",
+        }),
+        {
+          ...optionalArray,
+          initial: () => [],
+        },
+      ),
 
       // Add changes tab schema if item supports it
       ...(changes && pf1.models.fields.factory.changes()),
@@ -468,6 +483,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
       }
     }
 
+    // Rule Elements (PF1e-Next)
+    if (!source.rules?.length) delete source.rules;
+
     // Sources
     if (source.sources?.length) {
       for (const s of source.sources) pf1.models.components.SourceModel.pruneData(s);
@@ -654,6 +672,9 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     }
     if ("scriptCalls" in this.schema.fields) {
       this.scriptCalls ??= {};
+    }
+    if ("rules" in this.schema.fields) {
+      this.rules ??= [];
     }
     if ("changes" in this.schema.fields) {
       this.changes ??= [];

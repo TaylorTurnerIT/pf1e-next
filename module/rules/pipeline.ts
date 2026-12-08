@@ -1,0 +1,1572 @@
+/**
+ * Deterministic 5-Stage Acyclic ActorPreparationPipeline for PF1e-Next.
+ *
+ * Stage 1 (Structural Assembly): enabled items, ChoiceSet, GrantItem, ArchetypeReplace, RollOption.
+ * Stage 2 (Polymorph, Size & Frozen Ability Mods): PolymorphForm, melded gear, size/reach, frozen ability mods.
+ * Stage 3 (Algebraic Modifier Resolution): FlatModifier stacking ledger, StatReplacement, ResistanceDR, CriticalSpec.
+ * Stage 4 (Derived Combat, Reach, CMD, Saves & Auras): AC/Touch/FF, Saves, CMD/FF-CMD, CMB, Init, Reach, Defenses, Auras.
+ * Stage 5 (Roll-Time Cloned-Context Predicates): Non-mutating cloned-ledger evaluation for situational/target predicates.
+ *
+ * Pure TypeScript — zero Foundry VTT globals.
+ */
+
+import {
+  ABILITY_KEYS,
+  SIZE_KEYS,
+  type AbilityKey,
+  type ActionTriggerRule,
+  type ArchetypeReplaceRule,
+  type AuraRule,
+  type ChoiceSetRule,
+  type CriticalSpecRule,
+  type DamageDiceRule,
+  type FlatModifierRule,
+  type GrantItemRule,
+  type MetamagicModifierRule,
+  type PF1RuleElementSource,
+  type PolymorphFormRule,
+  type ResistanceDRRule,
+  type RollContext,
+  type RollOptionRule,
+  type RulesetVariant,
+  type SaveKey,
+  type ShadowedModifierDiagnostic,
+  type SizeKey,
+  type SpellEffectLinkRule,
+  type StatReplacementRule,
+} from "../engine/types";
+import {
+  cloneRollContext,
+  evaluatePredicates,
+  matchesRulesetScope,
+  type FormulaRollData,
+} from "./formula";
+import {
+  RulesBonusLedger,
+  type StackingLedgerLike,
+  type StackingLedgerOptions,
+} from "./stacking";
+import {
+  evaluateActionTriggers,
+  type EvaluatedActionTrigger,
+  type TriggerWeaponInfo,
+} from "./elements/action-trigger";
+import {
+  evaluateArchetypeReplacements,
+  type ArchetypeConflict,
+  type ClassFeatureDescriptor,
+  type ResolvedClassFeature,
+} from "./elements/archetype-replace";
+import { evaluateAuras, type EvaluatedAura } from "./elements/aura";
+import { evaluateChoiceSet, type EvaluatedChoiceSet } from "./elements/choice-set";
+import { evaluateCriticalSpec, type EvaluatedCriticalSpec } from "./elements/critical-spec";
+import { evaluateDamageDice, type DamageDiceResolution } from "./elements/damage-dice";
+import {
+  evaluateFlatModifier,
+  isDeferredFlatModifier,
+} from "./elements/flat-modifier";
+import { evaluateGrantItem, type EvaluatedGrantedItem } from "./elements/grant-item";
+import {
+  evaluateMetamagicModifiers,
+  type EvaluatedMetamagicProfile,
+} from "./elements/metamagic-modifier";
+import {
+  evaluatePolymorphForms,
+  type PolymorphGearDescriptor,
+} from "./elements/polymorph-form";
+import {
+  evaluateResistanceDR,
+  type EvaluatedDefenses,
+} from "./elements/resistance-dr";
+import { evaluateRollOptions, type EvaluatedRollOption } from "./elements/roll-option";
+import {
+  evaluateSpellEffectLink,
+  type EvaluatedSpellEffectLink,
+} from "./elements/spell-effect-link";
+import {
+  evaluateStatReplacements,
+  type ResolvedStatReplacement,
+} from "./elements/stat-replacement";
+import type { PipelineStageNumber } from "./elements/base";
+
+export type PipelineStageId =
+  | "structural-assembly"
+  | "form-and-abilities"
+  | "algebraic-ledger"
+  | "derived-totals"
+  | "roll-time-predicates";
+
+export interface PipelineStageMetadata {
+  readonly stage: PipelineStageNumber;
+  readonly id: PipelineStageId;
+  readonly label: string;
+}
+
+export const PIPELINE_STAGES: readonly PipelineStageMetadata[] = Object.freeze([
+  { stage: 1, id: "structural-assembly", label: "Stage 1: Structural Assembly" },
+  { stage: 2, id: "form-and-abilities", label: "Stage 2: Form, Size & Ability Mods" },
+  { stage: 3, id: "algebraic-ledger", label: "Stage 3: Algebraic Stacking Ledger" },
+  { stage: 4, id: "derived-totals", label: "Stage 4: Derived Combat, Spell & Strike Totals" },
+  { stage: 5, id: "roll-time-predicates", label: "Stage 5: Roll-Time Predicate Evaluation" },
+]);
+
+export interface ActorEquipmentArmorInput {
+  readonly id: string;
+  readonly name: string;
+  readonly kind: "armor" | "shield";
+  readonly baseAC: number;
+  readonly enhAC: number;
+  readonly maxDex?: number | null;
+  readonly isBroken?: boolean;
+  readonly hasWildEnchant?: boolean;
+  readonly equipped?: boolean;
+}
+
+export interface ActorItemInput {
+  readonly id: string;
+  readonly name: string;
+  readonly tag?: string;
+  readonly type?: string;
+  readonly uuid?: string;
+  readonly enabled?: boolean;
+  readonly rules?: readonly PF1RuleElementSource[];
+  readonly choices?: Readonly<Record<string, string>>;
+  readonly isPhysicalGear?: boolean;
+  readonly isArmorOrShield?: boolean;
+  readonly isConstantMagicBonus?: boolean;
+  readonly hasWildEnchant?: boolean;
+  readonly isSizeSpell?: boolean;
+}
+
+export interface ActorPipelineInput {
+  readonly actorId: string;
+  readonly rulesetVariant: RulesetVariant;
+  readonly rules: readonly PF1RuleElementSource[];
+  readonly baseRollContext: RollContext;
+  readonly items?: readonly ActorItemInput[];
+  readonly baseAbilities?: Partial<Record<AbilityKey, number>>;
+  readonly abilityDamage?: Partial<Record<AbilityKey, number>>;
+  readonly abilityPenalty?: Partial<Record<AbilityKey, number>>;
+  readonly baseSize?: SizeKey;
+  readonly stature?: "tall" | "long";
+  readonly level?: number;
+  readonly bab?: number;
+  readonly baseSaves?: Partial<Record<SaveKey, number>>;
+  readonly classes?: Readonly<Record<string, number>>;
+  readonly baseClassFeatures?: readonly ClassFeatureDescriptor[];
+  readonly armorMaxDex?: number | null;
+  readonly equippedArmors?: readonly ActorEquipmentArmorInput[];
+  readonly loseDexToAC?: boolean;
+  readonly conditions?: readonly string[];
+  readonly rollOptionToggles?: Readonly<Record<string, boolean | string>>;
+  readonly storedChoices?: Readonly<Record<string, string>>;
+  readonly knownSkills?: readonly string[];
+}
+
+interface RuleEnvelope {
+  readonly rule: PF1RuleElementSource;
+  readonly itemId: string | null;
+  readonly itemTag: string | null;
+  readonly itemName: string | null;
+  readonly isSizeSpell: boolean;
+}
+
+export interface PipelineStage1State {
+  readonly stage: 1;
+  readonly actorId: string;
+  readonly rulesetVariant: RulesetVariant;
+  readonly activeRules: readonly PF1RuleElementSource[];
+  readonly activeOptions: ReadonlySet<string>;
+  readonly resolvedChoices: readonly EvaluatedChoiceSet[];
+  readonly grantedItems: readonly EvaluatedGrantedItem[];
+  readonly archetypeConflicts: readonly ArchetypeConflict[];
+  readonly activeClassFeatures: readonly ResolvedClassFeature[];
+  readonly rollOptions: readonly EvaluatedRollOption[];
+  readonly suppressedRollOptions: readonly { option: string; suppressedBy: string }[];
+  /** Internal frozen Stage 1 carrier for downstream acyclic stages. */
+  readonly _envelopes: readonly RuleEnvelope[];
+  readonly _inputSnapshot: NormalizedActorBaseline;
+}
+
+interface NormalizedActorBaseline {
+  readonly baseAbilities: Readonly<Record<AbilityKey, number>>;
+  readonly abilityDamage: Readonly<Record<AbilityKey, number>>;
+  readonly abilityPenalty: Readonly<Record<AbilityKey, number>>;
+  readonly baseSize: SizeKey;
+  readonly stature: "tall" | "long";
+  readonly level: number;
+  readonly bab: number;
+  readonly baseSaves: Readonly<Record<SaveKey, number>>;
+  readonly classes: Readonly<Record<string, number>>;
+  readonly armorMaxDex: number | null;
+  readonly equippedArmors: readonly ActorEquipmentArmorInput[];
+  readonly loseDexToAC: boolean;
+  readonly gearItems: readonly PolymorphGearDescriptor[];
+  readonly baseValues: ReadonlyMap<string, number | string>;
+  readonly knownSkills: readonly string[];
+}
+
+export interface PipelineStage2State {
+  readonly stage: 2;
+  readonly size: SizeKey;
+  readonly sizeAcMod: number;
+  readonly sizeSpecialMod: number;
+  readonly reachFt: number;
+  readonly reachWeaponFt: number;
+  readonly abilityTotals: Readonly<Record<AbilityKey, number>>;
+  readonly abilityMods: Readonly<Record<AbilityKey, number>>;
+  readonly meldedItemIds: ReadonlySet<string>;
+  readonly activePolymorph: PolymorphFormRule | null;
+  readonly suppressedPolymorphs: readonly string[];
+  readonly suppressedSizeSpells: boolean;
+  readonly activeOptions: ReadonlySet<string>;
+  readonly abilityShadowed: readonly ShadowedModifierDiagnostic[];
+  /** Internal surviving Stage 2 rule envelopes after gear-meld & size-spell suppression. */
+  readonly _survivingEnvelopes: readonly RuleEnvelope[];
+}
+
+export interface PipelineStage3State {
+  readonly stage: 3;
+  readonly totals: ReadonlyMap<string, number>;
+  readonly shadowed: readonly ShadowedModifierDiagnostic[];
+  readonly statReplacements: ReadonlyMap<string, ResolvedStatReplacement>;
+  readonly statReplacementAmbiguities: readonly { target: string; tiedSources: string[]; tier: number }[];
+  readonly defenses: EvaluatedDefenses;
+  readonly criticalSpec: EvaluatedCriticalSpec;
+  readonly effectiveArmorMaxDex: number | null;
+  readonly blockedAbilityCycleCount: number;
+  /** Internal snapshots enabling non-mutating O(1)-clone Stage 5 evaluation. */
+  readonly _unconditionalLedger: StackingLedgerLike;
+  readonly _predicatedOrDeferredFlatRules: readonly {
+    rule: FlatModifierRule;
+    sourceTag: string;
+    sourceLabel: string;
+  }[];
+  readonly _rollData: FormulaRollData;
+  readonly _stage3Context: RollContext;
+  readonly _survivingEnvelopes: readonly RuleEnvelope[];
+}
+
+export interface DerivedActorTotals extends Record<string, unknown> {
+  readonly ac: {
+    readonly normal: number;
+    readonly touch: number;
+    readonly flatFooted: number;
+    readonly ability: AbilityKey;
+    readonly appliedAbilityMod: number;
+    readonly maxDexCap: number | null;
+  };
+  readonly cmd: {
+    readonly total: number;
+    readonly flatFooted: number;
+    readonly dexAbility: AbilityKey;
+    readonly appliedDexMod: number;
+  };
+  readonly cmb: number;
+  readonly saves: {
+    readonly fort: number;
+    readonly ref: number;
+    readonly will: number;
+  };
+  readonly init: number;
+  readonly reach: {
+    readonly baseMelee: number;
+    readonly baseReachWeapon: number;
+    readonly modifier: number;
+    readonly melee: number;
+    readonly reachWeapon: number;
+  };
+  readonly attack: {
+    readonly melee: number;
+    readonly ranged: number;
+  };
+  readonly damage: {
+    readonly melee: number;
+    readonly ranged: number;
+  };
+  readonly defenses: EvaluatedDefenses;
+  readonly auras: readonly EvaluatedAura[];
+  readonly damageDice: DamageDiceResolution;
+  readonly criticalSpec: EvaluatedCriticalSpec;
+  readonly metamagic: EvaluatedMetamagicProfile;
+  readonly diagnostics: {
+    readonly shadowed: readonly ShadowedModifierDiagnostic[];
+    readonly archetypeConflicts: readonly ArchetypeConflict[];
+    readonly statReplacementAmbiguities: readonly { target: string; tiedSources: string[]; tier: number }[];
+    readonly suppressedPolymorphs: readonly string[];
+    readonly suppressedRollOptions: readonly { option: string; suppressedBy: string }[];
+    readonly blockedAbilityCycleCount: number;
+  };
+}
+
+export interface PipelineStage4State {
+  readonly stage: 4;
+  readonly rollContext: RollContext;
+  readonly derived: DerivedActorTotals;
+  /** Internal immutable references for Stage 5 non-mutating roll-time evaluation. */
+  readonly _stage1: PipelineStage1State;
+  readonly _stage2: PipelineStage2State;
+  readonly _stage3: PipelineStage3State;
+}
+
+export interface PipelineStage5Result {
+  readonly stage: 5;
+  readonly domain: string;
+  readonly rollContext: RollContext;
+  readonly modifiers: ReadonlyMap<string, number>;
+  readonly domainTotal: number;
+  readonly domainDelta: number;
+  readonly shadowed: readonly ShadowedModifierDiagnostic[];
+  readonly damageDice: DamageDiceResolution;
+  readonly criticalSpec: EvaluatedCriticalSpec;
+  readonly actionTriggers: readonly EvaluatedActionTrigger[];
+  readonly spellEffectLinks: readonly EvaluatedSpellEffectLink[];
+}
+
+export interface PreparedActorState {
+  readonly stage1: PipelineStage1State;
+  readonly stage2: PipelineStage2State;
+  readonly stage3: PipelineStage3State;
+  readonly stage4: PipelineStage4State;
+}
+
+export type ExtraRollPredicates =
+  | readonly string[]
+  | RollContext
+  | {
+    readonly options?: Iterable<string>;
+    readonly values?: ReadonlyMap<string, number | string> | Readonly<Record<string, number | string>>;
+    readonly event?: ActionTriggerRule["event"];
+    readonly weapon?: TriggerWeaponInfo;
+    readonly resourcePools?: Readonly<Record<string, number>>;
+    readonly targetIsSelf?: boolean;
+    readonly solidShadowsActive?: boolean;
+  };
+
+export interface ActorPreparationPipelineOptions {
+  readonly ledgerFactory?: (options: StackingLedgerOptions) => StackingLedgerLike;
+}
+
+export interface ActorPreparationPipeline {
+  readonly stages: readonly PipelineStageMetadata[];
+  runStage1(input: ActorPipelineInput): PipelineStage1State;
+  runStage2(stage1: PipelineStage1State): PipelineStage2State;
+  runStage3(stage1: PipelineStage1State, stage2: PipelineStage2State): PipelineStage3State;
+  runStage4(
+    stage1: PipelineStage1State,
+    stage2: PipelineStage2State,
+    stage3: PipelineStage3State,
+  ): PipelineStage4State;
+  runStage5(
+    stage4: PipelineStage4State,
+    rollTimeContext: RollContext,
+  ): PipelineStage5Result;
+  prepare(input: ActorPipelineInput): PreparedActorState;
+  evaluateRollContext(
+    preparedState: PipelineStage4State | PreparedActorState,
+    domain: string,
+    extraPredicates?: ExtraRollPredicates,
+  ): PipelineStage5Result;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  PF1e Canonical Size Tables (CRB pp. 178, 193, 199)                        */
+/* -------------------------------------------------------------------------- */
+
+const SIZE_AC_MOD: Readonly<Record<SizeKey, number>> = Object.freeze({
+  fine: 8,
+  dim: 4,
+  tiny: 2,
+  sm: 1,
+  med: 0,
+  lg: -1,
+  huge: -2,
+  grg: -4,
+  col: -8,
+});
+
+const SIZE_SPECIAL_MOD: Readonly<Record<SizeKey, number>> = Object.freeze({
+  fine: -8,
+  dim: -4,
+  tiny: -2,
+  sm: -1,
+  med: 0,
+  lg: 1,
+  huge: 2,
+  grg: 4,
+  col: 8,
+});
+
+const NATURAL_REACH_TALL: Readonly<Record<SizeKey, { melee: number; reach: number }>> = Object.freeze({
+  fine: { melee: 0, reach: 0 },
+  dim: { melee: 0, reach: 0 },
+  tiny: { melee: 0, reach: 0 },
+  sm: { melee: 5, reach: 10 },
+  med: { melee: 5, reach: 10 },
+  lg: { melee: 10, reach: 20 },
+  huge: { melee: 15, reach: 30 },
+  grg: { melee: 20, reach: 40 },
+  col: { melee: 30, reach: 60 },
+});
+
+const NATURAL_REACH_LONG: Readonly<Record<SizeKey, { melee: number; reach: number }>> = Object.freeze({
+  fine: { melee: 0, reach: 0 },
+  dim: { melee: 0, reach: 0 },
+  tiny: { melee: 0, reach: 0 },
+  sm: { melee: 5, reach: 10 },
+  med: { melee: 5, reach: 10 },
+  lg: { melee: 5, reach: 10 },
+  huge: { melee: 10, reach: 20 },
+  grg: { melee: 15, reach: 30 },
+  col: { melee: 20, reach: 40 },
+});
+
+const ABILITY_TARGET_SET = new Set<string>(ABILITY_KEYS);
+
+function computeAbilityMod(score: number, damage: number, penalty: number): number {
+  const baseMod = Math.floor((score - 10) / 2);
+  const dmgPen = Math.floor(Math.max(0, damage) / 2);
+  const ablPen = Math.floor(Math.max(0, penalty) / 2);
+  return baseMod - dmgPen - ablPen;
+}
+
+function stepSizeKey(base: SizeKey, steps: number): SizeKey {
+  const idx = SIZE_KEYS.indexOf(base);
+  const next = Math.min(SIZE_KEYS.length - 1, Math.max(0, idx + steps));
+  return SIZE_KEYS[next]!;
+}
+
+function computeEffectiveArmorContribution(
+  armor: ActorEquipmentArmorInput,
+): { base: number; enh: number; total: number } {
+  const normalAC = Math.max(0, armor.baseAC || 0);
+  const enhAC = Math.max(0, armor.enhAC || 0);
+  if (!armor.isBroken) {
+    return { base: normalAC, enh: enhAC, total: normalAC + enhAC };
+  }
+  const base = Math.floor(normalAC / 2);
+  const enhBase = Math.floor(enhAC / 2);
+  const brokenAdjust = Math.floor(((normalAC % 2) + (enhAC % 2)) / 2);
+  const enh = enhBase + brokenAdjust;
+  return { base, enh, total: base + enh };
+}
+
+function selectBestArmorByKind(
+  armors: readonly ActorEquipmentArmorInput[],
+  meldedItemIds: ReadonlySet<string>,
+  respectsWild: boolean,
+  kind: "armor" | "shield",
+): { item: ActorEquipmentArmorInput; base: number; enh: number; total: number } | null {
+  let best: { item: ActorEquipmentArmorInput; base: number; enh: number; total: number } | null = null;
+  for (let i = 0; i < armors.length; i += 1) {
+    const item = armors[i]!;
+    if (item.kind !== kind) continue;
+    if (item.equipped === false) continue;
+    if (meldedItemIds.has(item.id) && !(respectsWild && item.hasWildEnchant)) continue;
+
+    const contrib = computeEffectiveArmorContribution(item);
+    if (contrib.total <= 0) continue;
+
+    if (!best || contrib.total > best.total || (contrib.total === best.total && contrib.enh > best.enh)) {
+      best = { item, ...contrib };
+    }
+  }
+  return best;
+}
+
+function isFlatModifierTargetingAbilitiesOnly(rule: FlatModifierRule): boolean {
+  if (Array.isArray(rule.selector)) {
+    return rule.selector.length > 0 && rule.selector.every((s) => ABILITY_TARGET_SET.has(s));
+  }
+  return ABILITY_TARGET_SET.has(rule.selector);
+}
+
+function extractDomainOptionTags(domain: string): string[] {
+  const tags = [`domain:${domain}`];
+  if (domain === "melee-attack" || domain === "melee-damage") {
+    tags.push("attack:melee");
+  } else if (domain === "ranged-attack" || domain === "ranged-damage") {
+    tags.push("attack:ranged");
+  }
+  return tags;
+}
+
+/**
+ * Create a deterministic 5-stage acyclic ActorPreparationPipeline instance.
+ */
+export function createActorPreparationPipeline(
+  options: ActorPreparationPipelineOptions = {},
+): ActorPreparationPipeline {
+  const createLedger = options.ledgerFactory
+    ?? ((ledgerOpts: StackingLedgerOptions) => new RulesBonusLedger(ledgerOpts));
+
+  const pipeline: ActorPreparationPipeline = {
+    stages: PIPELINE_STAGES,
+
+    /* ---------------------------------------------------------------------- */
+    /*  STAGE 1: Structural Assembly                                          */
+    /* ---------------------------------------------------------------------- */
+    runStage1(input: ActorPipelineInput): PipelineStage1State {
+      const activeOptions = new Set<string>(input.baseRollContext.options);
+      activeOptions.add(`self:ruleset:${input.rulesetVariant}`);
+      activeOptions.add(
+        input.rulesetVariant === "eitr_2021" ? "self:ruleset:eitr-2021" : "self:ruleset:paizo-1pp",
+      );
+
+      if (input.conditions) {
+        for (let i = 0; i < input.conditions.length; i += 1) {
+          activeOptions.add(`self:condition:${input.conditions[i]!}`);
+        }
+      }
+      if (input.loseDexToAC) {
+        activeOptions.add("self:denied-dex");
+      }
+
+      const classes = input.classes ? { ...input.classes } : {};
+      let computedLevel = 0;
+      for (const [clsTag, clsLvl] of Object.entries(classes)) {
+        if (clsLvl > 0) {
+          computedLevel += clsLvl;
+          activeOptions.add(`self:class:${clsTag}`);
+        }
+      }
+      const level = input.level ?? Math.max(1, computedLevel);
+
+      // Collect enabled items and build provenance envelopes
+      const envelopes: RuleEnvelope[] = [];
+      const existingUuids = new Set<string>();
+      const gearItems: PolymorphGearDescriptor[] = [];
+      const mergedChoices: Record<string, string> = { ...(input.storedChoices ?? {}) };
+
+      for (let i = 0; i < input.rules.length; i += 1) {
+        const rule = input.rules[i]!;
+        if (rule.ignored) continue;
+        if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
+        envelopes.push({
+          rule,
+          itemId: null,
+          itemTag: rule.sourceTag ?? null,
+          itemName: rule.label ?? null,
+          isSizeSpell: false,
+        });
+      }
+
+      if (input.items) {
+        for (let i = 0; i < input.items.length; i += 1) {
+          const item = input.items[i]!;
+          if (item.enabled === false) continue;
+
+          if (item.uuid) existingUuids.add(item.uuid);
+          if (item.isPhysicalGear) {
+            gearItems.push({
+              id: item.id,
+              isPhysicalGear: true,
+              ...(item.isArmorOrShield !== undefined ? { isArmorOrShield: item.isArmorOrShield } : {}),
+              ...(item.isConstantMagicBonus !== undefined ? { isConstantMagicBonus: item.isConstantMagicBonus } : {}),
+              ...(item.hasWildEnchant !== undefined ? { hasWildEnchant: item.hasWildEnchant } : {}),
+            });
+          }
+          if (item.choices) {
+            for (const [k, v] of Object.entries(item.choices)) {
+              mergedChoices[k] = v;
+            }
+          }
+
+          if (item.rules && item.rules.length > 0) {
+            const itemTag = item.tag ?? item.id;
+            for (let r = 0; r < item.rules.length; r += 1) {
+              const rule = item.rules[r]!;
+              if (rule.ignored) continue;
+              if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
+              envelopes.push({
+                rule,
+                itemId: item.id,
+                itemTag: rule.sourceTag ?? itemTag,
+                itemName: rule.label ?? item.name,
+                isSizeSpell: item.isSizeSpell === true,
+              });
+            }
+          }
+        }
+      }
+
+      if (input.equippedArmors) {
+        for (let i = 0; i < input.equippedArmors.length; i += 1) {
+          const armor = input.equippedArmors[i]!;
+          if (armor.equipped === false) continue;
+          gearItems.push({
+            id: armor.id,
+            isPhysicalGear: true,
+            isArmorOrShield: true,
+            ...(armor.hasWildEnchant !== undefined ? { hasWildEnchant: armor.hasWildEnchant } : {}),
+          });
+        }
+      }
+
+      const stage1Values = new Map<string, number | string>(input.baseRollContext.values);
+      stage1Values.set("actor:level", level);
+      stage1Values.set("actor:bab", input.bab ?? 0);
+      for (const [clsTag, clsLvl] of Object.entries(classes)) {
+        stage1Values.set(`class:${clsTag}:level`, clsLvl);
+      }
+
+      const stage1Ctx: RollContext = { options: activeOptions, values: stage1Values };
+
+      // 1A. Resolve ChoiceSet rules
+      const resolvedChoices: EvaluatedChoiceSet[] = [];
+      for (let i = 0; i < envelopes.length; i += 1) {
+        const env = envelopes[i]!;
+        if (env.rule.key !== "ChoiceSet") continue;
+        const result = evaluateChoiceSet(
+          env.rule as ChoiceSetRule,
+          mergedChoices,
+          input.rulesetVariant,
+          stage1Ctx,
+          env.itemName ?? undefined,
+        );
+        if (result) {
+          resolvedChoices.push(result);
+          if (result.emittedRollOption) {
+            activeOptions.add(result.emittedRollOption);
+          }
+        }
+      }
+
+      // 1B. Resolve ArchetypeReplace rules & conflict detection
+      const archetypeRules: ArchetypeReplaceRule[] = [];
+      for (let i = 0; i < envelopes.length; i += 1) {
+        if (envelopes[i]!.rule.key === "ArchetypeReplace") {
+          archetypeRules.push(envelopes[i]!.rule as ArchetypeReplaceRule);
+        }
+      }
+      const archetypeResolution = evaluateArchetypeReplacements(
+        archetypeRules,
+        input.baseClassFeatures ?? [],
+        classes,
+        stage1Ctx,
+        input.rulesetVariant,
+      );
+      for (let i = 0; i < archetypeResolution.activeFeatures.length; i += 1) {
+        activeOptions.add(`self:feature:${archetypeResolution.activeFeatures[i]!.featureTag}`);
+      }
+      for (let i = 0; i < archetypeResolution.patchRules.length; i += 1) {
+        const pr = archetypeResolution.patchRules[i]!;
+        if (!pr.ignored && matchesRulesetScope(pr.rulesetScope, input.rulesetVariant)) {
+          envelopes.push({
+            rule: pr,
+            itemId: null,
+            itemTag: pr.sourceTag ?? "archetype-patch",
+            itemName: pr.label ?? "Archetype Patch",
+            isSizeSpell: false,
+          });
+        }
+      }
+
+      // 1C. Resolve GrantItem rules
+      const grantedItems: EvaluatedGrantedItem[] = [];
+      for (let i = 0; i < envelopes.length; i += 1) {
+        const env = envelopes[i]!;
+        if (env.rule.key !== "GrantItem") continue;
+        const granted = evaluateGrantItem(
+          env.rule as GrantItemRule,
+          level,
+          mergedChoices,
+          existingUuids,
+          stage1Ctx,
+          input.rulesetVariant,
+        );
+        if (granted) {
+          grantedItems.push(granted);
+          if (granted.skippedReason === null) {
+            existingUuids.add(granted.uuid);
+          }
+        }
+      }
+
+      // 1D. Resolve RollOption toggles & mutual-exclusivity
+      const rollOptionRules: RollOptionRule[] = [];
+      for (let i = 0; i < envelopes.length; i += 1) {
+        if (envelopes[i]!.rule.key === "RollOption") {
+          rollOptionRules.push(envelopes[i]!.rule as RollOptionRule);
+        }
+      }
+      const rollOptionRes = evaluateRollOptions(
+        rollOptionRules,
+        input.rollOptionToggles ?? {},
+        stage1Ctx,
+        input.rulesetVariant,
+      );
+      for (const opt of rollOptionRes.activeOptions) {
+        activeOptions.add(opt);
+      }
+
+      const baseAbilities: Record<AbilityKey, number> = {
+        str: input.baseAbilities?.str ?? 10,
+        dex: input.baseAbilities?.dex ?? 10,
+        con: input.baseAbilities?.con ?? 10,
+        int: input.baseAbilities?.int ?? 10,
+        wis: input.baseAbilities?.wis ?? 10,
+        cha: input.baseAbilities?.cha ?? 10,
+      };
+      const abilityDamage: Record<AbilityKey, number> = {
+        str: input.abilityDamage?.str ?? 0,
+        dex: input.abilityDamage?.dex ?? 0,
+        con: input.abilityDamage?.con ?? 0,
+        int: input.abilityDamage?.int ?? 0,
+        wis: input.abilityDamage?.wis ?? 0,
+        cha: input.abilityDamage?.cha ?? 0,
+      };
+      const abilityPenalty: Record<AbilityKey, number> = {
+        str: input.abilityPenalty?.str ?? 0,
+        dex: input.abilityPenalty?.dex ?? 0,
+        con: input.abilityPenalty?.con ?? 0,
+        int: input.abilityPenalty?.int ?? 0,
+        wis: input.abilityPenalty?.wis ?? 0,
+        cha: input.abilityPenalty?.cha ?? 0,
+      };
+      const baseSaves: Record<SaveKey, number> = {
+        fort: input.baseSaves?.fort ?? 0,
+        ref: input.baseSaves?.ref ?? 0,
+        will: input.baseSaves?.will ?? 0,
+      };
+
+      const baseline: NormalizedActorBaseline = Object.freeze({
+        baseAbilities: Object.freeze(baseAbilities),
+        abilityDamage: Object.freeze(abilityDamage),
+        abilityPenalty: Object.freeze(abilityPenalty),
+        baseSize: input.baseSize ?? "med",
+        stature: input.stature ?? "tall",
+        level,
+        bab: input.bab ?? 0,
+        baseSaves: Object.freeze(baseSaves),
+        classes: Object.freeze(classes),
+        armorMaxDex: input.armorMaxDex ?? null,
+        equippedArmors: Object.freeze([...(input.equippedArmors ?? [])]),
+        loseDexToAC: input.loseDexToAC === true,
+        gearItems: Object.freeze(gearItems),
+        baseValues: stage1Values,
+        knownSkills: Object.freeze([...(input.knownSkills ?? [])]),
+      });
+
+      const activeRules = envelopes.map((e) => e.rule);
+
+      return Object.freeze({
+        stage: 1 as const,
+        actorId: input.actorId,
+        rulesetVariant: input.rulesetVariant,
+        activeRules: Object.freeze(activeRules),
+        activeOptions,
+        resolvedChoices: Object.freeze(resolvedChoices),
+        grantedItems: Object.freeze(grantedItems),
+        archetypeConflicts: Object.freeze(archetypeResolution.conflicts),
+        activeClassFeatures: Object.freeze(archetypeResolution.activeFeatures),
+        rollOptions: Object.freeze(rollOptionRes.entries),
+        suppressedRollOptions: Object.freeze(rollOptionRes.suppressedConflicts),
+        _envelopes: Object.freeze(envelopes),
+        _inputSnapshot: baseline,
+      });
+    },
+
+    /* ---------------------------------------------------------------------- */
+    /*  STAGE 2: Polymorph, Size & Frozen Ability Mods                        */
+    /* ---------------------------------------------------------------------- */
+    runStage2(stage1: PipelineStage1State): PipelineStage2State {
+      const baseline = stage1._inputSnapshot;
+      const stage2Options = new Set<string>(stage1.activeOptions);
+      const stage2Context: RollContext = { options: stage2Options, values: baseline.baseValues };
+
+      // 2A. Evaluate PolymorphForm rules (Single-Polymorph Law, melded gear, size-spell suppression)
+      const polyRules: PolymorphFormRule[] = [];
+      for (let i = 0; i < stage1._envelopes.length; i += 1) {
+        if (stage1._envelopes[i]!.rule.key === "PolymorphForm") {
+          polyRules.push(stage1._envelopes[i]!.rule as PolymorphFormRule);
+        }
+      }
+      const polyRes = evaluatePolymorphForms(
+        polyRules,
+        baseline.gearItems,
+        stage2Context,
+        stage1.rulesetVariant,
+      );
+
+      if (polyRes.activeForm) {
+        stage2Options.add("self:polymorphed");
+        stage2Options.add(`self:polymorph:${polyRes.activeForm.subschoolTag}`);
+      }
+
+      // 2B. Filter out melded-gear rules and suppressed non-polymorph size spells
+      const survivingEnvelopes: RuleEnvelope[] = [];
+      for (let i = 0; i < stage1._envelopes.length; i += 1) {
+        const env = stage1._envelopes[i]!;
+        if (env.itemId && polyRes.meldedItemIds.has(env.itemId)) continue;
+        if (polyRes.suppressNonPolymorphSizeSpells && env.isSizeSpell) continue;
+        survivingEnvelopes.push(env);
+      }
+
+      // Stage 2 rollData contains ONLY Stage 1 structural values (cannot read AC/saves/skills)
+      const stage2RollData: FormulaRollData = {
+        details: { level: { value: baseline.level } },
+        attributes: { bab: { total: baseline.bab } },
+        classes: Object.fromEntries(
+          Object.entries(baseline.classes).map(([k, lvl]) => [k, { level: lvl }]),
+        ),
+        level: baseline.level,
+        bab: baseline.bab,
+      };
+
+      // 2C. Resolve final size & base natural reach
+      let finalSize: SizeKey = baseline.baseSize;
+      if (polyRes.activeForm) {
+        finalSize = polyRes.activeForm.targetSize;
+      } else {
+        let maxSizeUp = 0;
+        let maxSizeDown = 0;
+        for (let i = 0; i < survivingEnvelopes.length; i += 1) {
+          const env = survivingEnvelopes[i]!;
+          if (env.rule.key !== "FlatModifier") continue;
+          const fm = env.rule as FlatModifierRule;
+          const selectors = Array.isArray(fm.selector) ? fm.selector : [fm.selector];
+          if (!selectors.includes("size")) continue;
+          if (isDeferredFlatModifier(fm)) continue;
+          const evaluated = evaluateFlatModifier(fm, stage2Context, stage2RollData, {
+            rulesetVariant: stage1.rulesetVariant,
+            defaultSourceTag: env.itemTag ?? undefined,
+            defaultSourceLabel: env.itemName ?? undefined,
+          });
+          for (const mod of evaluated) {
+            if (mod.target !== "size") continue;
+            if (mod.value > maxSizeUp) maxSizeUp = mod.value;
+            if (mod.value < maxSizeDown) maxSizeDown = mod.value;
+          }
+        }
+        const netSizeDelta = Math.trunc(maxSizeUp + maxSizeDown);
+        if (netSizeDelta !== 0) {
+          finalSize = stepSizeKey(baseline.baseSize, netSizeDelta);
+        }
+      }
+
+      stage2Options.add(`self:size:${finalSize}`);
+      const sizeAcMod = SIZE_AC_MOD[finalSize];
+      const sizeSpecialMod = SIZE_SPECIAL_MOD[finalSize];
+
+      const reachTable = baseline.stature === "long" ? NATURAL_REACH_LONG : NATURAL_REACH_TALL;
+      const naturalReach = reachTable[finalSize];
+      const reachFt = polyRes.activeForm?.reachFt !== undefined ? polyRes.activeForm.reachFt : naturalReach.melee;
+      const reachWeaponFt = polyRes.activeForm?.reachFt !== undefined
+        ? polyRes.activeForm.reachFt * 2
+        : naturalReach.reach;
+
+      // 2D. Resolve Ability Scores (str..cha) via BonusLedger & FREEZE before Stage 3
+      const abilityLedger = createLedger({});
+      if (polyRes.activeForm) {
+        const polyTag = polyRes.activeForm.sourceTag ?? `polymorph:${polyRes.activeForm.formName}`;
+        for (const abl of ABILITY_KEYS) {
+          const bonus = polyRes.abilityBonuses[abl];
+          if (!bonus || bonus.value === 0) continue;
+          abilityLedger.add({
+            target: abl,
+            value: bonus.value,
+            bonusType: "size",
+            sourceTag: polyTag,
+            sourceLabel: polyRes.activeForm.formName,
+          });
+        }
+      }
+
+      for (let i = 0; i < survivingEnvelopes.length; i += 1) {
+        const env = survivingEnvelopes[i]!;
+        if (env.rule.key !== "FlatModifier") continue;
+        const fm = env.rule as FlatModifierRule;
+        if (isDeferredFlatModifier(fm)) continue;
+
+        const selectors = Array.isArray(fm.selector) ? fm.selector : [fm.selector];
+        let targetsAnyAbility = false;
+        for (let s = 0; s < selectors.length; s += 1) {
+          if (ABILITY_TARGET_SET.has(selectors[s]!)) {
+            targetsAnyAbility = true;
+            break;
+          }
+        }
+        if (!targetsAnyAbility) continue;
+
+        const evaluated = evaluateFlatModifier(fm, stage2Context, stage2RollData, {
+          rulesetVariant: stage1.rulesetVariant,
+          defaultSourceTag: env.itemTag ?? undefined,
+          defaultSourceLabel: env.itemName ?? undefined,
+        });
+        for (let m = 0; m < evaluated.length; m += 1) {
+          const entry = evaluated[m]!;
+          if (ABILITY_TARGET_SET.has(entry.target)) {
+            abilityLedger.add(entry);
+          }
+        }
+      }
+
+      const abilityRes = abilityLedger.resolve();
+      const abilityTotals = {} as Record<AbilityKey, number>;
+      const abilityMods = {} as Record<AbilityKey, number>;
+
+      for (let i = 0; i < ABILITY_KEYS.length; i += 1) {
+        const abl = ABILITY_KEYS[i]!;
+        const total = Math.max(0, baseline.baseAbilities[abl] + (abilityRes.totals.get(abl) ?? 0));
+        abilityTotals[abl] = total;
+        abilityMods[abl] = computeAbilityMod(
+          total,
+          baseline.abilityDamage[abl],
+          baseline.abilityPenalty[abl],
+        );
+      }
+
+      Object.freeze(abilityTotals);
+      Object.freeze(abilityMods);
+
+      return Object.freeze({
+        stage: 2 as const,
+        size: finalSize,
+        sizeAcMod,
+        sizeSpecialMod,
+        reachFt,
+        reachWeaponFt,
+        abilityTotals,
+        abilityMods,
+        meldedItemIds: polyRes.meldedItemIds,
+        activePolymorph: polyRes.activeForm,
+        suppressedPolymorphs: Object.freeze(polyRes.suppressedForms),
+        suppressedSizeSpells: polyRes.suppressNonPolymorphSizeSpells,
+        activeOptions: stage2Options,
+        abilityShadowed: Object.freeze(abilityRes.shadowed),
+        _survivingEnvelopes: Object.freeze(survivingEnvelopes),
+      });
+    },
+
+    /* ---------------------------------------------------------------------- */
+    /*  STAGE 3: Algebraic Modifier Resolution                                */
+    /* ---------------------------------------------------------------------- */
+    runStage3(stage1: PipelineStage1State, stage2: PipelineStage2State): PipelineStage3State {
+      const baseline = stage1._inputSnapshot;
+      const stage3Values = new Map<string, number | string>(baseline.baseValues);
+      for (let i = 0; i < ABILITY_KEYS.length; i += 1) {
+        const abl = ABILITY_KEYS[i]!;
+        stage3Values.set(`ability:${abl}:total`, stage2.abilityTotals[abl]);
+        stage3Values.set(`ability:${abl}:mod`, stage2.abilityMods[abl]);
+      }
+
+      const stage3Context: RollContext = {
+        options: stage2.activeOptions,
+        values: stage3Values,
+      };
+
+      const abilitiesRollData: Record<string, { total: number; mod: number }> = {};
+      for (let i = 0; i < ABILITY_KEYS.length; i += 1) {
+        const abl = ABILITY_KEYS[i]!;
+        abilitiesRollData[abl] = {
+          total: stage2.abilityTotals[abl],
+          mod: stage2.abilityMods[abl],
+        };
+      }
+
+      const rollData: FormulaRollData = Object.freeze({
+        abilities: Object.freeze(abilitiesRollData),
+        attributes: Object.freeze({
+          bab: Object.freeze({ total: baseline.bab }),
+        }),
+        details: Object.freeze({
+          level: Object.freeze({ value: baseline.level }),
+        }),
+        classes: Object.freeze(
+          Object.fromEntries(
+            Object.entries(baseline.classes).map(([k, lvl]) => [k, Object.freeze({ level: lvl })]),
+          ),
+        ),
+        level: baseline.level,
+        bab: baseline.bab,
+        size: stage2.size,
+      });
+
+      const ledgerOpts: StackingLedgerOptions = {
+        denyDexToAC: baseline.loseDexToAC,
+        knownSkills: baseline.knownSkills,
+      };
+      const unconditionalLedger = createLedger(ledgerOpts);
+
+      // 3A. Equipped Armor & Shield (RE-025: single highest-total suit per slot, never max(base)+max(enh))
+      const respectsWild = stage2.activePolymorph?.respectsWildArmorEnchant ?? true;
+      const bestArmor = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "armor");
+      const bestShield = selectBestArmorByKind(baseline.equippedArmors, stage2.meldedItemIds, respectsWild, "shield");
+
+      if (bestArmor) {
+        if (bestArmor.base > 0) {
+          unconditionalLedger.add({
+            target: "ac",
+            value: bestArmor.base,
+            bonusType: "armor",
+            sourceTag: `armor:${bestArmor.item.id}`,
+            sourceLabel: bestArmor.item.name,
+          });
+        }
+        if (bestArmor.enh > 0) {
+          unconditionalLedger.add({
+            target: "ac",
+            value: bestArmor.enh,
+            bonusType: "armorEnhancement",
+            sourceTag: `armor-enh:${bestArmor.item.id}`,
+            sourceLabel: `${bestArmor.item.name} (Enhancement)`,
+          });
+        }
+      }
+
+      if (bestShield) {
+        if (bestShield.base > 0) {
+          unconditionalLedger.add({
+            target: "ac",
+            value: bestShield.base,
+            bonusType: "shield",
+            sourceTag: `shield:${bestShield.item.id}`,
+            sourceLabel: bestShield.item.name,
+          });
+        }
+        if (bestShield.enh > 0) {
+          unconditionalLedger.add({
+            target: "ac",
+            value: bestShield.enh,
+            bonusType: "shieldEnhancement",
+            sourceTag: `shield-enh:${bestShield.item.id}`,
+            sourceLabel: `${bestShield.item.name} (Enhancement)`,
+          });
+        }
+      }
+
+      // Compute effective armor maxDex cap across non-melded equipped armors/shields and explicit override
+      let effectiveArmorMaxDex: number | null = baseline.armorMaxDex;
+      for (let i = 0; i < baseline.equippedArmors.length; i += 1) {
+        const item = baseline.equippedArmors[i]!;
+        if (item.equipped === false) continue;
+        if (stage2.meldedItemIds.has(item.id) && !(respectsWild && item.hasWildEnchant)) continue;
+        if (item.maxDex !== undefined && item.maxDex !== null) {
+          effectiveArmorMaxDex = effectiveArmorMaxDex === null
+            ? item.maxDex
+            : Math.min(effectiveArmorMaxDex, item.maxDex);
+        }
+      }
+
+      // Polymorph natural armor bonus
+      if (stage2.activePolymorph?.naturalArmorBonus) {
+        unconditionalLedger.add({
+          target: "ac",
+          value: stage2.activePolymorph.naturalArmorBonus,
+          bonusType: "naturalArmor",
+          sourceTag: stage2.activePolymorph.sourceTag ?? `polymorph:${stage2.activePolymorph.formName}`,
+          sourceLabel: stage2.activePolymorph.formName,
+        });
+      }
+
+      // 3B. Partition FlatModifier rules into unconditional vs predicated/deferred
+      const predicatedOrDeferredFlatRules: {
+        rule: FlatModifierRule;
+        sourceTag: string;
+        sourceLabel: string;
+      }[] = [];
+      const statRepRules: StatReplacementRule[] = [];
+      const resDRRules: ResistanceDRRule[] = [];
+      const critSpecRules: CriticalSpecRule[] = [];
+      let blockedAbilityCycleCount = 0;
+
+      for (let i = 0; i < stage2._survivingEnvelopes.length; i += 1) {
+        const env = stage2._survivingEnvelopes[i]!;
+        const rule = env.rule;
+
+        switch (rule.key) {
+          case "FlatModifier": {
+            const fm = rule as FlatModifierRule;
+            // Ability targets were resolved & frozen in Stage 2; ignore ability-only rules in Stage 3
+            if (isFlatModifierTargetingAbilitiesOnly(fm)) {
+              // If a deferred or predicated rule attempted to target abilities after Stage 2, count it
+              if (isDeferredFlatModifier(fm)) {
+                blockedAbilityCycleCount += 1;
+              }
+              break;
+            }
+            const sourceTag = fm.sourceTag ?? env.itemTag ?? fm.id ?? fm.label ?? `flat-${i}`;
+            const sourceLabel = fm.label ?? env.itemName ?? sourceTag;
+            const hasPredicates = Boolean(fm.predicate && fm.predicate.length > 0);
+            const deferred = isDeferredFlatModifier(fm);
+
+            if (deferred || hasPredicates) {
+              predicatedOrDeferredFlatRules.push({ rule: fm, sourceTag, sourceLabel });
+            } else {
+              const entries = evaluateFlatModifier(fm, stage3Context, rollData, {
+                rulesetVariant: stage1.rulesetVariant,
+                defaultSourceTag: sourceTag,
+                defaultSourceLabel: sourceLabel,
+              });
+              for (let m = 0; m < entries.length; m += 1) {
+                const entry = entries[m]!;
+                if (ABILITY_TARGET_SET.has(entry.target)) {
+                  blockedAbilityCycleCount += 1;
+                  continue;
+                }
+                unconditionalLedger.add(entry);
+              }
+            }
+            break;
+          }
+          case "StatReplacement":
+            statRepRules.push(rule as StatReplacementRule);
+            break;
+          case "ResistanceDR":
+            resDRRules.push(rule as ResistanceDRRule);
+            break;
+          case "CriticalSpec":
+            critSpecRules.push(rule as CriticalSpecRule);
+            break;
+          default:
+            break;
+        }
+      }
+
+      // Clone unconditional ledger and add Stage-3-active predicated (non-deferred) rules
+      const stage3Ledger = unconditionalLedger.clone();
+      for (let i = 0; i < predicatedOrDeferredFlatRules.length; i += 1) {
+        const item = predicatedOrDeferredFlatRules[i]!;
+        if (isDeferredFlatModifier(item.rule)) continue;
+        const entries = evaluateFlatModifier(item.rule, stage3Context, rollData, {
+          rulesetVariant: stage1.rulesetVariant,
+          defaultSourceTag: item.sourceTag,
+          defaultSourceLabel: item.sourceLabel,
+        });
+        for (let m = 0; m < entries.length; m += 1) {
+          const entry = entries[m]!;
+          if (ABILITY_TARGET_SET.has(entry.target)) {
+            blockedAbilityCycleCount += 1;
+            continue;
+          }
+          stage3Ledger.add(entry);
+        }
+      }
+
+      const ledgerRes = stage3Ledger.resolve();
+      const allShadowed: ShadowedModifierDiagnostic[] = [
+        ...stage2.abilityShadowed,
+        ...ledgerRes.shadowed,
+      ];
+
+      // 3C. Resolve StatReplacement rules using frozen Stage 2 ability mods
+      const statRepRes = evaluateStatReplacements(
+        statRepRules,
+        stage2.abilityMods,
+        stage3Context,
+        stage1.rulesetVariant,
+      );
+
+      // 3D. Resolve ResistanceDR & CriticalSpec
+      const defenses = evaluateResistanceDR(
+        resDRRules,
+        stage3Context,
+        rollData,
+        stage1.rulesetVariant,
+      );
+      const criticalSpec = evaluateCriticalSpec(
+        critSpecRules,
+        20,
+        2,
+        stage3Context,
+        rollData,
+        { rulesetVariant: stage1.rulesetVariant },
+      );
+
+      return Object.freeze({
+        stage: 3 as const,
+        totals: ledgerRes.totals,
+        shadowed: Object.freeze(allShadowed),
+        statReplacements: statRepRes.byTarget,
+        statReplacementAmbiguities: Object.freeze(statRepRes.ambiguities),
+        defenses,
+        criticalSpec,
+        effectiveArmorMaxDex,
+        blockedAbilityCycleCount,
+        _unconditionalLedger: unconditionalLedger,
+        _predicatedOrDeferredFlatRules: Object.freeze(predicatedOrDeferredFlatRules),
+        _rollData: rollData,
+        _stage3Context: stage3Context,
+        _survivingEnvelopes: stage2._survivingEnvelopes,
+      });
+    },
+
+    /* ---------------------------------------------------------------------- */
+    /*  STAGE 4: Derived Combat, Reach, CMD, Saves & Auras                    */
+    /* ---------------------------------------------------------------------- */
+    runStage4(
+      stage1: PipelineStage1State,
+      stage2: PipelineStage2State,
+      stage3: PipelineStage3State,
+    ): PipelineStage4State {
+      const baseline = stage1._inputSnapshot;
+      const totals = stage3.totals;
+      const mods = stage2.abilityMods;
+      const reps = stage3.statReplacements;
+
+      // 4A. AC / Touch / Flat-Footed (with StatReplacement + armor Max Dex cap + loseDexToAC)
+      const acDexRep = reps.get("ac:dex");
+      const acAbility: AbilityKey = acDexRep ? acDexRep.effectiveAbility : "dex";
+      const rawAcAblMod = acDexRep ? acDexRep.effectiveMod : mods.dex;
+      const acRespectsMaxDex = acDexRep ? acDexRep.respectsArmorMaxDex : true;
+      const acDenyFF = acDexRep ? acDexRep.denyWhenFlatFooted : true;
+
+      let appliedAcAblMod = rawAcAblMod;
+      if (baseline.loseDexToAC && acDenyFF) {
+        appliedAcAblMod = Math.min(0, appliedAcAblMod);
+      }
+      if (stage3.effectiveArmorMaxDex !== null && acRespectsMaxDex) {
+        appliedAcAblMod = Math.min(stage3.effectiveArmorMaxDex, appliedAcAblMod);
+      }
+
+      let ffAcAblMod = rawAcAblMod;
+      if (acDenyFF) {
+        ffAcAblMod = Math.min(0, ffAcAblMod);
+      } else if (stage3.effectiveArmorMaxDex !== null && acRespectsMaxDex) {
+        ffAcAblMod = Math.min(stage3.effectiveArmorMaxDex, ffAcAblMod);
+      }
+
+      const acNormal = 10 + stage2.sizeAcMod + appliedAcAblMod + (totals.get("ac-normal") ?? 0);
+      const acTouch = 10 + stage2.sizeAcMod + appliedAcAblMod + (totals.get("ac-touch") ?? 0);
+      const acFlatFooted = 10 + stage2.sizeAcMod + ffAcAblMod + (totals.get("ac-ff") ?? 0);
+
+      // 4B. CMD & FF-CMD (RE-006 negative AC penalties + RE-015 loseDexToAC clamp & dodge strip)
+      const cmdDexRep = reps.get("cmd:dex");
+      const cmdDexAbility: AbilityKey = cmdDexRep ? cmdDexRep.effectiveAbility : "dex";
+      const rawCmdDexMod = cmdDexRep ? cmdDexRep.effectiveMod : mods.dex;
+      const cmdDenyFF = cmdDexRep ? cmdDexRep.denyWhenFlatFooted : true;
+
+      const appliedCmdDexMod = baseline.loseDexToAC && cmdDenyFF
+        ? Math.min(0, rawCmdDexMod)
+        : rawCmdDexMod;
+      const ffCmdDexMod = cmdDenyFF ? Math.min(0, rawCmdDexMod) : rawCmdDexMod;
+
+      const cmdTotal = 10 + baseline.bab + mods.str + appliedCmdDexMod + stage2.sizeSpecialMod
+        + (totals.get("cmd") ?? 0);
+      const cmdFlatFooted = 10 + baseline.bab + mods.str + ffCmdDexMod + stage2.sizeSpecialMod
+        + (totals.get("cmd-ff") ?? 0);
+
+      // 4C. CMB
+      const cmbRep = reps.get("cmb");
+      const cmbAblMod = cmbRep ? cmbRep.effectiveMod : mods.str;
+      const cmb = baseline.bab + cmbAblMod + stage2.sizeSpecialMod + (totals.get("cmb") ?? 0);
+
+      // 4D. Saving Throws (with StatReplacement e.g. Sidestep Secret Cha to Ref)
+      const fortAblMod = reps.get("save:fort")?.effectiveMod ?? mods.con;
+      const refAblMod = reps.get("save:ref")?.effectiveMod ?? mods.dex;
+      const willAblMod = reps.get("save:will")?.effectiveMod ?? mods.wis;
+      const fort = baseline.baseSaves.fort + fortAblMod + (totals.get("fort") ?? 0);
+      const ref = baseline.baseSaves.ref + refAblMod + (totals.get("ref") ?? 0);
+      const will = baseline.baseSaves.will + willAblMod + (totals.get("will") ?? 0);
+
+      // 4E. Initiative (with StatReplacement e.g. Noble Scion)
+      const initAblMod = reps.get("init")?.effectiveMod ?? mods.dex;
+      const init = initAblMod + (totals.get("init") ?? 0);
+
+      // 4F. Reach (RE-005: base + reachModifiers, NEVER clobbered!)
+      const reachModifier = totals.get("reach") ?? 0;
+      const reachMelee = Math.max(0, stage2.reachFt + reachModifier);
+      const reachWeapon = Math.max(0, stage2.reachWeaponFt + reachModifier);
+
+      // 4G. Attack & Damage baseline totals
+      const meleeAtkAbl = reps.get("attack:melee")?.effectiveMod ?? mods.str;
+      const rangedAtkAbl = reps.get("attack:ranged")?.effectiveMod ?? mods.dex;
+      const meleeDmgAbl = reps.get("damage:melee")?.effectiveMod ?? mods.str;
+      const rangedDmgAbl = reps.get("damage:ranged")?.effectiveMod ?? 0;
+
+      const meleeAttack = baseline.bab + meleeAtkAbl + stage2.sizeAcMod + (totals.get("melee-attack") ?? 0);
+      const rangedAttack = baseline.bab + rangedAtkAbl + stage2.sizeAcMod + (totals.get("ranged-attack") ?? 0);
+      const meleeDamage = meleeDmgAbl + (totals.get("melee-damage") ?? 0);
+      const rangedDamage = rangedDmgAbl + (totals.get("ranged-damage") ?? 0);
+
+      // 4H. Auras, DamageDice, Metamagic
+      const auraRules: AuraRule[] = [];
+      const damageDiceRules: DamageDiceRule[] = [];
+      const metamagicRules: MetamagicModifierRule[] = [];
+      for (let i = 0; i < stage3._survivingEnvelopes.length; i += 1) {
+        const rule = stage3._survivingEnvelopes[i]!.rule;
+        if (rule.key === "Aura") auraRules.push(rule as AuraRule);
+        else if (rule.key === "DamageDice") damageDiceRules.push(rule as DamageDiceRule);
+        else if (rule.key === "MetamagicModifier") metamagicRules.push(rule as MetamagicModifierRule);
+      }
+
+      const auras = evaluateAuras(auraRules, stage3._stage3Context, stage3._rollData, stage1.rulesetVariant);
+      const damageDice = evaluateDamageDice(damageDiceRules, stage3._stage3Context, stage3._rollData, {
+        rulesetVariant: stage1.rulesetVariant,
+      });
+      const metamagic = evaluateMetamagicModifiers(metamagicRules, 1, stage3._stage3Context, {
+        rulesetVariant: stage1.rulesetVariant,
+      });
+
+      const derived: DerivedActorTotals = Object.freeze({
+        ac: Object.freeze({
+          normal: acNormal,
+          touch: acTouch,
+          flatFooted: acFlatFooted,
+          ability: acAbility,
+          appliedAbilityMod: appliedAcAblMod,
+          maxDexCap: acRespectsMaxDex ? stage3.effectiveArmorMaxDex : null,
+        }),
+        cmd: Object.freeze({
+          total: cmdTotal,
+          flatFooted: cmdFlatFooted,
+          dexAbility: cmdDexAbility,
+          appliedDexMod: appliedCmdDexMod,
+        }),
+        cmb,
+        saves: Object.freeze({ fort, ref, will }),
+        init,
+        reach: Object.freeze({
+          baseMelee: stage2.reachFt,
+          baseReachWeapon: stage2.reachWeaponFt,
+          modifier: reachModifier,
+          melee: reachMelee,
+          reachWeapon,
+        }),
+        attack: Object.freeze({ melee: meleeAttack, ranged: rangedAttack }),
+        damage: Object.freeze({ melee: meleeDamage, ranged: rangedDamage }),
+        defenses: stage3.defenses,
+        auras: Object.freeze(auras),
+        damageDice,
+        criticalSpec: stage3.criticalSpec,
+        metamagic,
+        diagnostics: Object.freeze({
+          shadowed: stage3.shadowed,
+          archetypeConflicts: stage1.archetypeConflicts,
+          statReplacementAmbiguities: stage3.statReplacementAmbiguities,
+          suppressedPolymorphs: stage2.suppressedPolymorphs,
+          suppressedRollOptions: stage1.suppressedRollOptions,
+          blockedAbilityCycleCount: stage3.blockedAbilityCycleCount,
+        }),
+      });
+
+      return Object.freeze({
+        stage: 4 as const,
+        rollContext: Object.freeze({
+          options: new Set(stage3._stage3Context.options),
+          values: new Map(stage3._stage3Context.values),
+        }),
+        derived,
+        _stage1: stage1,
+        _stage2: stage2,
+        _stage3: stage3,
+      });
+    },
+
+    /* ---------------------------------------------------------------------- */
+    /*  STAGE 5: Roll-Time Cloned-Context Predicates (Zero Mutation)          */
+    /* ---------------------------------------------------------------------- */
+    runStage5(
+      stage4: PipelineStage4State,
+      rollTimeContext: RollContext,
+    ): PipelineStage5Result {
+      return pipeline.evaluateRollContext(stage4, "all", rollTimeContext);
+    },
+
+    evaluateRollContext(
+      preparedState: PipelineStage4State | PreparedActorState,
+      domain: string,
+      extraPredicates?: ExtraRollPredicates,
+    ): PipelineStage5Result {
+      const stage4 = "stage4" in preparedState ? preparedState.stage4 : preparedState;
+      const stage1 = stage4._stage1;
+      const stage2 = stage4._stage2;
+      const stage3 = stage4._stage3;
+
+      let extraOptions: Iterable<string> | undefined;
+      let extraValues: ReadonlyMap<string, number | string> | Readonly<Record<string, number | string>> | undefined;
+      let event: ActionTriggerRule["event"] | undefined;
+      let weapon: TriggerWeaponInfo | undefined;
+      let resourcePools: Readonly<Record<string, number>> | undefined;
+      let targetIsSelf: boolean | undefined;
+      let solidShadowsActive: boolean | undefined;
+
+      if (Array.isArray(extraPredicates)) {
+        extraOptions = extraPredicates as readonly string[];
+      } else if (extraPredicates && typeof extraPredicates === "object") {
+        const predObj = extraPredicates as Exclude<ExtraRollPredicates, readonly string[]>;
+        if ("options" in predObj) extraOptions = predObj.options;
+        if ("values" in predObj) extraValues = predObj.values;
+        if ("event" in predObj) event = predObj.event;
+        if ("weapon" in predObj) weapon = predObj.weapon;
+        if ("resourcePools" in predObj) resourcePools = predObj.resourcePools;
+        if ("targetIsSelf" in predObj) targetIsSelf = predObj.targetIsSelf;
+        if ("solidShadowsActive" in predObj) solidShadowsActive = predObj.solidShadowsActive;
+      }
+
+      const domainTags = extractDomainOptionTags(domain);
+      const mergedOptions: string[] = [...domainTags];
+      if (extraOptions) {
+        for (const opt of extraOptions) mergedOptions.push(opt);
+      }
+
+      // Clone RollContext without ever mutating stage4.rollContext
+      const clonedContext = cloneRollContext(stage4.rollContext, mergedOptions, extraValues);
+
+      // Clone Stage 3 unconditional ledger without ever mutating stage3
+      const clonedLedger = stage3._unconditionalLedger.clone();
+
+      // Re-evaluate all predicated and deferred FlatModifier rules against cloned Stage 5 context
+      for (let i = 0; i < stage3._predicatedOrDeferredFlatRules.length; i += 1) {
+        const item = stage3._predicatedOrDeferredFlatRules[i]!;
+        const entries = evaluateFlatModifier(item.rule, clonedContext, stage3._rollData, {
+          rulesetVariant: stage1.rulesetVariant,
+          defaultSourceTag: item.sourceTag,
+          defaultSourceLabel: item.sourceLabel,
+        });
+        for (let m = 0; m < entries.length; m += 1) {
+          const entry = entries[m]!;
+          if (ABILITY_TARGET_SET.has(entry.target)) continue;
+          clonedLedger.add(entry);
+        }
+      }
+
+      const resolved = clonedLedger.resolve();
+      const stage4Total = stage3.totals.get(domain) ?? 0;
+      const stage5Total = resolved.totals.get(domain) ?? 0;
+
+      // Evaluate DamageDice, CriticalSpec, ActionTrigger, SpellEffectLink under cloned context
+      const damageDiceRules: DamageDiceRule[] = [];
+      const critSpecRules: CriticalSpecRule[] = [];
+      const triggerRules: ActionTriggerRule[] = [];
+      const spellLinkRules: SpellEffectLinkRule[] = [];
+
+      for (let i = 0; i < stage3._survivingEnvelopes.length; i += 1) {
+        const rule = stage3._survivingEnvelopes[i]!.rule;
+        switch (rule.key) {
+          case "DamageDice":
+            damageDiceRules.push(rule as DamageDiceRule);
+            break;
+          case "CriticalSpec":
+            critSpecRules.push(rule as CriticalSpecRule);
+            break;
+          case "ActionTrigger":
+            triggerRules.push(rule as ActionTriggerRule);
+            break;
+          case "SpellEffectLink":
+            spellLinkRules.push(rule as SpellEffectLinkRule);
+            break;
+          default:
+            break;
+        }
+      }
+
+      const selectorFilter = domain !== "all" ? domain : undefined;
+      const damageDice = evaluateDamageDice(damageDiceRules, clonedContext, stage3._rollData, {
+        rulesetVariant: stage1.rulesetVariant,
+        ...(selectorFilter !== undefined ? { selectorFilter } : {}),
+      });
+      const criticalSpec = evaluateCriticalSpec(critSpecRules, 20, 2, clonedContext, stage3._rollData, {
+        rulesetVariant: stage1.rulesetVariant,
+        ...(selectorFilter !== undefined ? { selectorFilter } : {}),
+      });
+      const actionTriggers = event
+        ? evaluateActionTriggers(triggerRules, event, clonedContext, {
+          rulesetVariant: stage1.rulesetVariant,
+          ...(weapon !== undefined ? { weapon } : {}),
+          ...(resourcePools !== undefined ? { resourcePools } : {}),
+        })
+        : [];
+      const spellEffectLinks: EvaluatedSpellEffectLink[] = [];
+      for (let i = 0; i < spellLinkRules.length; i += 1) {
+        const evaluated = evaluateSpellEffectLink(spellLinkRules[i]!, clonedContext, stage3._rollData, {
+          rulesetVariant: stage1.rulesetVariant,
+          ...(targetIsSelf !== undefined ? { targetIsSelf } : {}),
+          ...(solidShadowsActive !== undefined ? { solidShadowsActive } : {}),
+        });
+        if (evaluated) spellEffectLinks.push(evaluated);
+      }
+
+      return Object.freeze({
+        stage: 5 as const,
+        domain,
+        rollContext: clonedContext,
+        modifiers: resolved.totals,
+        domainTotal: stage5Total,
+        domainDelta: stage5Total - stage4Total,
+        shadowed: Object.freeze([...stage2.abilityShadowed, ...resolved.shadowed]),
+        damageDice,
+        criticalSpec,
+        actionTriggers: Object.freeze(actionTriggers),
+        spellEffectLinks: Object.freeze(spellEffectLinks),
+      });
+    },
+
+    prepare(input: ActorPipelineInput): PreparedActorState {
+      const stage1 = pipeline.runStage1(input);
+      const stage2 = pipeline.runStage2(stage1);
+      const stage3 = pipeline.runStage3(stage1, stage2);
+      const stage4 = pipeline.runStage4(stage1, stage2, stage3);
+      return Object.freeze({ stage1, stage2, stage3, stage4 });
+    },
+  };
+
+  return pipeline;
+}
+
+/**
+ * Default singleton ActorPreparationPipeline instance.
+ */
+export const DEFAULT_ACTOR_PREPARATION_PIPELINE: ActorPreparationPipeline = createActorPreparationPipeline();
+
+/**
+ * Standalone Stage 5 convenience helper: evaluates situational/target predicates
+ * without mutating prepared actor state.
+ */
+export function evaluateRollContext(
+  preparedState: PipelineStage4State | PreparedActorState,
+  domain: string,
+  extraPredicates?: ExtraRollPredicates,
+): PipelineStage5Result {
+  return DEFAULT_ACTOR_PREPARATION_PIPELINE.evaluateRollContext(preparedState, domain, extraPredicates);
+}
+
+/**
+ * Convenience class wrapper exposing ActorPreparationPipeline as a constructible value
+ * as well as matching the exported TypeScript interface contract.
+ */
+export class PF1eActorPreparationPipeline implements ActorPreparationPipeline {
+  readonly stages = PIPELINE_STAGES;
+  private readonly inner: ActorPreparationPipeline;
+
+  constructor(options: ActorPreparationPipelineOptions = {}) {
+    this.inner = createActorPreparationPipeline(options);
+  }
+
+  runStage1(input: ActorPipelineInput): PipelineStage1State {
+    return this.inner.runStage1(input);
+  }
+
+  runStage2(stage1: PipelineStage1State): PipelineStage2State {
+    return this.inner.runStage2(stage1);
+  }
+
+  runStage3(stage1: PipelineStage1State, stage2: PipelineStage2State): PipelineStage3State {
+    return this.inner.runStage3(stage1, stage2);
+  }
+
+  runStage4(
+    stage1: PipelineStage1State,
+    stage2: PipelineStage2State,
+    stage3: PipelineStage3State,
+  ): PipelineStage4State {
+    return this.inner.runStage4(stage1, stage2, stage3);
+  }
+
+  runStage5(stage4: PipelineStage4State, rollTimeContext: RollContext): PipelineStage5Result {
+    return this.inner.runStage5(stage4, rollTimeContext);
+  }
+
+  prepare(input: ActorPipelineInput): PreparedActorState {
+    return this.inner.prepare(input);
+  }
+
+  evaluateRollContext(
+    preparedState: PipelineStage4State | PreparedActorState,
+    domain: string,
+    extraPredicates?: ExtraRollPredicates,
+  ): PipelineStage5Result {
+    return this.inner.evaluateRollContext(preparedState, domain, extraPredicates);
+  }
+}
