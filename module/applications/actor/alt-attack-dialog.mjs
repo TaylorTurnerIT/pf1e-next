@@ -22,10 +22,32 @@ import {
   computeAttackDialogPreview,
   evaluateLiveTacticalSituation,
   executeStrikeAttackRoll,
+  refreshAutoAttackFormState,
   toggleStanceWithExclusivity,
 } from "./alt-tactical-bridge.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+
+function sanitizeWindowKey(actor) {
+  return String(actor?.uuid ?? actor?.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+}
+
+function isRelevantTokenUpdate(changes) {
+  if (!changes || typeof changes !== "object") return true;
+  const tacticalKeys = ["x", "y", "elevation", "width", "height", "hidden", "disposition", "light", "detectionModes"];
+  for (const key of tacticalKeys) {
+    if (key in changes) return true;
+  }
+  const delta = changes.delta;
+  if (delta && typeof delta === "object") {
+    if ("effects" in delta || "items" in delta) return true;
+    const sys = delta.system;
+    if (sys && typeof sys === "object") {
+      if (sys.attributes?.conditions || sys.attributes?.ac || sys.traits) return true;
+    }
+  }
+  return false;
+}
 
 export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #strikeId;
@@ -41,9 +63,12 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   #sheet;
   #renderAbort = null;
   #hookIds = [];
+  #liveRenderTimer = null;
+  #pendingFocus = null;
+  #rolling = false;
 
   constructor({ actor, strikeId, mode = "full", attackIndex = 0, activeStances, gripOverrides, sheet } = {}, options = {}) {
-    const uniqueId = `pf1alt-attack-dialog-${actor?.id ?? "actor"}`;
+    const uniqueId = `pf1alt-attack-dialog-${sanitizeWindowKey(actor)}`;
     super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
     this.#strikeId = strikeId;
@@ -57,7 +82,11 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
     const strike = this.#findStrike(bundle.unifiedStrikes);
     this.#strikeLabel = strike?.label ?? "Strike";
-    this.#tactical = evaluateLiveTacticalSituation({ actor: this.actor, strike });
+    this.#tactical = evaluateLiveTacticalSituation({
+      actor: this.actor,
+      strike,
+      activeStances: this.#activeStances,
+    });
     this.#formState = buildDefaultAttackFormState(this.#tactical, strike, this.actor, this.#activeStances);
   }
 
@@ -102,18 +131,51 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     );
   }
 
+  #captureFocusedField() {
+    const root = this.element;
+    if (!root || typeof document === "undefined") return;
+    const active = document.activeElement;
+    if (!active || typeof root.contains !== "function" || !root.contains(active)) return;
+    const name = active.getAttribute?.("name");
+    if (!name) return;
+    this.#pendingFocus = {
+      name,
+      selectionStart: typeof active.selectionStart === "number" ? active.selectionStart : null,
+      selectionEnd: typeof active.selectionEnd === "number" ? active.selectionEnd : null,
+    };
+  }
+
+  #scheduleLiveRefresh() {
+    if (!this.rendered || this.#rolling) return;
+    if (this.#liveRenderTimer !== null) clearTimeout(this.#liveRenderTimer);
+    this.#liveRenderTimer = setTimeout(() => {
+      this.#liveRenderTimer = null;
+      if (!this.rendered || this.#rolling) return;
+      this.#syncLiveDomInputs();
+      this.#captureFocusedField();
+      this.render({ force: false });
+    }, 60);
+  }
+
   #registerLiveHooks() {
     if (this.#hookIds.length > 0 || typeof Hooks?.on !== "function") return;
-    const refresh = () => {
-      if (this.rendered) this.render({ force: false });
+    const onTargetOrControl = () => this.#scheduleLiveRefresh();
+    const onUpdateToken = (_doc, changes) => {
+      if (!isRelevantTokenUpdate(changes)) return;
+      this.#scheduleLiveRefresh();
     };
-    for (const hookName of ["targetToken", "updateToken", "controlToken"]) {
-      const id = Hooks.on(hookName, refresh);
-      this.#hookIds.push([hookName, id]);
-    }
+    this.#hookIds.push(
+      ["targetToken", Hooks.on("targetToken", onTargetOrControl)],
+      ["updateToken", Hooks.on("updateToken", onUpdateToken)],
+      ["controlToken", Hooks.on("controlToken", onTargetOrControl)],
+    );
   }
 
   #unregisterLiveHooks() {
+    if (this.#liveRenderTimer !== null) {
+      clearTimeout(this.#liveRenderTimer);
+      this.#liveRenderTimer = null;
+    }
     if (typeof Hooks?.off === "function") {
       for (const [hookName, id] of this.#hookIds) {
         Hooks.off(hookName, id);
@@ -158,6 +220,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       tactical: this.#tactical,
       formState: this.#formState,
       activeStances: this.#activeStances,
+      actor: this.actor,
     });
 
     const valEl = root.querySelector(".pf1alt-atk-preview-val");
@@ -184,10 +247,12 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const dockVm = buildRollOptionsDockViewModel(bundle.preparedActor, bundle.ownedStanceItems, bundle.rulesetVariant);
     const ownedStances = dockVm.topBarToggles.filter((t) => !t.isUniversal);
 
-    this.#tactical = evaluateLiveTacticalSituation({ actor: this.actor, strike });
-    if (!this.#formState.concealmentTouched) {
-      this.#formState.concealmentPercent = Number(this.#tactical.autoConcealmentPercent ?? 0);
-    }
+    this.#tactical = evaluateLiveTacticalSituation({
+      actor: this.actor,
+      strike,
+      activeStances: this.#activeStances,
+    });
+    refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
 
     const preview = computeAttackDialogPreview({
       strike,
@@ -196,6 +261,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       tactical: this.#tactical,
       formState: this.#formState,
       activeStances: this.#activeStances,
+      actor: this.actor,
     });
 
     const isFull = this.#mode === "full" && preview.previewChips.length > 1;
@@ -212,6 +278,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       ? `Range ${strike.rangeIncrementFt} ft.`
       : (strike?.reachFt ? `Reach ${strike.reachFt} ft.` : null);
 
+    const isOwner = this.actor?.isOwner !== false;
+
     return {
       mode: this.#mode,
       modeLabel,
@@ -219,6 +287,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       reachOrRangeLabel,
       strike,
       strikeAvailable: Boolean(strike),
+      canRoll: Boolean(strike) && isOwner && !this.#rolling,
+      isOwner,
+      showManualRangeOverride: Boolean(this.#tactical.hasTargetToken && !this.#tactical.inRange),
       tactical: this.#tactical,
       preview,
       formState: this.#formState,
@@ -265,11 +336,29 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         this.#patchPreviewInPlace();
       }, { signal });
     }
+
+    if (this.#pendingFocus?.name) {
+      const saved = this.#pendingFocus;
+      this.#pendingFocus = null;
+      const focusTarget = root.querySelector(`[name="${saved.name}"]`);
+      if (focusTarget && typeof focusTarget.focus === "function") {
+        focusTarget.focus();
+        if (saved.selectionStart !== null && typeof focusTarget.setSelectionRange === "function") {
+          try {
+            focusTarget.setSelectionRange(saved.selectionStart, saved.selectionEnd ?? saved.selectionStart);
+          }
+          catch {
+            // Number inputs do not support setSelectionRange in all browsers.
+          }
+        }
+      }
+    }
   }
 
   _onClose(options) {
     this.#renderAbort?.abort();
     this.#renderAbort = null;
+    this.#pendingFocus = null;
     this.#unregisterLiveHooks();
     return super._onClose?.(options);
   }
@@ -279,6 +368,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     if (!field || !(field in this.#formState)) return;
     this.#syncLiveDomInputs();
     this.#formState[field] = !this.#formState[field];
+    if (field === "targetProne") this.#formState.targetProneTouched = true;
+    if (field === "pointBlankShot") this.#formState.pointBlankShotTouched = true;
     this.render({ force: false });
   }
 
@@ -310,40 +401,67 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static async #onConfirmAttack() {
-    this.#syncLiveDomInputs();
-    const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
-    const strike = this.#findStrike(bundle.unifiedStrikes);
-    if (!strike) {
-      ui.notifications?.warn?.("That weapon or strike is no longer available on this character.");
-      await this.close();
+    if (this.#rolling) return;
+    if (this.actor?.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can roll attacks for this actor.");
       return;
     }
 
-    // Recompute live geometry at confirmation time so token movement or retargeting is never stale!
-    this.#tactical = evaluateLiveTacticalSituation({ actor: this.actor, strike });
+    this.#rolling = true;
+    const confirmBtn = this.element?.querySelector?.('[data-action="confirmAttack"]');
+    if (confirmBtn) confirmBtn.disabled = true;
 
-    // Commit drafted stance changes on Confirm (Cancel discards drafts cleanly)
-    if (this.#stancesDirty && this.actor?.isOwner !== false && typeof this.actor?.setFlag === "function") {
-      await this.actor.setFlag("pf1-next", ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
-      this.#sheet?.render?.({ parts: ["summary", "combat"] });
+    try {
+      this.#syncLiveDomInputs();
+      const bundle = buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides, this.#stanceSuboptions);
+      const strike = this.#findStrike(bundle.unifiedStrikes);
+      if (!strike) {
+        ui.notifications?.warn?.("That weapon or strike is no longer available on this character.");
+        await this.close();
+        return;
+      }
+
+      // Recompute live geometry & untouched auto modifiers at confirmation time so movement/retargeting is never stale!
+      this.#tactical = evaluateLiveTacticalSituation({
+        actor: this.actor,
+        strike,
+        activeStances: this.#activeStances,
+      });
+      refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
+
+      // Commit drafted stance changes on Confirm (Cancel discards drafts cleanly)
+      if (this.#stancesDirty && this.actor?.isOwner !== false && typeof this.actor?.setFlag === "function") {
+        await this.actor.setFlag("pf1-next", ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
+        this.#sheet?.render?.({ parts: ["summary", "combat"] });
+      }
+
+      const gmSetting = typeof game === "undefined" ? "gm-only" : game.settings?.get?.("pf1", "showNpcDcAndAc");
+      const gmPrivacyMode = gmSetting !== "always";
+
+      const result = await executeStrikeAttackRoll({
+        actor: this.actor,
+        strike,
+        mode: this.#mode,
+        attackIndex: this.#attackIndex,
+        tactical: this.#tactical,
+        formState: this.#formState,
+        activeStances: this.#activeStances,
+        isGM: Boolean(typeof game !== "undefined" && game.user?.isGM),
+        gmPrivacyMode,
+      });
+
+      if (!result?.blocked) {
+        await this.close();
+      }
     }
-
-    const gmSetting = typeof game === "undefined" ? "gm-only" : game.settings?.get?.("pf1", "showNpcDcAndAc");
-    const gmPrivacyMode = gmSetting !== "always";
-
-    await executeStrikeAttackRoll({
-      actor: this.actor,
-      strike,
-      mode: this.#mode,
-      attackIndex: this.#attackIndex,
-      tactical: this.#tactical,
-      formState: this.#formState,
-      activeStances: this.#activeStances,
-      isGM: Boolean(typeof game !== "undefined" && game.user?.isGM),
-      gmPrivacyMode,
-    });
-
-    await this.close();
+    catch (err) {
+      console.error("pf1-next | AltAttackDialogPF confirm failed:", err);
+      ui.notifications?.warn?.(`Attack roll failed: ${err?.message ?? "unexpected error"}`);
+    }
+    finally {
+      this.#rolling = false;
+      if (confirmBtn) confirmBtn.disabled = false;
+    }
   }
 
   static #onCancelAttack() {

@@ -389,11 +389,6 @@
     grid-auto-rows: auto;
   }
 
-  span,
-  .attribute-value {
-    color: var(--pf1alt-font-color);
-  }
-
   textarea {
     color: var(--pf1alt-font-color);
     font-family: var(--pf1alt-simple-text-font);
@@ -448,38 +443,8 @@
 
   input[type="text"]:hover,
   input[type="text"]:focus {
-    border: 1px solid #111;
+    border: 1px solid var(--pf1alt-input-color);
     box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
-  }
-
-  input[type="number"] {
-    width: calc(100% - 2px);
-    min-width: 20px;
-    height: 24px;
-    padding: 1px 3px;
-    margin: 0;
-    color: var(--pf1alt-default-font-color);
-    font-family: inherit;
-    font-size: inherit;
-    text-align: inherit;
-    line-height: inherit;
-    border: 1px solid var(--pf1alt-border-color);
-    border-radius: 3px;
-    -webkit-user-select: text;
-    -moz-user-select: text;
-    -ms-user-select: text;
-    user-select: text;
-    background-color: var(--pf1alt-panel-bg);
-
-    &:disabled {
-      background-color: var(--pf1alt-select-option-color);
-    }
-
-    &:hover,
-    &:focus {
-      border: 1px solid var(--pf1alt-input-color);
-      box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
-    }
   }
 
   input:disabled,
@@ -694,7 +659,7 @@
   }
 
   .ability-damaged {
-    color: #ac3638 !important;
+    color: var(--pf1alt-warning-color) !important;
   }
 
   div.settings {
@@ -1411,11 +1376,11 @@
   }
 
   input[type="text"] {
-    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid var(--pf1alt-border-color);
     height: 24px;
 
     &:focus {
-      border: 1px solid var(--pf1alt-input-color) !important;
+      border: 1px solid var(--pf1alt-input-color);
       box-shadow: 0 0 8px var(--pf1alt-input-color);
     }
   }
@@ -1716,7 +1681,7 @@
           flex-wrap: wrap;
           align-content: flex-start;
 
-          > span:first {
+          > span:first-child {
             font-size: var(--font-size-16);
           }
         }
@@ -2617,8 +2582,8 @@
 /*  Skills Tab                               */
 /* ----------------------------------------- */
 .pf1alt.sheet .tab.skills {
-  .pf1alt.sheet .skill-mod-total span.negative,
-  .pf1alt.sheet .skill-master-mod-total span.negative {
+  .skill-mod-total span.negative,
+  .skill-master-mod-total span.negative {
     color: var(--pf1alt-negative-skill-mod);
   }
 }
@@ -3191,8 +3156,8 @@
 :where(.pf1alt.sheet, .pf1alt.app)
   :where(
     button:not([class*="pf1-next-"]):not([class*="pf1alt-next-"]):not([class*="pf1alt-atk-"]):not([class*="pf1b-"]):not(
-        .header-control
-      )
+      .header-control
+    )
   ) {
   background: var(--pf1alt-buttonbg);
   color: var(--pf1alt-buttoncolor);
@@ -3202,21 +3167,52 @@
 :where(.pf1alt.sheet, .pf1alt.app)
   :where(
     button:not([class*="pf1-next-"]):not([class*="pf1alt-next-"]):not([class*="pf1alt-atk-"]):not([class*="pf1b-"]):not(
-        .header-control
-      )
+      .header-control
+    )
   ):active {
   background: var(--pf1alt-buttonbg-active);
+}
+
+/* Zero-specificity base defaults so embedded components (.pf1alt-atk-*, .pf1-next-*, .pf1b-*) keep full styling authority */
+:where(.pf1alt.sheet, .pf1alt.app) :where(span, .attribute-value) {
+  color: var(--pf1alt-font-color);
+}
+
+:where(.pf1alt.sheet, .pf1alt.app) :where(input[type="number"]) {
+  width: calc(100% - 2px);
+  min-width: 20px;
+  height: 24px;
+  padding: 1px 3px;
+  margin: 0;
+  color: var(--pf1alt-default-font-color);
+  font-family: inherit;
+  font-size: inherit;
+  text-align: inherit;
+  line-height: inherit;
+  border: 1px solid var(--pf1alt-border-color);
+  border-radius: 3px;
+  user-select: text;
+  background-color: var(--pf1alt-panel-bg);
+}
+
+:where(.pf1alt.sheet, .pf1alt.app) :where(input[type="number"]):disabled {
+  background-color: var(--pf1alt-select-option-color);
+}
+
+:where(.pf1alt.sheet, .pf1alt.app) :where(input[type="number"]):is(:hover, :focus) {
+  border: 1px solid var(--pf1alt-input-color);
+  box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
 }
 
 /* ----------------------------------------- */
 /*  Foundry v14 Dark Theme Parity (Slate-Blue)*/
 /* ----------------------------------------- */
-.theme-dark .pf1alt.sheet,
-.theme-dark .pf1alt.sheet.theme-default,
-.theme-dark .pf1alt.sheet .theme-default,
-.theme-dark .pf1alt.app,
-.theme-dark .pf1alt.app.theme-default,
-.theme-dark .pf1alt.app .theme-default,
+.theme-dark .pf1alt.sheet:not(.theme-light),
+.theme-dark .pf1alt.sheet:not(.theme-light).theme-default,
+.theme-dark .pf1alt.sheet:not(.theme-light) .theme-default,
+.theme-dark .pf1alt.app:not(.theme-light),
+.theme-dark .pf1alt.app:not(.theme-light).theme-default,
+.theme-dark .pf1alt.app:not(.theme-light) .theme-default,
 .pf1alt.sheet.theme-dark,
 .pf1alt.sheet.theme-dark .theme-default,
 .pf1alt.app.theme-dark,
@@ -3277,14 +3273,14 @@
   --pf1alt-warning-color: #f295a2;
 }
 
-.theme-dark .pf1alt.sheet input[type="text"],
-.theme-dark .pf1alt.sheet input[type="number"],
-.theme-dark .pf1alt.sheet select,
-.theme-dark .pf1alt.sheet span.text-box,
-.theme-dark .pf1alt.app input[type="text"],
-.theme-dark .pf1alt.app input[type="number"],
-.theme-dark .pf1alt.app select,
-.theme-dark .pf1alt.app span.text-box,
+.theme-dark .pf1alt.sheet:not(.theme-light) input[type="text"],
+.theme-dark .pf1alt.sheet:not(.theme-light) input[type="number"],
+.theme-dark .pf1alt.sheet:not(.theme-light) select,
+.theme-dark .pf1alt.sheet:not(.theme-light) span.text-box,
+.theme-dark .pf1alt.app:not(.theme-light) input[type="text"],
+.theme-dark .pf1alt.app:not(.theme-light) input[type="number"],
+.theme-dark .pf1alt.app:not(.theme-light) select,
+.theme-dark .pf1alt.app:not(.theme-light) span.text-box,
 .pf1alt.sheet.theme-dark input[type="text"],
 .pf1alt.sheet.theme-dark input[type="number"],
 .pf1alt.sheet.theme-dark select,
@@ -3297,10 +3293,78 @@
   color: var(--pf1alt-font-color);
 }
 
-.theme-dark .pf1alt.sheet .rollable.image-d20,
-.theme-dark .pf1alt.sheet .skills-list .image-d20,
-.theme-dark .pf1alt.sheet .item-detail.item-actions .image-d20 {
+.theme-dark .pf1alt.sheet:not(.theme-light) .rollable.image-d20,
+.theme-dark .pf1alt.sheet:not(.theme-light) .skills-list .image-d20,
+.theme-dark .pf1alt.sheet:not(.theme-light) .item-detail.item-actions .image-d20,
+.pf1alt.sheet.theme-dark .rollable.image-d20,
+.pf1alt.sheet.theme-dark .skills-list .image-d20,
+.pf1alt.sheet.theme-dark .item-detail.item-actions .image-d20 {
   filter: invert(88%) hue-rotate(175deg) brightness(105%);
+}
+
+/* Explicit Per-Sheet Light Override Inside Dark Foundry UI */
+.theme-dark .pf1alt.sheet.theme-light,
+.theme-dark .pf1alt.sheet.theme-light .theme-default,
+.theme-dark .pf1alt.app.theme-light,
+.theme-dark .pf1alt.app.theme-light .theme-default,
+.pf1alt.sheet.theme-light,
+.pf1alt.sheet.theme-light .theme-default,
+.pf1alt.app.theme-light,
+.pf1alt.app.theme-light .theme-default {
+  --pf1alt-window-bg: #e9eef3;
+  --pf1alt-surface-bg: #f4f7fa;
+  --pf1alt-attribute-header-bg: rgb(189 199 210 / 48%);
+  --pf1alt-attribute-header-color: #162530;
+  --pf1alt-attribute-content-bg: rgb(225 232 239 / 55%);
+  --pf1alt-rollable-color: #306b79;
+  --pf1alt-rollable-control-color: #306b79cc;
+  --pf1alt-rollable-control-color-disabled: #2c606d38;
+  --pf1alt-rollable-color-disabled: #2c606d38;
+  --pf1alt-rollable-hover-color: #1f4c58;
+  --pf1alt-input-color: #2c606d;
+  --pf1alt-hover-shadow: rgb(92 155 171 / 55%);
+  --pf1alt-border-color: #c2ccd6;
+  --pf1alt-divider-color: #c8d2dc;
+  --pf1alt-select-option-color: #dfe6ed;
+  --pf1alt-img-border-color-inverted: #3d6d8c;
+  --pf1alt-line-shading-odd: rgb(222 229 236 / 52%);
+  --pf1alt-line-shading-even: rgb(196 207 218 / 40%);
+  --pf1alt-gradient-shade1: rgb(233 238 243 / 88%);
+  --pf1alt-gradient-shade2: rgb(243 246 250 / 96%);
+  --pf1alt-filter-border-color: #8899aa;
+  --pf1alt-item-header-bg: rgb(189 199 210 / 48%);
+  --pf1alt-nav-border-color: #8ea3b5;
+  --pf1alt-nav-border-active-color: #2c606d;
+  --pf1alt-nav-hover-shade: rgb(92 155 171 / 28%);
+  --pf1alt-nav-active-shade: rgb(44 96 109 / 16%);
+  --pf1alt-encumbered-bg: #7a262c;
+  --pf1alt-encumbered-border-color: #be4a4c;
+  --pf1alt-encumbrance-bar-bg: #5c84a3;
+  --pf1alt-encumbrance-bar-border-color: #cde4ff;
+  --pf1alt-negative-skill-mod: #9e2a30;
+  --pf1alt-buttonbg: rgb(44 96 109 / 14%);
+  --pf1alt-buttoncolor: #172733;
+  --pf1alt-panel-bg: rgb(214 223 232 / 46%);
+  --pf1alt-header-bg: #264857;
+  --pf1alt-item-name-hover-color: #2c606d;
+  --pf1alt-font-color: #16212b;
+  --pf1alt-font-color-muted: rgb(22 33 43 / 70%);
+  --pf1alt-xpbar-color: #6bc4e4;
+  --pf1alt-header-border-color: #8ea3b5;
+  --pf1alt-default-font-color: #16212b;
+  --pf1alt-default-border-color: #b7c4d0;
+  --pf1alt-buttonbg-active: rgb(44 96 109 / 32%);
+  --pf1alt-tag-color: rgb(191 205 218 / 78%);
+  --pf1alt-condition-active: rgb(92 155 171 / 34%);
+  --pf1alt-checkbox-color: #306b79;
+  --pf1alt-disabled-input-color: #5b6977;
+  --pf1alt-label-list-color: #3d4f5f;
+  --pf1alt-rollable-header-hover-color: #5c9bab;
+  --pf1alt-summary-bg: rgb(255 255 255 / 45%);
+  --pf1alt-charname-color: #193f48;
+  --pf1alt-card-shadow: 0 1px 3px rgb(15 28 40 / 18%);
+  --pf1alt-rule-line: rgb(44 96 109 / 35%);
+  --pf1alt-warning-color: #a62c3f;
 }
 
 /* ----------------------------------------- */
@@ -3624,6 +3688,19 @@
     overflow-y: auto;
   }
 
+  /* Biography and Notes tabs scroll cleanly inside flexcol containers */
+  .primary-body > section.tab.biography.active,
+  .primary-body > section.tab.actor-notes.active,
+  .sheet-body > section.tab.biography.active,
+  .sheet-body > section.tab.actor-notes.active {
+    overflow-y: auto;
+    padding: 6px;
+  }
+
+  .pf1alt-disabled-wrap {
+    display: inline-flex;
+  }
+
   /* Secondary Quick Actions list rendered below Unified Strikes */
   .pf1alt-quick-actions-secondary {
     margin-top: 6px;
@@ -3840,6 +3917,20 @@
 
 .pf1alt-atk-banner.is-warning i {
   color: var(--pf1alt-warning-color);
+}
+
+.pf1alt-atk-override-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: -4px;
+}
+
+.pf1alt-readonly-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pf1alt-font-color-muted);
+  text-align: center;
 }
 
 .pf1alt-atk-advisories {
@@ -4102,31 +4193,41 @@
   color: #f4f8fa;
 }
 
-.pf1alt-atk-btn.is-primary:hover {
+.pf1alt-atk-btn.is-primary span,
+.pf1alt-atk-btn.is-primary i {
+  color: #f4f8fa;
+}
+
+.pf1alt-atk-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pf1alt-atk-btn.is-primary:hover:not(:disabled) {
   background: #388fb1;
 }
 
-.pf1alt-atk-btn.is-subtle:hover {
+.pf1alt-atk-btn.is-subtle:hover:not(:disabled) {
   background: var(--pf1alt-nav-hover-shade);
 }
 
 /* Dark theme adjustments for Attack Dialog badges & buttons */
-.theme-dark .pf1alt-atk-badge.is-auto-on,
+.theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-badge.is-auto-on,
 .pf1alt.app.theme-dark .pf1alt-atk-badge.is-auto-on {
   color: #96daf0;
 }
 
-.theme-dark .pf1alt-atk-badge.is-override,
+.theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-badge.is-override,
 .pf1alt.app.theme-dark .pf1alt-atk-badge.is-override {
   color: #b4c6fa;
 }
 
-.theme-dark .pf1alt-atk-banner.is-ok i,
+.theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-banner.is-ok i,
 .pf1alt.app.theme-dark .pf1alt-atk-banner.is-ok i {
   color: #8fd4ea;
 }
 
-.theme-dark .pf1alt-atk-banner.is-warning i,
+.theme-dark .pf1alt.app:not(.theme-light) .pf1alt-atk-banner.is-warning i,
 .pf1alt.app.theme-dark .pf1alt-atk-banner.is-warning i {
   color: #f295a2;
 }

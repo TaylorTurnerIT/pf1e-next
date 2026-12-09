@@ -11,7 +11,7 @@
         data-option="{{option}}"
         data-group="{{group}}"
         aria-pressed="{{#if active}}true{{else}}false{{/if}}"
-        {{#if suppressedBy}}disabled{{/if}}
+        {{#if (or suppressedBy ../readOnly)}}disabled{{/if}}
       >
         <span class="pf1-next-stance-label">{{label}}</span>
       </button>
@@ -22,6 +22,7 @@
         data-stance-suboption="{{option}}"
         data-option="{{option}}"
         aria-label="{{label}} Option"
+        {{#if ../readOnly}}disabled{{/if}}
       >
         {{#each suboptions}}
         <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
@@ -47,6 +48,7 @@
           data-option="{{option}}"
           data-group="{{group}}"
           {{#if active}}checked{{/if}}
+          {{#if ../readOnly}}disabled{{/if}}
         >
         <span>{{label}}</span>
       </label>

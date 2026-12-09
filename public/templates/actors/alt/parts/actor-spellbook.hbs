@@ -13,12 +13,12 @@
     {{/if}}
 
     <div class="spellcasting-concentration flexrow" data-drag="concentration" data-tooltip-extended="spellcasting.{{identifier}}.concentration" style="align-items: center; gap: 6px;">
-      <a class="rollable image-d20" data-action="rollConcentration"></a>
+      <a class="rollable image-d20" {{#if @root.play}}data-action="rollConcentration" role="button" tabindex="0" aria-label="{{localize "PF1.Concentration.Label"}}"{{/if}}></a>
       <h3>{{localize "PF1.Concentration.Label"}}: <strong>{{numberFormat concentration.total sign=true decimals=0}}</strong></h3>
     </div>
 
     <div class="spellcasting-cl flexrow" data-drag="cl" data-tooltip-extended="spellcasting.{{identifier}}.level" style="align-items: center; gap: 6px;">
-      <a class="rollable image-d20" data-action="rollCasterLevel"></a>
+      <a class="rollable image-d20" {{#if @root.play}}data-action="rollCasterLevel" role="button" tabindex="0" aria-label="{{localize "PF1.CasterLevel.Label"}}"{{/if}}></a>
       <h3>{{localize "PF1.CasterLevel.Label"}}: <strong>{{cl.total}}</strong></h3>
     </div>
 
@@ -98,7 +98,7 @@
                 {{#if item.atWill}}
                   {{localize "PF1.SpellPrepAtWill"}}
                 {{else if (or ../../spontaneous ../../unlimitedCasts)}}
-                  <a class="item-control item-toggle-prepared {{#if item.system.preparation.max}}enabled{{/if}}" data-action="togglePrepared">
+                  <a class="item-control item-toggle-prepared {{#if item.system.preparation.max}}enabled{{/if}}{{#unless @root.edit}} disabled{{/unless}}" {{#if @root.edit}}data-action="togglePrepared" role="button" tabindex="0" aria-label="Toggle Prepared"{{else}}aria-disabled="true"{{/if}}>
                     <i class="fa-solid fa-circle-check"></i>
                   </a>
                 {{else}}
@@ -109,10 +109,10 @@
               </div>
 
               <div class="item-detail item-actions" style="flex: 0 0 92px; gap: 4px;">
-                <button type="button" class="pf1alt-next-meta-btn" data-action="openMetamagic" data-item-id="{{item.id}}">
+                <button type="button" class="pf1alt-next-meta-btn" data-action="openMetamagic" data-item-id="{{item.id}}"{{#unless @root.play}} disabled{{/unless}}>
                   {{localize "PF1AS.Next.Metamagic"}}
                 </button>
-                <a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem"{{/if}} data-tooltip="PF1.Use.Item.spell">
+                <a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem" role="button" tabindex="0" aria-label="Cast {{item.name}}"{{else}}aria-disabled="true"{{/if}} data-tooltip="PF1.Use.Item.spell">
                   <i class="fa-solid fa-dice-d20"></i>
                 </a>
               </div>

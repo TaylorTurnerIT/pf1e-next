@@ -9,12 +9,12 @@
   <ul class="attributes armor-class flexrow" style="flex: none">
     <li>
       <h3 class="block-header">{{localize "PF1.AC.Label"}}
-        <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.acNotes" data-title="{{localize "PF1.ACNotes"}}"><i class="fa-solid fa-edit"></i></a>
+        <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.acNotes" data-title="{{localize "PF1.ACNotes"}}" role="button" tabindex="0" aria-label="{{localize "PF1.ACNotes"}}"><i class="fa-solid fa-edit"></i></a>
       </h3>
     </li>
     <li>
       <h3 class="block-header">{{localize "PF1.SavingThrow.many"}}
-        <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.saveNotes" data-title="{{localize "PF1.SaveNotes"}}"><i class="fa-solid fa-edit"></i></a>
+        <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.saveNotes" data-title="{{localize "PF1.SaveNotes"}}" role="button" tabindex="0" aria-label="{{localize "PF1.SaveNotes"}}"><i class="fa-solid fa-edit"></i></a>
       </h3>
     </li>
   </ul>
@@ -62,7 +62,7 @@
       <ul class="attributes misc-base flexrow">
         <li class="attribute cmd" data-attribute="cmd">
           <h4 class="attribute-name box-title">{{localize "PF1.CMD.Abbr"}} ({{localize "PF1AS.FFShort"}})
-            <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.cmdNotes" data-title="{{localize "PF1.CMD.Notes"}}"><i class="fa-solid fa-edit"></i></a>
+            <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.cmdNotes" data-title="{{localize "PF1.CMD.Notes"}}" role="button" tabindex="0" aria-label="{{localize "PF1.CMD.Notes"}}"><i class="fa-solid fa-edit"></i></a>
           </h4>
           <div class="attribute-value">
             <span class="large" data-tooltip-extended="cmd.total">{{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{system.attributes.cmd.total}}{{/if}}</span>

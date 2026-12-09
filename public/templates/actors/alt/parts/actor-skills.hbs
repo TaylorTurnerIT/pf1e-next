@@ -21,22 +21,24 @@
 
       {{#if skill.hasMasterRank}}
         <div class="skill-master-mod-total flexrow skill-roll" data-skill="{{skill.fullIdentifier}}">
-          <a class="action image-d20" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}"></a>
-          <span class="skill-mod-value {{#if (isNegative skill.masterMod)}}negative{{/if}}" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.masterMod decimals=0 sign=true}}</span>
+          <a class="action image-d20" {{#if @root.play}}data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0" aria-label="Roll {{skill.displayName}} with master ranks"{{/if}}></a>
+          <span class="skill-mod-value {{#if (isNegative skill.masterMod)}}negative{{/if}}" {{#if @root.play}}data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0"{{/if}}>{{numberFormat skill.masterMod decimals=0 sign=true}}</span>
           <span data-tooltip="{{localize "PF1AS.Links.MasterRankPlural"}}">{{skill.masterRank}}</span>
         </div>
       {{/if}}
 
       <div class="skill-mod-total flexrow skill-roll">
-        <a class="action image-d20" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}"></a>
-        <span class="skill-mod-value {{#if (isNegative skill.mod)}}negative{{/if}}" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.mod decimals=0 sign=true}}</span>
+        <a class="action image-d20" {{#if @root.play}}data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0" aria-label="Roll {{skill.displayName}}"{{/if}}></a>
+        <span class="skill-mod-value {{#if (isNegative skill.mod)}}negative{{/if}}" {{#if @root.play}}data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0"{{/if}}>{{numberFormat skill.mod decimals=0 sign=true}}</span>
       </div>
 
       <div class="skill-details">
         {{#if skill.subskills}}
-          <a class="control skill-create" data-action="createSkill" data-grouping="{{skill.identifier}}" data-set="{{../skillGroup}}" data-tooltip="{{localize "PF1AS.Skill.AddSkill"}}">
-            <i class="fa-solid fa-plus"></i>
-          </a>
+          {{#if @root.edit}}
+            <a class="control skill-create" data-action="createSkill" data-grouping="{{skill.identifier}}" data-set="{{../skillGroup}}" role="button" tabindex="0" aria-label="{{localize "PF1AS.Skill.AddSkill"}}" data-tooltip="{{localize "PF1AS.Skill.AddSkill"}}">
+              <i class="fa-solid fa-plus"></i>
+            </a>
+          {{/if}}
         {{else}}
           <span class="skill-rank {{#if @root.edit}}text-box direct allow-relative{{else}}disabled{{/if}}" data-for="item.{{skill.itemId}}.rank" data-min="0" data-step="1" data-dtype="Number">{{skill.rank}}</span>
           <label class="checkbox skill-cs" data-tooltip="PF1.Skill.CS.Label">
@@ -53,7 +55,7 @@
           </label>
           <label class="checkbox skill-as" data-tooltip="{{localize "PF1AS.Skill.AlwaysShowTooltip"}}">
             <abbr>{{localize "PF1AS.Skill.AlwaysShow"}}</abbr>
-            <input type="checkbox" class="altsheet-skill-checkbox" data-action="toggleAltConfig" data-altsheet-config-path="skills.{{skill.fullIdentifier}}.as" {{checked skill.alwaysShown}} />
+            <input type="checkbox" class="altsheet-skill-checkbox" data-action="toggleAltConfig" data-altsheet-config-path="skills.{{skill.fullIdentifier}}.as" {{checked skill.alwaysShown}} {{disabled (not @root.edit)}} />
           </label>
           <div class="controls">
             {{#if @root.edit}}

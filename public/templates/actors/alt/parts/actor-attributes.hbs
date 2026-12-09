@@ -15,7 +15,7 @@
     <ul class="ability-scores flexrow">
       {{#each altAbilities as |ability id|}}
         <li class="ability {{#if (eq @root.pf1Next.inspectedStatKey (concat "ability." id))}}is-inspected{{/if}}" data-ability="{{id}}" data-tooltip-extended="abilityScore.{{id}}">
-          <h4 class="ability-name box-title rollable" data-action="rollAbility" data-ability="{{id}}">{{ability.label}}</h4>
+          <h4 class="ability-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollAbility" data-ability="{{id}}" role="button" tabindex="0"{{/if}}>{{ability.label}}</h4>
           <span class="ability-score" role="button" tabindex="0" data-action="inspectStat" data-stat-key="ability.{{id}}">{{ability.totalLabel}}</span>
           <div class="ability-modifiers flexrow">
             <span class="ability-mod {{#if (abilityDamaged ability)}}ability-damaged{{/if}}">{{numberFormat ability.mod decimals=0 sign=true}}</span>
@@ -99,7 +99,7 @@
       <li class="attribute sr high" data-attribute="sr" data-tooltip-extended="sr">
         <h4 class="attribute-name box-title">
           {{localize "PF1.SpellResistance.Label"}}
-          <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.srNotes" data-title="{{localize "PF1.SpellResistanceNotes"}}"><i class="fa-solid fa-edit"></i></a>
+          <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.srNotes" data-title="{{localize "PF1.SpellResistanceNotes"}}" role="button" tabindex="0" aria-label="{{localize "PF1.SpellResistanceNotes"}}"><i class="fa-solid fa-edit"></i></a>
         </h4>
         <div class="attribute-value"><div class="attribute">{{system.attributes.sr.total}}</div></div>
         <footer class="attribute-footer">
@@ -160,7 +160,7 @@
       <li class="attribute dr high-mid double">
         <h4 class="attribute-name box-title" data-tooltip-extended="damageReduction">
           <label>{{localize "PF1.DamRed"}}</label>
-          <a class="resistance-selector small" data-action="editResistances" data-for="system.traits.dr" data-options="dr"><i class="fa-solid fa-edit"></i></a>
+          {{#if @root.edit}}<a class="resistance-selector small" data-action="editResistances" data-for="system.traits.dr" data-options="dr" role="button" tabindex="0" aria-label="Edit Damage Reduction"><i class="fa-solid fa-edit"></i></a>{{/if}}
         </h4>
         <div class="attribute-value high">
           <ul class="resistance-list">
@@ -174,11 +174,11 @@
         <div class="attribute-footer flexrow">
           <div data-tooltip-extended="damageImmunity">
             <label style="margin-right: 5px">{{localize "PF1.DamImm"}}</label>
-            <a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes"><i class="fa-solid fa-edit"></i></a>
+            {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.di" data-options="damageTypes" role="button" tabindex="0" aria-label="Edit Damage Immunity"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </div>
           <div data-tooltip-extended="damageVulnerability">
             <label style="margin-right: 5px">{{localize "PF1.DamVuln"}}</label>
-            <a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes"><i class="fa-solid fa-edit"></i></a>
+            {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.dv" data-options="damageTypes" role="button" tabindex="0" aria-label="Edit Damage Vulnerability"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </div>
         </div>
       </li>
@@ -186,7 +186,7 @@
       <li class="attribute eres high-mid double" data-tooltip-extended="energyResistance">
         <h4 class="attribute-name box-title">
           <label>{{localize "PF1.EnRes"}}</label>
-          <a class="resistance-selector small" data-action="editResistances" data-for="system.traits.eres" data-options="eres"><i class="fa-solid fa-edit"></i></a>
+          {{#if @root.edit}}<a class="resistance-selector small" data-action="editResistances" data-for="system.traits.eres" data-options="eres" role="button" tabindex="0" aria-label="Edit Energy Resistance"><i class="fa-solid fa-edit"></i></a>{{/if}}
         </h4>
         <div class="attribute-value high">
           <ul class="resistance-list">
@@ -209,14 +209,14 @@
         <div class="attribute-footer flexrow">
           <div data-tooltip-extended="conditionImmunity">
             <label style="margin-right: 5px">{{localize "PF1.ConImm"}}</label>
-            <a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes"><i class="fa-solid fa-edit"></i></a>
+            {{#if @root.edit}}<a class="trait-selector" data-action="editTraits" data-for="system.traits.ci" data-options="conditionTypes" role="button" tabindex="0" aria-label="Edit Condition Immunity"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </div>
         </div>
       </li>
       <li class="attribute senses high-mid double">
         <h4 class="attribute-name box-title">
           <label>{{localize "PF1.Senses"}}</label>
-          <a class="senses-selector small" data-action="editSenses"><i class="fa-solid fa-edit"></i></a>
+          {{#if @root.edit}}<a class="senses-selector small" data-action="editSenses" role="button" tabindex="0" aria-label="Edit Senses"><i class="fa-solid fa-edit"></i></a>{{/if}}
         </h4>
         <div class="attribute-value">
           {{#each labels.senses}}
@@ -230,7 +230,7 @@
       <li class="attribute languages higher" data-tooltip-extended="proficiency.language">
         <h4 class="attribute-name box-title">
           <label>{{localize "PF1.Languages"}}</label>
-          <a class="trait-selector small" data-action="editTraits" data-for="system.traits.languages" data-options="languages"><i class="fa-solid fa-edit"></i></a>
+          {{#if @root.edit}}<a class="trait-selector small" data-action="editTraits" data-for="system.traits.languages" data-options="languages" role="button" tabindex="0" aria-label="Edit Languages"><i class="fa-solid fa-edit"></i></a>{{/if}}
         </h4>
         <div class="attribute-value scroll high">
           {{#each traits.languages.selected}}
@@ -242,7 +242,7 @@
         <li class="attribute weaponprofs higher" data-tooltip-extended="proficiency.weapon">
           <h4 class="attribute-name box-title">
             <label>{{localize "PF1.Proficiency.Weapon.many"}}</label>
-            <a class="trait-selector small" data-action="editTraits" data-for="system.traits.weaponProf" data-options="weaponProficiencies"><i class="fa-solid fa-edit"></i></a>
+            {{#if @root.edit}}<a class="trait-selector small" data-action="editTraits" data-for="system.traits.weaponProf" data-options="weaponProficiencies" role="button" tabindex="0" aria-label="Edit Weapon Proficiencies"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </h4>
           <div class="attribute-value scroll high">
             {{#each traits.weaponProf.selected}}
@@ -253,7 +253,7 @@
         <li class="attribute armorprofs higher" data-tooltip-extended="proficiency.armor">
           <h4 class="attribute-name box-title">
             <label>{{localize "PF1.Proficiency.Armor.many"}}</label>
-            <a class="trait-selector small" data-action="editTraits" data-for="system.traits.armorProf" data-options="armorProficiencies"><i class="fa-solid fa-edit"></i></a>
+            {{#if @root.edit}}<a class="trait-selector small" data-action="editTraits" data-for="system.traits.armorProf" data-options="armorProficiencies" role="button" tabindex="0" aria-label="Edit Armor Proficiencies"><i class="fa-solid fa-edit"></i></a>{{/if}}
           </h4>
           <div class="attribute-value scroll high">
             {{#each traits.armorProf.selected}}

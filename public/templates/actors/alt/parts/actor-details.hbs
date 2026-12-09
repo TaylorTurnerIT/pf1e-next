@@ -11,7 +11,7 @@
       <h4 class="ability-box-name">{{localize "PF1AS.Abilities"}}</h4>
       {{#each altAbilities as |ability id|}}
         <div class="ability-simple flexrow ability {{#if (eq @root.pf1Next.inspectedStatKey (concat "ability." id))}}is-inspected{{/if}}" data-ability="{{id}}" data-tooltip-extended="abilityScore.{{id}}">
-          <h4 class="ability-name rollable" data-action="rollAbility" data-ability="{{id}}">{{ability.labelShort}}</h4>
+          <h4 class="ability-name {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollAbility" data-ability="{{id}}" role="button" tabindex="0"{{/if}}>{{ability.labelShort}}</h4>
           <div class="flexrow" role="button" tabindex="0" data-action="inspectStat" data-stat-key="ability.{{id}}">
             <span class="ability-score">
               <h4 class="ability-value-text">{{ability.totalLabel}}</h4>
@@ -25,7 +25,7 @@
     {{!-- Column 2: Rest, Health, Init/BAB, AC/Touch/FF, Saves --}}
     <ul class="attributes nomargin hp-and-stats">
       <li>
-        <button type="button" class="rest" data-action="rest"><i class="fa-solid fa-bed"></i> {{localize "PF1.Rest.Verb"}}</button>
+        <button type="button" class="rest" data-action="rest"{{#unless @root.play}} disabled{{/unless}}><i class="fa-solid fa-bed"></i> {{localize "PF1.Rest.Verb"}}</button>
       </li>
 
       <li class="attribute health {{#if useWoundsAndVigor}}vigor{{/if}}">
@@ -70,14 +70,14 @@
       <li>
         <ul class="attributes armor-class flexrow">
           <li class="attribute initiative {{#if (eq @root.pf1Next.inspectedStatKey "init")}}is-inspected{{/if}}" style="height: 50px" data-attribute="init" data-tooltip-extended="init">
-            <h4 class="attribute-name box-title rollable" data-action="rollInit">{{localize "PF1.Initiative.Label"}}</h4>
-            <div class="attribute-value" data-action="inspectStat" data-stat-key="init">
+            <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollInit" role="button" tabindex="0"{{/if}}>{{localize "PF1.Initiative.Label"}}</h4>
+            <div class="attribute-value" data-action="inspectStat" data-stat-key="init" role="button" tabindex="0">
               <span>{{numberFormat system.attributes.init.total decimals=0 sign=true}}</span>
             </div>
           </li>
           <li class="attribute bab {{#if (eq @root.pf1Next.inspectedStatKey "bab")}}is-inspected{{/if}}" style="height: 50px" data-attribute="bab" data-tooltip-extended="bab">
-            <h4 class="attribute-name box-title rollable" data-action="rollBAB">{{localize "PF1.BAB.Abbr"}}</h4>
-            <div class="attribute-value" data-action="inspectStat" data-stat-key="bab">
+            <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollBAB" role="button" tabindex="0"{{/if}}>{{localize "PF1.BAB.Abbr"}}</h4>
+            <div class="attribute-value" data-action="inspectStat" data-stat-key="bab" role="button" tabindex="0">
               <span>{{numberFormat system.attributes.bab.total decimals=0 sign=true}}</span>
             </div>
           </li>
@@ -87,7 +87,7 @@
       <li>
         <ul class="attributes armor-class flexrow">
           {{#each altAc as |entry id|}}
-            <li class="attribute armor-class ac-details {{#if (eq @root.pf1Next.inspectedStatKey (concat "ac." id))}}is-inspected{{/if}}" data-armorclass="{{id}}" data-action="inspectStat" data-stat-key="ac.{{id}}" data-tooltip-extended="ac.{{id}}">
+            <li class="attribute armor-class ac-details {{#if (eq @root.pf1Next.inspectedStatKey (concat "ac." id))}}is-inspected{{/if}}" data-armorclass="{{id}}" data-action="inspectStat" data-stat-key="ac.{{id}}" role="button" tabindex="0" data-tooltip-extended="ac.{{id}}">
               <h4 class="attribute-name box-title">{{entry.labelShort}}</h4>
               <div class="attribute-value">
                 <span>{{numberFormat entry.total decimals=0 sign=false}}</span>
@@ -101,8 +101,8 @@
         <ul class="attributes saving-throws flexrow">
           {{#each saves as |savingThrow id|}}
             <li class="attribute saving-throw st-details {{#if (eq @root.pf1Next.inspectedStatKey (concat "save." id))}}is-inspected{{/if}}" data-save="{{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
-              <h4 class="attribute-name box-title rollable" data-action="rollSave" data-save="{{id}}">{{savingThrow.label}}</h4>
-              <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}">
+              <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollSave" data-save="{{id}}" role="button" tabindex="0"{{/if}}>{{savingThrow.label}}</h4>
+              <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}" role="button" tabindex="0">
                 <span>{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
               </div>
             </li>
@@ -136,13 +136,13 @@
           </li>
           {{#each quickActions as |i|}}
             <li class="item flexrow" data-item-id="{{i.id}}">
-              <div class="item-name flexrow rollable" data-action="useQuickItem">
+              <div class="item-name flexrow {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="useQuickItem" role="button" tabindex="0"{{/if}}>
                 <div class="item-image" style="background-image: url('{{i.img}}')"></div>
                 <h4>{{i.name}}</h4>
               </div>
               <div class="item-detail item-actions">
                 <div class="item-attack">
-                  <a class="item-control item-action action roll {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="useQuickItem"{{/if}}><i class="fa-solid fa-dice-d20"></i></a>
+                  <a class="item-control item-action action roll {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="useQuickItem" role="button" tabindex="0" aria-label="Use {{i.name}}"{{else}}aria-disabled="true"{{/if}}><i class="fa-solid fa-dice-d20"></i></a>
                 </div>
               </div>
               <div class="item-detail item-uses flexrow">
@@ -181,8 +181,8 @@
       {{#each altKnownSkills as |skill|}}
         <div class="skill flexrow" data-skill="{{skill.fullIdentifier}}" data-tooltip-extended="skill.{{skill.fullIdentifier}}">
           <div class="skill-name" data-skill="{{skill.fullIdentifier}}">
-            <a class="rollable image-d20" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}"></a>
-            <h4 data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" class="skill-label">
+            <a class="rollable image-d20" {{#if @root.play}}data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0" aria-label="Roll {{skill.displayName}}"{{/if}}></a>
+            <h4 {{#if @root.play}}data-action="rollSkill" data-skill="{{skill.fullIdentifier}}" role="button" tabindex="0"{{/if}} class="skill-label">
               {{skill.displayName}}
               {{#if skill.rt}}<span>■</span>{{/if}}
               {{#if skill.cs}}<span>*</span>{{/if}}

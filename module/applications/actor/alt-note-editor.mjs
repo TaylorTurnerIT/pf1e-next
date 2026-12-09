@@ -11,12 +11,16 @@ import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+function sanitizeWindowKey(actor) {
+  return String(actor?.uuid ?? actor?.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+}
+
 export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #initialSnapshot;
 
   constructor(actor, options = {}) {
     const fieldSlug = String(options.fieldPath ?? "notes").replaceAll(/[^a-z0-9]+/gi, "-");
-    const uniqueId = `pf1alt-note-editor-${actor?.id ?? "actor"}-${fieldSlug}`;
+    const uniqueId = `pf1alt-note-editor-${sanitizeWindowKey(actor)}-${fieldSlug}`;
     super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
     this.fieldPath = options.fieldPath ?? "";
@@ -37,7 +41,7 @@ export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
     },
     form: {
       handler: AltNoteEditorPF.#onSubmit,
-      closeOnSubmit: true,
+      closeOnSubmit: false,
       submitOnChange: false,
     },
   };
@@ -49,10 +53,10 @@ export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   async _prepareContext() {
-    // Always load latest live value on render unless user has an unsaved edit
     const liveVal = String(foundry.utils.getProperty(this.actor, this.fieldPath) ?? "");
     return {
       noteData: liveVal,
+      isOwner: this.actor?.isOwner !== false,
       altSheet: { theme: ALT_SHEET_DEFAULT_THEME },
     };
   }
@@ -67,9 +71,19 @@ export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const liveVal = String(foundry.utils.getProperty(this.actor, this.fieldPath) ?? "");
     if (liveVal !== this.#initialSnapshot && value === this.#initialSnapshot) {
       ui.notifications?.info?.("Note unchanged; kept newer concurrent edit.");
+      await this.close();
+      return;
+    }
+    if (liveVal !== this.#initialSnapshot && value !== liveVal) {
+      // Both remote and local copies changed — warn cleanly and require a second Save to overwrite!
+      this.#initialSnapshot = liveVal;
+      ui.notifications?.warn?.(
+        "Another user updated this note while you were editing. Review your text and click Save again to overwrite.",
+      );
       return;
     }
     await this.actor.update({ [this.fieldPath]: value });
     this.#initialSnapshot = value;
+    await this.close();
   }
 }

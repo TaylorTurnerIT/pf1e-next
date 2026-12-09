@@ -35,11 +35,25 @@
     </div>
   </section>
 
+  {{#if showManualRangeOverride}}
+    <div class="pf1alt-atk-override-row" data-section="range-override">
+      <button
+        type="button"
+        class="pf1alt-atk-toggle-pill{{#if formState.manualRangeOverride}} is-active{{/if}}"
+        data-action="toggleSituational"
+        data-field="manualRangeOverride"
+        aria-pressed="{{#if formState.manualRangeOverride}}true{{else}}false{{/if}}"
+      >
+        {{#if formState.manualRangeOverride}}Manual Range Override ON (resolve vs target){{else}}Override Range Check (resolve vs target anyway){{/if}}
+      </button>
+    </div>
+  {{/if}}
+
   {{!-- Contextual Advisories (Charge + Full Attack, Smite vs Non-Evil, Multi-Target) --}}
   {{#if preview.advisoryWarnings.length}}
     <section class="pf1alt-atk-advisories" role="note" data-section="advisories">
       {{#each preview.advisoryWarnings}}
-        <p class="pf1alt-atk-advisory-line">
+        <p class="pf1alt-atk-advisory-row">
           <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
           <span>{{this}}</span>
         </p>
@@ -218,7 +232,7 @@
   {{!-- Footer Buttons --}}
   <footer class="pf1alt-atk-footer">
     <button type="button" class="pf1alt-atk-btn is-subtle" data-action="cancelAttack">Cancel</button>
-    <button type="button" class="pf1alt-atk-btn is-primary" data-action="confirmAttack" {{#unless strikeAvailable}}disabled{{/unless}}>
+    <button type="button" class="pf1alt-atk-btn is-primary" data-action="confirmAttack" {{#unless canRoll}}disabled{{/unless}}>
       <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
       <span>{{confirmButtonLabel}}</span>
     </button>

@@ -824,7 +824,7 @@
   </main>
 
   <footer class="pf1b-footer">
-    <p class="pf1b-provenance">{{provenance.summary}}</p>
+    <p class="pf1b-provenance">{{#if finalizeHint}}{{finalizeHint}}{{else}}{{provenance.summary}}{{/if}}</p>
     <div class="pf1b-footer-actions">
       <button
         type="button"
@@ -842,7 +842,7 @@
         data-action="finalizeBuilder"
         {{#unless canFinalize}}disabled{{/unless}}
       >
-        Create Character
+        {{#if finalizeLabel}}{{finalizeLabel}}{{else}}Create Character{{/if}}
       </button>
       {{else}}
       <button

@@ -1219,10 +1219,12 @@ function resolveEffectiveGrip(
     && !item.isCrossbow
     && !item.isFirearm;
 
-  const defaultGrip: WeaponGrip = item.weaponSubtype === "ranged"
-    ? (isPureThrown ? "thrown" : "ranged")
-    : (item.weaponSubtype === "2h" ? "2h" : "1h");
+  // PF1 WeaponModel stores `held: "2h"` / `"1h"` on bows and crossbows; ranged weapons stay ranged/thrown!
+  if (item.weaponSubtype === "ranged") {
+    return isPureThrown ? "thrown" : "ranged";
+  }
 
+  const defaultGrip: WeaponGrip = item.weaponSubtype === "2h" ? "2h" : "1h";
   return normalizeGripValue(item.held, defaultGrip);
 }
 

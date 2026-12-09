@@ -11,9 +11,13 @@ import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+function sanitizeWindowKey(actor) {
+  return String(actor?.uuid ?? actor?.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+}
+
 export class AltSettingsEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(sheet, options = {}) {
-    const uniqueId = `pf1alt-settings-editor-${sheet?.actor?.id ?? "actor"}`;
+    const uniqueId = `pf1alt-settings-editor-${sanitizeWindowKey(sheet?.actor)}`;
     super({ ...options, id: options.id ?? uniqueId });
     this.sheet = sheet;
   }
@@ -48,6 +52,7 @@ export class AltSettingsEditorPF extends HandlebarsApplicationMixin(ApplicationV
   async _prepareContext() {
     const config = this.sheet.getAltSheetConfig();
     return {
+      isOwner: this.sheet?.actor?.isOwner !== false,
       system: this.sheet.actor.system,
       altSheet: {
         ...config,

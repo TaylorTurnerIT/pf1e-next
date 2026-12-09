@@ -13,8 +13,15 @@ import {
 } from "../chat/next-enrichers";
 import {
   buildAttackChatCardContext,
+  createSequenceRng,
+  resolveAction,
+  type ActionAttackInput,
   type FullAttackResolutionResult,
 } from "../combat-next/action-resolver";
+import {
+  buildTargetCombatProfileFromToken,
+  type TargetProfileOverrides,
+} from "../combat-next/target-defense-adapter";
 import {
   NPC_COMPACT_TEMPLATE,
   prepareNpcCompactContext,
@@ -111,6 +118,7 @@ export interface FoundryRuntimeAdapter {
     tokens?: {
       get?: (id: string) => { id?: string; actor?: unknown; document?: { uuid?: string } } | undefined;
       controlled?: Array<{ id?: string; actor?: unknown; document?: { uuid?: string } }>;
+      placeables?: Array<{ id?: string; actor?: unknown; document?: { uuid?: string } }>;
     };
   };
 }
@@ -180,6 +188,8 @@ export interface ChatActionOutcome {
   readonly staleTarget?: boolean;
   readonly unauthorizedCount?: number;
   readonly refusedCount?: number;
+  readonly mitigatedZeroCount?: number;
+  readonly immuneOrSkippedCount?: number;
 }
 
 /**
@@ -243,6 +253,42 @@ function dedupeTargetActors(rawActors: unknown[]): unknown[] {
   return unique;
 }
 
+function resolveTokenByRef(
+  targetId: string | null,
+  targetUuid: string | null,
+  runtime: FoundryRuntimeAdapter,
+): { token: unknown; actor: unknown } | null {
+  if (targetUuid) {
+    const lookupUuid = runtime.fromUuidSync ?? (globalThis as { fromUuidSync?: (u: string) => unknown }).fromUuidSync;
+    const doc = typeof lookupUuid === "function" ? lookupUuid(targetUuid) : null;
+    if (doc && typeof doc === "object") {
+      const rec = doc as { object?: unknown; actor?: unknown };
+      const actor = rec.actor ?? (typeof (doc as { applyDamage?: unknown }).applyDamage === "function" ? doc : null);
+      if (actor && typeof actor === "object") {
+        return { token: rec.object ?? doc, actor };
+      }
+    }
+    const placeables = runtime.canvas?.tokens?.placeables ?? [];
+    const matched = placeables.find((t) => t.document?.uuid === targetUuid);
+    if (matched?.actor) {
+      return { token: matched, actor: matched.actor };
+    }
+    // Explicit UUID did NOT resolve — NEVER fall back to bare short ID (could collide across scenes/world actors!)
+    return null;
+  }
+
+  if (targetId) {
+    const tok = runtime.canvas?.tokens?.get?.(targetId);
+    if (tok?.actor) {
+      return { token: tok, actor: tok.actor };
+    }
+    // Never fall back to world `game.actors.get(targetId)` for token targets
+    return null;
+  }
+
+  return null;
+}
+
 function resolveTargetActors(
   targetId: string | null,
   targetUuid: string | null,
@@ -250,26 +296,10 @@ function resolveTargetActors(
 ): ResolvedTargetResult {
   // Explicit recipient on card: MUST resolve that exact target or fail with staleTarget (never redirect to controlled PC!)
   if (targetUuid || targetId) {
-    const resolved: unknown[] = [];
-    if (targetUuid) {
-      const lookupUuid = runtime.fromUuidSync ?? (globalThis as { fromUuidSync?: (u: string) => unknown }).fromUuidSync;
-      const doc = typeof lookupUuid === "function" ? lookupUuid(targetUuid) : null;
-      const actor = (doc as { actor?: unknown } | null)?.actor ?? doc;
-      if (actor && typeof actor === "object") {
-        resolved.push(actor);
-      }
-    }
-    if (resolved.length === 0 && targetId) {
-      const tokenActor = runtime.canvas?.tokens?.get?.(targetId)?.actor;
-      if (tokenActor) resolved.push(tokenActor);
-      else {
-        const directActor = runtime.game?.actors?.get?.(targetId);
-        if (directActor) resolved.push(directActor);
-      }
-    }
+    const found = resolveTokenByRef(targetId, targetUuid, runtime);
     return {
-      actors: dedupeTargetActors(resolved),
-      staleTarget: resolved.length === 0,
+      actors: found?.actor ? dedupeTargetActors([found.actor]) : [],
+      staleTarget: !found?.actor,
     };
   }
 
@@ -327,7 +357,9 @@ export async function handlePF1NextChatAction(
     let appliedCount = 0;
     let unauthorizedCount = 0;
     let refusedCount = 0;
-    const appliedNames: string[] = [];
+    let mitigatedZeroCount = 0;
+    const appliedDetails: Array<{ name: string; applied: number }> = [];
+    const mitigatedZeroNames: string[] = [];
     const unauthorizedNames: string[] = [];
 
     for (const actor of targets) {
@@ -336,7 +368,7 @@ export async function handlePF1NextChatAction(
         isOwner?: boolean;
         applyDamage?: (amount: number, options?: Record<string, unknown>) => Promise<unknown>;
         update?: (data: Record<string, unknown>) => Promise<unknown>;
-        system?: { attributes?: { hp?: { value?: number } } };
+        system?: { attributes?: { hp?: { value?: number; temp?: number } } };
       };
       const actorName = String(targetActor.name ?? "Target");
 
@@ -348,26 +380,48 @@ export async function handlePF1NextChatAction(
 
       try {
         if (typeof targetActor.applyDamage === "function") {
+          const hpBefore = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
+          const tempBefore = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
           const hasTypedInstances = Array.isArray(payload.damageInstances) && payload.damageInstances.length > 0;
-          const res = hasTypedInstances
-            ? await targetActor.applyDamage(payload.value, {
+          const applyOpts: Record<string, unknown> | undefined = hasTypedInstances
+            ? {
                 ratio: payload.ratio,
                 damageInstances: payload.damageInstances,
                 resolveDefenses: payload.resolveDefenses !== false,
-              })
+              }
+            : undefined;
+          const res = applyOpts
+            ? await targetActor.applyDamage(payload.value, applyOpts)
             : await targetActor.applyDamage(delta);
 
+          const breakdown = applyOpts?.defenseBreakdown as { totalDamage?: number } | undefined;
           if (res === false) {
-            refusedCount += 1;
+            if (breakdown && breakdown.totalDamage === 0) {
+              mitigatedZeroCount += 1;
+              mitigatedZeroNames.push(actorName);
+            } else {
+              refusedCount += 1;
+            }
             continue;
           }
+
+          const hpAfter = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
+          const tempAfter = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
+          const observedLoss = Number.isFinite(hpBefore) && Number.isFinite(hpAfter)
+            ? (hpBefore + tempBefore) - (hpAfter + tempAfter)
+            : null;
+          const actualApplied =
+            typeof breakdown?.totalDamage === "number" && Number.isFinite(breakdown.totalDamage)
+              ? breakdown.totalDamage
+              : (observedLoss !== null && observedLoss > 0 ? observedLoss : delta);
+
           appliedCount += 1;
-          appliedNames.push(actorName);
+          appliedDetails.push({ name: actorName, applied: actualApplied });
         } else if (typeof targetActor.update === "function") {
           const currentHp = Number(targetActor.system?.attributes?.hp?.value ?? 0);
           await targetActor.update({ "system.attributes.hp.value": currentHp - delta });
           appliedCount += 1;
-          appliedNames.push(actorName);
+          appliedDetails.push({ name: actorName, applied: delta });
         } else {
           refusedCount += 1;
         }
@@ -379,12 +433,23 @@ export async function handlePF1NextChatAction(
     }
 
     if (appliedCount > 0) {
-      notify?.info?.(`Applied ${delta} damage to ${appliedNames.join(", ")}.`);
+      const allSameAmount = appliedDetails.every((d) => d.applied === appliedDetails[0]!.applied);
+      if (allSameAmount) {
+        const appliedAmt = appliedDetails[0]!.applied;
+        const rawNote = appliedAmt !== delta ? ` (${delta} raw)` : "";
+        notify?.info?.(`Applied ${appliedAmt} damage${rawNote} to ${appliedDetails.map((d) => d.name).join(", ")}.`);
+      } else {
+        const perTarget = appliedDetails.map((d) => `${d.name}: ${d.applied}`).join("; ");
+        notify?.info?.(`Applied damage — ${perTarget}.`);
+      }
+    }
+    if (mitigatedZeroCount > 0) {
+      notify?.info?.(`0 damage applied to ${mitigatedZeroNames.join(", ")} (mitigated by defenses).`);
     }
     if (unauthorizedCount > 0) {
       notify?.warn?.(`Only the GM or owner can apply damage to ${unauthorizedNames.join(", ")}.`);
-    } else if (appliedCount === 0 && refusedCount > 0) {
-      notify?.warn?.("Damage was not applied (refused or reduced to 0).");
+    } else if (appliedCount === 0 && mitigatedZeroCount === 0 && refusedCount > 0) {
+      notify?.warn?.("Damage was not applied (refused or cancelled).");
     }
 
     return {
@@ -392,6 +457,7 @@ export async function handlePF1NextChatAction(
       count: appliedCount,
       ...(unauthorizedCount > 0 ? { unauthorizedCount } : {}),
       ...(refusedCount > 0 ? { refusedCount } : {}),
+      ...(mitigatedZeroCount > 0 ? { mitigatedZeroCount } : {}),
     };
   }
 
@@ -415,8 +481,10 @@ export async function handlePF1NextChatAction(
     }
 
     let nativeApplied = 0;
+    let immuneOrSkippedCount = 0;
     const fallbackTargets: EnricherTargetActor[] = [];
     const appliedNames: string[] = [];
+    const skippedNames: string[] = [];
 
     for (const actor of ownedTargets) {
       const targetActor = actor as {
@@ -424,21 +492,29 @@ export async function handlePF1NextChatAction(
         setCondition?: (id: string, enabled: boolean) => Promise<unknown>;
         toggleStatusEffect?: (id: string, options?: Record<string, unknown>) => Promise<unknown>;
       };
+      const actorName = String(targetActor.name ?? "Target");
       try {
         if (typeof targetActor.setCondition === "function") {
           const res = await targetActor.setCondition(payload.conditionId, true);
-          if (res !== false) {
-            nativeApplied += 1;
-            appliedNames.push(String(targetActor.name ?? "Target"));
+          const emptyChangeMap = res !== null && typeof res === "object" && !Array.isArray(res) && Object.keys(res as Record<string, unknown>).length === 0;
+          if (res === false || emptyChangeMap) {
+            immuneOrSkippedCount += 1;
+            skippedNames.push(actorName);
             continue;
           }
+          nativeApplied += 1;
+          appliedNames.push(actorName);
+          continue;
         } else if (typeof targetActor.toggleStatusEffect === "function") {
           const res = await targetActor.toggleStatusEffect(payload.conditionId, { active: true });
-          if (res !== false) {
-            nativeApplied += 1;
-            appliedNames.push(String(targetActor.name ?? "Target"));
+          if (res === false) {
+            immuneOrSkippedCount += 1;
+            skippedNames.push(actorName);
             continue;
           }
+          nativeApplied += 1;
+          appliedNames.push(actorName);
+          continue;
         }
         fallbackTargets.push(actor as EnricherTargetActor);
       } catch (err) {
@@ -463,14 +539,19 @@ export async function handlePF1NextChatAction(
     }
 
     const totalApplied = nativeApplied + fallbackApplied;
+    const durSuffix = payload.duration ? ` (${payload.duration})` : "";
     if (totalApplied > 0) {
       const targetList = appliedNames.length > 0 ? appliedNames.join(", ") : `${totalApplied} target(s)`;
-      notify?.info?.(`Applied ${payload.conditionId} to ${targetList}.`);
+      notify?.info?.(`Applied ${payload.conditionId}${durSuffix} to ${targetList}.`);
+    }
+    if (immuneOrSkippedCount > 0) {
+      notify?.info?.(`${skippedNames.join(", ")}: immune or already affected by ${payload.conditionId}.`);
     }
     return {
       applied: totalApplied > 0,
       count: totalApplied,
       ...(unauthorizedNames.length > 0 ? { unauthorizedCount: unauthorizedNames.length } : {}),
+      ...(immuneOrSkippedCount > 0 ? { immuneOrSkippedCount } : {}),
     };
   }
 
@@ -478,9 +559,54 @@ export async function handlePF1NextChatAction(
 }
 
 /**
- * Re-render a PF1e-Next strike chat card dynamically for the current viewer (`game.user.isGM`),
- * guaranteeing that GMs always see Apply buttons & defense math on player rolls while players
- * never see hidden NPC defenses on GM or player rolls.
+ * Hide or disable chat Apply/Condition buttons when the viewer is not GM and does not own
+ * the card's explicit target actor, preventing misleading clickable buttons on GM-owned NPCs.
+ */
+export function pruneUnauthorizedChatButtons(
+  htmlRoot: unknown,
+  message: unknown,
+  runtime: FoundryRuntimeAdapter,
+): number {
+  const isGM = Boolean(runtime.game?.user?.isGM);
+  if (isGM) return 0;
+
+  const container = htmlRoot as {
+    querySelectorAll?: (sel: string) => Iterable<{
+      dataset?: Record<string, string | undefined>;
+      disabled?: boolean;
+      hidden?: boolean;
+      setAttribute?: (k: string, v: string) => void;
+    }>;
+  } | null;
+  if (!container || typeof container.querySelectorAll !== "function") return 0;
+
+  const msgFlags = (message as { flags?: Record<string, Record<string, unknown> | undefined> } | null)?.flags?.["pf1-next"];
+  const fallbackTargetId = typeof msgFlags?.targetTokenId === "string" ? msgFlags.targetTokenId : null;
+  const fallbackTargetUuid = typeof msgFlags?.targetTokenUuid === "string" ? msgFlags.targetTokenUuid : null;
+
+  let hiddenCount = 0;
+  for (const btn of container.querySelectorAll('[data-action="applyDamageNext"], [data-action="applyConditionNext"]')) {
+    const tId = btn.dataset?.targetId?.trim() || fallbackTargetId;
+    const tUuid = btn.dataset?.targetUuid?.trim() || fallbackTargetUuid;
+    if (!tId && !tUuid) continue;
+    const found = resolveTokenByRef(tId, tUuid, runtime);
+    const targetActor = found?.actor as { isOwner?: boolean } | undefined;
+    if (targetActor && targetActor.isOwner === false) {
+      btn.disabled = true;
+      btn.hidden = true;
+      btn.setAttribute?.("aria-hidden", "true");
+      hiddenCount += 1;
+    }
+  }
+  return hiddenCount;
+}
+
+/**
+ * Re-render a PF1e-Next strike chat card dynamically for GM clients without ever storing
+ * secret NPC defense numbers in public ChatMessage flags:
+ * - Players keep the already-redacted persisted HTML (zero redundant DOM swap).
+ * - GMs either render `flags.resolution` (when privacy mode is off) OR deterministically
+ *   replay `resolveAction` from public `gmReplay` attacker inputs + live target defenses!
  */
 export async function hydrateAttackCardForViewer(
   message: unknown,
@@ -491,7 +617,14 @@ export async function hydrateAttackCardForViewer(
     flags?: Record<string, Record<string, unknown> | undefined>;
   } | null;
   const pf1Flags = msg?.flags?.["pf1-next"];
-  if (!pf1Flags || pf1Flags.type !== "strike-attack" || !pf1Flags.resolution) {
+  if (!pf1Flags || pf1Flags.type !== "strike-attack") {
+    return false;
+  }
+
+  const isGM = Boolean(runtime.game?.user?.isGM);
+  // Persisted card HTML is already player-safe/redacted; avoid pointless DOM replacement on player clients!
+  if (!isGM && pf1Flags.gmPrivacyMode !== false) {
+    pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
     return false;
   }
 
@@ -500,19 +633,63 @@ export async function hydrateAttackCardForViewer(
     ?? (globalThis as { renderTemplate?: (path: string, data: Record<string, unknown>) => Promise<string> }).renderTemplate;
   if (typeof renderTemplate !== "function") return false;
 
-  const isGM = Boolean(runtime.game?.user?.isGM);
-  const resolution = pf1Flags.resolution as FullAttackResolutionResult;
+  const targetTokenId = typeof pf1Flags.targetTokenId === "string" ? pf1Flags.targetTokenId : null;
+  const targetTokenUuid = typeof pf1Flags.targetTokenUuid === "string" ? pf1Flags.targetTokenUuid : null;
   const tacticalBanner = (pf1Flags.tacticalBanner ?? null) as
     | { readonly severity: "ok" | "warning" | "info"; readonly message: string }
     | null;
-  const tacticalTags = Array.isArray(pf1Flags.tacticalTags) ? (pf1Flags.tacticalTags as string[]) : [];
-  const targetTokenUuid = typeof pf1Flags.targetTokenUuid === "string" ? pf1Flags.targetTokenUuid : null;
+  const baseTags = Array.isArray(pf1Flags.tacticalTags) ? [...(pf1Flags.tacticalTags as string[])] : [];
+
+  let resolution: FullAttackResolutionResult | null = null;
+  let hydratedTags = baseTags;
+
+  if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
+    resolution = pf1Flags.resolution as FullAttackResolutionResult;
+  } else if (isGM && pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
+    const replay = pf1Flags.gmReplay as {
+      actionInput?: Omit<ActionAttackInput, "target" | "rng">;
+      targetOverrides?: TargetProfileOverrides;
+      recordedDice?: readonly number[];
+    };
+    if (replay.actionInput) {
+      const found = resolveTokenByRef(targetTokenId, targetTokenUuid, runtime);
+      const liveTarget = found?.token
+        ? buildTargetCombatProfileFromToken(found.token, replay.targetOverrides ?? {})
+        : null;
+      const recorded = Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
+      resolution = resolveAction({
+        ...replay.actionInput,
+        target: liveTarget,
+        gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
+        ...(recorded.length > 0 ? { rng: createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2))) } : {}),
+      });
+      // Reconstruct GM-only cover & concealment tags strictly on the GM client
+      const coverMap: Record<string, string> = {
+        partial: "Target Partial (+2 AC)",
+        cover: "Target Cover (+4 AC)",
+        improved: "Target Improved (+8 AC)",
+      };
+      const coverKey = replay.targetOverrides?.cover;
+      if (coverKey && coverMap[coverKey] && !hydratedTags.includes(coverMap[coverKey]!)) {
+        hydratedTags = [...hydratedTags, coverMap[coverKey]!];
+      }
+      if (liveTarget?.concealmentPercent && liveTarget.concealmentPercent > 0) {
+        const concTag = `Concealment ${liveTarget.concealmentPercent}%`;
+        if (!hydratedTags.includes(concTag)) hydratedTags = [...hydratedTags, concTag];
+      }
+    }
+  }
+
+  if (!resolution) {
+    pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
+    return false;
+  }
 
   const cardContext = buildAttackChatCardContext(resolution, {
     isGM,
     targetTokenUuid,
     tacticalBanner,
-    tacticalTags,
+    tacticalTags: hydratedTags,
   });
 
   const renderedHtml = await renderTemplate(ATTACK_NEXT_CARD_TEMPLATE, cardContext as unknown as Record<string, unknown>);
@@ -522,6 +699,7 @@ export async function hydrateAttackCardForViewer(
   const existingCard = container?.querySelector?.(".pf1-next-card");
   if (existingCard) {
     existingCard.outerHTML = renderedHtml;
+    pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
     return true;
   }
   return false;
@@ -735,8 +913,9 @@ export function registerPF1NextRuntime(
       } | null;
       if (!root || typeof root.addEventListener !== "function") return;
 
-      // Hydrate attack cards dynamically per viewer (GM sees Apply & defenses; players see redacted view)
+      // Hydrate attack cards dynamically for GM clients & prune unauthorized Apply buttons for players
       void hydrateAttackCardForViewer(message, root, runtime);
+      pruneUnauthorizedChatButtons(root, message, runtime);
 
       if (root.dataset?.pf1NextBound === "true") return;
       if (root.dataset) root.dataset.pf1NextBound = "true";
@@ -746,7 +925,7 @@ export function registerPF1NextRuntime(
           closest?: (sel: string) => { dataset?: Record<string, string | undefined>; disabled?: boolean } | null;
         } | null;
         const btn = target?.closest?.("[data-action]");
-        if (!btn?.dataset || btn.dataset.pf1Busy === "true") return;
+        if (!btn?.dataset || btn.dataset.pf1Busy === "true" || btn.disabled) return;
         const basePayload = extractChatActionPayload(btn.dataset);
         if (!basePayload) return;
         if (
@@ -763,14 +942,24 @@ export function registerPF1NextRuntime(
           const damageOnlyInstances = Array.isArray(msgFlags?.damageInstances)
             ? (msgFlags.damageInstances as readonly Record<string, unknown>[])
             : undefined;
-          const typedInstances =
+          let typedInstances =
             damageOnlyInstances
             ?? (basePayload.attackIndex !== null ? rawInstancesByAttack?.[String(basePayload.attackIndex)] : undefined);
+
+          // Aggregate all hit instances for Clustered Shots buttons so untargeted/retargeted clicks keep DR/ER math
+          if (!typedInstances && btn.dataset.clustered === "true" && rawInstancesByAttack) {
+            const aggregated: Record<string, unknown>[] = [];
+            for (const list of Object.values(rawInstancesByAttack)) {
+              if (Array.isArray(list)) aggregated.push(...list);
+            }
+            if (aggregated.length > 0) typedInstances = aggregated;
+          }
 
           // For attack cards that already resolved target defenses on the same target, avoid double-mitigating DR/ER
           const sameTargetAlreadyMitigated =
             msgFlags?.type === "strike-attack"
             && Boolean(msgFlags?.targetTokenId)
+            && !msgFlags?.outOfReach
             && (!basePayload.targetId || basePayload.targetId === String(msgFlags.targetTokenId));
 
           const payload: ChatActionPayload = {

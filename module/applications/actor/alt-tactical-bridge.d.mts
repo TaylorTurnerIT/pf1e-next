@@ -16,12 +16,17 @@ export function toggleStanceWithExclusivity(
 ): { nextStances: Set<string>; enabling: boolean; disabledConflicts: string[] };
 
 export function normalizeSizeKey(rawSize: unknown): string;
-export function resolveWeaponDamageFormula(rawFormula: unknown, actorSize?: string): string;
+export function resolveWeaponDamageFormula(rawFormula: unknown, actorSize?: string, rollData?: Record<string, unknown> | null): string;
+export function findActorCompatibleAmmo(
+  actor: unknown,
+  weaponItem: unknown,
+): { ammoType: string; stacks: Array<Record<string, unknown>>; totalStock: number };
 export function actorHasFeatOrFeature(actor: unknown, pattern: RegExp): boolean;
 export function extractStrikeItemInput(
   item: Record<string, unknown>,
   actorSystem?: Record<string, unknown>,
   gripOverrides?: Record<string, string>,
+  actor?: unknown,
 ): StrikeItemInput & { isTouch?: boolean };
 export function synthesizeActorStanceRules(
   items: readonly Record<string, unknown>[],
@@ -52,6 +57,7 @@ export function adaptFoundryTokenToTactical(
   token: Record<string, unknown> | null,
   gridSizePx?: number,
   activeStrike?: unknown,
+  activeStances?: ReadonlySet<string> | null,
 ): TacticalToken | null;
 
 export function buildTargetCombatProfile(
@@ -116,6 +122,7 @@ export interface LiveTacticalSituation {
 export function evaluateLiveTacticalSituation(input: {
   actor: unknown;
   strike: unknown;
+  activeStances?: ReadonlySet<string> | null;
   canvasObj?: unknown;
   userObj?: unknown;
 }): LiveTacticalSituation;
@@ -125,10 +132,13 @@ export interface AttackDialogFormState {
   higherGround: boolean;
   charge: boolean;
   targetProne: boolean;
+  targetProneTouched: boolean;
   pointBlankShot: boolean;
+  pointBlankShotTouched: boolean;
   ownsPointBlankShot: boolean;
   pbsAlreadyOnDock: boolean;
   applyRangePenalty: boolean;
+  manualRangeOverride: boolean;
   cover: string;
   concealmentPercent: number;
   concealmentTouched: boolean;
@@ -143,6 +153,14 @@ export function buildDefaultAttackFormState(
   activeStances?: ReadonlySet<string>,
 ): AttackDialogFormState;
 
+export function refreshAutoAttackFormState(
+  formState: AttackDialogFormState,
+  tactical: LiveTacticalSituation,
+  strike: unknown,
+  actor: unknown,
+  activeStances?: ReadonlySet<string>,
+): AttackDialogFormState;
+
 export interface AttackDialogPreview {
   isMelee: boolean;
   flankingActive: boolean;
@@ -150,6 +168,9 @@ export interface AttackDialogPreview {
   flankingBonus: number;
   situationalAttackDelta: number;
   situationalDamageDelta: number;
+  smiteAtkAdjust: number;
+  smiteDmgAdjust: number;
+  suppressTargetedHit: boolean;
   coverKey: string;
   coverAcBonus: number;
   concealmentPercent: number;
@@ -168,8 +189,9 @@ export function computeAttackDialogPreview(input: {
   mode?: string;
   attackIndex?: number;
   tactical: LiveTacticalSituation;
-  formState: Record<string, unknown>;
+  formState: AttackDialogFormState | Record<string, unknown>;
   activeStances?: ReadonlySet<string>;
+  actor?: unknown;
 }): AttackDialogPreview;
 
 export function executeStrikeAttackRoll(input: {
@@ -178,14 +200,17 @@ export function executeStrikeAttackRoll(input: {
   mode?: string;
   attackIndex?: number;
   tactical: LiveTacticalSituation;
-  formState?: Record<string, unknown>;
+  formState?: AttackDialogFormState | Record<string, unknown>;
   activeStances?: ReadonlySet<string>;
   isGM?: boolean;
   gmPrivacyMode?: boolean;
 }): Promise<{
-  resolution: FullAttackResolutionResult;
-  cardContext: AttackNextCardContext;
-  persistedCardContext: AttackNextCardContext;
+  blocked?: boolean;
+  reason?: string;
+  warning?: string | null;
+  resolution: FullAttackResolutionResult | null;
+  cardContext: AttackNextCardContext | null;
+  persistedCardContext: AttackNextCardContext | null;
   preview: AttackDialogPreview;
   rolls: unknown[];
   chatMessage: unknown;

@@ -3,9 +3,9 @@
   Original work: foundryvtt-pf1-alt-sheet (GPL-3.0). Modified 2026-12-07.
 --}}
 <section class="tab spellbook spells flexcol {{@root.tabs.primary.spells.cssClass}}" data-group="primary" data-tab="spells">
-  <nav class="sheet-navigation tabs spellbooks" data-group="spellcasting">
+  <nav class="sheet-navigation tabs spellbooks" data-group="spellcasting" role="tablist">
     {{#each spellcasting}}
-      <a class="item {{tab.cssClass}}" data-tab="{{@key}}" data-group="spellcasting" data-action="tab">
+      <a class="item {{tab.cssClass}}" data-tab="{{@key}}" data-group="spellcasting" data-action="tab" role="tab" tabindex="0">
         {{name}} ({{localize "PF1.CasterLevel.Abbr"}} {{cl.total}})
       </a>
     {{/each}}

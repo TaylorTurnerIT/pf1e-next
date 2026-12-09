@@ -29,7 +29,7 @@
   </div>
 
   <div class="flexrow" style="gap: 8px; margin-top: 12px;">
-    <button type="submit" name="submit" value="1"><i class="fa-regular fa-floppy-disk"></i> {{localize "PF1.Save"}}</button>
-    <button type="button" data-action="resetAltConfig"><i class="fa-solid fa-rotate-left"></i> {{localize "PF1AS.Config.Reset"}}</button>
+    <button type="submit" name="submit" value="1"{{#unless isOwner}} disabled{{/unless}}><i class="fa-regular fa-floppy-disk"></i> {{localize "PF1.Save"}}</button>
+    <button type="button" data-action="resetAltConfig"{{#unless isOwner}} disabled{{/unless}}><i class="fa-solid fa-rotate-left"></i> {{localize "PF1AS.Config.Reset"}}</button>
   </div>
 </div>

@@ -17,9 +17,9 @@
   {{/if}}
 
   {{!-- Curved Alt-Sheet Primary Navigation --}}
-  <nav class="sheet-navigation tabs" data-group="primary">
+  <nav class="sheet-navigation tabs" data-group="primary" role="tablist">
     {{#each @root.tabs.primary}}
-      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab">{{localize label}}</a>
+      <a class="item {{cssClass}}" data-tab="{{id}}" data-group="primary" data-action="tab" role="tab" tabindex="0">{{localize label}}</a>
     {{/each}}
   </nav>
 

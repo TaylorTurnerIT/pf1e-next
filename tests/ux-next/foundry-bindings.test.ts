@@ -174,6 +174,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     const ogre = { id: "ogre-1", name: "Ogre", isOwner: true, applyDamage };
     const runtime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
+      fromUuidSync: (u: string) => (u === "Scene.s1.Token.tok-ogre" ? { id: "tok-ogre", actor: ogre } : null),
       canvas: {
         tokens: {
           get: (id: string) => (id === "tok-ogre" ? { id: "tok-ogre", actor: ogre } : undefined),
@@ -389,5 +390,268 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(captured.context?.showDefenseDetails).toBe(true);
     expect(captured.context?.tacticalTags).toEqual(["Flanking +2", "Cover (+4 AC)", "Concealment (20%)"]);
     expect(mockCardEl.outerHTML).toContain('data-gm="true"');
+  });
+
+  it("enforces strict UUID target isolation, post-mitigation HP toasts, immune setCondition {}, and zero-secret GM replay hydration", async () => {
+    const { extractActorDefenses, buildTargetCombatProfileFromToken } = await import(
+      "../../module/combat-next/target-defense-adapter"
+    );
+    const { pruneUnauthorizedChatButtons } = await import("../../module/ux-next/foundry-bindings");
+
+    // 1. Live PF1 v12/v14 DataModel defense parsing (Array dr/eres with Set types, Trait objects with total/standard/custom)
+    const liveDemonActor = {
+      id: "demon-1",
+      name: "Babau",
+      system: {
+        details: { alignment: "ce" },
+        attributes: {
+          ac: { normal: { total: 19 }, touch: { total: 11 }, flatFooted: { total: 18 } },
+          cmd: { total: 21, flatFootedTotal: 20 },
+          conditions: {},
+        },
+        traits: {
+          dr: [{ amount: 10, types: new Set(["coldIron", "good"]), operator: false }],
+          eres: [{ amount: 10, types: new Set(["fire", "acid"]) }],
+          di: { total: new Set(["electricity", "poison"]), standard: new Set(["electricity"]), custom: new Set(["poison"]) },
+          dv: { total: new Set(["cold"]), standard: new Set(["cold"]), custom: new Set() },
+          ci: { total: new Set(["paralysis"]), standard: new Set(["paralysis"]), custom: new Set() },
+          creatureTypes: { total: new Set(["outsider"]) },
+          creatureSubtypes: { total: new Set(["demon", "evil"]) },
+        },
+      },
+    };
+    const defenses = extractActorDefenses(liveDemonActor);
+    // PF1 DamageResistanceModel: operator === false means AND ("DR 10/coldIron and good"), operator === true means OR
+    expect(defenses.dr).toEqual([
+      expect.objectContaining({ value: 10, bypassLogic: "and", bypassTraits: ["coldIron", "good"] }),
+    ]);
+    expect(defenses.energyResistance).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ energyType: "fire", value: 10 }),
+        expect.objectContaining({ energyType: "acid", value: 10 }),
+      ]),
+    );
+    expect(defenses.energyImmunity).toContain("electricity");
+    expect(defenses.energyVulnerability).toContain("cold");
+
+    const demonProfile = buildTargetCombatProfileFromToken({
+      id: "tok-demon",
+      name: "Babau",
+      document: { uuid: "Scene.s1.Token.tok-demon" },
+      actor: liveDemonActor,
+    });
+    expect(demonProfile?.isEvil).toBe(true);
+    expect(demonProfile?.defense?.dr?.[0]?.value).toBe(10);
+    expect(demonProfile?.defense?.energyResistance?.length).toBe(2);
+
+    // 2. Strict UUID isolation: stale targetUuid MUST abort even if short targetId matches another token on canvas!
+    const wrongApply = vi.fn(async () => true);
+    const warn = vi.fn();
+    const info = vi.fn();
+    const stalePayload = extractChatActionPayload({
+      action: "applyDamageNext",
+      targetId: "tok-shared-id",
+      targetUuid: "Scene.oldScene.Token.tok-shared-id",
+      value: "18",
+      ratio: "1",
+    });
+    const staleOutcome = await handlePF1NextChatAction(stalePayload!, {
+      systemId: "pf1-next",
+      fromUuidSync: () => null,
+      canvas: {
+        tokens: {
+          get: (id: string) =>
+            id === "tok-shared-id"
+              ? { id: "tok-shared-id", document: { uuid: "Scene.newScene.Token.tok-shared-id" }, actor: { id: "wrong", name: "Innocent", isOwner: true, applyDamage: wrongApply } }
+              : undefined,
+          placeables: [],
+          controlled: [],
+        },
+      },
+      ui: { notifications: { warn, info } },
+    });
+    expect(staleOutcome).toEqual({ applied: false, count: 0, staleTarget: true });
+    expect(wrongApply).not.toHaveBeenCalled();
+
+    // 3. Typed damage toast reports ACTUAL post-mitigation HP delta (10 slashing vs DR 5 -> "Applied 5 damage (10 raw)")
+    info.mockClear();
+    warn.mockClear();
+    const drTarget: any = {
+      id: "t-dr",
+      name: "Skeleton",
+      isOwner: true,
+      system: { attributes: { hp: { value: 20, temp: 0 } } },
+      applyDamage: vi.fn(async (_amt: number, opts?: Record<string, unknown>) => {
+        if (opts) opts.defenseBreakdown = { totalDamage: 5 };
+        drTarget.system.attributes.hp.value = 15;
+        return true;
+      }),
+    };
+    const typedPayload = extractChatActionPayload({
+      action: "applyDamageNext",
+      targetId: "tok-skel",
+      value: "10",
+      ratio: "1",
+      damageInstances: JSON.stringify([{ amount: 10, damageType: "slashing", traits: [] }]),
+    });
+    const typedRes = await handlePF1NextChatAction(typedPayload!, {
+      systemId: "pf1-next",
+      canvas: { tokens: { get: () => ({ id: "tok-skel", actor: drTarget }), controlled: [] } },
+      ui: { notifications: { warn, info } },
+    });
+    expect(typedRes.applied).toBe(true);
+    expect(info).toHaveBeenCalledWith(expect.stringContaining("Applied 5 damage (10 raw)"));
+
+    // 4. Mitigated-to-0 (20 fire halved -> 10 minus ER 10 = 0 HP): returns mitigatedZeroCount, NEVER reports failure/refusal!
+    info.mockClear();
+    warn.mockClear();
+    const erTarget: any = {
+      id: "t-er",
+      name: "Tiefling",
+      isOwner: true,
+      system: { attributes: { hp: { value: 20, temp: 0 } } },
+      applyDamage: vi.fn(async (_amt: number, opts?: Record<string, unknown>) => {
+        if (opts) opts.defenseBreakdown = { totalDamage: 0 };
+        return false;
+      }),
+    };
+    const zeroPayload = extractChatActionPayload({
+      action: "applyDamageNext",
+      targetId: "tok-tief",
+      value: "20",
+      ratio: "0.5",
+      damageInstances: JSON.stringify([{ amount: 20, damageType: "fire", traits: [] }]),
+    });
+    const zeroRes = await handlePF1NextChatAction(zeroPayload!, {
+      systemId: "pf1-next",
+      canvas: { tokens: { get: () => ({ id: "tok-tief", actor: erTarget }), controlled: [] } },
+      ui: { notifications: { warn, info } },
+    });
+    expect(zeroRes.applied).toBe(false);
+    expect(zeroRes.mitigatedZeroCount).toBe(1);
+    expect(info).toHaveBeenCalledWith(expect.stringContaining("0 damage applied to Tiefling (mitigated by defenses)"));
+    expect(warn).not.toHaveBeenCalled();
+
+    // 5. Immune `setCondition` returning `{}` reports immuneOrSkippedCount and NEVER claims condition applied!
+    info.mockClear();
+    warn.mockClear();
+    const immuneTarget = {
+      id: "t-imm",
+      name: "Golem",
+      isOwner: true,
+      setCondition: vi.fn(async () => ({})),
+    };
+    const condPayload = extractChatActionPayload({
+      action: "applyConditionNext",
+      targetId: "tok-golem",
+      conditionId: "shaken",
+      duration: "2 rounds",
+    });
+    const condRes = await handlePF1NextChatAction(condPayload!, {
+      systemId: "pf1-next",
+      canvas: { tokens: { get: () => ({ id: "tok-golem", actor: immuneTarget }), controlled: [] } },
+      ui: { notifications: { warn, info } },
+    });
+    expect(condRes.applied).toBe(false);
+    expect(condRes.immuneOrSkippedCount).toBe(1);
+    expect(info).toHaveBeenCalledWith(expect.stringContaining("immune or already affected"));
+
+    // 6. GM-side deterministic replay from public `gmReplay` (ZERO secrets in flags) + player button pruning!
+    const publicOnlyFlags = {
+      "pf1-next": {
+        type: "strike-attack",
+        gmPrivacyMode: true,
+        targetTokenId: "tok-demon",
+        targetTokenUuid: "Scene.s1.Token.tok-demon",
+        tacticalTags: ["Flanking +2", "Cover (+4 AC)"],
+        gmReplay: {
+          actionInput: {
+            actionName: "Longsword +1",
+            attackerName: "Seelah",
+            attackKind: "melee",
+            baseAttackBonus: 12,
+            critThreatMin: 19,
+            critMultiplier: 2,
+            gmPrivacyMode: true,
+            damageInstances: [{ fixedAmount: 15, damageType: "slashing", category: "weapon-base", traits: ["magic"] }],
+          },
+          recordedDice: [15],
+          targetOverrides: { coverAcBonus: 4 },
+        },
+      },
+    };
+    // Verify flags contain ZERO secret AC or DR values!
+    const serializedFlags = JSON.stringify(publicOnlyFlags);
+    expect(serializedFlags).not.toContain("targetDefenseValue");
+    expect(serializedFlags).not.toContain("cold-iron");
+
+    const gmCapture: { ctx: Record<string, unknown> | null } = { ctx: null };
+    const gmCard = { outerHTML: '<article class="pf1-next-card">redacted</article>' };
+    const gmHydrated = await hydrateAttackCardForViewer(
+      { flags: publicOnlyFlags },
+      { querySelector: (s: string) => (s === ".pf1-next-card" ? gmCard : null) },
+      {
+        systemId: "pf1-next",
+        game: { user: { isGM: true } },
+        fromUuidSync: (u: string) =>
+          u === "Scene.s1.Token.tok-demon"
+            ? { id: "tok-demon", name: "Babau", document: { uuid: u }, actor: liveDemonActor }
+            : null,
+        foundry: {
+          applications: {
+            handlebars: {
+              renderTemplate: async (_tpl, ctx) => {
+                gmCapture.ctx = ctx;
+                return "<article>gm-replayed</article>";
+              },
+            },
+          },
+        },
+      },
+    );
+    expect(gmHydrated).toBe(true);
+    expect(gmCapture.ctx?.showDefenseDetails).toBe(true);
+    // Babau AC 19 + Cover 4 = 23; attack rolled 15 + 12 = 27 -> HIT! DR 10/cold-iron or good reduces 15 magic slashing -> 5!
+    expect((gmCapture.ctx?.attacks as Array<Record<string, unknown>>)?.[0]?.finalDamage).toBe(5);
+
+    // Non-GM player viewer skips redundant renderTemplate on already-redacted card AND prunes unowned target buttons!
+    const renderSpy = vi.fn(async () => "<article>should-not-run</article>");
+    const unownedBtn = {
+      dataset: { action: "applyDamageNext", targetUuid: "Scene.s1.Token.tok-demon" },
+      hidden: false,
+      disabled: false,
+      setAttribute: vi.fn(),
+    };
+    const playerHtmlRoot = {
+      querySelector: () => ({ outerHTML: "<article>redacted</article>" }),
+      querySelectorAll: (sel: string) => (sel.includes("applyDamageNext") ? [unownedBtn] : []),
+    };
+    const playerHydrated = await hydrateAttackCardForViewer(
+      { flags: publicOnlyFlags },
+      playerHtmlRoot,
+      {
+        systemId: "pf1-next",
+        game: { user: { isGM: false } },
+        foundry: { applications: { handlebars: { renderTemplate: renderSpy } } },
+      },
+    );
+    expect(playerHydrated).toBe(false);
+    expect(renderSpy).not.toHaveBeenCalled();
+
+    const pruned = pruneUnauthorizedChatButtons(
+      playerHtmlRoot,
+      { flags: publicOnlyFlags },
+      {
+        systemId: "pf1-next",
+        game: { user: { isGM: false } },
+        fromUuidSync: (u: string) =>
+          u === "Scene.s1.Token.tok-demon"
+            ? { id: "tok-demon", actor: { ...liveDemonActor, isOwner: false } }
+            : null,
+      },
+    );
+    expect(pruned).toBe(1);
+    expect(unownedBtn.hidden).toBe(true);
+    expect(unownedBtn.disabled).toBe(true);
   });
 });

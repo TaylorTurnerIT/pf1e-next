@@ -16,19 +16,19 @@
             <div class="pf1-next-strike-actions">
               <div class="pf1-next-strike-chips" role="group" aria-label="{{label}} attacks">
                 {{#each chips}}
-                  <button type="button" class="pf1-next-chip pf1-next-chip--{{kind}}" data-action="roll-strike-attack" data-strike-id="{{../id}}" data-attack-index="{{index}}" aria-label="{{ariaLabel}}">
+                  <button type="button" class="pf1-next-chip pf1-next-chip--{{kind}}" data-action="roll-strike-attack" data-strike-id="{{../id}}" data-attack-index="{{index}}" aria-label="{{ariaLabel}}"{{#unless ../../editable}} disabled{{/unless}}>
                     <span class="pf1-next-chip-bonus">{{label}}</span>{{#if suffix}}<span class="pf1-next-chip-suffix">{{suffix}}</span>{{/if}}
                   </button>
                 {{/each}}
                 {{#if showFullAttackButton}}
-                  <button type="button" class="pf1-next-chip pf1-next-chip--full" data-action="roll-strike-full" data-strike-id="{{id}}" aria-label="Full attack with {{label}}">
+                  <button type="button" class="pf1-next-chip pf1-next-chip--full" data-action="roll-strike-full" data-strike-id="{{id}}" aria-label="Full attack with {{label}}"{{#unless ../editable}} disabled{{/unless}}>
                     Full
                   </button>
                 {{/if}}
               </div>
 
               {{#if hasDamage}}
-                <button type="button" class="pf1-next-damage-btn" data-action="roll-strike-damage" data-strike-id="{{id}}" aria-label="Roll damage for {{label}}: {{damageSummary}}">
+                <button type="button" class="pf1-next-damage-btn" data-action="roll-strike-damage" data-strike-id="{{id}}" aria-label="Roll damage for {{label}}: {{damageSummary}}"{{#unless ../editable}} disabled{{/unless}}>
                   {{damageSummary}}
                 </button>
               {{/if}}
@@ -38,7 +38,7 @@
               {{#if showGripControl}}
                 <div class="pf1-next-grip-group" role="group" aria-label="{{label}} grip">
                   {{#each gripButtons}}
-                    <button type="button" class="pf1-next-grip-btn{{#if active}} is-active{{/if}}" data-action="set-strike-grip" data-strike-id="{{../id}}" data-item-id="{{../sourceItemId}}" data-grip="{{value}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+                    <button type="button" class="pf1-next-grip-btn{{#if active}} is-active{{/if}}" data-action="set-strike-grip" data-strike-id="{{../id}}" data-item-id="{{../sourceItemId}}" data-grip="{{value}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}"{{#unless ../../editable}} disabled{{/unless}}>
                       {{label}}
                     </button>
                   {{/each}}
@@ -46,7 +46,7 @@
               {{/if}}
 
               {{#if showAmmoControl}}
-                <button type="button" class="pf1-next-ammo-btn{{#if ammoOutOfStock}} is-empty{{/if}}" data-action="reload-strike-ammo" data-strike-id="{{id}}" data-item-id="{{sourceItemId}}" aria-label="{{label}} ammunition: {{ammoLabel}}">
+                <button type="button" class="pf1-next-ammo-btn{{#if ammoOutOfStock}} is-empty{{/if}}" data-action="reload-strike-ammo" data-strike-id="{{id}}" data-item-id="{{sourceItemId}}" aria-label="{{label}} ammunition: {{ammoLabel}}"{{#unless ../editable}} disabled{{/unless}}>
                   {{ammoLabel}}
                 </button>
               {{/if}}
@@ -143,14 +143,16 @@
     <p class="pf1-next-strikes-empty">Equip a weapon to add it to Strikes.</p>
   {{/if}}
 
+  {{#unless noManeuvers}}
   {{#if hasManeuvers}}
     <div class="pf1-next-maneuvers" role="group" aria-label="Combat Maneuvers">
       {{#each maneuvers}}
-        <button type="button" class="pf1-next-maneuver-chip" data-action="roll-maneuver" data-strike-id="{{id}}" data-maneuver-id="{{maneuverId}}" aria-label="{{ariaLabel}}">
+        <button type="button" class="pf1-next-maneuver-chip" data-action="roll-maneuver" data-strike-id="{{id}}" data-maneuver-id="{{maneuverId}}" aria-label="{{ariaLabel}}"{{#unless ../editable}} disabled{{/unless}}>
           <span class="pf1-next-maneuver-name">{{label}}</span>
           <span class="pf1-next-maneuver-bonus">{{formattedBonus}}</span>
         </button>
       {{/each}}
     </div>
   {{/if}}
+  {{/unless}}
 </section>

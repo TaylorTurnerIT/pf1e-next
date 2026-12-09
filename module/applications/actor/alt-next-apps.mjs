@@ -63,6 +63,30 @@ import {
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+function sanitizeWindowKey(actor) {
+  return String(actor?.uuid ?? actor?.id ?? "actor").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+}
+
+function escapeHtmlBasic(text) {
+  return String(text ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+async function persistDocumentField(actor, doc, path, value) {
+  if (doc && typeof doc.update === "function") {
+    await doc.update({ [path]: value });
+    return true;
+  }
+  if (actor && doc?.id && typeof actor.updateEmbeddedDocuments === "function") {
+    await actor.updateEmbeddedDocuments("Item", [{ _id: doc.id, [path]: value }]);
+    return true;
+  }
+  return false;
+}
+
 const PF1_TO_BUILDER_ALIGNMENT = Object.freeze({
   lg: "LG",
   ng: "NG",
@@ -93,6 +117,8 @@ function collectSpellbookProfiles(actor) {
   const result = Array.from(actor?.itemTypes?.spellcasting ?? [], (profile) => ({
     id: String(profile.id ?? ""),
     identifier: String(profile.system?.identifier ?? profile.id ?? ""),
+    sourceType: "item",
+    doc: profile,
     ability: String(profile.system?.ability ?? "int"),
     spontaneous: Boolean(profile.system?.spontaneous),
     spells: profile.system?.spells ?? {},
@@ -106,6 +132,8 @@ function collectSpellbookProfiles(actor) {
       result.push({
         id: key,
         identifier: key,
+        sourceType: "actorBook",
+        doc: null,
         ability: String(book.ability ?? "int"),
         spontaneous: Boolean(book.spontaneous || book.spellPreparationMode === "spontaneous"),
         spells: book.spells ?? {},
@@ -160,7 +188,7 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   #uiState;
 
   constructor(actor, options = {}) {
-    const uniqueId = `pf1alt-build-inspector-${actor?.id ?? "actor"}`;
+    const uniqueId = `pf1alt-build-inspector-${sanitizeWindowKey(actor)}`;
     super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
 
@@ -275,38 +303,62 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
 export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #state;
+  #initialAbilityCaps;
   #renderAbort = null;
   #searchTimer = null;
   #pendingSearchFocus = null;
 
   constructor(actor, options = {}) {
-    const uniqueId = `pf1alt-character-builder-${actor?.id ?? "actor"}`;
+    const uniqueId = `pf1alt-character-builder-${sanitizeWindowKey(actor)}`;
     super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
     const sys = actor?.system ?? {};
-    const classItem = Array.from(actor?.items ?? []).find((i) => i.type === "class");
-    const firstClass = classItem;
-    const primaryClassTag = String(firstClass?.system?.tag || firstClass?.name || "fighter")
-      .toLowerCase()
-      .replaceAll(/[^a-z0-9]+/g, "");
-    const primaryLevel = Math.max(1, Math.min(20, Number(firstClass?.system?.level ?? sys.details?.level?.value ?? 1)));
+    const classItems = Array.from(actor?.items ?? []).filter((i) => i.type === "class");
+    const classLevels = {};
+    let primaryClassTag = "fighter";
+    let primaryLevel = Math.max(1, Math.min(20, Number(sys.details?.level?.value ?? 1)));
+
+    for (const cls of classItems) {
+      const tag = String(cls?.system?.tag || cls?.name || "")
+        .toLowerCase()
+        .replaceAll(/[^a-z0-9]+/g, "");
+      if (!tag) continue;
+      const lvl = Math.max(1, Math.min(20, Number(cls?.system?.level ?? 1)));
+      classLevels[tag] = (classLevels[tag] ?? 0) + lvl;
+    }
+    const classEntries = Object.entries(classLevels);
+    if (classEntries.length > 0) {
+      primaryClassTag = classEntries[0][0];
+      primaryLevel = classEntries[0][1];
+    }
 
     const rawAlign = String(sys.details?.alignment ?? "tn").toLowerCase();
     const alignment = PF1_TO_BUILDER_ALIGNMENT[rawAlign] ?? "N";
 
+    const initialAbilities = {
+      str: Number(sys.abilities?.str?.value ?? 10),
+      dex: Number(sys.abilities?.dex?.value ?? 10),
+      con: Number(sys.abilities?.con?.value ?? 10),
+      int: Number(sys.abilities?.int?.value ?? 10),
+      wis: Number(sys.abilities?.wis?.value ?? 10),
+      cha: Number(sys.abilities?.cha?.value ?? 10),
+    };
+    this.#initialAbilityCaps = {
+      str: Math.max(18, initialAbilities.str),
+      dex: Math.max(18, initialAbilities.dex),
+      con: Math.max(18, initialAbilities.con),
+      int: Math.max(18, initialAbilities.int),
+      wis: Math.max(18, initialAbilities.wis),
+      cha: Math.max(18, initialAbilities.cha),
+    };
+
     this.#state = createCharacterBuilderState({
       name: String(actor?.name ?? "Adventurer"),
       primaryClassTag,
+      ...(classEntries.length > 0 ? { classLevels } : {}),
       level: primaryLevel,
       alignment,
-      baseAbilities: {
-        str: Number(sys.abilities?.str?.value ?? 10),
-        dex: Number(sys.abilities?.dex?.value ?? 10),
-        con: Number(sys.abilities?.con?.value ?? 10),
-        int: Number(sys.abilities?.int?.value ?? 10),
-        wis: Number(sys.abilities?.wis?.value ?? 10),
-        cha: Number(sys.abilities?.cha?.value ?? 10),
-      },
+      baseAbilities: initialAbilities,
     });
   }
 
@@ -365,7 +417,14 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   async _prepareContext() {
-    return prepareCharacterBuilderContext(this.#state);
+    const ctx = prepareCharacterBuilderContext(this.#state);
+    return {
+      ...ctx,
+      finalizeLabel: this.actor ? "Save Build Plan" : "Create Character",
+      finalizeHint: this.actor
+        ? "Updates name, alignment, and base ability scores; keeps existing class, feat, and spell items unchanged."
+        : "",
+    };
   }
 
   _onRender(context, options) {
@@ -377,11 +436,13 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const root = this.element;
     if (!root) return;
 
+    // Update name in place on input so blur never triggers a full re-render that swallows a button click!
     const nameInput = root.querySelector('input[name="characterName"]');
     if (nameInput) {
-      nameInput.addEventListener("change", (ev) => {
+      nameInput.addEventListener("input", (ev) => {
         this.#state = setCharacterIdentity(this.#state, { name: ev.currentTarget.value });
-        this.render({ force: false });
+        const titleEl = root.closest?.(".application")?.querySelector?.(".window-title");
+        if (titleEl) titleEl.textContent = this.title;
       }, { signal });
     }
 
@@ -509,8 +570,8 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const delta = Number(target.dataset?.delta ?? 0);
     if (!ability || !Number.isFinite(delta) || delta === 0) return;
     const current = Number(this.#state.baseAbilities?.[ability] ?? 10);
-    // Preserve high existing scores (e.g. 20) instead of snapping down to 18 on click
-    const maxCap = Math.max(18, current);
+    // Use starting ability cap so stepping down from 20 -> 19 can always return back to 20
+    const maxCap = Math.max(18, Number(this.#initialAbilityCaps?.[ability] ?? 18));
     const nextVal = Math.max(7, Math.min(maxCap, current + delta));
     this.#state = setAbilityScores(this.#state, { [ability]: nextVal });
     this.render({ force: false });
@@ -572,18 +633,30 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
     if (this.actor && typeof this.actor.update === "function") {
       const pf1Align = BUILDER_TO_PF1_ALIGNMENT[result.alignment] ?? "tn";
-      const updateData = {
-        name: result.name,
-        "system.details.alignment": pf1Align,
-      };
-      // Write base abilities (not derived totals) so existing racial/item bonuses are never double-counted
-      for (const [ab, score] of Object.entries(this.#state.baseAbilities ?? {})) {
-        updateData[`system.abilities.${ab}.value`] = Number(score);
+      const currentSys = this.actor.system ?? {};
+      const changedSummary = [];
+      if (String(this.actor.name ?? "") !== result.name) {
+        changedSummary.push(`Name: ${escapeHtmlBasic(this.actor.name)} &rarr; ${escapeHtmlBasic(result.name)}`);
       }
-      await this.actor.update(updateData);
+      if (String(currentSys.details?.alignment ?? "tn").toLowerCase() !== pf1Align) {
+        changedSummary.push(`Alignment: ${escapeHtmlBasic(result.alignment)}`);
+      }
+      for (const [ab, score] of Object.entries(this.#state.baseAbilities ?? {})) {
+        const curVal = Number(currentSys.abilities?.[ab]?.value ?? 10);
+        if (curVal !== Number(score)) {
+          changedSummary.push(`${ab.toUpperCase()}: ${curVal} &rarr; ${Number(score)}`);
+        }
+      }
 
-      // Persist full finalized build plan on the actor flag for reference
-      await this.actor.setFlag?.("pf1-next", "buildPlan", {
+      if (changedSummary.length > 0 && typeof foundry?.applications?.api?.DialogV2?.confirm === "function") {
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+          window: { title: "Save Build Plan" },
+          content: `<p>Update <strong>${escapeHtmlBasic(this.actor.name)}</strong> with these changes and save the build plan?</p><p>${changedSummary.join(" &middot; ")}</p><p><em>Existing class, feat, and spell items stay unchanged.</em></p>`,
+        });
+        if (!confirmed) return;
+      }
+
+      const buildPlan = {
         name: result.name,
         rulesetVariant: result.rulesetVariant,
         alignment: result.alignment,
@@ -594,10 +667,21 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         selectedFeats: this.#state.selectedFeats.map((f) => f.featId),
         skillRanks: { ...this.#state.skillRanks },
         selectedSpellIds: [...this.#state.selectedSpellIds],
-      });
+      };
+
+      const updateData = {
+        name: result.name,
+        "system.details.alignment": pf1Align,
+        "flags.pf1-next.buildPlan": buildPlan,
+      };
+      // Write base abilities (not derived totals) so existing racial/item bonuses are never double-counted
+      for (const [ab, score] of Object.entries(this.#state.baseAbilities ?? {})) {
+        updateData[`system.abilities.${ab}.value`] = Number(score);
+      }
+      await this.actor.update(updateData);
 
       ui.notifications?.info?.(
-        `Updated ${result.name}'s identity, alignment (${result.alignment}), and base ability scores, and saved the full ${result.raceName} build plan (class/feat/spell items are kept unchanged).`,
+        `Saved ${result.name}'s build plan (${result.alignment}, base abilities updated; existing class/feat/spell items kept unchanged).`,
       );
     }
     await this.close();
@@ -680,9 +764,20 @@ function extractActorMetamagicInventory(actor, spellDoc) {
   const castAblKey = String(profile?.ability ?? "int");
   const castingAbilityScore = Number(sys.abilities?.[castAblKey]?.total ?? sys.abilities?.[castAblKey]?.value ?? 10);
 
-  // Derive real max castable spell level from spellbook slots or highest known spell (default min 1)
+  // Derive real max castable spell level AND live spell slot pools from spellbook
   const maxSlotLvl = getProfileMaxSlotLevel(profile?.spells);
   const maxCastableSpellLevel = Math.max(1, Number(spellDoc?.system?.level ?? 1), maxSlotLvl);
+  const spellSlots = {};
+  if (profile?.spells && typeof profile.spells === "object") {
+    for (let lvl = 1; lvl <= 9; lvl += 1) {
+      const slotEntry = profile.spells[`spell${lvl}`] ?? profile.spells[String(lvl)];
+      const max = Math.max(0, Number(slotEntry?.max ?? 0));
+      if (max > 0) {
+        const remaining = Math.max(0, Math.min(max, Number(slotEntry?.value ?? max)));
+        spellSlots[lvl] = { level: lvl, max, remaining };
+      }
+    }
+  }
 
   return {
     ownedMetamagicFeats,
@@ -691,30 +786,40 @@ function extractActorMetamagicInventory(actor, spellDoc) {
     casterType,
     castingAbilityScore,
     maxCastableSpellLevel,
+    spellSlots,
+    profile,
   };
 }
 
 export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #state;
   #spellDoc;
+  #profile;
   #renderAbort = null;
 
   constructor(actor, spellDoc = null, options = {}) {
-    const uniqueId = `pf1alt-metamagic-drawer-${actor?.id ?? "actor"}`;
+    const uniqueId = `pf1alt-metamagic-drawer-${sanitizeWindowKey(actor)}`;
     super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
     this.#spellDoc = spellDoc;
 
     const inv = extractActorMetamagicInventory(actor, spellDoc);
+    this.#profile = inv.profile;
     const items = Array.from(actor?.items ?? []);
     const spellDocs = spellDoc ? [spellDoc] : items.filter((i) => i.type === "spell");
-    const spells = spellDocs.map((sp) => ({
-      id: String(sp.id),
-      name: String(sp.name ?? "Spell"),
-      baseLevel: Number(sp.system?.level ?? 1),
-      school: String(sp.system?.school ?? "evocation"),
-      baseCastingTime: "standard",
-    }));
+    const spells = spellDocs.map((sp) => {
+      const prepMax = Math.max(0, Number(sp.system?.preparation?.max ?? sp.system?.preparation?.preparedAmount ?? 0));
+      const prepRem = Math.max(0, Math.min(prepMax, Number(sp.system?.preparation?.value ?? prepMax)));
+      const expendedCount = Math.max(0, prepMax - prepRem);
+      return {
+        id: String(sp.id),
+        name: String(sp.name ?? "Spell"),
+        baseLevel: Number(sp.system?.level ?? 1),
+        school: String(sp.system?.school ?? "evocation"),
+        baseCastingTime: "standard",
+        ...(prepMax > 0 ? { preparedMax: prepMax, preparedRemaining: prepRem, expendedCount } : {}),
+      };
+    });
 
     this.#state = createMetamagicDrawerState({
       actorId: String(actor?.id ?? "actor"),
@@ -726,6 +831,7 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       ownedMetamagicFeats: inv.ownedMetamagicFeats,
       rods: inv.rods,
       recallItems: inv.recallItems,
+      spellSlots: inv.spellSlots,
       open: true,
     });
   }
@@ -807,7 +913,8 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
   static #onApplyRod(_event, target) {
     const rodId = target.dataset?.rodId || null;
-    const res = applyMetamagicRod(this.#state, rodId);
+    // Draft rod selection without consuming charge until Confirm succeeds
+    const res = applyMetamagicRod(this.#state, rodId, { consumeCharge: false });
     this.#state = res.state;
     const errMsg = res.state?.lastError?.message ?? res.violations?.[0]?.message;
     if (!res.accepted && errMsg) {
@@ -816,18 +923,67 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     this.render({ force: false });
   }
 
-  static #onRecallSpell(_event, target) {
+  static async #onRecallSpell(_event, target) {
+    if (this.actor?.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can recall spell slots for this character.");
+      return;
+    }
+
     const itemId = target.dataset?.itemId;
     if (!itemId) return;
     const res = recallSpellWithPearlOfPower(this.#state, itemId, target.dataset?.spellId);
     this.#state = res.state;
-    const errMsg = res.state?.lastError?.message ?? res.error?.message;
-    if (!res.accepted && errMsg) {
-      ui.notifications?.warn?.(errMsg);
+    const errMsg = res.error?.message ?? res.state?.lastError?.message;
+    if (!res.recalled) {
+      ui.notifications?.warn?.(errMsg ?? "Could not recall spell slot.");
+      this.render({ force: false });
+      return;
     }
-    else if (res.accepted) {
-      ui.notifications?.info?.("Recalled spell slot.");
+
+    // Persist Pearl/Runestone charge decrement on the real Foundry item
+    const recallItemDoc = this.actor?.items?.get?.(res.itemId)
+      ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(res.itemId));
+    if (recallItemDoc) {
+      const curUses = Number(recallItemDoc.system?.uses?.value ?? recallItemDoc.system?.uses?.max ?? 1);
+      await persistDocumentField(this.actor, recallItemDoc, "system.uses.value", Math.max(0, curUses - 1));
     }
+
+    // Persist recalled spell preparation (Pearl of Power) or spontaneous slot (Runestone of Power)
+    if (res.kind === "runestone-of-power" && Number.isInteger(res.recalledLevel) && this.#profile) {
+      const slotKey = `spell${res.recalledLevel}`;
+      const curSlot = this.#profile.spells?.[slotKey] ?? {};
+      const maxSlots = Math.max(1, Number(curSlot.max ?? 1));
+      const nextVal = Math.min(maxSlots, Math.max(0, Number(curSlot.value ?? 0)) + 1);
+      if (this.#profile.sourceType === "item" && this.#profile.doc) {
+        await persistDocumentField(this.actor, this.#profile.doc, `system.spells.${slotKey}.value`, nextVal);
+      }
+      else if (this.actor && typeof this.actor.update === "function") {
+        await this.actor.update({
+          [`system.attributes.spells.spellbooks.${this.#profile.identifier}.spells.${slotKey}.value`]: nextVal,
+        });
+      }
+    }
+    else if (res.spellId) {
+      const recalledSpellDoc = this.actor?.items?.get?.(res.spellId)
+        ?? (String(this.#spellDoc?.id) === String(res.spellId) ? this.#spellDoc : null);
+      if (recalledSpellDoc) {
+        const prepMax = Math.max(1, Number(recalledSpellDoc.system?.preparation?.max ?? 1));
+        const prepVal = Math.max(0, Number(recalledSpellDoc.system?.preparation?.value ?? 0));
+        await persistDocumentField(
+          this.actor,
+          recalledSpellDoc,
+          "system.preparation.value",
+          Math.min(prepMax, prepVal + 1),
+        );
+      }
+    }
+
+    const recalledName = res.state?.lastRecallEvent?.spellName
+      ?? (res.recalledLevel ? `level ${res.recalledLevel} spell slot` : "spell slot");
+    const itemName = res.state?.lastRecallEvent?.itemName ?? recallItemDoc?.name ?? "Recall item";
+    ui.notifications?.info?.(
+      `Recalled ${recalledName} with ${itemName} (${res.chargesRemaining ?? 0} charges remaining).`,
+    );
     this.render({ force: false });
   }
 
@@ -850,11 +1006,44 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     const activeFeats = vm.featRows.filter((r) => r.active).map((r) => r.shortLabel);
     const activeRod = vm.activeRodName;
+    const selectedSpellId = this.#state.selectedSpellId;
+    const activeOverlay = selectedSpellId ? this.#state.overlaysBySpellId?.[selectedSpellId] : null;
+    const activeRodId = activeOverlay?.activeRodId ?? null;
+    const rodDoc = activeRodId
+      ? (this.actor?.items?.get?.(activeRodId) ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(activeRodId)))
+      : null;
+
+    if (rodDoc) {
+      const liveRodUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 0);
+      if (liveRodUses <= 0) {
+        ui.notifications?.warn?.(`${rodDoc.name} has 0 charges remaining.`);
+        return;
+      }
+    }
+
     const mods = [...activeFeats, ...(activeRod ? [String(activeRod)] : [])];
     const spellName = vm.spell?.name ?? "Spell";
     const displayLabel = mods.length > 0 ? `${mods.join(", ")} ${spellName}` : spellName;
 
-    // Persist metamagic overlay plan on the spell item flag for transparent slot tracking
+    // Invoke native spell use() FIRST so a cancelled/refused cast writes NO overlay flag and consumes NO rod charge!
+    if (this.#spellDoc && typeof this.#spellDoc.use === "function") {
+      const useRes = await this.#spellDoc.use();
+      const hasError = Boolean(useRes && typeof useRes === "object" && (useRes.err || useRes.error));
+      if (useRes == null || useRes === false || hasError) {
+        if (hasError) {
+          const reason = typeof useRes.err === "string"
+            ? useRes.err
+            : (typeof useRes.error === "string" ? useRes.error : useRes.err?.message ?? useRes.error?.message ?? "refused");
+          ui.notifications?.warn?.(`Could not cast ${displayLabel}: ${reason}`);
+        }
+        else {
+          ui.notifications?.info?.(`Cancelled casting ${displayLabel}.`);
+        }
+        return;
+      }
+    }
+
+    // Cast succeeded (or plan-only mode): now persist overlay flag & decrement real Metamagic Rod charge
     if (this.#spellDoc && typeof this.#spellDoc.setFlag === "function") {
       await this.#spellDoc.setFlag("pf1-next", "metamagicOverlay", {
         appliedMetamagic: activeFeats,
@@ -865,22 +1054,24 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       });
     }
 
-    // If spell has native use(), invoke it and ONLY report success if the user did not cancel!
+    let rodChargesNote = "";
+    if (rodDoc) {
+      const curUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 1);
+      const nextUses = Math.max(0, curUses - 1);
+      await persistDocumentField(this.actor, rodDoc, "system.uses.value", nextUses);
+      rodChargesNote = ` (${rodDoc.name}: ${nextUses} charges left)`;
+    }
+
     if (this.#spellDoc && typeof this.#spellDoc.use === "function") {
-      const useRes = await this.#spellDoc.use();
-      if (useRes === null || useRes === false) {
-        ui.notifications?.info?.(`Cancelled casting ${displayLabel}.`);
-        return;
-      }
       if (mods.length > 0) {
         ui.notifications?.info?.(
-          `Cast ${displayLabel} — track ${vm.effectiveSlotLabel} slot & DC level ${vm.effectiveDcSpellLevel} (metamagic overlay saved).`,
+          `Cast ${displayLabel} — track ${vm.effectiveSlotLabel} slot & DC level ${vm.effectiveDcSpellLevel}${rodChargesNote}.`,
         );
       }
     }
     else {
       ui.notifications?.info?.(
-        `Saved metamagic plan for ${displayLabel} (${vm.effectiveSlotLabel} slot, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel}).`,
+        `Saved metamagic plan for ${displayLabel} (${vm.effectiveSlotLabel} slot, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel})${rodChargesNote}.`,
       );
     }
 

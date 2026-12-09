@@ -1,4 +1,5 @@
 import { RollPF } from "@dice/roll.mjs";
+import { extractActorDefenses } from "@root/combat-next/target-defense-adapter.ts";
 import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   resolveIncomingDamage,
@@ -1538,54 +1539,24 @@ export class ActorPF extends foundry.documents.Actor {
     const conditionImmunities = new Set(nextDefenses?.conditionImmunities);
     const vulnerabilities = new Set(nextDefenses?.vulnerabilities);
 
-    // Merge legacy actor.system.traits defenses if present
-    const traits = this.system?.traits;
-    if (traits) {
-      if (Array.isArray(traits.dr)) {
-        for (const entry of traits.dr) {
-          const amount = Number(entry?.amount ?? 0);
-          if (!(amount > 0)) continue;
-          const bypassTraits = Array.isArray(entry.types)
-            ? entry.types.map((t) => (typeof t === "string" ? t : t?.id)).filter(Boolean)
-            : [];
-          const bypassLogic = bypassTraits.length === 0
-            ? "none"
-            : (entry.operator === false || entry.logic === "and" ? "and" : "or");
-          dr.push({
-            value: amount,
-            bypassLogic,
-            bypassTraits,
-            poolMax: null,
-            sourceLabel: "Actor DR",
-          });
-        }
-      }
-      if (Array.isArray(traits.eres)) {
-        for (const entry of traits.eres) {
-          const amount = Number(entry?.amount ?? 0);
-          if (!(amount > 0)) continue;
-          const types = Array.isArray(entry.types) ? entry.types : [];
-          for (const t of types) {
-            const key = String(typeof t === "string" ? t : t?.id ?? "").toLowerCase();
-            if (!key) continue;
-            energyResistance.set(key, Math.max(energyResistance.get(key) ?? 0, amount));
-          }
-        }
-      }
-      const addTraitSet = (traitField, targetSet) => {
-        const iterable = traitField?.total ?? traitField?.standard ?? traitField;
-        if (!iterable || typeof iterable[Symbol.iterator] !== "function") return;
-        for (const v of iterable) {
-          if (typeof v === "string" && v.length > 0) targetSet.add(v.toLowerCase());
-        }
-      };
-      addTraitSet(traits.di, damageImmunities);
-      addTraitSet(traits.dv, vulnerabilities);
-      addTraitSet(traits.ci, conditionImmunities);
-      if (typeof traits.hardness === "number" && traits.hardness > hardness) {
-        hardness = traits.hardness;
-      }
+    // Merge live PF1 v12/v14 DataModel and legacy actor.system.traits defenses via shared pure-TS adapter
+    const extracted = extractActorDefenses(this);
+    for (const entry of extracted.dr) {
+      dr.push({
+        value: entry.value,
+        bypassLogic: entry.bypassLogic,
+        bypassTraits: [...entry.bypassTraits],
+        poolMax: null,
+        sourceLabel: entry.sourceLabel ?? "Actor DR",
+      });
     }
+    for (const er of extracted.energyResistance) {
+      energyResistance.set(er.energyType, Math.max(energyResistance.get(er.energyType) ?? 0, er.value));
+    }
+    for (const di of extracted.energyImmunity) damageImmunities.add(di);
+    for (const dv of extracted.energyVulnerability) vulnerabilities.add(dv);
+    for (const ci of extracted.conditionImmunity) conditionImmunities.add(ci);
+    if (extracted.hardness > hardness) hardness = extracted.hardness;
 
     const normalized = instances.map((inst) => {
       const amount = Number(inst?.amount ?? inst?.value ?? 0);
@@ -2175,6 +2146,9 @@ export class ActorPF extends foundry.documents.Actor {
     value = options.value;
 
     // PF1e-Next server-side damage defense seam (RE-001, RE-002, RE-008)
+    // Per PF1e RAW (CRB p. 178), apply half-damage save ratio BEFORE DR/ER/Immunity/Vulnerability.
+    let ratioAppliedBeforeDefenses = false;
+    const preRatio = typeof options.ratio === "number" && Number.isFinite(options.ratio) ? options.ratio : 1;
     if (
       value > 0
       && options.resolveDefenses !== false
@@ -2182,11 +2156,18 @@ export class ActorPF extends foundry.documents.Actor {
       && Array.isArray(options.damageInstances)
       && options.damageInstances.length > 0
     ) {
-      const breakdown = this.resolveDamageDefenses(options.damageInstances);
+      const scaledInstances = preRatio === 1
+        ? options.damageInstances
+        : options.damageInstances.map((inst) => ({
+            ...inst,
+            amount: Math.floor(Number(inst?.amount ?? inst?.value ?? 0) * preRatio),
+          }));
+      const breakdown = this.resolveDamageDefenses(scaledInstances);
       options.defenseBreakdown = breakdown;
       options._defensesResolved = true;
       options.value = breakdown.totalDamage;
       value = breakdown.totalDamage;
+      ratioAppliedBeforeDefenses = true;
     }
     else if (value > 0 && typeof options.amplification === "number" && options.amplification > 0) {
       // Preserve vulnerability amplification passed from callers (RE-001)
@@ -2196,8 +2177,10 @@ export class ActorPF extends foundry.documents.Actor {
     const { asWounds, asNonlethal, critMult, dualHeal, reduction, ratio } = options;
     const isHealing = value < 0;
 
-    // Apply ratio and reduction
-    value = Math.floor(value * ratio);
+    // Apply ratio (unless already applied before DR/ER) and reduction
+    if (!ratioAppliedBeforeDefenses) {
+      value = Math.floor(value * ratio);
+    }
     if (value < 0) value += Math.min(-value, reduction);
     else value -= Math.min(value, reduction);
     value = Math.floor(value); // Round again just for sake of sanity

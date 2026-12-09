@@ -313,8 +313,8 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       },
     ];
     const itemsMap = new Map(itemsList.map((i) => [i.id, i]));
-    const itemsCollection = Object.assign([...itemsList], {
-      get: (id: string) => itemsMap.get(id),
+    const itemsCollection: any = Object.assign([...itemsList], {
+      get: (id: string) => itemsMap.get(id) ?? itemsCollection.find((i: any) => i.id === id),
     });
 
     const actor: any = {
@@ -456,17 +456,20 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(ctxAfter.classLevels?.wizard).toBe(8);
     expect(ctxAfter.featStatusFilterOptions?.find((o: any) => o.active)?.id).toBe("available");
 
-    // Finalize updates identity + base abilities + alignment ("ng") + saves buildPlan flag
+    // Finalize writes identity + base abilities + alignment ("ng") + buildPlan atomically in ONE actor.update call
+    actor.update.mockClear();
     await AltBuilderAppPF.DEFAULT_OPTIONS.actions.finalizeBuilder.call(app);
+    expect(actor.update).toHaveBeenCalledTimes(1);
     expect(actor.update).toHaveBeenCalledWith(expect.objectContaining({
       name: "Ezren",
       "system.details.alignment": "ng",
       "system.abilities.int.value": 18,
+      "flags.pf1-next.buildPlan": expect.objectContaining({
+        alignment: "NG",
+        classLevels: expect.objectContaining({ wizard: 8 }),
+      }),
     }));
-    expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "buildPlan", expect.objectContaining({
-      alignment: "NG",
-      classLevels: expect.objectContaining({ wizard: 8 }),
-    }));
+    expect(ctxAfter.finalizeLabel).toBe("Save Build Plan");
 
     // Non-owner is cleanly blocked from finalizing
     notifyWarn.mockClear();
@@ -499,20 +502,46 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(ctxRod.activeRodName).toBe("Lesser Extend Metamagic Rod");
     expect(ctxRod.legal).toBe(true);
 
-    // If user cancels the native spell casting dialog (`use()` returns null), do NOT close or claim success
-    fireball.use.mockResolvedValueOnce(null);
+    // If user cancels the native PF1 spell casting dialog (`use()` returns undefined) OR it refuses (`{ err }`),
+    // do NOT close, do NOT write metamagicOverlay flag, and do NOT decrement rod charges!
+    fireball.setFlag.mockClear();
+    const rodDoc = actor.items.get("rod-ext");
+    const rodUsesBefore = rodDoc.system.uses.value;
+    fireball.use.mockResolvedValueOnce(undefined);
     notifyInfo.mockClear();
     await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
     expect(app.closed).toBe(false);
+    expect(fireball.setFlag).not.toHaveBeenCalled();
+    expect(rodDoc.system.uses.value).toBe(rodUsesBefore);
     expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("Cancelled casting"));
 
-    // Confirming when `use()` succeeds saves overlay flag and closes cleanly
+    fireball.use.mockResolvedValueOnce({ err: "Insufficient spell slots" });
+    notifyWarn.mockClear();
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
+    expect(app.closed).toBe(false);
+    expect(fireball.setFlag).not.toHaveBeenCalled();
+    expect(rodDoc.system.uses.value).toBe(rodUsesBefore);
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Insufficient spell slots"));
+
+    // Confirming when `use()` succeeds saves overlay flag, decrements real rod charge (2 -> 1), and closes cleanly!
     fireball.use.mockResolvedValueOnce({ ok: true });
     await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
     expect(fireball.setFlag).toHaveBeenCalledWith("pf1-next", "metamagicOverlay", expect.objectContaining({
       activeRodName: "Lesser Extend Metamagic Rod",
     }));
+    expect(rodDoc.system.uses.value).toBe(rodUsesBefore - 1);
     expect(app.closed).toBe(true);
+
+    // Real Pearl of Power recall: checks `res.recalled`, decrements pearl uses (1 -> 0), increments spell preparation (0 -> 1)
+    fireball.system.preparation = { value: 0, max: 1 };
+    const pearlDoc = actor.items.get("pearl-3");
+    pearlDoc.system.uses = { value: 1, max: 1 };
+    const recallApp = new AltMetamagicAppPF(actor, fireball);
+    notifyInfo.mockClear();
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(recallApp, {}, { dataset: { itemId: "pearl-3", spellId: "spell-fb" } });
+    expect(pearlDoc.system.uses.value).toBe(0);
+    expect(fireball.system.preparation.value).toBe(1);
+    expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("Recalled Fireball"));
   });
 
   it("drives AltAttackDialogPF with tri-state flanking, live hook cleanup, in-place misc updates, and drafted stances (Cancel discards, Confirm commits)", async () => {
@@ -762,5 +791,161 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     const fortCtx = await sheet._prepareContext();
     expect(fortCtx.pf1Next.inspectedStatKey).toBe("save.fort");
     expect(fortCtx.pf1Next.modifierPopover?.applied.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("enforces Round-2 UX hardening: observer guards, Thrown grip persistence, Note two-sided conflict, Builder cap 20->19->20, Attack Dialog busy guard & HP hook filter, and combat Buff Clock honesty", async () => {
+    const actor = makeMockActor({ uuid: "Scene.s1.Token.tok1.Actor.a1" });
+    actor.system.abilities.int.value = 20;
+    actor.items.push(
+      { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 2 } },
+      {
+        id: "wpn-dag",
+        name: "Dagger",
+        type: "weapon",
+        system: {
+          equipped: true,
+          weaponSubtype: "light",
+          held: "1h",
+          properties: new Set(["thr", "fin"]),
+          actions: [{ actionType: "mwak", range: { value: 10 }, damage: { parts: [{ formula: "1d4", types: ["piercing"] }] } }],
+        },
+        update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+          for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+        }),
+      },
+    );
+
+    // 1. Distinct actor.uuid window IDs + Builder multiclass init + 20->19->20 ability cap + in-place name input
+    const bApp = new AltBuilderAppPF(actor);
+    expect(bApp.id).toBe("pf1alt-character-builder-Scene_s1_Token_tok1_Actor_a1");
+    const bCtx0 = await bApp._prepareContext();
+    expect(bCtx0.classLevels?.wizard).toBe(7);
+    expect(bCtx0.classLevels?.fighter).toBe(2);
+    // Stepping INT down 20 -> 19 and back up 19 -> 20 MUST NOT ratchet down to 18!
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.adjustAbility.call(bApp, {}, { dataset: { ability: "int", delta: "-1" } });
+    expect((await bApp._prepareContext()).abilityRows?.find((r: any) => r.key === "int")?.base).toBe(19);
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.adjustAbility.call(bApp, {}, { dataset: { ability: "int", delta: "1" } });
+    expect((await bApp._prepareContext()).abilityRows?.find((r: any) => r.key === "int")?.base).toBe(20);
+
+    // Typing characterName updates state in place without calling render() (never swallows click!)
+    const bRoot = makeFakeElement();
+    const nameInput = makeFakeElement({ value: "Ezren" });
+    bRoot.childrenBySelector.set('input[name="characterName"]', [nameInput]);
+    bApp.element = bRoot;
+    bApp._onRender({}, {});
+    const bRenders = bApp.renderCount;
+    nameInput.value = "Ezren the Wise";
+    nameInput.dispatch("input");
+    expect(bApp.renderCount).toBe(bRenders);
+    expect((await bApp._prepareContext()).characterName).toBe("Ezren the Wise");
+
+    // 2. Note Editor: read-only for non-owner + two-sided concurrent edit conflict stays open on 1st Save, overwrites on 2nd Save
+    const roNote = new AltNoteEditorPF({ ...actor, isOwner: false }, { fieldPath: "system.attributes.acNotes" });
+    expect((await roNote._prepareContext()).isOwner).toBe(false);
+
+    const conflictNote = new AltNoteEditorPF(actor, { fieldPath: "system.attributes.acNotes" });
+    actor.system.attributes.acNotes = "GM remote edit";
+    actor.update.mockClear();
+    notifyWarn.mockClear();
+    await AltNoteEditorPF.DEFAULT_OPTIONS.form.handler.call(conflictNote, {}, {}, { object: { noteData: "My local edit" } });
+    expect(actor.update).not.toHaveBeenCalled();
+    expect(conflictNote.closed).toBe(false);
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Another user updated this note"));
+    // Second Save confirms overwrite and closes
+    await AltNoteEditorPF.DEFAULT_OPTIONS.form.handler.call(conflictNote, {}, {}, { object: { noteData: "My local edit" } });
+    expect(actor.update).toHaveBeenCalledWith({ "system.attributes.acNotes": "My local edit" });
+    expect(conflictNote.closed).toBe(true);
+
+    // 3. Attack Dialog: HP-only updateToken ignored, double-click Confirm fires only 1 roll, observer blocked
+    const dlg = new AltAttackDialogPF({ actor, strikeId: "strike:wpn-swd", mode: "single", activeStances: new Set() });
+    dlg.rendered = true;
+    dlg._onRender({}, {});
+    const updateHooks = hookRegistry.get("updateToken") ?? [];
+    const beforeHpRenders = dlg.renderCount;
+    for (const h of updateHooks) h.fn({}, { delta: { system: { attributes: { hp: { value: 30 } } } } });
+    await new Promise((r) => setTimeout(r, 90));
+    expect(dlg.renderCount).toBe(beforeHpRenders);
+
+    // Double-click Confirm busy guard -> ChatMessage.create called ONCE
+    chatCreate.mockClear();
+    const chatGate: { release: (() => void) | null } = { release: null };
+    chatCreate.mockImplementationOnce(
+      () => new Promise((resolve) => {
+        chatGate.release = () => resolve({ id: "msg-1" });
+      }),
+    );
+    const p1 = AltAttackDialogPF.DEFAULT_OPTIONS.actions.confirmAttack.call(dlg);
+    const p2 = AltAttackDialogPF.DEFAULT_OPTIONS.actions.confirmAttack.call(dlg);
+    await new Promise((r) => setTimeout(r, 10));
+    chatGate.release?.();
+    await Promise.all([p1, p2]);
+    expect(chatCreate).toHaveBeenCalledTimes(1);
+
+    // Observer blocked inside Attack Dialog Confirm
+    const roDlg = new AltAttackDialogPF({ actor: { ...actor, isOwner: false }, strikeId: "strike:wpn-swd", mode: "single", activeStances: new Set() });
+    chatCreate.mockClear();
+    notifyWarn.mockClear();
+    await AltAttackDialogPF.DEFAULT_OPTIONS.actions.confirmAttack.call(roDlg);
+    expect(chatCreate).not.toHaveBeenCalled();
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Only the GM or owner"));
+
+    // 4. AltActorSheetMixin: Thrown grip persisted & reflected in unifiedStrikes, observer blocked on strikes/maneuvers, noManeuvers blocked, combat Buff Clock honesty
+    class DummySheet extends FakeApplicationV2 {
+      static DEFAULT_OPTIONS = { actions: {} };
+      static PARTS = {};
+      actor: any;
+      constructor(a: any) {
+        super({ id: `sheet-${a.id}` });
+        this.actor = a;
+      }
+      async _prepareContext() {
+        return { system: this.actor.system, features: [], classes: [{ items: this.actor.itemTypes.class }], skills: {}, altSheet: {} };
+      }
+      async _preparePartContext(_p: string, ctx: Record<string, unknown>) {
+        return ctx;
+      }
+    }
+    const SheetCls = AltActorSheetMixin(DummySheet);
+    const sheet = new SheetCls(actor);
+
+    // Thrown grip on Dagger persists in strikeGripOverrides flag and updates strike to thrown!
+    actor.setFlag.mockClear();
+    await SheetCls.DEFAULT_OPTIONS.actions["set-strike-grip"].call(sheet, {}, { dataset: { itemId: "wpn-dag", grip: "thrown" } });
+    expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "strikeGripOverrides", expect.objectContaining({ "wpn-dag": "thrown" }));
+    const ctxThrown = await sheet._prepareContext();
+    const dagStrike = ctxThrown.pf1Next.strikes.strikes.find((s: any) => s.sourceItemId === "wpn-dag");
+    expect(dagStrike?.gripButtons?.find((g: any) => g.value === "thrown")?.active).toBe(true);
+
+    // Buff Clock in active combat gives honest message about combat turns!
+    (globalThis as any).game.combat = { started: true, combatants: [{ actorId: actor.id }] };
+    notifyInfo.mockClear();
+    await SheetCls.DEFAULT_OPTIONS.actions.advanceBuffClock.call(sheet);
+    expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("combat turns"));
+    delete (globalThis as any).game.combat;
+
+    // noManeuvers blocks combat maneuver rolls cleanly
+    actor.system.config = { noManeuvers: true };
+    notifyWarn.mockClear();
+    await SheetCls.DEFAULT_OPTIONS.actions["roll-maneuver"].call(sheet, { shiftKey: true }, { dataset: { strikeId: "maneuver:trip" } });
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("disabled"));
+    actor.system.config = { noManeuvers: false };
+
+    // Observer blocked on strikes & stance suboption reverts value
+    const roActor = makeMockActor({ isOwner: false });
+    const roSheet = new SheetCls(roActor);
+    notifyWarn.mockClear();
+    chatCreate.mockClear();
+    await SheetCls.DEFAULT_OPTIONS.actions["roll-strike-attack"].call(roSheet, { shiftKey: true }, { dataset: { strikeId: "strike:wpn-swd" } });
+    expect(chatCreate).not.toHaveBeenCalled();
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Only the GM or owner"));
+
+    const roSelect = makeFakeElement({ dataset: { stanceSuboption: "self:mode:power-attack" }, value: "furious" });
+    await SheetCls.DEFAULT_OPTIONS.actions.toggleStance.call(roSheet, {}, { dataset: { option: "self:mode:power-attack" } });
+    const roRoot = makeFakeElement();
+    roSheet.element = roRoot;
+    roSheet._onRender({}, {});
+    roSelect.closest = (sel: string) => (sel === "select[data-stance-suboption]" ? roSelect : null);
+    roRoot.dispatch("change", { target: roSelect });
+    expect(roSelect.value).toBe("");
   });
 });

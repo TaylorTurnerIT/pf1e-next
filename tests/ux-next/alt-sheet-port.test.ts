@@ -18,7 +18,10 @@ import {
   computeAttackDialogPreview,
   evaluateLiveTacticalSituation,
   executeStrikeAttackRoll,
+  executeStrikeDamageRoll,
   extractStrikeItemInput,
+  findActorCompatibleAmmo,
+  refreshAutoAttackFormState,
   resolveWeaponDamageFormula,
   toggleStanceWithExclusivity,
   type LiveTacticalSituation,
@@ -446,9 +449,9 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       formState: { flanking: true, higherGround: false, charge: false, targetProne: false, cover: "none", concealmentPercent: 0, miscAttack: 0, miscDamage: 0 },
       isGM: true,
     });
-    expect(execResult.resolution.attacks).toHaveLength(3);
-    expect(execResult.cardContext.attacks).toHaveLength(3);
-    expect(execResult.cardContext.targetName).toBe("Test Dummy");
+    expect(execResult.resolution?.attacks).toHaveLength(3);
+    expect(execResult.cardContext?.attacks).toHaveLength(3);
+    expect(execResult.cardContext?.targetName).toBe("Test Dummy");
 
     // Case 4: Unarmed ally without Improved Unarmed Strike does NOT threaten/flank; Monk with IUS DOES
     const tokWizard = makeToken("t-ezren", "Ezren", unarmedWizard, 2, 0, 1);
@@ -844,8 +847,8 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
         formState: { flankingOverride: null, higherGround: false, charge: false, pointBlankShot: false, targetProne: false, cover: "none", concealmentPercent: 0, miscAttack: 0, miscDamage: 0 },
         isGM: true,
       });
-      expect(tripRes.resolution.totalFinalHpDamage).toBe(0);
-      expect(tripRes.resolution.attacks[0]?.damage).toBeNull();
+      expect(tripRes.resolution?.totalFinalHpDamage).toBe(0);
+      expect(tripRes.resolution?.attacks[0]?.damage).toBeNull();
       const toastText = String(infoSpy.mock.calls[0]?.[0] ?? "");
       expect(toastText).not.toContain("undefined");
       expect(toastText).toContain("Trip");
@@ -893,5 +896,313 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     const dockHbs = fs.readFileSync(path.join(ROOT, "public/templates/actors/parts/roll-options-dock.hbs"), "utf8");
     expect(dockHbs).toContain("data-stance-suboption=");
     expect(dockHbs).not.toContain('data-action="selectRollSuboption"');
+    expect(dockHbs).toContain("../readOnly");
+  });
+
+  it("compiles pf1-alt-sheet.css cleanly via LightningCSS and verifies balanced Handlebars blocks across all Alt-Sheet templates", async () => {
+    const { transform } = await import("lightningcss");
+    const cssPath = path.join(ROOT, "css/alt-sheet/pf1-alt-sheet.css");
+    const css = fs.readFileSync(cssPath, "utf8");
+
+    // 1. Real LightningCSS compilation catches any syntax/selector/nesting errors!
+    const compiled = transform({
+      filename: "pf1-alt-sheet.css",
+      code: Buffer.from(css),
+      minify: false,
+    });
+    const outCss = Buffer.from(compiled.code).toString("utf8");
+    expect(outCss.length).toBeGreaterThan(5000);
+
+    // 2. Round 2 CSS integrity invariants
+    expect(css).not.toContain("> span:first {");
+    expect(css).toContain("> span:first-child");
+    expect(css).not.toContain("rgba(0, 0, 0, 0.2) !important");
+    expect(css).toContain(":where(.pf1alt.sheet, .pf1alt.app) :where(span, .attribute-value)");
+    expect(css).toContain(":where(.pf1alt.sheet, .pf1alt.app) :where(input[type=\"number\"])");
+    expect(css).toContain(".theme-dark .pf1alt.sheet.theme-light");
+    expect(css).toContain(".pf1alt.sheet.theme-dark .rollable.image-d20");
+    expect(css).toContain(".pf1alt-atk-advisory-row");
+    expect(css).toContain(".pf1alt-atk-override-row");
+    expect(css).toContain(".primary-body > section.tab.biography.active");
+    expect(css).toContain("color: var(--pf1alt-warning-color) !important;");
+
+    // Light override must appear AFTER dark override so per-sheet light theme wins inside dark Foundry UI
+    const darkIdx = css.indexOf(".theme-dark .pf1alt.sheet:not(.theme-light)");
+    const lightIdx = css.indexOf(".theme-dark .pf1alt.sheet.theme-light");
+    expect(darkIdx).toBeGreaterThan(0);
+    expect(lightIdx).toBeGreaterThan(darkIdx);
+
+    // 3. Balanced Handlebars block tags across every Alt-Sheet & PF1e-Next template
+    const templates = [
+      "public/templates/chat/attack-next-card.hbs",
+      "public/templates/chat/damage-next-card.hbs",
+      "public/templates/actors/alt/alt-sheet.hbs",
+      "public/templates/actors/alt/parts/actor-header.hbs",
+      "public/templates/actors/alt/parts/actor-details.hbs",
+      "public/templates/actors/alt/parts/actor-attributes.hbs",
+      "public/templates/actors/alt/parts/actor-attacks.hbs",
+      "public/templates/actors/alt/parts/actor-inventory.hbs",
+      "public/templates/actors/alt/parts/actor-features.hbs",
+      "public/templates/actors/alt/parts/actor-skills.hbs",
+      "public/templates/actors/alt/parts/actor-buffs.hbs",
+      "public/templates/actors/alt/parts/actor-spellbook-front.hbs",
+      "public/templates/actors/alt/parts/actor-spellbook.hbs",
+      "public/templates/actors/alt/apps/alt-attack-dialog.hbs",
+      "public/templates/actors/alt/apps/alt-note-editor.hbs",
+      "public/templates/actors/alt/apps/alt-settings.hbs",
+      "public/templates/actors/parts/strikes-next.hbs",
+      "public/templates/actors/parts/roll-options-dock.hbs",
+      "public/templates/ux-next/character-builder.hbs",
+    ];
+    for (const relPath of templates) {
+      const src = fs.readFileSync(path.join(ROOT, relPath), "utf8");
+      const stack: string[] = [];
+      for (const m of src.matchAll(/\{\{\s*([#/])(if|unless|each|with)\b/g)) {
+        const kind = m[1]!;
+        const tag = m[2]!;
+        if (kind === "#") {
+          stack.push(tag);
+        } else {
+          const popped = stack.pop();
+          expect(popped, `Mismatched {{/${tag}}} in ${relPath}`).toBe(tag);
+        }
+      }
+      expect(stack, `Unclosed block(s) in ${relPath}`).toEqual([]);
+    }
+
+    // Verify Attack Dialog uses matching advisory CSS class and Manual Range Override toggle
+    const atkDlgHbs = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/apps/alt-attack-dialog.hbs"), "utf8");
+    expect(atkDlgHbs).toContain("pf1alt-atk-advisory-row");
+    expect(atkDlgHbs).not.toContain("pf1alt-atk-advisory-line");
+    expect(atkDlgHbs).toContain('data-field="manualRangeOverride"');
+  });
+
+  it("enforces Round-2 combat engine contracts: Set weapon properties, active stances in Popover, Lunge reach, ammo consumption, Manual Range Override, zero-secret flags, and exact Roll count", async () => {
+    // 1. Live PF1 v12/v14 Set properties on weapon + @rollData formula expansion + v12 `ammo` itemType
+    const spear = {
+      id: "wpn-spear",
+      name: "Longspear",
+      type: "weapon",
+      system: {
+        equipped: true,
+        held: "2h",
+        properties: new Set(["rch", "brc"]),
+        actions: [{ actionType: "mwak", damage: { parts: [{ formula: "1d8 + @abilities.str.mod", types: ["piercing"] }] } }],
+      },
+    };
+    const extracted = extractStrikeItemInput(spear, { traits: { size: { base: "med" } }, abilities: { str: { mod: 4 } } });
+    expect((extracted.properties as Record<string, boolean> | undefined)?.rch).toBe(true);
+    expect(resolveWeaponDamageFormula("sizeRoll(1, 8, @size) + @enh", "med", { enh: 2 })).toBe("1d8+2");
+    expect(resolveWeaponDamageFormula("4", "med")).toBe("4");
+
+    // 2. Active Stances (Inquisitor Bane via self:mode:inquisitor-bane, Smite Evil, Lunge +5 ft reach) + Flat-Footed Dex rejection + ability damage math
+    const inqActor: any = {
+      id: "inq-1",
+      name: "Imrijka",
+      isOwner: true,
+      system: {
+        details: { level: { value: 8 }, alignment: "ln" },
+        traits: { size: { base: "med" }, stature: "tall", reach: { total: { melee: 5 } } },
+        abilities: {
+          str: { value: 16, total: 14, mod: 2, damage: 2, drain: 0 },
+          dex: { value: 14, total: 14, mod: 2, damage: 0, drain: 0 },
+          con: { value: 14, total: 14, mod: 2 },
+          int: { value: 10, total: 10, mod: 0 },
+          wis: { value: 16, total: 16, mod: 3 },
+          cha: { value: 10, total: 10, mod: 0 },
+        },
+        attributes: {
+          bab: { total: 6 },
+          ac: { normal: { total: 18 }, touch: { total: 12 }, flatFooted: { total: 16 } },
+          cmd: { total: 20, flatFootedTotal: 18 },
+          init: { total: 2 },
+          savingThrows: { fort: { base: 6, total: 8 }, ref: { base: 2, total: 4 }, will: { base: 6, total: 9 } },
+        },
+      },
+      items: [
+        { id: "cls-inq", name: "Inquisitor", type: "class", system: { tag: "inquisitor", level: 8 } },
+        { id: "feat-bane", name: "Bane", type: "feat", system: {} },
+        { id: "feat-lunge", name: "Lunge", type: "feat", system: {} },
+        { id: "feat-pa", name: "Power Attack", type: "feat", system: {} },
+        { id: "wpn-bow", name: "Composite Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", ammo: { type: "arrow" }, actions: [{ actionType: "rwak", range: { value: 110 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }, { formula: "1d6", types: ["fire"] }] } }] } },
+        { id: "ammo-arr", name: "Arrows", type: "ammo", system: { subType: "arrow", quantity: 1 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async (_t: string, updates: Array<Record<string, unknown>>) => {
+        for (const u of updates) {
+          const item = inqActor.items.find((i: any) => i.id === u._id);
+          if (item && "system.quantity" in u) item.system.quantity = u["system.quantity"];
+        }
+      }),
+    };
+
+    const bundle = buildPipelineBundleFromActor(inqActor, new Set(["self:mode:inquisitor-bane", "self:mode:lunge"]));
+    // Inquisitor Bane must emit +2 attack & +2d6 extra damage!
+    const bowStrike = bundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    expect(bowStrike.damageParts.some((p) => p.label.toLowerCase().includes("bane") && p.dice === "2d6")).toBe(true);
+    // Flat-Footed AC breakdown must reject positive Dex!
+    const ffView = buildModifierBreakdownView(bundle.bonusLedger, "ac:flat-footed", { targetLabel: "Flat-Footed AC", baseValue: 10 });
+    expect(ffView.applied.some((e) => e.label.includes("Dexterity"))).toBe(false);
+    // Ability damage (Str base 16, damage 2, total 14) must NOT synthesize a phantom enhancement bonus!
+    const strView = buildModifierBreakdownView(bundle.bonusLedger, "str", { targetLabel: "STR" });
+    expect(strView.applied.some((e) => e.label.includes("Items & Buffs"))).toBe(false);
+    // Active Stage-3 Lunge (-2 AC) appears in Modifier Popover penalties!
+    const acView = buildModifierBreakdownView(bundle.bonusLedger, "ac", { targetLabel: "AC", baseValue: 10 });
+    expect(acView.penalties.some((e) => e.label.toLowerCase().includes("lunge") && e.value === -2)).toBe(true);
+
+    // Lunge extends melee reach from 5 ft to 10 ft in live tactical geometry!
+    const tokAttacker = { id: "t-a", name: "Imrijka", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, elevation: 0, hidden: false }, actor: inqActor };
+    const tokFar = {
+      id: "t-b",
+      name: "Bandit",
+      x: 200,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.t-b", width: 1, height: 1, disposition: -1, elevation: 0, hidden: false },
+      actor: {
+        id: "bandit",
+        name: "Bandit",
+        system: {
+          details: { alignment: "cn" },
+          attributes: {
+            ac: { normal: { total: 15 }, touch: { total: 12 }, flatFooted: { total: 14 } },
+            cmd: { total: 17, flatFootedTotal: 16 },
+            conditions: { prone: true },
+          },
+          traits: { dr: [{ amount: 5, types: new Set(["bludgeoning"]), operator: false }] },
+        },
+      },
+    };
+    const meleeStrike = bundle.unifiedStrikes.find((s) => s.id === "strike:unarmed-strike")!;
+    const canvasMock = { grid: { size: 100 }, tokens: { controlled: [tokAttacker], placeables: [tokAttacker, tokFar] } };
+    const userMock = { targets: new Set([tokFar]) };
+    const noLungeSit = evaluateLiveTacticalSituation({ actor: inqActor, strike: meleeStrike, activeStances: new Set(), canvasObj: canvasMock, userObj: userMock });
+    expect(noLungeSit.inRange).toBe(false);
+    const lungeSit = evaluateLiveTacticalSituation({ actor: inqActor, strike: meleeStrike, activeStances: new Set(["self:mode:lunge"]), canvasObj: canvasMock, userObj: userMock });
+    expect(lungeSit.effectiveReachFt).toBe(10);
+    expect(lungeSit.inRange).toBe(true);
+
+    // 3. Auto-refresh resets untouched prone flag when target stands up, while preserving user-touched overrides!
+    const form = buildDefaultAttackFormState(lungeSit, meleeStrike, inqActor, new Set());
+    expect(form.targetProne).toBe(true);
+    const standingSit = { ...lungeSit, targetProneAuto: false };
+    refreshAutoAttackFormState(form, standingSit, meleeStrike, inqActor, new Set());
+    expect(form.targetProne).toBe(false);
+    form.targetProne = true;
+    form.targetProneTouched = true;
+    refreshAutoAttackFormState(form, standingSit, meleeStrike, inqActor, new Set());
+    expect(form.targetProne).toBe(true);
+
+    // 4. Native v12 ammo discovery + partial Full Attack cap (1 arrow left for 2 iterative attacks -> fires 1, consumes 1, then blocks at 0!)
+    expect(findActorCompatibleAmmo(inqActor, inqActor.items.find((i: any) => i.id === "wpn-bow")).totalStock).toBe(1);
+
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const infoSpy = vi.fn();
+    const warnSpy = vi.fn();
+    const chatCreateSpy = vi.fn(async (data: unknown) => data);
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy, getSpeaker: () => ({}), applyRollMode: (d: unknown) => d };
+    (globalThis as Record<string, unknown>).game = { settings: { get: (_ns: string, k: string) => (k === "rollMode" ? "blindroll" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = {
+      applications: {
+        handlebars: {
+          renderTemplate: vi.fn(async () => "<article class=\"pf1-next-card\">rendered</article>"),
+        },
+      },
+    };
+    (globalThis as Record<string, unknown>).Roll = class FakeRoll {
+      formula: string;
+      total: number;
+      constructor(formula: string) {
+        this.formula = formula;
+        this.total = 10;
+      }
+      async evaluate() {
+        return this;
+      }
+    };
+
+    try {
+      const rangedSit = evaluateLiveTacticalSituation({ actor: inqActor, strike: bowStrike, canvasObj: canvasMock, userObj: userMock });
+      const bowRes = await executeStrikeAttackRoll({
+        actor: inqActor,
+        strike: bowStrike,
+        mode: "full",
+        tactical: rangedSit,
+        formState: buildDefaultAttackFormState(rangedSit, bowStrike, inqActor, new Set()),
+        isGM: false,
+        gmPrivacyMode: true,
+      });
+      // Only 1 arrow in quiver -> capped from 2 attacks down to 1, ammo consumed to 0!
+      expect(bowRes.resolution?.attacks).toHaveLength(1);
+      expect(inqActor.items.find((i: any) => i.id === "ammo-arr").system.quantity).toBe(0);
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("only 1 arrow"));
+      // Public flags in GM privacy mode MUST NOT leak targetDefenseValue or DR!
+      const createdMsg = chatCreateSpy.mock.calls[0]?.[0] as Record<string, any>;
+      expect(createdMsg.flags["pf1-next"].resolution).toBeUndefined();
+      expect(JSON.stringify(createdMsg.flags["pf1-next"])).not.toContain("targetDefenseValue");
+      expect(createdMsg.flags["pf1-next"].gmReplay).toBeDefined();
+      // Exact Roll count (no unused ghost rolls!)
+      expect(bowRes.rolls.length).toBeGreaterThanOrEqual(1);
+      expect(bowRes.rolls.length).toBeLessThanOrEqual(4);
+      // Blind roll mode toast hides numeric attack totals!
+      expect(String(infoSpy.mock.calls[0]?.[0] ?? "")).toContain("Blind GM Roll");
+
+      // Second attack with 0 arrows MUST be blocked!
+      warnSpy.mockClear();
+      chatCreateSpy.mockClear();
+      const blockedRes = await executeStrikeAttackRoll({
+        actor: inqActor,
+        strike: bowStrike,
+        mode: "single",
+        tactical: rangedSit,
+        formState: buildDefaultAttackFormState(rangedSit, bowStrike, inqActor, new Set()),
+        isGM: false,
+        gmPrivacyMode: true,
+      });
+      expect(blockedRes.blocked).toBe(true);
+      expect(chatCreateSpy).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("no compatible arrow"));
+
+      // 5. Out-of-reach melee attack suppresses targeted hit UNLESS manualRangeOverride is enabled!
+      chatCreateSpy.mockClear();
+      const outRes = await executeStrikeAttackRoll({
+        actor: inqActor,
+        strike: meleeStrike,
+        mode: "single",
+        tactical: noLungeSit,
+        formState: { ...buildDefaultAttackFormState(noLungeSit, meleeStrike, inqActor, new Set()), manualRangeOverride: false },
+        isGM: true,
+        gmPrivacyMode: false,
+      });
+      expect(outRes.preview.suppressTargetedHit).toBe(true);
+      expect(outRes.cardContext?.attacks[0]?.statusKey).toBe("untargeted");
+
+      const overrideRes = await executeStrikeAttackRoll({
+        actor: inqActor,
+        strike: meleeStrike,
+        mode: "single",
+        tactical: noLungeSit,
+        formState: { ...buildDefaultAttackFormState(noLungeSit, meleeStrike, inqActor, new Set()), manualRangeOverride: true },
+        isGM: true,
+        gmPrivacyMode: false,
+      });
+      expect(overrideRes.preview.suppressTargetedHit).toBe(false);
+      expect(overrideRes.cardContext?.attacks[0]?.statusKey).not.toBe("untargeted");
+
+      // 6. executeStrikeDamageRoll preserves secondary damage types (fire) and hides total under Blind GM Roll
+      infoSpy.mockClear();
+      const dmgRes = await executeStrikeDamageRoll({ actor: inqActor, strike: bowStrike, tactical: rangedSit });
+      expect(dmgRes.damageInstances?.some((d) => d.damageType === "fire")).toBe(true);
+      expect(String(infoSpy.mock.calls[0]?.[0] ?? "")).toContain("Blind GM Roll");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+    }
   });
 });

@@ -10,7 +10,7 @@
  * Pure TypeScript — zero Foundry VTT globals.
  */
 
-import { BonusLedger } from "../engine/bonus-ledger";
+import { BonusLedger, type BonusLedgerEntry } from "../engine/bonus-ledger";
 import {
   ABILITY_KEYS,
   SIZE_KEYS,
@@ -1185,17 +1185,20 @@ export function createActorPreparationPipeline(
         { rulesetVariant: stage1.rulesetVariant },
       );
 
-      const publicLedgerEntries = typeof stage3Ledger.getEntries === "function"
-        ? stage3Ledger.getEntries().map((e) => ({
-          target: e.target,
-          value: e.value,
-          bonusType: e.bonusType,
-          sourceTag: e.sourceTag,
-          sourceLabel: e.sourceLabel,
-          ...(e.abilitySource !== undefined ? { abilitySource: e.abilitySource } : {}),
-          ...(e.abilityDerivation !== undefined ? { abilityDerivation: e.abilityDerivation } : {}),
-        }))
-        : [];
+      const rawStage3Entries: readonly BonusLedgerEntry[] = typeof stage3Ledger.getEntries === "function"
+        ? stage3Ledger.getEntries()
+        : (Array.isArray((stage3Ledger as unknown as { entries?: unknown }).entries)
+          ? (stage3Ledger as unknown as { entries: readonly BonusLedgerEntry[] }).entries
+          : []);
+      const publicLedgerEntries = rawStage3Entries.map((e) => ({
+        target: e.target,
+        value: e.value,
+        bonusType: e.bonusType,
+        sourceTag: e.sourceTag,
+        sourceLabel: e.sourceLabel,
+        ...(e.abilitySource !== undefined ? { abilitySource: e.abilitySource } : {}),
+        ...(e.abilityDerivation !== undefined ? { abilityDerivation: e.abilityDerivation } : {}),
+      }));
 
       return Object.freeze({
         stage: 3 as const,
