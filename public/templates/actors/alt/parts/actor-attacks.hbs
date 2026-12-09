@@ -20,7 +20,7 @@
   </ul>
   <ul class="attributes armor-class flexrow" style="flex: none">
     {{#each altAc as |entry id|}}
-      <li class="attribute armor-class {{#if (eq @root.pf1Next.inspectedStatKey (concat "ac." id))}}is-inspected{{/if}}" data-armorclass="{{id}}" data-action="inspectStat" data-stat-key="ac.{{id}}" data-tooltip-extended="ac.{{id}}">
+      <li class="attribute armor-class {{#if (eq @root.pf1Next.inspectedStatKey (concat "ac." id))}}is-inspected{{/if}}" data-armorclass="{{id}}" data-action="inspectStat" data-stat-key="ac.{{id}}" role="button" tabindex="0" data-tooltip-extended="ac.{{id}}">
         <h4 class="attribute-name box-title">{{entry.labelShort}}</h4>
         <div class="attribute-value">
           <span class="large">{{numberFormat entry.total decimals=0 sign=false}}</span>
@@ -29,8 +29,8 @@
     {{/each}}
     {{#each saves as |savingThrow id|}}
       <li class="attribute saving-throw {{#if (eq @root.pf1Next.inspectedStatKey (concat "save." id))}}is-inspected{{/if}}" data-save="{{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
-        <h4 class="attribute-name box-title rollable" data-action="rollSave" data-save="{{id}}">{{savingThrow.label}}</h4>
-        <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}">
+        <h4 class="attribute-name box-title rollable" data-action="rollSave" data-save="{{id}}" role="button" tabindex="0">{{savingThrow.label}}</h4>
+        <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}" role="button" tabindex="0">
           <span class="large">{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
         </div>
       </li>
@@ -43,14 +43,14 @@
       <h3 class="block-header">{{localize "PF1AS.BaseCombatStats"}}</h3>
       <ul class="attributes misc-base flexrow">
         <li class="attribute initiative {{#if (eq @root.pf1Next.inspectedStatKey "init")}}is-inspected{{/if}}" data-attribute="init" data-tooltip-extended="init">
-          <h4 class="attribute-name box-title rollable" data-action="rollInit">{{localize "PF1.Initiative.Label"}}</h4>
-          <div class="attribute-value" data-action="inspectStat" data-stat-key="init">
+          <h4 class="attribute-name box-title rollable" data-action="rollInit" role="button" tabindex="0">{{localize "PF1.Initiative.Label"}}</h4>
+          <div class="attribute-value" data-action="inspectStat" data-stat-key="init" role="button" tabindex="0">
             <span class="large">{{numberFormat system.attributes.init.total decimals=0 sign=true}}</span>
           </div>
         </li>
         <li class="attribute bab {{#if (eq @root.pf1Next.inspectedStatKey "bab")}}is-inspected{{/if}}" data-attribute="bab" data-tooltip-extended="bab">
-          <h4 class="attribute-name box-title rollable" data-action="rollBAB">{{localize "PF1.BAB.Abbr"}}</h4>
-          <div class="attribute-value" data-action="inspectStat" data-stat-key="bab">
+          <h4 class="attribute-name box-title rollable" data-action="rollBAB" role="button" tabindex="0">{{localize "PF1.BAB.Abbr"}}</h4>
+          <div class="attribute-value" data-action="inspectStat" data-stat-key="bab" role="button" tabindex="0">
             <span class="large">{{numberFormat system.attributes.bab.total decimals=0 sign=true}}</span>
           </div>
         </li>
@@ -71,7 +71,7 @@
         </li>
         <li class="attribute cmb attack" data-attribute="cmb">
           <h4 class="attribute-name box-title">
-            <span class="{{#unless system.config.noManeuvers}}rollable{{else}}disabled{{/unless}}" {{#unless system.config.noManeuvers}}data-action="useGenericAttack"{{/unless}} data-type="cmb" data-range="melee">{{localize "PF1.CMB.Abbr"}}</span>
+            <span class="{{#if (and @root.play (not system.config.noManeuvers))}}rollable{{else}}disabled{{/if}}" {{#if (and @root.play (not system.config.noManeuvers))}}data-action="useGenericAttack" role="button" tabindex="0"{{/if}} data-type="cmb" data-range="melee">{{localize "PF1.CMB.Abbr"}}</span>
           </h4>
           <div class="attribute-value" data-tooltip-extended="cmb">
             <span class="large">{{#if system.config.noManeuvers}}<i class="fa-solid fa-minus"></i>{{else}}{{numberFormat system.attributes.cmb.total decimals=0 sign=true}}{{/if}}</span>
@@ -84,13 +84,13 @@
       <h3 class="block-header">{{localize "PF1AS.AttackBonuses"}}</h3>
       <ul class="attributes misc-base flexrow">
         <li class="attribute attack melee" data-attribute="melee" data-tooltip-extended="generic.attack.melee">
-          <h4 class="attribute-name box-title rollable" data-action="useGenericAttack" data-type="weapon" data-range="melee">{{localize "PF1.Melee"}}</h4>
+          <h4 class="attribute-name box-title {{#if @root.play}}rollable{{else}}disabled{{/if}}" {{#if @root.play}}data-action="useGenericAttack" role="button" tabindex="0"{{/if}} data-type="weapon" data-range="melee">{{localize "PF1.Melee"}}</h4>
           <div class="attribute-value">
             <span class="large">{{numberFormat genericAttacks.melee.modifier decimals=0 sign=true}}</span>
           </div>
         </li>
         <li class="attribute attack ranged" data-attribute="ranged" data-tooltip-extended="generic.attack.ranged">
-          <h4 class="attribute-name box-title rollable" data-action="useGenericAttack" data-type="weapon" data-range="ranged">{{localize "PF1.Ranged"}}</h4>
+          <h4 class="attribute-name box-title {{#if @root.play}}rollable{{else}}disabled{{/if}}" {{#if @root.play}}data-action="useGenericAttack" role="button" tabindex="0"{{/if}} data-type="weapon" data-range="ranged">{{localize "PF1.Ranged"}}</h4>
           <div class="attribute-value">
             <span class="large">{{numberFormat genericAttacks.ranged.modifier decimals=0 sign=true}}</span>
           </div>
@@ -174,7 +174,7 @@
                   <div class="item-detail item-actions">
                     <div class="item-action">
                       {{#if item.hasAction}}
-                        <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.Use.Item.attack">
+                        <a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem"{{/if}} data-tooltip="PF1.Use.Item.attack">
                           <i class="fa-solid fa-dice-d20"></i>
                         </a>
                       {{/if}}

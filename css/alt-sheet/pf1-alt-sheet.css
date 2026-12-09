@@ -122,6 +122,7 @@
     --pf1alt-charname-color: #193f48;
     --pf1alt-card-shadow: 0 1px 3px rgb(15 28 40 / 18%);
     --pf1alt-rule-line: rgb(44 96 109 / 35%);
+    --pf1alt-warning-color: #a62c3f;
   }
   * {
     scrollbar-color: var(--pf1alt-header-bg) var(--color-scrollbar-track);
@@ -207,7 +208,7 @@
     font-size: inherit;
     text-align: inherit;
     line-height: inherit;
-    border: 1px solid rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid var(--pf1alt-border-color);
     border-radius: 3px;
     -webkit-user-select: text;
     -moz-user-select: text;
@@ -221,7 +222,7 @@
 
     &:hover,
     &:focus {
-      border: 1px solid #111;
+      border: 1px solid var(--pf1alt-input-color);
       box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
     }
   }
@@ -241,27 +242,29 @@
     box-shadow: none !important;
   }
 
-  input[type="text"]:hover,
-  input[type="search"]:hover,
-  input:hover,
-  input:active,
-  input:focus,
+  input[type="text"]:not(:disabled):hover,
+  input[type="search"]:not(:disabled):hover,
+  input:not([type="checkbox"]):not([type="radio"]):not(:disabled):hover,
+  input:not([type="checkbox"]):not([type="radio"]):not(:disabled):active,
+  input:not([type="checkbox"]):not([type="radio"]):not(:disabled):focus,
   span.text-box:hover,
-  select:not(disabled):hover,
-  select:not(disabled):active,
-  select:not(disabled):focus {
-    border: 1px solid var(--pf1alt-input-color) !important;
-    box-shadow: 0 0 8px #4d8d9d;
+  select:not(:disabled):hover,
+  select:not(:disabled):active,
+  select:not(:disabled):focus {
+    border: 1px solid var(--pf1alt-input-color);
+    box-shadow: 0 0 8px var(--pf1alt-hover-shadow);
   }
 
-  button:not([class*="pf1-next-"]):not([class*="pf1alt-next-"]) {
-    background: var(--pf1alt-buttonbg);
-    color: var(--pf1alt-buttoncolor);
-    border: 2px groove var(--pf1alt-border-color);
+  /* Keyboard focus-visible indicator across interactive sheet controls */
+  :is(button, a, [role="button"], input, select, summary):focus-visible {
+    outline: 2px solid var(--pf1alt-rollable-color);
+    outline-offset: 1px;
+  }
 
-    &:active {
-      background: var(--pf1alt-buttonbg-active);
-    }
+  a.disabled,
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   label.checkbox {
@@ -2925,8 +2928,29 @@
   }
 }
 
-.hidden {
+.pf1alt .hidden {
   display: none !important;
+}
+
+/* Zero-specificity (0,0,0) fallback for legacy Alt-Sheet buttons; never overrides component buttons */
+:where(.pf1alt.sheet, .pf1alt.app)
+  :where(
+    button:not([class*="pf1-next-"]):not([class*="pf1alt-next-"]):not([class*="pf1alt-atk-"]):not([class*="pf1b-"]):not(
+      .header-control
+    )
+  ) {
+  background: var(--pf1alt-buttonbg);
+  color: var(--pf1alt-buttoncolor);
+  border: 2px groove var(--pf1alt-border-color);
+}
+
+:where(.pf1alt.sheet, .pf1alt.app)
+  :where(
+    button:not([class*="pf1-next-"]):not([class*="pf1alt-next-"]):not([class*="pf1alt-atk-"]):not([class*="pf1b-"]):not(
+      .header-control
+    )
+  ):active {
+  background: var(--pf1alt-buttonbg-active);
 }
 
 /* ----------------------------------------- */
@@ -2939,7 +2963,9 @@
 .theme-dark .pf1alt.app.theme-default,
 .theme-dark .pf1alt.app .theme-default,
 .pf1alt.sheet.theme-dark,
-.pf1alt.app.theme-dark {
+.pf1alt.sheet.theme-dark .theme-default,
+.pf1alt.app.theme-dark,
+.pf1alt.app.theme-dark .theme-default {
   --pf1alt-window-bg: #141920;
   --pf1alt-surface-bg: #1b222c;
   --pf1alt-attribute-header-bg: #242e3b;
@@ -2993,13 +3019,26 @@
   --pf1alt-charname-color: #8fd3e6;
   --pf1alt-card-shadow: 0 1px 4px rgb(0 0 0 / 48%);
   --pf1alt-rule-line: rgb(110 184 204 / 32%);
+  --pf1alt-warning-color: #f295a2;
 }
 
 .theme-dark .pf1alt.sheet input[type="text"],
 .theme-dark .pf1alt.sheet input[type="number"],
 .theme-dark .pf1alt.sheet select,
-.theme-dark .pf1alt.sheet span.text-box {
-  border-color: var(--pf1alt-border-color) !important;
+.theme-dark .pf1alt.sheet span.text-box,
+.theme-dark .pf1alt.app input[type="text"],
+.theme-dark .pf1alt.app input[type="number"],
+.theme-dark .pf1alt.app select,
+.theme-dark .pf1alt.app span.text-box,
+.pf1alt.sheet.theme-dark input[type="text"],
+.pf1alt.sheet.theme-dark input[type="number"],
+.pf1alt.sheet.theme-dark select,
+.pf1alt.sheet.theme-dark span.text-box,
+.pf1alt.app.theme-dark input[type="text"],
+.pf1alt.app.theme-dark input[type="number"],
+.pf1alt.app.theme-dark select,
+.pf1alt.app.theme-dark span.text-box {
+  border-color: var(--pf1alt-border-color);
   color: var(--pf1alt-font-color);
 }
 
@@ -3314,6 +3353,29 @@
     overflow-y: auto;
   }
 
+  /* Spells tab inner scroll container (prevents clipped spellbooks) */
+  .primary-body > section.tab.flexcol.active > .spellbooks-body,
+  .sheet-body > section.tab.flexcol.active > .spellbooks-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .spellbooks-body > .spellbook-group.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* Secondary Quick Actions list rendered below Unified Strikes */
+  .pf1alt-quick-actions-secondary {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--pf1alt-divider-color);
+  }
+
   /* Quick Actions panel grows cleanly without cramped inner overflow */
   .details-attack-simple {
     display: flex;
@@ -3433,7 +3495,7 @@
 /*  PF1e-Next Attack Dialog (Cool Grey / Steel-Blue)   */
 /* --------------------------------------------------- */
 .pf1alt.app.pf1alt-attack-dialog-window .window-content {
-  background: var(--pf1alt-sheet-background);
+  background: var(--pf1alt-window-bg);
   color: var(--pf1alt-font-color);
   padding: 0;
 }
@@ -3470,7 +3532,7 @@
 
 .pf1alt-atk-title {
   margin: 0;
-  font-family: var(--pf1alt-box-title-font);
+  font-family: var(--pf1alt-sheet-header-font);
   font-size: 16px;
   font-weight: 700;
   color: var(--pf1alt-font-color);
@@ -3513,16 +3575,41 @@
 }
 
 .pf1alt-atk-banner.is-ok i {
-  color: #3583a3;
+  color: #1f6480;
 }
 
 .pf1alt-atk-banner.is-warning {
-  border-color: rgba(192, 72, 90, 0.58);
-  background: rgba(192, 72, 90, 0.14);
+  border-color: rgba(166, 44, 63, 0.55);
+  background: rgba(166, 44, 63, 0.12);
 }
 
 .pf1alt-atk-banner.is-warning i {
-  color: #c0485a;
+  color: var(--pf1alt-warning-color);
+}
+
+.pf1alt-atk-advisories {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(166, 44, 63, 0.45);
+  background: rgba(166, 44, 63, 0.08);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.pf1alt-atk-advisory-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--pf1alt-font-color);
+}
+
+.pf1alt-atk-advisory-row i {
+  color: var(--pf1alt-warning-color);
+  margin-top: 2px;
+  flex: 0 0 auto;
 }
 
 .pf1alt-atk-banner.is-info {
@@ -3589,9 +3676,9 @@
 }
 
 .pf1alt-atk-badge.is-auto-on {
-  background: rgba(65, 148, 179, 0.22);
-  color: #2f7d9c;
-  border: 1px solid rgba(65, 148, 179, 0.5);
+  background: rgba(65, 148, 179, 0.2);
+  color: #1c5b75;
+  border: 1px solid rgba(65, 148, 179, 0.52);
 }
 
 .pf1alt-atk-badge.is-auto-off {
@@ -3601,8 +3688,8 @@
 }
 
 .pf1alt-atk-badge.is-override {
-  background: rgba(98, 118, 176, 0.22);
-  color: #4660a8;
+  background: rgba(98, 118, 176, 0.2);
+  color: #30498d;
   border: 1px solid rgba(98, 118, 176, 0.55);
 }
 
@@ -3769,20 +3856,24 @@
 }
 
 /* Dark theme adjustments for Attack Dialog badges & buttons */
-.theme-dark .pf1alt-atk-badge.is-auto-on {
-  color: #7cc9df;
+.theme-dark .pf1alt-atk-badge.is-auto-on,
+.pf1alt.app.theme-dark .pf1alt-atk-badge.is-auto-on {
+  color: #96daf0;
 }
 
-.theme-dark .pf1alt-atk-badge.is-override {
-  color: #9cb2f0;
+.theme-dark .pf1alt-atk-badge.is-override,
+.pf1alt.app.theme-dark .pf1alt-atk-badge.is-override {
+  color: #b4c6fa;
 }
 
-.theme-dark .pf1alt-atk-banner.is-ok i {
-  color: #7cc9df;
+.theme-dark .pf1alt-atk-banner.is-ok i,
+.pf1alt.app.theme-dark .pf1alt-atk-banner.is-ok i {
+  color: #8fd4ea;
 }
 
-.theme-dark .pf1alt-atk-banner.is-warning i {
-  color: #e27887;
+.theme-dark .pf1alt-atk-banner.is-warning i,
+.pf1alt.app.theme-dark .pf1alt-atk-banner.is-warning i {
+  color: #f295a2;
 }
 
 /* --------------------------------------------------- */
@@ -3790,10 +3881,16 @@
 /* --------------------------------------------------- */
 .pf1alt.app.pf1-next-drawer-window .window-content,
 .pf1alt.app.pf1-next-builder-window .window-content {
-  background: var(--pf1alt-sheet-background);
+  background: var(--pf1alt-window-bg);
   color: var(--pf1alt-font-color);
   padding: 0;
   overflow: auto;
+}
+
+/* Hide redundant template close button inside AppV2 tool windows (native window-header already has Close) */
+.pf1alt.app.pf1-next-drawer-window .pf1-next-drawer-close,
+.pf1alt.app.pf1-next-builder-window .pf1b-close-btn {
+  display: none;
 }
 
 /* Chat Card Tactical Reach Warning & Situational Tags */
@@ -3809,18 +3906,18 @@
 }
 
 .pf1-next-card__tactical.is-warning {
-  border-color: rgba(192, 72, 90, 0.5);
-  background: rgba(192, 72, 90, 0.12);
+  border-color: rgba(166, 44, 63, 0.5);
+  background: rgba(166, 44, 63, 0.12);
 }
 
 .pf1-next-card__tactical-warn {
   font-size: 11.5px;
   font-weight: 700;
-  color: #c0485a;
+  color: #a62c3f;
 }
 
 .theme-dark .pf1-next-card__tactical-warn {
-  color: #e68694;
+  color: #f295a2;
 }
 
 .pf1-next-card__tactical-tags {

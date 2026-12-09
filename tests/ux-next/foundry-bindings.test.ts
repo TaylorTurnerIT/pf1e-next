@@ -1,12 +1,18 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
   PF1_NEXT_TEMPLATE_PATHS,
   createPF1NextTextEnricher,
   extractChatActionPayload,
   handlePF1NextChatAction,
+  hydrateAttackCardForViewer,
   registerPF1NextRuntime,
   type FoundryRuntimeAdapter,
 } from "../../module/ux-next/foundry-bindings";
+import { buildAttackChatCardContext, createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
+
+const ROOT = path.resolve(__dirname, "../..");
 
 describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
   it("registers templates, inline enrichers, optional Compact NPC Sheet, and chat hook cleanly", async () => {
@@ -129,5 +135,259 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     const condOutcome = await handlePF1NextChatAction(condPayload!, runtime);
     expect(condOutcome).toEqual({ applied: true, count: 1 });
     expect(createEmbeddedDocuments).toHaveBeenCalledTimes(1);
+  });
+
+  it("never double-halves ½ damage buttons across attack-next-card.hbs, damage-next-card.hbs, and handlePF1NextChatAction", async () => {
+    const attackCardHbs = fs.readFileSync(path.join(ROOT, "public/templates/chat/attack-next-card.hbs"), "utf8");
+    const damageCardHbs = fs.readFileSync(path.join(ROOT, "public/templates/chat/damage-next-card.hbs"), "utf8");
+
+    // Templates must emit full damage (`finalDamage` / `grandTotal`) with `data-ratio="0.5"`, NEVER pre-halved `halfDamage`
+    expect(attackCardHbs).not.toContain('data-value="{{this.halfDamage}}"');
+    expect(attackCardHbs).not.toContain('data-value="{{grandHalfDamage}}"');
+    expect(attackCardHbs).toContain('data-value="{{this.finalDamage}}"');
+    expect(attackCardHbs).toContain('data-ratio="0.5"');
+    expect(attackCardHbs).not.toContain("{{{tacticalBanner");
+    expect(damageCardHbs).toContain('data-value="{{grandTotal}}"');
+    expect(damageCardHbs).toContain('data-ratio="0.5"');
+    expect(damageCardHbs).not.toContain("{{{");
+
+    // Resolve an actual hit dealing 34 damage and verify ½ button applies exact 17 (NOT 8)
+    const resolution = resolveAction({
+      actionName: "Longsword +2",
+      attackerName: "Seelah",
+      attackKind: "melee",
+      baseAttackBonus: 18,
+      critThreatMin: 19,
+      critMultiplier: 2,
+      damageInstances: [{ fixedAmount: 34, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-ogre", name: "Ogre", ac: 15, touchAc: 10, flatFootedAc: 14 },
+      rng: createSequenceRng([15]),
+    });
+    const ctx = buildAttackChatCardContext(resolution, {
+      isGM: true,
+      targetTokenUuid: "Scene.s1.Token.tok-ogre",
+    });
+    expect(ctx.attacks[0]?.finalDamage).toBe(34);
+    expect(ctx.attacks[0]?.canApply).toBe(true);
+
+    const applyDamage = vi.fn(async () => true);
+    const ogre = { id: "ogre-1", name: "Ogre", isOwner: true, applyDamage };
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      canvas: {
+        tokens: {
+          get: (id: string) => (id === "tok-ogre" ? { id: "tok-ogre", actor: ogre } : undefined),
+          controlled: [],
+        },
+      },
+    };
+
+    // Simulate clicking the ½ button with rendered template dataset values
+    const halfPayload = extractChatActionPayload({
+      action: "applyDamageNext",
+      targetId: ctx.targetTokenId ?? undefined,
+      targetUuid: ctx.targetTokenUuid ?? undefined,
+      value: String(ctx.attacks[0]!.finalDamage),
+      ratio: "0.5",
+    });
+    const halfOutcome = await handlePF1NextChatAction(halfPayload!, runtime);
+    expect(halfOutcome).toEqual({ applied: true, count: 1 });
+    expect(applyDamage).toHaveBeenCalledWith(17);
+
+    // Odd damage (15) floors cleanly to 7 on ½, never 3
+    applyDamage.mockClear();
+    const oddHalf = extractChatActionPayload({
+      action: "applyDamageNext",
+      targetId: "tok-ogre",
+      value: "15",
+      ratio: "0.5",
+    });
+    await handlePF1NextChatAction(oddHalf!, runtime);
+    expect(applyDamage).toHaveBeenCalledWith(7);
+  });
+
+  it("aborts safely on stale explicit target instead of damaging controlled PC tokens", async () => {
+    const pcApplyDamage = vi.fn(async () => true);
+    const warn = vi.fn();
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      canvas: {
+        tokens: {
+          get: () => undefined,
+          controlled: [{ id: "tok-pc", actor: { id: "pc-1", name: "Seelah", isOwner: true, applyDamage: pcApplyDamage } }],
+        },
+      },
+      ui: { notifications: { warn } },
+    };
+
+    const payload = extractChatActionPayload({
+      action: "applyDamageNext",
+      targetId: "tok-deleted-goblin",
+      value: "22",
+      ratio: "1",
+    });
+    const outcome = await handlePF1NextChatAction(payload!, runtime);
+    expect(outcome).toEqual({ applied: false, count: 0, staleTarget: true });
+    expect(pcApplyDamage).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("no longer on the active scene"));
+  });
+
+  it("prefers targeted tokens, deduplicates linked actors, preserves synthetic unlinked tokens, and checks ownership & refusal", async () => {
+    const linkedApply = vi.fn(async () => true);
+    const linkedActor = { id: "hero-1", name: "Valeros", isToken: false, isOwner: true, applyDamage: linkedApply };
+
+    const gob1Apply = vi.fn(async () => true);
+    const gob2Apply = vi.fn(async () => false); // Refused / cancelled dialog
+    const unownedApply = vi.fn(async () => true);
+
+    const gob1Actor = { id: "gob-proto", name: "Goblin A", isToken: true, token: { id: "t-gob-1" }, isOwner: true, applyDamage: gob1Apply };
+    const gob2Actor = { id: "gob-proto", name: "Goblin B", isToken: true, token: { id: "t-gob-2" }, isOwner: true, applyDamage: gob2Apply };
+    const unownedActor = { id: "boss-1", name: "Dragon", isToken: false, isOwner: false, applyDamage: unownedApply };
+    const controlledPcApply = vi.fn(async () => true);
+
+    const warn = vi.fn();
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: {
+        user: {
+          isGM: false,
+          targets: new Set([
+            { id: "t-hero-a", actor: linkedActor },
+            { id: "t-hero-b", actor: linkedActor }, // Duplicate linked token — must dedupe!
+            { id: "t-gob-1", actor: gob1Actor },
+            { id: "t-gob-2", actor: gob2Actor }, // Distinct synthetic unlinked token — must NOT dedupe!
+            { id: "t-boss", actor: unownedActor }, // Unauthorized — must skip!
+          ]),
+        },
+      },
+      canvas: {
+        tokens: {
+          controlled: [{ id: "t-pc", actor: { id: "pc-2", name: "Kyra", isOwner: true, applyDamage: controlledPcApply } }],
+        },
+      },
+      ui: { notifications: { warn } },
+    };
+
+    const instances = [{ amount: 14, types: ["fire"], category: "energy" }];
+    const payload = extractChatActionPayload({
+      action: "applyDamageNext",
+      value: "14",
+      ratio: "1",
+      damageInstances: JSON.stringify(instances),
+    });
+    const outcome = await handlePF1NextChatAction(payload!, runtime);
+
+    // Linked hero (1) + Goblin A (1) applied; Goblin B refused (0); Dragon unauthorized (0); Controlled PC untouched!
+    expect(outcome.applied).toBe(true);
+    expect(outcome.count).toBe(2);
+    expect(outcome.unauthorizedCount).toBe(1);
+    expect(linkedApply).toHaveBeenCalledTimes(1);
+    expect(linkedApply).toHaveBeenCalledWith(14, { ratio: 1, damageInstances: instances, resolveDefenses: true });
+    expect(gob1Apply).toHaveBeenCalledTimes(1);
+    expect(gob2Apply).toHaveBeenCalledTimes(1);
+    expect(unownedApply).not.toHaveBeenCalled();
+    expect(controlledPcApply).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Dragon"));
+  });
+
+  it("prefers native setCondition / toggleStatusEffect before buff fallback", async () => {
+    const setCondition = vi.fn(async () => true);
+    const toggleStatusEffect = vi.fn(async () => true);
+    const createEmbedded = vi.fn(async () => []);
+
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: {
+        user: {
+          targets: new Set([
+            { id: "t1", actor: { id: "a1", name: "Knight", isOwner: true, setCondition, createEmbeddedDocuments: createEmbedded } },
+            { id: "t2", actor: { id: "a2", name: "Rogue", isOwner: true, toggleStatusEffect, createEmbeddedDocuments: createEmbedded } },
+          ]),
+        },
+      },
+    };
+
+    const payload = extractChatActionPayload({
+      action: "applyConditionNext",
+      conditionId: "prone",
+    });
+    const outcome = await handlePF1NextChatAction(payload!, runtime);
+    expect(outcome).toEqual({ applied: true, count: 2 });
+    expect(setCondition).toHaveBeenCalledWith("prone", true);
+    expect(toggleStatusEffect).toHaveBeenCalledWith("prone", { active: true });
+    expect(createEmbedded).not.toHaveBeenCalled();
+  });
+
+  it("enforces per-viewer GM privacy hydration on player and GM attack chat cards", async () => {
+    const resolution = resolveAction({
+      actionName: "Longsword +2",
+      attackerName: "Seelah",
+      attackKind: "melee",
+      baseAttackBonus: 18,
+      critThreatMin: 19,
+      critMultiplier: 2,
+      gmPrivacyMode: true,
+      damageInstances: [{ fixedAmount: 20, damageType: "slashing", category: "weapon-base" }],
+      target: {
+        tokenId: "tok-lich",
+        name: "<b>Lich</b>",
+        ac: 26,
+        touchAc: 15,
+        flatFootedAc: 24,
+        defense: { dr: [{ value: 15, bypassLogic: "and", bypassTraits: ["bludgeoning", "magic"] }] },
+      },
+      rng: createSequenceRng([14]),
+    });
+
+    const flags = {
+      "pf1-next": {
+        type: "strike-attack",
+        resolution,
+        targetTokenUuid: "Scene.s1.Token.tok-lich",
+        tacticalBanner: { severity: "warning", message: "Out of reach of <b>Lich</b>" },
+        tacticalTags: ["Flanking +2", "Cover (+4 AC)", "Concealment (20%)"],
+      },
+    };
+
+    // Player context redacts AC, DR, Apply buttons, AND cover/concealment tags
+    const playerCtx = buildAttackChatCardContext(resolution, {
+      isGM: false,
+      targetTokenUuid: "Scene.s1.Token.tok-lich",
+      tacticalBanner: { severity: "warning", message: "Out of reach of <b>Lich</b>" },
+      tacticalTags: ["Flanking +2", "Cover (+4 AC)", "Concealment (20%)"],
+    });
+    expect(playerCtx.gmPrivacyMode).toBe(true);
+    expect(playerCtx.showDefenseDetails).toBe(false);
+    expect(playerCtx.tacticalTags).toEqual(["Flanking +2"]);
+
+    // GM client dynamically hydrates full math + Apply buttons via renderTemplate
+    const captured: { context: Record<string, unknown> | null } = { context: null };
+    const mockCardEl = { outerHTML: '<article class="pf1-next-card">player-html</article>' };
+    const htmlRoot = { querySelector: (sel: string) => (sel === ".pf1-next-card" ? mockCardEl : null) };
+
+    const hydrated = await hydrateAttackCardForViewer(
+      { flags },
+      htmlRoot,
+      {
+        systemId: "pf1-next",
+        game: { user: { isGM: true } },
+        foundry: {
+          applications: {
+            handlebars: {
+              renderTemplate: async (_tpl, data) => {
+                captured.context = data;
+                return `<article class="pf1-next-card" data-gm="true">${String(data.showDefenseDetails)}</article>`;
+              },
+            },
+          },
+        },
+      },
+    );
+
+    expect(hydrated).toBe(true);
+    expect(captured.context?.isGM).toBe(true);
+    expect(captured.context?.showDefenseDetails).toBe(true);
+    expect(captured.context?.tacticalTags).toEqual(["Flanking +2", "Cover (+4 AC)", "Concealment (20%)"]);
+    expect(mockCardEl.outerHTML).toContain('data-gm="true"');
   });
 });

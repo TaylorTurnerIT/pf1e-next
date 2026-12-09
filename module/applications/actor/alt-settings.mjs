@@ -13,12 +13,12 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 export class AltSettingsEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(sheet, options = {}) {
-    super(options);
+    const uniqueId = `pf1alt-settings-editor-${sheet?.actor?.id ?? "actor"}`;
+    super({ ...options, id: options.id ?? uniqueId });
     this.sheet = sheet;
   }
 
   static DEFAULT_OPTIONS = {
-    id: "pf1alt-settings-editor",
     classes: ["pf1alt", "app", "settings-editor", ALT_SHEET_DEFAULT_THEME],
     tag: "form",
     window: {
@@ -67,20 +67,39 @@ export class AltSettingsEditorPF extends HandlebarsApplicationMixin(ApplicationV
   }
 
   static async #onResetConfig() {
+    if (this.sheet?.actor?.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can reset sheet settings.");
+      return;
+    }
     await this.sheet.resetAltSheetConfig();
+    ui.notifications?.info?.("Alt Sheet settings reset to defaults.");
     await this.close();
   }
 
   static async #onSubmit(_event, _form, formData) {
+    if (this.sheet?.actor?.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can edit sheet settings.");
+      return;
+    }
     const data = foundry.utils.expandObject(formData.object ?? {});
     const altPatch = data.altSheet ?? {};
-    await this.sheet.setAltSheetConfig({
-      headerSidebar: altPatch.headerSidebar === "true" || altPatch.headerSidebar === true ? "true" : "false",
-      links: { mode: altPatch.links?.mode === "familiar" ? "familiar" : "none" },
-    });
+    const mergedAlt = foundry.utils.mergeObject(
+      this.sheet.getAltSheetConfig(),
+      {
+        headerSidebar: altPatch.headerSidebar === "true" || altPatch.headerSidebar === true ? "true" : "false",
+        links: { mode: altPatch.links?.mode === "familiar" ? "familiar" : "none" },
+      },
+      { inplace: false },
+    );
 
+    // Single atomic actor update combining Alt Sheet config flag and system.config changes
+    const updatePayload = {
+      "flags.pf1-next.altSheetConfig": mergedAlt,
+    };
     if (data.system) {
-      await this.sheet.actor.update({ system: data.system });
+      updatePayload.system = data.system;
     }
+    await this.sheet.actor.update(updatePayload);
+    ui.notifications?.info?.("Saved Alt Sheet settings.");
   }
 }

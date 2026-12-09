@@ -112,7 +112,7 @@
                 <button type="button" class="pf1alt-next-meta-btn" data-action="openMetamagic" data-item-id="{{item.id}}">
                   {{localize "PF1AS.Next.Metamagic"}}
                 </button>
-                <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.Use.Item.spell">
+                <a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem"{{/if}} data-tooltip="PF1.Use.Item.spell">
                   <i class="fa-solid fa-dice-d20"></i>
                 </a>
               </div>

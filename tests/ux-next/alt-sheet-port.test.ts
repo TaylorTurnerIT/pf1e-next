@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -11,13 +11,20 @@ import {
   registerAltSheetHandlebarsHelpers,
 } from "../../module/applications/actor/alt-helpers.mjs";
 import {
+  buildDefaultAttackFormState,
   buildPipelineBundleFromActor,
+  buildReconciledActorBonusLedger,
+  buildTargetCombatProfile,
   computeAttackDialogPreview,
   evaluateLiveTacticalSituation,
   executeStrikeAttackRoll,
   extractStrikeItemInput,
   resolveWeaponDamageFormula,
+  toggleStanceWithExclusivity,
+  type LiveTacticalSituation,
 } from "../../module/applications/actor/alt-tactical-bridge.mjs";
+import { createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
+import { buildModifierBreakdownView } from "../../module/ux-next/components/modifier-popover";
 
 const ROOT = path.resolve(__dirname, "../..");
 
@@ -307,20 +314,25 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
   });
 
   it("warns clearly when target is out of melee reach, auto-detects flanking, and supports manual override", async () => {
-    const makeActor = (id: string, name: string, feats: string[] = []) => ({
+    const makeActor = (id: string, name: string, feats: string[] = [], armed = true) => ({
       id,
       name,
       system: {
         traits: { size: { base: "med", value: 4 }, stature: "tall", reach: { total: { melee: 5 } } },
         attributes: { ac: { normal: { total: 18 }, touch: { total: 12 }, flatFooted: { total: 16 } }, cmd: { total: 20, flatFootedTotal: 18 }, hp: { value: 60 } },
       },
-      items: feats.map((f, idx) => ({ id: `${id}-f-${idx}`, name: f, type: "feat", system: {} })),
+      items: [
+        ...feats.map((f, idx) => ({ id: `${id}-f-${idx}`, name: f, type: "feat", system: {} })),
+        ...(armed ? [{ id: `${id}-wpn`, name: "Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h" } }] : []),
+      ],
       statuses: new Set(),
     });
 
     const seelahActor = makeActor("seelah", "Seelah");
     const dummyActor = makeActor("dummy", "Test Dummy");
     const allyActor = makeActor("valeros", "Valeros");
+    const unarmedWizard = makeActor("ezren", "Ezren", [], false);
+    const monkAlly = makeActor("sajan", "Sajan", ["Improved Unarmed Strike"], false);
 
     const makeToken = (id: string, name: string, actor: ReturnType<typeof makeActor>, gx: number, gy: number, disposition: number) => ({
       id,
@@ -437,5 +449,449 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     expect(execResult.resolution.attacks).toHaveLength(3);
     expect(execResult.cardContext.attacks).toHaveLength(3);
     expect(execResult.cardContext.targetName).toBe("Test Dummy");
+
+    // Case 4: Unarmed ally without Improved Unarmed Strike does NOT threaten/flank; Monk with IUS DOES
+    const tokWizard = makeToken("t-ezren", "Ezren", unarmedWizard, 2, 0, 1);
+    const wizardSit = evaluateLiveTacticalSituation({
+      actor: seelahActor,
+      strike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokSeelahAdj], placeables: [tokSeelahAdj, tokDummyMid, tokWizard] } },
+      userObj: { targets: new Set([tokDummyMid]) },
+    });
+    expect(wizardSit.autoFlanking).toBe(false);
+
+    const tokMonk = makeToken("t-sajan", "Sajan", monkAlly, 2, 0, 1);
+    const monkSit = evaluateLiveTacticalSituation({
+      actor: seelahActor,
+      strike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokSeelahAdj], placeables: [tokSeelahAdj, tokDummyMid, tokMonk] } },
+      userObj: { targets: new Set([tokDummyMid]) },
+    });
+    expect(monkSit.autoFlanking).toBe(true);
+    expect(monkSit.flankingAllies).toEqual(["Sajan"]);
+
+    // Case 5: GM-hidden ally token MUST NOT leak flanking to non-GM player clients
+    const hiddenAlly = {
+      ...tokValerosOpp,
+      document: { ...tokValerosOpp.document, hidden: true },
+    };
+    const playerHiddenSit = evaluateLiveTacticalSituation({
+      actor: seelahActor,
+      strike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokSeelahAdj], placeables: [tokSeelahAdj, tokDummyMid, hiddenAlly] } },
+      userObj: { isGM: false, targets: new Set([tokDummyMid]) },
+    });
+    expect(playerHiddenSit.autoFlanking).toBe(false);
+    expect(playerHiddenSit.flankingAllies).toEqual([]);
+  });
+
+  it("handles reach dead zones, thrown 5x cap, unlinked synthetic tokens, non-default grid distance, and honest unknown range", () => {
+    const makeActor = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
+      id,
+      name,
+      system: {
+        traits: { size: { base: "med", value: 4 }, stature: "tall", reach: { total: { melee: 5 } } },
+        attributes: { ac: { normal: { total: 16 }, touch: { total: 11 }, flatFooted: { total: 15 } }, cmd: { total: 18, flatFootedTotal: 17 }, hp: { value: 30 } },
+      },
+      items: [{ id: `${id}-wpn`, name: "Glaive", type: "weapon", system: { equipped: true, weaponSubtype: "2h", properties: { rch: true } } }],
+      statuses: new Set(),
+      ...extra,
+    });
+
+    // 1. Reach weapon 5 ft. dead zone warning when adjacent to target
+    const glaiveStrike = {
+      id: "strike-glaive",
+      label: "Glaive",
+      category: "melee",
+      grip: "2h",
+      reachFt: 10,
+      traits: ["reach"],
+      rangeIncrementFt: null,
+      attacks: [{ index: 0, bonus: 10, formattedBonus: "+10", kind: "primary" }],
+      damageSummary: "1d10+4 S",
+      damageParts: [{ label: "Glaive", formula: "1d10+4", dice: "1d10", flat: 4, damageTypes: ["slashing"], category: "weapon-base", multiplyOnCrit: true }],
+    };
+    const hero = makeActor("hero", "Fighter");
+    const foe = makeActor("foe", "Orc");
+    const tHero = { id: "t-hero", name: "Fighter", actor: hero, x: 0, y: 0, document: { id: "t-hero", name: "Fighter", x: 0, y: 0, disposition: 1, actor: hero } };
+    const tFoeAdj = { id: "t-foe", name: "Orc", actor: foe, x: 100, y: 0, document: { id: "t-foe", name: "Orc", x: 100, y: 0, disposition: -1, actor: foe } };
+
+    const deadZone = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: glaiveStrike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [tHero], placeables: [tHero, tFoeAdj] } },
+      userObj: { targets: new Set([tFoeAdj]) },
+    });
+    expect(deadZone.inRange).toBe(false);
+    expect(deadZone.rangeStatus).toBe("reach-dead-zone");
+    expect(deadZone.rangeMessage).toContain("5 ft.");
+    expect(deadZone.rangeMessage).toContain("10 ft.");
+
+    // 2. Non-default scene grid distance (10 ft per square): 1 square away = 10 ft (IN reach for glaive!)
+    const grid10 = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: glaiveStrike,
+      canvasObj: { grid: { size: 100, distance: 10 }, tokens: { controlled: [tHero], placeables: [tHero, tFoeAdj] } },
+      userObj: { targets: new Set([tFoeAdj]) },
+    });
+    expect(grid10.distanceFt).toBe(10);
+    expect(grid10.inRange).toBe(true);
+
+    // 3. Thrown weapon enforces 5x max range (10 ft increment -> max 50 ft; 60 ft is out of range)
+    const daggerThrown = {
+      id: "strike-dagger",
+      label: "Dagger (Thrown)",
+      category: "ranged",
+      grip: "thrown",
+      traits: ["thrown"],
+      rangeIncrementFt: 10,
+      attacks: [{ index: 0, bonus: 8, formattedBonus: "+8", kind: "primary" }],
+      damageSummary: "1d4+2 P",
+      damageParts: [{ label: "Dagger", formula: "1d4+2", dice: "1d4", flat: 2, damageTypes: ["piercing"], category: "weapon-base", multiplyOnCrit: true }],
+    };
+    const tFoe60 = { id: "t-foe60", name: "Orc", actor: foe, x: 1200, y: 0, document: { id: "t-foe60", name: "Orc", x: 1200, y: 0, disposition: -1, actor: foe } };
+    const thrownOut = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: daggerThrown,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [tHero], placeables: [tHero, tFoe60] } },
+      userObj: { targets: new Set([tFoe60]) },
+    });
+    expect(thrownOut.distanceFt).toBe(60);
+    expect(thrownOut.inRange).toBe(false);
+    expect(thrownOut.rangeStatus).toBe("out-of-range");
+    expect(thrownOut.rangeMessage).toContain("50 ft.");
+
+    // 4. Unlinked synthetic NPC token resolves ITS OWN token position, not another Goblin sharing prototype actor ID
+    const tokGobFar: Record<string, unknown> = { id: "tok-gob-far", name: "Goblin Far", x: 0, y: 0 };
+    const tokGobNear: Record<string, unknown> = { id: "tok-gob-near", name: "Goblin Near", x: 100, y: 0 };
+    const gobFarActor = makeActor("proto-gob", "Goblin Far", { isToken: true, token: { id: "tok-gob-far", object: tokGobFar } });
+    const gobNearActor = makeActor("proto-gob", "Goblin Near", { isToken: true, token: { id: "tok-gob-near", object: tokGobNear } });
+    tokGobFar.actor = gobFarActor;
+    tokGobFar.document = { id: "tok-gob-far", name: "Goblin Far", x: 0, y: 0, disposition: -1, actor: gobFarActor };
+    tokGobNear.actor = gobNearActor;
+    tokGobNear.document = { id: "tok-gob-near", name: "Goblin Near", x: 100, y: 0, disposition: -1, actor: gobNearActor };
+    const tTarget = { id: "tok-pc", name: "Seelah", actor: hero, x: 200, y: 0, document: { id: "tok-pc", name: "Seelah", x: 200, y: 0, disposition: 1, actor: hero } };
+    const swordStrike = { ...glaiveStrike, id: "s-sword", label: "Dogslicer", reachFt: 5, traits: [] };
+
+    const gobNearSit = evaluateLiveTacticalSituation({
+      actor: gobNearActor,
+      strike: swordStrike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [tokGobFar], placeables: [tokGobFar, tokGobNear, tTarget] } },
+      userObj: { targets: new Set([tTarget]) },
+    });
+    expect(gobNearSit.distanceFt).toBe(5);
+    expect(gobNearSit.inRange).toBe(true);
+
+    // 5. Unknown attacker token position reports honest info message instead of inventing 30 ft.
+    const noTokenSit = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: swordStrike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [], placeables: [tFoeAdj] } },
+      userObj: { targets: new Set([tFoeAdj]) },
+    });
+    expect(noTokenSit.distanceFt).toBeNull();
+    expect(noTokenSit.rangeStatus).toBe("no-attacker-token");
+    expect(noTokenSit.rangeMessage).not.toContain("30 ft");
+  });
+
+  it("propagates non-Medium baseSize, extracts PF1 defenses & touch attacks, gates PBS/maneuvers, and reconciles Modifier Popover ledger", async () => {
+    // 1. Non-Medium Large actor propagates baseSize: "lg" cleanly and synthesizes stance rules
+    const ogrePaladin = {
+      id: "ogre-pal",
+      name: "Large Champion",
+      system: {
+        details: { level: { value: 8 }, alignment: "lg" },
+        traits: { size: { base: "lg", value: 5 }, stature: "tall", reach: { total: { melee: 10 } } },
+        abilities: {
+          str: { value: 20, total: 22, mod: 6, damage: 0 },
+          dex: { value: 12, total: 12, mod: 1 },
+          con: { value: 16, total: 16, mod: 3 },
+          int: { value: 10, total: 10, mod: 0 },
+          wis: { value: 12, total: 12, mod: 1 },
+          cha: { value: 16, total: 16, mod: 3 },
+        },
+        attributes: {
+          bab: { total: 8 },
+          ac: { normal: { total: 22 }, touch: { total: 11 }, flatFooted: { total: 21 } },
+          naturalAC: 2,
+          init: { total: 5 },
+          savingThrows: {
+            fort: { base: 6, total: 11 },
+            ref: { base: 2, total: 5 },
+            will: { base: 6, total: 9 },
+          },
+        },
+      },
+      items: [
+        { id: "c1", name: "Paladin", type: "class", system: { tag: "paladin", level: 8 } },
+        { id: "f1", name: "Smite Evil", type: "feat", system: { tag: "smite_evil" } },
+        { id: "e1", name: "Full Plate +1", type: "equipment", system: { subType: "armor", equipped: true, armor: { value: 9, enh: 1 } } },
+        {
+          id: "w1",
+          name: "Greatsword +1",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "2h",
+            held: "2h",
+            enh: 1,
+            actions: [{ actionType: "mwak", damage: { parts: [{ formula: "sizeRoll(2, 6, @size)", types: ["slashing"] }] }, ability: { critRange: 19, critMult: 2 } }],
+          },
+        },
+        {
+          id: "w2",
+          name: "Shocking Grasp Touch",
+          type: "attack",
+          system: {
+            actions: [{ actionType: "msak", damage: { parts: [{ formula: "5d6", types: ["electricity"] }] }, ability: { critRange: 20, critMult: 2 } }],
+          },
+        },
+      ],
+    };
+
+    const smiteBundle = buildPipelineBundleFromActor(ogrePaladin, new Set(["self:mode:smite-evil"]), {});
+    expect(smiteBundle.preparedActor.stage2.size).toBe("lg");
+
+    // Smite Evil (+3 CHA attack, +8 Paladin level damage) visibly alters strike!
+    const baseBundle = buildPipelineBundleFromActor(ogrePaladin, new Set(), {});
+    const baseGs = baseBundle.unifiedStrikes.find((s) => s.sourceItemId === "w1")!;
+    const smiteGs = smiteBundle.unifiedStrikes.find((s) => s.sourceItemId === "w1")!;
+    expect(smiteGs.attacks[0]!.bonus - baseGs.attacks[0]!.bonus).toBe(3);
+
+    // Touch attack item tagged with isTouch: true
+    const touchStrikeInput = extractStrikeItemInput(ogrePaladin.items[4] as Record<string, unknown>, ogrePaladin.system);
+    expect(touchStrikeInput.isTouch).toBe(true);
+
+    // Reconciled Modifier Popover ledger is NEVER empty for AC, Fort, Ref, Will, Init, BAB, STR
+    const ledger = buildReconciledActorBonusLedger(ogrePaladin, baseBundle.preparedActor);
+    const acPopover = buildModifierBreakdownView(ledger, "ac", { targetLabel: "Armor Class", baseValue: 10 });
+    expect(acPopover.applied.length).toBeGreaterThanOrEqual(3);
+    expect(acPopover.applied.some((e) => e.label === "Full Plate +1")).toBe(true);
+    const fortPopover = buildModifierBreakdownView(ledger, "fort", { targetLabel: "Fortitude" });
+    expect(fortPopover.applied.length).toBeGreaterThanOrEqual(2);
+    const touchPopover = buildModifierBreakdownView(ledger, "ac:touch", { targetLabel: "Touch AC", baseValue: 10 });
+    expect(touchPopover.rejected.some((e) => e.label === "Full Plate +1")).toBe(true);
+    const strPopover = buildModifierBreakdownView(ledger, "str", { targetLabel: "Strength" });
+    expect(strPopover.applied.length).toBeGreaterThanOrEqual(1);
+
+    // 2. Full PF1 Target Defense Extraction (DR, ER, DI, DV, Hardness, Incorporeal, Fortification, Mirror Image, Alignment)
+    const demonTarget = buildTargetCombatProfile({
+      id: "tok-demon",
+      name: "Babau",
+      document: { uuid: "Scene.s1.Token.tok-demon" },
+      actor: {
+        id: "demon-1",
+        name: "Babau",
+        system: {
+          details: { alignment: "ce" },
+          attributes: { ac: { normal: { total: 19 }, touch: { total: 11 }, flatFooted: { total: 18 } }, cmd: { total: 22, flatFootedTotal: 21 } },
+          traits: {
+            dr: { value: [{ amount: 10, types: ["coldIron", "good"], operator: true }] },
+            eres: { value: [{ amount: 10, types: ["fire"] }] },
+            di: { value: ["electricity", "poison"] },
+            dv: { value: ["cold"] },
+            hardness: 5,
+            creatureSubtypes: { value: ["evil", "incorporeal"] },
+          },
+        },
+        items: [
+          { id: "b-mi", name: "Mirror Image", type: "buff", system: { active: true, level: 5 } },
+          { id: "a-fort", name: "Moderate Fortification Armor", type: "equipment", system: { equipped: true } },
+          { id: "f-ud", name: "Uncanny Dodge", type: "feat", system: {} },
+        ],
+      },
+    });
+    expect(demonTarget?.isEvil).toBe(true);
+    expect(demonTarget?.defense?.dr?.[0]?.value).toBe(10);
+    expect(demonTarget?.defense?.dr?.[0]?.bypassLogic).toBe("or");
+    expect(demonTarget?.defense?.energyResistance?.[0]).toMatchObject({ energyType: "fire", value: 10 });
+    expect(demonTarget?.defense?.energyImmunity).toContain("electricity");
+    expect(demonTarget?.defense?.energyVulnerability).toContain("cold");
+    expect(demonTarget?.defense?.hardness).toBe(5);
+    expect(demonTarget?.defense?.incorporeal).toBe(true);
+    expect(demonTarget?.mirrorImages).toBe(5);
+    expect(demonTarget?.fortificationPercent).toBe(50);
+    expect(demonTarget?.hasUncannyDodge).toBe(true);
+
+    // End-to-end check: resolveAction ACTUALLY applies extracted DR 10 + ER 10 fire (NOT silently ignored!)
+    const drCheck = resolveAction({
+      actionName: "Flaming Sword",
+      attackKind: "melee",
+      baseAttackBonus: 20,
+      damageInstances: [
+        { fixedAmount: 20, damageType: "slashing", category: "weapon-base" },
+        { fixedAmount: 12, damageType: "fire", category: "energy" },
+      ],
+      target: {
+        tokenId: demonTarget!.tokenId,
+        name: demonTarget!.name,
+        ac: 19,
+        touchAc: 11,
+        flatFootedAc: 18,
+        defense: {
+          dr: demonTarget!.defense.dr,
+          energyResistance: demonTarget!.defense.energyResistance,
+        },
+      },
+      rng: createSequenceRng([15]),
+    });
+    // 20 slashing - DR 10 = 10; 12 fire - ER 10 = 2 => total 12 HP (NOT 32!)
+    expect(drCheck.totalFinalHpDamage).toBe(12);
+
+    // 3. Point-Blank Shot feat gate + no double-count + Charge/Full Attack & Smite/Non-Evil advisories
+    const bowStrike = {
+      id: "s-bow",
+      label: "Longbow",
+      category: "ranged",
+      grip: "2h",
+      rangeIncrementFt: 100,
+      attacks: [{ index: 0, bonus: 12, formattedBonus: "+12", kind: "primary" }],
+      damageSummary: "1d8 P",
+      damageParts: [{ label: "Longbow", formula: "1d8", dice: "1d8", flat: 0, damageTypes: ["piercing"], category: "weapon-base", multiplyOnCrit: true }],
+    };
+    const nearTactical: LiveTacticalSituation = {
+      hasAttackerToken: true,
+      hasTargetToken: true,
+      attackerToken: null,
+      targetToken: null,
+      targetName: "Golem",
+      targetTokenId: "tok-golem",
+      targetTokenUuid: "Scene.s1.Token.tok-golem",
+      targetIsEvil: false,
+      multiTargetNote: null,
+      distanceFt: 20,
+      effectiveReachFt: 5,
+      rangeIncrementFt: 100,
+      inRange: true,
+      rangeStatus: "in-range",
+      rangeSeverity: "ok",
+      rangePenalty: 0,
+      rangeMessage: "Golem is 20 ft. away",
+      autoFlanking: false,
+      flankingBonus: 0,
+      flankingAllies: [],
+      autoFlankingReason: "Not flanking",
+      targetProneAuto: false,
+      autoConcealmentPercent: 0,
+    };
+    // Actor WITHOUT Point-Blank Shot feat does NOT auto-enable pointBlankShot!
+    const noPbsForm = buildDefaultAttackFormState(nearTactical, bowStrike, ogrePaladin, new Set());
+    expect(noPbsForm.pointBlankShot).toBe(false);
+
+    // Actor WITH Point-Blank Shot feat auto-enables PBS within 30 ft, UNLESS already active on Stance Dock (no double count!)
+    const archerWithPbs = { ...ogrePaladin, items: [...ogrePaladin.items, { id: "f-pbs", name: "Point-Blank Shot", type: "feat", system: {} }] };
+    expect(buildDefaultAttackFormState(nearTactical, bowStrike, archerWithPbs, new Set()).pointBlankShot).toBe(true);
+    expect(buildDefaultAttackFormState(nearTactical, bowStrike, archerWithPbs, new Set(["self:mode:point-blank-shot"])).pointBlankShot).toBe(false);
+
+    // Advisories for Charge + Full Attack and Smite Evil vs non-evil target
+    const previewWarn = computeAttackDialogPreview({
+      strike: smiteGs,
+      mode: "full",
+      tactical: nearTactical,
+      formState: { flankingOverride: null, higherGround: false, charge: true, pointBlankShot: false, targetProne: false, cover: "none", concealmentPercent: 0, miscAttack: 0, miscDamage: 0 },
+      activeStances: new Set(["self:mode:smite-evil"]),
+    });
+    expect(previewWarn.advisoryWarnings.some((m) => m.includes("Charge"))).toBe(true);
+    expect(previewWarn.advisoryWarnings.some((m) => m.includes("Smite Evil"))).toBe(true);
+
+    // 4. Stance exclusivity disables conflicting stances cleanly
+    const excl = toggleStanceWithExclusivity(new Set(["self:mode:fighting-defensively"]), "self:mode:total-defense");
+    expect(excl.enabling).toBe(true);
+    expect(excl.nextStances.has("self:mode:total-defense")).toBe(true);
+    expect(excl.nextStances.has("self:mode:fighting-defensively")).toBe(false);
+    expect(excl.disabledConflicts).toContain("self:mode:fighting-defensively");
+
+    // 5. Combat Maneuver rolls ZERO damage (never phantom 1d3!) and emits accurate toast (never "undefined")
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const infoSpy = vi.fn();
+    const chatCreateSpy = vi.fn(async (data: unknown) => data);
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy, getSpeaker: () => ({}), applyRollMode: (d: unknown) => d };
+    try {
+      const tripStrike = {
+        id: "maneuver-trip",
+        label: "Trip",
+        category: "maneuver",
+        attacks: [{ index: 0, bonus: 14, formattedBonus: "+14", kind: "primary" }],
+        damageSummary: "No damage",
+        damageParts: [],
+      };
+      const banditToken = {
+        id: "tok-t",
+        name: "Bandit",
+        document: { uuid: "Scene.s1.Token.tok-t" },
+        actor: {
+          id: "bandit-1",
+          name: "Bandit",
+          system: {
+            attributes: { ac: { normal: { total: 16 }, touch: { total: 12 }, flatFooted: { total: 15 } }, cmd: { total: 18, flatFootedTotal: 17 } },
+          },
+        },
+      };
+      const tripRes = await executeStrikeAttackRoll({
+        actor: ogrePaladin,
+        strike: tripStrike,
+        mode: "maneuver",
+        tactical: {
+          ...nearTactical,
+          targetToken: banditToken,
+          targetName: "Bandit",
+          targetTokenId: "tok-t",
+          targetTokenUuid: "Scene.s1.Token.tok-t",
+          rangeMessage: "Bandit is in reach",
+        },
+        formState: { flankingOverride: null, higherGround: false, charge: false, pointBlankShot: false, targetProne: false, cover: "none", concealmentPercent: 0, miscAttack: 0, miscDamage: 0 },
+        isGM: true,
+      });
+      expect(tripRes.resolution.totalFinalHpDamage).toBe(0);
+      expect(tripRes.resolution.attacks[0]?.damage).toBeNull();
+      const toastText = String(infoSpy.mock.calls[0]?.[0] ?? "");
+      expect(toastText).not.toContain("undefined");
+      expect(toastText).toContain("Trip");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+    }
+  });
+
+  it("enforces CSS token completeness, selector hygiene, and Alt-Sheet template contracts", () => {
+    const css = fs.readFileSync(path.join(ROOT, "css/alt-sheet/pf1-alt-sheet.css"), "utf8");
+
+    // Every var(--pf1alt-*) referenced in pf1-alt-sheet.css MUST be defined
+    const defined = new Set([...css.matchAll(/(--pf1alt-[a-z0-9-]+)\s*:/gi)].map((m) => m[1]!));
+    const used = new Set([...css.matchAll(/var\(\s*(--pf1alt-[a-z0-9-]+)/gi)].map((m) => m[1]!));
+    const missing = [...used].filter((u) => !defined.has(u));
+    expect(missing).toEqual([]);
+
+    // No unscoped global `.hidden` leak, no invalid `:not(disabled)`, no high-specificity button clobber
+    expect(css).not.toMatch(/^\.hidden\s*\{/m);
+    expect(css).toContain(".pf1alt .hidden");
+    expect(css).not.toContain("select:not(disabled)");
+    expect(css).toContain("select:not(:disabled)");
+    expect(css).toContain(":where(.pf1alt.sheet, .pf1alt.app)");
+    expect(css).toContain(".spellbooks-body > .spellbook-group.active");
+    expect(css).toContain(".pf1alt.sheet.theme-dark .theme-default");
+    expect(css).toContain(".pf1alt.app.pf1-next-drawer-window .pf1-next-drawer-close");
+
+    // Template contract checks (Inventory data-quantity, Buffs GM gate, Stance suboption, Features persist)
+    const invHbs = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-inventory.hbs"), "utf8");
+    expect(invHbs).toContain('data-quantity="1"');
+    expect(invHbs).toContain('data-quantity="-1"');
+    expect(invHbs).not.toContain("data-delta=");
+    expect(invHbs).toContain("PF1.Identified.Label");
+    expect(invHbs).toContain("<ol class=\"item-list inventory-group flexcol\"");
+
+    const buffsHbs = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-buffs.hbs"), "utf8");
+    expect(buffsHbs).toContain("{{#unless pf1Next.isGM}} disabled");
+    expect(buffsHbs).not.toContain("@root.editable");
+    expect(buffsHbs).toContain('role="button" tabindex="0"');
+
+    const featuresHbs = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-features.hbs"), "utf8");
+    expect(featuresHbs).toContain("item.altFeaturesExpanded");
+
+    const dockHbs = fs.readFileSync(path.join(ROOT, "public/templates/actors/parts/roll-options-dock.hbs"), "utf8");
+    expect(dockHbs).toContain("data-stance-suboption=");
+    expect(dockHbs).not.toContain('data-action="selectRollSuboption"');
   });
 });

@@ -23,10 +23,10 @@
     {{/each}}
   </nav>
 
-  {{!-- ApplicationV2 Tab Parts --}}
+  {{!-- ApplicationV2 Tab Parts (explicit mapping handles `feats` tab -> `features` part cleanly) --}}
   <section class="primary-body">
     {{#each @root.tabs.primary}}
-      <template data-application-part="{{id}}"></template>
+      <template data-application-part="{{#if (eq id "feats")}}features{{else}}{{id}}{{/if}}"></template>
     {{/each}}
   </section>
 

@@ -1,8 +1,9 @@
 {{!--
   PF1e-Next Alt Sheet Attack Dialog (Foundry VTT v14 AppV2)
-  Moves situational attack modifiers out of the cramped sheet dropdown and directly into
-  the attack confirmation dialog, with automatic canvas Flanking detection + manual override
-  and clear target reach/range feedback.
+  - Live target reach/range status banner (never silent)
+  - Auto-detected canvas Flanking + tri-state Manual Override + Reset to Auto
+  - Quick situational controls (Higher Ground, Charge, Prone, PBS, Cover, Concealment, Stances, Misc)
+  - Live preview updated in place without swallowing Roll clicks
 --}}
 <div class="pf1alt-attack-dialog" data-mode="{{mode}}" data-strike-id="{{strike.id}}">
   {{!-- Weapon / Strike Summary --}}
@@ -26,7 +27,7 @@
     </div>
   </header>
 
-  {{!-- Target & Reach/Range Feedback Banner (Never Silent) --}}
+  {{!-- Target & Reach/Range Feedback Banner --}}
   <section class="pf1alt-atk-banner is-{{tactical.rangeSeverity}}" role="status" data-section="target-range">
     <i class="fa-solid {{#if (eq tactical.rangeSeverity "warning")}}fa-triangle-exclamation{{else if (eq tactical.rangeSeverity "ok")}}fa-bullseye{{else}}fa-circle-info{{/if}}" aria-hidden="true"></i>
     <div class="pf1alt-atk-banner-text">
@@ -34,7 +35,19 @@
     </div>
   </section>
 
-  {{!-- Flanking: Auto-Detected from Canvas + Explicit Manual Override --}}
+  {{!-- Contextual Advisories (Charge + Full Attack, Smite vs Non-Evil, Multi-Target) --}}
+  {{#if preview.advisoryWarnings.length}}
+    <section class="pf1alt-atk-advisories" role="note" data-section="advisories">
+      {{#each preview.advisoryWarnings}}
+        <p class="pf1alt-atk-advisory-line">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+          <span>{{this}}</span>
+        </p>
+      {{/each}}
+    </section>
+  {{/if}}
+
+  {{!-- Flanking: Auto-Detected from Canvas + Explicit Tri-State Manual Override --}}
   {{#if preview.isMelee}}
     <section class="pf1alt-atk-section pf1alt-atk-flanking" data-section="flanking">
       <div class="pf1alt-atk-flank-row">
@@ -56,8 +69,7 @@
         <button
           type="button"
           class="pf1alt-atk-toggle-pill{{#if preview.flankingActive}} is-active{{/if}}"
-          data-action="toggleSituational"
-          data-field="flanking"
+          data-action="toggleFlankingOverride"
           aria-pressed="{{#if preview.flankingActive}}true{{else}}false{{/if}}"
         >
           {{#if preview.flankingActive}}Flanking ON (+{{preview.flankingBonus}}){{else}}Flanking OFF{{/if}}
@@ -66,7 +78,7 @@
     </section>
   {{/if}}
 
-  {{!-- Active Character Stances (Power Attack, Smite Evil, etc.) --}}
+  {{!-- Active Character Stances (Drafted until Confirm) --}}
   {{#if hasOwnedStances}}
     <section class="pf1alt-atk-section" data-section="stances">
       <h4 class="pf1alt-atk-section-label">Active Stances</h4>
@@ -86,7 +98,7 @@
     </section>
   {{/if}}
 
-  {{!-- Quick Situational Modifiers (Moved out of sheet dropdown into Attack Menu) --}}
+  {{!-- Quick Situational Modifiers --}}
   <section class="pf1alt-atk-section" data-section="situational">
     <h4 class="pf1alt-atk-section-label">Situational Modifiers</h4>
     <div class="pf1alt-atk-pill-row" role="group" aria-label="Situational Modifiers">
@@ -107,7 +119,7 @@
           data-field="charge"
           aria-pressed="{{#if formState.charge}}true{{else}}false{{/if}}"
         >
-          Charge (+2, −2 AC)
+          Charge (+2, −2 AC manual)
         </button>
         <button
           type="button"
@@ -119,15 +131,17 @@
           Target Prone (+4)
         </button>
       {{else}}
-        <button
-          type="button"
-          class="pf1alt-atk-toggle-pill{{#if formState.pointBlankShot}} is-active{{/if}}"
-          data-action="toggleSituational"
-          data-field="pointBlankShot"
-          aria-pressed="{{#if formState.pointBlankShot}}true{{else}}false{{/if}}"
-        >
-          Point-Blank Shot (+1/+1)
-        </button>
+        {{#if showPointBlankShot}}
+          <button
+            type="button"
+            class="pf1alt-atk-toggle-pill{{#if formState.pointBlankShot}} is-active{{/if}}"
+            data-action="toggleSituational"
+            data-field="pointBlankShot"
+            aria-pressed="{{#if formState.pointBlankShot}}true{{else}}false{{/if}}"
+          >
+            Point-Blank Shot (+1/+1)
+          </button>
+        {{/if}}
         <button
           type="button"
           class="pf1alt-atk-toggle-pill{{#if formState.targetProne}} is-active{{/if}}"
@@ -204,7 +218,7 @@
   {{!-- Footer Buttons --}}
   <footer class="pf1alt-atk-footer">
     <button type="button" class="pf1alt-atk-btn is-subtle" data-action="cancelAttack">Cancel</button>
-    <button type="button" class="pf1alt-atk-btn is-primary" data-action="confirmAttack">
+    <button type="button" class="pf1alt-atk-btn is-primary" data-action="confirmAttack" {{#unless strikeAvailable}}disabled{{/unless}}>
       <i class="fa-solid fa-dice-d20" aria-hidden="true"></i>
       <span>{{confirmButtonLabel}}</span>
     </button>

@@ -285,8 +285,14 @@ function resolveInputSource(
   target?: string,
   resolveOptions?: BonusResolveOptions,
 ): BonusResolution {
-  if (ledgerResult instanceof BonusLedger) {
-    return ledgerResult.resolve(target ?? "ac", resolveOptions);
+  if (
+    ledgerResult instanceof BonusLedger
+    || (typeof ledgerResult === "object"
+      && ledgerResult !== null
+      && "resolve" in ledgerResult
+      && typeof (ledgerResult as { resolve?: unknown }).resolve === "function")
+  ) {
+    return (ledgerResult as BonusLedger).resolve(target ?? "ac", resolveOptions);
   }
   if (ledgerResult instanceof Map) {
     const normTarget = normalizeTarget(target ?? "ac");

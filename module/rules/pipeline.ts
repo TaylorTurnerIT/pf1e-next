@@ -10,6 +10,7 @@
  * Pure TypeScript — zero Foundry VTT globals.
  */
 
+import { BonusLedger } from "../engine/bonus-ledger";
 import {
   ABILITY_KEYS,
   SIZE_KEYS,
@@ -235,6 +236,8 @@ export interface PipelineStage3State {
   readonly criticalSpec: EvaluatedCriticalSpec;
   readonly effectiveArmorMaxDex: number | null;
   readonly blockedAbilityCycleCount: number;
+  /** Public BonusLedger containing all Stage-3-active modifiers for click-to-inspect popovers & Build Inspector. */
+  readonly ledger: BonusLedger;
   /** Internal snapshots enabling non-mutating O(1)-clone Stage 5 evaluation. */
   readonly _unconditionalLedger: StackingLedgerLike;
   readonly _predicatedOrDeferredFlatRules: readonly {
@@ -1182,6 +1185,18 @@ export function createActorPreparationPipeline(
         { rulesetVariant: stage1.rulesetVariant },
       );
 
+      const publicLedgerEntries = typeof stage3Ledger.getEntries === "function"
+        ? stage3Ledger.getEntries().map((e) => ({
+          target: e.target,
+          value: e.value,
+          bonusType: e.bonusType,
+          sourceTag: e.sourceTag,
+          sourceLabel: e.sourceLabel,
+          ...(e.abilitySource !== undefined ? { abilitySource: e.abilitySource } : {}),
+          ...(e.abilityDerivation !== undefined ? { abilityDerivation: e.abilityDerivation } : {}),
+        }))
+        : [];
+
       return Object.freeze({
         stage: 3 as const,
         totals: ledgerRes.totals,
@@ -1192,6 +1207,7 @@ export function createActorPreparationPipeline(
         criticalSpec,
         effectiveArmorMaxDex,
         blockedAbilityCycleCount,
+        ledger: new BonusLedger(publicLedgerEntries),
         _unconditionalLedger: unconditionalLedger,
         _predicatedOrDeferredFlatRules: Object.freeze(predicatedOrDeferredFlatRules),
         _rollData: rollData,

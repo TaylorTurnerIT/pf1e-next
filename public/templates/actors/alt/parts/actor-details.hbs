@@ -12,7 +12,7 @@
       {{#each altAbilities as |ability id|}}
         <div class="ability-simple flexrow ability {{#if (eq @root.pf1Next.inspectedStatKey (concat "ability." id))}}is-inspected{{/if}}" data-ability="{{id}}" data-tooltip-extended="abilityScore.{{id}}">
           <h4 class="ability-name rollable" data-action="rollAbility" data-ability="{{id}}">{{ability.labelShort}}</h4>
-          <div class="flexrow" data-action="inspectStat" data-stat-key="ability.{{id}}">
+          <div class="flexrow" role="button" tabindex="0" data-action="inspectStat" data-stat-key="ability.{{id}}">
             <span class="ability-score">
               <h4 class="ability-value-text">{{ability.totalLabel}}</h4>
             </span>
@@ -125,10 +125,12 @@
         <div class="pf1alt-next-quick-strikes">
           {{> "systems/pf1-next/templates/actors/parts/strikes-next.hbs" pf1Next.strikes}}
         </div>
-      {{else}}
-        <ol class="item-list borderless sub-scroll scroll-attacks">
+      {{/if}}
+
+      {{#if quickActions.length}}
+        <ol class="item-list borderless sub-scroll scroll-attacks pf1alt-quick-actions-secondary">
           <li class="item-list-header flexrow">
-            <h3 class="item-name flexrow">{{localize "PF1.Name"}}</h3>
+            <h3 class="item-name flexrow">{{localize "PF1.QuickActions"}}</h3>
             <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="{{localize "PF1.Action.many"}}"></i></div>
             <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="{{localize "PF1.Charge.many"}}"></i></div>
           </li>
@@ -140,7 +142,7 @@
               </div>
               <div class="item-detail item-actions">
                 <div class="item-attack">
-                  <a class="item-control item-action action roll" data-action="useQuickItem"><i class="fa-solid fa-dice-d20"></i></a>
+                  <a class="item-control item-action action roll {{#unless @root.play}}disabled{{/unless}}" {{#if @root.play}}data-action="useQuickItem"{{/if}}><i class="fa-solid fa-dice-d20"></i></a>
                 </div>
               </div>
               <div class="item-detail item-uses flexrow">

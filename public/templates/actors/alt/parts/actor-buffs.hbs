@@ -5,7 +5,7 @@
 --}}
 <section class="tab buffs flexcol {{@root.tabs.primary.buffs.cssClass}}" data-group="primary" data-tab="buffs">
   <div class="flexrow" style="flex-grow: 0;">
-    <h2 class="block-header" style="flex: 1; cursor: pointer;" data-action="toggleConditions">
+    <h2 class="block-header" style="flex: 1; cursor: pointer;" data-action="toggleConditions" role="button" tabindex="0" aria-expanded="{{#if altConditionsExposed}}true{{else}}false{{/if}}">
       {{localize "PF1.ConditionPlural"}}
       <i class="conditions-down fa-solid fa-angles-down {{#if altConditionsExposed}}hidden{{/if}}"></i>
       <i class="conditions-up fa-solid fa-angles-up {{#unless altConditionsExposed}}hidden{{/unless}}"></i>
@@ -37,7 +37,7 @@
     <span class="pf1alt-next-buff-clock-meta">
       {{localize "PF1.Buffs"}} · {{pf1Next.activeBuffCount}} {{localize "PF1.Active"}}
     </span>
-    <button type="button" class="pf1alt-next-tool" data-action="advanceBuffClock">
+    <button type="button" class="pf1alt-next-tool" data-action="advanceBuffClock"{{#unless pf1Next.isGM}} disabled data-tooltip="Only the GM can advance round time"{{/unless}}>
       <i class="fa-regular fa-clock" aria-hidden="true"></i>
       <span>{{localize "PF1AS.Next.AdvanceRound"}}</span>
     </button>
@@ -59,7 +59,7 @@
               {{/if}}
               <div class="item-detail item-uses"><i class="pf-icon pf-battery-pack" data-tooltip="PF1.Charge.many"></i></div>
               <div class="item-detail item-active"><span>{{localize "PF1.Active"}}</span></div>
-              {{#if @root.editable}}
+              {{#if @root.edit}}
                 <div class="item-controls">
                   <a class="item-control item-sort" data-action="sortSectionItems" data-tooltip="PF1AS.SortItems"><i class="fa-solid fa-bars-staggered"></i></a>
                   <a class="item-control item-create" data-action="createItem" data-create="{{section.path}}" data-tooltip="PF1.Create.Item.Verb"><i class="fa-solid fa-plus"></i></a>
@@ -84,7 +84,7 @@
                   <div class="item-detail item-actions">
                     <div class="item-action">
                       {{#if item.hasAction}}
-                        <a class="item-control item-action action roll" data-action="useItem" data-tooltip="PF1.Use.Item.buff"><i class="fa-solid fa-dice-d20"></i></a>
+                        <a class="item-control item-action action roll{{#unless @root.play}} disabled{{/unless}}" {{#if @root.play}}data-action="useItem"{{/if}} data-tooltip="PF1.Use.Item.buff"><i class="fa-solid fa-dice-d20"></i></a>
                       {{/if}}
                     </div>
                   </div>
@@ -99,7 +99,7 @@
                   <input type="checkbox" {{checked item.isActive}} data-for="item.{{item.id}}.active" {{disabled @root.locked}} />
                 </div>
                 <div class="item-controls">
-                  {{#if @root.editable}}
+                  {{#if @root.edit}}
                     <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item"><i class="fa-solid fa-edit"></i></a>
                     <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item"><i class="fa-solid fa-copy"></i></a>
                     <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb"><i class="fa-solid fa-trash"></i></a>

@@ -1043,7 +1043,13 @@ function resolveRollFlags(
   const charge = structured.charge ?? hasAnyOption(optionSet, ["attack:charge", "charge"]);
   const highGround = structured.highGround ?? hasAnyOption(optionSet, ["attack:high-ground", "high-ground", "highGround"]);
   const pointBlankShot = structured.pointBlankShot
-    ?? hasAnyOption(optionSet, ["attack:point-blank-shot", "attack:distance-lte-30", "point-blank-shot", "pointBlankShot"]);
+    ?? hasAnyOption(optionSet, [
+      "self:mode:point-blank-shot",
+      "attack:point-blank-shot",
+      "attack:distance-lte-30",
+      "point-blank-shot",
+      "pointBlankShot",
+    ]);
   const fightingDefensively = structured.fightingDefensively
     ?? hasAnyOption(optionSet, ["self:mode:fighting-defensively", "fighting-defensively", "fightingDefensively"]);
 

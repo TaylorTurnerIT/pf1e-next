@@ -301,6 +301,13 @@ export interface AttackNextCardContext {
   readonly hasTarget: boolean;
   readonly targetName: string | null;
   readonly targetTokenId: string | null;
+  readonly targetTokenUuid?: string | null;
+  readonly tacticalBanner?: {
+    readonly severity: "ok" | "warning" | "info";
+    readonly message: string;
+  } | null;
+  readonly tacticalTags?: readonly string[];
+  readonly showTactical?: boolean;
   readonly isGM: boolean;
   readonly gmPrivacyMode: boolean;
   readonly showDefenseDetails: boolean;
@@ -818,7 +825,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         };
       }
 
-      const normalDamage = isNaturalOne
+      const hasDamageInstances = input.damageInstances.length > 0;
+      const normalDamage = isNaturalOne || !hasDamageInstances
         ? null
         : resolveDamagePipeline({
             instances: input.damageInstances,
@@ -843,7 +851,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           });
 
       let secondaryDamage: DamageApplicationResult | null = null;
-      if (!isNaturalOne && isManyshot) {
+      if (!isNaturalOne && isManyshot && hasDamageInstances) {
         secondaryDamage = resolveDamagePipeline({
           instances: input.damageInstances.filter((d) => d.category !== "precision"),
           targetDefense: {},
@@ -865,7 +873,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         });
       }
 
-      const untargetedCritDamage = threatened
+      const untargetedCritDamage = threatened && hasDamageInstances
         ? resolveDamagePipeline({
             instances: input.damageInstances,
             targetDefense: {},
@@ -1289,6 +1297,33 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         untargetedCritDamage: null,
         triggeredConditions: stepConditions,
       });
+    } else if (input.damageInstances.length === 0) {
+      attacks.push({
+        index: i,
+        label,
+        isManyshot,
+        arrowCount: isManyshot ? 2 : 1,
+        naturalRoll,
+        isNaturalOne: false,
+        isNaturalTwenty,
+        attackBonus,
+        iterativePenalty,
+        totalAttack,
+        defenseKind: resolvedDef.effectiveKind,
+        targetDefenseValue,
+        margin,
+        hitStatus,
+        concealment,
+        mirrorImage,
+        critConfirm,
+        fortification,
+        damage: null,
+        manyshotSecondaryDamage: null,
+        finalHpDamage: 0,
+        rawRolledDamage: 0,
+        untargetedCritDamage: null,
+        triggeredConditions: stepConditions,
+      });
     } else {
       const primaryDamage = resolveDamagePipeline({
         instances: input.damageInstances,
@@ -1537,7 +1572,12 @@ function deduplicateConditions(
  */
 export function buildAttackChatCardContext(
   result: FullAttackResolutionResult,
-  options: { readonly isGM?: boolean } = {},
+  options: {
+    readonly isGM?: boolean;
+    readonly targetTokenUuid?: string | null;
+    readonly tacticalBanner?: { readonly severity: "ok" | "warning" | "info"; readonly message: string } | null;
+    readonly tacticalTags?: readonly string[];
+  } = {},
 ): AttackNextCardContext {
   const isGM = Boolean(options.isGM);
   const showDefenseDetails = isGM || !result.gmPrivacyMode;
@@ -1794,6 +1834,12 @@ export function buildAttackChatCardContext(
     poolUpdateLines.length > 0 ||
     shadowedLines.length > 0;
 
+  const rawTacticalTags = options.tacticalTags ?? [];
+  const tacticalTags = showDefenseDetails
+    ? [...rawTacticalTags]
+    : rawTacticalTags.filter((tag) => !/\b(?:Concealment|Cover|AC)\b/i.test(tag));
+  const tacticalBanner = options.tacticalBanner ?? null;
+
   return {
     actionName: result.actionName,
     attackerName: result.attackerName,
@@ -1801,6 +1847,10 @@ export function buildAttackChatCardContext(
     hasTarget: result.hasTarget,
     targetName: result.targetName,
     targetTokenId: result.targetTokenId,
+    ...(options.targetTokenUuid !== undefined ? { targetTokenUuid: options.targetTokenUuid } : {}),
+    ...(tacticalBanner ? { tacticalBanner } : {}),
+    ...(tacticalTags.length > 0 ? { tacticalTags } : {}),
+    ...(tacticalBanner || tacticalTags.length > 0 ? { showTactical: true } : {}),
     isGM,
     gmPrivacyMode: result.gmPrivacyMode,
     showDefenseDetails,

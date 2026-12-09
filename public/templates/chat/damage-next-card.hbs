@@ -1,0 +1,59 @@
+{{!--
+  PF1e-Next Escaped Damage-Only Chat Card
+  Uses full `grandTotal` with `data-ratio="1"` or `data-ratio="0.5"` so half-damage is never double-halved.
+--}}
+<article
+  class="pf1-next-card"
+  data-target-token-id="{{#if targetTokenId}}{{targetTokenId}}{{/if}}"
+  data-target-token-uuid="{{#if targetTokenUuid}}{{targetTokenUuid}}{{/if}}"
+>
+  <header class="pf1-next-card__header">
+    {{#if strikeImg}}
+      <img class="pf1-next-card__avatar" src="{{strikeImg}}" alt="{{strikeLabel}}" width="32" height="32">
+    {{/if}}
+    <div class="pf1-next-card__title-group">
+      <h3 class="pf1-next-card__title">{{strikeLabel}} — Damage</h3>
+      <p class="pf1-next-card__subtitle">
+        <span>{{attackerName}}</span>
+        {{#if targetName}}
+          <span class="pf1-next-card__sep" aria-hidden="true">→</span>
+          <span class="pf1-next-card__target">{{targetName}}</span>
+        {{/if}}
+      </p>
+    </div>
+  </header>
+
+  <section class="pf1-next-card__outcomes" aria-label="Damage roll">
+    <div class="pf1-next-card__row">
+      <div class="pf1-next-card__damage-row">
+        <span class="pf1-next-card__damage-headline">{{damageHeadline}}</span>
+        <div class="pf1-next-card__actions">
+          <button
+            type="button"
+            class="pf1-next-card__btn pf1-next-card__btn--apply"
+            data-action="applyDamageNext"
+            data-target-id="{{targetTokenId}}"
+            data-target-uuid="{{targetTokenUuid}}"
+            data-value="{{grandTotal}}"
+            data-ratio="1"
+            {{#if damageInstancesJson}}data-damage-instances="{{damageInstancesJson}}"{{/if}}
+          >Apply</button>
+          <button
+            type="button"
+            class="pf1-next-card__btn pf1-next-card__btn--subtle"
+            data-action="applyDamageNext"
+            data-target-id="{{targetTokenId}}"
+            data-target-uuid="{{targetTokenUuid}}"
+            data-value="{{grandTotal}}"
+            data-ratio="0.5"
+            {{#if damageInstancesJson}}data-damage-instances="{{damageInstancesJson}}"{{/if}}
+            aria-label="Apply half damage"
+          >½</button>
+        </div>
+      </div>
+      {{#if detailSummary}}
+        <p class="pf1-next-card__crit-preview">{{detailSummary}}</p>
+      {{/if}}
+    </div>
+  </section>
+</article>

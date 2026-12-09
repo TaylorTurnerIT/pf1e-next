@@ -1,29 +1,41 @@
+import type { BonusLedger } from "../../engine/bonus-ledger";
 import type { StrikeItemInput, UnifiedStrikeViewModel } from "../../combat-next/strike-factory";
 import type { PreparedActorState } from "../../rules/pipeline";
 import type { TacticalToken } from "../../ux-next/canvas/tactical-overlays";
 import type { AttackNextCardContext, FullAttackResolutionResult } from "../../combat-next/action-resolver";
 
 export const ATTACK_CARD_TEMPLATE: string;
+export const DAMAGE_CARD_TEMPLATE: string;
 export const ACTIVE_STANCES_FLAG_KEY: string;
 export const STANCE_SUBOPTIONS_FLAG_KEY: string;
 export const STRIKE_GRIP_FLAG_KEY: string;
 
+export function toggleStanceWithExclusivity(
+  activeStances: Iterable<string> | null | undefined,
+  optionKey: string,
+): { nextStances: Set<string>; enabling: boolean; disabledConflicts: string[] };
+
 export function normalizeSizeKey(rawSize: unknown): string;
 export function resolveWeaponDamageFormula(rawFormula: unknown, actorSize?: string): string;
+export function actorHasFeatOrFeature(actor: unknown, pattern: RegExp): boolean;
 export function extractStrikeItemInput(
   item: Record<string, unknown>,
   actorSystem?: Record<string, unknown>,
   gripOverrides?: Record<string, string>,
-): StrikeItemInput;
+): StrikeItemInput & { isTouch?: boolean };
 export function synthesizeActorStanceRules(
   items: readonly Record<string, unknown>[],
   activeStances: ReadonlySet<string>,
   classes?: Record<string, number>,
 ): readonly Record<string, unknown>[];
+export function buildReconciledActorBonusLedger(actor: unknown, preparedActor: PreparedActorState): BonusLedger;
+export function resolveActiveRulesetVariant(): "paizo_1pp" | "eitr_2021";
 
 export interface PipelineActorBundle {
+  rulesetVariant: "paizo_1pp" | "eitr_2021";
   pipelineInput: Record<string, unknown>;
   preparedActor: PreparedActorState;
+  bonusLedger: BonusLedger;
   ownedStanceItems: Record<string, unknown>[];
   strikeItems: StrikeItemInput[];
   unifiedStrikes: UnifiedStrikeViewModel[];
@@ -33,17 +45,47 @@ export function buildPipelineBundleFromActor(
   actor: Record<string, unknown>,
   activeStances?: ReadonlySet<string>,
   gripOverrides?: Record<string, string>,
+  stanceSuboptions?: Record<string, string>,
 ): PipelineActorBundle;
 
 export function adaptFoundryTokenToTactical(
   token: Record<string, unknown> | null,
   gridSizePx?: number,
+  activeStrike?: unknown,
 ): TacticalToken | null;
 
 export function buildTargetCombatProfile(
   targetToken: Record<string, unknown> | null,
   overrides?: Record<string, unknown>,
-): Record<string, unknown> | null;
+): {
+  tokenId: string;
+  tokenUuid: string | null;
+  name: string;
+  alignment: string;
+  isEvil: boolean;
+  ac: number;
+  touchAc: number;
+  flatFootedAc: number;
+  cmd: number;
+  flatFootedCmd: number;
+  isFlatFooted: boolean;
+  hasUncannyDodge: boolean;
+  concealmentPercent: number;
+  invisible: boolean;
+  mirrorImages?: number;
+  fortificationPercent?: number;
+  defense: {
+    dr?: Array<{ value: number; bypassLogic: "none" | "or" | "and"; bypassTraits: string[]; sourceLabel?: string }>;
+    energyResistance?: Array<{ energyType: string; value: number; sourceLabel?: string }>;
+    energyImmunity?: string[];
+    energyVulnerability?: string[];
+    hardness?: number;
+    incorporeal?: boolean;
+    immuneCritical?: boolean;
+    immunePrecision?: boolean;
+  };
+  isProne: boolean;
+} | null;
 
 export interface LiveTacticalSituation {
   hasAttackerToken: boolean;
@@ -52,6 +94,9 @@ export interface LiveTacticalSituation {
   targetToken: unknown;
   targetName: string | null;
   targetTokenId: string | null;
+  targetTokenUuid: string | null;
+  targetIsEvil: boolean | null;
+  multiTargetNote: string | null;
   distanceFt: number | null;
   effectiveReachFt: number;
   rangeIncrementFt: number | null;
@@ -75,6 +120,29 @@ export function evaluateLiveTacticalSituation(input: {
   userObj?: unknown;
 }): LiveTacticalSituation;
 
+export interface AttackDialogFormState {
+  flankingOverride: boolean | null;
+  higherGround: boolean;
+  charge: boolean;
+  targetProne: boolean;
+  pointBlankShot: boolean;
+  ownsPointBlankShot: boolean;
+  pbsAlreadyOnDock: boolean;
+  applyRangePenalty: boolean;
+  cover: string;
+  concealmentPercent: number;
+  concealmentTouched: boolean;
+  miscAttack: number;
+  miscDamage: number;
+}
+
+export function buildDefaultAttackFormState(
+  tactical: LiveTacticalSituation,
+  strike: unknown,
+  actor: unknown,
+  activeStances?: ReadonlySet<string>,
+): AttackDialogFormState;
+
 export interface AttackDialogPreview {
   isMelee: boolean;
   flankingActive: boolean;
@@ -87,6 +155,7 @@ export interface AttackDialogPreview {
   concealmentPercent: number;
   rangePenalty: number;
   modifierTags: string[];
+  advisoryWarnings: string[];
   previewChips: Array<Record<string, unknown>>;
   attackPreviewSummary: string;
   damagePreviewSummary: string;
@@ -100,6 +169,7 @@ export function computeAttackDialogPreview(input: {
   attackIndex?: number;
   tactical: LiveTacticalSituation;
   formState: Record<string, unknown>;
+  activeStances?: ReadonlySet<string>;
 }): AttackDialogPreview;
 
 export function executeStrikeAttackRoll(input: {
@@ -109,12 +179,15 @@ export function executeStrikeAttackRoll(input: {
   attackIndex?: number;
   tactical: LiveTacticalSituation;
   formState?: Record<string, unknown>;
+  activeStances?: ReadonlySet<string>;
   isGM?: boolean;
   gmPrivacyMode?: boolean;
 }): Promise<{
   resolution: FullAttackResolutionResult;
   cardContext: AttackNextCardContext;
+  persistedCardContext: AttackNextCardContext;
   preview: AttackDialogPreview;
+  rolls: unknown[];
   chatMessage: unknown;
 }>;
 
@@ -125,5 +198,9 @@ export function executeStrikeDamageRoll(input: {
 }): Promise<{
   grandTotal: number;
   detailLines: string[];
+  damageInstances?: Record<string, unknown>[];
+  cardData?: Record<string, unknown>;
+  rolls?: unknown[];
   chatMessage: unknown;
+  error?: string;
 }>;

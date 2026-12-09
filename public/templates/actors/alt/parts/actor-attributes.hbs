@@ -14,9 +14,9 @@
     {{!-- Ability Score Cards --}}
     <ul class="ability-scores flexrow">
       {{#each altAbilities as |ability id|}}
-        <li class="ability" data-ability="{{id}}" data-tooltip-extended="abilityScore.{{id}}">
+        <li class="ability {{#if (eq @root.pf1Next.inspectedStatKey (concat "ability." id))}}is-inspected{{/if}}" data-ability="{{id}}" data-tooltip-extended="abilityScore.{{id}}">
           <h4 class="ability-name box-title rollable" data-action="rollAbility" data-ability="{{id}}">{{ability.label}}</h4>
-          <span class="ability-score" data-action="inspectStat" data-stat-key="ability.{{id}}">{{ability.totalLabel}}</span>
+          <span class="ability-score" role="button" tabindex="0" data-action="inspectStat" data-stat-key="ability.{{id}}">{{ability.totalLabel}}</span>
           <div class="ability-modifiers flexrow">
             <span class="ability-mod {{#if (abilityDamaged ability)}}ability-damaged{{/if}}">{{numberFormat ability.mod decimals=0 sign=true}}</span>
             <span class="text-box direct ability-base" name="system.abilities.{{id}}.value" data-dtype="String">{{ability.value}}</span>
@@ -36,6 +36,12 @@
         </li>
       {{/each}}
     </ul>
+
+    {{#if pf1Next.modifierPopover}}
+      <div class="pf1alt-next-summary-popover">
+        {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
+      </div>
+    {{/if}}
 
     <h2 class="block-header">{{localize "PF1AS.SpeedAndMovement"}}</h2>
     <ul class="attributes misc-base flexrow">

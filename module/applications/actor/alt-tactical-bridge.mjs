@@ -2,18 +2,23 @@
  * PF1e-Next Alt Sheet Tactical & Combat Execution Bridge
  *
  * Pure-JS/ESM bridge with zero top-level Foundry globals (fully testable in Vitest):
- * - Adapts Foundry `ActorPF` + `ItemPF` documents into PF1e-Next 5-stage pipeline & Unified Strikes
+ * - Adapts Foundry `ActorPF` + `ItemPF` documents into PF1e-Next 5-stage pipeline,
+ *   genuine `BonusLedger` entries, and Unified Strikes
  * - Adapts live canvas `Token` placeables + `game.user.targets` into `TacticalToken` inputs
- * - Runs `evaluateFlanking(...)` and `measureTokenDistanceFt(...)` for live reach & flanking auto-detection
- * - Supports explicit manual Flanking override (ON/OFF) and situational modifiers inside `AltAttackDialogPF`
- * - Executes single attacks, full attacks, damage-only rolls, and combat maneuvers via `resolveAction(...)`
- *   and posts interactive `attack-next-card.hbs` chat cards with Apply / Half buttons and clear feedback.
+ *   with hidden-token privacy, armed melee threat checks, active weapon reach/dead-zone,
+ *   unlinked token identity, and scene grid distance
+ * - Runs `evaluateFlanking(...)` and `measureTokenDistanceFt(...)` with tri-state manual override
+ * - Executes single attacks, full attacks, damage-only rolls, and combat maneuvers using genuine
+ *   Foundry `Roll` instances, `ChatMessage.applyRollMode`, escaped Handlebars templates, and
+ *   per-viewer GM privacy hydration flags.
  */
 
+import { BonusLedger } from "../../engine/bonus-ledger.ts";
 import { DEFAULT_ACTOR_PREPARATION_PIPELINE, stepDamageDie } from "../../rules/index.ts";
 import { buildUnifiedStrikes, formatSignedBonus } from "../../combat-next/strike-factory.ts";
 import {
   buildAttackChatCardContext,
+  createSequenceRng,
   resolveAction,
 } from "../../combat-next/action-resolver.ts";
 import {
@@ -22,6 +27,7 @@ import {
 } from "../../ux-next/canvas/tactical-overlays.ts";
 
 export const ATTACK_CARD_TEMPLATE = "systems/pf1-next/templates/chat/attack-next-card.hbs";
+export const DAMAGE_CARD_TEMPLATE = "systems/pf1-next/templates/chat/damage-next-card.hbs";
 export const ACTIVE_STANCES_FLAG_KEY = "activeStances";
 export const STANCE_SUBOPTIONS_FLAG_KEY = "stanceSuboptions";
 export const STRIKE_GRIP_FLAG_KEY = "grip";
@@ -72,6 +78,40 @@ const INCAPACITATING_STATUS_KEYS = new Set([
   "panicked",
 ]);
 
+const MUTUALLY_EXCLUSIVE_STANCES = Object.freeze({
+  "self:mode:rage": ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+  "self:mode:bloodrage": ["self:mode:combat-expertise", "self:mode:defensive-stance"],
+  "self:mode:combat-expertise": ["self:mode:rage", "self:mode:bloodrage"],
+  "self:mode:defensive-stance": ["self:mode:rage", "self:mode:bloodrage"],
+  "self:mode:fighting-defensively": ["self:mode:total-defense"],
+  "self:mode:total-defense": ["self:mode:fighting-defensively"],
+});
+
+/**
+ * Toggle a stance option while enforcing PF1e RAW mutual exclusivity (e.g., Rage vs Combat Expertise).
+ */
+export function toggleStanceWithExclusivity(activeStances, optionKey) {
+  const next = new Set(activeStances);
+  const enabling = !next.has(optionKey);
+  const disabledConflicts = [];
+
+  if (enabling) {
+    next.add(optionKey);
+    const conflicts = MUTUALLY_EXCLUSIVE_STANCES[optionKey] ?? [];
+    for (const conflict of conflicts) {
+      if (next.has(conflict)) {
+        next.delete(conflict);
+        disabledConflicts.push(conflict);
+      }
+    }
+  }
+  else {
+    next.delete(optionKey);
+  }
+
+  return { nextStances: next, enabling, disabledConflicts };
+}
+
 /**
  * Normalize Foundry PF1 v12/v14 size representations (`"med"`, `4`, `{ base: "med", value: 4 }`) to `SizeKey`.
  */
@@ -106,12 +146,12 @@ export function resolveWeaponDamageFormula(rawFormula, actorSize = "med") {
     const sizeKey = normalizeSizeKey(actorSize);
     const sizeDelta = SIZE_ORDER.indexOf(sizeKey) - SIZE_ORDER.indexOf("med");
     if (sizeDelta !== 0 && typeof stepDamageDie === "function") {
-      // Paizo 2015 Weapon Size FAQ: dice >= 1d8 step 2 chart steps per size increase (e.g. 1d8 -> 2d6)
       let current = baseDice;
       const dir = sizeDelta > 0 ? 1 : -1;
       for (let i = 0; i < Math.abs(sizeDelta); i += 1) {
-        const smallDie = ["1", "1d2", "1d3", "1d4", "1d6"].includes(current);
-        const stepCount = dir > 0 ? (smallDie ? 1 : 2) : (["1", "1d2", "1d3", "1d4", "1d6", "1d8"].includes(current) ? 1 : 2);
+        const smallUp = ["1", "1d2", "1d3", "1d4", "1d6"].includes(current);
+        const smallDown = ["1", "1d2", "1d3", "1d4", "1d6", "1d8"].includes(current);
+        const stepCount = dir > 0 ? (smallUp ? 1 : 2) : (smallDown ? 1 : 2);
         current = stepDamageDie(current, dir * stepCount);
       }
       return current;
@@ -119,7 +159,6 @@ export function resolveWeaponDamageFormula(rawFormula, actorSize = "med") {
     return baseDice;
   }
 
-  // Extract pure dice expression (e.g. "1d8", "2d6 + 1", "1d10") if no unresolved @terms exist
   if (!formula.includes("@") && /^\d+d\d+(?:\s*[+-]\s*\d+)?$/i.test(formula)) {
     return formula.replaceAll(/\s+/g, "");
   }
@@ -165,14 +204,27 @@ function getFirstItemAction(item) {
 }
 
 /**
+ * Check whether an actor owns a named feat or class feature (case-insensitive).
+ */
+export function actorHasFeatOrFeature(actor, pattern) {
+  const items = Array.from(actor?.items ?? []);
+  return items.some((item) => {
+    if (item.system?.disabled) return false;
+    const name = String(item.name ?? "");
+    const tag = String(item.system?.tag ?? "");
+    return pattern.test(name) || pattern.test(tag);
+  });
+}
+
+/**
  * Extract a rich `StrikeItemInput` from a Foundry PF1 `weapon` or `attack` item.
+ * Canonical held state: `item.system.held` (with optional test-only `gripOverrides`).
  */
 export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {}) {
   const sys = item?.system ?? {};
   const actorSize = normalizeSizeKey(actorSystem?.traits?.size);
   const firstAction = getFirstItemAction(item);
 
-  // Extract primary + extra damage parts from PF1 v12/v14 action or legacy damage.parts
   const actionParts = Array.isArray(firstAction?.damage?.parts) ? firstAction.damage.parts : [];
   const legacyParts = Array.isArray(sys?.damage?.parts) ? sys.damage.parts : [];
 
@@ -210,10 +262,9 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   const rawCritMult = Number(firstAction?.ability?.critMult ?? sys.critMult ?? 2);
   const critMultiplier = Number.isFinite(rawCritMult) && rawCritMult >= 2 ? rawCritMult : 2;
 
-  const heldOverride = gripOverrides?.[item.id] ?? item.getFlag?.("pf1-next", STRIKE_GRIP_FLAG_KEY) ?? null;
-  const held = heldOverride ?? sys.held ?? null;
+  // Single source of truth for weapons: system.held (only allow explicit in-memory override when passed)
+  const held = gripOverrides?.[item.id] ?? sys.held ?? null;
 
-  // Range increment detection
   let rangeIncrementFt = null;
   const rawRangeVal = firstAction?.range?.value;
   if (rawRangeVal !== undefined && rawRangeVal !== null && rawRangeVal !== "") {
@@ -223,7 +274,6 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     }
   }
 
-  // Ammo state detection if item tracks ammo or uses
   let ammo = null;
   if (sys.ammo?.type && typeof sys.ammo?.quantity === "number") {
     ammo = {
@@ -234,6 +284,9 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   }
 
   const enh = Number(sys.enh ?? 0);
+  const actionType = String(firstAction?.actionType ?? "").toLowerCase();
+  const isTouch = Boolean(firstAction?.touch || actionType === "msak" || actionType === "rsak");
+
   return {
     id: String(item.id),
     name: String(item.name ?? "Strike"),
@@ -260,15 +313,39 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     alignments: sys.alignments,
     rangeIncrementFt,
     ammo,
+    isTouch,
+    actionId: firstAction?.id ?? null,
     system: sys,
   };
 }
 
 /**
- * Synthesize standard PF1e stance rules for owned feats/features that don't yet carry
- * custom `flags["pf1-next"].rules` (e.g., Smite Evil, Rage, Fighting Defensively).
- * Note: Power Attack, Deadly Aim, Piranha Strike, Risky Strike, Rapid Shot, Manyshot,
- * Combat Expertise, and TWF are already natively computed by `strike-factory.ts`.
+ * Forward passive owned PF1 feats into Stage-1/Stage-5 roll options so Strike Factory
+ * automatically applies Weapon Finesse, Fencing/Slashing Grace, TWF, Clustered Shots, etc.
+ */
+function collectPassiveFeatOptions(items) {
+  const opts = [];
+  for (const item of items) {
+    if (item.system?.disabled) continue;
+    const n = String(item.name ?? "").toLowerCase();
+    if (n.includes("weapon finesse")) opts.push("self:feat:weapon-finesse");
+    if (n.includes("fencing grace")) opts.push("self:feat:fencing-grace");
+    if (n.includes("slashing grace")) opts.push("self:feat:slashing-grace");
+    if (n.includes("agile maneuvers")) opts.push("self:feat:agile-maneuvers");
+    if (n.includes("clustered shots")) opts.push("self:feat:clustered-shots");
+    if (n.includes("greater two-weapon fighting")) opts.push("self:feat:greater-two-weapon-fighting", "self:feat:improved-two-weapon-fighting", "self:feat:two-weapon-fighting");
+    else if (n.includes("improved two-weapon fighting")) opts.push("self:feat:improved-two-weapon-fighting", "self:feat:two-weapon-fighting");
+    else if (n.includes("two-weapon fighting")) opts.push("self:feat:two-weapon-fighting");
+    if (n.includes("double slice")) opts.push("self:feat:double-slice");
+    if (n.includes("multiattack")) opts.push("self:feat:multiattack");
+    if (n.includes("blind-fight")) opts.push("self:feat:blind-fight");
+  }
+  return opts;
+}
+
+/**
+ * Synthesize standard PF1e RAW rules for owned stance feats/features when standard PF1
+ * compendium items lack custom `flags["pf1-next"].rules`.
  */
 export function synthesizeActorStanceRules(items, activeStances, classes = {}) {
   const rules = [];
@@ -280,101 +357,99 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}) {
       return itemRules.some((r) => r?.option === optionKey || (Array.isArray(r?.predicate) && r.predicate.includes(optionKey)));
     });
 
-  // Smite Evil (Paladin): +Cha to attack, +Paladin level to damage, +Cha deflection AC
-  const hasSmite = items.some((i) => /smite\s+evil/i.test(String(i.name ?? "")));
-  if (hasSmite && hasOption("self:mode:smite-evil") && !hasCustomRuleFor("self:mode:smite-evil")) {
+  // Smite Evil (Paladin)
+  if (items.some((i) => /smite\s+evil/i.test(String(i.name ?? ""))) && hasOption("self:mode:smite-evil") && !hasCustomRuleFor("self:mode:smite-evil")) {
     const paladinLevel = Math.max(1, Number(classes.paladin ?? 1));
     rules.push(
-      {
-        key: "FlatModifier",
-        selector: "attack",
-        value: "@abilities.cha.mod",
-        bonusType: "untyped",
-        sourceTag: "class:paladin:smite-evil:atk",
-        label: "Smite Evil",
-        predicate: ["self:mode:smite-evil"],
-      },
-      {
-        key: "FlatModifier",
-        selector: "damage",
-        value: paladinLevel,
-        bonusType: "untyped",
-        sourceTag: "class:paladin:smite-evil:dmg",
-        label: "Smite Evil",
-        predicate: ["self:mode:smite-evil"],
-      },
-      {
-        key: "FlatModifier",
-        selector: "ac",
-        value: "@abilities.cha.mod",
-        bonusType: "deflection",
-        sourceTag: "class:paladin:smite-evil:ac",
-        label: "Smite Evil",
-        abilitySource: "cha",
-        abilityDerivation: "typedFromAbility",
-        predicate: ["self:mode:smite-evil"],
-      },
+      { key: "FlatModifier", selector: "attack", value: "@abilities.cha.mod", bonusType: "untyped", sourceTag: "class:paladin:smite-evil:atk", label: "Smite Evil", predicate: ["self:mode:smite-evil"] },
+      { key: "FlatModifier", selector: "damage", value: paladinLevel, bonusType: "untyped", sourceTag: "class:paladin:smite-evil:dmg", label: "Smite Evil", predicate: ["self:mode:smite-evil"] },
+      { key: "FlatModifier", selector: "ac", value: "@abilities.cha.mod", bonusType: "deflection", sourceTag: "class:paladin:smite-evil:ac", label: "Smite Evil", abilitySource: "cha", abilityDerivation: "typedFromAbility", predicate: ["self:mode:smite-evil"] },
     );
   }
 
-  // Rage (Barbarian / Unchained Barbarian): +2 melee attack & damage, -2 AC
+  // Rage / Bloodrage
   const hasRage = items.some((i) => /\brage\b/i.test(String(i.name ?? "")) && i.type !== "spell");
-  if (hasRage && hasOption("self:mode:rage") && !hasCustomRuleFor("self:mode:rage")) {
+  const hasBloodrage = items.some((i) => /bloodrage/i.test(String(i.name ?? "")) && i.type !== "spell");
+  if ((hasRage && hasOption("self:mode:rage") && !hasCustomRuleFor("self:mode:rage"))
+    || (hasBloodrage && hasOption("self:mode:bloodrage") && !hasCustomRuleFor("self:mode:bloodrage"))) {
+    const modeOpt = hasOption("self:mode:bloodrage") ? "self:mode:bloodrage" : "self:mode:rage";
+    const label = modeOpt === "self:mode:bloodrage" ? "Bloodrage" : "Rage";
     rules.push(
-      {
-        key: "FlatModifier",
-        selector: "melee-attack",
-        value: 2,
-        bonusType: "morale",
-        sourceTag: "class:barbarian:rage:atk",
-        label: "Rage",
-        predicate: ["self:mode:rage"],
-      },
-      {
-        key: "FlatModifier",
-        selector: "melee-damage",
-        value: 2,
-        bonusType: "morale",
-        sourceTag: "class:barbarian:rage:dmg",
-        label: "Rage",
-        predicate: ["self:mode:rage"],
-      },
-      {
-        key: "FlatModifier",
-        selector: "ac",
-        value: -2,
-        bonusType: "penalty",
-        sourceTag: "class:barbarian:rage:ac",
-        label: "Rage",
-        predicate: ["self:mode:rage"],
-      },
+      { key: "FlatModifier", selector: "melee-attack", value: 2, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:atk`, label, predicate: [modeOpt] },
+      { key: "FlatModifier", selector: "melee-damage", value: 2, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:dmg`, label, predicate: [modeOpt] },
+      { key: "FlatModifier", selector: "ac", value: -2, bonusType: "penalty", sourceTag: `class:${label.toLowerCase()}:ac`, label, predicate: [modeOpt] },
     );
   }
 
-  // Studied Target (Slayer): +1 (+1 per 5 levels, max +5) attack & damage
-  const hasStudied = items.some((i) => /studied\s+target/i.test(String(i.name ?? "")));
-  if (hasStudied && hasOption("self:mode:studied-target") && !hasCustomRuleFor("self:mode:studied-target")) {
+  // Studied Target (Slayer)
+  if (items.some((i) => /studied\s+target/i.test(String(i.name ?? ""))) && hasOption("self:mode:studied-target") && !hasCustomRuleFor("self:mode:studied-target")) {
     const slayerLvl = Math.max(1, Number(classes.slayer ?? 1));
     const bonus = Math.min(5, 1 + Math.floor(slayerLvl / 5));
     rules.push(
-      {
-        key: "FlatModifier",
-        selector: "attack",
-        value: bonus,
-        bonusType: "untyped",
-        sourceTag: "class:slayer:studied-target:atk",
-        label: "Studied Target",
-        predicate: ["self:mode:studied-target"],
-      },
-      {
-        key: "FlatModifier",
-        selector: "damage",
-        value: bonus,
-        bonusType: "untyped",
-        sourceTag: "class:slayer:studied-target:dmg",
-        label: "Studied Target",
-        predicate: ["self:mode:studied-target"],
-      },
+      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "untyped", sourceTag: "class:slayer:studied-target:atk", label: "Studied Target", predicate: ["self:mode:studied-target"] },
+      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "untyped", sourceTag: "class:slayer:studied-target:dmg", label: "Studied Target", predicate: ["self:mode:studied-target"] },
+    );
+  }
+
+  // Inspire Courage (Bard: +1 at 1st, +2 at 5th, +3 at 11th, +4 at 17th)
+  if (items.some((i) => /inspire\s+courage/i.test(String(i.name ?? ""))) && hasOption("self:mode:inspire-courage") && !hasCustomRuleFor("self:mode:inspire-courage")) {
+    const bardLvl = Math.max(1, Number(classes.bard ?? 1));
+    let bonus = 1;
+    if (bardLvl >= 17) bonus = 4;
+    else if (bardLvl >= 11) bonus = 3;
+    else if (bardLvl >= 5) bonus = 2;
+    rules.push(
+      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:atk", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
+      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "competence", sourceTag: "class:bard:inspire-courage:dmg", label: "Inspire Courage", predicate: ["self:mode:inspire-courage"] },
+    );
+  }
+
+  // Bane (Inquisitor: +2 enhancement attack & damage)
+  if (items.some((i) => /\bbane\b/i.test(String(i.name ?? "")) && i.type !== "spell") && hasOption("self:mode:bane") && !hasCustomRuleFor("self:mode:bane")) {
+    rules.push(
+      { key: "FlatModifier", selector: "attack", value: 2, bonusType: "untyped", sourceTag: "class:inquisitor:bane:atk", label: "Bane", predicate: ["self:mode:bane"] },
+      { key: "FlatModifier", selector: "damage", value: 2, bonusType: "untyped", sourceTag: "class:inquisitor:bane:dmg", label: "Bane", predicate: ["self:mode:bane"] },
+    );
+  }
+
+  // Challenge (Cavalier/Samurai: +level damage, -2 AC vs non-target)
+  if (items.some((i) => /\bchallenge\b/i.test(String(i.name ?? ""))) && hasOption("self:mode:challenge") && !hasCustomRuleFor("self:mode:challenge")) {
+    const cavLvl = Math.max(1, Number(classes.cavalier ?? classes.samurai ?? 1));
+    rules.push(
+      { key: "FlatModifier", selector: "melee-damage", value: cavLvl, bonusType: "untyped", sourceTag: "class:cavalier:challenge:dmg", label: "Challenge", predicate: ["self:mode:challenge"] },
+    );
+  }
+
+  // Arcane Pool (Magus: +1 per 4 levels, max +5)
+  if (items.some((i) => /arcane\s+pool/i.test(String(i.name ?? ""))) && hasOption("self:mode:arcane-pool") && !hasCustomRuleFor("self:mode:arcane-pool")) {
+    const magusLvl = Math.max(1, Number(classes.magus ?? 1));
+    const bonus = Math.min(5, 1 + Math.floor((magusLvl - 1) / 4));
+    rules.push(
+      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "untyped", sourceTag: "class:magus:arcane-pool:atk", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
+      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "untyped", sourceTag: "class:magus:arcane-pool:dmg", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
+    );
+  }
+
+  // Mutagen (Alchemist: +2 melee atk/dmg, +2 natural armor)
+  if (items.some((i) => /\bmutagen\b/i.test(String(i.name ?? ""))) && hasOption("self:mode:mutagen") && !hasCustomRuleFor("self:mode:mutagen")) {
+    rules.push(
+      { key: "FlatModifier", selector: "melee-attack", value: 2, bonusType: "alchemical", sourceTag: "class:alchemist:mutagen:atk", label: "Mutagen", predicate: ["self:mode:mutagen"] },
+      { key: "FlatModifier", selector: "melee-damage", value: 2, bonusType: "alchemical", sourceTag: "class:alchemist:mutagen:dmg", label: "Mutagen", predicate: ["self:mode:mutagen"] },
+      { key: "FlatModifier", selector: "ac", value: 2, bonusType: "naturalArmor", sourceTag: "class:alchemist:mutagen:ac", label: "Mutagen", predicate: ["self:mode:mutagen"] },
+    );
+  }
+
+  // Fighting Defensively (-4 attack, +2 dodge AC)
+  if (hasOption("self:mode:fighting-defensively") && !hasCustomRuleFor("self:mode:fighting-defensively")) {
+    rules.push(
+      { key: "FlatModifier", selector: "ac", value: 2, bonusType: "dodge", sourceTag: "mode:fighting-defensively:ac", label: "Fighting Defensively", predicate: ["self:mode:fighting-defensively"] },
+    );
+  }
+
+  // Lunge (-2 AC, +5 ft reach noted in tactical bridge)
+  if (hasOption("self:mode:lunge") && !hasCustomRuleFor("self:mode:lunge")) {
+    rules.push(
+      { key: "FlatModifier", selector: "ac", value: -2, bonusType: "penalty", sourceTag: "feat:lunge:ac", label: "Lunge", predicate: ["self:mode:lunge"] },
     );
   }
 
@@ -382,9 +457,162 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}) {
 }
 
 /**
- * Build complete PF1e-Next 5-stage pipeline input, stance items, and Unified Strike inputs from a Foundry actor.
+ * Build a reconciled `BonusLedger` for Modifier Popover & Build Inspector by combining
+ * Stage-3 PF1e-Next rules with standard Foundry PF1 actor sources (armor, shield, DEX,
+ * size, natural armor, base saves, ability mods, BAB, initiative, and PF1 item changes).
  */
-export function buildPipelineBundleFromActor(actor, activeStances = new Set(), gripOverrides = {}) {
+export function buildReconciledActorBonusLedger(actor, preparedActor) {
+  const sys = actor?.system ?? {};
+  const entries = [];
+
+  // 1. Pull all Stage-3 PF1e-Next ledger entries first
+  const stage3Entries = typeof preparedActor?.stage3?._unconditionalLedger?.getEntries === "function"
+    ? preparedActor.stage3._unconditionalLedger.getEntries()
+    : [];
+  const stage3Targets = new Set();
+  for (const e of stage3Entries) {
+    stage3Targets.add(`${e.target}:${e.sourceTag}`);
+    entries.push({
+      target: e.target,
+      value: e.value,
+      bonusType: e.bonusType,
+      sourceTag: e.sourceTag,
+      sourceLabel: e.sourceLabel,
+      ...(e.abilitySource === undefined ? {} : { abilitySource: e.abilitySource }),
+      ...(e.abilityDerivation === undefined ? {} : { abilityDerivation: e.abilityDerivation }),
+    });
+  }
+
+  const pushIfMissing = (entry) => {
+    if (!Number.isFinite(entry.value) || entry.value === 0) return;
+    if (stage3Targets.has(`${entry.target}:${entry.sourceTag}`)) return;
+    entries.push(entry);
+  };
+
+  // 2. Ability scores (str..cha)
+  for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
+    const data = sys.abilities?.[ab];
+    if (!data) continue;
+    const baseVal = Number(data.value ?? 10);
+    const totalVal = Number(data.total ?? baseVal);
+    pushIfMissing({ target: ab, value: baseVal, bonusType: "untyped", sourceTag: `ability:${ab}:base`, sourceLabel: "Base Score" });
+    const bonusDelta = totalVal - baseVal + Number(data.damage ?? 0) + Number(data.drain ?? 0) + Number(data.userPenalty ?? 0);
+    if (bonusDelta !== 0) {
+      pushIfMissing({ target: ab, value: bonusDelta, bonusType: "enhancement", sourceTag: `ability:${ab}:mod`, sourceLabel: "Items / Racial / Buffs" });
+    }
+    if (Number(data.damage ?? 0) > 0) {
+      pushIfMissing({ target: ab, value: -Number(data.damage), bonusType: "penalty", sourceTag: `ability:${ab}:damage`, sourceLabel: "Ability Damage" });
+    }
+    if (Number(data.drain ?? 0) > 0) {
+      pushIfMissing({ target: ab, value: -Number(data.drain), bonusType: "penalty", sourceTag: `ability:${ab}:drain`, sourceLabel: "Ability Drain" });
+    }
+    if (Number(data.userPenalty ?? 0) > 0) {
+      pushIfMissing({ target: ab, value: -Number(data.userPenalty), bonusType: "penalty", sourceTag: `ability:${ab}:penalty`, sourceLabel: "Ability Penalty" });
+    }
+  }
+
+  // 3. AC components (Armor, Shield, DEX, Size, Natural Armor, residual misc/deflection)
+  const dexMod = Number(sys.abilities?.dex?.mod ?? 0);
+  const maxDex = sys.attributes?.maxDexBonus;
+  const effectiveDex = typeof maxDex === "number" && Number.isFinite(maxDex) ? Math.min(dexMod, maxDex) : dexMod;
+  pushIfMissing({ target: "ac", value: effectiveDex, bonusType: "untyped", sourceTag: "ability:dex:ac", sourceLabel: "Dexterity" });
+
+  let armorBonus = 0;
+  let shieldBonus = 0;
+  for (const item of Array.from(actor?.items ?? [])) {
+    if (item.type !== "equipment" || !item.system?.equipped) continue;
+    const sub = String(item.system?.subType ?? "").toLowerCase();
+    const acVal = Number(item.system?.armor?.value ?? 0) + Number(item.system?.armor?.enh ?? 0);
+    if (acVal <= 0) continue;
+    if (sub === "armor") {
+      armorBonus = Math.max(armorBonus, acVal);
+      pushIfMissing({ target: "ac", value: acVal, bonusType: "armor", sourceTag: `item:${item.id}`, sourceLabel: String(item.name ?? "Armor") });
+    }
+    else if (sub === "shield") {
+      shieldBonus = Math.max(shieldBonus, acVal);
+      pushIfMissing({ target: "ac", value: acVal, bonusType: "shield", sourceTag: `item:${item.id}`, sourceLabel: String(item.name ?? "Shield") });
+    }
+  }
+
+  const natAc = Number(sys.attributes?.naturalAC ?? 0);
+  if (natAc !== 0) {
+    pushIfMissing({ target: "ac", value: natAc, bonusType: "naturalArmor", sourceTag: "actor:natural-ac", sourceLabel: "Natural Armor" });
+  }
+  const sizeAcMap = { fine: 8, dim: 4, tiny: 2, sm: 1, med: 0, lg: -1, huge: -2, grg: -4, col: -8 };
+  const sizeAc = sizeAcMap[normalizeSizeKey(sys.traits?.size)] ?? 0;
+  if (sizeAc !== 0) {
+    pushIfMissing({ target: "ac", value: sizeAc, bonusType: "size", sourceTag: "actor:size-ac", sourceLabel: "Size" });
+  }
+
+  const acNormalTotal = Number(sys.attributes?.ac?.normal?.total ?? 10);
+  const acAccounted = 10 + effectiveDex + armorBonus + shieldBonus + natAc + sizeAc;
+  const acRemainder = acNormalTotal - acAccounted;
+  if (acRemainder !== 0) {
+    pushIfMissing({
+      target: "ac",
+      value: acRemainder,
+      bonusType: acRemainder > 0 ? "deflection" : "penalty",
+      sourceTag: "actor:ac-other",
+      sourceLabel: acRemainder > 0 ? "Deflection / Dodge / Misc" : "AC Penalties",
+    });
+  }
+
+  // 4. Saving Throws (Fort, Ref, Will)
+  const saveAbilities = { fort: "con", ref: "dex", will: "wis" };
+  for (const [saveKey, ablKey] of Object.entries(saveAbilities)) {
+    const saveObj = sys.attributes?.savingThrows?.[saveKey];
+    if (!saveObj) continue;
+    const base = Number(saveObj.base ?? 0);
+    const ablMod = Number(sys.abilities?.[ablKey]?.mod ?? 0);
+    const total = Number(saveObj.total ?? (base + ablMod));
+    pushIfMissing({ target: saveKey, value: base, bonusType: "untyped", sourceTag: `save:${saveKey}:base`, sourceLabel: "Base Save" });
+    pushIfMissing({ target: saveKey, value: ablMod, bonusType: "untyped", sourceTag: `save:${saveKey}:ability`, sourceLabel: ablKey.toUpperCase() });
+    const diff = total - (base + ablMod);
+    if (diff !== 0) {
+      pushIfMissing({
+        target: saveKey,
+        value: diff,
+        bonusType: diff > 0 ? "resistance" : "penalty",
+        sourceTag: `save:${saveKey}:other`,
+        sourceLabel: diff > 0 ? "Resistance / Class / Buffs" : "Save Penalties",
+      });
+    }
+  }
+
+  // 5. BAB & Initiative
+  const babTotal = Number(sys.attributes?.bab?.total ?? 0);
+  if (babTotal !== 0) {
+    pushIfMissing({ target: "bab", value: babTotal, bonusType: "untyped", sourceTag: "actor:bab", sourceLabel: "Class BAB" });
+  }
+  const initTotal = Number(sys.attributes?.init?.total ?? dexMod);
+  pushIfMissing({ target: "init", value: dexMod, bonusType: "untyped", sourceTag: "init:dex", sourceLabel: "Dexterity" });
+  const initOther = initTotal - dexMod;
+  if (initOther !== 0) {
+    pushIfMissing({ target: "init", value: initOther, bonusType: initOther > 0 ? "untyped" : "penalty", sourceTag: "init:misc", sourceLabel: "Feats / Traits / Misc" });
+  }
+
+  return new BonusLedger(entries);
+}
+
+/**
+ * Resolve configured ruleset variant (`paizo_1pp` or `eitr_2021`).
+ */
+export function resolveActiveRulesetVariant() {
+  try {
+    const setting = typeof game === "undefined" ? null : game.settings?.get?.("pf1-next", "rulesetVariant");
+    if (setting === "eitr_2021") return "eitr_2021";
+  }
+  catch {
+    // Setting not registered in headless tests
+  }
+  return "paizo_1pp";
+}
+
+/**
+ * Build complete PF1e-Next 5-stage pipeline input, reconciled `BonusLedger`, stance items,
+ * and Unified Strikes from a Foundry actor.
+ */
+export function buildPipelineBundleFromActor(actor, activeStances = new Set(), gripOverrides = {}, stanceSuboptions = {}) {
   const sys = actor?.system ?? {};
   const items = Array.from(actor?.items ?? []);
   const classes = {};
@@ -392,6 +620,7 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
   const rules = [];
   const ownedStanceItems = [];
   const strikeItems = [];
+  const equippedArmors = [];
 
   for (const item of items) {
     const tag = String(item.system?.tag || item.name || item.id).toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
@@ -429,6 +658,22 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
       });
     }
 
+    if (item.type === "equipment" && item.system?.equipped) {
+      const sub = String(item.system?.subType ?? "").toLowerCase();
+      if (sub === "armor" || sub === "shield") {
+        equippedArmors.push({
+          id: String(item.id),
+          name: String(item.name ?? sub),
+          kind: sub,
+          baseAC: Number(item.system?.armor?.value ?? 0),
+          enhAC: Number(item.system?.armor?.enh ?? 0),
+          maxDex: item.system?.armor?.dex ?? null,
+          isBroken: Boolean(item.system?.broken),
+          equipped: true,
+        });
+      }
+    }
+
     if (item.type === "weapon" || item.type === "attack") {
       const isEquipped = item.type === "weapon" ? Boolean(item.system?.equipped ?? false) : Boolean(item.system?.equipped ?? true);
       if (isEquipped) {
@@ -437,21 +682,27 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
     }
   }
 
-  // Add synthesized stance rules for standard PF1 compendium feats/class features
   const synthesizedRules = synthesizeActorStanceRules(items, activeStances, classes);
   rules.push(...synthesizedRules);
 
+  const passiveFeatOptions = collectPassiveFeatOptions(items);
+  const combinedOptions = new Set([...activeStances, ...passiveFeatOptions]);
+
   const rollOptionToggles = {};
   for (const key of activeStances) {
-    rollOptionToggles[key] = true;
+    rollOptionToggles[key] = stanceSuboptions?.[key] ?? true;
   }
+
+  const rulesetVariant = resolveActiveRulesetVariant();
+  const baseSize = normalizeSizeKey(sys.traits?.size);
+  const stature = sys.traits?.stature === "long" ? "long" : "tall";
 
   const pipelineInput = {
     actorId: String(actor?.id ?? "actor"),
-    rulesetVariant: "paizo_1pp",
+    rulesetVariant,
     rules,
     baseRollContext: {
-      options: new Set(activeStances),
+      options: combinedOptions,
     },
     items: pipelineItems,
     baseAbilities: {
@@ -462,7 +713,17 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
       wis: Number(sys.abilities?.wis?.total ?? sys.abilities?.wis?.value ?? 10),
       cha: Number(sys.abilities?.cha?.total ?? sys.abilities?.cha?.value ?? 10),
     },
-    size: normalizeSizeKey(sys.traits?.size),
+    abilityDamage: {
+      str: Number(sys.abilities?.str?.damage ?? 0),
+      dex: Number(sys.abilities?.dex?.damage ?? 0),
+      con: Number(sys.abilities?.con?.damage ?? 0),
+      int: Number(sys.abilities?.int?.damage ?? 0),
+      wis: Number(sys.abilities?.wis?.damage ?? 0),
+      cha: Number(sys.abilities?.cha?.damage ?? 0),
+    },
+    baseSize,
+    stature,
+    equippedArmors,
     level: Number(sys.details?.level?.value ?? 1),
     bab: Number(sys.attributes?.bab?.total ?? 0),
     baseSaves: {
@@ -475,11 +736,21 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
   };
 
   const preparedActor = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare(pipelineInput);
-  const unifiedStrikes = buildUnifiedStrikes(preparedActor, strikeItems, preparedActor.stage1.rollOptions);
+  const strikeRollOptions = {
+    options: new Set([
+      ...combinedOptions,
+      ...preparedActor.stage1.rollOptions.filter((r) => r.enabled).map((r) => r.option),
+    ]),
+    gripOverrides,
+  };
+  const unifiedStrikes = buildUnifiedStrikes(preparedActor, strikeItems, strikeRollOptions);
+  const bonusLedger = buildReconciledActorBonusLedger(actor, preparedActor);
 
   return {
+    rulesetVariant,
     pipelineInput,
     preparedActor,
+    bonusLedger,
     ownedStanceItems,
     strikeItems,
     unifiedStrikes,
@@ -488,8 +759,9 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
 
 /**
  * Convert a Foundry Token / TokenDocument into a `TacticalToken` for `tactical-overlays.ts`.
+ * When `activeStrike` is supplied, reach / reach-weapon properties reflect ONLY that weapon.
  */
-export function adaptFoundryTokenToTactical(token, gridSizePx = 100) {
+export function adaptFoundryTokenToTactical(token, gridSizePx = 100, activeStrike = null) {
   if (!token) return null;
   const doc = token.document ?? token;
   const actor = token.actor ?? doc.actor ?? null;
@@ -514,12 +786,16 @@ export function adaptFoundryTokenToTactical(token, gridSizePx = 100) {
   let cannotBeFlanked = false;
   let hasSnapShot = false;
   let hasImprovedSnapShot = false;
-  let isReachWeapon = false;
-  let maxReachFt;
+  let hasShortHaft = false;
+  let hasArmorSpikes = false;
+  let hasBite = false;
+  let hasImprovedUnarmed = false;
   let hasMeleeWeapon = false;
-  let hasEquippedWeapon = false;
+  let anyReachWeapon = false;
+  let anyReachMaxFt;
 
   for (const item of items) {
+    if (item.system?.disabled) continue;
     const lowerName = String(item.name ?? "").toLowerCase();
     if (item.type === "feat" || item.type === "class") {
       if (lowerName.includes("outflank")) hasOutflank = true;
@@ -537,24 +813,48 @@ export function adaptFoundryTokenToTactical(token, gridSizePx = 100) {
       else if (lowerName.includes("snap shot")) {
         hasSnapShot = true;
       }
-      if (lowerName.includes("improved unarmed strike")) hasMeleeWeapon = true;
+      if (lowerName.includes("short haft")) hasShortHaft = true;
+      if (lowerName.includes("improved unarmed strike")) hasImprovedUnarmed = true;
     }
-    if ((item.type === "weapon" || item.type === "attack") && (item.system?.equipped ?? true)) {
-      hasEquippedWeapon = true;
+    if ((item.type === "weapon" || item.type === "attack") && (item.system?.equipped ?? (item.type === "attack"))) {
       const subtype = String(item.system?.weaponSubtype ?? "").toLowerCase();
-      if (subtype !== "ranged") {
+      const firstAction = Array.isArray(item.system?.actions) ? item.system.actions[0] : null;
+      const firstActionType = String(firstAction?.actionType ?? "").toLowerCase();
+      const isRangedItem = subtype === "ranged" || firstActionType === "rwak" || firstActionType === "rsak";
+      if (lowerName.includes("armor spikes")) hasArmorSpikes = true;
+      if (lowerName.includes("bite") && item.system?.subType === "natural") hasBite = true;
+      if (!isRangedItem) {
         hasMeleeWeapon = true;
         const props = item.system?.properties ?? {};
         if (props.rch || props.reach) {
           const naturalReach = Number(sys.traits?.reach?.total?.melee ?? 5);
-          isReachWeapon = true;
-          maxReachFt = Math.max(maxReachFt ?? 0, naturalReach * 2);
+          anyReachWeapon = true;
+          anyReachMaxFt = Math.max(anyReachMaxFt ?? 0, naturalReach * 2);
         }
       }
     }
   }
 
-  // Collect active conditions from actor.statuses (Foundry v12+/v14) and PF1 conditions object
+  // Creature types immune to flanking (Elemental, Ooze, Swarm)
+  const creatureTypes = Array.from(sys.traits?.creatureTypes?.value ?? []);
+  if (creatureTypes.some((t) => ["ooze", "elemental", "swarm"].includes(String(t).toLowerCase()))) {
+    cannotBeFlanked = true;
+  }
+
+  const naturalReachFt = Number(sys.traits?.reach?.total?.melee ?? 5) || 5;
+  let isReachWeapon = anyReachWeapon;
+  let maxReachFt = anyReachMaxFt;
+  let rangedOnly = !hasMeleeWeapon && !hasImprovedUnarmed;
+
+  // When evaluating the attacker for a SPECIFIC active strike, use ONLY that strike's reach/weapon profile!
+  if (activeStrike) {
+    const isRangedStrike = activeStrike.category === "ranged";
+    const strikeTraits = Array.isArray(activeStrike.traits) ? activeStrike.traits : [];
+    isReachWeapon = !isRangedStrike && strikeTraits.includes("reach");
+    maxReachFt = activeStrike.reachFt ?? (isReachWeapon ? naturalReachFt * 2 : naturalReachFt);
+    rangedOnly = isRangedStrike;
+  }
+
   const conditions = [];
   const rawStatuses = actor?.statuses instanceof Set ? Array.from(actor.statuses) : [];
   for (const s of rawStatuses) {
@@ -567,8 +867,6 @@ export function adaptFoundryTokenToTactical(token, gridSizePx = 100) {
       conditions.push(key.toLowerCase());
     }
   }
-
-  const naturalReachFt = Number(sys.traits?.reach?.total?.melee ?? 5);
   const hpVal = sys.attributes?.hp?.value;
   if (typeof hpVal === "number" && hpVal < 0 && !conditions.includes("unconscious")) {
     conditions.push("unconscious");
@@ -587,12 +885,15 @@ export function adaptFoundryTokenToTactical(token, gridSizePx = 100) {
     ...(docWidth > 0 ? { widthSquares: docWidth } : {}),
     ...(docHeight > 0 ? { heightSquares: docHeight } : {}),
     disposition,
-    naturalReachFt: Number.isFinite(naturalReachFt) && naturalReachFt > 0 ? naturalReachFt : 5,
+    naturalReachFt,
     isReachWeapon,
     ...(maxReachFt ? { maxReachFt } : {}),
-    rangedOnly: hasEquippedWeapon && !hasMeleeWeapon,
+    rangedOnly,
     hasSnapShot,
     hasImprovedSnapShot,
+    hasShortHaft,
+    hasArmorSpikes,
+    hasBite,
     hasOutflank,
     hasPackFlanking,
     hasSoloTactics,
@@ -603,7 +904,8 @@ export function adaptFoundryTokenToTactical(token, gridSizePx = 100) {
 }
 
 /**
- * Extract a `TargetCombatProfile` from a Foundry target token/actor for `resolveAction(...)`.
+ * Extract PF1 target defenses (`DR`, `ER`, `DI`, `DV`, `Hardness`, `Incorporeal`, `Mirror Image`,
+ * `Fortification`, `Uncanny Dodge`) from a Foundry target actor into `TargetCombatProfile`.
  */
 export function buildTargetCombatProfile(targetToken, overrides = {}) {
   if (!targetToken) return null;
@@ -617,22 +919,124 @@ export function buildTargetCombatProfile(targetToken, overrides = {}) {
   const coverBonus = COVER_AC_BONUSES[overrides.cover ?? "none"] ?? 0;
   const isProne = Boolean(overrides.targetProne ?? conds.prone ?? statuses.has("prone"));
   const invisible = Boolean(conds.invisible ?? statuses.has("invisible"));
-  const baseConcealment = invisible ? 50 : 0;
-  const concealmentPercent = Math.max(baseConcealment, Number(overrides.concealmentPercent ?? 0));
+
+  // Explicit concealment override (when user chooses 0% vs auto-invisible, respect explicit dialog choice if provided)
+  const autoConceal = invisible ? 50 : 0;
+  const concealmentPercent = overrides.concealmentOverride === undefined
+    ? Math.max(autoConceal, Number(overrides.concealmentPercent ?? 0))
+    : Number(overrides.concealmentOverride) || 0;
+
+  // Extract PF1 DR entries (`sys.traits.dr.value`) -> exact `DamageReductionSpec` schema
+  const drEntries = [];
+  const rawDr = sys.traits?.dr?.value;
+  if (Array.isArray(rawDr)) {
+    for (const entry of rawDr) {
+      const value = Number(entry?.amount ?? 0);
+      if (value <= 0) continue;
+      const bypassTraits = Array.isArray(entry?.types)
+        ? entry.types.filter(Boolean).map((t) => String(t).trim()).filter((t) => t !== "-" && t !== "—")
+        : [];
+      let bypassLogic = "none";
+      if (bypassTraits.length > 0) {
+        bypassLogic = entry?.operator === false ? "and" : "or";
+      }
+      drEntries.push({
+        value,
+        bypassLogic,
+        bypassTraits,
+        sourceLabel: bypassTraits.length > 0
+          ? `DR ${value}/${bypassTraits.join(bypassLogic === "and" ? " and " : " or ")}`
+          : `DR ${value}/—`,
+      });
+    }
+  }
+
+  // Extract PF1 Energy Resistance (`sys.traits.eres.value`) -> exact `EnergyResistanceSpec[]` schema
+  const energyResMap = new Map();
+  const rawEres = sys.traits?.eres?.value;
+  if (Array.isArray(rawEres)) {
+    for (const entry of rawEres) {
+      const value = Number(entry?.amount ?? 0);
+      if (value <= 0) continue;
+      const types = Array.isArray(entry?.types) ? entry.types : [];
+      for (const t of types) {
+        if (!t) continue;
+        const key = String(t).trim().toLowerCase();
+        energyResMap.set(key, Math.max(energyResMap.get(key) ?? 0, value));
+      }
+    }
+  }
+  const energyResistance = Array.from(energyResMap, ([energyType, value]) => ({
+    energyType,
+    value,
+    sourceLabel: `ER ${value} (${energyType})`,
+  }));
+
+  // Extract Damage Immunities (`di`) and Vulnerabilities (`dv`) -> exact `energyImmunity` / `energyVulnerability`
+  const toLowerSet = (raw) => {
+    if (!raw) return [];
+    let arr = [];
+    if (Array.isArray(raw)) arr = raw;
+    else if (raw instanceof Set) arr = Array.from(raw);
+    else if (Array.isArray(raw.value)) arr = raw.value;
+    return arr.map((v) => String(v).trim().toLowerCase()).filter(Boolean);
+  };
+  const energyImmunity = toLowerSet(sys.traits?.di);
+  const energyVulnerability = toLowerSet(sys.traits?.dv);
+
+  const items = Array.from(actor?.items ?? []);
+  const hasUncannyDodge = items.some((i) => /uncanny\s+dodge/i.test(String(i.name ?? "")) && !i.system?.disabled);
+  const subtypes = toLowerSet(sys.traits?.creatureSubtypes);
+  const creatureTypes = toLowerSet(sys.traits?.creatureTypes);
+  const incorporeal = subtypes.includes("incorporeal") || Boolean(conds.incorporeal);
+  const immuneCritAndPrecision = creatureTypes.some((t) => ["ooze", "elemental", "swarm"].includes(t));
+
+  // Detect active Mirror Image / Fortification buffs
+  let mirrorImages = 0;
+  let fortificationPercent = 0;
+  for (const item of items) {
+    if (item.type === "buff" && item.system?.active) {
+      const name = String(item.name ?? "").toLowerCase();
+      if (name.includes("mirror image")) {
+        mirrorImages = Math.max(mirrorImages, Number(item.system?.level ?? 4));
+      }
+    }
+    const name = String(item.name ?? "").toLowerCase();
+    if (item.system?.equipped !== false) {
+      if (name.includes("heavy fortification")) fortificationPercent = Math.max(fortificationPercent, 75);
+      else if (name.includes("moderate fortification")) fortificationPercent = Math.max(fortificationPercent, 50);
+      else if (name.includes("light fortification")) fortificationPercent = Math.max(fortificationPercent, 25);
+    }
+  }
+
+  const hardness = Number(sys.traits?.hardness ?? 0);
+  const alignment = String(sys.details?.alignment ?? "").toLowerCase();
 
   return {
     tokenId: String(targetToken.id ?? actor?.id ?? "target"),
+    tokenUuid: targetToken.document?.uuid ?? targetToken.uuid ?? null,
     name: String(targetToken.name ?? actor?.name ?? "Target"),
+    alignment,
+    isEvil: alignment.includes("e"),
     ac: Number(ac.normal?.total ?? 10) + coverBonus,
     touchAc: Number(ac.touch?.total ?? 10) + coverBonus,
     flatFootedAc: Number(ac.flatFooted?.total ?? 10) + coverBonus,
     cmd: Number(cmd.total ?? 10),
     flatFootedCmd: Number(cmd.flatFootedTotal ?? 10),
     isFlatFooted: Boolean(conds.flatFooted ?? statuses.has("flatFooted")),
+    hasUncannyDodge,
     concealmentPercent,
     invisible,
+    ...(mirrorImages > 0 ? { mirrorImages } : {}),
+    ...(fortificationPercent > 0 ? { fortificationPercent } : {}),
     defense: {
-      hardness: Number(sys.traits?.hardness ?? 0) || undefined,
+      ...(drEntries.length > 0 ? { dr: drEntries } : {}),
+      ...(energyResistance.length > 0 ? { energyResistance } : {}),
+      ...(energyImmunity.length > 0 ? { energyImmunity } : {}),
+      ...(energyVulnerability.length > 0 ? { energyVulnerability } : {}),
+      ...(hardness > 0 ? { hardness } : {}),
+      ...(incorporeal ? { incorporeal: true } : {}),
+      ...(immuneCritAndPrecision ? { immuneCritical: true, immunePrecision: true } : {}),
     },
     isProne,
   };
@@ -659,29 +1063,43 @@ function humanizeFlankingReason(flankRes, { isMelee, hasTarget, distanceFt, effe
 
 /**
  * Inspect live canvas tokens & targets to compute distance, reach/range warnings,
- * and automatic PF1e Flanking detection (with clear reasons).
+ * and automatic PF1e Flanking detection (hiding GM-hidden tokens, honoring unlinked
+ * NPC token identity, scene grid distance, thrown 5x cap, and reach-weapon dead zones).
  */
 export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userObj }) {
   const c = canvasObj ?? (typeof canvas === "undefined" ? null : canvas);
   const u = userObj ?? (typeof game === "undefined" ? null : game.user);
+  const isViewerGM = Boolean(u?.isGM);
   const gridSizePx = Number(c?.grid?.size ?? c?.scene?.grid?.size ?? 100) || 100;
+  const gridDistanceFt = Number(c?.grid?.distance ?? c?.scene?.grid?.distance ?? 5) || 5;
   const placeables = Array.from(c?.tokens?.placeables ?? []);
   const controlled = Array.from(c?.tokens?.controlled ?? []);
 
-  // Locate attacker token: prefer controlled token matching actor, else any active scene token for actor
-  const attackerToken
-    = controlled.find((t) => t.actor?.id === actor?.id)
-      ?? placeables.find((t) => t.actor?.id === actor?.id)
-      ?? actor?.getActiveTokens?.()?.[0]
-      ?? null;
+  // Unlinked token identity FIRST (`actor.token.object`), then controlled token, then active token
+  let attackerToken = null;
+  if (actor?.isToken && actor.token) {
+    attackerToken = actor.token.object ?? placeables.find((t) => t.id === actor.token.id) ?? null;
+  }
+  if (!attackerToken) {
+    attackerToken
+      = controlled.find((t) => t.actor?.id === actor?.id && !t.actor?.isToken)
+        ?? controlled.find((t) => t.actor?.id === actor?.id)
+        ?? placeables.find((t) => t.actor?.id === actor?.id && !t.actor?.isToken)
+        ?? placeables.find((t) => t.actor?.id === actor?.id)
+        ?? actor?.getActiveTokens?.()?.[0]
+        ?? null;
+  }
 
-  // Locate first targeted token (excluding self if somehow self-targeted)
-  const rawTargets = Array.from(u?.targets ?? []);
-  const targetToken = rawTargets.find((t) => t?.id !== attackerToken?.id) ?? rawTargets[0] ?? null;
+  const rawTargets = Array.from(u?.targets ?? []).filter((t) => t?.id !== attackerToken?.id);
+  const targetToken = rawTargets[0] ?? null;
+  const multiTargetNote = rawTargets.length > 1
+    ? `${rawTargets.length} tokens targeted — resolving against ${String(targetToken?.name ?? targetToken?.actor?.name ?? "first target")}.`
+    : null;
 
   const isMelee = strike?.category !== "ranged";
+  const isThrown = strike?.grip === "thrown" || Boolean(strike?.traits?.includes?.("thrown"));
   const effectiveReachFt = Number(strike?.reachFt ?? actor?.system?.traits?.reach?.total?.melee ?? 5) || 5;
-  const rangeIncrementFt = strike?.rangeIncrementFt ? Number(strike.rangeIncrementFt) : (isMelee ? null : 30);
+  const rangeIncrementFt = strike?.rangeIncrementFt ? Number(strike.rangeIncrementFt) : null;
 
   if (!targetToken) {
     return {
@@ -691,6 +1109,9 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
       targetToken: null,
       targetName: null,
       targetTokenId: null,
+      targetTokenUuid: null,
+      targetIsEvil: null,
+      multiTargetNote: null,
       distanceFt: null,
       effectiveReachFt,
       rangeIncrementFt,
@@ -710,6 +1131,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
 
   const targetName = String(targetToken.name ?? targetToken.actor?.name ?? "Target");
   const targetTokenId = String(targetToken.id ?? targetToken.document?.id ?? "");
+  const targetTokenUuid = targetToken.document?.uuid ?? targetToken.uuid ?? null;
   const targetProfile = buildTargetCombatProfile(targetToken);
 
   if (!attackerToken) {
@@ -720,6 +1142,9 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
       targetToken,
       targetName,
       targetTokenId,
+      targetTokenUuid,
+      targetIsEvil: targetProfile?.alignment ? targetProfile.isEvil : null,
+      multiTargetNote,
       distanceFt: null,
       effectiveReachFt,
       rangeIncrementFt,
@@ -727,7 +1152,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
       rangeStatus: "no-attacker-token",
       rangeSeverity: "info",
       rangePenalty: 0,
-      rangeMessage: `Target: ${targetName} (place ${actor?.name ?? "character"} token on scene to measure distance & flanking).`,
+      rangeMessage: `Target: ${targetName} (place ${actor?.name ?? "character"} token on scene to measure distance and flanking).`,
       autoFlanking: false,
       flankingBonus: 2,
       flankingAllies: [],
@@ -737,11 +1162,11 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
     };
   }
 
-  const attackerTactical = adaptFoundryTokenToTactical(attackerToken, gridSizePx);
+  const attackerTactical = adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike);
   const targetTactical = adaptFoundryTokenToTactical(targetToken, gridSizePx);
-  const distanceFt = measureTokenDistanceFt(attackerTactical, targetTactical);
+  const rawDist5Ft = measureTokenDistanceFt(attackerTactical, targetTactical);
+  const distanceFt = Math.round((rawDist5Ft / 5) * gridDistanceFt);
 
-  // Reach & Range check
   let inRange = true;
   let rangeStatus = "in-reach";
   let rangeSeverity = "ok";
@@ -749,26 +1174,40 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
   let rangeMessage;
 
   if (isMelee) {
+    const hasDeadZone = attackerTactical.isReachWeapon
+      && !attackerTactical.hasShortHaft
+      && !attackerTactical.hasArmorSpikes
+      && !attackerTactical.hasBite;
+    const minReachFt = hasDeadZone
+      ? Math.min(effectiveReachFt, Math.max(attackerTactical.naturalReachFt + 5, effectiveReachFt / 2))
+      : 0;
+
     if (distanceFt > effectiveReachFt) {
       inRange = false;
       rangeStatus = "out-of-reach";
       rangeSeverity = "warning";
       rangeMessage = `${targetName} is ${distanceFt} ft. away — exceeds your ${effectiveReachFt} ft. melee reach. Move adjacent (or roll anyway).`;
     }
+    else if (hasDeadZone && distanceFt < minReachFt) {
+      inRange = false;
+      rangeStatus = "reach-dead-zone";
+      rangeSeverity = "warning";
+      rangeMessage = `${targetName} is adjacent (${distanceFt} ft.) — inside your reach weapon's dead zone (threatens ${minReachFt}–${effectiveReachFt} ft.).`;
+    }
     else {
       rangeMessage = `${targetName} is ${distanceFt} ft. away — within your ${effectiveReachFt} ft. melee reach.`;
     }
   }
-  else {
-    const inc = rangeIncrementFt || 30;
-    const maxRange = inc * 10;
-    const extraIncrements = Math.max(0, Math.ceil(distanceFt / inc) - 1);
+  else if (rangeIncrementFt) {
+    const maxIncrements = isThrown ? 5 : 10;
+    const maxRange = rangeIncrementFt * maxIncrements;
+    const extraIncrements = Math.max(0, Math.ceil(distanceFt / rangeIncrementFt) - 1);
     rangePenalty = extraIncrements * -2;
     if (distanceFt > maxRange) {
       inRange = false;
       rangeStatus = "out-of-range";
       rangeSeverity = "warning";
-      rangeMessage = `${targetName} is ${distanceFt} ft. away — beyond max range (${maxRange} ft.).`;
+      rangeMessage = `${targetName} is ${distanceFt} ft. away — beyond max ${isThrown ? "thrown " : ""}range (${maxRange} ft.).`;
     }
     else if (rangePenalty < 0) {
       rangeStatus = "range-penalty";
@@ -777,23 +1216,32 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
     }
     else {
       rangeStatus = "in-range";
-      rangeMessage = `${targetName} is ${distanceFt} ft. away — within first range increment (${inc} ft.).`;
+      rangeMessage = `${targetName} is ${distanceFt} ft. away — within first range increment (${rangeIncrementFt} ft.).`;
     }
   }
+  else {
+    rangeStatus = "unknown-range";
+    rangeSeverity = "info";
+    rangeMessage = `${targetName} is ${distanceFt} ft. away (no range increment set on weapon — adjust misc penalty if needed).`;
+  }
 
-  // Gather potential flanking allies (same disposition as attacker, excluding attacker & target)
+  // Filter allies: exclude self, target, neutral bystanders, and GM-hidden/invisible tokens for players!
   const allyTacticals = placeables
-    .filter((t) => t.id !== attackerToken.id && t.id !== targetToken.id)
+    .filter((t) => {
+      if (t.id === attackerToken.id || t.id === targetToken.id) return false;
+      if (!isViewerGM && (t.document?.hidden || t.visible === false)) return false;
+      return true;
+    })
     .map((t) => adaptFoundryTokenToTactical(t, gridSizePx))
-    .filter((t) => t && t.disposition === attackerTactical.disposition);
+    .filter((t) => t && t.disposition !== "neutral" && t.disposition === attackerTactical.disposition);
 
   const flankRes = evaluateFlanking(attackerTactical, targetTactical, allyTacticals, {
     attackKind: isMelee ? "melee" : "ranged",
     gridSizePx,
   });
 
-  const hasOutflank = Boolean(attackerTactical.hasOutflank);
-  const flankingBonus = flankRes.isFlanking ? flankRes.flankingBonus : (hasOutflank ? 4 : 2);
+  // Manual flanking grants +4 ONLY if Outflank was actually verified with an Outflank ally; otherwise +2
+  const flankingBonus = flankRes.isFlanking ? flankRes.flankingBonus : 2;
   const allyNameById = new Map(allyTacticals.map((a) => [a.id, a.name]));
   const flankingAllies = (flankRes.flankingAllyIds ?? []).map((id) => allyNameById.get(id) ?? id);
   const autoFlankingReason = humanizeFlankingReason(flankRes, {
@@ -812,6 +1260,9 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
     targetToken,
     targetName,
     targetTokenId,
+    targetTokenUuid,
+    targetIsEvil: targetProfile?.alignment ? targetProfile.isEvil : null,
+    multiTargetNote,
     distanceFt,
     effectiveReachFt,
     rangeIncrementFt,
@@ -830,20 +1281,64 @@ export function evaluateLiveTacticalSituation({ actor, strike, canvasObj, userOb
 }
 
 /**
- * Compute live Attack Dialog preview numbers given current strike, live tactical state,
- * and user situational overrides (including manual Flanking override).
+ * Canonical default form state shared identically by BOTH `AltAttackDialogPF` and `Shift+Click` fast-roll.
  */
-export function computeAttackDialogPreview({ strike, mode = "full", attackIndex = 0, tactical, formState }) {
+export function buildDefaultAttackFormState(tactical, strike, actor, activeStances = new Set()) {
+  const ownsPointBlankShot = actorHasFeatOrFeature(actor, /point[- ]blank\s+shot/i);
+  const pbsAlreadyOnDock = activeStances.has("self:mode:point-blank-shot");
+  const within30Ft = tactical?.distanceFt !== null && tactical?.distanceFt !== undefined && tactical.distanceFt <= 30;
+
+  return {
+    /** Tri-state override: `null` follows live auto-detection, `true` forces ON, `false` forces OFF. */
+    flankingOverride: null,
+    higherGround: false,
+    charge: false,
+    targetProne: Boolean(tactical?.targetProneAuto),
+    pointBlankShot: Boolean(strike?.category === "ranged" && ownsPointBlankShot && !pbsAlreadyOnDock && within30Ft),
+    ownsPointBlankShot,
+    pbsAlreadyOnDock,
+    applyRangePenalty: true,
+    cover: "none",
+    concealmentPercent: Number(tactical?.autoConcealmentPercent ?? 0),
+    concealmentTouched: false,
+    miscAttack: 0,
+    miscDamage: 0,
+  };
+}
+
+/**
+ * Compute live Attack Dialog preview numbers using tri-state Flanking override and situational modifiers.
+ */
+export function computeAttackDialogPreview({ strike, mode = "full", attackIndex = 0, tactical, formState, activeStances = new Set() }) {
   const isMelee = strike?.category !== "ranged";
   const autoFlanking = Boolean(tactical?.autoFlanking);
-  const flankingActive = isMelee && Boolean(formState?.flanking ?? autoFlanking);
-  const flankingIsOverride = isMelee && (flankingActive !== autoFlanking);
-  const flankingBonus = Number(tactical?.flankingBonus ?? 2) || 2;
+
+  // Support both tri-state `flankingOverride` (preferred) and legacy boolean `flanking`
+  let flankingActive = false;
+  let flankingIsOverride = false;
+  if (isMelee) {
+    if (formState?.flankingOverride === true || formState?.flankingOverride === false) {
+      flankingActive = formState.flankingOverride;
+      flankingIsOverride = flankingActive !== autoFlanking;
+    }
+    else if (typeof formState?.flanking === "boolean") {
+      flankingActive = formState.flanking;
+      flankingIsOverride = flankingActive !== autoFlanking;
+    }
+    else {
+      flankingActive = autoFlanking;
+      flankingIsOverride = false;
+    }
+  }
+
+  const flankingBonus = flankingActive
+    ? (autoFlanking ? (Number(tactical?.flankingBonus ?? 2) || 2) : 2)
+    : (Number(tactical?.flankingBonus ?? 2) || 2);
 
   const higherGround = isMelee && Boolean(formState?.higherGround);
   const charge = isMelee && Boolean(formState?.charge);
   const targetProne = Boolean(formState?.targetProne);
-  const pointBlankShot = !isMelee && Boolean(formState?.pointBlankShot);
+  const pointBlankShot = !isMelee && Boolean(formState?.pointBlankShot) && !formState?.pbsAlreadyOnDock;
   const applyRangePenalty = !isMelee && (formState?.applyRangePenalty !== false);
   const rangePenalty = applyRangePenalty ? Number(tactical?.rangePenalty ?? 0) : 0;
   const coverKey = formState?.cover in COVER_AC_BONUSES ? formState.cover : "none";
@@ -855,6 +1350,7 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
   let situationalAttackDelta = 0;
   let situationalDamageDelta = 0;
   const modifierTags = [];
+  const advisoryWarnings = [];
 
   if (flankingActive) {
     situationalAttackDelta += flankingBonus;
@@ -869,7 +1365,10 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
   }
   if (charge) {
     situationalAttackDelta += 2;
-    modifierTags.push("Charge +2 (-2 AC)");
+    modifierTags.push("Charge +2 (−2 AC manual)");
+    if (mode === "full" && (strike?.attacks?.length ?? 0) > 1) {
+      advisoryWarnings.push("Charge normally allows one attack unless you have Pounce. −2 AC is not auto-applied.");
+    }
   }
   if (targetProne) {
     const proneMod = isMelee ? 4 : -4;
@@ -899,12 +1398,22 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
   if (concealmentPercent > 0) {
     modifierTags.push(`Concealment ${concealmentPercent}%`);
   }
+  if (activeStances?.has?.("self:mode:smite-evil") && tactical?.hasTargetToken && tactical?.targetIsEvil === false) {
+    advisoryWarnings.push(`Smite Evil is active, but ${tactical.targetName} is not Evil-aligned.`);
+  }
+  if (tactical?.multiTargetNote) {
+    advisoryWarnings.push(tactical.multiTargetNote);
+  }
 
   const allChips = Array.isArray(strike?.attacks) ? strike.attacks : [];
-  const selectedChips
-    = mode === "single" && allChips[attackIndex]
-      ? [allChips[attackIndex]]
-      : (allChips.length > 0 ? allChips : [{ index: 0, bonus: 0, formattedBonus: "+0", kind: "primary" }]);
+  let selectedChips;
+  if (mode === "single") {
+    const clampedIdx = Math.max(0, Math.min(allChips.length - 1, Number(attackIndex) || 0));
+    selectedChips = allChips[clampedIdx] ? [allChips[clampedIdx]] : [{ index: 0, bonus: 0, formattedBonus: "+0", kind: "primary" }];
+  }
+  else {
+    selectedChips = allChips.length > 0 ? allChips : [{ index: 0, bonus: 0, formattedBonus: "+0", kind: "primary" }];
+  }
 
   const previewChips = selectedChips.map((chip) => {
     const total = Number(chip.bonus ?? 0) + situationalAttackDelta;
@@ -917,7 +1426,7 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
 
   const attackPreviewSummary = previewChips.map((c) => c.formattedTotal).join(" / ");
 
-  let damagePreviewSummary = strike?.damageSummary ?? "";
+  let damagePreviewSummary = strike?.category === "maneuver" ? "" : (strike?.damageSummary ?? "");
   if (situationalDamageDelta !== 0 && damagePreviewSummary) {
     damagePreviewSummary = `${damagePreviewSummary} ${formatSignedBonus(situationalDamageDelta)}`;
   }
@@ -934,6 +1443,7 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     concealmentPercent,
     rangePenalty,
     modifierTags,
+    advisoryWarnings,
     previewChips,
     attackPreviewSummary,
     damagePreviewSummary,
@@ -951,8 +1461,62 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
 }
 
 /**
- * Roll real Foundry `Roll` dice (when available) or Math.random fallback, feed them through
- * PF1e-Next `resolveAction(...)`, build `attack-next-card.hbs` context, and post to chat.
+ * Evaluate real Foundry `Roll` dice into a sequence RNG + `Roll[]` array so Foundry RNG,
+ * audit logs, and Dice So Nice trigger authentically.
+ */
+async function buildFoundryRollPool(slots, damageInstances, critMultiplier = 2) {
+  if (typeof Roll !== "function") {
+    return { rng: undefined, rolls: [] };
+  }
+  const rolls = [];
+  const faces = [];
+
+  // Roll a generous pool of Foundry dice (2 d20s + 1 d100 per slot + damage dice per slot)
+  // Note: We track requested dice cleanly via a custom RNG backed by real pre-rolled per-die pools.
+  const poolBySides = new Map();
+  const enqueue = async (sides, count) => {
+    if (count <= 0) return;
+    const r = await new Roll(`${count}d${sides}`).evaluate();
+    rolls.push(r);
+    const dieTerm = r.terms?.find((t) => Array.isArray(t.results));
+    const list = poolBySides.get(sides) ?? [];
+    for (const res of dieTerm?.results ?? []) {
+      list.push(Number(res.result));
+    }
+    poolBySides.set(sides, list);
+  };
+
+  const slotCount = Math.max(1, slots.length);
+  await enqueue(20, slotCount * 2);
+  await enqueue(100, slotCount);
+
+  for (const inst of damageInstances) {
+    const match = /(\d+)d(\d+)/i.exec(String(inst.formula ?? ""));
+    if (match) {
+      const cnt = Number.parseInt(match[1], 10) || 1;
+      const sides = Number.parseInt(match[2], 10) || 6;
+      await enqueue(sides, cnt * slotCount * Math.max(2, critMultiplier));
+    }
+  }
+
+  const rng = {
+    rollDie(sides) {
+      const s = Math.max(1, Math.floor(sides));
+      const list = poolBySides.get(s);
+      if (list && list.length > 0) {
+        return Math.max(1, Math.min(s, Math.floor(list.shift())));
+      }
+      return Math.floor(Math.random() * s) + 1;
+    },
+  };
+
+  return { rng, rolls, faces };
+}
+
+/**
+ * Execute a Strike attack (single, full, or combat maneuver), roll real Foundry dice,
+ * resolve target defenses, store audience-safe content + per-viewer hydration flags,
+ * respect Foundry roll modes, and show accurate toast feedback.
  */
 export async function executeStrikeAttackRoll({
   actor,
@@ -961,13 +1525,20 @@ export async function executeStrikeAttackRoll({
   attackIndex = 0,
   tactical,
   formState = {},
+  activeStances = new Set(),
   isGM,
   gmPrivacyMode = false,
 }) {
-  const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState });
+  const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances });
   const isMelee = preview.isMelee;
-  const attackKind = strike.category === "maneuver" ? "maneuver" : (isMelee ? "melee" : "ranged");
-  const defenseKind = strike.category === "maneuver" ? "cmd" : "ac";
+  const isManeuver = strike.category === "maneuver" || mode === "maneuver";
+  const isTouch = Boolean(strike.isTouch);
+
+  let attackKind = isMelee ? "melee" : "ranged";
+  if (isManeuver) attackKind = "maneuver";
+  else if (isTouch) attackKind = isMelee ? "melee-touch" : "ranged-touch";
+
+  const defenseKind = isManeuver ? "cmd" : (isTouch ? "touch" : "ac");
   const attackLedgerTarget = isMelee ? "melee" : "ranged";
 
   const attackModifiers = [];
@@ -1007,7 +1578,7 @@ export async function executeStrikeAttackRoll({
       sourceLabel: "Target Prone",
     });
   }
-  if (!isMelee && formState.pointBlankShot) {
+  if (!isMelee && formState.pointBlankShot && !formState.pbsAlreadyOnDock) {
     attackModifiers.push({
       target: attackLedgerTarget,
       bonusType: "untyped",
@@ -1040,30 +1611,36 @@ export async function executeStrikeAttackRoll({
   const slots = preview.previewChips.map((chip, idx) => ({
     label: mode === "full" && preview.previewChips.length > 1
       ? `Attack ${idx + 1}${chip.tag ? ` (${chip.tag})` : ""}`
-      : (strike.category === "maneuver" ? strike.label : `Attack${chip.tag ? ` (${chip.tag})` : ""}`),
+      : (isManeuver ? strike.label : `Attack${chip.tag ? ` (${chip.tag})` : ""}`),
     iterativePenalty: Number(chip.bonus ?? 0) - firstBaseBonus,
     isManyshot: Boolean(chip.manyshot),
     isHaste: chip.kind === "haste",
     isRapidShot: chip.kind === "rapid-shot",
   }));
 
-  const damageInstances = (strike.damageParts ?? []).map((part, idx) => ({
-    label: part.label || strike.label,
-    damageType: part.damageTypes?.[0] ?? "slashing",
-    secondaryDamageTypes: (part.damageTypes ?? []).slice(1),
-    category: part.category ?? "weapon-base",
-    formula: part.dice || "1d6",
-    flatBonus: Number(part.flat ?? 0) + (idx === 0 ? preview.situationalDamageDelta : 0),
-    multiplyOnCrit: part.multiplyOnCrit ?? (idx === 0),
-  }));
+  // Combat Maneuvers deal NO HP damage (fixes P0-9)
+  const damageInstances = isManeuver
+    ? []
+    : (strike.damageParts ?? []).map((part, idx) => ({
+        label: part.label || strike.label,
+        damageType: part.damageTypes?.[0] ?? "slashing",
+        secondaryDamageTypes: (part.damageTypes ?? []).slice(1),
+        category: part.category ?? "weapon-base",
+        formula: part.dice || "1d6",
+        flatBonus: Number(part.flat ?? 0) + (idx === 0 ? preview.situationalDamageDelta : 0),
+        multiplyOnCrit: part.multiplyOnCrit ?? (idx === 0),
+      }));
 
   const targetProfile = tactical?.targetToken
     ? buildTargetCombatProfile(tactical.targetToken, {
         cover: preview.coverKey,
         targetProne: formState.targetProne,
         concealmentPercent: preview.concealmentPercent,
+        ...(formState.concealmentTouched ? { concealmentOverride: preview.concealmentPercent } : {}),
       })
     : null;
+
+  const { rng, rolls } = await buildFoundryRollPool(slots, damageInstances, strike.critMultiplier ?? 2);
 
   const resolution = resolveAction({
     actionName: `${strike.label}${mode === "full" && slots.length > 1 ? " (Full Attack)" : ""}`,
@@ -1075,162 +1652,203 @@ export async function executeStrikeAttackRoll({
     baseAttackBonus: firstBaseBonus,
     fullAttack: mode === "full" && slots.length > 1,
     attacks: slots,
-    critThreatMin: strike.critThreatMin ?? 20,
+    critThreatMin: isManeuver ? 20 : (strike.critThreatMin ?? 20),
     critMultiplier: strike.critMultiplier ?? 2,
     critConfirmBonus: strike.critConfirmBonus ?? 0,
-    damageInstances: damageInstances.length > 0
-      ? damageInstances
-      : [{ label: strike.label, damageType: "bludgeoning", category: "weapon-base", formula: "1d3", flatBonus: 0 }],
+    damageInstances,
     traits: strike.drBypassTraits ?? [],
     attackModifiers,
     target: targetProfile,
     gmPrivacyMode,
+    ...(rng ? { rng } : {}),
   });
 
-  const effectiveIsGM = isGM ?? Boolean(typeof game !== "undefined" && game.user?.isGM);
-  const cardContext = buildAttackChatCardContext(resolution, { isGM: effectiveIsGM });
-
-  // Build crisp tactical context lines so player & GM always see reach, flanking, and situational modifiers
-  const tacticalBadges = [...preview.modifierTags];
-  if (tactical && !tactical.inRange && tactical.rangeMessage) {
-    tacticalBadges.unshift(`Out of Reach (${tactical.distanceFt} ft.)`);
+  const tacticalBanner = tactical && !tactical.inRange && tactical.rangeMessage
+    ? { severity: "warning", message: tactical.rangeMessage }
+    : null;
+  const tacticalTags = [...preview.modifierTags];
+  if (tactical && !tactical.inRange && tactical.distanceFt !== null) {
+    tacticalTags.unshift(`Out of Reach (${tactical.distanceFt} ft.)`);
   }
 
-  // Render card template and post to Foundry ChatMessage when running live
+  // Always persist viewer-safe (redacted when gmPrivacyMode is true) HTML in ChatMessage.content;
+  // `hydrateAttackCardForViewer` in `foundry-bindings.ts` upgrades the DOM live for GM clients!
+  const persistedIsGM = gmPrivacyMode ? false : Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+  const viewerIsGM = Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+
+  const persistedCardContext = buildAttackChatCardContext(resolution, {
+    isGM: persistedIsGM,
+    targetTokenUuid: tactical?.targetTokenUuid ?? null,
+    tacticalBanner,
+    tacticalTags,
+  });
+  const cardContext = buildAttackChatCardContext(resolution, {
+    isGM: viewerIsGM,
+    targetTokenUuid: tactical?.targetTokenUuid ?? null,
+    tacticalBanner,
+    tacticalTags,
+  });
+
+  // Collect raw rolled typed damage instances per attack for live target defense application
+  const rawDamageInstancesByAttack = {};
+  for (const atk of resolution.attacks) {
+    const parts = atk.damage?.gmView?.auditLines ?? [];
+    if (parts.length > 0) {
+      rawDamageInstancesByAttack[String(atk.index)] = parts.map((line) => ({
+        label: line.label,
+        damageType: line.damageType,
+        amount: line.rawAmount,
+        traits: strike.drBypassTraits ?? [],
+      }));
+    }
+  }
+
   let chatMessage = null;
   const renderTpl = globalThis.foundry?.applications?.handlebars?.renderTemplate ?? globalThis.renderTemplate;
   if (typeof renderTpl === "function" && typeof ChatMessage !== "undefined") {
-    let html = await renderTpl(ATTACK_CARD_TEMPLATE, cardContext);
-
-    // Prepend clean tactical status banner inside card when out-of-reach or situational modifiers apply
-    if (tacticalBadges.length > 0 || (tactical && !tactical.inRange)) {
-      const warnClass = tactical && !tactical.inRange ? " is-warning" : "";
-      const reachBanner = tactical && !tactical.inRange
-        ? `<div class="pf1-next-card__tactical-warn">${tactical.rangeMessage}</div>`
-        : "";
-      const tagsHtml = tacticalBadges.length > 0
-        ? `<div class="pf1-next-card__tactical-tags">${tacticalBadges.map((t) => `<span class="pf1-next-card__tag">${t}</span>`).join("")}</div>`
-        : "";
-      html = html.replace(
-        /<section class="pf1-next-card__outcomes"/,
-        `<div class="pf1-next-card__tactical${warnClass}">${reachBanner}${tagsHtml}</div><section class="pf1-next-card__outcomes"`,
-      );
-    }
-
+    const html = await renderTpl(ATTACK_CARD_TEMPLATE, persistedCardContext);
     const speaker = typeof ChatMessage.getSpeaker === "function" ? ChatMessage.getSpeaker({ actor }) : { alias: actor?.name };
-    chatMessage = await ChatMessage.create({
+    const msgData = {
       speaker,
       content: html,
+      rolls,
       flags: {
         "pf1-next": {
           type: "strike-attack",
           strikeId: strike.id,
           targetTokenId: tactical?.targetTokenId ?? null,
+          targetTokenUuid: tactical?.targetTokenUuid ?? null,
           outOfReach: Boolean(tactical && !tactical.inRange),
           flankingActive: preview.flankingActive,
           flankingOverride: preview.flankingIsOverride,
+          tacticalBanner,
+          tacticalTags,
+          resolution,
+          rawDamageInstancesByAttack,
         },
       },
-    });
+    };
+    const rollMode = typeof game === "undefined" ? null : game.settings?.get?.("core", "rollMode");
+    if (rollMode && typeof ChatMessage.applyRollMode === "function") {
+      ChatMessage.applyRollMode(msgData, rollMode);
+    }
+    chatMessage = await ChatMessage.create(msgData);
   }
 
-  // Clear notification feedback so the user NEVER wonders what happened
+  // Accurate toast feedback using `resolution.hitCount` and `a.totalAttack` (fixes P0-7)
   if (typeof ui !== "undefined" && ui.notifications) {
     if (tactical && !tactical.inRange) {
       ui.notifications.warn(`${strike.label} rolled — note: ${tactical.rangeMessage}`);
     }
     else {
-      const hitCount = resolution.attacks.filter((a) => a.status === "hit" || a.status === "critical-hit").length;
       const summaryText = targetProfile
-        ? `${hitCount}/${resolution.attacks.length} hit vs ${targetProfile.name}`
-        : `Rolled ${resolution.attacks.map((a) => a.attackTotal).join(" / ")}`;
+        ? `${resolution.hitCount}/${resolution.attacks.length} hit vs ${targetProfile.name}`
+        : `Rolled ${resolution.attacks.map((a) => a.totalAttack).join(" / ")}`;
       ui.notifications.info(`${strike.label}: ${summaryText}`);
     }
   }
 
-  return { resolution, cardContext, preview, chatMessage };
+  return { resolution, cardContext, persistedCardContext, preview, rolls, chatMessage };
 }
 
 /**
- * Execute a direct Damage-Only roll for a Strike and post an interactive chat card with Apply / Half buttons.
+ * Execute a direct Damage-Only roll using an escaped Handlebars template (`damage-next-card.hbs`),
+ * real Foundry `Roll` objects, `ChatMessage.applyRollMode`, and typed damage instances for DR/ER.
  */
 export async function executeStrikeDamageRoll({ actor, strike, tactical }) {
-  const parts = strike.damageParts ?? [];
-  const primary = parts[0] ?? { formula: strike.damageSummary || "1d6", dice: "1d6", flat: 0, damageTypes: ["slashing"], label: strike.label };
+  const parts = Array.isArray(strike.damageParts) ? strike.damageParts : [];
+  const fallbackDice = resolveWeaponDamageFormula(strike.damageParts?.[0]?.dice ?? strike.damageSummary ?? "1d6");
 
-  // Roll via Foundry Roll if live, otherwise simple Math.random
   const formulaParts = parts.length > 0
     ? parts.map((p) => {
         const flatPart = p.flat ? (p.flat > 0 ? `+${p.flat}` : String(p.flat)) : "";
+        const rawF = p.formula || `${p.dice || "1d6"}${flatPart}`;
+        const safeF = resolveWeaponDamageFormula(rawF);
         return {
           label: p.label || strike.label,
-          formula: p.formula || `${p.dice || "1d6"}${flatPart}`,
+          formula: /^\d+d\d+(?:\s*[+-]\s*\d+)?$/i.test(rawF.trim()) ? rawF.trim() : `${safeF}${flatPart}`,
           damageType: p.damageTypes?.[0] ?? "slashing",
         };
       })
-    : [{ label: strike.label, formula: primary.formula || "1d6", damageType: "slashing" }];
+    : [{ label: strike.label, formula: fallbackDice, damageType: "slashing" }];
 
   let grandTotal = 0;
   const rolls = [];
   const detailLines = [];
+  const damageInstances = [];
 
   for (const part of formulaParts) {
-    let total;
+    let total = 1;
     let formulaText = part.formula;
     if (typeof Roll === "function") {
-      const r = await new Roll(part.formula).evaluate();
-      total = Math.max(1, Number(r.total ?? 1));
-      rolls.push(r);
-      formulaText = `${r.formula} → ${r.result}`;
-    }
-    else {
-      total = 1;
+      try {
+        const r = await new Roll(part.formula).evaluate();
+        total = Math.max(1, Number(r.total ?? 1));
+        rolls.push(r);
+        formulaText = `${r.formula} → ${r.result}`;
+      }
+      catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        ui?.notifications?.warn?.(`Could not evaluate damage formula "${part.formula}": ${msg}`);
+        return { grandTotal: 0, detailLines: [], chatMessage: null, error: msg };
+      }
     }
     grandTotal += total;
     detailLines.push(`${part.label}: ${total} ${part.damageType} (${formulaText})`);
-  }
-
-  const targetTokenId = tactical?.targetTokenId ?? "";
-  const targetName = tactical?.targetName ?? null;
-  const halfTotal = Math.max(0, Math.floor(grandTotal / 2));
-
-  const html = `
-    <article class="pf1-next-card" data-target-token-id="${targetTokenId}">
-      <header class="pf1-next-card__header">
-        ${strike.img ? `<img class="pf1-next-card__avatar" src="${strike.img}" width="32" height="32">` : ""}
-        <div class="pf1-next-card__title-group">
-          <h3 class="pf1-next-card__title">${strike.label} — Damage</h3>
-          <p class="pf1-next-card__subtitle">${actor?.name ?? "Attacker"}${targetName ? ` → ${targetName}` : ""}</p>
-        </div>
-      </header>
-      <section class="pf1-next-card__outcomes">
-        <div class="pf1-next-card__row">
-          <div class="pf1-next-card__damage-row">
-            <span class="pf1-next-card__damage-headline">${grandTotal} ${primary.damageTypes?.[0] ?? ""} damage</span>
-            <div class="pf1-next-card__actions">
-              <button type="button" class="pf1-next-card__btn pf1-next-card__btn--apply" data-action="applyDamageNext" data-target-id="${targetTokenId}" data-value="${grandTotal}" data-ratio="1">Apply</button>
-              <button type="button" class="pf1-next-card__btn pf1-next-card__btn--subtle" data-action="applyDamageNext" data-target-id="${targetTokenId}" data-value="${halfTotal}" data-ratio="0.5">½</button>
-            </div>
-          </div>
-          <p class="pf1-next-card__crit-preview">${detailLines.join(" · ")}</p>
-        </div>
-      </section>
-    </article>
-  `.trim();
-
-  let chatMessage = null;
-  if (typeof ChatMessage !== "undefined") {
-    const speaker = typeof ChatMessage.getSpeaker === "function" ? ChatMessage.getSpeaker({ actor }) : { alias: actor?.name };
-    chatMessage = await ChatMessage.create({
-      speaker,
-      content: html,
-      rolls,
+    damageInstances.push({
+      label: part.label,
+      damageType: part.damageType,
+      amount: total,
+      traits: strike.drBypassTraits ?? [],
     });
   }
 
-  if (typeof ui !== "undefined" && ui.notifications) {
-    ui.notifications.info(`${strike.label} Damage: ${grandTotal}`);
+  const primaryType = formulaParts[0]?.damageType ?? "slashing";
+  const cardData = {
+    strikeImg: strike.img ?? null,
+    strikeLabel: strike.label,
+    attackerName: String(actor?.name ?? "Attacker"),
+    targetName: tactical?.targetName ?? null,
+    targetTokenId: tactical?.targetTokenId ?? "",
+    targetTokenUuid: tactical?.targetTokenUuid ?? "",
+    grandTotal,
+    damageHeadline: `${grandTotal} ${primaryType} damage`,
+    detailSummary: detailLines.join(" · "),
+    damageInstancesJson: JSON.stringify(damageInstances),
+  };
+
+  let chatMessage = null;
+  const renderTpl = globalThis.foundry?.applications?.handlebars?.renderTemplate ?? globalThis.renderTemplate;
+  if (typeof renderTpl === "function" && typeof ChatMessage !== "undefined") {
+    const html = await renderTpl(DAMAGE_CARD_TEMPLATE, cardData);
+    const speaker = typeof ChatMessage.getSpeaker === "function" ? ChatMessage.getSpeaker({ actor }) : { alias: actor?.name };
+    const msgData = {
+      speaker,
+      content: html,
+      rolls,
+      flags: {
+        "pf1-next": {
+          type: "strike-damage",
+          strikeId: strike.id,
+          targetTokenId: tactical?.targetTokenId ?? null,
+          targetTokenUuid: tactical?.targetTokenUuid ?? null,
+          damageInstances,
+        },
+      },
+    };
+    const rollMode = typeof game === "undefined" ? null : game.settings?.get?.("core", "rollMode");
+    if (rollMode && typeof ChatMessage.applyRollMode === "function") {
+      ChatMessage.applyRollMode(msgData, rollMode);
+    }
+    chatMessage = await ChatMessage.create(msgData);
   }
 
-  return { grandTotal, detailLines, chatMessage };
+  if (typeof ui !== "undefined" && ui.notifications) {
+    ui.notifications.info(`${strike.label} Damage: ${grandTotal} ${primaryType}`);
+  }
+
+  return { grandTotal, detailLines, damageInstances, cardData, rolls, chatMessage };
 }
+
+// Re-export deterministic sequence helper for tests
+export { createSequenceRng };

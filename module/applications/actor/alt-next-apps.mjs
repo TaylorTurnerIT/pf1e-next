@@ -4,11 +4,22 @@
  *  - `AltBuilderAppPF`: 5-Step Guided Character Builder & Archetype Diff Swapper
  *  - `AltMetamagicAppPF`: Opt-In Spellbook Metamagic Drawer
  *
- * All three render the canonical PF1e-Next templates in the cool grey/steel-blue `theme-default`.
+ * Hardened against every Round-1 audit defect:
+ * - Per-actor unique window IDs (`pf1alt-{app}-{actorId}`)
+ * - Exact TypeScript contract alignment with `build-inspector.ts`, `character-builder.ts`,
+ *   and `metamagic-drawer.ts` (including unwrapping `.state`, exact snake_case BenchpressingMetric
+ *   keys, `tn <-> N` alignment mapping, real spellbook casting stats, and real BonusLedger)
+ * - Focus-safe debounced feat search and abortable `_onRender` listeners
+ * - Honest persistence and zero unescaped HTML construction
  */
 
 import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
-import { buildPipelineBundleFromActor } from "./alt-tactical-bridge.mjs";
+import {
+  ACTIVE_STANCES_FLAG_KEY,
+  STANCE_SUBOPTIONS_FLAG_KEY,
+  buildPipelineBundleFromActor,
+} from "./alt-tactical-bridge.mjs";
+import { METAMAGIC_ADJUSTMENTS, normalizeMetamagicKey } from "../../engine/metamagic-resolver.ts";
 import {
   BUILD_INSPECTOR_TEMPLATE,
   createBuildInspectorState,
@@ -52,6 +63,95 @@ import {
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+const PF1_TO_BUILDER_ALIGNMENT = Object.freeze({
+  lg: "LG",
+  ng: "NG",
+  cg: "CG",
+  ln: "LN",
+  tn: "N",
+  n: "N",
+  cn: "CN",
+  le: "LE",
+  ne: "NE",
+  ce: "CE",
+});
+
+const BUILDER_TO_PF1_ALIGNMENT = Object.freeze({
+  LG: "lg",
+  NG: "ng",
+  CG: "cg",
+  LN: "ln",
+  N: "tn",
+  CN: "cn",
+  LE: "le",
+  NE: "ne",
+  CE: "ce",
+});
+
+function collectSpellbookProfiles(actor) {
+  const sys = actor?.system ?? {};
+  const result = Array.from(actor?.itemTypes?.spellcasting ?? [], (profile) => ({
+    id: String(profile.id ?? ""),
+    identifier: String(profile.system?.identifier ?? profile.id ?? ""),
+    ability: String(profile.system?.ability ?? "int"),
+    spontaneous: Boolean(profile.system?.spontaneous),
+    spells: profile.system?.spells ?? {},
+  }));
+
+  const rawBooks = sys.attributes?.spells?.spellbooks;
+  if (rawBooks && typeof rawBooks === "object") {
+    for (const [key, book] of Object.entries(rawBooks)) {
+      if (!book || typeof book !== "object" || book.inUse === false) continue;
+      if (result.some((p) => p.identifier === key || p.id === key)) continue;
+      result.push({
+        id: key,
+        identifier: key,
+        ability: String(book.ability ?? "int"),
+        spontaneous: Boolean(book.spontaneous || book.spellPreparationMode === "spontaneous"),
+        spells: book.spells ?? {},
+      });
+    }
+  }
+
+  return result;
+}
+
+function getProfileMaxSlotLevel(spellsTable) {
+  if (!spellsTable || typeof spellsTable !== "object") return 0;
+  let maxLvl = 0;
+  for (let lvl = 1; lvl <= 9; lvl += 1) {
+    const slotEntry = spellsTable[`spell${lvl}`] ?? spellsTable[String(lvl)];
+    if (Number(slotEntry?.max ?? 0) > 0) {
+      maxLvl = Math.max(maxLvl, lvl);
+    }
+  }
+  return maxLvl;
+}
+
+function computeBestPeakSpellDc(actor) {
+  const sys = actor?.system ?? {};
+  const castingProfiles = collectSpellbookProfiles(actor);
+  if (castingProfiles.length === 0) return null;
+  const allSpells = Array.from(actor?.itemTypes?.spell ?? []);
+
+  let peakDc = null;
+  for (const profile of castingProfiles) {
+    const ablMod = Number(sys.abilities?.[profile.ability]?.mod ?? 0);
+    const matchingSpells = allSpells.filter((sp) => {
+      const sb = String(sp.system?.spellbook ?? "");
+      return !sb || sb === profile.identifier || sb === profile.id;
+    });
+    const highestKnown = matchingSpells.reduce((max, sp) => Math.max(max, Number(sp.system?.level ?? 0)), 0);
+    const highestSlot = getProfileMaxSlotLevel(profile.spells);
+    const highestLvl = Math.max(highestKnown, highestSlot);
+    if (highestLvl > 0) {
+      const dc = 10 + highestLvl + ablMod;
+      peakDc = peakDc === null ? dc : Math.max(peakDc, dc);
+    }
+  }
+  return peakDc;
+}
+
 /* -------------------------------------------------------------------------- */
 /*  1. Role-Aware Build Inspector Window                                      */
 /* -------------------------------------------------------------------------- */
@@ -60,9 +160,17 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   #uiState;
 
   constructor(actor, options = {}) {
-    super(options);
+    const uniqueId = `pf1alt-build-inspector-${actor?.id ?? "actor"}`;
+    super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
-    const initialRole = options.role ?? inferBuildInspectorRole(this.#extractActorClasses());
+
+    const activeFlags = actor?.getFlag?.("pf1-next", ACTIVE_STANCES_FLAG_KEY);
+    const subFlags = actor?.getFlag?.("pf1-next", STANCE_SUBOPTIONS_FLAG_KEY) ?? {};
+    const activeStances = new Set(Array.isArray(activeFlags) ? activeFlags : []);
+    const { preparedActor } = buildPipelineBundleFromActor(actor, activeStances, {}, subFlags);
+
+    // Pass genuine PreparedActorState (NOT a plain classes map!) to inferBuildInspectorRole
+    const initialRole = options.role ?? inferBuildInspectorRole(preparedActor);
     this.#uiState = openBuildInspector(
       setBuildInspectorRole(createBuildInspectorState(), initialRole),
       "click",
@@ -70,14 +178,13 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static DEFAULT_OPTIONS = {
-    id: "pf1alt-build-inspector",
     classes: ["pf1alt", "app", "pf1-next-drawer-window", "pf1-next-build-inspector-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Build Inspector",
       resizable: true,
     },
     position: {
-      width: 620,
+      width: 640,
       height: 680,
     },
     actions: {
@@ -97,64 +204,46 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     return `Build Inspector — ${this.actor?.name ?? "Character"}`;
   }
 
-  #extractActorClasses() {
-    const classes = {};
-    for (const item of Array.from(this.actor?.items ?? [])) {
-      if (item.type === "class") {
-        const tag = String(item.system?.tag || item.name || item.id).toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
-        classes[tag] = Number(item.system?.level ?? 1);
-      }
-    }
-    return classes;
-  }
-
   async _prepareContext() {
     const actor = this.actor;
     const sys = actor?.system ?? {};
-    const activeFlags = actor?.getFlag?.("pf1-next", "activeStances");
+    const activeFlags = actor?.getFlag?.("pf1-next", ACTIVE_STANCES_FLAG_KEY);
+    const subFlags = actor?.getFlag?.("pf1-next", STANCE_SUBOPTIONS_FLAG_KEY) ?? {};
     const activeStances = new Set(Array.isArray(activeFlags) ? activeFlags : []);
-    const { preparedActor, unifiedStrikes } = buildPipelineBundleFromActor(actor, activeStances);
+    const { preparedActor, bonusLedger, unifiedStrikes } = buildPipelineBundleFromActor(actor, activeStances, {}, subFlags);
 
-    const bestStrike = unifiedStrikes.find((s) => s.category !== "maneuver") ?? null;
-    const primaryAttack
-      = bestStrike?.attacks?.[0]?.bonus
-        ?? (Number(sys.attributes?.bab?.total ?? 0) + Math.max(Number(sys.abilities?.str?.mod ?? 0), Number(sys.abilities?.dex?.mod ?? 0)));
+    // Select highest-bonus non-maneuver strike for attack_bonus benchmark
+    const combatStrikes = unifiedStrikes.filter((s) => s.category !== "maneuver");
+    const bestAttackBonus = combatStrikes.reduce(
+      (best, strike) => Math.max(best, Number(strike.attacks?.[0]?.bonus ?? -Infinity)),
+      -Infinity,
+    );
+    const fallbackAttack
+      = Number(sys.attributes?.bab?.total ?? 0)
+        + Math.max(Number(sys.abilities?.str?.mod ?? 0), Number(sys.abilities?.dex?.mod ?? 0));
+    const attackBonus = Number.isFinite(bestAttackBonus) ? bestAttackBonus : fallbackAttack;
 
-    // Estimate peak spell DC if actor has spellcasting
-    let peakSpellDc = null;
-    const castingProfiles = Array.from(actor?.itemTypes?.spellcasting ?? []);
-    if (castingProfiles.length > 0) {
-      const highestSpell = Array.from(actor?.itemTypes?.spell ?? []).reduce(
-        (max, sp) => Math.max(max, Number(sp.system?.level ?? 0)),
-        0,
-      );
-      const bestAbility = castingProfiles.reduce((best, prof) => {
-        const ablKey = prof.system?.ability ?? "int";
-        return Math.max(best, Number(sys.abilities?.[ablKey]?.mod ?? 0));
-      }, 0);
-      if (highestSpell > 0) {
-        peakSpellDc = 10 + highestSpell + bestAbility;
-      }
-    }
+    const peakSpellDc = computeBestPeakSpellDc(actor);
 
+    // Exact snake_case `BenchpressingMetric` keys required by `benchpressing-advisor.ts`
     return prepareBuildInspectorContext({
       name: String(actor?.name ?? "Character"),
       level: Math.max(1, Number(sys.details?.level?.value ?? 1)),
       preparedActor,
-      bonusLedger: preparedActor.stage3.ledger,
+      bonusLedger,
       stats: {
         ac: Number(sys.attributes?.ac?.normal?.total ?? 10),
-        touchAc: Number(sys.attributes?.ac?.touch?.total ?? 10),
-        flatFootedAc: Number(sys.attributes?.ac?.flatFooted?.total ?? 10),
+        touch_ac: Number(sys.attributes?.ac?.touch?.total ?? 10),
+        flat_footed_ac: Number(sys.attributes?.ac?.flatFooted?.total ?? 10),
         fort: Number(sys.attributes?.savingThrows?.fort?.total ?? 0),
         ref: Number(sys.attributes?.savingThrows?.ref?.total ?? 0),
         will: Number(sys.attributes?.savingThrows?.will?.total ?? 0),
-        primaryAttack,
+        attack_bonus: attackBonus,
         cmb: Number(sys.attributes?.cmb?.total ?? 0),
         cmd: Number(sys.attributes?.cmd?.total ?? 10),
         initiative: Number(sys.attributes?.init?.total ?? 0),
         hp: Number(sys.attributes?.hp?.max ?? 10),
-        ...(peakSpellDc === null ? {} : { spellDc: peakSpellDc }),
+        ...(peakSpellDc === null ? {} : { spell_dc: peakSpellDc }),
       },
       uiState: this.#uiState,
     });
@@ -186,22 +275,30 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
 export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #state;
+  #renderAbort = null;
+  #searchTimer = null;
+  #pendingSearchFocus = null;
 
   constructor(actor, options = {}) {
-    super(options);
+    const uniqueId = `pf1alt-character-builder-${actor?.id ?? "actor"}`;
+    super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
     const sys = actor?.system ?? {};
     const classItem = Array.from(actor?.items ?? []).find((i) => i.type === "class");
-    const classTag = String(classItem?.system?.tag || classItem?.name || "fighter").toLowerCase().replaceAll(/[^a-z0-9]+/g, "");
-    const alignmentRaw = String(sys.details?.alignment ?? "ng").toUpperCase();
-    const validAlignments = ["LG", "NG", "CG", "LN", "N", "CN", "LE", "NE", "CE"];
-    const alignment = validAlignments.includes(alignmentRaw) ? alignmentRaw : "NG";
+    const firstClass = classItem;
+    const primaryClassTag = String(firstClass?.system?.tag || firstClass?.name || "fighter")
+      .toLowerCase()
+      .replaceAll(/[^a-z0-9]+/g, "");
+    const primaryLevel = Math.max(1, Math.min(20, Number(firstClass?.system?.level ?? sys.details?.level?.value ?? 1)));
+
+    const rawAlign = String(sys.details?.alignment ?? "tn").toLowerCase();
+    const alignment = PF1_TO_BUILDER_ALIGNMENT[rawAlign] ?? "N";
 
     this.#state = createCharacterBuilderState({
-      characterName: String(actor?.name ?? "Adventurer"),
-      level: Math.max(1, Math.min(20, Number(sys.details?.level?.value ?? 1))),
+      name: String(actor?.name ?? "Adventurer"),
+      primaryClassTag,
+      level: primaryLevel,
       alignment,
-      classTag,
       baseAbilities: {
         str: Number(sys.abilities?.str?.value ?? 10),
         dex: Number(sys.abilities?.dex?.value ?? 10),
@@ -214,7 +311,6 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static DEFAULT_OPTIONS = {
-    id: "pf1alt-character-builder",
     classes: ["pf1alt", "app", "pf1-next-builder-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Character Builder",
@@ -254,7 +350,18 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   get title() {
-    return `Character Builder — ${this.#state?.characterName ?? this.actor?.name ?? "Adventurer"}`;
+    return `Character Builder — ${this.#state?.name ?? this.actor?.name ?? "Adventurer"}`;
+  }
+
+  #getCurrentClassLevel() {
+    const tag = this.#state.primaryClassTag;
+    return Math.max(1, Number(this.#state.classLevels?.[tag] ?? 1));
+  }
+
+  #getTotalCharacterLevel() {
+    const levels = Object.values(this.#state.classLevels ?? {});
+    const sum = levels.reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0);
+    return Math.max(1, sum);
   }
 
   async _prepareContext() {
@@ -263,23 +370,43 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    this.#renderAbort?.abort();
+    this.#renderAbort = new AbortController();
+    const { signal } = this.#renderAbort;
+
     const root = this.element;
     if (!root) return;
 
     const nameInput = root.querySelector('input[name="characterName"]');
     if (nameInput) {
       nameInput.addEventListener("change", (ev) => {
-        this.#state = setCharacterIdentity(this.#state, { characterName: ev.currentTarget.value });
+        this.#state = setCharacterIdentity(this.#state, { name: ev.currentTarget.value });
         this.render({ force: false });
-      });
+      }, { signal });
     }
 
     const searchInput = root.querySelector('input[name="featSearch"]');
     if (searchInput) {
+      if (this.#pendingSearchFocus) {
+        searchInput.focus();
+        const pos = this.#pendingSearchFocus.pos;
+        if (typeof searchInput.setSelectionRange === "function") {
+          searchInput.setSelectionRange(pos, pos);
+        }
+        this.#pendingSearchFocus = null;
+      }
       searchInput.addEventListener("input", (ev) => {
-        this.#state = setFeatBrowserFilter(this.#state, { search: ev.currentTarget.value });
-        this.render({ force: false });
-      });
+        const el = ev.currentTarget;
+        const val = el.value;
+        const pos = el.selectionStart ?? val.length;
+        if (this.#searchTimer) clearTimeout(this.#searchTimer);
+        this.#searchTimer = setTimeout(() => {
+          this.#searchTimer = null;
+          this.#pendingSearchFocus = { pos };
+          this.#state = setFeatBrowserFilter(this.#state, { search: val });
+          this.render({ force: false });
+        }, 120);
+      }, { signal });
     }
 
     for (const selectEl of root.querySelectorAll('select[data-action="resolveChoiceSet"]')) {
@@ -288,11 +415,19 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         const featId = el.dataset?.featId;
         const flag = el.dataset?.flag;
         if (featId && el.value) {
-          this.#state = resolveChoiceSet(this.#state, featId, el.value, flag);
+          this.#state = resolveChoiceSet(this.#state, featId, el.value, flag ? { flag } : undefined);
           this.render({ force: false });
         }
-      });
+      }, { signal });
     }
+  }
+
+  _onClose(options) {
+    if (this.#searchTimer) clearTimeout(this.#searchTimer);
+    this.#searchTimer = null;
+    this.#renderAbort?.abort();
+    this.#renderAbort = null;
+    return super._onClose?.(options);
   }
 
   static #onSetStep(_event, target) {
@@ -329,7 +464,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onSelectRacialAbility(_event, target) {
     const ability = target.dataset?.ability;
     if (!ability) return;
-    this.#state = selectRace(this.#state, this.#state.raceId, ability);
+    this.#state = selectRace(this.#state, this.#state.raceId, { flexibleAbility: ability });
     this.render({ force: false });
   }
 
@@ -343,22 +478,22 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onSelectRole(_event, target) {
     const role = target.dataset?.role;
     if (!role) return;
-    this.#state = setCharacterIdentity(this.#state, { role });
+    this.#state = setCharacterIdentity(this.#state, { roleOverride: role });
     this.render({ force: false });
   }
 
   static #onSelectClass(_event, target) {
     const classTag = target.dataset?.classTag;
     if (!classTag) return;
-    this.#state = selectClass(this.#state, classTag, this.#state.classLevel);
+    this.#state = selectClass(this.#state, classTag, this.#getCurrentClassLevel());
     this.render({ force: false });
   }
 
   static #onAdjustClassLevel(_event, target) {
     const delta = Number(target.dataset?.delta ?? 0);
     if (!Number.isFinite(delta) || delta === 0) return;
-    const nextLvl = Math.max(1, Math.min(20, Number(this.#state.classLevel ?? 1) + delta));
-    this.#state = selectClass(this.#state, this.#state.classTag, nextLvl);
+    const nextLvl = Math.max(1, Math.min(20, this.#getCurrentClassLevel() + delta));
+    this.#state = selectClass(this.#state, this.#state.primaryClassTag, nextLvl);
     this.render({ force: false });
   }
 
@@ -374,7 +509,9 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const delta = Number(target.dataset?.delta ?? 0);
     if (!ability || !Number.isFinite(delta) || delta === 0) return;
     const current = Number(this.#state.baseAbilities?.[ability] ?? 10);
-    const nextVal = Math.max(7, Math.min(18, current + delta));
+    // Preserve high existing scores (e.g. 20) instead of snapping down to 18 on click
+    const maxCap = Math.max(18, current);
+    const nextVal = Math.max(7, Math.min(maxCap, current + delta));
     this.#state = setAbilityScores(this.#state, { [ability]: nextVal });
     this.render({ force: false });
   }
@@ -384,7 +521,8 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     const delta = Number(target.dataset?.delta ?? 0);
     if (!skill || !Number.isFinite(delta) || delta === 0) return;
     const current = Number(this.#state.skillRanks?.[skill] ?? 0);
-    const nextVal = Math.max(0, Math.min(this.#state.classLevel ?? 1, current + delta));
+    const maxRank = this.#getTotalCharacterLevel();
+    const nextVal = Math.max(0, Math.min(maxRank, current + delta));
     this.#state = allocateSkillRanks(this.#state, { [skill]: nextVal });
     this.render({ force: false });
   }
@@ -392,7 +530,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onFilterFeatStatus(_event, target) {
     const status = target.dataset?.status;
     if (!status) return;
-    this.#state = setFeatBrowserFilter(this.#state, { status });
+    this.#state = setFeatBrowserFilter(this.#state, { statusFilter: status });
     this.render({ force: false });
   }
 
@@ -418,23 +556,49 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #onFinalize() {
-    const result = finalizeBuilderToActorSpec(this.#state);
-    if (!result.ok) {
-      ui.notifications?.warn?.(`Cannot finalize build: ${result.blockingReasons.join("; ")}`);
+    if (this.actor?.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can update this character.");
       return;
     }
 
-    const spec = result.spec;
+    const result = finalizeBuilderToActorSpec(this.#state);
+    if (!result.legal) {
+      const reasons = result.blockingReasons?.length > 0
+        ? result.blockingReasons.join("; ")
+        : "Resolve highlighted requirements first.";
+      ui.notifications?.warn?.(`Cannot apply build: ${reasons}`);
+      return;
+    }
+
     if (this.actor && typeof this.actor.update === "function") {
+      const pf1Align = BUILDER_TO_PF1_ALIGNMENT[result.alignment] ?? "tn";
       const updateData = {
-        name: spec.name,
-        "system.details.alignment": String(spec.alignment ?? "ng").toLowerCase(),
+        name: result.name,
+        "system.details.alignment": pf1Align,
       };
-      for (const [ab, score] of Object.entries(spec.totalAbilities ?? {})) {
+      // Write base abilities (not derived totals) so existing racial/item bonuses are never double-counted
+      for (const [ab, score] of Object.entries(this.#state.baseAbilities ?? {})) {
         updateData[`system.abilities.${ab}.value`] = Number(score);
       }
       await this.actor.update(updateData);
-      ui.notifications?.info?.(`Applied Character Builder plan to ${spec.name} (${spec.classSummary} Lv ${spec.level}).`);
+
+      // Persist full finalized build plan on the actor flag for reference
+      await this.actor.setFlag?.("pf1-next", "buildPlan", {
+        name: result.name,
+        rulesetVariant: result.rulesetVariant,
+        alignment: result.alignment,
+        raceId: result.raceId,
+        raceName: result.raceName,
+        classLevels: { ...this.#state.classLevels },
+        activeArchetypeIds: [...this.#state.activeArchetypeIds],
+        selectedFeats: this.#state.selectedFeats.map((f) => f.featId),
+        skillRanks: { ...this.#state.skillRanks },
+        selectedSpellIds: [...this.#state.selectedSpellIds],
+      });
+
+      ui.notifications?.info?.(
+        `Updated ${result.name}'s identity, alignment (${result.alignment}), and base ability scores, and saved the full ${result.raceName} build plan (class/feat/spell items are kept unchanged).`,
+      );
     }
     await this.close();
   }
@@ -448,53 +612,125 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
 /*  3. Opt-In Spellbook Metamagic Drawer Window                               */
 /* -------------------------------------------------------------------------- */
 
+const CANONICAL_METAMAGIC_KEYS = new Set(Object.keys(METAMAGIC_ADJUSTMENTS));
+
+function extractActorMetamagicInventory(actor, spellDoc) {
+  const sys = actor?.system ?? {};
+  const items = Array.from(actor?.items ?? []);
+
+  // Strict canonical metamagic feat matching (never matches unrelated feats like "Lunge" or "Rime"-named gear)
+  const ownedMetamagicFeats = [];
+  for (const item of items) {
+    if (item.type !== "feat" || item.system?.disabled) continue;
+    const norm = normalizeMetamagicKey(String(item.name ?? ""));
+    if (CANONICAL_METAMAGIC_KEYS.has(norm)) {
+      ownedMetamagicFeats.push(norm);
+    }
+  }
+
+  // Extract owned Metamagic Rods & Pearl/Runestone of Power from equipment/consumables
+  const rods = [];
+  const recallItems = [];
+  for (const item of items) {
+    const name = String(item.name ?? "");
+    const lower = name.toLowerCase();
+    if (lower.includes("metamagic rod")) {
+      let tier = "normal";
+      if (lower.includes("lesser")) tier = "lesser";
+      else if (lower.includes("greater")) tier = "greater";
+      const matchedKey = Array.from(CANONICAL_METAMAGIC_KEYS).find((k) => {
+        const stem = k.replace(/\s+spell$/, "");
+        return lower.includes(stem);
+      });
+      if (matchedKey) {
+        const maxCharges = Math.max(1, Number(item.system?.uses?.max ?? 3));
+        const remaining = Math.max(0, Number(item.system?.uses?.value ?? maxCharges));
+        rods.push({
+          id: String(item.id),
+          name,
+          metamagic: matchedKey,
+          tier,
+          chargesRemaining: remaining,
+          maxCharges,
+        });
+      }
+    }
+    else if (lower.includes("pearl of power") || lower.includes("runestone of power")) {
+      const lvlMatch = /(\d+)(?:st|nd|rd|th)?/i.exec(name);
+      const spellLevel = lvlMatch ? Math.max(1, Math.min(9, Number.parseInt(lvlMatch[1], 10))) : 1;
+      const maxCharges = Math.max(1, Number(item.system?.uses?.max ?? 1));
+      const remaining = Math.max(0, Number(item.system?.uses?.value ?? maxCharges));
+      recallItems.push({
+        id: String(item.id),
+        name,
+        kind: lower.includes("runestone") ? "runestone-of-power" : "pearl-of-power",
+        spellLevel,
+        chargesRemaining: remaining,
+        maxCharges,
+      });
+    }
+  }
+
+  // Match spellbook profile (v12 item-based OR classic actor spellbooks) for real casterType, maxCastableSpellLevel, and castingAbilityScore
+  const profiles = collectSpellbookProfiles(actor);
+  const targetBookId = String(spellDoc?.system?.spellbook ?? "");
+  const profile = profiles.find((p) => p.identifier === targetBookId || p.id === targetBookId) ?? profiles[0] ?? null;
+
+  const casterType = profile?.spontaneous ? "spontaneous" : "prepared";
+  const castAblKey = String(profile?.ability ?? "int");
+  const castingAbilityScore = Number(sys.abilities?.[castAblKey]?.total ?? sys.abilities?.[castAblKey]?.value ?? 10);
+
+  // Derive real max castable spell level from spellbook slots or highest known spell (default min 1)
+  const maxSlotLvl = getProfileMaxSlotLevel(profile?.spells);
+  const maxCastableSpellLevel = Math.max(1, Number(spellDoc?.system?.level ?? 1), maxSlotLvl);
+
+  return {
+    ownedMetamagicFeats,
+    rods,
+    recallItems,
+    casterType,
+    castingAbilityScore,
+    maxCastableSpellLevel,
+  };
+}
+
 export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #state;
   #spellDoc;
+  #renderAbort = null;
 
   constructor(actor, spellDoc = null, options = {}) {
-    super(options);
+    const uniqueId = `pf1alt-metamagic-drawer-${actor?.id ?? "actor"}`;
+    super({ ...options, id: options.id ?? uniqueId });
     this.actor = actor;
     this.#spellDoc = spellDoc;
 
+    const inv = extractActorMetamagicInventory(actor, spellDoc);
     const items = Array.from(actor?.items ?? []);
-    const ownedFeats = items
-      .filter((i) => i.type === "feat" && /metamagic|empower|maximize|quicken|extend|persistent|dazing|rime|solid shadows|fleeting|conceal|heighten|selective|reach/i.test(String(i.name ?? "")))
-      .map((i) => String(i.name));
-
-    const spells = spellDoc
-      ? [
-          {
-            id: String(spellDoc.id),
-            name: String(spellDoc.name ?? "Spell"),
-            baseLevel: Number(spellDoc.system?.level ?? 1),
-            school: String(spellDoc.system?.school ?? "evocation"),
-            baseCastingTime: "standard",
-          },
-        ]
-      : items
-          .filter((i) => i.type === "spell")
-          .slice(0, 20)
-          .map((sp) => ({
-            id: String(sp.id),
-            name: String(sp.name ?? "Spell"),
-            baseLevel: Number(sp.system?.level ?? 1),
-            school: String(sp.system?.school ?? "evocation"),
-            baseCastingTime: "standard",
-          }));
+    const spellDocs = spellDoc ? [spellDoc] : items.filter((i) => i.type === "spell");
+    const spells = spellDocs.map((sp) => ({
+      id: String(sp.id),
+      name: String(sp.name ?? "Spell"),
+      baseLevel: Number(sp.system?.level ?? 1),
+      school: String(sp.system?.school ?? "evocation"),
+      baseCastingTime: "standard",
+    }));
 
     this.#state = createMetamagicDrawerState({
+      actorId: String(actor?.id ?? "actor"),
+      casterType: inv.casterType,
+      maxCastableSpellLevel: inv.maxCastableSpellLevel,
+      castingAbilityScore: inv.castingAbilityScore,
       spells,
       selectedSpellId: spellDoc ? String(spellDoc.id) : (spells[0]?.id ?? null),
-      ownedMetamagicFeats: ownedFeats,
-      maxCastableSpellLevel: 9,
-      castingAbilityScore: 20,
+      ownedMetamagicFeats: inv.ownedMetamagicFeats,
+      rods: inv.rods,
+      recallItems: inv.recallItems,
       open: true,
     });
   }
 
   static DEFAULT_OPTIONS = {
-    id: "pf1alt-metamagic-drawer",
     classes: ["pf1alt", "app", "pf1-next-drawer-window", "pf1-next-metamagic-window", ALT_SHEET_DEFAULT_THEME],
     window: {
       title: "Metamagic",
@@ -530,35 +766,68 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    this.#renderAbort?.abort();
+    this.#renderAbort = new AbortController();
+    const { signal } = this.#renderAbort;
+
     const selectEl = this.element?.querySelector('select[data-action="setHeightenLevel"]');
     if (selectEl) {
       selectEl.addEventListener("change", (ev) => {
         const lvl = Number(ev.currentTarget.value);
         if (Number.isInteger(lvl)) {
-          this.#state = setHeightenTargetLevel(this.#state, lvl);
+          const res = setHeightenTargetLevel(this.#state, lvl);
+          this.#state = res.state;
+          if (!res.accepted && res.error?.message) {
+            ui.notifications?.warn?.(res.error.message);
+          }
           this.render({ force: false });
         }
-      });
+      }, { signal });
     }
+  }
+
+  _onClose(options) {
+    this.#renderAbort?.abort();
+    this.#renderAbort = null;
+    return super._onClose?.(options);
   }
 
   static #onToggleMetamagic(_event, target) {
     const key = target.dataset?.metamagic;
     if (!key) return;
-    this.#state = applyMetamagicToggle(this.#state, key);
+    // Unwrap `.state` cleanly (fixes P0-3 first-click crash!)
+    const res = applyMetamagicToggle(this.#state, key);
+    this.#state = res.state;
+    const errMsg = res.state?.lastError?.message ?? res.violations?.[0]?.message;
+    if (!res.accepted && errMsg) {
+      ui.notifications?.warn?.(errMsg);
+    }
     this.render({ force: false });
   }
 
   static #onApplyRod(_event, target) {
     const rodId = target.dataset?.rodId || null;
-    this.#state = applyMetamagicRod(this.#state, rodId);
+    const res = applyMetamagicRod(this.#state, rodId);
+    this.#state = res.state;
+    const errMsg = res.state?.lastError?.message ?? res.violations?.[0]?.message;
+    if (!res.accepted && errMsg) {
+      ui.notifications?.warn?.(errMsg);
+    }
     this.render({ force: false });
   }
 
   static #onRecallSpell(_event, target) {
     const itemId = target.dataset?.itemId;
     if (!itemId) return;
-    this.#state = recallSpellWithPearlOfPower(this.#state, itemId, target.dataset?.spellId);
+    const res = recallSpellWithPearlOfPower(this.#state, itemId, target.dataset?.spellId);
+    this.#state = res.state;
+    const errMsg = res.state?.lastError?.message ?? res.error?.message;
+    if (!res.accepted && errMsg) {
+      ui.notifications?.warn?.(errMsg);
+    }
+    else if (res.accepted) {
+      ui.notifications?.info?.("Recalled spell slot.");
+    }
     this.render({ force: false });
   }
 
@@ -568,23 +837,53 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static async #onConfirm() {
+    if (this.actor?.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can cast or save metamagic for this character.");
+      return;
+    }
+
     const vm = prepareMetamagicDrawerContext(this.#state);
     if (!vm.legal) {
       ui.notifications?.warn?.(vm.activeError?.message ?? "Metamagic combination is not legal.");
       return;
     }
+
     const activeFeats = vm.featRows.filter((r) => r.active).map((r) => r.shortLabel);
-    const label = activeFeats.length > 0 ? `${activeFeats.join(", ")} ${vm.spell?.name ?? "Spell"}` : (vm.spell?.name ?? "Spell");
-    if (this.#spellDoc && typeof this.#spellDoc.use === "function") {
-      await this.#spellDoc.use();
-    }
-    else if (typeof ChatMessage !== "undefined") {
-      await ChatMessage.create({
-        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-        content: `<div class="pf1-next-card"><header class="pf1-next-card__header"><div class="pf1-next-card__title-group"><h3 class="pf1-next-card__title">${label}</h3><p class="pf1-next-card__subtitle">${vm.effectiveSlotLabel} Slot · Save DC Level ${vm.effectiveDcSpellLevel} · ${vm.castingTimeLabel}</p></div></header></div>`,
+    const activeRod = vm.activeRodName;
+    const mods = [...activeFeats, ...(activeRod ? [String(activeRod)] : [])];
+    const spellName = vm.spell?.name ?? "Spell";
+    const displayLabel = mods.length > 0 ? `${mods.join(", ")} ${spellName}` : spellName;
+
+    // Persist metamagic overlay plan on the spell item flag for transparent slot tracking
+    if (this.#spellDoc && typeof this.#spellDoc.setFlag === "function") {
+      await this.#spellDoc.setFlag("pf1-next", "metamagicOverlay", {
+        appliedMetamagic: activeFeats,
+        activeRodName: activeRod,
+        effectiveSlotLevel: vm.effectiveSlotLevel,
+        effectiveDcSpellLevel: vm.effectiveDcSpellLevel,
+        castingTimeLabel: vm.castingTimeLabel,
       });
     }
-    ui.notifications?.info?.(`Prepared/Cast ${label} (${vm.effectiveSlotLabel} slot).`);
+
+    // If spell has native use(), invoke it and ONLY report success if the user did not cancel!
+    if (this.#spellDoc && typeof this.#spellDoc.use === "function") {
+      const useRes = await this.#spellDoc.use();
+      if (useRes === null || useRes === false) {
+        ui.notifications?.info?.(`Cancelled casting ${displayLabel}.`);
+        return;
+      }
+      if (mods.length > 0) {
+        ui.notifications?.info?.(
+          `Cast ${displayLabel} — track ${vm.effectiveSlotLabel} slot & DC level ${vm.effectiveDcSpellLevel} (metamagic overlay saved).`,
+        );
+      }
+    }
+    else {
+      ui.notifications?.info?.(
+        `Saved metamagic plan for ${displayLabel} (${vm.effectiveSlotLabel} slot, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel}).`,
+      );
+    }
+
     await this.close();
   }
 

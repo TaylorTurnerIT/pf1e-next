@@ -44,6 +44,7 @@ export interface StackingLedgerLike {
   addAll(entries: readonly LedgerModifierEntry[]): void;
   resolve(): LedgerResolutionResult;
   clone(): StackingLedgerLike;
+  getEntries?(): readonly LedgerModifierEntry[];
 }
 
 export interface StackingLedgerOptions {
@@ -216,6 +217,10 @@ export class RulesBonusLedger implements StackingLedgerLike {
 
   clone(overrideOptions?: StackingLedgerOptions): RulesBonusLedger {
     return new RulesBonusLedger(overrideOptions ?? this.options, this.entries);
+  }
+
+  getEntries(): readonly LedgerModifierEntry[] {
+    return this.entries;
   }
 
   resolve(): LedgerResolutionResult {

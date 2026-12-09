@@ -1,0 +1,766 @@
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+interface FakeElement {
+  dataset: Record<string, string>;
+  value: string;
+  textContent: string;
+  classList: { toggle: ReturnType<typeof vi.fn>; contains: (cls: string) => boolean };
+  listeners: Map<string, Array<(ev: unknown) => void>>;
+  addEventListener: (type: string, fn: (ev: unknown) => void, opts?: { signal?: AbortSignal }) => void;
+  dispatch: (type: string, ev?: Record<string, unknown>) => void;
+  querySelector: (sel: string) => FakeElement | null;
+  querySelectorAll: (sel: string) => FakeElement[];
+  closest: (sel: string) => FakeElement | null;
+  focus: ReturnType<typeof vi.fn>;
+  click: ReturnType<typeof vi.fn>;
+  childrenBySelector: Map<string, FakeElement[]>;
+}
+
+function makeFakeElement(overrides: Partial<FakeElement> = {}): FakeElement {
+  const classes = new Set<string>();
+  const listeners = new Map<string, Array<(ev: unknown) => void>>();
+  const childrenBySelector = new Map<string, FakeElement[]>();
+  const el: FakeElement = {
+    dataset: {},
+    value: "",
+    textContent: "",
+    classList: {
+      toggle: vi.fn((cls: string, force?: boolean) => {
+        if (force === true) classes.add(cls);
+        else if (force === false) classes.delete(cls);
+        else if (classes.has(cls)) classes.delete(cls);
+        else classes.add(cls);
+      }),
+      contains: (cls: string) => classes.has(cls),
+    },
+    listeners,
+    addEventListener(type, fn, opts) {
+      const list = listeners.get(type) ?? [];
+      list.push(fn);
+      listeners.set(type, list);
+      if (opts?.signal) {
+        opts.signal.addEventListener("abort", () => {
+          const cur = listeners.get(type) ?? [];
+          listeners.set(type, cur.filter((f) => f !== fn));
+        });
+      }
+    },
+    dispatch(type, ev = {}) {
+      const list = [...(listeners.get(type) ?? [])];
+      for (const fn of list) {
+        fn({
+          currentTarget: el,
+          target: el,
+          preventDefault: vi.fn(),
+          stopPropagation: vi.fn(),
+          ...ev,
+        });
+      }
+    },
+    querySelector(sel) {
+      return (childrenBySelector.get(sel) ?? [])[0] ?? null;
+    },
+    querySelectorAll(sel) {
+      return childrenBySelector.get(sel) ?? [];
+    },
+    closest() {
+      return null;
+    },
+    focus: vi.fn(),
+    click: vi.fn(),
+    childrenBySelector,
+    ...overrides,
+  };
+  return el;
+}
+
+function getProp(obj: Record<string, unknown>, pathStr: string): unknown {
+  return pathStr.split(".").reduce<unknown>((acc, key) => {
+    if (acc && typeof acc === "object") return (acc as Record<string, unknown>)[key];
+    return undefined;
+  }, obj);
+}
+
+function setProp(obj: Record<string, unknown>, pathStr: string, val: unknown): void {
+  const keys = pathStr.split(".");
+  let cur: Record<string, unknown> = obj;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const k = keys[i]!;
+    if (!cur[k] || typeof cur[k] !== "object") cur[k] = {};
+    cur = cur[k] as Record<string, unknown>;
+  }
+  cur[keys[keys.length - 1]!] = val;
+}
+
+function expandObject(flat: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(flat)) setProp(out, k, v);
+  return out;
+}
+
+function mergeObject(target: Record<string, unknown>, source: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = structuredClone(target);
+  for (const [k, v] of Object.entries(source)) {
+    if (v && typeof v === "object" && !Array.isArray(v) && out[k] && typeof out[k] === "object" && !Array.isArray(out[k])) {
+      out[k] = mergeObject(out[k] as Record<string, unknown>, v as Record<string, unknown>);
+    } else {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+class FakeApplicationV2 {
+  id: string;
+  options: Record<string, unknown>;
+  element: FakeElement | null = null;
+  rendered = false;
+  closed = false;
+  renderCount = 0;
+
+  constructor(options: Record<string, unknown> = {}) {
+    this.options = options;
+    this.id = String(options.id ?? "fake-app");
+  }
+
+  render() {
+    this.rendered = true;
+    this.renderCount += 1;
+    return this;
+  }
+
+  async close() {
+    this.closed = true;
+    await (this as unknown as { _onClose?: (o: unknown) => unknown })._onClose?.({});
+    return this;
+  }
+}
+
+const FakeHandlebarsMixin = <T extends new (...args: unknown[]) => FakeApplicationV2>(Base: T) => Base;
+
+describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
+  const savedGlobals: Record<string, unknown> = {};
+  const hookRegistry = new Map<string, Array<{ id: number; fn: (...args: unknown[]) => void }>>();
+  let nextHookId = 1;
+  let notifyInfo: ReturnType<typeof vi.fn>;
+  let notifyWarn: ReturnType<typeof vi.fn>;
+  let gameTimeAdvance: ReturnType<typeof vi.fn>;
+  let chatCreate: ReturnType<typeof vi.fn>;
+
+  let AltInspectorAppPF: any;
+  let AltBuilderAppPF: any;
+  let AltMetamagicAppPF: any;
+  let AltAttackDialogPF: any;
+  let AltSettingsEditorPF: any;
+  let AltNoteEditorPF: any;
+  let AltActorSheetMixin: any;
+
+  beforeAll(async () => {
+    for (const key of ["foundry", "game", "ui", "Hooks", "canvas", "CONFIG", "ChatMessage", "Roll"]) {
+      savedGlobals[key] = (globalThis as Record<string, unknown>)[key];
+    }
+
+    notifyInfo = vi.fn();
+    notifyWarn = vi.fn();
+    gameTimeAdvance = vi.fn(async () => undefined);
+    chatCreate = vi.fn(async (data: unknown) => data);
+
+    (globalThis as Record<string, unknown>).foundry = {
+      applications: {
+        api: {
+          ApplicationV2: FakeApplicationV2,
+          HandlebarsApplicationMixin: FakeHandlebarsMixin,
+        },
+        handlebars: {
+          renderTemplate: vi.fn(async (_tpl: string, ctx: Record<string, unknown>) => `<div class="pf1-next-card">${String(ctx.weaponName ?? "")}</div>`),
+        },
+      },
+      utils: {
+        getProperty: getProp,
+        setProperty: setProp,
+        expandObject,
+        mergeObject,
+      },
+    };
+    (globalThis as Record<string, unknown>).ui = {
+      notifications: { info: notifyInfo, warn: notifyWarn, error: vi.fn() },
+    };
+    (globalThis as Record<string, unknown>).game = {
+      user: { isGM: true, targets: new Set() },
+      time: { advance: gameTimeAdvance },
+      i18n: { localize: (k: string) => k },
+      settings: { get: () => "paizo_1pp" },
+    };
+    (globalThis as Record<string, unknown>).CONFIG = { time: { roundTime: 6 } };
+    (globalThis as Record<string, unknown>).Hooks = {
+      on: vi.fn((name: string, fn: (...args: unknown[]) => void) => {
+        const id = nextHookId++;
+        const list = hookRegistry.get(name) ?? [];
+        list.push({ id, fn });
+        hookRegistry.set(name, list);
+        return id;
+      }),
+      off: vi.fn((name: string, id: number) => {
+        const list = hookRegistry.get(name) ?? [];
+        hookRegistry.set(name, list.filter((entry) => entry.id !== id));
+      }),
+      callAll: vi.fn(),
+    };
+    (globalThis as Record<string, unknown>).canvas = {
+      grid: { size: 100, distance: 5 },
+      tokens: { controlled: [], placeables: [] },
+    };
+    (globalThis as Record<string, unknown>).ChatMessage = {
+      create: chatCreate,
+      getSpeaker: () => ({ alias: "Actor" }),
+      applyRollMode: (d: unknown) => d,
+    };
+
+    const importMjs = (relPath: string): Promise<Record<string, any>> => import(/* @vite-ignore */ relPath);
+
+    const nextApps = await importMjs("../../module/applications/actor/alt-next-apps.mjs");
+    AltInspectorAppPF = nextApps.AltInspectorAppPF;
+    AltBuilderAppPF = nextApps.AltBuilderAppPF;
+    AltMetamagicAppPF = nextApps.AltMetamagicAppPF;
+
+    const atkMod = await importMjs("../../module/applications/actor/alt-attack-dialog.mjs");
+    AltAttackDialogPF = atkMod.AltAttackDialogPF;
+
+    const settingsMod = await importMjs("../../module/applications/actor/alt-settings.mjs");
+    AltSettingsEditorPF = settingsMod.AltSettingsEditorPF;
+
+    const noteMod = await importMjs("../../module/applications/actor/alt-note-editor.mjs");
+    AltNoteEditorPF = noteMod.AltNoteEditorPF;
+
+    const mixinMod = await importMjs("../../module/applications/actor/alt-sheet-mixin.mjs");
+    AltActorSheetMixin = mixinMod.AltSheetMixin;
+  });
+
+  afterAll(() => {
+    for (const [key, val] of Object.entries(savedGlobals)) {
+      if (val === undefined) delete (globalThis as Record<string, unknown>)[key];
+      else (globalThis as Record<string, unknown>)[key] = val;
+    }
+  });
+
+  function makeMockActor(overrides: Record<string, unknown> = {}) {
+    const flags: Record<string, Record<string, unknown>> = { "pf1-next": {} };
+    const itemsList: any[] = [
+      { id: "cls-wiz", name: "Wizard", type: "class", system: { tag: "wizard", level: 7, casting: { type: "arcane" } } },
+      { id: "feat-emp", name: "Empower Spell", type: "feat", system: {} },
+      { id: "feat-pa", name: "Power Attack", type: "feat", system: {} },
+      {
+        id: "rod-ext",
+        name: "Lesser Extend Metamagic Rod",
+        type: "equipment",
+        system: { equipped: true, uses: { value: 2, max: 3 } },
+      },
+      {
+        id: "pearl-3",
+        name: "Pearl of Power (3rd)",
+        type: "equipment",
+        system: { equipped: true, uses: { value: 1, max: 1 } },
+      },
+      {
+        id: "spell-fb",
+        name: "Fireball",
+        type: "spell",
+        system: { level: 3, spellbook: "primary", school: "evo", preparation: { value: 1, max: 1 } },
+        setFlag: vi.fn(async () => undefined),
+        use: vi.fn(async () => ({ ok: true })),
+      },
+      {
+        id: "wpn-swd",
+        name: "Longsword +1",
+        type: "weapon",
+        system: {
+          equipped: true,
+          weaponSubtype: "1h",
+          held: "1h",
+          enh: 1,
+          actions: [{ actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] }, ability: { critRange: 19, critMult: 2 } }],
+        },
+        update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+          for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+        }),
+      },
+      {
+        id: "wpn-xbow",
+        name: "Light Crossbow",
+        type: "weapon",
+        system: {
+          equipped: true,
+          weaponSubtype: "ranged",
+          held: "2h",
+          ammo: { type: "bolt", capacity: 1, quantity: 0 },
+          actions: [{ actionType: "rwak", range: { value: 80 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } }],
+        },
+        update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+          for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+        }),
+      },
+      {
+        id: "ammo-bolts",
+        name: "Crossbow Bolts",
+        type: "loot",
+        system: { subType: "ammo", extraType: "bolt", quantity: 10 },
+      },
+      {
+        id: "buff-haste",
+        name: "Haste",
+        type: "buff",
+        system: { active: true, duration: { value: "@cl", units: "round" } },
+      },
+    ];
+    const itemsMap = new Map(itemsList.map((i) => [i.id, i]));
+    const itemsCollection = Object.assign([...itemsList], {
+      get: (id: string) => itemsMap.get(id),
+    });
+
+    const actor: any = {
+      id: "actor-ezren",
+      name: "Ezren",
+      isOwner: true,
+      flags,
+      system: {
+        details: { level: { value: 7 }, alignment: "tn" },
+        traits: { size: { base: "med", value: 4 }, stature: "tall", reach: { total: { melee: 5 } } },
+        abilities: {
+          str: { value: 10, total: 10, mod: 0 },
+          dex: { value: 14, total: 14, mod: 2 },
+          con: { value: 14, total: 14, mod: 2 },
+          int: { value: 18, total: 20, mod: 5 },
+          wis: { value: 12, total: 12, mod: 1 },
+          cha: { value: 10, total: 10, mod: 0 },
+        },
+        attributes: {
+          bab: { total: 3 },
+          hp: { value: 45, max: 45 },
+          ac: { normal: { total: 16 }, touch: { total: 12 }, flatFooted: { total: 14 } },
+          acNotes: "Initial note",
+          cmd: { total: 15, flatFootedTotal: 13 },
+          init: { total: 2 },
+          savingThrows: {
+            fort: { base: 2, total: 4 },
+            ref: { base: 2, total: 4 },
+            will: { base: 5, total: 6 },
+          },
+          spells: {
+            spellbooks: {
+              primary: {
+                inUse: true,
+                spellPreparationMode: "prepared",
+                ability: "int",
+                cl: { total: 7 },
+                baseDCFormula: "10 + @sl + @ablMod",
+                spells: {
+                  spell1: { max: 4 },
+                  spell2: { max: 3 },
+                  spell3: { max: 2 },
+                  spell4: { max: 1 },
+                },
+              },
+            },
+          },
+        },
+        skills: {
+          per: { rank: 2, mod: 3, cs: false },
+          spl: { rank: 7, mod: 15, cs: true },
+        },
+      },
+      items: itemsCollection,
+      itemTypes: {
+        class: itemsList.filter((i) => i.type === "class"),
+        feat: itemsList.filter((i) => i.type === "feat"),
+        buff: itemsList.filter((i) => i.type === "buff"),
+        spell: itemsList.filter((i) => i.type === "spell"),
+        weapon: itemsList.filter((i) => i.type === "weapon"),
+      },
+      getFlag(scope: string, key: string) {
+        return flags[scope]?.[key];
+      },
+      setFlag: vi.fn(async (scope: string, key: string, value: unknown) => {
+        flags[scope] ??= {};
+        flags[scope]![key] = value;
+      }),
+      update: vi.fn(async (patch: Record<string, unknown>) => {
+        const expanded = expandObject(patch);
+        const deepMergeInto = (dst: Record<string, unknown>, src: Record<string, unknown>) => {
+          for (const [k, v] of Object.entries(src)) {
+            if (v && typeof v === "object" && !Array.isArray(v) && dst[k] && typeof dst[k] === "object" && !Array.isArray(dst[k])) {
+              deepMergeInto(dst[k] as Record<string, unknown>, v as Record<string, unknown>);
+            } else {
+              dst[k] = v;
+            }
+          }
+        };
+        deepMergeInto(actor, expanded);
+      }),
+      updateEmbeddedDocuments: vi.fn(async (_type: string, updates: Array<Record<string, unknown>>) => {
+        for (const u of updates) {
+          const doc = itemsMap.get(String(u._id));
+          if (doc) {
+            for (const [k, v] of Object.entries(u)) {
+              if (k !== "_id") setProp(doc, k, v);
+            }
+          }
+        }
+        return updates;
+      }),
+      rollSkill: vi.fn(async () => ({ total: 20 })),
+      ...overrides,
+    };
+    return actor;
+  }
+
+  it("instantiates AltInspectorAppPF without crashing, uses snake_case Benchpressing metrics, and switches roles", async () => {
+    const actor = makeMockActor();
+    const app = new AltInspectorAppPF(actor);
+    expect(app.id).toBe("pf1alt-build-inspector-actor-ezren");
+
+    const ctx = await app._prepareContext();
+    expect(ctx.name).toBe("Ezren");
+    expect(ctx.inspectorRole).toBe("primary-caster");
+    // Must compute peak spell DC (10 + 4 max spell lvl + 5 INT = 19) and populate Benchpressing rows!
+    const dcRow = ctx.metricRows?.find((r: any) => r.metric === "spell_dc");
+    expect(dcRow?.rawValue).toBe(19);
+    const touchRow = ctx.metricRows?.find((r: any) => r.metric === "touch_ac");
+    expect(touchRow?.rawValue).toBe(12);
+
+    // Switching role works cleanly
+    AltInspectorAppPF.DEFAULT_OPTIONS.actions.selectInspectorRole.call(app, {}, { dataset: { role: "melee-martial" } });
+    const martialCtx = await app._prepareContext();
+    expect(martialCtx.inspectorRole).toBe("melee-martial");
+  });
+
+  it("drives AltBuilderAppPF end-to-end (class level, skill ranks > 1, alignment tn<->N, finalize writes baseAbilities + buildPlan)", async () => {
+    const actor = makeMockActor();
+    const app = new AltBuilderAppPF(actor);
+    expect(app.id).toBe("pf1alt-character-builder-actor-ezren");
+
+    const initCtx = await app._prepareContext();
+    expect(initCtx.characterName).toBe("Ezren");
+    expect(initCtx.alignment).toBe("N"); // Mapped from PF1 "tn"!
+
+    // Adjust class level, alignment, role, flexible ability, and skill ranks up to real character level (not capped at 1!)
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.selectAlignment.call(app, {}, { dataset: { alignment: "NG" } });
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.selectRole.call(app, {}, { dataset: { role: "caster" } });
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.selectRacialAbility.call(app, {}, { dataset: { ability: "int" } });
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.adjustClassLevel.call(app, {}, { dataset: { delta: "1" } }); // 7 -> 8
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.adjustSkillRank.call(app, {}, { dataset: { skill: "perception", delta: "1" } });
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.adjustSkillRank.call(app, {}, { dataset: { skill: "perception", delta: "1" } });
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.filterFeatStatus.call(app, {}, { dataset: { status: "available" } });
+
+    const ctxAfter = await app._prepareContext();
+    expect(ctxAfter.alignment).toBe("NG");
+    expect(ctxAfter.classLevels?.wizard).toBe(8);
+    expect(ctxAfter.featStatusFilterOptions?.find((o: any) => o.active)?.id).toBe("available");
+
+    // Finalize updates identity + base abilities + alignment ("ng") + saves buildPlan flag
+    await AltBuilderAppPF.DEFAULT_OPTIONS.actions.finalizeBuilder.call(app);
+    expect(actor.update).toHaveBeenCalledWith(expect.objectContaining({
+      name: "Ezren",
+      "system.details.alignment": "ng",
+      "system.abilities.int.value": 18,
+    }));
+    expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "buildPlan", expect.objectContaining({
+      alignment: "NG",
+      classLevels: expect.objectContaining({ wizard: 8 }),
+    }));
+
+    // Non-owner is cleanly blocked from finalizing
+    notifyWarn.mockClear();
+    const roActor = makeMockActor({ isOwner: false });
+    const roApp = new AltBuilderAppPF(roActor);
+    await AltBuilderAppPF.DEFAULT_OPTIONS.actions.finalizeBuilder.call(roApp);
+    expect(roActor.update).not.toHaveBeenCalled();
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Only the GM or owner"));
+  });
+
+  it("drives AltMetamagicAppPF without crashing on toggle, reads real spellbook & rods/pearls, and respects spellDoc.use() cancellation", async () => {
+    const actor = makeMockActor();
+    const fireball = actor.items.get("spell-fb");
+    const app = new AltMetamagicAppPF(actor, fireball);
+    expect(app.id).toBe("pf1alt-metamagic-drawer-actor-ezren");
+
+    const ctx0 = await app._prepareContext();
+    expect(ctx0.spell?.name).toBe("Fireball");
+    expect(ctx0.rods?.length).toBe(1);
+    expect(ctx0.recallItems?.length).toBe(1);
+
+    // Toggle Empower Spell (+2 -> slot level 5, exceeds Wizard 7 max castable level 4 -> warns cleanly, never crashes!)
+    notifyWarn.mockClear();
+    AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(app, {}, { dataset: { metamagic: "empower spell" } });
+    expect(notifyWarn).toHaveBeenCalled();
+
+    // Apply Lesser Extend Metamagic Rod (valid for 3rd-level spell, +0 slot cost!)
+    AltMetamagicAppPF.DEFAULT_OPTIONS.actions.applyMetamagicRod.call(app, {}, { dataset: { rodId: "rod-ext" } });
+    const ctxRod = await app._prepareContext();
+    expect(ctxRod.activeRodName).toBe("Lesser Extend Metamagic Rod");
+    expect(ctxRod.legal).toBe(true);
+
+    // If user cancels the native spell casting dialog (`use()` returns null), do NOT close or claim success
+    fireball.use.mockResolvedValueOnce(null);
+    notifyInfo.mockClear();
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
+    expect(app.closed).toBe(false);
+    expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("Cancelled casting"));
+
+    // Confirming when `use()` succeeds saves overlay flag and closes cleanly
+    fireball.use.mockResolvedValueOnce({ ok: true });
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
+    expect(fireball.setFlag).toHaveBeenCalledWith("pf1-next", "metamagicOverlay", expect.objectContaining({
+      activeRodName: "Lesser Extend Metamagic Rod",
+    }));
+    expect(app.closed).toBe(true);
+  });
+
+  it("drives AltAttackDialogPF with tri-state flanking, live hook cleanup, in-place misc updates, and drafted stances (Cancel discards, Confirm commits)", async () => {
+    const actor = makeMockActor();
+    const strike = {
+      id: "strike-wpn-swd",
+      sourceItemId: "wpn-swd",
+      label: "Longsword +1",
+      category: "melee",
+      grip: "1h",
+      reachFt: 5,
+      rangeIncrementFt: null,
+      critThreatMin: 19,
+      critMultiplier: 2,
+      attacks: [{ index: 0, bonus: 4, formattedBonus: "+4", kind: "primary" }],
+      damageSummary: "1d8+1 S",
+      damageParts: [{ label: "Longsword +1", formula: "1d8+1", dice: "1d8", flat: 1, damageTypes: ["slashing"], category: "weapon-base", multiplyOnCrit: true }],
+    };
+
+    const sheetRender = vi.fn();
+    const dlg = new AltAttackDialogPF({
+      actor,
+      strikeId: "strike:wpn-swd",
+      mode: "single",
+      activeStances: new Set<string>(),
+      sheet: { render: sheetRender },
+    });
+    expect(dlg.id).toBe("pf1alt-attack-dialog-actor-ezren");
+    expect(dlg.title).toContain("Longsword +1");
+
+    // Mount fake DOM with live misc inputs & preview nodes
+    const root = makeFakeElement();
+    const miscAtkInput = makeFakeElement({ value: "0" });
+    const miscDmgInput = makeFakeElement({ value: "0" });
+    const previewVal = makeFakeElement();
+    const previewDmg = makeFakeElement();
+    const previewTags = makeFakeElement();
+    root.childrenBySelector.set('input[name="miscAttack"]', [miscAtkInput]);
+    root.childrenBySelector.set('input[name="miscDamage"]', [miscDmgInput]);
+    root.childrenBySelector.set(".pf1alt-atk-preview-val", [previewVal]);
+    root.childrenBySelector.set(".pf1alt-atk-preview-dmg", [previewDmg]);
+    root.childrenBySelector.set(".pf1alt-atk-tags", [previewTags]);
+    dlg.element = root;
+
+    const ctxBefore = await dlg._prepareContext();
+    expect(ctxBefore.preview.flankingIsOverride).toBe(false);
+
+    dlg._onRender({}, {});
+    expect((hookRegistry.get("updateToken") ?? []).length).toBe(1);
+
+    // Typing miscAttack=+3 updates preview IN-PLACE without calling render() (never swallows click!)
+    const rendersBeforeInput = dlg.renderCount;
+    miscAtkInput.value = "3";
+    miscAtkInput.dispatch("input");
+    expect(dlg.renderCount).toBe(rendersBeforeInput);
+    expect(previewVal.textContent).toBe("+7");
+
+    // Toggle Power Attack as a DRAFT stance, then click Cancel -> actor.setFlag MUST NOT be called!
+    actor.setFlag.mockClear();
+    AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleDialogStance.call(dlg, {}, { dataset: { option: "self:mode:power-attack" } });
+    expect(actor.setFlag).not.toHaveBeenCalled();
+
+    await AltAttackDialogPF.DEFAULT_OPTIONS.actions.cancelAttack.call(dlg);
+    expect(dlg.closed).toBe(true);
+    expect(actor.setFlag).not.toHaveBeenCalled();
+    // Live canvas hooks MUST be deregistered on close
+    expect((hookRegistry.get("updateToken") ?? []).length).toBe(0);
+
+    // Open a second dialog, toggle flanking override -> reset to auto, draft Power Attack, then CONFIRM -> commits stances!
+    const dlg2 = new AltAttackDialogPF({
+      actor,
+      strikeId: "strike:wpn-swd",
+      mode: "single",
+      activeStances: new Set<string>(),
+      sheet: { render: sheetRender },
+    });
+    AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleFlankingOverride.call(dlg2);
+    expect((await dlg2._prepareContext()).preview.flankingIsOverride).toBe(true);
+    AltAttackDialogPF.DEFAULT_OPTIONS.actions.resetFlankingAuto.call(dlg2);
+    expect((await dlg2._prepareContext()).preview.flankingIsOverride).toBe(false);
+
+    AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleDialogStance.call(dlg2, {}, { dataset: { option: "self:mode:power-attack" } });
+    await AltAttackDialogPF.DEFAULT_OPTIONS.actions.confirmAttack.call(dlg2);
+    expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "activeStances", ["self:mode:power-attack"]);
+    expect(sheetRender).toHaveBeenCalled();
+    expect(dlg2.closed).toBe(true);
+  });
+
+  it("enforces atomic Settings save, Note Editor concurrent-edit guard, and AltActorSheetMixin operational actions", async () => {
+    const actor = makeMockActor();
+
+    // 1. AltNoteEditorPF guards stale concurrent edits & non-owners
+    const noteApp = new AltNoteEditorPF(actor, { fieldPath: "system.attributes.acNotes" });
+    expect(noteApp.id).toBe("pf1alt-note-editor-actor-ezren-system-attributes-acNotes");
+    // Simulate another user editing the note while dialog is open
+    actor.system.attributes.acNotes = "Newer GM edit";
+    actor.update.mockClear();
+    notifyInfo.mockClear();
+    await AltNoteEditorPF.DEFAULT_OPTIONS.form.handler.call(noteApp, {}, {}, { object: { noteData: "Initial note" } });
+    expect(actor.update).not.toHaveBeenCalled();
+    expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("kept newer concurrent edit"));
+
+    // 2. AltActorSheetMixin actions (Buff Clock GM vs non-GM, Familiar master skill, Weapon vs Unarmed grip, Ammo reload, Reset config, Class feature expand)
+    class DummyBaseSheet extends FakeApplicationV2 {
+      static DEFAULT_OPTIONS = { actions: {} };
+      static PARTS = {};
+      actor: any;
+      constructor(a: any) {
+        super({ id: `sheet-${a.id}` });
+        this.actor = a;
+      }
+      async _prepareContext() {
+        return {
+          system: this.actor.system,
+          features: [],
+          classes: [{ items: this.actor.itemTypes.class }],
+          skills: {},
+          altSheet: {},
+        };
+      }
+      async _preparePartContext(_partId: string, ctx: Record<string, unknown>) {
+        return ctx;
+      }
+    }
+
+    const SheetCls = AltActorSheetMixin(DummyBaseSheet);
+    const sheet = new SheetCls(actor);
+
+    // 2a. AltSettingsEditorPF saves atomically in ONE actor.update call
+    const settingsApp = new AltSettingsEditorPF(sheet);
+    expect(settingsApp.id).toBe("pf1alt-settings-editor-actor-ezren");
+    actor.update.mockClear();
+    await AltSettingsEditorPF.DEFAULT_OPTIONS.form.handler.call(settingsApp, {}, {}, {
+      object: {
+        "altSheet.headerSidebar": "true",
+        "altSheet.links.mode": "familiar",
+        "system.details.notes.value": "Updated",
+      },
+    });
+    expect(actor.update).toHaveBeenCalledTimes(1);
+
+    // 2b. Buff Clock: GM calls game.time.advance(6) and NEVER mutates Haste's "@cl" formula!
+    gameTimeAdvance.mockClear();
+    (globalThis as any).game.user.isGM = true;
+    await SheetCls.DEFAULT_OPTIONS.actions.advanceBuffClock.call(sheet);
+    expect(gameTimeAdvance).toHaveBeenCalledWith(6);
+    expect(actor.items.get("buff-haste").system.duration.value).toBe("@cl");
+
+    // Non-GM receives clear warning and does NOT call game.time.advance
+    gameTimeAdvance.mockClear();
+    notifyWarn.mockClear();
+    (globalThis as any).game.user.isGM = false;
+    await SheetCls.DEFAULT_OPTIONS.actions.advanceBuffClock.call(sheet);
+    expect(gameTimeAdvance).not.toHaveBeenCalled();
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Only the GM"));
+    (globalThis as any).game.user.isGM = true;
+
+    // 2c. Familiar Master Skill roll computes exact master-rank delta (+5) from linked master skills!
+    actor.getRollData = () => ({ _linked: { skills: { per: { rank: 7 } } } });
+    actor.getSkillTree = () => ({
+      adventure: [{ item: { id: "s-per", name: "Perception" }, system: { identifier: "per", fullIdentifier: "per", rank: 2, mod: 3, cs: false, rt: false } }],
+    });
+    actor.rollSkill.mockClear();
+    await SheetCls.DEFAULT_OPTIONS.actions.rollMasterSkill.call(sheet, {}, {
+      dataset: { skill: "per" },
+    });
+    expect(actor.rollSkill).toHaveBeenCalledWith("per", expect.objectContaining({
+      bonus: "+5[Master's Ranks]",
+    }));
+
+    // 2d. Weapon grip updates canonical `system.held`, and synthetic unarmed-strike updates without crashing
+    const sword = actor.items.get("wpn-swd");
+    await SheetCls.DEFAULT_OPTIONS.actions["set-strike-grip"].call(sheet, {}, {
+      dataset: { itemId: "wpn-swd", grip: "2h" },
+    });
+    expect(sword.update).toHaveBeenCalledWith({ "system.held": "2h" });
+
+    notifyInfo.mockClear();
+    await SheetCls.DEFAULT_OPTIONS.actions["set-strike-grip"].call(sheet, {}, {
+      dataset: { itemId: "unarmed-strike", grip: "offhand" },
+    });
+    expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("Unarmed Strike"));
+
+    // 2e. Reload Strike Ammo draws 1 bolt from inventory stack (10 -> 9) and loads crossbow (0 -> 1)
+    const xbow = actor.items.get("wpn-xbow");
+    const bolts = actor.items.get("ammo-bolts");
+    await SheetCls.DEFAULT_OPTIONS.actions["reload-strike-ammo"].call(sheet, {}, {
+      dataset: { itemId: "wpn-xbow" },
+    });
+    expect(xbow.system.ammo.quantity).toBe(1);
+    expect(bolts.system.quantity).toBe(9);
+
+    // 2f. resetAltSheetConfig resets cleanly to defaults
+    await sheet.resetAltSheetConfig();
+    expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "altSheetConfig", expect.objectContaining({
+      theme: "theme-default",
+      headerSidebar: "false",
+    }));
+
+    // 2g. Inspect Stat produces non-empty reconciled Modifier Popover in _prepareContext
+    SheetCls.DEFAULT_OPTIONS.actions.inspectStat.call(sheet, {}, { dataset: { statKey: "ac.normal" } });
+    const sheetCtx = await sheet._prepareContext();
+    expect(sheetCtx.pf1Next.modifierPopover).not.toBeNull();
+    expect(sheetCtx.pf1Next.modifierPopover.applied.length).toBeGreaterThan(0);
+
+    // 2h. toggleClassFeatures persists expansion state in _preparePartContext("features") across re-renders
+    SheetCls.DEFAULT_OPTIONS.actions.toggleClassFeatures.call(sheet, {}, { dataset: { itemId: "cls-wiz" } });
+    const featCtx = await sheet._preparePartContext("features", await sheet._prepareContext(), {});
+    const classSection = featCtx.altFeatures.find((s: any) => s.isClass);
+    expect(classSection?.items?.[0]?.altFeaturesExpanded).toBe(true);
+
+    // 2i. sortSectionItems scopes strictly to clicked spell level & profile (never touches other spell levels!)
+    const spellLv3A = { id: "sp-a", name: "Dispel Magic", type: "spell", system: { level: 3, spellbook: "primary" } };
+    const spellLv1 = { id: "sp-1", name: "Alarm", type: "spell", system: { level: 1, spellbook: "primary" } };
+    actor.itemTypes.spell.push(spellLv3A, spellLv1);
+    actor.updateEmbeddedDocuments.mockClear();
+    const listEl = {
+      dataset: { type: "spell", level: "3" },
+      closest: (sel: string) => (sel === "[data-profile-id]" ? { dataset: { profileId: "primary" } } : null),
+    };
+    const sortBtn = {
+      dataset: {},
+      closest: (sel: string) => (sel === ".item-list[data-type]" ? listEl : null),
+    };
+    await SheetCls.DEFAULT_OPTIONS.actions.sortSectionItems.call(sheet, {}, sortBtn);
+    expect(actor.updateEmbeddedDocuments).toHaveBeenCalledWith("Item", [
+      expect.objectContaining({ _id: "sp-a" }),
+      expect.objectContaining({ _id: "spell-fb" }),
+    ]);
+
+    // 2j. _onRender delegates change on select[data-stance-suboption] and Enter/Space on role="button" controls
+    const sheetRoot = makeFakeElement();
+    sheet.element = sheetRoot;
+    sheet._onRender({}, {});
+
+    const subSelect = makeFakeElement({ dataset: { stanceSuboption: "self:mode:power-attack" }, value: "furious" });
+    subSelect.closest = (sel: string) => (sel === "select[data-stance-suboption]" ? subSelect : null);
+    actor.setFlag.mockClear();
+    sheetRoot.dispatch("change", { target: subSelect });
+    expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "stanceSuboptions", expect.objectContaining({
+      "self:mode:power-attack": "furious",
+    }));
+
+    const inspectBtn = makeFakeElement({ dataset: { action: "inspectStat", statKey: "save.fort" } });
+    inspectBtn.closest = (sel: string) => (sel === '[role="button"][data-action]' ? inspectBtn : null);
+    sheetRoot.dispatch("keydown", { key: "Enter", target: inspectBtn });
+    const fortCtx = await sheet._prepareContext();
+    expect(fortCtx.pf1Next.inspectedStatKey).toBe("save.fort");
+    expect(fortCtx.pf1Next.modifierPopover?.applied.length).toBeGreaterThanOrEqual(2);
+  });
+});
