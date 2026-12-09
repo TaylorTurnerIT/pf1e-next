@@ -182,7 +182,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       this.#scheduleLiveRefresh();
     };
     const onActiveEffectChange = (effect) => {
-      const parentActorId = effect?.parent?.id;
+      const parentActorId = effect?.target?.id
+        ?? (effect?.parent?.documentName === "Actor" ? effect.parent.id : effect?.parent?.parent?.id)
+        ?? effect?.parent?.id;
       const targetActorId = this.#tactical?.targetToken?.actor?.id;
       if (parentActorId !== this.actor?.id && parentActorId !== targetActorId) return;
       this.#scheduleLiveRefresh();

@@ -307,6 +307,8 @@ export interface RolledDamageAuditLine {
   readonly finalAmount: number;
   readonly isPrecision: boolean;
   readonly isCritBonus: boolean;
+  /** Optional per-hit group index for clustered energy parts (ER applies per arrow per PF1e RAW). */
+  readonly hitGroup?: number;
   readonly adjustments: readonly string[];
 }
 
@@ -1235,7 +1237,9 @@ export function resolveClusteredDamagePipeline(
   let precisionStripped = physicalResolution.precisionStripped;
   let criticalStripped = physicalResolution.criticalStripped;
 
+  let energyHitGroup = 0;
   for (const energyHit of energyHits) {
+    energyHitGroup += 1;
     const energyAttack: IncomingDamageAttack = {
       parts: energyHit.entries.map((e) => e.part),
       enhancementBonus: input.enhancementBonus,
@@ -1279,6 +1283,7 @@ export function resolveClusteredDamagePipeline(
         finalAmount: resolvedPart?.finalDamage ?? 0,
         isPrecision: Boolean(entry.part.isPrecision),
         isCritBonus: Boolean(entry.part.isCritBonus),
+        hitGroup: energyHitGroup,
         adjustments: [...entry.preDefenseNotes, ...(resolvedPart?.notes ?? [])],
       });
     }

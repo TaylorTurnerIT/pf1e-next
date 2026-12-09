@@ -394,8 +394,11 @@ function isEnergyPart(part: DamagePart): boolean {
 }
 
 function partHasActualAdamantine(attack: IncomingDamageAttack): boolean {
-  if (attack.isActualAdamantine) {
+  if (attack.isActualAdamantine === true) {
     return true;
+  }
+  if (attack.isActualAdamantine === false) {
+    return false;
   }
   return (attack.traits ?? []).some((t) => normalizeDamageTrait(t) === "adamantine");
 }
@@ -465,6 +468,8 @@ export function resolveDamage(
     Boolean(defense.immunePrecision) || (Boolean(defense.incorporeal) && !hasGhostTouch);
   const targetCritImmune =
     Boolean(defense.immuneCritical) || (Boolean(defense.incorporeal) && !hasGhostTouch);
+  const attackHasPhysicalPart = attack.parts.some((p) => isPhysicalPart(p));
+  const attackHasEnergyPart = attack.parts.some((p) => isEnergyPart(p));
 
   for (let i = 0; i < attack.parts.length; i += 1) {
     const part = attack.parts[i];
@@ -505,8 +510,8 @@ export function resolveDamage(
       );
     }
 
-    // 3. Energy Immunity
-    if (isEnergyPart(part) && immuneEnergy.has(normType) && current > 0) {
+    // 3. Damage / Energy Immunity (covers energy, bleed, nonlethal, and explicit physical immunities)
+    if (immuneEnergy.has(normType) && current > 0) {
       current = 0;
       notes.push(`immune to ${normType}`);
     }
@@ -575,9 +580,13 @@ export function resolveDamage(
 
     // 7. Determine if this part belongs to the physical DR bucket.
     // Per CRB p. 562 & CombatRules.lean, precision damage on a physical weapon attack
-    // is subject to DR together with the weapon's base physical damage.
+    // is subject to DR together with the weapon's base physical damage (but NOT on pure energy rays).
     const isPhysicalBucket =
-      isPhysicalPart(part) || (Boolean(part.isPrecision) && !isEnergyPart(part) && normType !== "force");
+      isPhysicalPart(part)
+      || (Boolean(part.isPrecision)
+        && !isEnergyPart(part)
+        && normType !== "force"
+        && (attackHasPhysicalPart || !attackHasEnergyPart));
 
     // 8. Incorporeal halving / non-magical immunity (Bestiary UMR p. 301)
     let afterIncorporeal = current;

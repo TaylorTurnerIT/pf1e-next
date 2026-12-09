@@ -1253,11 +1253,18 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       expect((hookRegistry.get("createActiveEffect") ?? []).length).toBeGreaterThanOrEqual(1);
       expect((hookRegistry.get("deleteActiveEffect") ?? []).length).toBeGreaterThanOrEqual(1);
 
-      // Firing createActiveEffect on actor OR updateToken with v14 `level` triggers a live refresh!
+      // Firing createActiveEffect on actor, item-owned transfer effect, OR updateToken with v14 `level` triggers a live refresh!
       const rendersBeforeEffect = dlg.renderCount;
       for (const h of hookRegistry.get("createActiveEffect") ?? []) h.fn({ parent: { id: actor.id } });
       await new Promise((r) => setTimeout(r, 85));
       expect(dlg.renderCount).toBeGreaterThan(rendersBeforeEffect);
+
+      const rendersBeforeItemEffect = dlg.renderCount;
+      for (const h of hookRegistry.get("createActiveEffect") ?? []) {
+        h.fn({ parent: { documentName: "Item", id: "item-buff", parent: { id: actor.id } } });
+      }
+      await new Promise((r) => setTimeout(r, 85));
+      expect(dlg.renderCount).toBeGreaterThan(rendersBeforeItemEffect);
 
       const rendersBeforeLevel = dlg.renderCount;
       for (const h of hookRegistry.get("updateToken") ?? []) h.fn({}, { level: "L2" });
@@ -1386,5 +1393,15 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     const attackCardTpl = fs.readFileSync(path.join(ROOT, "public/templates/chat/attack-next-card.hbs"), "utf8");
     expect(attackCardTpl).toContain('data-pre-mitigated="{{#if ../showDefenseDetails}}true{{else}}false{{/if}}"');
     expect(attackCardTpl).toContain('data-pre-mitigated="false"');
+
+    // 4. AltActorSheetMixin.changeTab dynamically syncs aria-selected on tab switch without full re-render
+    const tabCombat = Object.assign(makeFakeElement({ dataset: { tab: "combat", group: "primary" } }), { setAttribute: vi.fn() });
+    const tabSpells = Object.assign(makeFakeElement({ dataset: { tab: "spells", group: "primary" } }), { setAttribute: vi.fn() });
+    const tabRoot = makeFakeElement();
+    tabRoot.childrenBySelector.set('[role="tab"][data-tab]', [tabCombat, tabSpells]);
+    sortSheet.element = tabRoot;
+    sortSheet.changeTab("spells", "primary");
+    expect(tabCombat.setAttribute).toHaveBeenCalledWith("aria-selected", "false");
+    expect(tabSpells.setAttribute).toHaveBeenCalledWith("aria-selected", "true");
   });
 });

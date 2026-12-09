@@ -242,6 +242,8 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
   readonly availableGrips: readonly WeaponGrip[];
   readonly ammo: StrikeAmmoState | null;
   readonly drBypassTraits: readonly string[];
+  /** True ONLY when the striking weapon (or fired ammunition for projectile weapons) is physically Adamantine. */
+  readonly isActualAdamantine?: boolean;
   readonly proficient: boolean;
   readonly broken: boolean;
   readonly isNaturalPrimary?: boolean;
@@ -1302,14 +1304,27 @@ function collectDrBypassTraits(input: {
   readonly isNaturalAttack: boolean;
   readonly attackerDrTraits: readonly string[];
   readonly isMagical?: boolean;
-}): string[] {
+}): { readonly drBypassTraits: string[]; readonly isActualAdamantine: boolean } {
   const explicitTraits: string[] = [];
 
+  // Per CRB p. 468, projectile launchers (bows/crossbows/firearms with ammo) take actual Adamantine
+  // strictly from their ammunition rather than the launcher; non-adamantine weapon addons/blanches
+  // (e.g. coldIron addon when ammo carries no explicit material) still flow into DR bypass traits.
+  const weaponExplicitTraits: string[] = [];
   for (const mat of input.materials) {
     const key = mat.trim().toLowerCase();
     const mapped = QUALITY_TRAIT_MAP[key];
-    if (mapped) explicitTraits.push(...mapped);
-    else explicitTraits.push(mat);
+    if (mapped) weaponExplicitTraits.push(...mapped);
+    else weaponExplicitTraits.push(mat);
+  }
+  if (!input.ammo) {
+    explicitTraits.push(...weaponExplicitTraits);
+  } else {
+    for (const t of weaponExplicitTraits) {
+      if (normalizeDamageTrait(t) !== "adamantine") {
+        explicitTraits.push(t);
+      }
+    }
   }
   for (const align of input.alignments) {
     explicitTraits.push(align);
@@ -1353,7 +1368,7 @@ function collectDrBypassTraits(input: {
     isMagical: input.isMagical,
   });
 
-  return [...traitSet].sort();
+  return { drBypassTraits: [...traitSet].sort(), isActualAdamantine };
 }
 
 function buildStrikeRollData(actor: NormalizedActorContext): FormulaRollData {
@@ -2446,7 +2461,7 @@ function synthesizeWeaponLikeStrike(params: {
     );
 
   // 14. DR Bypass Traits & Strike Trait Tags
-  const drBypassTraits = collectDrBypassTraits({
+  const { drBypassTraits, isActualAdamantine } = collectDrBypassTraits({
     damageTypes: item.damageTypes,
     enh: effectiveEnh,
     materials: item.materials,
@@ -2517,6 +2532,7 @@ function synthesizeWeaponLikeStrike(params: {
     ammo,
     traits: [...traits].sort(),
     drBypassTraits,
+    isActualAdamantine,
     proficient: item.proficient,
     broken: item.broken,
     ...(isNatural ? { isNaturalPrimary: !isEffectiveSecondaryNatural } : {}),

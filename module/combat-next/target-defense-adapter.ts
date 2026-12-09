@@ -35,6 +35,7 @@ export interface ExtractedActorDefenses {
   readonly conditionImmunity: readonly string[];
   readonly hardness: number;
   readonly incorporeal: boolean;
+  readonly isObject: boolean;
   readonly immuneCritical: boolean;
   readonly immunePrecision: boolean;
   readonly creatureTypes: readonly string[];
@@ -215,6 +216,8 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   const creatureSubtypes = unwrapTraitList(traits.creatureSubtypes);
 
   const incorporeal = creatureSubtypes.includes("incorporeal") || Boolean(conds.incorporeal);
+  const actorType = String((actor as { type?: unknown })?.type ?? "").toLowerCase();
+  const isObject = actorType === "object" || creatureTypes.includes("object") || Boolean(traits.isObject);
   const immuneCritAndPrecision =
     creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm")
     || creatureSubtypes.includes("swarm");
@@ -228,6 +231,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     conditionImmunity,
     hardness,
     incorporeal,
+    isObject,
     immuneCritical: immuneCritAndPrecision,
     immunePrecision: immuneCritAndPrecision,
     creatureTypes,
@@ -317,6 +321,7 @@ export function buildTargetCombatProfileFromToken(
     ...(extracted.energyImmunity.length > 0 ? { energyImmunity: extracted.energyImmunity } : {}),
     ...(extracted.energyVulnerability.length > 0 ? { energyVulnerability: extracted.energyVulnerability } : {}),
     ...(extracted.hardness > 0 ? { hardness: extracted.hardness } : {}),
+    ...(extracted.isObject ? { isObject: true } : {}),
     ...(extracted.incorporeal ? { incorporeal: true } : {}),
     ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
     ...(extracted.immunePrecision ? { immunePrecision: true } : {}),

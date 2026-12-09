@@ -617,15 +617,18 @@ export function pruneUnauthorizedChatButtons(
 interface CachedGmCardSnapshot {
   readonly resolution: FullAttackResolutionResult;
   readonly tacticalTags: readonly string[];
+  readonly tacticalBanner?: { readonly severity: "ok" | "warning" | "info"; readonly message: string } | null;
 }
 
 const GM_SNAPSHOT_CACHE = new Map<string, CachedGmCardSnapshot>();
 const GM_SNAPSHOT_COMPANION_IDS = new Map<string, string>();
+const GM_SNAPSHOT_PERSIST_INFLIGHT = new Map<string, Promise<void>>();
 let gmSnapshotIndexSignature = "";
 
 export function clearGmSnapshotCache(): void {
   GM_SNAPSHOT_CACHE.clear();
   GM_SNAPSHOT_COMPANION_IDS.clear();
+  GM_SNAPSHOT_PERSIST_INFLIGHT.clear();
   gmSnapshotIndexSignature = "";
 }
 
@@ -666,6 +669,7 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
   if (sig === gmSnapshotIndexSignature) return;
   gmSnapshotIndexSignature = sig;
   const seenCompanions = new Set<string>();
+  const isActiveGm = Boolean(runtime.game?.user?.isGM) && runtime.game?.users?.activeGM?.isSelf !== false;
   for (let i = 0; i < list.length; i += 1) {
     const entry = list[i];
     const f = entry?.flags?.["pf1-next"];
@@ -677,9 +681,24 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
       && f.resolution
       && typeof f.resolution === "object"
     ) {
+      if (seenCompanions.has(f.parentMessageId)) {
+        // Clean up any duplicate companion snapshot for the same parent attack card
+        if (isActiveGm && typeof entry?.delete === "function") {
+          void entry.delete().catch(() => undefined);
+        }
+        continue;
+      }
       GM_SNAPSHOT_CACHE.set(f.parentMessageId, {
         resolution: f.resolution as FullAttackResolutionResult,
         tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
+        ...(f.tacticalBanner && typeof f.tacticalBanner === "object"
+          ? {
+              tacticalBanner: f.tacticalBanner as {
+                readonly severity: "ok" | "warning" | "info";
+                readonly message: string;
+              },
+            }
+          : {}),
       });
       if (typeof entry?.id === "string" && entry.id.length > 0) {
         GM_SNAPSHOT_COMPANION_IDS.set(f.parentMessageId, entry.id);
@@ -715,9 +734,14 @@ export function cacheGmAttackSnapshot(
   resolution: FullAttackResolutionResult,
   tacticalTags: readonly string[],
   runtime?: FoundryRuntimeAdapter,
+  tacticalBanner?: { readonly severity: "ok" | "warning" | "info"; readonly message: string } | null,
 ): void {
   if (!parentMessageId) return;
-  const snap: CachedGmCardSnapshot = { resolution, tacticalTags: [...tacticalTags] };
+  const snap: CachedGmCardSnapshot = {
+    resolution,
+    tacticalTags: [...tacticalTags],
+    ...(tacticalBanner ? { tacticalBanner } : {}),
+  };
   GM_SNAPSHOT_CACHE.set(parentMessageId, snap);
   if (runtime) {
     void persistGmCompanionSnapshot(parentMessageId, snap, runtime);
@@ -732,6 +756,12 @@ async function persistGmCompanionSnapshot(
   if (!parentMessageId || !runtime.game?.user?.isGM) return;
   const activeGM = runtime.game.users?.activeGM;
   if (activeGM && activeGM.isSelf === false) return;
+
+  const existingInflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
+  if (existingInflight) {
+    await existingInflight;
+    return;
+  }
 
   const ChatMsg = runtime.ChatMessage
     ?? (globalThis as { ChatMessage?: FoundryRuntimeAdapter["ChatMessage"] }).ChatMessage;
@@ -755,26 +785,36 @@ async function persistGmCompanionSnapshot(
   }
   if (gmIds.length === 0) return;
 
-  try {
-    const created = await ChatMsg.create({
-      content: `<div class="pf1-next-gm-snapshot" hidden></div>`,
-      whisper: gmIds,
-      sound: null,
-      flags: {
-        "pf1-next": {
-          type: "gm-snapshot",
-          parentMessageId,
-          resolution: snapshot.resolution,
-          tacticalTags: [...snapshot.tacticalTags],
+  const createMsg = ChatMsg.create.bind(ChatMsg);
+  const work = (async (): Promise<void> => {
+    try {
+      const created = await createMsg({
+        content: `<div class="pf1-next-gm-snapshot" hidden></div>`,
+        whisper: gmIds,
+        sound: null,
+        flags: {
+          "pf1-next": {
+            type: "gm-snapshot",
+            parentMessageId,
+            resolution: snapshot.resolution,
+            tacticalTags: [...snapshot.tacticalTags],
+            ...(snapshot.tacticalBanner ? { tacticalBanner: snapshot.tacticalBanner } : {}),
+          },
         },
-      },
-    }) as { id?: string } | null | undefined;
-    if (created && typeof created.id === "string" && created.id.length > 0) {
-      GM_SNAPSHOT_COMPANION_IDS.set(parentMessageId, created.id);
+      }) as { id?: string } | null | undefined;
+      if (created && typeof created.id === "string" && created.id.length > 0) {
+        GM_SNAPSHOT_COMPANION_IDS.set(parentMessageId, created.id);
+      }
+      gmSnapshotIndexSignature = "";
+    } catch {
+      // Non-fatal: in-memory cache still stabilizes the GM session.
+    } finally {
+      GM_SNAPSHOT_PERSIST_INFLIGHT.delete(parentMessageId);
     }
-  } catch {
-    // Non-fatal: in-memory cache still stabilizes the GM session.
-  }
+  })();
+
+  GM_SNAPSHOT_PERSIST_INFLIGHT.set(parentMessageId, work);
+  await work;
 }
 
 /**
@@ -820,10 +860,11 @@ export async function hydrateAttackCardForViewer(
 
   let resolution: FullAttackResolutionResult | null = null;
   let hydratedTags = baseTags;
+  let hydratedBanner = tacticalBanner;
 
   if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
     resolution = pf1Flags.resolution as FullAttackResolutionResult;
-    // Restore full GM-visible target name on GM clients even when persisted HTML/flags redacted a hidden-displayName token
+    // Restore full GM-visible target name, tag, & banner on GM clients even when persisted HTML/flags redacted a hidden-displayName token
     if (isGM && (targetTokenId || targetTokenUuid)) {
       const found = resolveTokenByRef(targetTokenId, targetTokenUuid, runtime);
       const gmTokName =
@@ -832,6 +873,9 @@ export async function hydrateAttackCardForViewer(
       if (typeof gmTokName === "string" && gmTokName.length > 0 && resolution.targetName !== gmTokName) {
         resolution = { ...resolution, targetName: gmTokName };
         hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmTokName}` : t));
+        if (hydratedBanner?.message.includes("Target ")) {
+          hydratedBanner = { ...hydratedBanner, message: hydratedBanner.message.replaceAll("Target ", `${gmTokName} `) };
+        }
       }
     }
   } else if (isGM) {
@@ -840,10 +884,13 @@ export async function hydrateAttackCardForViewer(
     if (frozen) {
       resolution = frozen.resolution;
       hydratedTags = [...frozen.tacticalTags];
-      // Ensure an in-memory snapshot from GM-authored rolls is also persisted to a GM-only companion message across reloads!
+      if (frozen.tacticalBanner) {
+        hydratedBanner = frozen.tacticalBanner;
+      }
+      // Ensure an in-memory snapshot from GM-authored rolls is also persisted (in-flight guarded against duplicates!)
       if (messageId) {
         syncGmSnapshotIndex(runtime);
-        if (!GM_SNAPSHOT_COMPANION_IDS.has(messageId)) {
+        if (!GM_SNAPSHOT_COMPANION_IDS.has(messageId) && !GM_SNAPSHOT_PERSIST_INFLIGHT.has(messageId)) {
           void persistGmCompanionSnapshot(messageId, frozen, runtime);
         }
       }
@@ -889,10 +936,17 @@ export async function hydrateAttackCardForViewer(
 
         if (liveTarget?.name) {
           hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${liveTarget.name}` : t));
+          if (hydratedBanner?.message.includes("Target ")) {
+            hydratedBanner = { ...hydratedBanner, message: hydratedBanner.message.replaceAll("Target ", `${liveTarget.name} `) };
+          }
         }
         // Freeze the attack-time GM snapshot in memory & GM-only whispered companion message
         if (messageId) {
-          const snapshot: CachedGmCardSnapshot = { resolution, tacticalTags: [...hydratedTags] };
+          const snapshot: CachedGmCardSnapshot = {
+            resolution,
+            tacticalTags: [...hydratedTags],
+            ...(hydratedBanner ? { tacticalBanner: hydratedBanner } : {}),
+          };
           GM_SNAPSHOT_CACHE.set(messageId, snapshot);
           void persistGmCompanionSnapshot(messageId, snapshot, runtime);
         }
@@ -905,18 +959,11 @@ export async function hydrateAttackCardForViewer(
     return false;
   }
 
-  const targetOwnerLookup = !isGM && (targetTokenId || targetTokenUuid)
-    ? resolveTokenByRef(targetTokenId, targetTokenUuid, runtime)
-    : null;
-  const targetOwnedByViewer = Boolean(
-    targetOwnerLookup?.actor && (targetOwnerLookup.actor as { isOwner?: boolean }).isOwner === true,
-  );
-
   const cardContext = buildAttackChatCardContext(resolution, {
-    isGM,
-    targetOwnedByViewer,
+    isGM: true,
+    targetOwnedByViewer: true,
     targetTokenUuid,
-    tacticalBanner,
+    tacticalBanner: hydratedBanner,
     tacticalTags: hydratedTags,
   });
 

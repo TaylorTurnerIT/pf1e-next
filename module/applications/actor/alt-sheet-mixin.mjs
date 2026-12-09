@@ -473,6 +473,18 @@ export const AltSheetMixin = (BaseClass) =>
       return super._onClose?.(options);
     }
 
+    changeTab(tab, group, options) {
+      const res = super.changeTab?.(tab, group, options);
+      const root = this.element;
+      if (root && typeof root.querySelectorAll === "function") {
+        for (const el of root.querySelectorAll('[role="tab"][data-tab]')) {
+          if (group && el.dataset?.group && el.dataset.group !== group) continue;
+          el.setAttribute?.("aria-selected", el.dataset?.tab === tab ? "true" : "false");
+        }
+      }
+      return res;
+    }
+
     async _getTooltipContext(fullId, context) {
       const re = /^(?<id>[\w-]+)(?:\.(?<detail>.*))?$/.exec(String(fullId ?? ""));
       const { id, detail } = re?.groups ?? {};
