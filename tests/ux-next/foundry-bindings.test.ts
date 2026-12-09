@@ -2141,4 +2141,33 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(tagCtx?.tacticalBanner?.message).toBe("Dread Lich is 15 ft. away.");
     expect(tagCtx?.tacticalTags).toContain("Auto-Target: Dread Lich");
   });
+
+  it("passes parsed native duration objects to setCondition and labels unparseable durations honestly", async () => {
+    const infoSpy = vi.fn();
+    const setCondition = vi.fn(async () => ({ shaken: true }));
+    const targetActor = { id: "act-cond-r12", name: "Goblin", isOwner: true, setCondition };
+    const runtime = {
+      game: {
+        user: { isGM: true, targets: new Set([{ actor: targetActor }]) },
+        canvas: { tokens: { controlled: [] } },
+      },
+      ui: { notifications: { info: infoSpy, warn: vi.fn(), error: vi.fn() } },
+    };
+
+    await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
+      runtime as never,
+    );
+    expect(setCondition).toHaveBeenCalledWith("shaken", { duration: { rounds: 2 } });
+    expect(infoSpy).toHaveBeenCalledWith("Applied shaken (2 rounds) to Goblin.");
+
+    setCondition.mockClear();
+    infoSpy.mockClear();
+    await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "1d4 rounds" },
+      runtime as never,
+    );
+    expect(setCondition).toHaveBeenCalledWith("shaken", true);
+    expect(infoSpy).toHaveBeenCalledWith("Applied shaken (track duration: 1d4 rounds) to Goblin.");
+  });
 });

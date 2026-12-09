@@ -189,6 +189,10 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       if (parentActorId !== this.actor?.id && parentActorId !== targetActorId) return;
       this.#scheduleLiveRefresh();
     };
+    const onItemChange = (item) => {
+      if (item?.parent?.id !== this.actor?.id) return;
+      this.#scheduleLiveRefresh();
+    };
     this.#hookIds.push(
       ["targetToken", Hooks.on("targetToken", onCanvasRefresh)],
       ["updateToken", Hooks.on("updateToken", onUpdateToken)],
@@ -200,6 +204,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       ["createActiveEffect", Hooks.on("createActiveEffect", onActiveEffectChange)],
       ["updateActiveEffect", Hooks.on("updateActiveEffect", onActiveEffectChange)],
       ["deleteActiveEffect", Hooks.on("deleteActiveEffect", onActiveEffectChange)],
+      ["createItem", Hooks.on("createItem", onItemChange)],
+      ["updateItem", Hooks.on("updateItem", onItemChange)],
+      ["deleteItem", Hooks.on("deleteItem", onItemChange)],
     );
   }
 
@@ -278,12 +285,22 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       }
     }
 
+    const confirmBtn = root.querySelector('[data-action="confirmAttack"]');
     const btnText = root.querySelector('[data-action="confirmAttack"] span');
+    const blockedByMeleeReach = Boolean(this.#tactical?.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
+    const blockedByAmmo = Boolean(preview.ammoBlocked);
+    if (confirmBtn && "disabled" in confirmBtn) {
+      confirmBtn.disabled = this.actor?.isOwner === false || this.#rolling || blockedByMeleeReach || blockedByAmmo;
+    }
     if (btnText) {
-      const blockedByMeleeReach = Boolean(this.#tactical?.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
       const isFull = this.#mode === "full" && preview.previewChips.length > 1;
       let label = `Roll Attack (${preview.attackPreviewSummary})`;
       if (blockedByMeleeReach) label = "Cannot Attack (No Enemy in Reach)";
+      else if (blockedByAmmo) {
+        label = /click reload/i.test(preview.ammoWarning ?? "")
+          ? "Cannot Attack (Reload Required)"
+          : "Cannot Attack (Out of Ammo)";
+      }
       else if (this.#mode === "maneuver") label = `Roll ${strike.label} (${preview.attackPreviewSummary})`;
       else if (isFull) label = `Roll Full Attack (${preview.attackPreviewSummary})`;
       btnText.textContent = label;
@@ -322,8 +339,14 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     else if (this.#attackIndex > 0) modeLabel = `Iterative Attack #${this.#attackIndex + 1}`;
 
     const blockedByMeleeReach = Boolean(this.#tactical.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
+    const blockedByAmmo = Boolean(preview.ammoBlocked);
     let confirmButtonLabel = `Roll Attack (${preview.attackPreviewSummary})`;
     if (blockedByMeleeReach) confirmButtonLabel = "Cannot Attack (No Enemy in Reach)";
+    else if (blockedByAmmo) {
+      confirmButtonLabel = /click reload/i.test(preview.ammoWarning ?? "")
+        ? "Cannot Attack (Reload Required)"
+        : "Cannot Attack (Out of Ammo)";
+    }
     else if (this.#mode === "maneuver") confirmButtonLabel = `Roll ${strike?.label ?? "Maneuver"} (${preview.attackPreviewSummary})`;
     else if (isFull) confirmButtonLabel = `Roll Full Attack (${preview.attackPreviewSummary})`;
 
@@ -340,7 +363,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       reachOrRangeLabel,
       strike,
       strikeAvailable: Boolean(strike),
-      canRoll: Boolean(strike) && isOwner && !this.#rolling && !blockedByMeleeReach,
+      canRoll: Boolean(strike) && isOwner && !this.#rolling && !blockedByMeleeReach && !blockedByAmmo,
       isOwner,
       showManualRangeOverride: Boolean(this.#tactical.noMeleeEnemyInReach || (this.#tactical.hasTargetToken && !this.#tactical.inRange)),
       tactical: this.#tactical,

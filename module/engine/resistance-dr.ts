@@ -145,6 +145,10 @@ export interface DamagePart {
   readonly isCritBonus?: boolean;
   /** Optional explicit override for physical DR bucketing (e.g. untyped physical damage). */
   readonly isPhysical?: boolean;
+  /** Optional per-part Ghost Touch override (used when Clustered Shots mixes Ghost Touch and non-Ghost Touch hits). */
+  readonly partGhostTouch?: boolean;
+  /** Optional per-part magical override (used when Clustered Shots mixes magical and mundane hits vs Incorporeal). */
+  readonly partMagical?: boolean;
   /** Overrides object energy/ranged halving when true (e.g., acid/sonic vs objects). */
   readonly fullDamageToObjects?: boolean;
   readonly label?: string;
@@ -474,10 +478,6 @@ export function resolveDamage(
 
   const working: WorkingPart[] = [];
 
-  const targetPrecisionImmune =
-    Boolean(defense.immunePrecision) || (Boolean(defense.incorporeal) && !hasGhostTouch);
-  const targetCritImmune =
-    Boolean(defense.immuneCritical) || (Boolean(defense.incorporeal) && !hasGhostTouch);
   const attackHasPhysicalPart = attack.parts.some((p) => isPhysicalPart(p));
   const attackHasEnergyPart = attack.parts.some((p) => isEnergyPart(p));
 
@@ -490,6 +490,13 @@ export function resolveDamage(
     const normType = normalizeDamageTrait(part.damageType);
     const label = part.label ?? `${normType}${part.isPrecision ? " (precision)" : ""}`;
     const notes: string[] = [];
+
+    const partHasGhostTouch = typeof part.partGhostTouch === "boolean" ? part.partGhostTouch : hasGhostTouch;
+    const partIsMagical = typeof part.partMagical === "boolean" ? part.partMagical : isMagicalAttack;
+    const targetPrecisionImmune =
+      Boolean(defense.immunePrecision) || (Boolean(defense.incorporeal) && !partHasGhostTouch);
+    const targetCritImmune =
+      Boolean(defense.immuneCritical) || (Boolean(defense.incorporeal) && !partHasGhostTouch);
 
     // 1. Save multiplier (Evasion / Improved Evasion / Stalwart / Mettle / Half / Negates)
     let current = Math.floor(rawAmount * saveOutcome.multiplier);
@@ -505,7 +512,7 @@ export function resolveDamage(
       precisionStripped += current;
       current = 0;
       notes.push(
-        defense.incorporeal && !hasGhostTouch
+        defense.incorporeal && !partHasGhostTouch
           ? "immune to precision damage (incorporeal without ghost touch)"
           : "immune to precision damage",
       );
@@ -514,7 +521,7 @@ export function resolveDamage(
       criticalStripped += current;
       current = 0;
       notes.push(
-        defense.incorporeal && !hasGhostTouch
+        defense.incorporeal && !partHasGhostTouch
           ? "immune to critical hits (incorporeal without ghost touch)"
           : "immune to critical hits",
       );
@@ -606,11 +613,15 @@ export function resolveDamage(
     if (defense.incorporeal && current > 0) {
       const ignoresIncorporeal =
         normType === "force" ||
-        hasGhostTouch ||
+        partHasGhostTouch ||
         normType === "positive" ||
         normType === "negative";
       if (!ignoresIncorporeal) {
-        if ((isPhysicalBucket && !isMagicalAttack) || (attack.isMagical === false && !isMagicalAttack)) {
+        const nonMagicalForPart =
+          (isPhysicalBucket && !partIsMagical) ||
+          part.partMagical === false ||
+          (part.partMagical === undefined && attack.isMagical === false && !partIsMagical);
+        if (nonMagicalForPart) {
           incorporealReducedTotal += current;
           current = 0;
           notes.push("incorporeal immune to non-magical attack");

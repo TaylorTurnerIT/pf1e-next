@@ -491,7 +491,23 @@ export async function handlePF1NextChatAction(
       return { applied: false, count: 0, unauthorizedCount: unauthorizedNames.length };
     }
 
+    const parseNativeConditionDuration = (raw?: string | null): Record<string, unknown> | null => {
+      if (!raw) return null;
+      const trimmed = raw.trim().toLowerCase();
+      const m = /^(\d+)\s*(round|rounds|rd|rds|minute|minutes|min|mins|hour|hours|hr|hrs|second|seconds|sec|secs)$/.exec(trimmed);
+      if (!m) return null;
+      const n = Number(m[1]);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      const unit = m[2]!;
+      if (unit.startsWith("r")) return { duration: { rounds: n } };
+      if (unit.startsWith("m")) return { duration: { seconds: n * 60 } };
+      if (unit.startsWith("h")) return { duration: { seconds: n * 3600 } };
+      return { duration: { seconds: n } };
+    };
+    const parsedDurationData = parseNativeConditionDuration(payload.duration);
+
     let nativeApplied = 0;
+    let nativeDurationPersisted = false;
     let immuneOrSkippedCount = 0;
     const fallbackTargets: EnricherTargetActor[] = [];
     const appliedNames: string[] = [];
@@ -500,13 +516,14 @@ export async function handlePF1NextChatAction(
     for (const actor of ownedTargets) {
       const targetActor = actor as {
         name?: string;
-        setCondition?: (id: string, enabled: boolean) => Promise<unknown>;
+        setCondition?: (id: string, enabled: boolean | Record<string, unknown>) => Promise<unknown>;
         toggleStatusEffect?: (id: string, options?: Record<string, unknown>) => Promise<unknown>;
       };
       const actorName = String(targetActor.name ?? "Target");
       try {
         if (typeof targetActor.setCondition === "function") {
-          const res = await targetActor.setCondition(payload.conditionId, true);
+          const enabledArg: boolean | Record<string, unknown> = parsedDurationData ?? true;
+          const res = await targetActor.setCondition(payload.conditionId, enabledArg);
           const emptyChangeMap = res !== null && typeof res === "object" && !Array.isArray(res) && Object.keys(res as Record<string, unknown>).length === 0;
           if (res === false || emptyChangeMap) {
             immuneOrSkippedCount += 1;
@@ -514,6 +531,7 @@ export async function handlePF1NextChatAction(
             continue;
           }
           nativeApplied += 1;
+          if (parsedDurationData) nativeDurationPersisted = true;
           appliedNames.push(actorName);
           continue;
         } else if (typeof targetActor.toggleStatusEffect === "function") {
@@ -550,7 +568,10 @@ export async function handlePF1NextChatAction(
     }
 
     const totalApplied = nativeApplied + fallbackApplied;
-    const durSuffix = payload.duration ? ` (${payload.duration})` : "";
+    const durationWasTracked = (fallbackApplied > 0 && nativeApplied === 0) || nativeDurationPersisted;
+    const durSuffix = payload.duration
+      ? (durationWasTracked ? ` (${payload.duration})` : ` (track duration: ${payload.duration})`)
+      : "";
     if (totalApplied > 0) {
       const targetList = appliedNames.length > 0 ? appliedNames.join(", ") : `${totalApplied} target(s)`;
       notify?.info?.(`Applied ${payload.conditionId}${durSuffix} to ${targetList}.`);

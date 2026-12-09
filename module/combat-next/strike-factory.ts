@@ -298,6 +298,7 @@ export interface StrikeAmmoInput {
   readonly reloadAction?: string;
   readonly material?: string;
   readonly enh?: number | null;
+  readonly masterwork?: boolean;
   readonly traits?: readonly string[];
 }
 
@@ -1872,7 +1873,7 @@ function synthesizeWeaponLikeStrike(params: {
       sourceTag: `weapon:enh:${item.id}`,
       sourceLabel: `Enhancement (+${effectiveEnh})`,
     });
-  } else if (item.masterwork && !isNatural && !isUnarmed) {
+  } else if ((item.masterwork || item.ammo?.masterwork) && !isNatural && !isUnarmed) {
     attackEntries.push({
       target: atkLedgerTarget,
       value: 1,
@@ -2492,6 +2493,7 @@ function synthesizeWeaponLikeStrike(params: {
 
   // 14. DR Bypass Traits & Strike Trait Tags
   const isMasterworkWeapon = Boolean(item.masterwork && !isNatural && !isUnarmed);
+  const isMasterworkAny = Boolean((item.masterwork || item.ammo?.masterwork) && !isNatural && !isUnarmed);
   const ownEnhTag = `weapon:enh:${item.id}`;
   const ownMwTag = `weapon:masterwork:${item.id}`;
   const externalEnhAttack = attackEntries.reduce(
@@ -2515,10 +2517,14 @@ function synthesizeWeaponLikeStrike(params: {
     ),
     0,
   );
+  // PF1e CRB p. 309 (Magic Weapon / Greater Magic Weapon): attack+damage spell enhancement buffs
+  // grant magical DR/magic bypass & hit Incorporeal targets, without granting +3/+4/+5 material tiers.
+  const externalMagicEnh = Math.min(externalEnhAttack, externalEnhDamage);
+  const isExternallyMagical = externalMagicEnh >= 1;
   const weaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
     enh: item.enh,
-    bakedAttackEnh: Math.max(effectiveEnh, isMasterworkWeapon ? 1 : 0, externalEnhAttack),
+    bakedAttackEnh: Math.max(effectiveEnh, isMasterworkAny ? 1 : 0, externalEnhAttack),
     bakedDamageEnh: Math.max(effectiveEnh, externalEnhDamage),
     externalEnhAttack,
     externalEnhDamage,
@@ -2528,10 +2534,12 @@ function synthesizeWeaponLikeStrike(params: {
     specialQualities: item.specialQualities,
     isNaturalAttack: isNatural,
     attackerDrTraits: actor.attackerDrTraits,
+    isMagical: item.enh >= 1 || isExternallyMagical,
   };
   const { drBypassTraits, isActualAdamantine } = collectDrBypassTraits({
     ...weaponBypassSpec,
     ammo: item.ammo,
+    isMagical: item.enh >= 1 || (item.ammo?.enh ?? 0) >= 1 || isExternallyMagical,
   });
 
   const traits = new Set<string>(drBypassTraits);

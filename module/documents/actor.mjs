@@ -1585,6 +1585,8 @@ export class ActorPF extends foundry.documents.Actor {
         ...(typeof inst?.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? { hitGroup: inst.hitGroup } : {}),
         ...(typeof inst?.isPhysical === "boolean" ? { isPhysical: inst.isPhysical } : {}),
         ...(typeof inst?.isPrecision === "boolean" ? { isPrecision: inst.isPrecision } : {}),
+        ...(typeof inst?.partGhostTouch === "boolean" ? { partGhostTouch: inst.partGhostTouch } : {}),
+        ...(typeof inst?.partMagical === "boolean" ? { partMagical: inst.partMagical } : {}),
       };
     });
 
@@ -1987,7 +1989,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Handle Condition tracks
     const tracks = pf1.registry.conditions.trackedConditions();
     for (const conditionGroup of tracks) {
-      const newTrackState = conditionGroup.find((c) => conditions[c] === true);
+      const newTrackState = conditionGroup.find((c) => conditions[c]);
       if (!newTrackState) continue;
       const disableTrackEntries = conditionGroup.filter((c) => c !== newTrackState);
       for (const key of disableTrackEntries) {
@@ -2011,7 +2013,7 @@ export class ActorPF extends foundry.documents.Actor {
         continue;
       }
 
-      if (value === true && immunities.has(conditionId)) {
+      if (Boolean(value) && immunities.has(conditionId)) {
         console.warn(`PF1 | Actor "${this.name}" is immune to condition: ${condition.name}`);
         if (isInteractive) {
           ui.notifications.warn("PF1.Warning.ImmuneToCondition", {

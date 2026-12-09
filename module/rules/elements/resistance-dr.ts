@@ -267,6 +267,8 @@ export interface IncomingDamageInstance {
   readonly isCritBonus?: boolean;
   readonly isPhysical?: boolean;
   readonly isPrecision?: boolean;
+  readonly partGhostTouch?: boolean;
+  readonly partMagical?: boolean;
   /** Distinct hit group for per-hit DR/ER/Hardness pooling (e.g. non-clustered Manyshot arrow 0 vs arrow 1). Defaults to 0. */
   readonly hitGroup?: number;
 }
@@ -409,6 +411,8 @@ export function resolveIncomingDamage(
         ...(isPrecision ? { isPrecision: true } : {}),
         ...(inst.isCritBonus ? { isCritBonus: true } : {}),
         ...(typeof inst.isPhysical === "boolean" ? { isPhysical: inst.isPhysical } : {}),
+        ...(typeof inst.partGhostTouch === "boolean" ? { partGhostTouch: inst.partGhostTouch } : {}),
+        ...(typeof inst.partMagical === "boolean" ? { partMagical: inst.partMagical } : {}),
       });
       for (const t of inst.traits ?? []) {
         const norm = normalizeDamageTrait(t);

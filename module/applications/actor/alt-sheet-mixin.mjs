@@ -945,53 +945,59 @@ export const AltSheetMixin = (BaseClass) =>
       const gripLabel = gripLabels[grip];
       this.#syncStancesFromActor();
 
-      if (itemId === "unarmed-strike") {
-        const nextOverrides = { ...this.#gripOverrides };
-        if (grip === "1h") delete nextOverrides["unarmed-strike"];
-        else nextOverrides["unarmed-strike"] = grip;
-        this.#gripOverrides = nextOverrides;
-        if (typeof this.actor.setFlag === "function") {
-          await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, nextOverrides);
-        }
-        ui.notifications?.info?.(`Unarmed Strike: switched grip to ${gripLabel}.`);
-        this.render({ parts: ["summary", "combat"] });
-        return;
-      }
-
-      const item = this.actor.items?.get?.(itemId);
-      if (!item) {
-        ui.notifications?.warn?.("Weapon item could not be found.");
-        return;
-      }
-
-      const pf1Held = grip === "offhand" ? "oh" : grip;
-      if (item.type === "weapon" && typeof item.update === "function" && ["1h", "2h", "oh"].includes(pf1Held)) {
-        if (Object.prototype.hasOwnProperty.call(this.#gripOverrides, itemId)) {
+      try {
+        if (itemId === "unarmed-strike") {
           const nextOverrides = { ...this.#gripOverrides };
-          delete nextOverrides[itemId];
-          this.#gripOverrides = nextOverrides;
+          if (grip === "1h") delete nextOverrides["unarmed-strike"];
+          else nextOverrides["unarmed-strike"] = grip;
           if (typeof this.actor.setFlag === "function") {
             await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, nextOverrides);
           }
+          this.#gripOverrides = nextOverrides;
+          ui.notifications?.info?.(`Unarmed Strike: switched grip to ${gripLabel}.`);
+          this.render({ parts: ["summary", "combat"] });
+          return;
         }
-        await item.update({ "system.held": pf1Held });
-        ui.notifications?.info?.(`${item.name}: switched grip to ${gripLabel}.`);
-        this.render({ parts: ["summary", "combat"] });
-        return;
-      }
 
-      if (grip === "thrown" || item.type === "attack") {
-        const nextOverrides = { ...this.#gripOverrides, [itemId]: grip };
-        this.#gripOverrides = nextOverrides;
-        if (typeof this.actor.setFlag === "function") {
-          await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, nextOverrides);
+        const item = this.actor.items?.get?.(itemId);
+        if (!item) {
+          ui.notifications?.warn?.("Weapon item could not be found.");
+          return;
         }
-        ui.notifications?.info?.(`${item.name}: switched grip to ${gripLabel}.`);
-        this.render({ parts: ["summary", "combat"] });
-        return;
-      }
 
-      ui.notifications?.warn?.(`${item.name}: switching grip to ${gripLabel} is not supported for this item.`);
+        const pf1Held = grip === "offhand" ? "oh" : grip;
+        if (item.type === "weapon" && typeof item.update === "function" && ["1h", "2h", "oh"].includes(pf1Held)) {
+          await item.update({ "system.held": pf1Held });
+          if (Object.prototype.hasOwnProperty.call(this.#gripOverrides, itemId)) {
+            const nextOverrides = { ...this.#gripOverrides };
+            delete nextOverrides[itemId];
+            if (typeof this.actor.setFlag === "function") {
+              await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, nextOverrides);
+            }
+            this.#gripOverrides = nextOverrides;
+          }
+          ui.notifications?.info?.(`${item.name}: switched grip to ${gripLabel}.`);
+          this.render({ parts: ["summary", "combat"] });
+          return;
+        }
+
+        if (grip === "thrown" || item.type === "attack") {
+          const nextOverrides = { ...this.#gripOverrides, [itemId]: grip };
+          if (typeof this.actor.setFlag === "function") {
+            await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, nextOverrides);
+          }
+          this.#gripOverrides = nextOverrides;
+          ui.notifications?.info?.(`${item.name}: switched grip to ${gripLabel}.`);
+          this.render({ parts: ["summary", "combat"] });
+          return;
+        }
+
+        ui.notifications?.warn?.(`${item.name}: switching grip to ${gripLabel} is not supported for this item.`);
+      }
+      catch (err) {
+        console.error("pf1-next | Failed to switch weapon grip:", err);
+        ui.notifications?.warn?.(`Could not switch grip to ${gripLabel}: ${err?.message ?? "unexpected error"}`);
+      }
     }
 
     static async #onReloadStrikeAmmo(_event, target) {
@@ -1103,7 +1109,6 @@ export const AltSheetMixin = (BaseClass) =>
             ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${nextLoaded}/${cap}; ${leftNote}).`);
             return;
           }
-          ui.notifications?.info?.(`${item.name}: already loaded (${cur}/${cap}).`);
           return;
         }
 
@@ -1134,18 +1139,23 @@ export const AltSheetMixin = (BaseClass) =>
       if (!toggleId) return;
       this.#syncStancesFromActor();
       const { nextStances, enabling, disabledConflicts } = toggleStanceWithExclusivity(this.#activeStances, toggleId);
-      this.#activeStances = nextStances;
-
-      if (typeof this.actor.setFlag === "function") {
-        await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
-      }
-      else {
-        this.render({ parts: ["summary", "combat"] });
-      }
-
       const label = target.textContent?.trim() || toggleId;
-      const conflictNote = disabledConflicts.length > 0 ? " (disabled conflicting stance)" : "";
-      ui.notifications?.info?.(`${label}: ${enabling ? "ON" : "OFF"}${conflictNote}`);
+      try {
+        if (typeof this.actor.setFlag === "function") {
+          await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, ACTIVE_STANCES_FLAG_KEY, Array.from(nextStances));
+          this.#activeStances = nextStances;
+        }
+        else {
+          this.#activeStances = nextStances;
+          this.render({ parts: ["summary", "combat"] });
+        }
+        const conflictNote = disabledConflicts.length > 0 ? " (disabled conflicting stance)" : "";
+        ui.notifications?.info?.(`${label}: ${enabling ? "ON" : "OFF"}${conflictNote}`);
+      }
+      catch (err) {
+        console.error("pf1-next | Failed to persist combat stance:", err);
+        ui.notifications?.warn?.(`Could not toggle ${label}: ${err?.message ?? "unexpected error"}`);
+      }
     }
 
     static async #onSelectRollSuboption(_event, target) {

@@ -995,4 +995,32 @@ describe("PF1e-Next Phase 1-3 Combat Pipeline (ActionResolver + DamagePipeline)"
     expect(result.attacks[0]?.manyshotSecondaryDamage?.totalRawDamage).toBe(10);
     expect(result.totalFinalHpDamage).toBe(18);
   });
+
+  it("applies damageBonusDelta to the weapon-base instance even when it is not at index 0", () => {
+    const target: TargetCombatProfile = {
+      tokenId: "tok-dummy-order",
+      name: "Practice Dummy",
+      ac: 10,
+      touchAc: 10,
+      flatFootedAc: 10,
+    };
+
+    const result = resolveAction({
+      actionName: "Flaming Bow",
+      attackKind: "ranged",
+      baseAttackBonus: 8,
+      damageInstances: [
+        { label: "Flaming", fixedAmount: 5, damageType: "fire", category: "elemental", multiplyOnCrit: false },
+        { label: "Longbow", fixedAmount: 10, damageType: "piercing", category: "weapon-base", multiplyOnCrit: true },
+      ],
+      attacks: [{ label: "Attack 1", iterativePenalty: 0, damageBonusDelta: -2 }],
+      target,
+      rng: createSequenceRng([12]),
+    });
+
+    const fireLine = result.attacks[0]?.damage?.auditLines.find((l) => l.damageType === "fire");
+    const pierceLine = result.attacks[0]?.damage?.auditLines.find((l) => l.damageType === "piercing");
+    expect(fireLine?.rawAmount).toBe(5);
+    expect(pierceLine?.rawAmount).toBe(8);
+  });
 });

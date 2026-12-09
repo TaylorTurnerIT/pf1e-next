@@ -207,6 +207,8 @@ export interface AttackDialogPreview {
   smiteAtkAdjust: number;
   smiteDmgAdjust: number;
   suppressTargetedHit: boolean;
+  ammoBlocked?: boolean;
+  ammoWarning?: string | null;
   coverKey: string;
   coverAcBonus: number;
   concealmentPercent: number;
@@ -228,6 +230,7 @@ export function computeAttackDialogPreview(input: {
   formState: AttackDialogFormState | Record<string, unknown>;
   activeStances?: ReadonlySet<string>;
   actor?: unknown;
+  skipAmmoPlan?: boolean;
 }): AttackDialogPreview;
 
 export function executeStrikeAttackRoll(input: {

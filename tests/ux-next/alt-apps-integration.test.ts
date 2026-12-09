@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { buildPipelineBundleFromActor } from "../../module/applications/actor/alt-tactical-bridge.mjs";
 
 interface FakeElement {
   dataset: Record<string, string>;
@@ -1657,6 +1658,165 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       expect(warnSpy).toHaveBeenCalledWith("Could not reload Pepperbox: Simulated write failure");
       expect(btn.disabled).toBe(false);
       expect(btn.classList.contains("is-busy")).toBe(false);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      console.error = origErr;
+    }
+  });
+
+  it("disables AltAttackDialogPF Confirm when ammo is empty and refreshes live on updateItem", async () => {
+    const hookMap = new Map<string, Array<(...args: any[]) => void>>();
+    const origHooks = (globalThis as Record<string, unknown>).Hooks;
+    (globalThis as Record<string, unknown>).Hooks = {
+      on: vi.fn((name: string, fn: (...args: any[]) => void) => {
+        const list = hookMap.get(name) ?? [];
+        list.push(fn);
+        hookMap.set(name, list);
+        return list.length;
+      }),
+      off: vi.fn(),
+    };
+    try {
+      const arrows: any = { id: "arr-r12", name: "Arrows", type: "ammo", system: { subType: "arrow", quantity: 0 } };
+      const bow: any = {
+        id: "wpn-bow-r12",
+        name: "Longbow",
+        type: "weapon",
+        system: {
+          equipped: true,
+          weaponSubtype: "ranged",
+          held: "2h",
+          isProficient: true,
+          ammo: { type: "arrow" },
+          actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+        },
+      };
+      const itemsList: any[] = [bow, arrows];
+      const actor: any = {
+        id: "act-dlg-r12",
+        name: "Harsk",
+        type: "character",
+        isOwner: true,
+        system: {
+          details: { level: { value: 6 } },
+          traits: { size: "med", reach: { total: { melee: 5 } } },
+          abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+          attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+        },
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+      };
+      arrows.parent = actor;
+      const bowStrike = buildPipelineBundleFromActor(actor, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow-r12")!;
+      const dlg: any = new AltAttackDialogPF({ actor, strikeId: bowStrike.id, mode: "full" });
+      const ctxEmpty = await dlg._prepareContext();
+      expect(ctxEmpty.canRoll).toBe(false);
+      expect(ctxEmpty.confirmButtonLabel).toBe("Cannot Attack (Out of Ammo)");
+      expect(ctxEmpty.preview.advisoryWarnings.some((w: string) => /no compatible arrow/i.test(w))).toBe(true);
+
+      const renderSpy = vi.spyOn(dlg, "render").mockImplementation(() => {});
+      dlg.rendered = true;
+      dlg.element = makeFakeElement({});
+      dlg._onRender(ctxEmpty, {});
+      expect(hookMap.has("updateItem")).toBe(true);
+
+      // Simulate restocking ammo on the actor while dialog stays open -> updateItem triggers live refresh
+      arrows.system.quantity = 10;
+      for (const fn of hookMap.get("updateItem") ?? []) fn(arrows);
+      await new Promise((r) => setTimeout(r, 80));
+      expect(renderSpy).toHaveBeenCalled();
+
+      const ctxLoaded = await dlg._prepareContext();
+      expect(ctxLoaded.canRoll).toBe(true);
+      expect(ctxLoaded.confirmButtonLabel).toContain("Roll Full Attack");
+      await dlg.close();
+    } finally {
+      (globalThis as Record<string, unknown>).Hooks = origHooks;
+    }
+  });
+
+  it("restores a saved flags.pf1-next.buildPlan when AltBuilderAppPF reopens", async () => {
+    const actor: any = {
+      id: "act-bld-r12",
+      name: "Seelah",
+      type: "character",
+      isOwner: true,
+      system: {
+        details: { level: { value: 5 }, alignment: "lg" },
+        abilities: { str: { value: 16 }, dex: { value: 12 }, con: { value: 14 }, int: { value: 10 }, wis: { value: 10 }, cha: { value: 14 } },
+      },
+      flags: {
+        "pf1-next": {
+          buildPlan: {
+            name: "Seelah",
+            rulesetVariant: "eitr_2021",
+            alignment: "LG",
+            raceId: "elf",
+            classLevels: { fighter: 3, rogue: 2 },
+            activeArchetypeIds: [],
+            selectedFeats: ["feat:improved_initiative"],
+            skillRanks: { perception: 5 },
+            selectedSpellIds: [],
+          },
+        },
+      },
+      getFlag(scope: string, key: string) {
+        return this.flags?.[scope]?.[key];
+      },
+      items: [],
+    };
+    const app: any = new AltBuilderAppPF(actor);
+    const ctx = await app._prepareContext();
+    expect(ctx.rulesetVariant).toBe("eitr_2021");
+    expect(ctx.race.id).toBe("elf");
+    expect(ctx.level).toBe(5);
+    expect(ctx.classLevels).toEqual({ fighter: 3, rogue: 2 });
+    expect(ctx.selectedFeats.some((f: any) => f.featId === "feat:improved_initiative")).toBe(true);
+    expect(ctx.skillRows.find((r: any) => r.key === "perception")?.ranks).toBe(5);
+  });
+
+  it("warns cleanly without unhandled rejection when grip or stance persistence fails", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    console.error = vi.fn();
+    try {
+      const sword: any = {
+        id: "wpn-err-g",
+        name: "Longsword",
+        type: "weapon",
+        system: { equipped: true, held: "1h", weaponSubtype: "1h" },
+        update: vi.fn(async () => {
+          throw new Error("Grip DB down");
+        }),
+      };
+      const itemsList: any[] = [sword];
+      const actor: any = {
+        id: "act-err-gs",
+        name: "Valeros",
+        type: "character",
+        isOwner: true,
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+        getFlag: () => undefined,
+        setFlag: vi.fn(async () => {
+          throw new Error("Stance DB down");
+        }),
+      };
+      class DummySheetErrGS {
+        actor: any;
+        constructor(a: any) {
+          this.actor = a;
+        }
+        render() {}
+      }
+      const SheetGS = AltActorSheetMixin(DummySheetErrGS);
+      const sheet: any = new SheetGS(actor);
+      await SheetGS.DEFAULT_OPTIONS.actions["set-strike-grip"].call(sheet, {}, makeFakeElement({ dataset: { itemId: "wpn-err-g", grip: "2h" } }));
+      expect(warnSpy).toHaveBeenCalledWith("Could not switch grip to Two-Handed: Grip DB down");
+
+      const stanceBtn = Object.assign(makeFakeElement({ dataset: { option: "self:mode:power-attack" } }), { textContent: "Power Attack" });
+      await SheetGS.DEFAULT_OPTIONS.actions["toggle-roll-option"].call(sheet, {}, stanceBtn);
+      expect(warnSpy).toHaveBeenCalledWith("Could not toggle Power Attack: Stance DB down");
     } finally {
       (globalThis as Record<string, unknown>).ui = origUi;
       console.error = origErr;

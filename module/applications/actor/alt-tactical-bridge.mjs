@@ -310,6 +310,8 @@ export function getTrackedLoadedAmmoMeta(weaponItem) {
   const material = typeof raw.material === "string" && raw.material.trim().length > 0 ? raw.material.trim() : null;
   const traits = Array.isArray(raw.traits) ? raw.traits.map(String).filter(Boolean) : [];
   const enh = Number(raw.enh ?? 0);
+  const safeEnh = Number.isFinite(enh) && enh > 0 ? enh : 0;
+  const masterwork = Boolean(raw.masterwork || safeEnh > 0);
   const isActualAdamantine = Boolean(
     raw.isActualAdamantine === true
     || (raw.isActualAdamantine !== false && (
@@ -320,14 +322,15 @@ export function getTrackedLoadedAmmoMeta(weaponItem) {
   return {
     material,
     traits,
-    enh: Number.isFinite(enh) && enh > 0 ? enh : 0,
+    enh: safeEnh,
+    masterwork,
     isActualAdamantine,
   };
 }
 
 export function extractAmmoStackMeta(stackItem) {
   if (!stackItem?.system) {
-    return { material: null, traits: [], enh: 0, isActualAdamantine: false };
+    return { material: null, traits: [], enh: 0, masterwork: false, isActualAdamantine: false };
   }
   const matNormal = typeof stackItem.system.material?.normal === "object"
     ? stackItem.system.material.normal?.value
@@ -337,8 +340,27 @@ export function extractAmmoStackMeta(stackItem) {
   if (Array.isArray(matAddonRaw)) matAddons = matAddonRaw;
   else if (matAddonRaw instanceof Set) matAddons = Array.from(matAddonRaw);
   const stackEnh = Number(stackItem.system.enh ?? 0);
+  const safeEnh = Number.isFinite(stackEnh) && stackEnh > 0 ? stackEnh : 0;
+  const masterwork = Boolean(stackItem.system.masterwork || safeEnh > 0);
   const material = matNormal ? String(matNormal).trim() : null;
-  const traits = matAddons.map(String).filter(Boolean);
+  const traitSet = new Set(matAddons.map(String).filter(Boolean));
+
+  // Read live PF1 AmmoModel alignments (e.g. good/evil/lawful/chaotic) & PF1e-Next specialQualities (e.g. ghostTouch/holy)
+  const rawAligns = stackItem.system.alignments;
+  if (rawAligns && typeof rawAligns === "object") {
+    for (const [k, enabled] of Object.entries(rawAligns)) {
+      if (enabled && k) traitSet.add(String(k).trim());
+    }
+  }
+  const rawQuals = stackItem.system.specialQualities;
+  const qualList = Array.isArray(rawQuals)
+    ? rawQuals
+    : (rawQuals instanceof Set ? Array.from(rawQuals) : []);
+  for (const q of qualList) {
+    if (q) traitSet.add(String(q).trim());
+  }
+
+  const traits = Array.from(traitSet);
   const isActualAdamantine = Boolean(
     (material && material.toLowerCase() === "adamantine")
     || traits.some((t) => t.toLowerCase() === "adamantine"),
@@ -346,7 +368,8 @@ export function extractAmmoStackMeta(stackItem) {
   return {
     material,
     traits,
-    enh: Number.isFinite(stackEnh) && stackEnh > 0 ? stackEnh : 0,
+    enh: safeEnh,
+    masterwork,
     isActualAdamantine,
   };
 }
@@ -515,6 +538,7 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
         ...(meta.material ? { material: meta.material } : {}),
         ...(meta.traits?.length > 0 ? { traits: [...meta.traits] } : {}),
         ...(meta.enh > 0 ? { enh: meta.enh } : {}),
+        ...(meta.masterwork ? { masterwork: true } : {}),
       };
     };
     const foundAmmo = actor ? findActorCompatibleAmmo(actor, item) : null;
@@ -1886,7 +1910,7 @@ export function refreshAutoAttackFormState(formState, tactical, strike, actor, a
 /**
  * Compute live Attack Dialog preview numbers using tri-state Flanking override and situational modifiers.
  */
-export function computeAttackDialogPreview({ strike, mode = "full", attackIndex = 0, tactical, formState, activeStances = new Set(), actor = null }) {
+export function computeAttackDialogPreview({ strike, mode = "full", attackIndex = 0, tactical, formState, activeStances = new Set(), actor = null, skipAmmoPlan = false }) {
   const isMelee = strike?.category !== "ranged";
   const autoFlanking = Boolean(tactical?.autoFlanking);
 
@@ -2010,17 +2034,25 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
   }
 
   let perChipAmmoAtkDeltas = [];
-  if (actor && !isMelee && strike?.ammo && selectedChips.length > 0) {
+  let ammoBlocked = false;
+  let ammoWarning = null;
+  let fittedChipCount = selectedChips.length;
+  if (!skipAmmoPlan && actor && !isMelee && strike?.ammo && selectedChips.length > 0) {
     const previewSlots = selectedChips.map((chip) => ({
       isManyshot: Boolean(chip.manyshot),
     }));
     const previewAmmoPlan = planStrikeAmmunition(actor, strike, previewSlots);
-    if (previewAmmoPlan.hasPerSlotAmmo && !previewAmmoPlan.blocked && previewAmmoPlan.fittedSlots.length > 0) {
-      const weaponItemDoc = strike.sourceItemId
-        ? (actor?.items?.get?.(strike.sourceItemId)
-          ?? Array.from(actor?.items ?? []).find((i) => String(i.id) === String(strike.sourceItemId))
-          ?? null)
-        : null;
+    if (previewAmmoPlan.warning) {
+      ammoWarning = previewAmmoPlan.warning;
+      advisoryWarnings.push(previewAmmoPlan.warning);
+    }
+    if (previewAmmoPlan.blocked) {
+      ammoBlocked = true;
+      fittedChipCount = 0;
+    }
+    else if (previewAmmoPlan.hasPerSlotAmmo && previewAmmoPlan.fittedSlots.length > 0) {
+      fittedChipCount = previewAmmoPlan.fittedSlots.length;
+      const weaponItemDoc = findStrikeSourceItem(actor, strike);
       const weaponSpec = resolveStrikeWeaponBypassSpec(strike, weaponItemDoc);
       const drawnSignatures = new Set();
       perChipAmmoAtkDeltas = previewAmmoPlan.fittedSlots.map((slot) => {
@@ -2032,7 +2064,7 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
         return primaryBypass.attackBonusDelta;
       });
       if (drawnSignatures.size > 1) {
-        advisoryWarnings.push("Mixed ammunition across this volley — each arrow resolves its own material and enhancement bonus.");
+        advisoryWarnings.push("Mixed ammunition across this volley — each shot resolves its own material and enhancement bonus.");
       }
     }
   }
@@ -2047,7 +2079,12 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     };
   });
 
-  const attackPreviewSummary = previewChips.map((c) => c.formattedTotal).join(" / ");
+  const displayChips = fittedChipCount > 0 && fittedChipCount < previewChips.length
+    ? previewChips.slice(0, fittedChipCount)
+    : previewChips;
+  const attackPreviewSummary = ammoBlocked
+    ? "Out of ammo"
+    : displayChips.map((c) => c.formattedTotal).join(" / ");
 
   let damagePreviewSummary = strike?.category === "maneuver" ? "" : (strike?.damageSummary ?? "");
   if (situationalDamageDelta !== 0 && damagePreviewSummary) {
@@ -2064,6 +2101,8 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     smiteAtkAdjust,
     smiteDmgAdjust,
     suppressTargetedHit,
+    ammoBlocked,
+    ammoWarning,
     coverKey,
     coverAcBonus,
     concealmentPercent,
@@ -2175,7 +2214,7 @@ function fitSlotsToAmmoBudget(slots, availableAmmo, perShot = 1) {
 
 export function mergeDrawnAmmoMetas(drawnMetas) {
   if (!drawnMetas || drawnMetas.length === 0) {
-    return { material: null, traits: [], enh: 0, isActualAdamantine: false };
+    return { material: null, traits: [], enh: 0, masterwork: false, isActualAdamantine: false };
   }
   if (drawnMetas.length === 1) {
     return drawnMetas[0];
@@ -2189,12 +2228,21 @@ export function mergeDrawnAmmoMetas(drawnMetas) {
     drawnMetas.every((m) => m.traits.some((mt) => mt.toLowerCase() === t.toLowerCase())),
   );
   const minEnh = Math.min(...drawnMetas.map((m) => Number(m.enh ?? 0) || 0));
+  const allMasterwork = drawnMetas.every((m) => m.masterwork || (Number(m.enh ?? 0) || 0) > 0);
   return {
     material: sharedMaterial,
     traits: sharedTraits,
     enh: minEnh,
+    masterwork: allMasterwork,
     isActualAdamantine: allAdamantine,
   };
+}
+
+function findStrikeSourceItem(actor, strike) {
+  if (!actor || !strike?.sourceItemId) return null;
+  return actor.items?.get?.(strike.sourceItemId)
+    ?? Array.from(actor.items ?? []).find((i) => String(i.id) === String(strike.sourceItemId))
+    ?? null;
 }
 
 /**
@@ -2208,11 +2256,7 @@ function planStrikeAmmunition(actor, strike, slots) {
   if (!actor || !strike || strike.category !== "ranged" || !strike.ammo) {
     return { fittedSlots: slots, blocked: false, warning: null, commit: null, hasPerSlotAmmo: false };
   }
-  const weaponItem = strike.sourceItemId
-    ? (actor.items?.get?.(strike.sourceItemId)
-      ?? Array.from(actor.items ?? []).find((i) => String(i.id) === String(strike.sourceItemId))
-      ?? null)
-    : null;
+  const weaponItem = findStrikeSourceItem(actor, strike);
   if (!weaponItem) {
     return { fittedSlots: slots, blocked: false, warning: null, commit: null, hasPerSlotAmmo: false };
   }
@@ -2367,6 +2411,8 @@ function resolveStrikeWeaponBypassSpec(strike, weaponItemDoc) {
     ? weaponItemDoc.system.material.normal?.value
     : weaponItemDoc?.system?.material?.normal;
   const weaponEnhancement = Number(weaponItemDoc?.system?.enh ?? 0) || 0;
+  const fallbackAmmoEnh = Number(strike?.ammo?.enh ?? 0) || 0;
+  const fallbackEffectiveEnh = Math.max(weaponEnhancement, fallbackAmmoEnh);
   const weaponMasterwork = Boolean(weaponItemDoc?.system?.masterwork);
   const fallbackMaterials = [];
   if (rawMaterial) fallbackMaterials.push(String(rawMaterial));
@@ -2387,8 +2433,8 @@ function resolveStrikeWeaponBypassSpec(strike, weaponItemDoc) {
   return {
     damageTypes: strike?.damageParts?.[0]?.damageTypes ?? [],
     enh: weaponEnhancement,
-    bakedAttackEnh: Math.max(weaponEnhancement, weaponMasterwork ? 1 : 0),
-    bakedDamageEnh: weaponEnhancement,
+    bakedAttackEnh: Math.max(fallbackEffectiveEnh, weaponMasterwork || strike?.ammo?.masterwork ? 1 : 0),
+    bakedDamageEnh: fallbackEffectiveEnh,
     externalEnhAttack: 0,
     externalEnhDamage: 0,
     masterwork: weaponMasterwork,
@@ -2399,6 +2445,7 @@ function resolveStrikeWeaponBypassSpec(strike, weaponItemDoc) {
       : [],
     isNaturalAttack: false,
     attackerDrTraits: [],
+    isMagical: weaponEnhancement >= 1,
   };
 }
 
@@ -2411,7 +2458,10 @@ function resolveSlotAmmoBypass(weaponSpec, strike, ammoMeta) {
   const bakedDamageEnh = Number(weaponSpec.bakedDamageEnh ?? weaponSpec.enh ?? 0) || 0;
   const externalEnhAttack = Number(weaponSpec.externalEnhAttack ?? 0) || 0;
   const externalEnhDamage = Number(weaponSpec.externalEnhDamage ?? 0) || 0;
+  const externalMagicEnh = Math.min(externalEnhAttack, externalEnhDamage);
+  const isExternallyMagical = Boolean(weaponSpec.isMagical) || externalMagicEnh >= 1;
   const weaponIsMasterwork = Boolean(weaponSpec.masterwork);
+  const ammoIsMasterwork = Boolean(ammoMeta?.masterwork || (Number(ammoMeta?.enh ?? 0) || 0) > 0);
 
   const ammoInput = {
     name: strike?.ammo?.name ?? "ammo",
@@ -2419,14 +2469,16 @@ function resolveSlotAmmoBypass(weaponSpec, strike, ammoMeta) {
     ...(ammoMeta?.material ? { material: ammoMeta.material } : {}),
     ...(ammoMeta?.traits?.length > 0 ? { traits: [...ammoMeta.traits] } : {}),
     ...(ammoMeta?.enh > 0 ? { enh: ammoMeta.enh } : {}),
+    ...(ammoIsMasterwork ? { masterwork: true } : {}),
   };
+  const slotEnh = Math.max(Number(weaponSpec.enh ?? 0) || 0, Number(ammoMeta?.enh ?? 0) || 0);
   const { drBypassTraits: slotTraits, isActualAdamantine: slotAdam } = collectDrBypassTraits({
     ...weaponSpec,
     ammo: ammoInput,
+    isMagical: slotEnh >= 1 || isExternallyMagical,
   });
-  const slotEnh = Math.max(Number(weaponSpec.enh ?? 0) || 0, Number(ammoMeta?.enh ?? 0) || 0);
-  const slotIsMagical = slotEnh >= 1 || slotTraits.includes("magic");
-  const slotAtkEnh = Math.max(slotEnh, weaponIsMasterwork ? 1 : 0, externalEnhAttack);
+  const slotIsMagical = slotEnh >= 1 || isExternallyMagical || slotTraits.includes("magic");
+  const slotAtkEnh = Math.max(slotEnh, weaponIsMasterwork || ammoIsMasterwork ? 1 : 0, externalEnhAttack);
   const slotDmgEnh = Math.max(slotEnh, externalEnhDamage);
   const attackBonusDelta = slotAtkEnh - bakedAttackEnh;
   const damageBonusDelta = slotDmgEnh - bakedDamageEnh;
@@ -2446,11 +2498,12 @@ function resolveSlotAmmoBypass(weaponSpec, strike, ammoMeta) {
 function computeAmmoMetaSignature(ammoMeta) {
   const mat = String(ammoMeta?.material ?? "").trim().toLowerCase();
   const enh = Number(ammoMeta?.enh ?? 0) || 0;
+  const mw = ammoMeta?.masterwork || enh > 0 ? "1" : "0";
   const adam = ammoMeta?.isActualAdamantine === true ? "1" : "0";
   const traits = Array.isArray(ammoMeta?.traits)
     ? [...ammoMeta.traits].map((t) => String(t).trim().toLowerCase()).sort((a, b) => a.localeCompare(b)).join(",")
     : "";
-  return `${mat}|${enh}|${adam}|${traits}`;
+  return `${mat}|${enh}|${mw}|${adam}|${traits}`;
 }
 
 /**
@@ -2472,7 +2525,7 @@ export async function executeStrikeAttackRoll({
 }) {
   // Block melee attacks when no target was selected and no enemy is within legal melee reach
   if (tactical?.noMeleeEnemyInReach && !formState?.manualRangeOverride) {
-    const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor });
+    const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
     const warning = tactical.rangeMessage || "No enemy within melee reach — move closer to attack.";
     ui?.notifications?.warn?.(warning);
     return {
@@ -2488,7 +2541,7 @@ export async function executeStrikeAttackRoll({
     };
   }
 
-  const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor });
+  const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
 
   const isMelee = preview.isMelee;
   const isManeuver = strike.category === "maneuver" || mode === "maneuver";
@@ -2626,16 +2679,14 @@ export async function executeStrikeAttackRoll({
   const clusteredShots = !isMelee && !isManeuver && mode === "full" && slots.length > 1
     && Boolean(strike.clusteredShots || actorHasFeatOrFeature(actor, /clustered\s+shots/i));
 
-  const weaponItemDoc = strike.sourceItemId
-    ? (actor?.items?.get?.(strike.sourceItemId)
-      ?? Array.from(actor?.items ?? []).find((i) => String(i.id) === String(strike.sourceItemId))
-      ?? null)
-    : null;
+  const weaponItemDoc = findStrikeSourceItem(actor, strike);
   const rawMaterial = typeof weaponItemDoc?.system?.material?.normal === "object"
     ? weaponItemDoc.system.material.normal?.value
     : weaponItemDoc?.system?.material?.normal;
   const weaponEnhancement = Number(weaponItemDoc?.system?.enh ?? 0) || 0;
-  const isMagicalStrike = weaponEnhancement >= 1 || Boolean((strike.drBypassTraits ?? []).includes("magic"));
+  const isMagicalStrike = weaponEnhancement >= 1
+    || Boolean(strike.weaponBypassSpec?.isMagical)
+    || Boolean((strike.drBypassTraits ?? []).includes("magic"));
 
   // For projectile weapons with per-slot ammo tracking, delegate EVERY drawn arrow to the canonical
   // `collectDrBypassTraits` from `strike-factory.ts` (preserving `holy`, `mithral`, `coldIron` addons,
@@ -2828,6 +2879,8 @@ export async function executeStrikeAttackRoll({
       isMagical: instMagical,
       ...(isMelee ? {} : { isRanged: true }),
       ...(line.isCritBonus ? { isCritBonus: true } : {}),
+      ...(typeof line.partGhostTouch === "boolean" ? { partGhostTouch: line.partGhostTouch } : {}),
+      ...(typeof line.partMagical === "boolean" ? { partMagical: line.partMagical } : {}),
       ...(hitGroup > 0 ? { hitGroup } : {}),
     };
   };
@@ -3006,11 +3059,7 @@ export async function executeStrikeDamageRoll({ actor, strike, tactical }) {
   const rollData = typeof actor?.getRollData === "function" ? actor.getRollData() : null;
   const actorSize = normalizeSizeKey(actor?.system?.traits?.size ?? "med");
 
-  const dmgWeaponDoc = strike.sourceItemId
-    ? (actor?.items?.get?.(strike.sourceItemId)
-      ?? Array.from(actor?.items ?? []).find((i) => String(i.id) === String(strike.sourceItemId))
-      ?? null)
-    : null;
+  const dmgWeaponDoc = findStrikeSourceItem(actor, strike);
   const dmgEnh = Number(dmgWeaponDoc?.system?.enh ?? 0) || 0;
   const dmgRawMat = typeof dmgWeaponDoc?.system?.material?.normal === "object"
     ? dmgWeaponDoc.system.material.normal?.value
@@ -3019,7 +3068,9 @@ export async function executeStrikeDamageRoll({ actor, strike, tactical }) {
     ? strike.isActualAdamantine
     : (!strike.ammo && String(dmgRawMat ?? "").toLowerCase() === "adamantine");
   const dmgIsRanged = strike.category === "ranged";
-  const dmgIsMagical = dmgEnh >= 1 || Boolean((strike.drBypassTraits ?? []).includes("magic"));
+  const dmgIsMagical = dmgEnh >= 1
+    || Boolean(strike.weaponBypassSpec?.isMagical)
+    || Boolean((strike.drBypassTraits ?? []).includes("magic"));
 
   const formulaParts = parts.length > 0
     ? parts.map((p, idx) => {

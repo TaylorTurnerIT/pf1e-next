@@ -373,13 +373,33 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       cha: Math.max(18, initialAbilities.cha),
     };
 
+    const savedPlan = actor?.getFlag?.("pf1-next", "buildPlan") ?? actor?.flags?.["pf1-next"]?.buildPlan ?? null;
+    const savedClassLevels = savedPlan?.classLevels && typeof savedPlan.classLevels === "object"
+      && Object.keys(savedPlan.classLevels).length > 0
+      ? savedPlan.classLevels
+      : null;
+    const effectiveClassLevels = savedClassLevels ?? (classEntries.length > 0 ? classLevels : null);
+    if (savedClassLevels) {
+      const savedEntries = Object.entries(savedClassLevels);
+      if (savedEntries.length > 0) {
+        primaryClassTag = savedEntries[0][0];
+        primaryLevel = Math.max(1, Math.min(20, Number(savedEntries[0][1] ?? 1)));
+      }
+    }
+
     this.#state = createCharacterBuilderState({
-      name: String(actor?.name ?? "Adventurer"),
+      name: String(actor?.name ?? savedPlan?.name ?? "Adventurer"),
+      ...(savedPlan?.rulesetVariant ? { rulesetVariant: savedPlan.rulesetVariant } : {}),
+      ...(savedPlan?.raceId ? { raceId: savedPlan.raceId } : {}),
       primaryClassTag,
-      ...(classEntries.length > 0 ? { classLevels } : {}),
+      ...(effectiveClassLevels ? { classLevels: effectiveClassLevels } : {}),
       level: primaryLevel,
       alignment,
       baseAbilities: initialAbilities,
+      ...(Array.isArray(savedPlan?.activeArchetypeIds) ? { activeArchetypeIds: savedPlan.activeArchetypeIds } : {}),
+      ...(Array.isArray(savedPlan?.selectedFeats) ? { selectedFeats: savedPlan.selectedFeats } : {}),
+      ...(savedPlan?.skillRanks && typeof savedPlan.skillRanks === "object" ? { skillRanks: savedPlan.skillRanks } : {}),
+      ...(Array.isArray(savedPlan?.selectedSpellIds) ? { selectedSpellIds: savedPlan.selectedSpellIds } : {}),
     });
   }
 

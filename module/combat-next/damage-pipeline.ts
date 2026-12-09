@@ -24,6 +24,7 @@ import {
   ENERGY_DAMAGE_TYPES,
   PHYSICAL_DAMAGE_TYPES,
   ResistanceDRResolver,
+  computeEffectiveBypassTraits,
   normalizeDamageTrait,
   type DamagePart,
   type DamageResolutionResult,
@@ -309,6 +310,10 @@ export interface RolledDamageAuditLine {
   readonly finalAmount: number;
   readonly isPrecision: boolean;
   readonly isCritBonus: boolean;
+  /** Optional per-part Ghost Touch flag for mixed Clustered Shots parity on Apply. */
+  readonly partGhostTouch?: boolean;
+  /** Optional per-part magical flag for mixed Clustered Shots parity on Apply. */
+  readonly partMagical?: boolean;
   /** Optional per-hit group index for clustered energy parts (ER applies per arrow per PF1e RAW). */
   readonly hitGroup?: number;
   readonly adjustments: readonly string[];
@@ -388,6 +393,11 @@ export interface ClusteredHitDamageInput {
   readonly suppressPrecision?: boolean;
   readonly precisionSuppressionReason?: string;
   readonly damageModifiers?: readonly PredicatedDamageModifier[];
+  /** Optional per-hit DR/incorporeal bypass traits (used for mixed ammo in Clustered Shots). */
+  readonly traits?: readonly string[];
+  readonly enhancementBonus?: number;
+  readonly isActualAdamantine?: boolean;
+  readonly isMagical?: boolean;
 }
 
 export interface ClusteredDamagePipelineInput {
@@ -1149,7 +1159,13 @@ export function resolveClusteredDamagePipeline(
   let currentDefense: TargetDefenseProfile = input.targetDefense ?? {};
 
   const physicalEntries: RolledPartEntry[] = [];
-  const energyHits: Array<{ readonly entries: RolledPartEntry[] }> = [];
+  const energyHits: Array<{
+    readonly entries: RolledPartEntry[];
+    readonly traits?: readonly string[];
+    readonly enhancementBonus?: number;
+    readonly isActualAdamantine?: boolean;
+    readonly isMagical?: boolean;
+  }> = [];
   const shadowedModifiers: ShadowedModifierDiagnostic[] = [];
   let anyCrit = false;
   let maxCritMultiplier = 1;
@@ -1177,16 +1193,58 @@ export function resolveClusteredDamagePipeline(
     });
     shadowedModifiers.push(...hitShadowed);
 
+    const hasPerHitBypass =
+      hit.traits !== undefined
+      || typeof hit.isMagical === "boolean"
+      || typeof hit.enhancementBonus === "number";
+    let hitGhostTouch: boolean | undefined;
+    let hitMagical: boolean | undefined;
+    if (hasPerHitBypass) {
+      const hitEnh = hit.enhancementBonus ?? input.enhancementBonus;
+      const hitTraits = computeEffectiveBypassTraits({
+        parts: rolledEntries.map((e) => e.part),
+        enhancementBonus: hitEnh,
+        traits: hit.traits ?? input.traits,
+        isActualAdamantine: hit.isActualAdamantine ?? input.isActualAdamantine,
+        isNaturalAttack: input.isNaturalAttack,
+        attackerDrTraits: input.attackerDrTraits,
+        isMagical: hit.isMagical ?? input.isMagical,
+        isSpellOrSupernatural: input.isSpellOrSupernatural,
+      });
+      hitGhostTouch = hitTraits.has("ghostTouch");
+      hitMagical =
+        hit.isMagical === true
+        || hitTraits.has("magic")
+        || (typeof hitEnh === "number" && hitEnh >= 1)
+        || Boolean(input.isSpellOrSupernatural);
+    }
+
     const hitEnergy: RolledPartEntry[] = [];
     for (const entry of rolledEntries) {
-      if (isPhysicalDrBucketPart(entry.part)) {
-        physicalEntries.push(entry);
+      const annotatedEntry: RolledPartEntry = hasPerHitBypass
+        ? {
+          ...entry,
+          part: {
+            ...entry.part,
+            ...(typeof hitGhostTouch === "boolean" ? { partGhostTouch: hitGhostTouch } : {}),
+            ...(typeof hitMagical === "boolean" ? { partMagical: hitMagical } : {}),
+          },
+        }
+        : entry;
+      if (isPhysicalDrBucketPart(annotatedEntry.part)) {
+        physicalEntries.push(annotatedEntry);
       } else {
-        hitEnergy.push(entry);
+        hitEnergy.push(annotatedEntry);
       }
     }
     if (hitEnergy.length > 0) {
-      energyHits.push({ entries: hitEnergy });
+      energyHits.push({
+        entries: hitEnergy,
+        ...(hit.traits !== undefined ? { traits: hit.traits } : {}),
+        ...(typeof hit.enhancementBonus === "number" ? { enhancementBonus: hit.enhancementBonus } : {}),
+        ...(typeof hit.isActualAdamantine === "boolean" ? { isActualAdamantine: hit.isActualAdamantine } : {}),
+        ...(typeof hit.isMagical === "boolean" ? { isMagical: hit.isMagical } : {}),
+      });
     }
   }
 
@@ -1227,6 +1285,8 @@ export function resolveClusteredDamagePipeline(
       finalAmount: resolvedPart?.finalDamage ?? 0,
       isPrecision: Boolean(entry.part.isPrecision),
       isCritBonus: Boolean(entry.part.isCritBonus),
+      ...(typeof entry.part.partGhostTouch === "boolean" ? { partGhostTouch: entry.part.partGhostTouch } : {}),
+      ...(typeof entry.part.partMagical === "boolean" ? { partMagical: entry.part.partMagical } : {}),
       adjustments: [...entry.preDefenseNotes, ...(resolvedPart?.notes ?? [])],
     });
   }
@@ -1246,12 +1306,12 @@ export function resolveClusteredDamagePipeline(
     energyHitGroup += 1;
     const energyAttack: IncomingDamageAttack = {
       parts: energyHit.entries.map((e) => e.part),
-      enhancementBonus: input.enhancementBonus,
-      traits: input.traits,
-      isActualAdamantine: input.isActualAdamantine,
+      enhancementBonus: energyHit.enhancementBonus ?? input.enhancementBonus,
+      traits: energyHit.traits ?? input.traits,
+      isActualAdamantine: energyHit.isActualAdamantine ?? input.isActualAdamantine,
       isNaturalAttack: input.isNaturalAttack,
       attackerDrTraits: input.attackerDrTraits,
-      isMagical: input.isMagical,
+      isMagical: energyHit.isMagical ?? input.isMagical,
       isSpellOrSupernatural: input.isSpellOrSupernatural,
       isRanged: input.isRanged ?? true,
       ignoresDR: true,

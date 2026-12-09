@@ -798,9 +798,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     instances: readonly DamageInstanceSpec[],
     delta: number | undefined,
   ): readonly DamageInstanceSpec[] => {
-    if (!delta) return instances;
+    if (!delta || instances.length === 0) return instances;
+    const weaponBaseIdx = instances.findIndex((d) => d.category === "weapon-base");
+    const targetIdx = weaponBaseIdx >= 0 ? weaponBaseIdx : 0;
     return instances.map((inst, idx) => {
-      if (idx !== 0) return inst;
+      if (idx !== targetIdx) return inst;
       if (typeof inst.fixedAmount === "number") {
         return { ...inst, fixedAmount: Math.max(0, inst.fixedAmount + delta) };
       }
@@ -1309,6 +1311,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           suppressPrecision,
           precisionSuppressionReason,
           damageModifiers: combinedDamageModifiers,
+          traits: slotPrimaryTraits,
+          enhancementBonus: slotPrimaryEnh,
+          isActualAdamantine: slotPrimaryAdamantine,
+          isMagical: slotPrimaryMagical,
         });
         clusteredHitBypasses.push({
           traits: slotPrimaryTraits ?? [],
@@ -1323,6 +1329,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           critMultiplier: 1,
           suppressPrecision: true,
           damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
+          traits: slotSecTraits,
+          enhancementBonus: slotSecEnh,
+          isActualAdamantine: slotSecAdamantine,
+          isMagical: slotSecMagical,
         });
         clusteredHitBypasses.push({
           traits: slotSecTraits ?? [],
@@ -1339,6 +1349,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           suppressPrecision,
           precisionSuppressionReason,
           damageModifiers: combinedDamageModifiers,
+          traits: slotPrimaryTraits,
+          enhancementBonus: slotPrimaryEnh,
+          isActualAdamantine: slotPrimaryAdamantine,
+          isMagical: slotPrimaryMagical,
         });
         clusteredHitBypasses.push({
           traits: slotPrimaryTraits ?? [],
