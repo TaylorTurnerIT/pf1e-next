@@ -2009,8 +2009,37 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     selectedChips = allChips.length > 0 ? allChips : [{ index: 0, bonus: 0, formattedBonus: "+0", kind: "primary" }];
   }
 
-  const previewChips = selectedChips.map((chip) => {
-    const total = Number(chip.bonus ?? 0) + situationalAttackDelta;
+  let perChipAmmoAtkDeltas = [];
+  if (actor && !isMelee && strike?.ammo && selectedChips.length > 0) {
+    const previewSlots = selectedChips.map((chip) => ({
+      isManyshot: Boolean(chip.manyshot),
+    }));
+    const previewAmmoPlan = planStrikeAmmunition(actor, strike, previewSlots);
+    if (previewAmmoPlan.hasPerSlotAmmo && !previewAmmoPlan.blocked && previewAmmoPlan.fittedSlots.length > 0) {
+      const weaponItemDoc = strike.sourceItemId
+        ? (actor?.items?.get?.(strike.sourceItemId)
+          ?? Array.from(actor?.items ?? []).find((i) => String(i.id) === String(strike.sourceItemId))
+          ?? null)
+        : null;
+      const weaponSpec = resolveStrikeWeaponBypassSpec(strike, weaponItemDoc);
+      const drawnSignatures = new Set();
+      perChipAmmoAtkDeltas = previewAmmoPlan.fittedSlots.map((slot) => {
+        const primaryBypass = resolveSlotAmmoBypass(weaponSpec, strike, slot.ammoMeta);
+        drawnSignatures.add(computeAmmoMetaSignature(slot.ammoMeta));
+        if (slot.isManyshot) {
+          drawnSignatures.add(computeAmmoMetaSignature(slot.manyshotSecondaryAmmoMeta ?? slot.ammoMeta));
+        }
+        return primaryBypass.attackBonusDelta;
+      });
+      if (drawnSignatures.size > 1) {
+        advisoryWarnings.push("Mixed ammunition across this volley — each arrow resolves its own material and enhancement bonus.");
+      }
+    }
+  }
+
+  const previewChips = selectedChips.map((chip, idx) => {
+    const chipAmmoDelta = Number(perChipAmmoAtkDeltas[idx] ?? 0) || 0;
+    const total = Number(chip.bonus ?? 0) + situationalAttackDelta + chipAmmoDelta;
     return {
       ...chip,
       totalBonus: total,
@@ -2329,6 +2358,102 @@ function planStrikeAmmunition(actor, strike, slots) {
 }
 
 /**
+ * Resolve the canonical launcher-only `StrikeWeaponBypassSpec` for per-slot ammunition bypass and
+ * enhancement delta calculations. Prefers the factory-emitted `strike.weaponBypassSpec`.
+ */
+function resolveStrikeWeaponBypassSpec(strike, weaponItemDoc) {
+  if (strike?.weaponBypassSpec) return strike.weaponBypassSpec;
+  const rawMaterial = typeof weaponItemDoc?.system?.material?.normal === "object"
+    ? weaponItemDoc.system.material.normal?.value
+    : weaponItemDoc?.system?.material?.normal;
+  const weaponEnhancement = Number(weaponItemDoc?.system?.enh ?? 0) || 0;
+  const weaponMasterwork = Boolean(weaponItemDoc?.system?.masterwork);
+  const fallbackMaterials = [];
+  if (rawMaterial) fallbackMaterials.push(String(rawMaterial));
+  const rawAddons = weaponItemDoc?.system?.material?.addon;
+  const addonList = Array.isArray(rawAddons)
+    ? rawAddons
+    : (rawAddons instanceof Set ? Array.from(rawAddons) : []);
+  for (const addon of addonList) {
+    if (addon) fallbackMaterials.push(String(addon));
+  }
+  const fallbackAlignments = [];
+  const rawAligns = weaponItemDoc?.system?.alignments;
+  if (rawAligns && typeof rawAligns === "object") {
+    for (const [k, enabled] of Object.entries(rawAligns)) {
+      if (enabled) fallbackAlignments.push(k);
+    }
+  }
+  return {
+    damageTypes: strike?.damageParts?.[0]?.damageTypes ?? [],
+    enh: weaponEnhancement,
+    bakedAttackEnh: Math.max(weaponEnhancement, weaponMasterwork ? 1 : 0),
+    bakedDamageEnh: weaponEnhancement,
+    externalEnhAttack: 0,
+    externalEnhDamage: 0,
+    masterwork: weaponMasterwork,
+    materials: fallbackMaterials,
+    alignments: fallbackAlignments,
+    specialQualities: Array.isArray(weaponItemDoc?.system?.specialQualities)
+      ? weaponItemDoc.system.specialQualities
+      : [],
+    isNaturalAttack: false,
+    attackerDrTraits: [],
+  };
+}
+
+/**
+ * Compute per-arrow DR bypass traits, enhancement bonus, and exact ledger deltas relative to
+ * the baked strike preview (respecting launcher enh, masterwork, and external enhancement buffs).
+ */
+function resolveSlotAmmoBypass(weaponSpec, strike, ammoMeta) {
+  const bakedAttackEnh = Number(weaponSpec.bakedAttackEnh ?? weaponSpec.enh ?? 0) || 0;
+  const bakedDamageEnh = Number(weaponSpec.bakedDamageEnh ?? weaponSpec.enh ?? 0) || 0;
+  const externalEnhAttack = Number(weaponSpec.externalEnhAttack ?? 0) || 0;
+  const externalEnhDamage = Number(weaponSpec.externalEnhDamage ?? 0) || 0;
+  const weaponIsMasterwork = Boolean(weaponSpec.masterwork);
+
+  const ammoInput = {
+    name: strike?.ammo?.name ?? "ammo",
+    remaining: 1,
+    ...(ammoMeta?.material ? { material: ammoMeta.material } : {}),
+    ...(ammoMeta?.traits?.length > 0 ? { traits: [...ammoMeta.traits] } : {}),
+    ...(ammoMeta?.enh > 0 ? { enh: ammoMeta.enh } : {}),
+  };
+  const { drBypassTraits: slotTraits, isActualAdamantine: slotAdam } = collectDrBypassTraits({
+    ...weaponSpec,
+    ammo: ammoInput,
+  });
+  const slotEnh = Math.max(Number(weaponSpec.enh ?? 0) || 0, Number(ammoMeta?.enh ?? 0) || 0);
+  const slotIsMagical = slotEnh >= 1 || slotTraits.includes("magic");
+  const slotAtkEnh = Math.max(slotEnh, weaponIsMasterwork ? 1 : 0, externalEnhAttack);
+  const slotDmgEnh = Math.max(slotEnh, externalEnhDamage);
+  const attackBonusDelta = slotAtkEnh - bakedAttackEnh;
+  const damageBonusDelta = slotDmgEnh - bakedDamageEnh;
+  return {
+    isActualAdamantine: slotAdam,
+    traits: slotTraits,
+    enhancementBonus: slotEnh,
+    isMagical: slotIsMagical,
+    attackBonusDelta,
+    damageBonusDelta,
+  };
+}
+
+/**
+ * Stable signature for detecting whether a ranged volley draws from distinct ammunition profiles.
+ */
+function computeAmmoMetaSignature(ammoMeta) {
+  const mat = String(ammoMeta?.material ?? "").trim().toLowerCase();
+  const enh = Number(ammoMeta?.enh ?? 0) || 0;
+  const adam = ammoMeta?.isActualAdamantine === true ? "1" : "0";
+  const traits = Array.isArray(ammoMeta?.traits)
+    ? [...ammoMeta.traits].map((t) => String(t).trim().toLowerCase()).sort((a, b) => a.localeCompare(b)).join(",")
+    : "";
+  return `${mat}|${enh}|${adam}|${traits}`;
+}
+
+/**
  * Execute a Strike attack (single, full, or combat maneuver), enforce melee reach blocking
  * when no target is selected and no enemy is nearby, validate/commit ammo AFTER chat creation,
  * record exact Foundry dice, resolve target defenses without leaking secret GM data into public
@@ -2522,72 +2647,15 @@ export async function executeStrikeAttackRoll({
     ? strike.isActualAdamantine
     : (!strike.ammo && String(rawMaterial ?? "").toLowerCase() === "adamantine");
   if (ammoPlan.hasPerSlotAmmo) {
-    const fallbackMaterials = [];
-    if (rawMaterial) fallbackMaterials.push(String(rawMaterial));
-    const rawAddons = weaponItemDoc?.system?.material?.addon;
-    const addonList = Array.isArray(rawAddons)
-      ? rawAddons
-      : (rawAddons instanceof Set ? Array.from(rawAddons) : []);
-    for (const addon of addonList) {
-      if (addon) fallbackMaterials.push(String(addon));
-    }
-    const fallbackAlignments = [];
-    const rawAligns = weaponItemDoc?.system?.alignments;
-    if (rawAligns && typeof rawAligns === "object") {
-      for (const [k, enabled] of Object.entries(rawAligns)) {
-        if (enabled) fallbackAlignments.push(k);
-      }
-    }
-    const weaponSpec = strike.weaponBypassSpec ?? {
-      damageTypes: strike.damageParts?.[0]?.damageTypes ?? [],
-      enh: weaponEnhancement,
-      materials: fallbackMaterials,
-      alignments: fallbackAlignments,
-      specialQualities: Array.isArray(weaponItemDoc?.system?.specialQualities)
-        ? weaponItemDoc.system.specialQualities
-        : [],
-      isNaturalAttack: false,
-      attackerDrTraits: [],
-    };
-
-    const bakedAttackEnh = Number(weaponSpec.bakedAttackEnh ?? weaponSpec.enh ?? 0) || 0;
-    const bakedDamageEnh = Number(weaponSpec.bakedDamageEnh ?? weaponSpec.enh ?? 0) || 0;
-    const weaponIsMasterwork = Boolean(weaponSpec.masterwork);
-
-    const resolveSlotAmmoBypass = (ammoMeta) => {
-      const ammoInput = {
-        name: strike.ammo?.name ?? "ammo",
-        remaining: 1,
-        ...(ammoMeta?.material ? { material: ammoMeta.material } : {}),
-        ...(ammoMeta?.traits?.length > 0 ? { traits: [...ammoMeta.traits] } : {}),
-        ...(ammoMeta?.enh > 0 ? { enh: ammoMeta.enh } : {}),
-      };
-      const { drBypassTraits: slotTraits, isActualAdamantine: slotAdam } = collectDrBypassTraits({
-        ...weaponSpec,
-        ammo: ammoInput,
-      });
-      const slotEnh = Math.max(Number(weaponSpec.enh ?? 0) || 0, Number(ammoMeta?.enh ?? 0) || 0);
-      const slotIsMagical = slotEnh >= 1 || slotTraits.includes("magic");
-      const slotAtkEnh = Math.max(slotEnh, weaponIsMasterwork ? 1 : 0);
-      const attackBonusDelta = slotAtkEnh - bakedAttackEnh;
-      const damageBonusDelta = slotEnh - bakedDamageEnh;
-      return {
-        isActualAdamantine: slotAdam,
-        traits: slotTraits,
-        enhancementBonus: slotEnh,
-        isMagical: slotIsMagical,
-        attackBonusDelta,
-        damageBonusDelta,
-      };
-    };
+    const weaponSpec = resolveStrikeWeaponBypassSpec(strike, weaponItemDoc);
 
     const allDrawnArrowBypasses = [];
     slots = slots.map((rawSlot) => {
       const { ammoMeta, manyshotSecondaryAmmoMeta, ...baseSlot } = rawSlot;
-      const primaryBypass = resolveSlotAmmoBypass(ammoMeta);
+      const primaryBypass = resolveSlotAmmoBypass(weaponSpec, strike, ammoMeta);
       allDrawnArrowBypasses.push(primaryBypass);
       const secondaryBypass = rawSlot.isManyshot
-        ? resolveSlotAmmoBypass(manyshotSecondaryAmmoMeta ?? ammoMeta)
+        ? resolveSlotAmmoBypass(weaponSpec, strike, manyshotSecondaryAmmoMeta ?? ammoMeta)
         : null;
       if (secondaryBypass) {
         allDrawnArrowBypasses.push(secondaryBypass);
@@ -2602,7 +2670,7 @@ export async function executeStrikeAttackRoll({
         isMagical: primaryBypass.isMagical,
         ...(secondaryBypass
           ? {
-              ...(secondaryBypass.damageBonusDelta === 0 ? {} : { manyshotSecondaryDamageBonusDelta: secondaryBypass.damageBonusDelta }),
+              manyshotSecondaryDamageBonusDelta: secondaryBypass.damageBonusDelta,
               manyshotSecondaryIsActualAdamantine: secondaryBypass.isActualAdamantine,
               manyshotSecondaryTraits: secondaryBypass.traits,
               manyshotSecondaryEnhancementBonus: secondaryBypass.enhancementBonus,

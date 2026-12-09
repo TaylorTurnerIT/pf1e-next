@@ -1554,4 +1554,112 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(pistol.flags["pf1-next"].loadedAmmo).toBe(0);
     expect(pistol.flags["pf1-next"].loadedAmmoMeta).toBeNull();
   });
+
+  it("reports already loaded on a full tracked magazine even when spare inventory stock is 0", async () => {
+    const infoSpy = vi.fn();
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
+    try {
+      const gunUpdate = vi.fn(async () => {});
+      const pistol: any = {
+        id: "wpn-pistol-full",
+        name: "Pepperbox",
+        type: "weapon",
+        flags: { "pf1-next": { loadedAmmo: 4, loadedAmmoMeta: null } },
+        system: {
+          equipped: true,
+          weaponSubtype: "ranged",
+          held: "1h",
+          ammo: { type: "bullet", capacity: 4 },
+          actions: { a: { actionType: "rwak", range: { value: 20 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+        },
+        update: gunUpdate,
+      };
+      const emptyBullets: any = { id: "ammo-b0", name: "Bullets", type: "ammo", system: { subType: "bullet", quantity: 0 } };
+      const itemsList: any[] = [pistol, emptyBullets];
+      const actor: any = {
+        id: "act-gun-full",
+        name: "Lirianne",
+        type: "character",
+        isOwner: true,
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+        updateEmbeddedDocuments: vi.fn(async () => []),
+      };
+      class DummySheetFull {
+        actor: any;
+        constructor(a: any) {
+          this.actor = a;
+        }
+        render() {}
+      }
+      const SheetFull = AltActorSheetMixin(DummySheetFull);
+      const sheet: any = new SheetFull(actor);
+      const reloadAction = SheetFull.DEFAULT_OPTIONS.actions["reload-strike-ammo"];
+      const btn = Object.assign(makeFakeElement({ dataset: { itemId: "wpn-pistol-full" } }), { disabled: false });
+
+      await reloadAction.call(sheet, {}, btn);
+      expect(gunUpdate).not.toHaveBeenCalled();
+      expect(warnSpy).not.toHaveBeenCalled();
+      expect(infoSpy).toHaveBeenCalledWith("Pepperbox: already loaded (4/4).");
+      expect(btn.disabled).toBe(false);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
+
+  it("posts a warning notification and clears busy state when #onReloadStrikeAmmo fails a database write", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    console.error = vi.fn();
+    try {
+      const pistol: any = {
+        id: "wpn-pistol-err",
+        name: "Pepperbox",
+        type: "weapon",
+        flags: { "pf1-next": { loadedAmmo: 0, loadedAmmoMeta: null } },
+        system: {
+          equipped: true,
+          weaponSubtype: "ranged",
+          held: "1h",
+          ammo: { type: "bullet", capacity: 4 },
+          actions: { a: { actionType: "rwak", range: { value: 20 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+        },
+        update: vi.fn(async () => {
+          throw new Error("Simulated write failure");
+        }),
+      };
+      const bullets: any = { id: "ammo-berr", name: "Bullets", type: "ammo", system: { subType: "bullet", quantity: 8 } };
+      const itemsList: any[] = [pistol, bullets];
+      const actor: any = {
+        id: "act-gun-err",
+        name: "Lirianne",
+        type: "character",
+        isOwner: true,
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+        updateEmbeddedDocuments: vi.fn(async () => []),
+      };
+      class DummySheetErr {
+        actor: any;
+        constructor(a: any) {
+          this.actor = a;
+        }
+        render() {}
+      }
+      const SheetErr = AltActorSheetMixin(DummySheetErr);
+      const sheet: any = new SheetErr(actor);
+      const reloadAction = SheetErr.DEFAULT_OPTIONS.actions["reload-strike-ammo"];
+      const btn = Object.assign(makeFakeElement({ dataset: { itemId: "wpn-pistol-err" } }), { disabled: false });
+
+      await reloadAction.call(sheet, {}, btn);
+      expect(warnSpy).toHaveBeenCalledWith("Could not reload Pepperbox: Simulated write failure");
+      expect(btn.disabled).toBe(false);
+      expect(btn.classList.contains("is-busy")).toBe(false);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      console.error = origErr;
+    }
+  });
 });

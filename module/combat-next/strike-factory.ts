@@ -237,6 +237,10 @@ export interface StrikeWeaponBypassSpec {
   readonly bakedAttackEnh?: number;
   /** Total enhancement damage bonus baked into the strike's preview damage ledger. */
   readonly bakedDamageEnh?: number;
+  /** Highest external enhancement attack bonus (e.g., Greater Magic Weapon) active on the ledger. */
+  readonly externalEnhAttack?: number;
+  /** Highest external enhancement damage bonus (e.g., Greater Magic Weapon) active on the ledger. */
+  readonly externalEnhDamage?: number;
   readonly masterwork?: boolean;
   readonly materials: readonly string[];
   readonly alignments: readonly string[];
@@ -2488,11 +2492,36 @@ function synthesizeWeaponLikeStrike(params: {
 
   // 14. DR Bypass Traits & Strike Trait Tags
   const isMasterworkWeapon = Boolean(item.masterwork && !isNatural && !isUnarmed);
+  const ownEnhTag = `weapon:enh:${item.id}`;
+  const ownMwTag = `weapon:masterwork:${item.id}`;
+  const externalEnhAttack = attackEntries.reduce(
+    (max, entry) => (
+      entry.bonusType === "enhancement"
+      && entry.value > max
+      && entry.sourceTag !== ownEnhTag
+      && entry.sourceTag !== ownMwTag
+        ? entry.value
+        : max
+    ),
+    0,
+  );
+  const externalEnhDamage = damageEntries.reduce(
+    (max, entry) => (
+      entry.bonusType === "enhancement"
+      && entry.value > max
+      && entry.sourceTag !== ownEnhTag
+        ? entry.value
+        : max
+    ),
+    0,
+  );
   const weaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
     enh: item.enh,
-    bakedAttackEnh: Math.max(effectiveEnh, isMasterworkWeapon ? 1 : 0),
-    bakedDamageEnh: effectiveEnh,
+    bakedAttackEnh: Math.max(effectiveEnh, isMasterworkWeapon ? 1 : 0, externalEnhAttack),
+    bakedDamageEnh: Math.max(effectiveEnh, externalEnhDamage),
+    externalEnhAttack,
+    externalEnhDamage,
     masterwork: isMasterworkWeapon,
     materials: item.materials,
     alignments: item.alignments,

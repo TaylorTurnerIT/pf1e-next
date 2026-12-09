@@ -3457,4 +3457,313 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).CONFIG = origConfig;
     }
   });
+
+  it("respects Masterwork attack floor when firing mundane arrows followed by +2 arrows", async () => {
+    const archer: any = {
+      id: "arch-r11-mw",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-mw-bow", name: "Masterwork Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, masterwork: true, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } } },
+        { id: "arr-mund-1", name: "Steel Arrow", type: "ammo", system: { subType: "arrow", quantity: 1, enh: 0 } },
+        { id: "arr-p2-20", name: "+2 Arrows", type: "ammo", system: { subType: "arrow", quantity: 20, enh: 2 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async () => []),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-mw-bow")!;
+    expect(bowStrike.weaponBypassSpec?.bakedAttackEnh).toBe(1);
+    expect(bowStrike.weaponBypassSpec?.bakedDamageEnh).toBe(0);
+    const tokArch = { id: "tok-a11mw", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: archer };
+    const foeActor = { id: "foe-11mw", name: "Gargoyle", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: { dr: { value: [{ amount: 10, types: ["magic"] }] } } } };
+    const tokFoe = { id: "tok-f11mw", name: "Gargoyle", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-f11mw", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.9 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokArch], placeables: [tokArch, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
+      const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
+      const atk0 = res.resolution!.attacks[0]!;
+      const atk1 = res.resolution!.attacks[1]!;
+      // Shot 0 (mundane, MW floor): BAB 6 + DEX 4 + MW 1 = +11; 1d8=8 -> DR 10/magic -> 0
+      expect(atk0.attackBonus).toBe(11);
+      expect(atk0.damage!.totalRawDamage).toBe(8);
+      expect(atk0.damage!.finalHpDamage).toBe(0);
+      // Shot 1 (+2 arrow replaces MW +1 with +2 -> net +1 atk, +2 dmg): +11 - 5 + 1 = +7; 8+2=10 bypasses DR/magic -> 10
+      expect(atk1.attackBonus).toBe(7);
+      expect(atk1.damage!.totalRawDamage).toBe(10);
+      expect(atk1.damage!.finalHpDamage).toBe(10);
+      const rawMap = storedMsgs[0]!.flags["pf1-next"].rawDamageInstancesByAttack;
+      const drMagic = { dr: [{ value: 10, bypassLogic: "or" as const, bypassTraits: ["magic"], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map<string, number>(), damageImmunities: new Set<string>(), conditionImmunities: new Set<string>(), vulnerabilities: new Set<string>(), hardness: 0 };
+      expect(resolveIncomingDamage(drMagic, rawMap["0"]).totalDamage).toBe(0);
+      expect(resolveIncomingDamage(drMagic, rawMap["1"]).totalDamage).toBe(10);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("applies distinct per-arrow enhancement damage deltas to Manyshot primary and secondary arrows", async () => {
+    const archer: any = {
+      id: "arch-r11-ms",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-rng", name: "Ranger", type: "class", system: { tag: "ranger", level: 6 } },
+        { id: "feat-ms", name: "Manyshot", type: "feat", system: {} },
+        { id: "wpn-bow", name: "Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } } },
+        { id: "arr-p1-1", name: "+1 Arrow", type: "ammo", system: { subType: "arrow", quantity: 1, enh: 1 } },
+        { id: "arr-mund-20", name: "Steel Arrows", type: "ammo", system: { subType: "arrow", quantity: 20, enh: 0 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async () => []),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set(["self:mode:manyshot"])).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    const tokArch = { id: "tok-a11ms", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: archer };
+    const foeActor = { id: "foe-11ms", name: "Gargoyle", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: { dr: { value: [{ amount: 10, types: ["magic"] }] } } } };
+    const tokFoe = { id: "tok-f11ms", name: "Gargoyle", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-f11ms", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.9 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokArch], placeables: [tokArch, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
+      const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
+      const msAtk = res.resolution!.attacks[0]!;
+      // Arrow 1 (+1 arrow): 1d8=8 + 1 = 9 raw, bypasses DR/magic -> 9 final
+      expect(msAtk.damage!.totalRawDamage).toBe(9);
+      expect(msAtk.damage!.finalHpDamage).toBe(9);
+      // Arrow 2 (mundane arrow): 1d8=8 + 0 = 8 raw, blocked by DR/magic -> 0 final
+      expect(msAtk.manyshotSecondaryDamage!.totalRawDamage).toBe(8);
+      expect(msAtk.manyshotSecondaryDamage!.finalHpDamage).toBe(0);
+      const rawInsts = storedMsgs[0]!.flags["pf1-next"].rawDamageInstancesByAttack["0"];
+      const drMagic = { dr: [{ value: 10, bypassLogic: "or" as const, bypassTraits: ["magic"], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map<string, number>(), damageImmunities: new Set<string>(), conditionImmunities: new Set<string>(), vulnerabilities: new Set<string>(), hardness: 0 };
+      expect(resolveIncomingDamage(drMagic, rawInsts).totalDamage).toBe(9);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("multiplies negative per-slot enhancement damage delta on a confirmed critical hit", async () => {
+    const archer: any = {
+      id: "arch-r11-crit",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-bow", name: "Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, ability: { critRange: 20, critMult: 3 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } } },
+        { id: "arr-p1-1", name: "+1 Arrow", type: "ammo", system: { subType: "arrow", quantity: 1, enh: 1 } },
+        { id: "arr-mund-20", name: "Steel Arrows", type: "ammo", system: { subType: "arrow", quantity: 20, enh: 0 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async () => []),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    const tokArch = { id: "tok-a11cr", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: archer };
+    const foeActor = { id: "foe-11cr", name: "Target", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } } } };
+    const tokFoe = { id: "tok-f11cr", name: "Target", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-f11cr", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+
+    // Rolls: Shot 0 atk d20=10, dmg 1d8=8 (+1 = 9); Shot 1 atk d20=20 (threat), confirm d20=15, crit 3×(1d8=8 + 0) = 24
+    const uniforms = [0.49, 0.99, 0.99, 0.74, 0.99, 0.99, 0.99];
+    let uIdx = 0;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => uniforms[uIdx++] ?? 0.5 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => ({ id: "m-crit", ...d })), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokArch], placeables: [tokArch, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
+      const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
+      expect(res.resolution!.attacks[0]!.damage!.totalRawDamage).toBe(9);
+      expect(res.resolution!.attacks[1]!.hitStatus).toBe("critical-hit");
+      // 3 × (8 + 0) = 24, NOT 3 × (8 + 1) = 27!
+      expect(res.resolution!.attacks[1]!.damage!.totalRawDamage).toBe(24);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("preserves an external +2 enhancement buff without subtracting a negative delta on mundane iterative arrows", async () => {
+    const archer: any = {
+      id: "arch-r11-gmw",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        {
+          id: "buff-gmw",
+          name: "Greater Magic Weapon",
+          type: "buff",
+          system: { active: true },
+          flags: {
+            "pf1-next": {
+              rules: [
+                { key: "FlatModifier", selector: "ranged-attack", value: 2, bonusType: "enhancement", label: "Greater Magic Weapon" },
+                { key: "FlatModifier", selector: "ranged-damage", value: 2, bonusType: "enhancement", label: "Greater Magic Weapon" },
+              ],
+            },
+          },
+        },
+        { id: "wpn-bow", name: "Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } } },
+        { id: "arr-p1-1", name: "+1 Arrow", type: "ammo", system: { subType: "arrow", quantity: 1, enh: 1 } },
+        { id: "arr-mund-20", name: "Steel Arrows", type: "ammo", system: { subType: "arrow", quantity: 20, enh: 0 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async () => []),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    expect(bowStrike.weaponBypassSpec?.externalEnhAttack).toBe(2);
+    expect(bowStrike.weaponBypassSpec?.externalEnhDamage).toBe(2);
+    expect(bowStrike.weaponBypassSpec?.bakedAttackEnh).toBe(2);
+    expect(bowStrike.weaponBypassSpec?.bakedDamageEnh).toBe(2);
+    const tokArch = { id: "tok-a11gmw", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: archer };
+    const foeActor = { id: "foe-11gmw", name: "Orc", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } } } };
+    const tokFoe = { id: "tok-f11gmw", name: "Orc", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-f11gmw", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.9 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => ({ id: "m-gmw", ...d })), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokArch], placeables: [tokArch, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
+      const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
+      // Both arrows keep full +2 GMW enhancement: Shot 0 (+12, 10 raw), Shot 1 (+7, 10 raw)
+      expect(res.resolution!.attacks[0]!.attackBonus).toBe(12);
+      expect(res.resolution!.attacks[0]!.damage!.totalRawDamage).toBe(10);
+      expect(res.resolution!.attacks[1]!.attackBonus).toBe(7);
+      expect(res.resolution!.attacks[1]!.damage!.totalRawDamage).toBe(10);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("adjusts preview attack chips and shows a mixed-ammo advisory note only when volley arrows differ", () => {
+    const makeArcher = (ammoItems: Array<Record<string, unknown>>): any => ({
+      id: "arch-r11-prev",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-bow", name: "Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } } },
+        ...ammoItems,
+      ],
+    });
+
+    const mixedArcher = makeArcher([
+      { id: "arr-p1-1", name: "+1 Arrow", type: "ammo", system: { subType: "arrow", quantity: 1, enh: 1 } },
+      { id: "arr-mund-20", name: "Steel Arrows", type: "ammo", system: { subType: "arrow", quantity: 20, enh: 0 } },
+    ]);
+    const mixedStrike = buildPipelineBundleFromActor(mixedArcher, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    const mixedTactical = evaluateLiveTacticalSituation({ actor: mixedArcher, strike: mixedStrike, canvasObj: null, userObj: null });
+    const mixedPreview = computeAttackDialogPreview({
+      strike: mixedStrike,
+      mode: "full",
+      tactical: mixedTactical,
+      formState: buildDefaultAttackFormState(mixedTactical, mixedStrike, mixedArcher, new Set()),
+      activeStances: new Set(),
+      actor: mixedArcher,
+    });
+    expect(mixedPreview.previewChips[0]?.totalBonus).toBe(11);
+    expect(mixedPreview.previewChips[1]?.totalBonus).toBe(5);
+    expect(mixedPreview.attackPreviewSummary).toBe("+11 / +5");
+    expect(mixedPreview.advisoryWarnings.some((w: string) => /Mixed ammunition/i.test(w))).toBe(true);
+
+    const uniformArcher = makeArcher([
+      { id: "arr-p1-20", name: "+1 Arrows", type: "ammo", system: { subType: "arrow", quantity: 20, enh: 1 } },
+    ]);
+    const uniformStrike = buildPipelineBundleFromActor(uniformArcher, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    const uniformTactical = evaluateLiveTacticalSituation({ actor: uniformArcher, strike: uniformStrike, canvasObj: null, userObj: null });
+    const uniformPreview = computeAttackDialogPreview({
+      strike: uniformStrike,
+      mode: "full",
+      tactical: uniformTactical,
+      formState: buildDefaultAttackFormState(uniformTactical, uniformStrike, uniformArcher, new Set()),
+      activeStances: new Set(),
+      actor: uniformArcher,
+    });
+    expect(uniformPreview.attackPreviewSummary).toBe("+11 / +6");
+    expect(uniformPreview.advisoryWarnings.some((w: string) => /Mixed ammunition/i.test(w))).toBe(false);
+  });
 });

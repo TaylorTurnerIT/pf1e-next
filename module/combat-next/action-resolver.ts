@@ -775,10 +775,6 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     ? Math.max(0, Math.min(100, Math.floor(target.fortificationPercent ?? 0)))
     : 0;
 
-  const targetCritImmune = hasTarget
-    ? Boolean(currentDefense.immuneCritical) || (Boolean(currentDefense.incorporeal) && !hasGhostTouch)
-    : false;
-
   const hasPrecisionCapability = hasEligiblePrecisionDamage(
     input.damageInstances,
     combinedDamageModifiers,
@@ -803,9 +799,13 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     delta: number | undefined,
   ): readonly DamageInstanceSpec[] => {
     if (!delta) return instances;
-    return instances.map((inst, idx) =>
-      idx === 0 ? { ...inst, flatBonus: (inst.flatBonus ?? 0) + delta } : inst,
-    );
+    return instances.map((inst, idx) => {
+      if (idx !== 0) return inst;
+      if (typeof inst.fixedAmount === "number") {
+        return { ...inst, fixedAmount: Math.max(0, inst.fixedAmount + delta) };
+      }
+      return { ...inst, flatBonus: (inst.flatBonus ?? 0) + delta };
+    });
   };
   const cumulativePoolUpdates: PoolUpdate[] = [];
   const allShadowed: ShadowedModifierDiagnostic[] = [
@@ -838,6 +838,25 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     const slotPrimaryAdamantine = slot.isActualAdamantine ?? input.isActualAdamantine;
     const slotPrimaryMagical = slot.isMagical ?? input.isMagical;
     const slotPrimaryInstances = applyDamageDelta(input.damageInstances, slot.damageBonusDelta);
+    const slotHasGhostTouch = slot.traits !== undefined
+      ? computeEffectiveBypassTraits({
+        parts: slotPrimaryInstances.map((d) => ({
+          amount: 1,
+          damageType: d.damageType,
+          secondaryDamageTypes: d.secondaryDamageTypes,
+        })),
+        enhancementBonus: slotPrimaryEnh,
+        traits: slotPrimaryTraits,
+        isActualAdamantine: slotPrimaryAdamantine,
+        isNaturalAttack: input.isNaturalAttack,
+        attackerDrTraits: input.attackerDrTraits,
+        isMagical: slotPrimaryMagical,
+        isSpellOrSupernatural: input.isSpellOrSupernatural,
+      }).has("ghostTouch")
+      : hasGhostTouch;
+    const slotTargetCritImmune = hasTarget
+      ? Boolean(currentDefense.immuneCritical) || (Boolean(currentDefense.incorporeal) && !slotHasGhostTouch)
+      : false;
     const slotSecEnh = slot.manyshotSecondaryEnhancementBonus ?? slotPrimaryEnh;
     const slotSecTraits = slot.manyshotSecondaryTraits ?? slotPrimaryTraits;
     const slotSecAdamantine = slot.manyshotSecondaryIsActualAdamantine ?? slotPrimaryAdamantine;
@@ -1206,7 +1225,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     let critConfirmed = false;
 
     if (threatened) {
-      if (targetCritImmune) {
+      if (slotTargetCritImmune) {
         critConfirm = {
           threatened: true,
           naturalRoll: null,

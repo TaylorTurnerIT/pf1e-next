@@ -920,4 +920,79 @@ describe("PF1e-Next Phase 1-3 Combat Pipeline (ActionResolver + DamagePipeline)"
     expect(fortSneak.attacks[0]?.fortification?.negated).toBe(true);
     expect(fortSneak.totalFinalHpDamage).toBe(1);
   });
+
+  it("evaluates Incorporeal critical immunity per slot so a Ghost Touch arrow crits while a mundane arrow stays crit-immune", () => {
+    const ghostTarget: TargetCombatProfile = {
+      tokenId: "tok-ghost",
+      name: "Shadow",
+      ac: 14,
+      touchAc: 14,
+      flatFootedAc: 12,
+      defense: { incorporeal: true },
+    };
+
+    const result = resolveAction({
+      actionName: "Longbow",
+      attackKind: "ranged",
+      baseAttackBonus: 10,
+      critThreatMin: 20,
+      critMultiplier: 3,
+      enhancementBonus: 1,
+      traits: ["piercing", "magic"],
+      damageInstances: [
+        { label: "Longbow", fixedAmount: 8, damageType: "piercing", category: "weapon-base", multiplyOnCrit: true },
+      ],
+      attacks: [
+        { label: "Attack 1 (Ghost Touch)", iterativePenalty: 0, traits: ["piercing", "magic", "ghostTouch"], enhancementBonus: 1, isMagical: true },
+        { label: "Attack 2 (Magic)", iterativePenalty: -5, traits: ["piercing", "magic"], enhancementBonus: 1, isMagical: true },
+      ],
+      target: ghostTarget,
+      // Slot 0: nat 20 (threat), confirm 15 (+10=25 >= 14 -> crit! 3*8 = 24 full damage vs incorporeal)
+      // Slot 1: nat 20 (threat, immune-critical -> NO confirm roll consumed!), 8 halved to 4 vs incorporeal
+      rng: createSequenceRng([20, 15, 20]),
+    });
+
+    expect(result.attacks[0]?.hitStatus).toBe("critical-hit");
+    expect(result.attacks[0]?.critConfirm?.confirmed).toBe(true);
+    expect(result.attacks[0]?.finalHpDamage).toBe(24);
+
+    expect(result.attacks[1]?.hitStatus).toBe("hit");
+    expect(result.attacks[1]?.critConfirm?.confirmed).toBe(false);
+    expect(result.attacks[1]?.critConfirm?.blockedReason).toBe("immune-critical");
+    expect(result.attacks[1]?.finalHpDamage).toBe(4);
+  });
+
+  it("applies damageBonusDelta to fixedAmount damage instances and preserves an explicit manyshotSecondaryDamageBonusDelta of 0", () => {
+    const target: TargetCombatProfile = {
+      tokenId: "tok-dummy",
+      name: "Practice Dummy",
+      ac: 10,
+      touchAc: 10,
+      flatFootedAc: 10,
+    };
+
+    const result = resolveAction({
+      actionName: "Longbow",
+      attackKind: "ranged",
+      baseAttackBonus: 8,
+      damageInstances: [
+        { label: "Longbow", fixedAmount: 10, damageType: "piercing", category: "weapon-base", multiplyOnCrit: true },
+      ],
+      attacks: [
+        {
+          label: "Attack 1 (2x)",
+          iterativePenalty: 0,
+          isManyshot: true,
+          damageBonusDelta: -2,
+          manyshotSecondaryDamageBonusDelta: 0,
+        },
+      ],
+      target,
+      rng: createSequenceRng([12]),
+    });
+
+    expect(result.attacks[0]?.damage?.totalRawDamage).toBe(8);
+    expect(result.attacks[0]?.manyshotSecondaryDamage?.totalRawDamage).toBe(10);
+    expect(result.totalFinalHpDamage).toBe(18);
+  });
 });

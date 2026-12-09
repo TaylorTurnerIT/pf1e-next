@@ -1011,6 +1011,17 @@ export const AltSheetMixin = (BaseClass) =>
       if (target && "disabled" in target) target.disabled = true;
       target?.classList?.toggle?.("is-busy", true);
       try {
+        // Check already-loaded tracked magazines BEFORE checking empty inventory stock so a full chamber
+        // with 0 spare ammo reports "already loaded (X/cap)" rather than "no compatible ammunition"!
+        if (hasTrackedMagazine(item)) {
+          const cap = Number(item.system?.ammo?.capacity ?? 0);
+          const cur = getTrackedLoadedAmmo(item);
+          if (cap > 0 && cur >= cap) {
+            ui.notifications?.info?.(`${item.name}: already loaded (${cur}/${cap}).`);
+            return;
+          }
+        }
+
         const { stacks: matchingAmmo, totalStock, hasAbundant } = findActorCompatibleAmmo(this.actor, item);
 
         if (totalStock <= 0 && !hasAbundant) {

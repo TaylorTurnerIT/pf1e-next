@@ -201,7 +201,16 @@
   padding-inline: 0.55rem;
 }
 
-.pf1-next-chip--full:hover {
+.pf1-next-chip:disabled,
+.pf1-next-damage-btn:disabled,
+.pf1-next-grip-btn:disabled,
+.pf1-next-ammo-btn:disabled,
+.pf1-next-maneuver-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pf1-next-chip--full:not(:disabled):hover {
   background: var(--strike-accent-hover);
   border-color: var(--strike-accent-hover);
   color: var(--strike-accent-ink);
