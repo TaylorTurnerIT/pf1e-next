@@ -149,7 +149,11 @@ export interface RecordedAttackDice {
   readonly mirrorImageRoll?: number | null;
   readonly fortificationRoll?: number | null;
   readonly damageDice?: readonly number[];
+  readonly damageDiceByKey?: Readonly<Record<string, readonly number[]>>;
   readonly manyshotSecondaryDamageDice?: readonly number[];
+  readonly manyshotSecondaryDamageDiceByKey?: Readonly<Record<string, readonly number[]>>;
+  readonly untargetedCritDamageDice?: readonly number[];
+  readonly untargetedCritDamageDiceByKey?: Readonly<Record<string, readonly number[]>>;
 }
 
 export interface ActionAttackInput {
@@ -808,7 +812,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     mirrorImageRoll?: number | null;
     fortificationRoll?: number | null;
     damageDice?: number[];
+    damageDiceByKey?: Record<string, number[]>;
     manyshotSecondaryDamageDice?: number[];
+    manyshotSecondaryDamageDiceByKey?: Record<string, number[]>;
+    untargetedCritDamageDice?: number[];
+    untargetedCritDamageDiceByKey?: Record<string, number[]>;
   }> = [];
   const makeScopedDamageRng = (
     replaySeq: readonly number[] | undefined,
@@ -883,7 +891,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       mirrorImageRoll?: number | null;
       fortificationRoll?: number | null;
       damageDice?: number[];
+      damageDiceByKey?: Record<string, number[]>;
       manyshotSecondaryDamageDice?: number[];
+      manyshotSecondaryDamageDiceByKey?: Record<string, number[]>;
+      untargetedCritDamageDice?: number[];
+      untargetedCritDamageDiceByKey?: Record<string, number[]>;
     } = { d20: naturalRoll };
     recordedAttacksOut.push(recEntry);
     const isNaturalOne = naturalRoll === 1;
@@ -947,6 +959,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
       const hasDamageInstances = input.damageInstances.length > 0;
       const primaryDmgBucket: number[] = [];
+      const primaryDmgByKey: Record<string, number[]> = {};
       const normalDamage = isNaturalOne || !hasDamageInstances
         ? null
         : resolveDamagePipeline({
@@ -968,13 +981,17 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             rollContext,
             primaryDamageType,
             gmPrivacyMode: false,
-            rng: makeScopedDamageRng(replayRec?.damageDice, primaryDmgBucket),
+            rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryDmgBucket),
+            replayDiceByKey: replayRec?.damageDiceByKey,
+            recordedDiceByKey: primaryDmgByKey,
           });
       if (primaryDmgBucket.length > 0) recEntry.damageDice = primaryDmgBucket;
+      if (Object.keys(primaryDmgByKey).length > 0) recEntry.damageDiceByKey = primaryDmgByKey;
 
       let secondaryDamage: DamageApplicationResult | null = null;
       if (!isNaturalOne && isManyshot && hasDamageInstances) {
         const secDmgBucket: number[] = [];
+        const secDmgByKey: Record<string, number[]> = {};
         secondaryDamage = resolveDamagePipeline({
           instances: slotSecInstances,
           targetDefense: {},
@@ -992,11 +1009,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           rollContext,
           primaryDamageType,
           gmPrivacyMode: false,
-          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
+          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDiceByKey ? undefined : replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
+          replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
+          recordedDiceByKey: secDmgByKey,
         });
         if (secDmgBucket.length > 0) recEntry.manyshotSecondaryDamageDice = secDmgBucket;
+        if (Object.keys(secDmgByKey).length > 0) recEntry.manyshotSecondaryDamageDiceByKey = secDmgByKey;
       }
 
+      const untargetedCritBucket: number[] = [];
+      const untargetedCritByKey: Record<string, number[]> = {};
       const untargetedCritDamage = threatened && hasDamageInstances
         ? resolveDamagePipeline({
             instances: slotPrimaryInstances,
@@ -1015,9 +1037,13 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             rollContext,
             primaryDamageType,
             gmPrivacyMode: false,
-            rng,
+            rng: makeScopedDamageRng(replayRec?.untargetedCritDamageDiceByKey ? undefined : replayRec?.untargetedCritDamageDice, untargetedCritBucket),
+            replayDiceByKey: replayRec?.untargetedCritDamageDiceByKey,
+            recordedDiceByKey: untargetedCritByKey,
           })
         : null;
+      if (untargetedCritBucket.length > 0) recEntry.untargetedCritDamageDice = untargetedCritBucket;
+      if (Object.keys(untargetedCritByKey).length > 0) recEntry.untargetedCritDamageDiceByKey = untargetedCritByKey;
 
       const stepRaw =
         (normalDamage?.totalRawDamage ?? 0) + (secondaryDamage?.totalRawDamage ?? 0);
@@ -1381,10 +1407,14 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     // 8. Damage Resolution (Clustered Shots vs Immediate Per-Hit Defense Pipeline)
     if (clusteredShotsApplied) {
       const primaryBucket: number[] = [];
+      const primaryByKey: Record<string, number[]> = {};
       recEntry.damageDice = primaryBucket;
+      recEntry.damageDiceByKey = primaryByKey;
       if (isManyshot) {
         const secBucket: number[] = [];
+        const secByKey: Record<string, number[]> = {};
         recEntry.manyshotSecondaryDamageDice = secBucket;
+        recEntry.manyshotSecondaryDamageDiceByKey = secByKey;
         // PF1e CRB p. 130: Arrow 1 gets crit & precision; Arrow 2 gets weapon + elemental only.
         clusteredHits.push({
           hitLabel: `${label} (Arrow 1)`,
@@ -1398,7 +1428,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
           isMagical: slotPrimaryMagical,
-          rng: makeScopedDamageRng(replayRec?.damageDice, primaryBucket),
+          rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryBucket),
+          replayDiceByKey: replayRec?.damageDiceByKey,
+          recordedDiceByKey: primaryByKey,
         });
         clusteredHitBypasses.push({
           traits: slotPrimaryTraits ?? [],
@@ -1417,7 +1449,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotSecEnh,
           isActualAdamantine: slotSecAdamantine,
           isMagical: slotSecMagical,
-          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDice, secBucket),
+          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDiceByKey ? undefined : replayRec?.manyshotSecondaryDamageDice, secBucket),
+          replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
+          recordedDiceByKey: secByKey,
         });
         clusteredHitBypasses.push({
           traits: slotSecTraits ?? [],
@@ -1438,7 +1472,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
           isMagical: slotPrimaryMagical,
-          rng: makeScopedDamageRng(replayRec?.damageDice, primaryBucket),
+          rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryBucket),
+          replayDiceByKey: replayRec?.damageDiceByKey,
+          recordedDiceByKey: primaryByKey,
         });
         clusteredHitBypasses.push({
           traits: slotPrimaryTraits ?? [],
@@ -1503,6 +1539,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       });
     } else {
       const primaryDmgBucket: number[] = [];
+      const primaryDmgByKey: Record<string, number[]> = {};
       const primaryDamage = resolveDamagePipeline({
         instances: slotPrimaryInstances,
         targetDefense: currentDefense,
@@ -1524,9 +1561,12 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         rollContext,
         primaryDamageType,
         gmPrivacyMode,
-        rng: makeScopedDamageRng(replayRec?.damageDice, primaryDmgBucket),
+        rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryDmgBucket),
+        replayDiceByKey: replayRec?.damageDiceByKey,
+        recordedDiceByKey: primaryDmgByKey,
       });
       if (primaryDmgBucket.length > 0) recEntry.damageDice = primaryDmgBucket;
+      if (Object.keys(primaryDmgByKey).length > 0) recEntry.damageDiceByKey = primaryDmgByKey;
       currentDefense = primaryDamage.updatedDefenseProfile;
       cumulativePoolUpdates.push(...primaryDamage.poolUpdates);
       allShadowed.push(...primaryDamage.shadowedModifiers);
@@ -1534,6 +1574,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       let secondaryDamage: DamageApplicationResult | null = null;
       if (isManyshot) {
         const secDmgBucket: number[] = [];
+        const secDmgByKey: Record<string, number[]> = {};
         // Non-clustered Manyshot: DR & ER apply separately to Arrow 2; no crit/precision on Arrow 2.
         secondaryDamage = resolveDamagePipeline({
           instances: slotSecInstances,
@@ -1555,9 +1596,12 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           rollContext,
           primaryDamageType,
           gmPrivacyMode,
-          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
+          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDiceByKey ? undefined : replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
+          replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
+          recordedDiceByKey: secDmgByKey,
         });
         if (secDmgBucket.length > 0) recEntry.manyshotSecondaryDamageDice = secDmgBucket;
+        if (Object.keys(secDmgByKey).length > 0) recEntry.manyshotSecondaryDamageDiceByKey = secDmgByKey;
         currentDefense = secondaryDamage.updatedDefenseProfile;
         cumulativePoolUpdates.push(...secondaryDamage.poolUpdates);
         allShadowed.push(...secondaryDamage.shadowedModifiers);

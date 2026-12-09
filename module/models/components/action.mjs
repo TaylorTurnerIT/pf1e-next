@@ -2141,6 +2141,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         attack: aIndex,
       };
       try {
+        // PF1e CRB p. 130: Maximize/Empower apply to base spell damage, not extra critical hit bonus dice (`!critical`).
         const mmMeta = rollData.pf1NextMetamagic ?? options.shared?.config?.pf1NextMetamagic;
         const mmKeys = !critical && this.item?.type === "spell" && Array.isArray(mmMeta?.appliedMetamagicKeys)
           ? mmMeta.appliedMetamagicKeys

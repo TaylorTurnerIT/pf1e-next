@@ -685,7 +685,7 @@ function collectPassiveFeatOptions(items) {
  * Synthesize standard PF1e RAW rules for owned stance feats/features when standard PF1
  * compendium items lack custom `flags["pf1-next"].rules`.
  */
-export function synthesizeActorStanceRules(items, activeStances, classes = {}) {
+export function synthesizeActorStanceRules(items, activeStances, classes = {}, stanceSuboptions = {}) {
   const rules = [];
   const hasOption = (opt) => activeStances.has(opt);
 
@@ -769,13 +769,31 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}) {
     );
   }
 
-  // Arcane Pool (Magus: +1 per 4 levels, max +5 enhancement — never stacks with Magic Weapon/GMW, grants DR bypass)
+  // Arcane Pool (Magus, Ultimate Magic p. 10: +1 per 4 levels, max +5 enhancement on ONE held weapon)
   if (items.some((i) => /arcane\s+pool/i.test(String(i.name ?? ""))) && hasOption("self:mode:arcane-pool") && !hasCustomRuleFor("self:mode:arcane-pool")) {
     const magusLvl = Math.max(1, Number(classes.magus ?? 1));
     const bonus = Math.min(5, 1 + Math.floor((magusLvl - 1) / 4));
+    const equippedWeapons = items.filter(
+      (i) => i?.type === "weapon" && i.system?.equipped !== false && i.system?.carried !== false,
+    );
+    const chosenId = typeof stanceSuboptions?.["self:mode:arcane-pool"] === "string"
+      ? stanceSuboptions["self:mode:arcane-pool"].trim()
+      : "";
+    const chosenWeapon = chosenId
+      ? (equippedWeapons.find((w) => String(w.id) === chosenId) ?? null)
+      : null;
+    const defaultMelee = equippedWeapons.find(
+      (w) => w.system?.weaponSubtype !== "ranged" && w.system?.subType !== "ranged",
+    ) ?? null;
+    const targetWeaponId = chosenWeapon
+      ? String(chosenWeapon.id)
+      : (chosenId === "unarmed-strike"
+          ? "unarmed-strike"
+          : String((defaultMelee ?? equippedWeapons[0])?.id ?? "unarmed-strike"));
+    const poolPred = ["self:mode:arcane-pool", `weapon:id:${targetWeaponId}`];
     rules.push(
-      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:atk", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
-      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:dmg", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
+      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:atk", label: "Arcane Pool", predicate: poolPred },
+      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:dmg", label: "Arcane Pool", predicate: poolPred },
     );
   }
 
@@ -1050,7 +1068,7 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
     }
   }
 
-  const synthesizedRules = synthesizeActorStanceRules(items, activeStances, classes);
+  const synthesizedRules = synthesizeActorStanceRules(items, activeStances, classes, stanceSuboptions);
   rules.push(...synthesizedRules);
 
   const passiveFeatOptions = collectPassiveFeatOptions(items);
@@ -1566,19 +1584,35 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       const deadZoneEnemy = candidates.find((cand) => cand.spatial.inDeadZone) ?? null;
       const nearestEnemy = candidates[0] ?? null;
 
-      // Check if a visible Neutral, Friendly, or defeated/unconscious token is within melee reach
-      // so the user ALWAYS knows WHY an adjacent token (like a Friendly test dummy!) was skipped!
+      // Check if a visible Neutral, same-side, or defeated/unconscious token is within melee reach
+      // so the user ALWAYS knows WHY an adjacent token (like a Friendly test dummy!) was skipped,
+      // while NEVER leaking hidden or invisible enemies to non-GM players!
       let adjacentNeutral = null;
-      let adjacentFriendly = null;
+      let adjacentSameSide = null;
       let adjacentIncapacitated = null;
+      const isTokenIncapacitated = (tok) => {
+        const doc = tok?.document ?? tok;
+        if (tok?.combatant?.defeated || doc?.combatant?.defeated) return true;
+        const cActor = tok?.actor ?? doc?.actor ?? null;
+        const cStatuses = cActor?.statuses instanceof Set ? cActor.statuses : new Set();
+        const cConds = cActor?.system?.attributes?.conditions ?? {};
+        if (cStatuses.has("dead") || cStatuses.has("unconscious") || cConds.dead || cConds.unconscious) return true;
+        const hpVal = cActor?.system?.attributes?.hp?.value;
+        return typeof hpVal === "number" && Number.isFinite(hpVal) && hpVal < 0;
+      };
+      const attackerDisp = attackerTacticalPre.disposition;
       if (!deadZoneEnemy) {
-        const attackerDisp = attackerTacticalPre.disposition;
         for (const t of placeables) {
           if (!t || t.id === attackerToken?.id) continue;
           const tDoc = t.document ?? t;
           if (tDoc.hidden || t.visible === false || !tokensShareSceneLevel(attackerToken, t)) continue;
           const tDisp = classifyTokenDisposition(tDoc);
           if (tDisp === "secret") continue;
+          const cActor = t.actor ?? tDoc.actor ?? null;
+          const cStatuses = cActor?.statuses instanceof Set ? cActor.statuses : new Set();
+          const cConds = cActor?.system?.attributes?.conditions ?? {};
+          // Never leak invisible tokens to non-GM players in adjacent diagnostics
+          if (!isViewerGM && (cStatuses.has("invisible") || cConds.invisible)) continue;
           const nTact = adaptFoundryTokenToTactical(t, gridSizePx);
           const nSpatial = evaluateTokenSpatialRelation(attackerToken, t, attackerTacticalPre, nTact, {
             isMelee: true,
@@ -1587,7 +1621,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
           });
           if (!nSpatial.inReach) continue;
 
-          if (!isTokenVisiblyTargetable(t, attackerToken, isViewerGM)) {
+          if (isTokenIncapacitated(t)) {
             const isHostileSide = attackerDisp === "hostile" ? tDisp === "friendly" : tDisp === "hostile";
             if (isHostileSide && !adjacentIncapacitated) {
               adjacentIncapacitated = {
@@ -1598,6 +1632,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
             }
             continue;
           }
+          if (!isTokenVisiblyTargetable(t, attackerToken, isViewerGM)) continue;
           if (tDisp === "neutral" && !adjacentNeutral) {
             adjacentNeutral = {
               name: getViewerSafeTokenName(t, isViewerGM, "a neutral creature"),
@@ -1605,16 +1640,19 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
               distFt: nSpatial.distanceFt,
             };
           }
-          else if (tDisp === attackerDisp && !adjacentFriendly) {
-            adjacentFriendly = {
-              name: getViewerSafeTokenName(t, isViewerGM, "a friendly token"),
-              publicName: getViewerSafeTokenName(t, false, "a friendly token", { publicAudience: true }),
+          else if (tDisp === attackerDisp && !adjacentSameSide) {
+            const fallbackAlly = attackerDisp === "hostile" ? "a hostile ally" : "a friendly token";
+            adjacentSameSide = {
+              name: getViewerSafeTokenName(t, isViewerGM, fallbackAlly),
+              publicName: getViewerSafeTokenName(t, false, fallbackAlly, { publicAudience: true }),
               distFt: nSpatial.distanceFt,
             };
           }
         }
       }
 
+      const sameSideLabel = attackerDisp === "hostile" ? "Hostile" : "Friendly";
+      const targetSideLabel = attackerDisp === "hostile" ? "Friendly" : "Hostile";
       const formatBlockMessage = (usePublic) => {
         if (deadZoneEnemy) {
           const dzName = usePublic ? deadZoneEnemy.publicName : deadZoneEnemy.name;
@@ -1629,14 +1667,14 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
           const nName = usePublic ? adjacentNeutral.publicName : adjacentNeutral.name;
           return `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${nName} is within reach (${adjacentNeutral.distFt} ft.) but marked Neutral. Press T to target it or use Override.`;
         }
-        if (adjacentFriendly && nearestEnemy) {
-          const fName = usePublic ? adjacentFriendly.publicName : adjacentFriendly.name;
+        if (adjacentSameSide && nearestEnemy) {
+          const fName = usePublic ? adjacentSameSide.publicName : adjacentSameSide.name;
           const hName = usePublic ? nearestEnemy.publicName : nearestEnemy.name;
-          return `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentFriendly.distFt} ft.) but marked Friendly, and nearest hostile is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or set its token Disposition to Hostile.`;
+          return `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) but marked ${sameSideLabel}, and nearest enemy is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or set its token Disposition to ${targetSideLabel}.`;
         }
-        if (adjacentFriendly) {
-          const fName = usePublic ? adjacentFriendly.publicName : adjacentFriendly.name;
-          return `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentFriendly.distFt} ft.) but marked Friendly. Press T to target it, or set its token Disposition to Hostile for auto-targeting.`;
+        if (adjacentSameSide) {
+          const fName = usePublic ? adjacentSameSide.publicName : adjacentSameSide.name;
+          return `No opposing enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentSameSide.distFt} ft.) but marked ${sameSideLabel}. Press T to target it, or set its token Disposition to ${targetSideLabel} for auto-targeting.`;
         }
         if (adjacentIncapacitated) {
           const iName = usePublic ? adjacentIncapacitated.publicName : adjacentIncapacitated.name;
@@ -1664,7 +1702,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         targetIsEvil: null,
         multiTargetNote: null,
         publicMultiTargetNote: null,
-        distanceFt: nearestEnemy?.distFt ?? adjacentNeutral?.distFt ?? adjacentFriendly?.distFt ?? adjacentIncapacitated?.distFt ?? null,
+        distanceFt: nearestEnemy?.distFt ?? adjacentNeutral?.distFt ?? adjacentSameSide?.distFt ?? adjacentIncapacitated?.distFt ?? null,
         effectiveReachFt,
         rangeIncrementFt,
         inRange: false,
@@ -3062,13 +3100,14 @@ export async function executeStrikeAttackRoll({
       tacticalBanner: persistedTacticalBanner,
       tacticalTags: [...(persistedCardContext.tacticalTags ?? [])],
       rawDamageInstancesByAttack,
+      ...(ammoPlan.commit ? { ammoCommitPending: true } : {}),
       ...(gmPrivacyMode
         ? {
             gmReplay: {
               actionInput: publicActionInput,
               targetOverrides,
               recordedAttacks: resolution.recordedAttacks ?? [],
-              recordedDice: recordedValues,
+              ...(resolution.recordedAttacks?.length ? {} : { recordedDice: recordedValues }),
               hadTarget: Boolean(targetProfile),
             },
           }
@@ -3100,11 +3139,33 @@ export async function executeStrikeAttackRoll({
   }
 
   // Commit ammunition debit ONLY after ChatMessage creation succeeds.
-  // If ammunition debit fails, roll back the posted attack card and any GM snapshot so no orphaned
-  // actionable card remains in chat!
+  // While debit is in flight, `ammoCommitPending: true` keeps Apply buttons inert so damage can never
+  // be applied before debit finishes. Once debit succeeds, clear `ammoCommitPending`; if debit fails,
+  // roll back the posted attack card and any GM snapshot so no orphaned actionable card remains!
   if (ammoPlan.commit && (!expectsChat || chatMessage)) {
     try {
       await ammoPlan.commit();
+      if (chatMessage) {
+        if (typeof chatMessage.update === "function") {
+          try {
+            await chatMessage.update({ "flags.pf1-next.ammoCommitPending": false });
+          }
+          catch {
+            if (chatMessage.flags?.["pf1-next"]) chatMessage.flags["pf1-next"].ammoCommitPending = false;
+          }
+        }
+        else if (typeof chatMessage.setFlag === "function") {
+          try {
+            await chatMessage.setFlag("pf1-next", "ammoCommitPending", false);
+          }
+          catch {
+            if (chatMessage.flags?.["pf1-next"]) chatMessage.flags["pf1-next"].ammoCommitPending = false;
+          }
+        }
+        else if (chatMessage.flags?.["pf1-next"]) {
+          chatMessage.flags["pf1-next"].ammoCommitPending = false;
+        }
+      }
     }
     catch (ammoErr) {
       console.error("pf1-next | Ammunition debit failed after chat creation; rolling back attack card:", ammoErr);
@@ -3125,12 +3186,24 @@ export async function executeStrikeAttackRoll({
           console.error("pf1-next | Could not delete orphaned attack card after ammo failure:", delErr);
         }
       }
-      if (!cardDeleted && chatMessage && typeof chatMessage.update === "function") {
-        try {
-          await chatMessage.update({ "flags.pf1-next.ammoCommitFailed": true });
+      if (!cardDeleted && chatMessage) {
+        if (typeof chatMessage.update === "function") {
+          try {
+            await chatMessage.update({
+              "flags.pf1-next.ammoCommitPending": false,
+              "flags.pf1-next.ammoCommitFailed": true,
+            });
+          }
+          catch {
+            if (chatMessage.flags?.["pf1-next"]) {
+              chatMessage.flags["pf1-next"].ammoCommitPending = false;
+              chatMessage.flags["pf1-next"].ammoCommitFailed = true;
+            }
+          }
         }
-        catch {
-          // Best-effort inert marker when deletion fails
+        else if (chatMessage.flags?.["pf1-next"]) {
+          chatMessage.flags["pf1-next"].ammoCommitPending = false;
+          chatMessage.flags["pf1-next"].ammoCommitFailed = true;
         }
       }
       const warning = `${strike.label}: could not debit ammunition (${ammoErr?.message ?? "write failed"}). Attack cancelled.`;
@@ -3155,13 +3228,22 @@ export async function executeStrikeAttackRoll({
   // PF1e CRB p. 198: Auto-apply the 1-round Charge (−2 AC until start of next turn) buff on the attacker!
   if (isMelee && formState.charge && actor && (!expectsChat || chatMessage)) {
     try {
+      const worldTime = typeof game !== "undefined" && Number.isFinite(game.time?.worldTime)
+        ? game.time.worldTime
+        : undefined;
+      const chargeDuration = {
+        value: "1",
+        units: "round",
+        end: "turnStart",
+        ...(worldTime === undefined ? {} : { start: worldTime }),
+      };
       const existingChargeBuff = Array.from(actor.items ?? []).find(
         (i) => i.type === "buff" && (i.flags?.["pf1-next"]?.autoChargePenalty === true || i.system?.tag === "pf1-next-charge-ac-penalty"),
       );
       if (existingChargeBuff && typeof existingChargeBuff.update === "function") {
         await existingChargeBuff.update({
           "system.active": true,
-          "system.duration": { value: "1", units: "round", end: "turnStart" },
+          "system.duration": chargeDuration,
         });
       }
       else if (typeof actor.createEmbeddedDocuments === "function") {
@@ -3173,7 +3255,7 @@ export async function executeStrikeAttackRoll({
             subType: "temp",
             active: true,
             tag: "pf1-next-charge-ac-penalty",
-            duration: { value: "1", units: "round", end: "turnStart" },
+            duration: chargeDuration,
             changes: {
               chgacpen: {
                 _id: "chgacpen",

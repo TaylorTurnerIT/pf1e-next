@@ -593,6 +593,13 @@ export async function handlePF1NextChatAction(
 
     let fallbackApplied = 0;
     if (fallbackTargets.length > 0) {
+      const worldTime = (runtime.game as { time?: { worldTime?: number } } | undefined)?.time?.worldTime;
+      const fallbackDuration = parsedDuration
+        ? {
+            ...parsedDuration.buffDuration,
+            ...(typeof worldTime === "number" && Number.isFinite(worldTime) ? { start: worldTime } : {}),
+          }
+        : undefined;
       const result = await applyToAllTargets(fallbackTargets, {
         uuid: `Compendium.pf1-next.conditions.Item.${payload.conditionId}`,
         name: payload.conditionId,
@@ -600,11 +607,12 @@ export async function handlePF1NextChatAction(
         system: {
           active: true,
           tag: payload.conditionId,
-          ...(parsedDuration ? { duration: parsedDuration.buffDuration } : {}),
+          conditions: [payload.conditionId],
+          ...(fallbackDuration ? { duration: fallbackDuration } : {}),
         },
       });
       fallbackApplied = result.appliedCount;
-      if (parsedDuration) {
+      if (fallbackDuration) {
         durationTrackedCount += fallbackApplied;
       }
     }
@@ -641,10 +649,11 @@ export function pruneUnauthorizedChatButtons(
   message: unknown,
   runtime: FoundryRuntimeAdapter,
 ): number {
-  const isGM = Boolean(runtime.game?.user?.isGM);
-  if (isGM) return 0;
-
   const container = htmlRoot as {
+    querySelector?: (sel: string) => {
+      querySelector?: (sel: string) => unknown;
+      insertAdjacentHTML?: (pos: string, html: string) => void;
+    } | null;
     querySelectorAll?: (sel: string) => Iterable<{
       dataset?: Record<string, string | undefined>;
       disabled?: boolean;
@@ -655,6 +664,32 @@ export function pruneUnauthorizedChatButtons(
   if (!container || typeof container.querySelectorAll !== "function") return 0;
 
   const msgFlags = (message as { flags?: Record<string, Record<string, unknown> | undefined> } | null)?.flags?.["pf1-next"];
+  const actionButtonsSelector =
+    '[data-action="applyDamageNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-damage"], [data-action="pf1-next-apply-target-damage"]';
+
+  // Disable Apply/Condition buttons for ALL viewers (including GM) while ammo debit is pending or failed
+  if (msgFlags?.ammoCommitPending === true || msgFlags?.ammoCommitFailed === true) {
+    let disabledCount = 0;
+    for (const btn of container.querySelectorAll(actionButtonsSelector)) {
+      btn.disabled = true;
+      btn.setAttribute?.("aria-disabled", "true");
+      disabledCount += 1;
+    }
+    if (msgFlags?.ammoCommitFailed === true) {
+      const cardEl = container.querySelector?.(".pf1-next-card");
+      if (cardEl && typeof cardEl.insertAdjacentHTML === "function" && !cardEl.querySelector?.("[data-ammo-commit-failed]")) {
+        cardEl.insertAdjacentHTML(
+          "beforeend",
+          `<div class="pf1-next-tactical-banner pf1-next-tactical-banner--warning" data-ammo-commit-failed="true">Cancelled: ammunition debit failed.</div>`,
+        );
+      }
+    }
+    return disabledCount;
+  }
+
+  const isGM = Boolean(runtime.game?.user?.isGM);
+  if (isGM) return 0;
+
   const fallbackTargetId = typeof msgFlags?.targetTokenId === "string" ? msgFlags.targetTokenId : null;
   const fallbackTargetUuid = typeof msgFlags?.targetTokenUuid === "string" ? msgFlags.targetTokenUuid : null;
 
@@ -760,10 +795,15 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
       && f.type === "gm-snapshot"
       && typeof f.parentMessageId === "string"
       && f.parentMessageId.length > 0
+      && !DELETED_PARENT_IDS.has(f.parentMessageId)
       && f.resolution
       && typeof f.resolution === "object"
     ) {
       const entryIsAuth = f.authoritative === true;
+      const entrySource: CachedGmCardSnapshot["source"] =
+        f.source === "live-gm" || f.source === "create-hook" || f.source === "render-replay"
+          ? f.source
+          : undefined;
       const prior = seenCompanions.get(f.parentMessageId);
       if (prior) {
         if (entryIsAuth && !prior.authoritative) {
@@ -780,7 +820,10 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
         }
       }
       const existingCached = GM_SNAPSHOT_CACHE.get(f.parentMessageId);
-      if (!(existingCached?.authoritative === true && !entryIsAuth)) {
+      const existingIsHigherPriority =
+        (existingCached?.authoritative === true && !entryIsAuth)
+        || (existingCached?.source === "live-gm" && entrySource !== "live-gm");
+      if (!existingIsHigherPriority) {
         GM_SNAPSHOT_CACHE.set(f.parentMessageId, {
           resolution: f.resolution as FullAttackResolutionResult,
           tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
@@ -790,6 +833,7 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
               }
             : {}),
           ...(typeof f.authoritative === "boolean" ? { authoritative: f.authoritative } : {}),
+          ...(entrySource ? { source: entrySource } : {}),
         });
       }
       if (typeof entry?.id === "string" && entry.id.length > 0) {
@@ -829,8 +873,7 @@ export function cacheGmAttackSnapshot(
   runtime?: FoundryRuntimeAdapter,
   tacticalBanner?: TacticalBannerPayload | null,
 ): void {
-  if (!parentMessageId) return;
-  DELETED_PARENT_IDS.delete(parentMessageId);
+  if (!parentMessageId || DELETED_PARENT_IDS.has(parentMessageId)) return;
   const snap: CachedGmCardSnapshot = {
     resolution,
     tacticalTags: [...tacticalTags],
@@ -936,12 +979,15 @@ function resolveReplaySnapshotFromMessage(
     ? replay.recordedAttacks
     : undefined;
   const recorded = !recordedAttacks && Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
+  // Always supply a deterministic fallback RNG so unrecorded dice (e.g. a miss that flips to hit
+  // on late view replay) NEVER fall back to Math.random() across GM clients!
+  const deterministicReplayRng = createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2)));
   const resolution = resolveAction({
     ...replay.actionInput,
     target: liveTarget,
     gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
     ...(recordedAttacks ? { recordedAttacks } : {}),
-    ...(recorded.length > 0 ? { rng: createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2))) } : {}),
+    rng: deterministicReplayRng,
   });
 
   // Reconstruct GM-only cover & concealment tags strictly on the GM client
@@ -1663,6 +1709,10 @@ export function registerPF1NextRuntime(
             setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
           } | null;
           const msgFlags = msgObj?.flags?.["pf1-next"];
+          if (msgFlags?.ammoCommitPending === true) {
+            runtime.ui?.notifications?.warn?.("Ammunition debit is still completing — wait a moment and try again.");
+            return;
+          }
           if (msgFlags?.ammoCommitFailed === true) {
             runtime.ui?.notifications?.warn?.("Attack was cancelled because ammunition debit failed.");
             return;

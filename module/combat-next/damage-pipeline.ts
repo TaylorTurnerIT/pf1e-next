@@ -295,6 +295,10 @@ export interface DamagePipelineInput {
   readonly gmPrivacyMode?: boolean;
   /** Injectable deterministic RNG (defaults to `Math.random()`). */
   readonly rng?: CombatRng;
+  /** Optional per-instance replay dice keyed by `<instIdx>:base`, `<instIdx>:crit`, or `<instIdx>:crit-burst`. */
+  readonly replayDiceByKey?: Readonly<Record<string, readonly number[]>>;
+  /** Optional sink populated with per-instance rolled dice keyed by `<instIdx>:base` / `:crit` / `:crit-burst`. */
+  readonly recordedDiceByKey?: Record<string, number[]>;
 }
 
 export interface RolledDamageAuditLine {
@@ -408,6 +412,10 @@ export interface ClusteredHitDamageInput {
   readonly isMagical?: boolean;
   /** Optional per-hit RNG so replay dice remain isolated per attack in Clustered Shots. */
   readonly rng?: CombatRng;
+  /** Optional per-instance replay dice keyed by `<instIdx>:base`, `<instIdx>:crit`, or `<instIdx>:crit-burst`. */
+  readonly replayDiceByKey?: Readonly<Record<string, readonly number[]>>;
+  /** Optional sink populated with per-instance rolled dice keyed by `<instIdx>:base` / `:crit` / `:crit-burst`. */
+  readonly recordedDiceByKey?: Record<string, number[]>;
 }
 
 export interface ClusteredDamagePipelineInput {
@@ -564,6 +572,8 @@ function buildRolledPartsForHit(
     readonly rollContext?: RollContext;
     readonly primaryDamageType?: string;
     readonly rng: CombatRng;
+    readonly replayDiceByKey?: Readonly<Record<string, readonly number[]>>;
+    readonly recordedDiceByKey?: Record<string, number[]>;
     readonly hitPrefix?: string;
   },
 ): {
@@ -572,15 +582,38 @@ function buildRolledPartsForHit(
 } {
   const rolledEntries: RolledPartEntry[] = [];
   const shadowedModifiers: ShadowedModifierDiagnostic[] = [];
-  const { isCritical, critMultiplier, suppressPrecision, rng } = options;
+  const { isCritical, critMultiplier, suppressPrecision, rng, replayDiceByKey, recordedDiceByKey } = options;
   const effectiveMultiplier = isCritical ? Math.max(2, Math.floor(critMultiplier)) : 1;
   const extraCritTimes = Math.max(0, effectiveMultiplier - 1);
+
+  const makeKeyedRng = (key: string): CombatRng => {
+    const seq = replayDiceByKey?.[key];
+    let cursor = 0;
+    return {
+      rollDie(sides: number, label?: string): number {
+        const s = Math.max(1, Math.floor(sides));
+        let val: number;
+        if (seq && cursor < seq.length) {
+          val = Math.max(1, Math.min(s, Math.floor(seq[cursor]!)));
+          cursor += 1;
+        } else {
+          val = rng.rollDie(s, label);
+        }
+        if (recordedDiceByKey) {
+          const bucket = recordedDiceByKey[key] ?? (recordedDiceByKey[key] = []);
+          bucket.push(val);
+        }
+        return val;
+      },
+    };
+  };
 
   const prefixLabel = (base: string): string => (options.hitPrefix ? `${options.hitPrefix}: ${base}` : base);
 
   let inferredPrimaryType = options.primaryDamageType;
 
-  for (const spec of instances) {
+  for (let instIdx = 0; instIdx < instances.length; instIdx += 1) {
+    const spec = instances[instIdx]!;
     if (spec.predicate && spec.predicate.length > 0 && options.rollContext) {
       if (!evaluatePredicate(spec.predicate, options.rollContext)) {
         continue;
@@ -600,6 +633,7 @@ function buildRolledPartsForHit(
       if (!isCritical || extraCritTimes <= 0) {
         continue;
       }
+      const burstRng = makeKeyedRng(`${instIdx}:crit-burst`);
       const repeatCount = spec.scaleWithCritMultiplier === false ? 1 : extraCritTimes;
       const rolls: number[] = [];
       let total = 0;
@@ -612,7 +646,7 @@ function buildRolledPartsForHit(
       } else {
         for (let r = 0; r < repeatCount; r += 1) {
           if (formulaStr) {
-            const evalRoll = rollDiceFormula(formulaStr, rng, `${baseLabel} (crit burst)`);
+            const evalRoll = rollDiceFormula(formulaStr, burstRng, `${baseLabel} (crit burst)`);
             rolls.push(...evalRoll.diceRolls);
             total += evalRoll.total;
             flatTotal += evalRoll.flatTotal;
@@ -666,7 +700,7 @@ function buildRolledPartsForHit(
     }
 
     // Roll base instance once.
-    const rollSingle = (rollLabel: string): {
+    const rollSingle = (rollLabel: string, instRng: CombatRng): {
       readonly amount: number;
       readonly rolls: readonly number[];
       readonly flat: number;
@@ -685,7 +719,7 @@ function buildRolledPartsForHit(
       let rolledDice = false;
 
       if (formulaStr) {
-        const evalRoll = rollDiceFormula(formulaStr, rng, rollLabel);
+        const evalRoll = rollDiceFormula(formulaStr, instRng, rollLabel);
         rolls.push(...evalRoll.diceRolls);
         total += evalRoll.total;
         flatTotal += evalRoll.flatTotal;
@@ -704,7 +738,7 @@ function buildRolledPartsForHit(
       };
     };
 
-    const baseRoll = rollSingle(baseLabel);
+    const baseRoll = rollSingle(baseLabel, makeKeyedRng(`${instIdx}:base`));
     rolledEntries.push({
       part: {
         amount: baseRoll.amount,
@@ -724,11 +758,12 @@ function buildRolledPartsForHit(
 
     // Roll extra crit damage ONLY for multiplied categories (NEVER precision or elemental!).
     if (isCritical && extraCritTimes > 0 && shouldMultiplyOnCrit(spec)) {
+      const critRng = makeKeyedRng(`${instIdx}:crit`);
       const critRolls: number[] = [];
       let critTotal = 0;
       let critFlat = 0;
       for (let i = 0; i < extraCritTimes; i += 1) {
-        const extra = rollSingle(`${baseLabel} (crit ${i + 1})`);
+        const extra = rollSingle(`${baseLabel} (crit ${i + 1})`, critRng);
         critTotal += extra.amount;
         critRolls.push(...extra.rolls);
         critFlat += extra.flat;
@@ -1047,6 +1082,8 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
     rollContext: input.rollContext,
     primaryDamageType: input.primaryDamageType,
     rng,
+    replayDiceByKey: input.replayDiceByKey,
+    recordedDiceByKey: input.recordedDiceByKey,
   });
 
   const attackPayload: IncomingDamageAttack = {
@@ -1199,6 +1236,8 @@ export function resolveClusteredDamagePipeline(
       rollContext: input.rollContext,
       primaryDamageType: input.primaryDamageType,
       rng: hit.rng ?? rng,
+      replayDiceByKey: hit.replayDiceByKey,
+      recordedDiceByKey: hit.recordedDiceByKey,
       hitPrefix: hit.hitLabel ?? `Hit ${i + 1}`,
     });
     shadowedModifiers.push(...hitShadowed);

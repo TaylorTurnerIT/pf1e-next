@@ -1658,6 +1658,7 @@ function synthesizeWeaponLikeStrike(params: {
     `item:subtype:${item.weaponSubtype}`,
     `weapon:subtype:${item.weaponSubtype}`,
   ];
+  if (item.id) strikeTags.push(`item:id:${item.id}`, `weapon:id:${item.id}`);
   if (isNatural) strikeTags.push("attack:natural");
   if (isUnarmed) strikeTags.push("attack:unarmed");
   for (const bt of item.baseTypes) {
@@ -2043,14 +2044,17 @@ function synthesizeWeaponLikeStrike(params: {
           list.splice(idx, 1);
         }
       }
+      const appliedPool = Math.max(0, stackedWeaponEnh - item.enh);
       list.push({
         target,
         value: stackedWeaponEnh,
         bonusType: "enhancement",
         sourceTag: ownEnhTag,
         sourceLabel: item.enh > 0
-          ? `Enhancement (+${item.enh}) + Arcane Pool (+${arcanePoolBonus})`
-          : `Arcane Pool (+${arcanePoolBonus})`,
+          ? (appliedPool < arcanePoolBonus
+              ? `Enhancement (+${item.enh}) + Arcane Pool (+${appliedPool}, capped at +${stackedWeaponEnh})`
+              : `Enhancement (+${item.enh}) + Arcane Pool (+${arcanePoolBonus})`)
+          : `Arcane Pool (+${stackedWeaponEnh})`,
       });
     };
     replaceWithStackedEnh(attackEntries, atkLedgerTarget);

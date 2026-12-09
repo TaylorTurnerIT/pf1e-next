@@ -756,15 +756,18 @@ export async function applyToAllTargets(
       let status: "created" | "updated";
 
       if (existing && typeof existing.update === "function") {
-        const updateData: Record<string, unknown> = {
-          system: {
-            active,
-            ...(resolvedLevel !== undefined ? { level: resolvedLevel } : {}),
-            ...(effectPayload.durationSeconds !== undefined
-              ? { duration: { seconds: effectPayload.durationSeconds } }
-              : {}),
-          },
+        const updateSystem: Record<string, unknown> = {
+          active,
+          ...(resolvedLevel !== undefined ? { level: resolvedLevel } : {}),
+          ...(Array.isArray(baseSystem.conditions) ? { conditions: [...(baseSystem.conditions as unknown[])] } : {}),
+          ...(baseSystem.duration && typeof baseSystem.duration === "object"
+            ? { duration: cloneRecord(baseSystem.duration as Record<string, unknown>) }
+            : {}),
+          ...(effectPayload.durationSeconds !== undefined
+            ? { duration: { seconds: effectPayload.durationSeconds } }
+            : {}),
         };
+        const updateData: Record<string, unknown> = { system: updateSystem };
         await existing.update(updateData);
         status = "updated";
       } else {

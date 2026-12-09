@@ -11,6 +11,7 @@ import {
   extractChatActionPayload,
   handlePF1NextChatAction,
   hydrateAttackCardForViewer,
+  pruneUnauthorizedChatButtons,
   registerPF1NextRuntime,
   type FoundryRuntimeAdapter,
 } from "../../module/ux-next/foundry-bindings";
@@ -2796,7 +2797,365 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       system: { traits: {} },
     });
     expect(defs.dr).toEqual([
-      expect.objectContaining({ value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 100 }),
+      expect.objectContaining({ value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 100, poolRemaining: 100 }),
     ]);
+  });
+
+  it("blocks Apply clicks and disables buttons while ammoCommitPending is true and renders a cancelled banner on ammoCommitFailed", async () => {
+    const warnSpy = vi.fn();
+    const applyDamage = vi.fn(async () => true);
+    const hooks: Record<string, (...args: unknown[]) => void> = {};
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: { on: (name, cb) => { hooks[name] = cb; return 1; } },
+      game: {
+        user: {
+          id: "gm-1",
+          isGM: true,
+          targets: new Set([{ actor: { id: "a", name: "Goblin", isOwner: true, applyDamage } }]),
+        },
+      } as unknown as FoundryRuntimeAdapter["game"],
+      ui: { notifications: { info: vi.fn(), warn: warnSpy } },
+    };
+    registerPF1NextRuntime(runtime);
+
+    // 1. ammoCommitPending disables button for GM and blocks click handler before debit resolves
+    const pendingBtn = {
+      dataset: { action: "applyDamageNext", value: "9", ratio: "1" },
+      disabled: false,
+      setAttribute: vi.fn(),
+      closest: () => pendingBtn,
+    };
+    const clickListeners: Array<(ev: unknown) => void> = [];
+    const pendingHtml = {
+      addEventListener: (ev: string, fn: (e: unknown) => void) => {
+        if (ev === "click") clickListeners.push(fn);
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [pendingBtn],
+    };
+    hooks.renderChatMessageHTML!(
+      { id: "msg-pend-r15", flags: { "pf1-next": { type: "strike-attack", ammoCommitPending: true } } },
+      pendingHtml,
+    );
+    expect(pendingBtn.disabled).toBe(true);
+    // Even if clicked before disabled attribute took effect, click handler refuses
+    pendingBtn.disabled = false;
+    clickListeners[0]!({ target: pendingBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(applyDamage).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("still completing"));
+
+    // 2. ammoCommitFailed disables Apply buttons AND injects a cancelled warning banner on the card
+    const failedBtn = { dataset: { action: "applyDamageNext" }, disabled: false, setAttribute: vi.fn() };
+    const insertedHtml: string[] = [];
+    const failedCount = pruneUnauthorizedChatButtons(
+      {
+        querySelector: () => ({
+          querySelector: () => null,
+          insertAdjacentHTML: (_pos: string, html: string) => insertedHtml.push(html),
+        }),
+        querySelectorAll: () => [failedBtn],
+      },
+      { id: "msg-fail-r15", flags: { "pf1-next": { type: "strike-attack", ammoCommitFailed: true } } },
+      runtime,
+    );
+    expect(failedCount).toBe(1);
+    expect(failedBtn.disabled).toBe(true);
+    expect(insertedHtml[0]).toContain("Cancelled: ammunition debit failed");
+  });
+
+  it("uses deterministic fallback RNG on late GM replay when a miss flips to hit and records untargetedCritDamageDice", async () => {
+    // 1. Untargeted critical threat records untargetedCritDamageDice so replay reproduces exact crit damage
+    const untargeted = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      critThreatMin: 19,
+      critMultiplier: 2,
+      damageInstances: [{ formula: "1d8", flatBonus: 4, damageType: "slashing", category: "weapon-base" }],
+      target: null,
+      rng: createSequenceRng([20, 14, 6, 3, 7]),
+    });
+    expect(untargeted.attacks[0]?.untargetedCritDamage).toBeTruthy();
+    const origCritDmg = untargeted.attacks[0]!.untargetedCritDamage!.finalHpDamage;
+    expect(untargeted.recordedAttacks?.[0]?.untargetedCritDamageDice?.length).toBeGreaterThan(0);
+
+    for (let run = 0; run < 5; run += 1) {
+      const replayedUntargeted = resolveAction({
+        actionName: "Longsword",
+        attackerName: "Valeros",
+        attackKind: "melee",
+        baseAttackBonus: 6,
+        critThreatMin: 19,
+        critMultiplier: 2,
+        damageInstances: [{ formula: "1d8", flatBonus: 4, damageType: "slashing", category: "weapon-base" }],
+        target: null,
+        recordedAttacks: untargeted.recordedAttacks,
+        rng: createSequenceRng([], (s) => Math.max(1, Math.ceil(s / 2))),
+      });
+      expect(replayedUntargeted.attacks[0]!.untargetedCritDamage!.finalHpDamage).toBe(origCritDmg);
+    }
+
+    // 2. Late GM render replay where AC dropped (miss -> hit, unrecorded damage die) is 100% deterministic (never Math.random!)
+    const goblinToken = {
+      id: "tok-det-r15",
+      name: "Goblin",
+      document: { id: "tok-det-r15", uuid: "Scene.s1.Token.tok-det-r15" },
+      actor: {
+        id: "act-det-r15",
+        name: "Goblin",
+        system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: {} },
+        items: [],
+      },
+    };
+    const totals = new Set<number>();
+    for (let run = 0; run < 10; run += 1) {
+      clearGmSnapshotCache();
+      let rendered = "";
+      const gmRuntime: FoundryRuntimeAdapter = {
+        systemId: "pf1-next",
+        game: { user: { id: "gm-1", isGM: true }, messages: [] },
+        fromUuidSync: (u) => (u === "Scene.s1.Token.tok-det-r15" ? goblinToken : null),
+        foundry: { applications: { handlebars: { renderTemplate: async (_t, d) => JSON.stringify(d) } } },
+      };
+      await hydrateAttackCardForViewer(
+        {
+          id: `msg-det-${run}`,
+          flags: {
+            "pf1-next": {
+              type: "strike-attack",
+              gmPrivacyMode: true,
+              targetTokenUuid: "Scene.s1.Token.tok-det-r15",
+              gmReplay: {
+                actionInput: {
+                  actionName: "Longsword",
+                  attackerName: "Valeros",
+                  attackKind: "melee",
+                  baseAttackBonus: 6,
+                  damageInstances: [{ formula: "1d8", flatBonus: 2, damageType: "slashing", category: "weapon-base" }],
+                },
+                recordedAttacks: [{ d20: 10 }],
+                hadTarget: true,
+              },
+            },
+          },
+        },
+        { querySelector: () => ({ set outerHTML(v: string) { rendered = v; } }), querySelectorAll: () => [] },
+        gmRuntime,
+      );
+      const parsed = JSON.parse(rendered) as { attacks?: Array<{ finalDamage?: number }> };
+      totals.add(parsed.attacks?.[0]?.finalDamage ?? -1);
+    }
+    // Every single replay produces the exact deterministic ceil(8/2)+2 = 6 total!
+    expect([...totals]).toEqual([6]);
+  });
+
+  it("preserves per-instance damage dice (damageDiceByKey) when a confirmed crit flips to a normal hit on replay", () => {
+    // Flaming Longsword: d20=20 (threat), confirm=14 (hits AC 15), base 1d8=5, crit 1d8=7, fire 1d6=3
+    const instances = [
+      { formula: "1d8", damageType: "slashing", category: "weapon-base" as const },
+      { formula: "1d6", damageType: "fire", category: "elemental" as const },
+    ];
+    const orig = resolveAction({
+      actionName: "Flaming Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      critThreatMin: 19,
+      critMultiplier: 2,
+      damageInstances: instances,
+      target: { tokenId: "tok-g", name: "Goblin", ac: 15, touchAc: 10, flatFootedAc: 12 },
+      rng: createSequenceRng([20, 14, 5, 7, 3]),
+    });
+    expect(orig.attacks[0]?.hitStatus).toBe("critical-hit");
+    expect(orig.recordedAttacks?.[0]?.damageDiceByKey).toEqual({ "0:base": [5], "0:crit": [7], "1:base": [3] });
+
+    // AC rises to 25 -> nat 20 still hits, confirm 14+6=20 misses AC 25 -> normal hit!
+    // Base slashing MUST stay 5 AND fire MUST stay 3 (NOT 7 from the skipped crit die!).
+    const replayed = resolveAction({
+      actionName: "Flaming Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      critThreatMin: 19,
+      critMultiplier: 2,
+      damageInstances: instances,
+      target: { tokenId: "tok-g", name: "Goblin", ac: 25, touchAc: 10, flatFootedAc: 12 },
+      recordedAttacks: orig.recordedAttacks,
+      rng: createSequenceRng([], (s) => Math.max(1, Math.ceil(s / 2))),
+    });
+    expect(replayed.attacks[0]?.hitStatus).toBe("hit");
+    const lines = replayed.attacks[0]?.damage?.auditLines ?? [];
+    expect(lines.find((l) => l.damageType === "slashing")?.finalAmount).toBe(5);
+    expect(lines.find((l) => l.damageType === "fire")?.finalAmount).toBe(3);
+  });
+
+  it("enforces finite DR pools across multi-attack volleys and multi-group Apply with exact engine-to-Apply parity", () => {
+    // Target has DR 10/adamantine with a remaining pool of 2 (e.g., nearly exhausted Stoneskin)
+    const token = {
+      id: "tok-stone-r15",
+      name: "Stoneskin Guard",
+      document: { id: "tok-stone-r15", uuid: "Scene.s1.Token.tok-stone-r15" },
+      actor: {
+        id: "act-stone-r15",
+        name: "Stoneskin Guard",
+        pf1eNext: {
+          stage4: {
+            derived: {
+              defenses: {
+                dr: [{ id: "stoneskin", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 2 }],
+              },
+            },
+          },
+        },
+        system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: {} },
+        items: [],
+      },
+    };
+    const targetProfile = buildTargetCombatProfileFromToken(token);
+    const engineRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      fullAttack: true,
+      attacks: [
+        { label: "1st", iterativePenalty: 0 },
+        { label: "2nd", iterativePenalty: -5 },
+      ],
+      damageInstances: [{ fixedAmount: 15, damageType: "slashing", category: "weapon-base" }],
+      target: targetProfile,
+      rng: createSequenceRng([15, 15]),
+    });
+    // Hit 1 absorbs 2 (deals 13); Hit 2 has 0 pool left (deals 15) -> total 28!
+    expect(engineRes.attacks[0]?.finalHpDamage).toBe(13);
+    expect(engineRes.attacks[1]?.finalHpDamage).toBe(15);
+    expect(engineRes.totalFinalHpDamage).toBe(28);
+
+    // Apply path with 2 hitGroups of 15 MUST match exact 28 and report remainingAfter: 0!
+    const defs = extractActorDefenses(token.actor);
+    const applyRes = resolveIncomingDamage(
+      {
+        dr: defs.dr.map((d) => ({
+          id: d.id,
+          value: d.value,
+          bypassLogic: d.bypassLogic,
+          bypassTraits: [...d.bypassTraits],
+          poolMax: d.poolMax ?? null,
+          poolRemaining: d.poolRemaining ?? null,
+          sourceLabel: d.sourceLabel ?? "DR",
+        })),
+        energyResistance: new Map(),
+        hardness: 0,
+        damageImmunities: new Set(),
+        conditionImmunities: new Set(),
+        vulnerabilities: new Set(),
+      },
+      [
+        { amount: 15, damageType: "slashing", hitGroup: 0 },
+        { amount: 15, damageType: "slashing", hitGroup: 1 },
+      ],
+    );
+    expect(applyRes.totalDamage).toBe(28);
+    expect(applyRes.instances[0]?.finalAmount).toBe(13);
+    expect(applyRes.instances[1]?.finalAmount).toBe(15);
+    expect(applyRes.drPoolUpdates?.[0]?.remainingAfter).toBe(0);
+  });
+
+  it("rejects late cacheGmAttackSnapshot after deleteChatMessage marks a parent deleted and protects live-gm precedence", async () => {
+    clearGmSnapshotCache();
+    const createSpy = vi.fn(async (d: Record<string, unknown>) => ({ id: "snap-should-not-exist", ...d }));
+    const hooks: Record<string, (...args: unknown[]) => void> = {};
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: { on: (name, cb) => { hooks[name] = cb; return 1; } },
+      game: {
+        user: { id: "gm-1", isGM: true },
+        users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
+        messages: [],
+      },
+      ChatMessage: { create: createSpy, getWhisperRecipients: () => [{ id: "gm-1" }] },
+    };
+    registerPF1NextRuntime(gmRuntime);
+
+    // Delete parent BEFORE live snapshot publication runs
+    hooks.deleteChatMessage!({ id: "msg-del-first-r15", flags: { "pf1-next": { type: "strike-attack" } } });
+
+    const res = resolveAction({
+      actionName: "Longsword",
+      attackerName: "GM",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 8, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-g", name: "Goblin", ac: 12, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([12]),
+    });
+    cacheGmAttackSnapshot("msg-del-first-r15", res, [], gmRuntime);
+    await new Promise((r) => setTimeout(r, 15));
+
+    expect(createSpy).not.toHaveBeenCalled();
+  });
+
+  it("writes native BuffModel conditions and refreshes duration on both creation and re-application of fallback condition buffs", async () => {
+    const infoSpy = vi.fn();
+    const existingBuffUpdates: Array<Record<string, unknown>> = [];
+    const createdBuffs: Array<Record<string, unknown>> = [];
+    const actorItems: Array<Record<string, unknown>> = [];
+    const fallbackActor: Record<string, unknown> = {
+      id: "act-fb-upd-r15",
+      name: "Guard",
+      isOwner: true,
+      items: actorItems,
+      createEmbeddedDocuments: vi.fn(async (_t: string, docs: Array<Record<string, unknown>>) => {
+        for (const d of docs) {
+          const rec = {
+            id: `buff-${actorItems.length + 1}`,
+            ...d,
+            update: vi.fn(async (patch: Record<string, unknown>) => {
+              existingBuffUpdates.push(patch);
+            }),
+          };
+          createdBuffs.push(rec);
+          actorItems.push(rec);
+        }
+        return createdBuffs;
+      }),
+    };
+    const runtime = {
+      CONFIG: { time: { roundTime: 6 } },
+      game: {
+        time: { worldTime: 120 },
+        user: { isGM: true, targets: new Set([{ actor: fallbackActor }]) },
+      },
+      ui: { notifications: { info: infoSpy, warn: vi.fn() } },
+    };
+
+    // 1. Creation writes native `conditions: ["shaken"]` and `duration: { value: "2", units: "round", start: 120 }`
+    await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
+      runtime as never,
+    );
+    expect(createdBuffs).toHaveLength(1);
+    expect((createdBuffs[0] as { system?: Record<string, unknown> }).system).toMatchObject({
+      active: true,
+      conditions: ["shaken"],
+      duration: { value: "2", units: "round", start: 120 },
+    });
+
+    // 2. Re-application updates existing buff with BOTH conditions and refreshed 3-round duration!
+    (runtime.game.time as { worldTime: number }).worldTime = 132;
+    await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "3 rounds" },
+      runtime as never,
+    );
+    expect(existingBuffUpdates).toHaveLength(1);
+    expect((existingBuffUpdates[0] as { system?: Record<string, unknown> }).system).toMatchObject({
+      active: true,
+      conditions: ["shaken"],
+      duration: { value: "3", units: "round", start: 132 },
+    });
   });
 });

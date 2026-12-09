@@ -2435,4 +2435,177 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       console.error = origErr;
     }
   });
+
+  it("blocks casting when a selected metamagic rod was removed from inventory after drawer open", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    try {
+      const useSpy = vi.fn(async () => ({ ok: true }));
+      const spell: any = { id: "sp-rod-del", name: "Fireball", type: "spell", system: { level: 3, preparation: { value: 1, max: 1 } }, getFlag: () => undefined, setFlag: vi.fn(), use: useSpy };
+      const empRod: any = { id: "rod-del-r15", name: "Lesser Empower Metamagic Rod", type: "equipment", system: { uses: { value: 3, max: 3 } }, update: vi.fn() };
+      const items: any[] = [spell, empRod];
+      const actor: any = {
+        id: "act-rod-del",
+        isOwner: true,
+        system: { abilities: { int: { total: 18 } } },
+        items: Object.assign(items, { get: (id: string) => items.find((x) => x.id === id) }),
+      };
+
+      const app: any = new AltMetamagicAppPF(actor, spell);
+      app.render = vi.fn();
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.applyMetamagicRod.call(app, {}, makeFakeElement({ dataset: { rodId: "rod-del-r15" } }));
+
+      // Rod is removed from inventory while drawer is open
+      items.splice(items.indexOf(empRod), 1);
+      const ctx = await app._prepareContext();
+      expect(ctx.canCastNow).toBe(false);
+      expect(ctx.castNowBlockedReason).toContain("no longer in inventory");
+
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.castMetamagicNow.call(app);
+      expect(useSpy).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("no longer in inventory"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
+
+  it("re-resolves replaced spellbook slot tables at Recall and render time without wasting Runestone charges", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    try {
+      const runeUpdate = vi.fn();
+      const profileDoc: any = {
+        id: "prof-rep-r15",
+        type: "spellcasting",
+        system: { identifier: "primary", spontaneous: true, ability: "cha", levels: { 3: { value: 1, max: 2 } } },
+        update: vi.fn(),
+      };
+      const spell: any = { id: "sp-rep-r15", name: "Fireball", type: "spell", system: { level: 3, profile: "primary" }, getFlag: () => undefined };
+      const runestone: any = { id: "rune-rep-r15", name: "Runestone of Power (3rd)", type: "equipment", system: { uses: { value: 1, max: 1 } }, update: runeUpdate };
+      const items: any[] = [profileDoc, spell, runestone];
+      const actor: any = {
+        id: "act-rep-r15",
+        isOwner: true,
+        system: { abilities: { cha: { total: 18 } } },
+        items: Object.assign(items, { get: (id: string) => items.find((x) => x.id === id) }),
+      };
+
+      const app: any = new AltMetamagicAppPF(actor, spell);
+      app.render = vi.fn();
+
+      // Replace the entire `system.levels` object with a fresh full slot table (simulating Foundry rest update!)
+      profileDoc.system.levels = { 3: { value: 2, max: 2 } };
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(app, {}, makeFakeElement({ dataset: { itemId: "rune-rep-r15" } }));
+      expect(runeUpdate).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("already full"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
+
+  it("exempts at-will spells from zero-preparation Cast Now blocks and reports Spell Points and Save manual effects honestly", async () => {
+    const infoSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: vi.fn() } };
+    try {
+      // 1. At-will spell with preparation.value === 0 keeps Cast Now enabled
+      const atWillUse = vi.fn(async () => ({ ok: true }));
+      const atWillSpell: any = {
+        id: "sp-aw-r15",
+        name: "Detect Magic",
+        type: "spell",
+        system: { level: 1, atWill: true, preparation: { value: 0, max: 0 } },
+        getFlag: () => undefined,
+        setFlag: vi.fn(async () => undefined),
+        use: atWillUse,
+      };
+      const extRod: any = { id: "rod-ext-aw", name: "Lesser Extend Metamagic Rod", type: "equipment", system: { uses: { value: 3, max: 3 } }, update: vi.fn() };
+      const awItems: any[] = [atWillSpell, extRod];
+      const awActor: any = {
+        id: "act-aw-r15",
+        isOwner: true,
+        system: { abilities: { int: { total: 18 } } },
+        items: Object.assign(awItems, { get: (id: string) => awItems.find((x) => x.id === id) }),
+      };
+      const awApp: any = new AltMetamagicAppPF(awActor, atWillSpell);
+      awApp.render = vi.fn();
+      awApp.close = vi.fn(async () => undefined);
+      const awCtx = await awApp._prepareContext();
+      expect(awCtx.canCastNow).toBe(true);
+      expect(awCtx.castNowBlockedReason).toBeNull();
+
+      // Save Prepared Plan with Extend Rod includes manual-effect disclosure
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.applyMetamagicRod.call(awApp, {}, makeFakeElement({ dataset: { rodId: "rod-ext-aw" } }));
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(awApp);
+      expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining("apply Extend effect manually"));
+
+      // 2. Spell Points caster reports "spell points spent" instead of slot copy
+      infoSpy.mockClear();
+      const spProfile: any = {
+        id: "prof-sp-r15",
+        type: "spellcasting",
+        system: { identifier: "primary", spontaneous: true, ability: "cha", spellPoints: { enabled: true, value: 20, max: 20 }, levels: { 3: { value: 0, max: 3 }, 5: { value: 0, max: 2 } } },
+      };
+      const spSpell: any = { id: "sp-sp-r15", name: "Fireball", type: "spell", system: { level: 3, profile: "primary" }, getFlag: () => undefined, setFlag: vi.fn(), use: vi.fn(async () => ({ ok: true })) };
+      const empFeat: any = { id: "f-emp-sp", name: "Empower Spell", type: "feat", system: {} };
+      const spItems: any[] = [spProfile, spSpell, empFeat];
+      const spActor: any = {
+        id: "act-sp-r15",
+        isOwner: true,
+        system: { abilities: { cha: { total: 18 } } },
+        items: Object.assign(spItems, { get: (id: string) => spItems.find((x) => x.id === id) }),
+      };
+      const spApp: any = new AltMetamagicAppPF(spActor, spSpell);
+      spApp.render = vi.fn();
+      spApp.close = vi.fn(async () => undefined);
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(spApp, {}, makeFakeElement({ dataset: { metamagic: "empower" } }));
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(spApp);
+      expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining("spell points spent"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
+
+  it("preserves a disabled Cast Now button in finally when Save Prepared Plan rejects", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    console.error = vi.fn();
+    try {
+      const spell: any = {
+        id: "sp-save-err",
+        name: "Fireball",
+        type: "spell",
+        system: { level: 3, preparation: { value: 0, max: 1 } },
+        getFlag: () => undefined,
+        setFlag: vi.fn(async () => {
+          throw new Error("Flag DB rejected");
+        }),
+        use: vi.fn(),
+      };
+      const items: any[] = [spell];
+      const actor: any = {
+        id: "act-save-err",
+        isOwner: true,
+        system: { abilities: { int: { total: 18 } } },
+        items: Object.assign(items, { get: (id: string) => items.find((x) => x.id === id) }),
+      };
+
+      const app: any = new AltMetamagicAppPF(actor, spell);
+      const castBtn = { disabled: true };
+      const saveBtn = { disabled: false };
+      app.element = { querySelectorAll: () => [castBtn, saveBtn] };
+
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
+      expect(castBtn.disabled).toBe(true);
+      expect(saveBtn.disabled).toBe(false);
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("Flag DB rejected"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      console.error = origErr;
+    }
+  });
 });

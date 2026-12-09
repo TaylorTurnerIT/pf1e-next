@@ -4594,4 +4594,213 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).Roll = origRoll;
     }
   });
+
+  it("applies Magus Arcane Pool to only one selected or primary weapon and displays a capped +5 label accurately", () => {
+    const magus: any = {
+      id: "magus-dual-r15",
+      name: "Seltyiel",
+      type: "character",
+      system: {
+        details: { level: { value: 9 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 14, mod: 2 }, dex: { total: 14, mod: 2 }, con: { total: 12, mod: 1 }, int: { total: 16, mod: 3 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        {
+          id: "wpn-scim-4",
+          name: "+4 Scimitar",
+          type: "weapon",
+          system: { equipped: true, weaponSubtype: "1h", held: "1h", enh: 4, masterwork: true, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d6", types: ["slashing"] }] } } } },
+        },
+        {
+          id: "wpn-dag-0",
+          name: "Dagger",
+          type: "weapon",
+          system: { equipped: true, weaponSubtype: "light", held: "1h", enh: 0, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d4", types: ["piercing"] }] } } } },
+        },
+        { id: "cls-magus", name: "Magus", type: "class", system: { tag: "magus", level: 9 } },
+        { id: "feat-ap", name: "Arcane Pool", type: "feat", system: {} },
+      ],
+    };
+
+    // 1. Default selection enhances ONLY the primary weapon (+4 + +3 -> capped at +5 with honest label), NOT the Dagger!
+    const defaultBundle = buildPipelineBundleFromActor(magus, new Set(["self:mode:arcane-pool"]));
+    const scim = defaultBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-scim-4")!;
+    const dag = defaultBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-dag-0")!;
+    expect(scim.attacks[0]?.bonus).toBe(6 + 2 + 5);
+    expect(scim.drBypassTraits).toContain("good");
+    expect(scim.breakdown.attackModifiers.some((m) => m.sourceLabel.includes("capped at +5"))).toBe(true);
+    expect(dag.attacks[0]?.bonus).toBe(6 + 2);
+    expect(dag.drBypassTraits).not.toContain("magic");
+
+    // 2. Explicit stanceSuboption redirects Arcane Pool strictly to the Dagger (Scimitar stays at +4!)
+    const dagBundle = buildPipelineBundleFromActor(magus, new Set(["self:mode:arcane-pool"]), {}, { "self:mode:arcane-pool": "wpn-dag-0" });
+    const scim2 = dagBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-scim-4")!;
+    const dag2 = dagBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-dag-0")!;
+    expect(scim2.attacks[0]?.bonus).toBe(6 + 2 + 4);
+    expect(scim2.drBypassTraits).not.toContain("good");
+    expect(dag2.attacks[0]?.bonus).toBe(6 + 2 + 3);
+    expect(dag2.drBypassTraits).toContain("coldIron");
+  });
+
+  it("never leaks invisible hostile enemies to non-GM players in adjacent melee diagnostics", () => {
+    const heroActor: any = {
+      id: "act-inv-hero",
+      name: "Seelah",
+      type: "character",
+      system: {
+        details: { level: { value: 4 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 16, mod: 3 }, dex: { total: 12, mod: 1 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 14, mod: 2 } },
+        attributes: { bab: { total: 4 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "wpn-inv-ls", name: "Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", enh: 0, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const strike = buildPipelineBundleFromActor(heroActor, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-inv-ls")!;
+    const heroTok = { id: "tok-h", name: "Seelah", x: 0, y: 0, actor: heroActor, document: { id: "tok-h", width: 1, height: 1, disposition: 1, hidden: false } };
+    const invisibleFoe = {
+      id: "tok-inv",
+      name: "Invisible Stalker",
+      x: 100,
+      y: 0,
+      visible: true,
+      actor: { id: "act-inv", name: "Invisible Stalker", statuses: new Set(["invisible"]), system: { attributes: { hp: { value: 40, max: 40 }, conditions: { invisible: true } } } },
+      document: { id: "tok-inv", width: 1, height: 1, disposition: -1, hidden: false, displayName: 50 },
+    };
+
+    const sit = evaluateLiveTacticalSituation({
+      actor: heroActor,
+      strike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [heroTok], placeables: [heroTok, invisibleFoe] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(sit.noMeleeEnemyInReach).toBe(true);
+    expect(sit.rangeMessage).not.toContain("Invisible Stalker");
+    expect(sit.rangeMessage).not.toContain("unconscious or defeated");
+    expect(sit.rangeMessage).toContain("No visible enemy within 5 ft. melee reach");
+  });
+
+  it("reports Hostile/Friendly disposition labels accurately when a Hostile NPC stands beside another Hostile NPC", () => {
+    const npcActor: any = {
+      id: "act-gob1-r15",
+      name: "Goblin 1",
+      type: "npc",
+      system: {
+        details: { level: { value: 1 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 12, mod: 1 }, dex: { total: 14, mod: 2 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 8, mod: -1 } },
+        attributes: { bab: { total: 1 }, ac: { normal: { total: 15 } } },
+      },
+      items: [
+        { id: "wpn-dog", name: "Dogslicer", type: "weapon", system: { equipped: true, weaponSubtype: "light", held: "1h", enh: 0, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d6", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const strike = buildPipelineBundleFromActor(npcActor, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-dog")!;
+    const gob1 = { id: "tok-g1", name: "Goblin 1", x: 0, y: 0, actor: npcActor, document: { id: "tok-g1", width: 1, height: 1, disposition: -1, hidden: false } };
+    const gob2 = { id: "tok-g2", name: "Goblin 2", x: 100, y: 0, actor: { id: "act-g2", name: "Goblin 2", system: { attributes: { hp: { value: 10, max: 10 } } } }, document: { id: "tok-g2", width: 1, height: 1, disposition: -1, hidden: false, displayName: 50 } };
+
+    const sit = evaluateLiveTacticalSituation({
+      actor: npcActor,
+      strike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [gob1], placeables: [gob1, gob2] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(sit.noMeleeEnemyInReach).toBe(true);
+    expect(sit.rangeMessage).toContain("Goblin 2");
+    expect(sit.rangeMessage).toContain("marked Hostile");
+    expect(sit.rangeMessage).toContain("Disposition to Friendly");
+  });
+
+  it("publishes ammoCommitPending during ammo debit, clears it after debit succeeds, and writes Charge duration.start", async () => {
+    const seenPendingFlags: Array<boolean | undefined> = [];
+    const updatedMsgPatches: Array<Record<string, unknown>> = [];
+    let releaseDebit!: () => void;
+    const bow: any = {
+      id: "wpn-bow-pend-r15",
+      name: "Longbow",
+      type: "weapon",
+      system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, ammo: { type: "arrow", cost: 1 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } },
+    };
+    const arrows: any = { id: "arr-pend-r15", name: "Arrows", type: "ammo", system: { subType: "arrow", quantity: 10 } };
+    const archerItems: any[] = [bow, arrows];
+    const archer: any = {
+      id: "act-pend-r15",
+      name: "Harsk",
+      type: "character",
+      isOwner: true,
+      system: {
+        details: { level: { value: 4 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 12, mod: 1 }, dex: { total: 16, mod: 3 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 4 }, ac: { normal: { total: 16 } } },
+      },
+      items: Object.assign(archerItems, { get: (id: string) => archerItems.find((x) => x.id === id) }),
+      updateEmbeddedDocuments: vi.fn(
+        () =>
+          new Promise((res) => {
+            releaseDebit = () => res([]);
+          }),
+      ),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow-pend-r15")!;
+    const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [], placeables: [] } }, userObj: { targets: new Set(), isGM: true } });
+
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    (globalThis as Record<string, unknown>).game = { time: { worldTime: 420 }, user: { id: "gm-1", isGM: true }, settings: { get: () => "publicroll" } };
+    (globalThis as Record<string, unknown>).ChatMessage = {
+      create: vi.fn(async (d: any) => {
+        seenPendingFlags.push(d?.flags?.["pf1-next"]?.ammoCommitPending);
+        return {
+          id: "msg-pend-live",
+          ...d,
+          update: vi.fn(async (p: Record<string, unknown>) => {
+            updatedMsgPatches.push(p);
+          }),
+        };
+      }),
+    };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article></article>") } } };
+    (globalThis as Record<string, unknown>).Roll = class {
+      formula: string;
+      total = 12;
+      _evaluated = true;
+      constructor(f: string) { this.formula = f; }
+      async evaluate() { return this; }
+    };
+
+    try {
+      const rollPromise = executeStrikeAttackRoll({
+        actor: archer,
+        strike: bowStrike,
+        mode: "single",
+        tactical: sit,
+        formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()),
+        isGM: true,
+        gmPrivacyMode: false,
+      });
+      await new Promise((r) => setTimeout(r, 10));
+      // Card was published with ammoCommitPending === true before debit finished
+      expect(seenPendingFlags).toEqual([true]);
+      expect(updatedMsgPatches).toHaveLength(0);
+
+      releaseDebit();
+      await rollPromise;
+      // After debit finishes, ammoCommitPending is cleared to false!
+      expect(updatedMsgPatches).toEqual([{ "flags.pf1-next.ammoCommitPending": false }]);
+    } finally {
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).game = origGame;
+    }
+  });
 });

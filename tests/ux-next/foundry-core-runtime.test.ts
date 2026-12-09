@@ -94,6 +94,8 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
     prototype: {
       getConditionImmunities: (this: any) => Set<string>;
       setConditions: (this: any, conditions?: Record<string, unknown>, context?: Record<string, unknown>) => Promise<Record<string, unknown>>;
+      resolveDamageDefenses: (this: any, instances?: unknown[]) => Record<string, any>;
+      applyDamage: (this: any, value?: number, options?: Record<string, unknown>) => Promise<unknown>;
     };
   };
   let SpellModel: {
@@ -514,5 +516,77 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
     expect(recordedDamageRolls[0]?.evaluateOpts).toEqual({});
     expect(recordedDamageRolls[1]?.formula).toBe("1d6");
     expect(recordedDamageRolls[1]?.evaluateOpts).toEqual({});
+  });
+
+  it("persists finite DR pool depletion via ActorPF#applyDamage across sequential hits including 0-net-damage full absorption", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => undefined);
+    const origGet = (globalThis as unknown as { game: { settings: { get: (...args: any[]) => any } } }).game.settings.get;
+    (globalThis as unknown as { game: { settings: { get: (...args: any[]) => any } } }).game.settings.get = vi.fn((_s: string, key: string) => {
+      if (key === "healthConfig") return { getActorConfig: () => ({ rules: { useWoundsAndVigor: false } }) };
+      return false;
+    });
+
+    const updates: Array<Record<string, any>> = [];
+    const actor: Record<string, any> = {
+      name: "Stoneskin Knight",
+      uuid: "Actor.stone-1",
+      isOwner: true,
+      flags: {},
+      getFlag(scope: string, key: string) {
+        return this.flags?.[scope]?.[key];
+      },
+      pf1eNext: {
+        stage4: {
+          derived: {
+            defenses: {
+              dr: [{ id: "stoneskin", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 12 }],
+            },
+          },
+        },
+      },
+      system: {
+        traits: {},
+        attributes: { hp: { value: 50, max: 50, temp: 0, nonlethal: 0 } },
+      },
+      resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+      update: vi.fn(async (patch: Record<string, any>) => {
+        updates.push(patch);
+        if (patch["system.attributes.hp.value"] !== undefined) {
+          actor.system.attributes.hp.value = patch["system.attributes.hp.value"];
+        }
+        if (patch["flags.pf1-next.drPoolRemaining"] !== undefined) {
+          actor.flags["pf1-next"] = { drPoolRemaining: patch["flags.pf1-next.drPoolRemaining"] };
+        }
+        return actor;
+      }),
+    };
+
+    try {
+      // Hit 1: 10 slashing -> fully absorbed (0 HP damage), pool drops 12 -> 2 and persists!
+      const res1 = await ActorPF.prototype.applyDamage.call(actor, 10, {
+        damageInstances: [{ amount: 10, damageType: "slashing" }],
+      });
+      expect(res1).toBe(false);
+      expect(actor.system.attributes.hp.value).toBe(50);
+      expect(actor.flags["pf1-next"].drPoolRemaining).toEqual({ stoneskin: 2 });
+
+      // Hit 2: 15 slashing -> only remaining pool 2 absorbs (13 HP damage), pool drops 2 -> 0 atomically with HP!
+      await ActorPF.prototype.applyDamage.call(actor, 15, {
+        damageInstances: [{ amount: 15, damageType: "slashing" }],
+      });
+      expect(actor.system.attributes.hp.value).toBe(37);
+      expect(actor.flags["pf1-next"].drPoolRemaining).toEqual({ stoneskin: 0 });
+
+      // Hit 3: 15 slashing -> 0 pool left -> full 15 HP damage!
+      await ActorPF.prototype.applyDamage.call(actor, 15, {
+        damageInstances: [{ amount: 15, damageType: "slashing" }],
+      });
+      expect(actor.system.attributes.hp.value).toBe(22);
+    } finally {
+      (globalThis as unknown as { game: { settings: { get: (...args: any[]) => any } } }).game.settings.get = origGet;
+      warnSpy.mockRestore();
+      debugSpy.mockRestore();
+    }
   });
 });

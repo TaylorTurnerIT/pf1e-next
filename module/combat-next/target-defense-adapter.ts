@@ -204,6 +204,14 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   const nextDefenses = rec.pf1eNext?.stage4?.derived?.defenses;
   const traits = rec.system?.traits ?? {};
   const conds = rec.system?.attributes?.conditions ?? {};
+  const actorRec = actor as {
+    flags?: Record<string, Record<string, unknown> | undefined>;
+    getFlag?: (scope: string, key: string) => unknown;
+  } | null;
+  const persistedDrPools = (
+    actorRec?.flags?.["pf1-next"]?.drPoolRemaining
+    ?? actorRec?.getFlag?.("pf1-next", "drPoolRemaining")
+  ) as Record<string, unknown> | undefined;
 
   const dr: ExtractedDamageReductionSpec[] = [];
   if (Array.isArray(nextDefenses?.dr)) {
@@ -216,11 +224,30 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       const bypassLogic: "none" | "or" | "and" = reEntry?.bypassLogic === "and" || reEntry?.bypassLogic === "or" || reEntry?.bypassLogic === "none"
         ? reEntry.bypassLogic
         : (bypassTraits.length === 0 ? "none" : "or");
+      const entryId = typeof (reEntry as { id?: unknown })?.id === "string" && (reEntry as { id: string }).id.length > 0
+        ? (reEntry as { id: string }).id
+        : `re-dr:${bypassLogic}:${bypassTraits.join(",")}:${value}`;
+      const rawPoolMax = reEntry?.poolMax;
+      const poolMax = typeof rawPoolMax === "number" && Number.isFinite(rawPoolMax) ? Math.max(0, Math.floor(rawPoolMax)) : null;
+      const rawPoolRem = (reEntry as { poolRemaining?: unknown })?.poolRemaining;
+      const persistedRem = persistedDrPools && typeof persistedDrPools[entryId] === "number" && Number.isFinite(persistedDrPools[entryId])
+        ? Math.max(0, Math.floor(persistedDrPools[entryId] as number))
+        : null;
+      let poolRemaining: number | null = null;
+      if (persistedRem !== null) {
+        poolRemaining = poolMax !== null ? Math.min(poolMax, persistedRem) : persistedRem;
+      } else if (typeof rawPoolRem === "number" && Number.isFinite(rawPoolRem)) {
+        poolRemaining = Math.max(0, Math.floor(rawPoolRem));
+      } else if (poolMax !== null) {
+        poolRemaining = poolMax;
+      }
       dr.push({
+        id: entryId,
         value,
         bypassLogic,
         bypassTraits,
-        ...(reEntry?.poolMax !== undefined ? { poolMax: reEntry.poolMax } : {}),
+        ...(poolMax !== null ? { poolMax } : {}),
+        ...(poolRemaining !== null ? { poolRemaining } : {}),
         sourceLabel: reEntry?.sourceLabel ?? (
           bypassTraits.length > 0
             ? `DR ${value}/${bypassTraits.join(bypassLogic === "and" ? " and " : " or ")}`

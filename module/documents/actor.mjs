@@ -1541,10 +1541,12 @@ export class ActorPF extends foundry.documents.Actor {
     // AND live Foundry v12/v14 `actor.system.traits` defenses (100% parity with Attack target profiles).
     const extracted = extractActorDefenses(this);
     const dr = extracted.dr.map((entry) => ({
+      ...(entry.id ? { id: entry.id } : {}),
       value: entry.value,
       bypassLogic: entry.bypassLogic,
       bypassTraits: [...entry.bypassTraits],
       poolMax: entry.poolMax ?? null,
+      ...(entry.poolRemaining === undefined ? {} : { poolRemaining: entry.poolRemaining }),
       sourceLabel: entry.sourceLabel ?? "Actor DR",
     }));
     const energyResistance = new Map(extracted.energyResistance.map((er) => [er.energyType, er.value]));
@@ -2212,7 +2214,23 @@ export class ActorPF extends foundry.documents.Actor {
 
     console.debug("PF1 | Apply Damage |", value, "to", this.name, `[${this.uuid}]`);
 
+    // Build updated finite DR pool balance patch (e.g., Stoneskin) if any DR pool absorbed damage
+    const drPoolUpdates = options.defenseBreakdown?.drPoolUpdates;
+    let nextDrPoolFlag = null;
+    if (Array.isArray(drPoolUpdates) && drPoolUpdates.length > 0) {
+      const existingPools = (this.flags?.["pf1-next"]?.drPoolRemaining ?? this.getFlag?.("pf1-next", "drPoolRemaining") ?? {});
+      nextDrPoolFlag = { ...existingPools };
+      for (const upd of drPoolUpdates) {
+        if (upd?.kind === "dr" && typeof upd.id === "string") {
+          nextDrPoolFlag[upd.id] = upd.remainingAfter;
+        }
+      }
+    }
+
     if (value === 0) {
+      if (nextDrPoolFlag && this.isOwner && typeof this.update === "function") {
+        await this.update({ "flags.pf1-next.drPoolRemaining": nextDrPoolFlag });
+      }
       console.warn("Attempting to apply 0 damage.");
       return false;
     }
@@ -2307,6 +2325,10 @@ export class ActorPF extends foundry.documents.Actor {
       if (dt !== 0) updateData["system.attributes.hp.temp"] = tmp - dt;
       const newHp = Math.min(hp.value - (value - dt), hp.max);
       if (newHp !== hp.value) updateData["system.attributes.hp.value"] = newHp;
+    }
+
+    if (nextDrPoolFlag) {
+      updateData["flags.pf1-next.drPoolRemaining"] = nextDrPoolFlag;
     }
 
     return this.update(updateData);

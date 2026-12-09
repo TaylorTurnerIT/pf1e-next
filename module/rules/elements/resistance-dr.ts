@@ -10,6 +10,7 @@ import {
   normalizeDamageTrait,
   resolveDamage,
   type DamagePart,
+  type PoolUpdate,
   type TargetDefenseProfile,
 } from "../../engine/resistance-dr";
 import {
@@ -136,10 +137,12 @@ export function isResistanceDRRule(source: unknown): source is ResistanceDRRule 
 }
 
 export interface ResolvedDREntry {
+  readonly id?: string;
   readonly value: number;
   readonly bypassLogic: "none" | "or" | "and";
   readonly bypassTraits: readonly string[];
   readonly poolMax: number | null;
+  readonly poolRemaining?: number | null;
   readonly sourceLabel: string;
 }
 
@@ -289,6 +292,7 @@ export interface ResolvedDamageInstanceBreakdown {
 export interface ResolvedIncomingDamage {
   readonly totalDamage: number;
   readonly instances: readonly ResolvedDamageInstanceBreakdown[];
+  readonly drPoolUpdates?: readonly PoolUpdate[];
 }
 
 /**
@@ -346,14 +350,20 @@ export function resolveIncomingDamage(
     return { totalDamage: 0, instances: [] };
   }
 
-  const targetDefense: TargetDefenseProfile = {
-    dr: defenses.dr.map((entry, idx) => ({
-      id: `dr-${idx}`,
+  let activeDrSpecs = defenses.dr.map((entry, idx) => {
+    const resolvedPoolRem = entry.poolRemaining !== undefined
+      ? entry.poolRemaining
+      : (entry.poolMax !== undefined ? entry.poolMax : null);
+    return {
+      id: entry.id ?? `dr-${idx}`,
       value: entry.value,
       bypassLogic: entry.bypassLogic,
       bypassTraits: [...entry.bypassTraits],
+      ...(resolvedPoolRem !== null ? { poolRemaining: resolvedPoolRem } : {}),
       sourceLabel: entry.sourceLabel,
-    })),
+    };
+  });
+  const baseTargetDefense: Omit<TargetDefenseProfile, "dr"> = {
     energyResistance: Array.from(defenses.energyResistance.entries(), ([energyType, value]) => ({
       energyType,
       value,
@@ -383,6 +393,7 @@ export function resolveIncomingDamage(
   }
 
   const breakdowns = new Array<ResolvedDamageInstanceBreakdown>(incoming.length);
+  const allDrPoolUpdates: PoolUpdate[] = [];
   let totalDamage = 0;
 
   for (const groupId of groupOrder) {
@@ -452,8 +463,23 @@ export function resolveIncomingDamage(
         ...(isMagical !== undefined ? { isMagical } : {}),
         ...(anyRanged ? { isRanged: true } : {}),
       },
-      targetDefense,
+      { ...baseTargetDefense, dr: activeDrSpecs },
     );
+
+    if (resolved.poolUpdates.length > 0) {
+      const remById = new Map<string, number>();
+      for (const upd of resolved.poolUpdates) {
+        if (upd.kind === "dr") {
+          allDrPoolUpdates.push(upd);
+          remById.set(upd.id, upd.remainingAfter);
+        }
+      }
+      if (remById.size > 0) {
+        activeDrSpecs = activeDrSpecs.map((spec) =>
+          remById.has(spec.id) ? { ...spec, poolRemaining: remById.get(spec.id)! } : spec,
+        );
+      }
+    }
 
     totalDamage += resolved.finalHpDamage;
     for (let k = 0; k < entries.length; k += 1) {
@@ -474,7 +500,11 @@ export function resolveIncomingDamage(
     }
   }
 
-  return { totalDamage, instances: breakdowns };
+  return {
+    totalDamage,
+    instances: breakdowns,
+    ...(allDrPoolUpdates.length > 0 ? { drPoolUpdates: allDrPoolUpdates } : {}),
+  };
 }
 
 export const ResistanceDRProcessor: RuleElementProcessor<ResistanceDRRule> = Object.freeze({
