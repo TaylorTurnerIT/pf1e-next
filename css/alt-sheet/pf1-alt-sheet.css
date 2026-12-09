@@ -3177,10 +3177,11 @@
     cursor: not-allowed;
   }
 
+  button.is-busy,
+  button.is-busy:disabled,
   .is-busy {
     opacity: 0.65;
     cursor: progress;
-    pointer-events: none;
   }
 
   .pf1alt-next-tool.is-active {

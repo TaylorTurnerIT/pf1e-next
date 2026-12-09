@@ -1404,4 +1404,72 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(tabCombat.setAttribute).toHaveBeenCalledWith("aria-selected", "false");
     expect(tabSpells.setAttribute).toHaveBeenCalledWith("aria-selected", "true");
   });
+
+  it("persists tracked-magazine loadedAmmoMeta atomically via #onReloadStrikeAmmo and merges mixed chambers conservatively", async () => {
+    const gunUpdate = vi.fn(async function (this: any, patch: Record<string, unknown>) {
+      for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+    });
+    const pistol: any = {
+      id: "wpn-pistol-r9",
+      name: "Pepperbox",
+      type: "weapon",
+      flags: { "pf1-next": { loadedAmmo: 0, loadedAmmoMeta: null } },
+      system: {
+        equipped: true,
+        weaponSubtype: "ranged",
+        held: "1h",
+        ammo: { type: "bullet", capacity: 4 },
+        actions: { a: { actionType: "rwak", range: { value: 20 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+      },
+      update: gunUpdate,
+    };
+    const adamBullets: any = {
+      id: "ammo-adam",
+      name: "Adamantine Bullets",
+      type: "ammo",
+      system: { subType: "bullet", quantity: 10, material: { normal: { value: "adamantine" } } },
+    };
+    const itemsList: any[] = [pistol, adamBullets];
+    const actor: any = {
+      id: "act-gun-r9",
+      name: "Lirianne",
+      type: "character",
+      isOwner: true,
+      items: Object.assign(itemsList, {
+        get: (id: string) => itemsList.find((x) => x.id === id),
+      }),
+      updateEmbeddedDocuments: vi.fn(async (_t: string, updates: Array<Record<string, unknown>>) => {
+        for (const u of updates) {
+          const it = itemsList.find((x) => x.id === u._id);
+          if (it && "system.quantity" in u) it.system.quantity = u["system.quantity"];
+        }
+      }),
+    };
+    class DummySheetR9 {
+      actor: any;
+      constructor(a: any) {
+        this.actor = a;
+      }
+      render() {}
+    }
+    const SheetR9 = AltActorSheetMixin(DummySheetR9);
+    const sheet: any = new SheetR9(actor);
+    const reloadAction = SheetR9.DEFAULT_OPTIONS.actions["reload-strike-ammo"];
+
+    // 1. Reload empty chamber from Adamantine Bullets -> atomic update with isActualAdamantine: true!
+    await reloadAction.call(sheet, {}, { dataset: { itemId: "wpn-pistol-r9" }, closest: () => null });
+    expect(gunUpdate).toHaveBeenCalledTimes(1);
+    expect(pistol.flags["pf1-next"].loadedAmmo).toBe(4);
+    expect(pistol.flags["pf1-next"].loadedAmmoMeta?.isActualAdamantine).toBe(true);
+    expect(adamBullets.system.quantity).toBe(6);
+
+    // 2. Partial normal chamber topped up with Adamantine Bullets -> merged conservatively to isActualAdamantine: false!
+    pistol.flags["pf1-next"].loadedAmmo = 2;
+    pistol.flags["pf1-next"].loadedAmmoMeta = { material: null, traits: [], enh: 0, isActualAdamantine: false };
+    await reloadAction.call(sheet, {}, { dataset: { itemId: "wpn-pistol-r9" }, closest: () => null });
+    expect(gunUpdate).toHaveBeenCalledTimes(2);
+    expect(pistol.flags["pf1-next"].loadedAmmo).toBe(4);
+    expect(pistol.flags["pf1-next"].loadedAmmoMeta?.isActualAdamantine).toBe(false);
+    expect(adamBullets.system.quantity).toBe(4);
+  });
 });

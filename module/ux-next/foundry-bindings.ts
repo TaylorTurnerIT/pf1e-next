@@ -696,16 +696,19 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
         }
         continue;
       }
-      GM_SNAPSHOT_CACHE.set(f.parentMessageId, {
-        resolution: f.resolution as FullAttackResolutionResult,
-        tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
-        ...(f.tacticalBanner && typeof f.tacticalBanner === "object"
-          ? {
-              tacticalBanner: f.tacticalBanner as TacticalBannerPayload,
-            }
-          : {}),
-        ...(typeof f.authoritative === "boolean" ? { authoritative: f.authoritative } : {}),
-      });
+      const existingCached = GM_SNAPSHOT_CACHE.get(f.parentMessageId);
+      if (!(existingCached?.authoritative === true && f.authoritative !== true)) {
+        GM_SNAPSHOT_CACHE.set(f.parentMessageId, {
+          resolution: f.resolution as FullAttackResolutionResult,
+          tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
+          ...(f.tacticalBanner && typeof f.tacticalBanner === "object"
+            ? {
+                tacticalBanner: f.tacticalBanner as TacticalBannerPayload,
+              }
+            : {}),
+          ...(typeof f.authoritative === "boolean" ? { authoritative: f.authoritative } : {}),
+        });
+      }
       if (typeof entry?.id === "string" && entry.id.length > 0) {
         GM_SNAPSHOT_COMPANION_IDS.set(f.parentMessageId, entry.id);
         seenCompanions.add(f.parentMessageId);
@@ -899,6 +902,8 @@ export async function hydrateAttackCardForViewer(
   const messageId = typeof msg?.id === "string" && msg.id.length > 0 ? msg.id : null;
   const targetTokenId = typeof pf1Flags.targetTokenId === "string" ? pf1Flags.targetTokenId : null;
   const targetTokenUuid = typeof pf1Flags.targetTokenUuid === "string" ? pf1Flags.targetTokenUuid : null;
+  const bannerTargetTokenId = typeof pf1Flags.bannerTargetTokenId === "string" ? pf1Flags.bannerTargetTokenId : null;
+  const bannerTargetTokenUuid = typeof pf1Flags.bannerTargetTokenUuid === "string" ? pf1Flags.bannerTargetTokenUuid : null;
   const tacticalBanner = (pf1Flags.tacticalBanner ?? null) as TacticalBannerPayload | null;
   const baseTags = Array.isArray(pf1Flags.tacticalTags) ? [...(pf1Flags.tacticalTags as string[])] : [];
 
@@ -910,10 +915,19 @@ export async function hydrateAttackCardForViewer(
     if (typeof banner.template === "string" && banner.template.includes("{target}")) {
       return {
         severity: banner.severity,
-        message: banner.template.replace("{target}", gmName),
+        message: banner.template.replace("{target}", () => gmName),
       };
     }
     return banner;
+  };
+
+  const resolveBannerOnlyGmName = (): string | null => {
+    if (!bannerTargetTokenId && !bannerTargetTokenUuid) return null;
+    const found = resolveTokenByRef(bannerTargetTokenId, bannerTargetTokenUuid, runtime);
+    const gmName =
+      (found?.token as { name?: string } | undefined)?.name
+      ?? (found?.actor as { name?: string } | undefined)?.name;
+    return typeof gmName === "string" && gmName.length > 0 ? gmName : null;
   };
 
   let resolution: FullAttackResolutionResult | null = null;
@@ -932,6 +946,11 @@ export async function hydrateAttackCardForViewer(
         resolution = { ...resolution, targetName: gmTokName };
         hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmTokName}` : t));
         hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmTokName);
+      }
+    } else if (isGM && hydratedBanner?.template) {
+      const gmBannerName = resolveBannerOnlyGmName();
+      if (gmBannerName) {
+        hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmBannerName);
       }
     }
   } else if (isGM) {
@@ -993,6 +1012,11 @@ export async function hydrateAttackCardForViewer(
         if (liveTarget?.name) {
           hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${liveTarget.name}` : t));
           hydratedBanner = restoreBannerWithTargetName(hydratedBanner, liveTarget.name);
+        } else if (hydratedBanner?.template) {
+          const gmBannerName = resolveBannerOnlyGmName();
+          if (gmBannerName) {
+            hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmBannerName);
+          }
         }
         // Freeze the attack-time GM snapshot in memory & GM-only whispered companion message
         if (messageId) {

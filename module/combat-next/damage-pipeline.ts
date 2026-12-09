@@ -299,6 +299,8 @@ export interface DamagePipelineInput {
 export interface RolledDamageAuditLine {
   readonly label: string;
   readonly damageType: string;
+  /** Additional physical/combo damage types on this part (e.g., morningstar bludgeoning + piercing). */
+  readonly secondaryDamageTypes?: readonly string[];
   readonly category: DamageInstanceCategory;
   readonly formula: string | null;
   readonly rolls: readonly number[];
@@ -1054,6 +1056,7 @@ export function resolveDamagePipeline(input: DamagePipelineInput): DamageApplica
     return {
       label: entry.part.label ?? entry.part.damageType,
       damageType: resolvedPart?.damageType ?? normalizeDamageTrait(entry.part.damageType),
+      ...(entry.part.secondaryDamageTypes?.length ? { secondaryDamageTypes: [...entry.part.secondaryDamageTypes] } : {}),
       category: entry.category,
       formula: entry.formula,
       rolls: entry.rolls,
@@ -1215,6 +1218,7 @@ export function resolveClusteredDamagePipeline(
     allAuditLines.push({
       label: entry.part.label ?? entry.part.damageType,
       damageType: resolvedPart?.damageType ?? normalizeDamageTrait(entry.part.damageType),
+      ...(entry.part.secondaryDamageTypes?.length ? { secondaryDamageTypes: [...entry.part.secondaryDamageTypes] } : {}),
       category: entry.category,
       formula: entry.formula,
       rolls: entry.rolls,
@@ -1275,6 +1279,7 @@ export function resolveClusteredDamagePipeline(
       allAuditLines.push({
         label: entry.part.label ?? entry.part.damageType,
         damageType: resolvedPart?.damageType ?? normalizeDamageTrait(entry.part.damageType),
+        ...(entry.part.secondaryDamageTypes?.length ? { secondaryDamageTypes: [...entry.part.secondaryDamageTypes] } : {}),
         category: entry.category,
         formula: entry.formula,
         rolls: entry.rolls,

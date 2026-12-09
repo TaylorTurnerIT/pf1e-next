@@ -45,6 +45,7 @@ import {
   getTrackedLoadedAmmo,
   getTrackedLoadedAmmoMeta,
   hasTrackedMagazine,
+  mergeDrawnAmmoMetas,
   toggleStanceWithExclusivity,
 } from "./alt-tactical-bridge.mjs";
 import {
@@ -1046,36 +1047,20 @@ export const AltSheetMixin = (BaseClass) =>
               await this.actor.updateEmbeddedDocuments("Item", updates);
             }
           }
-          const loadedMeta = drawnMetas.length === 1
-            ? drawnMetas[0]
-            : {
-                material: drawnMetas.length > 0 && drawnMetas[0].material
-                  && drawnMetas.every((m) => m.material && m.material.toLowerCase() === drawnMetas[0].material.toLowerCase())
-                  ? drawnMetas[0].material
-                  : null,
-                traits: drawnMetas.length > 0
-                  ? drawnMetas[0].traits.filter((t) =>
-                      drawnMetas.every((m) => m.traits.some((mt) => mt.toLowerCase() === t.toLowerCase())),
-                    )
-                  : [],
-                enh: drawnMetas.length > 0 ? Math.min(...drawnMetas.map((m) => Number(m.enh ?? 0) || 0)) : 0,
-                isActualAdamantine: drawnMetas.length > 0 && drawnMetas.every((m) => m.isActualAdamantine),
-              };
+          const loadedMeta = mergeDrawnAmmoMetas(drawnMetas);
           const nextLoaded = cur + draw;
           const patch = {};
           if (typeof item.system?.ammo?.quantity === "number") {
             patch["system.ammo.quantity"] = nextLoaded;
           }
-          if (typeof item.setFlag === "function") {
-            await item.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
-            await item.setFlag("pf1-next", LOADED_AMMO_META_FLAG_KEY, loadedMeta);
-          }
-          else {
+          if (typeof item.update === "function") {
             patch[`flags.pf1-next.${LOADED_AMMO_FLAG_KEY}`] = nextLoaded;
             patch[`flags.pf1-next.${LOADED_AMMO_META_FLAG_KEY}`] = loadedMeta;
-          }
-          if (Object.keys(patch).length > 0 && typeof item.update === "function") {
             await item.update(patch);
+          }
+          else if (typeof item.setFlag === "function") {
+            await item.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
+            await item.setFlag("pf1-next", LOADED_AMMO_META_FLAG_KEY, loadedMeta);
           }
           const leftNote = hasAbundant ? "abundant supply" : `${totalStock - draw} left in inventory`;
           ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${nextLoaded}/${cap}; ${leftNote}).`);

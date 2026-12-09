@@ -27,6 +27,17 @@ export function extractAmmoStackMeta(stackItem: unknown): {
   enh: number;
   isActualAdamantine: boolean;
 };
+export function mergeDrawnAmmoMetas(drawnMetas: ReadonlyArray<{
+  material: string | null;
+  traits: string[];
+  enh: number;
+  isActualAdamantine: boolean;
+}>): {
+  material: string | null;
+  traits: string[];
+  enh: number;
+  isActualAdamantine: boolean;
+};
 
 export function toggleStanceWithExclusivity(
   activeStances: Iterable<string> | null | undefined,

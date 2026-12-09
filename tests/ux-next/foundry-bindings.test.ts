@@ -1938,4 +1938,121 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       "Charge +2 (−2 AC manual)",
     ]);
   });
+
+  it("preserves authoritative in-memory snapshot in syncGmSnapshotIndex when companion update fails", async () => {
+    clearGmSnapshotCache();
+    const replayRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-g", name: "Guard", ac: 25, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const authRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-g", name: "Guard", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const storedMessages: Array<Record<string, any>> = [
+      {
+        id: "snap-replay-fail",
+        flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-auth-fail", authoritative: false, resolution: replayRes, tacticalTags: [] } },
+        update: vi.fn(async () => {
+          throw new Error("DB error");
+        }),
+      },
+    ];
+    const captured: { ctx: Record<string, any> | null } = { ctx: null };
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
+      ChatMessage: { create: vi.fn(), getWhisperRecipients: () => [{ id: "gm-1" }] },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => {
+              captured.ctx = ctx;
+              return "<article/>";
+            }),
+          },
+        },
+      },
+    };
+
+    cacheGmAttackSnapshot("msg-auth-fail", authRes, ["Authoritative"], gmRuntime);
+    await new Promise((r) => setTimeout(r, 15));
+    await hydrateAttackCardForViewer(
+      { id: "msg-auth-fail", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
+      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    expect(captured.ctx?.attacks?.[0]?.statusKey).toBe("hit");
+  });
+
+  it("restores GM banner on out-of-reach untargeted cards via bannerTargetTokenUuid with $-safe replacement", async () => {
+    clearGmSnapshotCache();
+    const res = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 8,
+      damageInstances: [{ fixedAmount: 8, damageType: "slashing", category: "weapon-base" }],
+      target: null,
+      gmPrivacyMode: false,
+      rng: createSequenceRng([12]),
+    });
+    const captured: { ctx: Record<string, any> | null } = { ctx: null };
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { isGM: true, id: "gm-1" } },
+      canvas: {
+        tokens: {
+          placeables: [
+            { id: "tok-dollar", document: { uuid: "Scene.s1.Token.tok-dollar" }, actor: { name: "Vault $& Guard" } },
+          ],
+        },
+      },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => {
+              captured.ctx = ctx;
+              return "<article/>";
+            }),
+          },
+        },
+      },
+    };
+    const msg = {
+      id: "msg-oor-gm",
+      flags: {
+        "pf1-next": {
+          type: "strike-attack",
+          gmPrivacyMode: false,
+          targetTokenId: null,
+          targetTokenUuid: null,
+          bannerTargetTokenId: "tok-dollar",
+          bannerTargetTokenUuid: "Scene.s1.Token.tok-dollar",
+          resolution: res,
+          tacticalBanner: {
+            severity: "warning",
+            message: "Target is 15 ft. away — exceeds your 5 ft. melee reach.",
+            template: "{target} is 15 ft. away — exceeds your 5 ft. melee reach.",
+          },
+          tacticalTags: ["Out of Reach (15 ft.)", "Untargeted (Out of Range)"],
+        },
+      },
+    };
+    await hydrateAttackCardForViewer(msg, { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] }, gmRuntime);
+    expect(captured.ctx?.tacticalBanner?.message).toBe("Vault $& Guard is 15 ft. away — exceeds your 5 ft. melee reach.");
+    expect(captured.ctx?.targetTokenUuid).toBeNull();
+  });
 });

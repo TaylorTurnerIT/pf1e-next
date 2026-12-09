@@ -15,7 +15,11 @@
 
 import { BonusLedger } from "../../engine/bonus-ledger.ts";
 import { DEFAULT_ACTOR_PREPARATION_PIPELINE, stepDamageDie } from "../../rules/index.ts";
-import { buildUnifiedStrikes, formatSignedBonus } from "../../combat-next/strike-factory.ts";
+import {
+  buildUnifiedStrikes,
+  collectDrBypassTraits,
+  formatSignedBonus,
+} from "../../combat-next/strike-factory.ts";
 import {
   buildAttackChatCardContext,
   createSequenceRng,
@@ -1658,8 +1662,8 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       rangeStatus: "no-attacker-token",
       rangeSeverity: "info",
       rangePenalty: 0,
-      rangeMessage: noAttackerTemplate.replace("{target}", targetName),
-      publicRangeMessage: noAttackerTemplate.replace("{target}", publicTargetName),
+      rangeMessage: noAttackerTemplate.replace("{target}", () => targetName),
+      publicRangeMessage: noAttackerTemplate.replace("{target}", () => publicTargetName),
       rangeMessageTemplate: noAttackerTemplate,
       autoFlanking: false,
       flankingBonus: 2,
@@ -1733,8 +1737,8 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   if (autoTargeted) {
     rangeMessageTemplate = `Auto-targeted closest enemy: ${rangeMessageTemplate}`;
   }
-  const rangeMessage = rangeMessageTemplate.replace("{target}", targetName);
-  const publicRangeMessage = rangeMessageTemplate.replace("{target}", publicTargetName);
+  const rangeMessage = rangeMessageTemplate.replace("{target}", () => targetName);
+  const publicRangeMessage = rangeMessageTemplate.replace("{target}", () => publicTargetName);
 
   // Filter allies: exclude self, target, neutral bystanders, SECRET (-2) tokens, different v14 scene levels,
   // out-of-vertical-reach elevations, and GM-hidden/invisible tokens for players!
@@ -2140,7 +2144,7 @@ function fitSlotsToAmmoBudget(slots, availableAmmo, perShot = 1) {
   return { fittedSlots, totalCost, downgradedManyshot };
 }
 
-function mergeDrawnAmmoMetas(drawnMetas) {
+export function mergeDrawnAmmoMetas(drawnMetas) {
   if (!drawnMetas || drawnMetas.length === 0) {
     return { material: null, traits: [], enh: 0, isActualAdamantine: false };
   }
@@ -2167,9 +2171,9 @@ function mergeDrawnAmmoMetas(drawnMetas) {
 /**
  * Plan ammunition usage BEFORE rolling without mutating actor/weapon documents.
  * Accounts for `action.ammo.cost` (`perShot`), Manyshot (2× cost on first attack), `abundant`
- * stacks (zero debit), tracked magazines (`flags["pf1-next"].loadedAmmo` + `loadedAmmoMeta`),
- * and exact per-shot ammunition material across depleting quiver stacks.
- * Call `commit` ONLY AFTER chat creation succeeds!
+ * stacks (zero debit for abundant units while honestly debiting any finite stacks drawn first),
+ * tracked magazines (`flags["pf1-next"].loadedAmmo` + `loadedAmmoMeta`), and exact per-shot
+ * ammunition material across depleting quiver stacks. Call `commit` ONLY AFTER chat creation succeeds!
  */
 function planStrikeAmmunition(actor, strike, slots) {
   if (!actor || !strike || strike.category !== "ranged" || !strike.ammo) {
@@ -2222,20 +2226,18 @@ function planStrikeAmmunition(actor, strike, slots) {
       if (typeof weaponItem.system?.ammo?.quantity === "number") {
         patch["system.ammo.quantity"] = nextLoaded;
       }
-      if (typeof weaponItem.setFlag === "function") {
-        await weaponItem.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
-        if (nextLoaded === 0) {
-          await weaponItem.setFlag("pf1-next", LOADED_AMMO_META_FLAG_KEY, null);
-        }
-      }
-      else {
+      if (typeof weaponItem.update === "function") {
         patch[`flags.pf1-next.${LOADED_AMMO_FLAG_KEY}`] = nextLoaded;
         if (nextLoaded === 0) {
           patch[`flags.pf1-next.${LOADED_AMMO_META_FLAG_KEY}`] = null;
         }
-      }
-      if (Object.keys(patch).length > 0 && typeof weaponItem.update === "function") {
         await weaponItem.update(patch);
+      }
+      else if (typeof weaponItem.setFlag === "function") {
+        await weaponItem.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
+        if (nextLoaded === 0) {
+          await weaponItem.setFlag("pf1-next", LOADED_AMMO_META_FLAG_KEY, null);
+        }
       }
     };
     return { fittedSlots: annotatedSlots, blocked: false, warning, commit, hasPerSlotAmmo: true };
@@ -2244,7 +2246,9 @@ function planStrikeAmmunition(actor, strike, slots) {
   const { ammoType, stacks, totalStock, hasAbundant } = findActorCompatibleAmmo(actor, weaponItem);
   const simulatePerSlotDraw = (targetSlots) => {
     const pool = stacks.map((s) => ({
+      id: s.id,
       abundant: Boolean(s.system?.abundant),
+      initialQty: Math.max(0, Math.floor(Number(s.system?.quantity ?? 0))),
       qty: Math.max(0, Math.floor(Number(s.system?.quantity ?? 0))),
       meta: extractAmmoStackMeta(s),
     }));
@@ -2265,7 +2269,7 @@ function planStrikeAmmunition(actor, strike, slots) {
       }
       return mergeDrawnAmmoMetas(drawn);
     };
-    return targetSlots.map((slot) => {
+    const annotated = targetSlots.map((slot) => {
       if (slot.isManyshot) {
         const primaryMeta = drawUnits(perShot);
         const secondaryMeta = drawUnits(perShot);
@@ -2280,10 +2284,22 @@ function planStrikeAmmunition(actor, strike, slots) {
         ammoMeta: drawUnits(perShot),
       };
     });
+    const debits = pool
+      .filter((entry) => !entry.abundant && entry.qty < entry.initialQty)
+      .map((entry) => ({ _id: entry.id, "system.quantity": entry.qty }));
+    return { annotated, debits };
   };
 
   if (hasAbundant) {
-    return { fittedSlots: simulatePerSlotDraw(slots), blocked: false, warning: null, commit: null, hasPerSlotAmmo: true };
+    const { annotated, debits } = simulatePerSlotDraw(slots);
+    const commit = debits.length > 0
+      ? async () => {
+        if (typeof actor.updateEmbeddedDocuments === "function") {
+          await actor.updateEmbeddedDocuments("Item", debits);
+        }
+      }
+      : null;
+    return { fittedSlots: annotated, blocked: false, warning: null, commit, hasPerSlotAmmo: true };
   }
   const ammoLabel = ammoType || "ammunition";
   if (totalStock < perShot) {
@@ -2298,28 +2314,17 @@ function planStrikeAmmunition(actor, strike, slots) {
     };
   }
   const { fittedSlots, totalCost, downgradedManyshot } = fitSlotsToAmmoBudget(slots, totalStock, perShot);
-  const annotatedSlots = simulatePerSlotDraw(fittedSlots);
+  const { annotated: annotatedSlots, debits } = simulatePerSlotDraw(fittedSlots);
   const warning = totalCost < requestedAmmo
     ? `${strike.label}: only ${totalStock} ${ammoLabel} remaining — resolving ${fittedSlots.length} of ${slots.length} attack(s)${downgradedManyshot ? " (Manyshot downgraded to 1 arrow)" : ""}.`
     : null;
-  const commit = async () => {
-    if (totalCost <= 0) return;
-    let remaining = totalCost;
-    const updates = [];
-    for (const stack of stacks) {
-      if (remaining <= 0) break;
-      if (stack.system?.abundant) continue;
-      const qty = Math.max(0, Math.floor(Number(stack.system?.quantity ?? 0)));
-      const take = Math.min(qty, remaining);
-      if (take > 0) {
-        updates.push({ _id: stack.id, "system.quantity": qty - take });
-        remaining -= take;
+  const commit = debits.length > 0
+    ? async () => {
+      if (typeof actor.updateEmbeddedDocuments === "function") {
+        await actor.updateEmbeddedDocuments("Item", debits);
       }
     }
-    if (updates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
-      await actor.updateEmbeddedDocuments("Item", updates);
-    }
-  };
+    : null;
   return { fittedSlots: annotatedSlots, blocked: false, warning, commit, hasPerSlotAmmo: true };
 }
 
@@ -2507,65 +2512,77 @@ export async function executeStrikeAttackRoll({
   const weaponEnhancement = Number(weaponItemDoc?.system?.enh ?? 0) || 0;
   const isMagicalStrike = weaponEnhancement >= 1 || Boolean((strike.drBypassTraits ?? []).includes("magic"));
 
-  // For projectile weapons with per-slot ammo tracking, compute each shot's exact material & traits
-  // from the actual ammo stack(s) drawn by that shot (so depleting 1 adamantine arrow does NOT leak
-  // adamantine onto subsequent normal arrows, and tracked magazines use loadedAmmoMeta!).
+  // For projectile weapons with per-slot ammo tracking, delegate EVERY drawn arrow to the canonical
+  // `collectDrBypassTraits` from `strike-factory.ts` (preserving `holy`, `mithral`, `coldIron` addons,
+  // `attackerDrTraits`, and CRB p. 468 launcher adamantine exclusion!).
+  let volleyTraits = strike.drBypassTraits ?? [];
+  let volleyEnhancement = weaponEnhancement;
+  let volleyIsMagical = isMagicalStrike;
   let isActualAdamantine = typeof strike.isActualAdamantine === "boolean"
     ? strike.isActualAdamantine
     : (!strike.ammo && String(rawMaterial ?? "").toLowerCase() === "adamantine");
   if (ammoPlan.hasPerSlotAmmo) {
-    const baseWeaponTraits = new Set();
-    for (const dt of strike.damageParts?.[0]?.damageTypes ?? []) {
-      if (dt) baseWeaponTraits.add(String(dt));
-    }
-    if (rawMaterial && String(rawMaterial).toLowerCase() !== "adamantine") {
-      baseWeaponTraits.add(String(rawMaterial));
-    }
+    const fallbackMaterials = [];
+    if (rawMaterial) fallbackMaterials.push(String(rawMaterial));
     const rawAddons = weaponItemDoc?.system?.material?.addon;
     const addonList = Array.isArray(rawAddons)
       ? rawAddons
       : (rawAddons instanceof Set ? Array.from(rawAddons) : []);
     for (const addon of addonList) {
-      if (addon && String(addon).toLowerCase() !== "adamantine") {
-        baseWeaponTraits.add(String(addon));
-      }
+      if (addon) fallbackMaterials.push(String(addon));
     }
+    const fallbackAlignments = [];
     const rawAligns = weaponItemDoc?.system?.alignments;
     if (rawAligns && typeof rawAligns === "object") {
       for (const [k, enabled] of Object.entries(rawAligns)) {
-        if (enabled) baseWeaponTraits.add(k);
+        if (enabled) fallbackAlignments.push(k);
       }
     }
-    for (const existingTrait of strike.drBypassTraits ?? []) {
-      const low = String(existingTrait).toLowerCase();
-      if (low === "ghosttouch" || low === "ghost touch") {
-        baseWeaponTraits.add("ghostTouch");
-      }
-    }
+    const weaponSpec = strike.weaponBypassSpec ?? {
+      damageTypes: strike.damageParts?.[0]?.damageTypes ?? [],
+      enh: weaponEnhancement,
+      materials: fallbackMaterials,
+      alignments: fallbackAlignments,
+      specialQualities: Array.isArray(weaponItemDoc?.system?.specialQualities)
+        ? weaponItemDoc.system.specialQualities
+        : [],
+      isNaturalAttack: false,
+      attackerDrTraits: [],
+    };
 
     const resolveSlotAmmoBypass = (ammoMeta) => {
-      const slotEnh = Math.max(weaponEnhancement, Number(ammoMeta?.enh ?? 0) || 0);
-      const slotTraits = new Set(baseWeaponTraits);
-      if (ammoMeta?.material) slotTraits.add(String(ammoMeta.material));
-      for (const t of ammoMeta?.traits ?? []) {
-        if (t) slotTraits.add(String(t));
-      }
-      if (slotEnh >= 1) slotTraits.add("magic");
-      const slotIsMagical = slotEnh >= 1 || slotTraits.has("magic");
+      const ammoInput = {
+        name: strike.ammo?.name ?? "ammo",
+        remaining: 1,
+        ...(ammoMeta?.material ? { material: ammoMeta.material } : {}),
+        ...(ammoMeta?.traits?.length > 0 ? { traits: [...ammoMeta.traits] } : {}),
+        ...(ammoMeta?.enh > 0 ? { enh: ammoMeta.enh } : {}),
+      };
+      const { drBypassTraits: slotTraits, isActualAdamantine: slotAdam } = collectDrBypassTraits({
+        ...weaponSpec,
+        ammo: ammoInput,
+      });
+      const slotEnh = Math.max(Number(weaponSpec.enh ?? 0) || 0, Number(ammoMeta?.enh ?? 0) || 0);
+      const slotIsMagical = slotEnh >= 1 || slotTraits.includes("magic");
       return {
-        isActualAdamantine: Boolean(ammoMeta?.isActualAdamantine),
-        traits: [...slotTraits],
+        isActualAdamantine: slotAdam,
+        traits: slotTraits,
         enhancementBonus: slotEnh,
         isMagical: slotIsMagical,
       };
     };
 
+    const allDrawnArrowBypasses = [];
     slots = slots.map((rawSlot) => {
       const { ammoMeta, manyshotSecondaryAmmoMeta, ...baseSlot } = rawSlot;
       const primaryBypass = resolveSlotAmmoBypass(ammoMeta);
+      allDrawnArrowBypasses.push(primaryBypass);
       const secondaryBypass = rawSlot.isManyshot
         ? resolveSlotAmmoBypass(manyshotSecondaryAmmoMeta ?? ammoMeta)
         : null;
+      if (secondaryBypass) {
+        allDrawnArrowBypasses.push(secondaryBypass);
+      }
       return {
         ...baseSlot,
         isActualAdamantine: primaryBypass.isActualAdamantine,
@@ -2583,10 +2600,15 @@ export async function executeStrikeAttackRoll({
       };
     });
 
-    // Volley-level adamantine (used by Clustered Shots) is true ONLY when EVERY arrow drawn is adamantine!
-    isActualAdamantine = slots.length > 0 && slots.every(
-      (s) => s.isActualAdamantine === true && (!s.isManyshot || s.manyshotSecondaryIsActualAdamantine === true),
-    );
+    // Volley-level bypass (used by Clustered Shots) takes the strict intersection across EVERY drawn arrow!
+    if (allDrawnArrowBypasses.length > 0) {
+      volleyTraits = allDrawnArrowBypasses[0].traits.filter((trait) =>
+        allDrawnArrowBypasses.every((b) => b.traits.includes(trait)),
+      );
+      volleyEnhancement = Math.min(...allDrawnArrowBypasses.map((b) => b.enhancementBonus));
+      isActualAdamantine = allDrawnArrowBypasses.every((b) => b.isActualAdamantine === true);
+      volleyIsMagical = allDrawnArrowBypasses.every((b) => b.isMagical === true);
+    }
   }
 
   const publicActionInput = {
@@ -2603,10 +2625,10 @@ export async function executeStrikeAttackRoll({
     critMultiplier: strike.critMultiplier ?? 2,
     critConfirmBonus: strike.critConfirmBonus ?? 0,
     damageInstances,
-    traits: strike.drBypassTraits ?? [],
-    ...(weaponEnhancement > 0 ? { enhancementBonus: weaponEnhancement } : {}),
+    traits: volleyTraits,
+    ...(volleyEnhancement > 0 ? { enhancementBonus: volleyEnhancement } : {}),
     isActualAdamantine,
-    isMagical: isMagicalStrike,
+    isMagical: volleyIsMagical,
     attackModifiers,
     ...(clusteredShots ? { toggles: { clusteredShots: true } } : {}),
   };
@@ -2698,20 +2720,23 @@ export async function executeStrikeAttackRoll({
       || (primaryBaseType.length > 0 && lineDmgType === primaryBaseType)
     );
     let secondaryDamageTypes = [];
-    if (isPrecisionLine && !isNonPhysicalEnergy) {
+    if (Array.isArray(line.secondaryDamageTypes) && line.secondaryDamageTypes.length > 0) {
+      secondaryDamageTypes = [...line.secondaryDamageTypes];
+    }
+    else if (isPrecisionLine && !isNonPhysicalEnergy) {
       secondaryDamageTypes = primaryTypes.filter((t) => String(t).toLowerCase() !== lineDmgType);
     }
     else if (isWeaponPhysicalLine && primarySecondaryTypes.length > 0) {
       secondaryDamageTypes = [...primarySecondaryTypes];
     }
-    const instTraits = overrides?.traits ?? strike.drBypassTraits ?? [];
-    const instEnh = overrides?.enhancementBonus ?? weaponEnhancement;
+    const instTraits = overrides?.traits ?? volleyTraits;
+    const instEnh = overrides?.enhancementBonus ?? volleyEnhancement;
     const instActualAdamantine = typeof overrides?.isActualAdamantine === "boolean"
       ? overrides.isActualAdamantine
       : isActualAdamantine;
     const instMagical = typeof overrides?.isMagical === "boolean"
       ? overrides.isMagical
-      : isMagicalStrike;
+      : volleyIsMagical;
     return {
       label: line.label,
       damageType: line.damageType,
@@ -2787,6 +2812,12 @@ export async function executeStrikeAttackRoll({
       strikeId: strike.id,
       targetTokenId: targetProfile ? (tactical?.targetTokenId ?? null) : null,
       targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
+      ...(!targetProfile && persistedTacticalBanner?.template && (tactical?.targetTokenId || tactical?.targetTokenUuid)
+        ? {
+            bannerTargetTokenId: tactical?.targetTokenId ?? null,
+            bannerTargetTokenUuid: tactical?.targetTokenUuid ?? null,
+          }
+        : {}),
       outOfReach: Boolean(tactical && !tactical.inRange),
       flankingActive: preview.flankingActive,
       flankingOverride: preview.flankingIsOverride,

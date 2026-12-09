@@ -229,6 +229,17 @@ export interface StrikeModifierBreakdown {
   readonly shadowedThreatExpansions: readonly { readonly source: string; readonly shadowedBy: string }[];
 }
 
+export interface StrikeWeaponBypassSpec {
+  readonly damageTypes: readonly string[];
+  readonly enh: number;
+  readonly materials: readonly string[];
+  readonly alignments: readonly string[];
+  readonly specialQualities: readonly string[];
+  readonly isNaturalAttack: boolean;
+  readonly attackerDrTraits: readonly string[];
+  readonly isMagical?: boolean;
+}
+
 export interface UnifiedStrikeViewModel extends StrikeViewModel {
   readonly category: StrikeCategory;
   readonly sourceType: "weapon" | "natural" | "polymorph-natural" | "unarmed" | "legacy-attack" | "maneuver";
@@ -244,6 +255,8 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
   readonly drBypassTraits: readonly string[];
   /** True ONLY when the striking weapon (or fired ammunition for projectile weapons) is physically Adamantine. */
   readonly isActualAdamantine?: boolean;
+  /** Canonical weapon-side bypass spec for per-shot ammunition resolution via `collectDrBypassTraits`. */
+  readonly weaponBypassSpec?: StrikeWeaponBypassSpec;
   readonly proficient: boolean;
   readonly broken: boolean;
   readonly isNaturalPrimary?: boolean;
@@ -1295,7 +1308,7 @@ function choiceMatchesWeapon(
   return false;
 }
 
-function collectDrBypassTraits(input: {
+export function collectDrBypassTraits(input: {
   readonly damageTypes: readonly string[];
   readonly enh: number;
   readonly materials: readonly string[];
@@ -2468,15 +2481,18 @@ function synthesizeWeaponLikeStrike(params: {
     );
 
   // 14. DR Bypass Traits & Strike Trait Tags
-  const { drBypassTraits, isActualAdamantine } = collectDrBypassTraits({
+  const weaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
     enh: effectiveEnh,
     materials: item.materials,
     alignments: item.alignments,
     specialQualities: item.specialQualities,
-    ammo: item.ammo,
     isNaturalAttack: isNatural,
     attackerDrTraits: actor.attackerDrTraits,
+  };
+  const { drBypassTraits, isActualAdamantine } = collectDrBypassTraits({
+    ...weaponBypassSpec,
+    ammo: item.ammo,
   });
 
   const traits = new Set<string>(drBypassTraits);
@@ -2540,6 +2556,7 @@ function synthesizeWeaponLikeStrike(params: {
     traits: [...traits].sort(),
     drBypassTraits,
     isActualAdamantine,
+    weaponBypassSpec,
     proficient: item.proficient,
     broken: item.broken,
     ...(isNatural ? { isNaturalPrimary: !isEffectiveSecondaryNatural } : {}),

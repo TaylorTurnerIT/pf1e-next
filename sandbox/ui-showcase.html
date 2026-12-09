@@ -3432,10 +3432,11 @@
     cursor: not-allowed;
   }
 
+  button.is-busy,
+  button.is-busy:disabled,
   .is-busy {
     opacity: 0.65;
     cursor: progress;
-    pointer-events: none;
   }
 
   .pf1alt-next-tool.is-active {
@@ -6576,11 +6577,19 @@
 }
 
 .pf1-next-card__btn.is-applied,
+.pf1-next-action-btn.is-applied,
 .pf1-next-spell-card .target-apply-btn.is-applied {
   border-color: var(--pf1n-card-accent);
   background: var(--pf1n-card-subtle);
   color: var(--pf1n-card-text);
   opacity: 0.88;
+}
+
+.pf1-next-card__btn:disabled,
+.pf1-next-action-btn:disabled,
+.pf1-next-spell-card .target-apply-btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
 }
 
 .pf1-next-card__btn:focus-visible,
