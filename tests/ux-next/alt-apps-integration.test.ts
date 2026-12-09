@@ -2730,4 +2730,92 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       (globalThis as Record<string, unknown>).ui = origUi;
     }
   });
+
+  it("returns extensible _prepareContext objects from all interactive Alt ApplicationV2 windows for Foundry v14 partId assignment", async () => {
+    const actor: any = {
+      id: "act-extensible",
+      name: "Valeros",
+      isOwner: true,
+      system: {
+        abilities: {
+          str: { value: 16, total: 16, mod: 3 },
+          dex: { value: 14, total: 14, mod: 2 },
+          con: { value: 14, total: 14, mod: 2 },
+          int: { value: 10, total: 10, mod: 0 },
+          wis: { value: 12, total: 12, mod: 1 },
+          cha: { value: 10, total: 10, mod: 0 },
+        },
+        details: { level: { value: 4 }, alignment: "ng" },
+        attributes: {
+          bab: { total: 4 },
+          hp: { value: 40, max: 40 },
+          ac: { normal: { total: 19 }, touch: { total: 12 }, flatFooted: { total: 17 } },
+          savingThrows: { fort: { total: 6 }, ref: { total: 3 }, will: { total: 2 } },
+          cmb: { total: 7 },
+          cmd: { total: 19 },
+          init: { total: 2 },
+        },
+      },
+      items: Object.assign([], { get: () => undefined }),
+      getFlag: () => undefined,
+    };
+    const spellDoc: any = { id: "sp-ext", name: "Shield", type: "spell", system: { level: 1 }, getFlag: () => undefined };
+
+    const inspectorCtx = await (new AltInspectorAppPF(actor) as any)._prepareContext();
+    expect(Object.isExtensible(inspectorCtx)).toBe(true);
+    inspectorCtx.partId = "body";
+    expect(inspectorCtx.partId).toBe("body");
+
+    const builderCtx = await (new AltBuilderAppPF(actor) as any)._prepareContext();
+    expect(Object.isExtensible(builderCtx)).toBe(true);
+    builderCtx.partId = "body";
+
+    const metamagicCtx = await (new AltMetamagicAppPF(actor, spellDoc) as any)._prepareContext();
+    expect(Object.isExtensible(metamagicCtx)).toBe(true);
+    metamagicCtx.partId = "body";
+
+    const attackDialogCtx = await (new AltAttackDialogPF({ actor, strikeId: "unarmed-strike", mode: "single" }) as any)._prepareContext();
+    expect(Object.isExtensible(attackDialogCtx)).toBe(true);
+    attackDialogCtx.partId = "body";
+  });
+
+  it("extracts Magical Lineage and Wayang Spellhunter traits and manual base slots inside AltMetamagicAppPF", async () => {
+    const profile: any = {
+      id: "prof-wiz-traits",
+      type: "spellcasting",
+      system: {
+        identifier: "primary",
+        type: "prepared",
+        ability: "int",
+        levels: {
+          3: { max: 0, base: 4, value: 4 },
+          6: { max: 0, base: 2, value: 2 },
+        },
+      },
+    };
+    const fb: any = { id: "sp-fb-traits", name: "Fireball", type: "spell", system: { level: 3, profile: "primary", preparation: { value: 2, max: 2 } }, getFlag: () => undefined };
+    const items: any[] = [
+      profile,
+      fb,
+      { id: "f-emp", name: "Empower Spell", type: "feat", system: {} },
+      { id: "f-max", name: "Maximize Spell", type: "feat", system: {} },
+      { id: "t-ml", name: "Magical Lineage (Fireball)", type: "feat", system: { subType: "trait" } },
+      { id: "t-ws", name: "Wayang Spellhunter (Fireball)", type: "feat", system: { subType: "trait" } },
+    ];
+    const wiz: any = {
+      id: "act-wiz-traits",
+      isOwner: true,
+      system: { abilities: { int: { total: 22 } } },
+      items: Object.assign(items, { get: (id: string) => items.find((x) => x.id === id) }),
+    };
+
+    const app: any = new AltMetamagicAppPF(wiz, fb);
+    app.render = vi.fn();
+    AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(app, {}, { dataset: { metamagic: "empower spell" } });
+    AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(app, {}, { dataset: { metamagic: "maximize spell" } });
+    const ctx = await app._prepareContext();
+    expect(ctx.legal).toBe(true);
+    expect(ctx.effectiveSlotLevel).toBe(6);
+    expect(ctx.effectiveDcSpellLevel).toBe(3);
+  });
 });

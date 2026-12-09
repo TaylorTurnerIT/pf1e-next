@@ -21,6 +21,10 @@ import {
 } from "./alt-tactical-bridge.mjs";
 import { METAMAGIC_ADJUSTMENTS, normalizeMetamagicKey } from "../../engine/metamagic-resolver.ts";
 import {
+  ensureDefaultCompiledRuleIndex,
+  hasDefaultCompiledRuleIndex,
+} from "../../rules/compiled-index.ts";
+import {
   BUILD_INSPECTOR_TEMPLATE,
   createBuildInspectorState,
   inferBuildInspectorRole,
@@ -125,8 +129,11 @@ function getSlotEntryForLevel(spellsTable, lvl) {
 
 function getSlotEntryMax(slotEntry) {
   if (!slotEntry || typeof slotEntry !== "object") return 0;
-  const raw = slotEntry.max ?? slotEntry.slots?.max ?? slotEntry.casts?.max ?? slotEntry.base ?? 0;
-  return Number.isFinite(Number(raw)) ? Math.max(0, Number(raw)) : 0;
+  for (const raw of [slotEntry.max, slotEntry.slots?.max, slotEntry.casts?.max, slotEntry.base]) {
+    const num = Number(raw);
+    if (Number.isFinite(num) && num > 0) return num;
+  }
+  return 0;
 }
 
 function collectSpellbookProfiles(actor) {
@@ -142,7 +149,11 @@ function collectSpellbookProfiles(actor) {
       slotRootKey: hasLevels ? "levels" : "spells",
       doc: profile,
       ability: String(profile.system?.ability ?? "int"),
-      spontaneous: Boolean(profile.system?.spontaneous || profile.system?.spellPreparationMode === "spontaneous"),
+      spontaneous: Boolean(
+        profile.system?.spontaneous
+        || profile.system?.type === "spontaneous"
+        || profile.system?.spellPreparationMode === "spontaneous",
+      ),
       spells: hasLevels ? profile.system.levels : (profile.system?.spells ?? {}),
     };
   });
@@ -277,28 +288,31 @@ export class AltInspectorAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     const peakSpellDc = computeBestPeakSpellDc(actor);
 
-    // Exact snake_case `BenchpressingMetric` keys required by `benchpressing-advisor.ts`
-    return prepareBuildInspectorContext({
-      name: String(actor?.name ?? "Character"),
-      level: Math.max(1, Number(sys.details?.level?.value ?? 1)),
-      preparedActor,
-      bonusLedger,
-      stats: {
-        ac: Number(sys.attributes?.ac?.normal?.total ?? 10),
-        touch_ac: Number(sys.attributes?.ac?.touch?.total ?? 10),
-        flat_footed_ac: Number(sys.attributes?.ac?.flatFooted?.total ?? 10),
-        fort: Number(sys.attributes?.savingThrows?.fort?.total ?? 0),
-        ref: Number(sys.attributes?.savingThrows?.ref?.total ?? 0),
-        will: Number(sys.attributes?.savingThrows?.will?.total ?? 0),
-        attack_bonus: attackBonus,
-        cmb: Number(sys.attributes?.cmb?.total ?? 0),
-        cmd: Number(sys.attributes?.cmd?.total ?? 10),
-        initiative: Number(sys.attributes?.init?.total ?? 0),
-        hp: Number(sys.attributes?.hp?.max ?? 10),
-        ...(peakSpellDc === null ? {} : { spell_dc: peakSpellDc }),
-      },
-      uiState: this.#uiState,
-    });
+    // Exact snake_case `BenchpressingMetric` keys required by `benchpressing-advisor.ts`.
+    // Spread into a mutable plain object because Foundry v14 `HandlebarsApplicationMixin` assigns `context.partId`.
+    return {
+      ...prepareBuildInspectorContext({
+        name: String(actor?.name ?? "Character"),
+        level: Math.max(1, Number(sys.details?.level?.value ?? 1)),
+        preparedActor,
+        bonusLedger,
+        stats: {
+          ac: Number(sys.attributes?.ac?.normal?.total ?? 10),
+          touch_ac: Number(sys.attributes?.ac?.touch?.total ?? 10),
+          flat_footed_ac: Number(sys.attributes?.ac?.flatFooted?.total ?? 10),
+          fort: Number(sys.attributes?.savingThrows?.fort?.total ?? 0),
+          ref: Number(sys.attributes?.savingThrows?.ref?.total ?? 0),
+          will: Number(sys.attributes?.savingThrows?.will?.total ?? 0),
+          attack_bonus: attackBonus,
+          cmb: Number(sys.attributes?.cmb?.total ?? 0),
+          cmd: Number(sys.attributes?.cmd?.total ?? 10),
+          initiative: Number(sys.attributes?.init?.total ?? 0),
+          hp: Number(sys.attributes?.hp?.max ?? 10),
+          ...(peakSpellDc === null ? {} : { spell_dc: peakSpellDc }),
+        },
+        uiState: this.#uiState,
+      }),
+    };
   }
 
   static #onSelectRole(_event, target) {
@@ -465,6 +479,14 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   async _prepareContext() {
+    if (!hasDefaultCompiledRuleIndex() && typeof fetch === "function" && typeof game !== "undefined" && game?.system?.id) {
+      try {
+        await ensureDefaultCompiledRuleIndex(`systems/${game.system.id}/next-overrides`);
+      }
+      catch (err) {
+        console.warn("PF1 | Character Builder could not load compiled rule overlays:", err);
+      }
+    }
     const ctx = prepareCharacterBuilderContext(this.#state);
     const isOwner = this.actor?.isOwner !== false;
     return {
@@ -786,15 +808,44 @@ function formatMetamagicShortName(key) {
   return stem.replaceAll(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
+function extractSpellTraitTarget(itemName) {
+  const paren = /\(([^)]+)\)/.exec(itemName);
+  if (paren?.[1]) return paren[1].trim().toLowerCase();
+  const sep = /(?::|—|–|\s-\s)\s*(.+)$/.exec(itemName);
+  if (sep?.[1]) return sep[1].trim().toLowerCase();
+  return "";
+}
+
+function spellMatchesMetamagicTrait(item, spellName) {
+  const targetSpell = String(spellName ?? "").trim().toLowerCase();
+  if (!targetSpell) return false;
+  const itemName = String(item?.name ?? "");
+  const explicitTarget = extractSpellTraitTarget(itemName);
+  if (explicitTarget) {
+    return explicitTarget === targetSpell || explicitTarget.includes(targetSpell) || targetSpell.includes(explicitTarget);
+  }
+  const flagSpell = String(item?.getFlag?.("pf1-next", "spellName") ?? item?.flags?.["pf1-next"]?.spellName ?? "").trim().toLowerCase();
+  if (flagSpell) return flagSpell === targetSpell;
+  return false;
+}
+
 function extractActorMetamagicInventory(actor, spellDoc) {
   const sys = actor?.system ?? {};
   const items = Array.from(actor?.items ?? []);
 
   // Strict canonical metamagic feat matching (never matches unrelated feats like "Lunge" or "Rime"-named gear)
   const ownedMetamagicFeats = [];
+  const magicalLineageItems = [];
+  const wayangSpellhunterItems = [];
   for (const item of items) {
     if (item.type !== "feat" || item.system?.disabled) continue;
-    const norm = normalizeMetamagicKey(String(item.name ?? ""));
+    const rawName = String(item.name ?? "");
+    const lowerName = rawName.toLowerCase();
+    if (lowerName.includes("magical lineage")) magicalLineageItems.push(item);
+    if (lowerName.includes("wayang spellhunter") || lowerName.includes("metamagic master")) {
+      wayangSpellhunterItems.push(item);
+    }
+    const norm = normalizeMetamagicKey(rawName);
     if (CANONICAL_METAMAGIC_KEYS.has(norm)) {
       ownedMetamagicFeats.push(norm);
     }
@@ -869,6 +920,8 @@ function extractActorMetamagicInventory(actor, spellDoc) {
 
   return {
     ownedMetamagicFeats,
+    magicalLineageItems,
+    wayangSpellhunterItems,
     rods,
     recallItems,
     casterType,
@@ -900,12 +953,17 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       const prepMax = Math.max(0, Number(sp.system?.preparation?.max ?? sp.system?.preparation?.preparedAmount ?? 0));
       const prepRem = Math.max(0, Math.min(prepMax, Number(sp.system?.preparation?.value ?? prepMax)));
       const expendedCount = Math.max(0, prepMax - prepRem);
+      const spName = String(sp.name ?? "Spell");
+      const hasMagicalLineage = inv.magicalLineageItems.some((tr) => spellMatchesMetamagicTrait(tr, spName));
+      const hasWayangSpellhunter = inv.wayangSpellhunterItems.some((tr) => spellMatchesMetamagicTrait(tr, spName));
       return {
         id: String(sp.id),
-        name: String(sp.name ?? "Spell"),
+        name: spName,
         baseLevel: Number(sp.system?.level ?? 1),
         school: String(sp.system?.school ?? "evocation"),
         baseCastingTime: "standard",
+        ...(hasMagicalLineage ? { hasMagicalLineage: true } : {}),
+        ...(hasWayangSpellhunter ? { hasWayangSpellhunter: true } : {}),
         ...(prepMax > 0 ? { preparedMax: prepMax, preparedRemaining: prepRem, expendedCount } : {}),
       };
     });

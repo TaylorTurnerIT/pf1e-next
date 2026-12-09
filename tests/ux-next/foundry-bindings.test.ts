@@ -3370,4 +3370,80 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(btn.disabled).toBe(false);
     expect(inserted[0]).toContain("GM may click Apply to override");
   });
+
+  it("persists GM attack snapshots in private user-scoped setting without creating whispered ChatMessages", async () => {
+    clearGmSnapshotCache();
+    let storedSnapshots: Record<string, unknown> = {};
+    const createMsgSpy = vi.fn(async () => ({ id: "should-not-exist" }));
+    const setSettingSpy = vi.fn(async (_ns: string, _key: string, val: Record<string, unknown>) => {
+      storedSnapshots = val;
+    });
+    const runtime: any = {
+      systemId: "pf1-next",
+      ChatMessage: { create: createMsgSpy },
+      game: {
+        user: { id: "gm-priv", isGM: true },
+        users: { activeGM: { isSelf: true } },
+        messages: { contents: [] },
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? storedSnapshots : undefined),
+          set: setSettingSpy,
+        },
+      },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_tpl: string, ctx: any) => `<article data-target="${ctx.targetName}"></article>`),
+          },
+        },
+      },
+    };
+
+    const res: any = {
+      actionName: "Bastard Sword",
+      targetName: "Xanthir Secret Boss",
+      attacks: [],
+      shadowedModifiers: [],
+      triggeredConditions: [],
+      notes: [],
+      totalDamage: 14,
+      hitsCount: 1,
+      critsCount: 0,
+      recordedAttacks: [],
+    };
+    cacheGmAttackSnapshot("msg-priv-1", res, ["Flanking"], runtime);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(createMsgSpy).not.toHaveBeenCalled();
+    expect(setSettingSpy).toHaveBeenCalledTimes(1);
+    expect(storedSnapshots["msg-priv-1"]).toBeDefined();
+
+    // Simulate full browser reload by clearing in-memory cache; hydration restores from private user setting!
+    clearGmSnapshotCache();
+    const card = { outerHTML: "" };
+    await hydrateAttackCardForViewer(
+      { id: "msg-priv-1", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true, gmReplay: {} } } },
+      { querySelector: () => card, querySelectorAll: () => [] },
+      runtime,
+    );
+    expect(card.outerHTML).toContain("Xanthir Secret Boss");
+
+    // Deleting parent message discards the entry cleanly from private user setting
+    await discardGmAttackSnapshot("msg-priv-1", runtime);
+    expect(storedSnapshots["msg-priv-1"]).toBeUndefined();
+  });
+
+  it("matches nested-bracket PF1e-Next @Damage[10d6[fire]] while letting legacy @Damage[10;nonlethal] pass through", async () => {
+    const enricher = createPF1NextTextEnricher(() => false);
+    const typedMatches = Array.from("@Damage[10d6[fire]]".matchAll(enricher.pattern));
+    expect(typedMatches).toHaveLength(1);
+    const typedRendered = await enricher.enricher(typedMatches[0]!);
+    expect(String(typedRendered)).toContain("pf1-next-damage");
+    expect(String(typedRendered)).toContain("10d6");
+
+    const legacyMatches = Array.from("@Damage[10;nonlethal]".matchAll(enricher.pattern));
+    expect(legacyMatches).toHaveLength(1);
+    const legacyRendered = await enricher.enricher(legacyMatches[0]!);
+    expect(legacyRendered).toBeNull();
+  });
 });

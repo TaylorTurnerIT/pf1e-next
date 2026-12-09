@@ -48,7 +48,7 @@
 
 {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spellcasting-" profileId) sections=sections prepared=true}}
 
-<section class="spells_{{profileId}}-body">
+<section class="spells_{{profileId}}-body item-groups-list">
   {{#each sections as |section|}}
     {{#unless section._hidden}}
       <div class="inventory-group flexcol">

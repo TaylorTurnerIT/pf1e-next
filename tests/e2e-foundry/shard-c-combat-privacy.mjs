@@ -1,0 +1,431 @@
+/**
+ * Shard C (Port 30103): Simultaneous Dual-Client (GM + Player) Privacy,
+ * Whispered GM Snapshot Persistence Across Target Edits / Token Deletion / Reload,
+ * Stoneskin Finite DR Pool (GM Apply + 0-Net Absorb + Recast Reset),
+ * Engine-to-Apply Parity (Half pre-DR, ER<Vuln, Incorporeal, Hardness),
+ * and Rule-Element Condition Immunities + PF1 v14 Seconds Durations.
+ */
+import { runShard, runShardIfMain } from "./_shared.mjs";
+
+export async function runShardC(port = 30103) {
+  return runShard({
+    name: "shard-c-combat-privacy",
+    worldId: "pf1e-next-harness-s3",
+    port,
+    joinPlayer: true,
+    fn: async ({ gm, player }) => {
+      await gm.resetArena();
+
+      // 1. GM sets up Player-owned PC and secret GM-only NPC (displayName: OWNER)
+      const setup = await gm.eval(async () => {
+        await game.settings.set("pf1", "showNpcDcAndAc", "gm-only");
+        const gridPx = canvas.scene.grid.size || 100;
+        const playerUser = game.users.find((u) => !u.isGM);
+        if (!playerUser) throw new Error("No player user found in harness world");
+
+        const classesPack = game.packs.get("pf1-next.classes");
+        const classIdx = await classesPack.getIndex({ fields: ["name"] });
+        const fEntry = classIdx.find((e) => e.name.toLowerCase() === "fighter");
+        const fDoc = (await classesPack.getDocument(fEntry._id)).toObject();
+        delete fDoc._id;
+        fDoc.system.level = 8;
+
+        const pc = await Actor.create({
+          name: "Amiri PlayerPC",
+          type: "character",
+          ownership: { default: 0, [playerUser.id]: 3 },
+          system: {
+            abilities: {
+              str: { value: 20 },
+              dex: { value: 14 },
+              con: { value: 16 },
+              int: { value: 10 },
+              wis: { value: 12 },
+              cha: { value: 10 },
+            },
+          },
+          items: [
+            fDoc,
+            {
+              name: "Bastard Sword",
+              type: "weapon",
+              system: {
+                equipped: true,
+                proficient: true,
+                subType: "martial",
+                weaponSubtype: "1h",
+                held: "2h",
+                enh: 1,
+                actions: {
+                  actBsword0000001: {
+                    _id: "actBsword0000001",
+                    name: "Strike",
+                    actionType: "mwak",
+                    damage: { parts: [{ formula: "1d10", types: ["slashing"] }] },
+                    ability: { attack: "str", damage: "str", critRange: 19, critMult: 2 },
+                  },
+                },
+              },
+            },
+          ],
+        });
+
+        const fDocNpc = foundry.utils.deepClone(fDoc);
+        fDocNpc.system.level = 8;
+
+        const secretNpc = await Actor.create({
+          name: "Xanthir Secret Boss",
+          type: "npc",
+          ownership: { default: 0 },
+          system: {
+            abilities: {
+              str: { value: 14 },
+              dex: { value: 14 },
+              con: { value: 16 },
+              int: { value: 12 },
+              wis: { value: 12 },
+              cha: { value: 10 },
+            },
+          },
+          items: [
+            fDocNpc,
+            {
+              name: "Natural Armor",
+              type: "buff",
+              system: {
+                active: true,
+                rules: [{
+                  key: "FlatModifier",
+                  selector: "ac",
+                  value: 11,
+                  bonusType: "naturalArmor",
+                  label: "Natural Armor",
+                }],
+              },
+            },
+            {
+              name: "Stoneskin",
+              type: "buff",
+              system: {
+                active: true,
+                rules: [{
+                  key: "ResistanceDR",
+                  kind: "dr",
+                  value: 10,
+                  bypass: { logic: "or", traits: ["adamantine"] },
+                  poolMax: 15,
+                  label: "Stoneskin",
+                }],
+              },
+            },
+          ],
+        });
+
+        const [pcTok, npcTok] = await canvas.scene.createEmbeddedDocuments("Token", [
+          {
+            name: "Amiri",
+            actorId: pc.id,
+            x: 5 * gridPx,
+            y: 5 * gridPx,
+            disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
+            sight: { enabled: true, range: 60 },
+          },
+          {
+            name: "Xanthir Secret Boss",
+            actorId: secretNpc.id,
+            x: 6 * gridPx,
+            y: 5 * gridPx,
+            disposition: CONST.TOKEN_DISPOSITIONS.HOSTILE,
+            displayName: CONST.TOKEN_DISPLAY_MODES.OWNER,
+          },
+        ]);
+
+        const weapon = pc.items.find((i) => i.name === "Bastard Sword");
+        return {
+          pcId: pc.id,
+          npcId: secretNpc.id,
+          pcTokenId: pcTok.id,
+          npcTokenId: npcTok.id,
+          weaponId: weapon.id,
+        };
+      });
+
+      // Wait briefly for token replication to Player client
+      await new Promise((r) => setTimeout(r, 350));
+
+      // 2. PLAYER opens AltAttackDialogPF and rolls against the hidden NPC!
+      const playerRoll = await player.eval(async ({ pcId, weaponId }) => {
+        const failures = [];
+        let passed = 0;
+        const ok = (label, cond) => {
+          if (cond) passed += 1;
+          else failures.push(`${label}: assertion failed`);
+        };
+        const waitMs = (ms = 120) => new Promise((r) => setTimeout(r, ms));
+
+        const pc = game.actors.get(pcId);
+        ok("player.sees_owned_pc", Boolean(pc && pc.isOwner));
+
+        const dlg = new pf1.applications.actor.AltAttackDialogPF({ actor: pc, strikeId: weaponId, mode: "single" });
+        await dlg.render({ force: true });
+        await waitMs(140);
+        const confirmBtn = dlg.element.querySelector('[data-action="confirmAttack"]');
+        ok("player.confirm_enabled", Boolean(confirmBtn && !confirmBtn.disabled));
+        if (confirmBtn) {
+          confirmBtn.click();
+          await waitMs(450);
+        }
+
+        // Inspect public attack message from PLAYER's perspective
+        const attackMsgs = game.messages.contents.filter((m) => m.flags?.["pf1-next"]?.type === "strike-attack");
+        const latest = attackMsgs.at(-1);
+        ok("player.attack_message_created", Boolean(latest));
+        if (latest) {
+          const flags = latest.flags["pf1-next"];
+          // Zero secret NPC defenses or resolution leaked in public flags!
+          ok("privacy.public_flags_no_resolution", flags.resolution === undefined || flags.resolution === null);
+          ok("privacy.public_flags_no_secret_name", !JSON.stringify(flags).includes("Xanthir Secret Boss"));
+
+          // Player must NOT see any GM-only snapshot messages OR any secret NPC data in private GM settings!
+          const leakedSnapshots = game.messages.contents.filter((m) => m.flags?.["pf1-next"]?.type === "gm-snapshot");
+          ok("privacy.player_sees_zero_gm_snapshots", leakedSnapshots.length === 0);
+          const playerSnapStore = game.settings.get("pf1", "gmAttackSnapshots") ?? {};
+          ok("privacy.player_sees_zero_private_settings_snapshots", !JSON.stringify(playerSnapStore).includes("Xanthir Secret Boss"));
+
+          // Check player chat card DOM: secret name must NOT appear, enemy Apply buttons must be pruned!
+          const cardEl = document.querySelector(`li.chat-message[data-message-id="${latest.id}"]`);
+          ok("privacy.player_card_dom_present", Boolean(cardEl));
+          if (cardEl) {
+            const text = cardEl.textContent || "";
+            ok("privacy.player_dom_hides_secret_name", !text.includes("Xanthir Secret Boss"));
+            const applyBtns = cardEl.querySelectorAll('[data-pf1-next-action="apply-damage"], [data-pf1-next-action="apply-damage-half"], [data-pf1-next-action="apply-clustered-damage"]');
+            ok("privacy.player_unowned_apply_pruned", applyBtns.length === 0);
+          }
+        }
+
+        return { passed, failures, attackMsgId: latest?.id ?? null };
+      }, setup);
+
+      // 3. GM verifies hydration, target edit + token deletion + browser reload persistence,
+      //    Stoneskin finite DR pool (GM pre-mitigated Apply + 0-net Absorb + recast reset),
+      //    Engine-to-Apply parity, and Condition Immunity + v14 seconds duration!
+      await new Promise((r) => setTimeout(r, 350));
+
+      const gmPreReload = await gm.eval(async ({ attackMsgId, npcId, npcTokenId }) => {
+        const failures = [];
+        let passed = 0;
+        const ok = (label, cond) => {
+          if (cond) passed += 1;
+          else failures.push(`${label}: assertion failed`);
+        };
+        const waitMs = (ms = 180) => new Promise((r) => setTimeout(r, ms));
+        await waitMs(250);
+
+        const gmPrivateStore = game.settings.get("pf1", "gmAttackSnapshots") ?? {};
+        const snapPayload = gmPrivateStore[attackMsgId] ?? null;
+        ok("gm.snapshot_private_store_persisted", Boolean(snapPayload));
+        ok("gm.snapshot_has_authoritative_resolution", Boolean(snapPayload && snapPayload.resolution?.targetName === "Xanthir Secret Boss"));
+
+        const cardEl = document.querySelector(`li.chat-message[data-message-id="${attackMsgId}"]`);
+        ok("gm.card_dom_present", Boolean(cardEl));
+        const preReloadText = cardEl?.textContent || "";
+        ok("gm.card_hydrated_with_real_target_name", preReloadText.includes("Xanthir Secret Boss"));
+
+        // Mutate NPC AC drastically via its Natural Armor buff and DELETE the NPC token before reloading GM browser!
+        const npc = game.actors.get(npcId);
+        const nacBuff = npc.items.find((i) => i.name === "Natural Armor");
+        if (nacBuff) {
+          await nacBuff.update({
+            "system.rules": [{
+              key: "FlatModifier",
+              selector: "ac",
+              value: 35,
+              bonusType: "naturalArmor",
+              label: "Natural Armor",
+            }],
+          });
+        }
+        const tok = canvas.scene.tokens.get(npcTokenId);
+        if (tok) await tok.delete();
+
+        return { passed, failures, snapTargetAc: snapPayload?.resolution?.targetAc ?? null };
+      }, { attackMsgId: playerRoll.attackMsgId, npcId: setup.npcId, npcTokenId: setup.npcTokenId });
+
+      // Reload GM browser completely to prove whispered snapshot survives reload after token deletion!
+      await gm.page.reload({ waitUntil: "domcontentloaded" });
+      await gm.page.waitForFunction(() => Boolean(globalThis.game?.ready && globalThis.canvas?.ready), { timeout: 60000 });
+      await new Promise((r) => setTimeout(r, 500));
+
+      const gmPostReload = await gm.eval(async ({ attackMsgId, npcId }) => {
+        const failures = [];
+        let passed = 0;
+        const ok = (label, cond) => {
+          if (cond) passed += 1;
+          else failures.push(`${label}: assertion failed`);
+        };
+        const eq = (label, actual, expected) => {
+          if (actual === expected) passed += 1;
+          else failures.push(`${label}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`);
+        };
+
+        // Post-reload GM card STILL shows hydrated attack-time snapshot!
+        const cardEl = document.querySelector(`li.chat-message[data-message-id="${attackMsgId}"]`);
+        ok("gm_reload.card_dom_present", Boolean(cardEl));
+        ok("gm_reload.hydrated_survives_reload_and_token_delete", Boolean(cardEl?.textContent?.includes("Xanthir Secret Boss")));
+
+        // ------------------------------------------------------------------
+        // Stoneskin finite DR pool: GM pre-mitigated Apply + 0-net Absorb + Recast Reset
+        // ------------------------------------------------------------------
+        const npc = game.actors.get(npcId);
+        const startHp = npc.system.attributes.hp.value;
+        const stPoolId = npc.pf1eNext.stage4.derived.defenses.dr?.[0]?.id ?? null;
+        ok("stoneskin.pool_key_present", Boolean(stPoolId && stPoolId.length > 0));
+
+        // Hit 1: 12 mundane slashing -> DR 10 absorbs 10 (pool 15 -> 5), 2 net HP damage
+        await npc.applyDamage(2, {
+          resolveDefenses: false,
+          defenseBreakdown: { drPoolUpdates: [{ kind: "dr", id: stPoolId, absorbed: 10, remainingAfter: 5 }] },
+        });
+        eq("stoneskin.hit1_hp_delta", npc.system.attributes.hp.value, startHp - 2);
+        eq("stoneskin.hit1_pool_remaining", npc.getFlag("pf1-next", "drPoolRemaining")?.[stPoolId], 5);
+
+        // Hit 2 (0-net Absorb!): 5 mundane slashing -> DR absorbs 5 (pool 5 -> 0), 0 HP damage!
+        await npc.applyDamage(0, {
+          resolveDefenses: false,
+          defenseBreakdown: { drPoolUpdates: [{ kind: "dr", id: stPoolId, absorbed: 5, remainingAfter: 0 }] },
+        });
+        eq("stoneskin.hit2_zero_net_hp_unchanged", npc.system.attributes.hp.value, startHp - 2);
+        eq("stoneskin.hit2_pool_depleted_to_0", npc.getFlag("pf1-next", "drPoolRemaining")?.[stPoolId], 0);
+
+        // Recast Stoneskin (delete old buff, create fresh buff) -> stale pool pruned & fresh pool = 15!
+        const oldBuff = npc.items.find((i) => i.type === "buff" && i.name === "Stoneskin");
+        if (oldBuff) await oldBuff.delete();
+        await npc.createEmbeddedDocuments("Item", [{
+          name: "Stoneskin",
+          type: "buff",
+          system: {
+            active: true,
+            rules: [{
+              key: "ResistanceDR",
+              kind: "dr",
+              value: 10,
+              bypass: { logic: "or", traits: ["adamantine"] },
+              poolMax: 15,
+              label: "Stoneskin",
+            }],
+          },
+        }]);
+        const newPoolId = npc.pf1eNext.stage4.derived.defenses.dr[0]?.id;
+        ok("stoneskin.recast_new_pool_key", Boolean(newPoolId && newPoolId !== stPoolId));
+        ok("stoneskin.recast_old_pool_cleared", npc.getFlag("pf1-next", "drPoolRemaining")?.[stPoolId] === undefined);
+
+        // ------------------------------------------------------------------
+        // Engine-to-Apply Parity: Half before DR/ER, ER before Vulnerability, Incorporeal, Hardness
+        // ------------------------------------------------------------------
+        const classesPack = game.packs.get("pf1-next.classes");
+        const classIdx = await classesPack.getIndex({ fields: ["name"] });
+        const fEntry = classIdx.find((e) => e.name.toLowerCase() === "fighter");
+        const fDocParity = (await classesPack.getDocument(fEntry._id)).toObject();
+        delete fDocParity._id;
+        fDocParity.system.level = 10;
+
+        const parityNpc = await Actor.create({
+          name: "Parity Defender",
+          type: "npc",
+          system: {
+            abilities: {
+              str: { value: 14 },
+              dex: { value: 12 },
+              con: { value: 16 },
+              int: { value: 10 },
+              wis: { value: 10 },
+              cha: { value: 10 },
+            },
+            traits: {
+              eres: [{ formula: "10", types: ["fire"] }],
+              dv: ["fire"],
+              dr: [{ formula: "5", types: ["magic"] }],
+            },
+          },
+          items: [fDocParity],
+        });
+        const parityStartHp = parityNpc.system.attributes.hp.value;
+        // 20 fire vs ER 10 + Fire Vulnerability -> (20 - 10) * 1.5 = 15 HP damage
+        await parityNpc.applyDamage(20, {
+          damageInstances: [{ amount: 20, damageType: "fire", hitGroup: 0 }],
+        });
+        eq("parity.er_before_vuln_hp", parityNpc.system.attributes.hp.value, parityStartHp - 15);
+
+        // Half damage (ratio 0.5) on 16 mundane slashing vs DR 5/magic -> floor(16*0.5)=8, minus DR 5 = 3 HP!
+        await parityNpc.applyDamage(16, {
+          ratio: 0.5,
+          damageInstances: [{ amount: 16, damageType: "slashing", enhancementBonus: 0, isMagical: false, hitGroup: 0 }],
+        });
+        eq("parity.half_before_dr_hp", parityNpc.system.attributes.hp.value, parityStartHp - 18);
+
+        // ------------------------------------------------------------------
+        // Rule Element Condition Immunity + PF1 v14 Seconds Duration
+        // ------------------------------------------------------------------
+        const paladinAuraPc = await Actor.create({
+          name: "Fearless Paladin",
+          type: "character",
+          items: [{
+            name: "Aura of Courage",
+            type: "feat",
+            system: {
+              subType: "classFeat",
+              rules: [{
+                key: "ResistanceDR",
+                kind: "immunity",
+                conditionOrTraitImmunities: ["fear"],
+                label: "Aura of Courage",
+              }],
+            },
+          }],
+        });
+        const immSet = paladinAuraPc.getConditionImmunities();
+        ok("conditions.rule_element_fear_immunity", immSet.has("fear") && immSet.has("frightened"));
+        await paladinAuraPc.setConditions({ frightened: true });
+        ok("conditions.immune_actor_blocks_frightened", !paladinAuraPc.statuses.has("frightened"));
+
+        // Non-immune actor gets ActiveEffect with v14 duration.seconds = 12
+        await parityNpc.setConditions({ shaken: { duration: { value: 12, units: "seconds", expiry: null } } });
+        const shakenAe = parityNpc.effects.find((e) => e.statuses?.has("shaken"));
+        ok("conditions.non_immune_gets_seconds_duration", Boolean(shakenAe && shakenAe.duration?.seconds === 12));
+
+        await paladinAuraPc.delete();
+        await parityNpc.delete();
+        await npc.delete();
+
+        return { passed, failures };
+      }, { attackMsgId: playerRoll.attackMsgId, npcId: setup.npcId });
+
+      // Clean up player PC
+      await gm.eval(async ({ pcId }) => {
+        const pc = game.actors.get(pcId);
+        if (pc) await pc.delete();
+      }, { pcId: setup.pcId });
+
+      const allFailures = [
+        ...playerRoll.failures,
+        ...gmPreReload.failures,
+        ...gmPostReload.failures,
+      ];
+      const totalPassed = playerRoll.passed + gmPreReload.passed + gmPostReload.passed;
+
+      return {
+        ok: allFailures.length === 0,
+        passedChecks: totalPassed,
+        failedChecks: allFailures.length,
+        failures: allFailures,
+        details: {
+          playerChecks: playerRoll.passed,
+          gmPreReloadChecks: gmPreReload.passed,
+          gmPostReloadChecks: gmPostReload.passed,
+        },
+      };
+    },
+  });
+}
+
+runShardIfMain(import.meta.url, runShardC, 30103);

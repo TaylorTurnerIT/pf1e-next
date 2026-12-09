@@ -713,4 +713,57 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       (globalThis as Record<string, unknown>).CONST = origConst;
     }
   });
+
+  it("extracts PF1 v11 roll-data classes and class base saves inside ActorPF#_preparePf1eNext", () => {
+    const fighterClass = {
+      id: "cls-fighter",
+      name: "Fighter",
+      type: "class",
+      system: {
+        tag: "fighter",
+        level: 12,
+        savingThrows: {
+          fort: { base: 8, good: true },
+          ref: { base: 4, good: false },
+          will: { base: 4, good: false },
+        },
+      },
+    };
+    const fakeActor: Record<string, any> = {
+      id: "act-v11-prep",
+      name: "Fighter 12",
+      // Live PF1 v11 exposes roll-data class summaries (`{ level }`), not ItemPF documents, on `actor.classes`
+      classes: { fighter: { level: 12, unlevel: 12, hd: 10 } },
+      itemTypes: { class: [fighterClass] },
+      items: [fighterClass],
+      statuses: new Set(),
+      flags: {},
+      system: {
+        abilities: {
+          str: { total: 20 },
+          dex: { total: 14 },
+          con: { total: 14 },
+          int: { total: 10 },
+          wis: { total: 12 },
+          cha: { total: 8 },
+        },
+        details: { level: { value: 12 } },
+        traits: { size: { base: "med" }, stature: "tall" },
+        attributes: {
+          bab: { total: 12 },
+          // PC savingThrows have no top-level `.base`; base saves come from `itemTypes.class`
+          savingThrows: {
+            fort: { total: 10 },
+            ref: { total: 6 },
+            will: { total: 5 },
+          },
+        },
+      },
+      resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+    };
+
+    (ActorPF.prototype as Record<string, any>)._preparePf1eNext.call(fakeActor);
+    expect(fakeActor.pf1eNext.stage1._inputSnapshot.classes).toEqual({ fighter: 12 });
+    expect(fakeActor.pf1eNext.stage1._inputSnapshot.baseSaves).toEqual({ fort: 8, ref: 4, will: 4 });
+  });
 });

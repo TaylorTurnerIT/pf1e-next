@@ -1426,10 +1426,24 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const classes = {};
-    if (this.classes) {
-      for (const [tag, clsItem] of Object.entries(this.classes)) {
-        const lvl = clsItem?.system?.level ?? 0;
+    if (this.classes && typeof this.classes === "object") {
+      for (const [tag, clsData] of Object.entries(this.classes)) {
+        const lvl = Number(clsData?.level ?? clsData?.system?.level ?? 0);
         if (lvl > 0) classes[tag] = lvl;
+      }
+    }
+    const classItems = this.itemTypes?.class
+      ?? (this.items ? Array.from(this.items).filter((i) => i?.type === "class") : []);
+    if (Object.keys(classes).length === 0 && classItems.length > 0) {
+      for (const clsItem of classItems) {
+        const lvl = Number(clsItem?.system?.level ?? 0);
+        if (lvl <= 0) continue;
+        const rawTag = String(clsItem?.system?.tag || clsItem?.name || "")
+          .trim()
+          .toLowerCase()
+          .replaceAll(/[^a-z0-9_]+/g, "_")
+          .replaceAll(/^_+|_+$/g, "");
+        if (rawTag) classes[rawTag] = (classes[rawTag] ?? 0) + lvl;
       }
     }
 
@@ -1482,10 +1496,27 @@ export class ActorPF extends foundry.documents.Actor {
             : (rawSize?.base ?? "med"));
     const stature = this.system?.traits?.stature === "long" ? "long" : "tall";
     const saves = this.system?.attributes?.savingThrows;
+    const useFractionalSaves = Boolean(globalThis.pf1?.settings?.fractional);
+    const computeBaseSave = (saveId) => {
+      const explicitBase = saves?.[saveId]?.base;
+      let total = Number.isFinite(Number(explicitBase)) ? Number(explicitBase) : 0;
+      if (classItems.length > 0) {
+        let classSum = 0;
+        let hasGood = false;
+        for (const clsItem of classItems) {
+          const saveEntry = clsItem?.system?.savingThrows?.[saveId];
+          const clsBase = Number(saveEntry?.base ?? 0);
+          if (Number.isFinite(clsBase)) classSum += clsBase;
+          if (useFractionalSaves && saveEntry?.good === true) hasGood = true;
+        }
+        total += useFractionalSaves ? Math.floor(classSum) + (hasGood ? 2 : 0) : classSum;
+      }
+      return total;
+    };
     const baseSaves = {
-      fort: saves?.fort?.base ?? 0,
-      ref: saves?.ref?.base ?? 0,
-      will: saves?.will?.base ?? 0,
+      fort: computeBaseSave("fort"),
+      ref: computeBaseSave("ref"),
+      will: computeBaseSave("will"),
     };
 
     const prepared = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({

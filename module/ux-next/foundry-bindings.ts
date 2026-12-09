@@ -117,7 +117,11 @@ export interface FoundryRuntimeAdapter {
     messages?: Iterable<{ id?: string; flags?: Record<string, Record<string, unknown> | undefined> }> & {
       contents?: ReadonlyArray<{ id?: string; flags?: Record<string, Record<string, unknown> | undefined> }>;
     };
-    settings?: { get?: (scope: string, key: string) => unknown };
+    settings?: {
+      get?: (scope: string, key: string) => unknown;
+      set?: (scope: string, key: string, value: unknown) => Promise<unknown>;
+      settings?: { has?: (fullKey: string) => boolean };
+    };
     actors?: { get?: (id: string) => unknown };
   };
   readonly ui?: {
@@ -144,7 +148,7 @@ export interface PF1NextRuntimeRegistrationResult {
   readonly registeredChatHook: boolean;
 }
 
-const NEXT_ENRICHER_PATTERN = /@(Check|Damage|Effect|Template)\[([^\]]+)\](?:\{([^}]*)\})?/g;
+const NEXT_ENRICHER_PATTERN = /@(Check|Damage|Effect|Template)\[((?:[^[\]]|\[[^[\]]*\])+)\](?:\{([^}]*)\})?/g;
 
 function createTextEnricherElement(html: string): unknown {
   const doc = (globalThis as {
@@ -171,6 +175,13 @@ export function createPF1NextTextEnricher(
     async enricher(match: RegExpMatchArray): Promise<unknown> {
       const token = match[0];
       if (!token) return null;
+      // Preserve legacy PF1 core `@Damage[10;nonlethal]` enricher syntax when no typed bracket `[fire]` or pipe `|` is used
+      if (match[1] === "Damage") {
+        const inner = match[2] ?? "";
+        if (!inner.includes("[") && !inner.includes("|")) {
+          return null;
+        }
+      }
       const parsed = parseEnricher(token);
       if (!parsed) return null;
       const html = renderEnricherHtml(parsed, {
@@ -885,6 +896,74 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
   }
 }
 
+const MAX_PRIVATE_GM_SNAPSHOTS = 200;
+let gmSnapshotStoreQueue: Promise<void> = Promise.resolve();
+
+function hasPrivateUserSnapshotStore(runtime: FoundryRuntimeAdapter): boolean {
+  if (!runtime.game?.user?.isGM) return false;
+  const settings = runtime.game.settings;
+  if (!settings || typeof settings.get !== "function" || typeof settings.set !== "function") return false;
+  return Boolean(settings.settings?.has?.("pf1.gmAttackSnapshots"));
+}
+
+function readPrivateUserSnapshotMap(runtime: FoundryRuntimeAdapter): Record<string, Record<string, unknown>> {
+  if (!hasPrivateUserSnapshotStore(runtime)) return {};
+  try {
+    const raw = runtime.game?.settings?.get?.("pf1", "gmAttackSnapshots");
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      return raw as Record<string, Record<string, unknown>>;
+    }
+  } catch {
+    // Ignore read error
+  }
+  return {};
+}
+
+function hydrateSnapshotFromPrivateRecord(rec: Record<string, unknown> | undefined): CachedGmCardSnapshot | null {
+  if (!rec || typeof rec !== "object") return null;
+  if (!rec.resolution || typeof rec.resolution !== "object") return null;
+  const rawBanner = rec.tacticalBanner;
+  const banner = rawBanner && typeof rawBanner === "object" && typeof (rawBanner as { message?: unknown }).message === "string"
+    ? (rawBanner as TacticalBannerPayload)
+    : undefined;
+  return {
+    resolution: rec.resolution as FullAttackResolutionResult,
+    tacticalTags: Array.isArray(rec.tacticalTags) ? rec.tacticalTags.map(String) : [],
+    ...(banner ? { tacticalBanner: banner } : {}),
+    authoritative: Boolean(rec.authoritative),
+    ...(rec.source === "live-gm" || rec.source === "create-hook" || rec.source === "render-replay"
+      ? { source: rec.source }
+      : {}),
+  };
+}
+
+function enqueuePrivateSnapshotMutation(
+  runtime: FoundryRuntimeAdapter,
+  mutator: (current: Record<string, Record<string, unknown>>) => Record<string, Record<string, unknown>> | null,
+): Promise<void> {
+  const run = gmSnapshotStoreQueue.then(async () => {
+    if (!hasPrivateUserSnapshotStore(runtime)) return;
+    const current = { ...readPrivateUserSnapshotMap(runtime) };
+    const next = mutator(current);
+    if (!next) return;
+    const keys = Object.keys(next);
+    if (keys.length > MAX_PRIVATE_GM_SNAPSHOTS) {
+      keys.sort((a, b) => Number(next[a]?.savedAt ?? 0) - Number(next[b]?.savedAt ?? 0));
+      const dropCount = keys.length - MAX_PRIVATE_GM_SNAPSHOTS;
+      for (let i = 0; i < dropCount; i += 1) {
+        delete next[keys[i]!];
+      }
+    }
+    try {
+      await runtime.game?.settings?.set?.("pf1", "gmAttackSnapshots", next);
+    } catch {
+      // Non-fatal: in-memory cache still stabilizes the GM session.
+    }
+  });
+  gmSnapshotStoreQueue = run.catch(() => undefined);
+  return run;
+}
+
 function findPersistedGmSnapshot(
   parentMessageId: string | null,
   runtime: FoundryRuntimeAdapter,
@@ -892,6 +971,15 @@ function findPersistedGmSnapshot(
   if (!parentMessageId) return null;
   const cached = GM_SNAPSHOT_CACHE.get(parentMessageId);
   if (cached) return cached;
+
+  if (hasPrivateUserSnapshotStore(runtime)) {
+    const privateMap = readPrivateUserSnapshotMap(runtime);
+    const hydrated = hydrateSnapshotFromPrivateRecord(privateMap[parentMessageId]);
+    if (hydrated) {
+      GM_SNAPSHOT_CACHE.set(parentMessageId, hydrated);
+      return hydrated;
+    }
+  }
 
   syncGmSnapshotIndex(runtime);
   return GM_SNAPSHOT_CACHE.get(parentMessageId) ?? null;
@@ -947,6 +1035,13 @@ export async function discardGmAttackSnapshot(
   GM_SNAPSHOT_COMPANION_IDS.delete(parentMessageId);
   gmSnapshotIndexSignature = "";
   if (!runtime || !runtime.game?.user?.isGM) return;
+  if (hasPrivateUserSnapshotStore(runtime)) {
+    await enqueuePrivateSnapshotMutation(runtime, (current) => {
+      if (!(parentMessageId in current)) return null;
+      delete current[parentMessageId];
+      return current;
+    });
+  }
   const activeGM = runtime.game.users?.activeGM;
   if (activeGM && activeGM.isSelf === false) return;
   const list = readMessageRecords(runtime);
@@ -1124,6 +1219,41 @@ async function persistGmCompanionSnapshot(
   runtime: FoundryRuntimeAdapter,
 ): Promise<void> {
   if (!parentMessageId || DELETED_PARENT_IDS.has(parentMessageId) || !runtime.game?.user?.isGM) return;
+
+  // Prefer Foundry v14 private `scope: "user"` server storage when registered so ZERO
+  // GM snapshot documents or secret NPC flags ever replicate over the wire to players.
+  if (hasPrivateUserSnapshotStore(runtime)) {
+    const incomingPriority = getSnapshotPriority(snapshot);
+    const work = enqueuePrivateSnapshotMutation(runtime, (current) => {
+      if (DELETED_PARENT_IDS.has(parentMessageId)) return null;
+      const latestSnap = GM_SNAPSHOT_CACHE.get(parentMessageId) ?? snapshot;
+      const existing = current[parentMessageId];
+      if (existing) {
+        const existingPriority = getSnapshotPriority({
+          authoritative: Boolean(existing.authoritative),
+          source: typeof existing.source === "string" ? existing.source : undefined,
+        });
+        if (Math.max(incomingPriority, getSnapshotPriority(latestSnap)) < existingPriority) {
+          return null;
+        }
+      }
+      current[parentMessageId] = {
+        authoritative: Boolean(latestSnap.authoritative),
+        ...(latestSnap.source ? { source: latestSnap.source } : {}),
+        resolution: latestSnap.resolution,
+        tacticalTags: [...latestSnap.tacticalTags],
+        ...(latestSnap.tacticalBanner ? { tacticalBanner: latestSnap.tacticalBanner } : {}),
+        savedAt: Date.now(),
+      };
+      return current;
+    }).finally(() => {
+      GM_SNAPSHOT_PERSIST_INFLIGHT.delete(parentMessageId);
+    });
+    GM_SNAPSHOT_PERSIST_INFLIGHT.set(parentMessageId, work);
+    await work;
+    return;
+  }
+
   const activeGM = runtime.game.users?.activeGM;
   if (activeGM && activeGM.isSelf === false) return;
 
@@ -1656,7 +1786,7 @@ export function registerPF1NextRuntime(
     };
     const entry = createPF1NextTextEnricher(getGmPrivacyMode);
     if (!runtime.CONFIG.TextEditor.enrichers.some((e) => e.id === entry.id)) {
-      runtime.CONFIG.TextEditor.enrichers.push(entry);
+      runtime.CONFIG.TextEditor.enrichers.unshift(entry);
     }
     enricherIds.push(entry.id);
   }

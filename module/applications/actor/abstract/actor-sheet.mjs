@@ -3364,6 +3364,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} content
    */
   #onSearchFilter(event, query, rgx, content) {
+    if (!content) return;
     const clear = query.length === 0;
 
     for (const list of content.querySelectorAll(".item-list")) {

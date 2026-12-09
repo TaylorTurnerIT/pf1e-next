@@ -697,6 +697,13 @@ function markDeprecations() {
 Hooks.once("setup", function pf1Setup() {
   time.calendar.finalize();
 
+  // Preload PF1e-Next compiled rule overlays (2,938 feats, 41 archetypes, EitR overrides, item/trait/spell links)
+  // so Character Builder and rule lookups are ready before the user opens any sheet.
+  const nextOverridesBase = `systems/${game.system?.id ?? PF1CONST.SYSTEM_ID}/next-overrides`;
+  pf1eNextRules.ensureDefaultCompiledRuleIndex(nextOverridesBase).catch((err) => {
+    console.warn("PF1 | Failed to preload PF1e-Next compiled rule overlays:", err);
+  });
+
   // Replace default compendium class
   for (const pack of game.packs) {
     if (pack.documentName !== "Item") continue;

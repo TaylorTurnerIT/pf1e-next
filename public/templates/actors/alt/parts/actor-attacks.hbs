@@ -122,7 +122,7 @@
   {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category="attacks" sections=attacks noEmpty=attacks.noEmpty}}
 
   <div class="combat-attacks" style="overflow-y: auto;">
-    <section class="attacks-body">
+    <section class="attacks-body item-groups-list">
       {{#each attacks as |section sid|}}
         {{#unless section._hidden}}
           <div class="inventory-group flexcol">

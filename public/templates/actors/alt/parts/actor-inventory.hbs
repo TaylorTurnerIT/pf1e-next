@@ -31,7 +31,7 @@
 
   {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category="inventory" sections=inventory}}
 
-  <section class="inventory-body">
+  <section class="inventory-body item-groups-list">
     {{#each inventory as |section|}}
       {{#unless section._hidden}}
         <ol class="item-list inventory-group flexcol" data-list="{{section.id}}" data-type="{{section.create.type}}" data-subtype="{{section.create.system.subType}}">

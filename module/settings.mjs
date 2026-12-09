@@ -950,6 +950,17 @@ export function registerSystemSettings() {
     },
   });
 
+  /**
+   * Private GM-only attack-time hydration snapshots (strictly user-scoped so
+   * Foundry VTT never replicates NPC AC/DR/ER resolution data to player clients).
+   */
+  game.settings.register("pf1", "gmAttackSnapshots", {
+    scope: "user",
+    config: false,
+    type: new fields.ObjectField({ initial: {} }),
+    default: {},
+  });
+
   // Define setting cache
   Object.defineProperty(pf1, "settings", {
     value: {

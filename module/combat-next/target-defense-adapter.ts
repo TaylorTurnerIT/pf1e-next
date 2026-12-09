@@ -258,8 +258,9 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     }
   }
   for (const rawEntry of unwrapResistanceList(traits.dr)) {
-    const entry = rawEntry as { amount?: unknown; types?: unknown; operator?: unknown; logic?: unknown } | null;
-    const value = Number(entry?.amount ?? 0);
+    const entry = rawEntry as { amount?: unknown; formula?: unknown; types?: unknown; operator?: unknown; logic?: unknown } | null;
+    const rawVal = entry?.amount ?? (entry?.formula !== undefined && Number.isFinite(Number(entry.formula)) ? Number(entry.formula) : 0);
+    const value = Number(rawVal ?? 0);
     if (!(value > 0)) continue;
     const bypassTraits = unwrapEntryTypes(entry?.types);
     const bypassLogic: "none" | "or" | "and" = bypassTraits.length === 0
@@ -293,8 +294,9 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     }
   }
   for (const rawEntry of unwrapResistanceList(traits.eres)) {
-    const entry = rawEntry as { amount?: unknown; types?: unknown } | null;
-    const value = Number(entry?.amount ?? 0);
+    const entry = rawEntry as { amount?: unknown; formula?: unknown; types?: unknown } | null;
+    const rawVal = entry?.amount ?? (entry?.formula !== undefined && Number.isFinite(Number(entry.formula)) ? Number(entry.formula) : 0);
+    const value = Number(rawVal ?? 0);
     if (!(value > 0)) continue;
     for (const t of unwrapEntryTypes(entry?.types)) {
       const key = normalizeDamageTrait(t);

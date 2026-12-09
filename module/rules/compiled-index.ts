@@ -695,11 +695,11 @@ export type FetchLike = (input: string) => Promise<{
 
 /**
  * Load all compiled rule packs over HTTP / Foundry VTT static assets
- * (e.g. `loadCompiledRuleIndexFromBaseUrl("systems/pf1-next/packs/next-overrides")`).
+ * (e.g. `loadCompiledRuleIndexFromBaseUrl("systems/pf1-next/next-overrides")`).
  * Zero Foundry globals required.
  */
 export async function loadCompiledRuleIndexFromBaseUrl(
-  baseUrl = "systems/pf1-next/packs/next-overrides",
+  baseUrl = "systems/pf1-next/next-overrides",
   fetchImpl?: FetchLike,
 ): Promise<CompiledRuleIndex> {
   const fetcher: FetchLike | undefined = fetchImpl ?? (typeof globalThis.fetch === "function"
@@ -722,6 +722,7 @@ export async function loadCompiledRuleIndexFromBaseUrl(
 
 let defaultCompiledRuleIndex: CompiledRuleIndex = new CompiledRuleIndex();
 let defaultIndexInitialized = false;
+let pendingDefaultIndexLoad: Promise<CompiledRuleIndex> | null = null;
 
 export function setDefaultCompiledRuleIndex(
   indexOrBundle: CompiledRuleIndex | CompiledRuleIndexBundle,
@@ -730,7 +731,24 @@ export function setDefaultCompiledRuleIndex(
     ? indexOrBundle
     : new CompiledRuleIndex(indexOrBundle);
   defaultIndexInitialized = true;
+  pendingDefaultIndexLoad = null;
   return defaultCompiledRuleIndex;
+}
+
+export function ensureDefaultCompiledRuleIndex(
+  baseUrl = "systems/pf1-next/next-overrides",
+  fetchImpl?: FetchLike,
+): Promise<CompiledRuleIndex> {
+  if (defaultIndexInitialized) return Promise.resolve(defaultCompiledRuleIndex);
+  if (!pendingDefaultIndexLoad) {
+    pendingDefaultIndexLoad = loadCompiledRuleIndexFromBaseUrl(baseUrl, fetchImpl)
+      .then((loaded) => setDefaultCompiledRuleIndex(loaded))
+      .catch((err) => {
+        pendingDefaultIndexLoad = null;
+        throw err;
+      });
+  }
+  return pendingDefaultIndexLoad;
 }
 
 export function getDefaultCompiledRuleIndex(): CompiledRuleIndex {
@@ -744,6 +762,7 @@ export function hasDefaultCompiledRuleIndex(): boolean {
 export function resetDefaultCompiledRuleIndex(): void {
   defaultCompiledRuleIndex = new CompiledRuleIndex();
   defaultIndexInitialized = false;
+  pendingDefaultIndexLoad = null;
 }
 
 /* -------------------------------------------------------------------------- */
