@@ -335,9 +335,13 @@ function toStrikeRowView(
 
   let ammoLabel: string | null = null;
   if (strike.ammo) {
-    ammoLabel = strike.ammo.capacity !== null
-      ? `${strike.ammo.remaining}/${strike.ammo.capacity}`
-      : String(strike.ammo.remaining);
+    if (strike.ammo.abundant && strike.ammo.capacity === null) {
+      ammoLabel = "∞";
+    } else {
+      ammoLabel = strike.ammo.capacity !== null
+        ? `${strike.ammo.remaining}/${strike.ammo.capacity}`
+        : String(strike.ammo.remaining);
+    }
   }
 
   const isInspected = inspectedStrikeId === strike.id;
@@ -358,7 +362,7 @@ function toStrikeRowView(
     gripButtons,
     showAmmoControl: strike.ammo !== null,
     ammoLabel,
-    ammoOutOfStock: strike.ammo !== null && strike.ammo.remaining <= 0,
+    ammoOutOfStock: strike.ammo !== null && !strike.ammo.abundant && strike.ammo.remaining <= 0,
     isInspected,
     inspect: isInspected ? buildInspectView(strike) : null,
   };

@@ -28,8 +28,11 @@ import {
 } from "../../combat-next/target-defense-adapter.ts";
 import {
   evaluateFlanking,
+  getTokenFootprint,
+  isSquareWithinReachFt,
   measureTokenDistanceFt,
 } from "../../ux-next/canvas/tactical-overlays.ts";
+import { cacheGmAttackSnapshot } from "../../ux-next/foundry-bindings.ts";
 
 export const ATTACK_CARD_TEMPLATE = "systems/pf1-next/templates/chat/attack-next-card.hbs";
 export const DAMAGE_CARD_TEMPLATE = "systems/pf1-next/templates/chat/damage-next-card.hbs";
@@ -323,7 +326,10 @@ export function findActorCompatibleAmmo(actor, weaponItem) {
     return extra === rawAmmoType || String(i.name ?? "").toLowerCase().includes(rawAmmoType);
   });
 
-  const hasAbundant = stacks.some((s) => Boolean(s.system?.abundant));
+  // Honor explicit default stack abundance strictly; otherwise check whether all or the first selected stack is abundant
+  const hasAbundant = explicitStack
+    ? Boolean(explicitStack.system?.abundant)
+    : stacks.some((s) => Boolean(s.system?.abundant));
   const totalStock = stacks.reduce((sum, s) => sum + Math.max(0, Math.floor(Number(s.system?.quantity ?? 0))), 0);
   return { ammoType: rawAmmoType, stacks, totalStock, hasAbundant };
 }
@@ -356,6 +362,10 @@ function getFirstItemAction(item) {
   if (item?.actions && typeof item.actions.values === "function") {
     const first = item.actions.values().next().value;
     if (first) return first;
+  }
+  if (actions && typeof actions === "object" && !Array.isArray(actions)) {
+    const vals = Object.values(actions);
+    if (vals.length > 0) return vals[0];
   }
   return null;
 }
@@ -436,6 +446,8 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   // Ammunition: supports tracked magazine (`flags["pf1-next"].loadedAmmo` / legacy `system.ammo.quantity`)
   // AND live PF1 quiver/inventory stacks without falsely blocking capacity weapons that lack `system.ammo.quantity`.
   const actionAmmoType = String(firstAction?.ammo?.type ?? sys.ammo?.type ?? "").trim();
+  const parsedAmmoCost = Number(firstAction?.ammo?.cost ?? 1);
+  const perShot = Number.isFinite(parsedAmmoCost) && parsedAmmoCost >= 1 ? Math.floor(parsedAmmoCost) : 1;
   let ammo = null;
   if (actionAmmoType) {
     if (hasTrackedMagazine(item)) {
@@ -443,6 +455,7 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
         name: actionAmmoType,
         remaining: getTrackedLoadedAmmo(item),
         capacity: Number(sys.ammo.capacity),
+        perShot,
       };
     }
     else if (actor) {
@@ -451,6 +464,8 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
         name: actionAmmoType,
         remaining: hasAbundant ? Math.max(totalStock, 1) : totalStock,
         capacity: null,
+        perShot,
+        ...(hasAbundant ? { abundant: true } : {}),
       };
     }
     else if (typeof sys.ammo?.quantity === "number") {
@@ -458,6 +473,7 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
         name: actionAmmoType,
         remaining: Math.max(0, Math.floor(sys.ammo.quantity)),
         capacity: typeof sys.ammo.capacity === "number" ? sys.ammo.capacity : null,
+        perShot,
       };
     }
   }
@@ -466,6 +482,9 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   const actionType = String(firstAction?.actionType ?? "").toLowerCase();
   const isTouch = Boolean(firstAction?.touch || actionType === "msak" || actionType === "rsak");
   const normalizedProps = normalizeWeaponPropertiesMap(sys.properties);
+  const naturalPrimary = typeof firstAction?.naturalAttack?.primary === "boolean"
+    ? firstAction.naturalAttack.primary
+    : undefined;
 
   // Live PF1 `WeaponModel.proficient` defaults to `false` ("Force Proficient" override);
   // real proficiency lives on `sys.isProficient` / `item.isProficient` / `actor.hasWeaponProficiency(item)`!
@@ -510,6 +529,7 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     rangeIncrementFt,
     ammo,
     isTouch,
+    ...(naturalPrimary === undefined ? {} : { naturalPrimary }),
     actionId: firstAction?.id ?? null,
     system: sys,
   };
@@ -1002,7 +1022,8 @@ export function adaptFoundryTokenToTactical(token, gridSizePx = 100, activeStrik
   const size = normalizeSizeKey(sys.traits?.size ?? "med");
   const stature = sys.traits?.stature === "long" ? "long" : "tall";
   const dispNum = Number(doc.disposition ?? 0);
-  const disposition = dispNum >= 1 ? "friendly" : (dispNum <= -1 ? "hostile" : "neutral");
+  // Foundry v14: FRIENDLY = 1, NEUTRAL = 0, HOSTILE = -1, SECRET = -2 (Traps & hidden-faction NPCs!)
+  const disposition = dispNum >= 1 ? "friendly" : (dispNum === -1 ? "hostile" : "neutral");
 
   const items = Array.from(actor?.items ?? []);
   let hasOutflank = false;
@@ -1163,21 +1184,123 @@ function humanizeFlankingReason(flankRes, { isMelee, hasTarget, distanceFt, effe
   return "Auto: Not flanking — no threatening ally on opposite side";
 }
 
-function isEnemyTokenEligibleForAutoTarget(candidate, attackerToken, attackerDisposition, isViewerGM) {
+function classifyTokenDisposition(doc) {
+  const dispNum = Number(doc?.disposition ?? 0);
+  if (dispNum >= 1) return "friendly";
+  const hostileConst = globalThis.CONST?.TOKEN_DISPOSITIONS?.HOSTILE ?? -1;
+  if (dispNum === hostileConst) return "hostile";
+  const secretConst = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
+  if (dispNum <= secretConst) return "secret";
+  return "neutral";
+}
+
+function getViewerSafeTokenName(token, isViewerGM, fallback = "an enemy") {
+  const doc = token?.document ?? token;
+  const displayMode = doc?.displayName;
+  const isOwner = Boolean(token?.actor?.isOwner ?? doc?.actor?.isOwner);
+  const modes = globalThis.CONST?.TOKEN_DISPLAY_MODES ?? { NONE: 0, CONTROL: 10, OWNER_HOVER: 20, OWNER: 40 };
+  const ownerOnlyModes = new Set([modes.NONE ?? 0, modes.CONTROL ?? 10, modes.OWNER_HOVER ?? 20, modes.OWNER ?? 40]);
+  if (!isViewerGM && !isOwner && typeof displayMode === "number" && ownerOnlyModes.has(displayMode)) {
+    return fallback;
+  }
+  return String(token?.name ?? doc?.name ?? token?.actor?.name ?? fallback);
+}
+
+function tokensShareSceneLevel(tokenA, tokenB) {
+  const levelA = (tokenA?.document ?? tokenA)?.level;
+  const levelB = (tokenB?.document ?? tokenB)?.level;
+  if (levelA !== undefined && levelA !== null && levelB !== undefined && levelB !== null) {
+    return levelA === levelB;
+  }
+  return true;
+}
+
+/**
+ * Shared PF1e 3D distance + CRB p. 193 melee reach & dead-zone evaluator used identically
+ * by both Closest-Enemy Auto-Targeting and explicit-target checks.
+ * - Includes vertical elevation via PF1e 1-2-1-2 3D distance math.
+ * - Uses `isSquareWithinReachFt` so 10-ft reach (Longspear, Enlarge Person, Large creatures)
+ *   legally threatens 2 squares diagonally (`dx=2, dy=2`, CRB p. 193).
+ * - Dead zone on reach weapons is bypassed ONLY by `Short Haft` (not Armor Spikes or Bite).
+ */
+function evaluateTokenSpatialRelation(attackerToken, targetToken, attackerTactical, targetTactical, { isMelee, effectiveReachFt, gridDistanceFt }) {
+  const aDoc = attackerToken?.document ?? attackerToken;
+  const tDoc = targetToken?.document ?? targetToken;
+  const elevDiffFt = Math.abs(Number(aDoc?.elevation ?? 0) - Number(tDoc?.elevation ?? 0));
+  const rawHoriz5Ft = measureTokenDistanceFt(attackerTactical, targetTactical);
+  const horizFt = Math.round((rawHoriz5Ft / 5) * gridDistanceFt);
+  let distanceFt = horizFt;
+  if (elevDiffFt > 0) {
+    const horizSq = rawHoriz5Ft / 5;
+    const vertSq = elevDiffFt / gridDistanceFt;
+    const maxAx = Math.max(horizSq, vertSq);
+    const minAx = Math.min(horizSq, vertSq);
+    distanceFt = Math.round((maxAx + Math.floor(minAx / 2)) * gridDistanceFt);
+  }
+
+  if (!isMelee) {
+    return { distanceFt, elevDiffFt, inReach: true, inDeadZone: false, hasDeadZone: false, minReachFt: 0 };
+  }
+
+  const hasDeadZone = attackerTactical.isReachWeapon && !attackerTactical.hasShortHaft;
+  const minReachFt = hasDeadZone
+    ? Math.min(effectiveReachFt, Math.max(attackerTactical.naturalReachFt + 5, effectiveReachFt / 2))
+    : 0;
+
+  if (elevDiffFt > effectiveReachFt) {
+    return { distanceFt, elevDiffFt, inReach: false, inDeadZone: false, hasDeadZone, minReachFt };
+  }
+
+  const deadZoneMaxFt = hasDeadZone ? Math.max(0, minReachFt - gridDistanceFt) : 0;
+
+  const reach5 = Math.round((effectiveReachFt / gridDistanceFt) * 5);
+  const dead5 = hasDeadZone ? Math.round((deadZoneMaxFt / gridDistanceFt) * 5) : 0;
+  const attackerBounds = getTokenFootprint(attackerTactical);
+  const targetBounds = getTokenFootprint(targetTactical);
+
+  let anyWithinMax = false;
+  let anyLegal = false;
+  for (let sx = targetBounds.minX; sx < targetBounds.maxX; sx += 1) {
+    for (let sy = targetBounds.minY; sy < targetBounds.maxY; sy += 1) {
+      const overlaps = sx >= attackerBounds.minX && sx < attackerBounds.maxX
+        && sy >= attackerBounds.minY && sy < attackerBounds.maxY;
+      let withinMax;
+      let insideDeadZone;
+      if (overlaps) {
+        withinMax = elevDiffFt <= effectiveReachFt;
+        insideDeadZone = hasDeadZone && elevDiffFt <= deadZoneMaxFt;
+      }
+      else {
+        withinMax = isSquareWithinReachFt(attackerBounds, { x: sx, y: sy }, reach5)
+          && (elevDiffFt === 0 || distanceFt <= effectiveReachFt);
+        insideDeadZone = hasDeadZone
+          && dead5 > 0
+          && isSquareWithinReachFt(attackerBounds, { x: sx, y: sy }, dead5)
+          && elevDiffFt <= deadZoneMaxFt;
+      }
+      if (withinMax) {
+        anyWithinMax = true;
+        if (!insideDeadZone) anyLegal = true;
+      }
+    }
+  }
+
+  if (anyLegal) {
+    return { distanceFt, elevDiffFt, inReach: true, inDeadZone: false, hasDeadZone, minReachFt };
+  }
+  if (anyWithinMax && hasDeadZone) {
+    return { distanceFt, elevDiffFt, inReach: false, inDeadZone: true, hasDeadZone, minReachFt };
+  }
+  return { distanceFt, elevDiffFt, inReach: false, inDeadZone: false, hasDeadZone, minReachFt };
+}
+
+function isTokenVisiblyTargetable(candidate, attackerToken, isViewerGM) {
   if (!candidate || candidate.id === attackerToken?.id) return false;
   const doc = candidate.document ?? candidate;
-  // Never leak or auto-target GM-hidden or non-visible tokens
   if (doc.hidden || candidate.visible === false) return false;
-
-  const dispNum = Number(doc.disposition ?? 0);
-  const candDisp = dispNum >= 1 ? "friendly" : (dispNum <= -1 ? "hostile" : "neutral");
-  const isOppositeEnemy = attackerDisposition === "hostile"
-    ? candDisp === "friendly"
-    : candDisp === "hostile";
-  if (!isOppositeEnemy) return false;
-
-  // Skip defeated, dead, unconscious, or (for players) invisible enemies
+  if (!tokensShareSceneLevel(attackerToken, candidate)) return false;
   if (candidate.combatant?.defeated) return false;
+
   const cActor = candidate.actor ?? doc.actor ?? null;
   const statuses = cActor?.statuses instanceof Set ? cActor.statuses : new Set();
   const conds = cActor?.system?.attributes?.conditions ?? {};
@@ -1195,10 +1318,21 @@ function isEnemyTokenEligibleForAutoTarget(candidate, attackerToken, attackerDis
   return true;
 }
 
+function isEnemyTokenEligibleForAutoTarget(candidate, attackerToken, attackerDisposition, isViewerGM) {
+  if (!isTokenVisiblyTargetable(candidate, attackerToken, isViewerGM)) return false;
+  const doc = candidate.document ?? candidate;
+  const candDisp = classifyTokenDisposition(doc);
+  // Never auto-target SECRET (-2, e.g. Traps / secret-faction NPCs) or Neutral bystanders!
+  if (candDisp === "secret" || candDisp === "neutral") return false;
+  return attackerDisposition === "hostile"
+    ? candDisp === "friendly"
+    : candDisp === "hostile";
+}
+
 /**
- * Inspect live canvas tokens & targets to compute distance, reach/range warnings,
+ * Inspect live canvas tokens & targets to compute 3D distance, CRB p. 193 diagonal reach,
  * closest-enemy auto-targeting (when no target is selected), melee no-enemy-in-reach blocking,
- * and automatic PF1e Flanking detection (hiding GM-hidden tokens, honoring unlinked
+ * and automatic PF1e Flanking detection (excluding GM-hidden & SECRET tokens, honoring unlinked
  * NPC token identity, scene grid distance, thrown 5x cap, and reach-weapon dead zones).
  */
 export function evaluateLiveTacticalSituation({ actor, strike, activeStances = null, canvasObj, userObj }) {
@@ -1210,19 +1344,25 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   const placeables = Array.from(c?.tokens?.placeables ?? []);
   const controlled = Array.from(c?.tokens?.controlled ?? []);
 
-  // Unlinked token identity FIRST (`actor.token.object`), then controlled token, then active token
+  // Unlinked token identity FIRST (`actor.token.object`), then controlled token.
+  // For an unlinked sidebar NPC prototype (`actorLink === false`), do NOT guess an arbitrary uncontrolled copy across the map!
   let attackerToken = null;
   if (actor?.isToken && actor.token) {
     attackerToken = actor.token.object ?? placeables.find((t) => t.id === actor.token.id) ?? null;
   }
   if (!attackerToken) {
+    const isUnlinkedPrototype = actor?.type === "npc"
+      && !actor?.isToken
+      && actor?.prototypeToken?.actorLink === false;
     attackerToken
       = controlled.find((t) => t.actor?.id === actor?.id && !t.actor?.isToken)
         ?? controlled.find((t) => t.actor?.id === actor?.id)
-        ?? placeables.find((t) => t.actor?.id === actor?.id && !t.actor?.isToken)
-        ?? placeables.find((t) => t.actor?.id === actor?.id)
-        ?? actor?.getActiveTokens?.()?.[0]
-        ?? null;
+        ?? (isUnlinkedPrototype
+          ? null
+          : (placeables.find((t) => t.actor?.id === actor?.id && !t.actor?.isToken)
+            ?? placeables.find((t) => t.actor?.id === actor?.id)
+            ?? actor?.getActiveTokens?.()?.[0]
+            ?? null));
   }
 
   const rawTargets = Array.from(u?.targets ?? []).filter((t) => t?.id !== attackerToken?.id);
@@ -1230,7 +1370,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   let autoTargeted = false;
   let autoTargetTiedCount = 0;
   let multiTargetNote = rawTargets.length > 1
-    ? `${rawTargets.length} tokens targeted — resolving against ${String(targetToken?.name ?? targetToken?.actor?.name ?? "first target")}.`
+    ? `${rawTargets.length} tokens targeted — resolving against ${getViewerSafeTokenName(targetToken, isViewerGM, "first target")}.`
     : null;
 
   const isMelee = strike?.category !== "ranged";
@@ -1243,14 +1383,6 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   let attackerTacticalPre = null;
   if (!targetToken && attackerToken) {
     attackerTacticalPre = adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
-    const hasDeadZone = isMelee
-      && attackerTacticalPre.isReachWeapon
-      && !attackerTacticalPre.hasShortHaft
-      && !attackerTacticalPre.hasArmorSpikes
-      && !attackerTacticalPre.hasBite;
-    const minReachFt = hasDeadZone
-      ? Math.min(effectiveReachFt, Math.max(attackerTacticalPre.naturalReachFt + 5, effectiveReachFt / 2))
-      : 0;
     const maxRangedFt = !isMelee && rangeIncrementFt
       ? rangeIncrementFt * (isThrown ? 5 : 10)
       : Infinity;
@@ -1259,19 +1391,23 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       .filter((t) => isEnemyTokenEligibleForAutoTarget(t, attackerToken, attackerTacticalPre.disposition, isViewerGM))
       .map((t) => {
         const candTact = adaptFoundryTokenToTactical(t, gridSizePx);
-        const rawDist5 = measureTokenDistanceFt(attackerTacticalPre, candTact);
-        const distFt = Math.round((rawDist5 / 5) * gridDistanceFt);
+        const spatial = evaluateTokenSpatialRelation(attackerToken, t, attackerTacticalPre, candTact, {
+          isMelee,
+          effectiveReachFt,
+          gridDistanceFt,
+        });
         return {
           token: t,
           id: String(t.id ?? t.document?.id ?? ""),
-          name: String(t.name ?? t.document?.name ?? t.actor?.name ?? "Enemy"),
-          distFt,
+          name: getViewerSafeTokenName(t, isViewerGM, "an enemy"),
+          distFt: spatial.distanceFt,
+          spatial,
         };
       })
       .sort((a, b) => (a.distFt - b.distFt) || a.id.localeCompare(b.id));
 
     const eligible = isMelee
-      ? candidates.filter((cand) => cand.distFt <= effectiveReachFt && (!hasDeadZone || cand.distFt >= minReachFt))
+      ? candidates.filter((cand) => cand.spatial.inReach)
       : candidates.filter((cand) => cand.distFt <= maxRangedFt);
 
     if (eligible.length > 0) {
@@ -1284,12 +1420,41 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       }
     }
     else if (isMelee) {
-      // Melee attack with no explicit target AND no eligible enemy within legal reach -> blocked!
-      const deadZoneEnemy = hasDeadZone ? candidates.find((cand) => cand.distFt < minReachFt) : null;
+      // Melee attack with no explicit target AND no eligible hostile enemy within legal reach -> blocked!
+      const deadZoneEnemy = candidates.find((cand) => cand.spatial.inDeadZone) ?? null;
       const nearestEnemy = candidates[0] ?? null;
+
+      // Check if a visible NEUTRAL token is within melee reach so we give an accurate, non-misleading hint!
+      let adjacentNeutral = null;
+      if (!deadZoneEnemy) {
+        for (const t of placeables) {
+          if (!isTokenVisiblyTargetable(t, attackerToken, isViewerGM)) continue;
+          if (classifyTokenDisposition(t.document ?? t) !== "neutral") continue;
+          const nTact = adaptFoundryTokenToTactical(t, gridSizePx);
+          const nSpatial = evaluateTokenSpatialRelation(attackerToken, t, attackerTacticalPre, nTact, {
+            isMelee: true,
+            effectiveReachFt,
+            gridDistanceFt,
+          });
+          if (nSpatial.inReach) {
+            adjacentNeutral = {
+              name: getViewerSafeTokenName(t, isViewerGM, "a neutral creature"),
+              distFt: nSpatial.distanceFt,
+            };
+            break;
+          }
+        }
+      }
+
       let blockMsg;
       if (deadZoneEnemy) {
-        blockMsg = `No enemy in reach — ${deadZoneEnemy.name} is adjacent (${deadZoneEnemy.distFt} ft.), inside your reach weapon's dead zone (threatens ${minReachFt}–${effectiveReachFt} ft.). Move or switch weapon.`;
+        blockMsg = `No enemy in reach — ${deadZoneEnemy.name} is adjacent (${deadZoneEnemy.distFt} ft.), inside your reach weapon's dead zone (threatens ${deadZoneEnemy.spatial.minReachFt}–${effectiveReachFt} ft.). Move or switch weapon.`;
+      }
+      else if (adjacentNeutral && nearestEnemy) {
+        blockMsg = `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${adjacentNeutral.name} is within reach (${adjacentNeutral.distFt} ft.) but marked Neutral, and nearest hostile is ${nearestEnemy.name} (${nearestEnemy.distFt} ft. away). Press T to target it or use Override.`;
+      }
+      else if (adjacentNeutral) {
+        blockMsg = `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${adjacentNeutral.name} is within reach (${adjacentNeutral.distFt} ft.) but marked Neutral. Press T to target it or use Override.`;
       }
       else if (nearestEnemy) {
         blockMsg = `No enemy within ${effectiveReachFt} ft. melee reach — nearest enemy is ${nearestEnemy.name} (${nearestEnemy.distFt} ft. away). Move closer to attack.`;
@@ -1310,7 +1475,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         targetTokenUuid: null,
         targetIsEvil: null,
         multiTargetNote: null,
-        distanceFt: nearestEnemy?.distFt ?? null,
+        distanceFt: nearestEnemy?.distFt ?? adjacentNeutral?.distFt ?? null,
         effectiveReachFt,
         rangeIncrementFt,
         inRange: false,
@@ -1361,7 +1526,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     };
   }
 
-  const targetName = String(targetToken.name ?? targetToken.actor?.name ?? "Target");
+  const targetName = getViewerSafeTokenName(targetToken, isViewerGM, "Target");
   const targetTokenId = String(targetToken.id ?? targetToken.document?.id ?? "");
   const targetTokenUuid = targetToken.document?.uuid ?? targetToken.uuid ?? null;
   const targetProfile = buildTargetCombatProfile(targetToken);
@@ -1399,8 +1564,12 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
 
   const attackerTactical = attackerTacticalPre ?? adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
   const targetTactical = adaptFoundryTokenToTactical(targetToken, gridSizePx);
-  const rawDist5Ft = measureTokenDistanceFt(attackerTactical, targetTactical);
-  const distanceFt = Math.round((rawDist5Ft / 5) * gridDistanceFt);
+  const spatial = evaluateTokenSpatialRelation(attackerToken, targetToken, attackerTactical, targetTactical, {
+    isMelee,
+    effectiveReachFt,
+    gridDistanceFt,
+  });
+  const distanceFt = spatial.distanceFt;
 
   let inRange = true;
   let rangeStatus = "in-reach";
@@ -1409,28 +1578,20 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   let rangeMessage;
 
   if (isMelee) {
-    const hasDeadZone = attackerTactical.isReachWeapon
-      && !attackerTactical.hasShortHaft
-      && !attackerTactical.hasArmorSpikes
-      && !attackerTactical.hasBite;
-    const minReachFt = hasDeadZone
-      ? Math.min(effectiveReachFt, Math.max(attackerTactical.naturalReachFt + 5, effectiveReachFt / 2))
-      : 0;
-
-    if (distanceFt > effectiveReachFt) {
+    if (spatial.inDeadZone) {
+      inRange = false;
+      rangeStatus = "reach-dead-zone";
+      rangeSeverity = "warning";
+      rangeMessage = `${targetName} is adjacent (${distanceFt} ft.) — inside your reach weapon's dead zone (threatens ${spatial.minReachFt}–${effectiveReachFt} ft.).`;
+    }
+    else if (spatial.inReach) {
+      rangeMessage = `${targetName} is ${distanceFt} ft. away — within your ${effectiveReachFt} ft. melee reach.`;
+    }
+    else {
       inRange = false;
       rangeStatus = "out-of-reach";
       rangeSeverity = "warning";
       rangeMessage = `${targetName} is ${distanceFt} ft. away — exceeds your ${effectiveReachFt} ft. melee reach. Move adjacent (or roll anyway).`;
-    }
-    else if (hasDeadZone && distanceFt < minReachFt) {
-      inRange = false;
-      rangeStatus = "reach-dead-zone";
-      rangeSeverity = "warning";
-      rangeMessage = `${targetName} is adjacent (${distanceFt} ft.) — inside your reach weapon's dead zone (threatens ${minReachFt}–${effectiveReachFt} ft.).`;
-    }
-    else {
-      rangeMessage = `${targetName} is ${distanceFt} ft. away — within your ${effectiveReachFt} ft. melee reach.`;
     }
   }
   else if (rangeIncrementFt) {
@@ -1464,11 +1625,13 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     rangeMessage = `Auto-targeted closest enemy: ${rangeMessage}`;
   }
 
-  // Filter allies: exclude self, target, neutral bystanders, and GM-hidden/invisible tokens for players!
+  // Filter allies: exclude self, target, neutral bystanders, SECRET (-2) tokens, and GM-hidden/invisible tokens for players!
   const allyTacticals = placeables
     .filter((t) => {
       if (t.id === attackerToken.id || t.id === targetToken.id) return false;
       if (!isViewerGM && (t.document?.hidden || t.visible === false)) return false;
+      const d = classifyTokenDisposition(t.document ?? t);
+      if (d === "neutral" || d === "secret") return false;
       return true;
     })
     .map((t) => adaptFoundryTokenToTactical(t, gridSizePx))
@@ -1810,30 +1973,32 @@ async function buildExactFoundryRolls(recorded) {
   return rolls;
 }
 
-function fitSlotsToAmmoBudget(slots, availableAmmo) {
+function fitSlotsToAmmoBudget(slots, availableAmmo, perShot = 1) {
+  const unitCost = Math.max(1, Math.floor(Number(perShot) || 1));
   let remaining = availableAmmo;
   const fittedSlots = [];
   let totalCost = 0;
   let downgradedManyshot = false;
   for (const slot of slots) {
-    if (remaining <= 0) break;
+    if (remaining < unitCost) break;
     if (slot.isManyshot) {
-      if (remaining >= 2) {
+      const doubleCost = unitCost * 2;
+      if (remaining >= doubleCost) {
         fittedSlots.push(slot);
-        remaining -= 2;
-        totalCost += 2;
+        remaining -= doubleCost;
+        totalCost += doubleCost;
       }
       else {
         fittedSlots.push({ ...slot, isManyshot: false });
-        remaining -= 1;
-        totalCost += 1;
+        remaining -= unitCost;
+        totalCost += unitCost;
         downgradedManyshot = true;
       }
     }
     else {
       fittedSlots.push(slot);
-      remaining -= 1;
-      totalCost += 1;
+      remaining -= unitCost;
+      totalCost += unitCost;
     }
   }
   return { fittedSlots, totalCost, downgradedManyshot };
@@ -1841,9 +2006,9 @@ function fitSlotsToAmmoBudget(slots, availableAmmo) {
 
 /**
  * Plan ammunition usage BEFORE rolling without mutating actor/weapon documents.
- * Accounts for Manyshot (2 arrows on first attack), `abundant` stacks (zero debit),
- * and tracked magazines (`flags["pf1-next"].loadedAmmo` / legacy `system.ammo.quantity`)
- * vs live PF1 quiver stacks. Call `commitStrikeAmmunition(plan)` AFTER chat creation succeeds!
+ * Accounts for `action.ammo.cost` (`perShot`), Manyshot (2× cost on first attack), `abundant`
+ * stacks (zero debit), and tracked magazines (`flags["pf1-next"].loadedAmmo` / legacy `system.ammo.quantity`)
+ * vs live PF1 quiver stacks. Call `commit` ONLY AFTER chat creation succeeds!
  */
 function planStrikeAmmunition(actor, strike, slots) {
   if (!actor || !strike || strike.category !== "ranged" || !strike.ammo) {
@@ -1858,19 +2023,22 @@ function planStrikeAmmunition(actor, strike, slots) {
     return { fittedSlots: slots, blocked: false, warning: null, commit: null };
   }
 
-  const requestedAmmo = slots.reduce((sum, s) => sum + (s.isManyshot ? 2 : 1), 0);
+  const firstAction = getFirstItemAction(weaponItem);
+  const rawCost = Number(firstAction?.ammo?.cost ?? strike.ammo?.perShot ?? 1);
+  const perShot = Number.isFinite(rawCost) && rawCost >= 1 ? Math.floor(rawCost) : 1;
+  const requestedAmmo = slots.reduce((sum, s) => sum + (s.isManyshot ? 2 * perShot : perShot), 0);
 
   if (hasTrackedMagazine(weaponItem)) {
     const loaded = getTrackedLoadedAmmo(weaponItem);
-    if (loaded <= 0) {
+    if (loaded < perShot) {
       return {
         fittedSlots: [],
         blocked: true,
-        warning: `${strike.label}: no loaded ammunition remaining. Click Reload first.`,
+        warning: `${strike.label}: insufficient loaded ammunition (${loaded} loaded, needs ${perShot}). Click Reload first.`,
         commit: null,
       };
     }
-    const { fittedSlots, totalCost, downgradedManyshot } = fitSlotsToAmmoBudget(slots, loaded);
+    const { fittedSlots, totalCost, downgradedManyshot } = fitSlotsToAmmoBudget(slots, loaded, perShot);
     const nextLoaded = Math.max(0, loaded - totalCost);
     const warning = totalCost < requestedAmmo
       ? `${strike.label}: only ${loaded} loaded ammo remaining — resolving ${fittedSlots.length} of ${slots.length} attack(s)${downgradedManyshot ? " (Manyshot downgraded to 1 arrow)" : ""}.`
@@ -1899,15 +2067,17 @@ function planStrikeAmmunition(actor, strike, slots) {
     return { fittedSlots: slots, blocked: false, warning: null, commit: null };
   }
   const ammoLabel = ammoType || "ammunition";
-  if (totalStock <= 0) {
+  if (totalStock < perShot) {
     return {
       fittedSlots: [],
       blocked: true,
-      warning: `${strike.label}: no compatible ${ammoLabel} remaining in inventory.`,
+      warning: totalStock <= 0
+        ? `${strike.label}: no compatible ${ammoLabel} remaining in inventory.`
+        : `${strike.label}: only ${totalStock} ${ammoLabel} remaining (needs ${perShot} per shot).`,
       commit: null,
     };
   }
-  const { fittedSlots, totalCost, downgradedManyshot } = fitSlotsToAmmoBudget(slots, totalStock);
+  const { fittedSlots, totalCost, downgradedManyshot } = fitSlotsToAmmoBudget(slots, totalStock, perShot);
   const warning = totalCost < requestedAmmo
     ? `${strike.label}: only ${totalStock} ${ammoLabel} remaining — resolving ${fittedSlots.length} of ${slots.length} attack(s)${downgradedManyshot ? " (Manyshot downgraded to 1 arrow)" : ""}.`
     : null;
@@ -2171,27 +2341,26 @@ export async function executeStrikeAttackRoll({
   });
 
   // Collect attacker's raw rolled damage instances per attack (primary + Manyshot secondary + Clustered Shots!) — ZERO target defense leaks
+  const primarySecondaryTypes = (strike.damageParts?.[0]?.damageTypes ?? []).slice(1);
+  const mapAuditLineToInstance = (line) => ({
+    label: line.label,
+    damageType: line.damageType,
+    ...(line.category === "weapon-base" && primarySecondaryTypes.length > 0 ? { secondaryDamageTypes: primarySecondaryTypes } : {}),
+    ...(line.category === "precision" ? { isPrecision: true } : {}),
+    amount: line.rawAmount,
+    traits: strike.drBypassTraits ?? [],
+  });
   const rawDamageInstancesByAttack = {};
   for (const atk of resolution.attacks) {
     const primaryParts = atk.damage?.playerView?.auditLines ?? [];
     const secondaryParts = atk.manyshotSecondaryDamage?.playerView?.auditLines ?? [];
     const combined = [...primaryParts, ...secondaryParts];
     if (combined.length > 0) {
-      rawDamageInstancesByAttack[String(atk.index)] = combined.map((line) => ({
-        label: line.label,
-        damageType: line.damageType,
-        amount: line.rawAmount,
-        traits: strike.drBypassTraits ?? [],
-      }));
+      rawDamageInstancesByAttack[String(atk.index)] = combined.map(mapAuditLineToInstance);
     }
   }
   if (resolution.clusteredShotsApplied && resolution.clusteredDamage?.playerView?.auditLines?.length) {
-    rawDamageInstancesByAttack.clustered = resolution.clusteredDamage.playerView.auditLines.map((line) => ({
-      label: line.label,
-      damageType: line.damageType,
-      amount: line.rawAmount,
-      traits: strike.drBypassTraits ?? [],
-    }));
+    rawDamageInstancesByAttack.clustered = resolution.clusteredDamage.playerView.auditLines.map(mapAuditLineToInstance);
   }
 
   const { mode: messageMode, isBlind } = resolveFoundryMessageMode();
@@ -2239,6 +2408,10 @@ export async function executeStrikeAttackRoll({
     };
     applyFoundryMessageMode(msgData, messageMode);
     chatMessage = await ChatMessage.create(msgData);
+    // For GM-authored rolls under privacy mode, freeze the exact attack-time snapshot immediately at creation!
+    if (viewerIsGM && gmPrivacyMode && chatMessage?.id) {
+      cacheGmAttackSnapshot(String(chatMessage.id), resolution, tacticalTags);
+    }
   }
 
   // Commit ammunition debit ONLY after ChatMessage creation succeeds (no ammo lost on throw/cancel!)

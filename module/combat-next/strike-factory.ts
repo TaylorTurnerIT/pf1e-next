@@ -216,6 +216,7 @@ export interface StrikeAmmoState {
   readonly remaining: number;
   readonly capacity: number | null;
   readonly perShot: number;
+  readonly abundant?: boolean;
   readonly reloadAction?: string;
 }
 
@@ -267,6 +268,7 @@ export interface StrikeAmmoInput {
   readonly remaining: number;
   readonly capacity?: number | null;
   readonly perShot?: number;
+  readonly abundant?: boolean;
   readonly reloadAction?: string;
   readonly material?: string;
   readonly enh?: number | null;
@@ -677,9 +679,23 @@ function normalizeGripValue(raw: string | null | undefined, fallback: WeaponGrip
   }
 }
 
+function resolveFirstAction(
+  actions: readonly Record<string, unknown>[] | Readonly<Record<string, Record<string, unknown>>> | undefined,
+): Record<string, unknown> | undefined {
+  if (!actions) return undefined;
+  if (Array.isArray(actions)) return actions[0];
+  if (typeof actions === "object") {
+    const vals = Object.values(actions);
+    return vals.length > 0 ? vals[0] : undefined;
+  }
+  return undefined;
+}
+
 function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
   const sys = item.system;
-  const firstAction = sys?.actions?.[0];
+  const firstAction = resolveFirstAction(
+    sys?.actions as readonly Record<string, unknown>[] | Readonly<Record<string, Record<string, unknown>>> | undefined,
+  ) as (NonNullable<NonNullable<StrikeItemInput["system"]>["actions"]>[number]) | undefined;
   const firstDamagePart = firstAction?.damage?.parts?.[0];
 
   const propertiesArr = [
@@ -2464,6 +2480,7 @@ function synthesizeWeaponLikeStrike(params: {
       remaining: Math.max(0, Math.floor(item.ammo.remaining)),
       capacity: item.ammo.capacity ?? null,
       perShot: Math.max(1, Math.floor(item.ammo.perShot ?? 1)),
+      ...(item.ammo.abundant ? { abundant: true } : {}),
       ...(item.ammo.reloadAction !== undefined ? { reloadAction: item.ammo.reloadAction } : {}),
     }
     : null;

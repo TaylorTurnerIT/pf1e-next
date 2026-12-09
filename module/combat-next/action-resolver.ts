@@ -1837,10 +1837,13 @@ export function buildAttackChatCardContext(
     shadowedLines.length > 0;
 
   const rawTacticalTags = options.tacticalTags ?? [];
-  // Strip target-defense tags (Cover / Concealment) for players without stripping attacker's own "Charge +2 (−2 AC manual)"
+  // Strip ONLY exact target-defense tags (`Target Partial/Cover/Improved ...`, `Concealment N%`) for players
+  // without stripping attacker tags (`Charge +2 (−2 AC manual)`) or target names (`Auto-Target: Cover Spider`)!
   const tacticalTags = showDefenseDetails
     ? [...rawTacticalTags]
-    : rawTacticalTags.filter((tag) => !/\b(?:Concealment|Cover)\b/i.test(tag));
+    : rawTacticalTags.filter(
+        (tag) => !/^(?:Target\s+(?:Partial\s+|Improved\s+)?Cover\b|Cover\s*\(|Concealment(?:\s*\(?\s*\d+%|\s*:|\s+))/i.test(tag),
+      );
   const tacticalBanner = options.tacticalBanner ?? null;
 
   return {

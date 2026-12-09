@@ -159,15 +159,36 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
 
   #registerLiveHooks() {
     if (this.#hookIds.length > 0 || typeof Hooks?.on !== "function") return;
-    const onTargetOrControl = () => this.#scheduleLiveRefresh();
+    const onCanvasRefresh = () => this.#scheduleLiveRefresh();
     const onUpdateToken = (_doc, changes) => {
       if (!isRelevantTokenUpdate(changes)) return;
       this.#scheduleLiveRefresh();
     };
+    const onUpdateActor = (updatedActor, changes) => {
+      const targetActorId = this.#tactical?.targetToken?.actor?.id;
+      if (updatedActor?.id !== this.actor?.id && updatedActor?.id !== targetActorId) return;
+      if (changes && typeof changes === "object") {
+        const sys = changes.system;
+        if (sys && typeof sys === "object") {
+          const relevant = Boolean(
+            sys.attributes?.conditions
+            || sys.attributes?.ac
+            || sys.attributes?.hp
+            || sys.traits,
+          );
+          if (!relevant) return;
+        }
+      }
+      this.#scheduleLiveRefresh();
+    };
     this.#hookIds.push(
-      ["targetToken", Hooks.on("targetToken", onTargetOrControl)],
+      ["targetToken", Hooks.on("targetToken", onCanvasRefresh)],
       ["updateToken", Hooks.on("updateToken", onUpdateToken)],
-      ["controlToken", Hooks.on("controlToken", onTargetOrControl)],
+      ["controlToken", Hooks.on("controlToken", onCanvasRefresh)],
+      ["createToken", Hooks.on("createToken", onCanvasRefresh)],
+      ["deleteToken", Hooks.on("deleteToken", onCanvasRefresh)],
+      ["updateActor", Hooks.on("updateActor", onUpdateActor)],
+      ["updateCombatant", Hooks.on("updateCombatant", onCanvasRefresh)],
     );
   }
 
@@ -429,6 +450,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     }
 
     this.#rolling = true;
+    let rerenderedAfterBlock = false;
     const confirmBtn = this.element?.querySelector?.('[data-action="confirmAttack"]');
     if (confirmBtn) confirmBtn.disabled = true;
 
@@ -450,12 +472,6 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       });
       refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
 
-      // Commit drafted stance changes on Confirm (Cancel discards drafts cleanly)
-      if (this.#stancesDirty && this.actor?.isOwner !== false && typeof this.actor?.setFlag === "function") {
-        await this.actor.setFlag("pf1-next", ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
-        this.#sheet?.render?.({ parts: ["summary", "combat"] });
-      }
-
       const gmSetting = typeof game === "undefined" ? "gm-only" : game.settings?.get?.("pf1", "showNpcDcAndAc");
       const gmPrivacyMode = gmSetting !== "always";
 
@@ -472,9 +488,18 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       });
 
       if (result?.blocked) {
-        this.render({ force: false });
+        // Clear `#rolling` BEFORE re-rendering so `_prepareContext()` computes the exact fresh `canRoll` state!
+        this.#rolling = false;
+        rerenderedAfterBlock = true;
+        await this.render({ force: false });
       }
       else {
+        // Commit drafted stance changes ONLY after the attack actually succeeds (Cancel or blocked rolls leave actor flags clean!)
+        if (this.#stancesDirty && this.actor?.isOwner !== false && typeof this.actor?.setFlag === "function") {
+          await this.actor.setFlag("pf1-next", ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
+          this.#stancesDirty = false;
+          this.#sheet?.render?.({ parts: ["summary", "combat"] });
+        }
         await this.close();
       }
     }
@@ -484,7 +509,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     }
     finally {
       this.#rolling = false;
-      if (confirmBtn) confirmBtn.disabled = false;
+      if (!rerenderedAfterBlock && confirmBtn) confirmBtn.disabled = false;
     }
   }
 

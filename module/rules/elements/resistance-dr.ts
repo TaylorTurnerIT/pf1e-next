@@ -145,6 +145,7 @@ export interface EvaluatedDefenses {
   readonly damageImmunities: ReadonlySet<string>;
   readonly conditionImmunities: ReadonlySet<string>;
   readonly vulnerabilities: ReadonlySet<string>;
+  readonly immunePrecision?: boolean;
 }
 
 export function evaluateResistanceDR(
@@ -249,9 +250,11 @@ export function evaluateResistanceDR(
 export interface IncomingDamageInstance {
   readonly amount: number;
   readonly damageType: string;
+  readonly secondaryDamageTypes?: readonly string[];
   readonly traits?: readonly string[];
   readonly enhancementBonus?: number;
   readonly isPhysical?: boolean;
+  readonly isPrecision?: boolean;
 }
 
 export interface ResolvedDamageInstanceBreakdown {
@@ -320,6 +323,9 @@ function isDRBypassed(dr: ResolvedDREntry, attackTraits: ReadonlySet<string>): b
 
 /**
  * Pure PF1e RAW damage mitigation resolver (domain-layer seam fixing RE-001, RE-002, RE-008, RE-019).
+ * Pools DR, Energy Resistance (per energy type), and Hardness ONCE across all instances belonging to
+ * a single attack or Clustered Shots volley (CRB p. 562), while honoring secondary physical types
+ * (e.g. Morningstar bludgeoning/piercing) and precision immunity.
  */
 export function resolveIncomingDamage(
   defenses: EvaluatedDefenses,
@@ -336,10 +342,17 @@ export function resolveIncomingDamage(
     normalizedEnergyRes.set(key, Math.max(normalizedEnergyRes.get(key) ?? 0, val));
   }
 
+  let drAbsorbedSoFar = 0;
+  const erAbsorbedByType = new Map<string, number>();
+  let hardnessAbsorbedSoFar = 0;
+
   for (let i = 0; i < incoming.length; i += 1) {
     const inst = incoming[i]!;
     const rawAmount = Math.max(0, Math.floor(inst.amount));
     const dmgType = normalizeDamageTrait(inst.damageType);
+    const secondaryTypes = Array.isArray(inst.secondaryDamageTypes)
+      ? inst.secondaryDamageTypes.map(normalizeDamageTrait).filter(Boolean)
+      : [];
 
     if (rawAmount === 0) {
       breakdowns.push({
@@ -355,8 +368,9 @@ export function resolveIncomingDamage(
       continue;
     }
 
-    // 1. Immunity
-    if (normalizedImmunities.has(dmgType)) {
+    // 1. Immunity (including precision immunity for Sneak Attack / precision dice)
+    const isPrecisionImmune = Boolean(defenses.immunePrecision && (inst.isPrecision || dmgType === "precision"));
+    if (isPrecisionImmune || normalizedImmunities.has(dmgType)) {
       breakdowns.push({
         rawAmount,
         finalAmount: 0,
@@ -379,10 +393,13 @@ export function resolveIncomingDamage(
       current += vulnerabilityBonus;
     }
 
-    const attackTraits = expandEffectiveAttackTraits(inst.traits, dmgType, inst.enhancementBonus ?? 0);
-    const isPhysical = inst.isPhysical ?? PHYSICAL_DAMAGE_TYPES.has(dmgType);
+    const combinedBaseTraits = [...(inst.traits ?? []), ...secondaryTypes];
+    const attackTraits = expandEffectiveAttackTraits(combinedBaseTraits, dmgType, inst.enhancementBonus ?? 0);
+    const isPhysical =
+      inst.isPhysical
+      ?? (PHYSICAL_DAMAGE_TYPES.has(dmgType) || secondaryTypes.some((t) => PHYSICAL_DAMAGE_TYPES.has(t)));
 
-    // 3. DR (only physical damage; non-stacking — single highest non-bypassed DR applies per CRB p. 562)
+    // 3. DR (only physical damage; non-stacking highest DR applied ONCE across the pooled attack/volley)
     let drAbsorbed = 0;
     if (isPhysical && defenses.dr.length > 0) {
       let bestDR = 0;
@@ -392,26 +409,33 @@ export function resolveIncomingDamage(
           bestDR = entry.value;
         }
       }
-      drAbsorbed = Math.min(current, bestDR);
+      const remainingDR = Math.max(0, bestDR - drAbsorbedSoFar);
+      drAbsorbed = Math.min(current, remainingDR);
+      drAbsorbedSoFar += drAbsorbed;
       current -= drAbsorbed;
     }
 
-    // 4. Energy Resistance (non-physical energy damage)
+    // 4. Energy Resistance (non-physical energy damage; applied ONCE per energy type per attack)
     let energyResistAbsorbed = 0;
     if (!isPhysical) {
       const resist = normalizedEnergyRes.get(dmgType) ?? 0;
       if (resist > 0) {
-        energyResistAbsorbed = Math.min(current, resist);
+        const usedER = erAbsorbedByType.get(dmgType) ?? 0;
+        const remainingER = Math.max(0, resist - usedER);
+        energyResistAbsorbed = Math.min(current, remainingER);
+        erAbsorbedByType.set(dmgType, usedER + energyResistAbsorbed);
         current -= energyResistAbsorbed;
       }
     }
 
-    // 5. Hardness (applies to ALL damage including untyped per RE-019; Adamantine bypasses hardness < 20)
+    // 5. Hardness (applies ONCE across the attack including untyped per RE-019; Adamantine bypasses hardness < 20)
     let hardnessAbsorbed = 0;
     if (defenses.hardness > 0 && current > 0) {
       const adamantineBypass = attackTraits.has("adamantine") && defenses.hardness < 20;
       if (!adamantineBypass) {
-        hardnessAbsorbed = Math.min(current, defenses.hardness);
+        const remainingHardness = Math.max(0, defenses.hardness - hardnessAbsorbedSoFar);
+        hardnessAbsorbed = Math.min(current, remainingHardness);
+        hardnessAbsorbedSoFar += hardnessAbsorbed;
         current -= hardnessAbsorbed;
       }
     }

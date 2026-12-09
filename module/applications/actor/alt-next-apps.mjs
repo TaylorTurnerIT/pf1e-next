@@ -1000,6 +1000,7 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static async #onRecallSpell(_event, target) {
+    if (this.#busy) return;
     if (this.actor?.isOwner === false) {
       ui.notifications?.warn?.("Only the GM or owner can recall spell slots for this character.");
       return;
@@ -1007,67 +1008,77 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     const itemId = target.dataset?.itemId;
     if (!itemId) return;
-    const res = recallSpellWithPearlOfPower(this.#state, itemId, target.dataset?.spellId);
-    this.#state = res.state;
-    const errMsg = res.error?.message ?? res.state?.lastError?.message;
-    if (!res.recalled) {
-      ui.notifications?.warn?.(errMsg ?? "Could not recall spell slot.");
+
+    this.#busy = true;
+    if (target && "disabled" in target) target.disabled = true;
+
+    try {
+      const res = recallSpellWithPearlOfPower(this.#state, itemId, target.dataset?.spellId);
+      this.#state = res.state;
+      const errMsg = res.error?.message ?? res.state?.lastError?.message;
+      if (!res.recalled) {
+        ui.notifications?.warn?.(errMsg ?? "Could not recall spell slot.");
+        this.render({ force: false });
+        return;
+      }
+
+      // Persist Pearl/Runestone charge decrement on the real Foundry item
+      const recallItemDoc = this.actor?.items?.get?.(res.itemId)
+        ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(res.itemId));
+      if (recallItemDoc) {
+        const curUses = Number(recallItemDoc.system?.uses?.value ?? recallItemDoc.system?.uses?.max ?? 1);
+        await persistDocumentField(this.actor, recallItemDoc, "system.uses.value", Math.max(0, curUses - 1));
+      }
+
+      // Persist recalled spell preparation (Pearl of Power) or spontaneous slot (Runestone of Power)
+      // Writes `system.levels.<lvl>.value` on live PF1 v12 `SpellcastingModel`, or `system.spells.spell<lvl>.value` on legacy books!
+      if (res.kind === "runestone-of-power" && Number.isInteger(res.recalledLevel) && this.#profile) {
+        const isLevelsRoot = this.#profile.slotRootKey === "levels";
+        const slotKey = isLevelsRoot ? String(res.recalledLevel) : `spell${res.recalledLevel}`;
+        const curSlot = getSlotEntryForLevel(this.#profile.spells, res.recalledLevel) ?? {};
+        const maxSlots = Math.max(1, getSlotEntryMax(curSlot) || 1);
+        const nextVal = Math.min(maxSlots, Math.max(0, Number(curSlot.value ?? 0)) + 1);
+        if (this.#profile.sourceType === "item" && this.#profile.doc) {
+          await persistDocumentField(
+            this.actor,
+            this.#profile.doc,
+            `system.${this.#profile.slotRootKey}.${slotKey}.value`,
+            nextVal,
+          );
+        }
+        else if (this.actor && typeof this.actor.update === "function") {
+          await this.actor.update({
+            [`system.attributes.spells.spellbooks.${this.#profile.identifier}.spells.${slotKey}.value`]: nextVal,
+          });
+        }
+      }
+      else if (res.spellId) {
+        const recalledSpellDoc = this.actor?.items?.get?.(res.spellId)
+          ?? (String(this.#spellDoc?.id) === String(res.spellId) ? this.#spellDoc : null);
+        if (recalledSpellDoc) {
+          const prepMax = Math.max(1, Number(recalledSpellDoc.system?.preparation?.max ?? 1));
+          const prepVal = Math.max(0, Number(recalledSpellDoc.system?.preparation?.value ?? 0));
+          await persistDocumentField(
+            this.actor,
+            recalledSpellDoc,
+            "system.preparation.value",
+            Math.min(prepMax, prepVal + 1),
+          );
+        }
+      }
+
+      const recalledName = res.state?.lastRecallEvent?.spellName
+        ?? (res.recalledLevel ? `level ${res.recalledLevel} spell slot` : "spell slot");
+      const itemName = res.state?.lastRecallEvent?.itemName ?? recallItemDoc?.name ?? "Recall item";
+      ui.notifications?.info?.(
+        `Recalled ${recalledName} with ${itemName} (${res.chargesRemaining ?? 0} charges remaining).`,
+      );
       this.render({ force: false });
-      return;
     }
-
-    // Persist Pearl/Runestone charge decrement on the real Foundry item
-    const recallItemDoc = this.actor?.items?.get?.(res.itemId)
-      ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(res.itemId));
-    if (recallItemDoc) {
-      const curUses = Number(recallItemDoc.system?.uses?.value ?? recallItemDoc.system?.uses?.max ?? 1);
-      await persistDocumentField(this.actor, recallItemDoc, "system.uses.value", Math.max(0, curUses - 1));
+    finally {
+      this.#busy = false;
+      if (target && "disabled" in target) target.disabled = false;
     }
-
-    // Persist recalled spell preparation (Pearl of Power) or spontaneous slot (Runestone of Power)
-    // Writes `system.levels.<lvl>.value` on live PF1 v12 `SpellcastingModel`, or `system.spells.spell<lvl>.value` on legacy books!
-    if (res.kind === "runestone-of-power" && Number.isInteger(res.recalledLevel) && this.#profile) {
-      const isLevelsRoot = this.#profile.slotRootKey === "levels";
-      const slotKey = isLevelsRoot ? String(res.recalledLevel) : `spell${res.recalledLevel}`;
-      const curSlot = getSlotEntryForLevel(this.#profile.spells, res.recalledLevel) ?? {};
-      const maxSlots = Math.max(1, getSlotEntryMax(curSlot) || 1);
-      const nextVal = Math.min(maxSlots, Math.max(0, Number(curSlot.value ?? 0)) + 1);
-      if (this.#profile.sourceType === "item" && this.#profile.doc) {
-        await persistDocumentField(
-          this.actor,
-          this.#profile.doc,
-          `system.${this.#profile.slotRootKey}.${slotKey}.value`,
-          nextVal,
-        );
-      }
-      else if (this.actor && typeof this.actor.update === "function") {
-        await this.actor.update({
-          [`system.attributes.spells.spellbooks.${this.#profile.identifier}.spells.${slotKey}.value`]: nextVal,
-        });
-      }
-    }
-    else if (res.spellId) {
-      const recalledSpellDoc = this.actor?.items?.get?.(res.spellId)
-        ?? (String(this.#spellDoc?.id) === String(res.spellId) ? this.#spellDoc : null);
-      if (recalledSpellDoc) {
-        const prepMax = Math.max(1, Number(recalledSpellDoc.system?.preparation?.max ?? 1));
-        const prepVal = Math.max(0, Number(recalledSpellDoc.system?.preparation?.value ?? 0));
-        await persistDocumentField(
-          this.actor,
-          recalledSpellDoc,
-          "system.preparation.value",
-          Math.min(prepMax, prepVal + 1),
-        );
-      }
-    }
-
-    const recalledName = res.state?.lastRecallEvent?.spellName
-      ?? (res.recalledLevel ? `level ${res.recalledLevel} spell slot` : "spell slot");
-    const itemName = res.state?.lastRecallEvent?.itemName ?? recallItemDoc?.name ?? "Recall item";
-    ui.notifications?.info?.(
-      `Recalled ${recalledName} with ${itemName} (${res.chargesRemaining ?? 0} charges remaining).`,
-    );
-    this.render({ force: false });
   }
 
   static #onClear() {

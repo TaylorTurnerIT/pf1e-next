@@ -1137,6 +1137,7 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       miscIn.value = "2";
       miscIn.dispatch("input");
       expect(tagsEl.textContent).toContain("Misc Atk +2");
+      await blockedDlg.close();
     } finally {
       (globalThis as any).canvas = origCanvas;
       (globalThis as any).game.user.targets = origTargets;
@@ -1222,5 +1223,142 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     const mmTpl = fs.readFileSync(path.join(ROOT, "public/templates/ux-next/metamagic-drawer.hbs"), "utf8");
     expect(mmTpl).toContain("{{#if active}}Applied{{else}}Apply Rod{{/if}}");
     expect(mmTpl).not.toContain("Use Again");
+  });
+
+  it("enforces Round-5 dialog blocked-confirm stance & hook cleanup, profile-scoped spell sorting, Recall busy guard, and ARIA/pre-mitigated templates", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const ROOT = path.resolve(__dirname, "../..");
+
+    // 1. Attack Dialog blocked confirm MUST NOT commit drafted stances and MUST clear rolling state cleanly!
+    const actor = makeMockActor();
+    const heroTok = { id: "tok-hero-r5", name: "Ezren", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor };
+    const farTok = {
+      id: "tok-far-r5",
+      name: "Distant Troll",
+      x: 500,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-far-r5", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false },
+      actor: { id: "troll-1", name: "Distant Troll", system: { attributes: { ac: { normal: { total: 16 } } } } },
+    };
+    const origCanvas = (globalThis as any).canvas;
+    const origTargets = (globalThis as any).game.user.targets;
+    (globalThis as any).canvas = { grid: { size: 100 }, tokens: { controlled: [heroTok], placeables: [heroTok, farTok] } };
+    (globalThis as any).game.user.targets = new Set();
+    try {
+      const dlg = new AltAttackDialogPF({ actor, strikeId: "strike:wpn-swd", mode: "single", activeStances: new Set() });
+      dlg._onRender({}, {});
+      // Registers all live tactical hooks (updateToken, targetToken, controlToken, createToken, deleteToken, updateActor, updateCombatant)
+      expect((hookRegistry.get("createToken") ?? []).length).toBeGreaterThanOrEqual(1);
+      expect((hookRegistry.get("deleteToken") ?? []).length).toBeGreaterThanOrEqual(1);
+      expect((hookRegistry.get("updateActor") ?? []).length).toBeGreaterThanOrEqual(1);
+      expect((hookRegistry.get("updateCombatant") ?? []).length).toBeGreaterThanOrEqual(1);
+
+      // Draft Power Attack while melee is blocked -> Confirm returns blocked WITHOUT committing drafted stance!
+      actor.setFlag.mockClear();
+      chatCreate.mockClear();
+      AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleDialogStance.call(dlg, {}, { dataset: { option: "self:mode:power-attack" } });
+      await AltAttackDialogPF.DEFAULT_OPTIONS.actions.confirmAttack.call(dlg);
+      expect(chatCreate).not.toHaveBeenCalled();
+      expect(actor.setFlag).not.toHaveBeenCalled();
+      expect(dlg.closed).toBe(false);
+
+      // Toggling Manual Range Override and confirming now succeeds AND commits drafted Power Attack!
+      AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleSituational.call(dlg, {}, { dataset: { field: "manualRangeOverride" } });
+      await AltAttackDialogPF.DEFAULT_OPTIONS.actions.confirmAttack.call(dlg);
+      expect(chatCreate).toHaveBeenCalledTimes(1);
+      expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "activeStances", ["self:mode:power-attack"]);
+      expect(dlg.closed).toBe(true);
+
+      // All live tactical hooks cleaned up on close!
+      expect((hookRegistry.get("createToken") ?? []).length).toBe(0);
+      expect((hookRegistry.get("deleteToken") ?? []).length).toBe(0);
+      expect((hookRegistry.get("updateActor") ?? []).length).toBe(0);
+      expect((hookRegistry.get("updateCombatant") ?? []).length).toBe(0);
+    } finally {
+      (globalThis as any).canvas = origCanvas;
+      (globalThis as any).game.user.targets = origTargets;
+    }
+
+    // 2. #onSortSectionItems scopes strictly to live PF1 v12 `item.system.profile` (never touches another spellcasting profile!)
+    class DummySheetR5 extends FakeApplicationV2 {
+      static DEFAULT_OPTIONS = { actions: {} };
+      static PARTS = {};
+      actor: any;
+      constructor(a: any) {
+        super({ id: `sheet-r5-${a.id}` });
+        this.actor = a;
+      }
+      async _prepareContext() {
+        return { system: this.actor.system, features: [], classes: [], skills: {}, altSheet: {} };
+      }
+      async _preparePartContext(_p: string, ctx: Record<string, unknown>) {
+        return ctx;
+      }
+    }
+    const SheetR5 = AltActorSheetMixin(DummySheetR5);
+    const sortActor = makeMockActor();
+    sortActor.itemTypes.spell = [
+      { id: "sp-w2", name: "Haste", type: "spell", system: { level: 3, profile: "wizard" } },
+      { id: "sp-w1", name: "Dispel Magic", type: "spell", system: { level: 3, profile: "wizard" } },
+      { id: "sp-c1", name: "Bestow Curse", type: "spell", system: { level: 3, profile: "cleric" } },
+    ];
+    const sortSheet = new SheetR5(sortActor);
+    sortActor.updateEmbeddedDocuments.mockClear();
+    const wizListEl = {
+      dataset: { type: "spell", level: "3" },
+      closest: (sel: string) => (sel === "[data-profile-id]" ? { dataset: { profileId: "wizard" } } : null),
+    };
+    await SheetR5.DEFAULT_OPTIONS.actions.sortSectionItems.call(sortSheet, {}, {
+      dataset: {},
+      closest: (sel: string) => (sel === ".item-list[data-type]" ? wizListEl : null),
+    });
+    expect(sortActor.updateEmbeddedDocuments).toHaveBeenCalledWith("Item", [
+      expect.objectContaining({ _id: "sp-w1" }),
+      expect.objectContaining({ _id: "sp-w2" }),
+    ]);
+
+    // 3. AltMetamagicAppPF.#onRecallSpell busy guard prevents rapid double-click spending 2 charges!
+    const recallActor = makeMockActor();
+    const pearlGate: { release: (() => void) | null } = { release: null };
+    const pearl2: any = {
+      id: "pearl-r5",
+      name: "Pearl of Power (3rd)",
+      type: "equipment",
+      system: { uses: { value: 2, max: 2 } },
+      update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+        await new Promise<void>((res) => {
+          pearlGate.release = res;
+        });
+        for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+      }),
+    };
+    const recallSpell = recallActor.items.get("spell-fb");
+    recallSpell.system.preparation = { value: 0, max: 2 };
+    recallSpell.update = vi.fn(async function (this: any, patch: Record<string, unknown>) {
+      for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+    });
+    recallActor.items.push(pearl2);
+    const prevGet = recallActor.items.get;
+    recallActor.items.get = (id: string) => (id === "pearl-r5" ? pearl2 : prevGet(id));
+    recallActor.itemTypes.equipment ??= [];
+    recallActor.itemTypes.equipment.push(pearl2);
+
+    const mmRecall = new AltMetamagicAppPF(recallActor, recallSpell);
+    const r1 = AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(mmRecall, {}, { dataset: { itemId: "pearl-r5" } });
+    const r2 = AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(mmRecall, {}, { dataset: { itemId: "pearl-r5" } });
+    await new Promise((r) => setTimeout(r, 10));
+    pearlGate.release?.();
+    await Promise.all([r1, r2]);
+    expect(pearl2.update).toHaveBeenCalledTimes(1);
+    expect(pearl2.system.uses.value).toBe(1);
+
+    // 4. Template checks for aria-selected on skill tabs and data-pre-mitigated on attack cards!
+    const skillsTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-skills-front.hbs"), "utf8");
+    expect(skillsTpl).toContain('aria-selected="{{#if active}}true{{else}}false{{/if}}"');
+
+    const attackCardTpl = fs.readFileSync(path.join(ROOT, "public/templates/chat/attack-next-card.hbs"), "utf8");
+    expect(attackCardTpl).toContain('data-pre-mitigated="{{#if ../showDefenseDetails}}true{{else}}false{{/if}}"');
+    expect(attackCardTpl).toContain('data-pre-mitigated="false"');
   });
 });

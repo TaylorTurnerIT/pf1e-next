@@ -1560,20 +1560,26 @@ export class ActorPF extends foundry.documents.Actor {
 
     const normalized = instances.map((inst) => {
       const amount = Number(inst?.amount ?? inst?.value ?? 0);
+      const allTypes = inst?.types ? [...inst.types] : [];
       const damageType = String(
         inst?.damageType
-        ?? (inst?.types ? [...inst.types][0] : undefined)
+        ?? allTypes[0]
         ?? "untyped",
       );
+      const secondaryDamageTypes = Array.isArray(inst?.secondaryDamageTypes)
+        ? inst.secondaryDamageTypes.map(String).filter(Boolean)
+        : allTypes.slice(1).map(String).filter(Boolean);
       const traitsList = Array.isArray(inst?.traits)
         ? inst.traits
         : (inst?.materials ? [...inst.materials] : []);
       return {
         amount,
         damageType,
+        ...(secondaryDamageTypes.length > 0 ? { secondaryDamageTypes } : {}),
         traits: traitsList,
         enhancementBonus: Number(inst?.enhancementBonus ?? 0),
         ...(typeof inst?.isPhysical === "boolean" ? { isPhysical: inst.isPhysical } : {}),
+        ...(typeof inst?.isPrecision === "boolean" ? { isPrecision: inst.isPrecision } : {}),
       };
     });
 
@@ -1585,6 +1591,7 @@ export class ActorPF extends foundry.documents.Actor {
         damageImmunities,
         conditionImmunities,
         vulnerabilities,
+        ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
       },
       normalized,
     );

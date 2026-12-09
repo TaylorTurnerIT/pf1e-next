@@ -31,6 +31,7 @@ import {
 } from "../../module/applications/actor/alt-tactical-bridge.mjs";
 import { createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
 import { buildModifierBreakdownView } from "../../module/ux-next/components/modifier-popover";
+import { prepareStrikesContext } from "../../module/ux-next/sheets/strikes-part";
 
 const ROOT = path.resolve(__dirname, "../..");
 
@@ -1105,9 +1106,11 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     const origGame = (globalThis as Record<string, unknown>).game;
     const origRoll = (globalThis as Record<string, unknown>).Roll;
     const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
     const infoSpy = vi.fn();
     const warnSpy = vi.fn();
     const chatCreateSpy = vi.fn(async (data: unknown) => data);
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.5 } };
     (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
     (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy, getSpeaker: () => ({}), applyRollMode: (d: unknown) => d };
     (globalThis as Record<string, unknown>).game = { settings: { get: (_ns: string, k: string) => (k === "rollMode" ? "blindroll" : "gm-only") } };
@@ -1209,6 +1212,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).game = origGame;
       (globalThis as Record<string, unknown>).Roll = origRoll;
       (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
     }
   });
 
@@ -1218,6 +1222,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     const origGame = (globalThis as Record<string, unknown>).game;
     const origRoll = (globalThis as Record<string, unknown>).Roll;
     const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
 
     const infoSpy = vi.fn();
     const warnSpy = vi.fn();
@@ -1225,6 +1230,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     const chatCreateSpy = vi.fn(async (data: unknown) => data);
     let currentMsgMode = "blind";
     let currentRuleset = "eitr_2021";
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.5 } };
     (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
     (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy, getSpeaker: () => ({}), applyMode: applyModeSpy };
     (globalThis as Record<string, unknown>).game = {
@@ -1412,9 +1418,9 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       expect(applyModeSpy).toHaveBeenCalledWith(expect.any(Object), "blind");
       expect(String(infoSpy.mock.calls[0]?.[0] ?? "")).toContain("Blind GM Roll");
       const msMsg = chatCreateSpy.mock.calls[0]?.[0] as Record<string, any>;
-      if (msRes.resolution?.clusteredShotsApplied && (msRes.resolution?.hitCount ?? 0) > 0) {
-        expect(msMsg.flags["pf1-next"].rawDamageInstancesByAttack.clustered?.length).toBeGreaterThan(0);
-      }
+      expect(msRes.resolution?.clusteredShotsApplied).toBe(true);
+      expect(msRes.resolution?.hitCount).toBeGreaterThan(0);
+      expect(msMsg.flags["pf1-next"].rawDamageInstancesByAttack.clustered?.length).toBeGreaterThan(0);
 
       // Abundant ammunition stack is NEVER decremented!
       const arrItem = liveRanger.items.find((i: any) => i.id === "arr-main");
@@ -1568,6 +1574,338 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).game = origGame;
       (globalThis as Record<string, unknown>).Roll = origRoll;
       (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
     }
+  });
+
+  it("enforces Round-5 spatial reach (CRB p. 193 10-ft diagonal, 3D elevation, Short Haft vs Armor Spikes), SECRET (-2) & NEUTRAL dispositions, displayName privacy, Record actions secondary natural attacks, ammo.cost/abundant, and unlinked NPC sidebar safety", async () => {
+    const hero: any = {
+      id: "hero-r5",
+      name: "Valeros",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 19 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        {
+          id: "wpn-glaive",
+          name: "Glaive",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "2h",
+            held: "2h",
+            isProficient: true,
+            properties: new Set(["rch"]),
+            actions: { act1: { actionType: "mwak", damage: { parts: [{ formula: "1d10", types: ["slashing"] }] } } },
+          },
+        },
+        {
+          id: "wpn-spikes",
+          name: "Armor Spikes",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "light",
+            held: "1h",
+            isProficient: true,
+            actions: { act1: { actionType: "mwak", damage: { parts: [{ formula: "1d6", types: ["piercing"] }] } } },
+          },
+        },
+        {
+          id: "atk-claw-sec",
+          name: "Secondary Claw",
+          type: "attack",
+          system: {
+            subType: "natural",
+            actions: {
+              actNat: {
+                actionType: "mwak",
+                naturalAttack: { primary: false },
+                damage: { parts: [{ formula: "1d4", types: ["slashing"] }] },
+              },
+            },
+          },
+        },
+        {
+          id: "wpn-double-bow",
+          name: "Double-Shot Bow",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "ranged",
+            held: "2h",
+            isProficient: true,
+            ammo: { type: "arrow", default: "arr-std" },
+            actions: {
+              actBow: {
+                actionType: "rwak",
+                range: { value: 100 },
+                ammo: { cost: 2 },
+                damage: { parts: [{ formula: "1d8", types: ["piercing"] }] },
+              },
+            },
+          },
+        },
+        { id: "arr-std", name: "Standard Arrows", type: "ammo", system: { subType: "arrow", quantity: 4, abundant: false } },
+        { id: "arr-inf", name: "Endless Quiver Arrows", type: "ammo", system: { subType: "arrow", quantity: 1, abundant: true } },
+        {
+          id: "wpn-inf-bow",
+          name: "Endless Bow",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "ranged",
+            held: "2h",
+            isProficient: true,
+            ammo: { type: "arrow", default: "arr-inf" },
+            actions: { actBow: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+          },
+        },
+      ],
+      updateEmbeddedDocuments: vi.fn(async (_t: string, updates: Array<Record<string, unknown>>) => {
+        for (const u of updates) {
+          const it = hero.items.find((x: any) => x.id === u._id);
+          if (it && "system.quantity" in u) it.system.quantity = u["system.quantity"];
+        }
+      }),
+    };
+
+    const bundle = buildPipelineBundleFromActor(hero, new Set());
+    const glaiveStrike = bundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-glaive")!;
+    const spikesStrike = bundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-spikes")!;
+    const secClawStrike = bundle.unifiedStrikes.find((s) => s.sourceItemId === "atk-claw-sec")!;
+    const doubleBowStrike = bundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-double-bow")!;
+    const infBowStrike = bundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-inf-bow")!;
+
+    // 1. Live PF1 v12 Record<string, Action>: secondary natural attack gets -5 attack (6 + 4 - 5 = +5) and 0.5x STR (+2)!
+    expect(secClawStrike.attacks[0]?.bonus).toBe(5);
+    expect(secClawStrike.breakdown.damageTotal).toBe(2);
+
+    // 2. CRB p. 193 10-ft reach diagonal exception: Medium Glaive threatens enemy 2 squares diagonally (x=200, y=200)!
+    const tokHero = { id: "tok-val", name: "Valeros", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor: hero };
+    const diagFoe = {
+      id: "tok-diag",
+      name: "Orc Diagonal",
+      x: 200,
+      y: 200,
+      document: { uuid: "Scene.s1.Token.tok-diag", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false },
+      actor: { id: "orc-d", name: "Orc Diagonal", system: { attributes: { ac: { normal: { total: 14 } } } } },
+    };
+    const diagSit = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: glaiveStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, diagFoe] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(diagSit.inRange).toBe(true);
+    expect(diagSit.noMeleeEnemyInReach).toBe(false);
+    expect(diagSit.autoTargeted).toBe(true);
+    expect(diagSit.targetTokenId).toBe("tok-diag");
+
+    // 3. Large creature (2x2 footprint, 10-ft natural reach) ALSO threatens 2 squares diagonally from its edge!
+    const largeOgre: any = {
+      id: "ogre-big",
+      name: "Ogre",
+      type: "npc",
+      system: {
+        details: { level: { value: 4 } },
+        traits: { size: "lg", reach: { total: { melee: 10 } } },
+        abilities: { str: { total: 20, mod: 5 }, dex: { total: 10, mod: 0 }, con: { total: 14, mod: 2 }, int: { total: 6, mod: -2 }, wis: { total: 10, mod: 0 }, cha: { total: 6, mod: -2 } },
+        attributes: { bab: { total: 3 }, ac: { normal: { total: 16 } } },
+      },
+      items: [
+        {
+          id: "wpn-club",
+          name: "Greatclub",
+          type: "weapon",
+          system: { equipped: true, weaponSubtype: "2h", held: "2h", isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "2d8", types: ["bludgeoning"] }] } } } },
+        },
+      ],
+    };
+    const ogreStrike = buildPipelineBundleFromActor(largeOgre, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-club")!;
+    const tokOgre = { id: "tok-ogre", name: "Ogre", x: 0, y: 0, document: { width: 2, height: 2, elevation: 0, disposition: -1, hidden: false }, actor: largeOgre };
+    const pcDiag = { id: "tok-pc", name: "Seelah", x: 300, y: 300, document: { uuid: "Scene.s1.Token.tok-pc", width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor: hero };
+    const largeDiagSit = evaluateLiveTacticalSituation({
+      actor: largeOgre,
+      strike: ogreStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokOgre], placeables: [tokOgre, pcDiag] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(largeDiagSit.inRange).toBe(true);
+    expect(largeDiagSit.autoTargeted).toBe(true);
+    expect(largeDiagSit.targetTokenId).toBe("tok-pc");
+
+    // 4. Reach weapon dead zone NOT bypassed by Armor Spikes (only by Short Haft feat)!
+    const adjFoe = { ...diagFoe, id: "tok-adj", name: "Goblin Adj", x: 100, y: 0, document: { ...diagFoe.document, uuid: "Scene.s1.Token.tok-adj" } };
+    const deadZoneWithSpikes = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: glaiveStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, adjFoe] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(deadZoneWithSpikes.noMeleeEnemyInReach).toBe(true);
+    expect(deadZoneWithSpikes.inRange).toBe(false);
+
+    // Positive boundary: adding Short Haft clears the dead zone on Glaive!
+    hero.items.push({ id: "feat-sh", name: "Short Haft", type: "feat", system: {} });
+    const withShortHaft = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: glaiveStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, adjFoe] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(withShortHaft.noMeleeEnemyInReach).toBe(false);
+    expect(withShortHaft.inRange).toBe(true);
+    expect(withShortHaft.autoTargeted).toBe(true);
+    hero.items.pop();
+
+    // 5. 3D elevation: flying enemy 30 ft directly overhead is NOT in 5-ft melee reach!
+    const flyingFoe = { ...diagFoe, id: "tok-fly", name: "Wyvern", x: 0, y: 0, document: { ...diagFoe.document, uuid: "Scene.s1.Token.tok-fly", elevation: 30 } };
+    const flySit = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: spikesStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, flyingFoe] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(flySit.noMeleeEnemyInReach).toBe(true);
+    expect(flySit.distanceFt).toBe(30);
+
+    // 6. Foundry v14 SECRET (-2) Trap/NPC is NEVER auto-targeted AND NEVER flanks!
+    const secretTrap = {
+      id: "tok-trap",
+      name: "Pit Trap",
+      x: 100,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-trap", width: 1, height: 1, elevation: 0, disposition: -2, hidden: false },
+      actor: { id: "trap-1", name: "Pit Trap", system: { attributes: { ac: { normal: { total: 10 } } } } },
+    };
+    const secretSit = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: spikesStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, secretTrap] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(secretSit.noMeleeEnemyInReach).toBe(true);
+    expect(secretSit.autoTargeted).toBe(false);
+
+    // Adjacent NEUTRAL (0) NPC yields accurate Neutral hint instead of misleading "Move adjacent"!
+    const neutralGuard = {
+      id: "tok-guard",
+      name: "Town Guard",
+      x: 100,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-guard", width: 1, height: 1, elevation: 0, disposition: 0, hidden: false },
+      actor: { id: "guard-1", name: "Town Guard", system: { attributes: { ac: { normal: { total: 15 } } } } },
+    };
+    const neutralSit = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: spikesStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, neutralGuard] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(neutralSit.noMeleeEnemyInReach).toBe(true);
+    expect(neutralSit.rangeMessage).toContain("marked Neutral. Press T to target it or use Override.");
+
+    // 7. Token displayName: 0 (NONE) hides secret NPC name from non-GM players (while GM still sees it)!
+    const hiddenNameFoe = {
+      ...diagFoe,
+      id: "tok-secret-boss",
+      name: "Secret Lich King",
+      x: 300,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-secret-boss", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false, displayName: 0 },
+    };
+    const playerBlockedHidden = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: spikesStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, hiddenNameFoe] } },
+      userObj: { targets: new Set(), isGM: false },
+    });
+    expect(playerBlockedHidden.rangeMessage).not.toContain("Secret Lich King");
+    expect(playerBlockedHidden.rangeMessage).toContain("an enemy");
+
+    const gmBlockedHidden = evaluateLiveTacticalSituation({
+      actor: hero,
+      strike: spikesStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, hiddenNameFoe] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(gmBlockedHidden.rangeMessage).toContain("Secret Lich King");
+
+    // 8. action.ammo.cost: 2 debits 2 per shot, non-abundant explicit default NOT made free by unrelated abundant stack, and abundant displays "∞"!
+    const strikesVm = prepareStrikesContext({
+      actorState: { bab: 6, abilityMods: { str: 4, dex: 2, con: 2, int: 0, wis: 0, cha: 0 } },
+      items: [],
+      strikes: bundle.unifiedStrikes,
+    });
+    const infVm = strikesVm.strikes.find((s) => s.sourceItemId === "wpn-inf-bow");
+    expect(infVm?.ammoLabel).toBe("∞");
+    expect(infVm?.ammoOutOfStock).toBe(false);
+
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.5 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: unknown) => d), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class {
+      total = 10;
+      async evaluate() {
+        return this;
+      }
+    };
+    try {
+      const bowSit = evaluateLiveTacticalSituation({
+        actor: hero,
+        strike: doubleBowStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, diagFoe] } },
+        userObj: { targets: new Set([diagFoe]), isGM: true },
+      });
+      await executeStrikeAttackRoll({
+        actor: hero,
+        strike: doubleBowStrike,
+        mode: "single",
+        tactical: bowSit,
+        formState: buildDefaultAttackFormState(bowSit, doubleBowStrike, hero, new Set()),
+        isGM: true,
+        gmPrivacyMode: false,
+      });
+      // Explicit stack arr-std had 4 arrows, cost 2 per shot -> 2 left (NOT made free by unrelated arr-inf!)
+      expect(hero.items.find((i: any) => i.id === "arr-std").system.quantity).toBe(2);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+
+    // 9. Unlinked sidebar NPC prototype (`isToken: false`, `prototypeToken.actorLink === false`) does NOT bind to an arbitrary uncontrolled copy across the map!
+    const unlinkedProto: any = {
+      ...largeOgre,
+      id: "goblin-proto",
+      isToken: false,
+      prototypeToken: { actorLink: false },
+    };
+    const randomMapCopy = { id: "tok-gob-copy", name: "Goblin Copy", x: 900, y: 900, document: { width: 1, height: 1, disposition: -1 }, actor: { id: "goblin-proto", isToken: true } };
+    const protoSit = evaluateLiveTacticalSituation({
+      actor: unlinkedProto,
+      strike: ogreStrike,
+      canvasObj: { grid: { size: 100 }, tokens: { controlled: [], placeables: [randomMapCopy, tokHero] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(protoSit.hasAttackerToken).toBe(false);
+    expect(protoSit.noMeleeEnemyInReach).toBe(false);
   });
 });

@@ -589,11 +589,12 @@ export const AltSheetMixin = (BaseClass) =>
       const itemLevel = listEl.dataset.level;
       const profileId = listEl.closest("[data-profile-id]")?.dataset.profileId;
 
-      // Scope sort strictly to the clicked section (exact subtype, spell level, and spellbook profile!)
+      // Scope sort strictly to the clicked section (exact subtype, spell level, and live v12 `profile` / legacy `spellbook`!)
       const items = (this.actor.itemTypes?.[itemType] ?? []).filter((item) => {
         if (itemType === "spell") {
           if (itemLevel !== undefined && String(item.system?.level ?? "") !== String(itemLevel)) return false;
-          if (profileId && item.system?.spellbook && String(item.system.spellbook) !== String(profileId)) return false;
+          const spellProfile = item.system?.profile ?? item.system?.spellbook;
+          if (profileId && spellProfile && String(spellProfile) !== String(profileId)) return false;
           return true;
         }
         return itemType !== "weapon" && itemSubType ? item.system?.subType === itemSubType : true;
@@ -679,6 +680,8 @@ export const AltSheetMixin = (BaseClass) =>
       if (event?.shiftKey) {
         if (this.#rolling) return;
         this.#rolling = true;
+        if (target && "disabled" in target) target.disabled = true;
+        target?.classList?.toggle?.("is-busy", true);
         try {
           const tactical = evaluateLiveTacticalSituation({
             actor: this.actor,
@@ -706,6 +709,8 @@ export const AltSheetMixin = (BaseClass) =>
         }
         finally {
           this.#rolling = false;
+          if (target && "disabled" in target) target.disabled = false;
+          target?.classList?.toggle?.("is-busy", false);
         }
         return;
       }
@@ -744,6 +749,8 @@ export const AltSheetMixin = (BaseClass) =>
       if (event?.shiftKey) {
         if (this.#rolling) return;
         this.#rolling = true;
+        if (target && "disabled" in target) target.disabled = true;
+        target?.classList?.toggle?.("is-busy", true);
         try {
           const tactical = evaluateLiveTacticalSituation({
             actor: this.actor,
@@ -771,6 +778,8 @@ export const AltSheetMixin = (BaseClass) =>
         }
         finally {
           this.#rolling = false;
+          if (target && "disabled" in target) target.disabled = false;
+          target?.classList?.toggle?.("is-busy", false);
         }
         return;
       }
@@ -808,6 +817,8 @@ export const AltSheetMixin = (BaseClass) =>
 
       if (this.#rolling) return;
       this.#rolling = true;
+      if (target && "disabled" in target) target.disabled = true;
+      target?.classList?.toggle?.("is-busy", true);
       try {
         const tactical = evaluateLiveTacticalSituation({
           actor: this.actor,
@@ -822,6 +833,8 @@ export const AltSheetMixin = (BaseClass) =>
       }
       finally {
         this.#rolling = false;
+        if (target && "disabled" in target) target.disabled = false;
+        target?.classList?.toggle?.("is-busy", false);
       }
     }
 
@@ -847,6 +860,8 @@ export const AltSheetMixin = (BaseClass) =>
       if (event?.shiftKey) {
         if (this.#rolling) return;
         this.#rolling = true;
+        if (target && "disabled" in target) target.disabled = true;
+        target?.classList?.toggle?.("is-busy", true);
         try {
           const tactical = evaluateLiveTacticalSituation({
             actor: this.actor,
@@ -874,6 +889,8 @@ export const AltSheetMixin = (BaseClass) =>
         }
         finally {
           this.#rolling = false;
+          if (target && "disabled" in target) target.disabled = false;
+          target?.classList?.toggle?.("is-busy", false);
         }
         return;
       }

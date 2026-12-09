@@ -741,7 +741,7 @@
   textarea:hover,
   input[type="text"]:focus,
   textarea:focus {
-    border: 1px solid #111;
+    border: 1px solid var(--pf1alt-input-color);
   }
 
   select {
@@ -3420,10 +3420,16 @@
     white-space: nowrap;
   }
 
-  .pf1alt-next-tool:hover {
+  .pf1alt-next-tool:not(:disabled):hover {
     border-color: var(--pf1alt-rollable-color);
     color: var(--pf1alt-rollable-hover-color);
     background: var(--pf1alt-nav-hover-shade);
+  }
+
+  .pf1alt-next-tool:disabled,
+  .pf1alt-next-meta-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
   }
 
   .pf1alt-next-tool.is-active {
@@ -3530,10 +3536,42 @@
     white-space: nowrap;
   }
 
-  .pf1alt-next-meta-btn:hover {
+  .pf1alt-next-meta-btn:not(:disabled):hover {
     border-color: var(--pf1alt-rollable-color);
     color: var(--pf1alt-rollable-hover-color);
     background: var(--pf1alt-nav-hover-shade);
+  }
+
+  .pf1alt-note-conflict {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--pf1alt-rollable-color);
+    border-radius: 4px;
+    background: var(--pf1alt-attribute-content-bg);
+    font-size: 12px;
+  }
+
+  .pf1alt-note-conflict-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pf1alt-note-conflict-body {
+    margin: 0;
+    padding: 6px;
+    max-height: 110px;
+    overflow: auto;
+    white-space: pre-wrap;
+    font-family: var(--pf1alt-simple-text-font);
+    font-size: 12px;
+    border: 1px solid var(--pf1alt-border-color);
+    border-radius: 3px;
+    background: var(--pf1alt-panel-bg);
+    color: var(--pf1alt-font-color);
   }
 
   /* Override upstream PF1 red/brown border & underline tokens inside Alt Sheet */
@@ -6529,6 +6567,13 @@
 .pf1-next-card__btn--condition:hover,
 .pf1-next-action-btn:hover {
   background: var(--pf1n-card-subtle);
+}
+
+.pf1-next-card__btn.is-applied {
+  border-color: var(--pf1n-card-accent);
+  background: var(--pf1n-card-subtle);
+  color: var(--pf1n-card-text);
+  opacity: 0.88;
 }
 
 .pf1-next-card__btn:focus-visible,

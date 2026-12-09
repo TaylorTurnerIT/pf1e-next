@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
   PF1_NEXT_TEMPLATE_PATHS,
+  cacheGmAttackSnapshot,
   clearGmSnapshotCache,
   createPF1NextTextEnricher,
   extractChatActionPayload,
@@ -989,5 +990,222 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     const pcCardCtx = buildAttackChatCardContext(pcHitRes, { isGM: false, targetOwnedByViewer: true });
     expect(pcCardCtx.showDefenseDetails).toBe(false);
     expect(pcCardCtx.attacks[0]?.canApply).toBe(true);
+  });
+
+  it("enforces Round-5 defense integrity: player PC Apply under privacy resolves DR, pooled DR/ER/Hardness & precision/multi-type, durable appliedButtons, orphan snapshot cleanup, and Cover Spider tag", async () => {
+    const mkDr = (value: number, bypassTraits: string[] = []) => ({
+      value,
+      bypassLogic: (bypassTraits.length > 0 ? "or" : "none") as "none" | "or" | "and",
+      bypassTraits,
+      poolMax: null,
+      sourceLabel: "DR",
+    });
+
+    // 1. Pooled DR, ER, Hardness, secondaryDamageTypes, and immunePrecision in resolveIncomingDamage
+    const clusteredHalf = resolveIncomingDamage(
+      { dr: [mkDr(10)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [
+        { amount: 6, damageType: "slashing" },
+        { amount: 7, damageType: "slashing" },
+        { amount: 5, damageType: "slashing" },
+      ],
+    );
+    expect(clusteredHalf.totalDamage).toBe(8);
+
+    const rogueVsDr = resolveIncomingDamage(
+      { dr: [mkDr(5)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [
+        { amount: 8, damageType: "slashing" },
+        { amount: 9, damageType: "precision", isPrecision: true },
+      ],
+    );
+    expect(rogueVsDr.totalDamage).toBe(12);
+
+    const rogueVsOoze = resolveIncomingDamage(
+      { dr: [mkDr(5)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0, immunePrecision: true },
+      [
+        { amount: 8, damageType: "slashing" },
+        { amount: 9, damageType: "precision", isPrecision: true },
+      ],
+    );
+    expect(rogueVsOoze.totalDamage).toBe(3);
+
+    const morningstarVsDrPiercing = resolveIncomingDamage(
+      { dr: [mkDr(5, ["piercing"])], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [{ amount: 10, damageType: "bludgeoning", secondaryDamageTypes: ["piercing"] }],
+    );
+    expect(morningstarVsDrPiercing.totalDamage).toBe(10);
+
+    const pooledFireEr = resolveIncomingDamage(
+      { dr: [], energyResistance: new Map([["fire", 10]]), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [
+        { amount: 6, damageType: "fire" },
+        { amount: 7, damageType: "fire" },
+      ],
+    );
+    expect(pooledFireEr.totalDamage).toBe(3);
+
+    const pooledHardness = resolveIncomingDamage(
+      { dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 10 },
+      [
+        { amount: 12, damageType: "slashing" },
+        { amount: 6, damageType: "fire" },
+      ],
+    );
+    expect(pooledHardness.totalDamage).toBe(8);
+
+    // 2. Player owning PC clicks full Apply (ratio 1, data-pre-mitigated="false") under gmPrivacyMode: true -> MUST resolve PC DR 5/— (12 raw -> 7 HP, NOT 12!)
+    //    AND persists durable appliedButtons via setFlag, restores across re-render preserving inner icons!
+    const hooksMap = new Map<string, (...args: unknown[]) => unknown>();
+    const info = vi.fn();
+    const warn = vi.fn();
+    const pcActor: any = {
+      id: "pc-seelah",
+      name: "Seelah",
+      isOwner: true,
+      system: { attributes: { hp: { value: 40, temp: 0 } } },
+      applyDamage: vi.fn(async (amt: number, callerOpts?: Record<string, unknown>) => {
+        const rawInsts = callerOpts?.damageInstances as Array<{ amount: number; damageType: string }> | undefined;
+        if (callerOpts?.resolveDefenses && Array.isArray(rawInsts) && rawInsts.length > 0) {
+          const resolved = resolveIncomingDamage(
+            { dr: [mkDr(5)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+            rawInsts,
+          );
+          callerOpts.defenseBreakdown = resolved;
+          callerOpts._defensesResolved = true;
+          pcActor.system.attributes.hp.value -= resolved.totalDamage;
+          return true;
+        }
+        pcActor.system.attributes.hp.value -= amt;
+        return true;
+      }),
+    };
+
+    const setFlagSpy = vi.fn(async function (this: any, scope: string, key: string, val: unknown) {
+      this.flags[scope] ??= {};
+      this.flags[scope][key] = val;
+    });
+    const privacyMsg: any = {
+      id: "msg-pc-priv",
+      flags: {
+        "pf1-next": {
+          type: "strike-attack",
+          gmPrivacyMode: true,
+          targetTokenId: "tok-seelah",
+          rawDamageInstancesByAttack: {
+            "0": [{ label: "Claw", damageType: "slashing", amount: 12, traits: [] }],
+          },
+        },
+      },
+      setFlag: setFlagSpy,
+    };
+
+    const labelSpan = { textContent: "Apply" };
+    const classes = new Set<string>();
+    const pcApplyBtn: any = {
+      dataset: { action: "applyDamageNext", targetId: "tok-seelah", value: "12", ratio: "1", attackIndex: "0", preMitigated: "false" },
+      disabled: false,
+      textContent: "Apply",
+      classList: { add: (c: string) => classes.add(c), contains: (c: string) => classes.has(c) },
+      querySelector: (sel: string) => (sel === "i, svg" ? {} : sel === "span" ? labelSpan : null),
+      closest: function (sel: string) {
+        return sel.includes("data-action") ? this : null;
+      },
+    };
+    let clickCb: ((ev: unknown) => void) | null = null;
+    const htmlRoot = {
+      dataset: {} as Record<string, string>,
+      addEventListener: (_t: string, fn: (ev: unknown) => void) => {
+        clickCb = fn;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [pcApplyBtn],
+    };
+
+    const companionDeleteSpy = vi.fn(async () => true);
+    const companionMsg = {
+      id: "msg-snap-1",
+      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-parent-del" } },
+      delete: companionDeleteSpy,
+    };
+    const gmMessages = [companionMsg];
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: { on: (name, fn) => hooksMap.set(name, fn) },
+      game: {
+        user: { isGM: false },
+        users: { activeGM: { isSelf: true } },
+        messages: gmMessages,
+      },
+      canvas: { tokens: { get: (id) => (id === "tok-seelah" ? { id: "tok-seelah", actor: pcActor } : undefined), controlled: [] } },
+      ui: { notifications: { warn, info } },
+    };
+    registerPF1NextRuntime(runtime);
+    const renderHook = hooksMap.get("renderChatMessageHTML")!;
+    renderHook(privacyMsg, htmlRoot);
+
+    clickCb!({ target: pcApplyBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 10));
+
+    // MUST deduct 7 HP (12 - DR 5), NOT 12 raw!
+    expect(pcActor.system.attributes.hp.value).toBe(33);
+    expect(info).toHaveBeenCalledWith(expect.stringContaining("Applied 7 damage (12 raw)"));
+    expect(labelSpan.textContent).toBe("Applied ✓");
+    expect(setFlagSpy).toHaveBeenCalledWith("pf1-next", "appliedButtons", expect.objectContaining({
+      "applyDamageNext:0:1:": true,
+    }));
+
+    // Re-rendering the message on a fresh DOM restores `Applied ✓` durably from `flags["pf1-next"].appliedButtons`!
+    const freshSpan = { textContent: "Apply" };
+    const freshBtn: any = {
+      dataset: { action: "applyDamageNext", targetId: "tok-seelah", value: "12", ratio: "1", attackIndex: "0", preMitigated: "false" },
+      textContent: "Apply",
+      classList: { add: vi.fn() },
+      querySelector: (sel: string) => (sel === "i, svg" ? {} : sel === "span" ? freshSpan : null),
+    };
+    renderHook(privacyMsg, {
+      dataset: {},
+      addEventListener: vi.fn(),
+      querySelector: () => null,
+      querySelectorAll: () => [freshBtn],
+    });
+    expect(freshBtn.dataset.pf1Applied).toBe("true");
+    expect(freshSpan.textContent).toBe("Applied ✓");
+
+    // 3. cacheGmAttackSnapshot stores immediately & deleteChatMessage removes hidden companion cleanly!
+    clearGmSnapshotCache();
+    const gmRuntime: FoundryRuntimeAdapter = {
+      ...runtime,
+      game: {
+        user: { isGM: true },
+        users: { activeGM: { isSelf: true } },
+        messages: gmMessages,
+      },
+    };
+    const gmHooks = new Map<string, (...args: unknown[]) => unknown>();
+    registerPF1NextRuntime({ ...gmRuntime, Hooks: { on: (n, f) => gmHooks.set(n, f) } });
+    cacheGmAttackSnapshot("msg-parent-del", { actionName: "Slash", attacks: [] } as never, []);
+    const deleteHook = gmHooks.get("deleteChatMessage")!;
+    deleteHook({ id: "msg-parent-del" });
+    expect(companionDeleteSpy).toHaveBeenCalledTimes(1);
+
+    // 4. gmPrivacyMode tag filter preserves "Auto-Target: Cover Spider" while stripping target cover/concealment leaks!
+    const spiderRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 8,
+      damageInstances: [{ fixedAmount: 8, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-cs", name: "Cover Spider", ac: 15, touchAc: 12, flatFootedAc: 13, cmd: 16, flatFootedCmd: 14, concealmentPercent: 20 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([15, 90]),
+    });
+    const spiderCard = buildAttackChatCardContext(spiderRes, {
+      isGM: false,
+      tacticalTags: ["Auto-Target: Cover Spider", "Target Cover (+4 AC)", "Concealment 20%", "Charge +2 (−2 AC manual)"],
+    });
+    expect(spiderCard.tacticalTags).toContain("Auto-Target: Cover Spider");
+    expect(spiderCard.tacticalTags).toContain("Charge +2 (−2 AC manual)");
+    expect((spiderCard.tacticalTags ?? []).some((t) => /^Target Cover\b|^Concealment\s+\d+%/.test(t))).toBe(false);
   });
 });

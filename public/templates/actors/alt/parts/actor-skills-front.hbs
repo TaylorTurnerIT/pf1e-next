@@ -28,7 +28,7 @@
   {{#if (gt skills.groups 1)}}
     <nav class="sheet-navigation tabs" data-group="skills" role="tablist">
       {{#each @root.tabs.skills}}
-        <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skills" data-action="tab" role="tab" tabindex="0">{{localize label}}</a>
+        <a class="item {{cssClass}}" data-tab="{{id}}" data-group="skills" data-action="tab" role="tab" tabindex="0" aria-selected="{{#if active}}true{{else}}false{{/if}}">{{localize label}}</a>
       {{/each}}
     </nav>
   {{/if}}
