@@ -29,7 +29,7 @@
     {{/each}}
     {{#each saves as |savingThrow id|}}
       <li class="attribute saving-throw {{#if (eq @root.pf1Next.inspectedStatKey (concat "save." id))}}is-inspected{{/if}}" data-save="{{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
-        <h4 class="attribute-name box-title rollable" data-action="rollSave" data-save="{{id}}" role="button" tabindex="0">{{savingThrow.label}}</h4>
+        <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollSave" data-save="{{id}}" role="button" tabindex="0"{{/if}}>{{savingThrow.label}}</h4>
         <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}" role="button" tabindex="0">
           <span class="large">{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
         </div>
@@ -43,13 +43,13 @@
       <h3 class="block-header">{{localize "PF1AS.BaseCombatStats"}}</h3>
       <ul class="attributes misc-base flexrow">
         <li class="attribute initiative {{#if (eq @root.pf1Next.inspectedStatKey "init")}}is-inspected{{/if}}" data-attribute="init" data-tooltip-extended="init">
-          <h4 class="attribute-name box-title rollable" data-action="rollInit" role="button" tabindex="0">{{localize "PF1.Initiative.Label"}}</h4>
+          <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollInit" role="button" tabindex="0"{{/if}}>{{localize "PF1.Initiative.Label"}}</h4>
           <div class="attribute-value" data-action="inspectStat" data-stat-key="init" role="button" tabindex="0">
             <span class="large">{{numberFormat system.attributes.init.total decimals=0 sign=true}}</span>
           </div>
         </li>
         <li class="attribute bab {{#if (eq @root.pf1Next.inspectedStatKey "bab")}}is-inspected{{/if}}" data-attribute="bab" data-tooltip-extended="bab">
-          <h4 class="attribute-name box-title rollable" data-action="rollBAB" role="button" tabindex="0">{{localize "PF1.BAB.Abbr"}}</h4>
+          <h4 class="attribute-name box-title {{#if @root.play}}rollable{{/if}}" {{#if @root.play}}data-action="rollBAB" role="button" tabindex="0"{{/if}}>{{localize "PF1.BAB.Abbr"}}</h4>
           <div class="attribute-value" data-action="inspectStat" data-stat-key="bab" role="button" tabindex="0">
             <span class="large">{{numberFormat system.attributes.bab.total decimals=0 sign=true}}</span>
           </div>

@@ -21,7 +21,10 @@ import {
   executeStrikeDamageRoll,
   extractStrikeItemInput,
   findActorCompatibleAmmo,
+  hasTrackedMagazine,
   refreshAutoAttackFormState,
+  resolveActiveRulesetVariant,
+  resolveFoundryMessageMode,
   resolveWeaponDamageFormula,
   toggleStanceWithExclusivity,
   type LiveTacticalSituation,
@@ -1042,9 +1045,12 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     // Flat-Footed AC breakdown must reject positive Dex!
     const ffView = buildModifierBreakdownView(bundle.bonusLedger, "ac:flat-footed", { targetLabel: "Flat-Footed AC", baseValue: 10 });
     expect(ffView.applied.some((e) => e.label.includes("Dexterity"))).toBe(false);
-    // Ability damage (Str base 16, damage 2, total 14) must NOT synthesize a phantom enhancement bonus!
+    // Ability damage (Str base 16, damage 2, total 16 because damage affects mod, not total — or base 16 total 14 drain 0):
+    // must NOT synthesize a phantom enhancement bonus AND must NOT subtract ability damage from score total!
     const strView = buildModifierBreakdownView(bundle.bonusLedger, "str", { targetLabel: "STR" });
-    expect(strView.applied.some((e) => e.label.includes("Items & Buffs"))).toBe(false);
+    expect(strView.applied.some((e) => e.label.includes("Items / Racial / Buffs"))).toBe(false);
+    expect(strView.penalties.some((e) => e.label === "Ability Damage")).toBe(false);
+    expect(strView.total).toBe(14);
     // Active Stage-3 Lunge (-2 AC) appears in Modifier Popover penalties!
     const acView = buildModifierBreakdownView(bundle.bonusLedger, "ac", { targetLabel: "AC", baseValue: 10 });
     expect(acView.penalties.some((e) => e.label.toLowerCase().includes("lunge") && e.value === -2)).toBe(true);
@@ -1197,6 +1203,365 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       const dmgRes = await executeStrikeDamageRoll({ actor: inqActor, strike: bowStrike, tactical: rangedSit });
       expect(dmgRes.damageInstances?.some((d) => d.damageType === "fire")).toBe(true);
       expect(String(infoSpy.mock.calls[0]?.[0] ?? "")).toContain("Blind GM Roll");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+    }
+  });
+
+  it("enforces Round-3 v14 messageMode, live WeaponModel isProficient/capacity/abundant/Manyshot/post-create ammo, pf1 rulesetVariant, Charge tag privacy, and Closest-Enemy Auto-Targeting", async () => {
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+
+    const infoSpy = vi.fn();
+    const warnSpy = vi.fn();
+    const applyModeSpy = vi.fn();
+    const chatCreateSpy = vi.fn(async (data: unknown) => data);
+    let currentMsgMode = "blind";
+    let currentRuleset = "eitr_2021";
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy, getSpeaker: () => ({}), applyMode: applyModeSpy };
+    (globalThis as Record<string, unknown>).game = {
+      settings: {
+        get: (ns: string, key: string) => {
+          if (ns === "core" && key === "messageMode") return currentMsgMode;
+          if (ns === "pf1" && key === "rulesetVariant") return currentRuleset;
+          if (ns === "pf1" && key === "showNpcDcAndAc") return "gm-only";
+          throw new Error(`Unregistered setting ${ns}.${key}`);
+        },
+      },
+    };
+    (globalThis as Record<string, unknown>).foundry = {
+      applications: { handlebars: { renderTemplate: vi.fn(async () => "<article class=\"pf1-next-card\">ok</article>") } },
+    };
+    (globalThis as Record<string, unknown>).Roll = class FakeRoll {
+      formula: string;
+      total = 10;
+      constructor(formula: string) {
+        this.formula = formula;
+      }
+      async evaluate() {
+        return this;
+      }
+    };
+
+    try {
+      // 1. Foundry v14 `core.messageMode` ("blind" & "ic" -> "public") + `pf1.rulesetVariant`
+      expect(resolveFoundryMessageMode()).toEqual({ mode: "blind", isBlind: true });
+      currentMsgMode = "ic";
+      expect(resolveFoundryMessageMode()).toEqual({ mode: "public", isBlind: false });
+      currentMsgMode = "blind";
+      expect(resolveActiveRulesetVariant()).toBe("eitr_2021");
+
+      // 2. Live PF1 WeaponModel: `proficient: false` (checkbox) + `isProficient: true` (derived getter),
+      //    `material.addon: new Set(["coldIron"])`, `ammo.capacity: 1` WITHOUT `ammo.quantity`, and `ammo.default`!
+      const liveRanger: any = {
+        id: "ranger-1",
+        name: "Harsk",
+        system: {
+          details: { level: { value: 8 } },
+          traits: { size: "med", reach: { total: { melee: 5 } } },
+          abilities: { str: { total: 14, mod: 2 }, dex: { total: 18, mod: 4 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 14, mod: 2 }, cha: { total: 8, mod: -1 } },
+          attributes: { bab: { total: 8 }, ac: { normal: { total: 18 } } },
+        },
+        items: [
+          { id: "cls-rng", name: "Ranger", type: "class", system: { tag: "ranger", level: 8 } },
+          { id: "feat-ms", name: "Manyshot", type: "feat", system: {} },
+          { id: "feat-cs", name: "Clustered Shots", type: "feat", system: {} },
+          {
+            id: "wpn-xbow",
+            name: "Heavy Crossbow",
+            type: "weapon",
+            system: {
+              equipped: true,
+              weaponSubtype: "ranged",
+              held: "2h",
+              proficient: false,
+              isProficient: true,
+              material: { addon: new Set(["coldIron"]) },
+              ammo: { type: "bolt", capacity: 1, default: "bolt-silver" },
+              actions: [{ actionType: "rwak", range: { value: 120 }, damage: { parts: [{ formula: "1d10", types: ["piercing"] }] } }],
+            },
+          },
+          { id: "bolt-std", name: "Bolts", type: "ammo", system: { subType: "bolt", quantity: 20 } },
+          { id: "bolt-silver", name: "Silver Bolts", type: "ammo", system: { subType: "bolt", quantity: 5 } },
+          {
+            id: "wpn-longbow",
+            name: "Longbow",
+            type: "weapon",
+            system: {
+              equipped: true,
+              weaponSubtype: "ranged",
+              held: "2h",
+              proficient: false,
+              isProficient: true,
+              ammo: { type: "arrow", default: "arr-main" },
+              actions: [{ actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } }],
+            },
+          },
+          { id: "arr-main", name: "Arrows", type: "ammo", system: { subType: "arrow", quantity: 3 } },
+          {
+            id: "wpn-axe",
+            name: "Battleaxe",
+            type: "weapon",
+            system: {
+              equipped: true,
+              weaponSubtype: "1h",
+              held: "1h",
+              proficient: false,
+              isProficient: true,
+              actions: [{ actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } }],
+            },
+          },
+          {
+            id: "wpn-glaive",
+            name: "Glaive",
+            type: "weapon",
+            system: {
+              equipped: true,
+              weaponSubtype: "2h",
+              held: "2h",
+              proficient: false,
+              isProficient: true,
+              properties: new Set(["rch"]),
+              actions: [{ actionType: "mwak", damage: { parts: [{ formula: "1d10", types: ["slashing"] }] } }],
+            },
+          },
+        ],
+        updateEmbeddedDocuments: vi.fn(async (_t: string, updates: Array<Record<string, unknown>>) => {
+          for (const u of updates) {
+            const it = liveRanger.items.find((x: any) => x.id === u._id);
+            if (it && "system.quantity" in u) it.system.quantity = u["system.quantity"];
+          }
+        }),
+      };
+
+      const xbowDoc = liveRanger.items.find((i: any) => i.id === "wpn-xbow");
+      expect(hasTrackedMagazine(xbowDoc)).toBe(false);
+      const xbowAmmo = findActorCompatibleAmmo(liveRanger, xbowDoc);
+      expect(xbowAmmo.stacks).toHaveLength(1);
+      expect(xbowAmmo.stacks[0]?.id).toBe("bolt-silver");
+      expect(xbowAmmo.totalStock).toBe(5);
+
+      const rangerBundle = buildPipelineBundleFromActor(liveRanger, new Set(["self:mode:manyshot"]));
+      const xbowStrike = rangerBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-xbow")!;
+      // No -4 nonproficiency penalty (BAB 8 + DEX 4 = +12)!
+      expect(xbowStrike.attacks[0]?.bonus).toBe(12);
+      expect(xbowStrike.drBypassTraits).toContain("coldIron");
+      expect(xbowStrike.ammo?.remaining).toBe(5);
+
+      // 3. Manyshot consumes 2 arrows on Attack 1 + 1 arrow on Attack 2 = 3 arrows total + Clustered Shots populates `.clustered`!
+      const longbowStrike = rangerBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-longbow")!;
+      const dummyTarget = {
+        id: "tok-foe",
+        name: "Orc",
+        x: 200,
+        y: 0,
+        document: { uuid: "Scene.s1.Token.tok-foe", disposition: -1, hidden: false },
+        actor: {
+          id: "orc-1",
+          name: "Orc",
+          system: {
+            attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } }, cmd: { total: 12, flatFootedTotal: 12 } },
+          },
+        },
+      };
+      const tokHarsk = { id: "tok-harsk", name: "Harsk", x: 0, y: 0, document: { disposition: 1, hidden: false }, actor: liveRanger };
+      const rangedSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: longbowStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, dummyTarget] } },
+        userObj: { targets: new Set([dummyTarget]) },
+      });
+
+      // Post-create ammo safety: if ChatMessage.create throws, ZERO arrows are debited!
+      chatCreateSpy.mockRejectedValueOnce(new Error("Network error"));
+      await expect(
+        executeStrikeAttackRoll({
+          actor: liveRanger,
+          strike: longbowStrike,
+          mode: "full",
+          tactical: rangedSit,
+          formState: buildDefaultAttackFormState(rangedSit, longbowStrike, liveRanger, new Set()),
+          isGM: false,
+          gmPrivacyMode: true,
+        }),
+      ).rejects.toThrow("Network error");
+      expect(liveRanger.items.find((i: any) => i.id === "arr-main").system.quantity).toBe(3);
+
+      // Succeeding Full Attack with Manyshot (2 slots: Manyshot=2 + iterative=1 = 3 arrows -> 0 left) + v14 applyMode("blind")!
+      applyModeSpy.mockClear();
+      chatCreateSpy.mockClear();
+      infoSpy.mockClear();
+      const msRes = await executeStrikeAttackRoll({
+        actor: liveRanger,
+        strike: longbowStrike,
+        mode: "full",
+        tactical: rangedSit,
+        formState: buildDefaultAttackFormState(rangedSit, longbowStrike, liveRanger, new Set()),
+        isGM: false,
+        gmPrivacyMode: true,
+      });
+      expect(liveRanger.items.find((i: any) => i.id === "arr-main").system.quantity).toBe(0);
+      expect(applyModeSpy).toHaveBeenCalledWith(expect.any(Object), "blind");
+      expect(String(infoSpy.mock.calls[0]?.[0] ?? "")).toContain("Blind GM Roll");
+      const msMsg = chatCreateSpy.mock.calls[0]?.[0] as Record<string, any>;
+      if (msRes.resolution?.clusteredShotsApplied && (msRes.resolution?.hitCount ?? 0) > 0) {
+        expect(msMsg.flags["pf1-next"].rawDamageInstancesByAttack.clustered?.length).toBeGreaterThan(0);
+      }
+
+      // Abundant ammunition stack is NEVER decremented!
+      const arrItem = liveRanger.items.find((i: any) => i.id === "arr-main");
+      arrItem.system.quantity = 1;
+      arrItem.system.abundant = true;
+      await executeStrikeAttackRoll({
+        actor: liveRanger,
+        strike: longbowStrike,
+        mode: "full",
+        tactical: rangedSit,
+        formState: buildDefaultAttackFormState(rangedSit, longbowStrike, liveRanger, new Set()),
+        isGM: false,
+        gmPrivacyMode: true,
+      });
+      expect(arrItem.system.quantity).toBe(1);
+
+      // 4. Charge tag (`"Charge +2 (−2 AC manual)"`) MUST survive gmPrivacyMode tag filtering!
+      const axeStrike = rangerBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-axe")!;
+      const adjFoe = { ...dummyTarget, id: "tok-adj", name: "Goblin Near", x: 100, y: 0, document: { uuid: "Scene.s1.Token.tok-adj", disposition: -1, hidden: false } };
+      const adjSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: axeStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, adjFoe] } },
+        userObj: { targets: new Set([adjFoe]) },
+      });
+      const chargeRes = await executeStrikeAttackRoll({
+        actor: liveRanger,
+        strike: axeStrike,
+        mode: "single",
+        tactical: adjSit,
+        formState: { ...buildDefaultAttackFormState(adjSit, axeStrike, liveRanger, new Set()), charge: true },
+        isGM: false,
+        gmPrivacyMode: true,
+      });
+      expect(chargeRes.persistedCardContext?.tacticalTags).toContain("Charge +2 (−2 AC manual)");
+
+      // 5. USER FEATURE: Closest-Enemy Auto-Targeting & Melee No-Enemy-In-Reach Blocking!
+      const farFoe = { ...dummyTarget, id: "tok-far", name: "Orc Far", x: 300, y: 0, document: { uuid: "Scene.s1.Token.tok-far", disposition: -1, hidden: false } };
+      const hiddenFoe = { ...dummyTarget, id: "tok-hid", name: "Hidden Assassin", x: 100, y: 0, document: { uuid: "Scene.s1.Token.tok-hid", disposition: -1, hidden: true } };
+      const deadFoe = { ...dummyTarget, id: "tok-dead", name: "Dead Goblin", x: 100, y: 0, document: { uuid: "Scene.s1.Token.tok-dead", disposition: -1, hidden: false }, combatant: { defeated: true } };
+      const neutralNpc = { ...dummyTarget, id: "tok-byst", name: "Innkeeper", x: 100, y: 0, document: { uuid: "Scene.s1.Token.tok-byst", disposition: 0, hidden: false } };
+      const tieFoe = { ...dummyTarget, id: "tok-adj-2", name: "Goblin Twin", x: 0, y: 100, document: { uuid: "Scene.s1.Token.tok-adj-2", disposition: -1, hidden: false } };
+
+      // 5a. Auto-targets closest visible standing enemy (skips hidden, dead, neutral) when no target is selected!
+      const autoMeleeSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: axeStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, hiddenFoe, deadFoe, neutralNpc, farFoe, adjFoe] } },
+        userObj: { targets: new Set(), isGM: false },
+      });
+      expect(autoMeleeSit.autoTargeted).toBe(true);
+      expect(autoMeleeSit.noMeleeEnemyInReach).toBe(false);
+      expect(autoMeleeSit.targetTokenId).toBe("tok-adj");
+      expect(autoMeleeSit.rangeMessage).toContain("Auto-targeted closest enemy: Goblin Near");
+
+      // 5b. Two enemies tied at 5 ft -> picks deterministically and surfaces clear tie note!
+      const tiedSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: axeStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, tieFoe, adjFoe] } },
+        userObj: { targets: new Set(), isGM: false },
+      });
+      expect(tiedSit.autoTargeted).toBe(true);
+      expect(tiedSit.autoTargetTiedCount).toBe(2);
+      expect(tiedSit.multiTargetNote).toContain("2 enemies are equally close");
+
+      // 5c. Explicit target via `T` ALWAYS overrides auto-targeting!
+      const explicitSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: axeStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, adjFoe, farFoe] } },
+        userObj: { targets: new Set([farFoe]), isGM: false },
+      });
+      expect(explicitSit.autoTargeted).toBe(false);
+      expect(explicitSit.targetTokenId).toBe("tok-far");
+
+      // 5d. Melee with NO target selected AND NO enemy within melee reach -> BLOCKED with nearest enemy distance!
+      const blockedMeleeSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: axeStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, farFoe, hiddenFoe, deadFoe, neutralNpc] } },
+        userObj: { targets: new Set(), isGM: false },
+      });
+      expect(blockedMeleeSit.noMeleeEnemyInReach).toBe(true);
+      expect(blockedMeleeSit.inRange).toBe(false);
+      expect(blockedMeleeSit.rangeStatus).toBe("no-melee-enemy-in-reach");
+      expect(blockedMeleeSit.rangeMessage).toContain("Orc Far (15 ft. away)");
+
+      chatCreateSpy.mockClear();
+      warnSpy.mockClear();
+      const blockedExec = await executeStrikeAttackRoll({
+        actor: liveRanger,
+        strike: axeStrike,
+        mode: "full",
+        tactical: blockedMeleeSit,
+        formState: buildDefaultAttackFormState(blockedMeleeSit, axeStrike, liveRanger, new Set()),
+        isGM: false,
+        gmPrivacyMode: true,
+      });
+      expect(blockedExec.blocked).toBe(true);
+      expect(blockedExec.reason).toBe("no-melee-target-in-reach");
+      expect(chatCreateSpy).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("Orc Far"));
+
+      // Manual Range Override lets a player roll untargeted anyway if needed (e.g. attacking a door)
+      const overrideMeleeExec = await executeStrikeAttackRoll({
+        actor: liveRanger,
+        strike: axeStrike,
+        mode: "single",
+        tactical: blockedMeleeSit,
+        formState: { ...buildDefaultAttackFormState(blockedMeleeSit, axeStrike, liveRanger, new Set()), manualRangeOverride: true },
+        isGM: false,
+        gmPrivacyMode: true,
+      });
+      expect(overrideMeleeExec.blocked).toBeUndefined();
+      expect(chatCreateSpy).toHaveBeenCalledTimes(1);
+
+      // 5e. Reach weapon dead zone (adjacent enemy at 5 ft only) blocks melee auto-target and explains dead zone!
+      const glaiveStrike = rangerBundle.unifiedStrikes.find((s) => s.sourceItemId === "wpn-glaive")!;
+      const deadZoneBlock = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: glaiveStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, adjFoe] } },
+        userObj: { targets: new Set(), isGM: false },
+      });
+      expect(deadZoneBlock.noMeleeEnemyInReach).toBe(true);
+      expect(deadZoneBlock.rangeMessage).toContain("dead zone");
+
+      // 5f. Theater-of-the-mind (attacker NOT on canvas) is NEVER blocked!
+      const totmSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: axeStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [], placeables: [] } },
+        userObj: { targets: new Set(), isGM: false },
+      });
+      expect(totmSit.noMeleeEnemyInReach).toBe(false);
+      expect(totmSit.inRange).toBe(true);
+
+      // 5g. Ranged weapon with no explicit target auto-targets closest enemy within max range!
+      const autoRangedSit = evaluateLiveTacticalSituation({
+        actor: liveRanger,
+        strike: longbowStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHarsk], placeables: [tokHarsk, farFoe] } },
+        userObj: { targets: new Set(), isGM: false },
+      });
+      expect(autoRangedSit.autoTargeted).toBe(true);
+      expect(autoRangedSit.targetTokenId).toBe("tok-far");
     } finally {
       (globalThis as Record<string, unknown>).ui = origUi;
       (globalThis as Record<string, unknown>).ChatMessage = origChat;

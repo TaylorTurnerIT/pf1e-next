@@ -229,11 +229,30 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const dmgEl = root.querySelector(".pf1alt-atk-preview-dmg");
     if (dmgEl) dmgEl.textContent = preview.damagePreviewSummary;
 
+    const tagsEl = root.querySelector(".pf1alt-atk-tags");
+    if (tagsEl) {
+      tagsEl.hidden = preview.modifierTags.length === 0;
+      if (typeof document !== "undefined" && typeof tagsEl.replaceChildren === "function") {
+        const nodes = preview.modifierTags.map((tag) => {
+          const span = document.createElement("span");
+          span.className = "pf1alt-atk-tag";
+          span.textContent = tag;
+          return span;
+        });
+        tagsEl.replaceChildren(...nodes);
+      }
+      else {
+        tagsEl.textContent = preview.modifierTags.join(" · ");
+      }
+    }
+
     const btnText = root.querySelector('[data-action="confirmAttack"] span');
     if (btnText) {
+      const blockedByMeleeReach = Boolean(this.#tactical?.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
       const isFull = this.#mode === "full" && preview.previewChips.length > 1;
       let label = `Roll Attack (${preview.attackPreviewSummary})`;
-      if (this.#mode === "maneuver") label = `Roll ${strike.label} (${preview.attackPreviewSummary})`;
+      if (blockedByMeleeReach) label = "Cannot Attack (No Enemy in Reach)";
+      else if (this.#mode === "maneuver") label = `Roll ${strike.label} (${preview.attackPreviewSummary})`;
       else if (isFull) label = `Roll Full Attack (${preview.attackPreviewSummary})`;
       btnText.textContent = label;
     }
@@ -270,8 +289,10 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     else if (isFull) modeLabel = "Full Attack";
     else if (this.#attackIndex > 0) modeLabel = `Iterative Attack #${this.#attackIndex + 1}`;
 
+    const blockedByMeleeReach = Boolean(this.#tactical.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
     let confirmButtonLabel = `Roll Attack (${preview.attackPreviewSummary})`;
-    if (this.#mode === "maneuver") confirmButtonLabel = `Roll ${strike?.label ?? "Maneuver"} (${preview.attackPreviewSummary})`;
+    if (blockedByMeleeReach) confirmButtonLabel = "Cannot Attack (No Enemy in Reach)";
+    else if (this.#mode === "maneuver") confirmButtonLabel = `Roll ${strike?.label ?? "Maneuver"} (${preview.attackPreviewSummary})`;
     else if (isFull) confirmButtonLabel = `Roll Full Attack (${preview.attackPreviewSummary})`;
 
     const reachOrRangeLabel = strike?.rangeIncrementFt
@@ -287,9 +308,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       reachOrRangeLabel,
       strike,
       strikeAvailable: Boolean(strike),
-      canRoll: Boolean(strike) && isOwner && !this.#rolling,
+      canRoll: Boolean(strike) && isOwner && !this.#rolling && !blockedByMeleeReach,
       isOwner,
-      showManualRangeOverride: Boolean(this.#tactical.hasTargetToken && !this.#tactical.inRange),
+      showManualRangeOverride: Boolean(this.#tactical.noMeleeEnemyInReach || (this.#tactical.hasTargetToken && !this.#tactical.inRange)),
       tactical: this.#tactical,
       preview,
       formState: this.#formState,
@@ -450,7 +471,10 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         gmPrivacyMode,
       });
 
-      if (!result?.blocked) {
+      if (result?.blocked) {
+        this.render({ force: false });
+      }
+      else {
         await this.close();
       }
     }

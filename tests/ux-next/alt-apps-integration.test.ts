@@ -266,7 +266,14 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
         name: "Fireball",
         type: "spell",
         system: { level: 3, spellbook: "primary", school: "evo", preparation: { value: 1, max: 1 } },
-        setFlag: vi.fn(async () => undefined),
+        flags: {} as Record<string, Record<string, unknown>>,
+        getFlag(scope: string, key: string) {
+          return this.flags[scope]?.[key];
+        },
+        setFlag: vi.fn(async function (this: any, scope: string, key: string, value: unknown) {
+          this.flags[scope] ??= {};
+          this.flags[scope][key] = value;
+        }),
         use: vi.fn(async () => ({ ok: true })),
       },
       {
@@ -502,35 +509,54 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(ctxRod.activeRodName).toBe("Lesser Extend Metamagic Rod");
     expect(ctxRod.legal).toBe(true);
 
-    // If user cancels the native PF1 spell casting dialog (`use()` returns undefined) OR it refuses (`{ err }`),
-    // do NOT close, do NOT write metamagicOverlay flag, and do NOT decrement rod charges!
+    // Prepared caster: clicking Prepare (`confirmMetamagic`) saves the prepared metamagic plan WITHOUT calling `use()`
+    // and WITHOUT burning rod charges! Reopening the drawer rehydrates the saved overlay cleanly!
     fireball.setFlag.mockClear();
+    fireball.use.mockClear();
     const rodDoc = actor.items.get("rod-ext");
     const rodUsesBefore = rodDoc.system.uses.value;
-    fireball.use.mockResolvedValueOnce(undefined);
     notifyInfo.mockClear();
     await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
-    expect(app.closed).toBe(false);
+    expect(fireball.use).not.toHaveBeenCalled();
+    expect(rodDoc.system.uses.value).toBe(rodUsesBefore);
+    expect(fireball.setFlag).toHaveBeenCalledWith("pf1-next", "metamagicOverlay", expect.objectContaining({
+      activeRodName: "Lesser Extend Metamagic Rod",
+      activeRodId: "rod-ext",
+    }));
+    expect(app.closed).toBe(true);
+
+    // Reopen drawer on Fireball -> rehydrates saved overlay automatically!
+    const reopenedApp = new AltMetamagicAppPF(actor, fireball);
+    const rehydratedCtx = await reopenedApp._prepareContext();
+    expect(rehydratedCtx.activeRodName).toBe("Lesser Extend Metamagic Rod");
+
+    // Clicking Cast Now (`castMetamagicNow`): if user cancels (`use()` returns undefined) OR it refuses (`{ err }`),
+    // do NOT close, do NOT write metamagicOverlay flag, and do NOT decrement rod charges!
+    fireball.setFlag.mockClear();
+    fireball.use.mockResolvedValueOnce(undefined);
+    notifyInfo.mockClear();
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.castMetamagicNow.call(reopenedApp);
+    expect(reopenedApp.closed).toBe(false);
     expect(fireball.setFlag).not.toHaveBeenCalled();
     expect(rodDoc.system.uses.value).toBe(rodUsesBefore);
     expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("Cancelled casting"));
 
     fireball.use.mockResolvedValueOnce({ err: "Insufficient spell slots" });
     notifyWarn.mockClear();
-    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
-    expect(app.closed).toBe(false);
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.castMetamagicNow.call(reopenedApp);
+    expect(reopenedApp.closed).toBe(false);
     expect(fireball.setFlag).not.toHaveBeenCalled();
     expect(rodDoc.system.uses.value).toBe(rodUsesBefore);
     expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Insufficient spell slots"));
 
-    // Confirming when `use()` succeeds saves overlay flag, decrements real rod charge (2 -> 1), and closes cleanly!
+    // Cast Now succeeding saves overlay flag, decrements real rod charge (2 -> 1), and closes cleanly!
     fireball.use.mockResolvedValueOnce({ ok: true });
-    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.castMetamagicNow.call(reopenedApp);
     expect(fireball.setFlag).toHaveBeenCalledWith("pf1-next", "metamagicOverlay", expect.objectContaining({
       activeRodName: "Lesser Extend Metamagic Rod",
     }));
     expect(rodDoc.system.uses.value).toBe(rodUsesBefore - 1);
-    expect(app.closed).toBe(true);
+    expect(reopenedApp.closed).toBe(true);
 
     // Real Pearl of Power recall: checks `res.recalled`, decrements pearl uses (1 -> 0), increments spell preparation (0 -> 1)
     fireball.system.preparation = { value: 0, max: 1 };
@@ -947,5 +973,254 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     roSelect.closest = (sel: string) => (sel === "select[data-stance-suboption]" ? roSelect : null);
     roRoot.dispatch("change", { target: roSelect });
     expect(roSelect.value).toBe("");
+  });
+
+  it("enforces Round-3 live SpellcastingModel system.levels, Builder multiclass & unchained tags, Note conflict remote text, Attack Dialog melee reach block & tag patching, and Shift+Click busy guard", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const ROOT = path.resolve(__dirname, "../..");
+
+    // 1. Live PF1 v12 SpellcastingModel (`system.levels` + `spell.system.profile`) + Runestone `system.levels.3.value` persistence + spontaneous busy guard
+    const sorcProfile: any = {
+      id: "prof-sorc",
+      name: "Sorcerer Spellcasting",
+      type: "spellcasting",
+      system: {
+        identifier: "sorcerer",
+        ability: "cha",
+        spontaneous: true,
+        levels: {
+          "1": { value: 6, max: 6 },
+          "2": { value: 5, max: 5 },
+          "3": { value: 1, max: 4 },
+          "4": { value: 3, max: 3 },
+          "5": { value: 2, max: 2 },
+        },
+      },
+      update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+        for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+      }),
+    };
+    const sorcSpell: any = {
+      id: "sp-lb",
+      name: "Lightning Bolt",
+      type: "spell",
+      system: { level: 3, school: "evocation", profile: "sorcerer" },
+      flags: {},
+      getFlag(scope: string, key: string) {
+        return this.flags[scope]?.[key];
+      },
+      setFlag: vi.fn(async function (this: any, scope: string, key: string, val: unknown) {
+        this.flags[scope] ??= {};
+        this.flags[scope][key] = val;
+      }),
+      use: vi.fn(async () => ({ ok: true })),
+    };
+    const runestone: any = {
+      id: "rune-3",
+      name: "Runestone of Power (3rd)",
+      type: "equipment",
+      system: { uses: { value: 1, max: 1 } },
+      update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+        for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+      }),
+    };
+    const featEmp = { id: "f-emp", name: "Empower Spell", type: "feat", system: {} };
+    const sorcActor = makeMockActor({
+      name: "Seoni",
+      system: {
+        ...makeMockActor().system,
+        abilities: {
+          str: { value: 10, total: 10, mod: 0 },
+          dex: { value: 14, total: 14, mod: 2 },
+          con: { value: 12, total: 12, mod: 1 },
+          int: { value: 10, total: 10, mod: 0 },
+          wis: { value: 10, total: 10, mod: 0 },
+          cha: { value: 20, total: 20, mod: 5 },
+        },
+        attributes: { ...makeMockActor().system.attributes, spells: { spellbooks: {} } },
+      },
+    });
+    const sorcItems = [sorcProfile, sorcSpell, runestone, featEmp];
+    const sorcMap = new Map(sorcItems.map((i) => [i.id, i]));
+    sorcActor.items = Object.assign([...sorcItems], { get: (id: string) => sorcMap.get(id) });
+    sorcActor.itemTypes = { spellcasting: [sorcProfile], spell: [sorcSpell], feat: [featEmp], equipment: [runestone], class: [], weapon: [], buff: [] };
+
+    const sorcMeta = new AltMetamagicAppPF(sorcActor, sorcSpell);
+    // Empower Spell (+2 -> 5th level) MUST be legal because `system.levels["5"].max === 2`!
+    AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(sorcMeta, {}, { dataset: { metamagic: "empower spell" } });
+    const empCtx = await sorcMeta._prepareContext();
+    expect(empCtx.legal).toBe(true);
+    expect(empCtx.effectiveSlotLevel).toBe(5);
+    expect(empCtx.isSpontaneous).toBe(true);
+
+    // Runestone of Power persists to LIVE `system.levels.3.value` (1 -> 2), NOT legacy `system.spells.spell3.value`!
+    await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(sorcMeta, {}, { dataset: { itemId: "rune-3" } });
+    expect(sorcProfile.update).toHaveBeenCalledWith({ "system.levels.3.value": 2 });
+    expect(sorcProfile.system.levels["3"].value).toBe(2);
+    expect(runestone.system.uses.value).toBe(0);
+
+    // Spontaneous Confirm busy guard prevents double-cast on rapid double click!
+    const castGate: { release: (() => void) | null } = { release: null };
+    sorcSpell.use.mockClear();
+    sorcSpell.use.mockImplementationOnce(
+      () => new Promise((resolve) => {
+        castGate.release = () => resolve({ ok: true });
+      }),
+    );
+    const c1 = AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(sorcMeta);
+    const c2 = AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(sorcMeta);
+    await new Promise((r) => setTimeout(r, 10));
+    castGate.release?.();
+    await Promise.all([c1, c2]);
+    expect(sorcSpell.use).toHaveBeenCalledTimes(1);
+
+    // 2. Builder: multiclass `adjustClassLevel` preserves secondary classes (`{ mode: "set" }`),
+    //    preserves `unchained_rogue` underscores, disables `canFinalize` for observers, and guards double Finalize!
+    const multiActor = makeMockActor();
+    multiActor.items.push(
+      { id: "cls-urog", name: "Unchained Rogue", type: "class", system: { tag: "unchained_rogue", level: 3 } },
+      { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 2 } },
+    );
+    const mbApp = new AltBuilderAppPF(multiActor);
+    AltBuilderAppPF.DEFAULT_OPTIONS.actions.adjustClassLevel.call(mbApp, {}, { dataset: { delta: "1" } });
+    const mbCtx = await mbApp._prepareContext();
+    expect(mbCtx.classLevels?.wizard).toBe(8);
+    expect(mbCtx.classLevels?.unchained_rogue).toBe(3);
+    expect(mbCtx.classLevels?.fighter).toBe(2);
+
+    const roBuilder = new AltBuilderAppPF({ ...multiActor, isOwner: false });
+    expect((await roBuilder._prepareContext()).canFinalize).toBe(false);
+
+    // 3. Note Editor: two-sided conflict exposes `conflictRemoteText` AND `loadRemoteNote` loads it cleanly!
+    const noteActor = makeMockActor();
+    const noteDlg = new AltNoteEditorPF(noteActor, { fieldPath: "system.attributes.acNotes" });
+    noteActor.system.attributes.acNotes = "Remote GM text";
+    await AltNoteEditorPF.DEFAULT_OPTIONS.form.handler.call(noteDlg, {}, {}, { object: { noteData: "Local player text" } });
+    const conflictCtx = await noteDlg._prepareContext();
+    expect(conflictCtx.hasConflict).toBe(true);
+    expect(conflictCtx.conflictRemoteText).toBe("Remote GM text");
+    expect(conflictCtx.noteData).toBe("Local player text");
+    AltNoteEditorPF.DEFAULT_OPTIONS.actions.loadRemoteNote.call(noteDlg);
+    const reloadedCtx = await noteDlg._prepareContext();
+    expect(reloadedCtx.hasConflict).toBe(false);
+    expect(reloadedCtx.noteData).toBe("Remote GM text");
+
+    // 4. Attack Dialog: disables `canRoll` when `noMeleeEnemyInReach`, enables on Manual Range Override, AND patches `.pf1alt-atk-tags` in place!
+    const actor = makeMockActor();
+    const heroTok = { id: "tok-hero", name: "Ezren", x: 0, y: 0, document: { disposition: 1, hidden: false }, actor };
+    const farEnemyTok = { id: "tok-ogre", name: "Ogre", x: 400, y: 0, document: { disposition: -1, hidden: false }, actor: { id: "ogre", name: "Ogre", system: { attributes: { ac: { normal: { total: 17 } } } } } };
+    const origCanvas = (globalThis as any).canvas;
+    const origTargets = (globalThis as any).game.user.targets;
+    (globalThis as any).canvas = { grid: { size: 100 }, tokens: { controlled: [heroTok], placeables: [heroTok, farEnemyTok] } };
+    (globalThis as any).game.user.targets = new Set();
+    try {
+      const blockedDlg = new AltAttackDialogPF({ actor, strikeId: "strike:wpn-swd", mode: "single", activeStances: new Set() });
+      const bCtx = await blockedDlg._prepareContext();
+      expect(bCtx.tactical.noMeleeEnemyInReach).toBe(true);
+      expect(bCtx.canRoll).toBe(false);
+      expect(bCtx.showManualRangeOverride).toBe(true);
+      expect(bCtx.confirmButtonLabel).toContain("No Enemy in Reach");
+
+      // Toggling Manual Range Override re-enables rolling
+      AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleSituational.call(blockedDlg, {}, { dataset: { field: "manualRangeOverride" } });
+      expect((await blockedDlg._prepareContext()).canRoll).toBe(true);
+
+      // In-place patching updates `.pf1alt-atk-tags` text when typing Misc Attack!
+      const dRoot = makeFakeElement();
+      const miscIn = makeFakeElement({ value: "0" });
+      const tagsEl = makeFakeElement();
+      dRoot.childrenBySelector.set('input[name="miscAttack"]', [miscIn]);
+      dRoot.childrenBySelector.set(".pf1alt-atk-tags", [tagsEl]);
+      blockedDlg.element = dRoot;
+      blockedDlg._onRender({}, {});
+      miscIn.value = "2";
+      miscIn.dispatch("input");
+      expect(tagsEl.textContent).toContain("Misc Atk +2");
+    } finally {
+      (globalThis as any).canvas = origCanvas;
+      (globalThis as any).game.user.targets = origTargets;
+    }
+
+    // 5. Shift+Click busy guard on AltActorSheetMixin + live capacity crossbow reload without destroying bolts + master skill observer guard!
+    class DummySheetR3 extends FakeApplicationV2 {
+      static DEFAULT_OPTIONS = { actions: {} };
+      static PARTS = {};
+      actor: any;
+      constructor(a: any) {
+        super({ id: `sheet-r3-${a.id}` });
+        this.actor = a;
+      }
+      async _prepareContext() {
+        return { system: this.actor.system, features: [], classes: [], skills: {}, altSheet: {} };
+      }
+      async _preparePartContext(_p: string, ctx: Record<string, unknown>) {
+        return ctx;
+      }
+    }
+    const SheetR3 = AltActorSheetMixin(DummySheetR3);
+    const r3Actor = makeMockActor();
+    // Live PF1 crossbow has `capacity: 1` and NO `quantity` field!
+    const liveXbow: any = {
+      id: "wpn-live-xbow",
+      name: "Live Heavy Crossbow",
+      type: "weapon",
+      system: { equipped: true, weaponSubtype: "ranged", held: "2h", ammo: { type: "bolt", capacity: 1 } },
+      update: vi.fn(),
+    };
+    r3Actor.items.push(liveXbow);
+    const origGet = r3Actor.items.get;
+    r3Actor.items.get = (id: string) => (id === "wpn-live-xbow" ? liveXbow : origGet(id));
+    const sheetR3 = new SheetR3(r3Actor);
+
+    const boltsBefore = r3Actor.items.get("ammo-bolts").system.quantity;
+    notifyInfo.mockClear();
+    await SheetR3.DEFAULT_OPTIONS.actions["reload-strike-ammo"].call(sheetR3, {}, { dataset: { itemId: "wpn-live-xbow" } });
+    // MUST NOT destroy bolts into nonexistent `system.ammo.quantity`!
+    expect(r3Actor.items.get("ammo-bolts").system.quantity).toBe(boltsBefore);
+    expect(liveXbow.update).not.toHaveBeenCalled();
+    expect(notifyInfo).toHaveBeenCalledWith(expect.stringContaining("consumed directly on attack"));
+
+    // Shift+Click double-click fires ChatMessage.create ONCE (busy guard)
+    chatCreate.mockClear();
+    const fastGate: { release: (() => void) | null } = { release: null };
+    chatCreate.mockImplementationOnce(
+      () => new Promise((resolve) => {
+        fastGate.release = () => resolve({ id: "msg-fast" });
+      }),
+    );
+    const f1 = SheetR3.DEFAULT_OPTIONS.actions["roll-strike-attack"].call(sheetR3, { shiftKey: true }, { dataset: { strikeId: "strike:wpn-swd" } });
+    const f2 = SheetR3.DEFAULT_OPTIONS.actions["roll-strike-attack"].call(sheetR3, { shiftKey: true }, { dataset: { strikeId: "strike:wpn-swd" } });
+    await new Promise((r) => setTimeout(r, 10));
+    fastGate.release?.();
+    await Promise.all([f1, f2]);
+    expect(chatCreate).toHaveBeenCalledTimes(1);
+
+    // Master skill observer guard blocks non-owner
+    const roMasterSheet = new SheetR3(makeMockActor({ isOwner: false }));
+    notifyWarn.mockClear();
+    await SheetR3.DEFAULT_OPTIONS.actions.rollMasterSkill.call(roMasterSheet, {}, { dataset: { skill: "per" } });
+    expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("Only the GM or owner"));
+
+    // 6. Template contract checks for Round-3 UI/accessibility fixes
+    const headerTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-header.hbs"), "utf8");
+    expect(headerTpl).toContain('data-action="toggleHeaderSidebar"{{#unless @root.editable}} disabled{{/unless}}');
+    expect(headerTpl).toContain("{{#if @root.editable}}\n                <div class=\"settings\">");
+
+    const attacksTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-attacks.hbs"), "utf8");
+    expect(attacksTpl).toContain('{{#if @root.play}}data-action="rollSave"');
+    expect(attacksTpl).toContain('{{#if @root.play}}data-action="rollInit"');
+    expect(attacksTpl).toContain('{{#if @root.play}}data-action="rollBAB"');
+
+    const detailsTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-details.hbs"), "utf8");
+    expect(detailsTpl).toContain('name="system.attributes.vigor.value"');
+    expect(detailsTpl).toContain("{{disabled (not @root.editable)}}");
+
+    const skillsTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-skills-front.hbs"), "utf8");
+    expect(skillsTpl).toContain('role="tab" tabindex="0"');
+
+    const mmTpl = fs.readFileSync(path.join(ROOT, "public/templates/ux-next/metamagic-drawer.hbs"), "utf8");
+    expect(mmTpl).toContain("{{#if active}}Applied{{else}}Apply Rod{{/if}}");
+    expect(mmTpl).not.toContain("Use Again");
   });
 });

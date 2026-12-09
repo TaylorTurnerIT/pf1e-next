@@ -12,10 +12,11 @@
  * AND legacy v10/mock shapes (`{ value: [...] }` and plain arrays/objects).
  */
 
-import type {
-  DamageReductionSpec,
-  EnergyResistanceSpec,
-  TargetDefenseProfile,
+import {
+  normalizeDamageTrait,
+  type DamageReductionSpec,
+  type EnergyResistanceSpec,
+  type TargetDefenseProfile,
 } from "../engine/resistance-dr";
 import type { TargetCombatProfile } from "./action-resolver";
 
@@ -197,7 +198,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     const value = Number(entry?.amount ?? 0);
     if (!(value > 0)) continue;
     for (const t of unwrapEntryTypes(entry?.types)) {
-      const key = t.toLowerCase();
+      const key = normalizeDamageTrait(t);
       energyResMap.set(key, Math.max(energyResMap.get(key) ?? 0, value));
     }
   }
@@ -207,14 +208,16 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     sourceLabel: `ER ${value} (${energyType})`,
   }));
 
-  const energyImmunity = unwrapTraitList(traits.di);
-  const energyVulnerability = unwrapTraitList(traits.dv);
+  const energyImmunity = [...new Set(unwrapTraitList(traits.di).map(normalizeDamageTrait))];
+  const energyVulnerability = [...new Set(unwrapTraitList(traits.dv).map(normalizeDamageTrait))];
   const conditionImmunity = unwrapTraitList(traits.ci);
   const creatureTypes = unwrapTraitList(traits.creatureTypes);
   const creatureSubtypes = unwrapTraitList(traits.creatureSubtypes);
 
   const incorporeal = creatureSubtypes.includes("incorporeal") || Boolean(conds.incorporeal);
-  const immuneCritAndPrecision = creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm");
+  const immuneCritAndPrecision =
+    creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm")
+    || creatureSubtypes.includes("swarm");
   const hardness = Math.max(0, Number(traits.hardness ?? 0) || 0);
 
   return {
@@ -279,27 +282,35 @@ export function buildTargetCombatProfileFromToken(
 
   const extracted = extractActorDefenses(actor);
   const items = Array.from(actor?.items ?? []);
-  const hasUncannyDodge = items.some((i) => {
-    const sysObj = i.system as { disabled?: boolean } | undefined;
-    return /uncanny\s+dodge/i.test(String(i.name ?? "")) && !sysObj?.disabled;
-  });
+  const isItemActive = (item: Record<string, unknown>): boolean => {
+    const itemSys = item.system as { disabled?: boolean; active?: boolean; equipped?: boolean } | undefined;
+    if (itemSys?.disabled) return false;
+    if (item.type === "buff" && itemSys?.active === false) return false;
+    if (item.type === "equipment" && itemSys?.equipped === false) return false;
+    return true;
+  };
+  const hasUncannyDodge = items.some(
+    (i) => isItemActive(i) && /\buncanny\s+dodge\b/i.test(String(i.name ?? "")),
+  );
 
   let mirrorImages = 0;
   let fortificationPercent = 0;
   for (const item of items) {
+    if (!isItemActive(item)) continue;
     const itemSys = item.system as { active?: boolean; level?: number; equipped?: boolean } | undefined;
     const name = String(item.name ?? "").toLowerCase();
     if (item.type === "buff" && itemSys?.active && name.includes("mirror image")) {
       mirrorImages = Math.max(mirrorImages, Number(itemSys.level ?? 4));
     }
-    if (itemSys?.equipped !== false) {
+    if (item.type === "equipment" || item.type === "buff" || item.type === "feat") {
       if (name.includes("heavy fortification")) fortificationPercent = Math.max(fortificationPercent, 75);
       else if (name.includes("moderate fortification")) fortificationPercent = Math.max(fortificationPercent, 50);
       else if (name.includes("light fortification")) fortificationPercent = Math.max(fortificationPercent, 25);
     }
   }
 
-  const alignment = String(sys.details?.alignment ?? "").toLowerCase();
+  const alignment = String(sys.details?.alignment ?? "").trim().toLowerCase();
+  const isEvil = alignment === "le" || alignment === "ne" || alignment === "ce" || /\bevil\b/.test(alignment);
   const defense: TargetDefenseProfile = {
     ...(extracted.dr.length > 0 ? { dr: extracted.dr } : {}),
     ...(extracted.energyResistance.length > 0 ? { energyResistance: extracted.energyResistance } : {}),
@@ -316,7 +327,7 @@ export function buildTargetCombatProfileFromToken(
     tokenUuid: tok.document?.uuid ?? tok.uuid ?? null,
     name: String(tok.name ?? tok.document?.name ?? actor?.name ?? "Target"),
     alignment,
-    isEvil: alignment.includes("e"),
+    isEvil,
     ac: Number(ac.normal?.total ?? 10) + coverBonus,
     touchAc: Number(ac.touch?.total ?? 10) + coverBonus,
     flatFootedAc: Number(ac.flatFooted?.total ?? 10) + coverBonus,

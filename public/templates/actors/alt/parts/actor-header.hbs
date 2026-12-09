@@ -6,7 +6,7 @@
   <div class="profile">
     <img src="{{actor.img}}" class="profile" {{#if @root.edit}}data-edit="img" data-action="editImage" role="button" tabindex="0" aria-label="Change portrait"{{/if}}>
     {{#if (eq altSheet.headerSidebar "true")}}
-      {{#if @root.edit}}
+      {{#if @root.editable}}
         <div class="settings">
           <a class="settings-button" data-action="openAltSettings" role="button" tabindex="0" aria-label="{{localize "PF1AS.Config.SheetSettings"}}" data-tooltip="{{localize "PF1AS.Config.SheetSettings"}}"><i class="fa-solid fa-cog"></i></a>
         </div>
@@ -42,11 +42,11 @@
                 <span>{{localize "PF1AS.Next.Inspector"}}</span>
               </button>
             {{/if}}
-            <button type="button" class="pf1alt-next-tool {{#if (eq altSheet.headerSidebar "true")}}is-active{{/if}}" data-action="toggleHeaderSidebar"{{#unless @root.edit}} disabled{{/unless}}>
+            <button type="button" class="pf1alt-next-tool {{#if (eq altSheet.headerSidebar "true")}}is-active{{/if}}" data-action="toggleHeaderSidebar"{{#unless @root.editable}} disabled{{/unless}}>
               <span>{{localize "PF1AS.Config.Sidebar"}}</span>
             </button>
             {{#unless (eq altSheet.headerSidebar "true")}}
-              {{#if @root.edit}}
+              {{#if @root.editable}}
                 <div class="settings">
                   <a class="settings-button" data-action="openAltSettings" role="button" tabindex="0" aria-label="{{localize "PF1AS.Config.SheetSettings"}}" data-tooltip="{{localize "PF1AS.Config.SheetSettings"}}"><i class="fa-solid fa-cog"></i></a>
                 </div>

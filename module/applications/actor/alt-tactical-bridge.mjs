@@ -9,7 +9,7 @@
  *   unlinked token identity, and scene grid distance
  * - Runs `evaluateFlanking(...)` and `measureTokenDistanceFt(...)` with tri-state manual override
  * - Executes single attacks, full attacks, damage-only rolls, and combat maneuvers using genuine
- *   Foundry `Roll` instances, `ChatMessage.applyRollMode`, escaped Handlebars templates, and
+ *   Foundry `Roll` instances, v14 `ChatMessage.applyMode`, escaped Handlebars templates, and
  *   per-viewer GM privacy hydration flags.
  */
 
@@ -36,6 +36,7 @@ export const DAMAGE_CARD_TEMPLATE = "systems/pf1-next/templates/chat/damage-next
 export const ACTIVE_STANCES_FLAG_KEY = "activeStances";
 export const STANCE_SUBOPTIONS_FLAG_KEY = "stanceSuboptions";
 export const STRIKE_GRIP_FLAG_KEY = "strikeGripOverrides";
+export const LOADED_AMMO_FLAG_KEY = "loadedAmmo";
 
 const SIZE_ORDER = ["fine", "dim", "tiny", "sm", "med", "lg", "huge", "grg", "col"];
 const SIZE_INDEX_TO_KEY = Object.freeze({
@@ -214,28 +215,117 @@ function normalizeWeaponPropertiesMap(rawProps) {
   return {};
 }
 
+const VALID_MESSAGE_MODES = new Set([
+  "public",
+  "gm",
+  "blind",
+  "self",
+  "ic",
+  "publicroll",
+  "gmroll",
+  "blindroll",
+  "selfroll",
+]);
+
+/**
+ * Resolve Foundry v14 `core.messageMode` safely (with legacy `core.rollMode` fallback for older stubs).
+ * Maps `"ic"` -> `"public"` per PF1 `d20roll.mjs` and flags Blind GM Roll mode accurately.
+ */
+export function resolveFoundryMessageMode() {
+  if (typeof game === "undefined" || typeof game.settings?.get !== "function") {
+    return { mode: null, isBlind: false };
+  }
+  let rawMode = null;
+  try {
+    const v14Mode = game.settings.get("core", "messageMode");
+    if (typeof v14Mode === "string" && VALID_MESSAGE_MODES.has(v14Mode.trim())) {
+      rawMode = v14Mode.trim();
+    }
+  }
+  catch {
+    rawMode = null;
+  }
+  if (!rawMode) {
+    try {
+      const legacyMode = game.settings.get("core", "rollMode");
+      if (typeof legacyMode === "string" && VALID_MESSAGE_MODES.has(legacyMode.trim())) {
+        rawMode = legacyMode.trim();
+      }
+    }
+    catch {
+      rawMode = null;
+    }
+  }
+  if (!rawMode) return { mode: null, isBlind: false };
+  const mode = rawMode === "ic" ? "public" : rawMode;
+  const isBlind = mode === "blind" || mode === "blindroll";
+  return { mode, isBlind };
+}
+
+function applyFoundryMessageMode(msgData, mode) {
+  if (!mode || typeof ChatMessage === "undefined") return;
+  if (typeof ChatMessage.applyMode === "function") {
+    ChatMessage.applyMode(msgData, mode);
+  }
+  else if (typeof ChatMessage.applyRollMode === "function") {
+    ChatMessage.applyRollMode(msgData, mode);
+  }
+}
+
+/**
+ * Determine whether a weapon item tracks a loaded chamber/magazine explicitly
+ * (`flags["pf1-next"].loadedAmmo` or legacy numeric `system.ammo.quantity`).
+ * Live PF1 `WeaponModel` does NOT define `system.ammo.quantity` — untracked capacity weapons
+ * consume directly from compatible inventory ammo stacks just like native PF1 `ActionUse`.
+ */
+export function hasTrackedMagazine(weaponItem) {
+  const cap = Number(weaponItem?.system?.ammo?.capacity ?? 0);
+  if (!(cap > 0)) return false;
+  const flagVal = weaponItem?.flags?.["pf1-next"]?.[LOADED_AMMO_FLAG_KEY]
+    ?? weaponItem?.getFlag?.("pf1-next", LOADED_AMMO_FLAG_KEY);
+  return typeof flagVal === "number" || typeof weaponItem?.system?.ammo?.quantity === "number";
+}
+
+export function getTrackedLoadedAmmo(weaponItem) {
+  const flagVal = weaponItem?.flags?.["pf1-next"]?.[LOADED_AMMO_FLAG_KEY]
+    ?? weaponItem?.getFlag?.("pf1-next", LOADED_AMMO_FLAG_KEY);
+  if (typeof flagVal === "number" && Number.isFinite(flagVal)) return Math.max(0, Math.floor(flagVal));
+  const legacyQty = weaponItem?.system?.ammo?.quantity;
+  if (typeof legacyQty === "number" && Number.isFinite(legacyQty)) return Math.max(0, Math.floor(legacyQty));
+  return 0;
+}
+
 /**
  * Find compatible ammunition stacks on an actor, supporting BOTH live PF1 v12/v14 `itemTypes.ammo`
- * and legacy `loot` items with `subType === "ammo"`, checking both weapon-level and action-level ammo types.
+ * and legacy `loot` items with `subType === "ammo"`, honoring `ammo.default` / `ammo.id`,
+ * and flagging `abundant` stacks so they are never consumed.
  */
 export function findActorCompatibleAmmo(actor, weaponItem) {
   const firstAction = getFirstItemAction(weaponItem);
   const rawAmmoType = String(firstAction?.ammo?.type ?? weaponItem?.system?.ammo?.type ?? "").trim().toLowerCase();
-  const explicitAmmoId = firstAction?.ammo?.id ?? weaponItem?.system?.ammo?.id ?? null;
+  const explicitAmmoId = firstAction?.ammo?.default
+    ?? firstAction?.ammo?.id
+    ?? weaponItem?.system?.ammo?.default
+    ?? weaponItem?.system?.ammo?.id
+    ?? null;
   const allItems = Array.from(actor?.items ?? []);
-  const explicitStack = explicitAmmoId ? allItems.find((i) => i.id === explicitAmmoId && Number(i.system?.quantity ?? 0) > 0) : null;
+  const explicitStack = explicitAmmoId
+    ? allItems.find((i) => i.id === explicitAmmoId && (Number(i.system?.quantity ?? 0) > 0 || Boolean(i.system?.abundant)))
+    : null;
 
   const stacks = allItems.filter((i) => {
     const isAmmoItem = i.type === "ammo" || (i.type === "loot" && i.system?.subType === "ammo");
-    if (!isAmmoItem || Number(i.system?.quantity ?? 0) <= 0) return false;
+    const hasStock = Number(i.system?.quantity ?? 0) > 0 || Boolean(i.system?.abundant);
+    if (!isAmmoItem || !hasStock) return false;
     if (explicitStack) return i.id === explicitStack.id;
     if (!rawAmmoType) return true;
     const extra = String(i.system?.extraType ?? i.system?.subType ?? "").toLowerCase();
     return extra === rawAmmoType || String(i.name ?? "").toLowerCase().includes(rawAmmoType);
   });
 
+  const hasAbundant = stacks.some((s) => Boolean(s.system?.abundant));
   const totalStock = stacks.reduce((sum, s) => sum + Math.max(0, Math.floor(Number(s.system?.quantity ?? 0))), 0);
-  return { ammoType: rawAmmoType, stacks, totalStock };
+  return { ammoType: rawAmmoType, stacks, totalStock, hasAbundant };
 }
 
 function normalizeDamageTypeList(rawTypes) {
@@ -343,23 +433,23 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     }
   }
 
-  // Ammunition: supports loaded weapon capacity AND bow/quiver native inventory ammo stacks
+  // Ammunition: supports tracked magazine (`flags["pf1-next"].loadedAmmo` / legacy `system.ammo.quantity`)
+  // AND live PF1 quiver/inventory stacks without falsely blocking capacity weapons that lack `system.ammo.quantity`.
   const actionAmmoType = String(firstAction?.ammo?.type ?? sys.ammo?.type ?? "").trim();
   let ammo = null;
   if (actionAmmoType) {
-    const hasLoadedCap = typeof sys.ammo?.capacity === "number" && sys.ammo.capacity > 0;
-    if (hasLoadedCap && typeof sys.ammo?.quantity === "number") {
+    if (hasTrackedMagazine(item)) {
       ammo = {
         name: actionAmmoType,
-        remaining: Math.max(0, Math.floor(sys.ammo.quantity)),
-        capacity: sys.ammo.capacity,
+        remaining: getTrackedLoadedAmmo(item),
+        capacity: Number(sys.ammo.capacity),
       };
     }
     else if (actor) {
-      const { totalStock } = findActorCompatibleAmmo(actor, item);
+      const { totalStock, hasAbundant } = findActorCompatibleAmmo(actor, item);
       ammo = {
         name: actionAmmoType,
-        remaining: totalStock,
+        remaining: hasAbundant ? Math.max(totalStock, 1) : totalStock,
         capacity: null,
       };
     }
@@ -377,6 +467,22 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   const isTouch = Boolean(firstAction?.touch || actionType === "msak" || actionType === "rsak");
   const normalizedProps = normalizeWeaponPropertiesMap(sys.properties);
 
+  // Live PF1 `WeaponModel.proficient` defaults to `false` ("Force Proficient" override);
+  // real proficiency lives on `sys.isProficient` / `item.isProficient` / `actor.hasWeaponProficiency(item)`!
+  let proficient = true;
+  if (typeof sys.isProficient === "boolean") {
+    proficient = sys.isProficient;
+  }
+  else if (typeof item.isProficient === "boolean") {
+    proficient = item.isProficient;
+  }
+  else if (typeof actor?.hasWeaponProficiency === "function") {
+    proficient = Boolean(sys.proficient || actor.hasWeaponProficiency(item));
+  }
+  else if (typeof sys.proficient === "boolean") {
+    proficient = sys.proficient;
+  }
+
   return {
     id: String(item.id),
     name: String(item.name ?? "Strike"),
@@ -389,7 +495,7 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     carried: Boolean(sys.carried ?? true),
     enh: Number.isFinite(enh) ? Math.max(0, Math.floor(enh)) : 0,
     masterwork: Boolean(sys.masterwork ?? enh > 0),
-    proficient: sys.proficient ?? true,
+    proficient,
     broken: Boolean(sys.broken ?? sys.isBroken ?? false),
     damageDice,
     damageTypes,
@@ -599,7 +705,7 @@ export function buildReconciledActorBonusLedger(actor, preparedActor) {
     entries.push(entry);
   };
 
-  // 2. Ability scores (str..cha) — in PF1, only `drain` reduces `ability.total` (damage/penalty affect mod, not total)
+  // 2. Ability scores (str..cha) — in PF1, only `drain` reduces `ability.total` (damage/penalty affect checks/mods, not score total)
   for (const ab of ["str", "dex", "con", "int", "wis", "cha"]) {
     const data = sys.abilities?.[ab];
     if (!data) continue;
@@ -610,14 +716,8 @@ export function buildReconciledActorBonusLedger(actor, preparedActor) {
     if (bonusDelta !== 0) {
       pushIfMissing({ target: ab, value: bonusDelta, bonusType: "enhancement", sourceTag: `ability:${ab}:mod`, sourceLabel: "Items / Racial / Buffs" });
     }
-    if (Number(data.damage ?? 0) > 0) {
-      pushIfMissing({ target: ab, value: -Number(data.damage), bonusType: "penalty", sourceTag: `ability:${ab}:damage`, sourceLabel: "Ability Damage" });
-    }
     if (Number(data.drain ?? 0) > 0) {
       pushIfMissing({ target: ab, value: -Number(data.drain), bonusType: "penalty", sourceTag: `ability:${ab}:drain`, sourceLabel: "Ability Drain" });
-    }
-    if (Number(data.userPenalty ?? 0) > 0) {
-      pushIfMissing({ target: ab, value: -Number(data.userPenalty), bonusType: "penalty", sourceTag: `ability:${ab}:penalty`, sourceLabel: "Ability Penalty" });
     }
   }
 
@@ -715,14 +815,21 @@ export function buildReconciledActorBonusLedger(actor, preparedActor) {
 
 /**
  * Resolve configured ruleset variant (`paizo_1pp` or `eitr_2021`).
+ * Registered under system scope `"pf1"` in `module/settings.mjs` (falls back to `"pf1-next"` for tests).
  */
 export function resolveActiveRulesetVariant() {
-  try {
-    const setting = typeof game === "undefined" ? null : game.settings?.get?.("pf1-next", "rulesetVariant");
-    if (setting === "eitr_2021") return "eitr_2021";
+  if (typeof game === "undefined" || typeof game.settings?.get !== "function") {
+    return "paizo_1pp";
   }
-  catch {
-    // Setting not registered in headless tests
+  for (const scope of ["pf1", "pf1-next"]) {
+    try {
+      const setting = game.settings.get(scope, "rulesetVariant");
+      if (setting === "eitr_2021") return "eitr_2021";
+      if (setting === "paizo_1pp") return "paizo_1pp";
+    }
+    catch {
+      // Setting not registered under this scope in headless tests
+    }
   }
   return "paizo_1pp";
 }
@@ -1056,8 +1163,41 @@ function humanizeFlankingReason(flankRes, { isMelee, hasTarget, distanceFt, effe
   return "Auto: Not flanking — no threatening ally on opposite side";
 }
 
+function isEnemyTokenEligibleForAutoTarget(candidate, attackerToken, attackerDisposition, isViewerGM) {
+  if (!candidate || candidate.id === attackerToken?.id) return false;
+  const doc = candidate.document ?? candidate;
+  // Never leak or auto-target GM-hidden or non-visible tokens
+  if (doc.hidden || candidate.visible === false) return false;
+
+  const dispNum = Number(doc.disposition ?? 0);
+  const candDisp = dispNum >= 1 ? "friendly" : (dispNum <= -1 ? "hostile" : "neutral");
+  const isOppositeEnemy = attackerDisposition === "hostile"
+    ? candDisp === "friendly"
+    : candDisp === "hostile";
+  if (!isOppositeEnemy) return false;
+
+  // Skip defeated, dead, unconscious, or (for players) invisible enemies
+  if (candidate.combatant?.defeated) return false;
+  const cActor = candidate.actor ?? doc.actor ?? null;
+  const statuses = cActor?.statuses instanceof Set ? cActor.statuses : new Set();
+  const conds = cActor?.system?.attributes?.conditions ?? {};
+  if (statuses.has("dead") || conds.dead || statuses.has("unconscious") || conds.unconscious) {
+    return false;
+  }
+  if (!isViewerGM && (statuses.has("invisible") || conds.invisible)) {
+    return false;
+  }
+  const hpMax = cActor?.system?.attributes?.hp?.max;
+  const hpVal = cActor?.system?.attributes?.hp?.value;
+  if (typeof hpMax === "number" && hpMax > 0 && typeof hpVal === "number" && hpVal < 0) {
+    return false;
+  }
+  return true;
+}
+
 /**
  * Inspect live canvas tokens & targets to compute distance, reach/range warnings,
+ * closest-enemy auto-targeting (when no target is selected), melee no-enemy-in-reach blocking,
  * and automatic PF1e Flanking detection (hiding GM-hidden tokens, honoring unlinked
  * NPC token identity, scene grid distance, thrown 5x cap, and reach-weapon dead zones).
  */
@@ -1086,8 +1226,10 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   }
 
   const rawTargets = Array.from(u?.targets ?? []).filter((t) => t?.id !== attackerToken?.id);
-  const targetToken = rawTargets[0] ?? null;
-  const multiTargetNote = rawTargets.length > 1
+  let targetToken = rawTargets[0] ?? null;
+  let autoTargeted = false;
+  let autoTargetTiedCount = 0;
+  let multiTargetNote = rawTargets.length > 1
     ? `${rawTargets.length} tokens targeted — resolving against ${String(targetToken?.name ?? targetToken?.actor?.name ?? "first target")}.`
     : null;
 
@@ -1097,10 +1239,102 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   const effectiveReachFt = (Number(strike?.reachFt ?? actor?.system?.traits?.reach?.total?.melee ?? 5) || 5) + lungeBonusFt;
   const rangeIncrementFt = strike?.rangeIncrementFt ? Number(strike.rangeIncrementFt) : null;
 
+  // Closest-enemy auto-targeting when no target is selected and attacker token is placed on scene
+  let attackerTacticalPre = null;
+  if (!targetToken && attackerToken) {
+    attackerTacticalPre = adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
+    const hasDeadZone = isMelee
+      && attackerTacticalPre.isReachWeapon
+      && !attackerTacticalPre.hasShortHaft
+      && !attackerTacticalPre.hasArmorSpikes
+      && !attackerTacticalPre.hasBite;
+    const minReachFt = hasDeadZone
+      ? Math.min(effectiveReachFt, Math.max(attackerTacticalPre.naturalReachFt + 5, effectiveReachFt / 2))
+      : 0;
+    const maxRangedFt = !isMelee && rangeIncrementFt
+      ? rangeIncrementFt * (isThrown ? 5 : 10)
+      : Infinity;
+
+    const candidates = placeables
+      .filter((t) => isEnemyTokenEligibleForAutoTarget(t, attackerToken, attackerTacticalPre.disposition, isViewerGM))
+      .map((t) => {
+        const candTact = adaptFoundryTokenToTactical(t, gridSizePx);
+        const rawDist5 = measureTokenDistanceFt(attackerTacticalPre, candTact);
+        const distFt = Math.round((rawDist5 / 5) * gridDistanceFt);
+        return {
+          token: t,
+          id: String(t.id ?? t.document?.id ?? ""),
+          name: String(t.name ?? t.document?.name ?? t.actor?.name ?? "Enemy"),
+          distFt,
+        };
+      })
+      .sort((a, b) => (a.distFt - b.distFt) || a.id.localeCompare(b.id));
+
+    const eligible = isMelee
+      ? candidates.filter((cand) => cand.distFt <= effectiveReachFt && (!hasDeadZone || cand.distFt >= minReachFt))
+      : candidates.filter((cand) => cand.distFt <= maxRangedFt);
+
+    if (eligible.length > 0) {
+      const closest = eligible[0];
+      targetToken = closest.token;
+      autoTargeted = true;
+      autoTargetTiedCount = eligible.filter((cand) => cand.distFt === closest.distFt).length;
+      if (autoTargetTiedCount > 1) {
+        multiTargetNote = `${autoTargetTiedCount} enemies are equally close (${closest.distFt} ft.) — auto-targeted ${closest.name}. Press T on another token to switch.`;
+      }
+    }
+    else if (isMelee) {
+      // Melee attack with no explicit target AND no eligible enemy within legal reach -> blocked!
+      const deadZoneEnemy = hasDeadZone ? candidates.find((cand) => cand.distFt < minReachFt) : null;
+      const nearestEnemy = candidates[0] ?? null;
+      let blockMsg;
+      if (deadZoneEnemy) {
+        blockMsg = `No enemy in reach — ${deadZoneEnemy.name} is adjacent (${deadZoneEnemy.distFt} ft.), inside your reach weapon's dead zone (threatens ${minReachFt}–${effectiveReachFt} ft.). Move or switch weapon.`;
+      }
+      else if (nearestEnemy) {
+        blockMsg = `No enemy within ${effectiveReachFt} ft. melee reach — nearest enemy is ${nearestEnemy.name} (${nearestEnemy.distFt} ft. away). Move closer to attack.`;
+      }
+      else {
+        blockMsg = `No visible enemy within ${effectiveReachFt} ft. melee reach. Move adjacent to an enemy or press T to target a token.`;
+      }
+      return {
+        hasAttackerToken: true,
+        hasTargetToken: false,
+        autoTargeted: false,
+        autoTargetTiedCount: 0,
+        noMeleeEnemyInReach: true,
+        attackerToken,
+        targetToken: null,
+        targetName: null,
+        targetTokenId: null,
+        targetTokenUuid: null,
+        targetIsEvil: null,
+        multiTargetNote: null,
+        distanceFt: nearestEnemy?.distFt ?? null,
+        effectiveReachFt,
+        rangeIncrementFt,
+        inRange: false,
+        rangeStatus: "no-melee-enemy-in-reach",
+        rangeSeverity: "warning",
+        rangePenalty: 0,
+        rangeMessage: blockMsg,
+        autoFlanking: false,
+        flankingBonus: 2,
+        flankingAllies: [],
+        autoFlankingReason: "Auto: No enemy within melee reach",
+        targetProneAuto: false,
+        autoConcealmentPercent: 0,
+      };
+    }
+  }
+
   if (!targetToken) {
     return {
       hasAttackerToken: Boolean(attackerToken),
       hasTargetToken: false,
+      autoTargeted: false,
+      autoTargetTiedCount: 0,
+      noMeleeEnemyInReach: false,
       attackerToken,
       targetToken: null,
       targetName: null,
@@ -1115,7 +1349,9 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       rangeStatus: "no-target",
       rangeSeverity: "info",
       rangePenalty: 0,
-      rangeMessage: "No target selected — hover a token and press T to check reach, AC, and flanking.",
+      rangeMessage: attackerToken && !isMelee && rangeIncrementFt
+        ? `No target selected and no visible enemy within max ${isThrown ? "thrown " : ""}range (${rangeIncrementFt * (isThrown ? 5 : 10)} ft.) — press T on a token to target.`
+        : "No target selected — hover a token and press T to check reach, AC, and flanking.",
       autoFlanking: false,
       flankingBonus: 2,
       flankingAllies: [],
@@ -1134,6 +1370,9 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     return {
       hasAttackerToken: false,
       hasTargetToken: true,
+      autoTargeted: false,
+      autoTargetTiedCount: 0,
+      noMeleeEnemyInReach: false,
       attackerToken: null,
       targetToken,
       targetName,
@@ -1158,7 +1397,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     };
   }
 
-  const attackerTactical = adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
+  const attackerTactical = attackerTacticalPre ?? adaptFoundryTokenToTactical(attackerToken, gridSizePx, strike, activeStances);
   const targetTactical = adaptFoundryTokenToTactical(targetToken, gridSizePx);
   const rawDist5Ft = measureTokenDistanceFt(attackerTactical, targetTactical);
   const distanceFt = Math.round((rawDist5Ft / 5) * gridDistanceFt);
@@ -1221,6 +1460,10 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     rangeMessage = `${targetName} is ${distanceFt} ft. away (no range increment set on weapon — adjust misc penalty if needed).`;
   }
 
+  if (autoTargeted) {
+    rangeMessage = `Auto-targeted closest enemy: ${rangeMessage}`;
+  }
+
   // Filter allies: exclude self, target, neutral bystanders, and GM-hidden/invisible tokens for players!
   const allyTacticals = placeables
     .filter((t) => {
@@ -1252,6 +1495,9 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
   return {
     hasAttackerToken: true,
     hasTargetToken: true,
+    autoTargeted,
+    autoTargetTiedCount,
+    noMeleeEnemyInReach: false,
     attackerToken,
     targetToken,
     targetName,
@@ -1564,12 +1810,44 @@ async function buildExactFoundryRolls(recorded) {
   return rolls;
 }
 
+function fitSlotsToAmmoBudget(slots, availableAmmo) {
+  let remaining = availableAmmo;
+  const fittedSlots = [];
+  let totalCost = 0;
+  let downgradedManyshot = false;
+  for (const slot of slots) {
+    if (remaining <= 0) break;
+    if (slot.isManyshot) {
+      if (remaining >= 2) {
+        fittedSlots.push(slot);
+        remaining -= 2;
+        totalCost += 2;
+      }
+      else {
+        fittedSlots.push({ ...slot, isManyshot: false });
+        remaining -= 1;
+        totalCost += 1;
+        downgradedManyshot = true;
+      }
+    }
+    else {
+      fittedSlots.push(slot);
+      remaining -= 1;
+      totalCost += 1;
+    }
+  }
+  return { fittedSlots, totalCost, downgradedManyshot };
+}
+
 /**
- * Validate and debit ammunition for ranged ammo-using weapons (loaded capacity OR native quiver stacks).
+ * Plan ammunition usage BEFORE rolling without mutating actor/weapon documents.
+ * Accounts for Manyshot (2 arrows on first attack), `abundant` stacks (zero debit),
+ * and tracked magazines (`flags["pf1-next"].loadedAmmo` / legacy `system.ammo.quantity`)
+ * vs live PF1 quiver stacks. Call `commitStrikeAmmunition(plan)` AFTER chat creation succeeds!
  */
-async function consumeStrikeAmmunition(actor, strike, requestedShots) {
+function planStrikeAmmunition(actor, strike, slots) {
   if (!actor || !strike || strike.category !== "ranged" || !strike.ammo) {
-    return { allowedShots: requestedShots, blocked: false, warning: null };
+    return { fittedSlots: slots, blocked: false, warning: null, commit: null };
   }
   const weaponItem = strike.sourceItemId
     ? (actor.items?.get?.(strike.sourceItemId)
@@ -1577,61 +1855,88 @@ async function consumeStrikeAmmunition(actor, strike, requestedShots) {
       ?? null)
     : null;
   if (!weaponItem) {
-    return { allowedShots: requestedShots, blocked: false, warning: null };
+    return { fittedSlots: slots, blocked: false, warning: null, commit: null };
   }
 
-  const hasLoadedCap = typeof weaponItem.system?.ammo?.capacity === "number" && weaponItem.system.ammo.capacity > 0;
-  if (hasLoadedCap) {
-    const loaded = Math.max(0, Math.floor(Number(weaponItem.system?.ammo?.quantity ?? 0)));
+  const requestedAmmo = slots.reduce((sum, s) => sum + (s.isManyshot ? 2 : 1), 0);
+
+  if (hasTrackedMagazine(weaponItem)) {
+    const loaded = getTrackedLoadedAmmo(weaponItem);
     if (loaded <= 0) {
       return {
-        allowedShots: 0,
+        fittedSlots: [],
         blocked: true,
         warning: `${strike.label}: no loaded ammunition remaining. Click Reload first.`,
+        commit: null,
       };
     }
-    const shots = Math.min(requestedShots, loaded);
-    if (typeof weaponItem.update === "function") {
-      await weaponItem.update({ "system.ammo.quantity": loaded - shots });
-    }
-    const warning = shots < requestedShots
-      ? `${strike.label}: only ${loaded} loaded ammo remaining — resolving ${shots} of ${requestedShots} attack(s).`
+    const { fittedSlots, totalCost, downgradedManyshot } = fitSlotsToAmmoBudget(slots, loaded);
+    const nextLoaded = Math.max(0, loaded - totalCost);
+    const warning = totalCost < requestedAmmo
+      ? `${strike.label}: only ${loaded} loaded ammo remaining — resolving ${fittedSlots.length} of ${slots.length} attack(s)${downgradedManyshot ? " (Manyshot downgraded to 1 arrow)" : ""}.`
       : null;
-    return { allowedShots: shots, blocked: false, warning };
+    const commit = async () => {
+      if (totalCost <= 0) return;
+      const patch = {};
+      if (typeof weaponItem.system?.ammo?.quantity === "number") {
+        patch["system.ammo.quantity"] = nextLoaded;
+      }
+      if (typeof weaponItem.setFlag === "function") {
+        await weaponItem.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
+      }
+      else {
+        patch[`flags.pf1-next.${LOADED_AMMO_FLAG_KEY}`] = nextLoaded;
+      }
+      if (Object.keys(patch).length > 0 && typeof weaponItem.update === "function") {
+        await weaponItem.update(patch);
+      }
+    };
+    return { fittedSlots, blocked: false, warning, commit };
   }
 
-  const { ammoType, stacks, totalStock } = findActorCompatibleAmmo(actor, weaponItem);
+  const { ammoType, stacks, totalStock, hasAbundant } = findActorCompatibleAmmo(actor, weaponItem);
+  if (hasAbundant) {
+    return { fittedSlots: slots, blocked: false, warning: null, commit: null };
+  }
   const ammoLabel = ammoType || "ammunition";
   if (totalStock <= 0) {
     return {
-      allowedShots: 0,
+      fittedSlots: [],
       blocked: true,
       warning: `${strike.label}: no compatible ${ammoLabel} remaining in inventory.`,
+      commit: null,
     };
   }
-  const shots = Math.min(requestedShots, totalStock);
-  let remaining = shots;
-  const updates = [];
-  for (const stack of stacks) {
-    if (remaining <= 0) break;
-    const qty = Math.max(0, Math.floor(Number(stack.system?.quantity ?? 0)));
-    const take = Math.min(qty, remaining);
-    updates.push({ _id: stack.id, "system.quantity": qty - take });
-    remaining -= take;
-  }
-  if (updates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
-    await actor.updateEmbeddedDocuments("Item", updates);
-  }
-  const warning = shots < requestedShots
-    ? `${strike.label}: only ${totalStock} ${ammoLabel} remaining — resolving ${shots} of ${requestedShots} attack(s).`
+  const { fittedSlots, totalCost, downgradedManyshot } = fitSlotsToAmmoBudget(slots, totalStock);
+  const warning = totalCost < requestedAmmo
+    ? `${strike.label}: only ${totalStock} ${ammoLabel} remaining — resolving ${fittedSlots.length} of ${slots.length} attack(s)${downgradedManyshot ? " (Manyshot downgraded to 1 arrow)" : ""}.`
     : null;
-  return { allowedShots: shots, blocked: false, warning };
+  const commit = async () => {
+    if (totalCost <= 0) return;
+    let remaining = totalCost;
+    const updates = [];
+    for (const stack of stacks) {
+      if (remaining <= 0) break;
+      if (stack.system?.abundant) continue;
+      const qty = Math.max(0, Math.floor(Number(stack.system?.quantity ?? 0)));
+      const take = Math.min(qty, remaining);
+      if (take > 0) {
+        updates.push({ _id: stack.id, "system.quantity": qty - take });
+        remaining -= take;
+      }
+    }
+    if (updates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+      await actor.updateEmbeddedDocuments("Item", updates);
+    }
+  };
+  return { fittedSlots, blocked: false, warning, commit };
 }
 
 /**
- * Execute a Strike attack (single, full, or combat maneuver), validate/consume ammo, record exact
- * Foundry dice, resolve target defenses without leaking secret GM data into public chat flags,
- * respect Foundry roll modes (including Blind GM Rolls), and show accurate toast feedback.
+ * Execute a Strike attack (single, full, or combat maneuver), enforce melee reach blocking
+ * when no target is selected and no enemy is nearby, validate/commit ammo AFTER chat creation,
+ * record exact Foundry dice, resolve target defenses without leaking secret GM data into public
+ * chat flags, respect Foundry v14 `core.messageMode` (including Blind GM Rolls), and show accurate feedback.
  */
 export async function executeStrikeAttackRoll({
   actor,
@@ -1644,7 +1949,26 @@ export async function executeStrikeAttackRoll({
   isGM,
   gmPrivacyMode = false,
 }) {
+  // Block melee attacks when no target was selected and no enemy is within legal melee reach
+  if (tactical?.noMeleeEnemyInReach && !formState?.manualRangeOverride) {
+    const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor });
+    const warning = tactical.rangeMessage || "No enemy within melee reach — move closer to attack.";
+    ui?.notifications?.warn?.(warning);
+    return {
+      blocked: true,
+      reason: "no-melee-target-in-reach",
+      warning,
+      resolution: null,
+      cardContext: null,
+      persistedCardContext: null,
+      preview,
+      rolls: [],
+      chatMessage: null,
+    };
+  }
+
   const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor });
+
   const isMelee = preview.isMelee;
   const isManeuver = strike.category === "maneuver" || mode === "maneuver";
   const isTouch = Boolean(strike.isTouch);
@@ -1742,16 +2066,13 @@ export async function executeStrikeAttackRoll({
     isRapidShot: chip.kind === "rapid-shot",
   }));
 
-  // Validate and debit native ammunition for ranged ammo-using weapons
-  const ammoRes = await consumeStrikeAmmunition(actor, strike, slots.length);
-  if (ammoRes.blocked) {
-    ui?.notifications?.warn?.(ammoRes.warning);
-    return { blocked: true, reason: "out-of-ammo", warning: ammoRes.warning, resolution: null, cardContext: null, persistedCardContext: null, preview, rolls: [], chatMessage: null };
+  // Plan ammunition BEFORE rolling (Manyshot = 2 arrows, abundant = 0 debit); debit AFTER ChatMessage succeeds!
+  const ammoPlan = planStrikeAmmunition(actor, strike, slots);
+  if (ammoPlan.blocked) {
+    ui?.notifications?.warn?.(ammoPlan.warning);
+    return { blocked: true, reason: "out-of-ammo", warning: ammoPlan.warning, resolution: null, cardContext: null, persistedCardContext: null, preview, rolls: [], chatMessage: null };
   }
-  if (ammoRes.warning) {
-    ui?.notifications?.warn?.(ammoRes.warning);
-    slots = slots.slice(0, ammoRes.allowedShots);
-  }
+  slots = ammoPlan.fittedSlots;
 
   // Combat Maneuvers deal NO HP damage
   const damageInstances = isManeuver
@@ -1766,7 +2087,7 @@ export async function executeStrikeAttackRoll({
         multiplyOnCrit: part.multiplyOnCrit ?? (idx === 0),
       }));
 
-  // Only pass player-selected target overrides into target profile & GM replay (never store target stats!)
+  // Only pass player-selected target overrides into target profile & GM replay (never store secret target stats!)
   const targetOverrides = {
     cover: preview.coverKey,
     targetProne: Boolean(formState.targetProne),
@@ -1816,6 +2137,9 @@ export async function executeStrikeAttackRoll({
     ? { severity: "warning", message: tactical.rangeMessage }
     : null;
   const tacticalTags = [...preview.modifierTags];
+  if (tactical?.autoTargeted && targetProfile) {
+    tacticalTags.unshift(`Auto-Target: ${targetProfile.name}`);
+  }
   if (tactical && !tactical.inRange && tactical.distanceFt !== null) {
     tacticalTags.unshift(`Out of Reach (${tactical.distanceFt} ft.)`);
   }
@@ -1828,21 +2152,25 @@ export async function executeStrikeAttackRoll({
 
   const persistedIsGM = gmPrivacyMode ? false : Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
   const viewerIsGM = Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+  const targetHasPlayerOwner = Boolean(targetProfile && tactical?.targetToken?.actor?.hasPlayerOwner);
+  const viewerOwnsTarget = Boolean(targetProfile && tactical?.targetToken?.actor?.isOwner === true);
 
   const persistedCardContext = buildAttackChatCardContext(resolution, {
     isGM: persistedIsGM,
+    targetOwnedByViewer: targetHasPlayerOwner,
     targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
     tacticalBanner,
     tacticalTags,
   });
   const cardContext = buildAttackChatCardContext(resolution, {
     isGM: viewerIsGM,
+    targetOwnedByViewer: viewerOwnsTarget,
     targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
     tacticalBanner,
     tacticalTags,
   });
 
-  // Collect attacker's raw rolled damage instances per attack (primary + Manyshot secondary!) — ZERO target defense leaks
+  // Collect attacker's raw rolled damage instances per attack (primary + Manyshot secondary + Clustered Shots!) — ZERO target defense leaks
   const rawDamageInstancesByAttack = {};
   for (const atk of resolution.attacks) {
     const primaryParts = atk.damage?.playerView?.auditLines ?? [];
@@ -1857,19 +2185,28 @@ export async function executeStrikeAttackRoll({
       }));
     }
   }
+  if (resolution.clusteredShotsApplied && resolution.clusteredDamage?.playerView?.auditLines?.length) {
+    rawDamageInstancesByAttack.clustered = resolution.clusteredDamage.playerView.auditLines.map((line) => ({
+      label: line.label,
+      damageType: line.damageType,
+      amount: line.rawAmount,
+      traits: strike.drBypassTraits ?? [],
+    }));
+  }
 
-  const rollMode = typeof game === "undefined" ? null : game.settings?.get?.("core", "rollMode");
-  const isBlindForViewer = rollMode === "blindroll" && !viewerIsGM;
+  const { mode: messageMode, isBlind } = resolveFoundryMessageMode();
+  const isBlindForViewer = isBlind && !viewerIsGM;
 
   let chatMessage = null;
   const renderTpl = globalThis.foundry?.applications?.handlebars?.renderTemplate ?? globalThis.renderTemplate;
-  if (typeof renderTpl === "function" && typeof ChatMessage !== "undefined") {
+  const expectsChat = typeof renderTpl === "function" && typeof ChatMessage !== "undefined";
+  if (expectsChat) {
     const html = await renderTpl(ATTACK_CARD_TEMPLATE, persistedCardContext);
     const speaker = typeof ChatMessage.getSpeaker === "function" ? ChatMessage.getSpeaker({ actor }) : { alias: actor?.name };
 
     // CRITICAL PRIVACY INVARIANT: When `gmPrivacyMode` is enabled, NEVER store unredacted `resolution`
     // (which contains targetDefenseValue, margin, DR/ER/DI/DV) in public ChatMessage flags!
-    // Instead store public attacker-side `gmReplay` inputs so GM clients deterministically hydrate locally.
+    // Instead store public attacker-side `gmReplay` inputs so GM clients deterministically freeze a GM-only snapshot.
     const pf1NextFlags = {
       type: "strike-attack",
       gmPrivacyMode: Boolean(gmPrivacyMode),
@@ -1888,6 +2225,7 @@ export async function executeStrikeAttackRoll({
               actionInput: publicActionInput,
               targetOverrides,
               recordedDice: recordedValues,
+              hadTarget: Boolean(targetProfile),
             },
           }
         : { resolution }),
@@ -1899,10 +2237,16 @@ export async function executeStrikeAttackRoll({
       rolls,
       flags: { "pf1-next": pf1NextFlags },
     };
-    if (rollMode && typeof ChatMessage.applyRollMode === "function") {
-      ChatMessage.applyRollMode(msgData, rollMode);
-    }
+    applyFoundryMessageMode(msgData, messageMode);
     chatMessage = await ChatMessage.create(msgData);
+  }
+
+  // Commit ammunition debit ONLY after ChatMessage creation succeeds (no ammo lost on throw/cancel!)
+  if (ammoPlan.commit && (!expectsChat || chatMessage)) {
+    await ammoPlan.commit();
+  }
+  if (ammoPlan.warning && (!expectsChat || chatMessage)) {
+    ui?.notifications?.warn?.(ammoPlan.warning);
   }
 
   // Honest audience-safe toast feedback (respects Blind GM Roll mode!)
@@ -1926,7 +2270,7 @@ export async function executeStrikeAttackRoll({
 
 /**
  * Execute a direct Damage-Only roll using an escaped Handlebars template (`damage-next-card.hbs`),
- * real Foundry `Roll` objects, `ChatMessage.applyRollMode`, full secondary damage types,
+ * real Foundry `Roll` objects, v14 `ChatMessage.applyMode`, full secondary damage types,
  * and typed damage instances for DR/ER.
  */
 export async function executeStrikeDamageRoll({ actor, strike, tactical }) {
@@ -2022,8 +2366,8 @@ export async function executeStrikeDamageRoll({ actor, strike, tactical }) {
     damageInstancesJson: JSON.stringify(damageInstances),
   };
 
-  const rollMode = typeof game === "undefined" ? null : game.settings?.get?.("core", "rollMode");
-  const isBlindForViewer = rollMode === "blindroll" && !(typeof game !== "undefined" && game.user?.isGM);
+  const { mode: messageMode, isBlind } = resolveFoundryMessageMode();
+  const isBlindForViewer = isBlind && !(typeof game !== "undefined" && game.user?.isGM);
 
   let chatMessage = null;
   const renderTpl = globalThis.foundry?.applications?.handlebars?.renderTemplate ?? globalThis.renderTemplate;
@@ -2044,9 +2388,7 @@ export async function executeStrikeDamageRoll({ actor, strike, tactical }) {
         },
       },
     };
-    if (rollMode && typeof ChatMessage.applyRollMode === "function") {
-      ChatMessage.applyRollMode(msgData, rollMode);
-    }
+    applyFoundryMessageMode(msgData, messageMode);
     chatMessage = await ChatMessage.create(msgData);
   }
 

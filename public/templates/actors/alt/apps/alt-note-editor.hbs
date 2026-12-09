@@ -1,8 +1,20 @@
 {{!-- Pathfinder 1e Alt Sheet Note Editor Dialog — Ported to PF1e-Next (Foundry VTT v14 AppV2) --}}
 <div class="pf1alt app note-editor {{altSheet.theme}}" style="padding: 8px; height: 100%; display: flex; flex-direction: column; gap: 8px;">
+  {{#if hasConflict}}
+    <section class="pf1alt-note-conflict" role="alert">
+      <div class="pf1alt-note-conflict-header">
+        <strong>Saved remote note changed while you were editing:</strong>
+        <button type="button" class="pf1alt-next-tool" data-action="loadRemoteNote">Load Remote Text</button>
+      </div>
+      <pre class="pf1alt-note-conflict-body">{{conflictRemoteText}}</pre>
+    </section>
+  {{/if}}
   <textarea name="noteData" placeholder="Notes" style="flex: 1; width: 100%;"{{#unless isOwner}} readonly{{/unless}}>{{noteData}}</textarea>
   {{#if isOwner}}
-    <button type="submit" name="submit" value="1"><i class="fa-regular fa-floppy-disk"></i> {{localize "PF1.Save"}}</button>
+    <button type="submit" name="submit" value="1">
+      <i class="fa-regular fa-floppy-disk"></i>
+      {{#if saveButtonLabel}}{{saveButtonLabel}}{{else}}{{localize "PF1.Save"}}{{/if}}
+    </button>
   {{else}}
     <p class="pf1alt-readonly-note">Read-only view (only the GM or owner can edit notes).</p>
   {{/if}}

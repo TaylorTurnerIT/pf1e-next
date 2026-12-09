@@ -91,6 +91,9 @@ export interface FoundryRuntimeAdapter {
       };
       api?: {
         HandlebarsApplicationMixin?: (base: unknown) => unknown;
+        DialogV2?: {
+          confirm?: (options: Record<string, unknown>) => Promise<boolean>;
+        };
       };
       sheets?: {
         ActorSheet?: unknown;
@@ -102,9 +105,17 @@ export interface FoundryRuntimeAdapter {
     };
   };
   readonly Actor?: unknown;
+  readonly ChatMessage?: {
+    create?: (data: Record<string, unknown>) => Promise<unknown>;
+    getWhisperRecipients?: (role: string) => unknown[];
+  };
   readonly fromUuidSync?: (uuid: string) => unknown;
   readonly game?: {
-    user?: { isGM?: boolean; targets?: Iterable<{ id?: string; uuid?: string; actor?: unknown; document?: { uuid?: string } }> };
+    user?: { id?: string; isGM?: boolean; targets?: Iterable<{ id?: string; uuid?: string; actor?: unknown; document?: { uuid?: string } }> };
+    users?: { activeGM?: { isSelf?: boolean } | null; filter?: (fn: (u: { id?: string; isGM?: boolean }) => boolean) => Array<{ id?: string }> };
+    messages?: Iterable<{ id?: string; flags?: Record<string, Record<string, unknown> | undefined> }> & {
+      contents?: ReadonlyArray<{ id?: string; flags?: Record<string, Record<string, unknown> | undefined> }>;
+    };
     settings?: { get?: (scope: string, key: string) => unknown };
     actors?: { get?: (id: string) => unknown };
   };
@@ -601,12 +612,114 @@ export function pruneUnauthorizedChatButtons(
   return hiddenCount;
 }
 
+interface CachedGmCardSnapshot {
+  readonly resolution: FullAttackResolutionResult;
+  readonly tacticalTags: readonly string[];
+}
+
+const GM_SNAPSHOT_CACHE = new Map<string, CachedGmCardSnapshot>();
+
+export function clearGmSnapshotCache(): void {
+  GM_SNAPSHOT_CACHE.clear();
+}
+
+type MessageLikeRecord = { flags?: Record<string, Record<string, unknown> | undefined> };
+
+function readMessageRecords(runtime: FoundryRuntimeAdapter): readonly MessageLikeRecord[] {
+  const messagesSource = (runtime.game?.messages
+    ?? (globalThis as { game?: { messages?: unknown } }).game?.messages) as
+    | { contents?: MessageLikeRecord[] }
+    | Iterable<MessageLikeRecord>
+    | undefined;
+  if (!messagesSource) return [];
+  if ("contents" in messagesSource && Array.isArray(messagesSource.contents)) {
+    return messagesSource.contents;
+  }
+  if (typeof (messagesSource as Iterable<MessageLikeRecord>)[Symbol.iterator] === "function") {
+    return Array.from(messagesSource as Iterable<MessageLikeRecord>);
+  }
+  return [];
+}
+
+function findPersistedGmSnapshot(
+  parentMessageId: string | null,
+  runtime: FoundryRuntimeAdapter,
+): CachedGmCardSnapshot | null {
+  if (!parentMessageId) return null;
+  const cached = GM_SNAPSHOT_CACHE.get(parentMessageId);
+  if (cached) return cached;
+
+  const list = readMessageRecords(runtime);
+  for (let i = list.length - 1; i >= 0; i -= 1) {
+    const entry = list[i];
+    const f = entry?.flags?.["pf1-next"];
+    if (f && f.type === "gm-snapshot" && f.parentMessageId === parentMessageId && f.resolution && typeof f.resolution === "object") {
+      const snap: CachedGmCardSnapshot = {
+        resolution: f.resolution as FullAttackResolutionResult,
+        tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
+      };
+      GM_SNAPSHOT_CACHE.set(parentMessageId, snap);
+      return snap;
+    }
+  }
+  return null;
+}
+
+async function persistGmCompanionSnapshot(
+  parentMessageId: string,
+  snapshot: CachedGmCardSnapshot,
+  runtime: FoundryRuntimeAdapter,
+): Promise<void> {
+  if (!parentMessageId || !runtime.game?.user?.isGM) return;
+  const activeGM = runtime.game.users?.activeGM;
+  if (activeGM && activeGM.isSelf === false) return;
+
+  const ChatMsg = runtime.ChatMessage
+    ?? (globalThis as { ChatMessage?: FoundryRuntimeAdapter["ChatMessage"] }).ChatMessage;
+  if (!ChatMsg || typeof ChatMsg.create !== "function") return;
+
+  // Avoid duplicate companion snapshots for the same parent message
+  const existingList = readMessageRecords(runtime);
+  if (existingList.some((m) => m?.flags?.["pf1-next"]?.type === "gm-snapshot" && m.flags["pf1-next"]?.parentMessageId === parentMessageId)) {
+    return;
+  }
+
+  let gmIds: string[] = [];
+  if (typeof ChatMsg.getWhisperRecipients === "function") {
+    gmIds = ChatMsg.getWhisperRecipients("GM")
+      .map((u) => (typeof u === "string" ? u : String((u as { id?: string } | null)?.id ?? "")))
+      .filter((id) => id.length > 0);
+  } else if (typeof runtime.game.users?.filter === "function") {
+    gmIds = runtime.game.users.filter((u) => Boolean(u.isGM)).map((u) => String(u.id ?? "")).filter(Boolean);
+  } else if (runtime.game.user.id) {
+    gmIds = [runtime.game.user.id];
+  }
+  if (gmIds.length === 0) return;
+
+  try {
+    await ChatMsg.create({
+      content: `<div class="pf1-next-gm-snapshot" hidden></div>`,
+      whisper: gmIds,
+      flags: {
+        "pf1-next": {
+          type: "gm-snapshot",
+          parentMessageId,
+          resolution: snapshot.resolution,
+          tacticalTags: [...snapshot.tacticalTags],
+        },
+      },
+    });
+  } catch {
+    // Non-fatal: in-memory cache still stabilizes the GM session.
+  }
+}
+
 /**
  * Re-render a PF1e-Next strike chat card dynamically for GM clients without ever storing
  * secret NPC defense numbers in public ChatMessage flags:
  * - Players keep the already-redacted persisted HTML (zero redundant DOM swap).
- * - GMs either render `flags.resolution` (when privacy mode is off) OR deterministically
- *   replay `resolveAction` from public `gmReplay` attacker inputs + live target defenses!
+ * - GMs hydrate from frozen GM-only snapshots (surviving target AC/condition changes,
+ *   token deletion, and page reloads) before falling back to one-time deterministic replay.
  */
 export async function hydrateAttackCardForViewer(
   message: unknown,
@@ -614,6 +727,7 @@ export async function hydrateAttackCardForViewer(
   runtime: FoundryRuntimeAdapter,
 ): Promise<boolean> {
   const msg = message as {
+    id?: string;
     flags?: Record<string, Record<string, unknown> | undefined>;
   } | null;
   const pf1Flags = msg?.flags?.["pf1-next"];
@@ -633,6 +747,7 @@ export async function hydrateAttackCardForViewer(
     ?? (globalThis as { renderTemplate?: (path: string, data: Record<string, unknown>) => Promise<string> }).renderTemplate;
   if (typeof renderTemplate !== "function") return false;
 
+  const messageId = typeof msg?.id === "string" && msg.id.length > 0 ? msg.id : null;
   const targetTokenId = typeof pf1Flags.targetTokenId === "string" ? pf1Flags.targetTokenId : null;
   const targetTokenUuid = typeof pf1Flags.targetTokenUuid === "string" ? pf1Flags.targetTokenUuid : null;
   const tacticalBanner = (pf1Flags.tacticalBanner ?? null) as
@@ -645,37 +760,58 @@ export async function hydrateAttackCardForViewer(
 
   if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
     resolution = pf1Flags.resolution as FullAttackResolutionResult;
-  } else if (isGM && pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
-    const replay = pf1Flags.gmReplay as {
-      actionInput?: Omit<ActionAttackInput, "target" | "rng">;
-      targetOverrides?: TargetProfileOverrides;
-      recordedDice?: readonly number[];
-    };
-    if (replay.actionInput) {
-      const found = resolveTokenByRef(targetTokenId, targetTokenUuid, runtime);
-      const liveTarget = found?.token
-        ? buildTargetCombatProfileFromToken(found.token, replay.targetOverrides ?? {})
-        : null;
-      const recorded = Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
-      resolution = resolveAction({
-        ...replay.actionInput,
-        target: liveTarget,
-        gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
-        ...(recorded.length > 0 ? { rng: createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2))) } : {}),
-      });
-      // Reconstruct GM-only cover & concealment tags strictly on the GM client
-      const coverMap: Record<string, string> = {
-        partial: "Target Partial (+2 AC)",
-        cover: "Target Cover (+4 AC)",
-        improved: "Target Improved (+8 AC)",
+  } else if (isGM) {
+    // 1. Prefer immutable attack-time GM snapshot (never drifts when target state changes or token is deleted!)
+    const frozen = findPersistedGmSnapshot(messageId, runtime);
+    if (frozen) {
+      resolution = frozen.resolution;
+      hydratedTags = [...frozen.tacticalTags];
+    } else if (pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
+      const replay = pf1Flags.gmReplay as {
+        actionInput?: Omit<ActionAttackInput, "target" | "rng">;
+        targetOverrides?: TargetProfileOverrides;
+        recordedDice?: readonly number[];
+        hadTarget?: boolean;
       };
-      const coverKey = replay.targetOverrides?.cover;
-      if (coverKey && coverMap[coverKey] && !hydratedTags.includes(coverMap[coverKey]!)) {
-        hydratedTags = [...hydratedTags, coverMap[coverKey]!];
-      }
-      if (liveTarget?.concealmentPercent && liveTarget.concealmentPercent > 0) {
-        const concTag = `Concealment ${liveTarget.concealmentPercent}%`;
-        if (!hydratedTags.includes(concTag)) hydratedTags = [...hydratedTags, concTag];
+      if (replay.actionInput) {
+        const hadTarget = Boolean(replay.hadTarget ?? targetTokenUuid ?? targetTokenId);
+        const found = hadTarget ? resolveTokenByRef(targetTokenId, targetTokenUuid, runtime) : null;
+        // If an explicit target token was deleted before snapshot capture, preserve persisted card HTML instead of corrupting it into untargeted!
+        if (hadTarget && !found?.token) {
+          pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
+          return false;
+        }
+        const liveTarget = found?.token
+          ? buildTargetCombatProfileFromToken(found.token, replay.targetOverrides ?? {})
+          : null;
+        const recorded = Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
+        resolution = resolveAction({
+          ...replay.actionInput,
+          target: liveTarget,
+          gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
+          ...(recorded.length > 0 ? { rng: createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2))) } : {}),
+        });
+        // Reconstruct GM-only cover & concealment tags strictly on the GM client
+        const coverMap: Record<string, string> = {
+          partial: "Target Partial (+2 AC)",
+          cover: "Target Cover (+4 AC)",
+          improved: "Target Improved (+8 AC)",
+        };
+        const coverKey = replay.targetOverrides?.cover;
+        if (coverKey && coverMap[coverKey] && !hydratedTags.includes(coverMap[coverKey]!)) {
+          hydratedTags = [...hydratedTags, coverMap[coverKey]!];
+        }
+        if (liveTarget?.concealmentPercent && liveTarget.concealmentPercent > 0) {
+          const concTag = `Concealment ${liveTarget.concealmentPercent}%`;
+          if (!hydratedTags.includes(concTag)) hydratedTags = [...hydratedTags, concTag];
+        }
+
+        // Freeze the attack-time GM snapshot in memory & GM-only whispered companion message
+        if (messageId) {
+          const snapshot: CachedGmCardSnapshot = { resolution, tacticalTags: [...hydratedTags] };
+          GM_SNAPSHOT_CACHE.set(messageId, snapshot);
+          void persistGmCompanionSnapshot(messageId, snapshot, runtime);
+        }
       }
     }
   }
@@ -685,8 +821,16 @@ export async function hydrateAttackCardForViewer(
     return false;
   }
 
+  const targetOwnerLookup = !isGM && (targetTokenId || targetTokenUuid)
+    ? resolveTokenByRef(targetTokenId, targetTokenUuid, runtime)
+    : null;
+  const targetOwnedByViewer = Boolean(
+    targetOwnerLookup?.actor && (targetOwnerLookup.actor as { isOwner?: boolean }).isOwner === true,
+  );
+
   const cardContext = buildAttackChatCardContext(resolution, {
     isGM,
+    targetOwnedByViewer,
     targetTokenUuid,
     tacticalBanner,
     tacticalTags: hydratedTags,
@@ -910,8 +1054,20 @@ export function registerPF1NextRuntime(
       const root = html as {
         addEventListener?: (ev: string, cb: (e: Event) => void) => void;
         dataset?: Record<string, string | undefined>;
+        hidden?: boolean;
+        style?: { display?: string };
       } | null;
-      if (!root || typeof root.addEventListener !== "function") return;
+      if (!root) return;
+
+      // Hide GM-only whispered companion snapshot messages cleanly so they add zero visual chat clutter
+      const rawFlags = (message as { flags?: Record<string, Record<string, unknown> | undefined> } | null)?.flags?.["pf1-next"];
+      if (rawFlags?.type === "gm-snapshot") {
+        root.hidden = true;
+        if (root.style) root.style.display = "none";
+        return;
+      }
+
+      if (typeof root.addEventListener !== "function") return;
 
       // Hydrate attack cards dynamically for GM clients & prune unauthorized Apply buttons for players
       void hydrateAttackCardForViewer(message, root, runtime);
@@ -922,7 +1078,12 @@ export function registerPF1NextRuntime(
 
       root.addEventListener("click", (event: Event) => {
         const target = event.target as {
-          closest?: (sel: string) => { dataset?: Record<string, string | undefined>; disabled?: boolean } | null;
+          closest?: (sel: string) => {
+            dataset?: Record<string, string | undefined>;
+            disabled?: boolean;
+            textContent?: string | null;
+            classList?: { add?: (cls: string) => void };
+          } | null;
         } | null;
         const btn = target?.closest?.("[data-action]");
         if (!btn?.dataset || btn.dataset.pf1Busy === "true" || btn.disabled) return;
@@ -946,32 +1107,74 @@ export function registerPF1NextRuntime(
             damageOnlyInstances
             ?? (basePayload.attackIndex !== null ? rawInstancesByAttack?.[String(basePayload.attackIndex)] : undefined);
 
-          // Aggregate all hit instances for Clustered Shots buttons so untargeted/retargeted clicks keep DR/ER math
+          // Aggregate all hit instances for Clustered Shots buttons (preferring explicit `clustered` key)
           if (!typedInstances && btn.dataset.clustered === "true" && rawInstancesByAttack) {
-            const aggregated: Record<string, unknown>[] = [];
-            for (const list of Object.values(rawInstancesByAttack)) {
-              if (Array.isArray(list)) aggregated.push(...list);
+            if (Array.isArray(rawInstancesByAttack.clustered) && rawInstancesByAttack.clustered.length > 0) {
+              typedInstances = rawInstancesByAttack.clustered;
+            } else {
+              const aggregated: Record<string, unknown>[] = [];
+              for (const list of Object.values(rawInstancesByAttack)) {
+                if (Array.isArray(list)) aggregated.push(...list);
+              }
+              if (aggregated.length > 0) typedInstances = aggregated;
             }
-            if (aggregated.length > 0) typedInstances = aggregated;
           }
 
-          // For attack cards that already resolved target defenses on the same target, avoid double-mitigating DR/ER
+          // For attack cards that already resolved target defenses on the same target at full ratio (1x),
+          // avoid double-mitigating DR/ER. When ratio !== 1 (e.g. ½ button), ALWAYS pass raw pre-mitigation
+          // typed instances so half damage applies BEFORE DR/ER per CRB p. 178!
           const sameTargetAlreadyMitigated =
             msgFlags?.type === "strike-attack"
             && Boolean(msgFlags?.targetTokenId)
             && !msgFlags?.outOfReach
+            && basePayload.ratio === 1
             && (!basePayload.targetId || basePayload.targetId === String(msgFlags.targetTokenId));
+
+          const useTypedDefenses = Boolean(typedInstances && typedInstances.length > 0 && !sameTargetAlreadyMitigated);
+          const rawInstancesTotal = useTypedDefenses && typedInstances
+            ? typedInstances.reduce((sum, inst) => sum + Math.max(0, Number(inst?.amount ?? inst?.value ?? 0)), 0)
+            : null;
 
           const payload: ChatActionPayload = {
             ...basePayload,
-            ...(typedInstances && !sameTargetAlreadyMitigated
-              ? { damageInstances: typedInstances, resolveDefenses: true }
+            ...(useTypedDefenses && typedInstances
+              ? {
+                  value: rawInstancesTotal !== null && rawInstancesTotal > 0 ? rawInstancesTotal : basePayload.value,
+                  damageInstances: typedInstances,
+                  resolveDefenses: true,
+                }
               : {}),
+          };
+
+          const runAction = async (): Promise<void> => {
+            if (btn.dataset?.pf1Applied === "true") {
+              const confirmFn =
+                runtime.foundry?.applications?.api?.DialogV2?.confirm
+                ?? (globalThis as { foundry?: { applications?: { api?: { DialogV2?: { confirm?: (o: Record<string, unknown>) => Promise<boolean> } } } } }).foundry?.applications?.api?.DialogV2?.confirm;
+              if (typeof confirmFn === "function") {
+                const again = await confirmFn({
+                  window: { title: "Apply Again?" },
+                  content: "<p>This chat card action was already applied. Apply it again?</p>",
+                });
+                if (!again) return;
+              }
+            }
+            const res = await handlePF1NextChatAction(payload, runtime);
+            if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
+              if (btn.dataset) btn.dataset.pf1Applied = "true";
+              btn.classList?.add?.("is-applied");
+              if (typeof btn.textContent === "string") {
+                const trimmed = btn.textContent.trim();
+                if (!trimmed.endsWith("✓")) {
+                  btn.textContent = trimmed === "½" ? "½ ✓" : (trimmed === "Apply" ? "Applied ✓" : `${trimmed} ✓`);
+                }
+              }
+            }
           };
 
           btn.dataset.pf1Busy = "true";
           btn.disabled = true;
-          void handlePF1NextChatAction(payload, runtime).finally(() => {
+          void runAction().finally(() => {
             if (btn.dataset) delete btn.dataset.pf1Busy;
             btn.disabled = false;
           });

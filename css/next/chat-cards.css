@@ -260,6 +260,13 @@
   background: var(--pf1n-card-subtle);
 }
 
+.pf1-next-card__btn.is-applied {
+  border-color: var(--pf1n-card-accent);
+  background: var(--pf1n-card-subtle);
+  color: var(--pf1n-card-text);
+  opacity: 0.88;
+}
+
 .pf1-next-card__btn:focus-visible,
 .pf1-next-action-btn:focus-visible,
 .pf1-next-spell-card .target-apply-btn:focus-visible {

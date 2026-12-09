@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
   PF1_NEXT_TEMPLATE_PATHS,
+  clearGmSnapshotCache,
   createPF1NextTextEnricher,
   extractChatActionPayload,
   handlePF1NextChatAction,
@@ -11,6 +12,8 @@ import {
   type FoundryRuntimeAdapter,
 } from "../../module/ux-next/foundry-bindings";
 import { buildAttackChatCardContext, createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
+import { buildTargetCombatProfileFromToken } from "../../module/combat-next/target-defense-adapter";
+import { resolveIncomingDamage } from "../../module/rules/elements/resistance-dr";
 
 const ROOT = path.resolve(__dirname, "../..");
 
@@ -481,8 +484,15 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       name: "Skeleton",
       isOwner: true,
       system: { attributes: { hp: { value: 20, temp: 0 } } },
-      applyDamage: vi.fn(async (_amt: number, opts?: Record<string, unknown>) => {
-        if (opts) opts.defenseBreakdown = { totalDamage: 5 };
+      applyDamage: vi.fn(async (amt: number, callerOpts?: Record<string, unknown>) => {
+        // Mirror live ActorPF#applyDamage shallow-copy + callerOptions writeback!
+        const options: Record<string, unknown> = { ...callerOpts, value: amt };
+        const breakdown = { totalDamage: 5 };
+        options.defenseBreakdown = breakdown;
+        if (callerOpts && typeof callerOpts === "object") {
+          callerOpts.defenseBreakdown = breakdown;
+          callerOpts._defensesResolved = true;
+        }
         drTarget.system.attributes.hp.value = 15;
         return true;
       }),
@@ -510,8 +520,14 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       name: "Tiefling",
       isOwner: true,
       system: { attributes: { hp: { value: 20, temp: 0 } } },
-      applyDamage: vi.fn(async (_amt: number, opts?: Record<string, unknown>) => {
-        if (opts) opts.defenseBreakdown = { totalDamage: 0 };
+      applyDamage: vi.fn(async (amt: number, callerOpts?: Record<string, unknown>) => {
+        const options: Record<string, unknown> = { ...callerOpts, value: amt };
+        const breakdown = { totalDamage: 0 };
+        options.defenseBreakdown = breakdown;
+        if (callerOpts && typeof callerOpts === "object") {
+          callerOpts.defenseBreakdown = breakdown;
+          callerOpts._defensesResolved = true;
+        }
         return false;
       }),
     };
@@ -576,7 +592,8 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
             damageInstances: [{ fixedAmount: 15, damageType: "slashing", category: "weapon-base", traits: ["magic"] }],
           },
           recordedDice: [15],
-          targetOverrides: { coverAcBonus: 4 },
+          targetOverrides: { cover: "cover" },
+          hadTarget: true,
         },
       },
     };
@@ -653,5 +670,324 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(pruned).toBe(1);
     expect(unownedBtn.hidden).toBe(true);
     expect(unownedBtn.disabled).toBe(true);
+  });
+
+  it("enforces Round-3 GM snapshot immutability, same-target half-damage pre-DR, Applied state & repeat confirm, Clustered Shots, electric normalization, and player-owned Apply", async () => {
+    clearGmSnapshotCache();
+    const warn = vi.fn();
+    const info = vi.fn();
+
+    // 1. Live PF1 "electric" -> "electricity" normalization + swarm subtype + "neutral good" non-evil + inactive defense filtering
+    const swarmElemActor = {
+      id: "sw-1",
+      name: "Lightning Swarm",
+      system: {
+        details: { alignment: "neutral good" },
+        attributes: {
+          ac: { normal: { total: 16 }, touch: { total: 14 }, flatFooted: { total: 14 } },
+          cmd: { total: 18, flatFootedTotal: 16 },
+        },
+        traits: {
+          creatureTypes: { total: new Set(["vermin"]) },
+          creatureSubtypes: { total: new Set(["swarm"]) },
+          eres: [{ amount: 10, types: ["electric"] }],
+          di: { standard: new Set(["electric"]) },
+        },
+      },
+      items: [
+        { type: "feat", name: "Uncanny Dodge", system: { disabled: true } },
+        { type: "equipment", name: "Heavy Fortification Breastplate", system: { equipped: false } },
+      ],
+    };
+    const swarmProfile = buildTargetCombatProfileFromToken({ id: "tok-sw", name: "Lightning Swarm", actor: swarmElemActor });
+    expect(swarmProfile?.isEvil).toBe(false);
+    expect(swarmProfile?.hasUncannyDodge).toBe(false);
+    expect(swarmProfile?.fortificationPercent).toBeUndefined();
+    expect(swarmProfile?.defense?.immunePrecision).toBe(true);
+    expect(swarmProfile?.defense?.energyResistance?.[0]?.energyType).toBe("electricity");
+    expect(swarmProfile?.defense?.energyImmunity).toContain("electricity");
+    const electricMit = resolveIncomingDamage(
+      {
+        dr: [],
+        energyResistance: new Map([["electric", 10]]),
+        damageImmunities: new Set(),
+        conditionImmunities: new Set(),
+        vulnerabilities: new Set(),
+        hardness: 0,
+      },
+      [{ damageType: "electric", amount: 12 }],
+    );
+    expect(electricMit.totalDamage).toBe(2);
+
+    // 2. GM snapshot immutability across target AC/condition changes, cache clear (reload), and token deletion!
+    const mutableTargetActor: any = {
+      id: "bandit-1",
+      name: "Bandit",
+      isOwner: false,
+      system: {
+        details: { alignment: "ce" },
+        attributes: {
+          ac: { normal: { total: 18 }, touch: { total: 14 }, flatFooted: { total: 14 } },
+          cmd: { total: 18, flatFootedTotal: 14 },
+          conditions: { flatFooted: true },
+        },
+      },
+    };
+    const mutableToken: any = {
+      id: "tok-bandit",
+      name: "Bandit",
+      document: { uuid: "Scene.s1.Token.tok-bandit" },
+      actor: mutableTargetActor,
+    };
+    const storedMessages: Array<Record<string, any>> = [];
+    const gmChatCreate = vi.fn(async (data: Record<string, any>) => {
+      const created = { id: `msg-snap-${storedMessages.length + 1}`, ...data };
+      storedMessages.push(created);
+      return created;
+    });
+    const replayFlags = {
+      "pf1-next": {
+        type: "strike-attack",
+        gmPrivacyMode: true,
+        targetTokenId: "tok-bandit",
+        targetTokenUuid: "Scene.s1.Token.tok-bandit",
+        tacticalTags: [],
+        gmReplay: {
+          actionInput: {
+            actionName: "Longsword",
+            attackerName: "Valeros",
+            attackKind: "melee",
+            baseAttackBonus: 5,
+            critThreatMin: 19,
+            critMultiplier: 2,
+            gmPrivacyMode: true,
+            damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+          },
+          recordedDice: [11],
+          targetOverrides: {},
+          hadTarget: true,
+        },
+      },
+    };
+
+    const gmCaptureBox: { ctx: Record<string, any> | null } = { ctx: null };
+    const makeGmRuntime = (tokenPresent: boolean): FoundryRuntimeAdapter => ({
+      systemId: "pf1-next",
+      game: {
+        user: { id: "gm-1", isGM: true },
+        users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
+        messages: Object.assign(storedMessages, { contents: storedMessages }),
+      },
+      ChatMessage: { create: gmChatCreate, getWhisperRecipients: () => [{ id: "gm-1" }] },
+      fromUuidSync: (u: string) => (tokenPresent && u === "Scene.s1.Token.tok-bandit" ? mutableToken : null),
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: async (_tpl, ctx) => {
+              gmCaptureBox.ctx = ctx;
+              return "<article class=\"pf1-next-card\">gm</article>";
+            },
+          },
+        },
+      },
+    });
+
+    // Attack time: Bandit is flat-footed (AC 14). Roll 11 + 5 = 16 -> HIT! Companion snapshot whispered to GM!
+    const h1 = await hydrateAttackCardForViewer(
+      { id: "msg-atk-1", flags: replayFlags },
+      { querySelector: () => ({ outerHTML: "<article class=\"pf1-next-card\">orig</article>" }) },
+      makeGmRuntime(true),
+    );
+    expect(h1).toBe(true);
+    expect(gmCaptureBox.ctx?.attacks?.[0]?.statusKey).toBe("hit");
+    expect(gmChatCreate).toHaveBeenCalledTimes(1);
+    expect(storedMessages[0]?.whisper).toEqual(["gm-1"]);
+    expect(storedMessages[0]?.flags?.["pf1-next"]?.type).toBe("gm-snapshot");
+
+    // Next round: Flat-footed expires (AC 18 -> 16 would miss!) AND token deleted AND page reloaded (clearGmSnapshotCache)!
+    mutableTargetActor.system.attributes.conditions.flatFooted = false;
+    clearGmSnapshotCache();
+    gmCaptureBox.ctx = null;
+    const h2 = await hydrateAttackCardForViewer(
+      { id: "msg-atk-1", flags: replayFlags },
+      { querySelector: () => ({ outerHTML: "<article class=\"pf1-next-card\">orig</article>" }) },
+      makeGmRuntime(false),
+    );
+    expect(h2).toBe(true);
+    expect((gmCaptureBox.ctx as Record<string, any> | null)?.attacks?.[0]?.statusKey).toBe("hit");
+
+    // If explicit target token was deleted BEFORE any snapshot was captured, preserve persisted card instead of turning it untargeted!
+    clearGmSnapshotCache();
+    const hDeleted = await hydrateAttackCardForViewer(
+      { id: "msg-never-snapshotted", flags: replayFlags },
+      { querySelector: () => ({ outerHTML: "<article class=\"pf1-next-card\">orig</article>" }), querySelectorAll: () => [] },
+      makeGmRuntime(false),
+    );
+    expect(hDeleted).toBe(false);
+
+    // 3. Same-target ½ button MUST send raw typedInstances (so 20 fire halved -> 10 vs ER 10 -> 0, NOT 5!)
+    //    AND Applied ✓ visual state + DialogV2.confirm repeat-click protection!
+    const hooksMap = new Map<string, (...args: unknown[]) => unknown>();
+    const fireTargetActor: any = {
+      id: "tief-1",
+      name: "Tiefling",
+      isOwner: true,
+      system: { attributes: { hp: { value: 30, temp: 0 } } },
+      applyDamage: vi.fn(async (_amt: number, callerOpts?: Record<string, unknown>) => {
+        // Mirror live ActorPF#applyDamage: apply ratio BEFORE DR/ER on typed damageInstances, then write breakdown back to callerOpts!
+        const ratio = typeof callerOpts?.ratio === "number" ? callerOpts.ratio : 1;
+        const rawInsts = (callerOpts?.damageInstances as Array<{ amount: number; damageType: string }>) ?? [];
+        const scaledInsts = ratio === 1
+          ? rawInsts
+          : rawInsts.map((inst) => ({ ...inst, amount: Math.floor(inst.amount * ratio) }));
+        const resolved = resolveIncomingDamage(
+          {
+            dr: [],
+            energyResistance: new Map([["fire", 10]]),
+            damageImmunities: new Set(),
+            conditionImmunities: new Set(),
+            vulnerabilities: new Set(),
+            hardness: 0,
+          },
+          scaledInsts,
+        );
+        if (callerOpts) {
+          callerOpts.defenseBreakdown = resolved;
+          callerOpts._defensesResolved = true;
+        }
+        if (resolved.totalDamage > 0) {
+          fireTargetActor.system.attributes.hp.value -= resolved.totalDamage;
+          return true;
+        }
+        return false;
+      }),
+    };
+    const confirmMock = vi.fn(async () => false);
+    const fakeClasses = new Set<string>();
+    const makeBtn = (dataset: Record<string, string>, textContent: string) => ({
+      dataset: { ...dataset },
+      disabled: false,
+      textContent,
+      classList: {
+        add: (c: string) => fakeClasses.add(c),
+        contains: (c: string) => fakeClasses.has(c),
+      },
+      closest: function (sel: string) {
+        return sel.includes("data-action") ? this : null;
+      },
+    });
+    const halfBtn = makeBtn(
+      { action: "applyDamageNext", targetId: "tok-tief", value: "10", ratio: "0.5", attackIndex: "0" },
+      "½",
+    );
+    const fullBtn = makeBtn(
+      { action: "applyDamageNext", targetId: "tok-tief", value: "25", ratio: "1", clustered: "true" },
+      "Apply",
+    );
+    let clickListener: ((ev: unknown) => void) | null = null;
+    const htmlContainer = {
+      addEventListener: (_type: string, fn: (ev: unknown) => void) => {
+        clickListener = fn;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+    const flushAsync = () => new Promise((r) => setTimeout(r, 5));
+    registerPF1NextRuntime({
+      systemId: "pf1-next",
+      Hooks: { on: (name, fn) => hooksMap.set(name, fn) },
+      game: { user: { isGM: true } },
+      canvas: { tokens: { get: (id) => (id === "tok-tief" ? { id: "tok-tief", actor: fireTargetActor } : undefined), controlled: [] } },
+      ui: { notifications: { warn, info } },
+      foundry: { applications: { api: { DialogV2: { confirm: confirmMock } } } },
+    });
+    const renderHook = hooksMap.get("renderChatMessageHTML");
+    expect(renderHook).toBeDefined();
+    renderHook!(
+      {
+        id: "msg-fire",
+        flags: {
+          "pf1-next": {
+            type: "strike-attack",
+            gmPrivacyMode: false,
+            targetTokenId: "tok-tief",
+            rawDamageInstancesByAttack: {
+              "0": [{ label: "Fire Blade", damageType: "fire", amount: 20, traits: [] }],
+              clustered: [{ label: "Clustered Fire", damageType: "fire", amount: 25, traits: [] }],
+            },
+          },
+        },
+      },
+      htmlContainer,
+    );
+
+    // Click ½ on same target -> sends raw 20 fire with ratio 0.5 (ActorPF halves to 10 BEFORE ER 10 -> 0 damage mitigated, NOT 5!)
+    info.mockClear();
+    warn.mockClear();
+    clickListener!({ target: halfBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await flushAsync();
+    expect(fireTargetActor.applyDamage).toHaveBeenCalledTimes(1);
+    const passedOpts = fireTargetActor.applyDamage.mock.calls[0]?.[1] as Record<string, unknown>;
+    expect(passedOpts.ratio).toBe(0.5);
+    expect((passedOpts.damageInstances as Array<{ amount: number }>)?.[0]?.amount).toBe(20);
+    expect(info).toHaveBeenCalledWith(expect.stringContaining("0 damage applied to Tiefling (mitigated by defenses)"));
+    expect(halfBtn.dataset.pf1Applied).toBe("true");
+    expect(halfBtn.textContent).toBe("½ ✓");
+
+    // Click Clustered Shots Apply on a retargeted/different target -> pulls rawDamageInstancesByAttack.clustered (25 fire - ER 10 = 15 HP), marks Applied ✓
+    const clusteredHtmlContainer = {
+      addEventListener: (_type: string, fn: (ev: unknown) => void) => {
+        clickListener = fn;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+    renderHook!(
+      {
+        id: "msg-clustered",
+        flags: {
+          "pf1-next": {
+            type: "strike-attack",
+            gmPrivacyMode: false,
+            targetTokenId: "tok-other",
+            rawDamageInstancesByAttack: {
+              clustered: [{ label: "Clustered Fire", damageType: "fire", amount: 25, traits: [] }],
+            },
+          },
+        },
+      },
+      clusteredHtmlContainer,
+    );
+    fireTargetActor.applyDamage.mockClear();
+    info.mockClear();
+    clickListener!({ target: fullBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await flushAsync();
+    expect(fireTargetActor.system.attributes.hp.value).toBe(15);
+    expect(fullBtn.dataset.pf1Applied).toBe("true");
+    expect(fullBtn.textContent).toBe("Applied ✓");
+    expect(info).toHaveBeenCalledWith(expect.stringContaining("Applied 15 damage (25 raw)"));
+
+    // Clicking Applied button a second time triggers DialogV2.confirm -> declining skips duplicate damage!
+    fireTargetActor.applyDamage.mockClear();
+    confirmMock.mockResolvedValueOnce(false);
+    clickListener!({ target: fullBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await flushAsync();
+    expect(confirmMock).toHaveBeenCalledTimes(1);
+    expect(fireTargetActor.applyDamage).not.toHaveBeenCalled();
+
+    // 4. Player owning their own PC target keeps Apply button even under gmPrivacyMode: true!
+    const pcHitRes = resolveAction({
+      actionName: "Claw",
+      attackerName: "Ghoul",
+      attackKind: "melee",
+      baseAttackBonus: 8,
+      damageInstances: [{ fixedAmount: 10, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-seelah", name: "Seelah", ac: 15, touchAc: 11, flatFootedAc: 14, cmd: 16, flatFootedCmd: 15 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([15]),
+    });
+    const pcCardCtx = buildAttackChatCardContext(pcHitRes, { isGM: false, targetOwnedByViewer: true });
+    expect(pcCardCtx.showDefenseDetails).toBe(false);
+    expect(pcCardCtx.attacks[0]?.canApply).toBe(true);
   });
 });

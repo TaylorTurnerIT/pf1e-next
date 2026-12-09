@@ -6,6 +6,7 @@
  * + enhancement bypass +1/+3/+4/+5), and RE-019 (Hardness applying to untyped damage).
  */
 
+import { normalizeDamageTrait } from "../../engine/resistance-dr";
 import {
   SpecificityTier,
   type ResistanceDRRule,
@@ -207,7 +208,7 @@ export function evaluateResistanceDR(
       case "energy-resistance": {
         if (val <= 0 || !rule.energyTypes) break;
         for (const energy of rule.energyTypes) {
-          const key = energy.toLowerCase();
+          const key = normalizeDamageTrait(energy);
           const current = energyResistance.get(key) ?? 0;
           energyResistance.set(key, stackingMode === "add-explicit" ? current + val : Math.max(current, val));
         }
@@ -219,7 +220,7 @@ export function evaluateResistanceDR(
       }
       case "immunity": {
         if (rule.energyTypes) {
-          for (const e of rule.energyTypes) damageImmunities.add(e.toLowerCase());
+          for (const e of rule.energyTypes) damageImmunities.add(normalizeDamageTrait(e));
         }
         if (rule.conditionOrTraitImmunities) {
           for (const c of rule.conditionOrTraitImmunities) conditionImmunities.add(c.toLowerCase());
@@ -228,7 +229,7 @@ export function evaluateResistanceDR(
       }
       case "vulnerability": {
         if (rule.energyTypes) {
-          for (const e of rule.energyTypes) vulnerabilities.add(e.toLowerCase());
+          for (const e of rule.energyTypes) vulnerabilities.add(normalizeDamageTrait(e));
         }
         break;
       }
@@ -327,10 +328,18 @@ export function resolveIncomingDamage(
   const breakdowns: ResolvedDamageInstanceBreakdown[] = [];
   let totalDamage = 0;
 
+  const normalizedImmunities = new Set<string>(Array.from(defenses.damageImmunities, normalizeDamageTrait));
+  const normalizedVulnerabilities = new Set<string>(Array.from(defenses.vulnerabilities, normalizeDamageTrait));
+  const normalizedEnergyRes = new Map<string, number>();
+  for (const [rawKey, val] of defenses.energyResistance.entries()) {
+    const key = normalizeDamageTrait(rawKey);
+    normalizedEnergyRes.set(key, Math.max(normalizedEnergyRes.get(key) ?? 0, val));
+  }
+
   for (let i = 0; i < incoming.length; i += 1) {
     const inst = incoming[i]!;
     const rawAmount = Math.max(0, Math.floor(inst.amount));
-    const dmgType = inst.damageType.toLowerCase();
+    const dmgType = normalizeDamageTrait(inst.damageType);
 
     if (rawAmount === 0) {
       breakdowns.push({
@@ -347,7 +356,7 @@ export function resolveIncomingDamage(
     }
 
     // 1. Immunity
-    if (defenses.damageImmunities.has(dmgType)) {
+    if (normalizedImmunities.has(dmgType)) {
       breakdowns.push({
         rawAmount,
         finalAmount: 0,
@@ -365,7 +374,7 @@ export function resolveIncomingDamage(
 
     // 2. Vulnerability (+50% per PF1e RAW, RE-001)
     let vulnerabilityBonus = 0;
-    if (defenses.vulnerabilities.has(dmgType)) {
+    if (normalizedVulnerabilities.has(dmgType)) {
       vulnerabilityBonus = Math.floor(current * 0.5);
       current += vulnerabilityBonus;
     }
@@ -390,7 +399,7 @@ export function resolveIncomingDamage(
     // 4. Energy Resistance (non-physical energy damage)
     let energyResistAbsorbed = 0;
     if (!isPhysical) {
-      const resist = defenses.energyResistance.get(dmgType) ?? 0;
+      const resist = normalizedEnergyRes.get(dmgType) ?? 0;
       if (resist > 0) {
         energyResistAbsorbed = Math.min(current, resist);
         current -= energyResistAbsorbed;

@@ -1574,12 +1574,14 @@ export function buildAttackChatCardContext(
   result: FullAttackResolutionResult,
   options: {
     readonly isGM?: boolean;
+    readonly targetOwnedByViewer?: boolean;
     readonly targetTokenUuid?: string | null;
     readonly tacticalBanner?: { readonly severity: "ok" | "warning" | "info"; readonly message: string } | null;
     readonly tacticalTags?: readonly string[];
   } = {},
 ): AttackNextCardContext {
   const isGM = Boolean(options.isGM);
+  const targetOwnedByViewer = Boolean(options.targetOwnedByViewer);
   const showDefenseDetails = isGM || !result.gmPrivacyMode;
 
   const attackRollLines: string[] = [];
@@ -1773,7 +1775,7 @@ export function buildAttackChatCardContext(
         : null;
 
     const hasDamage = damageHeadline !== null && (displayedFinal > 0 || displayedRaw > 0);
-    const canApply = hasDamage && displayedFinal > 0 && (isGM || !result.gmPrivacyMode);
+    const canApply = hasDamage && displayedFinal > 0 && (isGM || !result.gmPrivacyMode || targetOwnedByViewer);
 
     return {
       index: atk.index,
@@ -1808,7 +1810,7 @@ export function buildAttackChatCardContext(
       finalDamage: view.displayedDamage,
       rawDamage: view.rawRolledDamage,
       halfDamage: Math.floor(view.displayedDamage * 0.5),
-      canApply: view.displayedDamage > 0 && (isGM || !result.gmPrivacyMode),
+      canApply: view.displayedDamage > 0 && (isGM || !result.gmPrivacyMode || targetOwnedByViewer),
       hitCount: result.hitCount,
       arrowCount,
       qualitativeNotes: view.qualitativeNotes,
@@ -1835,9 +1837,10 @@ export function buildAttackChatCardContext(
     shadowedLines.length > 0;
 
   const rawTacticalTags = options.tacticalTags ?? [];
+  // Strip target-defense tags (Cover / Concealment) for players without stripping attacker's own "Charge +2 (−2 AC manual)"
   const tacticalTags = showDefenseDetails
     ? [...rawTacticalTags]
-    : rawTacticalTags.filter((tag) => !/\b(?:Concealment|Cover|AC)\b/i.test(tag));
+    : rawTacticalTags.filter((tag) => !/\b(?:Concealment|Cover)\b/i.test(tag));
   const tacticalBanner = options.tacticalBanner ?? null;
 
   return {

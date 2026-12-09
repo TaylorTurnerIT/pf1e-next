@@ -44,7 +44,11 @@
         data-field="manualRangeOverride"
         aria-pressed="{{#if formState.manualRangeOverride}}true{{else}}false{{/if}}"
       >
-        {{#if formState.manualRangeOverride}}Manual Range Override ON (resolve vs target){{else}}Override Range Check (resolve vs target anyway){{/if}}
+        {{#if tactical.noMeleeEnemyInReach}}
+          {{#if formState.manualRangeOverride}}Manual Range Override ON (roll untargeted anyway){{else}}Override Reach Block (roll untargeted anyway){{/if}}
+        {{else}}
+          {{#if formState.manualRangeOverride}}Manual Range Override ON (resolve vs target){{else}}Override Range Check (resolve vs target anyway){{/if}}
+        {{/if}}
       </button>
     </div>
   {{/if}}
@@ -220,13 +224,11 @@
         <span class="pf1alt-atk-preview-dmg">{{preview.damagePreviewSummary}}</span>
       {{/if}}
     </div>
-    {{#if preview.modifierTags.length}}
-      <div class="pf1alt-atk-tags">
-        {{#each preview.modifierTags}}
-          <span class="pf1alt-atk-tag">{{this}}</span>
-        {{/each}}
-      </div>
-    {{/if}}
+    <div class="pf1alt-atk-tags"{{#unless preview.modifierTags.length}} hidden{{/unless}}>
+      {{#each preview.modifierTags}}
+        <span class="pf1alt-atk-tag">{{this}}</span>
+      {{/each}}
+    </div>
   </section>
 
   {{!-- Footer Buttons --}}

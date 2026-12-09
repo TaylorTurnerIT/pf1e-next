@@ -17,6 +17,8 @@ function sanitizeWindowKey(actor) {
 
 export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #initialSnapshot;
+  #conflictRemoteText = null;
+  #draftText = null;
 
   constructor(actor, options = {}) {
     const fieldSlug = String(options.fieldPath ?? "notes").replaceAll(/[^a-z0-9]+/gi, "-");
@@ -36,8 +38,11 @@ export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
       resizable: true,
     },
     position: {
-      width: 420,
-      height: 360,
+      width: 440,
+      height: 380,
+    },
+    actions: {
+      loadRemoteNote: AltNoteEditorPF.#onLoadRemoteNote,
     },
     form: {
       handler: AltNoteEditorPF.#onSubmit,
@@ -54,11 +59,25 @@ export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext() {
     const liveVal = String(foundry.utils.getProperty(this.actor, this.fieldPath) ?? "");
+    const hasConflict = this.#conflictRemoteText !== null;
     return {
-      noteData: liveVal,
+      noteData: hasConflict ? (this.#draftText ?? liveVal) : liveVal,
       isOwner: this.actor?.isOwner !== false,
+      hasConflict,
+      conflictRemoteText: this.#conflictRemoteText,
+      saveButtonLabel: hasConflict ? "Overwrite & Save" : null,
       altSheet: { theme: ALT_SHEET_DEFAULT_THEME },
     };
+  }
+
+  static #onLoadRemoteNote() {
+    const liveVal = String(foundry.utils.getProperty(this.actor, this.fieldPath) ?? "");
+    this.#initialSnapshot = liveVal;
+    this.#conflictRemoteText = null;
+    this.#draftText = null;
+    this.noteData = liveVal;
+    ui.notifications?.info?.("Loaded the latest saved note text.");
+    this.render({ force: false });
   }
 
   static async #onSubmit(_event, _form, formData) {
@@ -75,15 +94,20 @@ export class AltNoteEditorPF extends HandlebarsApplicationMixin(ApplicationV2) {
       return;
     }
     if (liveVal !== this.#initialSnapshot && value !== liveVal) {
-      // Both remote and local copies changed — warn cleanly and require a second Save to overwrite!
+      // Both remote and local copies changed — display remote text inside the dialog so user can compare!
       this.#initialSnapshot = liveVal;
+      this.#conflictRemoteText = liveVal;
+      this.#draftText = value;
       ui.notifications?.warn?.(
-        "Another user updated this note while you were editing. Review your text and click Save again to overwrite.",
+        "Another user updated this note while you were editing. Compare the remote text shown above, then click Load Remote Text or Overwrite & Save.",
       );
+      this.render({ force: false });
       return;
     }
     await this.actor.update({ [this.fieldPath]: value });
     this.#initialSnapshot = value;
+    this.#conflictRemoteText = null;
+    this.#draftText = null;
     await this.close();
   }
 }

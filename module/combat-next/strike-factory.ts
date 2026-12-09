@@ -617,17 +617,19 @@ function normalizeMaterialList(
 ): string[] {
   if (!material) return [];
   if (typeof material === "string") {
-    return material.trim() ? [material.trim()] : [];
+    const t = material.trim();
+    return t ? [normalizeDamageTrait(t)] : [];
   }
   const out: string[] = [];
   if (typeof material.normal === "string" && material.normal.trim()) {
-    out.push(material.normal.trim());
+    out.push(normalizeDamageTrait(material.normal.trim()));
   } else if (material.normal && typeof material.normal === "object" && typeof material.normal.value === "string") {
-    if (material.normal.value.trim()) out.push(material.normal.value.trim());
+    if (material.normal.value.trim()) out.push(normalizeDamageTrait(material.normal.value.trim()));
   }
-  if (Array.isArray(material.addon)) {
-    for (const addon of material.addon) {
-      if (typeof addon === "string" && addon.trim()) out.push(addon.trim());
+  const rawAddon = (material as { addon?: Iterable<unknown> }).addon;
+  if (rawAddon instanceof Set || Array.isArray(rawAddon)) {
+    for (const addon of rawAddon) {
+      if (typeof addon === "string" && addon.trim()) out.push(normalizeDamageTrait(addon.trim()));
     }
   }
   return out;
@@ -726,7 +728,13 @@ function normalizeStrikeItem(item: StrikeItemInput): NormalizedStrikeItem {
   const enh = typeof rawEnh === "number" && Number.isFinite(rawEnh) ? Math.max(0, Math.floor(rawEnh)) : 0;
   const masterwork = Boolean(item.masterwork ?? sys?.masterwork ?? enh > 0);
   const broken = Boolean(item.broken ?? sys?.broken ?? sys?.isBroken ?? false);
-  const proficient = item.proficient ?? sys?.proficient ?? true;
+  const sysProf = sys as { isProficient?: boolean; proficient?: boolean } | undefined;
+  const proficient =
+    typeof item.proficient === "boolean"
+      ? item.proficient
+      : (typeof sysProf?.isProficient === "boolean"
+          ? sysProf.isProficient
+          : (typeof sysProf?.proficient === "boolean" ? sysProf.proficient : true));
 
   const equipped = item.type === "weapon"
     ? (item.equipped ?? sys?.equipped ?? false)

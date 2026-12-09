@@ -33,12 +33,12 @@
           <div data-tooltip-extended="vigor">
             <h4 class="attribute-name box-title">{{localize "PF1.Health.Vigor"}}</h4>
             <div class="attribute-value multiple">
-              <input name="system.attributes.vigor.value" type="text" value="{{system.attributes.vigor.value}}" data-dtype="Number" placeholder="0" />
+              <input name="system.attributes.vigor.value" type="text" value="{{system.attributes.vigor.value}}" data-dtype="Number" placeholder="0" {{disabled (not @root.editable)}} />
               <span class="sep"> / </span>
               <div class="attribute">{{system.attributes.vigor.max}}</div>
             </div>
             <footer class="attribute-footer">
-              <input name="system.attributes.vigor.temp" type="text" class="temphp" placeholder="{{localize "PF1.Health.Temp.Short"}}" value="{{#if system.attributes.vigor.temp}}{{system.attributes.vigor.temp}}{{/if}}" data-dtype="Number" />
+              <input name="system.attributes.vigor.temp" type="text" class="temphp" placeholder="{{localize "PF1.Health.Temp.Short"}}" value="{{#if system.attributes.vigor.temp}}{{system.attributes.vigor.temp}}{{/if}}" data-dtype="Number" {{disabled (not @root.editable)}} />
             </footer>
           </div>
         </li>
@@ -46,7 +46,7 @@
           <div data-tooltip-extended="wounds">
             <h4 class="attribute-name box-title">{{localize "PF1.Health.Wounds"}}</h4>
             <div class="attribute-value multiple">
-              <input name="system.attributes.wounds.value" type="text" value="{{system.attributes.wounds.value}}" data-dtype="Number" placeholder="0" />
+              <input name="system.attributes.wounds.value" type="text" value="{{system.attributes.wounds.value}}" data-dtype="Number" placeholder="0" {{disabled (not @root.editable)}} />
               <span class="sep"> / </span>
               <div class="attribute">{{system.attributes.wounds.max}}</div>
             </div>

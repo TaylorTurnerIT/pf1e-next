@@ -2129,6 +2129,7 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {Promise<pf1.documents.ActorPF | false>} - Updated actor or false.
    */
   async applyDamage(value = 0, options = {}) {
+    const callerOptions = options && typeof options === "object" ? options : null;
     options = { ...options, value };
 
     // Apply defaults
@@ -2165,6 +2166,10 @@ export class ActorPF extends foundry.documents.Actor {
       const breakdown = this.resolveDamageDefenses(scaledInstances);
       options.defenseBreakdown = breakdown;
       options._defensesResolved = true;
+      if (callerOptions) {
+        callerOptions.defenseBreakdown = breakdown;
+        callerOptions._defensesResolved = true;
+      }
       options.value = breakdown.totalDamage;
       value = breakdown.totalDamage;
       ratioAppliedBeforeDefenses = true;

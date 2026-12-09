@@ -166,9 +166,9 @@
               class="pf1-next-btn{{#if active}} pf1-next-btn--active{{/if}}"
               data-action="applyMetamagicRod"
               data-rod-id="{{id}}"
-              {{#unless canApply}}disabled{{/unless}}
+              {{#if active}}disabled{{else}}{{#unless canApply}}disabled{{/unless}}{{/if}}
             >
-              {{#if active}}Use Again{{else}}Apply Rod{{/if}}
+              {{#if active}}Applied{{else}}Apply Rod{{/if}}
             </button>
           </div>
         </li>
@@ -230,13 +230,23 @@
       Clear
     </button>
     {{/if}}
+    {{#if showCastNowButton}}
+    <button
+      type="button"
+      class="pf1-next-btn"
+      data-action="castMetamagicNow"
+      {{#unless canCastNow}}disabled{{/unless}}
+    >
+      Cast Now (Base Slot, Track {{effectiveSlotLabel}})
+    </button>
+    {{/if}}
     <button
       type="button"
       class="pf1-next-btn pf1-next-btn--primary"
       data-action="confirmMetamagic"
-      {{#unless legal}}disabled{{/unless}}
+      {{#unless legal}}disabled{{else}}{{#if readOnly}}disabled{{/if}}{{/unless}}
     >
-      {{#if isSpontaneous}}Cast{{else}}Prepare{{/if}} ({{effectiveSlotLabel}} Slot)
+      {{#if isSpontaneous}}Cast (Base Slot, Track {{effectiveSlotLabel}}){{else}}Save Prepared Plan ({{effectiveSlotLabel}} Slot){{/if}}
     </button>
   </footer>
   {{else}}

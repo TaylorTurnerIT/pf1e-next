@@ -9,6 +9,11 @@ export const DAMAGE_CARD_TEMPLATE: string;
 export const ACTIVE_STANCES_FLAG_KEY: string;
 export const STANCE_SUBOPTIONS_FLAG_KEY: string;
 export const STRIKE_GRIP_FLAG_KEY: string;
+export const LOADED_AMMO_FLAG_KEY: string;
+
+export function resolveFoundryMessageMode(): { mode: string | null; isBlind: boolean };
+export function hasTrackedMagazine(weaponItem: unknown): boolean;
+export function getTrackedLoadedAmmo(weaponItem: unknown): number;
 
 export function toggleStanceWithExclusivity(
   activeStances: Iterable<string> | null | undefined,
@@ -20,7 +25,7 @@ export function resolveWeaponDamageFormula(rawFormula: unknown, actorSize?: stri
 export function findActorCompatibleAmmo(
   actor: unknown,
   weaponItem: unknown,
-): { ammoType: string; stacks: Array<Record<string, unknown>>; totalStock: number };
+): { ammoType: string; stacks: Array<Record<string, unknown>>; totalStock: number; hasAbundant: boolean };
 export function actorHasFeatOrFeature(actor: unknown, pattern: RegExp): boolean;
 export function extractStrikeItemInput(
   item: Record<string, unknown>,
@@ -96,6 +101,9 @@ export function buildTargetCombatProfile(
 export interface LiveTacticalSituation {
   hasAttackerToken: boolean;
   hasTargetToken: boolean;
+  autoTargeted?: boolean;
+  autoTargetTiedCount?: number;
+  noMeleeEnemyInReach?: boolean;
   attackerToken: unknown;
   targetToken: unknown;
   targetName: string | null;

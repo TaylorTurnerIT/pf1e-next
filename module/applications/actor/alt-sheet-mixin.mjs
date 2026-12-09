@@ -31,6 +31,7 @@ import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
 import {
   ACTIVE_STANCES_FLAG_KEY,
+  LOADED_AMMO_FLAG_KEY,
   STANCE_SUBOPTIONS_FLAG_KEY,
   STRIKE_GRIP_FLAG_KEY,
   buildDefaultAttackFormState,
@@ -39,6 +40,8 @@ import {
   executeStrikeAttackRoll,
   executeStrikeDamageRoll,
   findActorCompatibleAmmo,
+  getTrackedLoadedAmmo,
+  hasTrackedMagazine,
   toggleStanceWithExclusivity,
 } from "./alt-tactical-bridge.mjs";
 import {
@@ -94,6 +97,7 @@ export const AltSheetMixin = (BaseClass) =>
     #gripOverrides = {};
     #expandedClassFeatures = new Set();
     #renderAbort = null;
+    #rolling = false;
 
     static DEFAULT_OPTIONS = {
       classes: ["pf1alt", ALT_SHEET_DEFAULT_THEME],
@@ -609,6 +613,10 @@ export const AltSheetMixin = (BaseClass) =>
     }
 
     static async #onRollMasterSkill(event, target) {
+      if (this.actor?.isOwner === false) {
+        ui.notifications?.warn?.("Only the GM or owner can roll skills for this actor.");
+        return;
+      }
       const skillId = target.dataset.skill;
       if (!skillId || typeof this.actor.rollSkill !== "function") return;
 
@@ -669,25 +677,36 @@ export const AltSheetMixin = (BaseClass) =>
       }
 
       if (event?.shiftKey) {
-        const tactical = evaluateLiveTacticalSituation({
-          actor: this.actor,
-          strike,
-          activeStances: this.#activeStances,
-        });
-        const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
-        const gmPrivacyMode = gmSetting !== "always";
-        const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
-        await executeStrikeAttackRoll({
-          actor: this.actor,
-          strike,
-          mode: "single",
-          attackIndex,
-          tactical,
-          formState,
-          activeStances: this.#activeStances,
-          isGM: Boolean(game?.user?.isGM),
-          gmPrivacyMode,
-        });
+        if (this.#rolling) return;
+        this.#rolling = true;
+        try {
+          const tactical = evaluateLiveTacticalSituation({
+            actor: this.actor,
+            strike,
+            activeStances: this.#activeStances,
+          });
+          const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+          const gmPrivacyMode = gmSetting !== "always";
+          const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
+          await executeStrikeAttackRoll({
+            actor: this.actor,
+            strike,
+            mode: "single",
+            attackIndex,
+            tactical,
+            formState,
+            activeStances: this.#activeStances,
+            isGM: Boolean(game?.user?.isGM),
+            gmPrivacyMode,
+          });
+        }
+        catch (err) {
+          console.error("pf1-next | Shift+Click strike roll failed:", err);
+          ui.notifications?.warn?.(`Attack roll failed: ${err?.message ?? "unexpected error"}`);
+        }
+        finally {
+          this.#rolling = false;
+        }
         return;
       }
 
@@ -723,25 +742,36 @@ export const AltSheetMixin = (BaseClass) =>
       }
 
       if (event?.shiftKey) {
-        const tactical = evaluateLiveTacticalSituation({
-          actor: this.actor,
-          strike,
-          activeStances: this.#activeStances,
-        });
-        const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
-        const gmPrivacyMode = gmSetting !== "always";
-        const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
-        await executeStrikeAttackRoll({
-          actor: this.actor,
-          strike,
-          mode: "full",
-          attackIndex: 0,
-          tactical,
-          formState,
-          activeStances: this.#activeStances,
-          isGM: Boolean(game?.user?.isGM),
-          gmPrivacyMode,
-        });
+        if (this.#rolling) return;
+        this.#rolling = true;
+        try {
+          const tactical = evaluateLiveTacticalSituation({
+            actor: this.actor,
+            strike,
+            activeStances: this.#activeStances,
+          });
+          const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+          const gmPrivacyMode = gmSetting !== "always";
+          const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
+          await executeStrikeAttackRoll({
+            actor: this.actor,
+            strike,
+            mode: "full",
+            attackIndex: 0,
+            tactical,
+            formState,
+            activeStances: this.#activeStances,
+            isGM: Boolean(game?.user?.isGM),
+            gmPrivacyMode,
+          });
+        }
+        catch (err) {
+          console.error("pf1-next | Shift+Click full attack failed:", err);
+          ui.notifications?.warn?.(`Full attack failed: ${err?.message ?? "unexpected error"}`);
+        }
+        finally {
+          this.#rolling = false;
+        }
         return;
       }
 
@@ -776,12 +806,23 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
 
-      const tactical = evaluateLiveTacticalSituation({
-        actor: this.actor,
-        strike,
-        activeStances: this.#activeStances,
-      });
-      await executeStrikeDamageRoll({ actor: this.actor, strike, tactical });
+      if (this.#rolling) return;
+      this.#rolling = true;
+      try {
+        const tactical = evaluateLiveTacticalSituation({
+          actor: this.actor,
+          strike,
+          activeStances: this.#activeStances,
+        });
+        await executeStrikeDamageRoll({ actor: this.actor, strike, tactical });
+      }
+      catch (err) {
+        console.error("pf1-next | Strike damage roll failed:", err);
+        ui.notifications?.warn?.(`Damage roll failed: ${err?.message ?? "unexpected error"}`);
+      }
+      finally {
+        this.#rolling = false;
+      }
     }
 
     static async #onRollManeuver(event, target) {
@@ -804,25 +845,36 @@ export const AltSheetMixin = (BaseClass) =>
       }
 
       if (event?.shiftKey) {
-        const tactical = evaluateLiveTacticalSituation({
-          actor: this.actor,
-          strike,
-          activeStances: this.#activeStances,
-        });
-        const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
-        const gmPrivacyMode = gmSetting !== "always";
-        const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
-        await executeStrikeAttackRoll({
-          actor: this.actor,
-          strike,
-          mode: "maneuver",
-          attackIndex: 0,
-          tactical,
-          formState,
-          activeStances: this.#activeStances,
-          isGM: Boolean(game?.user?.isGM),
-          gmPrivacyMode,
-        });
+        if (this.#rolling) return;
+        this.#rolling = true;
+        try {
+          const tactical = evaluateLiveTacticalSituation({
+            actor: this.actor,
+            strike,
+            activeStances: this.#activeStances,
+          });
+          const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+          const gmPrivacyMode = gmSetting !== "always";
+          const formState = buildDefaultAttackFormState(tactical, strike, this.actor, this.#activeStances);
+          await executeStrikeAttackRoll({
+            actor: this.actor,
+            strike,
+            mode: "maneuver",
+            attackIndex: 0,
+            tactical,
+            formState,
+            activeStances: this.#activeStances,
+            isGM: Boolean(game?.user?.isGM),
+            gmPrivacyMode,
+          });
+        }
+        catch (err) {
+          console.error("pf1-next | Shift+Click combat maneuver failed:", err);
+          ui.notifications?.warn?.(`Combat maneuver failed: ${err?.message ?? "unexpected error"}`);
+        }
+        finally {
+          this.#rolling = false;
+        }
         return;
       }
 
@@ -920,35 +972,65 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
 
-      const { stacks: matchingAmmo, totalStock } = findActorCompatibleAmmo(this.actor, item);
+      const { stacks: matchingAmmo, totalStock, hasAbundant } = findActorCompatibleAmmo(this.actor, item);
 
-      if (totalStock <= 0) {
+      if (totalStock <= 0 && !hasAbundant) {
         ui.notifications?.warn?.(`${item.name}: no compatible ammunition remaining in inventory.`);
         return;
       }
 
-      const cap = Number(item.system?.ammo?.capacity ?? 0);
-      const cur = Number(item.system?.ammo?.quantity ?? 0);
-      if (cap > 0 && cur < cap) {
-        const needed = cap - cur;
-        const draw = Math.min(needed, totalStock);
-        let remainingDraw = draw;
-        const updates = [];
-        for (const stack of matchingAmmo) {
-          if (remainingDraw <= 0) break;
-          const qty = Number(stack.system?.quantity ?? 0);
-          const take = Math.min(qty, remainingDraw);
-          updates.push({ _id: stack.id, "system.quantity": qty - take });
-          remainingDraw -= take;
+      // Only reload tracked magazines (`flags["pf1-next"].loadedAmmo` or legacy numeric `system.ammo.quantity`).
+      // Live PF1 capacity weapons without a tracked magazine consume directly from inventory stacks so bolts are never destroyed!
+      if (hasTrackedMagazine(item)) {
+        const cap = Number(item.system?.ammo?.capacity ?? 0);
+        const cur = getTrackedLoadedAmmo(item);
+        if (cap > 0 && cur < cap) {
+          const needed = cap - cur;
+          const draw = hasAbundant ? needed : Math.min(needed, totalStock);
+          if (!hasAbundant) {
+            let remainingDraw = draw;
+            const updates = [];
+            for (const stack of matchingAmmo) {
+              if (remainingDraw <= 0) break;
+              if (stack.system?.abundant) continue;
+              const qty = Number(stack.system?.quantity ?? 0);
+              const take = Math.min(qty, remainingDraw);
+              if (take > 0) {
+                updates.push({ _id: stack.id, "system.quantity": qty - take });
+                remainingDraw -= take;
+              }
+            }
+            if (updates.length > 0) {
+              await this.actor.updateEmbeddedDocuments("Item", updates);
+            }
+          }
+          const nextLoaded = cur + draw;
+          const patch = {};
+          if (typeof item.system?.ammo?.quantity === "number") {
+            patch["system.ammo.quantity"] = nextLoaded;
+          }
+          if (typeof item.setFlag === "function") {
+            await item.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
+          }
+          else {
+            patch[`flags.pf1-next.${LOADED_AMMO_FLAG_KEY}`] = nextLoaded;
+          }
+          if (Object.keys(patch).length > 0 && typeof item.update === "function") {
+            await item.update(patch);
+          }
+          const leftNote = hasAbundant ? "abundant supply" : `${totalStock - draw} left in inventory`;
+          ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${nextLoaded}/${cap}; ${leftNote}).`);
+          return;
         }
-        if (updates.length > 0) {
-          await this.actor.updateEmbeddedDocuments("Item", updates);
-        }
-        await item.update({ "system.ammo.quantity": cur + draw });
-        ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${cur + draw}/${cap}; ${totalStock - draw} left in inventory).`);
+        ui.notifications?.info?.(`${item.name}: already loaded (${cur}/${cap}).`);
+        return;
+      }
+
+      if (hasAbundant) {
+        ui.notifications?.info?.(`${item.name}: abundant ammunition active (unlimited shots).`);
       }
       else {
-        ui.notifications?.info?.(`${item.name}: ${totalStock} compatible ammunition in inventory.`);
+        ui.notifications?.info?.(`${item.name}: ${totalStock} compatible ammunition in inventory (consumed directly on attack).`);
       }
     }
 
