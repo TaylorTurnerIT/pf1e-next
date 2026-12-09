@@ -242,7 +242,7 @@
       data-action="castMetamagicNow"
       {{#unless canCastNow}}disabled{{/unless}}
     >
-      Cast Now ({{effectiveSlotLabel}} Slot)
+      {{#if castNowButtonLabel}}{{castNowButtonLabel}}{{else}}Cast Now ({{effectiveSlotLabel}} Slot){{/if}}
     </button>
     {{/if}}
     <button
@@ -251,7 +251,7 @@
       data-action="confirmMetamagic"
       {{#unless canConfirm}}disabled{{/unless}}
     >
-      {{#if isSpontaneous}}Cast ({{effectiveSlotLabel}} Slot){{else}}Save Prepared Plan ({{effectiveSlotLabel}} Slot){{/if}}
+      {{#if confirmButtonLabel}}{{confirmButtonLabel}}{{else}}{{#if isSpontaneous}}Cast ({{effectiveSlotLabel}} Slot){{else}}Save Prepared Plan ({{effectiveSlotLabel}} Slot){{/if}}{{/if}}
     </button>
   </footer>
   {{else}}

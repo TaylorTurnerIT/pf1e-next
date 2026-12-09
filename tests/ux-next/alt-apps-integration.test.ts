@@ -2608,4 +2608,126 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       console.error = origErr;
     }
   });
+
+  it("re-enables Runestone Recall when a slot opens after drawer open, blocks saving a removed rod, and renders At-Will & 0-cost Spell Points labels honestly", async () => {
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const warnSpy = vi.fn();
+    const infoSpy = vi.fn();
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
+
+    try {
+      // 1. Spontaneous Runestone Recall opens at 2/2 (full), then external cast drops slots to 1/2 -> Recall unlocks!
+      const profileUpdate = vi.fn(async () => undefined);
+      const runeUpdate = vi.fn(async () => undefined);
+      const profileDoc: any = {
+        id: "prof-sync",
+        type: "spellcasting",
+        system: {
+          tag: "sorcerer",
+          spontaneous: true,
+          ability: "cha",
+          levels: { "3": { value: 2, max: 2 } },
+        },
+        update: profileUpdate,
+      };
+      const runestoneDoc: any = {
+        id: "rune-sync",
+        name: "Runestone of Power (3rd)",
+        type: "equipment",
+        system: { uses: { value: 1, max: 1 } },
+        update: runeUpdate,
+      };
+      const spSpell: any = {
+        id: "sp-sync",
+        name: "Fireball",
+        type: "spell",
+        system: { level: 3, profile: "sorcerer" },
+        getFlag: () => undefined,
+      };
+      const spItems: any[] = [profileDoc, runestoneDoc, spSpell];
+      const sorc: any = {
+        id: "act-sync",
+        isOwner: true,
+        system: { abilities: { cha: { total: 18 } } },
+        items: Object.assign(spItems, { get: (id: string) => spItems.find((x) => x.id === id) }),
+      };
+
+      const app: any = new AltMetamagicAppPF(sorc, spSpell);
+      app.render = vi.fn();
+      const ctxFull = await app._prepareContext();
+      expect(ctxFull.recallItems[0]?.canRecall).toBe(false);
+
+      // External cast expends one 3rd-level slot (2/2 -> 1/2) while drawer stays open
+      profileDoc.system.levels = { "3": { value: 1, max: 2 } };
+      const ctxExpended = await app._prepareContext();
+      expect(ctxExpended.recallItems[0]?.canRecall).toBe(true);
+
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(app, {}, { dataset: { itemId: "rune-sync" }, disabled: false });
+      expect(runeUpdate).toHaveBeenCalledWith({ "system.uses.value": 0 });
+      expect(profileUpdate).toHaveBeenCalledWith({ "system.levels.3.value": 2 });
+
+      // 2. Removed rod blocks Save Prepared Plan too (not only Cast Now)
+      const rod: any = { id: "rod-rem-save", name: "Lesser Empower Metamagic Rod", type: "equipment", system: { uses: { value: 3, max: 3 } } };
+      const wizSpell: any = {
+        id: "sp-rem-save",
+        name: "Fireball",
+        type: "spell",
+        system: { level: 3, preparation: { value: 1, max: 1 } },
+        getFlag: () => undefined,
+        setFlag: vi.fn(async () => undefined),
+        use: vi.fn(async () => ({})),
+      };
+      const wizItems: any[] = [rod, wizSpell];
+      const wiz: any = {
+        id: "act-rem-save",
+        isOwner: true,
+        system: { abilities: { int: { total: 18 } } },
+        items: Object.assign(wizItems, { get: (id: string) => wizItems.find((x) => x.id === id) }),
+      };
+      const wizApp: any = new AltMetamagicAppPF(wiz, wizSpell);
+      wizApp.render = vi.fn();
+      wizApp.close = vi.fn(async () => undefined);
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.applyMetamagicRod.call(wizApp, {}, { dataset: { rodId: "rod-rem-save" } });
+      wizItems.splice(0, 1); // Rod removed after drawer open
+      const ctxRemoved = await wizApp._prepareContext();
+      expect(ctxRemoved.canConfirm).toBe(false);
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(wizApp);
+      expect(wizSpell.setFlag).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("no longer in inventory"));
+
+      // 3. At-Will and zero-cost Spell Points render honest labels & toast copy
+      const spZeroProfile: any = {
+        id: "prof-sp0",
+        type: "spellcasting",
+        system: { tag: "primary", spontaneous: true, ability: "cha", spellPoints: { enabled: true }, levels: { "5": { value: 0, max: 1 } } },
+      };
+      const spZeroSpell: any = {
+        id: "sp-zero",
+        name: "Fireball",
+        type: "spell",
+        system: { level: 3, profile: "primary", spellPoints: { cost: "0" } },
+        getFlag: () => undefined,
+        setFlag: vi.fn(async () => undefined),
+        use: vi.fn(async () => ({ shared: { totalChargeCost: 0 } })),
+      };
+      const empFeat: any = { id: "feat-emp-sp0", name: "Empower Spell", type: "feat", system: {} };
+      const spZeroItems: any[] = [spZeroProfile, spZeroSpell, empFeat];
+      const spZeroActor: any = {
+        id: "act-sp0",
+        isOwner: true,
+        system: { abilities: { cha: { total: 18 } } },
+        items: Object.assign(spZeroItems, { get: (id: string) => spZeroItems.find((x) => x.id === id) }),
+      };
+      const spZeroApp: any = new AltMetamagicAppPF(spZeroActor, spZeroSpell);
+      spZeroApp.render = vi.fn();
+      spZeroApp.close = vi.fn(async () => undefined);
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(spZeroApp, {}, { dataset: { metamagic: "empower" } });
+      const spCtx = await spZeroApp._prepareContext();
+      expect(spCtx.confirmButtonLabel).toBe("Cast (Spell Points)");
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(spZeroApp);
+      expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining("0 spell points spent"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
 });

@@ -4803,4 +4803,101 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).game = origGame;
     }
   });
+
+  it("excludes GM-visible invisible tokens from public range messages and uses opposing wording in Neutral branch", () => {
+    const heroToken: any = {
+      id: "tok-hero-inv",
+      name: "Seelah",
+      x: 0,
+      y: 0,
+      document: { id: "tok-hero-inv", x: 0, y: 0, width: 1, height: 1, disposition: 1, displayName: 50 },
+      actor: { id: "act-hero-inv", name: "Seelah", type: "character", statuses: new Set(), system: { attributes: { hp: { value: 30, max: 30 } } } },
+    };
+    const invisAlly: any = {
+      id: "tok-invis-ally",
+      name: "Invisible Rogue",
+      x: 100,
+      y: 0,
+      document: { id: "tok-invis-ally", x: 100, y: 0, width: 1, height: 1, disposition: 1, displayName: 50 },
+      actor: { id: "act-invis", name: "Invisible Rogue", type: "character", statuses: new Set(["invisible"]), system: { attributes: { hp: { value: 20, max: 20 } } } },
+    };
+    const strike: any = { id: "s1", category: "melee", reachFt: 5 };
+    const gmSit = evaluateLiveTacticalSituation({
+      actor: heroToken.actor,
+      strike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [heroToken], placeables: [heroToken, invisAlly] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(gmSit.rangeMessage).toContain("Invisible Rogue");
+    expect(gmSit.publicRangeMessage).not.toContain("Invisible Rogue");
+    expect(gmSit.publicDistanceFt).toBeNull();
+
+    // Hostile NPC attacker with adjacent Neutral bystander and distant Friendly PC -> says "No opposing enemy" & "nearest enemy"
+    const npcToken: any = {
+      id: "tok-npc-neut",
+      name: "Goblin",
+      x: 0,
+      y: 0,
+      document: { id: "tok-npc-neut", x: 0, y: 0, width: 1, height: 1, disposition: -1, displayName: 50 },
+      actor: { id: "act-npc-neut", name: "Goblin", type: "npc", statuses: new Set(), system: { attributes: { hp: { value: 10, max: 10 } } } },
+    };
+    const neutralTok: any = {
+      id: "tok-bystander",
+      name: "Villager",
+      x: 100,
+      y: 0,
+      document: { id: "tok-bystander", x: 100, y: 0, width: 1, height: 1, disposition: 0, displayName: 50 },
+      actor: { id: "act-bystander", name: "Villager", type: "npc", statuses: new Set(), system: { attributes: { hp: { value: 8, max: 8 } } } },
+    };
+    const farPc: any = {
+      id: "tok-far-pc",
+      name: "Valeros",
+      x: 300,
+      y: 0,
+      document: { id: "tok-far-pc", x: 300, y: 0, width: 1, height: 1, disposition: 1, displayName: 50 },
+      actor: { id: "act-far-pc", name: "Valeros", type: "character", statuses: new Set(), system: { attributes: { hp: { value: 30, max: 30 } } } },
+    };
+    const npcSit = evaluateLiveTacticalSituation({
+      actor: npcToken.actor,
+      strike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [npcToken], placeables: [npcToken, neutralTok, farPc] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(npcSit.rangeMessage).toContain("No opposing enemy");
+    expect(npcSit.rangeMessage).toContain("nearest enemy is Valeros");
+    expect(npcSit.rangeMessage).not.toContain("nearest hostile");
+  });
+
+  it("populates Arcane Pool weapon suboptions in the standard dock without synthesizing stances from weapon names", async () => {
+    const { buildRollOptionsDockViewModel } = await import("../../module/ux-next/sheets/roll-options-dock");
+    const magusItems: any[] = [
+      { id: "cls-magus", name: "Magus", type: "class", system: { tag: "magus", level: 5 } },
+      { id: "feat-ap", name: "Arcane Pool", type: "feat", system: { tag: "arcane_pool" } },
+      { id: "wpn-scim", name: "Bane Scimitar", type: "weapon", system: { equipped: true, carried: true, weaponSubtype: "1h", enh: 1 } },
+      { id: "wpn-dag", name: "Dagger", type: "weapon", system: { equipped: true, carried: true, weaponSubtype: "light", enh: 0 } },
+    ];
+    const magus: any = {
+      id: "act-magus-dock",
+      name: "Seltyiel",
+      type: "character",
+      system: {
+        details: { level: { value: 5 } },
+        traits: { size: "med" },
+        abilities: { str: { total: 14, mod: 2 }, dex: { total: 16, mod: 3 }, con: { total: 12, mod: 1 }, int: { total: 16, mod: 3 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 3 }, ac: { normal: { total: 17 } } },
+      },
+      items: Object.assign(magusItems, { get: (id: string) => magusItems.find((x) => x.id === id) }),
+    };
+
+    const bundle = buildPipelineBundleFromActor(magus, new Set(["self:mode:arcane-pool"]), {}, { "self:mode:arcane-pool": "wpn-dag" });
+    const dock = buildRollOptionsDockViewModel(bundle.preparedActor, bundle.ownedStanceItems as never, bundle.rulesetVariant, {
+      activeToggles: { "self:mode:arcane-pool": "wpn-dag" },
+    });
+    const apToggle = dock.topBarToggles.find((t) => t.option === "self:mode:arcane-pool");
+    expect(apToggle).toBeTruthy();
+    expect(apToggle?.suboptions.map((s) => s.value)).toEqual(["wpn-scim", "wpn-dag", "unarmed-strike"]);
+    expect(apToggle?.selectedSuboption).toBe("wpn-dag");
+    // Weapon named "Bane Scimitar" MUST NOT falsely synthesize an Inquisitor Bane toggle!
+    expect(dock.topBarToggles.some((t) => t.option === "self:mode:bane")).toBe(false);
+  });
 });

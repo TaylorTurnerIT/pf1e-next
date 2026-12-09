@@ -99,6 +99,9 @@ export class BuffModel extends ActionItemModel {
     // Toggle buff hook
     const isActive = changed.system?.active;
     if (isActive !== undefined) {
+      if (game.user?.id === userId) {
+        void this._clearFiniteDrPools(actor);
+      }
       pf1.utils.internal.callOldHook("pf1ToggleActorBuff", "pf1.item.toggle", false, actor, this.parent, isActive);
       Hooks.callAll("pf1.item.toggle", this.parent, isActive);
     }
@@ -146,6 +149,10 @@ export class BuffModel extends ActionItemModel {
     const actor = this.parent.actor;
     if (!actor) return;
 
+    if (game.user?.id === userId) {
+      void this._clearFiniteDrPools(actor);
+    }
+
     // Run script call(s)
     if (this.isActive) {
       if (game.user.id === userId) {
@@ -159,11 +166,56 @@ export class BuffModel extends ActionItemModel {
   }
 
   /**
+   * Prune finite DR pool balances (e.g., Stoneskin) associated with this buff from the owning actor
+   * so deactivating, deleting, or re-activating the buff resets its pool cleanly.
+   *
+   * @internal
+   * @param {pf1.documents.actor.ActorPF} actor - Owning actor
+   */
+  async _clearFiniteDrPools(actor) {
+    if (!actor || actor.isOwner === false || typeof actor.update !== "function") return;
+    const pools = actor.flags?.["pf1-next"]?.drPoolRemaining ?? actor.getFlag?.("pf1-next", "drPoolRemaining");
+    if (!pools || typeof pools !== "object") return;
+    const itemId = typeof this.parent?.id === "string" ? this.parent.id : "";
+    const ruleIds = new Set();
+    const collectRules = (list) => {
+      if (!Array.isArray(list)) return;
+      for (const r of list) {
+        if (r && r.key === "ResistanceDR" && typeof r.id === "string" && r.id.length > 0) {
+          ruleIds.add(r.id);
+        }
+      }
+    };
+    collectRules(this.rules);
+    collectRules(this.parent?.flags?.["pf1-next"]?.rules);
+
+    const patch = {};
+    let hasRemovals = false;
+    for (const key of Object.keys(pools)) {
+      if (
+        (itemId.length > 0 && (key === itemId || key.startsWith(`${itemId}:`)))
+        || ruleIds.has(key)
+      ) {
+        patch[`flags.pf1-next.drPoolRemaining.-=${key}`] = null;
+        hasRemovals = true;
+      }
+    }
+    if (!hasRemovals) return;
+    try {
+      await actor.update(patch);
+    }
+    catch {
+      // Ignore concurrent cleanup failures on deleted actors
+    }
+  }
+
+  /**
    * Toggle active effect icon as necessary.
    *
    * @param {object} changed Update data
+   * @param {object} [context] Update operation context
    */
-  async _updateTrackingEffect(changed) {
+  async _updateTrackingEffect(changed, context = {}) {
     // Toggle icon if active state has changed
     const isActive = changed.system?.active ?? this.active;
 
@@ -174,16 +226,17 @@ export class BuffModel extends ActionItemModel {
 
     // Add new AE or update old AE
     if (isActive) {
-      const aeData = await parent.getEffectData({ update: !!oldTracker });
+      const refreshDuration = context?.pf1NextRefreshDuration === true;
+      const aeData = await parent.getEffectData({ update: !!oldTracker && !refreshDuration });
       aeData.disabled = false;
 
-      // Create new
-      if (oldTracker) oldTracker.update(aeData);
-      else ActiveEffect.implementation.create(aeData, { parent: this.parent });
+      // Create new or update existing tracker
+      if (oldTracker) await oldTracker.update(aeData);
+      else await ActiveEffect.implementation.create(aeData, { parent: this.parent });
     }
     // Remove old AE
     else {
-      oldTracker?.delete({ render: false });
+      await oldTracker?.delete({ render: false });
     }
   }
 

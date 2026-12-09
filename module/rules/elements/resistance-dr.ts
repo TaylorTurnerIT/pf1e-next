@@ -191,10 +191,16 @@ export function evaluateResistanceDR(
         if (val <= 0) break;
         const logic = rule.bypass?.logic ?? "none";
         const traits = rule.bypass ? [...rule.bypass.traits].map((t) => t.trim()).sort() : [];
-        const sig = `${logic}:${traits.join(",")}`;
+        const entryId = typeof rule.id === "string" && rule.id.length > 0
+          ? rule.id
+          : `re-dr:${i}:${logic}:${traits.join(",")}:${val}`;
+        const sig = poolMax !== null
+          ? `${logic}:${traits.join(",")}:pool:${entryId}`
+          : `${logic}:${traits.join(",")}`;
         const existing = drBySignature.get(sig);
         if (!existing) {
           drBySignature.set(sig, {
+            id: entryId,
             value: val,
             bypassLogic: logic,
             bypassTraits: traits,
@@ -208,6 +214,7 @@ export function evaluateResistanceDR(
           });
         } else if (val > existing.value) {
           drBySignature.set(sig, {
+            id: entryId,
             value: val,
             bypassLogic: logic,
             bypassTraits: traits,

@@ -393,7 +393,7 @@ export class ItemPF extends foundry.documents.Item {
           break;
         }
         case "buff": {
-          const p = item.system._updateTrackingEffect(changed);
+          const p = item.system._updateTrackingEffect(changed, operation);
           promises.push(p);
           break;
         }

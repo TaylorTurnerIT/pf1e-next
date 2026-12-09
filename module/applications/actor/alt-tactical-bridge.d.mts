@@ -142,6 +142,7 @@ export interface LiveTacticalSituation {
   multiTargetNote: string | null;
   publicMultiTargetNote?: string | null;
   distanceFt: number | null;
+  publicDistanceFt?: number | null;
   effectiveReachFt: number;
   rangeIncrementFt: number | null;
   inRange: boolean;

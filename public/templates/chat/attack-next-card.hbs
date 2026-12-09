@@ -73,7 +73,8 @@
                   data-value="{{this.finalDamage}}"
                   data-ratio="1"
                   data-pre-mitigated="{{#if ../showDefenseDetails}}true{{else}}false{{/if}}"
-                >Apply</button>
+                >{{#if this.applyButtonLabel}}{{this.applyButtonLabel}}{{else}}Apply{{/if}}</button>
+                {{#if this.canApplyHalf}}
                 <button
                   type="button"
                   class="pf1-next-card__btn pf1-next-card__btn--subtle"
@@ -86,6 +87,7 @@
                   data-pre-mitigated="false"
                   aria-label="Apply half damage"
                 >½</button>
+                {{/if}}
               </div>
             {{/if}}
           </div>
@@ -118,7 +120,8 @@
                 data-value="{{this.finalDamage}}"
                 data-ratio="1"
                 data-pre-mitigated="{{#if ../showDefenseDetails}}true{{else}}false{{/if}}"
-              >Apply</button>
+              >{{#if this.applyButtonLabel}}{{this.applyButtonLabel}}{{else}}Apply{{/if}}</button>
+              {{#if this.canApplyHalf}}
               <button
                 type="button"
                 class="pf1-next-card__btn pf1-next-card__btn--subtle"
@@ -131,6 +134,7 @@
                 data-pre-mitigated="false"
                 aria-label="Apply half damage"
               >½</button>
+              {{/if}}
             </div>
           {{/if}}
         </div>

@@ -2880,7 +2880,10 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     });
     expect(untargeted.attacks[0]?.untargetedCritDamage).toBeTruthy();
     const origCritDmg = untargeted.attacks[0]!.untargetedCritDamage!.finalHpDamage;
-    expect(untargeted.recordedAttacks?.[0]?.untargetedCritDamageDice?.length).toBeGreaterThan(0);
+    expect(
+      Object.values(untargeted.recordedAttacks?.[0]?.untargetedCritDamageDiceByKey ?? {}).flat().length,
+    ).toBeGreaterThan(0);
+    expect(untargeted.recordedAttacks?.[0]?.untargetedCritDamageDice).toBeUndefined();
 
     for (let run = 0; run < 5; run += 1) {
       const replayedUntargeted = resolveAction({
@@ -3101,7 +3104,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
 
   it("writes native BuffModel conditions and refreshes duration on both creation and re-application of fallback condition buffs", async () => {
     const infoSpy = vi.fn();
-    const existingBuffUpdates: Array<Record<string, unknown>> = [];
+    const existingBuffUpdates: Array<{ patch: Record<string, unknown>; context?: Record<string, unknown> }> = [];
     const createdBuffs: Array<Record<string, unknown>> = [];
     const actorItems: Array<Record<string, unknown>> = [];
     const fallbackActor: Record<string, unknown> = {
@@ -3114,8 +3117,8 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
           const rec = {
             id: `buff-${actorItems.length + 1}`,
             ...d,
-            update: vi.fn(async (patch: Record<string, unknown>) => {
-              existingBuffUpdates.push(patch);
+            update: vi.fn(async (patch: Record<string, unknown>, context?: Record<string, unknown>) => {
+              existingBuffUpdates.push({ patch, context });
             }),
           };
           createdBuffs.push(rec);
@@ -3133,7 +3136,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       ui: { notifications: { info: infoSpy, warn: vi.fn() } },
     };
 
-    // 1. Creation writes native `conditions: ["shaken"]` and `duration: { value: "2", units: "round", start: 120 }`
+    // 1. Creation writes native `conditions: ["shaken"]` and valid BuffModel `duration` (no stripped `start` subfield)
     await handlePF1NextChatAction(
       { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
       runtime as never,
@@ -3142,20 +3145,229 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect((createdBuffs[0] as { system?: Record<string, unknown> }).system).toMatchObject({
       active: true,
       conditions: ["shaken"],
-      duration: { value: "2", units: "round", start: 120 },
+      duration: { value: "2", units: "round" },
     });
 
-    // 2. Re-application updates existing buff with BOTH conditions and refreshed 3-round duration!
+    // 2. Re-application updates existing buff with BOTH conditions, 3-round duration, and `pf1NextRefreshDuration: true`!
     (runtime.game.time as { worldTime: number }).worldTime = 132;
     await handlePF1NextChatAction(
       { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "3 rounds" },
       runtime as never,
     );
     expect(existingBuffUpdates).toHaveLength(1);
-    expect((existingBuffUpdates[0] as { system?: Record<string, unknown> }).system).toMatchObject({
+    expect((existingBuffUpdates[0]!.patch as { system?: Record<string, unknown> }).system).toMatchObject({
       active: true,
       conditions: ["shaken"],
-      duration: { value: "3", units: "round", start: 132 },
+      duration: { value: "3", units: "round" },
     });
+    expect(existingBuffUpdates[0]!.context).toEqual({ pf1NextRefreshDuration: true });
+  });
+
+  it("debits finite DR pools on normal GM pre-mitigated Apply clicks including 0-net Apply (Absorb)", async () => {
+    clearGmSnapshotCache();
+    const applyCalls: Array<{ amount: number; opts?: Record<string, unknown> }> = [];
+    const targetActor: Record<string, unknown> = {
+      id: "act-gm-pool",
+      name: "Seelah",
+      isOwner: true,
+      system: { attributes: { hp: { value: 50, max: 50, temp: 0 } } },
+      applyDamage: vi.fn(async (amount: number, opts?: Record<string, unknown>) => {
+        applyCalls.push({ amount, opts });
+        return amount === 0 ? false : targetActor;
+      }),
+    };
+    const targetToken = { id: "tok-gm-pool", document: { uuid: "Scene.s.Token.tok-gm-pool" }, actor: targetActor };
+
+    // Resolve an attack against Stoneskin DR 10/adamantine (pool 20) where Attack 1 hits for 8 (0 net, 8 absorbed)
+    const res = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Orc",
+      attackKind: "melee",
+      baseAttackBonus: 10,
+      critThreatMin: 20,
+      critMultiplier: 2,
+      damageInstances: [{ formula: "1d8", flatBonus: 2, damageType: "slashing", category: "weapon-base" }],
+      target: {
+        tokenId: "tok-gm-pool",
+        name: "Seelah",
+        ac: 15,
+        touchAc: 10,
+        flatFootedAc: 15,
+        cmd: 18,
+        flatFootedCmd: 18,
+        isFlatFooted: false,
+        hasUncannyDodge: false,
+        concealmentPercent: 0,
+        invisible: false,
+        defense: {
+          dr: [{ id: "st-item-1:stoneskin", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolRemaining: 20, sourceLabel: "Stoneskin" }],
+        },
+      },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([15, 6]),
+    });
+
+    // 0-net fully-absorbed hit STILL enables Apply (Absorb) for GM with no ½ button!
+    const gmCard = buildAttackChatCardContext(res, { isGM: true, targetOwnedByViewer: true, targetTokenUuid: targetToken.document.uuid });
+    expect(gmCard.attacks[0]?.finalDamage).toBe(0);
+    expect(gmCard.attacks[0]?.canApply).toBe(true);
+    expect(gmCard.attacks[0]?.canApplyHalf).toBe(false);
+    expect(gmCard.attacks[0]?.applyButtonLabel).toBe("Apply (Absorb)");
+
+    // Cache GM snapshot (privacy mode: NO resolution in public message flags!)
+    cacheGmAttackSnapshot("msg-gm-pool-1", res, []);
+
+    const hooks: Record<string, Array<(...args: unknown[]) => unknown>> = {};
+    const runtime: any = {
+      systemId: "pf1-next",
+      Hooks: {
+        on: (ev: string, fn: (...args: unknown[]) => unknown) => {
+          hooks[ev] = hooks[ev] ?? [];
+          hooks[ev]!.push(fn);
+        },
+      },
+      game: { user: { id: "gm-1", isGM: true }, messages: { contents: [] } },
+      canvas: { tokens: { get: (id: string) => (id === "tok-gm-pool" ? targetToken : undefined), placeables: [targetToken], controlled: [] } },
+      ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      foundry: { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article></article>") } } },
+    };
+    registerPF1NextRuntime(runtime);
+
+    let clickHandler: ((ev: any) => void) | null = null;
+    const btn: any = {
+      disabled: false,
+      dataset: {
+        action: "applyDamageNext",
+        attackIndex: "0",
+        targetId: "tok-gm-pool",
+        targetUuid: targetToken.document.uuid,
+        value: "0",
+        ratio: "1",
+        preMitigated: "true",
+      },
+      classList: { add: vi.fn() },
+      textContent: "Apply (Absorb)",
+    };
+    const root: any = {
+      dataset: {},
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      addEventListener: (ev: string, fn: (e: any) => void) => {
+        if (ev === "click") clickHandler = fn;
+      },
+    };
+    const msg = {
+      id: "msg-gm-pool-1",
+      flags: {
+        "pf1-next": {
+          type: "strike-attack",
+          gmPrivacyMode: true,
+          targetTokenId: "tok-gm-pool",
+          targetTokenUuid: targetToken.document.uuid,
+          rawDamageInstancesByAttack: { "0": [{ amount: 8, damageType: "slashing" }] },
+        },
+      },
+      setFlag: vi.fn(async () => undefined),
+    };
+    for (const h of hooks.renderChatMessageHTML ?? []) h(msg, root);
+    expect(clickHandler).toBeTypeOf("function");
+
+    clickHandler!({ preventDefault: vi.fn(), target: { closest: () => btn } });
+    await new Promise((r) => setTimeout(r, 15));
+
+    expect(applyCalls).toHaveLength(1);
+    expect(applyCalls[0]!.amount).toBe(0);
+    expect((applyCalls[0]!.opts?.defenseBreakdown as { drPoolUpdates?: Array<{ id: string; absorbed: number }> })?.drPoolUpdates?.[0]).toMatchObject({
+      id: "st-item-1:stoneskin",
+      absorbed: 8,
+    });
+    expect(btn.dataset.pf1Applied).toBe("true");
+  });
+
+  it("keeps live-gm companion over an earlier create-hook duplicate when reloading snapshot index", async () => {
+    clearGmSnapshotCache();
+    const deletedIds: string[] = [];
+    const baseRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "GM",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      critThreatMin: 20,
+      critMultiplier: 2,
+      damageInstances: [{ formula: "1d8", flatBonus: 2, damageType: "slashing", category: "weapon-base" }],
+      target: null,
+      rng: createSequenceRng([12, 5]),
+    });
+    const liveRes = { ...baseRes, actionName: "Longsword (Live GM)" };
+    const hookRes = { ...baseRes, actionName: "Longsword (Create Hook)" };
+
+    const createHookMsg = {
+      id: "comp-hook-first",
+      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "parent-prio-1", authoritative: true, source: "create-hook", resolution: hookRes, tacticalTags: [] } },
+      delete: vi.fn(async () => { deletedIds.push("comp-hook-first"); }),
+    };
+    const liveGmMsg = {
+      id: "comp-live-second",
+      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "parent-prio-1", authoritative: true, source: "live-gm", resolution: liveRes, tacticalTags: [] } },
+      delete: vi.fn(async () => { deletedIds.push("comp-live-second"); }),
+    };
+    let renderedContext: any = null;
+    const runtime: any = {
+      systemId: "pf1-next",
+      game: { user: { id: "gm-1", isGM: true }, users: { activeGM: { isSelf: true } }, messages: { contents: [createHookMsg, liveGmMsg] } },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_tpl: string, ctx: any) => {
+              renderedContext = ctx;
+              return "<article class=\"pf1-next-card\"></article>";
+            }),
+          },
+        },
+      },
+    };
+
+    const card = { outerHTML: "<article class=\"pf1-next-card\"></article>" };
+    await hydrateAttackCardForViewer(
+      { id: "parent-prio-1", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true, gmReplay: {} } } },
+      { querySelector: () => card, querySelectorAll: () => [] },
+      runtime,
+    );
+    expect(deletedIds).toEqual(["comp-hook-first"]);
+    expect(renderedContext?.actionName).toBe("Longsword (Live GM)");
+  });
+
+  it("shows a styled pending banner while ammo debit is in flight and lets GM override after 30s", () => {
+    const inserted: string[] = [];
+    const btn: any = { disabled: false, dataset: { action: "applyDamageNext" }, setAttribute: vi.fn() };
+    const card: any = {
+      querySelector: () => null,
+      insertAdjacentHTML: (_pos: string, html: string) => inserted.push(html),
+    };
+    const root: any = {
+      querySelector: () => card,
+      querySelectorAll: () => [btn],
+    };
+
+    // Fresh pending (< 30s): disables button and injects styled waiting banner
+    const freshMsg = {
+      flags: { "pf1-next": { ammoCommitPending: true, ammoCommitPendingAt: Date.now() } },
+    };
+    const disabledFresh = pruneUnauthorizedChatButtons(root, freshMsg, { systemId: "pf1-next", game: { user: { isGM: true } } } as never);
+    expect(disabledFresh).toBe(1);
+    expect(btn.disabled).toBe(true);
+    expect(inserted[0]).toContain("pf1-next-card__tactical is-warning");
+    expect(inserted[0]).toContain("Ammunition debit in progress");
+
+    // Stale pending (> 30s) for GM: leaves Apply enabled with timeout override cue
+    btn.disabled = false;
+    inserted.length = 0;
+    const staleMsg = {
+      flags: { "pf1-next": { ammoCommitPending: true, ammoCommitPendingAt: Date.now() - 45_000 } },
+    };
+    const disabledStale = pruneUnauthorizedChatButtons(root, staleMsg, { systemId: "pf1-next", game: { user: { isGM: true } } } as never);
+    expect(disabledStale).toBe(0);
+    expect(btn.disabled).toBe(false);
+    expect(inserted[0]).toContain("GM may click Apply to override");
   });
 });

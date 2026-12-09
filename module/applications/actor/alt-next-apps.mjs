@@ -984,16 +984,69 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
   #resolveLiveProfile() {
     const profiles = collectSpellbookProfiles(this.actor);
-    const targetBookId = String(this.#spellDoc?.system?.profile ?? this.#spellDoc?.system?.spellbook ?? this.#profile?.identifier ?? "");
-    const live = profiles.find((p) => p.identifier === targetBookId || p.id === targetBookId) ?? profiles[0] ?? null;
-    if (live) this.#profile = live;
-    return live ?? this.#profile;
+    const explicitBookId = String(this.#spellDoc?.system?.profile ?? this.#spellDoc?.system?.spellbook ?? "").trim();
+    const targetBookId = explicitBookId || String(this.#profile?.identifier ?? this.#profile?.id ?? "").trim();
+    if (targetBookId) {
+      const live = profiles.find((p) => p.identifier === targetBookId || p.id === targetBookId) ?? null;
+      this.#profile = live;
+      return live;
+    }
+    const fallback = profiles[0] ?? null;
+    this.#profile = fallback;
+    return fallback;
+  }
+
+  #syncLiveResourcesToState() {
+    const liveProfile = this.#resolveLiveProfile();
+    const inv = extractActorMetamagicInventory(this.actor, this.#spellDoc);
+
+    const spellSlots = {};
+    if (liveProfile?.spells && typeof liveProfile.spells === "object") {
+      for (let lvl = 1; lvl <= 9; lvl += 1) {
+        const slotEntry = getSlotEntryForLevel(liveProfile.spells, lvl);
+        const max = getSlotEntryMax(slotEntry);
+        if (max > 0) {
+          const remaining = Math.max(0, Math.min(max, Number(slotEntry?.value ?? max)));
+          spellSlots[lvl] = { level: lvl, max, remaining };
+        }
+      }
+    }
+
+    const items = Array.from(this.actor?.items ?? []);
+    const liveSpells = (this.#state?.spells ?? []).map((sp) => {
+      const doc = this.actor?.items?.get?.(sp.id)
+        ?? items.find((i) => String(i.id) === String(sp.id))
+        ?? (String(this.#spellDoc?.id) === String(sp.id) ? this.#spellDoc : null);
+      if (!doc) return sp;
+      const prepMax = Math.max(0, Number(doc.system?.preparation?.max ?? doc.system?.preparation?.preparedAmount ?? 0));
+      const prepRem = Math.max(0, Math.min(prepMax, Number(doc.system?.preparation?.value ?? prepMax)));
+      const expendedCount = Math.max(0, prepMax - prepRem);
+      return {
+        ...sp,
+        ...(prepMax > 0 ? { preparedMax: prepMax, preparedRemaining: prepRem, expendedCount } : {}),
+      };
+    });
+
+    const maxSlotLvl = getProfileMaxSlotLevel(liveProfile?.spells);
+    const maxCastableSpellLevel = liveProfile
+      ? Math.max(1, Number(this.#spellDoc?.system?.level ?? 1), maxSlotLvl)
+      : this.#state.maxCastableSpellLevel;
+
+    this.#state = {
+      ...this.#state,
+      maxCastableSpellLevel,
+      spells: liveSpells,
+      rods: inv.rods,
+      recallItems: inv.recallItems,
+      spellSlots,
+    };
+    return liveProfile;
   }
 
   async _prepareContext() {
+    const liveProfile = this.#syncLiveResourcesToState();
     const ctx = prepareMetamagicDrawerContext(this.#state);
     const isOwner = this.actor?.isOwner !== false;
-    const liveProfile = this.#resolveLiveProfile();
     const usesSpellPoints = Boolean(liveProfile?.doc?.system?.spellPoints?.enabled);
     const isAtWill = Boolean(this.#spellDoc?.system?.atWill);
 
@@ -1033,10 +1086,18 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       }
       else {
         const missingMsg = "Selected metamagic rod is no longer in inventory.";
-        if (ctx.isSpontaneous) slotBlockedReason ??= missingMsg;
-        else castNowBlockedReason ??= missingMsg;
+        slotBlockedReason ??= missingMsg;
+        castNowBlockedReason ??= missingMsg;
       }
     }
+
+    const slotLabelSuffix = isAtWill
+      ? "At-Will"
+      : (usesSpellPoints ? "Spell Points" : `${ctx.effectiveSlotLabel} Slot`);
+    const castNowButtonLabel = `Cast Now (${slotLabelSuffix})`;
+    const confirmButtonLabel = ctx.isSpontaneous
+      ? `Cast (${slotLabelSuffix})`
+      : `Save Prepared Plan (${slotLabelSuffix})`;
 
     const canConfirm = Boolean(ctx.legal && isOwner && !this.#busy && !slotBlockedReason);
     const canCastNow = Boolean(
@@ -1052,6 +1113,8 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       liveBlockNotice: slotBlockedReason ?? castNowBlockedReason,
       canConfirm,
       canCastNow,
+      castNowButtonLabel,
+      confirmButtonLabel,
       showCastNowButton: Boolean(!ctx.isSpontaneous && this.#spellDoc && typeof this.#spellDoc.use === "function"),
     };
   }
@@ -1120,15 +1183,40 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     if (!itemId) return;
 
     const prevState = this.#state;
+    const prevDisabled = Boolean(target && "disabled" in target ? target.disabled : false);
     this.#busy = true;
     if (target && "disabled" in target) target.disabled = true;
 
     try {
+      const liveProfile = this.#syncLiveResourcesToState();
       const res = recallSpellWithPearlOfPower(this.#state, itemId, target.dataset?.spellId);
       const errMsg = res.error?.message ?? res.state?.lastError?.message;
       if (!res.recalled) {
         this.#state = res.state;
-        ui.notifications?.warn?.(errMsg ?? "Could not recall spell slot.");
+        const clickedItem = (this.#state.recallItems ?? []).find((r) => String(r.id) === String(itemId));
+        let friendlyWarn = errMsg ?? "Could not recall spell slot.";
+        if (clickedItem?.kind === "runestone-of-power" && liveProfile) {
+          const curSlot = getSlotEntryForLevel(liveProfile.spells, clickedItem.spellLevel);
+          const curSlotVal = Math.max(0, Number(curSlot?.value ?? 0));
+          const maxSlots = getSlotEntryMax(curSlot);
+          if (maxSlots > 0 && curSlotVal >= maxSlots) {
+            friendlyWarn = `Level ${clickedItem.spellLevel} spell slots are already full (${curSlotVal}/${maxSlots}).`;
+          }
+        }
+        else if (clickedItem?.kind === "pearl-of-power") {
+          const targetSpellId = target.dataset?.spellId ?? this.#state.selectedSpellId;
+          const spDoc = targetSpellId
+            ? (this.actor?.items?.get?.(targetSpellId) ?? (String(this.#spellDoc?.id) === String(targetSpellId) ? this.#spellDoc : null))
+            : null;
+          if (spDoc) {
+            const prepMax = Math.max(0, Number(spDoc.system?.preparation?.max ?? spDoc.system?.preparation?.preparedAmount ?? 0));
+            const prepVal = Math.max(0, Number(spDoc.system?.preparation?.value ?? 0));
+            if (prepMax > 0 && prepVal >= prepMax) {
+              friendlyWarn = `${spDoc.name} already has all prepared casts available (${prepVal}/${prepMax}).`;
+            }
+          }
+        }
+        ui.notifications?.warn?.(friendlyWarn);
         this.render({ force: false });
         return;
       }
@@ -1149,7 +1237,6 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
       let restoreSlotFn = null;
       if (res.kind === "runestone-of-power") {
-        const liveProfile = this.#resolveLiveProfile();
         if (!Number.isInteger(res.recalledLevel) || !liveProfile) {
           ui.notifications?.warn?.("Could not find a live spellbook profile to restore that spell slot.");
           return;
@@ -1244,7 +1331,7 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     }
     finally {
       this.#busy = false;
-      if (target && "disabled" in target) target.disabled = false;
+      if (target && "disabled" in target) target.disabled = prevDisabled;
     }
   }
 
@@ -1258,6 +1345,19 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     if (this.actor?.isOwner === false) {
       ui.notifications?.warn?.("Only the GM or owner can cast or save metamagic for this character.");
       return;
+    }
+
+    const liveProfile = this.#syncLiveResourcesToState();
+    const preSelectedSpellId = this.#state.selectedSpellId;
+    const preOverlay = preSelectedSpellId ? this.#state.overlaysBySpellId?.[preSelectedSpellId] : null;
+    const preRodId = preOverlay?.activeRodId ?? null;
+    if (preRodId) {
+      const liveRodDoc = this.actor?.items?.get?.(preRodId)
+        ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(preRodId));
+      if (!liveRodDoc) {
+        ui.notifications?.warn?.("Selected metamagic rod is no longer in inventory.");
+        return;
+      }
     }
 
     const vm = prepareMetamagicDrawerContext(this.#state);
@@ -1289,11 +1389,11 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
         ? (this.#state.rods ?? []).find((r) => String(r.id) === String(activeRodId)) ?? null
         : null;
 
-      if (castImmediately && activeRodId) {
-        if (!rodDoc) {
-          ui.notifications?.warn?.("Selected metamagic rod is no longer in inventory.");
-          return;
-        }
+      if (activeRodId && !rodDoc) {
+        ui.notifications?.warn?.("Selected metamagic rod is no longer in inventory.");
+        return;
+      }
+      if (castImmediately && activeRodId && rodDoc) {
         const liveRodUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 0);
         if (liveRodUses <= 0) {
           ui.notifications?.warn?.(`${rodDoc.name} has 0 charges remaining.`);
@@ -1337,7 +1437,6 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
         : null;
 
       // Verify spontaneous effective slot OR prepared cast availability BEFORE calling native use()
-      const liveProfile = this.#resolveLiveProfile();
       const usesSpellPoints = Boolean(liveProfile?.doc?.system?.spellPoints?.enabled);
       const isAtWill = Boolean(this.#spellDoc?.system?.atWill);
       if (castImmediately && this.#state?.casterType === "spontaneous" && liveProfile && !usesSpellPoints && !isAtWill) {
@@ -1358,17 +1457,18 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       // Cast path: pass resolved metamagic payload into native `spell.use(...)` so ActionUse applies
       // Save DC `slOffset`, checks/spends the effective spontaneous slot level, and annotates the spell card!
       // Cancel/refusal returns early with NO flag write and NO rod charge debit.
+      let castUseRes = null;
       if (castImmediately && this.#spellDoc && typeof this.#spellDoc.use === "function") {
         const useOpts = pf1NextMetamagic
           ? { slOffset: String(slOffset), pf1NextMetamagic }
           : {};
-        const useRes = await this.#spellDoc.use(useOpts);
-        const hasError = Boolean(useRes && typeof useRes === "object" && (useRes.err || useRes.error));
-        if (useRes == null || useRes === false || hasError) {
+        castUseRes = await this.#spellDoc.use(useOpts);
+        const hasError = Boolean(castUseRes && typeof castUseRes === "object" && (castUseRes.err || castUseRes.error));
+        if (castUseRes == null || castUseRes === false || hasError) {
           if (hasError) {
-            const reason = typeof useRes.err === "string"
-              ? useRes.err
-              : (typeof useRes.error === "string" ? useRes.error : useRes.err?.message ?? useRes.error?.message ?? "refused");
+            const reason = typeof castUseRes.err === "string"
+              ? castUseRes.err
+              : (typeof castUseRes.error === "string" ? castUseRes.error : castUseRes.err?.message ?? castUseRes.error?.message ?? "refused");
             ui.notifications?.warn?.(`Could not cast ${displayLabel}: ${reason}`);
           }
           else {
@@ -1423,7 +1523,20 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
             slotNote = `at-will cast (${vm.effectiveSlotLabel} effective slot)`;
           }
           else if (usesSpellPoints) {
-            slotNote = `spell points spent (${vm.effectiveSlotLabel} effective slot)`;
+            const observedCost = castUseRes?.shared?.totalChargeCost;
+            const rawDefaultCost = typeof this.#spellDoc?.getDefaultChargeCost === "function"
+              ? Number(this.#spellDoc.getDefaultChargeCost())
+              : NaN;
+            const zeroSpCost = observedCost === 0
+              || (observedCost === undefined && (
+                rawDefaultCost === 0
+                || String(this.#spellDoc?.system?.spellPoints?.cost ?? "").trim() === "0"
+              ));
+            slotNote = zeroSpCost
+              ? `0 spell points spent (${vm.effectiveSlotLabel} effective slot)`
+              : (typeof observedCost === "number" && observedCost > 0
+                  ? `${observedCost} spell ${observedCost === 1 ? "point" : "points"} spent (${vm.effectiveSlotLabel} effective slot)`
+                  : `spell points spent (${vm.effectiveSlotLabel} effective slot)`);
           }
           else if (this.#state?.casterType === "spontaneous") {
             slotNote = `${vm.effectiveSlotLabel} slot spent`;

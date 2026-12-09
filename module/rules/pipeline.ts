@@ -137,6 +137,7 @@ export interface ActorItemInput {
   readonly isConstantMagicBonus?: boolean;
   readonly hasWildEnchant?: boolean;
   readonly isSizeSpell?: boolean;
+  readonly createdTime?: number | null;
 }
 
 export interface ActorPipelineInput {
@@ -169,6 +170,7 @@ interface RuleEnvelope {
   readonly itemId: string | null;
   readonly itemTag: string | null;
   readonly itemName: string | null;
+  readonly itemCreatedTime?: number | null;
   readonly isSizeSpell: boolean;
 }
 
@@ -586,6 +588,7 @@ export function createActorPreparationPipeline(
                 itemId: item.id,
                 itemTag: rule.sourceTag ?? itemTag,
                 itemName: rule.label ?? item.name,
+                ...(item.createdTime != null ? { itemCreatedTime: item.createdTime } : {}),
                 isSizeSpell: item.isSizeSpell === true,
               });
             }
@@ -1124,9 +1127,23 @@ export function createActorPreparationPipeline(
           case "StatReplacement":
             statRepRules.push(rule as StatReplacementRule);
             break;
-          case "ResistanceDR":
-            resDRRules.push(rule as ResistanceDRRule);
+          case "ResistanceDR": {
+            const drRule = rule as ResistanceDRRule;
+            const instanceParts: string[] = [];
+            if (env.itemId) instanceParts.push(env.itemId);
+            if (env.itemCreatedTime != null) instanceParts.push(String(env.itemCreatedTime));
+            if (drRule.id) {
+              const scopedId = instanceParts.length > 0 && !drRule.id.startsWith(`${instanceParts[0]}:`)
+                ? `${instanceParts.join(":")}:${drRule.id}`
+                : drRule.id;
+              resDRRules.push({ ...drRule, id: scopedId });
+            } else if (instanceParts.length > 0) {
+              resDRRules.push({ ...drRule, id: `${instanceParts.join(":")}:dr:${i}` });
+            } else {
+              resDRRules.push({ ...drRule, id: `actor-dr:${i}` });
+            }
             break;
+          }
           case "CriticalSpec":
             critSpecRules.push(rule as CriticalSpecRule);
             break;

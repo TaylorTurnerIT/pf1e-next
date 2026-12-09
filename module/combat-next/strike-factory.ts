@@ -1658,7 +1658,6 @@ function synthesizeWeaponLikeStrike(params: {
     `item:subtype:${item.weaponSubtype}`,
     `weapon:subtype:${item.weaponSubtype}`,
   ];
-  if (item.id) strikeTags.push(`item:id:${item.id}`, `weapon:id:${item.id}`);
   if (isNatural) strikeTags.push("attack:natural");
   if (isUnarmed) strikeTags.push("attack:unarmed");
   for (const bt of item.baseTypes) {
@@ -2044,7 +2043,7 @@ function synthesizeWeaponLikeStrike(params: {
           list.splice(idx, 1);
         }
       }
-      const appliedPool = Math.max(0, stackedWeaponEnh - item.enh);
+      const appliedPool = Math.max(0, Math.min(arcanePoolBonus, stackedWeaponEnh - item.enh));
       list.push({
         target,
         value: stackedWeaponEnh,

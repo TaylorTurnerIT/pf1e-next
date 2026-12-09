@@ -653,7 +653,7 @@ export interface EnricherActorItem {
     readonly compendiumSource?: string;
     readonly duplicateSource?: string;
   };
-  update?: (data: Record<string, unknown>) => Promise<unknown> | unknown;
+  update?: (data: Record<string, unknown>, context?: Record<string, unknown>) => Promise<unknown> | unknown;
 }
 
 export interface EnricherTargetActor {
@@ -680,6 +680,7 @@ export interface EnricherEffectPayload {
   readonly active?: boolean;
   readonly level?: number | ((actor: EnricherTargetActor) => number | Promise<number>);
   readonly durationSeconds?: number;
+  readonly refreshDuration?: boolean;
   readonly system?: Readonly<Record<string, unknown>>;
   readonly conditions?: readonly string[];
 }
@@ -755,20 +756,27 @@ export async function applyToAllTargets(
       const existing = findExistingEffectItem(actor, effectPayload.uuid, itemType);
       let status: "created" | "updated";
 
+      const mergedDuration: Record<string, unknown> | undefined =
+        baseSystem.duration && typeof baseSystem.duration === "object"
+          ? {
+              ...cloneRecord(baseSystem.duration as Record<string, unknown>),
+              ...(effectPayload.durationSeconds !== undefined ? { seconds: effectPayload.durationSeconds } : {}),
+            }
+          : (effectPayload.durationSeconds !== undefined ? { seconds: effectPayload.durationSeconds } : undefined);
+
       if (existing && typeof existing.update === "function") {
         const updateSystem: Record<string, unknown> = {
           active,
           ...(resolvedLevel !== undefined ? { level: resolvedLevel } : {}),
           ...(Array.isArray(baseSystem.conditions) ? { conditions: [...(baseSystem.conditions as unknown[])] } : {}),
-          ...(baseSystem.duration && typeof baseSystem.duration === "object"
-            ? { duration: cloneRecord(baseSystem.duration as Record<string, unknown>) }
-            : {}),
-          ...(effectPayload.durationSeconds !== undefined
-            ? { duration: { seconds: effectPayload.durationSeconds } }
-            : {}),
+          ...(mergedDuration ? { duration: mergedDuration } : {}),
         };
         const updateData: Record<string, unknown> = { system: updateSystem };
-        await existing.update(updateData);
+        if (effectPayload.refreshDuration) {
+          await existing.update(updateData, { pf1NextRefreshDuration: true });
+        } else {
+          await existing.update(updateData);
+        }
         status = "updated";
       } else {
         const itemData: Record<string, unknown> = {
@@ -778,9 +786,7 @@ export async function applyToAllTargets(
             ...cloneRecord(baseSystem),
             active,
             ...(resolvedLevel !== undefined ? { level: resolvedLevel } : {}),
-            ...(effectPayload.durationSeconds !== undefined
-              ? { duration: { seconds: effectPayload.durationSeconds } }
-              : {}),
+            ...(mergedDuration ? { duration: mergedDuration } : {}),
           },
           _stats: {
             compendiumSource: effectPayload.uuid,

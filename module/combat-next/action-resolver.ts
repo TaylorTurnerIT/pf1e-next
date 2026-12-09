@@ -319,6 +319,8 @@ export interface AttackNextCardRow {
   readonly rawDamage: number;
   readonly halfDamage: number;
   readonly canApply: boolean;
+  readonly canApplyHalf?: boolean;
+  readonly applyButtonLabel?: string;
   readonly critPreviewText: string | null;
   readonly qualitativeNotes: readonly string[];
 }
@@ -348,6 +350,8 @@ export interface AttackNextCardContext {
     readonly rawDamage: number;
     readonly halfDamage: number;
     readonly canApply: boolean;
+    readonly canApplyHalf?: boolean;
+    readonly applyButtonLabel?: string;
     readonly hitCount: number;
     readonly arrowCount: number;
     readonly qualitativeNotes: readonly string[];
@@ -985,8 +989,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             replayDiceByKey: replayRec?.damageDiceByKey,
             recordedDiceByKey: primaryDmgByKey,
           });
-      if (primaryDmgBucket.length > 0) recEntry.damageDice = primaryDmgBucket;
-      if (Object.keys(primaryDmgByKey).length > 0) recEntry.damageDiceByKey = primaryDmgByKey;
+      if (Object.keys(primaryDmgByKey).length > 0) {
+        recEntry.damageDiceByKey = primaryDmgByKey;
+      } else if (primaryDmgBucket.length > 0) {
+        recEntry.damageDice = primaryDmgBucket;
+      }
 
       let secondaryDamage: DamageApplicationResult | null = null;
       if (!isNaturalOne && isManyshot && hasDamageInstances) {
@@ -1013,8 +1020,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
           recordedDiceByKey: secDmgByKey,
         });
-        if (secDmgBucket.length > 0) recEntry.manyshotSecondaryDamageDice = secDmgBucket;
-        if (Object.keys(secDmgByKey).length > 0) recEntry.manyshotSecondaryDamageDiceByKey = secDmgByKey;
+        if (Object.keys(secDmgByKey).length > 0) {
+          recEntry.manyshotSecondaryDamageDiceByKey = secDmgByKey;
+        } else if (secDmgBucket.length > 0) {
+          recEntry.manyshotSecondaryDamageDice = secDmgBucket;
+        }
       }
 
       const untargetedCritBucket: number[] = [];
@@ -1042,8 +1052,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             recordedDiceByKey: untargetedCritByKey,
           })
         : null;
-      if (untargetedCritBucket.length > 0) recEntry.untargetedCritDamageDice = untargetedCritBucket;
-      if (Object.keys(untargetedCritByKey).length > 0) recEntry.untargetedCritDamageDiceByKey = untargetedCritByKey;
+      if (Object.keys(untargetedCritByKey).length > 0) {
+        recEntry.untargetedCritDamageDiceByKey = untargetedCritByKey;
+      } else if (untargetedCritBucket.length > 0) {
+        recEntry.untargetedCritDamageDice = untargetedCritBucket;
+      }
 
       const stepRaw =
         (normalDamage?.totalRawDamage ?? 0) + (secondaryDamage?.totalRawDamage ?? 0);
@@ -1406,14 +1419,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
     // 8. Damage Resolution (Clustered Shots vs Immediate Per-Hit Defense Pipeline)
     if (clusteredShotsApplied) {
-      const primaryBucket: number[] = [];
       const primaryByKey: Record<string, number[]> = {};
-      recEntry.damageDice = primaryBucket;
       recEntry.damageDiceByKey = primaryByKey;
       if (isManyshot) {
-        const secBucket: number[] = [];
         const secByKey: Record<string, number[]> = {};
-        recEntry.manyshotSecondaryDamageDice = secBucket;
         recEntry.manyshotSecondaryDamageDiceByKey = secByKey;
         // PF1e CRB p. 130: Arrow 1 gets crit & precision; Arrow 2 gets weapon + elemental only.
         clusteredHits.push({
@@ -1428,7 +1437,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
           isMagical: slotPrimaryMagical,
-          rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryBucket),
+          rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, []),
           replayDiceByKey: replayRec?.damageDiceByKey,
           recordedDiceByKey: primaryByKey,
         });
@@ -1449,7 +1458,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotSecEnh,
           isActualAdamantine: slotSecAdamantine,
           isMagical: slotSecMagical,
-          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDiceByKey ? undefined : replayRec?.manyshotSecondaryDamageDice, secBucket),
+          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDiceByKey ? undefined : replayRec?.manyshotSecondaryDamageDice, []),
           replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
           recordedDiceByKey: secByKey,
         });
@@ -1472,7 +1481,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
           isMagical: slotPrimaryMagical,
-          rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, primaryBucket),
+          rng: makeScopedDamageRng(replayRec?.damageDiceByKey ? undefined : replayRec?.damageDice, []),
           replayDiceByKey: replayRec?.damageDiceByKey,
           recordedDiceByKey: primaryByKey,
         });
@@ -1565,8 +1574,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         replayDiceByKey: replayRec?.damageDiceByKey,
         recordedDiceByKey: primaryDmgByKey,
       });
-      if (primaryDmgBucket.length > 0) recEntry.damageDice = primaryDmgBucket;
-      if (Object.keys(primaryDmgByKey).length > 0) recEntry.damageDiceByKey = primaryDmgByKey;
+      if (Object.keys(primaryDmgByKey).length > 0) {
+        recEntry.damageDiceByKey = primaryDmgByKey;
+      } else if (primaryDmgBucket.length > 0) {
+        recEntry.damageDice = primaryDmgBucket;
+      }
       currentDefense = primaryDamage.updatedDefenseProfile;
       cumulativePoolUpdates.push(...primaryDamage.poolUpdates);
       allShadowed.push(...primaryDamage.shadowedModifiers);
@@ -1600,8 +1612,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           replayDiceByKey: replayRec?.manyshotSecondaryDamageDiceByKey,
           recordedDiceByKey: secDmgByKey,
         });
-        if (secDmgBucket.length > 0) recEntry.manyshotSecondaryDamageDice = secDmgBucket;
-        if (Object.keys(secDmgByKey).length > 0) recEntry.manyshotSecondaryDamageDiceByKey = secDmgByKey;
+        if (Object.keys(secDmgByKey).length > 0) {
+          recEntry.manyshotSecondaryDamageDiceByKey = secDmgByKey;
+        } else if (secDmgBucket.length > 0) {
+          recEntry.manyshotSecondaryDamageDice = secDmgBucket;
+        }
         currentDefense = secondaryDamage.updatedDefenseProfile;
         cumulativePoolUpdates.push(...secondaryDamage.poolUpdates);
         allShadowed.push(...secondaryDamage.shadowedModifiers);
@@ -2018,8 +2033,19 @@ export function buildAttackChatCardContext(
         ? `If confirmed: ${atk.untargetedCritDamage.summary.headline}`
         : null;
 
+    const hasRowPoolAbsorption =
+      !result.clusteredShotsApplied
+      && showDefenseDetails
+      && (
+        Boolean(atk.damage?.poolUpdates?.some((u) => u.kind === "dr" && u.absorbed > 0))
+        || Boolean(atk.manyshotSecondaryDamage?.poolUpdates?.some((u) => u.kind === "dr" && u.absorbed > 0))
+      );
     const hasDamage = damageHeadline !== null && (displayedFinal > 0 || displayedRaw > 0);
-    const canApply = hasDamage && displayedFinal > 0 && (isGM || !result.gmPrivacyMode || targetOwnedByViewer);
+    const canApplyForPoolOnly = hasDamage && displayedFinal === 0 && hasRowPoolAbsorption;
+    const canApply = hasDamage
+      && (displayedFinal > 0 || canApplyForPoolOnly)
+      && (isGM || !result.gmPrivacyMode || targetOwnedByViewer);
+    const canApplyHalf = canApply && displayedFinal > 0;
 
     return {
       index: atk.index,
@@ -2033,6 +2059,8 @@ export function buildAttackChatCardContext(
       rawDamage: displayedRaw,
       halfDamage: Math.floor(displayedFinal * 0.5),
       canApply,
+      canApplyHalf,
+      applyButtonLabel: canApplyForPoolOnly ? "Apply (Absorb)" : "Apply",
       critPreviewText,
       qualitativeNotes: rowQualNotes,
     };
@@ -2048,13 +2076,22 @@ export function buildAttackChatCardContext(
       (sum, a) => (a.hitStatus === "hit" || a.hitStatus === "critical-hit" ? sum + a.arrowCount : sum),
       0,
     );
+    const clusteredHasPoolAbsorption =
+      showDefenseDetails
+      && Boolean(result.clusteredDamage.poolUpdates?.some((u) => u.kind === "dr" && u.absorbed > 0));
+    const clusteredPoolOnly = view.displayedDamage === 0 && view.rawRolledDamage > 0 && clusteredHasPoolAbsorption;
+    const clusteredCanApply =
+      (view.displayedDamage > 0 || clusteredPoolOnly)
+      && (isGM || !result.gmPrivacyMode || targetOwnedByViewer);
 
     clusteredSummary = {
       headline: view.headline,
       finalDamage: view.displayedDamage,
       rawDamage: view.rawRolledDamage,
       halfDamage: Math.floor(view.displayedDamage * 0.5),
-      canApply: view.displayedDamage > 0 && (isGM || !result.gmPrivacyMode || targetOwnedByViewer),
+      canApply: clusteredCanApply,
+      canApplyHalf: clusteredCanApply && view.displayedDamage > 0,
+      applyButtonLabel: clusteredPoolOnly ? "Apply (Absorb)" : "Apply",
       hitCount: result.hitCount,
       arrowCount,
       qualitativeNotes: view.qualitativeNotes,

@@ -1467,6 +1467,7 @@ export class ActorPF extends foundry.documents.Actor {
             choices: item.flags?.pf1?.choices ?? {},
             isPhysicalGear: Boolean(item.isPhysical),
             isArmorOrShield,
+            ...(typeof item._stats?.createdTime === "number" ? { createdTime: item._stats.createdTime } : {}),
           });
         }
       }
@@ -2217,19 +2218,55 @@ export class ActorPF extends foundry.documents.Actor {
     // Build updated finite DR pool balance patch (e.g., Stoneskin) if any DR pool absorbed damage
     const drPoolUpdates = options.defenseBreakdown?.drPoolUpdates;
     let nextDrPoolFlag = null;
+    const staleDrPoolDeletes = {};
     if (Array.isArray(drPoolUpdates) && drPoolUpdates.length > 0) {
       const existingPools = (this.flags?.["pf1-next"]?.drPoolRemaining ?? this.getFlag?.("pf1-next", "drPoolRemaining") ?? {});
-      nextDrPoolFlag = { ...existingPools };
+      const extractedDefenses = extractActorDefenses(this);
+      const activePoolById = new Map();
+      for (const spec of extractedDefenses.dr) {
+        if (typeof spec.id === "string" && spec.id.length > 0) {
+          activePoolById.set(spec.id, spec);
+        }
+      }
+      nextDrPoolFlag = {};
+      for (const [key, val] of Object.entries(existingPools)) {
+        if (activePoolById.size === 0 || activePoolById.has(key)) {
+          nextDrPoolFlag[key] = val;
+        }
+        else {
+          staleDrPoolDeletes[`flags.pf1-next.drPoolRemaining.-=${key}`] = null;
+        }
+      }
       for (const upd of drPoolUpdates) {
         if (upd?.kind === "dr" && typeof upd.id === "string") {
-          nextDrPoolFlag[upd.id] = upd.remainingAfter;
+          const absorbed = Number(upd.absorbed);
+          if (Number.isFinite(absorbed) && absorbed > 0) {
+            const spec = activePoolById.get(upd.id);
+            let curRem;
+            if (typeof nextDrPoolFlag[upd.id] === "number" && Number.isFinite(nextDrPoolFlag[upd.id])) {
+              curRem = nextDrPoolFlag[upd.id];
+            }
+            else if (typeof spec?.poolRemaining === "number") {
+              curRem = spec.poolRemaining;
+            }
+            else if (typeof upd.remainingBefore === "number" && Number.isFinite(upd.remainingBefore)) {
+              curRem = upd.remainingBefore;
+            }
+            else {
+              curRem = Number(upd.remainingAfter ?? 0) + absorbed;
+            }
+            nextDrPoolFlag[upd.id] = Math.max(0, Math.floor(curRem - absorbed));
+          }
+          else if (typeof upd.remainingAfter === "number" && Number.isFinite(upd.remainingAfter)) {
+            nextDrPoolFlag[upd.id] = Math.max(0, Math.floor(upd.remainingAfter));
+          }
         }
       }
     }
 
     if (value === 0) {
       if (nextDrPoolFlag && this.isOwner && typeof this.update === "function") {
-        await this.update({ "flags.pf1-next.drPoolRemaining": nextDrPoolFlag });
+        await this.update({ "flags.pf1-next.drPoolRemaining": nextDrPoolFlag, ...staleDrPoolDeletes });
       }
       console.warn("Attempting to apply 0 damage.");
       return false;
@@ -2329,6 +2366,7 @@ export class ActorPF extends foundry.documents.Actor {
 
     if (nextDrPoolFlag) {
       updateData["flags.pf1-next.drPoolRemaining"] = nextDrPoolFlag;
+      Object.assign(updateData, staleDrPoolDeletes);
     }
 
     return this.update(updateData);

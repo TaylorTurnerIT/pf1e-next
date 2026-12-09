@@ -57,6 +57,8 @@ export type RollOptionDockSurface = "top-bar" | "situational-menu";
 export interface OwnedStanceItemSystemData {
   readonly tag?: string;
   readonly subType?: string;
+  readonly weaponSubtype?: string;
+  readonly carried?: boolean;
   readonly equipped?: boolean;
   readonly active?: boolean;
   readonly disabled?: boolean;
@@ -1173,8 +1175,9 @@ export function buildCharacterScopedToggles(
       }
     }
 
-    // Fallback to canonical catalog only when the item did not already declare its own RollOption RE.
-    if (!itemDeclaredRollOption) {
+    // Fallback to canonical catalog only when the item did not already declare its own RollOption RE
+    // (skip weapons so weapon names like "Bane Longsword" never synthesize class-feature toggles).
+    if (!itemDeclaredRollOption && item.type !== "weapon") {
       const desc = resolveCanonicalDescriptorForItem(item);
       if (!desc) continue;
       if (desc.featureTag && replacedFeatureTags.has(desc.featureTag)) continue;
@@ -1207,6 +1210,39 @@ export function buildCharacterScopedToggles(
         }
       : null;
     registerRuleOption(env.rule as RollOptionRule, syntheticItem);
+  }
+
+  // 2B. Populate Magus Arcane Pool weapon picker suboptions when no custom rule supplied them.
+  const arcanePoolCandidate = byOption.get("self:mode:arcane-pool");
+  if (arcanePoolCandidate && arcanePoolCandidate.suboptions.length === 0) {
+    const equippedWeapons = ownedItems.filter((item) => {
+      if (item.type !== "weapon") return false;
+      if (!isItemEnabled(item)) return false;
+      if (item.system?.carried === false) return false;
+      return Boolean(getItemId(item));
+    });
+    const weaponChoices: Array<{ value: string; label: string; isMelee: boolean }> = equippedWeapons.map((w) => {
+      const sub = String(w.system?.weaponSubtype ?? w.system?.subType ?? "").toLowerCase();
+      return {
+        value: getItemId(w)!,
+        label: String(w.name ?? getItemId(w)),
+        isMelee: sub !== "ranged",
+      };
+    });
+    weaponChoices.push({ value: "unarmed-strike", label: "Unarmed Strike", isMelee: true });
+
+    const activeRaw = options.activeToggles?.["self:mode:arcane-pool"];
+    const storedChoice = typeof activeRaw === "string" ? activeRaw.trim() : "";
+    const hasStoredChoice = storedChoice.length > 0 && weaponChoices.some((c) => c.value === storedChoice);
+    const defaultChoice = weaponChoices.find((c) => c.isMelee)?.value ?? weaponChoices[0]?.value ?? "unarmed-strike";
+    const selectedWeaponId = hasStoredChoice ? storedChoice : defaultChoice;
+
+    arcanePoolCandidate.selectedSuboption = selectedWeaponId;
+    arcanePoolCandidate.suboptions = weaponChoices.map((c) => ({
+      value: c.value,
+      label: c.label,
+      selected: c.value === selectedWeaponId,
+    }));
   }
 
   // 3. Under EitR 2021, grant universal Risky Strike & Defensive Stance ONLY to martial chassis

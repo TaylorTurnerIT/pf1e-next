@@ -215,7 +215,8 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
 
   const dr: ExtractedDamageReductionSpec[] = [];
   if (Array.isArray(nextDefenses?.dr)) {
-    for (const reEntry of nextDefenses.dr) {
+    for (let idx = 0; idx < nextDefenses.dr.length; idx += 1) {
+      const reEntry = nextDefenses.dr[idx];
       const value = Number(reEntry?.value ?? 0);
       if (!(value > 0)) continue;
       const bypassTraits = Array.isArray(reEntry?.bypassTraits)
@@ -226,7 +227,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
         : (bypassTraits.length === 0 ? "none" : "or");
       const entryId = typeof (reEntry as { id?: unknown })?.id === "string" && (reEntry as { id: string }).id.length > 0
         ? (reEntry as { id: string }).id
-        : `re-dr:${bypassLogic}:${bypassTraits.join(",")}:${value}`;
+        : `re-dr:${idx}:${bypassLogic}:${bypassTraits.join(",")}:${value}`;
       const rawPoolMax = reEntry?.poolMax;
       const poolMax = typeof rawPoolMax === "number" && Number.isFinite(rawPoolMax) ? Math.max(0, Math.floor(rawPoolMax)) : null;
       const rawPoolRem = (reEntry as { poolRemaining?: unknown })?.poolRemaining;

@@ -320,7 +320,11 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const strike = this.#findStrike(bundle.unifiedStrikes);
     if (strike) this.#strikeLabel = strike.label;
 
-    const dockVm = buildRollOptionsDockViewModel(bundle.preparedActor, bundle.ownedStanceItems, bundle.rulesetVariant);
+    const dockVm = buildRollOptionsDockViewModel(bundle.preparedActor, bundle.ownedStanceItems, bundle.rulesetVariant, {
+      activeToggles: Object.fromEntries(
+        Array.from(this.#activeStances, (opt) => [opt, this.#stanceSuboptions[opt] ?? true]),
+      ),
+    });
     const ownedStances = dockVm.topBarToggles.filter((t) => !t.isUniversal);
 
     this.#tactical = evaluateLiveTacticalSituation({

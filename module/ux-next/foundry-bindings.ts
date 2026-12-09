@@ -192,6 +192,7 @@ export interface ChatActionPayload {
   readonly duration: string | null;
   readonly damageInstances?: readonly Record<string, unknown>[];
   readonly resolveDefenses?: boolean;
+  readonly drPoolUpdates?: readonly Record<string, unknown>[];
 }
 
 export interface ChatActionOutcome {
@@ -361,7 +362,11 @@ export async function handlePF1NextChatAction(
   ) {
     if (payload.value === null) return { applied: false, count: 0 };
     const delta = Math.max(0, Math.floor(payload.value * payload.ratio));
-    if (delta <= 0 && (!payload.damageInstances || payload.damageInstances.length === 0)) {
+    if (
+      delta <= 0
+      && (!payload.damageInstances || payload.damageInstances.length === 0)
+      && (!payload.drPoolUpdates || payload.drPoolUpdates.length === 0)
+    ) {
       notify?.info?.("No damage to apply (0).");
       return { applied: false, count: 0, refusedCount: targets.length };
     }
@@ -395,15 +400,25 @@ export async function handlePF1NextChatAction(
           const hpBefore = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
           const tempBefore = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
           const hasTypedInstances = Array.isArray(payload.damageInstances) && payload.damageInstances.length > 0;
+          const hasPreMitigatedPools = !hasTypedInstances
+            && Array.isArray(payload.drPoolUpdates)
+            && payload.drPoolUpdates.length > 0;
           const applyOpts: Record<string, unknown> | undefined = hasTypedInstances
             ? {
                 ratio: payload.ratio,
                 damageInstances: payload.damageInstances,
                 resolveDefenses: payload.resolveDefenses !== false,
               }
-            : undefined;
+            : (hasPreMitigatedPools
+                ? {
+                    defenseBreakdown: {
+                      totalDamage: delta,
+                      drPoolUpdates: payload.drPoolUpdates,
+                    },
+                  }
+                : undefined);
           const res = applyOpts
-            ? await targetActor.applyDamage(payload.value, applyOpts)
+            ? await targetActor.applyDamage(hasTypedInstances ? payload.value : delta, applyOpts)
             : await targetActor.applyDamage(delta);
 
           const breakdown = applyOpts?.defenseBreakdown as { totalDamage?: number } | undefined;
@@ -593,17 +608,12 @@ export async function handlePF1NextChatAction(
 
     let fallbackApplied = 0;
     if (fallbackTargets.length > 0) {
-      const worldTime = (runtime.game as { time?: { worldTime?: number } } | undefined)?.time?.worldTime;
-      const fallbackDuration = parsedDuration
-        ? {
-            ...parsedDuration.buffDuration,
-            ...(typeof worldTime === "number" && Number.isFinite(worldTime) ? { start: worldTime } : {}),
-          }
-        : undefined;
+      const fallbackDuration = parsedDuration ? { ...parsedDuration.buffDuration } : undefined;
       const result = await applyToAllTargets(fallbackTargets, {
         uuid: `Compendium.pf1-next.conditions.Item.${payload.conditionId}`,
         name: payload.conditionId,
         type: "buff",
+        refreshDuration: Boolean(fallbackDuration),
         system: {
           active: true,
           tag: payload.conditionId,
@@ -667,27 +677,45 @@ export function pruneUnauthorizedChatButtons(
   const actionButtonsSelector =
     '[data-action="applyDamageNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-damage"], [data-action="pf1-next-apply-target-damage"]';
 
+  const isGM = Boolean(runtime.game?.user?.isGM);
+  const pendingAt = Number(msgFlags?.ammoCommitPendingAt ?? 0);
+  const isStalePendingForGm = isGM
+    && msgFlags?.ammoCommitPending === true
+    && Number.isFinite(pendingAt)
+    && pendingAt > 0
+    && (Date.now() - pendingAt) >= 30_000;
+
   // Disable Apply/Condition buttons for ALL viewers (including GM) while ammo debit is pending or failed
+  // (GM regains confirm-gated override if a pending debit is stranded > 30s).
   if (msgFlags?.ammoCommitPending === true || msgFlags?.ammoCommitFailed === true) {
     let disabledCount = 0;
-    for (const btn of container.querySelectorAll(actionButtonsSelector)) {
-      btn.disabled = true;
-      btn.setAttribute?.("aria-disabled", "true");
-      disabledCount += 1;
+    if (!isStalePendingForGm) {
+      for (const btn of container.querySelectorAll(actionButtonsSelector)) {
+        btn.disabled = true;
+        btn.setAttribute?.("aria-disabled", "true");
+        disabledCount += 1;
+      }
     }
-    if (msgFlags?.ammoCommitFailed === true) {
-      const cardEl = container.querySelector?.(".pf1-next-card");
-      if (cardEl && typeof cardEl.insertAdjacentHTML === "function" && !cardEl.querySelector?.("[data-ammo-commit-failed]")) {
+    const cardEl = container.querySelector?.(".pf1-next-card");
+    if (cardEl && typeof cardEl.insertAdjacentHTML === "function") {
+      if (msgFlags?.ammoCommitFailed === true && !cardEl.querySelector?.("[data-ammo-commit-failed]")) {
         cardEl.insertAdjacentHTML(
           "beforeend",
-          `<div class="pf1-next-tactical-banner pf1-next-tactical-banner--warning" data-ammo-commit-failed="true">Cancelled: ammunition debit failed.</div>`,
+          `<div class="pf1-next-card__tactical is-warning" data-ammo-commit-failed="true"><div class="pf1-next-card__tactical-warn">Cancelled: ammunition debit failed.</div></div>`,
+        );
+      } else if (msgFlags?.ammoCommitPending === true && !cardEl.querySelector?.("[data-ammo-commit-pending]")) {
+        const pendingText = isStalePendingForGm
+          ? "Ammunition debit timed out — GM may click Apply to override."
+          : "Ammunition debit in progress…";
+        cardEl.insertAdjacentHTML(
+          "beforeend",
+          `<div class="pf1-next-card__tactical is-warning" data-ammo-commit-pending="true"><div class="pf1-next-card__tactical-warn">${pendingText}</div></div>`,
         );
       }
     }
     return disabledCount;
   }
 
-  const isGM = Boolean(runtime.game?.user?.isGM);
   if (isGM) return 0;
 
   const fallbackTargetId = typeof msgFlags?.targetTokenId === "string" ? msgFlags.targetTokenId : null;
@@ -780,12 +808,21 @@ function computeMessageListSignature(list: readonly MessageLikeRecord[]): string
   return `${len}:${firstId}:${midId}:${lastId}`;
 }
 
+function getSnapshotPriority(meta: { readonly authoritative?: boolean; readonly source?: string } | null | undefined): number {
+  if (!meta) return 0;
+  let score = meta.authoritative === true ? 100 : 0;
+  if (meta.source === "live-gm") score += 30;
+  else if (meta.source === "create-hook") score += 20;
+  else if (meta.source === "render-replay") score += 10;
+  return score;
+}
+
 function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
   const list = readMessageRecords(runtime);
   const sig = computeMessageListSignature(list);
   if (sig === gmSnapshotIndexSignature) return;
   gmSnapshotIndexSignature = sig;
-  const seenCompanions = new Map<string, { readonly entry: MessageLikeRecord; readonly authoritative: boolean }>();
+  const seenCompanions = new Map<string, { readonly entry: MessageLikeRecord; readonly priority: number }>();
   const isActiveGm = Boolean(runtime.game?.user?.isGM) && runtime.game?.users?.activeGM?.isSelf !== false;
   for (let i = 0; i < list.length; i += 1) {
     const entry = list[i];
@@ -804,15 +841,16 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
         f.source === "live-gm" || f.source === "create-hook" || f.source === "render-replay"
           ? f.source
           : undefined;
+      const entryPriority = getSnapshotPriority({ authoritative: entryIsAuth, source: entrySource });
       const prior = seenCompanions.get(f.parentMessageId);
       if (prior) {
-        if (entryIsAuth && !prior.authoritative) {
-          // Prefer the authoritative attack-time companion over an earlier replay duplicate
+        if (entryPriority > prior.priority) {
+          // Prefer higher-priority companion (`live-gm` > `create-hook` > `render-replay`, authoritative > non-authoritative)
           if (isActiveGm && typeof prior.entry?.delete === "function") {
             void prior.entry.delete().catch(() => undefined);
           }
         } else {
-          // Clean up any lower-priority duplicate companion snapshot for the same parent attack card
+          // Clean up any lower-priority or equal duplicate companion snapshot for the same parent attack card
           if (isActiveGm && typeof entry?.delete === "function") {
             void entry.delete().catch(() => undefined);
           }
@@ -820,10 +858,8 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
         }
       }
       const existingCached = GM_SNAPSHOT_CACHE.get(f.parentMessageId);
-      const existingIsHigherPriority =
-        (existingCached?.authoritative === true && !entryIsAuth)
-        || (existingCached?.source === "live-gm" && entrySource !== "live-gm");
-      if (!existingIsHigherPriority) {
+      const existingPriority = getSnapshotPriority(existingCached);
+      if (entryPriority >= existingPriority) {
         GM_SNAPSHOT_CACHE.set(f.parentMessageId, {
           resolution: f.resolution as FullAttackResolutionResult,
           tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
@@ -838,7 +874,7 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
       }
       if (typeof entry?.id === "string" && entry.id.length > 0) {
         GM_SNAPSHOT_COMPANION_IDS.set(f.parentMessageId, entry.id);
-        seenCompanions.set(f.parentMessageId, { entry, authoritative: entryIsAuth });
+        seenCompanions.set(f.parentMessageId, { entry, priority: entryPriority });
       }
     }
   }
@@ -1114,9 +1150,12 @@ async function persistGmCompanionSnapshot(
     if (isAuthoritative) {
       const existingMsg = readMessageRecords(runtime).find((m) => m?.id === existingCompanionId);
       const existingFlags = existingMsg?.flags?.["pf1-next"];
-      const existingIsAuth = Boolean(existingFlags?.authoritative);
-      const existingIsLiveGm = existingFlags?.source === "live-gm";
-      const shouldSupersede = !existingIsAuth || (isLiveGm && !existingIsLiveGm);
+      const existingPriority = getSnapshotPriority({
+        authoritative: Boolean(existingFlags?.authoritative),
+        source: typeof existingFlags?.source === "string" ? existingFlags.source : undefined,
+      });
+      const incomingPriority = getSnapshotPriority(snapshot);
+      const shouldSupersede = incomingPriority > existingPriority;
       if (existingMsg && shouldSupersede && typeof existingMsg.update === "function") {
         const updateFlags = {
           type: "gm-snapshot",
@@ -1327,7 +1366,7 @@ export async function hydrateAttackCardForViewer(
               : "Original attack-time target state unavailable (target removed before GM capture).";
             cardEl.insertAdjacentHTML(
               "beforeend",
-              `<div class="pf1-next-tactical-banner pf1-next-tactical-banner--warning" data-gm-snapshot-unavailable="true">${unavailableMsg}</div>`,
+              `<div class="pf1-next-card__tactical is-warning" data-gm-snapshot-unavailable="true"><div class="pf1-next-card__tactical-warn">${unavailableMsg}</div></div>`,
             );
           }
         }
@@ -1705,11 +1744,19 @@ export function registerPF1NextRuntime(
         ) {
           event.preventDefault();
           const msgObj = message as {
+            id?: string;
             flags?: Record<string, Record<string, unknown> | undefined>;
+            update?: (data: Record<string, unknown>) => Promise<unknown>;
             setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
           } | null;
           const msgFlags = msgObj?.flags?.["pf1-next"];
-          if (msgFlags?.ammoCommitPending === true) {
+          const pendingAt = Number(msgFlags?.ammoCommitPendingAt ?? 0);
+          const canGmOverrideStalePending = Boolean(runtime.game?.user?.isGM)
+            && msgFlags?.ammoCommitPending === true
+            && Number.isFinite(pendingAt)
+            && pendingAt > 0
+            && (Date.now() - pendingAt) >= 30_000;
+          if (msgFlags?.ammoCommitPending === true && !canGmOverrideStalePending) {
             runtime.ui?.notifications?.warn?.("Ammunition debit is still completing — wait a moment and try again.");
             return;
           }
@@ -1763,6 +1810,37 @@ export function registerPF1NextRuntime(
             ? typedInstances.reduce((sum, inst) => sum + Math.max(0, Number(inst?.amount ?? inst?.value ?? 0)), 0)
             : null;
 
+          // When the GM clicks Apply on a pre-mitigated strike card, forward the finite DR pool updates
+          // (e.g., Stoneskin) from the non-privacy resolution or GM-only snapshot so Apply debits the pool!
+          let preMitigatedDrPoolUpdates: readonly Record<string, unknown>[] | undefined;
+          if (sameTargetAlreadyMitigated && basePayload.action !== "applyConditionNext") {
+            const msgId = typeof msgObj?.id === "string" && msgObj.id.length > 0 ? msgObj.id : null;
+            const resSource =
+              (msgFlags?.resolution && typeof msgFlags.resolution === "object"
+                ? (msgFlags.resolution as FullAttackResolutionResult)
+                : null)
+              ?? (runtime.game?.user?.isGM ? findPersistedGmSnapshot(msgId, runtime)?.resolution ?? null : null);
+            if (resSource) {
+              let updates: readonly { readonly kind?: string; readonly absorbed?: number }[] = [];
+              if (btn.dataset.clustered === "true") {
+                updates = resSource.clusteredDamage?.poolUpdates ?? [];
+              } else if (basePayload.attackIndex !== null) {
+                const atk = resSource.attacks.find((a) => a.index === basePayload.attackIndex)
+                  ?? resSource.attacks[basePayload.attackIndex];
+                if (atk) {
+                  updates = [
+                    ...(atk.damage?.poolUpdates ?? []),
+                    ...(atk.manyshotSecondaryDamage?.poolUpdates ?? []),
+                  ];
+                }
+              }
+              const drOnly = updates.filter((u) => u?.kind === "dr" && Number(u.absorbed ?? 0) > 0);
+              if (drOnly.length > 0) {
+                preMitigatedDrPoolUpdates = drOnly as unknown as readonly Record<string, unknown>[];
+              }
+            }
+          }
+
           const payload: ChatActionPayload = {
             ...basePayload,
             ...(useTypedDefenses && typedInstances
@@ -1771,17 +1849,41 @@ export function registerPF1NextRuntime(
                   damageInstances: typedInstances,
                   resolveDefenses: true,
                 }
-              : {}),
+              : (preMitigatedDrPoolUpdates ? { drPoolUpdates: preMitigatedDrPoolUpdates } : {})),
           };
 
           const btnKey = buildChatButtonKey(btn.dataset);
           const runAction = async (): Promise<void> => {
+            const confirmFn =
+              runtime.foundry?.applications?.api?.DialogV2?.confirm
+              ?? (globalThis as { foundry?: { applications?: { api?: { DialogV2?: { confirm?: (o: Record<string, unknown>) => Promise<boolean> } } } } }).foundry?.applications?.api?.DialogV2?.confirm;
+            if (canGmOverrideStalePending) {
+              if (typeof confirmFn === "function") {
+                const overrideOk = await confirmFn({
+                  window: { title: "Override Pending Ammunition?" },
+                  content: "<p>Ammunition debit has been pending for over 30 seconds. Override and apply this card anyway?</p>",
+                });
+                if (!overrideOk) return;
+              }
+              if (msgObj && typeof msgObj.update === "function") {
+                try {
+                  await msgObj.update({ "flags.pf1-next.ammoCommitPending": false });
+                } catch {
+                  if (msgFlags) msgFlags.ammoCommitPending = false;
+                }
+              } else if (msgObj && typeof msgObj.setFlag === "function") {
+                try {
+                  await msgObj.setFlag("pf1-next", "ammoCommitPending", false);
+                } catch {
+                  if (msgFlags) msgFlags.ammoCommitPending = false;
+                }
+              } else if (msgFlags) {
+                msgFlags.ammoCommitPending = false;
+              }
+            }
             const existingAppliedMap = msgFlags?.appliedButtons as Record<string, boolean> | undefined;
             const alreadyApplied = btn.dataset?.pf1Applied === "true" || Boolean(existingAppliedMap?.[btnKey]);
             if (alreadyApplied) {
-              const confirmFn =
-                runtime.foundry?.applications?.api?.DialogV2?.confirm
-                ?? (globalThis as { foundry?: { applications?: { api?: { DialogV2?: { confirm?: (o: Record<string, unknown>) => Promise<boolean> } } } } }).foundry?.applications?.api?.DialogV2?.confirm;
               if (typeof confirmFn === "function") {
                 const again = await confirmFn({
                   window: { title: "Apply Again?" },

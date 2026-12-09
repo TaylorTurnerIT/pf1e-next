@@ -589,4 +589,128 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       debugSpy.mockRestore();
     }
   });
+
+  it("assigns unique per-instance DR pool keys on Stoneskin recast and prunes stale keys via BuffModel & ActorPF", async () => {
+    const { DEFAULT_ACTOR_PREPARATION_PIPELINE } = await import("../../module/rules/pipeline");
+    const { extractActorDefenses } = await import("../../module/combat-next/target-defense-adapter");
+    // @ts-expect-error -- PF1 core .mjs runtime module without standalone .d.mts
+    const { BuffModel } = await import("../../module/models/item/buff-model.mjs");
+
+    const stoneskinRule = {
+      key: "ResistanceDR" as const,
+      kind: "dr" as const,
+      value: 10,
+      bypass: { logic: "or" as const, traits: ["adamantine"] },
+      poolMax: 20,
+      label: "Stoneskin",
+    };
+
+    // Cast 1: buff item id "st-1", createdTime 1000
+    const prep1 = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
+      actorId: "act-recast",
+      rulesetVariant: "paizo_1pp",
+      rules: [],
+      baseRollContext: { options: new Set(), values: new Map() },
+      items: [{ id: "st-1", name: "Stoneskin", type: "buff", enabled: true, createdTime: 1000, rules: [stoneskinRule] }],
+    });
+    const key1 = prep1.stage4.derived.defenses.dr[0]?.id;
+    expect(key1).toBeTruthy();
+
+    // Deplete Cast 1 to 0 in actor flags
+    const actor: any = {
+      id: "act-recast",
+      name: "Seelah",
+      isOwner: true,
+      flags: { "pf1-next": { drPoolRemaining: { [key1!]: 0 } } },
+      getFlag(scope: string, key: string) { return this.flags?.[scope]?.[key]; },
+      pf1eNext: { stage4: prep1.stage4 },
+      system: { traits: {}, attributes: { hp: { value: 60, max: 60, temp: 0, nonlethal: 0 } } },
+      update: vi.fn(async (patch: Record<string, any>) => {
+        for (const [k, v] of Object.entries(patch)) {
+          if (k.startsWith("flags.pf1-next.drPoolRemaining.-=")) {
+            const delKey = k.slice("flags.pf1-next.drPoolRemaining.-=".length);
+            delete actor.flags["pf1-next"].drPoolRemaining[delKey];
+          } else if (k === "flags.pf1-next.drPoolRemaining") {
+            actor.flags["pf1-next"].drPoolRemaining = { ...actor.flags["pf1-next"].drPoolRemaining, ...v };
+          }
+        }
+      }),
+    };
+    expect(extractActorDefenses(actor).dr[0]?.poolRemaining).toBe(0);
+
+    // Cast 2: recast creates new buff item id "st-2", createdTime 2000 -> fresh full pool 20!
+    const prep2 = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
+      actorId: "act-recast",
+      rulesetVariant: "paizo_1pp",
+      rules: [],
+      baseRollContext: { options: new Set(), values: new Map() },
+      items: [{ id: "st-2", name: "Stoneskin", type: "buff", enabled: true, createdTime: 2000, rules: [stoneskinRule] }],
+    });
+    const key2 = prep2.stage4.derived.defenses.dr[0]?.id;
+    expect(key2).toBeTruthy();
+    expect(key2).not.toBe(key1);
+    actor.pf1eNext = { stage4: prep2.stage4 };
+    expect(extractActorDefenses(actor).dr[0]?.poolRemaining).toBe(20);
+
+    // BuffModel#_clearFiniteDrPools prunes cast 1's key cleanly when buff 1 is deactivated/deleted
+    const mockBuffModel: any = {
+      parent: { id: "st-1", flags: {} },
+      rules: [stoneskinRule],
+    };
+    await BuffModel.prototype._clearFiniteDrPools.call(mockBuffModel, actor);
+    expect(actor.flags["pf1-next"].drPoolRemaining[key1!]).toBeUndefined();
+  });
+
+  it("refreshes BuffModel tracking ActiveEffect start clock when pf1NextRefreshDuration is set", async () => {
+    // @ts-expect-error -- PF1 core .mjs runtime module without standalone .d.mts
+    const { BuffModel } = await import("../../module/models/item/buff-model.mjs");
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConst = (globalThis as Record<string, unknown>).CONST;
+    const trackerUpdates: Array<Record<string, unknown>> = [];
+    const oldTracker = {
+      type: "buff",
+      start: { time: 100, initiative: 12 },
+      getFlag: (scope: string, key: string) => scope === "pf1-next" && key === "tracker",
+      update: vi.fn(async (data: Record<string, unknown>) => {
+        trackerUpdates.push(data);
+        if ((data as { start?: { time?: number } }).start?.time !== undefined) {
+          oldTracker.start.time = (data as { start: { time: number } }).start.time;
+        }
+      }),
+    };
+    const fakeParent = {
+      effects: [oldTracker],
+      getEffectData: vi.fn(async ({ update }: { update?: boolean } = {}) => ({
+        duration: { seconds: 6 },
+        start: update === true ? {} : { time: 106, initiative: 18 },
+      })),
+    };
+    const fakeBuffModel: any = {
+      active: true,
+      parent: fakeParent,
+      get effect() { return oldTracker; },
+    };
+
+    try {
+      // Without pf1NextRefreshDuration -> update: true keeps original start time
+      await BuffModel.prototype._updateTrackingEffect.call(fakeBuffModel, { system: { active: true } }, {});
+      expect(fakeParent.getEffectData).toHaveBeenLastCalledWith({ update: true });
+      expect(oldTracker.start.time).toBe(100);
+
+      // With pf1NextRefreshDuration: true -> update: false resets start.time & start.initiative!
+      await BuffModel.prototype._updateTrackingEffect.call(
+        fakeBuffModel,
+        { system: { active: true } },
+        { pf1NextRefreshDuration: true },
+      );
+      expect(fakeParent.getEffectData).toHaveBeenLastCalledWith({ update: false });
+      expect(oldTracker.start.time).toBe(106);
+      expect(trackerUpdates[1]).toMatchObject({ start: { time: 106, initiative: 18 } });
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONST = origConst;
+    }
+  });
 });
