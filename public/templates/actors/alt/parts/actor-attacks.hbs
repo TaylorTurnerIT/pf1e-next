@@ -28,7 +28,7 @@
       </li>
     {{/each}}
     {{#each saves as |savingThrow id|}}
-      <li class="attribute saving-throw" data-save="{{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
+      <li class="attribute saving-throw {{#if (eq @root.pf1Next.inspectedStatKey (concat "save." id))}}is-inspected{{/if}}" data-save="{{id}}" data-savingthrow="{{id}}" data-tooltip-extended="save.{{id}}">
         <h4 class="attribute-name box-title rollable" data-action="rollSave" data-save="{{id}}">{{savingThrow.label}}</h4>
         <div class="attribute-value" data-action="inspectStat" data-stat-key="save.{{id}}">
           <span class="large">{{numberFormat savingThrow.total decimals=0 sign=true}}</span>
@@ -38,17 +38,17 @@
   </ul>
 
   {{!-- Row 2: Base Combat Stats | Combat Maneuvers | Attack Bonuses --}}
-  <ul class="attributes armor-class flexrow" style="flex: none">
-    <div class="flexcol">
-      <li><h3 class="block-header">{{localize "PF1AS.BaseCombatStats"}}</h3></li>
-      <ul class="attributes misc-base flexrow" style="flex: 0 0 40px">
-        <li class="attribute initiative" data-attribute="init" data-tooltip-extended="init">
+  <div class="pf1alt-combat-stats-grid">
+    <div class="pf1alt-combat-stat-group">
+      <h3 class="block-header">{{localize "PF1AS.BaseCombatStats"}}</h3>
+      <ul class="attributes misc-base flexrow">
+        <li class="attribute initiative {{#if (eq @root.pf1Next.inspectedStatKey "init")}}is-inspected{{/if}}" data-attribute="init" data-tooltip-extended="init">
           <h4 class="attribute-name box-title rollable" data-action="rollInit">{{localize "PF1.Initiative.Label"}}</h4>
           <div class="attribute-value" data-action="inspectStat" data-stat-key="init">
             <span class="large">{{numberFormat system.attributes.init.total decimals=0 sign=true}}</span>
           </div>
         </li>
-        <li class="attribute bab" data-attribute="bab" data-tooltip-extended="bab">
+        <li class="attribute bab {{#if (eq @root.pf1Next.inspectedStatKey "bab")}}is-inspected{{/if}}" data-attribute="bab" data-tooltip-extended="bab">
           <h4 class="attribute-name box-title rollable" data-action="rollBAB">{{localize "PF1.BAB.Abbr"}}</h4>
           <div class="attribute-value" data-action="inspectStat" data-stat-key="bab">
             <span class="large">{{numberFormat system.attributes.bab.total decimals=0 sign=true}}</span>
@@ -57,9 +57,9 @@
       </ul>
     </div>
 
-    <div class="flexcol">
-      <li><h3 class="block-header">{{localize "PF1AS.CombatManeuvers"}}</h3></li>
-      <ul class="attributes misc-base flexrow" style="flex: 0 0 40px">
+    <div class="pf1alt-combat-stat-group">
+      <h3 class="block-header">{{localize "PF1AS.CombatManeuvers"}}</h3>
+      <ul class="attributes misc-base flexrow">
         <li class="attribute cmd" data-attribute="cmd">
           <h4 class="attribute-name box-title">{{localize "PF1.CMD.Abbr"}} ({{localize "PF1AS.FFShort"}})
             <a class="note-editor small" data-action="openAltNoteEditor" data-for="system.attributes.cmdNotes" data-title="{{localize "PF1.CMD.Notes"}}"><i class="fa-solid fa-edit"></i></a>
@@ -80,9 +80,9 @@
       </ul>
     </div>
 
-    <div class="flexcol">
-      <li><h3 class="block-header">{{localize "PF1AS.AttackBonuses"}}</h3></li>
-      <ul class="attributes misc-base flexrow" style="flex: 0 0 40px">
+    <div class="pf1alt-combat-stat-group">
+      <h3 class="block-header">{{localize "PF1AS.AttackBonuses"}}</h3>
+      <ul class="attributes misc-base flexrow">
         <li class="attribute attack melee" data-attribute="melee" data-tooltip-extended="generic.attack.melee">
           <h4 class="attribute-name box-title rollable" data-action="useGenericAttack" data-type="weapon" data-range="melee">{{localize "PF1.Melee"}}</h4>
           <div class="attribute-value">
@@ -97,12 +97,19 @@
         </li>
       </ul>
     </div>
-  </ul>
+  </div>
+
+  {{!-- Click-to-Inspect PF1e-Next Modifier Popover on Combat Tab --}}
+  {{#if pf1Next.modifierPopover}}
+    <div class="pf1alt-next-summary-popover">
+      {{> "systems/pf1-next/templates/ux-next/modifier-popover.hbs" pf1Next.modifierPopover}}
+    </div>
+  {{/if}}
 
   {{!-- PF1e-Next Stance Dock & Unified Strikes Strip --}}
-  {{#if (or pf1Next.stanceDock pf1Next.strikes.strikes.length)}}
+  {{#if (or pf1Next.showStanceDock pf1Next.strikes.strikes.length)}}
     <div class="pf1alt-next-combat-strip">
-      {{#if pf1Next.stanceDock}}
+      {{#if pf1Next.showStanceDock}}
         {{> "systems/pf1-next/templates/actors/parts/roll-options-dock.hbs" pf1Next.stanceDock}}
       {{/if}}
       {{#if pf1Next.strikes.strikes.length}}

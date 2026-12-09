@@ -34,6 +34,7 @@
   </div>
   {{/if}}
 
+  {{#unless hideSituationalMenu}}
   {{#if hasSituationalToggles}}
   <details class="pf1-next-situational-menu"{{#if situationalMenuOpen}} open{{/if}}>
     <summary class="pf1-next-situational-trigger">Situational</summary>
@@ -53,4 +54,5 @@
     </div>
   </details>
   {{/if}}
+  {{/unless}}
 </section>

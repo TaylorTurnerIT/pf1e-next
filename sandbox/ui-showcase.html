@@ -3516,9 +3516,145 @@
     color: var(--pf1alt-rollable-hover-color);
   }
 
-  /* Ensure tabs inside Foundry v14 AppV2 display cleanly */
+  /* Ensure tabs inside Foundry v14 AppV2 display and scroll cleanly without double scrollbars */
   .window-content .tab:not(.active) {
     display: none;
+  }
+
+  .pf1alt-root {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .primary-body,
+  .sheet-body {
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .primary-body > section.tab.active,
+  .sheet-body > section.tab.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .primary-body > section.tab.flexcol.active,
+  .sheet-body > section.tab.flexcol.active {
+    overflow: hidden;
+  }
+
+  .primary-body > section.tab.flexcol.active > .attributes-body,
+  .primary-body > section.tab.flexcol.active > .combat-attacks,
+  .primary-body > section.tab.flexcol.active > .inventory-body,
+  .primary-body > section.tab.flexcol.active > .feats-body,
+  .primary-body > section.tab.flexcol.active > .skillset-body,
+  .primary-body > section.tab.flexcol.active > .buffs-body,
+  .sheet-body > section.tab.flexcol.active > .attributes-body,
+  .sheet-body > section.tab.flexcol.active > .combat-attacks,
+  .sheet-body > section.tab.flexcol.active > .inventory-body,
+  .sheet-body > section.tab.flexcol.active > .feats-body,
+  .sheet-body > section.tab.flexcol.active > .skillset-body,
+  .sheet-body > section.tab.flexcol.active > .buffs-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* Quick Actions panel grows cleanly without cramped inner overflow */
+  .details-attack-simple {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    min-height: 0;
+  }
+
+  /* Combat Tab Row 2: 3-column grid replacing clipped 40px nested lists */
+  .pf1alt-combat-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px 2px 2px;
+    flex: 0 0 auto;
+  }
+
+  .pf1alt-combat-stat-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pf1alt-combat-stat-group > .block-header {
+    margin: 0 0 4px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pf1alt-combat-stat-group > ul.attributes.misc-base {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    height: auto;
+  }
+
+  .pf1alt-combat-stat-group > ul.attributes.misc-base > li.attribute {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    min-height: 54px;
+    padding-bottom: 4px;
+  }
+
+  /* Single crisp d20 icon + clickable total on Skills tab */
+  .skills-list .skill .skill-mod-total,
+  .skills-list .skill .skill-master-mod-total {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0 6px 0 3px;
+  }
+
+  .skills-list .skill .skill-mod-total .image-d20,
+  .skills-list .skill .skill-master-mod-total .image-d20 {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23306b79' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7'/%3E%3Cpolygon points='12 6 18 16 6 16'/%3E%3Cline x1='12' y1='2' x2='12' y2='6'/%3E%3Cline x1='21' y1='7' x2='18' y2='16'/%3E%3Cline x1='3' y1='7' x2='6' y2='16'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+  }
+
+  .skills-list .skill .skill-mod-value {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--pf1alt-rollable-color);
+    margin: 0;
+    line-height: 1;
+  }
+
+  .skills-list .skill .skill-mod-value:hover {
+    color: var(--pf1alt-rollable-hover-color);
+  }
+
+  .skills-list .skill .skill-mod-value.negative {
+    color: var(--pf1alt-warning-color, #c0485a);
   }
 
   .pf1alt-next-summary-popover {
@@ -3534,6 +3670,10 @@
       grid-column: 1 / -1;
     }
 
+    .pf1alt-combat-stats-grid {
+      grid-template-columns: 1fr;
+    }
+
     .sheet-header {
       flex-wrap: wrap;
     }
@@ -3542,6 +3682,414 @@
       font-size: var(--font-size-16);
     }
   }
+}
+
+/* --------------------------------------------------- */
+/*  PF1e-Next Attack Dialog (Cool Grey / Steel-Blue)   */
+/* --------------------------------------------------- */
+.pf1alt.app.pf1alt-attack-dialog-window .window-content {
+  background: var(--pf1alt-sheet-background);
+  color: var(--pf1alt-font-color);
+  padding: 0;
+}
+
+.pf1alt-attack-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  font-family: var(--pf1alt-simple-text-font);
+  font-size: 13px;
+  color: var(--pf1alt-font-color);
+}
+
+.pf1alt-atk-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--pf1alt-divider-color);
+}
+
+.pf1alt-atk-icon {
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-border-color);
+  object-fit: cover;
+  flex: 0 0 34px;
+}
+
+.pf1alt-atk-heading {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pf1alt-atk-title {
+  margin: 0;
+  font-family: var(--pf1alt-box-title-font);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pf1alt-font-color);
+  border: none;
+}
+
+.pf1alt-atk-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--pf1alt-font-color-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pf1alt-atk-sep {
+  opacity: 0.55;
+}
+
+.pf1alt-atk-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--pf1alt-border-color);
+  background: var(--pf1alt-attribute-content-bg);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.pf1alt-atk-banner i {
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+.pf1alt-atk-banner.is-ok {
+  border-color: rgba(65, 148, 179, 0.55);
+  background: rgba(65, 148, 179, 0.14);
+}
+
+.pf1alt-atk-banner.is-ok i {
+  color: #3583a3;
+}
+
+.pf1alt-atk-banner.is-warning {
+  border-color: rgba(192, 72, 90, 0.58);
+  background: rgba(192, 72, 90, 0.14);
+}
+
+.pf1alt-atk-banner.is-warning i {
+  color: #c0485a;
+}
+
+.pf1alt-atk-banner.is-info {
+  border-color: var(--pf1alt-border-color);
+  background: var(--pf1alt-attribute-content-bg);
+}
+
+.pf1alt-atk-banner.is-info i {
+  color: var(--pf1alt-rollable-color);
+}
+
+.pf1alt-atk-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--pf1alt-divider-color);
+  background: var(--pf1alt-panel-bg);
+}
+
+.pf1alt-atk-section-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pf1alt-font-color-muted);
+  border: none;
+}
+
+.pf1alt-atk-flank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pf1alt-atk-flank-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pf1alt-atk-flank-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf1alt-atk-flank-reason {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--pf1alt-font-color-muted);
+}
+
+.pf1alt-atk-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.pf1alt-atk-badge.is-auto-on {
+  background: rgba(65, 148, 179, 0.22);
+  color: #2f7d9c;
+  border: 1px solid rgba(65, 148, 179, 0.5);
+}
+
+.pf1alt-atk-badge.is-auto-off {
+  background: var(--pf1alt-attribute-content-bg);
+  color: var(--pf1alt-font-color-muted);
+  border: 1px solid var(--pf1alt-border-color);
+}
+
+.pf1alt-atk-badge.is-override {
+  background: rgba(98, 118, 176, 0.22);
+  color: #4660a8;
+  border: 1px solid rgba(98, 118, 176, 0.55);
+}
+
+.pf1alt-atk-link-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pf1alt-rollable-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pf1alt-atk-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf1alt-atk-toggle-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--pf1alt-border-color);
+  background: var(--pf1alt-buttonbg);
+  color: var(--pf1alt-font-color);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.pf1alt-atk-toggle-pill:hover {
+  border-color: var(--pf1alt-rollable-color);
+  background: var(--pf1alt-nav-hover-shade);
+}
+
+.pf1alt-atk-toggle-pill.is-active {
+  background: rgba(65, 148, 179, 0.24);
+  border-color: #4194b3;
+  color: var(--pf1alt-font-color);
+  box-shadow: inset 0 0 0 1px rgba(110, 184, 204, 0.35);
+}
+
+.pf1alt-atk-grid-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pf1alt-atk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pf1alt-font-color-muted);
+}
+
+.pf1alt-atk-field select,
+.pf1alt-atk-field input {
+  height: 28px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-border-color);
+  background: var(--pf1alt-attribute-content-bg);
+  color: var(--pf1alt-font-color);
+  font-size: 12.5px;
+}
+
+.pf1alt-atk-preview {
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(65, 148, 179, 0.45);
+  background: rgba(65, 148, 179, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pf1alt-atk-preview-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.pf1alt-atk-preview-label {
+  font-weight: 600;
+  color: var(--pf1alt-font-color-muted);
+}
+
+.pf1alt-atk-preview-val {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--pf1alt-rollable-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf1alt-atk-preview-dmg {
+  font-weight: 700;
+  color: var(--pf1alt-font-color);
+}
+
+.pf1alt-atk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pf1alt-atk-tag {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--pf1alt-panel-bg);
+  border: 1px solid var(--pf1alt-border-color);
+  color: var(--pf1alt-font-color-muted);
+}
+
+.pf1alt-atk-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.pf1alt-atk-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 1px solid var(--pf1alt-border-color);
+  background: var(--pf1alt-buttonbg);
+  color: var(--pf1alt-font-color);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pf1alt-atk-btn.is-primary {
+  background: #2f7d9c;
+  border-color: #25647e;
+  color: #f4f8fa;
+}
+
+.pf1alt-atk-btn.is-primary:hover {
+  background: #388fb1;
+}
+
+.pf1alt-atk-btn.is-subtle:hover {
+  background: var(--pf1alt-nav-hover-shade);
+}
+
+/* Dark theme adjustments for Attack Dialog badges & buttons */
+.theme-dark .pf1alt-atk-badge.is-auto-on {
+  color: #7cc9df;
+}
+
+.theme-dark .pf1alt-atk-badge.is-override {
+  color: #9cb2f0;
+}
+
+.theme-dark .pf1alt-atk-banner.is-ok i {
+  color: #7cc9df;
+}
+
+.theme-dark .pf1alt-atk-banner.is-warning i {
+  color: #e27887;
+}
+
+/* --------------------------------------------------- */
+/*  PF1e-Next Tool Windows (Inspector/Builder/Meta)    */
+/* --------------------------------------------------- */
+.pf1alt.app.pf1-next-drawer-window .window-content,
+.pf1alt.app.pf1-next-builder-window .window-content {
+  background: var(--pf1alt-sheet-background);
+  color: var(--pf1alt-font-color);
+  padding: 0;
+  overflow: auto;
+}
+
+/* Chat Card Tactical Reach Warning & Situational Tags */
+.pf1-next-card__tactical {
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(110, 184, 204, 0.32);
+  background: rgba(110, 184, 204, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf1-next-card__tactical.is-warning {
+  border-color: rgba(192, 72, 90, 0.5);
+  background: rgba(192, 72, 90, 0.12);
+}
+
+.pf1-next-card__tactical-warn {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #c0485a;
+}
+
+.theme-dark .pf1-next-card__tactical-warn {
+  color: #e68694;
+}
+
+.pf1-next-card__tactical-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pf1-next-card__tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.14);
 }
 
 
@@ -4785,7 +5333,7 @@
   }
 
   .pf1-next-stance-pill:focus-visible {
-    outline: 2px solid var(--pf1-next-accent, #dca650);
+    outline: 2px solid var(--pf1-next-accent, #6eb8cc);
     outline-offset: 2px;
   }
 
@@ -4814,7 +5362,7 @@
   .pf1-next-stance-suboption {
     height: 1.75rem;
     padding: 0 0.45rem;
-    border: 1px solid var(--pf1-next-accent-border, rgba(220, 166, 80, 0.45));
+    border: 1px solid var(--pf1-next-accent-border, rgba(110, 184, 204, 0.54));
     border-radius: var(--pf1n-radius-sm, 4px);
     background: var(--pf1-next-surface, transparent);
     color: var(--pf1-next-text, inherit);
@@ -4963,7 +5511,7 @@
   }
 
   .pf1-next-popover-close:focus-visible {
-    outline: 2px solid var(--pf1-next-accent, #dca650);
+    outline: 2px solid var(--pf1-next-accent, #6eb8cc);
     outline-offset: 1px;
   }
 

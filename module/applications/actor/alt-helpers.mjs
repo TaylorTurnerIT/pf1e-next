@@ -176,6 +176,7 @@ export function registerAltSheetHandlebarsHelpers(handlebarsObj = Handlebars) {
       ((Number(abl?.damage) || 0) > 0 || (Number(abl?.drain) || 0) > 0 || (Number(abl?.userPenalty ?? abl?.penalty) || 0) > 0),
     isPositive: (value) => Number(value) > 0,
     isNegative: (value) => Number(value) < 0,
+    ne: (a, b) => a !== b,
     isMythicPath: (clazz) => clazz?.subType === "mythic" || clazz?.system?.subType === "mythic",
   };
 

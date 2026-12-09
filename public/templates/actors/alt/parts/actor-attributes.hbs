@@ -73,8 +73,8 @@
       <li class="attribute size high" data-attribute="size" data-tooltip-extended="size">
         <h4 class="attribute-name box-title">{{localize "PF1.Size"}}</h4>
         <div class="attribute-value">
-          <select class="actor-size" name="system.traits.size" style="width: 90%" {{disabled (not @root.edit)}}>
-            {{selectOptions config.actorSizes selected=system.traits.size}}
+          <select class="actor-size" name="system.traits.size.base" style="width: 90%" {{disabled (not @root.edit)}}>
+            {{selectOptions config.actorSizes selected=system.traits.size.base}}
           </select>
         </div>
         <div class="attribute-footer" data-tooltip-extended="stature">
@@ -145,7 +145,7 @@
       <li class="attribute maxdex" data-attribute="maxdex" data-tooltip-extended="max-dex">
         <h4 class="attribute-name box-title">{{localize "PF1.MaxDex.Short"}}</h4>
         <div class="attribute-value">
-          <span>{{#if (ne system.attributes.maxDexBonus null)}}{{system.attributes.maxDexBonus}}{{else}}∞{{/if}}</span>
+          <span>{{altMaxDexLabel}}</span>
         </div>
       </li>
     </ul>

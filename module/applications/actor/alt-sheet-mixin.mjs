@@ -4,11 +4,12 @@
  * Original work: foundryvtt-pf1-alt-sheet/module/sheets.mjs & tooltips.mjs (GPL-3.0)
  * Copyright (C) 2021 Nico Weichbrodt, Tryss Farron (Fair Strides), and Zenvy
  *
- * Modified for PF1e-Next on 2026-12-07:
+ * Modified for PF1e-Next on 2026-12-08:
  *  - Ported from AppV1/jQuery/lib-wrapper to Foundry v14 ApplicationV2 (`PARTS`, `actions`)
  *  - Wired the PF1e-Next 5-stage ActorPreparationPipeline, Character-Scoped Stance Dock,
- *    Unified Strikes & Iterative Chips, Click-to-Inspect Modifier Popover, Buff Clock,
- *    Metamagic Drawer, Guided Character Builder, and Build Inspector directly into the Alt Sheet.
+ *    Unified Strikes & Iterative Chips, Attack Dialog with Auto-Flanking + Manual Override,
+ *    Click-to-Inspect Modifier Popover, Buff Clock, Metamagic Drawer, Guided Character Builder,
+ *    and Build Inspector directly into the Alt Sheet.
  */
 
 import { SYSTEM_PATH } from "../../const.mjs";
@@ -22,9 +23,18 @@ import {
   computeAltNeededConcentration,
   normalizeAltSheetConfig,
 } from "./alt-helpers.mjs";
+import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
+import { AltBuilderAppPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
-import { DEFAULT_ACTOR_PREPARATION_PIPELINE } from "../../rules/pipeline.ts";
+import {
+  ACTIVE_STANCES_FLAG_KEY,
+  STRIKE_GRIP_FLAG_KEY,
+  buildPipelineBundleFromActor,
+  evaluateLiveTacticalSituation,
+  executeStrikeAttackRoll,
+  executeStrikeDamageRoll,
+} from "./alt-tactical-bridge.mjs";
 import { evaluateCharacterBenchpressing } from "../../engine/benchpressing-advisor.ts";
 import {
   MODIFIER_POPOVER_TEMPLATE,
@@ -51,108 +61,6 @@ import {
 const ALT_TPL_BASE = `${SYSTEM_PATH}/templates/actors/alt`;
 
 /**
- * Adapt a Foundry VTT v14 `ActorPF` document into a `pf1-next` 5-stage `ActorPipelineInput`.
- */
-function buildPipelineInputFromActor(actor, activeStances) {
-  const sys = actor.system ?? {};
-  const items = Array.from(actor.items ?? []);
-  const classes = {};
-  const pipelineItems = [];
-  const rules = [];
-  const ownedStanceItems = [];
-  const strikeItems = [];
-
-  for (const item of items) {
-    const tag = String(item.system?.tag || item.name || item.id).toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
-    if (item.type === "class") {
-      classes[tag] = Number(item.system?.level ?? 1);
-    }
-
-    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
-    const enabled
-      = item.type === "buff"
-        ? Boolean(item.system?.active)
-        : (item.type === "weapon" || item.type === "equipment"
-            ? Boolean(item.system?.equipped ?? true)
-            : !item.system?.disabled);
-
-    pipelineItems.push({
-      id: String(item.id),
-      name: String(item.name ?? tag),
-      tag,
-      type: String(item.type ?? "feat"),
-      enabled,
-      rules: itemRules,
-    });
-    if (enabled && itemRules.length > 0) {
-      rules.push(...itemRules);
-    }
-
-    if (item.type === "feat" || item.type === "buff" || item.type === "class") {
-      ownedStanceItems.push({
-        id: String(item.id),
-        name: String(item.name ?? tag),
-        tag,
-        type: String(item.type),
-        enabled,
-      });
-    }
-
-    if ((item.type === "weapon" || item.type === "attack") && (item.system?.equipped ?? true)) {
-      strikeItems.push({
-        id: String(item.id),
-        name: String(item.name ?? "Strike"),
-        img: item.img,
-        type: item.type,
-        subType: item.system?.subType ?? "weapon",
-        weaponSubtype: item.system?.weaponSubtype ?? "1h",
-        equipped: Boolean(item.system?.equipped ?? true),
-        enhancement: Number(item.system?.enh ?? 0),
-        damageDice: String(item.system?.damage?.parts?.[0]?.[0] ?? "1d8"),
-        damageTypes: [String(item.system?.damage?.parts?.[0]?.[1] ?? "slashing")],
-        critRange: Number(item.system?.critRange ?? 20),
-        critMult: Number(item.system?.critMult ?? 2),
-        reachFt: Number(sys.traits?.reach?.total?.melee ?? 5),
-      });
-    }
-  }
-
-  const rollOptionToggles = {};
-  for (const key of activeStances) {
-    rollOptionToggles[key] = true;
-  }
-
-  const pipelineInput = {
-    actorId: String(actor.id ?? "actor"),
-    rulesetVariant: "paizo_1pp",
-    rules,
-    baseRollContext: {
-      options: new Set(activeStances),
-    },
-    items: pipelineItems,
-    baseAbilities: {
-      str: Number(sys.abilities?.str?.value ?? 10),
-      dex: Number(sys.abilities?.dex?.value ?? 10),
-      con: Number(sys.abilities?.con?.value ?? 10),
-      int: Number(sys.abilities?.int?.value ?? 10),
-      wis: Number(sys.abilities?.wis?.value ?? 10),
-      cha: Number(sys.abilities?.cha?.value ?? 10),
-    },
-    level: Number(sys.details?.level?.value ?? 1),
-    bab: Number(sys.attributes?.bab?.total ?? 0),
-    baseSaves: {
-      fort: Number(sys.attributes?.savingThrows?.fort?.base ?? 0),
-      ref: Number(sys.attributes?.savingThrows?.ref?.base ?? 0),
-      will: Number(sys.attributes?.savingThrows?.will?.base ?? 0),
-    },
-    classes,
-    rollOptionToggles,
-  };
-
-  return { pipelineInput, ownedStanceItems, strikeItems };
-}
-
-/**
  * Mixin applying the ported Pathfinder 1e Alt Sheet layout and PF1e-Next features
  * onto `CharacterSheetPF` or `NPCSheetPF`.
  *
@@ -164,6 +72,7 @@ export const AltSheetMixin = (BaseClass) =>
     #inspectedStatKey = null;
     #inspectedStrikeId = null;
     #activeStances = new Set();
+    #gripOverrides = {};
 
     static DEFAULT_OPTIONS = {
       classes: ["pf1alt", ALT_SHEET_DEFAULT_THEME],
@@ -181,13 +90,23 @@ export const AltSheetMixin = (BaseClass) =>
         sortSectionItems: AltActorSheetBase.#onSortSectionItems,
         rollMasterSkill: AltActorSheetBase.#onRollMasterSkill,
         inspectStat: AltActorSheetBase.#onInspectStat,
+        closeModifierPopover: AltActorSheetBase.#onCloseModifierPopover,
         "inspect-strike": AltActorSheetBase.#onInspectStrike,
+        "roll-strike-attack": AltActorSheetBase.#onRollStrikeAttack,
+        "roll-strike-full": AltActorSheetBase.#onRollStrikeFull,
+        "roll-strike-damage": AltActorSheetBase.#onRollStrikeDamage,
+        "roll-maneuver": AltActorSheetBase.#onRollManeuver,
+        "set-strike-grip": AltActorSheetBase.#onSetStrikeGrip,
+        "reload-strike-ammo": AltActorSheetBase.#onReloadStrikeAmmo,
+        toggleRollOption: AltActorSheetBase.#onToggleStance,
+        selectRollSuboption: AltActorSheetBase.#onSelectRollSuboption,
         "toggle-roll-option": AltActorSheetBase.#onToggleStance,
         toggleStance: AltActorSheetBase.#onToggleStance,
         advanceBuffClock: AltActorSheetBase.#onAdvanceBuffClock,
         openMetamagic: AltActorSheetBase.#onOpenMetamagic,
         openBuilder: AltActorSheetBase.#onOpenBuilder,
         openInspector: AltActorSheetBase.#onOpenInspector,
+        editImage: AltActorSheetBase.#onEditImage,
       },
     };
 
@@ -267,6 +186,18 @@ export const AltSheetMixin = (BaseClass) =>
       this.render({ force: false });
     }
 
+    #syncStancesFromActor() {
+      const stored = this.actor?.getFlag?.(ALT_SHEET_FLAG_SCOPE, ACTIVE_STANCES_FLAG_KEY);
+      if (Array.isArray(stored)) {
+        this.#activeStances = new Set(stored.map(String));
+      }
+    }
+
+    #buildBundle() {
+      this.#syncStancesFromActor();
+      return buildPipelineBundleFromActor(this.actor, this.#activeStances, this.#gripOverrides);
+    }
+
     /**
      * Evaluate the PF1e-Next 5-stage pipeline and prepare Stance Dock, Unified Strikes,
      * Click-to-Inspect Modifier Popover, and Buff Clock view models directly inside the Alt Sheet.
@@ -276,17 +207,20 @@ export const AltSheetMixin = (BaseClass) =>
       const items = Array.from(actor.items ?? []);
       const activeBuffCount = items.filter((i) => i.type === "buff" && i.system?.active).length;
 
-      const { pipelineInput, ownedStanceItems, strikeItems } = buildPipelineInputFromActor(
-        actor,
-        this.#activeStances,
-      );
-      const preparedActor = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare(pipelineInput);
+      const { preparedActor, ownedStanceItems, strikeItems, unifiedStrikes } = this.#buildBundle();
 
-      const stanceDock = buildRollOptionsDockViewModel(preparedActor, ownedStanceItems, "paizo_1pp");
+      const rawStanceDock = buildRollOptionsDockViewModel(preparedActor, ownedStanceItems, "paizo_1pp");
+      // Situational combat controls now live cleanly inside AltAttackDialogPF instead of a cramped sheet popdown
+      const stanceDock = {
+        ...rawStanceDock,
+        hideSituationalMenu: true,
+      };
+      const showStanceDock = Boolean(stanceDock.hasTopBarToggles);
 
       const strikes = prepareStrikesContext({
         actorState: preparedActor,
         items: strikeItems,
+        strikes: unifiedStrikes,
         rollOptions: preparedActor.stage1.rollOptions,
         inspectedStrikeId: this.#inspectedStrikeId,
         editable: context.editable ?? true,
@@ -316,6 +250,7 @@ export const AltSheetMixin = (BaseClass) =>
 
       return {
         stanceDock,
+        showStanceDock,
         strikes,
         activeBuffCount,
         inspectedStatKey: this.#inspectedStatKey,
@@ -376,6 +311,10 @@ export const AltSheetMixin = (BaseClass) =>
         base: sys.movement?.[key]?.base ?? 0,
       }));
 
+      // Safe Max Dex display label
+      const maxDexRaw = sys.attributes?.maxDexBonus;
+      const altMaxDexLabel = maxDexRaw !== null && maxDexRaw !== undefined ? String(maxDexRaw) : "∞";
+
       // Encumbrance color-blended bars (steel-blue -> crimson)
       if (context.encumbrance?.pct) {
         context.encumbrance.colors = {
@@ -389,6 +328,7 @@ export const AltSheetMixin = (BaseClass) =>
       context.altAbilities = altAbilities;
       context.altAc = altAc;
       context.altMovementModes = altMovementModes;
+      context.altMaxDexLabel = altMaxDexLabel;
       context.altConditionsExposed = this.#conditionsExposed;
       context.pf1Next = this.#preparePF1NextContext(context);
 
@@ -443,6 +383,18 @@ export const AltSheetMixin = (BaseClass) =>
       return context;
     }
 
+    _onRender(context, options) {
+      super._onRender?.(context, options);
+      const root = this.element;
+      if (!root) return;
+
+      for (const selectEl of root.querySelectorAll('select[data-action="selectRollSuboption"]')) {
+        selectEl.addEventListener("change", (ev) => {
+          AltActorSheetBase.#onSelectRollSuboption.call(this, ev, ev.currentTarget);
+        });
+      }
+    }
+
     /**
      * Direct Foundry v14 tooltip override (replaces legacy libWrapper hook in foundryvtt-pf1-alt-sheet).
      */
@@ -472,7 +424,7 @@ export const AltSheetMixin = (BaseClass) =>
       return super._getTooltipContext?.(fullId, context);
     }
 
-    /* --- Action Handlers (Native AppV2, Zero jQuery) --- */
+    /* --- Action Handlers (Native AppV2, Zero jQuery, Zero Silent Clicks) --- */
 
     static #onOpenAltSettings() {
       new AltSettingsEditorPF(this).render({ force: true });
@@ -482,6 +434,21 @@ export const AltSheetMixin = (BaseClass) =>
       const fieldPath = target.dataset.for;
       const title = target.dataset.title || "Notes";
       new AltNoteEditorPF(this.actor, { fieldPath, window: { title } }).render({ force: true });
+    }
+
+    static async #onEditImage(_event, target) {
+      const attr = target?.dataset?.edit || "img";
+      const current = foundry.utils.getProperty(this.actor, attr);
+      const FilePickerImpl = foundry?.applications?.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+      if (typeof FilePickerImpl !== "function") return;
+      const fp = new FilePickerImpl({
+        type: "image",
+        current,
+        callback: async (path) => {
+          await this.actor.update({ [attr]: path });
+        },
+      });
+      await fp.browse();
     }
 
     static async #onToggleHeaderSidebar() {
@@ -525,6 +492,7 @@ export const AltSheetMixin = (BaseClass) =>
         .map((item, idx) => ({ _id: item.id, sort: (idx + 1) * (CONST.SORT_INTEGER_DENSITY ?? 100_000) }));
       if (updates.length > 0) {
         await this.actor.updateEmbeddedDocuments("Item", updates);
+        ui.notifications?.info?.(`Sorted ${updates.length} items alphabetically.`);
       }
     }
 
@@ -537,7 +505,12 @@ export const AltSheetMixin = (BaseClass) =>
     static #onInspectStat(_event, target) {
       const key = target.dataset.statKey || null;
       this.#inspectedStatKey = this.#inspectedStatKey === key ? null : key;
-      this.render({ parts: ["summary"] });
+      this.render({ parts: ["summary", "combat"] });
+    }
+
+    static #onCloseModifierPopover() {
+      this.#inspectedStatKey = null;
+      this.render({ parts: ["summary", "combat"] });
     }
 
     static #onInspectStrike(_event, target) {
@@ -546,17 +519,206 @@ export const AltSheetMixin = (BaseClass) =>
       this.render({ parts: ["summary", "combat"] });
     }
 
-    static #onToggleStance(_event, target) {
+    static async #onRollStrikeAttack(event, target) {
+      const strikeId = target.dataset.strikeId || target.closest("[data-strike-id]")?.dataset.strikeId;
+      if (!strikeId) return;
+      const attackIndex = Math.max(0, Number.parseInt(target.dataset.attackIndex ?? "0", 10) || 0);
+
+      const bundle = this.#buildBundle();
+      const strike = bundle.unifiedStrikes.find((s) => s.id === strikeId) ?? bundle.unifiedStrikes[0];
+      if (!strike) {
+        ui.notifications?.warn?.("Strike could not be found on this actor.");
+        return;
+      }
+
+      if (event?.shiftKey) {
+        const tactical = evaluateLiveTacticalSituation({ actor: this.actor, strike });
+        const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+        const gmPrivacyMode = !game?.user?.isGM && gmSetting !== "always";
+        await executeStrikeAttackRoll({
+          actor: this.actor,
+          strike,
+          mode: "single",
+          attackIndex,
+          tactical,
+          formState: { flanking: tactical.autoFlanking, targetProne: tactical.targetProneAuto },
+          isGM: Boolean(game?.user?.isGM),
+          gmPrivacyMode,
+        });
+        return;
+      }
+
+      new AltAttackDialogPF({
+        actor: this.actor,
+        strikeId: strike.id,
+        mode: "single",
+        attackIndex,
+        activeStances: this.#activeStances,
+        gripOverrides: this.#gripOverrides,
+        sheet: this,
+      }).render({ force: true });
+    }
+
+    static async #onRollStrikeFull(event, target) {
+      const strikeId = target.dataset.strikeId || target.closest("[data-strike-id]")?.dataset.strikeId;
+      if (!strikeId) return;
+
+      const bundle = this.#buildBundle();
+      const strike = bundle.unifiedStrikes.find((s) => s.id === strikeId) ?? bundle.unifiedStrikes[0];
+      if (!strike) {
+        ui.notifications?.warn?.("Strike could not be found on this actor.");
+        return;
+      }
+
+      if (event?.shiftKey) {
+        const tactical = evaluateLiveTacticalSituation({ actor: this.actor, strike });
+        const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+        const gmPrivacyMode = !game?.user?.isGM && gmSetting !== "always";
+        await executeStrikeAttackRoll({
+          actor: this.actor,
+          strike,
+          mode: "full",
+          attackIndex: 0,
+          tactical,
+          formState: { flanking: tactical.autoFlanking, targetProne: tactical.targetProneAuto },
+          isGM: Boolean(game?.user?.isGM),
+          gmPrivacyMode,
+        });
+        return;
+      }
+
+      new AltAttackDialogPF({
+        actor: this.actor,
+        strikeId: strike.id,
+        mode: "full",
+        attackIndex: 0,
+        activeStances: this.#activeStances,
+        gripOverrides: this.#gripOverrides,
+        sheet: this,
+      }).render({ force: true });
+    }
+
+    static async #onRollStrikeDamage(_event, target) {
+      const strikeId = target.dataset.strikeId || target.closest("[data-strike-id]")?.dataset.strikeId;
+      if (!strikeId) return;
+
+      const bundle = this.#buildBundle();
+      const strike = bundle.unifiedStrikes.find((s) => s.id === strikeId) ?? bundle.unifiedStrikes[0];
+      if (!strike) {
+        ui.notifications?.warn?.("Strike could not be found on this actor.");
+        return;
+      }
+
+      const tactical = evaluateLiveTacticalSituation({ actor: this.actor, strike });
+      await executeStrikeDamageRoll({ actor: this.actor, strike, tactical });
+    }
+
+    static async #onRollManeuver(event, target) {
+      const strikeId = target.dataset.strikeId;
+      if (!strikeId) return;
+
+      const bundle = this.#buildBundle();
+      const strike = bundle.unifiedStrikes.find((s) => s.id === strikeId);
+      if (!strike) {
+        ui.notifications?.warn?.("Combat maneuver could not be resolved.");
+        return;
+      }
+
+      if (event?.shiftKey) {
+        const tactical = evaluateLiveTacticalSituation({ actor: this.actor, strike });
+        const gmSetting = game?.settings?.get?.("pf1", "showNpcDcAndAc");
+        const gmPrivacyMode = !game?.user?.isGM && gmSetting !== "always";
+        await executeStrikeAttackRoll({
+          actor: this.actor,
+          strike,
+          mode: "maneuver",
+          attackIndex: 0,
+          tactical,
+          formState: { flanking: tactical.autoFlanking, targetProne: tactical.targetProneAuto },
+          isGM: Boolean(game?.user?.isGM),
+          gmPrivacyMode,
+        });
+        return;
+      }
+
+      new AltAttackDialogPF({
+        actor: this.actor,
+        strikeId: strike.id,
+        mode: "maneuver",
+        attackIndex: 0,
+        activeStances: this.#activeStances,
+        gripOverrides: this.#gripOverrides,
+        sheet: this,
+      }).render({ force: true });
+    }
+
+    static async #onSetStrikeGrip(_event, target) {
+      const itemId = target.dataset.itemId || target.closest("[data-item-id]")?.dataset.itemId;
+      const grip = target.dataset.grip;
+      if (!itemId || !grip) return;
+
+      this.#gripOverrides[itemId] = grip;
+      const item = this.actor.items?.get?.(itemId);
+      if (item) {
+        const pf1Held = grip === "offhand" ? "oh" : grip;
+        await item.setFlag?.(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, grip);
+        if (item.type === "weapon" && typeof item.update === "function" && ["1h", "2h", "oh"].includes(pf1Held)) {
+          await item.update({ "system.held": pf1Held });
+        }
+        const gripLabels = { "2h": "Two-Handed", offhand: "Off-Hand", "1h": "One-Handed" };
+        const gripLabel = gripLabels[grip] ?? grip;
+        ui.notifications?.info?.(`${item.name}: switched grip to ${gripLabel}.`);
+      }
+      this.render({ parts: ["summary", "combat"] });
+    }
+
+    static async #onReloadStrikeAmmo(_event, target) {
+      const itemId = target.dataset.itemId || target.closest("[data-item-id]")?.dataset.itemId;
+      const item = itemId ? this.actor.items?.get?.(itemId) : null;
+      if (!item) return;
+
+      const cap = Number(item.system?.ammo?.capacity ?? 0);
+      if (cap > 0 && typeof item.update === "function") {
+        await item.update({ "system.ammo.quantity": cap });
+        ui.notifications?.info?.(`Reloaded ${item.name} (${cap}/${cap}).`);
+      }
+      else {
+        ui.notifications?.info?.(`${item.name}: checked ammunition.`);
+      }
+      this.render({ parts: ["summary", "combat"] });
+    }
+
+    static async #onToggleStance(_event, target) {
       const toggleId = target.dataset.option || target.dataset.toggleId || target.dataset.stanceId;
       if (!toggleId) return;
-      if (this.#activeStances.has(toggleId)) this.#activeStances.delete(toggleId);
-      else this.#activeStances.add(toggleId);
+      this.#syncStancesFromActor();
+      const enabling = !this.#activeStances.has(toggleId);
+      if (enabling) this.#activeStances.add(toggleId);
+      else this.#activeStances.delete(toggleId);
+
+      if (typeof this.actor.setFlag === "function") {
+        await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
+      }
+
+      const label = target.textContent?.trim() || toggleId;
+      ui.notifications?.info?.(`${label}: ${enabling ? "ON" : "OFF"}`);
+      this.render({ parts: ["summary", "combat"] });
+    }
+
+    static async #onSelectRollSuboption(_event, target) {
+      const option = target.dataset?.option;
+      const value = target.value;
+      if (!option || !value) return;
+      const current = { ...this.actor.getFlag?.(ALT_SHEET_FLAG_SCOPE, "stanceSuboptions") };
+      current[option] = value;
+      await this.actor.setFlag?.(ALT_SHEET_FLAG_SCOPE, "stanceSuboptions", current);
       this.render({ parts: ["summary", "combat"] });
     }
 
     static async #onAdvanceBuffClock() {
       const buffs = (this.actor.itemTypes?.buff ?? []).filter((b) => b.system?.active);
       const updates = [];
+      const expired = [];
       for (const buff of buffs) {
         const dur = Number(buff.system?.duration?.value ?? 0);
         if (dur > 1) {
@@ -564,10 +726,16 @@ export const AltSheetMixin = (BaseClass) =>
         }
         else if (dur === 1) {
           updates.push({ _id: buff.id, "system.duration.value": 0, "system.active": false });
+          expired.push(buff.name);
         }
       }
       if (updates.length > 0) {
         await this.actor.updateEmbeddedDocuments("Item", updates);
+        const expiredNote = expired.length > 0 ? ` Expired: ${expired.join(", ")}.` : "";
+        ui.notifications?.info?.(`Advanced ${updates.length} active buff${updates.length === 1 ? "" : "s"} by 1 round.${expiredNote}`);
+      }
+      else {
+        ui.notifications?.info?.("No active round-based buffs to advance.");
       }
     }
 
@@ -591,6 +759,7 @@ export const AltSheetMixin = (BaseClass) =>
       });
       const vm = prepareMetamagicDrawerContext(state);
       Hooks.callAll("pf1NextOpenMetamagic", this.actor, spell, vm);
+      new AltMetamagicAppPF(this.actor, spell).render({ force: true });
     }
 
     static #onOpenBuilder() {
@@ -600,6 +769,7 @@ export const AltSheetMixin = (BaseClass) =>
       });
       const vm = prepareCharacterBuilderContext(state);
       Hooks.callAll("pf1NextOpenBuilder", this.actor, vm);
+      new AltBuilderAppPF(this.actor).render({ force: true });
     }
 
     static #onOpenInspector() {
@@ -617,5 +787,6 @@ export const AltSheetMixin = (BaseClass) =>
         },
       });
       Hooks.callAll("pf1NextOpenInspector", this.actor, audit);
+      new AltInspectorAppPF(this.actor).render({ force: true });
     }
   };

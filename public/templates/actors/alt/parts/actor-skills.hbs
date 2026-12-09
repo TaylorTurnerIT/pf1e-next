@@ -21,15 +21,15 @@
 
       {{#if skill.hasMasterRank}}
         <div class="skill-master-mod-total flexrow skill-roll" data-skill="{{skill.fullIdentifier}}">
-          <a class="action rollable image-d20" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}"></a>
-          <a class="action rollable {{#if (isNegative skill.masterMod)}}negative{{/if}}" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.masterMod decimals=0 sign=true}}</a>
+          <a class="action image-d20" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}"></a>
+          <span class="skill-mod-value {{#if (isNegative skill.masterMod)}}negative{{/if}}" data-action="rollMasterSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.masterMod decimals=0 sign=true}}</span>
           <span data-tooltip="{{localize "PF1AS.Links.MasterRankPlural"}}">{{skill.masterRank}}</span>
         </div>
       {{/if}}
 
       <div class="skill-mod-total flexrow skill-roll">
-        <a class="action rollable image-d20" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}"></a>
-        <a class="action rollable {{#if (isNegative skill.mod)}}negative{{/if}}" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.mod decimals=0 sign=true}}</a>
+        <a class="action image-d20" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}"></a>
+        <span class="skill-mod-value {{#if (isNegative skill.mod)}}negative{{/if}}" data-action="rollSkill" data-skill="{{skill.fullIdentifier}}">{{numberFormat skill.mod decimals=0 sign=true}}</span>
       </div>
 
       <div class="skill-details">

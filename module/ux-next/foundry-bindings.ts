@@ -45,6 +45,7 @@ export const PF1_NEXT_TEMPLATE_PATHS = Object.freeze([
   CHARACTER_BUILDER_TEMPLATE,
   "systems/pf1-next/templates/chat/attack-next-card.hbs",
   "systems/pf1-next/templates/chat/spell-next-card.hbs",
+  "systems/pf1-next/templates/actors/alt/apps/alt-attack-dialog.hbs",
 ] as const);
 
 export interface FoundryEnricherEntry {
@@ -86,9 +87,15 @@ export interface FoundryRuntimeAdapter {
   };
   readonly Actor?: unknown;
   readonly game?: {
-    user?: { isGM?: boolean };
+    user?: { isGM?: boolean; targets?: Iterable<{ actor?: unknown }> };
     settings?: { get?: (scope: string, key: string) => unknown };
     actors?: { get?: (id: string) => unknown };
+  };
+  readonly ui?: {
+    notifications?: {
+      info?: (msg: string) => unknown;
+      warn?: (msg: string) => unknown;
+    };
   };
   readonly canvas?: {
     tokens?: {
@@ -182,8 +189,10 @@ export async function handlePF1NextChatAction(
   payload: ChatActionPayload,
   runtime: FoundryRuntimeAdapter,
 ): Promise<{ applied: boolean; count: number }> {
+  const notify = runtime.ui?.notifications ?? (globalThis as { ui?: FoundryRuntimeAdapter["ui"] }).ui?.notifications;
   const targets = resolveTargetActors(payload.targetId, runtime);
   if (targets.length === 0) {
+    notify?.warn?.("Select or target a token before applying damage or conditions.");
     return { applied: false, count: 0 };
   }
 
@@ -195,8 +204,10 @@ export async function handlePF1NextChatAction(
     if (payload.value === null) return { applied: false, count: 0 };
     const delta = Math.max(0, Math.floor(payload.value * payload.ratio));
     let appliedCount = 0;
+    const names: string[] = [];
     for (const actor of targets) {
       const targetActor = actor as {
+        name?: string;
         applyDamage?: (amount: number) => Promise<unknown>;
         update?: (data: Record<string, unknown>) => Promise<unknown>;
         system?: { attributes?: { hp?: { value?: number } } };
@@ -204,11 +215,16 @@ export async function handlePF1NextChatAction(
       if (typeof targetActor.applyDamage === "function") {
         await targetActor.applyDamage(delta);
         appliedCount += 1;
+        names.push(String(targetActor.name ?? "Target"));
       } else if (typeof targetActor.update === "function") {
         const currentHp = Number(targetActor.system?.attributes?.hp?.value ?? 0);
         await targetActor.update({ "system.attributes.hp.value": currentHp - delta });
         appliedCount += 1;
+        names.push(String(targetActor.name ?? "Target"));
       }
+    }
+    if (appliedCount > 0) {
+      notify?.info?.(`Applied ${delta} damage to ${names.join(", ")}.`);
     }
     return { applied: appliedCount > 0, count: appliedCount };
   }
@@ -224,6 +240,9 @@ export async function handlePF1NextChatAction(
         duration: payload.duration ? { value: payload.duration } : undefined,
       },
     });
+    if (result.appliedCount > 0) {
+      notify?.info?.(`Applied ${payload.conditionId} to ${result.appliedCount} target(s).`);
+    }
     return { applied: result.appliedCount > 0, count: result.appliedCount };
   }
 
@@ -238,7 +257,11 @@ function resolveTargetActors(targetId: string | null, runtime: FoundryRuntimeAda
     if (directActor) return [directActor];
   }
   const controlled = runtime.canvas?.tokens?.controlled ?? [];
-  return controlled.map((t) => t.actor).filter((a): a is NonNullable<typeof a> => Boolean(a));
+  if (controlled.length > 0) {
+    return controlled.map((t) => t.actor).filter((a): a is NonNullable<typeof a> => Boolean(a));
+  }
+  const targeted = runtime.game?.user?.targets ? Array.from(runtime.game.user.targets) : [];
+  return targeted.map((t) => t.actor).filter((a): a is NonNullable<typeof a> => Boolean(a));
 }
 
 function adaptFoundryActorToCharacterSheetInput(actor: Record<string, unknown>): PrepareCharacterSheetInput {
