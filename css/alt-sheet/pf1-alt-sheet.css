@@ -3177,6 +3177,12 @@
     cursor: not-allowed;
   }
 
+  .is-busy {
+    opacity: 0.65;
+    cursor: progress;
+    pointer-events: none;
+  }
+
   .pf1alt-next-tool.is-active {
     border-color: var(--pf1alt-rollable-color);
     background: var(--pf1alt-condition-active);

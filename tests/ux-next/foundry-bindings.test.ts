@@ -1463,12 +1463,11 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(storedMessages).toHaveLength(1);
   });
 
-  it("re-persists companion snapshot after companion deletion, rebuilds index on delete+create, and deletes companion on parent deletion", async () => {
+  it("re-persists companion snapshot after direct companion deletion", async () => {
     clearGmSnapshotCache();
     const storedMessages: Array<Record<string, any>> = [];
-    const companionDeleteSpy = vi.fn(async () => true);
     const gmChatCreate = vi.fn(async (data: Record<string, any>) => {
-      const rec = { id: `snap-${storedMessages.length + 1}`, ...data, delete: companionDeleteSpy };
+      const rec = { id: `snap-${storedMessages.length + 1}`, ...data, delete: vi.fn(async () => true) };
       storedMessages.push(rec);
       return rec;
     });
@@ -1490,7 +1489,6 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     };
     registerPF1NextRuntime(gmRuntime);
     const deleteHook = gmHooks.get("deleteChatMessage")!;
-
     const gmRes = resolveAction({
       actionName: "Longsword",
       attackerName: "GM Knight",
@@ -1506,7 +1504,6 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     await new Promise((r) => setTimeout(r, 10));
     expect(gmChatCreate).toHaveBeenCalledTimes(1);
 
-    // Deleting companion directly clears reverse mapping -> re-hydration re-persists a fresh companion!
     const oldSnap = storedMessages.pop()!;
     deleteHook(oldSnap);
     await hydrateAttackCardForViewer(
@@ -1516,8 +1513,52 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     await new Promise((r) => setTimeout(r, 10));
     expect(gmChatCreate).toHaveBeenCalledTimes(2);
+  });
 
-    // Delete + create with identical array length still rebuilds index cleanly
+  it("rebuilds snapshot index on same-length delete+create and deletes companion when parent is deleted", async () => {
+    clearGmSnapshotCache();
+    const companionDeleteSpy = vi.fn(async () => true);
+    const gmRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "GM Knight",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-t1", name: "Guard", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const storedMessages: Array<Record<string, any>> = [
+      {
+        id: "snap-old",
+        flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-old", resolution: gmRes, tacticalTags: [] } },
+        delete: vi.fn(async () => true),
+      },
+    ];
+    const gmHooks = new Map<string, (...args: unknown[]) => unknown>();
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: { on: (n, f) => gmHooks.set(n, f) },
+      game: {
+        user: { isGM: true, id: "gm-1" },
+        users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
+        messages: storedMessages,
+      },
+      foundry: {
+        applications: {
+          handlebars: { renderTemplate: vi.fn(async () => '<article class="pf1-next-card">ok</article>') },
+        },
+      },
+    };
+    registerPF1NextRuntime(gmRuntime);
+    const deleteHook = gmHooks.get("deleteChatMessage")!;
+
+    await hydrateAttackCardForViewer(
+      { id: "msg-old", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
+      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
+      gmRuntime,
+    );
+
     storedMessages.pop();
     storedMessages.push({
       id: "snap-swapped",
@@ -1531,12 +1572,160 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     expect(hydrated2).toBe(true);
 
-    // Deleting parent deletes its companion automatically
     deleteHook({ id: "msg-del-2" });
     expect(companionDeleteSpy).toHaveBeenCalledTimes(1);
   });
 
-  it("achieves 100% engine-to-Apply parity on Incorporeal targets (+1 half/precision strip, non-magical immune, Ghost Touch full)", () => {
+  it("cleans up duplicate companion snapshots on active GM while skipping deletion on non-active GM", async () => {
+    clearGmSnapshotCache();
+    const gmRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "GM Knight",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-t1", name: "Guard", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const firstDel = vi.fn(async () => true);
+    const dupDel = vi.fn(async () => true);
+    const storedMessages: Array<Record<string, any>> = [
+      { id: "snap-1", flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-dup", resolution: gmRes, tacticalTags: [] } }, delete: firstDel },
+      { id: "snap-2", flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-dup", resolution: gmRes, tacticalTags: [] } }, delete: dupDel },
+    ];
+    const nonActiveRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { isGM: true, id: "gm-2" }, users: { activeGM: { isSelf: false } }, messages: storedMessages },
+      foundry: { applications: { handlebars: { renderTemplate: vi.fn(async () => '<article class="pf1-next-card">ok</article>') } } },
+    };
+    await hydrateAttackCardForViewer(
+      { id: "msg-dup", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
+      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
+      nonActiveRuntime,
+    );
+    expect(dupDel).not.toHaveBeenCalled();
+
+    clearGmSnapshotCache();
+    const activeRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
+      foundry: { applications: { handlebars: { renderTemplate: vi.fn(async () => '<article class="pf1-next-card">ok</article>') } } },
+    };
+    await hydrateAttackCardForViewer(
+      { id: "msg-dup", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
+      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
+      activeRuntime,
+    );
+    expect(firstDel).not.toHaveBeenCalled();
+    expect(dupDel).toHaveBeenCalledTimes(1);
+  });
+
+  it("overwrites an earlier non-authoritative replay snapshot when an authoritative attack-time snapshot arrives", async () => {
+    clearGmSnapshotCache();
+    const replayRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-g", name: "Guard", ac: 25, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const authRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-g", name: "Guard", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const updateSpy = vi.fn(async function (this: Record<string, any>, patch: Record<string, any>) {
+      if (patch["flags.pf1-next"]) {
+        this.flags = { "pf1-next": patch["flags.pf1-next"] };
+      }
+      return this;
+    });
+    const storedMessages: Array<Record<string, any>> = [
+      {
+        id: "snap-replay-1",
+        flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-auth-1", authoritative: false, resolution: replayRes, tacticalTags: [] } },
+        update: updateSpy,
+      },
+    ];
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
+      ChatMessage: { create: vi.fn(), getWhisperRecipients: () => [{ id: "gm-1" }] },
+    };
+
+    cacheGmAttackSnapshot("msg-auth-1", authRes, ["Authoritative"], gmRuntime, { severity: "warning", message: "Exact GM banner" });
+    await new Promise((r) => setTimeout(r, 15));
+    expect(updateSpy).toHaveBeenCalledTimes(1);
+    expect(storedMessages[0]!.flags["pf1-next"].authoritative).toBe(true);
+    expect(storedMessages[0]!.flags["pf1-next"].resolution.hitCount).toBe(1);
+  });
+
+  it("restores GM banner cleanly via structured template without corrupting literal Target words", async () => {
+    clearGmSnapshotCache();
+    const res = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 8,
+      damageInstances: [{ fixedAmount: 8, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-hid", name: "Target", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: false,
+      rng: createSequenceRng([12]),
+    });
+    const captured: { ctx: Record<string, any> | null } = { ctx: null };
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { isGM: true, id: "gm-1" } },
+      canvas: {
+        tokens: {
+          placeables: [
+            { id: "tok-hid", document: { uuid: "Scene.s1.Token.tok-hid" }, actor: { name: "Lich Lord" } },
+          ],
+        },
+      },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => {
+              captured.ctx = ctx;
+              return "<article/>";
+            }),
+          },
+        },
+      },
+    };
+    const msg = {
+      id: "msg-tpl-1",
+      flags: {
+        "pf1-next": {
+          type: "strike-attack",
+          gmPrivacyMode: false,
+          targetTokenId: "tok-hid",
+          targetTokenUuid: "Scene.s1.Token.tok-hid",
+          resolution: res,
+          tacticalBanner: {
+            severity: "warning",
+            message: "Target is 15 ft. away — Target Lock active.",
+            template: "{target} is 15 ft. away — Target Lock active.",
+          },
+          tacticalTags: ["Auto-Target: Target"],
+        },
+      },
+    };
+    await hydrateAttackCardForViewer(msg, { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] }, gmRuntime);
+    expect(captured.ctx?.tacticalBanner?.message).toBe("Lich Lord is 15 ft. away — Target Lock active.");
+  });
+
+  it("achieves 100% engine-to-Apply parity on +1 weapon + precision vs Incorporeal and reports incorporealReduced", () => {
     const incorpEngineDef = { incorporeal: true };
     const incorpApplyDef = {
       dr: [],
@@ -1547,8 +1736,6 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       hardness: 0,
       incorporeal: true,
     };
-
-    // 1. +1 Longsword + Sneak Attack vs Shadow: 50% halving + precision stripped!
     const engMagic = resolveEngineDamageDefenses(
       {
         parts: [
@@ -1566,14 +1753,32 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     ]);
     expect(engMagic.finalHpDamage).toBe(7);
     expect(applyMagic.totalDamage).toBe(engMagic.finalHpDamage);
+    expect(applyMagic.instances[0]?.incorporealReduced).toBe(7);
+  });
 
-    // 2. Non-magical sword vs Shadow: 0 damage!
-    const engMundane = resolveEngineDamageDefenses({ parts: [{ amount: 12, damageType: "slashing" }] }, incorpEngineDef);
-    const applyMundane = resolveIncomingDamage(incorpApplyDef, [{ amount: 12, damageType: "slashing" }]);
+  it("achieves 100% engine-to-Apply parity on non-magical physical and non-magical Alchemist Fire vs Incorporeal", () => {
+    const incorpApplyDef = {
+      dr: [],
+      energyResistance: new Map<string, number>(),
+      damageImmunities: new Set<string>(),
+      conditionImmunities: new Set<string>(),
+      vulnerabilities: new Set<string>(),
+      hardness: 0,
+      incorporeal: true,
+    };
+    const engMundane = resolveEngineDamageDefenses({ parts: [{ amount: 12, damageType: "slashing" }], isMagical: false }, { incorporeal: true });
+    const applyMundane = resolveIncomingDamage(incorpApplyDef, [{ amount: 12, damageType: "slashing", isMagical: false }]);
     expect(engMundane.finalHpDamage).toBe(0);
-    expect(applyMundane.totalDamage).toBe(engMundane.finalHpDamage);
+    expect(applyMundane.totalDamage).toBe(0);
 
-    // 3. Ghost Touch sword + Sneak Attack vs Shadow: 100% damage including precision!
+    const engAlchFire = resolveEngineDamageDefenses({ parts: [{ amount: 8, damageType: "fire" }], isMagical: false }, { incorporeal: true });
+    const applyAlchFire = resolveIncomingDamage(incorpApplyDef, [{ amount: 8, damageType: "fire", isMagical: false }]);
+    expect(engAlchFire.finalHpDamage).toBe(0);
+    expect(applyAlchFire.totalDamage).toBe(0);
+    expect(applyAlchFire.instances[0]?.incorporealReduced).toBe(8);
+  });
+
+  it("achieves 100% engine-to-Apply parity on Ghost Touch weapon + precision vs Incorporeal", () => {
     const engGhost = resolveEngineDamageDefenses(
       {
         parts: [
@@ -1583,18 +1788,21 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         enhancementBonus: 1,
         traits: ["magic", "ghostTouch", "slashing"],
       },
-      incorpEngineDef,
+      { incorporeal: true },
     );
-    const applyGhost = resolveIncomingDamage(incorpApplyDef, [
-      { amount: 14, damageType: "slashing", enhancementBonus: 1, traits: ["magic", "ghostTouch", "slashing"], isMagical: true },
-      { amount: 10, damageType: "precision", isPrecision: true, enhancementBonus: 1, traits: ["magic", "ghostTouch", "slashing"], isMagical: true },
-    ]);
+    const applyGhost = resolveIncomingDamage(
+      { dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0, incorporeal: true },
+      [
+        { amount: 14, damageType: "slashing", enhancementBonus: 1, traits: ["magic", "ghostTouch", "slashing"], isMagical: true },
+        { amount: 10, damageType: "precision", isPrecision: true, enhancementBonus: 1, traits: ["magic", "ghostTouch", "slashing"], isMagical: true },
+      ],
+    );
     expect(engGhost.finalHpDamage).toBe(24);
     expect(applyGhost.totalDamage).toBe(engGhost.finalHpDamage);
+    expect(applyGhost.instances[0]?.incorporealReduced).toBe(0);
   });
 
-  it("achieves 100% engine-to-Apply parity on Object halving, ER-before-Vulnerability, +4 vs Hardness, and Energy Ray precision", () => {
-    // 1. Object halving: ranged piercing + fire halved before Hardness 5!
+  it("achieves 100% engine-to-Apply parity on Object halving and records objectHalved without inflating energyResistAbsorbed", () => {
     const engObj = resolveEngineDamageDefenses(
       {
         parts: [
@@ -1614,8 +1822,13 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     expect(engObj.finalHpDamage).toBe(8);
     expect(applyObj.totalDamage).toBe(engObj.finalHpDamage);
+    expect(applyObj.instances[0]?.objectHalved).toBe(8);
+    expect(applyObj.instances[0]?.energyResistAbsorbed).toBe(0);
+    expect(applyObj.instances[1]?.objectHalved).toBe(5);
+    expect(applyObj.instances[1]?.energyResistAbsorbed).toBe(0);
+  });
 
-    // 2. Energy Resistance BEFORE Energy Vulnerability: (20 - 10) * 1.5 = 15 (NOT 20!)
+  it("achieves 100% engine-to-Apply parity on Energy Resistance before Energy Vulnerability", () => {
     const engErVuln = resolveEngineDamageDefenses(
       { parts: [{ amount: 20, damageType: "fire" }] },
       { energyResistance: [{ energyType: "fire", value: 10 }], energyVulnerability: ["fire"] },
@@ -1626,25 +1839,23 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     expect(engErVuln.finalHpDamage).toBe(15);
     expect(applyErVuln.totalDamage).toBe(engErVuln.finalHpDamage);
+    expect(applyErVuln.instances[0]?.energyResistAbsorbed).toBe(10);
+    expect(applyErVuln.instances[0]?.vulnerabilityBonus).toBe(5);
+  });
 
-    // 3. +4 non-adamantine weapon with "adamantine" in drBypassTraits + isActualAdamantine: false does NOT bypass Hardness 10!
-    const engPlus4Hard = resolveEngineDamageDefenses(
-      {
-        parts: [{ amount: 15, damageType: "slashing" }],
-        traits: ["adamantine", "alchemicalSilver", "coldIron", "magic", "slashing"],
-        enhancementBonus: 4,
-        isActualAdamantine: false,
-      },
-      { hardness: 10 },
-    );
-    const applyPlus4Hard = resolveIncomingDamage(
+  it("blocks +4 weapon with mixed isActualAdamantine false and undefined parts from bypassing Hardness 10", () => {
+    const applyMixed = resolveIncomingDamage(
       { dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 10 },
-      [{ amount: 15, damageType: "slashing", traits: ["adamantine", "alchemicalSilver", "coldIron", "magic", "slashing"], enhancementBonus: 4, isActualAdamantine: false }],
+      [
+        { amount: 15, damageType: "slashing", traits: ["adamantine", "magic", "slashing"], enhancementBonus: 4, isActualAdamantine: false },
+        { amount: 4, damageType: "fire" },
+      ],
     );
-    expect(engPlus4Hard.finalHpDamage).toBe(5);
-    expect(applyPlus4Hard.totalDamage).toBe(5);
+    expect(applyMixed.totalDamage).toBe(9);
+    expect(applyMixed.instances[0]?.hardnessAbsorbed).toBe(10);
+  });
 
-    // 4. Energy Ray + Sneak Attack precision is NOT reduced by physical DR 5/—
+  it("exempts Energy Ray precision from physical DR and honors explicit isPhysical overrides on untyped damage", () => {
     const engRay = resolveEngineDamageDefenses(
       {
         parts: [
@@ -1662,7 +1873,40 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       ],
     );
     expect(engRay.finalHpDamage).toBe(19);
-    expect(applyRay.totalDamage).toBe(engRay.finalHpDamage);
+    expect(applyRay.totalDamage).toBe(19);
+
+    const untypedPhys = resolveIncomingDamage(
+      { dr: [{ value: 5, bypassLogic: "none", bypassTraits: [], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [{ amount: 12, damageType: "untyped", isPhysical: true }],
+    );
+    expect(untypedPhys.totalDamage).toBe(7);
+    expect(untypedPhys.instances[0]?.drAbsorbed).toBe(5);
+
+    const exemptSlash = resolveIncomingDamage(
+      { dr: [{ value: 5, bypassLogic: "none", bypassTraits: [], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [{ amount: 12, damageType: "slashing", isPhysical: false }],
+    );
+    expect(exemptSlash.totalDamage).toBe(12);
+    expect(exemptSlash.instances[0]?.drAbsorbed).toBe(0);
+  });
+
+  it("achieves 100% engine-to-Apply parity on +6 Epic DR bypass", () => {
+    const drEpic = [{ value: 15, bypassLogic: "or" as const, bypassTraits: ["epic"], poolMax: null, sourceLabel: "DR 15/epic" }];
+    const engPlus5 = resolveEngineDamageDefenses({ parts: [{ amount: 20, damageType: "slashing" }], enhancementBonus: 5 }, { dr: drEpic });
+    const applyPlus5 = resolveIncomingDamage(
+      { dr: drEpic, energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [{ amount: 20, damageType: "slashing", enhancementBonus: 5 }],
+    );
+    expect(engPlus5.finalHpDamage).toBe(5);
+    expect(applyPlus5.totalDamage).toBe(5);
+
+    const engPlus6 = resolveEngineDamageDefenses({ parts: [{ amount: 20, damageType: "slashing" }], enhancementBonus: 6 }, { dr: drEpic });
+    const applyPlus6 = resolveIncomingDamage(
+      { dr: drEpic, energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [{ amount: 20, damageType: "slashing", enhancementBonus: 6 }],
+    );
+    expect(engPlus6.finalHpDamage).toBe(20);
+    expect(applyPlus6.totalDamage).toBe(20);
   });
 
   it("strips Target Partial/Cover/Improved and Concealment tags under gmPrivacyMode while keeping Auto-Target: Cover Spider and Charge", () => {

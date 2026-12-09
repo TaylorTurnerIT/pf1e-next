@@ -10,10 +10,23 @@ export const ACTIVE_STANCES_FLAG_KEY: string;
 export const STANCE_SUBOPTIONS_FLAG_KEY: string;
 export const STRIKE_GRIP_FLAG_KEY: string;
 export const LOADED_AMMO_FLAG_KEY: string;
+export const LOADED_AMMO_META_FLAG_KEY: string;
 
 export function resolveFoundryMessageMode(): { mode: string | null; isBlind: boolean };
 export function hasTrackedMagazine(weaponItem: unknown): boolean;
 export function getTrackedLoadedAmmo(weaponItem: unknown): number;
+export function getTrackedLoadedAmmoMeta(weaponItem: unknown): {
+  material: string | null;
+  traits: string[];
+  enh: number;
+  isActualAdamantine: boolean;
+} | null;
+export function extractAmmoStackMeta(stackItem: unknown): {
+  material: string | null;
+  traits: string[];
+  enh: number;
+  isActualAdamantine: boolean;
+};
 
 export function toggleStanceWithExclusivity(
   activeStances: Iterable<string> | null | undefined,
@@ -91,6 +104,7 @@ export function buildTargetCombatProfile(
     energyImmunity?: string[];
     energyVulnerability?: string[];
     hardness?: number;
+    isObject?: boolean;
     incorporeal?: boolean;
     immuneCritical?: boolean;
     immunePrecision?: boolean;
@@ -111,6 +125,7 @@ export interface LiveTacticalSituation {
   targetTokenUuid: string | null;
   targetIsEvil: boolean | null;
   multiTargetNote: string | null;
+  publicMultiTargetNote?: string | null;
   distanceFt: number | null;
   effectiveReachFt: number;
   rangeIncrementFt: number | null;
@@ -119,6 +134,8 @@ export interface LiveTacticalSituation {
   rangeSeverity: "ok" | "warning" | "info";
   rangePenalty: number;
   rangeMessage: string;
+  publicRangeMessage?: string;
+  rangeMessageTemplate?: string | null;
   autoFlanking: boolean;
   flankingBonus: number;
   flankingAllies: string[];

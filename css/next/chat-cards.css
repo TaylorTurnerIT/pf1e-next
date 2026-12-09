@@ -260,7 +260,8 @@
   background: var(--pf1n-card-subtle);
 }
 
-.pf1-next-card__btn.is-applied {
+.pf1-next-card__btn.is-applied,
+.pf1-next-spell-card .target-apply-btn.is-applied {
   border-color: var(--pf1n-card-accent);
   background: var(--pf1n-card-subtle);
   color: var(--pf1n-card-text);

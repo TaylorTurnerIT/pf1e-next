@@ -105,6 +105,15 @@ export interface AttackSlotSpec {
   readonly isManyshot?: boolean;
   readonly isHaste?: boolean;
   readonly isRapidShot?: boolean;
+  /** Optional per-shot ammunition bypass overrides (e.g. depleting an Adamantine stack mid-volley). */
+  readonly isActualAdamantine?: boolean;
+  readonly traits?: readonly string[];
+  readonly enhancementBonus?: number;
+  readonly isMagical?: boolean;
+  readonly manyshotSecondaryIsActualAdamantine?: boolean;
+  readonly manyshotSecondaryTraits?: readonly string[];
+  readonly manyshotSecondaryEnhancementBonus?: number;
+  readonly manyshotSecondaryIsMagical?: boolean;
 }
 
 export interface TargetCombatProfile {
@@ -1325,17 +1334,22 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         triggeredConditions: stepConditions,
       });
     } else {
+      const slotPrimaryEnh = slot.enhancementBonus ?? input.enhancementBonus;
+      const slotPrimaryTraits = slot.traits ?? input.traits;
+      const slotPrimaryAdamantine = slot.isActualAdamantine ?? input.isActualAdamantine;
+      const slotPrimaryMagical = slot.isMagical ?? input.isMagical;
+
       const primaryDamage = resolveDamagePipeline({
         instances: input.damageInstances,
         targetDefense: currentDefense,
         isCritical: critConfirmed,
         critMultiplier,
-        enhancementBonus: input.enhancementBonus,
-        traits: input.traits,
-        isActualAdamantine: input.isActualAdamantine,
+        enhancementBonus: slotPrimaryEnh,
+        traits: slotPrimaryTraits,
+        isActualAdamantine: slotPrimaryAdamantine,
         isNaturalAttack: input.isNaturalAttack,
         attackerDrTraits: input.attackerDrTraits,
-        isMagical: input.isMagical,
+        isMagical: slotPrimaryMagical,
         isSpellOrSupernatural: input.isSpellOrSupernatural,
         isRanged,
         ignoresDR: input.ignoresDR,
@@ -1354,18 +1368,22 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
       let secondaryDamage: DamageApplicationResult | null = null;
       if (isManyshot) {
+        const slotSecEnh = slot.manyshotSecondaryEnhancementBonus ?? slotPrimaryEnh;
+        const slotSecTraits = slot.manyshotSecondaryTraits ?? slotPrimaryTraits;
+        const slotSecAdamantine = slot.manyshotSecondaryIsActualAdamantine ?? slotPrimaryAdamantine;
+        const slotSecMagical = slot.manyshotSecondaryIsMagical ?? slotPrimaryMagical;
         // Non-clustered Manyshot: DR & ER apply separately to Arrow 2; no crit/precision on Arrow 2.
         secondaryDamage = resolveDamagePipeline({
           instances: input.damageInstances.filter((d) => d.category !== "precision"),
           targetDefense: currentDefense,
           isCritical: false,
           critMultiplier: 1,
-          enhancementBonus: input.enhancementBonus,
-          traits: input.traits,
-          isActualAdamantine: input.isActualAdamantine,
+          enhancementBonus: slotSecEnh,
+          traits: slotSecTraits,
+          isActualAdamantine: slotSecAdamantine,
           isNaturalAttack: input.isNaturalAttack,
           attackerDrTraits: input.attackerDrTraits,
-          isMagical: input.isMagical,
+          isMagical: slotSecMagical,
           isSpellOrSupernatural: input.isSpellOrSupernatural,
           isRanged,
           ignoresDR: input.ignoresDR,

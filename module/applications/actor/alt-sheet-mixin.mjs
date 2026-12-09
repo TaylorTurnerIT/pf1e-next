@@ -32,6 +32,7 @@ import { AltSettingsEditorPF } from "./alt-settings.mjs";
 import {
   ACTIVE_STANCES_FLAG_KEY,
   LOADED_AMMO_FLAG_KEY,
+  LOADED_AMMO_META_FLAG_KEY,
   STANCE_SUBOPTIONS_FLAG_KEY,
   STRIKE_GRIP_FLAG_KEY,
   buildDefaultAttackFormState,
@@ -39,8 +40,10 @@ import {
   evaluateLiveTacticalSituation,
   executeStrikeAttackRoll,
   executeStrikeDamageRoll,
+  extractAmmoStackMeta,
   findActorCompatibleAmmo,
   getTrackedLoadedAmmo,
+  getTrackedLoadedAmmoMeta,
   hasTrackedMagazine,
   toggleStanceWithExclusivity,
 } from "./alt-tactical-bridge.mjs";
@@ -1016,7 +1019,16 @@ export const AltSheetMixin = (BaseClass) =>
         if (cap > 0 && cur < cap) {
           const needed = cap - cur;
           const draw = hasAbundant ? needed : Math.min(needed, totalStock);
-          if (!hasAbundant) {
+          const drawnMetas = [];
+          if (cur > 0) {
+            const existingMeta = getTrackedLoadedAmmoMeta(item);
+            drawnMetas.push(existingMeta ?? { material: null, traits: [], enh: 0, isActualAdamantine: false });
+          }
+          if (hasAbundant) {
+            const abundantStack = matchingAmmo.find((s) => Boolean(s.system?.abundant)) ?? matchingAmmo[0] ?? null;
+            if (abundantStack) drawnMetas.push(extractAmmoStackMeta(abundantStack));
+          }
+          else {
             let remainingDraw = draw;
             const updates = [];
             for (const stack of matchingAmmo) {
@@ -1026,6 +1038,7 @@ export const AltSheetMixin = (BaseClass) =>
               const take = Math.min(qty, remainingDraw);
               if (take > 0) {
                 updates.push({ _id: stack.id, "system.quantity": qty - take });
+                drawnMetas.push(extractAmmoStackMeta(stack));
                 remainingDraw -= take;
               }
             }
@@ -1033,6 +1046,21 @@ export const AltSheetMixin = (BaseClass) =>
               await this.actor.updateEmbeddedDocuments("Item", updates);
             }
           }
+          const loadedMeta = drawnMetas.length === 1
+            ? drawnMetas[0]
+            : {
+                material: drawnMetas.length > 0 && drawnMetas[0].material
+                  && drawnMetas.every((m) => m.material && m.material.toLowerCase() === drawnMetas[0].material.toLowerCase())
+                  ? drawnMetas[0].material
+                  : null,
+                traits: drawnMetas.length > 0
+                  ? drawnMetas[0].traits.filter((t) =>
+                      drawnMetas.every((m) => m.traits.some((mt) => mt.toLowerCase() === t.toLowerCase())),
+                    )
+                  : [],
+                enh: drawnMetas.length > 0 ? Math.min(...drawnMetas.map((m) => Number(m.enh ?? 0) || 0)) : 0,
+                isActualAdamantine: drawnMetas.length > 0 && drawnMetas.every((m) => m.isActualAdamantine),
+              };
           const nextLoaded = cur + draw;
           const patch = {};
           if (typeof item.system?.ammo?.quantity === "number") {
@@ -1040,9 +1068,11 @@ export const AltSheetMixin = (BaseClass) =>
           }
           if (typeof item.setFlag === "function") {
             await item.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
+            await item.setFlag("pf1-next", LOADED_AMMO_META_FLAG_KEY, loadedMeta);
           }
           else {
             patch[`flags.pf1-next.${LOADED_AMMO_FLAG_KEY}`] = nextLoaded;
+            patch[`flags.pf1-next.${LOADED_AMMO_META_FLAG_KEY}`] = loadedMeta;
           }
           if (Object.keys(patch).length > 0 && typeof item.update === "function") {
             await item.update(patch);

@@ -614,10 +614,17 @@ export function pruneUnauthorizedChatButtons(
   return hiddenCount;
 }
 
+interface TacticalBannerPayload {
+  readonly severity: "ok" | "warning" | "info";
+  readonly message: string;
+  readonly template?: string;
+}
+
 interface CachedGmCardSnapshot {
   readonly resolution: FullAttackResolutionResult;
   readonly tacticalTags: readonly string[];
-  readonly tacticalBanner?: { readonly severity: "ok" | "warning" | "info"; readonly message: string } | null;
+  readonly tacticalBanner?: TacticalBannerPayload | null;
+  readonly authoritative?: boolean;
 }
 
 const GM_SNAPSHOT_CACHE = new Map<string, CachedGmCardSnapshot>();
@@ -635,6 +642,7 @@ export function clearGmSnapshotCache(): void {
 type MessageLikeRecord = {
   id?: string;
   flags?: Record<string, Record<string, unknown> | undefined>;
+  update?: (data: Record<string, unknown>) => Promise<unknown>;
   delete?: () => Promise<unknown>;
 };
 
@@ -693,12 +701,10 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
         tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
         ...(f.tacticalBanner && typeof f.tacticalBanner === "object"
           ? {
-              tacticalBanner: f.tacticalBanner as {
-                readonly severity: "ok" | "warning" | "info";
-                readonly message: string;
-              },
+              tacticalBanner: f.tacticalBanner as TacticalBannerPayload,
             }
           : {}),
+        ...(typeof f.authoritative === "boolean" ? { authoritative: f.authoritative } : {}),
       });
       if (typeof entry?.id === "string" && entry.id.length > 0) {
         GM_SNAPSHOT_COMPANION_IDS.set(f.parentMessageId, entry.id);
@@ -728,19 +734,21 @@ function findPersistedGmSnapshot(
 /**
  * Freeze an exact attack-time GM snapshot immediately at message creation (on GM-authored attacks)
  * so the resolution is never recomputed against later target state changes.
+ * Marks the snapshot as `authoritative: true` so it supersedes any earlier replay snapshot.
  */
 export function cacheGmAttackSnapshot(
   parentMessageId: string | null,
   resolution: FullAttackResolutionResult,
   tacticalTags: readonly string[],
   runtime?: FoundryRuntimeAdapter,
-  tacticalBanner?: { readonly severity: "ok" | "warning" | "info"; readonly message: string } | null,
+  tacticalBanner?: TacticalBannerPayload | null,
 ): void {
   if (!parentMessageId) return;
   const snap: CachedGmCardSnapshot = {
     resolution,
     tacticalTags: [...tacticalTags],
     ...(tacticalBanner ? { tacticalBanner } : {}),
+    authoritative: true,
   };
   GM_SNAPSHOT_CACHE.set(parentMessageId, snap);
   if (runtime) {
@@ -757,21 +765,49 @@ async function persistGmCompanionSnapshot(
   const activeGM = runtime.game.users?.activeGM;
   if (activeGM && activeGM.isSelf === false) return;
 
+  const isAuthoritative = Boolean(snapshot.authoritative);
   const existingInflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
   if (existingInflight) {
     await existingInflight;
-    return;
+    if (!isAuthoritative) {
+      return;
+    }
   }
 
   const ChatMsg = runtime.ChatMessage
     ?? (globalThis as { ChatMessage?: FoundryRuntimeAdapter["ChatMessage"] }).ChatMessage;
-  if (!ChatMsg || typeof ChatMsg.create !== "function") return;
 
-  // Avoid duplicate companion snapshots for the same parent message using the O(1) index
+  // Avoid duplicate companion snapshots for the same parent message using the O(1) index.
+  // If an authoritative attack-time snapshot arrives after a non-authoritative replay already saved a companion,
+  // update that existing companion in place rather than leaving stale replay data!
   syncGmSnapshotIndex(runtime);
-  if (GM_SNAPSHOT_COMPANION_IDS.has(parentMessageId)) {
+  const existingCompanionId = GM_SNAPSHOT_COMPANION_IDS.get(parentMessageId);
+  if (existingCompanionId) {
+    if (isAuthoritative) {
+      const existingMsg = readMessageRecords(runtime).find((m) => m?.id === existingCompanionId);
+      const existingIsAuth = Boolean(existingMsg?.flags?.["pf1-next"]?.authoritative);
+      if (existingMsg && !existingIsAuth && typeof existingMsg.update === "function") {
+        const updateFlags = {
+          type: "gm-snapshot",
+          parentMessageId,
+          authoritative: true,
+          resolution: snapshot.resolution,
+          tacticalTags: [...snapshot.tacticalTags],
+          ...(snapshot.tacticalBanner ? { tacticalBanner: snapshot.tacticalBanner } : {}),
+        };
+        try {
+          await existingMsg.update({ "flags.pf1-next": updateFlags });
+          GM_SNAPSHOT_CACHE.set(parentMessageId, snapshot);
+          gmSnapshotIndexSignature = "";
+        } catch {
+          // Non-fatal: in-memory cache already holds the authoritative snapshot.
+        }
+      }
+    }
     return;
   }
+
+  if (!ChatMsg || typeof ChatMsg.create !== "function") return;
 
   let gmIds: string[] = [];
   if (typeof ChatMsg.getWhisperRecipients === "function") {
@@ -786,8 +822,16 @@ async function persistGmCompanionSnapshot(
   if (gmIds.length === 0) return;
 
   const createMsg = ChatMsg.create.bind(ChatMsg);
+  // Register the in-flight promise BEFORE invoking `createMsg` so even synchronous re-entrant
+  // render hooks inside `ChatMessage.create` see the lock and never create a duplicate companion.
+  let releaseGate!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    releaseGate = resolve;
+  });
   const work = (async (): Promise<void> => {
+    await gate;
     try {
+      const latestSnap = GM_SNAPSHOT_CACHE.get(parentMessageId) ?? snapshot;
       const created = await createMsg({
         content: `<div class="pf1-next-gm-snapshot" hidden></div>`,
         whisper: gmIds,
@@ -796,9 +840,10 @@ async function persistGmCompanionSnapshot(
           "pf1-next": {
             type: "gm-snapshot",
             parentMessageId,
-            resolution: snapshot.resolution,
-            tacticalTags: [...snapshot.tacticalTags],
-            ...(snapshot.tacticalBanner ? { tacticalBanner: snapshot.tacticalBanner } : {}),
+            authoritative: Boolean(latestSnap.authoritative),
+            resolution: latestSnap.resolution,
+            tacticalTags: [...latestSnap.tacticalTags],
+            ...(latestSnap.tacticalBanner ? { tacticalBanner: latestSnap.tacticalBanner } : {}),
           },
         },
       }) as { id?: string } | null | undefined;
@@ -814,6 +859,7 @@ async function persistGmCompanionSnapshot(
   })();
 
   GM_SNAPSHOT_PERSIST_INFLIGHT.set(parentMessageId, work);
+  releaseGate();
   await work;
 }
 
@@ -853,10 +899,22 @@ export async function hydrateAttackCardForViewer(
   const messageId = typeof msg?.id === "string" && msg.id.length > 0 ? msg.id : null;
   const targetTokenId = typeof pf1Flags.targetTokenId === "string" ? pf1Flags.targetTokenId : null;
   const targetTokenUuid = typeof pf1Flags.targetTokenUuid === "string" ? pf1Flags.targetTokenUuid : null;
-  const tacticalBanner = (pf1Flags.tacticalBanner ?? null) as
-    | { readonly severity: "ok" | "warning" | "info"; readonly message: string }
-    | null;
+  const tacticalBanner = (pf1Flags.tacticalBanner ?? null) as TacticalBannerPayload | null;
   const baseTags = Array.isArray(pf1Flags.tacticalTags) ? [...(pf1Flags.tacticalTags as string[])] : [];
+
+  const restoreBannerWithTargetName = (
+    banner: TacticalBannerPayload | null,
+    gmName: string,
+  ): TacticalBannerPayload | null => {
+    if (!banner || !gmName) return banner;
+    if (typeof banner.template === "string" && banner.template.includes("{target}")) {
+      return {
+        severity: banner.severity,
+        message: banner.template.replace("{target}", gmName),
+      };
+    }
+    return banner;
+  };
 
   let resolution: FullAttackResolutionResult | null = null;
   let hydratedTags = baseTags;
@@ -864,7 +922,7 @@ export async function hydrateAttackCardForViewer(
 
   if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
     resolution = pf1Flags.resolution as FullAttackResolutionResult;
-    // Restore full GM-visible target name, tag, & banner on GM clients even when persisted HTML/flags redacted a hidden-displayName token
+    // Restore full GM-visible target name, tag, & structured banner template on GM clients
     if (isGM && (targetTokenId || targetTokenUuid)) {
       const found = resolveTokenByRef(targetTokenId, targetTokenUuid, runtime);
       const gmTokName =
@@ -873,9 +931,7 @@ export async function hydrateAttackCardForViewer(
       if (typeof gmTokName === "string" && gmTokName.length > 0 && resolution.targetName !== gmTokName) {
         resolution = { ...resolution, targetName: gmTokName };
         hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmTokName}` : t));
-        if (hydratedBanner?.message.includes("Target ")) {
-          hydratedBanner = { ...hydratedBanner, message: hydratedBanner.message.replaceAll("Target ", `${gmTokName} `) };
-        }
+        hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmTokName);
       }
     }
   } else if (isGM) {
@@ -936,9 +992,7 @@ export async function hydrateAttackCardForViewer(
 
         if (liveTarget?.name) {
           hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${liveTarget.name}` : t));
-          if (hydratedBanner?.message.includes("Target ")) {
-            hydratedBanner = { ...hydratedBanner, message: hydratedBanner.message.replaceAll("Target ", `${liveTarget.name} `) };
-          }
+          hydratedBanner = restoreBannerWithTargetName(hydratedBanner, liveTarget.name);
         }
         // Freeze the attack-time GM snapshot in memory & GM-only whispered companion message
         if (messageId) {
@@ -946,6 +1000,7 @@ export async function hydrateAttackCardForViewer(
             resolution,
             tacticalTags: [...hydratedTags],
             ...(hydratedBanner ? { tacticalBanner: hydratedBanner } : {}),
+            authoritative: false,
           };
           GM_SNAPSHOT_CACHE.set(messageId, snapshot);
           void persistGmCompanionSnapshot(messageId, snapshot, runtime);

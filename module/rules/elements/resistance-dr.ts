@@ -276,7 +276,9 @@ export interface ResolvedDamageInstanceBreakdown {
   readonly finalAmount: number;
   readonly damageType: string;
   readonly immune: boolean;
+  readonly objectHalved: number;
   readonly vulnerabilityBonus: number;
+  readonly incorporealReduced: number;
   readonly drAbsorbed: number;
   readonly energyResistAbsorbed: number;
   readonly hardnessAbsorbed: number;
@@ -387,8 +389,9 @@ export function resolveIncomingDamage(
     const traitSet = new Set<string>();
     let maxEnh = 0;
     let anyActualAdamantineTrue = false;
-    let allActualAdamantineFalse = true;
-    let anyMagical = false;
+    let anyActualAdamantineFalse = false;
+    let anyMagicalTrue = false;
+    let anyMagicalFalse = false;
     let anyRanged = false;
 
     for (let k = 0; k < entries.length; k += 1) {
@@ -405,6 +408,7 @@ export function resolveIncomingDamage(
         ...(secTypes.length > 0 ? { secondaryDamageTypes: secTypes } : {}),
         ...(isPrecision ? { isPrecision: true } : {}),
         ...(inst.isCritBonus ? { isCritBonus: true } : {}),
+        ...(typeof inst.isPhysical === "boolean" ? { isPhysical: inst.isPhysical } : {}),
       });
       for (const t of inst.traits ?? []) {
         const norm = normalizeDamageTrait(t);
@@ -420,16 +424,20 @@ export function resolveIncomingDamage(
       if (inst.isActualAdamantine === true) {
         anyActualAdamantineTrue = true;
       }
-      if (inst.isActualAdamantine !== false) {
-        allActualAdamantineFalse = false;
+      if (inst.isActualAdamantine === false) {
+        anyActualAdamantineFalse = true;
       }
-      if (inst.isMagical) anyMagical = true;
+      if (inst.isMagical === true) anyMagicalTrue = true;
+      if (inst.isMagical === false) anyMagicalFalse = true;
       if (inst.isRanged) anyRanged = true;
     }
 
     const isActualAdamantine = anyActualAdamantineTrue
       ? true
-      : (allActualAdamantineFalse ? false : undefined);
+      : (anyActualAdamantineFalse ? false : undefined);
+    const isMagical = anyMagicalTrue
+      ? true
+      : (anyMagicalFalse ? false : undefined);
 
     const resolved = resolveDamage(
       {
@@ -437,7 +445,7 @@ export function resolveIncomingDamage(
         traits: [...traitSet],
         enhancementBonus: maxEnh,
         ...(isActualAdamantine !== undefined ? { isActualAdamantine } : {}),
-        ...(anyMagical ? { isMagical: true } : {}),
+        ...(isMagical !== undefined ? { isMagical } : {}),
         ...(anyRanged ? { isRanged: true } : {}),
       },
       targetDefense,
@@ -452,9 +460,11 @@ export function resolveIncomingDamage(
         finalAmount: p.finalDamage,
         damageType: p.damageType,
         immune: p.rawAmount > 0 && p.afterImmunity === 0,
+        objectHalved: Math.max(0, p.afterImmunity - p.afterObjectHalving),
         vulnerabilityBonus: Math.max(0, p.afterVulnerability - p.afterResistance),
+        incorporealReduced: Math.max(0, p.afterVulnerability - p.afterIncorporeal),
         drAbsorbed: Math.max(0, p.afterIncorporeal - p.afterDR),
-        energyResistAbsorbed: Math.max(0, p.afterImmunity - p.afterResistance),
+        energyResistAbsorbed: Math.max(0, p.afterObjectHalving - p.afterResistance),
         hardnessAbsorbed: Math.max(0, p.afterDR - p.afterHardness),
       };
     }

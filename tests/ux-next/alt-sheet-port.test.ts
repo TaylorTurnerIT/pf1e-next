@@ -1801,10 +1801,10 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     expect(protoSit.noMeleeEnemyInReach).toBe(false);
   });
 
-  it("redacts hidden displayName tokens on player-authored AND GM-authored attacks and damage-only rolls while GM hydration restores full name and banner", async () => {
+  it("redacts hidden displayName on GM-authored overridden attacks and restores full name and banner on GM hydration", async () => {
     clearGmSnapshotCache();
     const hero: any = {
-      id: "hero-r7-dn",
+      id: "hero-r8-dn1",
       name: "Valeros",
       type: "character",
       system: {
@@ -1820,8 +1820,6 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     };
     const swdStrike = buildPipelineBundleFromActor(hero, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-swd")!;
     const tokHero = { id: "tok-val", name: "Valeros", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor: hero };
-
-    // On a live GM client, `actor.isOwner` is `true` for EVERY NPC actor!
     const hiddenLich = {
       id: "tok-lich-sec",
       name: "Secret Lich King",
@@ -1838,10 +1836,9 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     const origRoll = (globalThis as Record<string, unknown>).Roll;
     const origFoundry = (globalThis as Record<string, unknown>).foundry;
     const origConfig = (globalThis as Record<string, unknown>).CONFIG;
-    const infoSpy = vi.fn();
     const capturedHydrated: { ctx: Record<string, any> | null } = { ctx: null };
     (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.7 } };
-    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
     (globalThis as Record<string, unknown>).ChatMessage = {
       create: vi.fn(async (d: Record<string, unknown>) => {
         const rec = { id: `msg-dn-${storedMsgs.length + 1}`, ...d };
@@ -1863,7 +1860,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
         handlebars: {
           renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => {
             capturedHydrated.ctx = ctx;
-            return `<article class="pf1-next-card">${String(ctx.targetName ?? "")}</article>`;
+            return `<article class="pf1-next-card">${String(ctx.targetName ?? "")}|${String(ctx.tacticalBanner?.message ?? "")}</article>`;
           }),
         },
       },
@@ -1875,7 +1872,6 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       }
     };
     try {
-      // GM explicitly targets out-of-reach hidden-name Lich with `actor.isOwner: true` and rolls with Manual Range Override!
       const gmOutSit = evaluateLiveTacticalSituation({
         actor: hero,
         strike: swdStrike,
@@ -1893,12 +1889,10 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       });
       await new Promise((r) => setTimeout(r, 10));
 
-      // Persisted public HTML, flags, tags, and banner MUST NOT leak "Secret Lich King" even when GM rolled!
       const publicMsg = storedMsgs.find((m) => m.flags?.["pf1-next"]?.type === "strike-attack")!;
       expect(gmRoll.persistedCardContext?.targetName).toBe("Target");
       expect(JSON.stringify(publicMsg)).not.toContain("Secret Lich King");
 
-      // GM hydration restores BOTH real targetName AND unredacted tacticalBanner!
       clearGmSnapshotCache();
       capturedHydrated.ctx = null;
       await hydrateAttackCardForViewer(
@@ -1909,12 +1903,6 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       const hydratedCtx = capturedHydrated.ctx as Record<string, any> | null;
       expect(hydratedCtx?.targetName).toBe("Secret Lich King");
       expect(hydratedCtx?.tacticalBanner?.message).toContain("Secret Lich King");
-
-      // GM-authored Damage-Only roll ALSO redacts hidden displayName from persisted damage card!
-      const dmgRes = await executeStrikeDamageRoll({ actor: hero, strike: swdStrike, tactical: gmOutSit });
-      expect(dmgRes.cardData?.targetName).toBe("Target");
-      const dmgMsg = storedMsgs.find((m) => m.flags?.["pf1-next"]?.type === "strike-damage")!;
-      expect(JSON.stringify(dmgMsg)).not.toContain("Secret Lich King");
     } finally {
       (globalThis as Record<string, unknown>).ui = origUi;
       (globalThis as Record<string, unknown>).ChatMessage = origChat;
@@ -1922,6 +1910,282 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).Roll = origRoll;
       (globalThis as Record<string, unknown>).foundry = origFoundry;
       (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("redacts hidden displayName on GM-authored out-of-reach attacks without Manual Range Override", async () => {
+    clearGmSnapshotCache();
+    const hero: any = {
+      id: "hero-r8-oor",
+      name: "Valeros",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 19 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-swd", name: "Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const swdStrike = buildPipelineBundleFromActor(hero, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-swd")!;
+    const tokHero = { id: "tok-val", name: "Valeros", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor: hero };
+    const hiddenLich = {
+      id: "tok-lich-oor",
+      name: "Secret Lich King",
+      x: 300,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-lich-oor", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false, displayName: 0 },
+      actor: { id: "lich-oor", name: "Secret Lich King", isOwner: true, system: { attributes: { ac: { normal: { total: 14 }, touch: { total: 12 }, flatFooted: { total: 12 } } } } },
+    };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.7 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), getWhisperRecipients: () => [{ id: "gm-1" }], applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] }, messages: storedMsgs, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => `<article>${String(ctx.tacticalBanner?.message ?? "")}</article>`) } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const gmOutSit = evaluateLiveTacticalSituation({
+        actor: hero,
+        strike: swdStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, hiddenLich] } },
+        userObj: { targets: new Set([hiddenLich]), isGM: true },
+      });
+      await executeStrikeAttackRoll({
+        actor: hero,
+        strike: swdStrike,
+        mode: "single",
+        tactical: gmOutSit,
+        formState: { ...buildDefaultAttackFormState(gmOutSit, swdStrike, hero, new Set()), manualRangeOverride: false },
+        isGM: true,
+        gmPrivacyMode: true,
+      });
+      const publicMsg = storedMsgs.find((m) => m.flags?.["pf1-next"]?.type === "strike-attack")!;
+      expect(publicMsg.content).not.toContain("Secret Lich King");
+      expect(publicMsg.flags["pf1-next"].tacticalBanner?.message).toContain("Target is 15 ft. away");
+      expect(JSON.stringify(publicMsg)).not.toContain("Secret Lich King");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("redacts hidden displayName on GM-authored blocked-melee attacks rolled with Manual Range Override", async () => {
+    clearGmSnapshotCache();
+    const hero: any = {
+      id: "hero-r8-blk",
+      name: "Valeros",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 19 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-swd", name: "Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const swdStrike = buildPipelineBundleFromActor(hero, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-swd")!;
+    const tokHero = { id: "tok-val", name: "Valeros", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor: hero };
+    const hiddenLich = {
+      id: "tok-lich-blk",
+      name: "Secret Lich King",
+      x: 300,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-lich-blk", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false, displayName: 0 },
+      actor: { id: "lich-blk", name: "Secret Lich King", isOwner: true, system: { attributes: { ac: { normal: { total: 14 }, touch: { total: 12 }, flatFooted: { total: 12 } } } } },
+    };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.7 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), getWhisperRecipients: () => [{ id: "gm-1" }], applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] }, messages: storedMsgs, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => `<article>${String(ctx.tacticalBanner?.message ?? "")}</article>`) } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const blockedSit = evaluateLiveTacticalSituation({
+        actor: hero,
+        strike: swdStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, hiddenLich] } },
+        userObj: { targets: new Set(), isGM: true },
+      });
+      expect(blockedSit.noMeleeEnemyInReach).toBe(true);
+      await executeStrikeAttackRoll({
+        actor: hero,
+        strike: swdStrike,
+        mode: "single",
+        tactical: blockedSit,
+        formState: { ...buildDefaultAttackFormState(blockedSit, swdStrike, hero, new Set()), manualRangeOverride: true },
+        isGM: true,
+        gmPrivacyMode: true,
+      });
+      const publicMsg = storedMsgs.find((m) => m.flags?.["pf1-next"]?.type === "strike-attack")!;
+      expect(publicMsg.content).not.toContain("Secret Lich King");
+      expect(publicMsg.flags["pf1-next"].tacticalBanner?.message).toContain("nearest enemy is an enemy");
+      expect(JSON.stringify(publicMsg)).not.toContain("Secret Lich King");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("redacts hidden displayName in detailSummary on GM-authored Damage-Only rolls with multiple explicit targets", async () => {
+    const hero: any = {
+      id: "hero-r8-dmg2",
+      name: "Valeros",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 19 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-swd", name: "Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const swdStrike = buildPipelineBundleFromActor(hero, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-swd")!;
+    const tokHero = { id: "tok-val", name: "Valeros", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor: hero };
+    const hiddenLich = {
+      id: "tok-lich-m1",
+      name: "Secret Lich King",
+      x: 100,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-lich-m1", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false, displayName: 0 },
+      actor: { id: "lich-m1", name: "Secret Lich King", isOwner: true, system: { attributes: { ac: { normal: { total: 14 } } } } },
+    };
+    const hiddenWight = {
+      id: "tok-wight-m2",
+      name: "Secret Wight",
+      x: 0,
+      y: 100,
+      document: { uuid: "Scene.s1.Token.tok-wight-m2", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false, displayName: 0 },
+      actor: { id: "wight-m2", name: "Secret Wight", isOwner: true, system: { attributes: { ac: { normal: { total: 14 } } } } },
+    };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true, id: "gm-1" }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => `<article>${String(ctx.targetName ?? "")}|${String(ctx.detailSummary ?? "")}</article>`) } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 9; formula = "1d8+4"; result = "5 + 4"; async evaluate() { return this; } };
+    try {
+      const multiSit = evaluateLiveTacticalSituation({
+        actor: hero,
+        strike: swdStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, hiddenLich, hiddenWight] } },
+        userObj: { targets: new Set([hiddenLich, hiddenWight]), isGM: true },
+      });
+      const dmgRes = await executeStrikeDamageRoll({ actor: hero, strike: swdStrike, tactical: multiSit });
+      expect(dmgRes.cardData?.targetName).toBe("Target");
+      expect(dmgRes.cardData?.detailSummary).toContain("resolving against first target.");
+      expect(dmgRes.cardData?.detailSummary).not.toContain("Secret Lich King");
+      expect(JSON.stringify(storedMsgs[0])).not.toContain("Secret Lich King");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+    }
+  });
+
+  it("redacts hidden displayName in detailSummary on GM-authored Damage-Only rolls with tied auto-targets", async () => {
+    const hero: any = {
+      id: "hero-r8-tie",
+      name: "Valeros",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 19 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-swd", name: "Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const swdStrike = buildPipelineBundleFromActor(hero, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-swd")!;
+    const tokHero = { id: "tok-val", name: "Valeros", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor: hero };
+    const hiddenA = {
+      id: "tok-a",
+      name: "Ancient Lich",
+      x: 100,
+      y: 0,
+      document: { uuid: "Scene.s1.Token.tok-a", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false, displayName: 0 },
+      actor: { id: "lich-a", name: "Ancient Lich", isOwner: true, system: { attributes: { ac: { normal: { total: 14 } } } } },
+    };
+    const hiddenB = {
+      id: "tok-b",
+      name: "Shadow Assassin",
+      x: 0,
+      y: 100,
+      document: { uuid: "Scene.s1.Token.tok-b", width: 1, height: 1, elevation: 0, disposition: -1, hidden: false, displayName: 0 },
+      actor: { id: "assn-b", name: "Shadow Assassin", isOwner: true, system: { attributes: { ac: { normal: { total: 14 } } } } },
+    };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true, id: "gm-1" }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => `<article>${String(ctx.detailSummary ?? "")}</article>`) } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 9; formula = "1d8+4"; result = "5 + 4"; async evaluate() { return this; } };
+    try {
+      const tiedSit = evaluateLiveTacticalSituation({
+        actor: hero,
+        strike: swdStrike,
+        canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, hiddenA, hiddenB] } },
+        userObj: { targets: new Set(), isGM: true },
+      });
+      const dmgRes = await executeStrikeDamageRoll({ actor: hero, strike: swdStrike, tactical: tiedSit });
+      expect(dmgRes.cardData?.detailSummary).toContain("auto-targeted an enemy.");
+      expect(dmgRes.cardData?.detailSummary).not.toContain("Ancient Lich");
+      expect(JSON.stringify(storedMsgs[0])).not.toContain("Ancient Lich");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
     }
   });
 
@@ -2062,7 +2326,158 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     expect(strikes.find((s) => s.sourceItemId === "wpn-wood-bow")?.isActualAdamantine).toBe(true);
   });
 
-  it("blocks +4 non-adamantine Longsword from bypassing Hardness 10 end-to-end across Attack Engine, Apply, and Damage-Only while bypassing DR 10/adamantine", async () => {
+  it("tracks per-shot adamantine bypass across depleted ammo stacks on both Engine and Apply", async () => {
+    const archer: any = {
+      id: "arch-r8-split",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-bow", name: "Composite Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 1, isProficient: true, properties: { cmp: true }, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } } },
+        { id: "arr-adam-1", name: "Adamantine Arrow", type: "ammo", system: { subType: "arrow", quantity: 1, material: { normal: { value: "adamantine" } } } },
+        { id: "arr-steel-20", name: "Steel Arrows", type: "ammo", system: { subType: "arrow", quantity: 20 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async () => []),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    const tokArch = { id: "tok-arch", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: archer };
+    const golemActor = { id: "golem-h", name: "Iron Wall", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: { hardness: 10 } } };
+    const tokGolem = { id: "tok-golem", name: "Iron Wall", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-golem", width: 1, height: 1, disposition: -1, hidden: false }, actor: golemActor };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.9 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokArch], placeables: [tokArch, tokGolem] } }, userObj: { targets: new Set([tokGolem]), isGM: true } });
+      const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
+      expect(res.resolution?.attacks).toHaveLength(2);
+      const atk0 = res.resolution!.attacks[0]!;
+      const atk1 = res.resolution!.attacks[1]!;
+      // Shot 1 draws the 1 Adamantine arrow -> bypasses Hardness 10!
+      expect(atk0.damage?.finalHpDamage).toBe(atk0.damage?.totalRawDamage);
+      // Shot 2 draws a Steel arrow -> reduced by Hardness 10!
+      expect(atk1.damage?.finalHpDamage).toBe(Math.max(0, (atk1.damage?.totalRawDamage ?? 0) - 10));
+
+      // Apply matches Engine on BOTH shots!
+      const rawMap = storedMsgs[0]!.flags["pf1-next"].rawDamageInstancesByAttack;
+      const hardDef = { dr: [], energyResistance: new Map<string, number>(), damageImmunities: new Set<string>(), conditionImmunities: new Set<string>(), vulnerabilities: new Set<string>(), hardness: 10 };
+      expect(resolveIncomingDamage(hardDef, rawMap["0"]).totalDamage).toBe(atk0.damage?.finalHpDamage);
+      expect(resolveIncomingDamage(hardDef, rawMap["1"]).totalDamage).toBe(atk1.damage?.finalHpDamage);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("does not inherit arbitrary inventory stack adamantine on tracked-magazine weapons without loadedAmmoMeta", () => {
+    const gunsmith: any = {
+      id: "gun-r8",
+      name: "Lirianne",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 14, mod: 2 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        {
+          id: "wpn-pistol",
+          name: "Pepperbox",
+          type: "weapon",
+          flags: { "pf1-next": { loadedAmmo: 4 } },
+          system: {
+            equipped: true,
+            weaponSubtype: "ranged",
+            held: "1h",
+            isProficient: true,
+            ammo: { type: "bullet", capacity: 6 },
+            actions: { a: { actionType: "rwak", range: { value: 20 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+          },
+        },
+        {
+          id: "wpn-pistol-loaded-adam",
+          name: "Loaded Adamantine Pepperbox",
+          type: "weapon",
+          flags: { "pf1-next": { loadedAmmo: 4, loadedAmmoMeta: { material: "adamantine", traits: [], enh: 0, isActualAdamantine: true } } },
+          system: {
+            equipped: true,
+            weaponSubtype: "ranged",
+            held: "1h",
+            isProficient: true,
+            ammo: { type: "bullet", capacity: 6 },
+            actions: { a: { actionType: "rwak", range: { value: 20 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+          },
+        },
+        { id: "ammo-adam-bullet", name: "Adamantine Bullets", type: "ammo", system: { subType: "bullet", quantity: 10, material: { normal: { value: "adamantine" } } } },
+      ],
+    };
+    const strikes = buildPipelineBundleFromActor(gunsmith, new Set()).unifiedStrikes;
+    expect(strikes.find((s) => s.sourceItemId === "wpn-pistol")?.isActualAdamantine).toBe(false);
+    expect(strikes.find((s) => s.sourceItemId === "wpn-pistol-loaded-adam")?.isActualAdamantine).toBe(true);
+  });
+
+  it("preserves secondaryDamageTypes on extraDamageParts in strike-factory", () => {
+    const fighter: any = {
+      id: "ftr-r8-extra",
+      name: "Amiri",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        {
+          id: "wpn-spiked",
+          name: "Spiked Heavy Flail",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "2h",
+            held: "2h",
+            isProficient: true,
+            actions: {
+              a: {
+                actionType: "mwak",
+                damage: {
+                  parts: [
+                    { formula: "1d10", types: ["bludgeoning"] },
+                    { formula: "1d6", types: ["bludgeoning", "piercing"] },
+                  ],
+                },
+              },
+            },
+          },
+        },
+      ],
+    };
+    const strike = buildPipelineBundleFromActor(fighter, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-spiked")!;
+    expect(strike.damageParts[1]?.damageTypes).toEqual(["bludgeoning", "piercing"]);
+  });
+
+  it("blocks +4 non-adamantine Longsword from bypassing Hardness 10 across Attack Engine and Apply", async () => {
     const fighter: any = {
       id: "ftr-plus4",
       name: "Valeros",
@@ -2121,15 +2536,50 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       );
       expect(applyVsHardness.totalDamage).toBe(atkDmg?.finalHpDamage);
 
-      // Same +4 steel sword STILL bypasses DR 10/adamantine (CRB p. 562)!
       const applyVsDrAdam = resolveIncomingDamage(
         { dr: [{ value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
         applyInsts,
       );
       expect(applyVsDrAdam.totalDamage).toBe(rawAmt);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
 
-      // Damage-Only roll ALSO preserves `isActualAdamantine: false` + `enhancementBonus: 4`
-      const dmgOnly = await executeStrikeDamageRoll({ actor: fighter, strike: p4Strike, tactical: sit });
+  it("blocks +4 non-adamantine Damage-Only roll from bypassing Hardness 10", async () => {
+    const fighter: any = {
+      id: "ftr-plus4-dmg",
+      name: "Valeros",
+      type: "character",
+      system: {
+        details: { level: { value: 10 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 10 }, ac: { normal: { total: 22 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 10 } },
+        { id: "wpn-p4", name: "+4 Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", enh: 4, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const p4Strike = buildPipelineBundleFromActor(fighter, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-p4")!;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => ({ id: "m-d1", ...d })), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 15; formula = "1d8+8"; result = "7 + 8"; async evaluate() { return this; } };
+    try {
+      const dmgOnly = await executeStrikeDamageRoll({ actor: fighter, strike: p4Strike });
       expect(dmgOnly.damageInstances?.[0]?.isActualAdamantine).toBe(false);
       expect(dmgOnly.damageInstances?.[0]?.enhancementBonus).toBe(4);
       const dmgOnlyVsHard = resolveIncomingDamage(
@@ -2143,14 +2593,12 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).game = origGame;
       (globalThis as Record<string, unknown>).Roll = origRoll;
       (globalThis as Record<string, unknown>).foundry = origFoundry;
-      (globalThis as Record<string, unknown>).CONFIG = origConfig;
     }
   });
 
-  it("preserves Morningstar secondaryDamageTypes, Sneak Attack isPrecision, and immediate GM snapshot persistence end-to-end", async () => {
-    clearGmSnapshotCache();
+  it("preserves Morningstar secondaryDamageTypes and Sneak Attack isPrecision through rawDamageInstancesByAttack", async () => {
     const rogue: any = {
-      id: "rog-r7",
+      id: "rog-r8",
       name: "Merisiel",
       type: "character",
       system: {
@@ -2166,8 +2614,64 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     };
     const mstarStrike = buildPipelineBundleFromActor(rogue, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-mstar")!;
     const tokMer = { id: "tok-mer", name: "Merisiel", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: rogue };
-    const foeActor: any = { id: "golem-r7", name: "Iron Sentinel", system: { attributes: { ac: { normal: { total: 12 }, touch: { total: 10 }, flatFooted: { total: 12 } } } } };
-    const tokFoe = { id: "tok-golem-r7", name: "Iron Sentinel", x: 100, y: 0, document: { uuid: "Scene.s1.Token.tok-golem-r7", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+    const foeActor: any = { id: "golem-r8", name: "Iron Sentinel", system: { attributes: { ac: { normal: { total: 12 }, touch: { total: 10 }, flatFooted: { total: 12 } } } } };
+    const tokFoe = { id: "tok-golem-r8", name: "Iron Sentinel", x: 100, y: 0, document: { uuid: "Scene.s1.Token.tok-golem-r8", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+
+    const storedMessages: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.7 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMessages.length + 1}`, ...d }; storedMessages.push(r); return r; }), getSpeaker: () => ({}), getWhisperRecipients: () => [{ id: "gm-1" }], applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] }, messages: storedMessages, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const meleeSit = evaluateLiveTacticalSituation({ actor: rogue, strike: mstarStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokMer], placeables: [tokMer, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
+      await executeStrikeAttackRoll({ actor: rogue, strike: mstarStrike, mode: "single", tactical: meleeSit, formState: buildDefaultAttackFormState(meleeSit, mstarStrike, rogue, new Set()), isGM: true, gmPrivacyMode: true });
+      const attackMsg = storedMessages.find((m) => m.flags?.["pf1-next"]?.type === "strike-attack")!;
+      const rawInsts = attackMsg.flags["pf1-next"].rawDamageInstancesByAttack["0"] as Array<Record<string, any>>;
+      expect(rawInsts.some((i) => Array.isArray(i.secondaryDamageTypes) && i.secondaryDamageTypes.includes("piercing"))).toBe(true);
+      expect(rawInsts.some((i) => i.isPrecision === true)).toBe(true);
+
+      const rawTotal = rawInsts.reduce((s, i) => s + Number(i.amount), 0);
+      expect(resolveIncomingDamage({ dr: [{ value: 5, bypassLogic: "or", bypassTraits: ["piercing"], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 }, rawInsts as never).totalDamage).toBe(rawTotal);
+      expect(resolveIncomingDamage({ dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0, immunePrecision: true }, rawInsts as never).totalDamage).toBeLessThan(rawTotal);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("persists an immediate silent GM snapshot on attack creation that survives reload and mutated AC", async () => {
+    clearGmSnapshotCache();
+    const hero: any = {
+      id: "hero-r8-snap",
+      name: "Valeros",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 18, mod: 4 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "wpn-swd", name: "Longsword", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", enh: 1, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } } },
+      ],
+    };
+    const swdStrike = buildPipelineBundleFromActor(hero, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-swd")!;
+    const tokHero = { id: "tok-hero-s", name: "Valeros", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: hero };
+    const foeActor: any = { id: "foe-s", name: "Guard", system: { attributes: { ac: { normal: { total: 12 }, touch: { total: 10 }, flatFooted: { total: 12 } } } } };
+    const tokFoe = { id: "tok-foe-s", name: "Guard", x: 100, y: 0, document: { uuid: "Scene.s1.Token.tok-foe-s", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
 
     const storedMessages: Array<Record<string, any>> = [];
     const origUi = (globalThis as Record<string, unknown>).ui;
@@ -2183,21 +2687,12 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async (_t: string, c: Record<string, any>) => `<article class="pf1-next-card">${String(c.attacks?.[0]?.statusKey ?? "")}</article>`) } } };
     (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
     try {
-      const meleeSit = evaluateLiveTacticalSituation({ actor: rogue, strike: mstarStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokMer], placeables: [tokMer, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
-      await executeStrikeAttackRoll({ actor: rogue, strike: mstarStrike, mode: "single", tactical: meleeSit, formState: buildDefaultAttackFormState(meleeSit, mstarStrike, rogue, new Set()), isGM: true, gmPrivacyMode: true });
+      const meleeSit = evaluateLiveTacticalSituation({ actor: hero, strike: swdStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokHero], placeables: [tokHero, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
+      await executeStrikeAttackRoll({ actor: hero, strike: swdStrike, mode: "single", tactical: meleeSit, formState: buildDefaultAttackFormState(meleeSit, swdStrike, hero, new Set()), isGM: true, gmPrivacyMode: true });
       await new Promise((r) => setTimeout(r, 10));
 
       const attackMsg = storedMessages.find((m) => m.flags?.["pf1-next"]?.type === "strike-attack")!;
       const snapMsg = storedMessages.find((m) => m.flags?.["pf1-next"]?.type === "gm-snapshot");
-      const rawInsts = attackMsg.flags["pf1-next"].rawDamageInstancesByAttack["0"] as Array<Record<string, any>>;
-      expect(rawInsts.some((i) => Array.isArray(i.secondaryDamageTypes) && i.secondaryDamageTypes.includes("piercing"))).toBe(true);
-      expect(rawInsts.some((i) => i.isPrecision === true)).toBe(true);
-
-      const rawTotal = rawInsts.reduce((s, i) => s + Number(i.amount), 0);
-      expect(resolveIncomingDamage({ dr: [{ value: 5, bypassLogic: "or", bypassTraits: ["piercing"], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 }, rawInsts as never).totalDamage).toBe(rawTotal);
-      expect(resolveIncomingDamage({ dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0, immunePrecision: true }, rawInsts as never).totalDamage).toBeLessThan(rawTotal);
-
-      // Snapshot survives reload + mutated AC!
       expect(snapMsg?.sound).toBeNull();
       foeActor.system.attributes.ac.normal.total = 40;
       clearGmSnapshotCache();
@@ -2214,9 +2709,9 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     }
   });
 
-  it("matches GM card vs Apply on non-clustered Manyshot (DR per arrow) AND Clustered Shots Flaming Bow (pooled DR, per-arrow fire ER)", async () => {
+  it("matches GM card vs Apply on non-clustered Manyshot (DR and ER applied per arrow)", async () => {
     const ranger: any = {
-      id: "rng-r7",
+      id: "rng-r8-ms",
       name: "Harsk",
       type: "character",
       system: {
@@ -2228,39 +2723,13 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       items: [
         { id: "cls-rng", name: "Ranger", type: "class", system: { tag: "ranger", level: 6 } },
         { id: "feat-ms", name: "Manyshot", type: "feat", system: {} },
-        {
-          id: "wpn-flaming-bow",
-          name: "Flaming Longbow",
-          type: "weapon",
-          system: {
-            equipped: true,
-            weaponSubtype: "ranged",
-            held: "2h",
-            isProficient: true,
-            actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }, { formula: "1d6", types: ["fire"] }] } } },
-          },
-        },
+        { id: "wpn-flaming-bow", name: "Flaming Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", isProficient: true, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }, { formula: "1d6", types: ["fire"] }] } } } } },
       ],
     };
-
     const tokRng = { id: "tok-rng", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: ranger };
-    const foeActor: any = {
-      id: "demon-r7",
-      name: "Brimorak",
-      system: {
-        attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } },
-        traits: { dr: { value: [{ amount: 5, types: [] }] }, eres: { value: [{ amount: 5, types: ["fire"] }] } },
-      },
-    };
-    const tokFoe = { id: "tok-demon-r7", name: "Brimorak", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-demon-r7", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
-    const evalDef = {
-      dr: [{ value: 5, bypassLogic: "none" as const, bypassTraits: [] as string[], poolMax: null, sourceLabel: "DR" }],
-      energyResistance: new Map<string, number>([["fire", 5]]),
-      damageImmunities: new Set<string>(),
-      conditionImmunities: new Set<string>(),
-      vulnerabilities: new Set<string>(),
-      hardness: 0,
-    };
+    const foeActor: any = { id: "demon-ms", name: "Brimorak", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: { dr: { value: [{ amount: 5, types: [] }] }, eres: { value: [{ amount: 5, types: ["fire"] }] } } } };
+    const tokFoe = { id: "tok-demon-ms", name: "Brimorak", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-demon-ms", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+    const evalDef = { dr: [{ value: 5, bypassLogic: "none" as const, bypassTraits: [] as string[], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map<string, number>([["fire", 5]]), damageImmunities: new Set<string>(), conditionImmunities: new Set<string>(), vulnerabilities: new Set<string>(), hardness: 0 };
 
     const storedMsgs: Array<Record<string, any>> = [];
     const origUi = (globalThis as Record<string, unknown>).ui;
@@ -2276,7 +2745,6 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
     (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
     try {
-      // 1. Non-clustered Manyshot: DR & ER apply separately to Arrow 1 and Arrow 2!
       const bowMs = buildPipelineBundleFromActor(ranger, new Set(["self:mode:manyshot"])).unifiedStrikes.find((s) => s.sourceItemId === "wpn-flaming-bow")!;
       const bowSit = evaluateLiveTacticalSituation({ actor: ranger, strike: bowMs, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokRng], placeables: [tokRng, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
       const msRoll = await executeStrikeAttackRoll({ actor: ranger, strike: bowMs, mode: "full", tactical: bowSit, formState: buildDefaultAttackFormState(bowSit, bowMs, ranger, new Set()), isGM: true, gmPrivacyMode: false });
@@ -2284,10 +2752,55 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       const msInsts = msMsg.flags["pf1-next"].rawDamageInstancesByAttack["0"];
       const msGmTotal = (msRoll.resolution?.attacks[0]?.damage?.finalHpDamage ?? 0) + (msRoll.resolution?.attacks[0]?.manyshotSecondaryDamage?.finalHpDamage ?? 0);
       expect(resolveIncomingDamage(evalDef, msInsts).totalDamage).toBe(msGmTotal);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
 
-      // 2. Clustered Shots Flaming Bow: DR pools ONCE across all 3 arrows, fire ER 5 applies PER ARROW (so 3 × 4 fire = 0 fire, matching GM card!)
-      ranger.items.push({ id: "feat-cs", name: "Clustered Shots", type: "feat", system: {} });
+  it("matches GM card vs Apply on Clustered Shots Flaming Bow (pooled DR, per-arrow fire ER)", async () => {
+    const ranger: any = {
+      id: "rng-r8-cs",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 14, mod: 2 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-rng", name: "Ranger", type: "class", system: { tag: "ranger", level: 6 } },
+        { id: "feat-ms", name: "Manyshot", type: "feat", system: {} },
+        { id: "feat-cs", name: "Clustered Shots", type: "feat", system: {} },
+        { id: "wpn-flaming-bow", name: "Flaming Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", isProficient: true, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }, { formula: "1d6", types: ["fire"] }] } } } } },
+      ],
+    };
+    const tokRng = { id: "tok-rng", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: ranger };
+    const foeActor: any = { id: "demon-cs", name: "Brimorak", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: { dr: { value: [{ amount: 5, types: [] }] }, eres: { value: [{ amount: 5, types: ["fire"] }] } } } };
+    const tokFoe = { id: "tok-demon-cs", name: "Brimorak", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-demon-cs", width: 1, height: 1, disposition: -1, hidden: false }, actor: foeActor };
+    const evalDef = { dr: [{ value: 5, bypassLogic: "none" as const, bypassTraits: [] as string[], poolMax: null, sourceLabel: "DR" }], energyResistance: new Map<string, number>([["fire", 5]]), damageImmunities: new Set<string>(), conditionImmunities: new Set<string>(), vulnerabilities: new Set<string>(), hardness: 0 };
+
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.55 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
       const bowCs = buildPipelineBundleFromActor(ranger, new Set(["self:mode:manyshot"])).unifiedStrikes.find((s) => s.sourceItemId === "wpn-flaming-bow")!;
+      const bowSit = evaluateLiveTacticalSituation({ actor: ranger, strike: bowCs, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokRng], placeables: [tokRng, tokFoe] } }, userObj: { targets: new Set([tokFoe]), isGM: true } });
       const csRoll = await executeStrikeAttackRoll({ actor: ranger, strike: bowCs, mode: "full", tactical: bowSit, formState: buildDefaultAttackFormState(bowSit, bowCs, ranger, new Set()), isGM: true, gmPrivacyMode: false });
       const csMsg = storedMsgs.at(-1)!;
       const csInsts = csMsg.flags["pf1-next"].rawDamageInstancesByAttack.clustered;

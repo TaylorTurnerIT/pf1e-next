@@ -258,6 +258,7 @@ export interface UnifiedStrikeViewModel extends StrikeViewModel {
 export interface WeaponExtraDamagePart {
   readonly formula: string;
   readonly damageType: string;
+  readonly secondaryDamageTypes?: readonly string[];
   readonly label?: string;
   readonly category?: StrikeDamagePart["category"];
   readonly multiplyOnCrit?: boolean;
@@ -2366,11 +2367,17 @@ function synthesizeWeaponLikeStrike(params: {
   for (let i = 0; i < item.extraDamageParts.length; i += 1) {
     const extra = item.extraDamageParts[i]!;
     const normDt = normalizeDamageTrait(extra.damageType);
+    const extraTypes = [
+      normDt,
+      ...(extra.secondaryDamageTypes ?? [])
+        .map(normalizeDamageTrait)
+        .filter((t) => t.length > 0 && t !== normDt),
+    ];
     damageParts.push({
       formula: extra.formula,
       dice: extra.formula,
       flat: 0,
-      damageTypes: [normDt],
+      damageTypes: extraTypes,
       category: extra.category ?? "elemental",
       multiplyOnCrit: extra.multiplyOnCrit ?? false,
       label: extra.label ?? normDt,

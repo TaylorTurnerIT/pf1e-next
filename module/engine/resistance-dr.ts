@@ -143,6 +143,8 @@ export interface DamagePart {
   readonly secondaryDamageTypes?: readonly string[];
   readonly isPrecision?: boolean;
   readonly isCritBonus?: boolean;
+  /** Optional explicit override for physical DR bucketing (e.g. untyped physical damage). */
+  readonly isPhysical?: boolean;
   /** Overrides object energy/ranged halving when true (e.g., acid/sonic vs objects). */
   readonly fullDamageToObjects?: boolean;
   readonly label?: string;
@@ -184,6 +186,7 @@ export interface DamagePartResolution {
   readonly rawAmount: number;
   readonly afterSave: number;
   readonly afterImmunity: number;
+  readonly afterObjectHalving: number;
   readonly afterResistance: number;
   readonly afterVulnerability: number;
   readonly afterIncorporeal: number;
@@ -380,6 +383,12 @@ export function resolveSaveDamageMultiplier(
 }
 
 function isPhysicalPart(part: DamagePart): boolean {
+  if (part.isPhysical === true) {
+    return true;
+  }
+  if (part.isPhysical === false) {
+    return false;
+  }
   const dt = normalizeDamageTrait(part.damageType);
   if (PHYSICAL_DAMAGE_TYPES.has(dt)) {
     return true;
@@ -454,6 +463,7 @@ export function resolveDamage(
     readonly rawAmount: number;
     afterSave: number;
     afterImmunity: number;
+    afterObjectHalving: number;
     afterResistance: number;
     afterVulnerability: number;
     afterIncorporeal: number;
@@ -527,6 +537,7 @@ export function resolveDamage(
       current = Math.floor(current * 0.5);
       notes.push("object halves energy/ranged damage");
     }
+    const afterObjectHalving = current;
 
     // 5. Energy Resistance (non-stacking highest + finite Protection from Energy pool)
     let afterResistance = current;
@@ -582,11 +593,13 @@ export function resolveDamage(
     // Per CRB p. 562 & CombatRules.lean, precision damage on a physical weapon attack
     // is subject to DR together with the weapon's base physical damage (but NOT on pure energy rays).
     const isPhysicalBucket =
-      isPhysicalPart(part)
-      || (Boolean(part.isPrecision)
-        && !isEnergyPart(part)
-        && normType !== "force"
-        && (attackHasPhysicalPart || !attackHasEnergyPart));
+      part.isPhysical === false
+        ? false
+        : isPhysicalPart(part)
+          || (Boolean(part.isPrecision)
+            && !isEnergyPart(part)
+            && normType !== "force"
+            && (attackHasPhysicalPart || !attackHasEnergyPart));
 
     // 8. Incorporeal halving / non-magical immunity (Bestiary UMR p. 301)
     let afterIncorporeal = current;
@@ -597,10 +610,10 @@ export function resolveDamage(
         normType === "positive" ||
         normType === "negative";
       if (!ignoresIncorporeal) {
-        if (isPhysicalBucket && !isMagicalAttack) {
+        if ((isPhysicalBucket && !isMagicalAttack) || (attack.isMagical === false && !isMagicalAttack)) {
           incorporealReducedTotal += current;
           current = 0;
-          notes.push("incorporeal immune to non-magical physical damage");
+          notes.push("incorporeal immune to non-magical attack");
         } else {
           const halved = Math.floor(current * 0.5);
           incorporealReducedTotal += current - halved;
@@ -621,6 +634,7 @@ export function resolveDamage(
       rawAmount,
       afterSave,
       afterImmunity,
+      afterObjectHalving,
       afterResistance,
       afterVulnerability,
       afterIncorporeal,
@@ -764,6 +778,7 @@ export function resolveDamage(
     rawAmount: wp.rawAmount,
     afterSave: wp.afterSave,
     afterImmunity: wp.afterImmunity,
+    afterObjectHalving: wp.afterObjectHalving,
     afterResistance: wp.afterResistance,
     afterVulnerability: wp.afterVulnerability,
     afterIncorporeal: wp.afterIncorporeal,
