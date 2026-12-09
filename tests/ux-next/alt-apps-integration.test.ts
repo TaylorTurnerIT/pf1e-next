@@ -1472,4 +1472,86 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(pistol.flags["pf1-next"].loadedAmmoMeta?.isActualAdamantine).toBe(false);
     expect(adamBullets.system.quantity).toBe(4);
   });
+
+  it("guards #onReloadStrikeAmmo against double-clicks and rolls back chamber state if inventory debit fails", async () => {
+    const gate: { release?: () => void } = {};
+    const slowUpdate = vi.fn(async function (this: any, patch: Record<string, unknown>) {
+      await new Promise<void>((res) => {
+        gate.release = res;
+      });
+      for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+    });
+    const pistol: any = {
+      id: "wpn-pistol-r10",
+      name: "Pepperbox",
+      type: "weapon",
+      flags: { "pf1-next": { loadedAmmo: 0, loadedAmmoMeta: null } },
+      system: {
+        equipped: true,
+        weaponSubtype: "ranged",
+        held: "1h",
+        ammo: { type: "bullet", capacity: 4 },
+        actions: { a: { actionType: "rwak", range: { value: 20 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } },
+      },
+      update: slowUpdate,
+    };
+    const bullets: any = { id: "ammo-b10", name: "Bullets", type: "ammo", system: { subType: "bullet", quantity: 10 } };
+    const itemsList: any[] = [pistol, bullets];
+    const actor: any = {
+      id: "act-gun-r10",
+      name: "Lirianne",
+      type: "character",
+      isOwner: true,
+      items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+      updateEmbeddedDocuments: vi.fn(async (_t: string, updates: Array<Record<string, unknown>>) => {
+        for (const u of updates) {
+          const it = itemsList.find((x) => x.id === u._id);
+          if (it && "system.quantity" in u) it.system.quantity = u["system.quantity"];
+        }
+      }),
+    };
+    class DummySheetR10 {
+      actor: any;
+      constructor(a: any) {
+        this.actor = a;
+      }
+      render() {}
+    }
+    const SheetR10 = AltActorSheetMixin(DummySheetR10);
+    const sheet: any = new SheetR10(actor);
+    const reloadAction = SheetR10.DEFAULT_OPTIONS.actions["reload-strike-ammo"];
+    const btn = Object.assign(makeFakeElement({ dataset: { itemId: "wpn-pistol-r10" } }), { disabled: false });
+
+    // 1. Concurrent double-click invokes only ONE reload and clears disabled/.is-busy on completion
+    const p1 = reloadAction.call(sheet, {}, btn);
+    const p2 = reloadAction.call(sheet, {}, btn);
+    await new Promise((r) => setTimeout(r, 10));
+    expect(btn.disabled).toBe(true);
+    expect(btn.classList.contains("is-busy")).toBe(true);
+    gate.release?.();
+    await Promise.all([p1, p2]);
+    expect(slowUpdate).toHaveBeenCalledTimes(1);
+    expect(bullets.system.quantity).toBe(6);
+    expect(btn.disabled).toBe(false);
+    expect(btn.classList.contains("is-busy")).toBe(false);
+
+    // 2. If item.update fails, inventory bullets are never debited; if inventory debit fails, chamber rolls back!
+    pistol.flags["pf1-next"].loadedAmmo = 0;
+    pistol.flags["pf1-next"].loadedAmmoMeta = null;
+    pistol.update = vi.fn(async () => {
+      throw new Error("Chamber DB failure");
+    });
+    await reloadAction.call(sheet, {}, btn);
+    expect(bullets.system.quantity).toBe(6);
+
+    pistol.update = vi.fn(async function (this: any, patch: Record<string, unknown>) {
+      for (const [k, v] of Object.entries(patch)) setProp(this, k, v);
+    });
+    actor.updateEmbeddedDocuments = vi.fn(async () => {
+      throw new Error("Inventory DB failure");
+    });
+    await reloadAction.call(sheet, {}, btn);
+    expect(pistol.flags["pf1-next"].loadedAmmo).toBe(0);
+    expect(pistol.flags["pf1-next"].loadedAmmoMeta).toBeNull();
+  });
 });

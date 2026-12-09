@@ -2055,4 +2055,90 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(captured.ctx?.tacticalBanner?.message).toBe("Vault $& Guard is 15 ft. away — exceeds your 5 ft. melee reach.");
     expect(captured.ctx?.targetTokenUuid).toBeNull();
   });
+
+  it("prefers keeping an authoritative duplicate companion over an earlier replay duplicate and restores Auto-Target tag on banner-only GM path", async () => {
+    clearGmSnapshotCache();
+    const replayRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 8,
+      damageInstances: [{ fixedAmount: 8, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-d1", name: "Guard", ac: 25, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const authRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 8,
+      damageInstances: [{ fixedAmount: 8, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-d1", name: "Guard", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+    const replayDel = vi.fn(async () => true);
+    const authDel = vi.fn(async () => true);
+    const storedMessages: Array<Record<string, any>> = [
+      { id: "snap-replay-old", flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-pref", authoritative: false, resolution: replayRes, tacticalTags: [] } }, delete: replayDel },
+      { id: "snap-auth-new", flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-pref", authoritative: true, resolution: authRes, tacticalTags: [] } }, delete: authDel },
+    ];
+    const captured: { ctx: Record<string, any> | null } = { ctx: null };
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
+      canvas: {
+        tokens: {
+          placeables: [
+            { id: "tok-oor2", document: { uuid: "Scene.s1.Token.tok-oor2" }, actor: { name: "Dread Lich" } },
+          ],
+        },
+      },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_t: string, ctx: Record<string, any>) => {
+              captured.ctx = ctx;
+              return "<article/>";
+            }),
+          },
+        },
+      },
+    };
+    await hydrateAttackCardForViewer(
+      { id: "msg-pref", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
+      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    expect(replayDel).toHaveBeenCalledTimes(1);
+    expect(authDel).not.toHaveBeenCalled();
+    expect(captured.ctx?.attacks?.[0]?.statusKey).toBe("hit");
+
+    // Banner-only GM path restores both banner AND Auto-Target tag!
+    captured.ctx = null;
+    await hydrateAttackCardForViewer(
+      {
+        id: "msg-oor-tag",
+        flags: {
+          "pf1-next": {
+            type: "strike-attack",
+            gmPrivacyMode: false,
+            targetTokenId: null,
+            targetTokenUuid: null,
+            bannerTargetTokenId: "tok-oor2",
+            bannerTargetTokenUuid: "Scene.s1.Token.tok-oor2",
+            resolution: resolveAction({ actionName: "Sword", attackerName: "V", attackKind: "melee", baseAttackBonus: 6, damageInstances: [], target: null, rng: createSequenceRng([10]) }),
+            tacticalBanner: { severity: "warning", message: "Target is 15 ft. away.", template: "{target} is 15 ft. away." },
+            tacticalTags: ["Auto-Target: Target", "Untargeted (Out of Range)"],
+          },
+        },
+      },
+      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    const tagCtx = captured.ctx as Record<string, any> | null;
+    expect(tagCtx?.tacticalBanner?.message).toBe("Dread Lich is 15 ft. away.");
+    expect(tagCtx?.tacticalTags).toContain("Auto-Target: Dread Lich");
+  });
 });

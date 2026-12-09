@@ -105,15 +105,17 @@ export interface AttackSlotSpec {
   readonly isManyshot?: boolean;
   readonly isHaste?: boolean;
   readonly isRapidShot?: boolean;
-  /** Optional per-shot ammunition bypass overrides (e.g. depleting an Adamantine stack mid-volley). */
+  /** Optional per-shot ammunition bypass & enhancement overrides (e.g. depleting enhanced/special ammo mid-volley). */
   readonly isActualAdamantine?: boolean;
   readonly traits?: readonly string[];
   readonly enhancementBonus?: number;
   readonly isMagical?: boolean;
+  readonly damageBonusDelta?: number;
   readonly manyshotSecondaryIsActualAdamantine?: boolean;
   readonly manyshotSecondaryTraits?: readonly string[];
   readonly manyshotSecondaryEnhancementBonus?: number;
   readonly manyshotSecondaryIsMagical?: boolean;
+  readonly manyshotSecondaryDamageBonusDelta?: number;
 }
 
 export interface TargetCombatProfile {
@@ -790,6 +792,21 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
   const attacks: AttackStepResult[] = [];
   const clusteredHits: ClusteredHitDamageInput[] = [];
+  const clusteredHitBypasses: Array<{
+    readonly traits: readonly string[];
+    readonly enhancementBonus: number;
+    readonly isActualAdamantine: boolean | undefined;
+    readonly isMagical: boolean | undefined;
+  }> = [];
+  const applyDamageDelta = (
+    instances: readonly DamageInstanceSpec[],
+    delta: number | undefined,
+  ): readonly DamageInstanceSpec[] => {
+    if (!delta) return instances;
+    return instances.map((inst, idx) =>
+      idx === 0 ? { ...inst, flatBonus: (inst.flatBonus ?? 0) + delta } : inst,
+    );
+  };
   const cumulativePoolUpdates: PoolUpdate[] = [];
   const allShadowed: ShadowedModifierDiagnostic[] = [
     ...attackLedger.shadowedModifiers,
@@ -816,6 +833,20 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     const totalAttack = naturalRoll + attackBonus;
     const isManyshot = Boolean(slot.isManyshot);
 
+    const slotPrimaryEnh = slot.enhancementBonus ?? input.enhancementBonus;
+    const slotPrimaryTraits = slot.traits ?? input.traits;
+    const slotPrimaryAdamantine = slot.isActualAdamantine ?? input.isActualAdamantine;
+    const slotPrimaryMagical = slot.isMagical ?? input.isMagical;
+    const slotPrimaryInstances = applyDamageDelta(input.damageInstances, slot.damageBonusDelta);
+    const slotSecEnh = slot.manyshotSecondaryEnhancementBonus ?? slotPrimaryEnh;
+    const slotSecTraits = slot.manyshotSecondaryTraits ?? slotPrimaryTraits;
+    const slotSecAdamantine = slot.manyshotSecondaryIsActualAdamantine ?? slotPrimaryAdamantine;
+    const slotSecMagical = slot.manyshotSecondaryIsMagical ?? slotPrimaryMagical;
+    const slotSecInstances = applyDamageDelta(
+      input.damageInstances.filter((d) => d.category !== "precision"),
+      slot.manyshotSecondaryDamageBonusDelta ?? slot.damageBonusDelta,
+    );
+
     // ------------------------------------------------------------------
     // Zero-Target Theater-of-the-Mind Fallback
     // ------------------------------------------------------------------
@@ -838,16 +869,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       const normalDamage = isNaturalOne || !hasDamageInstances
         ? null
         : resolveDamagePipeline({
-            instances: input.damageInstances,
+            instances: slotPrimaryInstances,
             targetDefense: {},
             isCritical: false,
             critMultiplier: 1,
-            enhancementBonus: input.enhancementBonus,
-            traits: input.traits,
-            isActualAdamantine: input.isActualAdamantine,
+            enhancementBonus: slotPrimaryEnh,
+            traits: slotPrimaryTraits,
+            isActualAdamantine: slotPrimaryAdamantine,
             isNaturalAttack: input.isNaturalAttack,
             attackerDrTraits: input.attackerDrTraits,
-            isMagical: input.isMagical,
+            isMagical: slotPrimaryMagical,
             isSpellOrSupernatural: input.isSpellOrSupernatural,
             isRanged,
             ignoresDR: input.ignoresDR,
@@ -862,16 +893,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       let secondaryDamage: DamageApplicationResult | null = null;
       if (!isNaturalOne && isManyshot && hasDamageInstances) {
         secondaryDamage = resolveDamagePipeline({
-          instances: input.damageInstances.filter((d) => d.category !== "precision"),
+          instances: slotSecInstances,
           targetDefense: {},
           isCritical: false,
           critMultiplier: 1,
-          enhancementBonus: input.enhancementBonus,
-          traits: input.traits,
-          isActualAdamantine: input.isActualAdamantine,
+          enhancementBonus: slotSecEnh,
+          traits: slotSecTraits,
+          isActualAdamantine: slotSecAdamantine,
           isNaturalAttack: input.isNaturalAttack,
           attackerDrTraits: input.attackerDrTraits,
-          isMagical: input.isMagical,
+          isMagical: slotSecMagical,
           isSpellOrSupernatural: input.isSpellOrSupernatural,
           isRanged,
           damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
@@ -884,16 +915,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
       const untargetedCritDamage = threatened && hasDamageInstances
         ? resolveDamagePipeline({
-            instances: input.damageInstances,
+            instances: slotPrimaryInstances,
             targetDefense: {},
             isCritical: true,
             critMultiplier,
-            enhancementBonus: input.enhancementBonus,
-            traits: input.traits,
-            isActualAdamantine: input.isActualAdamantine,
+            enhancementBonus: slotPrimaryEnh,
+            traits: slotPrimaryTraits,
+            isActualAdamantine: slotPrimaryAdamantine,
             isNaturalAttack: input.isNaturalAttack,
             attackerDrTraits: input.attackerDrTraits,
-            isMagical: input.isMagical,
+            isMagical: slotPrimaryMagical,
             isSpellOrSupernatural: input.isSpellOrSupernatural,
             isRanged,
             damageModifiers: combinedDamageModifiers,
@@ -1253,30 +1284,48 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         // PF1e CRB p. 130: Arrow 1 gets crit & precision; Arrow 2 gets weapon + elemental only.
         clusteredHits.push({
           hitLabel: `${label} (Arrow 1)`,
-          instances: input.damageInstances,
+          instances: slotPrimaryInstances,
           isCritical: critConfirmed,
           critMultiplier,
           suppressPrecision,
           precisionSuppressionReason,
           damageModifiers: combinedDamageModifiers,
         });
+        clusteredHitBypasses.push({
+          traits: slotPrimaryTraits ?? [],
+          enhancementBonus: slotPrimaryEnh ?? 0,
+          isActualAdamantine: slotPrimaryAdamantine,
+          isMagical: slotPrimaryMagical,
+        });
         clusteredHits.push({
           hitLabel: `${label} (Arrow 2)`,
-          instances: input.damageInstances.filter((d) => d.category !== "precision"),
+          instances: slotSecInstances,
           isCritical: false,
           critMultiplier: 1,
           suppressPrecision: true,
           damageModifiers: combinedDamageModifiers.filter((m) => !m.isPrecision),
         });
+        clusteredHitBypasses.push({
+          traits: slotSecTraits ?? [],
+          enhancementBonus: slotSecEnh ?? 0,
+          isActualAdamantine: slotSecAdamantine,
+          isMagical: slotSecMagical,
+        });
       } else {
         clusteredHits.push({
           hitLabel: label,
-          instances: input.damageInstances,
+          instances: slotPrimaryInstances,
           isCritical: critConfirmed,
           critMultiplier,
           suppressPrecision,
           precisionSuppressionReason,
           damageModifiers: combinedDamageModifiers,
+        });
+        clusteredHitBypasses.push({
+          traits: slotPrimaryTraits ?? [],
+          enhancementBonus: slotPrimaryEnh ?? 0,
+          isActualAdamantine: slotPrimaryAdamantine,
+          isMagical: slotPrimaryMagical,
         });
       }
 
@@ -1334,13 +1383,8 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         triggeredConditions: stepConditions,
       });
     } else {
-      const slotPrimaryEnh = slot.enhancementBonus ?? input.enhancementBonus;
-      const slotPrimaryTraits = slot.traits ?? input.traits;
-      const slotPrimaryAdamantine = slot.isActualAdamantine ?? input.isActualAdamantine;
-      const slotPrimaryMagical = slot.isMagical ?? input.isMagical;
-
       const primaryDamage = resolveDamagePipeline({
-        instances: input.damageInstances,
+        instances: slotPrimaryInstances,
         targetDefense: currentDefense,
         isCritical: critConfirmed,
         critMultiplier,
@@ -1368,13 +1412,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
       let secondaryDamage: DamageApplicationResult | null = null;
       if (isManyshot) {
-        const slotSecEnh = slot.manyshotSecondaryEnhancementBonus ?? slotPrimaryEnh;
-        const slotSecTraits = slot.manyshotSecondaryTraits ?? slotPrimaryTraits;
-        const slotSecAdamantine = slot.manyshotSecondaryIsActualAdamantine ?? slotPrimaryAdamantine;
-        const slotSecMagical = slot.manyshotSecondaryIsMagical ?? slotPrimaryMagical;
         // Non-clustered Manyshot: DR & ER apply separately to Arrow 2; no crit/precision on Arrow 2.
         secondaryDamage = resolveDamagePipeline({
-          instances: input.damageInstances.filter((d) => d.category !== "precision"),
+          instances: slotSecInstances,
           targetDefense: currentDefense,
           isCritical: false,
           critMultiplier: 1,
@@ -1436,18 +1476,35 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     }
   }
 
-  // Finalize Clustered Shots pooled damage resolution against DR ONCE.
+  // Finalize Clustered Shots pooled damage resolution against DR ONCE,
+  // intersecting DR bypass traits strictly across arrows that ACTUALLY HIT!
   let clusteredDamage: DamageApplicationResult | null = null;
   if (clusteredShotsApplied && clusteredHits.length > 0) {
+    const firstHitBypass = clusteredHitBypasses[0];
+    const hitTraits = firstHitBypass
+      ? firstHitBypass.traits.filter((t) => clusteredHitBypasses.every((b) => b.traits.includes(t)))
+      : input.traits;
+    const hitEnh = clusteredHitBypasses.length > 0
+      ? Math.min(...clusteredHitBypasses.map((b) => b.enhancementBonus))
+      : input.enhancementBonus;
+    const hasExplicitAdam = clusteredHitBypasses.some((b) => typeof b.isActualAdamantine === "boolean");
+    const hitAdam = hasExplicitAdam
+      ? clusteredHitBypasses.every((b) => b.isActualAdamantine === true)
+      : input.isActualAdamantine;
+    const hasExplicitMag = clusteredHitBypasses.some((b) => typeof b.isMagical === "boolean");
+    const hitMag = hasExplicitMag
+      ? clusteredHitBypasses.every((b) => b.isMagical === true)
+      : input.isMagical;
+
     clusteredDamage = resolveClusteredDamagePipeline({
       hits: clusteredHits,
       targetDefense: currentDefense,
-      enhancementBonus: input.enhancementBonus,
-      traits: input.traits,
-      isActualAdamantine: input.isActualAdamantine,
+      enhancementBonus: hitEnh,
+      traits: hitTraits,
+      isActualAdamantine: hitAdam,
       isNaturalAttack: input.isNaturalAttack,
       attackerDrTraits: input.attackerDrTraits,
-      isMagical: input.isMagical,
+      isMagical: hitMag,
       isSpellOrSupernatural: input.isSpellOrSupernatural,
       isRanged: true,
       ignoresDR: input.ignoresDR,

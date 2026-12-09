@@ -6019,12 +6019,12 @@
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.pf1-next-chip:hover,
-.pf1-next-damage-btn:hover,
-.pf1-next-grip-btn:hover,
-.pf1-next-ammo-btn:hover,
-.pf1-next-inspect-toggle:hover,
-.pf1-next-maneuver-chip:hover {
+.pf1-next-chip:not(:disabled):hover,
+.pf1-next-damage-btn:not(:disabled):hover,
+.pf1-next-grip-btn:not(:disabled):hover,
+.pf1-next-ammo-btn:not(:disabled):hover,
+.pf1-next-inspect-toggle:not(:disabled):hover,
+.pf1-next-maneuver-chip:not(:disabled):hover {
   background: var(--strike-surface-hover);
   border-color: var(--strike-border-strong);
 }
@@ -6564,15 +6564,15 @@
   color: var(--pf1n-card-accent-text);
 }
 
-.pf1-next-card__btn--apply:hover,
-.pf1-next-spell-card .target-apply-btn:hover {
+.pf1-next-card__btn--apply:not(:disabled):hover,
+.pf1-next-spell-card .target-apply-btn:not(:disabled):hover {
   border-color: var(--pf1n-card-accent-hover);
   background: var(--pf1n-card-accent-hover);
 }
 
-.pf1-next-card__btn--subtle:hover,
-.pf1-next-card__btn--condition:hover,
-.pf1-next-action-btn:hover {
+.pf1-next-card__btn--subtle:not(:disabled):hover,
+.pf1-next-card__btn--condition:not(:disabled):hover,
+.pf1-next-action-btn:not(:disabled):hover {
   background: var(--pf1n-card-subtle);
 }
 

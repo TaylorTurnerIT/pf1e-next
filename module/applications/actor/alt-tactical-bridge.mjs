@@ -2550,6 +2550,10 @@ export async function executeStrikeAttackRoll({
       attackerDrTraits: [],
     };
 
+    const bakedAttackEnh = Number(weaponSpec.bakedAttackEnh ?? weaponSpec.enh ?? 0) || 0;
+    const bakedDamageEnh = Number(weaponSpec.bakedDamageEnh ?? weaponSpec.enh ?? 0) || 0;
+    const weaponIsMasterwork = Boolean(weaponSpec.masterwork);
+
     const resolveSlotAmmoBypass = (ammoMeta) => {
       const ammoInput = {
         name: strike.ammo?.name ?? "ammo",
@@ -2564,11 +2568,16 @@ export async function executeStrikeAttackRoll({
       });
       const slotEnh = Math.max(Number(weaponSpec.enh ?? 0) || 0, Number(ammoMeta?.enh ?? 0) || 0);
       const slotIsMagical = slotEnh >= 1 || slotTraits.includes("magic");
+      const slotAtkEnh = Math.max(slotEnh, weaponIsMasterwork ? 1 : 0);
+      const attackBonusDelta = slotAtkEnh - bakedAttackEnh;
+      const damageBonusDelta = slotEnh - bakedDamageEnh;
       return {
         isActualAdamantine: slotAdam,
         traits: slotTraits,
         enhancementBonus: slotEnh,
         isMagical: slotIsMagical,
+        attackBonusDelta,
+        damageBonusDelta,
       };
     };
 
@@ -2585,22 +2594,25 @@ export async function executeStrikeAttackRoll({
       }
       return {
         ...baseSlot,
+        ...(primaryBypass.attackBonusDelta === 0 ? {} : { extraModifier: (baseSlot.extraModifier ?? 0) + primaryBypass.attackBonusDelta }),
+        ...(primaryBypass.damageBonusDelta === 0 ? {} : { damageBonusDelta: primaryBypass.damageBonusDelta }),
         isActualAdamantine: primaryBypass.isActualAdamantine,
         traits: primaryBypass.traits,
-        ...(primaryBypass.enhancementBonus > 0 ? { enhancementBonus: primaryBypass.enhancementBonus } : {}),
+        enhancementBonus: primaryBypass.enhancementBonus,
         isMagical: primaryBypass.isMagical,
         ...(secondaryBypass
           ? {
+              ...(secondaryBypass.damageBonusDelta === 0 ? {} : { manyshotSecondaryDamageBonusDelta: secondaryBypass.damageBonusDelta }),
               manyshotSecondaryIsActualAdamantine: secondaryBypass.isActualAdamantine,
               manyshotSecondaryTraits: secondaryBypass.traits,
-              ...(secondaryBypass.enhancementBonus > 0 ? { manyshotSecondaryEnhancementBonus: secondaryBypass.enhancementBonus } : {}),
+              manyshotSecondaryEnhancementBonus: secondaryBypass.enhancementBonus,
               manyshotSecondaryIsMagical: secondaryBypass.isMagical,
             }
           : {}),
       };
     });
 
-    // Volley-level bypass (used by Clustered Shots) takes the strict intersection across EVERY drawn arrow!
+    // Volley-level bypass (fallback when Clustered Shots has no per-hit overrides) takes strict intersection across all drawn arrows.
     if (allDrawnArrowBypasses.length > 0) {
       volleyTraits = allDrawnArrowBypasses[0].traits.filter((trait) =>
         allDrawnArrowBypasses.every((b) => b.traits.includes(trait)),
@@ -2715,7 +2727,6 @@ export async function executeStrikeAttackRoll({
     const isNonPhysicalEnergy = ["fire", "cold", "electricity", "acid", "sonic", "force", "bleed"].includes(lineDmgType);
     const isWeaponPhysicalLine = !isNonPhysicalEnergy && (
       line.category === "weapon-base"
-      || line.category === "weapon-bonus"
       || line.category === "vital-strike"
       || (primaryBaseType.length > 0 && lineDmgType === primaryBaseType)
     );
@@ -2785,9 +2796,39 @@ export async function executeStrikeAttackRoll({
     resolution.clusteredShotsApplied
     && (resolution.clusteredDamage?.auditLines?.length || resolution.clusteredDamage?.playerView?.auditLines?.length)
   ) {
+    // Intersect DR bypass traits strictly across arrows that ACTUALLY HIT (matching action-resolver.ts 1:1!)
+    const hittingBypasses = [];
+    for (const atk of resolution.attacks) {
+      if (atk.hitStatus !== "hit" && atk.hitStatus !== "critical-hit") continue;
+      const slotMeta = slots[atk.index] ?? null;
+      if (slotMeta && typeof slotMeta.isActualAdamantine === "boolean") {
+        hittingBypasses.push({
+          traits: slotMeta.traits ?? volleyTraits,
+          enhancementBonus: slotMeta.enhancementBonus ?? 0,
+          isActualAdamantine: slotMeta.isActualAdamantine,
+          isMagical: Boolean(slotMeta.isMagical),
+        });
+        if (atk.isManyshot) {
+          hittingBypasses.push({
+            traits: slotMeta.manyshotSecondaryTraits ?? slotMeta.traits ?? volleyTraits,
+            enhancementBonus: slotMeta.manyshotSecondaryEnhancementBonus ?? slotMeta.enhancementBonus ?? 0,
+            isActualAdamantine: slotMeta.manyshotSecondaryIsActualAdamantine ?? slotMeta.isActualAdamantine,
+            isMagical: Boolean(slotMeta.manyshotSecondaryIsMagical ?? slotMeta.isMagical),
+          });
+        }
+      }
+    }
+    const clusteredOverrides = hittingBypasses.length > 0
+      ? {
+          traits: hittingBypasses[0].traits.filter((t) => hittingBypasses.every((b) => b.traits.includes(t))),
+          enhancementBonus: Math.min(...hittingBypasses.map((b) => b.enhancementBonus)),
+          isActualAdamantine: hittingBypasses.every((b) => b.isActualAdamantine === true),
+          isMagical: hittingBypasses.every((b) => b.isMagical === true),
+        }
+      : null;
     // Clustered Shots pools physical DR in hitGroup 0 while keeping each arrow's energy/non-physical part in its own hitGroup (emitted by damage-pipeline.ts).
     const clusteredParts = resolution.clusteredDamage.auditLines ?? resolution.clusteredDamage.playerView.auditLines;
-    rawDamageInstancesByAttack.clustered = clusteredParts.map((line) => mapAuditLineToInstance(line, Number(line.hitGroup ?? 0)));
+    rawDamageInstancesByAttack.clustered = clusteredParts.map((line) => mapAuditLineToInstance(line, Number(line.hitGroup ?? 0), clusteredOverrides));
   }
 
   const { mode: messageMode, isBlind } = resolveFoundryMessageMode();

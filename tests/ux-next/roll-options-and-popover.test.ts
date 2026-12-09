@@ -554,12 +554,12 @@ describe("Phase 1-2: Character-Scoped Stance Bar (Roll Options Dock)", () => {
     };
     const heavyPrepared = pipeline.prepare(heavyInput);
 
-    // Warm up JIT
-    for (let w = 0; w < 10; w += 1) {
+    // Warm up JIT thoroughly so cold parallel worker scheduling does not skew p95
+    for (let w = 0; w < 25; w += 1) {
       applyToggleUpdate(heavyPrepared, "self:mode:power-attack", w % 2 === 0, { domain: "melee-attack" });
     }
 
-    const iterations = 50;
+    const iterations = 100;
     const samples: number[] = [];
     for (let r = 0; r < iterations; r += 1) {
       const t0 = performance.now();

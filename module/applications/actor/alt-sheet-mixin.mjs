@@ -102,6 +102,7 @@ export const AltSheetMixin = (BaseClass) =>
     #expandedClassFeatures = new Set();
     #renderAbort = null;
     #rolling = false;
+    #reloading = false;
 
     static DEFAULT_OPTIONS = {
       classes: ["pf1alt", ALT_SHEET_DEFAULT_THEME],
@@ -998,6 +999,7 @@ export const AltSheetMixin = (BaseClass) =>
         ui.notifications?.warn?.("Only the GM or owner can reload ammunition.");
         return;
       }
+      if (this.#reloading) return;
       const itemId = target.dataset.itemId || target.closest("[data-item-id]")?.dataset.itemId;
       const item = itemId ? this.actor.items?.get?.(itemId) : null;
       if (!item) {
@@ -1005,76 +1007,110 @@ export const AltSheetMixin = (BaseClass) =>
         return;
       }
 
-      const { stacks: matchingAmmo, totalStock, hasAbundant } = findActorCompatibleAmmo(this.actor, item);
+      this.#reloading = true;
+      if (target && "disabled" in target) target.disabled = true;
+      target?.classList?.toggle?.("is-busy", true);
+      try {
+        const { stacks: matchingAmmo, totalStock, hasAbundant } = findActorCompatibleAmmo(this.actor, item);
 
-      if (totalStock <= 0 && !hasAbundant) {
-        ui.notifications?.warn?.(`${item.name}: no compatible ammunition remaining in inventory.`);
-        return;
-      }
-
-      // Only reload tracked magazines (`flags["pf1-next"].loadedAmmo` or legacy numeric `system.ammo.quantity`).
-      // Live PF1 capacity weapons without a tracked magazine consume directly from inventory stacks so bolts are never destroyed!
-      if (hasTrackedMagazine(item)) {
-        const cap = Number(item.system?.ammo?.capacity ?? 0);
-        const cur = getTrackedLoadedAmmo(item);
-        if (cap > 0 && cur < cap) {
-          const needed = cap - cur;
-          const draw = hasAbundant ? needed : Math.min(needed, totalStock);
-          const drawnMetas = [];
-          if (cur > 0) {
-            const existingMeta = getTrackedLoadedAmmoMeta(item);
-            drawnMetas.push(existingMeta ?? { material: null, traits: [], enh: 0, isActualAdamantine: false });
-          }
-          if (hasAbundant) {
-            const abundantStack = matchingAmmo.find((s) => Boolean(s.system?.abundant)) ?? matchingAmmo[0] ?? null;
-            if (abundantStack) drawnMetas.push(extractAmmoStackMeta(abundantStack));
-          }
-          else {
-            let remainingDraw = draw;
-            const updates = [];
-            for (const stack of matchingAmmo) {
-              if (remainingDraw <= 0) break;
-              if (stack.system?.abundant) continue;
-              const qty = Number(stack.system?.quantity ?? 0);
-              const take = Math.min(qty, remainingDraw);
-              if (take > 0) {
-                updates.push({ _id: stack.id, "system.quantity": qty - take });
-                drawnMetas.push(extractAmmoStackMeta(stack));
-                remainingDraw -= take;
-              }
-            }
-            if (updates.length > 0) {
-              await this.actor.updateEmbeddedDocuments("Item", updates);
-            }
-          }
-          const loadedMeta = mergeDrawnAmmoMetas(drawnMetas);
-          const nextLoaded = cur + draw;
-          const patch = {};
-          if (typeof item.system?.ammo?.quantity === "number") {
-            patch["system.ammo.quantity"] = nextLoaded;
-          }
-          if (typeof item.update === "function") {
-            patch[`flags.pf1-next.${LOADED_AMMO_FLAG_KEY}`] = nextLoaded;
-            patch[`flags.pf1-next.${LOADED_AMMO_META_FLAG_KEY}`] = loadedMeta;
-            await item.update(patch);
-          }
-          else if (typeof item.setFlag === "function") {
-            await item.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, nextLoaded);
-            await item.setFlag("pf1-next", LOADED_AMMO_META_FLAG_KEY, loadedMeta);
-          }
-          const leftNote = hasAbundant ? "abundant supply" : `${totalStock - draw} left in inventory`;
-          ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${nextLoaded}/${cap}; ${leftNote}).`);
+        if (totalStock <= 0 && !hasAbundant) {
+          ui.notifications?.warn?.(`${item.name}: no compatible ammunition remaining in inventory.`);
           return;
         }
-        ui.notifications?.info?.(`${item.name}: already loaded (${cur}/${cap}).`);
-        return;
-      }
 
-      if (hasAbundant) {
-        ui.notifications?.info?.(`${item.name}: abundant ammunition active (unlimited shots).`);
+        // Only reload tracked magazines (`flags["pf1-next"].loadedAmmo` or legacy numeric `system.ammo.quantity`).
+        // Live PF1 capacity weapons without a tracked magazine consume directly from inventory stacks so bolts are never destroyed!
+        if (hasTrackedMagazine(item)) {
+          const cap = Number(item.system?.ammo?.capacity ?? 0);
+          const cur = getTrackedLoadedAmmo(item);
+          if (cap > 0 && cur < cap) {
+            const needed = cap - cur;
+            const draw = hasAbundant ? needed : Math.min(needed, totalStock);
+            const existingMeta = getTrackedLoadedAmmoMeta(item);
+            const drawnMetas = [];
+            if (cur > 0) {
+              drawnMetas.push(existingMeta ?? { material: null, traits: [], enh: 0, isActualAdamantine: false });
+            }
+            const updates = [];
+            if (hasAbundant) {
+              const abundantStack = matchingAmmo.find((s) => Boolean(s.system?.abundant)) ?? matchingAmmo[0] ?? null;
+              if (abundantStack) drawnMetas.push(extractAmmoStackMeta(abundantStack));
+            }
+            else {
+              let remainingDraw = draw;
+              for (const stack of matchingAmmo) {
+                if (remainingDraw <= 0) break;
+                if (stack.system?.abundant) continue;
+                const qty = Number(stack.system?.quantity ?? 0);
+                const take = Math.min(qty, remainingDraw);
+                if (take > 0) {
+                  updates.push({ _id: stack.id, "system.quantity": qty - take });
+                  drawnMetas.push(extractAmmoStackMeta(stack));
+                  remainingDraw -= take;
+                }
+              }
+            }
+            const loadedMeta = mergeDrawnAmmoMetas(drawnMetas);
+            const nextLoaded = cur + draw;
+            const buildChamberPatch = (qtyVal, metaVal) => {
+              const p = {};
+              if (typeof item.system?.ammo?.quantity === "number") {
+                p["system.ammo.quantity"] = qtyVal;
+              }
+              p[`flags.pf1-next.${LOADED_AMMO_FLAG_KEY}`] = qtyVal;
+              p[`flags.pf1-next.${LOADED_AMMO_META_FLAG_KEY}`] = metaVal;
+              return p;
+            };
+            const applyChamberState = async (qtyVal, metaVal) => {
+              if (typeof item.update === "function") {
+                await item.update(buildChamberPatch(qtyVal, metaVal));
+              }
+              else if (typeof item.setFlag === "function") {
+                await item.setFlag("pf1-next", LOADED_AMMO_FLAG_KEY, qtyVal);
+                await item.setFlag("pf1-next", LOADED_AMMO_META_FLAG_KEY, metaVal);
+              }
+            };
+
+            // Write chamber state FIRST so an item.update failure never orphans debited inventory ammo;
+            // roll back chamber state cleanly if inventory debit rejects.
+            await applyChamberState(nextLoaded, loadedMeta);
+            if (updates.length > 0) {
+              try {
+                await this.actor.updateEmbeddedDocuments("Item", updates);
+              }
+              catch (err) {
+                try {
+                  await applyChamberState(cur, existingMeta);
+                }
+                catch {
+                  // Rollback best-effort
+                }
+                throw err;
+              }
+            }
+            const leftNote = hasAbundant ? "abundant supply" : `${totalStock - draw} left in inventory`;
+            ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${nextLoaded}/${cap}; ${leftNote}).`);
+            return;
+          }
+          ui.notifications?.info?.(`${item.name}: already loaded (${cur}/${cap}).`);
+          return;
+        }
+
+        if (hasAbundant) {
+          ui.notifications?.info?.(`${item.name}: abundant ammunition active (unlimited shots).`);
+        }
+        else {
+          ui.notifications?.info?.(`${item.name}: ${totalStock} compatible ammunition in inventory (consumed directly on attack).`);
+        }
       }
-      else {
-        ui.notifications?.info?.(`${item.name}: ${totalStock} compatible ammunition in inventory (consumed directly on attack).`);
+      catch (err) {
+        console.error("pf1-next | Ammo reload failed:", err);
+        ui.notifications?.warn?.(`Could not reload ${item.name}: ${err?.message ?? "unexpected error"}`);
+      }
+      finally {
+        this.#reloading = false;
+        if (target && "disabled" in target) target.disabled = false;
+        target?.classList?.toggle?.("is-busy", false);
       }
     }
 

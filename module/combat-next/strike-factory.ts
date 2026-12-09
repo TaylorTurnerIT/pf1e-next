@@ -231,7 +231,13 @@ export interface StrikeModifierBreakdown {
 
 export interface StrikeWeaponBypassSpec {
   readonly damageTypes: readonly string[];
+  /** Launcher-only enhancement bonus (excludes first-stack ammo enhancement so per-shot ammo cannot leak). */
   readonly enh: number;
+  /** Total enhancement/masterwork attack bonus baked into the strike's preview attack ledger. */
+  readonly bakedAttackEnh?: number;
+  /** Total enhancement damage bonus baked into the strike's preview damage ledger. */
+  readonly bakedDamageEnh?: number;
+  readonly masterwork?: boolean;
   readonly materials: readonly string[];
   readonly alignments: readonly string[];
   readonly specialQualities: readonly string[];
@@ -2481,9 +2487,13 @@ function synthesizeWeaponLikeStrike(params: {
     );
 
   // 14. DR Bypass Traits & Strike Trait Tags
+  const isMasterworkWeapon = Boolean(item.masterwork && !isNatural && !isUnarmed);
   const weaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
-    enh: effectiveEnh,
+    enh: item.enh,
+    bakedAttackEnh: Math.max(effectiveEnh, isMasterworkWeapon ? 1 : 0),
+    bakedDamageEnh: effectiveEnh,
+    masterwork: isMasterworkWeapon,
     materials: item.materials,
     alignments: item.alignments,
     specialQualities: item.specialQualities,

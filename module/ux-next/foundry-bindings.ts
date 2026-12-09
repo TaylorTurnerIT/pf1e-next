@@ -676,7 +676,7 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
   const sig = computeMessageListSignature(list);
   if (sig === gmSnapshotIndexSignature) return;
   gmSnapshotIndexSignature = sig;
-  const seenCompanions = new Set<string>();
+  const seenCompanions = new Map<string, { readonly entry: MessageLikeRecord; readonly authoritative: boolean }>();
   const isActiveGm = Boolean(runtime.game?.user?.isGM) && runtime.game?.users?.activeGM?.isSelf !== false;
   for (let i = 0; i < list.length; i += 1) {
     const entry = list[i];
@@ -689,15 +689,24 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
       && f.resolution
       && typeof f.resolution === "object"
     ) {
-      if (seenCompanions.has(f.parentMessageId)) {
-        // Clean up any duplicate companion snapshot for the same parent attack card
-        if (isActiveGm && typeof entry?.delete === "function") {
-          void entry.delete().catch(() => undefined);
+      const entryIsAuth = f.authoritative === true;
+      const prior = seenCompanions.get(f.parentMessageId);
+      if (prior) {
+        if (entryIsAuth && !prior.authoritative) {
+          // Prefer the authoritative attack-time companion over an earlier replay duplicate
+          if (isActiveGm && typeof prior.entry?.delete === "function") {
+            void prior.entry.delete().catch(() => undefined);
+          }
+        } else {
+          // Clean up any lower-priority duplicate companion snapshot for the same parent attack card
+          if (isActiveGm && typeof entry?.delete === "function") {
+            void entry.delete().catch(() => undefined);
+          }
+          continue;
         }
-        continue;
       }
       const existingCached = GM_SNAPSHOT_CACHE.get(f.parentMessageId);
-      if (!(existingCached?.authoritative === true && f.authoritative !== true)) {
+      if (!(existingCached?.authoritative === true && !entryIsAuth)) {
         GM_SNAPSHOT_CACHE.set(f.parentMessageId, {
           resolution: f.resolution as FullAttackResolutionResult,
           tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
@@ -711,7 +720,7 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
       }
       if (typeof entry?.id === "string" && entry.id.length > 0) {
         GM_SNAPSHOT_COMPANION_IDS.set(f.parentMessageId, entry.id);
-        seenCompanions.add(f.parentMessageId);
+        seenCompanions.set(f.parentMessageId, { entry, authoritative: entryIsAuth });
       }
     }
   }
@@ -950,6 +959,7 @@ export async function hydrateAttackCardForViewer(
     } else if (isGM && hydratedBanner?.template) {
       const gmBannerName = resolveBannerOnlyGmName();
       if (gmBannerName) {
+        hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmBannerName}` : t));
         hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmBannerName);
       }
     }
@@ -1015,6 +1025,7 @@ export async function hydrateAttackCardForViewer(
         } else if (hydratedBanner?.template) {
           const gmBannerName = resolveBannerOnlyGmName();
           if (gmBannerName) {
+            hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmBannerName}` : t));
             hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmBannerName);
           }
         }

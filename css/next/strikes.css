@@ -155,12 +155,12 @@
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.pf1-next-chip:hover,
-.pf1-next-damage-btn:hover,
-.pf1-next-grip-btn:hover,
-.pf1-next-ammo-btn:hover,
-.pf1-next-inspect-toggle:hover,
-.pf1-next-maneuver-chip:hover {
+.pf1-next-chip:not(:disabled):hover,
+.pf1-next-damage-btn:not(:disabled):hover,
+.pf1-next-grip-btn:not(:disabled):hover,
+.pf1-next-ammo-btn:not(:disabled):hover,
+.pf1-next-inspect-toggle:not(:disabled):hover,
+.pf1-next-maneuver-chip:not(:disabled):hover {
   background: var(--strike-surface-hover);
   border-color: var(--strike-border-strong);
 }
