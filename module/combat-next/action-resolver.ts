@@ -142,6 +142,16 @@ export interface TargetCombatProfile {
   readonly rollValues?: Readonly<Record<string, number | string>>;
 }
 
+export interface RecordedAttackDice {
+  readonly d20: number;
+  readonly critConfirmD20?: number | null;
+  readonly concealmentRolls?: readonly number[];
+  readonly mirrorImageRoll?: number | null;
+  readonly fortificationRoll?: number | null;
+  readonly damageDice?: readonly number[];
+  readonly manyshotSecondaryDamageDice?: readonly number[];
+}
+
 export interface ActionAttackInput {
   readonly actionName: string;
   readonly attackerName?: string;
@@ -195,6 +205,8 @@ export interface ActionAttackInput {
   readonly target?: TargetCombatProfile | null;
   /** When true, player-facing views redact exact NPC AC, DR, ER, Hardness, Fortification, and Concealment numbers. */
   readonly gmPrivacyMode?: boolean;
+  /** Optional per-attack structured dice from an original roll so replay never shifts dice across attacks. */
+  readonly recordedAttacks?: readonly RecordedAttackDice[];
   /** Injectable deterministic RNG for reproducible tests. */
   readonly rng?: CombatRng;
 }
@@ -287,6 +299,8 @@ export interface FullAttackResolutionResult {
   readonly attackLedger: BonusResolution;
   readonly shadowedModifiers: readonly ShadowedModifierDiagnostic[];
   readonly triggeredConditions: readonly ActionConditionSpec[];
+  /** Per-attack structured dice rolled during resolution (attacker-only; safe for deterministic replay). */
+  readonly recordedAttacks?: readonly RecordedAttackDice[];
 }
 
 export interface AttackNextCardRow {
@@ -787,6 +801,35 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     "untyped";
 
   const attacks: AttackStepResult[] = [];
+  const recordedAttacksOut: Array<{
+    d20: number;
+    critConfirmD20?: number | null;
+    concealmentRolls?: number[];
+    mirrorImageRoll?: number | null;
+    fortificationRoll?: number | null;
+    damageDice?: number[];
+    manyshotSecondaryDamageDice?: number[];
+  }> = [];
+  const makeScopedDamageRng = (
+    replaySeq: readonly number[] | undefined,
+    captureBucket: number[],
+  ): CombatRng => {
+    let cursor = 0;
+    return {
+      rollDie(sides: number, label?: string): number {
+        const s = Math.max(1, Math.floor(sides));
+        let val: number;
+        if (replaySeq && cursor < replaySeq.length) {
+          val = Math.max(1, Math.min(s, Math.floor(replaySeq[cursor]!)));
+          cursor += 1;
+        } else {
+          val = rng.rollDie(s, label);
+        }
+        captureBucket.push(val);
+        return val;
+      },
+    };
+  };
   const clusteredHits: ClusteredHitDamageInput[] = [];
   const clusteredHitBypasses: Array<{
     readonly traits: readonly string[];
@@ -825,11 +868,24 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
   for (let i = 0; i < slots.length; i += 1) {
     const slot = slots[i]!;
+    const replayRec = input.recordedAttacks?.[i];
     const label = slot.label ?? (slots.length === 1 ? "Attack" : `Attack ${i + 1}`);
     const iterativePenalty = slot.iterativePenalty ?? 0;
     const attackBonus =
       input.baseAttackBonus + attackLedger.total + iterativePenalty + (slot.extraModifier ?? 0);
-    const naturalRoll = rng.rollDie(20, `${label}:attack`);
+    const naturalRoll = typeof replayRec?.d20 === "number"
+      ? Math.max(1, Math.min(20, Math.floor(replayRec.d20)))
+      : rng.rollDie(20, `${label}:attack`);
+    const recEntry: {
+      d20: number;
+      critConfirmD20?: number | null;
+      concealmentRolls?: number[];
+      mirrorImageRoll?: number | null;
+      fortificationRoll?: number | null;
+      damageDice?: number[];
+      manyshotSecondaryDamageDice?: number[];
+    } = { d20: naturalRoll };
+    recordedAttacksOut.push(recEntry);
     const isNaturalOne = naturalRoll === 1;
     const isNaturalTwenty = naturalRoll === 20;
     const totalAttack = naturalRoll + attackBonus;
@@ -875,7 +931,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       const threatened = !isNaturalOne && (isNaturalTwenty || naturalRoll >= critThreatMin);
       let critConfirm: CritConfirmCheckResult | null = null;
       if (threatened) {
-        const confirmNat = rng.rollDie(20, `${label}:crit-confirm`);
+        const confirmNat = typeof replayRec?.critConfirmD20 === "number"
+          ? Math.max(1, Math.min(20, Math.floor(replayRec.critConfirmD20)))
+          : rng.rollDie(20, `${label}:crit-confirm`);
+        recEntry.critConfirmD20 = confirmNat;
         critConfirm = {
           threatened: true,
           naturalRoll: confirmNat,
@@ -887,6 +946,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
       }
 
       const hasDamageInstances = input.damageInstances.length > 0;
+      const primaryDmgBucket: number[] = [];
       const normalDamage = isNaturalOne || !hasDamageInstances
         ? null
         : resolveDamagePipeline({
@@ -908,11 +968,13 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
             rollContext,
             primaryDamageType,
             gmPrivacyMode: false,
-            rng,
+            rng: makeScopedDamageRng(replayRec?.damageDice, primaryDmgBucket),
           });
+      if (primaryDmgBucket.length > 0) recEntry.damageDice = primaryDmgBucket;
 
       let secondaryDamage: DamageApplicationResult | null = null;
       if (!isNaturalOne && isManyshot && hasDamageInstances) {
+        const secDmgBucket: number[] = [];
         secondaryDamage = resolveDamagePipeline({
           instances: slotSecInstances,
           targetDefense: {},
@@ -930,8 +992,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           rollContext,
           primaryDamageType,
           gmPrivacyMode: false,
-          rng,
+          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
         });
+        if (secDmgBucket.length > 0) recEntry.manyshotSecondaryDamageDice = secDmgBucket;
       }
 
       const untargetedCritDamage = threatened && hasDamageInstances
@@ -1116,12 +1179,19 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     // 3. Concealment Miss Chance (CRB p. 185) + Melee Blind-Fight Reroll (CRB p. 118)
     let concealment: ConcealmentCheckResult | null = null;
     if (effectiveConcealment > 0) {
-      const roll1 = rng.rollDie(100, `${label}:concealment`);
+      const concSeq = replayRec?.concealmentRolls;
+      const roll1 = concSeq && concSeq.length > 0
+        ? Math.max(1, Math.min(100, Math.floor(concSeq[0]!)))
+        : rng.rollDie(100, `${label}:concealment`);
       let missed = roll1 <= effectiveConcealment;
       let reroll: number | null = null;
+      recEntry.concealmentRolls = [roll1];
 
       if (missed && toggles.blindFight && isMelee) {
-        reroll = rng.rollDie(100, `${label}:concealment-blind-fight`);
+        reroll = concSeq && concSeq.length > 1
+          ? Math.max(1, Math.min(100, Math.floor(concSeq[1]!)))
+          : rng.rollDie(100, `${label}:concealment-blind-fight`);
+        recEntry.concealmentRolls.push(reroll);
         missed = reroll <= effectiveConcealment;
       }
 
@@ -1169,7 +1239,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     if (mirrorImagesRemaining > 0 && canSeeFigments) {
       const before = mirrorImagesRemaining;
       const dieSides = before + 1;
-      const imgRoll = rng.rollDie(dieSides, `${label}:mirror-image`);
+      const imgRoll = typeof replayRec?.mirrorImageRoll === "number"
+        ? Math.max(1, Math.min(dieSides, Math.floor(replayRec.mirrorImageRoll)))
+        : rng.rollDie(dieSides, `${label}:mirror-image`);
+      recEntry.mirrorImageRoll = imgRoll;
       const popped = imgRoll > 1;
       if (popped) {
         mirrorImagesRemaining -= 1;
@@ -1237,7 +1310,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           blockedReason: "immune-critical",
         };
       } else {
-        const confirmNat = rng.rollDie(20, `${label}:crit-confirm`);
+        const confirmNat = typeof replayRec?.critConfirmD20 === "number"
+          ? Math.max(1, Math.min(20, Math.floor(replayRec.critConfirmD20)))
+          : rng.rollDie(20, `${label}:crit-confirm`);
+        recEntry.critConfirmD20 = confirmNat;
         const confirmTotal = confirmNat + attackBonus + totalCritConfirmBonus;
         const confirmed =
           confirmNat === 20 || (confirmNat !== 1 && confirmTotal >= targetDefenseValue);
@@ -1265,7 +1341,10 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     let fortification: FortificationCheckResult | null = null;
     const fortificationRelevant = critConfirmed || (hasPrecisionCapability && !suppressPrecision);
     if (fortificationPercent > 0 && fortificationRelevant) {
-      const fortRoll = rng.rollDie(100, `${label}:fortification`);
+      const fortRoll = typeof replayRec?.fortificationRoll === "number"
+        ? Math.max(1, Math.min(100, Math.floor(replayRec.fortificationRoll)))
+        : rng.rollDie(100, `${label}:fortification`);
+      recEntry.fortificationRoll = fortRoll;
       const negated = fortRoll <= fortificationPercent;
       fortification = {
         fortificationPercent,
@@ -1301,7 +1380,11 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
 
     // 8. Damage Resolution (Clustered Shots vs Immediate Per-Hit Defense Pipeline)
     if (clusteredShotsApplied) {
+      const primaryBucket: number[] = [];
+      recEntry.damageDice = primaryBucket;
       if (isManyshot) {
+        const secBucket: number[] = [];
+        recEntry.manyshotSecondaryDamageDice = secBucket;
         // PF1e CRB p. 130: Arrow 1 gets crit & precision; Arrow 2 gets weapon + elemental only.
         clusteredHits.push({
           hitLabel: `${label} (Arrow 1)`,
@@ -1315,6 +1398,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
           isMagical: slotPrimaryMagical,
+          rng: makeScopedDamageRng(replayRec?.damageDice, primaryBucket),
         });
         clusteredHitBypasses.push({
           traits: slotPrimaryTraits ?? [],
@@ -1333,6 +1417,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotSecEnh,
           isActualAdamantine: slotSecAdamantine,
           isMagical: slotSecMagical,
+          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDice, secBucket),
         });
         clusteredHitBypasses.push({
           traits: slotSecTraits ?? [],
@@ -1353,6 +1438,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           enhancementBonus: slotPrimaryEnh,
           isActualAdamantine: slotPrimaryAdamantine,
           isMagical: slotPrimaryMagical,
+          rng: makeScopedDamageRng(replayRec?.damageDice, primaryBucket),
         });
         clusteredHitBypasses.push({
           traits: slotPrimaryTraits ?? [],
@@ -1416,6 +1502,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         triggeredConditions: stepConditions,
       });
     } else {
+      const primaryDmgBucket: number[] = [];
       const primaryDamage = resolveDamagePipeline({
         instances: slotPrimaryInstances,
         targetDefense: currentDefense,
@@ -1437,14 +1524,16 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
         rollContext,
         primaryDamageType,
         gmPrivacyMode,
-        rng,
+        rng: makeScopedDamageRng(replayRec?.damageDice, primaryDmgBucket),
       });
+      if (primaryDmgBucket.length > 0) recEntry.damageDice = primaryDmgBucket;
       currentDefense = primaryDamage.updatedDefenseProfile;
       cumulativePoolUpdates.push(...primaryDamage.poolUpdates);
       allShadowed.push(...primaryDamage.shadowedModifiers);
 
       let secondaryDamage: DamageApplicationResult | null = null;
       if (isManyshot) {
+        const secDmgBucket: number[] = [];
         // Non-clustered Manyshot: DR & ER apply separately to Arrow 2; no crit/precision on Arrow 2.
         secondaryDamage = resolveDamagePipeline({
           instances: slotSecInstances,
@@ -1466,8 +1555,9 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
           rollContext,
           primaryDamageType,
           gmPrivacyMode,
-          rng,
+          rng: makeScopedDamageRng(replayRec?.manyshotSecondaryDamageDice, secDmgBucket),
         });
+        if (secDmgBucket.length > 0) recEntry.manyshotSecondaryDamageDice = secDmgBucket;
         currentDefense = secondaryDamage.updatedDefenseProfile;
         cumulativePoolUpdates.push(...secondaryDamage.poolUpdates);
         allShadowed.push(...secondaryDamage.shadowedModifiers);
@@ -1579,6 +1669,7 @@ export function resolveAction(input: ActionAttackInput): FullAttackResolutionRes
     attackLedger,
     shadowedModifiers: allShadowed,
     triggeredConditions: deduplicateConditions(allTriggeredConditions),
+    recordedAttacks: recordedAttacksOut,
   };
 }
 

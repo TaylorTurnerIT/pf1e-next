@@ -1216,6 +1216,12 @@ export class ActorPF extends foundry.documents.Actor {
     const defs = this.system.getDefenses?.() ?? {};
 
     const ci = new Set(defs.ci);
+    // Include PF1e-Next Rule Element condition immunities (e.g., Aura of Courage fear immunity)
+    // BEFORE expanding immunity categories into tracked condition IDs!
+    const extracted = extractActorDefenses(this);
+    for (const entry of extracted.conditionImmunity) {
+      ci.add(entry);
+    }
 
     // Map immunities to actual conditions
     // TODO: Unify the IDs where possible
@@ -1538,7 +1544,7 @@ export class ActorPF extends foundry.documents.Actor {
       value: entry.value,
       bypassLogic: entry.bypassLogic,
       bypassTraits: [...entry.bypassTraits],
-      poolMax: null,
+      poolMax: entry.poolMax ?? null,
       sourceLabel: entry.sourceLabel ?? "Actor DR",
     }));
     const energyResistance = new Map(extracted.energyResistance.map((er) => [er.energyType, er.value]));

@@ -298,7 +298,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       confirmBtn.disabled = this.actor?.isOwner === false || this.#rolling || blockedByMeleeReach || blockedByAmmo;
     }
     if (btnText) {
-      const effectiveAttackCount = preview.fittedAttackCount ?? preview.previewChips.length;
+      const effectiveAttackCount = preview.ammoBlocked
+        ? preview.previewChips.length
+        : (preview.fittedAttackCount ?? preview.previewChips.length);
       const isFull = this.#mode === "full" && effectiveAttackCount > 1;
       let label = `Roll Attack (${preview.attackPreviewSummary})`;
       if (blockedByMeleeReach) label = "Cannot Attack (No Enemy in Reach)";
@@ -338,7 +340,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       actor: this.actor,
     });
 
-    const effectiveAttackCount = preview.fittedAttackCount ?? preview.previewChips.length;
+    const effectiveAttackCount = preview.ammoBlocked
+      ? preview.previewChips.length
+      : (preview.fittedAttackCount ?? preview.previewChips.length);
     const isFull = this.#mode === "full" && effectiveAttackCount > 1;
     let modeLabel = "Single Attack";
     if (this.#mode === "maneuver") modeLabel = "Combat Maneuver";

@@ -2015,6 +2015,48 @@ function synthesizeWeaponLikeStrike(params: {
     }
   }
 
+  // PF1e Ultimate Magic p. 10 (Arcane Pool): stacks with a weapon's permanent enhancement bonus
+  // up to a maximum of +5, without stacking with external spell enhancement buffs (Magic Weapon / GMW).
+  const isArcanePoolTag = (tag: string): boolean => tag.startsWith("class:magus:arcane-pool:");
+  const arcanePoolAtk = attackEntries.reduce(
+    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isArcanePoolTag(entry.sourceTag) ? entry.value : max),
+    0,
+  );
+  const arcanePoolDmg = damageEntries.reduce(
+    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isArcanePoolTag(entry.sourceTag) ? entry.value : max),
+    0,
+  );
+  const arcanePoolBonus = Math.min(arcanePoolAtk, arcanePoolDmg);
+  const stackedWeaponEnh = arcanePoolBonus > 0
+    ? Math.max(effectiveEnh, Math.min(5, item.enh + arcanePoolBonus))
+    : effectiveEnh;
+  const weaponTierEnh = arcanePoolBonus > 0
+    ? Math.max(item.enh, Math.min(5, item.enh + arcanePoolBonus))
+    : item.enh;
+  if (arcanePoolBonus > 0) {
+    const ownEnhTag = `weapon:enh:${item.id}`;
+    const ownMwTag = `weapon:masterwork:${item.id}`;
+    const replaceWithStackedEnh = (list: BonusLedgerEntry[], target: string): void => {
+      for (let idx = list.length - 1; idx >= 0; idx -= 1) {
+        const tag = list[idx]!.sourceTag;
+        if (isArcanePoolTag(tag) || tag === ownEnhTag || tag === ownMwTag) {
+          list.splice(idx, 1);
+        }
+      }
+      list.push({
+        target,
+        value: stackedWeaponEnh,
+        bonusType: "enhancement",
+        sourceTag: ownEnhTag,
+        sourceLabel: item.enh > 0
+          ? `Enhancement (+${item.enh}) + Arcane Pool (+${arcanePoolBonus})`
+          : `Arcane Pool (+${arcanePoolBonus})`,
+      });
+    };
+    replaceWithStackedEnh(attackEntries, atkLedgerTarget);
+    replaceWithStackedEnh(damageEntries, dmgLedgerTarget);
+  }
+
   // 10. Combat Stances & Situational Roll Options (skip built-in fallback if already supplied by a Rule Element)
   const existingAtkTags = new Set<string>(attackEntries.map((e) => e.sourceTag.trim().toLowerCase()));
   const existingDmgTags = new Set<string>(damageEntries.map((e) => e.sourceTag.trim().toLowerCase()));
@@ -2519,29 +2561,14 @@ function synthesizeWeaponLikeStrike(params: {
   );
   // PF1e CRB p. 309 (Magic Weapon / Greater Magic Weapon): attack+damage spell enhancement buffs
   // grant magical DR/magic bypass & hit Incorporeal targets, without granting +3/+4/+5 material tiers.
-  // Weapon-enhancing class features (Arcane Pool, Divine Bond, Sacred Weapon) actually enhance the weapon
-  // itself, so their enhancement bonus also unlocks +3/+4/+5 material DR tiers without stacking with GMW.
-  const isWeaponClassEnhancementTag = (tag: string): boolean =>
-    tag.startsWith("class:magus:arcane-pool:")
-    || tag.startsWith("class:paladin:divine-bond:")
-    || tag.startsWith("class:warpriest:sacred-weapon:");
-  const classWeaponEnhAttack = attackEntries.reduce(
-    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isWeaponClassEnhancementTag(entry.sourceTag) ? entry.value : max),
-    0,
-  );
-  const classWeaponEnhDamage = damageEntries.reduce(
-    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isWeaponClassEnhancementTag(entry.sourceTag) ? entry.value : max),
-    0,
-  );
-  const weaponClassEnh = Math.min(classWeaponEnhAttack, classWeaponEnhDamage);
-  const weaponTierEnh = Math.max(item.enh, weaponClassEnh);
+  // Magus Arcane Pool stacks with permanent weapon enhancement up to +5 (`weaponTierEnh`) above.
   const externalMagicEnh = Math.min(externalEnhAttack, externalEnhDamage);
   const isExternallyMagical = externalMagicEnh >= 1;
   const weaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
     enh: weaponTierEnh,
-    bakedAttackEnh: Math.max(effectiveEnh, isMasterworkAny ? 1 : 0, externalEnhAttack),
-    bakedDamageEnh: Math.max(effectiveEnh, externalEnhDamage),
+    bakedAttackEnh: Math.max(stackedWeaponEnh, isMasterworkAny ? 1 : 0, externalEnhAttack),
+    bakedDamageEnh: Math.max(stackedWeaponEnh, externalEnhDamage),
     externalEnhAttack,
     externalEnhDamage,
     masterwork: isMasterworkWeapon,

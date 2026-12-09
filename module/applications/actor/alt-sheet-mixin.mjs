@@ -1093,6 +1093,16 @@ export const AltSheetMixin = (BaseClass) =>
       if (target && "disabled" in target) target.disabled = true;
       target?.classList?.toggle?.("is-busy", true);
       try {
+        // Check explicitly zeroed tracked magazines first so the zero-capacity notice is reachable.
+        const rawCap = item.system?.ammo?.capacity;
+        const hasExplicitMagField = item.flags?.["pf1-next"]?.[LOADED_AMMO_FLAG_KEY] !== undefined
+          || item.getFlag?.("pf1-next", LOADED_AMMO_FLAG_KEY) !== undefined
+          || typeof item.system?.ammo?.quantity === "number";
+        if (typeof rawCap === "number" && rawCap <= 0 && hasExplicitMagField) {
+          ui.notifications?.info?.(`${item.name}: weapon has no reloadable magazine capacity.`);
+          return;
+        }
+
         // Check already-loaded tracked magazines BEFORE checking empty inventory stock so a full chamber
         // with 0 spare ammo reports "already loaded (X/cap)" rather than "no compatible ammunition"!
         if (hasTrackedMagazine(item)) {
@@ -1185,7 +1195,6 @@ export const AltSheetMixin = (BaseClass) =>
             ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${nextLoaded}/${cap}; ${leftNote}).`);
             return;
           }
-          ui.notifications?.info?.(`${item.name}: weapon has no reloadable magazine capacity.`);
           return;
         }
 
@@ -1237,11 +1246,16 @@ export const AltSheetMixin = (BaseClass) =>
 
     static async #onSelectRollSuboption(_event, target) {
       const option = target.dataset?.stanceSuboption || target.dataset?.option;
+      const fallbackOptionValue = () => {
+        const opts = Array.from(target?.options ?? []);
+        const def = opts.find((o) => o?.defaultSelected);
+        return String(def?.value ?? opts[0]?.value ?? "");
+      };
       if (this.actor?.isOwner === false) {
         ui.notifications?.warn?.("Only the GM or owner can change combat stance options.");
         this.#syncStancesFromActor();
         if (option && target && "value" in target) {
-          target.value = String(this.#stanceSuboptions[option] ?? "");
+          target.value = String(this.#stanceSuboptions[option] ?? "") || fallbackOptionValue();
         }
         return;
       }
@@ -1265,7 +1279,7 @@ export const AltSheetMixin = (BaseClass) =>
         console.error("pf1-next | Failed to persist combat stance option:", err);
         this.#stanceSuboptions = prevSuboptions;
         if (target && "value" in target) {
-          target.value = prevValue;
+          target.value = prevValue || fallbackOptionValue();
         }
         ui.notifications?.warn?.(`Could not update combat stance option: ${err?.message ?? "unexpected error"}`);
       }

@@ -27,8 +27,12 @@ const COVER_AC_BONUSES: Readonly<Record<string, number>> = Object.freeze({
   improved: 8,
 });
 
+export interface ExtractedDamageReductionSpec extends DamageReductionSpec {
+  readonly poolMax?: number | null;
+}
+
 export interface ExtractedActorDefenses {
-  readonly dr: readonly DamageReductionSpec[];
+  readonly dr: readonly ExtractedDamageReductionSpec[];
   readonly energyResistance: readonly EnergyResistanceSpec[];
   readonly energyImmunity: readonly string[];
   readonly energyVulnerability: readonly string[];
@@ -176,6 +180,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
               value?: unknown;
               bypassLogic?: "none" | "or" | "and";
               bypassTraits?: readonly string[];
+              poolMax?: number | null;
               sourceLabel?: string;
             }[];
             energyResistance?: Map<string, number> | ReadonlyMap<string, number> | Record<string, number>;
@@ -200,7 +205,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   const traits = rec.system?.traits ?? {};
   const conds = rec.system?.attributes?.conditions ?? {};
 
-  const dr: DamageReductionSpec[] = [];
+  const dr: ExtractedDamageReductionSpec[] = [];
   if (Array.isArray(nextDefenses?.dr)) {
     for (const reEntry of nextDefenses.dr) {
       const value = Number(reEntry?.value ?? 0);
@@ -215,6 +220,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
         value,
         bypassLogic,
         bypassTraits,
+        ...(reEntry?.poolMax !== undefined ? { poolMax: reEntry.poolMax } : {}),
         sourceLabel: reEntry?.sourceLabel ?? (
           bypassTraits.length > 0
             ? `DR ${value}/${bypassTraits.join(bypassLogic === "and" ? " and " : " or ")}`

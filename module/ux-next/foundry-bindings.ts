@@ -17,6 +17,7 @@ import {
   resolveAction,
   type ActionAttackInput,
   type FullAttackResolutionResult,
+  type RecordedAttackDice,
 } from "../combat-next/action-resolver";
 import {
   buildTargetCombatProfileFromToken,
@@ -491,7 +492,10 @@ export async function handlePF1NextChatAction(
       return { applied: false, count: 0, unauthorizedCount: unauthorizedNames.length };
     }
 
-    const parseNativeConditionDuration = (raw?: string | null): Record<string, unknown> | null => {
+    const parseConditionDuration = (raw?: string | null): {
+      readonly nativeData: Record<string, unknown>;
+      readonly buffDuration: { readonly value: string; readonly units: string };
+    } | null => {
       if (!raw) return null;
       const trimmed = raw.trim().toLowerCase();
       const m = /^(\d+)\s*(round|rounds|rd|rds|minute|minutes|min|mins|hour|hours|hr|hrs|second|seconds|sec|secs)$/.exec(trimmed);
@@ -504,13 +508,30 @@ export async function handlePF1NextChatAction(
         | undefined;
       const roundTime = Number(runtimeConfig?.time?.roundTime) || 6;
       let totalSeconds = n;
-      if (unit.startsWith("r")) totalSeconds = n * roundTime;
-      else if (unit.startsWith("m")) totalSeconds = n * 60;
-      else if (unit.startsWith("h")) totalSeconds = n * 3600;
-      // PF1 v14 ActiveEffectPF#isExpired() and ActorSheet#setCondition expect `{ duration: { value, expiry: null } }` in seconds.
-      return { duration: { value: totalSeconds, expiry: null } };
+      let buffValue = String(n);
+      let buffUnits = "round";
+      if (unit.startsWith("r")) {
+        totalSeconds = n * roundTime;
+        buffUnits = "round";
+      } else if (unit.startsWith("m")) {
+        totalSeconds = n * 60;
+        buffUnits = "minute";
+      } else if (unit.startsWith("h")) {
+        totalSeconds = n * 3600;
+        buffUnits = "hour";
+      } else {
+        totalSeconds = n;
+        buffValue = String(Math.max(1, Math.ceil(n / roundTime)));
+        buffUnits = "round";
+      }
+      // PF1 v14 ActiveEffectPF#isExpired() and ActorSheet#setCondition expect `{ duration: { value, units: "seconds", expiry: null } }`.
+      return {
+        nativeData: { duration: { value: totalSeconds, units: "seconds", expiry: null } },
+        buffDuration: { value: buffValue, units: buffUnits },
+      };
     };
-    const parsedDurationData = parseNativeConditionDuration(payload.duration);
+    const parsedDuration = parseConditionDuration(payload.duration);
+    const parsedDurationData = parsedDuration?.nativeData ?? null;
 
     let nativeApplied = 0;
     let durationTrackedCount = 0;
@@ -579,11 +600,11 @@ export async function handlePF1NextChatAction(
         system: {
           active: true,
           tag: payload.conditionId,
-          duration: payload.duration ? { value: payload.duration } : undefined,
+          ...(parsedDuration ? { duration: parsedDuration.buffDuration } : {}),
         },
       });
       fallbackApplied = result.appliedCount;
-      if (payload.duration) {
+      if (parsedDuration) {
         durationTrackedCount += fallbackApplied;
       }
     }
@@ -667,17 +688,28 @@ interface CachedGmCardSnapshot {
   readonly tacticalTags: readonly string[];
   readonly tacticalBanner?: TacticalBannerPayload | null;
   readonly authoritative?: boolean;
+  readonly source?: "live-gm" | "create-hook" | "render-replay";
 }
 
 const GM_SNAPSHOT_CACHE = new Map<string, CachedGmCardSnapshot>();
 const GM_SNAPSHOT_COMPANION_IDS = new Map<string, string>();
 const GM_SNAPSHOT_PERSIST_INFLIGHT = new Map<string, Promise<void>>();
+const DELETED_PARENT_IDS = new Set<string>();
 let gmSnapshotIndexSignature = "";
+
+function markParentDeleted(parentMessageId: string): void {
+  DELETED_PARENT_IDS.add(parentMessageId);
+  if (DELETED_PARENT_IDS.size > 200) {
+    const oldest = DELETED_PARENT_IDS.values().next().value;
+    if (oldest !== undefined) DELETED_PARENT_IDS.delete(oldest);
+  }
+}
 
 export function clearGmSnapshotCache(): void {
   GM_SNAPSHOT_CACHE.clear();
   GM_SNAPSHOT_COMPANION_IDS.clear();
   GM_SNAPSHOT_PERSIST_INFLIGHT.clear();
+  DELETED_PARENT_IDS.clear();
   gmSnapshotIndexSignature = "";
 }
 
@@ -798,11 +830,13 @@ export function cacheGmAttackSnapshot(
   tacticalBanner?: TacticalBannerPayload | null,
 ): void {
   if (!parentMessageId) return;
+  DELETED_PARENT_IDS.delete(parentMessageId);
   const snap: CachedGmCardSnapshot = {
     resolution,
     tacticalTags: [...tacticalTags],
     ...(tacticalBanner ? { tacticalBanner } : {}),
     authoritative: true,
+    source: "live-gm",
   };
   GM_SNAPSHOT_CACHE.set(parentMessageId, snap);
   if (runtime) {
@@ -813,12 +847,14 @@ export function cacheGmAttackSnapshot(
 /**
  * Discard any cached or persisted GM companion snapshot for a rolled-back chat message
  * (for example, when post-chat ammunition debit fails and the attack card is deleted).
+ * Awaits any in-flight companion creation so delayed companions are never orphaned.
  */
 export async function discardGmAttackSnapshot(
   parentMessageId: string | null,
   runtime?: FoundryRuntimeAdapter,
 ): Promise<void> {
   if (!parentMessageId) return;
+  markParentDeleted(parentMessageId);
   const inflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
   if (inflight) {
     try {
@@ -867,10 +903,12 @@ function resolveReplaySnapshotFromMessage(
   pf1Flags: Record<string, unknown>,
   runtime: FoundryRuntimeAdapter,
   authoritative: boolean,
+  source: "create-hook" | "render-replay",
 ): { readonly status: "resolved"; readonly snapshot: CachedGmCardSnapshot } | { readonly status: "target-missing" } | { readonly status: "none" } {
   const replay = pf1Flags.gmReplay as {
-    actionInput?: Omit<ActionAttackInput, "target" | "rng">;
+    actionInput?: Omit<ActionAttackInput, "target" | "rng" | "recordedAttacks">;
     targetOverrides?: TargetProfileOverrides;
+    recordedAttacks?: readonly RecordedAttackDice[];
     recordedDice?: readonly number[];
     hadTarget?: boolean;
   } | undefined;
@@ -894,11 +932,15 @@ function resolveReplaySnapshotFromMessage(
   const liveTarget = found?.token
     ? buildTargetCombatProfileFromToken(found.token, replay.targetOverrides ?? {})
     : null;
-  const recorded = Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
+  const recordedAttacks = Array.isArray(replay.recordedAttacks) && replay.recordedAttacks.length > 0
+    ? replay.recordedAttacks
+    : undefined;
+  const recorded = !recordedAttacks && Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
   const resolution = resolveAction({
     ...replay.actionInput,
     target: liveTarget,
     gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
+    ...(recordedAttacks ? { recordedAttacks } : {}),
     ...(recorded.length > 0 ? { rng: createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2))) } : {}),
   });
 
@@ -938,14 +980,15 @@ function resolveReplaySnapshotFromMessage(
       tacticalTags: [...hydratedTags],
       ...(hydratedBanner ? { tacticalBanner: hydratedBanner } : {}),
       authoritative,
+      source,
     },
   };
 }
 
 /**
- * Capture and persist an authoritative attack-time GM snapshot immediately when ANY client
- * (including a player client!) creates a `strike-attack` ChatMessage under `gmPrivacyMode`,
- * so later target AC/DR/condition changes before the GM opens chat can never alter history.
+ * Capture and persist an authoritative attack-time GM snapshot immediately when a player
+ * client creates a `strike-attack` ChatMessage under `gmPrivacyMode`, so later target
+ * AC/DR/condition changes before the GM opens chat can never alter history.
  */
 export async function captureGmAttackSnapshotOnCreate(
   message: unknown,
@@ -957,14 +1000,22 @@ export async function captureGmAttackSnapshotOnCreate(
 
   const msg = message as {
     id?: string;
+    author?: { id?: string } | string | null;
+    user?: string | null;
     flags?: Record<string, Record<string, unknown> | undefined>;
   } | null;
   const messageId = typeof msg?.id === "string" && msg.id.length > 0 ? msg.id : null;
   const pf1Flags = msg?.flags?.["pf1-next"];
-  if (!messageId || !pf1Flags || pf1Flags.type !== "strike-attack" || !pf1Flags.gmPrivacyMode) {
+  if (!messageId || DELETED_PARENT_IDS.has(messageId) || !pf1Flags || pf1Flags.type !== "strike-attack" || !pf1Flags.gmPrivacyMode) {
     return false;
   }
   if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
+    return false;
+  }
+  // Live GM-authored rolls capture their exact in-execution snapshot via `cacheGmAttackSnapshot` immediately
+  // after `ChatMessage.create` resolves; skip redundant hook replay so the two paths never race!
+  const authorId = typeof msg?.author === "string" ? msg.author : (msg?.author?.id ?? msg?.user ?? null);
+  if (authorId && runtime.game.user.id && authorId === runtime.game.user.id) {
     return false;
   }
 
@@ -976,8 +1027,8 @@ export async function captureGmAttackSnapshotOnCreate(
     return true;
   }
 
-  const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, true);
-  if (outcome.status !== "resolved") {
+  const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, true, "create-hook");
+  if (outcome.status !== "resolved" || DELETED_PARENT_IDS.has(messageId)) {
     return false;
   }
   GM_SNAPSHOT_CACHE.set(messageId, outcome.snapshot);
@@ -990,36 +1041,42 @@ async function persistGmCompanionSnapshot(
   snapshot: CachedGmCardSnapshot,
   runtime: FoundryRuntimeAdapter,
 ): Promise<void> {
-  if (!parentMessageId || !runtime.game?.user?.isGM) return;
+  if (!parentMessageId || DELETED_PARENT_IDS.has(parentMessageId) || !runtime.game?.user?.isGM) return;
   const activeGM = runtime.game.users?.activeGM;
   if (activeGM && activeGM.isSelf === false) return;
 
   const isAuthoritative = Boolean(snapshot.authoritative);
+  const isLiveGm = snapshot.source === "live-gm";
   const existingInflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
   if (existingInflight) {
     await existingInflight;
+    if (DELETED_PARENT_IDS.has(parentMessageId)) return;
     if (!isAuthoritative) {
       return;
     }
   }
+  if (DELETED_PARENT_IDS.has(parentMessageId)) return;
 
   const ChatMsg = runtime.ChatMessage
     ?? (globalThis as { ChatMessage?: FoundryRuntimeAdapter["ChatMessage"] }).ChatMessage;
 
   // Avoid duplicate companion snapshots for the same parent message using the O(1) index.
-  // If an authoritative attack-time snapshot arrives after a non-authoritative replay already saved a companion,
-  // update that existing companion in place rather than leaving stale replay data!
+  // Authoritative or live-GM snapshots update an earlier lower-priority companion in place.
   syncGmSnapshotIndex(runtime);
   const existingCompanionId = GM_SNAPSHOT_COMPANION_IDS.get(parentMessageId);
   if (existingCompanionId) {
     if (isAuthoritative) {
       const existingMsg = readMessageRecords(runtime).find((m) => m?.id === existingCompanionId);
-      const existingIsAuth = Boolean(existingMsg?.flags?.["pf1-next"]?.authoritative);
-      if (existingMsg && !existingIsAuth && typeof existingMsg.update === "function") {
+      const existingFlags = existingMsg?.flags?.["pf1-next"];
+      const existingIsAuth = Boolean(existingFlags?.authoritative);
+      const existingIsLiveGm = existingFlags?.source === "live-gm";
+      const shouldSupersede = !existingIsAuth || (isLiveGm && !existingIsLiveGm);
+      if (existingMsg && shouldSupersede && typeof existingMsg.update === "function") {
         const updateFlags = {
           type: "gm-snapshot",
           parentMessageId,
           authoritative: true,
+          ...(snapshot.source ? { source: snapshot.source } : {}),
           resolution: snapshot.resolution,
           tacticalTags: [...snapshot.tacticalTags],
           ...(snapshot.tacticalBanner ? { tacticalBanner: snapshot.tacticalBanner } : {}),
@@ -1060,6 +1117,7 @@ async function persistGmCompanionSnapshot(
   const work = (async (): Promise<void> => {
     await gate;
     try {
+      if (DELETED_PARENT_IDS.has(parentMessageId)) return;
       const latestSnap = GM_SNAPSHOT_CACHE.get(parentMessageId) ?? snapshot;
       const created = await createMsg({
         content: `<div class="pf1-next-gm-snapshot" hidden></div>`,
@@ -1070,12 +1128,31 @@ async function persistGmCompanionSnapshot(
             type: "gm-snapshot",
             parentMessageId,
             authoritative: Boolean(latestSnap.authoritative),
+            ...(latestSnap.source ? { source: latestSnap.source } : {}),
             resolution: latestSnap.resolution,
             tacticalTags: [...latestSnap.tacticalTags],
             ...(latestSnap.tacticalBanner ? { tacticalBanner: latestSnap.tacticalBanner } : {}),
           },
         },
-      }) as { id?: string } | null | undefined;
+      }) as { id?: string; delete?: () => Promise<unknown> } | null | undefined;
+      // If the parent attack card was deleted while `createMsg` was in flight (e.g., ammo rollback or
+      // parent message deletion), immediately delete the newly created companion so no orphan whisper survives!
+      if (DELETED_PARENT_IDS.has(parentMessageId)) {
+        const createdRecord = created && typeof created.delete === "function"
+          ? created
+          : (created?.id ? readMessageRecords(runtime).find((m) => m.id === created.id) : null);
+        if (createdRecord && typeof createdRecord.delete === "function") {
+          try {
+            await createdRecord.delete();
+          } catch {
+            // Best-effort cleanup
+          }
+        }
+        GM_SNAPSHOT_CACHE.delete(parentMessageId);
+        GM_SNAPSHOT_COMPANION_IDS.delete(parentMessageId);
+        gmSnapshotIndexSignature = "";
+        return;
+      }
       if (created && typeof created.id === "string" && created.id.length > 0) {
         GM_SNAPSHOT_COMPANION_IDS.set(parentMessageId, created.id);
       }
@@ -1183,7 +1260,7 @@ export async function hydrateAttackCardForViewer(
         }
       }
     } else if (pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
-      const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, false);
+      const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, false, "render-replay");
       if (outcome.status === "target-missing") {
         // Explicit target was removed before any GM captured an attack-time snapshot:
         // preserve the persisted card intact and annotate that original target defenses are unavailable.
@@ -1198,9 +1275,13 @@ export async function hydrateAttackCardForViewer(
         if (cardEl) {
           if (cardEl.dataset) cardEl.dataset.gmSnapshotUnavailable = "true";
           if (typeof cardEl.insertAdjacentHTML === "function" && !cardEl.querySelector?.("[data-gm-snapshot-unavailable]")) {
+            const i18n = (runtime.game as { i18n?: { has?: (k: string) => boolean; localize?: (k: string) => string } } | undefined)?.i18n;
+            const unavailableMsg = i18n?.has?.("PF1.Next.Chat.GmSnapshotUnavailable")
+              ? i18n.localize!("PF1.Next.Chat.GmSnapshotUnavailable")
+              : "Original attack-time target state unavailable (target removed before GM capture).";
             cardEl.insertAdjacentHTML(
               "beforeend",
-              `<div class="pf1-next-tactical-banner pf1-next-tactical-banner--warning" data-gm-snapshot-unavailable="true">Original attack-time target state unavailable (target removed before GM capture).</div>`,
+              `<div class="pf1-next-tactical-banner pf1-next-tactical-banner--warning" data-gm-snapshot-unavailable="true">${unavailableMsg}</div>`,
             );
           }
         }
@@ -1210,13 +1291,16 @@ export async function hydrateAttackCardForViewer(
       if (outcome.status === "resolved") {
         resolution = outcome.snapshot.resolution;
         hydratedTags = [...outcome.snapshot.tacticalTags];
+        if (!hydratedTags.includes("Defenses captured at GM view time")) {
+          hydratedTags.push("Defenses captured at GM view time");
+        }
         if (outcome.snapshot.tacticalBanner) {
           hydratedBanner = outcome.snapshot.tacticalBanner;
         }
         // Freeze the GM snapshot in memory & GM-only whispered companion message
         if (messageId) {
-          GM_SNAPSHOT_CACHE.set(messageId, outcome.snapshot);
-          void persistGmCompanionSnapshot(messageId, outcome.snapshot, runtime);
+          GM_SNAPSHOT_CACHE.set(messageId, { ...outcome.snapshot, tacticalTags: [...hydratedTags] });
+          void persistGmCompanionSnapshot(messageId, { ...outcome.snapshot, tacticalTags: [...hydratedTags] }, runtime);
         }
       }
     }
@@ -1438,16 +1522,37 @@ export function registerPF1NextRuntime(
   adapter?: Partial<FoundryRuntimeAdapter>,
 ): PF1NextRuntimeRegistrationResult {
   const g = globalThis as Record<string, unknown>;
+  // Dynamic getters so hooks registered during `Hooks.once("init")` always read live post-`ready`
+  // Foundry globals (`canvas`, `game`, `ui`, `ChatMessage`, `fromUuidSync`) instead of `undefined`!
   const runtime: FoundryRuntimeAdapter = {
     systemId: adapter?.systemId ?? "pf1-next",
-    CONFIG: adapter?.CONFIG ?? (g.CONFIG as FoundryRuntimeAdapter["CONFIG"]),
-    Hooks: adapter?.Hooks ?? (g.Hooks as FoundryRuntimeAdapter["Hooks"]),
-    foundry: adapter?.foundry ?? (g.foundry as FoundryRuntimeAdapter["foundry"]),
-    Actor: adapter?.Actor ?? g.Actor,
-    fromUuidSync: adapter?.fromUuidSync ?? (g.fromUuidSync as FoundryRuntimeAdapter["fromUuidSync"]),
-    game: adapter?.game ?? (g.game as FoundryRuntimeAdapter["game"]),
-    ui: adapter?.ui ?? (g.ui as FoundryRuntimeAdapter["ui"]),
-    canvas: adapter?.canvas ?? (g.canvas as FoundryRuntimeAdapter["canvas"]),
+    get CONFIG() {
+      return adapter?.CONFIG ?? (g.CONFIG as FoundryRuntimeAdapter["CONFIG"]);
+    },
+    get Hooks() {
+      return adapter?.Hooks ?? (g.Hooks as FoundryRuntimeAdapter["Hooks"]);
+    },
+    get foundry() {
+      return adapter?.foundry ?? (g.foundry as FoundryRuntimeAdapter["foundry"]);
+    },
+    get Actor() {
+      return adapter?.Actor ?? g.Actor;
+    },
+    get ChatMessage() {
+      return adapter?.ChatMessage ?? (g.ChatMessage as FoundryRuntimeAdapter["ChatMessage"]);
+    },
+    get fromUuidSync() {
+      return adapter?.fromUuidSync ?? (g.fromUuidSync as FoundryRuntimeAdapter["fromUuidSync"]);
+    },
+    get game() {
+      return adapter?.game ?? (g.game as FoundryRuntimeAdapter["game"]);
+    },
+    get ui() {
+      return adapter?.ui ?? (g.ui as FoundryRuntimeAdapter["ui"]);
+    },
+    get canvas() {
+      return adapter?.canvas ?? (g.canvas as FoundryRuntimeAdapter["canvas"]);
+    },
   };
 
   // 1. Preload Handlebars templates when available
@@ -1558,6 +1663,10 @@ export function registerPF1NextRuntime(
             setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
           } | null;
           const msgFlags = msgObj?.flags?.["pf1-next"];
+          if (msgFlags?.ammoCommitFailed === true) {
+            runtime.ui?.notifications?.warn?.("Attack was cancelled because ammunition debit failed.");
+            return;
+          }
           const rawInstancesByAttack = msgFlags?.rawDamageInstancesByAttack as
             | Record<string, readonly Record<string, unknown>[]>
             | undefined;
@@ -1676,25 +1785,8 @@ export function registerPF1NextRuntime(
         return;
       }
 
-      GM_SNAPSHOT_CACHE.delete(delId);
-      const companionId = GM_SNAPSHOT_COMPANION_IDS.get(delId);
-      GM_SNAPSHOT_COMPANION_IDS.delete(delId);
-      for (const [pId, cId] of Array.from(GM_SNAPSHOT_COMPANION_IDS.entries())) {
-        if (cId === delId) GM_SNAPSHOT_COMPANION_IDS.delete(pId);
-      }
-      if (!runtime.game?.user?.isGM) return;
-      const activeGM = runtime.game.users?.activeGM;
-      if (activeGM && activeGM.isSelf === false) return;
-
-      const list = readMessageRecords(runtime);
-      for (const entry of list) {
-        const isMatchingCompanion =
-          (companionId && entry.id === companionId)
-          || (entry.flags?.["pf1-next"]?.type === "gm-snapshot" && entry.flags["pf1-next"]?.parentMessageId === delId);
-        if (isMatchingCompanion && typeof entry.delete === "function") {
-          void entry.delete().catch(() => undefined);
-        }
-      }
+      // Reuse in-flight-aware discard so delayed companion creation cannot survive parent deletion
+      void discardGmAttackSnapshot(delId, runtime);
     });
     registeredChatHook = true;
   }

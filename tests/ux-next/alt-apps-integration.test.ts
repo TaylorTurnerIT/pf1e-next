@@ -1895,17 +1895,6 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(appNoSlot);
       expect(useSpy).toHaveBeenCalledTimes(1);
       expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("No 5th-level spell slots remaining"));
-
-      // Verify SpellModel#addCharges and ActionUse forward `{ slotLevel }` and `slOffset`
-      const fs = await import("node:fs");
-      const path = await import("node:path");
-      const rootDir = path.resolve(__dirname, "../..");
-      const spellModelSrc = fs.readFileSync(path.join(rootDir, "module/models/item/spell-model.mjs"), "utf8");
-      expect(spellModelSrc).toContain("const requestedSlotLevel = options?.slotLevel;");
-      expect(spellModelSrc).toContain("const key = `system.levels.${targetLevel}.value`;");
-      const actionUseSrc = fs.readFileSync(path.join(rootDir, "module/components/action-use.mjs"), "utf8");
-      expect(actionUseSrc).toContain("this.item.addCharges(-totalCost, chargeOptions)");
-      expect(actionUseSrc).toContain("rollData.sl = this.shared._baseSl + slOff");
     } finally {
       (globalThis as Record<string, unknown>).ui = origUi;
     }
@@ -2223,6 +2212,224 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       await SheetSub.DEFAULT_OPTIONS.actions["set-strike-grip"].call(sheet, {}, makeFakeElement({ dataset: { itemId: "wpn-dag-r13", grip: "1h" } }));
       expect(storedGrips["wpn-dag-r13"]).toBe("thrown");
       expect(warnSpy).toHaveBeenCalledWith("Could not switch grip to One-Handed: Item locked");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      console.error = origErr;
+    }
+  });
+
+  it("refuses Runestone and Pearl of Power recall when live slots or preparations are already full without spending charges", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    try {
+      // 1. Runestone of Power when live spontaneous slot was refilled (2/2) after drawer opened (1/2)
+      const runestoneUpdate = vi.fn();
+      const profileUpdate = vi.fn();
+      const profileDoc: any = {
+        id: "prof-sorc-full",
+        name: "Sorcerer",
+        type: "spellcasting",
+        system: { identifier: "primary", spontaneous: true, ability: "cha", levels: { 3: { value: 1, max: 2 } } },
+        update: profileUpdate,
+      };
+      const spellDoc: any = { id: "sp-fb-full", name: "Fireball", type: "spell", system: { level: 3, profile: "primary" }, getFlag: () => undefined };
+      const runestone: any = { id: "itm-rune-full", name: "Runestone of Power (3rd)", type: "equipment", system: { uses: { value: 1, max: 1 } }, update: runestoneUpdate };
+      const sorcItems: any[] = [profileDoc, spellDoc, runestone];
+      const sorcActor: any = { id: "act-sorc-full", name: "Seoni", isOwner: true, items: Object.assign(sorcItems, { get: (id: string) => sorcItems.find((x) => x.id === id) }) };
+
+      const sorcApp: any = new AltMetamagicAppPF(sorcActor, spellDoc);
+      sorcApp.render = vi.fn();
+      // Live slot gets refilled before user clicks Recall
+      profileDoc.system.levels[3].value = 2;
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(sorcApp, {}, makeFakeElement({ dataset: { itemId: "itm-rune-full" } }));
+      expect(runestoneUpdate).not.toHaveBeenCalled();
+      expect(profileUpdate).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("already full"));
+
+      // 2. Pearl of Power when live prepared spell was refilled (1/1) after drawer opened (0/1)
+      warnSpy.mockClear();
+      const pearlUpdate = vi.fn();
+      const prepSpellUpdate = vi.fn();
+      const prepSpell: any = { id: "sp-wiz-full", name: "Magic Missile", type: "spell", system: { level: 1, preparation: { value: 0, max: 1 } }, getFlag: () => undefined, update: prepSpellUpdate };
+      const pearl: any = { id: "itm-pearl-full", name: "Pearl of Power (1st)", type: "equipment", system: { uses: { value: 1, max: 1 } }, update: pearlUpdate };
+      const wizItems: any[] = [prepSpell, pearl];
+      const wizActor: any = { id: "act-wiz-full", name: "Ezren", isOwner: true, items: Object.assign(wizItems, { get: (id: string) => wizItems.find((x) => x.id === id) }) };
+
+      const wizApp: any = new AltMetamagicAppPF(wizActor, prepSpell);
+      wizApp.render = vi.fn();
+      prepSpell.system.preparation.value = 1;
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(wizApp, {}, makeFakeElement({ dataset: { itemId: "itm-pearl-full", spellId: "sp-wiz-full" } }));
+      expect(pearlUpdate).not.toHaveBeenCalled();
+      expect(prepSpellUpdate).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("already has all prepared casts available"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
+
+  it("disables metamagic Cast buttons with inline cues on 0 slots/casts and discloses manual-only metamagic effects honestly", async () => {
+    const infoSpy = vi.fn();
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
+    try {
+      // 1. Spontaneous caster with 0 level-5 slots -> drawer disables Confirm and shows inline block notice
+      const sorcProfile: any = {
+        id: "prof-s-r14",
+        type: "spellcasting",
+        system: { identifier: "primary", spontaneous: true, ability: "cha", levels: { 3: { value: 3, max: 3 }, 5: { value: 0, max: 2 } } },
+      };
+      const sorcSpell: any = { id: "sp-s-r14", name: "Fireball", type: "spell", system: { level: 3, profile: "primary" }, getFlag: () => undefined, use: vi.fn(async () => ({ ok: true })) };
+      const empFeat: any = { id: "f-emp-r14", name: "Empower Spell", type: "feat", system: {} };
+      const sorcItems: any[] = [sorcProfile, sorcSpell, empFeat];
+      const sorcActor: any = {
+        id: "act-s-r14",
+        isOwner: true,
+        system: { abilities: { cha: { total: 18 } } },
+        items: Object.assign(sorcItems, { get: (id: string) => sorcItems.find((x) => x.id === id) }),
+      };
+      const sorcApp: any = new AltMetamagicAppPF(sorcActor, sorcSpell);
+      sorcApp.render = vi.fn();
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(sorcApp, {}, makeFakeElement({ dataset: { metamagic: "empower" } }));
+      const sorcCtx = await sorcApp._prepareContext();
+      expect(sorcCtx.canConfirm).toBe(false);
+      expect(sorcCtx.slotBlockedReason).toContain("No 5th-level spell slots remaining");
+
+      // 2. Prepared caster with 0 casts -> Cast Now disabled with cue, Save Prepared Plan still enabled!
+      const useSpy = vi.fn(async (_opts?: Record<string, any>) => ({ ok: true }));
+      const wizSpell: any = {
+        id: "sp-w-r14",
+        name: "Fireball",
+        type: "spell",
+        system: { level: 3, preparation: { value: 0, max: 1 } },
+        getFlag: () => undefined,
+        setFlag: vi.fn(async () => undefined),
+        use: useSpy,
+      };
+      const extRod: any = { id: "rod-ext-r14", name: "Lesser Extend Metamagic Rod", type: "equipment", system: { uses: { value: 3, max: 3 } }, update: vi.fn(async () => undefined) };
+      const empRod: any = { id: "rod-emp-r14", name: "Lesser Empower Metamagic Rod", type: "equipment", system: { uses: { value: 3, max: 3 } }, update: vi.fn(async () => undefined) };
+      const wizItems: any[] = [wizSpell, extRod, empRod];
+      const wizActor: any = {
+        id: "act-w-r14",
+        isOwner: true,
+        system: { abilities: { int: { total: 18 } } },
+        items: Object.assign(wizItems, { get: (id: string) => wizItems.find((x) => x.id === id) }),
+      };
+
+      const wizApp: any = new AltMetamagicAppPF(wizActor, wizSpell);
+      wizApp.render = vi.fn();
+      wizApp.close = vi.fn(async () => undefined);
+      const zeroPrepCtx = await wizApp._prepareContext();
+      expect(zeroPrepCtx.canCastNow).toBe(false);
+      expect(zeroPrepCtx.canConfirm).toBe(true);
+      expect(zeroPrepCtx.castNowBlockedReason).toContain("0 prepared casts");
+
+      // 3. Cast Now with Lesser Extend Rod discloses manual Extend effect; Lesser Empower Rod forwards "empower spell" automatically
+      wizSpell.system.preparation.value = 1;
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.applyMetamagicRod.call(wizApp, {}, makeFakeElement({ dataset: { rodId: "rod-ext-r14" } }));
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.castMetamagicNow.call(wizApp);
+      const extOpts = useSpy.mock.calls[0]?.[0] as Record<string, any>;
+      expect(extOpts?.pf1NextMetamagic?.manualEffects).toEqual(["Extend"]);
+      expect(extOpts?.pf1NextMetamagic?.summaryLabel).toContain("apply Extend effect manually");
+      expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining("apply Extend effect manually"));
+
+      useSpy.mockClear();
+      infoSpy.mockClear();
+      const wizApp2: any = new AltMetamagicAppPF(wizActor, wizSpell);
+      wizApp2.render = vi.fn();
+      wizApp2.close = vi.fn(async () => undefined);
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.applyMetamagicRod.call(wizApp2, {}, makeFakeElement({ dataset: { rodId: "rod-emp-r14" } }));
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.castMetamagicNow.call(wizApp2);
+      const empOpts = useSpy.mock.calls[0]?.[0] as Record<string, any>;
+      expect(empOpts?.pf1NextMetamagic?.appliedMetamagicKeys).toContain("empower spell");
+      expect(empOpts?.pf1NextMetamagic?.manualEffects).toEqual([]);
+      expect(empOpts?.pf1NextMetamagic?.summaryLabel).not.toContain("manually");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
+
+  it("keeps modeLabel='Full Attack' when a multi-attack volley is blocked by out-of-ammo, restores default option on first-time suboption failure, and emits 0-capacity reload notice", async () => {
+    const infoSpy = vi.fn();
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
+    console.error = vi.fn();
+    try {
+      // 1. Blocked full attack in AltAttackDialogPF keeps modeLabel === "Full Attack"
+      const bow: any = {
+        id: "wpn-bow-r14",
+        name: "Longbow",
+        type: "weapon",
+        system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, ammo: { type: "arrow", cost: 1 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } },
+      };
+      const zeroCapXbow: any = {
+        id: "wpn-zcap-r14",
+        name: "Broken Crossbow",
+        type: "weapon",
+        system: { equipped: true, weaponSubtype: "ranged", held: "2h", ammo: { type: "bolt", capacity: 0, quantity: 0 } },
+        flags: { "pf1-next": { loadedAmmo: 0 } },
+        getFlag(s: string, k: string) { return this.flags?.[s]?.[k]; },
+      };
+      const itemsList: any[] = [bow, zeroCapXbow];
+      const actor: any = {
+        id: "act-dlg-r14",
+        name: "Harsk",
+        type: "character",
+        isOwner: true,
+        system: {
+          details: { level: { value: 6 } },
+          traits: { size: "med", reach: { total: { melee: 5 } } },
+          abilities: { str: { total: 12, mod: 1 }, dex: { total: 16, mod: 3 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+          attributes: { bab: { total: 6 }, ac: { normal: { total: 16 } } },
+        },
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+        getFlag: () => undefined,
+        setFlag: vi.fn(async () => {
+          throw new Error("DB error");
+        }),
+      };
+
+      const bowStrike = buildPipelineBundleFromActor(actor, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow-r14")!;
+      const dlg: any = new AltAttackDialogPF({ actor, strikeId: bowStrike.id, mode: "full" });
+      const ctx = await dlg._prepareContext();
+      expect(ctx.canRoll).toBe(false);
+      expect(ctx.modeLabel).toBe("Full Attack");
+      expect(ctx.confirmButtonLabel).toBe("Cannot Attack (Out of Ammo)");
+
+      // 2. First-time suboption rollback falls back to default/first <option> instead of blanking the select
+      class DummySheetR14 {
+        actor: any;
+        constructor(a: any) { this.actor = a; }
+        render() {}
+      }
+      const SheetR14 = AltActorSheetMixin(DummySheetR14);
+      const sheet: any = new SheetR14(actor);
+      const changeListeners: Array<(ev: any) => void> = [];
+      sheet.element = {
+        addEventListener: (ev: string, fn: (e: any) => void) => {
+          if (ev === "change") changeListeners.push(fn);
+        },
+        querySelectorAll: () => [],
+      };
+      sheet._onRender({}, {});
+      const selectEl = Object.assign(makeFakeElement({ dataset: { stanceSuboption: "self:mode:bane" } }), {
+        value: "undead",
+        options: [
+          { value: "humanoid", defaultSelected: true },
+          { value: "undead", defaultSelected: false },
+        ],
+      });
+      selectEl.closest = () => selectEl;
+      changeListeners[0]!({ target: selectEl, stopPropagation: vi.fn() });
+      await new Promise((r) => setTimeout(r, 10));
+      expect(selectEl.value).toBe("humanoid");
+
+      // 3. 0-capacity tracked-magazine weapon reload reaches the explicit info notice
+      await SheetR14.DEFAULT_OPTIONS.actions["reload-strike-ammo"].call(sheet, {}, makeFakeElement({ dataset: { itemId: "wpn-zcap-r14" } }));
+      expect(infoSpy).toHaveBeenCalledWith("Broken Crossbow: weapon has no reloadable magazine capacity.");
     } finally {
       (globalThis as Record<string, unknown>).ui = origUi;
       console.error = origErr;

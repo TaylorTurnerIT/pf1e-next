@@ -1458,7 +1458,7 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
         isGM: false,
         gmPrivacyMode: true,
       });
-      expect(chargeRes.persistedCardContext?.tacticalTags).toContain("Charge +2 (−2 AC manual)");
+      expect(chargeRes.persistedCardContext?.tacticalTags).toContain("Charge +2 (−2 AC, 1 rd)");
 
       // 5. USER FEATURE: Closest-Enemy Auto-Targeting & Melee No-Enemy-In-Reach Blocking!
       const farFoe = { ...dummyTarget, id: "tok-far", name: "Orc Far", x: 300, y: 0, document: { uuid: "Scene.s1.Token.tok-far", disposition: -1, hidden: false } };
@@ -4365,5 +4365,233 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     expect(partialPreview.ammoBlockReason).toBeNull();
     expect(partialPreview.fittedAttackCount).toBe(1);
     expect(partialPreview.attackPreviewSummary).toBe("+9");
+  });
+
+  it("stacks Magus Arcane Pool with permanent weapon enhancement up to +5 for attack, damage, and DR tiers without stacking with Greater Magic Weapon", () => {
+    const buildMagusStrike = (weaponEnh: number, withGmw4 = false) => {
+      const items: any[] = [
+        {
+          id: "wpn-scim-r14",
+          name: weaponEnh > 0 ? `+${weaponEnh} Scimitar` : "Scimitar",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "1h",
+            held: "1h",
+            enh: weaponEnh,
+            masterwork: weaponEnh > 0,
+            isProficient: true,
+            actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d6", types: ["slashing"] }] } } },
+          },
+        },
+        { id: "cls-magus", name: "Magus", type: "class", system: { tag: "magus", level: 9 } },
+        { id: "feat-ap", name: "Arcane Pool", type: "feat", system: {} },
+      ];
+      if (withGmw4) {
+        items.push({
+          id: "buff-gmw4",
+          name: "Greater Magic Weapon",
+          type: "buff",
+          system: {
+            active: true,
+            changes: {
+              c1: { _id: "c1", formula: "4", target: "attack", type: "enh" },
+              c2: { _id: "c2", formula: "4", target: "damage", type: "enh" },
+            },
+          },
+        });
+      }
+      const magus: any = {
+        id: `magus-enh-${weaponEnh}-${withGmw4}`,
+        name: "Seltyiel",
+        type: "character",
+        system: {
+          details: { level: { value: 9 } },
+          traits: { size: "med", reach: { total: { melee: 5 } } },
+          abilities: { str: { total: 14, mod: 2 }, dex: { total: 14, mod: 2 }, con: { total: 12, mod: 1 }, int: { total: 16, mod: 3 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+          attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+        },
+        items,
+      };
+      // L9 Magus Arcane Pool grants +3 enhancement
+      return buildPipelineBundleFromActor(magus, new Set(["self:mode:arcane-pool"])).unifiedStrikes.find((s) => s.sourceItemId === "wpn-scim-r14")!;
+    };
+
+    // +0 weapon + +3 Arcane Pool => +3 total (coldIron + alchemicalSilver)
+    const s0 = buildMagusStrike(0);
+    expect(s0.attacks[0]?.bonus).toBe(6 + 2 + 3);
+    expect(s0.drBypassTraits).toContain("magic");
+    expect(s0.drBypassTraits).toContain("coldIron");
+    expect(s0.drBypassTraits).not.toContain("adamantine");
+
+    // +1 weapon + +3 Arcane Pool => +4 total (adamantine DR tier!)
+    const s1 = buildMagusStrike(1);
+    expect(s1.attacks[0]?.bonus).toBe(6 + 2 + 4);
+    expect(s1.drBypassTraits).toContain("adamantine");
+    expect(s1.drBypassTraits).not.toContain("good");
+
+    // +2 weapon + +3 Arcane Pool => +5 total (alignment DR tier!)
+    const s2 = buildMagusStrike(2);
+    expect(s2.attacks[0]?.bonus).toBe(6 + 2 + 5);
+    expect(s2.drBypassTraits).toContain("good");
+
+    // +3 weapon + +3 Arcane Pool => capped at +5 total (PF1e Magus +5 cap!)
+    const s3 = buildMagusStrike(3);
+    expect(s3.attacks[0]?.bonus).toBe(6 + 2 + 5);
+    expect(s3.drBypassTraits).toContain("good");
+
+    // +2 weapon + +3 Arcane Pool (=+5) + GMW +4 => highest enhancement wins (+5, NOT +9!)
+    const s2Gmw = buildMagusStrike(2, true);
+    expect(s2Gmw.attacks[0]?.bonus).toBe(6 + 2 + 5);
+  });
+
+  it("diagnoses adjacent Friendly and Unconscious tokens when melee auto-targeting finds no hostile enemy in reach", () => {
+    const heroActor: any = {
+      id: "act-seelah-r14",
+      name: "Seelah",
+      type: "character",
+      system: {
+        details: { level: { value: 4 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 16, mod: 3 }, dex: { total: 12, mod: 1 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 14, mod: 2 } },
+        attributes: { bab: { total: 4 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        {
+          id: "wpn-ls-r14",
+          name: "Longsword",
+          type: "weapon",
+          system: { equipped: true, weaponSubtype: "1h", held: "1h", enh: 0, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } },
+        },
+      ],
+    };
+    const strike = buildPipelineBundleFromActor(heroActor, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-ls-r14")!;
+    const heroTok = { id: "tok-s", name: "Seelah", x: 0, y: 0, actor: heroActor, document: { id: "tok-s", width: 1, height: 1, disposition: 1, hidden: false } };
+    const friendlyDummy = {
+      id: "tok-dummy",
+      name: "PF1 Crash Test Dummy",
+      x: 100,
+      y: 0,
+      actor: { id: "act-d", name: "PF1 Crash Test Dummy", system: { attributes: { hp: { value: 100, max: 100 } } } },
+      document: { id: "tok-dummy", width: 1, height: 1, disposition: 1, hidden: false, displayName: 50 },
+    };
+
+    const friendlySit = evaluateLiveTacticalSituation({
+      actor: heroActor,
+      strike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [heroTok], placeables: [heroTok, friendlyDummy] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(friendlySit.noMeleeEnemyInReach).toBe(true);
+    expect(friendlySit.rangeMessage).toContain("PF1 Crash Test Dummy");
+    expect(friendlySit.rangeMessage).toContain("Friendly");
+    expect(friendlySit.rangeMessage).toContain("Hostile");
+
+    const defeatedFoe = {
+      id: "tok-ko",
+      name: "Fallen Bandit",
+      x: 100,
+      y: 0,
+      actor: { id: "act-ko", name: "Fallen Bandit", system: { attributes: { hp: { value: -4, max: 20 } } } },
+      document: { id: "tok-ko", width: 1, height: 1, disposition: -1, hidden: false, displayName: 50 },
+    };
+    const defeatedSit = evaluateLiveTacticalSituation({
+      actor: heroActor,
+      strike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [heroTok], placeables: [heroTok, defeatedFoe] } },
+      userObj: { targets: new Set(), isGM: true },
+    });
+    expect(defeatedSit.noMeleeEnemyInReach).toBe(true);
+    expect(defeatedSit.rangeMessage).toContain("Fallen Bandit");
+    expect(defeatedSit.rangeMessage).toContain("unconscious or defeated");
+  });
+
+  it("auto-applies a 1-round native PF1 Charge (−2 AC) buff on melee Charge and re-activates it without duplicating", async () => {
+    const createdBuffs: any[] = [];
+    const updatedBuffPatches: any[] = [];
+    const sword: any = {
+      id: "wpn-chg-r14",
+      name: "Longsword",
+      type: "weapon",
+      system: { equipped: true, weaponSubtype: "1h", held: "1h", enh: 0, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d8", types: ["slashing"] }] } } } },
+    };
+    const itemsList: any[] = [sword];
+    const itemsProxy = Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) });
+    const charger: any = {
+      id: "act-chg-r14",
+      name: "Seelah",
+      type: "character",
+      isOwner: true,
+      system: {
+        details: { level: { value: 4 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 16, mod: 3 }, dex: { total: 12, mod: 1 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 14, mod: 2 } },
+        attributes: { bab: { total: 4 }, ac: { normal: { total: 18 } } },
+      },
+      items: itemsProxy,
+      createEmbeddedDocuments: vi.fn(async (_type: string, docs: any[]) => {
+        for (const d of docs) {
+          const rec = {
+            id: `buff-chg-${createdBuffs.length + 1}`,
+            ...d,
+            getFlag: (s: string, k: string) => d.flags?.[s]?.[k],
+            update: vi.fn(async (patch: any) => {
+              updatedBuffPatches.push(patch);
+              rec.system.active = patch["system.active"] ?? rec.system.active;
+            }),
+          };
+          createdBuffs.push(rec);
+          itemsList.push(rec);
+        }
+        return createdBuffs;
+      }),
+    };
+
+    const strike = buildPipelineBundleFromActor(charger, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-chg-r14")!;
+    const heroTok = { id: "tok-c", name: "Seelah", x: 0, y: 0, actor: charger, document: { id: "tok-c", width: 1, height: 1, disposition: 1, hidden: false } };
+    const foeTok = { id: "tok-e", name: "Goblin", x: 100, y: 0, actor: { id: "act-e", name: "Goblin", system: { attributes: { ac: { normal: { total: 14 }, touch: { total: 12 }, flatFooted: { total: 12 } } }, traits: {} }, items: [] }, document: { id: "tok-e", width: 1, height: 1, disposition: -1, hidden: false } };
+    const sit = evaluateLiveTacticalSituation({
+      actor: charger,
+      strike,
+      canvasObj: { grid: { size: 100, distance: 5 }, tokens: { controlled: [heroTok], placeables: [heroTok, foeTok] } },
+      userObj: { targets: new Set([foeTok]), isGM: true },
+    });
+
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: any) => ({ id: "msg-chg-1", ...d })) };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article></article>") } } };
+    (globalThis as Record<string, unknown>).Roll = class {
+      formula: string;
+      total = 15;
+      _evaluated = true;
+      constructor(f: string) { this.formula = f; }
+      async evaluate() { return this; }
+    };
+
+    try {
+      const form = { ...buildDefaultAttackFormState(sit, strike, charger, new Set()), charge: true };
+      const res1 = await executeStrikeAttackRoll({ actor: charger, strike, mode: "single", tactical: sit, formState: form, isGM: true, gmPrivacyMode: false });
+      expect(res1.persistedCardContext?.tacticalTags).toContain("Charge +2 (−2 AC, 1 rd)");
+      expect(createdBuffs).toHaveLength(1);
+      expect(createdBuffs[0].name).toBe("Charge (−2 AC)");
+      expect(createdBuffs[0].system.duration).toEqual({ value: "1", units: "round", end: "turnStart" });
+      expect(createdBuffs[0].system.changes.chgacpen).toMatchObject({ formula: "-2", target: "ac", type: "untyped" });
+
+      // Second Charge re-activates/refreshes existing buff instead of creating a duplicate
+      createdBuffs[0].system.active = false;
+      await executeStrikeAttackRoll({ actor: charger, strike, mode: "single", tactical: sit, formState: form, isGM: true, gmPrivacyMode: false });
+      expect(createdBuffs).toHaveLength(1);
+      expect(updatedBuffPatches).toHaveLength(1);
+      expect(updatedBuffPatches[0]["system.active"]).toBe(true);
+    } finally {
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+    }
   });
 });

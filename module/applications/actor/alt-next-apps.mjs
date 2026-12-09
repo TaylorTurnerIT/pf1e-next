@@ -131,7 +131,9 @@ function getSlotEntryMax(slotEntry) {
 
 function collectSpellbookProfiles(actor) {
   const sys = actor?.system ?? {};
-  const result = Array.from(actor?.itemTypes?.spellcasting ?? [], (profile) => {
+  const rawSpellcastingItems = actor?.itemTypes?.spellcasting
+    ?? Array.from(actor?.items ?? []).filter((i) => i?.type === "spellcasting");
+  const result = Array.from(rawSpellcastingItems, (profile) => {
     const hasLevels = Boolean(profile.system?.levels && typeof profile.system.levels === "object");
     return {
       id: String(profile.id ?? ""),
@@ -771,6 +773,18 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
 /* -------------------------------------------------------------------------- */
 
 const CANONICAL_METAMAGIC_KEYS = new Set(Object.keys(METAMAGIC_ADJUSTMENTS));
+const AUTO_APPLIED_METAMAGIC_KEYS = new Set([
+  "empower spell",
+  "maximize spell",
+  "heighten spell",
+  "quicken spell",
+]);
+
+function formatMetamagicShortName(key) {
+  const stem = String(key ?? "").replace(/\s+spell$/i, "").trim();
+  if (!stem) return String(key ?? "");
+  return stem.replaceAll(/\b\w/g, (ch) => ch.toUpperCase());
+}
 
 function extractActorMetamagicInventory(actor, spellDoc) {
   const sys = actor?.system ?? {};
@@ -971,12 +985,55 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
   async _prepareContext() {
     const ctx = prepareMetamagicDrawerContext(this.#state);
     const isOwner = this.actor?.isOwner !== false;
-    const canCastNow = Boolean(this.#spellDoc && typeof this.#spellDoc.use === "function" && isOwner && ctx.legal && !this.#busy);
+    const usesSpellPoints = Boolean(this.#profile?.doc?.system?.spellPoints?.enabled);
+
+    let slotBlockedReason = null;
+    if (ctx.isSpontaneous && this.#profile && !usesSpellPoints) {
+      const effSlotEntry = getSlotEntryForLevel(this.#profile.spells, ctx.effectiveSlotLevel);
+      if (!effSlotEntry) {
+        slotBlockedReason = `No ${ctx.effectiveSlotLabel}-level spell slot available in spellbook.`;
+      }
+      else if (typeof effSlotEntry.value === "number" && effSlotEntry.value <= 0) {
+        slotBlockedReason = `No ${ctx.effectiveSlotLabel}-level spell slots remaining.`;
+      }
+    }
+
+    let castNowBlockedReason = null;
+    if (!ctx.isSpontaneous && this.#spellDoc && !usesSpellPoints) {
+      const prepVal = this.#spellDoc.system?.preparation?.value;
+      if (typeof prepVal === "number" && prepVal <= 0) {
+        castNowBlockedReason = `0 prepared casts of ${this.#spellDoc.name} remaining (you can still Save Prepared Plan).`;
+      }
+    }
+
+    const activeOverlay = this.#state.selectedSpellId
+      ? this.#state.overlaysBySpellId?.[this.#state.selectedSpellId]
+      : null;
+    const activeRodId = activeOverlay?.activeRodId ?? null;
+    if (activeRodId) {
+      const rodDoc = this.actor?.items?.get?.(activeRodId)
+        ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(activeRodId));
+      const liveRodUses = rodDoc ? Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 0) : 0;
+      if (rodDoc && liveRodUses <= 0) {
+        const rodMsg = `${rodDoc.name} has 0 charges remaining.`;
+        if (ctx.isSpontaneous) slotBlockedReason ??= rodMsg;
+        else castNowBlockedReason ??= rodMsg;
+      }
+    }
+
+    const canConfirm = Boolean(ctx.legal && isOwner && !this.#busy && !slotBlockedReason);
+    const canCastNow = Boolean(
+      this.#spellDoc && typeof this.#spellDoc.use === "function"
+      && isOwner && ctx.legal && !this.#busy && !castNowBlockedReason,
+    );
     return {
       ...ctx,
       isOwner,
       readOnly: !isOwner || this.#busy,
-      canConfirm: Boolean(ctx.legal && isOwner && !this.#busy),
+      slotBlockedReason,
+      castNowBlockedReason,
+      liveBlockNotice: slotBlockedReason ?? castNowBlockedReason,
+      canConfirm,
       canCastNow,
       showCastNowButton: Boolean(!ctx.isSpontaneous && this.#spellDoc && typeof this.#spellDoc.use === "function"),
     };
@@ -1081,9 +1138,18 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
         }
         const isLevelsRoot = this.#profile.slotRootKey === "levels";
         const slotKey = isLevelsRoot ? String(res.recalledLevel) : `spell${res.recalledLevel}`;
-        const curSlot = getSlotEntryForLevel(this.#profile.spells, res.recalledLevel) ?? {};
-        const maxSlots = Math.max(1, getSlotEntryMax(curSlot) || 1);
-        const nextVal = Math.min(maxSlots, Math.max(0, Number(curSlot.value ?? 0)) + 1);
+        const curSlot = getSlotEntryForLevel(this.#profile.spells, res.recalledLevel);
+        if (!curSlot) {
+          ui.notifications?.warn?.(`No level ${res.recalledLevel} spell slot pool exists in this spellbook.`);
+          return;
+        }
+        const curSlotVal = Math.max(0, Number(curSlot.value ?? 0));
+        const maxSlots = getSlotEntryMax(curSlot);
+        if (maxSlots <= 0 || curSlotVal >= maxSlots) {
+          ui.notifications?.warn?.(`Level ${res.recalledLevel} spell slots are already full (${curSlotVal}/${maxSlots}).`);
+          return;
+        }
+        const nextVal = Math.min(maxSlots, curSlotVal + 1);
         if (this.#profile.sourceType === "item" && this.#profile.doc) {
           restoreSlotFn = () => persistDocumentField(
             this.actor,
@@ -1111,8 +1177,15 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
           ui.notifications?.warn?.("Could not find the live spell document to restore its preparation.");
           return;
         }
-        const prepMax = Math.max(1, Number(recalledSpellDoc.system?.preparation?.max ?? 1));
+        const prepMax = Math.max(
+          0,
+          Number(recalledSpellDoc.system?.preparation?.max ?? recalledSpellDoc.system?.preparation?.preparedAmount ?? 0),
+        );
         const prepVal = Math.max(0, Number(recalledSpellDoc.system?.preparation?.value ?? 0));
+        if (prepMax <= 0 || prepVal >= prepMax) {
+          ui.notifications?.warn?.(`${recalledSpellDoc.name} already has all prepared casts available (${prepVal}/${prepMax}).`);
+          return;
+        }
         restoreSlotFn = () => persistDocumentField(
           this.actor,
           recalledSpellDoc,
@@ -1193,6 +1266,9 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       const rodDoc = activeRodId
         ? (this.actor?.items?.get?.(activeRodId) ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(activeRodId)))
         : null;
+      const activeRodState = activeRodId
+        ? (this.#state.rods ?? []).find((r) => String(r.id) === String(activeRodId)) ?? null
+        : null;
 
       if (castImmediately && rodDoc) {
         const liveRodUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 0);
@@ -1202,18 +1278,30 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
         }
       }
 
+      const effectiveMetamagicKeys = Array.from(new Set([
+        ...activeFeatKeys,
+        ...(activeRodState?.metamagic ? [normalizeMetamagicKey(activeRodState.metamagic)] : []),
+      ]));
+      const manualEffects = effectiveMetamagicKeys
+        .filter((k) => !AUTO_APPLIED_METAMAGIC_KEYS.has(k))
+        .map((k) => formatMetamagicShortName(k));
+      const manualNote = manualEffects.length > 0
+        ? ` — apply ${manualEffects.join(", ")} ${manualEffects.length === 1 ? "effect" : "effects"} manually`
+        : "";
+
       const mods = [...activeFeats, ...(activeRod ? [String(activeRod)] : [])];
       const spellName = vm.spell?.name ?? "Spell";
       const displayLabel = mods.length > 0 ? `${mods.join(", ")} ${spellName}` : spellName;
       const baseLevel = Number(vm.spell?.baseLevel ?? this.#spellDoc?.system?.level ?? 0);
       const slOffset = vm.effectiveDcSpellLevel - baseLevel;
       const summaryLabel = mods.length > 0
-        ? `${mods.join(", ")} (${vm.effectiveSlotLabel} slot, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel})`
+        ? `${mods.join(", ")} (${vm.effectiveSlotLabel} slot, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel}${manualNote})`
         : "";
       const pf1NextMetamagic = mods.length > 0
         ? {
             appliedMetamagic: activeFeats,
-            appliedMetamagicKeys: activeFeatKeys,
+            appliedMetamagicKeys: effectiveMetamagicKeys,
+            manualEffects,
             activeRodId,
             activeRodName: activeRod,
             heightenTargetLevel,
@@ -1225,11 +1313,19 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
           }
         : null;
 
-      // Verify spontaneous effective slot availability BEFORE calling native use()
-      if (castImmediately && this.#state?.casterType === "spontaneous" && this.#profile && !this.#profile.doc?.system?.spellPoints?.enabled) {
+      // Verify spontaneous effective slot OR prepared cast availability BEFORE calling native use()
+      const usesSpellPoints = Boolean(this.#profile?.doc?.system?.spellPoints?.enabled);
+      if (castImmediately && this.#state?.casterType === "spontaneous" && this.#profile && !usesSpellPoints) {
         const effSlotEntry = getSlotEntryForLevel(this.#profile.spells, vm.effectiveSlotLevel);
-        if (effSlotEntry && typeof effSlotEntry.value === "number" && effSlotEntry.value <= 0) {
+        if (!effSlotEntry || (typeof effSlotEntry.value === "number" && effSlotEntry.value <= 0)) {
           ui.notifications?.warn?.(`No ${vm.effectiveSlotLabel}-level spell slots remaining to cast ${displayLabel}.`);
+          return;
+        }
+      }
+      if (castImmediately && this.#state?.casterType !== "spontaneous" && this.#spellDoc && !usesSpellPoints) {
+        const prepVal = this.#spellDoc.system?.preparation?.value;
+        if (typeof prepVal === "number" && prepVal <= 0) {
+          ui.notifications?.warn?.(`No prepared casts of ${displayLabel} remaining.`);
           return;
         }
       }
@@ -1301,7 +1397,7 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
             ? `${vm.effectiveSlotLabel} slot spent`
             : `prepared cast spent (${vm.effectiveSlotLabel} effective slot)`;
           ui.notifications?.info?.(
-            `Cast ${displayLabel} (${slotNote}, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel})${rodChargesNote}.`,
+            `Cast ${displayLabel} (${slotNote}, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel}${manualNote})${rodChargesNote}.`,
           );
         }
         else {

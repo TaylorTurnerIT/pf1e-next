@@ -69,6 +69,10 @@
   <div class="pf1-next-mm-alert" role="alert" data-error-code="{{activeError.code}}">
     <span class="pf1-next-mm-alert-message">{{activeError.message}}</span>
   </div>
+  {{else if liveBlockNotice}}
+  <div class="pf1-next-mm-alert" role="status" data-slot-blocked="true">
+    <span class="pf1-next-mm-alert-message">{{liveBlockNotice}}</span>
+  </div>
   {{/if}}
 
   <div class="pf1-next-drawer-body">
@@ -245,7 +249,7 @@
       type="button"
       class="pf1-next-btn pf1-next-btn--primary"
       data-action="confirmMetamagic"
-      {{#unless legal}}disabled{{else}}{{#if readOnly}}disabled{{/if}}{{/unless}}
+      {{#unless canConfirm}}disabled{{/unless}}
     >
       {{#if isSpontaneous}}Cast ({{effectiveSlotLabel}} Slot){{else}}Save Prepared Plan ({{effectiveSlotLabel}} Slot){{/if}}
     </button>

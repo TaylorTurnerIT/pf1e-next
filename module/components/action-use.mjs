@@ -1120,8 +1120,9 @@ export class ActionUse {
         if (profile?.spontaneous) {
           if (this.item.system.preparation.value) {
             const slotLevel = this.shared.config.pf1NextMetamagic?.effectiveSlotLevel;
-            if (Number.isInteger(slotLevel) && !profile.spellPoints?.enabled && profile.levels?.[slotLevel]) {
-              uses = Number(profile.levels[slotLevel].value ?? 0);
+            if (Number.isInteger(slotLevel) && !profile.spellPoints?.enabled) {
+              // Fail closed if the effective metamagic slot level is unavailable or empty on this spellbook
+              uses = profile.levels?.[slotLevel] ? Number(profile.levels[slotLevel].value ?? 0) : 0;
             }
           }
           else {
@@ -2528,9 +2529,15 @@ export class ActionUse {
 
   async prepareChargeCost() {
     const rollData = this.shared.rollData;
+    const mmSlotLevel = this.shared.config.pf1NextMetamagic?.effectiveSlotLevel;
+    const chargeRollData = this.item?.type === "spell"
+      && this.item.system?.usesSpellPoints
+      && Number.isInteger(mmSlotLevel)
+      ? { ...rollData, sl: mmSlotLevel }
+      : rollData;
 
-    // Determine charge cost
-    const baseCostRoll = await this.action.getChargeCost({ rollData });
+    // Determine charge cost (Spell Points scale off effective metamagic slot level while Save DC keeps rollData.sl)
+    const baseCostRoll = await this.action.getChargeCost({ rollData: chargeRollData });
     const baseCost = baseCostRoll?.total || 0;
 
     // Bonus cost, e.g. from a conditional modifier

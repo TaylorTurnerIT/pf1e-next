@@ -1,0 +1,518 @@
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+/**
+ * Real runtime behavioral tests for native PF1 Foundry document/model classes
+ * modified by PF1e-Next:
+ * - ActorPF#getConditionImmunities and ActorPF#setConditions (module/documents/actor.mjs)
+ * - SpellModel#addCharges (module/models/item/spell-model.mjs)
+ * - ActionUse#applyConfig, checkAttackRequirements, prepareChargeCost, addFootnotes (module/components/action-use.mjs)
+ * - Action#rollDamage native Empower, Maximize, and combined Empower+Maximize (module/models/components/action.mjs)
+ *
+ * Replaces static source-string checks with direct execution of the real ES modules.
+ */
+
+interface FakeDamageRollRecord {
+  formula: string;
+  rollData: Record<string, unknown>;
+  options: Record<string, unknown>;
+  evaluateOpts?: Record<string, unknown>;
+  total: number;
+}
+
+const recordedDamageRolls: FakeDamageRollRecord[] = [];
+
+class StubBaseRoll {
+  formula: string;
+  data: Record<string, unknown>;
+  options: Record<string, unknown>;
+  total = 0;
+  dice: Array<{ expression: string; faces: number; number: number }> = [];
+
+  constructor(formula: string, data: Record<string, unknown> = {}, options: Record<string, unknown> = {}) {
+    this.formula = String(formula);
+    this.data = data;
+    this.options = options;
+  }
+
+  static safeRollSync(formula: string, rollData: Record<string, unknown> = {}) {
+    const replaced = String(formula).replaceAll(/@([a-zA-Z0-9_.]+)/g, (_m, key: string) => {
+      const val = key.split(".").reduce<unknown>((acc, k) => (acc && typeof acc === "object" ? (acc as Record<string, unknown>)[k] : undefined), rollData);
+      return String(val ?? 0);
+    });
+    const num = Number(replaced);
+    return { total: Number.isFinite(num) ? num : 0, formula: replaced };
+  }
+
+  static safeRoll(formula: string, rollData: Record<string, unknown> = {}) {
+    return Promise.resolve(StubBaseRoll.safeRollSync(formula, rollData));
+  }
+
+  async evaluate(evalOpts: Record<string, unknown> = {}) {
+    const isMax = Boolean(evalOpts?.maximize);
+    if (this.formula === "6d6") {
+      this.total = isMax ? 36 : 20;
+    } else if (this.formula === "floor((6d6) * 1.5)") {
+      this.total = 30;
+    } else if (this.formula === "36[Maximize] + floor((6d6) * 0.5)[Empower]") {
+      this.total = 46;
+    } else if (this.formula === "1d6") {
+      this.total = isMax ? 6 : 4;
+    } else {
+      this.total = 10;
+    }
+    recordedDamageRolls.push({
+      formula: this.formula,
+      rollData: this.data,
+      options: this.options,
+      evaluateOpts: evalOpts,
+      total: this.total,
+    });
+    return this;
+  }
+}
+
+class StubDocument {
+  static getDefaultArtwork() {
+    return { img: "", texture: { src: "" } };
+  }
+}
+
+class StubDataModel {
+  static metadata: Record<string, unknown> = {};
+  static defineSchema() {
+    return {};
+  }
+}
+
+class StubField {
+  constructor(..._args: unknown[]) {}
+}
+
+describe("PF1e-Next Foundry Core Runtime Behavior", () => {
+  const savedGlobals: Record<string, unknown> = {};
+  let ActorPF: {
+    prototype: {
+      getConditionImmunities: (this: any) => Set<string>;
+      setConditions: (this: any, conditions?: Record<string, unknown>, context?: Record<string, unknown>) => Promise<Record<string, unknown>>;
+    };
+  };
+  let SpellModel: {
+    prototype: {
+      addCharges: (this: any, value: number, options?: Record<string, unknown>) => Promise<unknown>;
+    };
+  };
+  let ActionUse: {
+    prototype: {
+      applyConfig: (this: any) => void;
+      checkAttackRequirements: (this: any) => number;
+      prepareChargeCost: (this: any) => Promise<void>;
+      addFootnotes: (this: any) => Promise<void>;
+    };
+  };
+  let Action: {
+    prototype: {
+      rollDamage: (this: any, opts?: Record<string, unknown>) => Promise<Array<{ total: number }>>;
+    };
+  };
+
+  beforeAll(async () => {
+    const g = globalThis as Record<string, unknown>;
+    for (const k of ["foundry", "pf1", "CONFIG", "Hooks", "ui", "game", "canvas", "_loc", "Roll"]) {
+      savedGlobals[k] = g[k];
+    }
+
+    g.Roll = StubBaseRoll;
+
+    const fieldProxy = new Proxy(
+      {},
+      {
+        get: () => StubField,
+      },
+    );
+
+    g.foundry = {
+      documents: { Actor: StubDocument, Item: StubDocument, ActiveEffect: StubDocument },
+      abstract: { TypeDataModel: StubDataModel, DataModel: StubDataModel },
+      data: { fields: fieldProxy },
+      dice: { Roll: StubBaseRoll, terms: { Die: class {}, NumericTerm: class {}, OperatorTerm: class {}, ParentheticalTerm: class {} } },
+      utils: {
+        deepClone: <T>(v: T): T => structuredClone(v),
+        setProperty: (obj: Record<string, any>, propPath: string, value: unknown) => {
+          const parts = propPath.split(".");
+          let cur: Record<string, any> = obj;
+          for (let i = 0; i < parts.length - 1; i += 1) {
+            const p = parts[i]!;
+            if (!cur[p] || typeof cur[p] !== "object") cur[p] = {};
+            cur = cur[p];
+          }
+          cur[parts[parts.length - 1]!] = value;
+          return true;
+        },
+        mergeObject: (a: Record<string, unknown>, b: Record<string, unknown>) => Object.assign({}, a, b),
+        logCompatibilityWarning: vi.fn(),
+      },
+    };
+    g.CONFIG = { Dice: { rolls: [] }, statusEffects: [] };
+    g.Hooks = { call: vi.fn(() => true), callAll: vi.fn() };
+    g.ui = { notifications: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } };
+    g.game = { settings: { get: vi.fn(() => false) }, i18n: { localize: (s: string) => s, format: (s: string) => s } };
+    g._loc = (key: string) => key;
+
+    const fearTrack = ["shaken", "frightened", "panicked"];
+    const condMap = new Map<string, { id: string; name: string; statuses?: Set<string> }>([
+      ["shaken", { id: "shaken", name: "Shaken" }],
+      ["frightened", { id: "frightened", name: "Frightened" }],
+      ["panicked", { id: "panicked", name: "Panicked" }],
+      ["blind", { id: "blind", name: "Blinded" }],
+    ]);
+
+    g.pf1 = {
+      const: {
+        ACTION_ERRORS: { INSUFFICIENT_CHARGES: 4 },
+      },
+      config: {
+        abilities: { str: "Strength", dex: "Dexterity" },
+        abilityDamageHeldMultipliers: { "1h": 1, "2h": 1.5, oh: 0.5 },
+        naturalAttacks: { secondary: { penalty: -5, damageMult: 0.5 } },
+      },
+      registry: {
+        conditions: {
+          get: (id: string) => condMap.get(id),
+          conditionsInTrack: (track: string) => (track === "fear" ? [...fearTrack] : []),
+          trackedConditions: () => [[...fearTrack]],
+        },
+      },
+      utils: {
+        internal: { callOldHook: vi.fn(() => true) },
+        changes: { getHighestChanges: (list: unknown[]) => list },
+        formula: { safeFlair: (s: string) => s },
+      },
+      documents: {
+        ActiveEffectPF: {
+          fromStatusEffect: vi.fn(async (conditionId: string) => {
+            const state: Record<string, any> = { id: `ae-${conditionId}`, statuses: [conditionId], duration: {} };
+            return {
+              statuses: new Set([conditionId]),
+              updateSource(patch: Record<string, unknown>) {
+                Object.assign(state, patch);
+              },
+              toObject: () => ({ ...state }),
+            };
+          }),
+        },
+      },
+    };
+
+    // @ts-expect-error -- PF1 core .mjs runtime module without standalone .d.mts
+    const actorMod = await import("../../module/documents/actor.mjs");
+    // @ts-expect-error -- PF1 core .mjs runtime module without standalone .d.mts
+    const spellMod = await import("../../module/models/item/spell-model.mjs");
+    // @ts-expect-error -- PF1 core .mjs runtime module without standalone .d.mts
+    const actionUseMod = await import("../../module/components/action-use.mjs");
+    // @ts-expect-error -- PF1 core .mjs runtime module without standalone .d.mts
+    const actionMod = await import("../../module/models/components/action.mjs");
+    ActorPF = actorMod.ActorPF as unknown as typeof ActorPF;
+    SpellModel = spellMod.SpellModel as unknown as typeof SpellModel;
+    ActionUse = actionUseMod.ActionUse as unknown as typeof ActionUse;
+    Action = actionMod.Action as unknown as typeof Action;
+  });
+
+  afterAll(() => {
+    const g = globalThis as Record<string, unknown>;
+    for (const [k, v] of Object.entries(savedGlobals)) {
+      if (v === undefined) delete g[k];
+      else g[k] = v;
+    }
+  });
+
+  it("executes ActorPF#setConditions and skips native fear-immune frightened without deleting shaken", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const deleteEmbeddedDocuments = vi.fn(async () => []);
+    const createEmbeddedDocuments = vi.fn(async () => []);
+    const actor: Record<string, any> = {
+      name: "Paladin",
+      system: {
+        getDefenses: () => ({ ci: new Set(["fear"]) }),
+        traits: { ci: { total: new Set(["fear"]) } },
+      },
+      statuses: new Set(["shaken"]),
+      effects: [{ id: "ae-shaken", statuses: new Set(["shaken"]) }],
+      getConditionImmunities: ActorPF.prototype.getConditionImmunities,
+      _conditionToggleNotify: vi.fn(),
+      deleteEmbeddedDocuments,
+      createEmbeddedDocuments,
+    };
+
+    try {
+      const result = await ActorPF.prototype.setConditions.call(actor, { frightened: true });
+      expect(result).toEqual({});
+      expect(deleteEmbeddedDocuments).not.toHaveBeenCalled();
+      expect(createEmbeddedDocuments).not.toHaveBeenCalled();
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
+  it("merges PF1e-Next Rule Element conditionImmunities into ActorPF#getConditionImmunities before track clearing", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const deleteEmbeddedDocuments = vi.fn(async () => []);
+    const createEmbeddedDocuments = vi.fn(async () => []);
+    const actor: Record<string, any> = {
+      name: "Aura Recipient",
+      system: {
+        getDefenses: () => ({ ci: new Set() }),
+        traits: {},
+      },
+      pf1eNext: {
+        stage4: {
+          derived: {
+            defenses: {
+              conditionImmunities: new Set(["fear"]),
+            },
+          },
+        },
+      },
+      statuses: new Set(["shaken"]),
+      effects: [{ id: "ae-shaken", statuses: new Set(["shaken"]) }],
+      getConditionImmunities: ActorPF.prototype.getConditionImmunities,
+      _conditionToggleNotify: vi.fn(),
+      deleteEmbeddedDocuments,
+      createEmbeddedDocuments,
+    };
+
+    try {
+      const imm = ActorPF.prototype.getConditionImmunities.call(actor) as Set<string>;
+      expect(imm.has("fear")).toBe(true);
+      expect(imm.has("frightened")).toBe(true);
+
+      const result = await ActorPF.prototype.setConditions.call(actor, { frightened: true });
+      expect(result).toEqual({});
+      expect(deleteEmbeddedDocuments).not.toHaveBeenCalled();
+      expect(createEmbeddedDocuments).not.toHaveBeenCalled();
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
+  it("replaces track sibling shaken with frightened on a non-immune actor and forwards duration payload", async () => {
+    const deleteEmbeddedDocuments = vi.fn(async () => []);
+    const createEmbeddedDocuments = vi.fn(async () => []);
+    const actor: Record<string, any> = {
+      name: "Goblin",
+      system: {
+        getDefenses: () => ({ ci: new Set() }),
+        traits: {},
+      },
+      statuses: new Set(["shaken"]),
+      effects: [{ id: "ae-shaken", statuses: new Set(["shaken"]) }],
+      getConditionImmunities: ActorPF.prototype.getConditionImmunities,
+      _conditionToggleNotify: vi.fn(),
+      deleteEmbeddedDocuments,
+      createEmbeddedDocuments,
+    };
+
+    const result = await ActorPF.prototype.setConditions.call(actor, {
+      frightened: { duration: { value: 12, units: "seconds", expiry: null } },
+    });
+    expect(deleteEmbeddedDocuments).toHaveBeenCalledWith("ActiveEffect", ["ae-shaken"], expect.any(Object));
+    expect(createEmbeddedDocuments).toHaveBeenCalledWith(
+      "ActiveEffect",
+      [expect.objectContaining({ id: "ae-frightened", duration: { value: 12, units: "seconds", expiry: null } })],
+      expect.any(Object),
+    );
+    expect(result).toEqual({
+      frightened: { duration: { value: 12, units: "seconds", expiry: null } },
+      shaken: false,
+    });
+  });
+
+  it("executes SpellModel#addCharges to debit requested spontaneous slotLevel and fail closed when slotLevel is missing", async () => {
+    const profileUpdate = vi.fn(async () => true);
+    const profile = {
+      system: {
+        spontaneous: true,
+        spellPoints: { enabled: false },
+        levels: {
+          3: { value: 4, max: 4 },
+          5: { value: 2, max: 2 },
+        },
+      },
+      update: profileUpdate,
+    };
+    const spellModel = {
+      atWill: false,
+      profile: "primary",
+      level: 3,
+      parent: { name: "Fireball", actor: { id: "act-sorc" }, update: vi.fn() },
+      getProfile: () => profile,
+      getUses: () => 4,
+    };
+
+    await SpellModel.prototype.addCharges.call(spellModel, -1, { slotLevel: 5 });
+    expect(profileUpdate).toHaveBeenCalledWith({ "system.levels.5.value": 1 });
+
+    profileUpdate.mockClear();
+    await expect(
+      SpellModel.prototype.addCharges.call(spellModel, -1, { slotLevel: 6 }),
+    ).rejects.toThrow("Spellcasting profile lacks level 6 spell slots.");
+    expect(profileUpdate).not.toHaveBeenCalled();
+  });
+
+  it("executes ActionUse applyConfig, checkAttackRequirements, prepareChargeCost (Spell Points), and addFootnotes", async () => {
+    const warnSpy = (globalThis as unknown as { ui: { notifications: { warn: ReturnType<typeof vi.fn> } } }).ui.notifications.warn;
+    warnSpy.mockClear();
+
+    const profileSys: Record<string, any> = {
+      spontaneous: true,
+      spellPoints: { enabled: false },
+      levels: {
+        3: { value: 4, max: 4 },
+        5: { value: 1, max: 2 },
+      },
+    };
+    const getChargeCost = vi.fn(async ({ rollData }: { rollData: Record<string, any> }) => ({
+      total: Number(rollData.sl ?? 0) * 2 - 1,
+    }));
+
+    const useCtx: Record<string, any> = {
+      item: {
+        name: "Fireball",
+        type: "spell",
+        held: "1h",
+        charges: 4,
+        maxCharges: 4,
+        system: {
+          usesSpellPoints: false,
+          preparation: { value: 1 },
+          getProfile: () => ({ system: profileSys }),
+        },
+      },
+      action: {
+        isRanged: false,
+        held: "1h",
+        touch: false,
+        alwaysUsable: false,
+        conditionals: [],
+        notes: { footer: [] },
+        getChargeCost,
+      },
+      shared: {
+        _baseSl: 3,
+        rollData: {
+          sl: 3,
+          item: { subType: "spell" },
+          action: { ability: {}, naturalAttack: {} },
+          chargeCost: 1,
+        },
+        config: {
+          slOffset: "2",
+          pf1NextMetamagic: {
+            effectiveSlotLevel: 5,
+            slOffset: 2,
+            summaryLabel: "Heighten (5th slot, Save DC level 5, Full-round action)",
+          },
+        },
+        attackBonus: [],
+        damageBonus: [],
+        conditionals: [],
+        chatData: {},
+        fullAttack: false,
+      },
+      get rollData() {
+        return this.shared.rollData;
+      },
+      _applyAttackSelection: vi.fn(),
+    };
+
+    // 1. applyConfig applies slOffset idempotently from _baseSl (calling twice still gives sl=5, not 7!)
+    ActionUse.prototype.applyConfig.call(useCtx);
+    ActionUse.prototype.applyConfig.call(useCtx);
+    expect(useCtx.shared.rollData.sl).toBe(5);
+    expect(useCtx.shared.rollData.pf1NextMetamagic.effectiveSlotLevel).toBe(5);
+
+    // 2. checkAttackRequirements passes when effective slot level 5 has 1 slot, and fails closed when level 6 is absent!
+    expect(ActionUse.prototype.checkAttackRequirements.call(useCtx)).toBe(0);
+    useCtx.shared.config.pf1NextMetamagic.effectiveSlotLevel = 6;
+    expect(ActionUse.prototype.checkAttackRequirements.call(useCtx)).toBe(4);
+    expect(warnSpy).toHaveBeenCalled();
+
+    // 3. prepareChargeCost scales Spell Points off effectiveSlotLevel (5 -> cost 9) while keeping Save DC sl=3!
+    useCtx.shared.rollData.sl = 3;
+    useCtx.item.system.usesSpellPoints = true;
+    useCtx.shared.config.pf1NextMetamagic.effectiveSlotLevel = 5;
+    await ActionUse.prototype.prepareChargeCost.call(useCtx);
+    expect(getChargeCost).toHaveBeenCalledWith({ rollData: expect.objectContaining({ sl: 5 }) });
+    expect(useCtx.shared.rollData.chargeCost).toBe(9);
+    expect(useCtx.shared.rollData.sl).toBe(3);
+
+    // 4. addFootnotes appends Metamagic summary line cleanly
+    useCtx.actor = { getContextNotesParsed: vi.fn(async () => []) };
+    useCtx.shared.attacks = [];
+    useCtx.shared.templateData = {};
+    useCtx.shared.effectNotes = [];
+    await ActionUse.prototype.addFootnotes.call(useCtx);
+    const notesText = JSON.stringify(useCtx.shared.templateData.footnotes ?? []);
+    expect(notesText).toContain("Heighten (5th slot, Save DC level 5, Full-round action)");
+  });
+
+  it("executes Action#rollDamage with native Empower, Maximize, combined Empower+Maximize, and skips crit bonus dice", async () => {
+    const makeAction = () => ({
+      hasDamage: true,
+      isHealing: true,
+      item: { type: "spell", subType: "spell", system: { isBroken: false } },
+      damage: {
+        parts: [{ formula: "6d6", types: ["fire"] }],
+        critParts: [{ formula: "1d6", types: ["fire"] }],
+        nonCritParts: [],
+      },
+      damageSources: [],
+    });
+
+    const baseRollData = (keys: string[]) => ({
+      item: { held: "1h" },
+      action: { held: "1h", ability: { damage: "", critMult: 2 } },
+      pf1NextMetamagic: { appliedMetamagicKeys: keys },
+    });
+
+    // 1. Empower Spell -> floor((6d6) * 1.5)
+    recordedDamageRolls.length = 0;
+    const empRolls = await Action.prototype.rollDamage.call(makeAction(), {
+      data: baseRollData(["empower spell"]),
+    });
+    expect(empRolls).toHaveLength(1);
+    expect(recordedDamageRolls[0]?.formula).toBe("floor((6d6) * 1.5)");
+    expect(empRolls[0]?.total).toBe(30);
+
+    // 2. Maximize Spell -> evaluate({ maximize: true })
+    recordedDamageRolls.length = 0;
+    const maxRolls = await Action.prototype.rollDamage.call(makeAction(), {
+      data: baseRollData(["maximize spell"]),
+    });
+    expect(maxRolls).toHaveLength(1);
+    expect(recordedDamageRolls[0]?.formula).toBe("6d6");
+    expect(recordedDamageRolls[0]?.evaluateOpts).toEqual({ maximize: true });
+    expect(maxRolls[0]?.total).toBe(36);
+
+    // 3. Empower + Maximize (PF1e CRB p. 130) -> maximized base + floor((6d6) * 0.5)
+    recordedDamageRolls.length = 0;
+    const bothRolls = await Action.prototype.rollDamage.call(makeAction(), {
+      data: baseRollData(["empower spell", "maximize spell"]),
+    });
+    expect(bothRolls).toHaveLength(1);
+    expect(recordedDamageRolls[0]?.evaluateOpts).toEqual({ maximize: true });
+    expect(recordedDamageRolls[1]?.formula).toBe("36[Maximize] + floor((6d6) * 0.5)[Empower]");
+    expect(bothRolls[0]?.total).toBe(46);
+
+    // 4. Critical bonus roll (`critical: true`) does NOT maximize or empower critical extra dice
+    recordedDamageRolls.length = 0;
+    const critRolls = await Action.prototype.rollDamage.call(makeAction(), {
+      data: baseRollData(["empower spell", "maximize spell"]),
+      critical: true,
+    });
+    expect(critRolls).toHaveLength(2);
+    expect(recordedDamageRolls[0]?.formula).toBe("6d6");
+    expect(recordedDamageRolls[0]?.evaluateOpts).toEqual({});
+    expect(recordedDamageRolls[1]?.formula).toBe("1d6");
+    expect(recordedDamageRolls[1]?.evaluateOpts).toEqual({});
+  });
+});

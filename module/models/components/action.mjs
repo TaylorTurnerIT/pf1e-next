@@ -2141,7 +2141,28 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
         attack: aIndex,
       };
       try {
-        roll = await new DamageRoll(formula, rollData, damageOpts).evaluate();
+        const mmMeta = rollData.pf1NextMetamagic ?? options.shared?.config?.pf1NextMetamagic;
+        const mmKeys = !critical && this.item?.type === "spell" && Array.isArray(mmMeta?.appliedMetamagicKeys)
+          ? mmMeta.appliedMetamagicKeys
+          : [];
+        const hasEmpower = mmKeys.includes("empower spell");
+        const hasMaximize = mmKeys.includes("maximize spell");
+        if (hasMaximize && hasEmpower) {
+          // PF1e CRB p. 130: Empowered + Maximized = maximized base result + half normally rolled result
+          const maxRoll = await new DamageRoll(formula, rollData, damageOpts).evaluate({ maximize: true });
+          const combinedFormula = `${maxRoll.total}[Maximize] + floor((${formula}) * 0.5)[Empower]`;
+          roll = await new DamageRoll(combinedFormula, rollData, damageOpts).evaluate();
+        }
+        else if (hasMaximize) {
+          roll = await new DamageRoll(formula, rollData, damageOpts).evaluate({ maximize: true });
+        }
+        else if (hasEmpower) {
+          // PF1e CRB p. 122 & FAQ 2013: Empower increases all variable numeric effects by 50%
+          roll = await new DamageRoll(`floor((${formula}) * 1.5)`, rollData, damageOpts).evaluate();
+        }
+        else {
+          roll = await new DamageRoll(formula, rollData, damageOpts).evaluate();
+        }
         // Add to result
         rolls.push(roll);
       }

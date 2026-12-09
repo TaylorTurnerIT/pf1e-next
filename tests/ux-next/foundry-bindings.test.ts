@@ -2144,7 +2144,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(tagCtx?.tacticalTags).toContain("Auto-Target: Dread Lich");
   });
 
-  it("passes PF1 v14 seconds duration objects ({ duration: { value, expiry: null } }) to setCondition and labels unparseable durations honestly", async () => {
+  it("passes PF1 v14 seconds duration objects ({ duration: { value, units: 'seconds', expiry: null } }) to setCondition and labels unparseable durations honestly", async () => {
     const infoSpy = vi.fn();
     const setCondition = vi.fn(async () => ({ shaken: true }));
     const targetActor = { id: "act-cond-r12", name: "Goblin", isOwner: true, setCondition };
@@ -2161,7 +2161,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
       runtime as never,
     );
-    expect(setCondition).toHaveBeenCalledWith("shaken", { duration: { value: 12, expiry: null } });
+    expect(setCondition).toHaveBeenCalledWith("shaken", { duration: { value: 12, units: "seconds", expiry: null } });
     expect(infoSpy).toHaveBeenCalledWith("Applied shaken (2 rounds) to Goblin.");
 
     setCondition.mockClear();
@@ -2463,14 +2463,340 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(infoSpy).toHaveBeenCalledWith("Applied shaken (track duration: 2 rounds) to Goblin A, Goblin B.");
   });
 
-  it("checks ActorPF#setConditions immunity before clearing condition track siblings", () => {
-    const actorSource = fs.readFileSync(path.join(ROOT, "module/documents/actor.mjs"), "utf8");
-    const methodStart = actorSource.indexOf("async setConditions(");
-    const methodBody = actorSource.slice(methodStart, methodStart + 1800);
-    const immunityCheckIdx = methodBody.indexOf("immunities.has(conditionId)");
-    const trackLoopIdx = methodBody.indexOf("pf1.registry.conditions.trackedConditions()");
-    expect(immunityCheckIdx).toBeGreaterThan(-1);
-    expect(trackLoopIdx).toBeGreaterThan(-1);
-    expect(immunityCheckIdx).toBeLessThan(trackLoopIdx);
+  it("preserves exact per-attack d20 rolls via structured recordedAttacks when target AC changes before replay", () => {
+    // Roll initially against AC 12: Attack 0 rolls d20=8 (+6=14 hit!) + damage die=5; Attack 1 rolls d20=14 (+1=15 hit!) + damage die=6.
+    const initial = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      fullAttack: true,
+      attacks: [
+        { label: "1st", iterativePenalty: 0 },
+        { label: "2nd", iterativePenalty: -5 },
+      ],
+      damageInstances: [{ formula: "1d8", damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-g", name: "Goblin", ac: 12, touchAc: 10, flatFootedAc: 12 },
+      rng: createSequenceRng([8, 5, 14, 6]),
+    });
+    expect(initial.attacks[0]?.naturalRoll).toBe(8);
+    expect(initial.attacks[0]?.hitStatus).toBe("hit");
+    expect(initial.attacks[1]?.naturalRoll).toBe(14);
+    expect(initial.recordedAttacks).toHaveLength(2);
+    expect(initial.recordedAttacks?.[0]?.d20).toBe(8);
+    expect(initial.recordedAttacks?.[1]?.d20).toBe(14);
+
+    // Replay after target AC rises to 17: Attack 0 flips to miss (no damage rolled),
+    // and Attack 1 MUST keep d20=14 rather than consuming Attack 0's damage die (5)!
+    const replayed = resolveAction({
+      actionName: "Longsword",
+      attackerName: "Valeros",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      fullAttack: true,
+      attacks: [
+        { label: "1st", iterativePenalty: 0 },
+        { label: "2nd", iterativePenalty: -5 },
+      ],
+      damageInstances: [{ formula: "1d8", damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-g", name: "Goblin", ac: 17, touchAc: 10, flatFootedAc: 12 },
+      recordedAttacks: initial.recordedAttacks,
+    });
+    expect(replayed.attacks[0]?.naturalRoll).toBe(8);
+    expect(replayed.attacks[0]?.hitStatus).toBe("miss");
+    expect(replayed.attacks[1]?.naturalRoll).toBe(14);
+    expect(replayed.attacks[1]?.totalAttack).toBe(15);
+  });
+
+  it("reads live globalThis.canvas lazily after registerPF1NextRuntime is called during init when canvas is undefined", async () => {
+    const g = globalThis as Record<string, unknown>;
+    const saved = {
+      Hooks: g.Hooks,
+      game: g.game,
+      canvas: g.canvas,
+      ui: g.ui,
+      CONFIG: g.CONFIG,
+      foundry: g.foundry,
+      Actor: g.Actor,
+      ChatMessage: g.ChatMessage,
+    };
+    const hooks: Record<string, (...args: unknown[]) => void> = {};
+    const applyDamage = vi.fn(async () => true);
+    const infoSpy = vi.fn();
+
+    try {
+      g.Hooks = {
+        on: (name: string, cb: (...args: unknown[]) => void) => {
+          hooks[name] = cb;
+          return 1;
+        },
+      };
+      g.game = { user: { id: "u-1", isGM: true, targets: new Set() }, messages: [] };
+      g.canvas = undefined;
+      g.ui = { notifications: { info: infoSpy, warn: vi.fn(), error: vi.fn() } };
+      g.CONFIG = { TextEditor: { enrichers: [] } };
+      g.foundry = {};
+      g.Actor = undefined;
+      g.ChatMessage = undefined;
+
+      // Register during init while globalThis.canvas is still undefined
+      registerPF1NextRuntime();
+      expect(typeof hooks.renderChatMessageHTML).toBe("function");
+
+      // Simulate Foundry ready populating globalThis.canvas AFTER init registration
+      g.canvas = {
+        tokens: {
+          controlled: [{ id: "tok-ctrl-r14", name: "Seelah", actor: { id: "act-s", name: "Seelah", isOwner: true, applyDamage } }],
+          placeables: [],
+        },
+      };
+
+      const clickListeners: Array<(ev: unknown) => void> = [];
+      const btn = {
+        dataset: { action: "applyDamageNext", value: "9", ratio: "1" },
+        disabled: false,
+        classList: { add: vi.fn(), contains: () => false },
+        closest: () => btn,
+      };
+      const htmlEl = {
+        addEventListener: (ev: string, fn: (e: unknown) => void) => {
+          if (ev === "click") clickListeners.push(fn);
+        },
+        querySelector: () => null,
+        querySelectorAll: () => [],
+      };
+      hooks.renderChatMessageHTML!({ id: "msg-lazy-r14", flags: {} }, htmlEl);
+      clickListeners[0]!({ target: btn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+      await new Promise((r) => setTimeout(r, 10));
+
+      expect(applyDamage).toHaveBeenCalledTimes(1);
+      expect(applyDamage).toHaveBeenCalledWith(9);
+    } finally {
+      for (const [k, v] of Object.entries(saved)) {
+        if (v === undefined) delete g[k];
+        else g[k] = v;
+      }
+    }
+  });
+
+  it("deletes a delayed GM companion snapshot when deleteChatMessage fires while ChatMessage.create is still in flight", async () => {
+    clearGmSnapshotCache();
+    let resolveCreate!: (val: unknown) => void;
+    const deletedCompanions: string[] = [];
+    const storedMessages: Array<Record<string, unknown>> = [];
+    const hooks: Record<string, (...args: unknown[]) => void> = {};
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: { on: (name, cb) => { hooks[name] = cb; return 1; } },
+      game: {
+        user: { id: "gm-1", isGM: true },
+        users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
+        messages: storedMessages,
+      },
+      ChatMessage: {
+        create: vi.fn(() => new Promise((res) => { resolveCreate = res; })),
+        getWhisperRecipients: () => [{ id: "gm-1" }],
+      },
+    };
+
+    registerPF1NextRuntime(gmRuntime);
+    const gmRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "GM Knight",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-t1", name: "Guard", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+
+    // Kick off delayed companion creation
+    cacheGmAttackSnapshot("msg-race-r14", gmRes, [], gmRuntime);
+    await new Promise((r) => setTimeout(r, 5));
+
+    // Parent attack card is deleted BEFORE ChatMessage.create resolves
+    hooks.deleteChatMessage!({ id: "msg-race-r14", flags: { "pf1-next": { type: "strike-attack" } } });
+
+    // Now the delayed companion create finishes -> it MUST be deleted immediately so zero orphans survive!
+    const createdComp = {
+      id: "snap-delayed-r14",
+      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-race-r14" } },
+      delete: vi.fn(async () => {
+        deletedCompanions.push("snap-delayed-r14");
+        const idx = storedMessages.indexOf(createdComp);
+        if (idx >= 0) storedMessages.splice(idx, 1);
+      }),
+    };
+    storedMessages.push(createdComp);
+    resolveCreate(createdComp);
+    await new Promise((r) => setTimeout(r, 15));
+
+    expect(deletedCompanions).toEqual(["snap-delayed-r14"]);
+  });
+
+  it("blocks Apply clicks on cards flagged with ammoCommitFailed: true", async () => {
+    const warnSpy = vi.fn();
+    const applyDamage = vi.fn(async () => true);
+    const hooks: Record<string, (...args: unknown[]) => void> = {};
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: { on: (name, cb) => { hooks[name] = cb; return 1; } },
+      game: {
+        user: {
+          id: "u-1",
+          isGM: true,
+          targets: new Set([{ actor: { id: "a", name: "Goblin", isOwner: true, applyDamage } }]),
+        },
+      } as unknown as FoundryRuntimeAdapter["game"],
+      ui: { notifications: { info: vi.fn(), warn: warnSpy } },
+    };
+    registerPF1NextRuntime(runtime);
+
+    const clickListeners: Array<(ev: unknown) => void> = [];
+    const btn = {
+      dataset: { action: "applyDamageNext", value: "8", ratio: "1" },
+      disabled: false,
+      closest: () => btn,
+    };
+    const htmlEl = {
+      addEventListener: (ev: string, fn: (e: unknown) => void) => {
+        if (ev === "click") clickListeners.push(fn);
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+    hooks.renderChatMessageHTML!(
+      { id: "msg-inert-r14", flags: { "pf1-next": { type: "strike-attack", ammoCommitFailed: true } } },
+      htmlEl,
+    );
+    clickListeners[0]!({ target: btn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(applyDamage).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("ammunition debit failed"));
+  });
+
+  it("skips create-hook replay for live GM-authored rolls and marks late non-authoritative GM view replays", async () => {
+    clearGmSnapshotCache();
+    const created: Array<Record<string, unknown>> = [];
+    const renderSpy = vi.fn(async (_tpl: string, data: Record<string, unknown>) => JSON.stringify(data));
+    const goblinToken = {
+      id: "tok-g-late",
+      name: "Goblin",
+      document: { id: "tok-g-late", uuid: "Scene.s1.Token.tok-g-late" },
+      actor: {
+        id: "act-g-late",
+        name: "Goblin",
+        system: { attributes: { ac: { normal: { total: 14 }, touch: { total: 12 }, flatFooted: { total: 12 } } }, traits: {} },
+        items: [],
+      },
+    };
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: {
+        user: { id: "gm-self", isGM: true },
+        users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-self", isGM: true }] },
+        messages: created,
+      },
+      ChatMessage: {
+        create: vi.fn(async (data: Record<string, unknown>) => {
+          const rec = { id: `snap-${created.length + 1}`, ...data };
+          created.push(rec);
+          return rec;
+        }),
+        getWhisperRecipients: () => [{ id: "gm-self" }],
+      },
+      fromUuidSync: (u) => (u === "Scene.s1.Token.tok-g-late" ? goblinToken : null),
+      foundry: { applications: { handlebars: { renderTemplate: renderSpy } } },
+    };
+
+    // 1. Live GM-authored card is skipped by create-hook (no race with cacheGmAttackSnapshot)
+    const skipped = await captureGmAttackSnapshotOnCreate(
+      {
+        id: "msg-gm-own",
+        author: { id: "gm-self" },
+        flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true, gmReplay: { actionInput: { actionName: "Sword", attackerName: "GM", attackKind: "melee", baseAttackBonus: 5, damageInstances: [{ fixedAmount: 5, damageType: "slashing", category: "weapon-base" }] }, hadTarget: true }, targetTokenUuid: "Scene.s1.Token.tok-g-late" } },
+      },
+      gmRuntime,
+    );
+    expect(skipped).toBe(false);
+    expect(created).toHaveLength(0);
+
+    // 2. Late non-authoritative render replay (no attack-time snapshot) discloses "Defenses captured at GM view time"
+    let renderedHtml = "";
+    await hydrateAttackCardForViewer(
+      {
+        id: "msg-late-replay",
+        flags: {
+          "pf1-next": {
+            type: "strike-attack",
+            gmPrivacyMode: true,
+            targetTokenUuid: "Scene.s1.Token.tok-g-late",
+            gmReplay: {
+              actionInput: { actionName: "Sword", attackerName: "Player", attackKind: "melee", baseAttackBonus: 6, damageInstances: [{ fixedAmount: 7, damageType: "slashing", category: "weapon-base" }] },
+              recordedAttacks: [{ d20: 12, concealmentRolls: [], damageDice: [], manyshotSecondaryDamageDice: [] }],
+              hadTarget: true,
+            },
+          },
+        },
+      },
+      {
+        querySelector: () => ({ set outerHTML(v: string) { renderedHtml = v; } }),
+        querySelectorAll: () => [],
+      },
+      gmRuntime,
+    );
+    const parsed = JSON.parse(renderedHtml) as { tacticalTags?: string[] };
+    expect(parsed.tacticalTags).toContain("Defenses captured at GM view time");
+  });
+
+  it("writes native BuffModel { value, units } duration on fallback condition buffs and preserves unparseable caveat", async () => {
+    const infoSpy = vi.fn();
+    const createEmbeddedDocuments = vi.fn(async () => [{ id: "buff-1" }]);
+    const fallbackActor = { id: "act-fb-r14", name: "Guard", isOwner: true, createEmbeddedDocuments };
+    const runtime = {
+      CONFIG: { time: { roundTime: 6 } },
+      game: { user: { isGM: true, targets: new Set([{ actor: fallbackActor }]) } },
+      ui: { notifications: { info: infoSpy, warn: vi.fn(), error: vi.fn() } },
+    };
+
+    await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
+      runtime as never,
+    );
+    expect(createEmbeddedDocuments).toHaveBeenCalledWith("Item", [
+      expect.objectContaining({
+        type: "buff",
+        system: expect.objectContaining({ duration: { value: "2", units: "round" } }),
+      }),
+    ]);
+    expect(infoSpy).toHaveBeenCalledWith("Applied shaken (2 rounds) to 1 target(s).");
+
+    createEmbeddedDocuments.mockClear();
+    infoSpy.mockClear();
+    await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "1d4 rounds" },
+      runtime as never,
+    );
+    expect(infoSpy).toHaveBeenCalledWith("Applied shaken (track duration: 1d4 rounds) to 1 target(s).");
+  });
+
+  it("preserves limited-pool DR poolMax in extractActorDefenses", () => {
+    const defs = extractActorDefenses({
+      pf1eNext: {
+        stage4: {
+          derived: {
+            defenses: {
+              dr: [{ value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 100 }],
+            },
+          },
+        },
+      },
+      system: { traits: {} },
+    });
+    expect(defs.dr).toEqual([
+      expect.objectContaining({ value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 100 }),
+    ]);
   });
 });

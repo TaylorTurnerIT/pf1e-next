@@ -406,6 +406,8 @@ export interface ClusteredHitDamageInput {
   readonly enhancementBonus?: number;
   readonly isActualAdamantine?: boolean;
   readonly isMagical?: boolean;
+  /** Optional per-hit RNG so replay dice remain isolated per attack in Clustered Shots. */
+  readonly rng?: CombatRng;
 }
 
 export interface ClusteredDamagePipelineInput {
@@ -1196,7 +1198,7 @@ export function resolveClusteredDamagePipeline(
       damageLedgerTarget: input.damageLedgerTarget ?? "damage",
       rollContext: input.rollContext,
       primaryDamageType: input.primaryDamageType,
-      rng,
+      rng: hit.rng ?? rng,
       hitPrefix: hit.hitLabel ?? `Hit ${i + 1}`,
     });
     shadowedModifiers.push(...hitShadowed);

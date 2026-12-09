@@ -1566,25 +1566,51 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       const deadZoneEnemy = candidates.find((cand) => cand.spatial.inDeadZone) ?? null;
       const nearestEnemy = candidates[0] ?? null;
 
-      // Check if a visible NEUTRAL token is within melee reach so we give an accurate, non-misleading hint!
+      // Check if a visible Neutral, Friendly, or defeated/unconscious token is within melee reach
+      // so the user ALWAYS knows WHY an adjacent token (like a Friendly test dummy!) was skipped!
       let adjacentNeutral = null;
+      let adjacentFriendly = null;
+      let adjacentIncapacitated = null;
       if (!deadZoneEnemy) {
+        const attackerDisp = attackerTacticalPre.disposition;
         for (const t of placeables) {
-          if (!isTokenVisiblyTargetable(t, attackerToken, isViewerGM)) continue;
-          if (classifyTokenDisposition(t.document ?? t) !== "neutral") continue;
+          if (!t || t.id === attackerToken?.id) continue;
+          const tDoc = t.document ?? t;
+          if (tDoc.hidden || t.visible === false || !tokensShareSceneLevel(attackerToken, t)) continue;
+          const tDisp = classifyTokenDisposition(tDoc);
+          if (tDisp === "secret") continue;
           const nTact = adaptFoundryTokenToTactical(t, gridSizePx);
           const nSpatial = evaluateTokenSpatialRelation(attackerToken, t, attackerTacticalPre, nTact, {
             isMelee: true,
             effectiveReachFt,
             gridDistanceFt,
           });
-          if (nSpatial.inReach) {
+          if (!nSpatial.inReach) continue;
+
+          if (!isTokenVisiblyTargetable(t, attackerToken, isViewerGM)) {
+            const isHostileSide = attackerDisp === "hostile" ? tDisp === "friendly" : tDisp === "hostile";
+            if (isHostileSide && !adjacentIncapacitated) {
+              adjacentIncapacitated = {
+                name: getViewerSafeTokenName(t, isViewerGM, "a creature"),
+                publicName: getViewerSafeTokenName(t, false, "a creature", { publicAudience: true }),
+                distFt: nSpatial.distanceFt,
+              };
+            }
+            continue;
+          }
+          if (tDisp === "neutral" && !adjacentNeutral) {
             adjacentNeutral = {
               name: getViewerSafeTokenName(t, isViewerGM, "a neutral creature"),
               publicName: getViewerSafeTokenName(t, false, "a neutral creature", { publicAudience: true }),
               distFt: nSpatial.distanceFt,
             };
-            break;
+          }
+          else if (tDisp === attackerDisp && !adjacentFriendly) {
+            adjacentFriendly = {
+              name: getViewerSafeTokenName(t, isViewerGM, "a friendly token"),
+              publicName: getViewerSafeTokenName(t, false, "a friendly token", { publicAudience: true }),
+              distFt: nSpatial.distanceFt,
+            };
           }
         }
       }
@@ -1602,6 +1628,19 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         if (adjacentNeutral) {
           const nName = usePublic ? adjacentNeutral.publicName : adjacentNeutral.name;
           return `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${nName} is within reach (${adjacentNeutral.distFt} ft.) but marked Neutral. Press T to target it or use Override.`;
+        }
+        if (adjacentFriendly && nearestEnemy) {
+          const fName = usePublic ? adjacentFriendly.publicName : adjacentFriendly.name;
+          const hName = usePublic ? nearestEnemy.publicName : nearestEnemy.name;
+          return `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentFriendly.distFt} ft.) but marked Friendly, and nearest hostile is ${hName} (${nearestEnemy.distFt} ft. away). Press T to target it or set its token Disposition to Hostile.`;
+        }
+        if (adjacentFriendly) {
+          const fName = usePublic ? adjacentFriendly.publicName : adjacentFriendly.name;
+          return `No hostile enemy within ${effectiveReachFt} ft. melee reach — ${fName} is adjacent (${adjacentFriendly.distFt} ft.) but marked Friendly. Press T to target it, or set its token Disposition to Hostile for auto-targeting.`;
+        }
+        if (adjacentIncapacitated) {
+          const iName = usePublic ? adjacentIncapacitated.publicName : adjacentIncapacitated.name;
+          return `No active enemy within ${effectiveReachFt} ft. melee reach — ${iName} is adjacent (${adjacentIncapacitated.distFt} ft.) but unconscious or defeated. Press T to target it or use Override.`;
         }
         if (nearestEnemy) {
           const hName = usePublic ? nearestEnemy.publicName : nearestEnemy.name;
@@ -1625,7 +1664,7 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
         targetIsEvil: null,
         multiTargetNote: null,
         publicMultiTargetNote: null,
-        distanceFt: nearestEnemy?.distFt ?? adjacentNeutral?.distFt ?? null,
+        distanceFt: nearestEnemy?.distFt ?? adjacentNeutral?.distFt ?? adjacentFriendly?.distFt ?? adjacentIncapacitated?.distFt ?? null,
         effectiveReachFt,
         rangeIncrementFt,
         inRange: false,
@@ -2011,9 +2050,9 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
   }
   if (charge) {
     situationalAttackDelta += 2;
-    modifierTags.push("Charge +2 (−2 AC manual)");
+    modifierTags.push("Charge +2 (−2 AC, 1 rd)");
     if (mode === "full" && (strike?.attacks?.length ?? 0) > 1) {
-      advisoryWarnings.push("Charge normally allows one attack unless you have Pounce. −2 AC is not auto-applied.");
+      advisoryWarnings.push("Charge normally allows one attack unless you have Pounce. −2 AC applies for 1 round when rolled.");
     }
   }
   if (targetProne) {
@@ -3028,6 +3067,7 @@ export async function executeStrikeAttackRoll({
             gmReplay: {
               actionInput: publicActionInput,
               targetOverrides,
+              recordedAttacks: resolution.recordedAttacks ?? [],
               recordedDice: recordedValues,
               hadTarget: Boolean(targetProfile),
             },
@@ -3075,12 +3115,22 @@ export async function executeStrikeAttackRoll({
           ChatMessage: typeof ChatMessage === "undefined" ? undefined : ChatMessage,
         });
       }
+      let cardDeleted = false;
       if (chatMessage && typeof chatMessage.delete === "function") {
         try {
           await chatMessage.delete();
+          cardDeleted = true;
         }
         catch (delErr) {
           console.error("pf1-next | Could not delete orphaned attack card after ammo failure:", delErr);
+        }
+      }
+      if (!cardDeleted && chatMessage && typeof chatMessage.update === "function") {
+        try {
+          await chatMessage.update({ "flags.pf1-next.ammoCommitFailed": true });
+        }
+        catch {
+          // Best-effort inert marker when deletion fails
         }
       }
       const warning = `${strike.label}: could not debit ammunition (${ammoErr?.message ?? "write failed"}). Attack cancelled.`;
@@ -3100,6 +3150,49 @@ export async function executeStrikeAttackRoll({
   }
   if (ammoPlan.warning && (!expectsChat || chatMessage)) {
     ui?.notifications?.warn?.(ammoPlan.warning);
+  }
+
+  // PF1e CRB p. 198: Auto-apply the 1-round Charge (−2 AC until start of next turn) buff on the attacker!
+  if (isMelee && formState.charge && actor && (!expectsChat || chatMessage)) {
+    try {
+      const existingChargeBuff = Array.from(actor.items ?? []).find(
+        (i) => i.type === "buff" && (i.flags?.["pf1-next"]?.autoChargePenalty === true || i.system?.tag === "pf1-next-charge-ac-penalty"),
+      );
+      if (existingChargeBuff && typeof existingChargeBuff.update === "function") {
+        await existingChargeBuff.update({
+          "system.active": true,
+          "system.duration": { value: "1", units: "round", end: "turnStart" },
+        });
+      }
+      else if (typeof actor.createEmbeddedDocuments === "function") {
+        await actor.createEmbeddedDocuments("Item", [{
+          name: "Charge (−2 AC)",
+          type: "buff",
+          img: "icons/svg/sword.svg",
+          system: {
+            subType: "temp",
+            active: true,
+            tag: "pf1-next-charge-ac-penalty",
+            duration: { value: "1", units: "round", end: "turnStart" },
+            changes: {
+              chgacpen: {
+                _id: "chgacpen",
+                formula: "-2",
+                target: "ac",
+                type: "untyped",
+              },
+            },
+          },
+          flags: {
+            "pf1-next": { autoChargePenalty: true },
+          },
+        }]);
+      }
+    }
+    catch (chargeErr) {
+      console.error("pf1-next | Could not auto-apply Charge −2 AC buff:", chargeErr);
+      ui?.notifications?.warn?.("Charge rolled, but could not auto-apply the −2 AC buff.");
+    }
   }
 
   // Honest audience-safe toast feedback (respects Blind GM Roll mode AND token displayName privacy!)

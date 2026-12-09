@@ -1127,9 +1127,13 @@ export class SpellModel extends ActionItemModel {
       const { spontaneous: isSpontaneous } = profile.system;
       const { level } = this;
       const requestedSlotLevel = options?.slotLevel;
-      const targetLevel = isSpontaneous && Number.isInteger(requestedSlotLevel) && profile.system.levels?.[requestedSlotLevel]
-        ? requestedSlotLevel
-        : level;
+      let targetLevel = level;
+      if (isSpontaneous && Number.isInteger(requestedSlotLevel)) {
+        if (!profile.system.levels?.[requestedSlotLevel]) {
+          throw new Error(`Spellcasting profile lacks level ${requestedSlotLevel} spell slots.`);
+        }
+        targetLevel = requestedSlotLevel;
+      }
 
       let oldValue;
       if (isSpontaneous) oldValue = profile.system.levels[targetLevel].value;
