@@ -1578,6 +1578,8 @@ export class ActorPF extends foundry.documents.Actor {
         ...(secondaryDamageTypes.length > 0 ? { secondaryDamageTypes } : {}),
         traits: traitsList,
         enhancementBonus: Number(inst?.enhancementBonus ?? 0),
+        ...(typeof inst?.isActualAdamantine === "boolean" ? { isActualAdamantine: inst.isActualAdamantine } : {}),
+        ...(typeof inst?.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? { hitGroup: inst.hitGroup } : {}),
         ...(typeof inst?.isPhysical === "boolean" ? { isPhysical: inst.isPhysical } : {}),
         ...(typeof inst?.isPrecision === "boolean" ? { isPrecision: inst.isPrecision } : {}),
       };

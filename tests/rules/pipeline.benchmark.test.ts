@@ -308,7 +308,7 @@ describe("Level-15 Fully Buffed Actor Benchmark (120 items + 40 buffs)", () => {
       pipeline.evaluateRollContext(warmed, "melee-attack", ["attack:flanking", "target:alignment:evil"]);
     }
 
-    const runs = 40;
+    const runs = 100;
     const prepTimes: number[] = [];
     const stage5Times: number[] = [];
     let lastPrepared = pipeline.prepare(input);

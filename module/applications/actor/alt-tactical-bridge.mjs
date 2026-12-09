@@ -326,7 +326,7 @@ export function findActorCompatibleAmmo(actor, weaponItem) {
     return extra === rawAmmoType || String(i.name ?? "").toLowerCase().includes(rawAmmoType);
   });
 
-  // Honor explicit default stack abundance strictly; otherwise check whether all or the first selected stack is abundant
+  // Honor explicit default stack abundance strictly; otherwise check whether any compatible stack is abundant
   const hasAbundant = explicitStack
     ? Boolean(explicitStack.system?.abundant)
     : stacks.some((s) => Boolean(s.system?.abundant));
@@ -407,12 +407,16 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
       const part = actionParts[i];
       if (!part?.formula) continue;
       const types = normalizeDamageTypeList(part.types ?? part.type);
+      let partCategory = "energy";
+      if (types[0] === "precision") partCategory = "precision";
+      else if (["fire", "cold", "electricity", "acid", "sonic"].includes(types[0])) partCategory = "elemental";
+      else if (["bludgeoning", "piercing", "slashing", "physical"].includes(types[0])) partCategory = "weapon-bonus";
       extraDamageParts.push({
         formula: resolveWeaponDamageFormula(part.formula, actorSize, rollData),
         damageType: types[0] ?? "untyped",
         secondaryDamageTypes: types.slice(1),
         label: part.label ?? types[0] ?? "Bonus Damage",
-        category: ["fire", "cold", "electricity", "acid", "sonic"].includes(types[0]) ? "elemental" : "energy",
+        category: partCategory,
         multiplyOnCrit: false,
       });
     }
@@ -447,9 +451,9 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   // AND live PF1 quiver/inventory stacks without falsely blocking capacity weapons that lack `system.ammo.quantity`.
   const actionAmmoType = String(firstAction?.ammo?.type ?? sys.ammo?.type ?? "").trim();
   const parsedAmmoCost = Number(firstAction?.ammo?.cost ?? 1);
-  const perShot = Number.isFinite(parsedAmmoCost) && parsedAmmoCost >= 1 ? Math.floor(parsedAmmoCost) : 1;
+  const perShot = Number.isFinite(parsedAmmoCost) && parsedAmmoCost >= 0 ? Math.floor(parsedAmmoCost) : 1;
   let ammo = null;
-  if (actionAmmoType) {
+  if (actionAmmoType && perShot > 0) {
     if (hasTrackedMagazine(item)) {
       ammo = {
         name: actionAmmoType,
@@ -1253,10 +1257,10 @@ function evaluateTokenSpatialRelation(attackerToken, targetToken, attackerTactic
 
   const deadZoneMaxFt = hasDeadZone ? Math.max(0, minReachFt - gridDistanceFt) : 0;
 
-  const reach5 = Math.round((effectiveReachFt / gridDistanceFt) * 5);
-  const dead5 = hasDeadZone ? Math.round((deadZoneMaxFt / gridDistanceFt) * 5) : 0;
   const attackerBounds = getTokenFootprint(attackerTactical);
   const targetBounds = getTokenFootprint(targetTactical);
+  const useCanonical5Ft2D = gridDistanceFt === 5 && elevDiffFt === 0;
+  const vertSq = elevDiffFt / gridDistanceFt;
 
   let anyWithinMax = false;
   let anyLegal = false;
@@ -1270,13 +1274,25 @@ function evaluateTokenSpatialRelation(attackerToken, targetToken, attackerTactic
         withinMax = elevDiffFt <= effectiveReachFt;
         insideDeadZone = hasDeadZone && elevDiffFt <= deadZoneMaxFt;
       }
-      else {
-        withinMax = isSquareWithinReachFt(attackerBounds, { x: sx, y: sy }, reach5)
-          && (elevDiffFt === 0 || distanceFt <= effectiveReachFt);
+      else if (useCanonical5Ft2D) {
+        withinMax = isSquareWithinReachFt(attackerBounds, { x: sx, y: sy }, effectiveReachFt);
         insideDeadZone = hasDeadZone
-          && dead5 > 0
-          && isSquareWithinReachFt(attackerBounds, { x: sx, y: sy }, dead5)
-          && elevDiffFt <= deadZoneMaxFt;
+          && deadZoneMaxFt > 0
+          && isSquareWithinReachFt(attackerBounds, { x: sx, y: sy }, deadZoneMaxFt);
+      }
+      else {
+        let dx = 0;
+        if (sx < attackerBounds.minX) dx = attackerBounds.minX - sx;
+        else if (sx >= attackerBounds.maxX) dx = sx - (attackerBounds.maxX - 1);
+        let dy = 0;
+        if (sy < attackerBounds.minY) dy = attackerBounds.minY - sy;
+        else if (sy >= attackerBounds.maxY) dy = sy - (attackerBounds.maxY - 1);
+        const horizSq = Math.max(dx, dy) + Math.floor(Math.min(dx, dy) / 2);
+        const sqDist3DFt = elevDiffFt > 0
+          ? Math.round((Math.max(horizSq, vertSq) + Math.floor(Math.min(horizSq, vertSq) / 2)) * gridDistanceFt)
+          : Math.round(horizSq * gridDistanceFt);
+        withinMax = sqDist3DFt <= effectiveReachFt;
+        insideDeadZone = hasDeadZone && deadZoneMaxFt > 0 && sqDist3DFt <= deadZoneMaxFt;
       }
       if (withinMax) {
         anyWithinMax = true;
@@ -1585,7 +1601,8 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
       rangeMessage = `${targetName} is adjacent (${distanceFt} ft.) — inside your reach weapon's dead zone (threatens ${spatial.minReachFt}–${effectiveReachFt} ft.).`;
     }
     else if (spatial.inReach) {
-      rangeMessage = `${targetName} is ${distanceFt} ft. away — within your ${effectiveReachFt} ft. melee reach.`;
+      const diagNote = distanceFt > effectiveReachFt ? " (10-ft diagonal reach, CRB p. 193)" : "";
+      rangeMessage = `${targetName} is ${distanceFt} ft. away — within your ${effectiveReachFt} ft. melee reach${diagNote}.`;
     }
     else {
       inRange = false;
@@ -1625,27 +1642,46 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     rangeMessage = `Auto-targeted closest enemy: ${rangeMessage}`;
   }
 
-  // Filter allies: exclude self, target, neutral bystanders, SECRET (-2) tokens, and GM-hidden/invisible tokens for players!
-  const allyTacticals = placeables
-    .filter((t) => {
-      if (t.id === attackerToken.id || t.id === targetToken.id) return false;
-      if (!isViewerGM && (t.document?.hidden || t.visible === false)) return false;
-      const d = classifyTokenDisposition(t.document ?? t);
-      if (d === "neutral" || d === "secret") return false;
-      return true;
-    })
-    .map((t) => adaptFoundryTokenToTactical(t, gridSizePx))
-    .filter((t) => t && t.disposition !== "neutral" && t.disposition === attackerTactical.disposition);
+  // Filter allies: exclude self, target, neutral bystanders, SECRET (-2) tokens, different v14 scene levels,
+  // out-of-vertical-reach elevations, and GM-hidden/invisible tokens for players!
+  const targetElevFt = Number((targetToken.document ?? targetToken)?.elevation ?? 0);
+  const allyEntries = (isMelee && spatial.inReach)
+    ? placeables
+        .filter((t) => {
+          if (t.id === attackerToken.id || t.id === targetToken.id) return false;
+          if (!isViewerGM && (t.document?.hidden || t.visible === false)) return false;
+          if (!tokensShareSceneLevel(targetToken, t)) return false;
+          const d = classifyTokenDisposition(t.document ?? t);
+          if (d === "neutral" || d === "secret") return false;
+          return true;
+        })
+        .map((t) => ({
+          token: t,
+          tactical: adaptFoundryTokenToTactical(t, gridSizePx),
+          safeName: getViewerSafeTokenName(t, isViewerGM, "an ally"),
+        }))
+        .filter(({ token, tactical }) => {
+          if (!tactical || tactical.disposition === "neutral" || tactical.disposition !== attackerTactical.disposition) {
+            return false;
+          }
+          const allyElevFt = Number((token.document ?? token)?.elevation ?? 0);
+          const allyReachFt = Number(tactical.naturalReachFt ?? 5) || 5;
+          return Math.abs(allyElevFt - targetElevFt) <= allyReachFt;
+        })
+    : [];
+  const allyTacticals = allyEntries.map((e) => e.tactical);
 
-  const flankRes = evaluateFlanking(attackerTactical, targetTactical, allyTacticals, {
-    attackKind: isMelee ? "melee" : "ranged",
-    gridSizePx,
-  });
+  const flankRes = (isMelee && !spatial.inReach)
+    ? { isFlanking: false, flankingBonus: 0, flankingAllyIds: [], ineligibilityReason: "attacker-out-of-reach" }
+    : evaluateFlanking(attackerTactical, targetTactical, allyTacticals, {
+        attackKind: isMelee ? "melee" : "ranged",
+        gridSizePx,
+      });
 
   // Manual flanking grants +4 ONLY if Outflank was actually verified with an Outflank ally; otherwise +2
   const flankingBonus = flankRes.isFlanking ? flankRes.flankingBonus : 2;
-  const allyNameById = new Map(allyTacticals.map((a) => [a.id, a.name]));
-  const flankingAllies = (flankRes.flankingAllyIds ?? []).map((id) => allyNameById.get(id) ?? id);
+  const allyNameById = new Map(allyEntries.map((e) => [e.tactical.id, e.safeName]));
+  const flankingAllies = (flankRes.flankingAllyIds ?? []).map((id) => allyNameById.get(id) ?? "an ally");
   const autoFlankingReason = humanizeFlankingReason(flankRes, {
     isMelee,
     hasTarget: true,
@@ -2025,7 +2061,10 @@ function planStrikeAmmunition(actor, strike, slots) {
 
   const firstAction = getFirstItemAction(weaponItem);
   const rawCost = Number(firstAction?.ammo?.cost ?? strike.ammo?.perShot ?? 1);
-  const perShot = Number.isFinite(rawCost) && rawCost >= 1 ? Math.floor(rawCost) : 1;
+  const perShot = Number.isFinite(rawCost) && rawCost >= 0 ? Math.floor(rawCost) : 1;
+  if (perShot === 0) {
+    return { fittedSlots: slots, blocked: false, warning: null, commit: null };
+  }
   const requestedAmmo = slots.reduce((sum, s) => sum + (s.isManyshot ? 2 * perShot : perShot), 0);
 
   if (hasTrackedMagazine(weaponItem)) {
@@ -2275,6 +2314,17 @@ export async function executeStrikeAttackRoll({
   const clusteredShots = !isMelee && !isManeuver && mode === "full" && slots.length > 1
     && Boolean(strike.clusteredShots || actorHasFeatOrFeature(actor, /clustered\s+shots/i));
 
+  const weaponItemDoc = strike.sourceItemId
+    ? (actor?.items?.get?.(strike.sourceItemId)
+      ?? Array.from(actor?.items ?? []).find((i) => String(i.id) === String(strike.sourceItemId))
+      ?? null)
+    : null;
+  const rawMaterial = typeof weaponItemDoc?.system?.material?.normal === "object"
+    ? weaponItemDoc.system.material.normal?.value
+    : weaponItemDoc?.system?.material?.normal;
+  const isActualAdamantine = String(rawMaterial ?? "").toLowerCase() === "adamantine";
+  const weaponEnhancement = Number(weaponItemDoc?.system?.enh ?? 0) || 0;
+
   const publicActionInput = {
     actionName: `${strike.label}${mode === "full" && slots.length > 1 ? " (Full Attack)" : ""}`,
     attackerName: String(actor?.name ?? "Attacker"),
@@ -2290,6 +2340,8 @@ export async function executeStrikeAttackRoll({
     critConfirmBonus: strike.critConfirmBonus ?? 0,
     damageInstances,
     traits: strike.drBypassTraits ?? [],
+    ...(weaponEnhancement > 0 ? { enhancementBonus: weaponEnhancement } : {}),
+    ...(isActualAdamantine ? { isActualAdamantine: true } : {}),
     attackModifiers,
     ...(clusteredShots ? { toggles: { clusteredShots: true } } : {}),
   };
@@ -2303,25 +2355,47 @@ export async function executeStrikeAttackRoll({
   });
   const rolls = await buildExactFoundryRolls(recorded);
 
+  const persistedIsGM = gmPrivacyMode ? false : Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+  const viewerIsGM = Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
+  const persistedTargetName = targetProfile
+    ? getViewerSafeTokenName(tactical?.targetToken, false, "Target")
+    : null;
+  const viewerTargetName = targetProfile
+    ? getViewerSafeTokenName(tactical?.targetToken, viewerIsGM, "Target")
+    : null;
+
   const tacticalBanner = tactical && !tactical.inRange && tactical.rangeMessage
     ? { severity: "warning", message: tactical.rangeMessage }
     : null;
-  const tacticalTags = [...preview.modifierTags];
+  const persistedTacticalBanner = tacticalBanner
+    && targetProfile
+    && persistedTargetName
+    && persistedTargetName !== targetProfile.name
+    ? {
+        ...tacticalBanner,
+        message: tacticalBanner.message.replaceAll(targetProfile.name, persistedTargetName),
+      }
+    : tacticalBanner;
+
+  const gmTacticalTags = [...preview.modifierTags];
+  const persistedTacticalTags = [...preview.modifierTags];
   if (tactical?.autoTargeted && targetProfile) {
-    tacticalTags.unshift(`Auto-Target: ${targetProfile.name}`);
+    gmTacticalTags.unshift(`Auto-Target: ${targetProfile.name}`);
+    persistedTacticalTags.unshift(`Auto-Target: ${persistedTargetName}`);
   }
   if (tactical && !tactical.inRange && tactical.distanceFt !== null) {
-    tacticalTags.unshift(`Out of Reach (${tactical.distanceFt} ft.)`);
+    gmTacticalTags.unshift(`Out of Reach (${tactical.distanceFt} ft.)`);
+    persistedTacticalTags.unshift(`Out of Reach (${tactical.distanceFt} ft.)`);
   }
   if (preview.suppressTargetedHit) {
-    tacticalTags.push("Untargeted (Out of Range)");
+    gmTacticalTags.push("Untargeted (Out of Range)");
+    persistedTacticalTags.push("Untargeted (Out of Range)");
   }
   else if (formState.manualRangeOverride) {
-    tacticalTags.push("Manual Range Override");
+    gmTacticalTags.push("Manual Range Override");
+    persistedTacticalTags.push("Manual Range Override");
   }
 
-  const persistedIsGM = gmPrivacyMode ? false : Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
-  const viewerIsGM = Boolean(isGM ?? (typeof game !== "undefined" && game.user?.isGM));
   const targetHasPlayerOwner = Boolean(targetProfile && tactical?.targetToken?.actor?.hasPlayerOwner);
   const viewerOwnsTarget = Boolean(targetProfile && tactical?.targetToken?.actor?.isOwner === true);
 
@@ -2329,38 +2403,69 @@ export async function executeStrikeAttackRoll({
     isGM: persistedIsGM,
     targetOwnedByViewer: targetHasPlayerOwner,
     targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
-    tacticalBanner,
-    tacticalTags,
+    targetNameOverride: persistedTargetName,
+    tacticalBanner: persistedTacticalBanner,
+    tacticalTags: persistedTacticalTags,
   });
   const cardContext = buildAttackChatCardContext(resolution, {
     isGM: viewerIsGM,
     targetOwnedByViewer: viewerOwnsTarget,
     targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
-    tacticalBanner,
-    tacticalTags,
+    targetNameOverride: viewerTargetName,
+    tacticalBanner: viewerIsGM ? tacticalBanner : persistedTacticalBanner,
+    tacticalTags: viewerIsGM ? gmTacticalTags : persistedTacticalTags,
   });
 
-  // Collect attacker's raw rolled damage instances per attack (primary + Manyshot secondary + Clustered Shots!) — ZERO target defense leaks
-  const primarySecondaryTypes = (strike.damageParts?.[0]?.damageTypes ?? []).slice(1);
-  const mapAuditLineToInstance = (line) => ({
-    label: line.label,
-    damageType: line.damageType,
-    ...(line.category === "weapon-base" && primarySecondaryTypes.length > 0 ? { secondaryDamageTypes: primarySecondaryTypes } : {}),
-    ...(line.category === "precision" ? { isPrecision: true } : {}),
-    amount: line.rawAmount,
-    traits: strike.drBypassTraits ?? [],
-  });
+  // Collect attacker's raw rolled damage instances per attack (primary + Manyshot secondary with separate hitGroup + Clustered Shots!)
+  // Project strictly attacker-side fields from full `auditLines` so `category` and `isPrecision` are preserved with ZERO target-defense leaks!
+  const primaryTypes = strike.damageParts?.[0]?.damageTypes ?? [];
+  const primaryBaseType = String(primaryTypes[0] ?? "").toLowerCase();
+  const primarySecondaryTypes = primaryTypes.slice(1);
+
+  const mapAuditLineToInstance = (line, hitGroup = 0) => {
+    const lineDmgType = String(line.damageType ?? "").toLowerCase();
+    const isPrecisionLine = Boolean(line.isPrecision || line.category === "precision" || lineDmgType === "precision");
+    const isNonPhysicalEnergy = ["fire", "cold", "electricity", "acid", "sonic", "force", "bleed"].includes(lineDmgType);
+    const isWeaponPhysicalLine = !isNonPhysicalEnergy && (
+      line.category === "weapon-base"
+      || line.category === "weapon-bonus"
+      || line.category === "vital-strike"
+      || (primaryBaseType.length > 0 && lineDmgType === primaryBaseType)
+    );
+    let secondaryDamageTypes = [];
+    if (isPrecisionLine && !isNonPhysicalEnergy) {
+      secondaryDamageTypes = primaryTypes.filter((t) => String(t).toLowerCase() !== lineDmgType);
+    }
+    else if (isWeaponPhysicalLine && primarySecondaryTypes.length > 0) {
+      secondaryDamageTypes = [...primarySecondaryTypes];
+    }
+    return {
+      label: line.label,
+      damageType: line.damageType,
+      ...(secondaryDamageTypes.length > 0 ? { secondaryDamageTypes } : {}),
+      ...(isPrecisionLine ? { isPrecision: true } : {}),
+      amount: line.rawAmount,
+      traits: strike.drBypassTraits ?? [],
+      ...(weaponEnhancement > 0 ? { enhancementBonus: weaponEnhancement } : {}),
+      ...(isActualAdamantine ? { isActualAdamantine: true } : {}),
+      ...(hitGroup > 0 ? { hitGroup } : {}),
+    };
+  };
   const rawDamageInstancesByAttack = {};
   for (const atk of resolution.attacks) {
-    const primaryParts = atk.damage?.playerView?.auditLines ?? [];
-    const secondaryParts = atk.manyshotSecondaryDamage?.playerView?.auditLines ?? [];
+    const primaryParts = (atk.damage?.auditLines ?? atk.damage?.playerView?.auditLines ?? [])
+      .map((line) => mapAuditLineToInstance(line, 0));
+    // Non-clustered Manyshot applies DR/ER separately to each arrow (CRB p. 130) via distinct `hitGroup: 1`!
+    const secondaryParts = (atk.manyshotSecondaryDamage?.auditLines ?? atk.manyshotSecondaryDamage?.playerView?.auditLines ?? [])
+      .map((line) => mapAuditLineToInstance(line, 1));
     const combined = [...primaryParts, ...secondaryParts];
     if (combined.length > 0) {
-      rawDamageInstancesByAttack[String(atk.index)] = combined.map(mapAuditLineToInstance);
+      rawDamageInstancesByAttack[String(atk.index)] = combined;
     }
   }
-  if (resolution.clusteredShotsApplied && resolution.clusteredDamage?.playerView?.auditLines?.length) {
-    rawDamageInstancesByAttack.clustered = resolution.clusteredDamage.playerView.auditLines.map(mapAuditLineToInstance);
+  if (resolution.clusteredShotsApplied && (resolution.clusteredDamage?.auditLines?.length || resolution.clusteredDamage?.playerView?.auditLines?.length)) {
+    const clusteredParts = resolution.clusteredDamage.auditLines ?? resolution.clusteredDamage.playerView.auditLines;
+    rawDamageInstancesByAttack.clustered = clusteredParts.map((line) => mapAuditLineToInstance(line, 0));
   }
 
   const { mode: messageMode, isBlind } = resolveFoundryMessageMode();
@@ -2375,7 +2480,10 @@ export async function executeStrikeAttackRoll({
 
     // CRITICAL PRIVACY INVARIANT: When `gmPrivacyMode` is enabled, NEVER store unredacted `resolution`
     // (which contains targetDefenseValue, margin, DR/ER/DI/DV) in public ChatMessage flags!
-    // Instead store public attacker-side `gmReplay` inputs so GM clients deterministically freeze a GM-only snapshot.
+    // Also redact hidden-displayName target names from public flags even when gmPrivacyMode is false!
+    const publicSafeResolution = targetProfile && persistedTargetName !== resolution.targetName
+      ? { ...resolution, targetName: persistedTargetName }
+      : resolution;
     const pf1NextFlags = {
       type: "strike-attack",
       gmPrivacyMode: Boolean(gmPrivacyMode),
@@ -2385,8 +2493,8 @@ export async function executeStrikeAttackRoll({
       outOfReach: Boolean(tactical && !tactical.inRange),
       flankingActive: preview.flankingActive,
       flankingOverride: preview.flankingIsOverride,
-      tacticalBanner,
-      tacticalTags: gmPrivacyMode ? [...(persistedCardContext.tacticalTags ?? [])] : tacticalTags,
+      tacticalBanner: persistedTacticalBanner,
+      tacticalTags: [...(persistedCardContext.tacticalTags ?? [])],
       rawDamageInstancesByAttack,
       ...(gmPrivacyMode
         ? {
@@ -2397,7 +2505,7 @@ export async function executeStrikeAttackRoll({
               hadTarget: Boolean(targetProfile),
             },
           }
-        : { resolution }),
+        : { resolution: publicSafeResolution }),
     };
 
     const msgData = {
@@ -2408,9 +2516,13 @@ export async function executeStrikeAttackRoll({
     };
     applyFoundryMessageMode(msgData, messageMode);
     chatMessage = await ChatMessage.create(msgData);
-    // For GM-authored rolls under privacy mode, freeze the exact attack-time snapshot immediately at creation!
+    // For GM-authored rolls under privacy mode, freeze AND persist the exact attack-time snapshot immediately at creation!
     if (viewerIsGM && gmPrivacyMode && chatMessage?.id) {
-      cacheGmAttackSnapshot(String(chatMessage.id), resolution, tacticalTags);
+      cacheGmAttackSnapshot(String(chatMessage.id), resolution, gmTacticalTags, {
+        systemId: "pf1-next",
+        game: typeof game === "undefined" ? undefined : game,
+        ChatMessage,
+      });
     }
   }
 
@@ -2422,7 +2534,7 @@ export async function executeStrikeAttackRoll({
     ui?.notifications?.warn?.(ammoPlan.warning);
   }
 
-  // Honest audience-safe toast feedback (respects Blind GM Roll mode!)
+  // Honest audience-safe toast feedback (respects Blind GM Roll mode AND token displayName privacy!)
   if (typeof ui !== "undefined" && ui.notifications) {
     if (isBlindForViewer) {
       ui.notifications.info(`${strike.label}: Blind GM Roll sent to GM.`);
@@ -2432,7 +2544,7 @@ export async function executeStrikeAttackRoll({
     }
     else {
       const summaryText = targetProfile
-        ? `${resolution.hitCount}/${resolution.attacks.length} hit vs ${targetProfile.name}`
+        ? `${resolution.hitCount}/${resolution.attacks.length} hit vs ${viewerTargetName}`
         : `Rolled ${resolution.attacks.map((a) => a.totalAttack).join(" / ")}`;
       ui.notifications.info(`${strike.label}: ${summaryText}`);
     }

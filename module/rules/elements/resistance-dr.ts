@@ -6,7 +6,7 @@
  * + enhancement bypass +1/+3/+4/+5), and RE-019 (Hardness applying to untyped damage).
  */
 
-import { normalizeDamageTrait } from "../../engine/resistance-dr";
+import { ENERGY_DAMAGE_TYPES, normalizeDamageTrait } from "../../engine/resistance-dr";
 import {
   SpecificityTier,
   type ResistanceDRRule,
@@ -253,8 +253,11 @@ export interface IncomingDamageInstance {
   readonly secondaryDamageTypes?: readonly string[];
   readonly traits?: readonly string[];
   readonly enhancementBonus?: number;
+  readonly isActualAdamantine?: boolean;
   readonly isPhysical?: boolean;
   readonly isPrecision?: boolean;
+  /** Distinct hit group for per-hit DR/ER/Hardness pooling (e.g. non-clustered Manyshot arrow 0 vs arrow 1). Defaults to 0. */
+  readonly hitGroup?: number;
 }
 
 export interface ResolvedDamageInstanceBreakdown {
@@ -274,7 +277,7 @@ export interface ResolvedIncomingDamage {
 }
 
 /**
- * Expand PF1e enhancement bonus DR penetration (CRB p. 562):
+ * Expand PF1e enhancement bonus DR penetration (CRB p. 562) using canonical `normalizeDamageTrait`:
  * +1: magic; +3: coldIron, alchemicalSilver; +4: adamantine; +5: good, evil, lawful, chaotic.
  */
 export function expandEffectiveAttackTraits(
@@ -283,16 +286,21 @@ export function expandEffectiveAttackTraits(
   enhancementBonus = 0,
 ): Set<string> {
   const traits = new Set<string>();
-  for (const t of baseTraits) traits.add(t.toLowerCase());
-  if (damageType) traits.add(damageType.toLowerCase());
+  for (const t of baseTraits) {
+    const norm = normalizeDamageTrait(t);
+    if (norm) traits.add(norm);
+  }
+  if (damageType) {
+    const norm = normalizeDamageTrait(damageType);
+    if (norm) traits.add(norm);
+  }
 
   if (enhancementBonus >= 1) {
     traits.add("magic");
   }
   if (enhancementBonus >= 3) {
-    traits.add("coldiron");
-    traits.add("alchemicalsilver");
-    traits.add("silver");
+    traits.add("coldIron");
+    traits.add("alchemicalSilver");
   }
   if (enhancementBonus >= 4) {
     traits.add("adamantine");
@@ -310,22 +318,23 @@ function isDRBypassed(dr: ResolvedDREntry, attackTraits: ReadonlySet<string>): b
   if (dr.bypassLogic === "none" || dr.bypassTraits.length === 0) return false;
   if (dr.bypassLogic === "and") {
     for (let i = 0; i < dr.bypassTraits.length; i += 1) {
-      if (!attackTraits.has(dr.bypassTraits[i]!.toLowerCase())) return false;
+      if (!attackTraits.has(normalizeDamageTrait(dr.bypassTraits[i]!))) return false;
     }
     return true;
   }
   // "or"
   for (let i = 0; i < dr.bypassTraits.length; i += 1) {
-    if (attackTraits.has(dr.bypassTraits[i]!.toLowerCase())) return true;
+    if (attackTraits.has(normalizeDamageTrait(dr.bypassTraits[i]!))) return true;
   }
   return false;
 }
 
 /**
  * Pure PF1e RAW damage mitigation resolver (domain-layer seam fixing RE-001, RE-002, RE-008, RE-019).
- * Pools DR, Energy Resistance (per energy type), and Hardness ONCE across all instances belonging to
- * a single attack or Clustered Shots volley (CRB p. 562), while honoring secondary physical types
- * (e.g. Morningstar bludgeoning/piercing) and precision immunity.
+ * Pools DR, Energy Resistance (per energy type), and Hardness ONCE per `hitGroup` (default 0 for one
+ * attack or Clustered Shots volley; separate groups for non-clustered Manyshot arrows per CRB p. 130),
+ * while honoring secondary physical types (e.g. Morningstar B/P), canonical material trait normalization
+ * (`silver` <-> `alchemicalSilver`, `cold-iron` <-> `coldIron`), precision DR pooling, and precision immunity.
  */
 export function resolveIncomingDamage(
   defenses: EvaluatedDefenses,
@@ -342,12 +351,37 @@ export function resolveIncomingDamage(
     normalizedEnergyRes.set(key, Math.max(normalizedEnergyRes.get(key) ?? 0, val));
   }
 
-  let drAbsorbedSoFar = 0;
-  const erAbsorbedByType = new Map<string, number>();
-  let hardnessAbsorbedSoFar = 0;
+  // Collect primary physical traits per hitGroup so precision dice inherit weapon physical types/traits (CRB p. 562)
+  const groupPhysicalTraits = new Map<number, Set<string>>();
+  for (let i = 0; i < incoming.length; i += 1) {
+    const inst = incoming[i]!;
+    const group = typeof inst.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? inst.hitGroup : 0;
+    const dmgType = normalizeDamageTrait(inst.damageType);
+    const secTypes = Array.isArray(inst.secondaryDamageTypes)
+      ? inst.secondaryDamageTypes.map(normalizeDamageTrait).filter(Boolean)
+      : [];
+    if (PHYSICAL_DAMAGE_TYPES.has(dmgType) || secTypes.some((t) => PHYSICAL_DAMAGE_TYPES.has(t))) {
+      let set = groupPhysicalTraits.get(group);
+      if (!set) {
+        set = new Set<string>();
+        groupPhysicalTraits.set(group, set);
+      }
+      if (PHYSICAL_DAMAGE_TYPES.has(dmgType)) set.add(dmgType);
+      for (const s of secTypes) set.add(s);
+      for (const t of inst.traits ?? []) {
+        const norm = normalizeDamageTrait(t);
+        if (norm) set.add(norm);
+      }
+    }
+  }
+
+  const drAbsorbedByGroup = new Map<number, number>();
+  const erAbsorbedByGroupAndType = new Map<string, number>();
+  const hardnessAbsorbedByGroup = new Map<number, number>();
 
   for (let i = 0; i < incoming.length; i += 1) {
     const inst = incoming[i]!;
+    const group = typeof inst.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? inst.hitGroup : 0;
     const rawAmount = Math.max(0, Math.floor(inst.amount));
     const dmgType = normalizeDamageTrait(inst.damageType);
     const secondaryTypes = Array.isArray(inst.secondaryDamageTypes)
@@ -369,7 +403,8 @@ export function resolveIncomingDamage(
     }
 
     // 1. Immunity (including precision immunity for Sneak Attack / precision dice)
-    const isPrecisionImmune = Boolean(defenses.immunePrecision && (inst.isPrecision || dmgType === "precision"));
+    const isPrecisionPart = Boolean(inst.isPrecision || dmgType === "precision");
+    const isPrecisionImmune = Boolean(defenses.immunePrecision && isPrecisionPart);
     if (isPrecisionImmune || normalizedImmunities.has(dmgType)) {
       breakdowns.push({
         rawAmount,
@@ -393,13 +428,20 @@ export function resolveIncomingDamage(
       current += vulnerabilityBonus;
     }
 
-    const combinedBaseTraits = [...(inst.traits ?? []), ...secondaryTypes];
+    const inheritedPhysicalTraits = isPrecisionPart && groupPhysicalTraits.has(group)
+      ? Array.from(groupPhysicalTraits.get(group)!)
+      : [];
+    const combinedBaseTraits = [...(inst.traits ?? []), ...secondaryTypes, ...inheritedPhysicalTraits];
     const attackTraits = expandEffectiveAttackTraits(combinedBaseTraits, dmgType, inst.enhancementBonus ?? 0);
+    const isEnergy = ENERGY_DAMAGE_TYPES.has(dmgType);
+    const isPrecisionPhysical = isPrecisionPart && !isEnergy && dmgType !== "force" && dmgType !== "bleed";
     const isPhysical =
       inst.isPhysical
-      ?? (PHYSICAL_DAMAGE_TYPES.has(dmgType) || secondaryTypes.some((t) => PHYSICAL_DAMAGE_TYPES.has(t)));
+      ?? (PHYSICAL_DAMAGE_TYPES.has(dmgType)
+        || secondaryTypes.some((t) => PHYSICAL_DAMAGE_TYPES.has(t))
+        || isPrecisionPhysical);
 
-    // 3. DR (only physical damage; non-stacking highest DR applied ONCE across the pooled attack/volley)
+    // 3. DR (physical + weapon precision damage; non-stacking highest DR applied ONCE per hitGroup)
     let drAbsorbed = 0;
     if (isPhysical && defenses.dr.length > 0) {
       let bestDR = 0;
@@ -409,33 +451,40 @@ export function resolveIncomingDamage(
           bestDR = entry.value;
         }
       }
-      const remainingDR = Math.max(0, bestDR - drAbsorbedSoFar);
+      const drUsed = drAbsorbedByGroup.get(group) ?? 0;
+      const remainingDR = Math.max(0, bestDR - drUsed);
       drAbsorbed = Math.min(current, remainingDR);
-      drAbsorbedSoFar += drAbsorbed;
+      drAbsorbedByGroup.set(group, drUsed + drAbsorbed);
       current -= drAbsorbed;
     }
 
-    // 4. Energy Resistance (non-physical energy damage; applied ONCE per energy type per attack)
+    // 4. Energy Resistance (non-physical energy damage; applied ONCE per energy type per hitGroup)
     let energyResistAbsorbed = 0;
     if (!isPhysical) {
       const resist = normalizedEnergyRes.get(dmgType) ?? 0;
       if (resist > 0) {
-        const usedER = erAbsorbedByType.get(dmgType) ?? 0;
+        const erKey = `${group}:${dmgType}`;
+        const usedER = erAbsorbedByGroupAndType.get(erKey) ?? 0;
         const remainingER = Math.max(0, resist - usedER);
         energyResistAbsorbed = Math.min(current, remainingER);
-        erAbsorbedByType.set(dmgType, usedER + energyResistAbsorbed);
+        erAbsorbedByGroupAndType.set(erKey, usedER + energyResistAbsorbed);
         current -= energyResistAbsorbed;
       }
     }
 
-    // 5. Hardness (applies ONCE across the attack including untyped per RE-019; Adamantine bypasses hardness < 20)
+    // 5. Hardness (applies ONCE per hitGroup including untyped per RE-019; ONLY actual Adamantine bypasses hardness < 20)
     let hardnessAbsorbed = 0;
     if (defenses.hardness > 0 && current > 0) {
-      const adamantineBypass = attackTraits.has("adamantine") && defenses.hardness < 20;
+      const hasActualAdamantine =
+        inst.isActualAdamantine === true
+        || (inst.isActualAdamantine !== false
+          && (inst.traits ?? []).some((t) => normalizeDamageTrait(t) === "adamantine"));
+      const adamantineBypass = hasActualAdamantine && defenses.hardness < 20;
       if (!adamantineBypass) {
-        const remainingHardness = Math.max(0, defenses.hardness - hardnessAbsorbedSoFar);
+        const usedHardness = hardnessAbsorbedByGroup.get(group) ?? 0;
+        const remainingHardness = Math.max(0, defenses.hardness - usedHardness);
         hardnessAbsorbed = Math.min(current, remainingHardness);
-        hardnessAbsorbedSoFar += hardnessAbsorbed;
+        hardnessAbsorbedByGroup.set(group, usedHardness + hardnessAbsorbed);
         current -= hardnessAbsorbed;
       }
     }

@@ -14,6 +14,7 @@ import {
 } from "../../module/ux-next/foundry-bindings";
 import { buildAttackChatCardContext, createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
 import { buildTargetCombatProfileFromToken } from "../../module/combat-next/target-defense-adapter";
+import { resolveDamage as resolveEngineDamageDefenses } from "../../module/engine/resistance-dr";
 import { resolveIncomingDamage } from "../../module/rules/elements/resistance-dr";
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -992,7 +993,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(pcCardCtx.attacks[0]?.canApply).toBe(true);
   });
 
-  it("enforces Round-5 defense integrity: player PC Apply under privacy resolves DR, pooled DR/ER/Hardness & precision/multi-type, durable appliedButtons, orphan snapshot cleanup, and Cover Spider tag", async () => {
+  it("pools DR, ER, Hardness, canonical material traits, precision DR, and Manyshot hitGroups with exact engine-to-Apply parity", () => {
     const mkDr = (value: number, bypassTraits: string[] = []) => ({
       value,
       bypassLogic: (bypassTraits.length > 0 ? "or" : "none") as "none" | "or" | "and",
@@ -1001,7 +1002,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       sourceLabel: "DR",
     });
 
-    // 1. Pooled DR, ER, Hardness, secondaryDamageTypes, and immunePrecision in resolveIncomingDamage
+    // Clustered Shots ½: DR 10/— pools ONCE across [6, 7, 5] -> 8 (not 0)
     const clusteredHalf = resolveIncomingDamage(
       { dr: [mkDr(10)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
       [
@@ -1012,15 +1013,27 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     expect(clusteredHalf.totalDamage).toBe(8);
 
-    const rogueVsDr = resolveIncomingDamage(
+    // Precision damage when base weapon damage < DR: 3 slashing + 9 precision vs DR 5/— -> 7 (CRB p. 562)
+    const rogueLowBase = resolveIncomingDamage(
       { dr: [mkDr(5)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [
+        { amount: 3, damageType: "slashing" },
+        { amount: 9, damageType: "precision", isPrecision: true },
+      ],
+    );
+    expect(rogueLowBase.totalDamage).toBe(7);
+
+    // Precision inherits weapon physical damage type for DR bypass (8 slashing + 9 precision vs DR 5/slashing -> 17)
+    const rogueBypass = resolveIncomingDamage(
+      { dr: [mkDr(5, ["slashing"])], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
       [
         { amount: 8, damageType: "slashing" },
         { amount: 9, damageType: "precision", isPrecision: true },
       ],
     );
-    expect(rogueVsDr.totalDamage).toBe(12);
+    expect(rogueBypass.totalDamage).toBe(17);
 
+    // Precision immunity (Ooze) strips precision before DR: 8 slashing + 9 precision vs DR 5/— -> 3
     const rogueVsOoze = resolveIncomingDamage(
       { dr: [mkDr(5)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0, immunePrecision: true },
       [
@@ -1030,21 +1043,89 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     expect(rogueVsOoze.totalDamage).toBe(3);
 
+    // Morningstar B/P secondaryDamageTypes bypasses DR 5/piercing
     const morningstarVsDrPiercing = resolveIncomingDamage(
       { dr: [mkDr(5, ["piercing"])], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
       [{ amount: 10, damageType: "bludgeoning", secondaryDamageTypes: ["piercing"] }],
     );
     expect(morningstarVsDrPiercing.totalDamage).toBe(10);
 
-    const pooledFireEr = resolveIncomingDamage(
+    // Canonical material trait normalization: "alchemicalSilver" matches live PF1 DR "silver"; "coldIron" matches "cold-iron"
+    const silverBypass = resolveIncomingDamage(
+      { dr: [mkDr(10, ["silver"])], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [{ amount: 12, damageType: "slashing", traits: ["alchemicalSilver"] }],
+    );
+    expect(silverBypass.totalDamage).toBe(12);
+    const coldIronBypass = resolveIncomingDamage(
+      { dr: [mkDr(10, ["cold-iron"])], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [{ amount: 12, damageType: "piercing", traits: ["coldIron"] }],
+    );
+    expect(coldIronBypass.totalDamage).toBe(12);
+
+    // +4 enhancement bypasses DR/adamantine ONLY, NEVER Hardness < 20 (CRB p. 173); actual Adamantine DOES bypass Hardness < 20
+    const plus4VsHardness = resolveIncomingDamage(
+      { dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 10 },
+      [{ amount: 15, damageType: "slashing", enhancementBonus: 4 }],
+    );
+    expect(plus4VsHardness.totalDamage).toBe(5);
+    const realAdamantineVsHardness = resolveIncomingDamage(
+      { dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 10 },
+      [{ amount: 15, damageType: "slashing", traits: ["adamantine"], isActualAdamantine: true }],
+    );
+    expect(realAdamantineVsHardness.totalDamage).toBe(15);
+
+    // ENGINE-TO-APPLY PARITY 1: Flaming (5 fire) + Flaming Burst (8 fire) vs Resist fire 10 -> BOTH return 3!
+    const engineFire = resolveEngineDamageDefenses(
+      {
+        parts: [
+          { amount: 5, damageType: "fire", label: "Flaming" },
+          { amount: 8, damageType: "fire", label: "Flaming Burst" },
+        ],
+      },
+      { energyResistance: [{ energyType: "fire", value: 10 }] },
+    );
+    const applyFire = resolveIncomingDamage(
       { dr: [], energyResistance: new Map([["fire", 10]]), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
       [
-        { amount: 6, damageType: "fire" },
-        { amount: 7, damageType: "fire" },
+        { amount: 5, damageType: "fire" },
+        { amount: 8, damageType: "fire" },
       ],
     );
-    expect(pooledFireEr.totalDamage).toBe(3);
+    expect(engineFire.finalHpDamage).toBe(3);
+    expect(applyFire.totalDamage).toBe(engineFire.finalHpDamage);
 
+    // ENGINE-TO-APPLY PARITY 2: Non-clustered Manyshot (2 arrows of 8 piercing vs DR 5/—) -> BOTH apply DR per arrow = 6!
+    const manyshotRes = resolveAction({
+      actionName: "Longbow",
+      attackerName: "Harsk",
+      attackKind: "ranged",
+      baseAttackBonus: 8,
+      attacks: [{ label: "Manyshot", iterativePenalty: 0, isManyshot: true }],
+      damageInstances: [{ fixedAmount: 8, damageType: "piercing", category: "weapon-base" }],
+      target: {
+        tokenId: "tok-golem",
+        name: "Golem",
+        ac: 12,
+        touchAc: 10,
+        flatFootedAc: 12,
+        defense: { dr: [{ value: 5, bypassLogic: "none", bypassTraits: [] }] },
+      },
+      rng: createSequenceRng([15]),
+    });
+    const engineManyshotFinal =
+      (manyshotRes.attacks[0]?.damage?.finalHpDamage ?? 0)
+      + (manyshotRes.attacks[0]?.manyshotSecondaryDamage?.finalHpDamage ?? 0);
+    const applyManyshot = resolveIncomingDamage(
+      { dr: [mkDr(5)], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 0 },
+      [
+        { amount: 8, damageType: "piercing", hitGroup: 0 },
+        { amount: 8, damageType: "piercing", hitGroup: 1 },
+      ],
+    );
+    expect(engineManyshotFinal).toBe(6);
+    expect(applyManyshot.totalDamage).toBe(engineManyshotFinal);
+
+    // Pooled Hardness across mixed slashing + fire in a single hitGroup
     const pooledHardness = resolveIncomingDamage(
       { dr: [], energyResistance: new Map(), damageImmunities: new Set(), conditionImmunities: new Set(), vulnerabilities: new Set(), hardness: 10 },
       [
@@ -1053,9 +1134,16 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       ],
     );
     expect(pooledHardness.totalDamage).toBe(8);
+  });
 
-    // 2. Player owning PC clicks full Apply (ratio 1, data-pre-mitigated="false") under gmPrivacyMode: true -> MUST resolve PC DR 5/— (12 raw -> 7 HP, NOT 12!)
-    //    AND persists durable appliedButtons via setFlag, restores across re-render preserving inner icons!
+  it("routes player-owned PC full Apply under gmPrivacyMode through ActorPF DR and restores durable appliedButtons", async () => {
+    const mkDr = (value: number) => ({
+      value,
+      bypassLogic: "none" as const,
+      bypassTraits: [] as string[],
+      poolMax: null,
+      sourceLabel: "DR",
+    });
     const hooksMap = new Map<string, (...args: unknown[]) => unknown>();
     const info = vi.fn();
     const warn = vi.fn();
@@ -1122,25 +1210,13 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       querySelectorAll: () => [pcApplyBtn],
     };
 
-    const companionDeleteSpy = vi.fn(async () => true);
-    const companionMsg = {
-      id: "msg-snap-1",
-      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-parent-del" } },
-      delete: companionDeleteSpy,
-    };
-    const gmMessages = [companionMsg];
-    const runtime: FoundryRuntimeAdapter = {
+    registerPF1NextRuntime({
       systemId: "pf1-next",
       Hooks: { on: (name, fn) => hooksMap.set(name, fn) },
-      game: {
-        user: { isGM: false },
-        users: { activeGM: { isSelf: true } },
-        messages: gmMessages,
-      },
+      game: { user: { isGM: false }, messages: [] },
       canvas: { tokens: { get: (id) => (id === "tok-seelah" ? { id: "tok-seelah", actor: pcActor } : undefined), controlled: [] } },
       ui: { notifications: { warn, info } },
-    };
-    registerPF1NextRuntime(runtime);
+    });
     const renderHook = hooksMap.get("renderChatMessageHTML")!;
     renderHook(privacyMsg, htmlRoot);
 
@@ -1152,10 +1228,10 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(info).toHaveBeenCalledWith(expect.stringContaining("Applied 7 damage (12 raw)"));
     expect(labelSpan.textContent).toBe("Applied ✓");
     expect(setFlagSpy).toHaveBeenCalledWith("pf1-next", "appliedButtons", expect.objectContaining({
-      "applyDamageNext:0:1:": true,
+      "applyDamageNext:0:1::tok-seelah": true,
     }));
 
-    // Re-rendering the message on a fresh DOM restores `Applied ✓` durably from `flags["pf1-next"].appliedButtons`!
+    // Re-rendering on fresh DOM restores `Applied ✓` durably while preserving inner icon span
     const freshSpan = { textContent: "Apply" };
     const freshBtn: any = {
       dataset: { action: "applyDamageNext", targetId: "tok-seelah", value: "12", ratio: "1", attackIndex: "0", preMitigated: "false" },
@@ -1171,25 +1247,206 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     });
     expect(freshBtn.dataset.pf1Applied).toBe("true");
     expect(freshSpan.textContent).toBe("Applied ✓");
+  });
 
-    // 3. cacheGmAttackSnapshot stores immediately & deleteChatMessage removes hidden companion cleanly!
+  it("isolates appliedButtons keys per target and prunes unauthorized pf1-next-apply-target-damage buttons on multi-target spell cards", async () => {
+    const hooksMap = new Map<string, (...args: unknown[]) => unknown>();
+    const confirmMock = vi.fn(async () => false);
+    const mkTarget = (id: string, name: string, isOwner: boolean) => ({
+      id,
+      name,
+      isOwner,
+      system: { attributes: { hp: { value: 20, temp: 0 } } },
+      applyDamage: vi.fn(async (amt: number) => {
+        return amt > 0;
+      }),
+    });
+    const gob1 = mkTarget("gob-1", "Goblin 1", true);
+    const gob2 = mkTarget("gob-2", "Goblin 2", true);
+    const unownedGob = mkTarget("gob-3", "Goblin 3", false);
+
+    const makeSpellBtn = (targetId: string) => {
+      const btn: any = {
+        dataset: { action: "pf1-next-apply-target-damage", targetId, value: "14", ratio: "1" },
+        disabled: false,
+        hidden: false,
+        textContent: "Apply",
+        classList: { add: vi.fn() },
+        setAttribute: vi.fn(),
+        querySelector: () => null,
+        closest: function (sel: string) {
+          return sel.includes("data-action") ? this : null;
+        },
+      };
+      return btn;
+    };
+
+    const btn1 = makeSpellBtn("tok-gob-1");
+    const btn2 = makeSpellBtn("tok-gob-2");
+    const spellMsg: any = {
+      id: "msg-fireball",
+      flags: { "pf1-next": { type: "spell-aoe" } },
+      setFlag: vi.fn(async function (this: any, scope: string, key: string, val: unknown) {
+        this.flags[scope] ??= {};
+        this.flags[scope][key] = val;
+      }),
+    };
+    let clickCb: ((ev: unknown) => void) | null = null;
+    registerPF1NextRuntime({
+      systemId: "pf1-next",
+      Hooks: { on: (name, fn) => hooksMap.set(name, fn) },
+      game: { user: { isGM: true } },
+      canvas: {
+        tokens: {
+          get: (id) =>
+            id === "tok-gob-1" ? { id, actor: gob1 }
+            : id === "tok-gob-2" ? { id, actor: gob2 }
+            : id === "tok-gob-3" ? { id, actor: unownedGob }
+            : undefined,
+          controlled: [],
+        },
+      },
+      ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+      foundry: { applications: { api: { DialogV2: { confirm: confirmMock } } } },
+    });
+    const renderHook = hooksMap.get("renderChatMessageHTML")!;
+    renderHook(spellMsg, {
+      dataset: {},
+      addEventListener: (_t: string, fn: (ev: unknown) => void) => {
+        clickCb = fn;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [btn1, btn2],
+    });
+
+    // Click Apply on Goblin 1 -> ONLY Goblin 1 is marked Applied ✓; Goblin 2 stays clean and does NOT trigger "Apply Again?"
+    clickCb!({ target: btn1, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(btn1.dataset.pf1Applied).toBe("true");
+    expect(btn2.dataset.pf1Applied).toBeUndefined();
+
+    // Re-render restores ONLY Goblin 1
+    const fresh1 = makeSpellBtn("tok-gob-1");
+    const fresh2 = makeSpellBtn("tok-gob-2");
+    renderHook(spellMsg, {
+      dataset: {},
+      addEventListener: (_t: string, fn: (ev: unknown) => void) => {
+        clickCb = fn;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [fresh1, fresh2],
+    });
+    expect(fresh1.dataset.pf1Applied).toBe("true");
+    expect(fresh2.dataset.pf1Applied).toBeUndefined();
+
+    // Clicking Goblin 2 applies directly WITHOUT triggering DialogV2.confirm!
+    clickCb!({ target: fresh2, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 10));
+    expect(confirmMock).not.toHaveBeenCalled();
+    expect(gob2.applyDamage).toHaveBeenCalledTimes(1);
+
+    // Non-GM pruning hides `pf1-next-apply-target-damage` for unowned targets
+    const { pruneUnauthorizedChatButtons } = await import("../../module/ux-next/foundry-bindings");
+    const unownedBtn = makeSpellBtn("tok-gob-3");
+    const pruned = pruneUnauthorizedChatButtons(
+      { querySelectorAll: () => [unownedBtn] },
+      spellMsg,
+      {
+        systemId: "pf1-next",
+        game: { user: { isGM: false } },
+        canvas: { tokens: { get: (id) => (id === "tok-gob-3" ? { id, actor: unownedGob } : undefined), controlled: [] } },
+      },
+    );
+    expect(pruned).toBe(1);
+    expect(unownedBtn.hidden).toBe(true);
+    expect(unownedBtn.disabled).toBe(true);
+  });
+
+  it("persists GM snapshots across reload, invalidates index after delete+create, and handles parent/companion deletion cleanly", async () => {
     clearGmSnapshotCache();
+    const storedMessages: Array<Record<string, any>> = [];
+    const companionDeleteSpy = vi.fn(async () => true);
+    const gmChatCreate = vi.fn(async (data: Record<string, any>) => {
+      const rec = { id: `snap-${storedMessages.length + 1}`, ...data, delete: companionDeleteSpy };
+      storedMessages.push(rec);
+      return rec;
+    });
+
+    const gmHooks = new Map<string, (...args: unknown[]) => unknown>();
     const gmRuntime: FoundryRuntimeAdapter = {
-      ...runtime,
+      systemId: "pf1-next",
+      Hooks: { on: (n, f) => gmHooks.set(n, f) },
       game: {
-        user: { isGM: true },
-        users: { activeGM: { isSelf: true } },
-        messages: gmMessages,
+        user: { isGM: true, id: "gm-1" },
+        users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
+        messages: storedMessages,
+      },
+      ChatMessage: { create: gmChatCreate, getWhisperRecipients: () => [{ id: "gm-1" }] },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_tpl: string, ctx: Record<string, unknown>) => `<article class="pf1-next-card">${String(ctx.targetName)}</article>`),
+          },
+        },
       },
     };
-    const gmHooks = new Map<string, (...args: unknown[]) => unknown>();
-    registerPF1NextRuntime({ ...gmRuntime, Hooks: { on: (n, f) => gmHooks.set(n, f) } });
-    cacheGmAttackSnapshot("msg-parent-del", { actionName: "Slash", attacks: [] } as never, []);
-    const deleteHook = gmHooks.get("deleteChatMessage")!;
-    deleteHook({ id: "msg-parent-del" });
-    expect(companionDeleteSpy).toHaveBeenCalledTimes(1);
+    registerPF1NextRuntime(gmRuntime);
 
-    // 4. gmPrivacyMode tag filter preserves "Auto-Target: Cover Spider" while stripping target cover/concealment leaks!
+    const gmRes = resolveAction({
+      actionName: "Longsword",
+      attackerName: "GM Knight",
+      attackKind: "melee",
+      baseAttackBonus: 6,
+      damageInstances: [{ fixedAmount: 9, damageType: "slashing", category: "weapon-base" }],
+      target: { tokenId: "tok-t1", name: "Guard", ac: 14, touchAc: 10, flatFootedAc: 12 },
+      gmPrivacyMode: true,
+      rng: createSequenceRng([10]),
+    });
+
+    // 1. cacheGmAttackSnapshot with runtime persists whispered companion with `sound: null`!
+    cacheGmAttackSnapshot("msg-gm-1", gmRes, ["Auto-Target: Guard"], gmRuntime);
+    await new Promise((r) => setTimeout(r, 10));
+    expect(gmChatCreate).toHaveBeenCalledTimes(1);
+    expect(storedMessages[0]?.sound).toBeNull();
+    expect(storedMessages[0]?.flags?.["pf1-next"]?.parentMessageId).toBe("msg-gm-1");
+
+    // 2. Simulate full browser reload (`clearGmSnapshotCache`) + deleted target token -> STILL hydrates original hit!
+    clearGmSnapshotCache();
+    const cardEl = { outerHTML: '<article class="pf1-next-card">orig</article>' };
+    const hydratedAfterReload = await hydrateAttackCardForViewer(
+      { id: "msg-gm-1", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true, gmReplay: { hadTarget: true, actionInput: {} } } } },
+      { querySelector: () => cardEl, querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    expect(hydratedAfterReload).toBe(true);
+    expect(cardEl.outerHTML).toContain("Guard");
+
+    // 3. Delete companion message directly -> reverse mapping cleared so re-hydration can re-persist!
+    const deleteHook = gmHooks.get("deleteChatMessage")!;
+    const oldSnap = storedMessages.pop()!;
+    deleteHook(oldSnap);
+
+    // 4. Delete + create with same message count -> index rebuilds cleanly instead of staying stale!
+    const snap2 = {
+      id: "snap-new-2",
+      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-gm-2", resolution: gmRes, tacticalTags: [] } },
+      delete: companionDeleteSpy,
+    };
+    storedMessages.push(snap2);
+    const cardEl2 = { outerHTML: '<article class="pf1-next-card">orig2</article>' };
+    const hydrated2 = await hydrateAttackCardForViewer(
+      { id: "msg-gm-2", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
+      { querySelector: () => cardEl2, querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    expect(hydrated2).toBe(true);
+
+    // 5. Deleting parent message automatically deletes its companion snapshot!
+    deleteHook({ id: "msg-gm-2" });
+    expect(companionDeleteSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("strips Target Partial/Cover/Improved and Concealment tags under gmPrivacyMode while keeping Auto-Target: Cover Spider and Charge", () => {
     const spiderRes = resolveAction({
       actionName: "Longsword",
       attackerName: "Valeros",
@@ -1202,10 +1459,20 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     });
     const spiderCard = buildAttackChatCardContext(spiderRes, {
       isGM: false,
-      tacticalTags: ["Auto-Target: Cover Spider", "Target Cover (+4 AC)", "Concealment 20%", "Charge +2 (−2 AC manual)"],
+      tacticalTags: [
+        "Auto-Target: Cover Spider",
+        "Target Partial (+2 AC)",
+        "Target Cover (+4 AC)",
+        "Target Improved (+8 AC)",
+        "Cover (+4 AC)",
+        "Concealment (20%)",
+        "Concealment 20%",
+        "Charge +2 (−2 AC manual)",
+      ],
     });
-    expect(spiderCard.tacticalTags).toContain("Auto-Target: Cover Spider");
-    expect(spiderCard.tacticalTags).toContain("Charge +2 (−2 AC manual)");
-    expect((spiderCard.tacticalTags ?? []).some((t) => /^Target Cover\b|^Concealment\s+\d+%/.test(t))).toBe(false);
+    expect(spiderCard.tacticalTags).toEqual([
+      "Auto-Target: Cover Spider",
+      "Charge +2 (−2 AC manual)",
+    ]);
   });
 });

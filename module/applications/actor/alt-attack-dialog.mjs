@@ -34,7 +34,7 @@ function sanitizeWindowKey(actor) {
 
 function isRelevantTokenUpdate(changes) {
   if (!changes || typeof changes !== "object") return true;
-  const tacticalKeys = ["x", "y", "elevation", "width", "height", "hidden", "disposition", "light", "detectionModes"];
+  const tacticalKeys = ["x", "y", "elevation", "level", "width", "height", "hidden", "disposition", "light", "detectionModes"];
   for (const key of tacticalKeys) {
     if (key in changes) return true;
   }
@@ -181,6 +181,12 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       }
       this.#scheduleLiveRefresh();
     };
+    const onActiveEffectChange = (effect) => {
+      const parentActorId = effect?.parent?.id;
+      const targetActorId = this.#tactical?.targetToken?.actor?.id;
+      if (parentActorId !== this.actor?.id && parentActorId !== targetActorId) return;
+      this.#scheduleLiveRefresh();
+    };
     this.#hookIds.push(
       ["targetToken", Hooks.on("targetToken", onCanvasRefresh)],
       ["updateToken", Hooks.on("updateToken", onUpdateToken)],
@@ -189,6 +195,9 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       ["deleteToken", Hooks.on("deleteToken", onCanvasRefresh)],
       ["updateActor", Hooks.on("updateActor", onUpdateActor)],
       ["updateCombatant", Hooks.on("updateCombatant", onCanvasRefresh)],
+      ["createActiveEffect", Hooks.on("createActiveEffect", onActiveEffectChange)],
+      ["updateActiveEffect", Hooks.on("updateActiveEffect", onActiveEffectChange)],
+      ["deleteActiveEffect", Hooks.on("deleteActiveEffect", onActiveEffectChange)],
     );
   }
 
@@ -495,10 +504,17 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       }
       else {
         // Commit drafted stance changes ONLY after the attack actually succeeds (Cancel or blocked rolls leave actor flags clean!)
+        // Isolate flag write failure so an already-posted attack roll still closes the dialog cleanly without risking a duplicate roll.
         if (this.#stancesDirty && this.actor?.isOwner !== false && typeof this.actor?.setFlag === "function") {
-          await this.actor.setFlag("pf1-next", ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
-          this.#stancesDirty = false;
-          this.#sheet?.render?.({ parts: ["summary", "combat"] });
+          try {
+            await this.actor.setFlag("pf1-next", ACTIVE_STANCES_FLAG_KEY, Array.from(this.#activeStances));
+            this.#stancesDirty = false;
+            this.#sheet?.render?.({ parts: ["summary", "combat"] });
+          }
+          catch (flagErr) {
+            console.error("pf1-next | AltAttackDialogPF failed to persist stances after roll:", flagErr);
+            ui.notifications?.warn?.("Attack rolled, but could not save active stance changes.");
+          }
         }
         await this.close();
       }

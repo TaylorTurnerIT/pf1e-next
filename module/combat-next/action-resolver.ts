@@ -1576,6 +1576,7 @@ export function buildAttackChatCardContext(
     readonly isGM?: boolean;
     readonly targetOwnedByViewer?: boolean;
     readonly targetTokenUuid?: string | null;
+    readonly targetNameOverride?: string | null;
     readonly tacticalBanner?: { readonly severity: "ok" | "warning" | "info"; readonly message: string } | null;
     readonly tacticalTags?: readonly string[];
   } = {},
@@ -1837,12 +1838,12 @@ export function buildAttackChatCardContext(
     shadowedLines.length > 0;
 
   const rawTacticalTags = options.tacticalTags ?? [];
-  // Strip ONLY exact target-defense tags (`Target Partial/Cover/Improved ...`, `Concealment N%`) for players
+  // Strip ONLY exact target-defense tags (`Target Partial/Cover/Improved ...`, `Cover (...)`, `Concealment ...`) for players
   // without stripping attacker tags (`Charge +2 (−2 AC manual)`) or target names (`Auto-Target: Cover Spider`)!
   const tacticalTags = showDefenseDetails
     ? [...rawTacticalTags]
     : rawTacticalTags.filter(
-        (tag) => !/^(?:Target\s+(?:Partial\s+|Improved\s+)?Cover\b|Cover\s*\(|Concealment(?:\s*\(?\s*\d+%|\s*:|\s+))/i.test(tag),
+        (tag) => !/^(?:Target\s+(?:Partial|Cover|Improved)\b|Cover\s*\(|Concealment(?:\s*\(?\s*\d+%|\s*:|\s+))/i.test(tag),
       );
   const tacticalBanner = options.tacticalBanner ?? null;
 
@@ -1851,7 +1852,7 @@ export function buildAttackChatCardContext(
     attackerName: result.attackerName,
     attackerImg: result.attackerImg,
     hasTarget: result.hasTarget,
-    targetName: result.targetName,
+    targetName: options.targetNameOverride !== undefined ? options.targetNameOverride : result.targetName,
     targetTokenId: result.targetTokenId,
     ...(options.targetTokenUuid !== undefined ? { targetTokenUuid: options.targetTokenUuid } : {}),
     ...(tacticalBanner ? { tacticalBanner } : {}),

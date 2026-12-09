@@ -425,7 +425,7 @@ export function resolveDamage(
 
   const saveOutcome = resolveSaveDamageMultiplier(attack.save, defense.saveFeatures);
 
-  // Track finite energy resistance pools across parts of the same attack.
+  // Track finite & constant energy resistance pools across parts of the same attack.
   const erPoolState = (defense.energyResistance ?? []).map((er, idx) => ({
     spec: er,
     id: er.id ?? `er-${idx}-${normalizeDamageTrait(er.energyType)}`,
@@ -433,6 +433,7 @@ export function resolveDamage(
     remaining: er.poolRemaining ?? null,
     absorbed: 0,
   }));
+  const erConstantUsedByType = new Map<string, number>();
 
   const poolUpdates: PoolUpdate[] = [];
   let totalRawDamage = 0;
@@ -540,7 +541,7 @@ export function resolveDamage(
           }
         }
       }
-      // Constant Energy Resistance: non-stacking max across sources.
+      // Constant Energy Resistance: non-stacking max across sources, applied ONCE per energy type per attack.
       let maxConstResist = 0;
       let constLabel = "";
       for (const pool of matchingPools) {
@@ -549,9 +550,12 @@ export function resolveDamage(
           constLabel = pool.spec.sourceLabel ?? `Resist ${normType} ${pool.spec.value}`;
         }
       }
-      if (maxConstResist > 0 && current > 0) {
-        const resistApplied = Math.min(current, maxConstResist);
+      const prevConstUsed = erConstantUsedByType.get(normType) ?? 0;
+      const remainingConstResist = Math.max(0, maxConstResist - prevConstUsed);
+      if (remainingConstResist > 0 && current > 0) {
+        const resistApplied = Math.min(current, remainingConstResist);
         current -= resistApplied;
+        erConstantUsedByType.set(normType, prevConstUsed + resistApplied);
         energyResistedTotal += resistApplied;
         notes.push(`resisted ${resistApplied} (${constLabel})`);
       }

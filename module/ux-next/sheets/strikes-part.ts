@@ -362,7 +362,11 @@ function toStrikeRowView(
     gripButtons,
     showAmmoControl: strike.ammo !== null,
     ammoLabel,
-    ammoOutOfStock: strike.ammo !== null && !strike.ammo.abundant && strike.ammo.remaining <= 0,
+    ammoOutOfStock:
+      strike.ammo !== null
+      && !strike.ammo.abundant
+      && strike.ammo.perShot > 0
+      && strike.ammo.remaining < strike.ammo.perShot,
     isInspected,
     inspect: isInspected ? buildInspectView(strike) : null,
   };

@@ -596,7 +596,9 @@ export function pruneUnauthorizedChatButtons(
   const fallbackTargetUuid = typeof msgFlags?.targetTokenUuid === "string" ? msgFlags.targetTokenUuid : null;
 
   let hiddenCount = 0;
-  for (const btn of container.querySelectorAll('[data-action="applyDamageNext"], [data-action="applyConditionNext"]')) {
+  for (const btn of container.querySelectorAll(
+    '[data-action="applyDamageNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-target-damage"]',
+  )) {
     const tId = btn.dataset?.targetId?.trim() || fallbackTargetId;
     const tUuid = btn.dataset?.targetUuid?.trim() || fallbackTargetUuid;
     if (!tId && !tUuid) continue;
@@ -619,12 +621,12 @@ interface CachedGmCardSnapshot {
 
 const GM_SNAPSHOT_CACHE = new Map<string, CachedGmCardSnapshot>();
 const GM_SNAPSHOT_COMPANION_IDS = new Map<string, string>();
-let gmSnapshotIndexMessageCount = -1;
+let gmSnapshotIndexSignature = "";
 
 export function clearGmSnapshotCache(): void {
   GM_SNAPSHOT_CACHE.clear();
   GM_SNAPSHOT_COMPANION_IDS.clear();
-  gmSnapshotIndexMessageCount = -1;
+  gmSnapshotIndexSignature = "";
 }
 
 type MessageLikeRecord = {
@@ -649,10 +651,21 @@ function readMessageRecords(runtime: FoundryRuntimeAdapter): readonly MessageLik
   return [];
 }
 
+function computeMessageListSignature(list: readonly MessageLikeRecord[]): string {
+  const len = list.length;
+  if (len === 0) return "0";
+  const firstId = list[0]?.id ?? "";
+  const midId = list[Math.floor(len / 2)]?.id ?? "";
+  const lastId = list[len - 1]?.id ?? "";
+  return `${len}:${firstId}:${midId}:${lastId}`;
+}
+
 function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
   const list = readMessageRecords(runtime);
-  if (list.length === gmSnapshotIndexMessageCount) return;
-  gmSnapshotIndexMessageCount = list.length;
+  const sig = computeMessageListSignature(list);
+  if (sig === gmSnapshotIndexSignature) return;
+  gmSnapshotIndexSignature = sig;
+  const seenCompanions = new Set<string>();
   for (let i = 0; i < list.length; i += 1) {
     const entry = list[i];
     const f = entry?.flags?.["pf1-next"];
@@ -670,7 +683,13 @@ function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
       });
       if (typeof entry?.id === "string" && entry.id.length > 0) {
         GM_SNAPSHOT_COMPANION_IDS.set(f.parentMessageId, entry.id);
+        seenCompanions.add(f.parentMessageId);
       }
+    }
+  }
+  for (const parentId of Array.from(GM_SNAPSHOT_COMPANION_IDS.keys())) {
+    if (!seenCompanions.has(parentId)) {
+      GM_SNAPSHOT_COMPANION_IDS.delete(parentId);
     }
   }
 }
@@ -780,8 +799,8 @@ export async function hydrateAttackCardForViewer(
   }
 
   const isGM = Boolean(runtime.game?.user?.isGM);
-  // Persisted card HTML is already player-safe/redacted; avoid pointless DOM replacement on player clients!
-  if (!isGM && pf1Flags.gmPrivacyMode !== false) {
+  // Persisted card HTML is already player-safe/redacted (including token displayName privacy); skip DOM swap for players!
+  if (!isGM) {
     pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
     return false;
   }
@@ -804,12 +823,30 @@ export async function hydrateAttackCardForViewer(
 
   if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
     resolution = pf1Flags.resolution as FullAttackResolutionResult;
+    // Restore full GM-visible target name on GM clients even when persisted HTML/flags redacted a hidden-displayName token
+    if (isGM && (targetTokenId || targetTokenUuid)) {
+      const found = resolveTokenByRef(targetTokenId, targetTokenUuid, runtime);
+      const gmTokName =
+        (found?.token as { name?: string } | undefined)?.name
+        ?? (found?.actor as { name?: string } | undefined)?.name;
+      if (typeof gmTokName === "string" && gmTokName.length > 0 && resolution.targetName !== gmTokName) {
+        resolution = { ...resolution, targetName: gmTokName };
+        hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmTokName}` : t));
+      }
+    }
   } else if (isGM) {
     // 1. Prefer immutable attack-time GM snapshot (never drifts when target state changes or token is deleted!)
     const frozen = findPersistedGmSnapshot(messageId, runtime);
     if (frozen) {
       resolution = frozen.resolution;
       hydratedTags = [...frozen.tacticalTags];
+      // Ensure an in-memory snapshot from GM-authored rolls is also persisted to a GM-only companion message across reloads!
+      if (messageId) {
+        syncGmSnapshotIndex(runtime);
+        if (!GM_SNAPSHOT_COMPANION_IDS.has(messageId)) {
+          void persistGmCompanionSnapshot(messageId, frozen, runtime);
+        }
+      }
     } else if (pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
       const replay = pf1Flags.gmReplay as {
         actionInput?: Omit<ActionAttackInput, "target" | "rng">;
@@ -850,6 +887,9 @@ export async function hydrateAttackCardForViewer(
           if (!hydratedTags.includes(concTag)) hydratedTags = [...hydratedTags, concTag];
         }
 
+        if (liveTarget?.name) {
+          hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${liveTarget.name}` : t));
+        }
         // Freeze the attack-time GM snapshot in memory & GM-only whispered companion message
         if (messageId) {
           const snapshot: CachedGmCardSnapshot = { resolution, tacticalTags: [...hydratedTags] };
@@ -1032,7 +1072,8 @@ function buildChatButtonKey(dataset: Record<string, string | undefined>): string
   const slot = dataset.clustered === "true" ? "clustered" : (dataset.attackIndex ?? "");
   const ratio = dataset.ratio ?? "1";
   const cond = dataset.conditionId ?? dataset.condition ?? "";
-  return `${action}:${slot}:${ratio}:${cond}`;
+  const target = dataset.targetUuid || dataset.targetId || "";
+  return `${action}:${slot}:${ratio}:${cond}:${target}`;
 }
 
 function markChatButtonApplied(btn: {
@@ -1294,14 +1335,32 @@ export function registerPF1NextRuntime(
       });
     });
 
-    // Automatically remove hidden `gm-snapshot` companion messages when their parent attack card is deleted
+    // Automatically remove hidden `gm-snapshot` companion messages when their parent attack card is deleted,
+    // and clear reverse index mappings cleanly if a companion message itself is deleted.
     runtime.Hooks.on("deleteChatMessage", (deletedMsg: unknown) => {
       const del = deletedMsg as { id?: string; flags?: Record<string, Record<string, unknown> | undefined> } | null;
       const delId = typeof del?.id === "string" ? del.id : null;
+      gmSnapshotIndexSignature = "";
       if (!delId) return;
+
+      const delFlags = del?.flags?.["pf1-next"];
+      if (delFlags?.type === "gm-snapshot") {
+        const parentId = typeof delFlags.parentMessageId === "string" ? delFlags.parentMessageId : null;
+        if (parentId) {
+          GM_SNAPSHOT_COMPANION_IDS.delete(parentId);
+        }
+        for (const [pId, cId] of Array.from(GM_SNAPSHOT_COMPANION_IDS.entries())) {
+          if (cId === delId) GM_SNAPSHOT_COMPANION_IDS.delete(pId);
+        }
+        return;
+      }
+
       GM_SNAPSHOT_CACHE.delete(delId);
       const companionId = GM_SNAPSHOT_COMPANION_IDS.get(delId);
       GM_SNAPSHOT_COMPANION_IDS.delete(delId);
+      for (const [pId, cId] of Array.from(GM_SNAPSHOT_COMPANION_IDS.entries())) {
+        if (cId === delId) GM_SNAPSHOT_COMPANION_IDS.delete(pId);
+      }
       if (!runtime.game?.user?.isGM) return;
       const activeGM = runtime.game.users?.activeGM;
       if (activeGM && activeGM.isSelf === false) return;

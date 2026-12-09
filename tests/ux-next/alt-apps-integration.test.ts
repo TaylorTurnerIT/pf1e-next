@@ -1225,12 +1225,7 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(mmTpl).not.toContain("Use Again");
   });
 
-  it("enforces Round-5 dialog blocked-confirm stance & hook cleanup, profile-scoped spell sorting, Recall busy guard, and ARIA/pre-mitigated templates", async () => {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
-    const ROOT = path.resolve(__dirname, "../..");
-
-    // 1. Attack Dialog blocked confirm MUST NOT commit drafted stances and MUST clear rolling state cleanly!
+  it("guards AltAttackDialogPF blocked confirms, isolates post-roll setFlag errors, and tracks ActiveEffect & v14 level hooks", async () => {
     const actor = makeMockActor();
     const heroTok = { id: "tok-hero-r5", name: "Ezren", x: 0, y: 0, document: { width: 1, height: 1, elevation: 0, disposition: 1, hidden: false }, actor };
     const farTok = {
@@ -1247,14 +1242,29 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     (globalThis as any).game.user.targets = new Set();
     try {
       const dlg = new AltAttackDialogPF({ actor, strikeId: "strike:wpn-swd", mode: "single", activeStances: new Set() });
+      dlg.rendered = true;
       dlg._onRender({}, {});
-      // Registers all live tactical hooks (updateToken, targetToken, controlToken, createToken, deleteToken, updateActor, updateCombatant)
+
+      // Registers full live hook set including ActiveEffects
       expect((hookRegistry.get("createToken") ?? []).length).toBeGreaterThanOrEqual(1);
       expect((hookRegistry.get("deleteToken") ?? []).length).toBeGreaterThanOrEqual(1);
       expect((hookRegistry.get("updateActor") ?? []).length).toBeGreaterThanOrEqual(1);
       expect((hookRegistry.get("updateCombatant") ?? []).length).toBeGreaterThanOrEqual(1);
+      expect((hookRegistry.get("createActiveEffect") ?? []).length).toBeGreaterThanOrEqual(1);
+      expect((hookRegistry.get("deleteActiveEffect") ?? []).length).toBeGreaterThanOrEqual(1);
 
-      // Draft Power Attack while melee is blocked -> Confirm returns blocked WITHOUT committing drafted stance!
+      // Firing createActiveEffect on actor OR updateToken with v14 `level` triggers a live refresh!
+      const rendersBeforeEffect = dlg.renderCount;
+      for (const h of hookRegistry.get("createActiveEffect") ?? []) h.fn({ parent: { id: actor.id } });
+      await new Promise((r) => setTimeout(r, 85));
+      expect(dlg.renderCount).toBeGreaterThan(rendersBeforeEffect);
+
+      const rendersBeforeLevel = dlg.renderCount;
+      for (const h of hookRegistry.get("updateToken") ?? []) h.fn({}, { level: "L2" });
+      await new Promise((r) => setTimeout(r, 85));
+      expect(dlg.renderCount).toBeGreaterThan(rendersBeforeLevel);
+
+      // Blocked confirm does NOT commit drafted stance and keeps dialog open
       actor.setFlag.mockClear();
       chatCreate.mockClear();
       AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleDialogStance.call(dlg, {}, { dataset: { option: "self:mode:power-attack" } });
@@ -1263,24 +1273,34 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       expect(actor.setFlag).not.toHaveBeenCalled();
       expect(dlg.closed).toBe(false);
 
-      // Toggling Manual Range Override and confirming now succeeds AND commits drafted Power Attack!
+      // Even if post-roll actor.setFlag throws AFTER chat creation, dialog STILL closes cleanly (no double-roll!)
       AltAttackDialogPF.DEFAULT_OPTIONS.actions.toggleSituational.call(dlg, {}, { dataset: { field: "manualRangeOverride" } });
+      actor.setFlag.mockRejectedValueOnce(new Error("DB write error"));
+      notifyWarn.mockClear();
       await AltAttackDialogPF.DEFAULT_OPTIONS.actions.confirmAttack.call(dlg);
       expect(chatCreate).toHaveBeenCalledTimes(1);
-      expect(actor.setFlag).toHaveBeenCalledWith("pf1-next", "activeStances", ["self:mode:power-attack"]);
       expect(dlg.closed).toBe(true);
+      expect(notifyWarn).toHaveBeenCalledWith(expect.stringContaining("could not save active stance changes"));
 
-      // All live tactical hooks cleaned up on close!
+      // All live hooks deregistered on close
       expect((hookRegistry.get("createToken") ?? []).length).toBe(0);
       expect((hookRegistry.get("deleteToken") ?? []).length).toBe(0);
       expect((hookRegistry.get("updateActor") ?? []).length).toBe(0);
       expect((hookRegistry.get("updateCombatant") ?? []).length).toBe(0);
+      expect((hookRegistry.get("createActiveEffect") ?? []).length).toBe(0);
+      expect((hookRegistry.get("deleteActiveEffect") ?? []).length).toBe(0);
     } finally {
       (globalThis as any).canvas = origCanvas;
       (globalThis as any).game.user.targets = origTargets;
     }
+  });
 
-    // 2. #onSortSectionItems scopes strictly to live PF1 v12 `item.system.profile` (never touches another spellcasting profile!)
+  it("scopes spell sorting to live system.profile, guards Recall double-clicks, and verifies ARIA tab & pre-mitigated template contracts", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const ROOT = path.resolve(__dirname, "../..");
+
+    // 1. #onSortSectionItems scopes strictly to live PF1 v12 `item.system.profile`
     class DummySheetR5 extends FakeApplicationV2 {
       static DEFAULT_OPTIONS = { actions: {} };
       static PARTS = {};
@@ -1318,7 +1338,7 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       expect.objectContaining({ _id: "sp-w2" }),
     ]);
 
-    // 3. AltMetamagicAppPF.#onRecallSpell busy guard prevents rapid double-click spending 2 charges!
+    // 2. AltMetamagicAppPF.#onRecallSpell busy guard prevents rapid double-click spending 2 charges
     const recallActor = makeMockActor();
     const pearlGate: { release: (() => void) | null } = { release: null };
     const pearl2: any = {
@@ -1353,7 +1373,13 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(pearl2.update).toHaveBeenCalledTimes(1);
     expect(pearl2.system.uses.value).toBe(1);
 
-    // 4. Template checks for aria-selected on skill tabs and data-pre-mitigated on attack cards!
+    // 3. ARIA tab & pre-mitigated template contracts across ALL 3 tab bars and attack cards
+    const rootTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/alt-sheet.hbs"), "utf8");
+    expect(rootTpl).toContain('aria-selected="{{#if active}}true{{else}}false{{/if}}"');
+
+    const spellFrontTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-spellbook-front.hbs"), "utf8");
+    expect(spellFrontTpl).toContain('aria-selected="{{#if tab.active}}true{{else}}false{{/if}}"');
+
     const skillsTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-skills-front.hbs"), "utf8");
     expect(skillsTpl).toContain('aria-selected="{{#if active}}true{{else}}false{{/if}}"');
 
