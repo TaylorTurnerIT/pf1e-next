@@ -771,7 +771,7 @@ function _migrateActiveEffects(itemData, { mutate = false } = {}) {
     // Convert method of tracker identification
     if (itemType === "buff" && effect.flags?.pf1?.tracker && originalEffectType === "base") {
       effectUpdate.type = "buff";
-      foundry.utils.setProperty(effectUpdate, "flags.pf1.tracker", _del);
+      foundry.utils.setProperty(effectUpdate, "flags.pf1-next.tracker", _del);
     }
 
     // Flags initiative duration to system data

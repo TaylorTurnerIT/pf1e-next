@@ -55,7 +55,7 @@ export class ModificationEditor extends HandlebarsApplicationMixin(ApplicationV2
    */
   static PARTS = {
     main: {
-      template: "systems/pf1/templates/apps/modification-editor.hbs",
+      template: "systems/pf1-next/templates/apps/modification-editor.hbs",
     },
     fields: {
       template: null,

@@ -34,7 +34,7 @@ export class ExperienceDistributor extends DragDrop(HandlebarsApplicationMixin(N
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/experience-distributor.hbs",
+      template: "systems/pf1-next/templates/apps/experience-distributor.hbs",
       scrollable: [".selectors"],
     },
     footer: {

@@ -14,7 +14,7 @@ export class ArmorModification extends PhysicalModification {
   });
 
   /** @inheritDoc */
-  static TEMPLATE = "systems/pf1/templates/apps/modification-editor/armor-modification.hbs";
+  static TEMPLATE = "systems/pf1-next/templates/apps/modification-editor/armor-modification.hbs";
 
   /**
    * @override

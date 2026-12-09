@@ -39,7 +39,7 @@ export class ItemCreationEditor extends foundry.applications.api.HandlebarsAppli
     form: {
       // TODO: Make this root part once Foundry handles them better
       // Ref: https://github.com/foundryvtt/foundryvtt/issues/13517 (check with v14)
-      template: "systems/pf1/templates/apps/item-creation-editor.hbs",
+      template: "systems/pf1-next/templates/apps/item-creation-editor.hbs",
     },
   };
 

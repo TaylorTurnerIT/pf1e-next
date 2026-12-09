@@ -80,7 +80,7 @@ export class AbstractDocumentSelector extends HandlebarsApplicationMixin(NoAutoc
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/document-selector.hbs",
+      template: "systems/pf1-next/templates/apps/document-selector.hbs",
       scrollable: [".document-section-wrapper"],
     },
     footer: {

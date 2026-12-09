@@ -267,7 +267,7 @@ export class FeatModel extends ActionItemModel {
     container = true,
   } = {}) {
     let headerContent = header
-      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/effect-header.hbs", {
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/items/description/effect-header.hbs", {
           ...data,
           ...(await this._getDescriptionData({ rollData, actionId, isolated })),
           chatcard: chatcard === true,
@@ -276,7 +276,7 @@ export class FeatModel extends ActionItemModel {
 
     if (this.subType === "template") {
       headerContent += header
-        ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/template-header.hbs", {
+        ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/items/description/template-header.hbs", {
             ...data,
             ...(await this._getDescriptionData({ rollData, actionId, isolated })),
             chatcard: chatcard === true,

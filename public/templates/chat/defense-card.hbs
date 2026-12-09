@@ -35,7 +35,7 @@
     </div>
   </div>
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ACNotes") notes=notes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ACNotes") notes=notes}}
   {{/with}}
 
   {{#if (or cmd misc.sr)}}
@@ -60,13 +60,13 @@
     {{/if}}
   </div>
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMD.Notes") notes=cmd.notes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMD.Notes") notes=cmd.notes}}
   {{/if}}
   {{/if}}{{! /Lite }}
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SpellResistance.Label") notes=misc.srNotes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SpellResistance.Label") notes=misc.srNotes}}
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.DamRed") notes=misc.drNotes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.DamRed") notes=misc.drNotes}}
 
   {{#if misc.hardness}}
   <div class="flexcol property-group">
@@ -77,7 +77,7 @@
   </div>
   {{/if}}
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.EnRes") notes=misc.erNotes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.EnRes") notes=misc.erNotes}}
 
   {{#with regen}}
   <div class="defense regen">
@@ -92,7 +92,7 @@
   </div>
   {{/with}}
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ConditionPlural") notes=misc.conditions}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ConditionPlural") notes=misc.conditions}}
 
   <div class="saving-throws">
     <button data-action="save" data-save="fort" data-as="speaker">
@@ -110,6 +110,6 @@
   </div>
 
   {{#with saves}}
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SaveNotes") notes=notes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SaveNotes") notes=notes}}
   {{/with}}
 </div>

@@ -10,7 +10,7 @@
       {{#each system.currency as |v k|}}
         <label class="denomination {{k}}">{{lookup @root.config.currencies k}}</label>
         <span class="text-box direct allow-relative" name="system.currency.{{k}}">{{v}}</span>
-        <a class="convert-currency" data-action="convertCurrency" data-type="{{k}}" data-category="currency" data-tooltip="PF1.ConvertCurrency"><i class="fa-solid fa-left-long"></i></a>
+        <a class="convert-currency" data-action="convertCurrency" data-type="{{k}}" data-category="currency" data-tooltip="PF1.Currency.Convert"><i class="fa-solid fa-left-long"></i></a>
       {{/each}}
     </ol>
     {{#if isCharacter}}
@@ -19,13 +19,13 @@
         {{#each system.altCurrency as |v k|}}
           <label class="denomination {{k}}">{{lookup @root.config.currencies k}}</label>
           <span class="text-box direct allow-relative" name="system.altCurrency.{{k}}">{{v}}</span>
-          <a class="convert-currency" data-action="convertCurrency" data-type="{{k}}" data-category="altCurrency" data-tooltip="PF1.ConvertCurrency"><i class="fa-solid fa-left-long"></i></a>
+          <a class="convert-currency" data-action="convertCurrency" data-type="{{k}}" data-category="altCurrency" data-tooltip="PF1.Currency.Convert"><i class="fa-solid fa-left-long"></i></a>
         {{/each}}
       </ol>
     {{/if}}
   </div>
 
-  {{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="inventory" sections=inventory}}
+  {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category="inventory" sections=inventory}}
 
   <section class="inventory-body">
     {{#each inventory as |section|}}
@@ -36,7 +36,7 @@
             {{#if section.interface.slots}}<div class="item-detail item-slot"><i class="pf-icon pf-inventory-slot" data-tooltip="PF1.Slot"></i></div>{{/if}}
             {{#if section.interface.actions}}<div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>{{/if}}
             {{#if section.interface.value}}<div class="item-detail item-value"><i class="pf-icon pf-coins" data-tooltip="PF1.Value"></i></div>{{/if}}
-            <div class="item-detail item-weight"><i class="pf-icon pf-weight" data-tooltip="PF1.ItemWeight"></i></div>
+            <div class="item-detail item-weight"><i class="pf-icon pf-weight" data-tooltip="PF1.Weight.Label"></i></div>
             {{#if @root.isGM}}<div class="item-detail item-identified"><i class="pf-icon pf-quill-ink" data-tooltip="PF1.Identified"></i></div>{{/if}}
             <div class="item-detail item-carried"><i class="pf-icon pf-wheelbarrow" data-tooltip="PF1.Carried"></i></div>
             {{#if section.interface.equip}}<div class="item-detail item-equipped"><i class="pf-icon pf-battle-gear" data-tooltip="PF1.Equipped"></i></div>{{/if}}
@@ -97,17 +97,17 @@
       <div class="flexrow">
         <div class="encumbrance {{#if encumbered.light}}encumbered{{/if}}">
           <span class="encumbrance-bar {{#if encumbered.light}}encumbered{{/if}}" style="width: {{pct.light}}%; background: {{colors.light}}"></span>
-          <span class="encumbrance-label">{{localize "PF1.CarryLightLoad"}}</span>
+          <span class="encumbrance-label">{{localize "PF1.Carry.Load.light"}}</span>
           <span class="encumbrance-value">{{carryLabel}}</span>
         </div>
         <div class="encumbrance {{#if encumbered.medium}}encumbered{{/if}}">
           <span class="encumbrance-bar {{#if encumbered.medium}}encumbered{{/if}}" style="width: {{pct.medium}}%; background: {{colors.medium}}"></span>
-          <span class="encumbrance-label">{{localize "PF1.CarryMediumLoad"}}</span>
+          <span class="encumbrance-label">{{localize "PF1.Carry.Load.medium"}}</span>
           <span class="encumbrance-value">{{medium}} {{@root.units.weight}}</span>
         </div>
         <div class="encumbrance {{#if encumbered.heavy}}encumbered{{/if}}">
           <span class="encumbrance-bar {{#if encumbered.heavy}}encumbered{{/if}}" style="width: {{pct.heavy}}%; background: {{colors.heavy}}"></span>
-          <span class="encumbrance-label">{{localize "PF1.CarryHeavyLoad"}}</span>
+          <span class="encumbrance-label">{{localize "PF1.Carry.Load.heavy"}}</span>
           <span class="encumbrance-value">{{heavy}} {{@root.units.weight}}</span>
         </div>
       </div>

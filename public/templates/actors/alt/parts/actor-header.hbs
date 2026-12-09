@@ -63,7 +63,7 @@
           {{/unless}}
         {{else}}
           <div class="flexrow">
-            <span style="flex: 0;">{{localize "PF1.ChallengeRatingShort"}}</span>
+            <span style="flex: 0;">{{localize "PF1.CR.Abbr"}}</span>
             <span class="text-box cr-input" name="system.details.cr.offset">{{labels.cr}}</span>
             <span>{{localize "PF1AS.ExperienceShort"}} {{system.details.xp.value}}</span>
           </div>
@@ -96,7 +96,7 @@
         </li>
 
         <li class="flexrow race-container item {{#unless race}}norace{{/unless}}" {{#if race}}data-item-id="{{race._id}}"{{/if}}>
-          <div class="race item-image rollable {{#unless race}}norace{{/unless}}" data-action="displayItemCard" style="background-image: url({{race.img}});"></div>
+          <div class="race item-image {{#if race}}rollable{{else}}norace{{/if}}" {{#if race}}data-action="displayItemCard" style="background-image: url({{race.img}});"{{/if}}></div>
 
           {{#if race}}
             <div>

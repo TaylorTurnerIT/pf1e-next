@@ -57,7 +57,7 @@ export class CampaignSetup extends api.HandlebarsApplicationMixin(api.Applicatio
 
   static PARTS = {
     main: {
-      template: "systems/pf1/templates/apps/campaign-setup.hbs",
+      template: "systems/pf1-next/templates/apps/campaign-setup.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

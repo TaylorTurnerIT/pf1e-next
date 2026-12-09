@@ -3,12 +3,12 @@
   "description": "PF1.Tours.ActorSheet.Description",
   "canBeResumed": true,
   "display": true,
-  "actor": "Compendium.pf1.basic-monsters.Actor.AQQnEgudQaoQsLF6",
-  "pack": "pf1.basic-monsters",
+  "actor": "Compendium.pf1-next.basic-monsters.Actor.AQQnEgudQaoQsLF6",
+  "pack": "pf1-next.basic-monsters",
   "steps": [
     {
       "id": "go-to-basic-monsters",
-      "selector": "li.directory-item.folder li[data-pack='pf1.basic-monsters']",
+      "selector": "li.directory-item.folder li[data-pack='pf1-next.basic-monsters']",
       "title": "PF1.Tours.ActorSheet.GoToBasicMonsters.Title",
       "content": "PF1.Tours.ActorSheet.GoToBasicMonsters.Content",
       "sidebar": {

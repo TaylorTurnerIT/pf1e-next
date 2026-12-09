@@ -41,7 +41,7 @@ export const registerActorItemAttackTests = () => {
       describe("longsword", () => {
         const items = {};
         before(async () => {
-          items.wLongsword = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Longsword");
+          items.wLongsword = await addCompendiumItemToActor(actor, "pf1-next.weapons-and-ammo", "Longsword");
           items.aLongsword = await Item.implementation.create(pf1.documents.ItemPF.fromItem(items.wLongsword), {
             parent: actor,
           });
@@ -75,7 +75,7 @@ export const registerActorItemAttackTests = () => {
             expect(overrideRoll.formula).to.include(`6[${babLabel}]`);
             expect(overrideRoll.bonus).to.equal(normalRoll.bonus + 6);
 
-            const fighter = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter", { system: { level: 2 } });
+            const fighter = await addCompendiumItemToActor(actor, "pf1-next.classes", "Fighter", { system: { level: 2 } });
             addedItems.push(fighter.id);
             const bonusName = "Test morale bonus";
             const [feat] = await actor.createEmbeddedDocuments("Item", [{
@@ -239,7 +239,7 @@ export const registerActorItemAttackTests = () => {
       describe("reach weapon range", () => {
         const items = {};
         before(async () => {
-          items.wGuisarme = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Guisarme");
+          items.wGuisarme = await addCompendiumItemToActor(actor, "pf1-next.weapons-and-ammo", "Guisarme");
         });
 
         it("add guisarme", () => {
@@ -363,7 +363,7 @@ export const registerActorItemAttackTests = () => {
             errorNotifications.push(message);
             return originalError.call(ui.notifications, message, options);
           };
-          items.longbow = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Composite Longbow");
+          items.longbow = await addCompendiumItemToActor(actor, "pf1-next.weapons-and-ammo", "Composite Longbow");
         });
         after(() => {
           ui.notifications.error = originalError;
@@ -409,7 +409,7 @@ export const registerActorItemAttackTests = () => {
           before(async () => {
             await items.longbow.defaultAction.update({ ammo: { type: "arrow" } });
 
-            items.arrows = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Arrow");
+            items.arrows = await addCompendiumItemToActor(actor, "pf1-next.weapons-and-ammo", "Arrow");
             await items.longbow.update({ "system.ammo.default": items.arrows.id });
             await items.arrows.update({ "system.abundant": false });
             usage = await items.longbow.use({ skipDialog: true, chatMessage: false });
@@ -437,7 +437,7 @@ export const registerActorItemAttackTests = () => {
         describe("attack with higher BAB and ammo present", () => {
           let msg;
           before(async () => {
-            items.fighterClass = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter", {
+            items.fighterClass = await addCompendiumItemToActor(actor, "pf1-next.classes", "Fighter", {
               system: { level: 10 },
             });
             const usage = await items.longbow.use({ skipDialog: true });

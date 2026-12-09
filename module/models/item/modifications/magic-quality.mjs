@@ -15,7 +15,7 @@ export class MagicQuality extends BaseModification {
   });
 
   /** @inheritDoc */
-  static TEMPLATE = "systems/pf1/templates/apps/modification-editor/magic-quality.hbs";
+  static TEMPLATE = "systems/pf1-next/templates/apps/modification-editor/magic-quality.hbs";
 
   /**
    * @override

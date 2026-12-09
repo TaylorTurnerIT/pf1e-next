@@ -23,7 +23,7 @@
     </div>
   </div>
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ACNotes") notes=notes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.ACNotes") notes=notes}}
   {{/with}}
 
   {{#if cmd}}
@@ -42,7 +42,7 @@
     </div>
   </div>
 
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMD.Notes") notes=cmd.notes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.CMD.Notes") notes=cmd.notes}}
   {{/if}}
 
 
@@ -78,6 +78,6 @@
   </div>
 
   {{#with saves}}
-  {{> "systems/pf1/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SaveNotes") notes=notes}}
+  {{> "systems/pf1-next/templates/chat/parts/item-notes.hbs" header=(localize "PF1.SaveNotes") notes=notes}}
   {{/with}}
 </div>

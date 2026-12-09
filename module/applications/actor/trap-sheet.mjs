@@ -6,7 +6,7 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class TrapSheetPF extends ActorSheetPF {
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
+  static PRELOAD_TEMPLATES = ["systems/pf1-next/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.Trap",
@@ -37,18 +37,18 @@ export class TrapSheetPF extends ActorSheetPF {
   static PARTS = {
     main: {
       root: true,
-      template: "systems/pf1/templates/actors/trap-sheet.hbs",
+      template: "systems/pf1-next/templates/actors/trap-sheet.hbs",
     },
     header: {
-      template: "systems/pf1/templates/actors/trap/trap-header.hbs",
+      template: "systems/pf1-next/templates/actors/trap/trap-header.hbs",
     },
     summary: {
-      template: "systems/pf1/templates/actors/trap/trap-summary.hbs",
-      templates: ["systems/pf1/templates/actors/parts/actor-actions.hbs"],
+      template: "systems/pf1-next/templates/actors/trap/trap-summary.hbs",
+      templates: ["systems/pf1-next/templates/actors/parts/actor-actions.hbs"],
       scrollable: [""],
     },
     notes: {
-      template: "systems/pf1/templates/actors/trap/trap-notes.hbs",
+      template: "systems/pf1-next/templates/actors/trap/trap-notes.hbs",
       scrollable: [""],
     },
   };
@@ -73,7 +73,7 @@ export class TrapSheetPF extends ActorSheetPF {
       return {
         limited: {
           // TODO: Custom limited sheet
-          template: "systems/pf1/templates/actors/limited-sheet.hbs",
+          template: "systems/pf1-next/templates/actors/limited-sheet.hbs",
         },
       };
     }

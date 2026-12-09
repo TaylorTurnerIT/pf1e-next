@@ -417,10 +417,10 @@ export function registerPF1NextRuntime(
   // 3. Register optional PF1e-Next Character Sheet (Alt Layout) & Compact NPC Sheet
   let registeredCharacterSheet = false;
   let registeredNpcSheet = false;
-  const registerSheet = runtime.foundry?.applications?.apps?.DocumentSheetConfig?.registerSheet;
+  const sheetConfig = runtime.foundry?.applications?.apps?.DocumentSheetConfig;
   const characterSheetClass = createNextCharacterSheetClass(runtime);
-  if (typeof registerSheet === "function" && runtime.Actor && characterSheetClass) {
-    registerSheet(runtime.Actor, runtime.systemId, characterSheetClass, {
+  if (typeof sheetConfig?.registerSheet === "function" && runtime.Actor && characterSheetClass) {
+    sheetConfig.registerSheet(runtime.Actor, runtime.systemId, characterSheetClass, {
       types: ["character"],
       makeDefault: false,
       label: "PF1e-Next Sheet (Alt Layout)",
@@ -428,8 +428,8 @@ export function registerPF1NextRuntime(
     registeredCharacterSheet = true;
   }
   const npcSheetClass = createCompactNpcSheetClass(runtime);
-  if (typeof registerSheet === "function" && runtime.Actor && npcSheetClass) {
-    registerSheet(runtime.Actor, runtime.systemId, npcSheetClass, {
+  if (typeof sheetConfig?.registerSheet === "function" && runtime.Actor && npcSheetClass) {
+    sheetConfig.registerSheet(runtime.Actor, runtime.systemId, npcSheetClass, {
       types: ["npc"],
       makeDefault: false,
       label: "PF1e-Next Compact NPC Sheet",

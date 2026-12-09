@@ -9,7 +9,7 @@ export class SkillPresetConfigModel extends foundry.abstract.DataModel {
 
     return {
       packs: new fields.SetField(new fields.StringField({ blank: false, nullable: false, required: true }), {
-        initial: ["pf1.skills-core"],
+        initial: ["pf1-next.skills-core"],
         required: true,
       }),
       consolidated: new fields.BooleanField({ initial: false }),
@@ -63,7 +63,7 @@ export class SkillPresetConfig extends foundry.applications.api.HandlebarsApplic
 
   static PARTS = {
     config: {
-      template: "systems/pf1/templates/settings/skill-preset-config.hbs",
+      template: "systems/pf1-next/templates/settings/skill-preset-config.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

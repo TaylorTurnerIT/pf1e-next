@@ -26,7 +26,7 @@ export class DamageTypeSelector extends HandlebarsApplicationMixin(NoAutocomplet
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/damage-type-selector.hbs",
+      template: "systems/pf1-next/templates/apps/damage-type-selector.hbs",
       scrollable: [".damage-type-categories", ".damage-modifiers"],
     },
     footer: {

@@ -344,7 +344,7 @@ export class ActionItemSheetPF extends ItemSheetPF {
         properties,
       };
       const content = await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/items/parts/item-action-summary.hbs",
+        "systems/pf1-next/templates/items/parts/item-action-summary.hbs",
         templateData,
       );
 

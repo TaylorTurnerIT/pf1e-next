@@ -27,7 +27,7 @@ export class ConfigWrapper extends api.HandlebarsApplicationMixin(api.Applicatio
 
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/settings/setting-wrapper.hbs",
+      template: "systems/pf1-next/templates/settings/setting-wrapper.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

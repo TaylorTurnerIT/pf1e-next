@@ -653,7 +653,7 @@ export class VehicleModel extends BaseActorModel {
 
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/chat/defense-card-vehicle.hbs",
+        "systems/pf1-next/templates/chat/defense-card-vehicle.hbs",
         templateData,
       ),
       speaker: ChatMessage.getSpeaker({ actor, token }),

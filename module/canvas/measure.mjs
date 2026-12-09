@@ -355,7 +355,7 @@ export class MeasuredTemplatePF extends foundry.canvas.placeables.MeasuredTempla
    * @type {pf1.documents.ItemPF | pf1.models.components.Action | void}
    */
   get origin() {
-    const { uuid, action: actionId } = this.document.getFlag("pf1", "origin") ?? {};
+    const { uuid, action: actionId } = this.document.getFlag("pf1-next", "origin") ?? {};
     if (!uuid) return;
     const item = fromUuidSync(uuid);
     const action = item?.actions?.get(actionId);

@@ -12,8 +12,8 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
    * @internal
    */
   static TEMPLATES = [
-    "systems/pf1/templates/chat/parts/message-footer.hbs",
-    "systems/pf1/templates/chat/parts/gm-description.hbs",
+    "systems/pf1-next/templates/chat/parts/message-footer.hbs",
+    "systems/pf1-next/templates/chat/parts/gm-description.hbs",
   ];
 
   /**
@@ -283,11 +283,11 @@ export class ChatMessagePF extends foundry.documents.ChatMessage {
     if (!Number.isFinite(check)) return;
 
     // Record the rolled save in the card that prompted it
-    // const defenses = refMsg.getFlag("pf1", "targetDefense") ?? {};
+    // const defenses = refMsg.getFlag("pf1-next", "targetDefense") ?? {};
     // const oldSave = foundry.utils.getProperty(defenses, uuid)?.save?.[saveId];
     // This overwrites the save regardless who did it and why
     // Valid rerolls, GM rolling, etc. make it not viable for enforcement
-    refMsg.setFlag("pf1", "targetDefense", { [token.uuid]: { save: { [saveId]: check } } });
+    refMsg.setFlag("pf1-next", "targetDefense", { [token.uuid]: { save: { [saveId]: check } } });
   }
 
   /**

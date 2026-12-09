@@ -13,7 +13,7 @@ export class JournalTextPageSheetPF extends foundry.applications.sheets.journal.
    */
   static VIEW_PARTS = {
     content: {
-      template: "systems/pf1/templates/journals/text-view.hbs",
+      template: "systems/pf1-next/templates/journals/text-view.hbs",
     },
   };
 

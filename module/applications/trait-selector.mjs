@@ -46,7 +46,7 @@ export class TraitSelector extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static PARTS = {
     form: {
       root: true,
-      template: "systems/pf1/templates/apps/trait-selector.hbs",
+      template: "systems/pf1-next/templates/apps/trait-selector.hbs",
       scrollable: [".trait-list"],
     },
   };

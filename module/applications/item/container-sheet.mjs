@@ -63,28 +63,28 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     ...super.PARTS,
     header: {
       ...super.PARTS.header,
-      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/container-header.hbs"],
+      templates: [...super.PARTS.header.templates, "systems/pf1-next/templates/items/headers/container-header.hbs"],
     },
     sidebar: {
-      template: "systems/pf1/templates/items/sidebar/container-sidebar.hbs",
+      template: "systems/pf1-next/templates/items/sidebar/container-sidebar.hbs",
       templates: [...super.PARTS.sidebar.templates],
     },
     details: {
-      template: "systems/pf1/templates/items/tabs/container-details.hbs",
+      template: "systems/pf1-next/templates/items/tabs/container-details.hbs",
       templates: [
-        "systems/pf1/templates/items/parts/item-aura.hbs",
-        "systems/pf1/templates/items/parts/item-tags.hbs",
-        "systems/pf1/templates/items/parts/item-tag.hbs",
+        "systems/pf1-next/templates/items/parts/item-aura.hbs",
+        "systems/pf1-next/templates/items/parts/item-tags.hbs",
+        "systems/pf1-next/templates/items/parts/item-tag.hbs",
       ],
       scrollable: [""],
     },
     contents: {
-      template: "systems/pf1/templates/items/tabs/container-contents.hbs",
+      template: "systems/pf1-next/templates/items/tabs/container-contents.hbs",
       templates: [
-        "systems/pf1/templates/internal/item-search.hbs",
-        "systems/pf1/templates/items/parts/item-contents.hbs",
-        "systems/pf1/templates/items/parts/item-summary.hbs",
-        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+        "systems/pf1-next/templates/internal/item-search.hbs",
+        "systems/pf1-next/templates/items/parts/item-contents.hbs",
+        "systems/pf1-next/templates/items/parts/item-summary.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-item-summary.hbs",
       ],
       scrollable: [".item-groups-list"],
     },
@@ -99,7 +99,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
     const parts = super._configureRenderParts(options);
     parts.main.scrollable ??= [];
     parts.main.scrollable.push(".tab.contents .item-groups-list");
-    parts.main.templates.push("systems/pf1/templates/actors/parts/actor-item-summary.hbs");
+    parts.main.templates.push("systems/pf1-next/templates/actors/parts/actor-item-summary.hbs");
     return parts;
   }
 
@@ -592,7 +592,7 @@ export class ContainerSheetPF extends PhysicalItemSheetPF {
       templateData.properties = templateData.properties.filter((p) => p.value);
 
       const content = await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-item-summary.hbs",
         templateData,
       );
       const div = document.createElement("div");

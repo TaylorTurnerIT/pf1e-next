@@ -51,10 +51,10 @@ export class ActionDialog extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /** @hidden */
   static PARTS = {
     main: {
-      template: "systems/pf1/templates/apps/action-dialog.hbs",
+      template: "systems/pf1-next/templates/apps/action-dialog.hbs",
     },
     footer: {
-      template: "systems/pf1/templates/apps/action-dialog-footer.hbs",
+      template: "systems/pf1-next/templates/apps/action-dialog-footer.hbs",
     },
   };
 

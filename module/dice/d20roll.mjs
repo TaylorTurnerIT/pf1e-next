@@ -166,7 +166,7 @@ export class D20RollPF extends RollPF {
    * @readonly
    * @type {string}
    */
-  static DIALOG_TEMPLATE = "systems/pf1/templates/chat/roll-dialog.hbs";
+  static DIALOG_TEMPLATE = "systems/pf1-next/templates/chat/roll-dialog.hbs";
 
   /**
    * The default handlebars template used to render the roll's chat message
@@ -175,7 +175,7 @@ export class D20RollPF extends RollPF {
    * @category Foundry API
    * @type {string}
    */
-  static CHAT_TEMPLATE = /** @type {const} */ ("systems/pf1/templates/chat/roll-ext.hbs");
+  static CHAT_TEMPLATE = /** @type {const} */ ("systems/pf1-next/templates/chat/roll-ext.hbs");
 
   /**
    * Static roll results

@@ -43,7 +43,7 @@ export class ChangeEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/change-editor.hbs",
+      template: "systems/pf1-next/templates/apps/change-editor.hbs",
     },
   };
 

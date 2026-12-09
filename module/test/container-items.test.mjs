@@ -94,7 +94,7 @@ export const registerContainerItemTests = () => {
             const cost = 20; // gp
 
             before(async () => {
-              const itemData = await fetchPackEntryData("pf1.items", "Alchemist's Fire", true);
+              const itemData = await fetchPackEntryData("pf1-next.items", "Alchemist's Fire", true);
               itemData.system.quantity = quantity;
               pf1.utils.container.markParent(itemData, items.container);
               items.alchemistsFire = await Item.create(itemData, { parent: actor });

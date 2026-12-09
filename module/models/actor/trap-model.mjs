@@ -304,7 +304,7 @@ export class TrapModel extends BaseActorModel {
     }
 
     // Use temporary skill document to roll
-    const template = await fromUuid("Compendium.pf1.skills-core.Item.5WivCl3kkGv5iNiz");
+    const template = await fromUuid("Compendium.pf1-next.skills-core.Item.5WivCl3kkGv5iNiz");
     const skl = new Item.implementation(template.toObject(), { parent: actor });
 
     return skl.use(options);

@@ -42,7 +42,7 @@ export class ContextNoteEditor extends HandlebarsApplicationMixin(DocumentSheetV
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/context-note-editor.hbs",
+      template: "systems/pf1-next/templates/apps/context-note-editor.hbs",
     },
   };
 

@@ -31,7 +31,7 @@ export class DamageRoll extends RollPF {
     }
   }
 
-  static CHAT_TEMPLATE = "systems/pf1/templates/chat/damage-roll.hbs";
+  static CHAT_TEMPLATE = "systems/pf1-next/templates/chat/damage-roll.hbs";
 
   /**
    * Types of damage rolls with regard to their critical status.

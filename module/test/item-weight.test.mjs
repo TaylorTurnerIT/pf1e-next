@@ -26,8 +26,8 @@ export const registerItemWeightTests = () => {
         actor = await createTestActor({});
 
         // Create world item
-        const acid = await fetchPackEntryData("pf1.items", "Acid");
-        const pack = game.packs.get("pf1.items");
+        const acid = await fetchPackEntryData("pf1-next.items", "Acid");
+        const pack = game.packs.get("pf1-next.items");
         items.worldAcid = await game.items.importFromCompendium(pack, acid.id);
         items.embeddedAcid = await Item.implementation.create(acid.toObject(), { parent: actor });
 

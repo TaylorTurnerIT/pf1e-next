@@ -179,7 +179,7 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
   /**
    * @readonly
    */
-  static SOURCE = "systems/pf1/CHANGELOG.md";
+  static SOURCE = "systems/pf1-next/CHANGELOG.md";
 
   #converter = new showdown.Converter();
 
@@ -210,14 +210,14 @@ export class ChangeLog extends Singleton(HandlebarsApplicationMixin(ApplicationV
   /** @hidden */
   static PARTS = {
     sidebar: {
-      template: "systems/pf1/templates/apps/changelog/sidebar.hbs",
+      template: "systems/pf1-next/templates/apps/changelog/sidebar.hbs",
       scrollable: [""],
     },
     main: {
-      template: "systems/pf1/templates/apps/changelog/main.hbs",
+      template: "systems/pf1-next/templates/apps/changelog/main.hbs",
     },
     footer: {
-      template: "systems/pf1/templates/apps/changelog/footer.hbs",
+      template: "systems/pf1-next/templates/apps/changelog/footer.hbs",
     },
   };
 

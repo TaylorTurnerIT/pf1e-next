@@ -38,7 +38,7 @@ export const registerSpellSlotTests = () => {
 
         describe("Wizard (Pure Prepared)", async () => {
           before(async () => {
-            items.wizard = await addCompendiumItemToActor(actor, "pf1.classes", "Wizard", { system: { level: 7 } });
+            items.wizard = await addCompendiumItemToActor(actor, "pf1-next.classes", "Wizard", { system: { level: 7 } });
             spellbook = actor.itemTypes.spellcasting.find((i) => i.system.class === "wizard").system;
           });
 
@@ -101,7 +101,7 @@ export const registerSpellSlotTests = () => {
 
         describe("Sorcerer (Pure Spontaneous)", async () => {
           before(async () => {
-            items.sorcerer = await addCompendiumItemToActor(actor, "pf1.classes", "Sorcerer", { system: { level: 7 } });
+            items.sorcerer = await addCompendiumItemToActor(actor, "pf1-next.classes", "Sorcerer", { system: { level: 7 } });
             spellbook = actor.itemTypes.spellcasting.find((i) => i.system.class === "sorcerer").system;
           });
 
@@ -192,7 +192,7 @@ export const registerSpellSlotTests = () => {
 
         describe("Arcanist (Hybrid)", async () => {
           before(async () => {
-            items.arcanist = await addCompendiumItemToActor(actor, "pf1.classes", "Arcanist", { system: { level: 7 } });
+            items.arcanist = await addCompendiumItemToActor(actor, "pf1-next.classes", "Arcanist", { system: { level: 7 } });
             spellbook = actor.itemTypes.spellcasting.find((i) => i.system.class === "arcanist").system;
           });
 

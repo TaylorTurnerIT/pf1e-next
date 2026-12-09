@@ -119,7 +119,7 @@ export class CurrencyTransfer extends api.HandlebarsApplicationMixin(api.Applica
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/currency-transfer.hbs",
+      template: "systems/pf1-next/templates/apps/currency-transfer.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

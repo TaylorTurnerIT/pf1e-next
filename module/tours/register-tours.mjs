@@ -5,7 +5,7 @@ async function registerTours() {
     {
       class: PF1ActorSheetTour,
       id: "actorSheet",
-      json: "systems/pf1/tours/actor-sheet-tour.json",
+      json: "systems/pf1-next/tours/actor-sheet-tour.json",
     },
   ];
 

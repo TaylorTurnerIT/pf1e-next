@@ -14,7 +14,7 @@ async function addTokenConfigSettings(app, html) {
   // Add static size checkbox
   const sizingTemplateData = { flags, appId: app.id };
   const sizeContent = await foundry.applications.handlebars.renderTemplate(
-    "systems/pf1/templates/foundry/token/token-sizing.hbs",
+    "systems/pf1-next/templates/foundry/token/token-sizing.hbs",
     sizingTemplateData,
   );
 
@@ -44,7 +44,7 @@ async function addTokenConfigSettings(app, html) {
   if (!enableCustomVision) toggleCustomVision(enableCustomVision);
 
   const visionContent = await foundry.applications.handlebars.renderTemplate(
-    "systems/pf1/templates/foundry/token/custom-vision.hbs",
+    "systems/pf1-next/templates/foundry/token/custom-vision.hbs",
     {
       enabled: enableCustomVision || !systemVision,
       noSystemVision: !systemVision,
@@ -59,7 +59,7 @@ async function addTokenConfigSettings(app, html) {
 
   // Add listener for custom vision rules checkbox
   // Soft toggle to work nicer with Foundry's preview behaviour
-  visionTab.querySelector('input[name="flags.pf1.customVisionRules"]').addEventListener(
+  visionTab.querySelector('input[name="flags.pf1-next.customVisionRules"]').addEventListener(
     "change",
     async (event) => {
       toggleCustomVision(event.target.checked);

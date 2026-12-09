@@ -65,20 +65,20 @@ export const registerActorRestTests = () => {
       describe("rest", () => {
         const items = {};
         before(async () => {
-          items.wLongsword = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Longsword");
+          items.wLongsword = await addCompendiumItemToActor(actor, "pf1-next.weapons-and-ammo", "Longsword");
           items.aLongsword = await Item.implementation.create(pf1.documents.ItemPF.fromItem(items.wLongsword), {
             parent: actor,
           });
 
-          items.sFireball = await addCompendiumItemToActor(actor, "pf1.spells", "Fireball", {
+          items.sFireball = await addCompendiumItemToActor(actor, "pf1-next.spells", "Fireball", {
             system: { spellbook: "primary", level: 3 },
           });
-          items.sShield = await addCompendiumItemToActor(actor, "pf1.spells", "Shield", {
+          items.sShield = await addCompendiumItemToActor(actor, "pf1-next.spells", "Shield", {
             system: { spellbook: "primary", level: 1 },
           });
-          items.fBurn = await addCompendiumItemToActor(actor, "pf1.class-abilities", "Burn");
-          items.fFleet = await addCompendiumItemToActor(actor, "pf1.feats", "Fleet");
-          items.fWarrior = await addCompendiumItemToActor(actor, "pf1.classes", "Warrior");
+          items.fBurn = await addCompendiumItemToActor(actor, "pf1-next.class-abilities", "Burn");
+          items.fFleet = await addCompendiumItemToActor(actor, "pf1-next.feats", "Fleet");
+          items.fWarrior = await addCompendiumItemToActor(actor, "pf1-next.classes", "Warrior");
         });
 
         describe("setup and test actor", () => {

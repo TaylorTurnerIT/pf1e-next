@@ -10,7 +10,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
   /** @type {AbortController} */
   #controller;
 
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/hud/quick-actions.hbs"];
+  static PRELOAD_TEMPLATES = ["systems/pf1-next/templates/hud/quick-actions.hbs"];
 
   /** @hidden */
   static DEFAULT_OPTIONS = {
@@ -121,7 +121,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
 
     const template = document.createElement("template");
     template.innerHTML = pf1.utils.handlebars.renderCachedTemplate(
-      "systems/pf1/templates/hud/quick-actions.hbs",
+      "systems/pf1-next/templates/hud/quick-actions.hbs",
       templateData,
     );
     const fragment = template.content;

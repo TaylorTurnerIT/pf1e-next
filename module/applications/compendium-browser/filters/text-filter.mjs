@@ -7,7 +7,7 @@ import * as baseFilter from "./base-filter.mjs";
  * Base class for filters that require text input.
  */
 export class TextFilter extends baseFilter.BaseFilter {
-  static TEMPLATE = "systems/pf1/templates/apps/compendium-browser/text-filter.hbs";
+  static TEMPLATE = "systems/pf1-next/templates/apps/compendium-browser/text-filter.hbs";
 
   /**
    * List of inputs for this filter.

@@ -9,7 +9,7 @@ export class TokenPF extends foundry.canvas.placeables.Token {
   }
 
   get disableLowLight() {
-    return this.document.getFlag("pf1", "disableLowLight") === true;
+    return this.document.getFlag("pf1-next", "disableLowLight") === true;
   }
 
   /**

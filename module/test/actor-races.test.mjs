@@ -23,7 +23,7 @@ export const registerActorItemRaceTests = () => {
       // ---------------------------------- //
       describe("add race", () => {
         before(async () => {
-          await addCompendiumItemToActor(actor, "pf1.races", "Human");
+          await addCompendiumItemToActor(actor, "pf1-next.races", "Human");
         });
         after(async () => {
           await actor.race.delete();
@@ -35,7 +35,7 @@ export const registerActorItemRaceTests = () => {
         });
 
         it("replace with Elf", async () => {
-          await addCompendiumItemToActor(actor, "pf1.races", "Elf");
+          await addCompendiumItemToActor(actor, "pf1-next.races", "Elf");
           expect(actor.itemTypes.race).to.be.an("array").with.lengthOf(1);
           expect(actor.itemTypes.race[0].name).to.equal("Elf");
         });

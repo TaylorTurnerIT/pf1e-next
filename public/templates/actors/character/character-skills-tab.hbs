@@ -61,7 +61,7 @@
 
   {{#each @root.tabs.skills}}
   <section class="tab skillset {{cssClass}}" data-group="skills" data-tab="{{@key}}">
-    {{> "systems/pf1/templates/actors/character/character-skill-list.hbs" (lookup @root.skills.sets @key) set=@key}}
+    {{> "systems/pf1-next/templates/actors/character/character-skill-list.hbs" (lookup @root.skills.sets @key) set=@key}}
   </section>
   {{/each}}
 </section>

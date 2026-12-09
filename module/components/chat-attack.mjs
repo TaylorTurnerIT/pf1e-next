@@ -155,7 +155,7 @@ export class ChatAttack {
     }
 
     const content = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/chat/parts/item-notes.hbs",
+      "systems/pf1-next/templates/chat/parts/item-notes.hbs",
       {
         notes: this.effectNotes,
         css: "effect-notes",

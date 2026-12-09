@@ -26,7 +26,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    *
    * @returns {{ enabled: boolean, disposition: CONST.TOKEN_DISPOSITIONS }|undefined} Targeting settings, or undefined if not set
    */
-  targeting = this.document.getFlag("pf1", "targeting");
+  targeting = this.document.getFlag("pf1-next", "targeting");
 
   /**
    * A factory method to create an AbilityTemplate instance using provided data

@@ -82,7 +82,7 @@ export class ExperienceConfig extends AbstractSettingsApplication {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/settings/experience.hbs",
+      template: "systems/pf1-next/templates/settings/experience.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

@@ -33,7 +33,7 @@ export class SpeedEditor extends HandlebarsApplicationMixin(DocumentSheetV2) {
   static PARTS = {
     form: {
       root: true,
-      template: "systems/pf1/templates/apps/speed-editor.hbs",
+      template: "systems/pf1-next/templates/apps/speed-editor.hbs",
     },
   };
 

@@ -25,7 +25,7 @@ export class DamageResistanceSelector extends DragDrop(AbstractListSelector) {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/damage-resistance-selector.hbs",
+      template: "systems/pf1-next/templates/apps/damage-resistance-selector.hbs",
     },
   };
 

@@ -340,7 +340,7 @@ export class Actions {
     const ammoQuantity = target.dataset.ammoQuantity || target.closest(".ammo")?.dataset.ammoQuantity || 1;
     if (ammoQuantity === 0) return; // Zero ammo used
 
-    const recoveryData = cm.getFlag("pf1", "ammoRecovery");
+    const recoveryData = cm.getFlag("pf1-next", "ammoRecovery");
     const ammoRecovery = recoveryData?.[attackIndex]?.[ammoId];
     // Backwards compatibility (PF1 v10) with old messages
     if (ammoRecovery?.failed === true) return;
@@ -369,7 +369,7 @@ export class Actions {
     if (recovered > 0) promises.push(ammoItem.addCharges(recovered));
 
     // Update chat card
-    promises.push(cm.setFlag("pf1", "ammoRecovery", { [attackIndex]: { [ammoId]: { recovered } } }));
+    promises.push(cm.setFlag("pf1-next", "ammoRecovery", { [attackIndex]: { [ammoId]: { recovered } } }));
 
     return Promise.all(promises).then((_) => {
       ui.notifications.info("PF1.AmmoUsage.Recover.Result", { format: { count: recovered } });

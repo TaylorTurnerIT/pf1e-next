@@ -251,7 +251,7 @@ async function _migrateSkills(actor, actorData, itemOps) {
   if (groups.has("knowledge") && !idents.has("knowledge")) {
     // But only if the actor doesn't already have it
     if (!actor.skills.has("knowledge")) {
-      const knSkl = await fromUuid("Compendium.pf1.skills-core.Item.6JwgxxV2kK12ZN1j");
+      const knSkl = await fromUuid("Compendium.pf1-next.skills-core.Item.6JwgxxV2kK12ZN1j");
       const importOptions = { clearOwnership: true, clearSort: true, clearFolder: true };
       const knData = game.items.fromCompendium(knSkl, importOptions);
       newItems.push(knData);
@@ -380,7 +380,7 @@ function _migrateSpellcastingProfiles(actor, actorData, itemOps) {
             break;
           case "feat": {
             const oldf = actor.itemTypes.feat.find((feat) => {
-              const f = feat.getFlag("pf1", "migratedFor");
+              const f = feat.getFlag("pf1-next", "migratedFor");
               if ((f.class || "") !== (profileData.class || "")) return false;
               return f.identifier === profileId;
             });

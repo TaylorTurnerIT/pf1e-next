@@ -142,45 +142,45 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
   static PARTS = {
     main: {
       root: true,
-      template: "systems/pf1/templates/items/base-item-sheet.hbs",
+      template: "systems/pf1-next/templates/items/base-item-sheet.hbs",
       templates: [
-        "systems/pf1/templates/internal/content-source-view.hbs",
-        "systems/pf1/templates/internal/header-notifications.hbs",
-        "systems/pf1/templates/items/parts/item-name.hbs",
+        "systems/pf1-next/templates/internal/content-source-view.hbs",
+        "systems/pf1-next/templates/internal/header-notifications.hbs",
+        "systems/pf1-next/templates/items/parts/item-name.hbs",
       ],
     },
     header: {
-      template: "systems/pf1/templates/items/headers/common-item-header.hbs",
-      templates: ["systems/pf1/templates/internal/content-source-view.hbs"],
+      template: "systems/pf1-next/templates/items/headers/common-item-header.hbs",
+      templates: ["systems/pf1-next/templates/internal/content-source-view.hbs"],
     },
     sidebar: {
       templates: [
-        "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-tags.hbs",
+        "systems/pf1-next/templates/items/parts/item-sidebar-inputs.hbs",
+        "systems/pf1-next/templates/items/parts/item-sidebar-tags.hbs",
       ],
     },
     description: {
       scrollable: [".description-sections"],
     },
     changes: {
-      template: "systems/pf1/templates/items/parts/item-changes.hbs",
+      template: "systems/pf1-next/templates/items/parts/item-changes.hbs",
       templates: [
-        "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
-        "systems/pf1/templates/items/parts/item-resistances.hbs",
-        "systems/pf1/templates/items/parts/item-proficiencies.hbs",
-        "systems/pf1/templates/items/parts/item-class-skills.hbs",
-        "systems/pf1/templates/items/parts/item-creature-type.hbs",
+        "systems/pf1-next/templates/items/parts/item-change-tooltip.hbs",
+        "systems/pf1-next/templates/items/parts/item-resistances.hbs",
+        "systems/pf1-next/templates/items/parts/item-proficiencies.hbs",
+        "systems/pf1-next/templates/items/parts/item-class-skills.hbs",
+        "systems/pf1-next/templates/items/parts/item-creature-type.hbs",
       ],
       scrollable: [""],
       identified: true,
     },
     links: {
-      template: "systems/pf1/templates/items/parts/item-links.hbs",
+      template: "systems/pf1-next/templates/items/parts/item-links.hbs",
       scrollable: [""],
     },
     advanced: {
-      template: "systems/pf1/templates/items/tabs/common-advanced-tab.hbs",
-      templates: ["systems/pf1/templates/items/parts/active-effects.hbs"],
+      template: "systems/pf1-next/templates/items/tabs/common-advanced-tab.hbs",
+      templates: ["systems/pf1-next/templates/items/parts/active-effects.hbs"],
       scrollable: [""],
       identified: true,
     },
@@ -472,7 +472,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
         await this._prepareMainContext(context, options);
         break;
       case "header":
-        context.parts.header = `systems/pf1/templates/items/headers/${this.item.type}-header.hbs`;
+        context.parts.header = `systems/pf1-next/templates/items/headers/${this.item.type}-header.hbs`;
         // Content source, fill in from registry
         this._prepareContentSource(context);
         break;
@@ -2002,7 +2002,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
             icon: "fa-solid fa-rectangle-list",
           },
           content: await foundry.applications.handlebars.renderTemplate(
-            "systems/pf1/templates/apps/script-category-select.hbs",
+            "systems/pf1-next/templates/apps/script-category-select.hbs",
             {
               id: "add-macro-" + this.id,
               categories: categoryChoices,
@@ -2326,7 +2326,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
       position: {
         width: 360,
       },
-      content: await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dialogs/migration-prompt.hbs"),
+      content: await foundry.applications.handlebars.renderTemplate("systems/pf1-next/templates/dialogs/migration-prompt.hbs"),
       ok: {
         callback: (event, button, app) => {
           const form = app.element.querySelector("form");
@@ -2697,7 +2697,7 @@ export class ItemSheetPF extends HandlebarsApplicationMixin(ItemSheetV2) {
 
     const content = document.createElement("div");
     content.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/items/parts/item-change-tooltip.hbs",
+      "systems/pf1-next/templates/items/parts/item-change-tooltip.hbs",
       { changeId, editable: this.isSafeEditable },
     );
 

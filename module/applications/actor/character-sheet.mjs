@@ -6,7 +6,7 @@ import { BaseCharacterSheetPF } from "./abstract/base-character-sheet.mjs";
  * @hideconstructor
  */
 export class CharacterSheetPF extends BaseCharacterSheetPF {
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
+  static PRELOAD_TEMPLATES = ["systems/pf1-next/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.PC",
@@ -30,7 +30,7 @@ export class CharacterSheetPF extends BaseCharacterSheetPF {
     ...super.PARTS,
     main: {
       ...super.PARTS.main,
-      template: "systems/pf1/templates/actors/character-sheet.hbs",
+      template: "systems/pf1-next/templates/actors/character-sheet.hbs",
     },
   };
 

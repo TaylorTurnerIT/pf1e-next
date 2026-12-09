@@ -32,7 +32,7 @@ export class Troubleshooter extends Singleton(HandlebarsApplicationMixin(Applica
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/troubleshooter.hbs",
+      template: "systems/pf1-next/templates/apps/troubleshooter.hbs",
     },
   };
 

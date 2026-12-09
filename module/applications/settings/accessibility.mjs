@@ -31,7 +31,7 @@ export class AccessibilitySettings extends api.HandlebarsApplicationMixin(api.Ap
 
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/settings/accessibility.hbs",
+      template: "systems/pf1-next/templates/settings/accessibility.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

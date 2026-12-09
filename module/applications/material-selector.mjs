@@ -37,7 +37,7 @@ export class MaterialSelector extends HandlebarsApplicationMixin(NoAutocomplete(
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/material-selector.hbs",
+      template: "systems/pf1-next/templates/apps/material-selector.hbs",
       scrollable: [".material-list"],
     },
     footer: {

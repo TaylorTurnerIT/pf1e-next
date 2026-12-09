@@ -1,7 +1,7 @@
 import { createTestActor, addCompendiumItemToActor } from "./actor-utils.mjs";
 
 async function addChargedBow(actor) {
-  const bow = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Composite Longbow");
+  const bow = await addCompendiumItemToActor(actor, "pf1-next.weapons-and-ammo", "Composite Longbow");
   await bow.defaultAction.update({
     ammo: { type: "arrow" },
     uses: { cost: "1", perAttack: true },
@@ -9,7 +9,7 @@ async function addChargedBow(actor) {
   });
   await bow.update({ "system.uses": { per: "charges", value: 20, maxFormula: "20" } });
 
-  const arrows = await addCompendiumItemToActor(actor, "pf1.weapons-and-ammo", "Arrow");
+  const arrows = await addCompendiumItemToActor(actor, "pf1-next.weapons-and-ammo", "Arrow");
   await arrows.update({ system: { quantity: 20, abundant: false } });
   await bow.update({ "system.ammo.default": arrows.id });
   return { bow, arrows };

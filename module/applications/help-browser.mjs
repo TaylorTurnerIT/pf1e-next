@@ -34,7 +34,7 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/help-browser.hbs",
+      template: "systems/pf1-next/templates/apps/help-browser.hbs",
     },
   };
 
@@ -90,7 +90,7 @@ export class HelpBrowserPF extends Singleton(HandlebarsApplicationMixin(Applicat
    * @hidden
    */
   async _prepareContext(options) {
-    this.constructor.MD ??= await foundry.utils.fetchJsonWithTimeout("systems/pf1/help.json");
+    this.constructor.MD ??= await foundry.utils.fetchJsonWithTimeout("systems/pf1-next/help.json");
 
     const separator = "/";
     const url = this.currentUrl;

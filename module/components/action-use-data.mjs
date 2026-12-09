@@ -196,7 +196,7 @@ export class ActionUseData {
   /**
    * The template to be used for the creation of the chat message.
    */
-  chatTemplate = "systems/pf1/templates/chat/attack-roll.hbs";
+  chatTemplate = "systems/pf1-next/templates/chat/attack-roll.hbs";
   /**
    * Data used to render the chat card template.
    */

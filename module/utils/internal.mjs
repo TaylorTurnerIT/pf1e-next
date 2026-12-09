@@ -651,11 +651,16 @@ export function callHook(hookId, ...args) {
  */
 export async function getSkillSet() {
   const { packs } = game.settings.get("pf1", "skills");
+  const systemId = game.system?.id || pf1.const.SYSTEM_ID;
 
   const t0 = performance.now();
 
+  const resolvedPacks = [...packs]
+    .map((p) => game.packs.get(p) ?? game.packs.get(String(p).replace(/^pf1\./, `${systemId}.`)))
+    .filter(Boolean);
+
   /** @type {Array<SkillItem[]>} */
-  let skills = await Promise.all([...packs].map((p) => game.packs.get(p).getDocuments()));
+  let skills = await Promise.all(resolvedPacks.map((pack) => pack.getDocuments()));
   skills = skills.flat();
 
   const t1 = performance.now();

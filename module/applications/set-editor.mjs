@@ -57,7 +57,7 @@ export class SetEditor extends HandlebarsApplicationMixin(Application) {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/set-editor.hbs",
+      template: "systems/pf1-next/templates/apps/set-editor.hbs",
     },
   };
 

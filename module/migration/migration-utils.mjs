@@ -57,7 +57,7 @@ export function registerRedirects() {
  * @param {object} updateData
  */
 export function setMigratedVersion(updateData) {
-  foundry.utils.setProperty(updateData, "flags.pf1.migration", game.system.version);
+  foundry.utils.setProperty(updateData, "flags.pf1-next.migration", game.system.version);
 }
 
 /**

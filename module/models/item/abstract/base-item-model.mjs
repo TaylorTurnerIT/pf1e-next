@@ -1832,7 +1832,7 @@ export class BaseItemModel extends CompactingMixin(foundry.abstract.TypeDataMode
     );
 
     const hookData = {
-      template: "systems/pf1/templates/chat/items/item-card.hbs",
+      template: "systems/pf1-next/templates/chat/items/item-card.hbs",
       templateData,
       msgData: messageData,
       get chatData() {

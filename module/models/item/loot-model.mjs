@@ -111,7 +111,7 @@ export class LootModel extends PhysicalItemModel {
   } = {}) {
     const headerContent
       = header && identified
-        ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/attack-header.hbs", {
+        ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/items/description/attack-header.hbs", {
             ...data,
             ...(await this._getDescriptionData({ rollData, actionId, isolated })),
             chatcard: chatcard === true,

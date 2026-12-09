@@ -157,7 +157,7 @@ export class TokenDocumentPF extends foundry.documents.TokenDocument {
   _syncSenses() {
     if (!this.actorId) return;
     if (!pf1.settings.vision) return;
-    if (this.getFlag("pf1", "customVisionRules")) return;
+    if (this.getFlag("pf1-next", "customVisionRules")) return;
     const actor = this.actor;
     if (!actor) return;
 

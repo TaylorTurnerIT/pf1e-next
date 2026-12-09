@@ -26,7 +26,7 @@ export class GridPicker extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static PARTS = {
     grid: {
-      template: "systems/pf1/templates/widgets/grid-picker.hbs",
+      template: "systems/pf1-next/templates/widgets/grid-picker.hbs",
     },
   };
 

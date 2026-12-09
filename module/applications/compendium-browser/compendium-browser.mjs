@@ -66,7 +66,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
    *
    * @type {string}
    */
-  static ENTRY_TEMPLATE = "systems/pf1/templates/apps/compendium-browser/entries.hbs";
+  static ENTRY_TEMPLATE = "systems/pf1-next/templates/apps/compendium-browser/entries.hbs";
 
   /**
    * A `Promise` that resolves once all pack indexes have been loaded.
@@ -231,19 +231,19 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(NoAutocomplete
   static PARTS = {
     root: {
       root: true,
-      template: "systems/pf1/templates/apps/compendium-browser/compendium-browser.hbs",
+      template: "systems/pf1-next/templates/apps/compendium-browser/compendium-browser.hbs",
     },
     filters: {
-      template: "systems/pf1/templates/apps/compendium-browser/compendium-filters.hbs",
+      template: "systems/pf1-next/templates/apps/compendium-browser/compendium-filters.hbs",
       scrollable: [""],
       templates: [
-        "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs",
-        "systems/pf1/templates/apps/compendium-browser/text-filter.hbs",
+        "systems/pf1-next/templates/apps/compendium-browser/checkbox-filter.hbs",
+        "systems/pf1-next/templates/apps/compendium-browser/text-filter.hbs",
       ],
     },
     results: {
-      template: "systems/pf1/templates/apps/compendium-browser/compendium-results.hbs",
-      templates: ["systems/pf1/templates/apps/compendium-browser/entries.hbs"],
+      template: "systems/pf1-next/templates/apps/compendium-browser/compendium-results.hbs",
+      templates: ["systems/pf1-next/templates/apps/compendium-browser/entries.hbs"],
       scrollable: [".directory-list"],
     },
   };

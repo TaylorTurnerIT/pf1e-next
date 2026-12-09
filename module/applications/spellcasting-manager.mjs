@@ -34,7 +34,7 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
   /** @hidden */
   static PARTS = {
     manager: {
-      template: "systems/pf1/templates/apps/spellcasting-manager.hbs",
+      template: "systems/pf1-next/templates/apps/spellcasting-manager.hbs",
     },
   };
 
@@ -247,7 +247,7 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
 
     const content = document.createElement("div");
     content.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/dialogs/create-spellcasting-profile.hbs",
+      "systems/pf1-next/templates/dialogs/create-spellcasting-profile.hbs",
       templateData,
     );
 

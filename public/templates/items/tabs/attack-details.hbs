@@ -1,5 +1,5 @@
 <section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
-  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-actions.hbs"}}
 
   {{!-- Attack Type --}}
   <div class="form-group">
@@ -55,13 +55,13 @@
   </div>
 
   {{!-- Ammo Config --}}
-  {{> "systems/pf1/templates/items/parts/item-ammo.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-ammo.hbs"}}
 
   {{!-- Base Types --}}
-  {{> "systems/pf1/templates/items/parts/item-base-types.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-base-types.hbs"}}
 
   {{!-- Weapon Groups --}}
-  {{> "systems/pf1/templates/items/parts/item-weapon-groups.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-weapon-groups.hbs"}}
 
   {{!-- Weapon Properties --}}
   <div class="weapon-properties form-group">
@@ -101,23 +101,23 @@
   </div>
 
   {{!-- Material Info and Selector --}}
-  {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
+  {{> "systems/pf1-next/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
 
   {{!-- Alignment Types --}}
-  {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
+  {{> "systems/pf1-next/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
 
   {{!-- Modifications --}}
-  {{> "systems/pf1/templates/items/parts/item-modifications.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-modifications.hbs"}}
 
   {{!-- Advanced --}}
   <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 
   {{! Tags }}
-  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tags.hbs"}}
 
   {{! Identifier Tag }}
-  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tag.hbs"}}
 
   {{!-- Associated Class --}}
-  {{> "systems/pf1/templates/items/parts/item-class-link.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-class-link.hbs"}}
 </section>

@@ -94,9 +94,9 @@ export const registerAttackIterativesTests = () => {
         await game.settings.set("pf1", "unchainedActionEconomy", false);
 
         // Monk
-        const baseCls = await fromUuid("Compendium.pf1.classes.Item.W8dxwZ1CZiwLKsqr");
+        const baseCls = await fromUuid("Compendium.pf1-next.classes.Item.W8dxwZ1CZiwLKsqr");
         // Unarmed Strike
-        const baseAtk = await fromUuid("Compendium.pf1.monster-abilities.Item.1sU57tRb1My6XZMC");
+        const baseAtk = await fromUuid("Compendium.pf1-next.monster-abilities.Item.1sU57tRb1My6XZMC");
 
         actor = new Actor.implementation({
           name: "test monk",

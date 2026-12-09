@@ -235,7 +235,7 @@ export class ImplantModel extends PhysicalItemModel {
     container = true,
   } = {}) {
     const headerContent = header
-      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/implant-header.hbs", {
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/items/description/implant-header.hbs", {
           ...data,
           ...(await this._getDescriptionData({ rollData, actionId, isolated })),
           chatcard: chatcard === true,

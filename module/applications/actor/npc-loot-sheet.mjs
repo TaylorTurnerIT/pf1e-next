@@ -6,7 +6,7 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class LootSheetPF extends ActorSheetPF {
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
+  static PRELOAD_TEMPLATES = ["systems/pf1-next/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.NPCLoot",
@@ -38,23 +38,23 @@ export class LootSheetPF extends ActorSheetPF {
   static PARTS = {
     main: {
       root: true,
-      template: "systems/pf1/templates/actors/npc-sheet-loot.hbs",
+      template: "systems/pf1-next/templates/actors/npc-sheet-loot.hbs",
     },
     header: {
-      template: "systems/pf1/templates/actors/npc-loot/npc-loot-header.hbs",
+      template: "systems/pf1-next/templates/actors/npc-loot/npc-loot-header.hbs",
     },
     inventory: {
-      template: "systems/pf1/templates/actors/npc-loot/npc-loot-inventory.hbs",
+      template: "systems/pf1-next/templates/actors/npc-loot/npc-loot-inventory.hbs",
       templates: [
-        "systems/pf1/templates/actors/parts/actor-inventory-contents.hbs",
-        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
-        "systems/pf1/templates/actors/parts/actor-currency.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-inventory-contents.hbs",
+        "systems/pf1-next/templates/tooltips/item-weight-tooltip.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-currency.hbs",
       ],
       scrollable: [".item-groups-list"],
     },
     notes: {
-      template: "systems/pf1/templates/actors/npc-loot/npc-loot-notes.hbs",
-      templates: ["systems/pf1/templates/internal/table_magic-items.hbs"],
+      template: "systems/pf1-next/templates/actors/npc-loot/npc-loot-notes.hbs",
+      templates: ["systems/pf1-next/templates/internal/table_magic-items.hbs"],
       scrollable: [".editor-content"],
     },
   };
@@ -90,7 +90,7 @@ export class LootSheetPF extends ActorSheetPF {
       return {
         limited: {
           // TODO: Custom limited sheet
-          template: "systems/pf1/templates/actors/limited-sheet.hbs",
+          template: "systems/pf1-next/templates/actors/limited-sheet.hbs",
         },
       };
     }
@@ -142,7 +142,7 @@ export class LootSheetPF extends ActorSheetPF {
 
     switch (partId) {
       case "header":
-        context.sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier");
+        context.sellMultiplier = this.actor.getFlag("pf1-next", "sellMultiplier");
         context.defaultSellMultiplier = pf1.config.saleRatios.default ?? 1;
         break;
       case "inventory": {

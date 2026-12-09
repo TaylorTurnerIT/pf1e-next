@@ -18,7 +18,7 @@ export async function prompt(options = {}, context = {}) {
   options.classes ??= [];
 
   const messageMode = options.messageMode || game.settings.get("core", "messageMode");
-  const template = options.template || "systems/pf1/templates/chat/roll-dialog.hbs";
+  const template = options.template || "systems/pf1-next/templates/chat/roll-dialog.hbs";
 
   options.staticRoll ??= null;
 

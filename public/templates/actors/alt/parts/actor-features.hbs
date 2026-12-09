@@ -26,7 +26,7 @@
     </div>
   </div>
 
-  {{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="features" sections=altFeatures}}
+  {{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category="features" sections=altFeatures}}
 
   <section class="feats-body">
     {{#each altFeatures as |section|}}
@@ -93,9 +93,9 @@
                       <div class="flexcol">
                         <h2 class="block-header item-name-text" style="margin: 0; font-size: 1.65rem;">{{item.name}}</h2>
                         <div class="flexrow class-view">
-                          <span class="class-view-info"><strong>{{localize "PF1.HitDieShort"}}:</strong> {{localize "PF1AS.DieLetter"}}{{item.system.hd}}</span>
-                          <span class="class-view-info"><strong>{{localize "PF1.HPShort"}}:</strong> {{item.system.hp}} / {{item.hpMax}}</span>
-                          <span class="class-view-info"><strong>{{localize "PF1.SkillsPerLevel"}}:</strong> {{item.system.skillsPerLevel}}</span>
+                          <span class="class-view-info"><strong>{{localize "PF1.HitDie.Abbr.one"}}:</strong> {{localize "PF1AS.DieLetter"}}{{item.system.hd}}</span>
+                          <span class="class-view-info"><strong>{{localize "PF1.Health.HitPoints.Abbr"}}:</strong> {{item.system.hp}} / {{item.hpMax}}</span>
+                          <span class="class-view-info"><strong>{{localize "PF1.ItemConfig.Class.SkillsPerLevel"}}:</strong> {{item.system.skillsPerLevel}}</span>
                           <span class="class-view-info"><strong>{{localize "PF1.BAB.Abbr"}}:</strong> {{lookup @root.config.classBAB item.system.bab}}</span>
                         </div>
                         <h3 class="block-header class-features-toggle" data-action="toggleClassFeatures" data-item-id="{{item.id}}" style="cursor: pointer;">

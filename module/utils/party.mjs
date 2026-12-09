@@ -57,7 +57,7 @@ export class PartyRestConfig extends HandlebarsApplicationMixin(NoAutocomplete(A
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/party-rest.hbs",
+      template: "systems/pf1-next/templates/apps/party-rest.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

@@ -7,7 +7,7 @@ import { NPCSheetPF } from "./npc-sheet.mjs";
  */
 export class NPCLiteSheetPF extends NPCSheetPF {
   /** @inheritDoc */
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
+  static PRELOAD_TEMPLATES = ["systems/pf1-next/templates/actors/limited-sheet.hbs"];
 
   /** @inheritDoc */
   static SHEET_CONFIG = {
@@ -32,20 +32,20 @@ export class NPCLiteSheetPF extends NPCSheetPF {
   static PARTS = {
     main: {
       root: true,
-      template: "systems/pf1/templates/actors/npc-sheet-lite.hbs",
+      template: "systems/pf1-next/templates/actors/npc-sheet-lite.hbs",
     },
     header: {
-      template: "systems/pf1/templates/actors/npc-lite/npc-lite-header.hbs",
-      templates: ["systems/pf1/templates/internal/header-notifications.hbs"],
+      template: "systems/pf1-next/templates/actors/npc-lite/npc-lite-header.hbs",
+      templates: ["systems/pf1-next/templates/internal/header-notifications.hbs"],
     },
     // Tabs
     summary: {
-      template: "systems/pf1/templates/actors/npc-lite/npc-lite-summary.hbs",
+      template: "systems/pf1-next/templates/actors/npc-lite/npc-lite-summary.hbs",
       scrollable: [".item-groups-list"],
     },
     notes: {
-      template: "systems/pf1/templates/actors/npc-lite/npc-lite-notes.hbs",
-      templates: ["systems/pf1/templates/internal/table_magic-items.hbs"],
+      template: "systems/pf1-next/templates/actors/npc-lite/npc-lite-notes.hbs",
+      templates: ["systems/pf1-next/templates/internal/table_magic-items.hbs"],
       scrollable: [""],
     },
   };

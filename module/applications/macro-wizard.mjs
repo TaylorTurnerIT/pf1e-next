@@ -75,18 +75,18 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_TYPE = ["use", "toggle", "card", "sheet"];
 
   static IMAGES = /** @type {const} */ ({
-    defenses: "systems/pf1/icons/items/armor/shield-light-metal.png",
-    cmb: "systems/pf1/icons/feats/improved-grapple.jpg",
-    save: "systems/pf1/icons/items/inventory/dice.jpg", // TODO: Replace
-    skill: "systems/pf1/icons/items/inventory/dice.jpg", // TODO: Replace
-    cl: "systems/pf1/icons/spells/wind-grasp-eerie-3.jpg",
-    concentration: "systems/pf1/icons/skills/light_01.jpg",
-    bab: "systems/pf1/icons/skills/yellow_08.jpg",
-    initiative: "systems/pf1/icons/skills/weapon_41.jpg",
-    abilityScore: "systems/pf1/icons/skills/blue_35.jpg",
-    "attack.melee": "systems/pf1/icons/skills/weapon_23.jpg",
-    "attack.ranged": "systems/pf1/icons/skills/arrow_07.jpg",
-    "attack.cmb": "systems/pf1/icons/feats/improved-grapple.jpg",
+    defenses: "systems/pf1-next/icons/items/armor/shield-light-metal.png",
+    cmb: "systems/pf1-next/icons/feats/improved-grapple.jpg",
+    save: "systems/pf1-next/icons/items/inventory/dice.jpg", // TODO: Replace
+    skill: "systems/pf1-next/icons/items/inventory/dice.jpg", // TODO: Replace
+    cl: "systems/pf1-next/icons/spells/wind-grasp-eerie-3.jpg",
+    concentration: "systems/pf1-next/icons/skills/light_01.jpg",
+    bab: "systems/pf1-next/icons/skills/yellow_08.jpg",
+    initiative: "systems/pf1-next/icons/skills/weapon_41.jpg",
+    abilityScore: "systems/pf1-next/icons/skills/blue_35.jpg",
+    "attack.melee": "systems/pf1-next/icons/skills/weapon_23.jpg",
+    "attack.ranged": "systems/pf1-next/icons/skills/arrow_07.jpg",
+    "attack.cmb": "systems/pf1-next/icons/feats/improved-grapple.jpg",
   });
 
   /**
@@ -152,7 +152,7 @@ export class MacroWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static PARTS = {
     main: {
-      template: "systems/pf1/templates/apps/macro-wizard.hbs",
+      template: "systems/pf1-next/templates/apps/macro-wizard.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

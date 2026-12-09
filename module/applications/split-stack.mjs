@@ -47,7 +47,7 @@ export class SplitStack extends foundry.applications.api.DialogV2 {
     initial = Math.clamp(initial || 0, 1, total);
     const max = total - 1;
 
-    const content = await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/apps/split-stack.hbs", {
+    const content = await foundry.applications.handlebars.renderTemplate("systems/pf1-next/templates/apps/split-stack.hbs", {
       initial,
       keep: total - initial,
       max,

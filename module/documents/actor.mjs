@@ -1044,7 +1044,7 @@ export class ActorPF extends foundry.documents.Actor {
    */
   get sharesVision() {
     /** @type {{default: boolean, users: Record<string,boolean>}} */
-    const visionFlag = this.getFlag("pf1", "visionSharing");
+    const visionFlag = this.getFlag("pf1-next", "visionSharing");
     if (!visionFlag) return false;
 
     return visionFlag.users?.[game.user.id] ?? visionFlag.default ?? false;
@@ -1104,7 +1104,7 @@ export class ActorPF extends foundry.documents.Actor {
         }
       }
       else {
-        if (ae.getFlag("pf1", "autoDelete")) {
+        if (ae.getFlag("pf1-next", "autoDelete")) {
           deleteAEs.push(ae.id);
         }
         else {
@@ -1465,7 +1465,13 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    const sizeKey = this.system?.traits?.size?.value ?? "med";
+    const rawSize = this.system?.traits?.size;
+    const sizeKey
+      = typeof rawSize?.value === "number"
+        ? (pf1.utils.Size?.getKey?.(rawSize.value) ?? rawSize.base ?? "med")
+        : (typeof rawSize === "string"
+            ? rawSize
+            : (rawSize?.base ?? "med"));
     const stature = this.system?.traits?.stature === "long" ? "long" : "tall";
     const saves = this.system?.attributes?.savingThrows;
     const baseSaves = {
@@ -2048,7 +2054,7 @@ export class ActorPF extends foundry.documents.Actor {
 
           ae.updateSource({
             "duration.expiry": null,
-            "flags.pf1.autoDelete": true,
+            "flags.pf1-next.autoDelete": true,
           });
 
           if (condition.statuses?.size) {
@@ -3734,7 +3740,7 @@ export class ActorPF extends foundry.documents.Actor {
     if (!size) return null;
 
     // Get relevant tokens
-    const tokens = this.getDependentTokens({ scenes: [scene] }).filter((token) => !token.getFlag("pf1", "staticSize"));
+    const tokens = this.getDependentTokens({ scenes: [scene] }).filter((token) => !token.getFlag("pf1-next", "staticSize"));
     if (!tokens.length) return null;
 
     const { scaleX, scaleY } = this.prototypeToken?.texture ?? {};

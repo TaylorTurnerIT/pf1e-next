@@ -118,7 +118,7 @@ export class ItemCreateDialog extends HandlebarsApplicationMixin(NoAutocomplete(
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/widgets/item-create.hbs",
+      template: "systems/pf1-next/templates/widgets/item-create.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

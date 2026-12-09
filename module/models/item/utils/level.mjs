@@ -64,7 +64,7 @@ export async function addItems(model, actor, curLevel = 0, newLevel = 0, { assoc
      */
     const classAssociations = {};
     // TODO (#2877): check whether we want to maintain `classAssociations` name or change it to `supplements`
-    const updateData = { flags: { pf1: { links: { classAssociations } } } };
+    const updateData = { flags: { "pf1-next": { links: { classAssociations } } } };
     for (const item of items) {
       const link = sources.get(item._stats?.compendiumSource);
 
@@ -99,7 +99,7 @@ export async function removeItems(model, actor, newLevel = 0, { event } = {}) {
    * @see pf1.models.item.utils.level.addItems
    * @type {Record<string, number>}
    */
-  const associations = foundry.utils.deepClone(model.parent.getFlag("pf1", "links.classAssociations") || {});
+  const associations = foundry.utils.deepClone(model.parent.getFlag("pf1-next", "links.classAssociations") || {});
 
   /** @type {Array<string>} */
   const itemIds = [];
@@ -116,7 +116,7 @@ export async function removeItems(model, actor, newLevel = 0, { event } = {}) {
     }
   }
 
-  if (event !== "delete") await model.parent.setFlag("pf1", "links.classAssociations", associations);
+  if (event !== "delete") await model.parent.setFlag("pf1-next", "links.classAssociations", associations);
 
   await Item.implementation.deleteDocuments(itemIds, { parent: actor });
 }

@@ -1,5 +1,5 @@
 <header class="sheet-header flexrow">
-  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+  {{> "systems/pf1-next/templates/internal/header-notifications.hbs"}}
 
   <img class="profile" src="{{actor.img}}" {{#if @root.edit}}data-edit="img" data-action="editImage"{{/if}}>
 
@@ -19,7 +19,7 @@
           <label data-tooltip="PF1.Transaction.SellRateHint">
             {{localize "PF1.Transaction.SellRate"}}
             <input class="value sell-rate blended" placeholder="{{defaultSellMultiplier}}"
-              type="number" name="flags.pf1.sellMultiplier"
+              type="number" name="flags.pf1-next.sellMultiplier"
               value="{{sellMultiplier}}" min="0" step="0.01"
               {{disabled (not @root.edit)}}>
           </label>

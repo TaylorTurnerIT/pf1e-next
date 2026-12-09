@@ -503,7 +503,7 @@ export class ClassModel extends BaseItemModel {
     }
 
     const footerContent = footer
-      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/class-footer.hbs", {
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/items/description/class-footer.hbs", {
           ...data,
           ...(await this._getDescriptionData({ rollData, isolated })),
           chatcard: chatcard === true,

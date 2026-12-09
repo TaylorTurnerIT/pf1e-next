@@ -168,7 +168,7 @@ export const AltSheetMixin = (BaseClass) =>
     static DEFAULT_OPTIONS = {
       classes: ["pf1alt", ALT_SHEET_DEFAULT_THEME],
       position: {
-        width: 860,
+        width: 900,
         height: 840,
       },
       actions: {
@@ -251,7 +251,7 @@ export const AltSheetMixin = (BaseClass) =>
     getAltSheetConfig() {
       const raw
         = this.actor.getFlag?.(ALT_SHEET_FLAG_SCOPE, ALT_SHEET_FLAG_KEY)
-          ?? this.actor.getFlag?.("pf1-alt-sheet", "config");
+          ?? this.actor.flags?.["pf1-alt-sheet"]?.config;
       return normalizeAltSheetConfig(raw);
     }
 
@@ -334,12 +334,12 @@ export const AltSheetMixin = (BaseClass) =>
 
       // Short ability labels (STR..CHA) for Alt-Sheet Summary column
       const shortAbilityKeys = {
-        str: "PF1.AbilityShortStr",
-        dex: "PF1.AbilityShortDex",
-        con: "PF1.AbilityShortCon",
-        int: "PF1.AbilityShortInt",
-        wis: "PF1.AbilityShortWis",
-        cha: "PF1.AbilityShortCha",
+        str: "PF1.AbilityScores.str.Short",
+        dex: "PF1.AbilityScores.dex.Short",
+        con: "PF1.AbilityScores.con.Short",
+        int: "PF1.AbilityScores.int.Short",
+        wis: "PF1.AbilityScores.wis.Short",
+        cha: "PF1.AbilityScores.cha.Short",
       };
       const altAbilities = {};
       for (const [k, abl] of Object.entries(sys.abilities ?? {})) {
@@ -400,9 +400,11 @@ export const AltSheetMixin = (BaseClass) =>
 
       if (partId === "summary" || partId === "skills") {
         const linkedSkills = context.rollData?._linked?.skills ?? null;
+        const rawSets = context.skills?.sets ?? this.actor.getSkillTree?.({ sort: true, sets: true }) ?? {};
         const altSkillsSets = {};
         const allFlat = [];
-        for (const [setKey, entries] of Object.entries(context.skills?.sets ?? {})) {
+        for (const [setKey, setVal] of Object.entries(rawSets)) {
+          const entries = Array.isArray(setVal) ? setVal : (Array.isArray(setVal?.skills) ? setVal.skills : []);
           const rows = buildAltSkillRows(entries, context.altSheet, linkedSkills);
           altSkillsSets[setKey] = rows;
           allFlat.push(...rows);
@@ -427,7 +429,7 @@ export const AltSheetMixin = (BaseClass) =>
         const baseFeatures = Array.isArray(context.features) ? [...context.features] : [];
         baseFeatures.unshift({
           id: "class",
-          label: game?.i18n?.localize?.("PF1.Classes") ?? "Classes",
+          label: game?.i18n?.localize?.("PF1.ClassPlural") ?? "Classes",
           path: "classes.class",
           create: { type: "class", system: { subType: "base" } },
           interface: { create: true, level: true, types: true },

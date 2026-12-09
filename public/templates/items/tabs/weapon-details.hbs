@@ -1,5 +1,5 @@
 <section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
-  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-actions.hbs"}}
 
   {{#if @root.editable}}
   <div class="utility-buttons">
@@ -31,7 +31,7 @@
   </div>
 
   {{!-- Weapon Size --}}
-  {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true allowNonHumanoid=true}}
+  {{> "systems/pf1-next/templates/items/parts/item-size.hbs" allowAutoResizing=true allowNonHumanoid=true}}
 
   {{!-- Hands Needed--}}
   <div class="form-group">
@@ -66,13 +66,13 @@
   {{/if}}
 
   {{!-- Ammo Config --}}
-  {{> "systems/pf1/templates/items/parts/item-ammo.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-ammo.hbs"}}
 
   {{!-- Base Types --}}
-  {{> "systems/pf1/templates/items/parts/item-base-types.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-base-types.hbs"}}
 
   {{!-- Weapon Groups --}}
-  {{> "systems/pf1/templates/items/parts/item-weapon-groups.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-weapon-groups.hbs"}}
 
   {{#if showIdentified}}
   {{!-- Weapon Properties --}}
@@ -111,7 +111,7 @@
   </div>
 
   {{!-- Material Info and Selector --}}
-  {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
+  {{> "systems/pf1-next/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
 
   <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
   <div class="form-group stacked">
@@ -121,22 +121,22 @@
   </div>
 
   {{!-- Aura --}}
-  {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-aura.hbs"}}
 
   {{!-- Alignment Types --}}
-  {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
+  {{> "systems/pf1-next/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
 
   {{!-- Modifications --}}
-  {{> "systems/pf1/templates/items/parts/item-modifications.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-modifications.hbs"}}
 
   {{!-- Advanced --}}
   {{#if showIdentified}}
   <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 
   {{! Tags }}
-  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tags.hbs"}}
 
   {{! Identifier Tag }}
-  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tag.hbs"}}
   {{/if}}
 </section>

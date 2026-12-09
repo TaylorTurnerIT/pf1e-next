@@ -597,7 +597,7 @@ export class EquipmentModel extends PhysicalItemModel {
     container = true,
   } = {}) {
     const headerContent = header
-      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/items/description/equipment-header.hbs", {
+      ? pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/items/description/equipment-header.hbs", {
           ...data,
           ...(await this._getDescriptionData({ rollData, actionId, isolated })),
           chatcard: chatcard === true,

@@ -6,10 +6,10 @@ const extraAttackTypes = new Set(["manyshot", "rapidShot", "haste"]);
 
 export class ActionUse {
   static TEMPLATES = [
-    "systems/pf1/templates/internal/damage-type-visual.hbs",
-    "systems/pf1/templates/chat/parts/attack-roll-header.hbs",
-    "systems/pf1/templates/chat/parts/attack-roll-targets.hbs",
-    "systems/pf1/templates/chat/parts/attack-roll-footer.hbs",
+    "systems/pf1-next/templates/internal/damage-type-visual.hbs",
+    "systems/pf1-next/templates/chat/parts/attack-roll-header.hbs",
+    "systems/pf1-next/templates/chat/parts/attack-roll-targets.hbs",
+    "systems/pf1-next/templates/chat/parts/attack-roll-footer.hbs",
   ];
 
   /**
@@ -1662,7 +1662,7 @@ export class ActionUse {
       // elevation: { bottom: 0, top: null },
       levels: [canvas.level.id], // TODO: Support templates ignoring levels?
       flags: {
-        pf1: {
+        "pf1-next": {
           created: game.time.worldTime,
           combat: undefined,
           round: undefined,
@@ -1677,7 +1677,7 @@ export class ActionUse {
 
     // Add targeting info
     if (this.shared.useTargets) {
-      templateData.flags.pf1.targeting = {
+      templateData.flags["pf1-next"].targeting = {
         enabled: true,
         disposition: this.shared.targetDisposition,
       };
@@ -1688,15 +1688,15 @@ export class ActionUse {
     if (combatants?.length) {
       /** @type {pf1.documents.CombatPF} */
       const combat = combatants[0].combat;
-      templateData.flags.pf1.combat = combat.id;
-      templateData.flags.pf1.round = combat.round;
-      templateData.flags.pf1.initiative = combat.initiative;
+      templateData.flags["pf1-next"].combat = combat.id;
+      templateData.flags["pf1-next"].round = combat.round;
+      templateData.flags["pf1-next"].initiative = combat.initiative;
     }
 
     if (this.action.duration.units) {
       const duration = await this.action.getDuration({ rollData: this.rollData });
       if (duration !== null)
-        templateData.flags.pf1.duration = duration;
+        templateData.flags["pf1-next"].duration = duration;
     }
 
     let endEarly = false;
@@ -2072,7 +2072,7 @@ export class ActionUse {
     if (notes.length === 0) return;
 
     const content = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/chat/parts/item-notes.hbs",
+      "systems/pf1-next/templates/chat/parts/item-notes.hbs",
       {
         notes,
         css,

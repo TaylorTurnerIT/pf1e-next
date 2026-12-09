@@ -955,8 +955,26 @@ async function compilePacks(packs = null, { live = false, verbose = false } = {}
           else
             task.title = `Compiling ${pc.dim(dn + "/")}${pc.cyan(pack)}...`;
 
+          const rewriteSystemIds = (value) => {
+            if (typeof value === "string") {
+              if (!value.includes("pf1")) return value;
+              return value
+                .replaceAll("systems/pf1/", `systems/${manifest.id}/`)
+                .replaceAll("Compendium.pf1.", `Compendium.${manifest.id}.`);
+            }
+            if (Array.isArray(value)) {
+              for (let i = 0; i < value.length; i++) value[i] = rewriteSystemIds(value[i]);
+              return value;
+            }
+            if (value && typeof value === "object") {
+              for (const key of Object.keys(value)) value[key] = rewriteSystemIds(value[key]);
+            }
+            return value;
+          };
+
           const processFile = (entry, context) => {
             entries += 1;
+            rewriteSystemIds(entry);
             if (verbose) {
               task.title = `Compiling ${pc.dim(dn + "/")}${pc.cyan(pack)} ` + pc.dim(`(${pc.greenBright(entries)} entries): ${pc.cyan(entry.name)}`);
             }

@@ -29,25 +29,25 @@ export class ClassSheetPF extends ItemSheetPF {
       ...super.PARTS.header,
       templates: [
         ...super.PARTS.header.templates,
-        "systems/pf1/templates/items/headers/class-header.hbs",
-        "systems/pf1/templates/items/parts/item-summary.hbs",
+        "systems/pf1-next/templates/items/headers/class-header.hbs",
+        "systems/pf1-next/templates/items/parts/item-summary.hbs",
       ],
     },
     sidebar: {
-      template: "systems/pf1/templates/items/sidebar/class-sidebar.hbs",
+      template: "systems/pf1-next/templates/items/sidebar/class-sidebar.hbs",
       templates: [...super.PARTS.sidebar.templates],
     },
     description: {
       ...super.PARTS.description,
-      template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
+      template: "systems/pf1-next/templates/items/tabs/immaterial-description.hbs",
       templates: [
-        "systems/pf1/templates/items/parts/item-instructions.hbs",
-        "systems/pf1/templates/items/description/class-footer.hbs",
+        "systems/pf1-next/templates/items/parts/item-instructions.hbs",
+        "systems/pf1-next/templates/items/description/class-footer.hbs",
       ],
     },
     details: {
-      template: "systems/pf1/templates/items/tabs/class-details.hbs",
-      templates: ["systems/pf1/templates/items/parts/item-tags.hbs", "systems/pf1/templates/items/parts/item-tag.hbs"],
+      template: "systems/pf1-next/templates/items/tabs/class-details.hbs",
+      templates: ["systems/pf1-next/templates/items/parts/item-tags.hbs", "systems/pf1-next/templates/items/parts/item-tag.hbs"],
       scrollable: [""],
     },
   };

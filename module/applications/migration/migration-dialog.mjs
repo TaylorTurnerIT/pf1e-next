@@ -57,10 +57,10 @@ export class MigrationDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/migration-progress.hbs",
+      template: "systems/pf1-next/templates/apps/migration-progress.hbs",
     },
     status: {
-      template: "systems/pf1/templates/apps/migration-status.hbs",
+      template: "systems/pf1-next/templates/apps/migration-status.hbs",
     },
   };
 

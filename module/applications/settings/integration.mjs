@@ -49,7 +49,7 @@ export class IntegrationConfig extends AbstractSettingsApplication {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/settings/integration.hbs",
+      template: "systems/pf1-next/templates/settings/integration.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

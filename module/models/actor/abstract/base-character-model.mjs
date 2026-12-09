@@ -3258,7 +3258,7 @@ export class BaseCharacterModel extends BaseActorModel {
 
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/chat/defense-card.hbs",
+        "systems/pf1-next/templates/chat/defense-card.hbs",
         templateData,
       ),
       speaker: ChatMessage.getSpeaker({ actor, token }),

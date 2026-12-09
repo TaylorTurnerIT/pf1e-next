@@ -239,8 +239,8 @@ export const registerActorBasicTests = () => {
             const items = [];
             before(async () => {
               items.push(
-                await addCompendiumItemToActor(actor, "pf1.armors-and-shields", "Full Plate"),
-                await addCompendiumItemToActor(actor, "pf1.classes", "Warpriest"),
+                await addCompendiumItemToActor(actor, "pf1-next.armors-and-shields", "Full Plate"),
+                await addCompendiumItemToActor(actor, "pf1-next.classes", "Warpriest"),
               );
 
               await actor.skills.get("climb").update({ "system.rank": 3 });

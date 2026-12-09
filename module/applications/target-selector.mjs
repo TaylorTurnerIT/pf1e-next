@@ -86,7 +86,7 @@ export class TargetSelector extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = {
     form: {
       root: true,
-      template: "systems/pf1/templates/apps/target-selector.hbs",
+      template: "systems/pf1-next/templates/apps/target-selector.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

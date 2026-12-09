@@ -93,7 +93,7 @@ export function buildAltSkillRows(skillEntries, altConfig, linkedSkills = null) 
 
   const visit = (entry, isSubskill = false) => {
     if (!entry) return;
-    const sys = entry.system ?? entry;
+    const sys = entry.item?.system ?? entry.system ?? entry;
     const fullId = String(sys.fullIdentifier ?? sys.identifier ?? entry.id ?? "");
     const rank = Number(sys.rank ?? 0);
     const mod = Number(sys.mod ?? 0);

@@ -11,7 +11,18 @@ import {
 describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
   it("registers templates, inline enrichers, optional Compact NPC Sheet, and chat hook cleanly", async () => {
     const loadTemplates = vi.fn(async () => undefined);
-    const registerSheet = vi.fn();
+    const registerSheetCalls: unknown[][] = [];
+    const DocumentSheetConfig = {
+      pending: [] as unknown[],
+      registerSheet: vi.fn(function (this: { pending?: unknown[] }, ...args: unknown[]) {
+        if (!Array.isArray(this?.pending)) {
+          throw new TypeError("DocumentSheetConfig.registerSheet must preserve receiver binding");
+        }
+        this.pending.push(args);
+        registerSheetCalls.push(args);
+      }),
+    };
+    const registerSheet = DocumentSheetConfig.registerSheet;
     const hooksOn = vi.fn();
     const enrichers: Array<{ id: string; pattern: RegExp; enricher: (m: RegExpMatchArray) => Promise<unknown> }> = [];
 
@@ -26,7 +37,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       Hooks: { on: hooksOn },
       foundry: {
         applications: {
-          apps: { DocumentSheetConfig: { registerSheet } },
+          apps: { DocumentSheetConfig },
           api: { HandlebarsApplicationMixin: FakeMixin },
           sheets: { ActorSheet: FakeActorSheet },
           handlebars: { loadTemplates },

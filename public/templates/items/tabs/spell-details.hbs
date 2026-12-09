@@ -1,5 +1,5 @@
 <section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
-  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-actions.hbs"}}
 
   {{!-- Spell School --}}
   <div class="form-group">
@@ -12,10 +12,10 @@
   </div>
 
   {{!-- Subschool --}}
-  {{> "systems/pf1/templates/items/parts/spell-subschool.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/spell-subschool.hbs"}}
 
   {{!-- Descriptors --}}
-  {{> "systems/pf1/templates/items/parts/spell-descriptors.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/spell-descriptors.hbs"}}
 
   <h3 class="form-header">{{localize "TYPES.Item.spellcasting"}}</h3>
 
@@ -43,7 +43,7 @@
     </div>
   </div>
 
-  {{> "systems/pf1/templates/items/parts/spell-learned-at.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/spell-learned-at.hbs"}}
 
   {{!-- Misc --}}
   <h3 class="form-header">{{localize "PF1.Misc.Label"}}</h3>
@@ -72,7 +72,7 @@
 
   {{#if hasDamage}}
     {{!-- Material Info and Selector --}}
-    {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
+    {{> "systems/pf1-next/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
   {{/if}}
 
   <h3 class="form-header">{{localize "PF1.SpellComponents.Label"}}</h3>
@@ -241,12 +241,12 @@
 
   {{#if hasDamage}}
   {{!-- Alignment Types --}}
-  {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
+  {{> "systems/pf1-next/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
   {{/if}}
 
   {{!-- Advanced --}}
   <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 
   {{! Tags }}
-  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tags.hbs"}}
 </section>

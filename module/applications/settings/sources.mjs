@@ -45,7 +45,7 @@ export class SourcesConfig extends AbstractSettingsApplication {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/settings/sources.hbs",
+      template: "systems/pf1-next/templates/settings/sources.hbs",
       scrollable: [".sources-list"],
     },
     footer: {

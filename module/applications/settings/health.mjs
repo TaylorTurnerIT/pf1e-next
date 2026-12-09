@@ -218,8 +218,8 @@ export class HealthConfig extends AbstractSettingsApplication {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/settings/health.hbs",
-      templates: ["systems/pf1/templates/settings/health.hbs", "templates/generic/tab-navigation.hbs"],
+      template: "systems/pf1-next/templates/settings/health.hbs",
+      templates: ["systems/pf1-next/templates/settings/health.hbs", "templates/generic/tab-navigation.hbs"],
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

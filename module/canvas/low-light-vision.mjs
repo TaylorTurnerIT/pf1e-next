@@ -18,8 +18,8 @@ export function addLowLightVisionToLightConfig(app, html) {
       hint: _loc("PF1.SETTINGS.DisableLLV.Hint"),
     },
     {
-      name: "flags.pf1.disableLowLight",
-      value: light.getFlag("pf1", "disableLowLight") ?? false,
+      name: "flags.pf1-next.disableLowLight",
+      value: light.getFlag("pf1-next", "disableLowLight") ?? false,
     },
   );
 
@@ -37,7 +37,7 @@ export function addLowLightVisionToLightConfig(app, html) {
  * @param {pf1.documents.TokenDocumentPF} token
  * @returns {boolean}
  */
-const hasSystemVision = (token) => token.getFlag("pf1", "customVisionRules") !== true;
+const hasSystemVision = (token) => token.getFlag("pf1-next", "customVisionRules") !== true;
 
 /**
  * LLV support mixin for AmbientLight and Token
@@ -75,7 +75,7 @@ export const LLVMixin = (Base) =>
       // System vision is disabled
       if (!pf1.settings.vision) return result;
       // This light source has LLV handling disabled
-      if (this.document.getFlag("pf1", "disableLowLight")) return result;
+      if (this.document.getFlag("pf1-next", "disableLowLight")) return result;
 
       const token = this.object?.document;
       if (token && !hasSystemVision(token)) return result;

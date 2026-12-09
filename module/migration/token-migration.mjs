@@ -26,13 +26,13 @@ export async function migrate(token, { marker = true } = {}) {
 
   // Remove disabled but still in use flags
   if (flags.disableLowLight === false) {
-    foundry.utils.setProperty(updateData, "flags.pf1.disableLowLight", _del);
+    foundry.utils.setProperty(updateData, "flags.pf1-next.disableLowLight", _del);
   }
   if (flags.staticSize === false) {
-    foundry.utils.setProperty(updateData, "flags.pf1.staticSize", _del);
+    foundry.utils.setProperty(updateData, "flags.pf1-next.staticSize", _del);
   }
   if (flags.customVisionRules === false) {
-    foundry.utils.setProperty(updateData, "flags.pf1.customVisionRules", _del);
+    foundry.utils.setProperty(updateData, "flags.pf1-next.customVisionRules", _del);
   }
 
   // Remove data from v9 vision handling

@@ -1162,7 +1162,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const template = document.createElement("template");
     template.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+      "systems/pf1-next/templates/tooltips/item-weight-tooltip.hbs",
       {
         quantity: system.quantity,
         ...system.weight.converted,
@@ -1215,7 +1215,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
 
     const template = document.createElement("template");
     template.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
+      "systems/pf1-next/templates/tooltips/source-breakdown-tooltip.hbs",
       context,
     );
 
@@ -2278,7 +2278,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       templateData.properties = templateData.properties?.filter((p) => p.value);
 
       const content = await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-item-summary.hbs",
         templateData,
       );
 
@@ -2797,7 +2797,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       };
 
       const msg = await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/internal/consequence-list.hbs",
+        "systems/pf1-next/templates/internal/consequence-list.hbs",
         templateData,
       );
 
@@ -3049,7 +3049,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     };
     findAllLinks(item);
     // Find class associations
-    const associations = item.getFlag("pf1", "links.classAssociations");
+    const associations = item.getFlag("pf1-next", "links.classAssociations");
     if (associations) {
       for (const itemId of Object.keys(associations)) {
         const item = this.actor.items.get(itemId);
@@ -3480,7 +3480,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
       position: {
         width: 360,
       },
-      content: await foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dialogs/migration-prompt.hbs"),
+      content: await foundry.applications.handlebars.renderTemplate("systems/pf1-next/templates/dialogs/migration-prompt.hbs"),
       ok: {
         callback: (event, button, app) => {
           const form = app.element.querySelector("form");
@@ -3668,7 +3668,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
         };
 
         content = await foundry.applications.handlebars.renderTemplate(
-          "systems/pf1/templates/internal/consequence-list.hbs",
+          "systems/pf1-next/templates/internal/consequence-list.hbs",
           templateData,
         );
         // Only display this button when the item is not a race
@@ -4069,7 +4069,7 @@ export class ActorSheetPF extends foundry.applications.api.HandlebarsApplication
     /** @type {pf1.documents.ItemPF<pf1.models.item.abstract.PhysicalItemModel>} */
     const items = this.actor.items.filter((o) => o.isPhysical);
 
-    const sellMultiplier = this.actor.getFlag("pf1", "sellMultiplier") ?? 1;
+    const sellMultiplier = this.actor.getFlag("pf1-next", "sellMultiplier") ?? 1;
 
     const { saleRatios } = pf1.config;
 

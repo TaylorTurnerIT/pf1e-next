@@ -4,7 +4,7 @@
  * @hideconstructor
  */
 export class RollPF extends Roll {
-  static CHAT_TEMPLATE = "systems/pf1/templates/chat/roll.hbs";
+  static CHAT_TEMPLATE = "systems/pf1-next/templates/chat/roll.hbs";
 
   /**
    * Synchronous and thrown error consuming roll evaluation.
@@ -123,7 +123,7 @@ export class RollPF extends Roll {
       numericParts.push(ttdata);
     }
 
-    return foundry.applications.handlebars.renderTemplate("systems/pf1/templates/dice/tooltip.hbs", {
+    return foundry.applications.handlebars.renderTemplate("systems/pf1-next/templates/dice/tooltip.hbs", {
       parts,
       numericParts,
     });

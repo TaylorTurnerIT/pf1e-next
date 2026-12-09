@@ -561,7 +561,7 @@ export class ItemPF extends foundry.documents.Item {
           ? game.items.fromCompendium(extraItem, { clearFolder: true })
           : extraItem.clone({}, { addSource: true }).toObject();
 
-        foundry.utils.setProperty(itemData, "flags.pf1.source", uuid);
+        foundry.utils.setProperty(itemData, "flags.pf1-next.source", uuid);
 
         const old = allSupplements.get(uuid);
         if (old) old.count += 1;
@@ -638,7 +638,7 @@ export class ItemPF extends foundry.documents.Item {
 
     /** @type {foundry.utils.Collection<string, pf1.documents.ItemPF>} */
     for (const item of newItems) {
-      const source = pf1.utils.internal.uniformUuid(item.getFlag("pf1", "source"));
+      const source = pf1.utils.internal.uniformUuid(item.getFlag("pf1-next", "source"));
       const parent = allItems.find((i) =>
         i.system.links?.supplements?.some((si) => pf1.utils.internal.uniformUuid(si.uuid) === source),
       );
@@ -858,7 +858,7 @@ export class ItemPF extends foundry.documents.Item {
    * ```
    * @example Pack entry
    * ```js
-   * const pack = game.packs.get("pf1.items");
+   * const pack = game.packs.get("pf1-next.items");
    * const soap = pack.index.getName("Soap");
    * const container = ItemPF.getContainer(soap, pack);
    * ```
@@ -2054,7 +2054,7 @@ export class ItemPF extends foundry.documents.Item {
           };
 
           const msg = await foundry.applications.handlebars.renderTemplate(
-            "systems/pf1/templates/internal/consequence-list.hbs",
+            "systems/pf1-next/templates/internal/consequence-list.hbs",
             templateData,
           );
 

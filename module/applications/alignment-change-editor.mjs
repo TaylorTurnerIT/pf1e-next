@@ -22,7 +22,7 @@ export class AlignmentChangeEditor extends HandlebarsApplicationMixin(DocumentSh
 
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/alignment-change-editor.hbs",
+      template: "systems/pf1-next/templates/apps/alignment-change-editor.hbs",
     },
   };
 

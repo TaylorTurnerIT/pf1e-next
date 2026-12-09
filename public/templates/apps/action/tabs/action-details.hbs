@@ -242,7 +242,7 @@
   {{/if}}
 
   {{!-- Damage Formula --}}
-  {{> "systems/pf1/templates/apps/action/parts/damage.hbs"}}
+  {{> "systems/pf1-next/templates/apps/action/parts/damage.hbs"}}
 
   {{#unless isCombatManeuver}}
   {{!-- Power Attack/Deadly Aim properties --}}
@@ -290,10 +290,10 @@
   <h3 class="form-header">{{localize "PF1.Damage.Modifiers"}}</h3>
 
   {{!-- Material Info and Selector --}}
-  {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="material" material=action.material hasBase=false}}
+  {{> "systems/pf1-next/templates/items/parts/item-materials.hbs" reference="material" material=action.material hasBase=false}}
 
   {{!-- Alignment Types --}}
-  {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="alignments" value=action.alignments isAction=true}}
+  {{> "systems/pf1-next/templates/items/parts/item-alignments.hbs" reference="alignments" value=action.alignments isAction=true}}
   {{/if}}
 
   {{!-- Saving Throw --}}

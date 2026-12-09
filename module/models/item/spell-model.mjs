@@ -858,7 +858,7 @@ export class SpellModel extends ActionItemModel {
     if (isWand) {
       itemData.name = _loc("PF1.Create.Item.wand.Name", { name: origData.name });
       defaultAction.name = _loc("PF1.Use.Verb");
-      itemData.img = "systems/pf1/icons/items/inventory/wand-star.jpg";
+      itemData.img = "systems/pf1-next/icons/items/inventory/wand-star.jpg";
       itemData.system.price.base = 0;
       itemData.system.uses.pricePerUse = this.getConsumablePrice(origData, "wand", overrides);
       itemData.system.hardness = 5;
@@ -873,14 +873,14 @@ export class SpellModel extends ActionItemModel {
     else if (isPotion) {
       itemData.name = _loc("PF1.Create.Item.potion.Name", { name: origData.name });
       defaultAction.name = _loc("PF1.Drink");
-      itemData.img = "systems/pf1/icons/items/potions/minor-blue.jpg";
+      itemData.img = "systems/pf1-next/icons/items/potions/minor-blue.jpg";
       itemData.system.price.base = this.getConsumablePrice(origData, "potion", overrides);
       itemData.system.hardness = 1;
     }
     else if (isScroll) {
       itemData.name = _loc("PF1.Create.Item.scroll.Name", { name: origData.name });
       defaultAction.name = _loc("PF1.Use.Verb");
-      itemData.img = "systems/pf1/icons/items/inventory/scroll-magic.jpg";
+      itemData.img = "systems/pf1-next/icons/items/inventory/scroll-magic.jpg";
       itemData.system.price.base = this.getConsumablePrice(origData, "scroll", overrides);
     }
 
@@ -1285,7 +1285,7 @@ export class SpellModel extends ActionItemModel {
     let headerContent = "";
     if (header) {
       headerContent = pf1.utils.handlebars.renderCachedTemplate(
-        "systems/pf1/templates/items/description/spell-header.hbs",
+        "systems/pf1-next/templates/items/description/spell-header.hbs",
         {
           ...data,
           ...(await this._getDescriptionData({ rollData, actionId, isolated })),

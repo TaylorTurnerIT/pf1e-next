@@ -102,36 +102,36 @@ export class ActionSheet extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = {
     root: {
       root: true,
-      template: "systems/pf1/templates/apps/action/action-sheet.hbs",
+      template: "systems/pf1-next/templates/apps/action/action-sheet.hbs",
     },
     header: {
-      template: "systems/pf1/templates/apps/action/tabs/action-header.hbs",
+      template: "systems/pf1-next/templates/apps/action/tabs/action-header.hbs",
     },
     nav: {
       template: "templates/generic/tab-navigation.hbs",
     },
     description: {
-      template: "systems/pf1/templates/apps/action/tabs/action-description.hbs",
+      template: "systems/pf1-next/templates/apps/action/tabs/action-description.hbs",
       scrollable: [""],
     },
     usage: {
-      template: "systems/pf1/templates/apps/action/tabs/action-usage.hbs",
-      templates: ["systems/pf1/templates/apps/action/parts/notes.hbs"],
+      template: "systems/pf1-next/templates/apps/action/tabs/action-usage.hbs",
+      templates: ["systems/pf1-next/templates/apps/action/parts/notes.hbs"],
       scrollable: [""],
     },
     details: {
-      template: "systems/pf1/templates/apps/action/tabs/action-details.hbs",
-      templates: ["systems/pf1/templates/apps/action/parts/damage.hbs"],
+      template: "systems/pf1-next/templates/apps/action/tabs/action-details.hbs",
+      templates: ["systems/pf1-next/templates/apps/action/parts/damage.hbs"],
       scrollable: [""],
     },
     misc: {
-      template: "systems/pf1/templates/apps/action/tabs/action-misc.hbs",
-      templates: ["systems/pf1/templates/apps/action/parts/targets.hbs"],
+      template: "systems/pf1-next/templates/apps/action/tabs/action-misc.hbs",
+      templates: ["systems/pf1-next/templates/apps/action/parts/targets.hbs"],
       scrollable: [""],
     },
     conditionals: {
-      template: "systems/pf1/templates/apps/action/tabs/action-conditionals.hbs",
-      templates: ["systems/pf1/templates/internal/damage-type-visual.hbs"],
+      template: "systems/pf1-next/templates/apps/action/tabs/action-conditionals.hbs",
+      templates: ["systems/pf1-next/templates/internal/damage-type-visual.hbs"],
       scrollable: [""],
     },
   };

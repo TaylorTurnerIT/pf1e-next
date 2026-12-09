@@ -32,7 +32,7 @@ export class ActionSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/action-select.hbs",
+      template: "systems/pf1-next/templates/apps/action-select.hbs",
     },
   };
 

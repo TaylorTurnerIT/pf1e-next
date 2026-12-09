@@ -10,7 +10,7 @@
   </div>
 
   {{!-- Item Size --}}
-  {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true}}
+  {{> "systems/pf1-next/templates/items/parts/item-size.hbs" allowAutoResizing=true}}
 
   <div class="form-group stacked" data-tooltip="PF1.AbundantDesc">
     <label class="checkbox">
@@ -61,25 +61,25 @@
   </div>
 
   {{!-- Material Info and Selector --}}
-  {{> "systems/pf1/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
+  {{> "systems/pf1-next/templates/items/parts/item-materials.hbs" reference="system.material" material=system.material hasBase=true}}
 
   {{!-- Aura --}}
-  {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-aura.hbs"}}
 
   {{!-- Alignment Types --}}
-  {{> "systems/pf1/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
+  {{> "systems/pf1-next/templates/items/parts/item-alignments.hbs" reference="system.alignments" value=system.alignments}}
 
   {{!-- Modifications --}}
-  {{> "systems/pf1/templates/items/parts/item-modifications.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-modifications.hbs"}}
 
   {{!-- Advanced --}}
   {{#if showIdentified}}
   <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 
   {{! Tags }}
-  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tags.hbs"}}
 
   {{! Identifier Tag }}
-  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tag.hbs"}}
   {{/if}}
 </section>

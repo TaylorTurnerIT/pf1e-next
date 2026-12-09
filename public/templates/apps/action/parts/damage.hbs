@@ -4,7 +4,7 @@
     name="damage.{{partKey}}.{{@index}}.formula" value="{{formula}}">
 
   <button type="button" class="damage-edit-button" data-name="{{concat "damage." partKey "." @key ".types"}}" data-action="selectDamageType">
-    {{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=entry edit=true}}
+    {{> "systems/pf1-next/templates/internal/damage-type-visual.hbs" damage=entry edit=true}}
   </button>
 
   <a class="damage-control delete-damage" data-action="removeDamagePart">

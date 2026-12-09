@@ -2,7 +2,7 @@
  * Extends `CONFIG.Token.rulerClass`
  */
 export class TokenRulerPF extends CONFIG.Token.rulerClass {
-  // static WAYPOINT_LABEL_TEMPLATE = "systems/pf1/templates/hud/waypoint-label.hbs";
+  // static WAYPOINT_LABEL_TEMPLATE = "systems/pf1-next/templates/hud/waypoint-label.hbs";
 
   /** @override */
   _getWaypointLabelContext(waypoint, state) {

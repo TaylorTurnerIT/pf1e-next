@@ -18,20 +18,20 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     sidebar: {
       templates: [
         ...super.PARTS.sidebar.templates,
-        "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-aura.hbs",
-        "systems/pf1/templates/items/parts/item-sidebar-enhancement.hbs",
-        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
-        "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
-        "systems/pf1/templates/tooltips/item-hardness-tooltip.hbs",
+        "systems/pf1-next/templates/items/parts/item-sidebar-creatureTypes.hbs",
+        "systems/pf1-next/templates/items/parts/item-sidebar-aura.hbs",
+        "systems/pf1-next/templates/items/parts/item-sidebar-enhancement.hbs",
+        "systems/pf1-next/templates/tooltips/item-weight-tooltip.hbs",
+        "systems/pf1-next/templates/tooltips/item-price-tooltip.hbs",
+        "systems/pf1-next/templates/tooltips/item-hardness-tooltip.hbs",
       ],
     },
     description: {
       ...super.PARTS.description,
-      template: "systems/pf1/templates/items/tabs/physical-description.hbs",
+      template: "systems/pf1-next/templates/items/tabs/physical-description.hbs",
       templates: [
-        "systems/pf1/templates/items/parts/item-creation.hbs",
-        "systems/pf1/templates/items/parts/item-instructions.hbs",
+        "systems/pf1-next/templates/items/parts/item-creation.hbs",
+        "systems/pf1-next/templates/items/parts/item-instructions.hbs",
       ],
     },
   };
@@ -431,7 +431,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     });
 
     const html = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
+      "systems/pf1-next/templates/tooltips/item-weight-tooltip.hbs",
       {
         quantity: system.quantity,
         multiplier: mult,
@@ -476,7 +476,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     parts.shift(); // Remove base
 
     const html = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/item-price-tooltip.hbs",
+      "systems/pf1-next/templates/tooltips/item-price-tooltip.hbs",
       {
         quantity: system.quantity,
         one,
@@ -519,7 +519,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     }
 
     const html = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/item-health-tooltip.hbs",
+      "systems/pf1-next/templates/tooltips/item-health-tooltip.hbs",
       {
         base,
         adjustedBase: sizeBase,
@@ -553,7 +553,7 @@ export class PhysicalItemSheetPF extends ActionItemSheetPF {
     }
 
     const html = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/item-hardness-tooltip.hbs",
+      "systems/pf1-next/templates/tooltips/item-hardness-tooltip.hbs",
       {
         base: hardness,
         enh,

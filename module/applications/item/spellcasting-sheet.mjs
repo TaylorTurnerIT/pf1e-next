@@ -46,7 +46,7 @@ export class SpellcastingSheetPF extends HandlebarsApplicationMixin(ItemSheetV2)
   static PARTS = {
     main: {
       root: true,
-      template: "systems/pf1/templates/items/spellcasting-sheet.hbs",
+      template: "systems/pf1-next/templates/items/spellcasting-sheet.hbs",
       scrollable: [".content"],
     },
   };
@@ -336,7 +336,7 @@ export class SpellcastingSheetPF extends HandlebarsApplicationMixin(ItemSheetV2)
 
     const template = document.createElement("template");
     template.innerHTML = await foundry.applications.handlebars.renderTemplate(
-      "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
+      "systems/pf1-next/templates/tooltips/source-breakdown-tooltip.hbs",
       context,
     );
 

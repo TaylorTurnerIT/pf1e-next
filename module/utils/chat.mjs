@@ -35,7 +35,7 @@ export function hideRollInfo(cm, html) {
  * @returns {string} HTML string containing the info block
  */
 function getIdentifiedBlock({ item, action } = {}) {
-  return pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/chat/parts/gm-description.hbs", {
+  return pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/chat/parts/gm-description.hbs", {
     action,
     item,
     hasUniqueActionName: action?.name && item.name !== action?.name,
@@ -215,7 +215,7 @@ export function hideGMSensitiveInfo(cm, html) {
  * @param {HTMLElement} html - HTML element
  */
 export function alterAmmoRecovery(cm, html) {
-  const recoveryData = cm.getFlag("pf1", "ammoRecovery");
+  const recoveryData = cm.getFlag("pf1-next", "ammoRecovery");
   if (!recoveryData) return;
 
   for (const atkEl of html.querySelectorAll(".chat-attack")) {
@@ -247,7 +247,7 @@ export function alterAmmoRecovery(cm, html) {
  * @param {HTMLElement} html - HTML element
  */
 export function alterTargetDefense(cm, html) {
-  const defenseData = cm.getFlag("pf1", "targetDefense");
+  const defenseData = cm.getFlag("pf1-next", "targetDefense");
   if (!defenseData) return;
 
   for (const targetEl of html.querySelectorAll(".attack-targets .target[data-uuid]")) {
@@ -506,7 +506,7 @@ function messageHookPriorityHack(msg, html) {
 
         const template = document.createElement("template");
         template.innerHTML = pf1.utils.handlebars.renderCachedTemplate(
-          "systems/pf1/templates/chat/parts/message-footer.hbs",
+          "systems/pf1-next/templates/chat/parts/message-footer.hbs",
           {
             message: msg,
             noteGroups,

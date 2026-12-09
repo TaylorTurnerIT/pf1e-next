@@ -57,7 +57,7 @@ export class CategorizedItemPicker extends HandlebarsApplicationMixin(Applicatio
   static PARTS = {
     dialog: {
       root: true,
-      template: "systems/pf1/templates/widgets/categorized-item-picker.hbs",
+      template: "systems/pf1-next/templates/widgets/categorized-item-picker.hbs",
     },
   };
 

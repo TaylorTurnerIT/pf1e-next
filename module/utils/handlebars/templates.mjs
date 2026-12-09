@@ -8,26 +8,26 @@
  */
 const templatePaths = /** @type {const} */ ([
   // Dialogs
-  "systems/pf1/templates/internal/consequence-list.hbs",
+  "systems/pf1-next/templates/internal/consequence-list.hbs",
 
   // Roll dialog
-  "systems/pf1/templates/chat/roll-dialog.hbs",
-  "systems/pf1/templates/apps/parts/actions.hbs",
+  "systems/pf1-next/templates/chat/roll-dialog.hbs",
+  "systems/pf1-next/templates/apps/parts/actions.hbs",
 
   // Chat
-  "systems/pf1/templates/chat/roll-ext.hbs",
-  "systems/pf1/templates/chat/damage-roll.hbs",
+  "systems/pf1-next/templates/chat/roll-ext.hbs",
+  "systems/pf1-next/templates/chat/damage-roll.hbs",
 
-  "systems/pf1/templates/chat/defense-card.hbs",
-  "systems/pf1/templates/chat/defense-card-vehicle.hbs",
+  "systems/pf1-next/templates/chat/defense-card.hbs",
+  "systems/pf1-next/templates/chat/defense-card-vehicle.hbs",
 
-  "systems/pf1/templates/chat/parts/gm-description.hbs",
+  "systems/pf1-next/templates/chat/parts/gm-description.hbs",
 
-  "systems/pf1/templates/chat/parts/item-notes.hbs",
-  "systems/pf1/templates/chat/parts/message-footer.hbs",
+  "systems/pf1-next/templates/chat/parts/item-notes.hbs",
+  "systems/pf1-next/templates/chat/parts/message-footer.hbs",
 
   // Sidebar
-  "systems/pf1/templates/internal/compendium-directory.hbs",
+  "systems/pf1-next/templates/internal/compendium-directory.hbs",
 ]);
 
 /**

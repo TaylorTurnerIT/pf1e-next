@@ -340,7 +340,7 @@ export class BuffModel extends ActionItemModel {
    * @type {pf1.documents.ActiveEffectPF | void}
    */
   get effect() {
-    return this.parent.effects.find((ae) => ae.type === "buff" && ae.getFlag("pf1", "tracker") === true);
+    return this.parent.effects.find((ae) => ae.type === "buff" && ae.getFlag("pf1-next", "tracker") === true);
   }
 
   /** @inheritDoc */
@@ -351,7 +351,7 @@ export class BuffModel extends ActionItemModel {
 
     if (this.conditions?.size) createData.statuses = [...this.conditions];
 
-    foundry.utils.setProperty(createData, "flags.pf1.tracker", true);
+    foundry.utils.setProperty(createData, "flags.pf1-next.tracker", true);
 
     // Add buff durations
     const duration = this.duration;

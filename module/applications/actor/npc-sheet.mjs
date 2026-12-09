@@ -7,8 +7,8 @@ import { BaseCharacterSheetPF } from "./abstract/base-character-sheet.mjs";
  */
 export class NPCSheetPF extends BaseCharacterSheetPF {
   static PRELOAD_TEMPLATES = [
-    "systems/pf1/templates/actors/npc-sheet.hbs",
-    "systems/pf1/templates/actors/limited-sheet.hbs",
+    "systems/pf1-next/templates/actors/npc-sheet.hbs",
+    "systems/pf1-next/templates/actors/limited-sheet.hbs",
   ];
 
   static SHEET_CONFIG = {
@@ -34,7 +34,7 @@ export class NPCSheetPF extends BaseCharacterSheetPF {
     ...super.PARTS,
     main: {
       ...super.PARTS.main,
-      template: "systems/pf1/templates/actors/npc-sheet.hbs",
+      template: "systems/pf1-next/templates/actors/npc-sheet.hbs",
     },
   };
 

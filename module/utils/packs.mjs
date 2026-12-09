@@ -151,18 +151,20 @@ export async function generateSkillCache() {
   skillPromise = promise;
 
   const skills = {};
+  const systemId = game.system?.id || pf1.const.SYSTEM_ID;
+  const normalizePackId = (pid) => (game.packs.has(pid) ? pid : String(pid).replace(/^pf1\./, `${systemId}.`));
   let { packs } = game.settings.get("pf1", "skills");
-  const configPacks = new Set(packs);
-  packs = new Set(packs);
+  const configPacks = new Set([...packs].map(normalizePackId));
+  packs = new Set(configPacks);
 
   // Ensure all standard skill names can be found
-  packs.add("pf1.skills-core");
-  packs.add("pf1.skills-background");
-  packs.add("pf1.skills-consolidated");
+  packs.add(`${systemId}.skills-core`);
+  packs.add(`${systemId}.skills-background`);
+  packs.add(`${systemId}.skills-consolidated`);
 
   const extraPacks = configPacks.symmetricDifference(packs);
 
-  packs = packs.map((pid) => game.packs.get(pid));
+  packs = [...packs].map((pid) => game.packs.get(pid)).filter(Boolean);
 
   await Promise.all(packs.map((pack) => pack.getIndex({ fields: ["system.identifier", "system.grouping", "system.reference", "system.subskills"] })));
 

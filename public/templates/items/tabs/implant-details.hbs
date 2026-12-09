@@ -1,5 +1,5 @@
 <section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
-  {{> "systems/pf1/templates/items/parts/item-actions.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-actions.hbs"}}
 
   {{!-- Type --}}
   <div class="form-group">
@@ -24,7 +24,7 @@
   {{/if}}
 
   {{!-- Equipment Size --}}
-  {{> "systems/pf1/templates/items/parts/item-size.hbs" allowAutoResizing=true}}
+  {{> "systems/pf1-next/templates/items/parts/item-size.hbs" allowAutoResizing=true}}
 
   {{!-- Properties --}}
   <h3 class="form-header">{{localize "PF1.Properties"}}</h3>
@@ -47,16 +47,16 @@
     </label>
   </div>
 
-  {{> "systems/pf1/templates/items/parts/item-aura.hbs"}}
+  {{> "systems/pf1-next/templates/items/parts/item-aura.hbs"}}
 
   {{!-- Advanced --}}
   {{#if showIdentified}}
   <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
 
   {{! Tags }}
-  {{~> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tags.hbs"}}
 
   {{! Identifier Tag }}
-  {{~> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+  {{~> "systems/pf1-next/templates/items/parts/item-tag.hbs"}}
   {{/if}}
 </section>

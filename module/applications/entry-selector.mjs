@@ -18,7 +18,7 @@ export class EntrySelector extends AbstractListSelector {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/entry-selector.hbs",
+      template: "systems/pf1-next/templates/apps/entry-selector.hbs",
     },
   };
 

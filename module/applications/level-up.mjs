@@ -126,14 +126,14 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   static ICONS = {
     fcb: {
       none: "",
-      hp: "systems/pf1/icons/skills/green_19.jpg",
-      skill: "systems/pf1/icons/items/inventory/dice.jpg",
-      alt: "systems/pf1/icons/skills/affliction_22.jpg",
+      hp: "systems/pf1-next/icons/skills/green_19.jpg",
+      skill: "systems/pf1-next/icons/items/inventory/dice.jpg",
+      alt: "systems/pf1-next/icons/skills/affliction_22.jpg",
     },
     health: {
       auto: "",
-      manual: "systems/pf1/icons/skills/green_19.jpg",
-      roll: "systems/pf1/icons/items/inventory/dice.jpg",
+      manual: "systems/pf1-next/icons/skills/green_19.jpg",
+      roll: "systems/pf1-next/icons/items/inventory/dice.jpg",
     },
   };
 
@@ -169,23 +169,23 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   static PARTS = {
     form: {
       root: true,
-      template: "systems/pf1/templates/apps/level-up.hbs",
+      template: "systems/pf1-next/templates/apps/level-up.hbs",
     },
     summary: {
-      template: "systems/pf1/templates/apps/level-up/summary.hbs",
+      template: "systems/pf1-next/templates/apps/level-up/summary.hbs",
       scrollable: [".feature-list"],
     },
     health: {
-      template: "systems/pf1/templates/apps/level-up/health.hbs",
+      template: "systems/pf1-next/templates/apps/level-up/health.hbs",
     },
     fcb: {
-      template: "systems/pf1/templates/apps/level-up/fcb.hbs",
+      template: "systems/pf1-next/templates/apps/level-up/fcb.hbs",
     },
     abilities: {
-      template: "systems/pf1/templates/apps/level-up/ability-score.hbs",
+      template: "systems/pf1-next/templates/apps/level-up/ability-score.hbs",
     },
     footer: {
-      template: "systems/pf1/templates/apps/level-up/footer.hbs",
+      template: "systems/pf1-next/templates/apps/level-up/footer.hbs",
     },
   };
 
@@ -1411,7 +1411,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     if (Object.keys(choices).length === 0) return;
 
-    const item = this.actor.itemTypes.feat.find((o) => o.getFlag("pf1", "levelUp") === true);
+    const item = this.actor.itemTypes.feat.find((o) => o.getFlag("pf1-next", "levelUp") === true);
 
     // If a level up ability score feature already exists, update it
     if (item) {
@@ -1491,7 +1491,7 @@ export class LevelUpForm extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
     const messageData = {
       content: await foundry.applications.handlebars.renderTemplate(
-        "systems/pf1/templates/chat/level-up.hbs",
+        "systems/pf1-next/templates/chat/level-up.hbs",
         templateData,
       ),
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,

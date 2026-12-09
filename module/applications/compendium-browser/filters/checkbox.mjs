@@ -2,7 +2,7 @@ import { BaseFilter } from "./base-filter.mjs";
 import fuzzysort from "fuzzysort";
 
 export class CheckboxFilter extends BaseFilter {
-  static TEMPLATE = "systems/pf1/templates/apps/compendium-browser/checkbox-filter.hbs";
+  static TEMPLATE = "systems/pf1-next/templates/apps/compendium-browser/checkbox-filter.hbs";
 
   /**
    * States for the boolean operator of a filter.

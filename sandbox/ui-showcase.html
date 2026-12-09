@@ -3268,6 +3268,27 @@
 /*  PF1e-Next Embedded Feature Integration   */
 /* ----------------------------------------- */
 .pf1alt.sheet.actor {
+  .sheet-header .charlevel {
+    flex: 0 1 auto;
+    min-width: 240px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .sheet-header .charlevel .level {
+    height: auto;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .sheet-header .charlevel .experience {
+    height: auto;
+    line-height: 1.2;
+    font-size: 12px;
+  }
+
   /* Quiet PF1e-Next tool links in Alt-Sheet header (Builder / Inspector / Sidebar) */
   .pf1alt-next-header-tools {
     display: inline-flex;
@@ -3412,6 +3433,14 @@
     background: var(--pf1alt-nav-hover-shade);
   }
 
+  /* Override upstream PF1 red/brown border & underline tokens inside Alt Sheet */
+  --pf1-border-color: var(--pf1alt-border-color);
+  --pf1-app-border-color: var(--pf1alt-border-color);
+  --pf1-header-underline: var(--pf1alt-divider-color);
+  --pf1-color-primary: var(--pf1alt-font-color);
+  --pf1-color-secondary: var(--pf1alt-font-color-muted);
+  --pf1-color-tertiary: var(--pf1alt-font-color-muted);
+
   /* Make Alt-Sheet responsive below 900px inside previews / narrow viewports */
   .tri-column {
     display: grid;
@@ -3419,6 +3448,72 @@
     gap: 6px;
     padding: 6px;
     align-items: stretch;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats > li {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats ul.attributes {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tri-column > ul.attributes.hp-and-stats ul.attributes > li.attribute {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ability-scores-simple .ability-simple {
+    border-bottom: 1px solid var(--pf1alt-divider-color);
+  }
+
+  .ability-scores-simple .ability-simple h4 {
+    border-bottom: none;
+    margin: 0;
+  }
+
+  .tri-column .attribute.health {
+    height: auto !important;
+    min-height: 78px;
+    padding-bottom: 5px;
+  }
+
+  .tri-column .st-details h4.attribute-name {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .tri-column .st-details h4.attribute-name.rollable::before {
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+  }
+
+  .details-skills-list .skill-name h4.skill-label {
+    cursor: pointer;
+    border-bottom: none;
+    margin: 0;
+    color: var(--pf1alt-rollable-color);
+  }
+
+  .details-skills-list .skill-name h4.skill-label:hover {
+    color: var(--pf1alt-rollable-hover-color);
   }
 
   /* Ensure tabs inside Foundry v14 AppV2 display cleanly */

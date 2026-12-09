@@ -6,7 +6,7 @@ import { ActorSheetPF } from "./abstract/actor-sheet.mjs";
  * @hideconstructor
  */
 export class VehicleSheetPF extends ActorSheetPF {
-  static PRELOAD_TEMPLATES = ["systems/pf1/templates/actors/limited-sheet.hbs"];
+  static PRELOAD_TEMPLATES = ["systems/pf1-next/templates/actors/limited-sheet.hbs"];
 
   static SHEET_CONFIG = {
     label: "PF1.Sheet.Vehicle",
@@ -53,27 +53,27 @@ export class VehicleSheetPF extends ActorSheetPF {
   static PARTS = {
     main: {
       root: true,
-      template: "systems/pf1/templates/actors/vehicle-sheet.hbs",
+      template: "systems/pf1-next/templates/actors/vehicle-sheet.hbs",
       scrollable: [".inventory-body"],
     },
     header: {
-      template: "systems/pf1/templates/actors/vehicle/vehicle-header.hbs",
+      template: "systems/pf1-next/templates/actors/vehicle/vehicle-header.hbs",
     },
     summary: {
-      template: "systems/pf1/templates/actors/vehicle/vehicle-summary.hbs",
-      templates: ["systems/pf1/templates/actors/parts/actor-actions.hbs"],
+      template: "systems/pf1-next/templates/actors/vehicle/vehicle-summary.hbs",
+      templates: ["systems/pf1-next/templates/actors/parts/actor-actions.hbs"],
       scrollable: [""],
     },
     cargo: {
-      template: "systems/pf1/templates/actors/vehicle/vehicle-cargo.hbs",
-      templates: ["systems/pf1/templates/actors/parts/actor-inventory-contents.hbs"],
+      template: "systems/pf1-next/templates/actors/vehicle/vehicle-cargo.hbs",
+      templates: ["systems/pf1-next/templates/actors/parts/actor-inventory-contents.hbs"],
       scrollable: [".inventory-body"],
     },
     description: {
-      template: "systems/pf1/templates/actors/vehicle/vehicle-description.hbs",
+      template: "systems/pf1-next/templates/actors/vehicle/vehicle-description.hbs",
     },
     notes: {
-      template: "systems/pf1/templates/actors/vehicle/vehicle-notes.hbs",
+      template: "systems/pf1-next/templates/actors/vehicle/vehicle-notes.hbs",
     },
   };
 
@@ -99,7 +99,7 @@ export class VehicleSheetPF extends ActorSheetPF {
       return {
         limited: {
           // TODO: Custom limited sheet
-          template: "systems/pf1/templates/actors/limited-sheet.hbs",
+          template: "systems/pf1-next/templates/actors/limited-sheet.hbs",
         },
       };
     }

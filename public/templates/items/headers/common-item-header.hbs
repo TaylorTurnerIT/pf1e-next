@@ -1,9 +1,9 @@
 <header class="sheet-header {{item.type}}-header flexrow">
-  {{> "systems/pf1/templates/internal/header-notifications.hbs"}}
+  {{> "systems/pf1-next/templates/internal/header-notifications.hbs"}}
 
   <img class="profile" src="{{item.img}}" data-edit="img" data-action="editImage">
 
   <div class="header-details flexrow">
-    {{> (concat "systems/pf1/templates/items/headers/" @root.item.type "-header.hbs")}}
+    {{> (concat "systems/pf1-next/templates/items/headers/" @root.item.type "-header.hbs")}}
   </div>
 </header>

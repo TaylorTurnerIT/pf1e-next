@@ -269,7 +269,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/apply-damage-dialog.hbs",
+      template: "systems/pf1-next/templates/apps/apply-damage-dialog.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

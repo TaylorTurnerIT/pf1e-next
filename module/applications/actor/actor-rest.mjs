@@ -28,7 +28,7 @@ export class ActorRestDialog extends HandlebarsApplicationMixin(DocumentSheetV2)
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/actor-rest.hbs",
+      template: "systems/pf1-next/templates/apps/actor-rest.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

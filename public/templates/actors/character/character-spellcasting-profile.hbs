@@ -50,7 +50,7 @@
 </header>
 
 {{!-- Filters --}}
-{{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spellcasting-" profileId) sections=sections prepared=true}}
+{{> "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs" category=(concat "spellcasting-" profileId) sections=sections prepared=true}}
 
 {{! Spell Point display }}
 {{#if spellPoints.enabled}}
@@ -209,7 +209,7 @@
 
     {{! Spell Level Issues }}
     {{#if issues.any}}
-    {{> "systems/pf1/templates/actors/parts/actor-spellcasting-issues.hbs"}}
+    {{> "systems/pf1-next/templates/actors/parts/actor-spellcasting-issues.hbs"}}
     {{/if}}
   </ol>
   {{/unless}}

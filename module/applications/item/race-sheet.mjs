@@ -26,23 +26,23 @@ export class RaceSheetPF extends ItemSheetPF {
     ...super.PARTS,
     header: {
       ...super.PARTS.header,
-      templates: [...super.PARTS.header.templates, "systems/pf1/templates/items/headers/race-header.hbs"],
+      templates: [...super.PARTS.header.templates, "systems/pf1-next/templates/items/headers/race-header.hbs"],
     },
     sidebar: {
-      template: "systems/pf1/templates/items/sidebar/race-sidebar.hbs",
-      templates: [...super.PARTS.sidebar.templates, "systems/pf1/templates/items/parts/item-sidebar-creatureTypes.hbs"],
+      template: "systems/pf1-next/templates/items/sidebar/race-sidebar.hbs",
+      templates: [...super.PARTS.sidebar.templates, "systems/pf1-next/templates/items/parts/item-sidebar-creatureTypes.hbs"],
     },
     description: {
       ...super.PARTS.description,
-      template: "systems/pf1/templates/items/tabs/immaterial-description.hbs",
-      templates: ["systems/pf1/templates/items/parts/item-instructions.hbs"],
+      template: "systems/pf1-next/templates/items/tabs/immaterial-description.hbs",
+      templates: ["systems/pf1-next/templates/items/parts/item-instructions.hbs"],
     },
     details: {
-      template: "systems/pf1/templates/items/tabs/race-details.hbs",
+      template: "systems/pf1-next/templates/items/tabs/race-details.hbs",
       templates: [
-        "systems/pf1/templates/items/parts/item-creature-type.hbs",
-        "systems/pf1/templates/items/parts/item-size.hbs",
-        "systems/pf1/templates/items/parts/item-tags.hbs",
+        "systems/pf1-next/templates/items/parts/item-creature-type.hbs",
+        "systems/pf1-next/templates/items/parts/item-size.hbs",
+        "systems/pf1-next/templates/items/parts/item-tags.hbs",
       ],
       scrollable: [""],
     },

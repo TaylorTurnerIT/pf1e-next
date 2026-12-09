@@ -91,7 +91,7 @@ export async function migrate(scene, { fast = true, legacy = false, marker = tru
     await pf1.utils.yieldRender();
 
     // Mark last migrated version
-    if (game.user.isGM) await scene.setFlag("pf1", "migration", game.system.version);
+    if (game.user.isGM) await scene.setFlag("pf1-next", "migration", game.system.version);
   }
   catch (err) {
     _tracker?.recordError(scene, err);

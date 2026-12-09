@@ -28,7 +28,7 @@ export class MigrationIssuesDialog extends HandlebarsApplicationMixin(Applicatio
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/migration-issues.hbs",
+      template: "systems/pf1-next/templates/apps/migration-issues.hbs",
     },
   };
 

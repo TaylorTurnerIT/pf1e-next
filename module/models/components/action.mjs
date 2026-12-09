@@ -28,7 +28,7 @@ export class Action extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
    * @category Document
    * @readonly
    */
-  static FALLBACK_IMAGE = /** @type {const} */ ("systems/pf1/icons/skills/gray_04.jpg");
+  static FALLBACK_IMAGE = /** @type {const} */ ("systems/pf1-next/icons/skills/gray_04.jpg");
 
   /**
    * @category Document

@@ -48,7 +48,7 @@ export class MapEditor extends HandlebarsApplicationMixin(Application) {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/map-editor.hbs",
+      template: "systems/pf1-next/templates/apps/map-editor.hbs",
     },
   };
 

@@ -49,7 +49,7 @@ export class PerformanceConfig extends AbstractSettingsApplication {
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/settings/performance.hbs",
+      template: "systems/pf1-next/templates/settings/performance.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

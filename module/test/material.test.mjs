@@ -1,5 +1,5 @@
-const getWeapon = (name) => fromUuid(game.packs.get("pf1.weapons-and-ammo").index.getName(name).uuid);
-const getArmor = (name) => fromUuid(game.packs.get("pf1.armors-and-shields").index.getName(name).uuid);
+const getWeapon = (name) => fromUuid(game.packs.get("pf1-next.weapons-and-ammo").index.getName(name).uuid);
+const getArmor = (name) => fromUuid(game.packs.get("pf1-next.armors-and-shields").index.getName(name).uuid);
 
 /**
  * Material tests

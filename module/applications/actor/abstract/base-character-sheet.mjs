@@ -58,17 +58,17 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       template: null,
       templates: [
         // Needed by multiple sub-parts, but not the main
-        "systems/pf1/templates/actors/parts/actor-item-summary.hbs",
-        "systems/pf1/templates/internal/item-search.hbs",
-        "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs",
-        "systems/pf1/templates/tooltips/source-breakdown-tooltip.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-item-summary.hbs",
+        "systems/pf1-next/templates/internal/item-search.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-item-nav-filters.hbs",
+        "systems/pf1-next/templates/tooltips/source-breakdown-tooltip.hbs",
       ],
     },
     summary: {
-      template: "systems/pf1/templates/actors/character/character-summary.hbs",
+      template: "systems/pf1-next/templates/actors/character/character-summary.hbs",
       templates: [
-        "systems/pf1/templates/actors/parts/actor-defenses_tables.hbs",
-        "systems/pf1/templates/actors/parts/actor-level.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-defenses_tables.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-level.hbs",
       ],
       scrollable: [
         // Classes
@@ -76,55 +76,55 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
       ],
     },
     attributes: {
-      template: "systems/pf1/templates/actors/character/character-attributes.hbs",
-      templates: ["systems/pf1/templates/actors/character/character-traits.hbs"],
+      template: "systems/pf1-next/templates/actors/character/character-attributes.hbs",
+      templates: ["systems/pf1-next/templates/actors/character/character-traits.hbs"],
       scrollable: [".traits"],
     },
     combat: {
-      template: "systems/pf1/templates/actors/character/character-combat.hbs",
-      templates: ["systems/pf1/templates/actors/parts/actor-defenses_tables.hbs"],
+      template: "systems/pf1-next/templates/actors/character/character-combat.hbs",
+      templates: ["systems/pf1-next/templates/actors/parts/actor-defenses_tables.hbs"],
       scrollable: [".item-groups-list"],
     },
     inventory: {
-      template: "systems/pf1/templates/actors/character/character-inventory.hbs",
+      template: "systems/pf1-next/templates/actors/character/character-inventory.hbs",
       templates: [
-        "systems/pf1/templates/actors/parts/actor-inventory-contents.hbs",
-        "systems/pf1/templates/tooltips/item-weight-tooltip.hbs",
-        "systems/pf1/templates/actors/parts/actor-currency.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-inventory-contents.hbs",
+        "systems/pf1-next/templates/tooltips/item-weight-tooltip.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-currency.hbs",
       ],
       scrollable: [".item-groups-list"],
     },
     features: {
-      template: "systems/pf1/templates/actors/character/character-features.hbs",
+      template: "systems/pf1-next/templates/actors/character/character-features.hbs",
       scrollable: [".item-groups-list"],
     },
     skills: {
-      template: "systems/pf1/templates/actors/character/character-skills-tab.hbs",
+      template: "systems/pf1-next/templates/actors/character/character-skills-tab.hbs",
       templates: [
-        "systems/pf1/templates/actors/character/character-skill.hbs",
-        "systems/pf1/templates/actors/character/character-skill-list.hbs",
+        "systems/pf1-next/templates/actors/character/character-skill.hbs",
+        "systems/pf1-next/templates/actors/character/character-skill-list.hbs",
       ],
       scrollable: [".skills-list.adventure", ".skills-list.background"],
     },
     spells: {
-      template: "systems/pf1/templates/actors/character/character-spellcasting-tab.hbs",
+      template: "systems/pf1-next/templates/actors/character/character-spellcasting-tab.hbs",
       templates: [
-        "systems/pf1/templates/actors/character/character-spellcasting-profile.hbs",
-        "systems/pf1/templates/actors/parts/actor-spellcasting-issues.hbs",
+        "systems/pf1-next/templates/actors/character/character-spellcasting-profile.hbs",
+        "systems/pf1-next/templates/actors/parts/actor-spellcasting-issues.hbs",
       ],
       scrollable: [],
     },
     buffs: {
-      template: "systems/pf1/templates/actors/character/character-buffs.hbs",
+      template: "systems/pf1-next/templates/actors/character/character-buffs.hbs",
       scrollable: [".item-groups-list"],
     },
     biography: {
-      template: "systems/pf1/templates/actors/character/character-biography.hbs",
+      template: "systems/pf1-next/templates/actors/character/character-biography.hbs",
       scrollable: [""],
     },
     notes: {
-      template: "systems/pf1/templates/actors/character/character-notes.hbs",
-      templates: ["systems/pf1/templates/internal/table_magic-items.hbs"],
+      template: "systems/pf1-next/templates/actors/character/character-notes.hbs",
+      templates: ["systems/pf1-next/templates/internal/table_magic-items.hbs"],
       scrollable: [".editor-content"],
     },
   };
@@ -224,7 +224,7 @@ export class BaseCharacterSheetPF extends ActorSheetPF {
     if (this.limited) {
       return {
         limited: {
-          template: "systems/pf1/templates/actors/limited-sheet.hbs",
+          template: "systems/pf1-next/templates/actors/limited-sheet.hbs",
           scrollable: [".biography"],
         },
       };

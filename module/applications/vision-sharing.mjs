@@ -55,7 +55,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/vision-sharing.hbs",
+      template: "systems/pf1-next/templates/apps/vision-sharing.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",
@@ -87,7 +87,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
    * @hidden
    */
   async _prepareContext(options) {
-    const config = this._config ?? this.actor.getFlag("pf1", "visionSharing");
+    const config = this._config ?? this.actor.getFlag("pf1-next", "visionSharing");
     this._config = undefined;
 
     const users = {};
@@ -149,7 +149,7 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
     formData.default = this._getUniformValue(formData.default);
 
     // Remove old users that no longer exist
-    const oldUsers = this.actor.getFlag("pf1", "visionSharing")?.users ?? {};
+    const oldUsers = this.actor.getFlag("pf1-next", "visionSharing")?.users ?? {};
     for (const userId of Object.keys(oldUsers)) {
       if (!game.users.get(userId)) {
         formData.users[userId] = _del;
@@ -164,12 +164,12 @@ export class VisionSharingSheet extends HandlebarsApplicationMixin(DocumentSheet
 
     // Save if either default is true or have any user overrides
     if (formData.default || formData.users) {
-      await this.actor.setFlag("pf1", "visionSharing", formData);
+      await this.actor.setFlag("pf1-next", "visionSharing", formData);
       console.debug("PF1 | Vision Sharing saved for", this.actor.name);
     }
     // Otherwise clear the saved data
     else {
-      await this.actor.unsetFlag("pf1", "visionSharing");
+      await this.actor.unsetFlag("pf1-next", "visionSharing");
       console.debug("PF1 | Vision Sharing reset for", this.actor.name);
     }
   }

@@ -31,7 +31,7 @@ export function registerWoundThresholdsTests() {
         await game.settings.set("pf1", "healthConfig", cfg);
 
         // Create actor
-        const cpack = game.packs.get("pf1.classes");
+        const cpack = game.packs.get("pf1-next.classes");
 
         const indexEntry = cpack.index.getName("Wizard");
         /** @type {pf1.documents.ItemPF<pf1.models.item.ClassModel>} */

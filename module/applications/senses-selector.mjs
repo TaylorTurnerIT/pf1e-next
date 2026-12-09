@@ -31,7 +31,7 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
   static PARTS = {
     form: {
       root: true,
-      template: "systems/pf1/templates/apps/senses-selector.hbs",
+      template: "systems/pf1-next/templates/apps/senses-selector.hbs",
     },
   };
 
@@ -96,8 +96,8 @@ export class SensesSelector extends HandlebarsApplicationMixin(DocumentSheetV2) 
           actor: this.actor,
           noSystemVision:
             !pf1.settings.vision
-            || (actor.token?.getFlag("pf1", "customVisionRules")
-              ?? actor.prototypeToken?.getFlag("pf1", "customVisionRules"))
+            || (actor.token?.getFlag("pf1-next", "customVisionRules")
+              ?? actor.prototypeToken?.getFlag("pf1-next", "customVisionRules"))
             || false,
           senses,
           isMetric,

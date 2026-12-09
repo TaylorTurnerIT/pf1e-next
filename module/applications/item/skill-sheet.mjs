@@ -46,7 +46,7 @@ export class SkillSheetPF extends foundry.applications.api.HandlebarsApplication
   static PARTS = {
     main: {
       root: true,
-      template: "systems/pf1/templates/items/skill-sheet.hbs",
+      template: "systems/pf1-next/templates/items/skill-sheet.hbs",
     },
   };
 

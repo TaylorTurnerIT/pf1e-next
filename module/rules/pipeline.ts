@@ -730,11 +730,19 @@ export function createActorPreparationPipeline(
         will: input.baseSaves?.will ?? 0,
       };
 
+      const rawBaseSize: unknown = input.baseSize;
+      const normalizedBaseSize: SizeKey =
+        typeof rawBaseSize === "number" && Number.isInteger(rawBaseSize) && rawBaseSize >= 0 && rawBaseSize < SIZE_KEYS.length
+          ? SIZE_KEYS[rawBaseSize]!
+          : typeof rawBaseSize === "string" && (SIZE_KEYS as readonly string[]).includes(rawBaseSize)
+            ? (rawBaseSize as SizeKey)
+            : "med";
+
       const baseline: NormalizedActorBaseline = Object.freeze({
         baseAbilities: Object.freeze(baseAbilities),
         abilityDamage: Object.freeze(abilityDamage),
         abilityPenalty: Object.freeze(abilityPenalty),
-        baseSize: input.baseSize ?? "med",
+        baseSize: normalizedBaseSize,
         stature: input.stature ?? "tall",
         level,
         bab: input.bab ?? 0,

@@ -63,7 +63,7 @@ export class CharacterSettingsPF extends foundry.applications.api.HandlebarsAppl
    */
   static PARTS = {
     main: {
-      template: "systems/pf1/templates/actors/character-settings.hbs",
+      template: "systems/pf1-next/templates/actors/character-settings.hbs",
     },
   };
 

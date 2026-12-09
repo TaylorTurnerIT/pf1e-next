@@ -42,7 +42,7 @@ Hooks.on("renderCompendiumDirectory", async (app, html) => {
   if (browsers.length % 2 === 1) browsers.at(-1).wide = true;
 
   const e = document.createElement("div");
-  e.innerHTML = pf1.utils.handlebars.renderCachedTemplate("systems/pf1/templates/internal/compendium-directory.hbs", {
+  e.innerHTML = pf1.utils.handlebars.renderCachedTemplate("systems/pf1-next/templates/internal/compendium-directory.hbs", {
     browsers,
   });
 

@@ -21,7 +21,7 @@
       <td class="roll damage normal">
         {{{inlineRoll.outerHTML}}}
       </td>
-      <td class="damage-types">{{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damageType edit=false}}</td>
+      <td class="damage-types">{{> "systems/pf1-next/templates/internal/damage-type-visual.hbs" damage=damageType edit=false}}</td>
     {{else}}
       <td></td>
       <td></td>
@@ -32,7 +32,7 @@
       <td class="roll damage critical">
         {{{inlineRoll.outerHTML}}}
       </td>
-      <td class="damage-type">{{> "systems/pf1/templates/internal/damage-type-visual.hbs" damage=damageType edit=false}}</td>
+      <td class="damage-type">{{> "systems/pf1-next/templates/internal/damage-type-visual.hbs" damage=damageType edit=false}}</td>
     {{else}}
       <td></td>
       <td></td>
@@ -165,10 +165,10 @@
 {{/inline}}
 
 <div class="pf1 item-card">
-  {{~> "systems/pf1/templates/chat/parts/attack-roll-header.hbs"}}
+  {{~> "systems/pf1-next/templates/chat/parts/attack-roll-header.hbs"}}
 
   {{#if targets.size}}
-  {{> "systems/pf1/templates/chat/parts/attack-roll-targets.hbs"}}
+  {{> "systems/pf1-next/templates/chat/parts/attack-roll-targets.hbs"}}
   {{/if}}
 
   {{#each attacks as |atk idx|}}
@@ -206,5 +206,5 @@
   </div>
   {{/each}}
 
-  {{~> "systems/pf1/templates/chat/parts/attack-roll-footer.hbs"}}
+  {{~> "systems/pf1-next/templates/chat/parts/attack-roll-footer.hbs"}}
 </div>

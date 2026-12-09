@@ -34,7 +34,7 @@ export const registerActorItemClassTests = () => {
         describe("test Fighter single-class", async () => {
           const cls = {};
           before(async () => {
-            cls.fighter = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter");
+            cls.fighter = await addCompendiumItemToActor(actor, "pf1-next.classes", "Fighter");
           });
           after(async () => {
             await actor.deleteEmbeddedDocuments(
@@ -116,9 +116,9 @@ export const registerActorItemClassTests = () => {
         describe("add Wizard/Fighter/Hunter multiclass", () => {
           const cls = {};
           before(async () => {
-            cls.fighter = await addCompendiumItemToActor(actor, "pf1.classes", "Fighter", { system: { level: 2 } });
-            cls.wizard = await addCompendiumItemToActor(actor, "pf1.classes", "Wizard", { system: { level: 5 } });
-            cls.hunter = await addCompendiumItemToActor(actor, "pf1.classes", "Hunter", { system: { level: 9 } });
+            cls.fighter = await addCompendiumItemToActor(actor, "pf1-next.classes", "Fighter", { system: { level: 2 } });
+            cls.wizard = await addCompendiumItemToActor(actor, "pf1-next.classes", "Wizard", { system: { level: 5 } });
+            cls.hunter = await addCompendiumItemToActor(actor, "pf1-next.classes", "Hunter", { system: { level: 9 } });
           });
           after(async () => {
             await actor.deleteEmbeddedDocuments(

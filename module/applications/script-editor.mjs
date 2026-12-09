@@ -52,7 +52,7 @@ export class ScriptEditor extends HandlebarsApplicationMixin(NoAutocomplete(Appl
   /** @hidden */
   static PARTS = {
     form: {
-      template: "systems/pf1/templates/apps/script-editor.hbs",
+      template: "systems/pf1-next/templates/apps/script-editor.hbs",
     },
     footer: {
       template: "templates/generic/form-footer.hbs",

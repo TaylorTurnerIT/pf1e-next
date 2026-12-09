@@ -1,6 +1,6 @@
 // This if enables following code to be tree-shaken away when not using the development server
 if (import.meta.hot) {
-  const prefix = "systems/pf1/";
+  const prefix = "systems/pf1-next/";
 
   // Handle hot reloading of handlebars templates
   import.meta.hot.on("hotHandle:update", async ({ updates }) => {
@@ -57,7 +57,7 @@ if (import.meta.hot) {
   );
 
   import.meta.hot.on("hotReload:pf1:css", () => {
-    const path = "systems/pf1/pf1.css";
+    const path = "systems/pf1-next/pf1.css";
     // Partial copy of Foundry's CSS hot reload handling
     const pathRegex = new RegExp(String.raw`@import "${path}(?:\?[^"]+)?"`);
     for (const style of document.head.querySelectorAll("style")) {

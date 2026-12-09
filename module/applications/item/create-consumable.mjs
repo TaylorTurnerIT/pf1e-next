@@ -96,12 +96,12 @@ export class CreateConsumablePrompt extends HandlebarsApplicationMixin(Applicati
   /** @hidden */
   static PARTS = {
     config: {
-      template: "systems/pf1/templates/dialogs/create-consumable-config.hbs",
+      template: "systems/pf1-next/templates/dialogs/create-consumable-config.hbs",
     },
     // Buttons & price preview
     // Custom to retain good layout alignment
     footer: {
-      template: "systems/pf1/templates/dialogs/create-consumable-footer.hbs",
+      template: "systems/pf1-next/templates/dialogs/create-consumable-footer.hbs",
     },
   };
 
