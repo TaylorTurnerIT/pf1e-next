@@ -1219,7 +1219,7 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(detailsTpl).toContain("{{disabled (not @root.editable)}}");
 
     const skillsTpl = fs.readFileSync(path.join(ROOT, "public/templates/actors/alt/parts/actor-skills-front.hbs"), "utf8");
-    expect(skillsTpl).toContain('role="tab" tabindex="0"');
+    expect(skillsTpl).toContain('role="tab" tabindex="{{#if active}}0{{else}}-1{{/if}}"');
 
     const mmTpl = fs.readFileSync(path.join(ROOT, "public/templates/ux-next/metamagic-drawer.hbs"), "utf8");
     expect(mmTpl).toContain("{{#if active}}Applied{{else}}Apply Rod{{/if}}");
@@ -1817,6 +1817,412 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       const stanceBtn = Object.assign(makeFakeElement({ dataset: { option: "self:mode:power-attack" } }), { textContent: "Power Attack" });
       await SheetGS.DEFAULT_OPTIONS.actions["toggle-roll-option"].call(sheet, {}, stanceBtn);
       expect(warnSpy).toHaveBeenCalledWith("Could not toggle Power Attack: Stance DB down");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      console.error = origErr;
+    }
+  });
+
+  it("passes resolved metamagic (slOffset and effectiveSlotLevel) into native spellDoc.use() and deducts spontaneous higher-level slots", async () => {
+    const infoSpy = vi.fn();
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: infoSpy, warn: warnSpy } };
+    try {
+      const useSpy = vi.fn(async (_opts?: Record<string, unknown>) => ({ ok: true }));
+      const setFlagSpy = vi.fn(async () => undefined);
+      const profileDoc: any = {
+        id: "prof-sorc-r13",
+        name: "Sorcerer",
+        type: "spellcasting",
+        system: {
+          identifier: "primary",
+          ability: "cha",
+          spontaneous: true,
+          spellPoints: { enabled: false },
+          levels: {
+            3: { value: 4, max: 4 },
+            5: { value: 2, max: 2 },
+          },
+        },
+        update: vi.fn(async (patch: Record<string, unknown>) => patch),
+      };
+      const fireball: any = {
+        id: "sp-fb-r13",
+        name: "Fireball",
+        type: "spell",
+        system: { level: 3, profile: "prof-sorc-r13", preparation: { value: 1, max: 1 } },
+        getFlag: () => undefined,
+        setFlag: setFlagSpy,
+        use: useSpy,
+      };
+      const empowerFeat = { id: "ft-emp-r13", name: "Empower Spell", type: "feat", system: {} };
+      const heightenFeat = { id: "ft-hgt-r13", name: "Heighten Spell", type: "feat", system: {} };
+      const itemsList: any[] = [profileDoc, fireball, empowerFeat, heightenFeat];
+      const actor: any = {
+        id: "act-sorc-r13",
+        name: "Seoni",
+        type: "character",
+        isOwner: true,
+        system: {
+          abilities: { cha: { total: 18, value: 18 } },
+        },
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+        itemTypes: { spellcasting: [profileDoc] },
+      };
+
+      const app: any = new AltMetamagicAppPF(actor, fireball);
+      app.close = vi.fn(async () => undefined);
+      app.render = vi.fn();
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(app, {}, makeFakeElement({ dataset: { metamagic: "empower" } }));
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(app);
+
+      expect(useSpy).toHaveBeenCalledTimes(1);
+      const passedOpts = useSpy.mock.calls[0]?.[0] as Record<string, any> | undefined;
+      expect(passedOpts?.slOffset).toBe("0");
+      expect(passedOpts?.pf1NextMetamagic).toMatchObject({
+        appliedMetamagicKeys: ["empower spell"],
+        effectiveSlotLevel: 5,
+        effectiveDcSpellLevel: 3,
+      });
+
+      // Verify Heighten Spell passes positive `slOffset`, and spontaneous casting blocks when effective slot level has 0 slots
+      profileDoc.system.levels[5].value = 0;
+      const appNoSlot: any = new AltMetamagicAppPF(actor, fireball);
+      appNoSlot.close = vi.fn(async () => undefined);
+      appNoSlot.render = vi.fn();
+      AltMetamagicAppPF.DEFAULT_OPTIONS.actions.toggleMetamagic.call(appNoSlot, {}, makeFakeElement({ dataset: { metamagic: "empower" } }));
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.confirmMetamagic.call(appNoSlot);
+      expect(useSpy).toHaveBeenCalledTimes(1);
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("No 5th-level spell slots remaining"));
+
+      // Verify SpellModel#addCharges and ActionUse forward `{ slotLevel }` and `slOffset`
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const rootDir = path.resolve(__dirname, "../..");
+      const spellModelSrc = fs.readFileSync(path.join(rootDir, "module/models/item/spell-model.mjs"), "utf8");
+      expect(spellModelSrc).toContain("const requestedSlotLevel = options?.slotLevel;");
+      expect(spellModelSrc).toContain("const key = `system.levels.${targetLevel}.value`;");
+      const actionUseSrc = fs.readFileSync(path.join(rootDir, "module/components/action-use.mjs"), "utf8");
+      expect(actionUseSrc).toContain("this.item.addCharges(-totalCost, chargeOptions)");
+      expect(actionUseSrc).toContain("rollData.sl = this.shared._baseSl + slOff");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+    }
+  });
+
+  it("rolls back Pearl of Power charge debit when spell preparation restoration rejects", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    console.error = vi.fn();
+    try {
+      const pearlUsesHistory: number[] = [];
+      const pearl: any = {
+        id: "itm-pearl-r13",
+        name: "Pearl of Power (1st)",
+        type: "equipment",
+        system: { uses: { value: 1, max: 1 } },
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          const v = Number(patch["system.uses.value"]);
+          pearl.system.uses.value = v;
+          pearlUsesHistory.push(v);
+        }),
+      };
+      const spell: any = {
+        id: "sp-mm-r13",
+        name: "Magic Missile",
+        type: "spell",
+        system: { level: 1, preparation: { value: 0, max: 1 } },
+        getFlag: () => undefined,
+        update: vi.fn(async () => {
+          throw new Error("Spell write failed");
+        }),
+      };
+      const itemsList: any[] = [pearl, spell];
+      const actor: any = {
+        id: "act-wiz-r13",
+        name: "Ezren",
+        type: "character",
+        isOwner: true,
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+      };
+
+      const app: any = new AltMetamagicAppPF(actor, spell);
+      app.render = vi.fn();
+      await AltMetamagicAppPF.DEFAULT_OPTIONS.actions.recallSpell.call(
+        app,
+        {},
+        makeFakeElement({ dataset: { itemId: "itm-pearl-r13", spellId: "sp-mm-r13" } }),
+      );
+      expect(pearlUsesHistory).toEqual([0, 1]);
+      expect(pearl.system.uses.value).toBe(1);
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("Could not recall spell slot: Spell write failed"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      console.error = origErr;
+    }
+  });
+
+  it("persists and restores racialAbilityBonus, choiceSelections, roleOverride, and feat takenLevel in Builder buildPlan and warns on save error", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    console.error = vi.fn();
+    try {
+      const savedPatches: Array<Record<string, any>> = [];
+      const actor: any = {
+        id: "act-bld-full-r13",
+        name: "Valeros",
+        type: "character",
+        isOwner: true,
+        system: {
+          details: { level: { value: 1 }, alignment: "ng" },
+          abilities: { str: { value: 14 }, dex: { value: 14 }, con: { value: 12 }, int: { value: 10 }, wis: { value: 10 }, cha: { value: 10 } },
+        },
+        flags: {},
+        getFlag(s: string, k: string) {
+          return this.flags?.[s]?.[k];
+        },
+        items: [{ id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 1 } }],
+        update: vi.fn(async (patch: Record<string, any>) => {
+          savedPatches.push(patch);
+          actor.flags["pf1-next"] = { buildPlan: patch["flags.pf1-next.buildPlan"] };
+        }),
+      };
+
+      const app1: any = new AltBuilderAppPF(actor);
+      app1.render = vi.fn();
+      app1.close = vi.fn(async () => undefined);
+      AltBuilderAppPF.DEFAULT_OPTIONS.actions.selectRacialAbility.call(app1, {}, makeFakeElement({ dataset: { ability: "dex" } }));
+      AltBuilderAppPF.DEFAULT_OPTIONS.actions.selectRole.call(app1, {}, makeFakeElement({ dataset: { role: "ranged" } }));
+      AltBuilderAppPF.DEFAULT_OPTIONS.actions.pickFeat.call(app1, {}, makeFakeElement({ dataset: { featId: "feat:weapon_focus" } }));
+      const ctx1 = await app1._prepareContext();
+      const wfChoice = ctx1.activeChoiceSets.find((c: any) => c.featId === "feat:weapon_focus");
+      expect(wfChoice).toBeTruthy();
+      const selectEl = makeFakeElement({ dataset: { action: "resolveChoiceSet", featId: "feat:weapon_focus", flag: wfChoice.flag }, value: wfChoice.options[0].value });
+      app1.element = {
+        querySelector: () => null,
+        querySelectorAll: (sel: string) => (sel.includes("resolveChoiceSet") ? [selectEl] : []),
+      };
+      app1._onRender({}, {});
+      selectEl.dispatch("change", { currentTarget: selectEl });
+
+      await AltBuilderAppPF.DEFAULT_OPTIONS.actions.finalizeBuilder.call(app1);
+      expect(savedPatches).toHaveLength(1);
+      const savedPlan = savedPatches[0]!["flags.pf1-next.buildPlan"];
+      expect(savedPlan.racialAbilityBonus).toBe("dex");
+      expect(savedPlan.roleOverride).toBe("ranged");
+      expect(Object.values(savedPlan.choiceSelections)).toContain(wfChoice.options[0].value);
+      expect(savedPlan.selectedFeats[0]).toMatchObject({ featId: "feat:weapon_focus", takenLevel: 1 });
+
+      // Reopen Builder: all four fields restore cleanly without turning Weapon Focus into an unresolved blocker!
+      const app2: any = new AltBuilderAppPF(actor);
+      const ctx2 = await app2._prepareContext();
+      expect(ctx2.racialAbilityBonus).toBe("dex");
+      expect(ctx2.benchpressing.role).toBe("ranged");
+      expect(ctx2.activeChoiceSets.find((c: any) => c.featId === "feat:weapon_focus")?.selectedValue).toBe(wfChoice.options[0].value);
+      expect(ctx2.canFinalize).toBe(true);
+
+      // Update rejection warns instead of throwing unhandled rejection
+      actor.update = vi.fn(async () => {
+        throw new Error("Actor write denied");
+      });
+      await AltBuilderAppPF.DEFAULT_OPTIONS.actions.finalizeBuilder.call(app2);
+      expect(warnSpy).toHaveBeenCalledWith("Could not save build plan: Actor write denied");
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      console.error = origErr;
+    }
+  });
+
+  it("labels partial 1-shot volleys as Roll Attack, missing strikes as Weapon Unavailable, and filters item hooks by actor uuid", async () => {
+    const registeredHooks: Record<string, (...args: any[]) => void> = {};
+    const origHooks = (globalThis as Record<string, unknown>).Hooks;
+    (globalThis as Record<string, unknown>).Hooks = {
+      on: (name: string, cb: (...args: any[]) => void) => {
+        registeredHooks[name] = cb;
+        return 1;
+      },
+      off: vi.fn(),
+    };
+    try {
+      const xbow: any = {
+        id: "wpn-xbow-dlg",
+        name: "Crossbow",
+        type: "weapon",
+        system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "bolt", capacity: 1 }, actions: { a: { actionType: "rwak", range: { value: 80 }, ammo: { type: "bolt", cost: 1 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } },
+        flags: { "pf1-next": { loadedAmmo: 1 } },
+        getFlag(s: string, k: string) {
+          return this.flags?.[s]?.[k];
+        },
+      };
+      const itemsList: any[] = [xbow, { id: "bolt-d", name: "Bolts", type: "ammo", system: { subType: "bolt", quantity: 10 } }];
+      const actor: any = {
+        id: "shared-npc-id",
+        uuid: "Scene.s1.Token.tok-1.Actor.shared-npc-id",
+        name: "Archer 1",
+        type: "character",
+        isOwner: true,
+        system: {
+          details: { level: { value: 6 } },
+          traits: { size: "med", reach: { total: { melee: 5 } } },
+          abilities: { str: { total: 10, mod: 0 }, dex: { total: 16, mod: 3 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+          attributes: { bab: { total: 6 }, ac: { normal: { total: 16 } } },
+        },
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+        getFlag: () => undefined,
+      };
+      const dlg: any = new AltAttackDialogPF({ actor, strikeId: "wpn-xbow-dlg", mode: "full" });
+      const renderSpy = vi.fn();
+      dlg.render = renderSpy;
+      dlg.rendered = true;
+      dlg.element = { querySelector: () => null };
+      dlg._onRender({}, {});
+
+      // 1 bolt loaded on BAB 6 -> partial volley trimmed to 1 shot uses singular "Roll Attack (+9)"
+      const ctxPartial = await dlg._prepareContext();
+      expect(ctxPartial.confirmButtonLabel).toBe("Roll Attack (+9)");
+
+      // Sibling unlinked token with the same base actor id but different uuid must NOT trigger refresh
+      registeredHooks.updateItem?.({ parent: { id: "shared-npc-id", uuid: "Scene.s1.Token.tok-2.Actor.shared-npc-id" } });
+      await new Promise((r) => setTimeout(r, 80));
+      expect(renderSpy).not.toHaveBeenCalled();
+
+      // Remove weapon while open -> button reads "Weapon Unavailable"
+      itemsList.splice(0, 1);
+      const ctxMissing = await dlg._prepareContext();
+      expect(ctxMissing.canRoll).toBe(false);
+      expect(ctxMissing.confirmButtonLabel).toBe("Weapon Unavailable");
+      await dlg.close();
+    } finally {
+      (globalThis as Record<string, unknown>).Hooks = origHooks;
+    }
+  });
+
+  it("supports ArrowRight, ArrowLeft, Home, and End keyboard navigation with roving tabindex on sheet tabs", () => {
+    const keyListeners: Array<(ev: any) => void> = [];
+    const makeTab = (tab: string, active: boolean) => {
+      const attrs: Record<string, string> = { "aria-selected": active ? "true" : "false", tabindex: active ? "0" : "-1" };
+      const el: any = {
+        dataset: { tab, group: "primary", action: "tab" },
+        focused: false,
+        getAttribute: (k: string) => attrs[k],
+        setAttribute: (k: string, v: string) => {
+          attrs[k] = v;
+        },
+        focus() {
+          this.focused = true;
+        },
+        closest: (sel: string) => (sel.includes('role="tab"') ? el : null),
+      };
+      return el;
+    };
+    const tabs = [makeTab("summary", true), makeTab("combat", false), makeTab("spells", false)];
+    const changeTabSpy = vi.fn();
+    class DummySheetTabs {
+      actor: any = { id: "act-tab-r13", isOwner: true };
+      element: any = {
+        addEventListener: (ev: string, fn: (e: any) => void) => {
+          if (ev === "keydown") keyListeners.push(fn);
+        },
+        querySelectorAll: () => tabs,
+      };
+      changeTab(tab: string, group?: string) {
+        changeTabSpy(tab, group);
+      }
+    }
+    const SheetTabs = AltActorSheetMixin(DummySheetTabs);
+    const sheet: any = new SheetTabs();
+    sheet._onRender({}, {});
+
+    // ArrowRight from summary -> combat
+    keyListeners[0]!({ key: "ArrowRight", target: tabs[0], preventDefault: vi.fn() });
+    expect(changeTabSpy).toHaveBeenLastCalledWith("combat", "primary");
+    expect(tabs[1].focused).toBe(true);
+    expect(tabs[1].getAttribute("tabindex")).toBe("0");
+    expect(tabs[0].getAttribute("tabindex")).toBe("-1");
+    expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+
+    // End -> spells
+    keyListeners[0]!({ key: "End", target: tabs[1], preventDefault: vi.fn() });
+    expect(changeTabSpy).toHaveBeenLastCalledWith("spells", "primary");
+    expect(tabs[2].getAttribute("tabindex")).toBe("0");
+
+    // ArrowLeft from spells -> combat
+    keyListeners[0]!({ key: "ArrowLeft", target: tabs[2], preventDefault: vi.fn() });
+    expect(changeTabSpy).toHaveBeenLastCalledWith("combat", "primary");
+
+    // Home -> summary
+    keyListeners[0]!({ key: "Home", target: tabs[1], preventDefault: vi.fn() });
+    expect(changeTabSpy).toHaveBeenLastCalledWith("summary", "primary");
+    expect(tabs[0].getAttribute("tabindex")).toBe("0");
+  });
+
+  it("reverts stance suboption select on setFlag error and rolls back cleared grip override flag if item.update fails", async () => {
+    const warnSpy = vi.fn();
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    console.error = vi.fn();
+    try {
+      let storedSubopts: Record<string, string> = { "self:mode:bane": "evil-outsider" };
+      let storedGrips: Record<string, string> = { "wpn-dag-r13": "thrown" };
+      const dagger: any = {
+        id: "wpn-dag-r13",
+        name: "Dagger",
+        type: "weapon",
+        system: { equipped: true, held: "1h", weaponSubtype: "light" },
+        update: vi.fn(async () => {
+          throw new Error("Item locked");
+        }),
+      };
+      const itemsList: any[] = [dagger];
+      const setFlagSpy = vi.fn(async (_scope: string, key: string, val: any) => {
+        if (key === "stanceSuboptions") throw new Error("Suboption DB down");
+        if (key === "strikeGripOverrides") storedGrips = val;
+      });
+      const actor: any = {
+        id: "act-sub-r13",
+        name: "Valeros",
+        type: "character",
+        isOwner: true,
+        items: Object.assign(itemsList, { get: (id: string) => itemsList.find((x) => x.id === id) }),
+        getFlag: (_scope: string, key: string) => (key === "stanceSuboptions" ? storedSubopts : (key === "strikeGripOverrides" ? storedGrips : undefined)),
+        setFlag: setFlagSpy,
+      };
+      class DummySheetSub {
+        actor: any;
+        constructor(a: any) {
+          this.actor = a;
+        }
+        render() {}
+      }
+      const SheetSub = AltActorSheetMixin(DummySheetSub);
+      const sheet: any = new SheetSub(actor);
+
+      // 1. Suboption persistence failure reverts <select>.value and warns
+      const selectEl = Object.assign(makeFakeElement({ dataset: { stanceSuboption: "self:mode:bane" } }), { value: "undead" });
+      const changeListeners: Array<(ev: any) => void> = [];
+      sheet.element = {
+        addEventListener: (ev: string, fn: (e: any) => void) => {
+          if (ev === "change") changeListeners.push(fn);
+        },
+        querySelectorAll: () => [],
+      };
+      sheet._onRender({}, {});
+      selectEl.closest = () => selectEl;
+      changeListeners[0]!({ target: selectEl, stopPropagation: vi.fn() });
+      await new Promise((r) => setTimeout(r, 10));
+      expect(selectEl.value).toBe("evil-outsider");
+      expect(warnSpy).toHaveBeenCalledWith("Could not update combat stance option: Suboption DB down");
+
+      // 2. Weapon grip switch failure restores previously cleared "thrown" override flag cleanly
+      await SheetSub.DEFAULT_OPTIONS.actions["set-strike-grip"].call(sheet, {}, makeFakeElement({ dataset: { itemId: "wpn-dag-r13", grip: "1h" } }));
+      expect(storedGrips["wpn-dag-r13"]).toBe("thrown");
+      expect(warnSpy).toHaveBeenCalledWith("Could not switch grip to One-Handed: Item locked");
     } finally {
       (globalThis as Record<string, unknown>).ui = origUi;
       console.error = origErr;

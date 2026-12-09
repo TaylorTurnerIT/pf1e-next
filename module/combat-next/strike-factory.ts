@@ -2519,11 +2519,27 @@ function synthesizeWeaponLikeStrike(params: {
   );
   // PF1e CRB p. 309 (Magic Weapon / Greater Magic Weapon): attack+damage spell enhancement buffs
   // grant magical DR/magic bypass & hit Incorporeal targets, without granting +3/+4/+5 material tiers.
+  // Weapon-enhancing class features (Arcane Pool, Divine Bond, Sacred Weapon) actually enhance the weapon
+  // itself, so their enhancement bonus also unlocks +3/+4/+5 material DR tiers without stacking with GMW.
+  const isWeaponClassEnhancementTag = (tag: string): boolean =>
+    tag.startsWith("class:magus:arcane-pool:")
+    || tag.startsWith("class:paladin:divine-bond:")
+    || tag.startsWith("class:warpriest:sacred-weapon:");
+  const classWeaponEnhAttack = attackEntries.reduce(
+    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isWeaponClassEnhancementTag(entry.sourceTag) ? entry.value : max),
+    0,
+  );
+  const classWeaponEnhDamage = damageEntries.reduce(
+    (max, entry) => (entry.bonusType === "enhancement" && entry.value > max && isWeaponClassEnhancementTag(entry.sourceTag) ? entry.value : max),
+    0,
+  );
+  const weaponClassEnh = Math.min(classWeaponEnhAttack, classWeaponEnhDamage);
+  const weaponTierEnh = Math.max(item.enh, weaponClassEnh);
   const externalMagicEnh = Math.min(externalEnhAttack, externalEnhDamage);
   const isExternallyMagical = externalMagicEnh >= 1;
   const weaponBypassSpec: StrikeWeaponBypassSpec = {
     damageTypes: item.damageTypes,
-    enh: item.enh,
+    enh: weaponTierEnh,
     bakedAttackEnh: Math.max(effectiveEnh, isMasterworkAny ? 1 : 0, externalEnhAttack),
     bakedDamageEnh: Math.max(effectiveEnh, externalEnhDamage),
     externalEnhAttack,
@@ -2534,12 +2550,12 @@ function synthesizeWeaponLikeStrike(params: {
     specialQualities: item.specialQualities,
     isNaturalAttack: isNatural,
     attackerDrTraits: actor.attackerDrTraits,
-    isMagical: item.enh >= 1 || isExternallyMagical,
+    isMagical: weaponTierEnh >= 1 || isExternallyMagical,
   };
   const { drBypassTraits, isActualAdamantine } = collectDrBypassTraits({
     ...weaponBypassSpec,
     ammo: item.ammo,
-    isMagical: item.enh >= 1 || (item.ammo?.enh ?? 0) >= 1 || isExternallyMagical,
+    isMagical: weaponTierEnh >= 1 || (item.ammo?.enh ?? 0) >= 1 || isExternallyMagical,
   });
 
   const traits = new Set<string>(drBypassTraits);

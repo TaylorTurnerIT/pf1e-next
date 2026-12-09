@@ -314,6 +314,14 @@ export interface RolledDamageAuditLine {
   readonly partGhostTouch?: boolean;
   /** Optional per-part magical flag for mixed Clustered Shots parity on Apply. */
   readonly partMagical?: boolean;
+  /** Optional per-hit bypass traits for clustered energy parts (Apply parity). */
+  readonly hitTraits?: readonly string[];
+  /** Optional per-hit enhancement bonus for clustered energy parts (Apply parity). */
+  readonly hitEnhancementBonus?: number;
+  /** Optional per-hit actual Adamantine flag for clustered energy parts (Apply parity). */
+  readonly hitIsActualAdamantine?: boolean;
+  /** Optional per-hit magical flag for clustered energy parts (Apply parity). */
+  readonly hitIsMagical?: boolean;
   /** Optional per-hit group index for clustered energy parts (ER applies per arrow per PF1e RAW). */
   readonly hitGroup?: number;
   readonly adjustments: readonly string[];
@@ -1348,6 +1356,12 @@ export function resolveClusteredDamagePipeline(
         finalAmount: resolvedPart?.finalDamage ?? 0,
         isPrecision: Boolean(entry.part.isPrecision),
         isCritBonus: Boolean(entry.part.isCritBonus),
+        ...(typeof entry.part.partGhostTouch === "boolean" ? { partGhostTouch: entry.part.partGhostTouch } : {}),
+        ...(typeof entry.part.partMagical === "boolean" ? { partMagical: entry.part.partMagical } : {}),
+        ...(energyHit.traits !== undefined ? { hitTraits: [...energyHit.traits] } : {}),
+        ...(typeof energyHit.enhancementBonus === "number" ? { hitEnhancementBonus: energyHit.enhancementBonus } : {}),
+        ...(typeof energyHit.isActualAdamantine === "boolean" ? { hitIsActualAdamantine: energyHit.isActualAdamantine } : {}),
+        ...(typeof energyHit.isMagical === "boolean" ? { hitIsMagical: energyHit.isMagical } : {}),
         hitGroup: energyHitGroup,
         adjustments: [...entry.preDefenseNotes, ...(resolvedPart?.notes ?? [])],
       });

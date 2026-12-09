@@ -162,19 +162,67 @@ export function hasWeaponProperty(props: unknown, ...keys: readonly string[]): b
 
 /**
  * Extract normalized `DR`, `ER`, `DI`, `DV`, `CI`, `Hardness`, `Incorporeal`, and creature-type
- * immunities from a live Foundry PF1 actor (supports v12/v14 DataModels and legacy shapes).
+ * immunities from a live Foundry PF1 actor, merging BOTH PF1e-Next `stage4.derived.defenses`
+ * Rule Elements AND live Foundry v12/v14 `actor.system.traits` (single source of truth shared
+ * between Attack target profiles and Actor Apply!).
  */
 export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   const rec = (actor ?? {}) as {
+    pf1eNext?: {
+      stage4?: {
+        derived?: {
+          defenses?: {
+            dr?: readonly {
+              value?: unknown;
+              bypassLogic?: "none" | "or" | "and";
+              bypassTraits?: readonly string[];
+              sourceLabel?: string;
+            }[];
+            energyResistance?: Map<string, number> | ReadonlyMap<string, number> | Record<string, number>;
+            hardness?: unknown;
+            damageImmunities?: Iterable<string>;
+            conditionImmunities?: Iterable<string>;
+            vulnerabilities?: Iterable<string>;
+            incorporeal?: boolean;
+            isObject?: boolean;
+            immunePrecision?: boolean;
+            immuneCritical?: boolean;
+          };
+        };
+      };
+    };
     system?: {
       traits?: Record<string, unknown>;
       attributes?: { conditions?: Record<string, unknown> };
     };
   };
+  const nextDefenses = rec.pf1eNext?.stage4?.derived?.defenses;
   const traits = rec.system?.traits ?? {};
   const conds = rec.system?.attributes?.conditions ?? {};
 
   const dr: DamageReductionSpec[] = [];
+  if (Array.isArray(nextDefenses?.dr)) {
+    for (const reEntry of nextDefenses.dr) {
+      const value = Number(reEntry?.value ?? 0);
+      if (!(value > 0)) continue;
+      const bypassTraits = Array.isArray(reEntry?.bypassTraits)
+        ? reEntry.bypassTraits.map((t: unknown) => String(t).trim()).filter(Boolean)
+        : [];
+      const bypassLogic: "none" | "or" | "and" = reEntry?.bypassLogic === "and" || reEntry?.bypassLogic === "or" || reEntry?.bypassLogic === "none"
+        ? reEntry.bypassLogic
+        : (bypassTraits.length === 0 ? "none" : "or");
+      dr.push({
+        value,
+        bypassLogic,
+        bypassTraits,
+        sourceLabel: reEntry?.sourceLabel ?? (
+          bypassTraits.length > 0
+            ? `DR ${value}/${bypassTraits.join(bypassLogic === "and" ? " and " : " or ")}`
+            : `DR ${value}/—`
+        ),
+      });
+    }
+  }
   for (const rawEntry of unwrapResistanceList(traits.dr)) {
     const entry = rawEntry as { amount?: unknown; types?: unknown; operator?: unknown; logic?: unknown } | null;
     const value = Number(entry?.amount ?? 0);
@@ -194,6 +242,22 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   }
 
   const energyResMap = new Map<string, number>();
+  const rawNextEr = nextDefenses?.energyResistance;
+  if (rawNextEr instanceof Map) {
+    for (const [k, v] of rawNextEr.entries()) {
+      const val = Number(v ?? 0);
+      if (!(val > 0)) continue;
+      const key = normalizeDamageTrait(String(k));
+      energyResMap.set(key, Math.max(energyResMap.get(key) ?? 0, val));
+    }
+  } else if (rawNextEr && typeof rawNextEr === "object") {
+    for (const [k, v] of Object.entries(rawNextEr)) {
+      const val = Number(v ?? 0);
+      if (!(val > 0)) continue;
+      const key = normalizeDamageTrait(String(k));
+      energyResMap.set(key, Math.max(energyResMap.get(key) ?? 0, val));
+    }
+  }
   for (const rawEntry of unwrapResistanceList(traits.eres)) {
     const entry = rawEntry as { amount?: unknown; types?: unknown } | null;
     const value = Number(entry?.amount ?? 0);
@@ -209,19 +273,33 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     sourceLabel: `ER ${value} (${energyType})`,
   }));
 
-  const energyImmunity = [...new Set(unwrapTraitList(traits.di).map(normalizeDamageTrait))];
-  const energyVulnerability = [...new Set(unwrapTraitList(traits.dv).map(normalizeDamageTrait))];
-  const conditionImmunity = unwrapTraitList(traits.ci);
+  const nextDamageImmunities = nextDefenses?.damageImmunities
+    ? Array.from(nextDefenses.damageImmunities, (s) => normalizeDamageTrait(String(s))).filter(Boolean)
+    : [];
+  const nextVulnerabilities = nextDefenses?.vulnerabilities
+    ? Array.from(nextDefenses.vulnerabilities, (s) => normalizeDamageTrait(String(s))).filter(Boolean)
+    : [];
+  const nextConditionImmunities = nextDefenses?.conditionImmunities
+    ? Array.from(nextDefenses.conditionImmunities, (s) => String(s).trim().toLowerCase()).filter(Boolean)
+    : [];
+
+  const energyImmunity = [...new Set([...nextDamageImmunities, ...unwrapTraitList(traits.di).map(normalizeDamageTrait)])];
+  const energyVulnerability = [...new Set([...nextVulnerabilities, ...unwrapTraitList(traits.dv).map(normalizeDamageTrait)])];
+  const conditionImmunity = [...new Set([...nextConditionImmunities, ...unwrapTraitList(traits.ci)])];
   const creatureTypes = unwrapTraitList(traits.creatureTypes);
   const creatureSubtypes = unwrapTraitList(traits.creatureSubtypes);
 
-  const incorporeal = creatureSubtypes.includes("incorporeal") || Boolean(conds.incorporeal);
+  const incorporeal = Boolean(nextDefenses?.incorporeal) || creatureSubtypes.includes("incorporeal") || Boolean(conds.incorporeal);
   const actorType = String((actor as { type?: unknown })?.type ?? "").toLowerCase();
-  const isObject = actorType === "object" || creatureTypes.includes("object") || Boolean(traits.isObject);
+  const isObject = Boolean(nextDefenses?.isObject) || actorType === "object" || creatureTypes.includes("object") || Boolean(traits.isObject);
   const immuneCritAndPrecision =
     creatureTypes.some((t) => t === "ooze" || t === "elemental" || t === "swarm")
     || creatureSubtypes.includes("swarm");
-  const hardness = Math.max(0, Number(traits.hardness ?? 0) || 0);
+  const immuneCritical = Boolean(nextDefenses?.immuneCritical) || immuneCritAndPrecision;
+  const immunePrecision = Boolean(nextDefenses?.immunePrecision) || immuneCritAndPrecision;
+  const nextHardness = Math.max(0, Number(nextDefenses?.hardness ?? 0) || 0);
+  const traitHardness = Math.max(0, Number(traits.hardness ?? 0) || 0);
+  const hardness = Math.max(nextHardness, traitHardness);
 
   return {
     dr,
@@ -232,8 +310,8 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     hardness,
     incorporeal,
     isObject,
-    immuneCritical: immuneCritAndPrecision,
-    immunePrecision: immuneCritAndPrecision,
+    immuneCritical,
+    immunePrecision,
     creatureTypes,
     creatureSubtypes,
   };

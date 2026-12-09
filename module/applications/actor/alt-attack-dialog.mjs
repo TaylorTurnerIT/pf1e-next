@@ -164,9 +164,14 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       if (!isRelevantTokenUpdate(changes)) return;
       this.#scheduleLiveRefresh();
     };
+    const matchesActorIdentity = (candidate, reference) => {
+      if (!candidate || !reference) return false;
+      if (candidate.uuid && reference.uuid) return candidate.uuid === reference.uuid;
+      return candidate.id !== undefined && candidate.id === reference.id;
+    };
     const onUpdateActor = (updatedActor, changes) => {
-      const targetActorId = this.#tactical?.targetToken?.actor?.id;
-      if (updatedActor?.id !== this.actor?.id && updatedActor?.id !== targetActorId) return;
+      const targetActor = this.#tactical?.targetToken?.actor;
+      if (!matchesActorIdentity(updatedActor, this.actor) && !matchesActorIdentity(updatedActor, targetActor)) return;
       if (changes && typeof changes === "object") {
         const sys = changes.system;
         if (sys && typeof sys === "object") {
@@ -182,15 +187,15 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       this.#scheduleLiveRefresh();
     };
     const onActiveEffectChange = (effect) => {
-      const parentActorId = effect?.target?.id
-        ?? (effect?.parent?.documentName === "Actor" ? effect.parent.id : effect?.parent?.parent?.id)
-        ?? effect?.parent?.id;
-      const targetActorId = this.#tactical?.targetToken?.actor?.id;
-      if (parentActorId !== this.actor?.id && parentActorId !== targetActorId) return;
+      const parentActor = effect?.target
+        ?? (effect?.parent?.documentName === "Actor" ? effect.parent : effect?.parent?.parent)
+        ?? effect?.parent;
+      const targetActor = this.#tactical?.targetToken?.actor;
+      if (!matchesActorIdentity(parentActor, this.actor) && !matchesActorIdentity(parentActor, targetActor)) return;
       this.#scheduleLiveRefresh();
     };
     const onItemChange = (item) => {
-      if (item?.parent?.id !== this.actor?.id) return;
+      if (!matchesActorIdentity(item?.parent, this.actor)) return;
       this.#scheduleLiveRefresh();
     };
     this.#hookIds.push(
@@ -293,11 +298,12 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       confirmBtn.disabled = this.actor?.isOwner === false || this.#rolling || blockedByMeleeReach || blockedByAmmo;
     }
     if (btnText) {
-      const isFull = this.#mode === "full" && preview.previewChips.length > 1;
+      const effectiveAttackCount = preview.fittedAttackCount ?? preview.previewChips.length;
+      const isFull = this.#mode === "full" && effectiveAttackCount > 1;
       let label = `Roll Attack (${preview.attackPreviewSummary})`;
       if (blockedByMeleeReach) label = "Cannot Attack (No Enemy in Reach)";
       else if (blockedByAmmo) {
-        label = /click reload/i.test(preview.ammoWarning ?? "")
+        label = preview.ammoBlockReason === "reload-required"
           ? "Cannot Attack (Reload Required)"
           : "Cannot Attack (Out of Ammo)";
       }
@@ -332,7 +338,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       actor: this.actor,
     });
 
-    const isFull = this.#mode === "full" && preview.previewChips.length > 1;
+    const effectiveAttackCount = preview.fittedAttackCount ?? preview.previewChips.length;
+    const isFull = this.#mode === "full" && effectiveAttackCount > 1;
     let modeLabel = "Single Attack";
     if (this.#mode === "maneuver") modeLabel = "Combat Maneuver";
     else if (isFull) modeLabel = "Full Attack";
@@ -341,13 +348,14 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     const blockedByMeleeReach = Boolean(this.#tactical.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
     const blockedByAmmo = Boolean(preview.ammoBlocked);
     let confirmButtonLabel = `Roll Attack (${preview.attackPreviewSummary})`;
-    if (blockedByMeleeReach) confirmButtonLabel = "Cannot Attack (No Enemy in Reach)";
+    if (!strike) confirmButtonLabel = "Weapon Unavailable";
+    else if (blockedByMeleeReach) confirmButtonLabel = "Cannot Attack (No Enemy in Reach)";
     else if (blockedByAmmo) {
-      confirmButtonLabel = /click reload/i.test(preview.ammoWarning ?? "")
+      confirmButtonLabel = preview.ammoBlockReason === "reload-required"
         ? "Cannot Attack (Reload Required)"
         : "Cannot Attack (Out of Ammo)";
     }
-    else if (this.#mode === "maneuver") confirmButtonLabel = `Roll ${strike?.label ?? "Maneuver"} (${preview.attackPreviewSummary})`;
+    else if (this.#mode === "maneuver") confirmButtonLabel = `Roll ${strike.label} (${preview.attackPreviewSummary})`;
     else if (isFull) confirmButtonLabel = `Roll Full Attack (${preview.attackPreviewSummary})`;
 
     const reachOrRangeLabel = strike?.rangeIncrementFt

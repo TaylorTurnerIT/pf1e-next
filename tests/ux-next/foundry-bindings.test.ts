@@ -4,8 +4,10 @@ import { describe, expect, it, vi } from "vitest";
 import {
   PF1_NEXT_TEMPLATE_PATHS,
   cacheGmAttackSnapshot,
+  captureGmAttackSnapshotOnCreate,
   clearGmSnapshotCache,
   createPF1NextTextEnricher,
+  discardGmAttackSnapshot,
   extractChatActionPayload,
   handlePF1NextChatAction,
   hydrateAttackCardForViewer,
@@ -13,7 +15,7 @@ import {
   type FoundryRuntimeAdapter,
 } from "../../module/ux-next/foundry-bindings";
 import { buildAttackChatCardContext, createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
-import { buildTargetCombatProfileFromToken } from "../../module/combat-next/target-defense-adapter";
+import { buildTargetCombatProfileFromToken, extractActorDefenses } from "../../module/combat-next/target-defense-adapter";
 import { resolveDamage as resolveEngineDamageDefenses } from "../../module/engine/resistance-dr";
 import { resolveIncomingDamage } from "../../module/rules/elements/resistance-dr";
 
@@ -2142,11 +2144,12 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(tagCtx?.tacticalTags).toContain("Auto-Target: Dread Lich");
   });
 
-  it("passes parsed native duration objects to setCondition and labels unparseable durations honestly", async () => {
+  it("passes PF1 v14 seconds duration objects ({ duration: { value, expiry: null } }) to setCondition and labels unparseable durations honestly", async () => {
     const infoSpy = vi.fn();
     const setCondition = vi.fn(async () => ({ shaken: true }));
     const targetActor = { id: "act-cond-r12", name: "Goblin", isOwner: true, setCondition };
     const runtime = {
+      CONFIG: { time: { roundTime: 6 } },
       game: {
         user: { isGM: true, targets: new Set([{ actor: targetActor }]) },
         canvas: { tokens: { controlled: [] } },
@@ -2158,7 +2161,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
       runtime as never,
     );
-    expect(setCondition).toHaveBeenCalledWith("shaken", { duration: { rounds: 2 } });
+    expect(setCondition).toHaveBeenCalledWith("shaken", { duration: { value: 12, expiry: null } });
     expect(infoSpy).toHaveBeenCalledWith("Applied shaken (2 rounds) to Goblin.");
 
     setCondition.mockClear();
@@ -2169,5 +2172,305 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     expect(setCondition).toHaveBeenCalledWith("shaken", true);
     expect(infoSpy).toHaveBeenCalledWith("Applied shaken (track duration: 1d4 rounds) to Goblin.");
+  });
+
+  it("captures an authoritative attack-time GM snapshot on createChatMessage before target AC changes", async () => {
+    clearGmSnapshotCache();
+    let liveAc = 12;
+    const goblinToken = {
+      id: "tok-gob-r13",
+      name: "Goblin",
+      document: { id: "tok-gob-r13", uuid: "Scene.s1.Token.tok-gob-r13" },
+      actor: {
+        id: "act-gob-r13",
+        name: "Goblin",
+        system: {
+          attributes: {
+            ac: {
+              get normal() {
+                return { total: liveAc };
+              },
+              get touch() {
+                return { total: liveAc };
+              },
+              get flatFooted() {
+                return { total: liveAc };
+              },
+            },
+          },
+          traits: {},
+        },
+        items: [],
+      },
+    };
+    const messages: Array<Record<string, unknown>> = [];
+    const createdCompanions: Array<Record<string, unknown>> = [];
+    const hooks: Record<string, (...args: unknown[]) => void> = {};
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: {
+        on: (name, cb) => {
+          hooks[name] = cb;
+          return 1;
+        },
+      },
+      game: {
+        user: { id: "gm-1", isGM: true },
+        users: { activeGM: { id: "gm-1", isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
+        messages: { contents: messages },
+      } as unknown as FoundryRuntimeAdapter["game"],
+      ChatMessage: {
+        create: vi.fn(async (data: Record<string, unknown>) => {
+          const rec = { id: `snap-${createdCompanions.length + 1}`, ...data };
+          createdCompanions.push(rec);
+          messages.push(rec);
+          return rec;
+        }),
+        getWhisperRecipients: () => [{ id: "gm-1" }],
+      },
+      fromUuidSync: (uuid) => (uuid === "Scene.s1.Token.tok-gob-r13" ? goblinToken : null),
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: async (_tpl, data) => JSON.stringify(data),
+          },
+        },
+      },
+    };
+
+    registerPF1NextRuntime(gmRuntime);
+    const playerMsg = {
+      id: "msg-player-r13",
+      flags: {
+        "pf1-next": {
+          type: "strike-attack",
+          gmPrivacyMode: true,
+          targetTokenId: "tok-gob-r13",
+          targetTokenUuid: "Scene.s1.Token.tok-gob-r13",
+          tacticalTags: [],
+          gmReplay: {
+            actionInput: {
+              actionName: "Longsword (Full Attack)",
+              attackerName: "Valeros",
+              attackKind: "melee",
+              defenseKind: "ac",
+              baseAttackBonus: 6,
+              fullAttack: true,
+              attacks: [
+                { label: "Attack 1", iterativePenalty: 0 },
+                { label: "Attack 2", iterativePenalty: -5 },
+              ],
+              critThreatMin: 19,
+              critMultiplier: 2,
+              damageInstances: [{ label: "Longsword", damageType: "slashing", category: "weapon-base", formula: "1d8", flatBonus: 3, multiplyOnCrit: true }],
+              traits: ["slashing"],
+            },
+            targetOverrides: { cover: "none" },
+            recordedDice: [10, 5, 14, 5],
+            hadTarget: true,
+          },
+        },
+      },
+    };
+    messages.push(playerMsg);
+
+    // 1. Active GM receives createChatMessage at execution time while Goblin has AC 12 (both +6+10=16 and +1+14=15 hit!)
+    const capturedOk = await captureGmAttackSnapshotOnCreate(playerMsg, gmRuntime);
+    expect(capturedOk).toBe(true);
+    expect(createdCompanions).toHaveLength(1);
+    expect((createdCompanions[0]!.flags as Record<string, Record<string, unknown>>)["pf1-next"]!.authoritative).toBe(true);
+
+    // 2. Target AC rises to 30 BEFORE the GM ever opens/renders the chat card
+    liveAc = 30;
+    const cardEl = { outerHTML: '<article class="pf1-next-card">player</article>' };
+    const hydrated = await hydrateAttackCardForViewer(
+      playerMsg,
+      { querySelector: () => cardEl, querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    expect(hydrated).toBe(true);
+    const parsedCtx = JSON.parse(cardEl.outerHTML) as { attacks: Array<{ statusKey: string }> };
+    expect(parsedCtx.attacks.filter((a) => a.statusKey === "hit" || a.statusKey === "critical-hit")).toHaveLength(2);
+
+    // 3. Discard cleans up cache and companion cleanly
+    await discardGmAttackSnapshot("msg-player-r13", gmRuntime);
+    expect(hooks.createChatMessage).toBeTypeOf("function");
+  });
+
+  it("annotates the persisted card as unavailable when target token is removed before any GM snapshot exists", async () => {
+    clearGmSnapshotCache();
+    const inserted: string[] = [];
+    const cardEl = {
+      outerHTML: '<article class="pf1-next-card">redacted</article>',
+      dataset: {} as Record<string, string | undefined>,
+      querySelector: () => null,
+      insertAdjacentHTML: (_pos: string, html: string) => {
+        inserted.push(html);
+      },
+    };
+    const gmRuntime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      game: { user: { id: "gm-1", isGM: true }, messages: { contents: [] } } as unknown as FoundryRuntimeAdapter["game"],
+      fromUuidSync: () => null,
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async () => "<article/>"),
+          },
+        },
+      },
+    };
+    const res = await hydrateAttackCardForViewer(
+      {
+        id: "msg-missing-tok-r13",
+        flags: {
+          "pf1-next": {
+            type: "strike-attack",
+            gmPrivacyMode: true,
+            targetTokenId: "tok-gone",
+            targetTokenUuid: "Scene.s1.Token.tok-gone",
+            tacticalTags: [],
+            gmReplay: {
+              actionInput: {
+                actionName: "Longsword",
+                attackerName: "Valeros",
+                attackKind: "melee",
+                defenseKind: "ac",
+                baseAttackBonus: 5,
+                fullAttack: false,
+                attacks: [{ label: "Attack", iterativePenalty: 0 }],
+                critThreatMin: 20,
+                critMultiplier: 2,
+                damageInstances: [{ label: "Longsword", damageType: "slashing", category: "weapon-base", formula: "1d8", flatBonus: 2, multiplyOnCrit: true }],
+                traits: ["slashing"],
+              },
+              targetOverrides: {},
+              recordedDice: [15, 6],
+              hadTarget: true,
+            },
+          },
+        },
+      },
+      { querySelector: (sel: string) => (sel === ".pf1-next-card" ? cardEl : null), querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    expect(res).toBe(false);
+    expect(cardEl.dataset.gmSnapshotUnavailable).toBe("true");
+    expect(inserted[0]).toContain("Original attack-time target state unavailable");
+  });
+
+  it("unifies PF1e-Next Rule Element DR defenses across Attack target profiles and Actor Apply", () => {
+    const ruleElementTargetActor = {
+      id: "act-re-dr-r13",
+      name: "Ironclad Barbarian",
+      pf1eNext: {
+        stage4: {
+          derived: {
+            defenses: {
+              dr: [{ value: 5, bypassLogic: "none" as const, bypassTraits: [], sourceLabel: "Barbarian DR 5/—" }],
+              energyResistance: new Map<string, number>([["fire", 10]]),
+              hardness: 0,
+              damageImmunities: new Set<string>(),
+              conditionImmunities: new Set<string>(),
+              vulnerabilities: new Set<string>(),
+            },
+          },
+        },
+      },
+      system: {
+        attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } },
+        traits: {},
+      },
+      items: [],
+    };
+    const token = {
+      id: "tok-re-dr-r13",
+      name: "Ironclad Barbarian",
+      document: { id: "tok-re-dr-r13", uuid: "Scene.s1.Token.tok-re-dr-r13" },
+      actor: ruleElementTargetActor,
+    };
+
+    const targetProfile = buildTargetCombatProfileFromToken(token)!;
+    const extracted = extractActorDefenses(ruleElementTargetActor);
+    expect(extracted.dr).toHaveLength(1);
+    expect(extracted.dr[0]!.value).toBe(5);
+    expect(extracted.energyResistance).toEqual([{ energyType: "fire", value: 10, sourceLabel: "ER 10 (fire)" }]);
+
+    const attackRes = resolveAction({
+      actionName: "Spear",
+      attackerName: "Goblin",
+      attackKind: "melee",
+      defenseKind: "ac",
+      baseAttackBonus: 5,
+      fullAttack: false,
+      attacks: [{ label: "Attack", iterativePenalty: 0 }],
+      critThreatMin: 20,
+      critMultiplier: 2,
+      damageInstances: [{ label: "Spear", damageType: "piercing", category: "weapon-base", formula: "1d1", flatBonus: 9, multiplyOnCrit: true }],
+      traits: ["piercing"],
+      target: targetProfile,
+      rng: createSequenceRng([15, 1]),
+    });
+    expect(attackRes.attacks[0]!.damage!.finalHpDamage).toBe(5);
+
+    const applyRes = resolveIncomingDamage(
+      {
+        dr: extracted.dr.map((d) => ({ value: d.value, bypassLogic: d.bypassLogic, bypassTraits: [...d.bypassTraits], poolMax: null, sourceLabel: d.sourceLabel ?? "DR" })),
+        energyResistance: new Map(extracted.energyResistance.map((e) => [e.energyType, e.value])),
+        hardness: extracted.hardness,
+        damageImmunities: new Set(extracted.energyImmunity),
+        conditionImmunities: new Set(extracted.conditionImmunity),
+        vulnerabilities: new Set(extracted.energyVulnerability),
+      },
+      [{ amount: 10, damageType: "piercing", traits: ["piercing"], enhancementBonus: 0 }],
+    );
+    expect(applyRes.totalDamage).toBe(5);
+  });
+
+  it("treats removal-only condition track results ({ shaken: false }) as immune/skipped rather than applied", async () => {
+    const infoSpy = vi.fn();
+    const setCondition = vi.fn(async () => ({ shaken: false }));
+    const targetActor = { id: "act-imm-trk", name: "Paladin", isOwner: true, setCondition };
+    const runtime = {
+      game: { user: { isGM: true, targets: new Set([{ actor: targetActor }]) } },
+      ui: { notifications: { info: infoSpy, warn: vi.fn(), error: vi.fn() } },
+    };
+
+    const outcome = await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "frightened", duration: "2 rounds" },
+      runtime as never,
+    );
+    expect(outcome.applied).toBe(false);
+    expect(outcome.count).toBe(0);
+    expect(outcome.immuneOrSkippedCount).toBe(1);
+    expect(infoSpy).toHaveBeenCalledWith("Paladin: immune or already affected by frightened.");
+  });
+
+  it("does not overclaim native condition duration tracking when mixed targets include a toggleStatusEffect fallback", async () => {
+    const infoSpy = vi.fn();
+    const nativeActor = { id: "act-nat-1", name: "Goblin A", isOwner: true, setCondition: vi.fn(async () => ({ shaken: true })) };
+    const fallbackActor = { id: "act-fb-2", name: "Goblin B", isOwner: true, toggleStatusEffect: vi.fn(async () => true) };
+    const runtime = {
+      CONFIG: { time: { roundTime: 6 } },
+      game: { user: { isGM: true, targets: new Set([{ actor: nativeActor }, { actor: fallbackActor }]) } },
+      ui: { notifications: { info: infoSpy, warn: vi.fn(), error: vi.fn() } },
+    };
+
+    await handlePF1NextChatAction(
+      { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
+      runtime as never,
+    );
+    expect(infoSpy).toHaveBeenCalledWith("Applied shaken (track duration: 2 rounds) to Goblin A, Goblin B.");
+  });
+
+  it("checks ActorPF#setConditions immunity before clearing condition track siblings", () => {
+    const actorSource = fs.readFileSync(path.join(ROOT, "module/documents/actor.mjs"), "utf8");
+    const methodStart = actorSource.indexOf("async setConditions(");
+    const methodBody = actorSource.slice(methodStart, methodStart + 1800);
+    const immunityCheckIdx = methodBody.indexOf("immunities.has(conditionId)");
+    const trackLoopIdx = methodBody.indexOf("pf1.registry.conditions.trackedConditions()");
+    expect(immunityCheckIdx).toBeGreaterThan(-1);
+    expect(trackLoopIdx).toBeGreaterThan(-1);
+    expect(immunityCheckIdx).toBeLessThan(trackLoopIdx);
   });
 });

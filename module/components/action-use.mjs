@@ -165,7 +165,8 @@ export class ActionUse {
       // Magic
       clCheck: useOptions.clCheck ?? this.item?.system.clCheck === true,
       clOffset: "0",
-      slOffset: "0",
+      slOffset: useOptions.slOffset == null ? "0" : String(useOptions.slOffset),
+      pf1NextMetamagic: useOptions.pf1NextMetamagic ?? null,
       // Misc
       areaTemplate: this.action.hasTemplate,
       targetSpacing: useOptions.targetSpacing,
@@ -388,6 +389,7 @@ export class ActionUse {
 
     rollData.critMultBonus ||= 0;
 
+    this.shared._baseSl = rollData.sl;
     this.shared.rollData = rollData;
   }
 
@@ -563,6 +565,15 @@ export class ActionUse {
       if (abilityDamageMultOverride) damageMult = abilityDamageMultOverride;
       this.shared.attackBonus.push(`(${attackBonus})[${_loc("PF1.NaturalAttack.Secondary")}]`);
       rollData.action.ability.damageMult = damageMult;
+    }
+
+    // Apply PF1e-Next metamagic Save DC spell-level offset (e.g., Heighten Spell) without double-applying
+    if (config.pf1NextMetamagic) {
+      rollData.pf1NextMetamagic = config.pf1NextMetamagic;
+      const slOff = Number(config.slOffset ?? config.pf1NextMetamagic.slOffset ?? 0);
+      if (Number.isFinite(slOff) && slOff !== 0 && Number.isFinite(this.shared._baseSl)) {
+        rollData.sl = this.shared._baseSl + slOff;
+      }
     }
 
     this._applyAttackSelection();
@@ -1103,11 +1114,19 @@ export class ActionUse {
     const isSpell = this.item.type === "spell";
 
     if (cost > 0 && !this.action.alwaysUsable) {
-      const uses = this.item.charges;
+      let uses = this.item.charges;
       if (isSpell) {
         const profile = this.item.system.getProfile()?.system;
-        if (profile?.spontaneous && !this.item.system.preparation.value) {
-          cost = Infinity;
+        if (profile?.spontaneous) {
+          if (this.item.system.preparation.value) {
+            const slotLevel = this.shared.config.pf1NextMetamagic?.effectiveSlotLevel;
+            if (Number.isInteger(slotLevel) && !profile.spellPoints?.enabled && profile.levels?.[slotLevel]) {
+              uses = Number(profile.levels[slotLevel].value ?? 0);
+            }
+          }
+          else {
+            cost = Infinity;
+          }
         }
       }
 
@@ -1366,6 +1385,11 @@ export class ActionUse {
     if (isAttack) {
       const hasCritConfirm = this.shared.attacks.some((atk) => !!atk.chatAttack?.hasCritConfirm);
       if (hasCritConfirm) notes.push(...((await actor?.getContextNotesParsed("critical", { rollData })) ?? []));
+    }
+
+    // Add PF1e-Next metamagic footnote summary when cast with an active metamagic overlay
+    if (this.shared.config.pf1NextMetamagic?.summaryLabel) {
+      notes.push({ text: `Metamagic: ${this.shared.config.pf1NextMetamagic.summaryLabel}` });
     }
 
     this.shared.templateData.footnotes = notes;
@@ -2309,7 +2333,18 @@ export class ActionUse {
 
     // Add miscellaneous metadata
     if (this.shared.saveDC) metadata.save = { dc: this.shared.saveDC, type: this.shared.save };
-    if (this.item.type === "spell") metadata.spell = { cl: this.shared.rollData.cl, sl: this.shared.rollData.sl };
+    if (this.item.type === "spell") {
+      metadata.spell = {
+        cl: this.shared.rollData.cl,
+        sl: this.shared.rollData.sl,
+        ...(Number.isInteger(this.shared.config.pf1NextMetamagic?.effectiveSlotLevel)
+          ? { slotLevel: this.shared.config.pf1NextMetamagic.effectiveSlotLevel }
+          : {}),
+      };
+    }
+    if (this.shared.config.pf1NextMetamagic) {
+      metadata.pf1NextMetamagic = this.shared.config.pf1NextMetamagic;
+    }
 
     return metadata;
   }
@@ -2685,7 +2720,10 @@ export class ActionUse {
     }
     if (totalCost !== 0) {
       shared.totalChargeCost = totalCost;
-      premessage_promises.push(this.item.addCharges(-totalCost));
+      const chargeOptions = Number.isInteger(shared.config.pf1NextMetamagic?.effectiveSlotLevel)
+        ? { slotLevel: shared.config.pf1NextMetamagic.effectiveSlotLevel }
+        : undefined;
+      premessage_promises.push(this.item.addCharges(-totalCost, chargeOptions));
     }
 
     if (action.isSelfCharged)

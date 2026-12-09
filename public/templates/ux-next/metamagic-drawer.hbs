@@ -238,7 +238,7 @@
       data-action="castMetamagicNow"
       {{#unless canCastNow}}disabled{{/unless}}
     >
-      Cast Now (Base Slot, Track {{effectiveSlotLabel}})
+      Cast Now ({{effectiveSlotLabel}} Slot)
     </button>
     {{/if}}
     <button
@@ -247,7 +247,7 @@
       data-action="confirmMetamagic"
       {{#unless legal}}disabled{{else}}{{#if readOnly}}disabled{{/if}}{{/unless}}
     >
-      {{#if isSpontaneous}}Cast (Base Slot, Track {{effectiveSlotLabel}}){{else}}Save Prepared Plan ({{effectiveSlotLabel}} Slot){{/if}}
+      {{#if isSpontaneous}}Cast ({{effectiveSlotLabel}} Slot){{else}}Save Prepared Plan ({{effectiveSlotLabel}} Slot){{/if}}
     </button>
   </footer>
   {{else}}

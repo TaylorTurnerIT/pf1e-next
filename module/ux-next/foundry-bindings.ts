@@ -499,15 +499,21 @@ export async function handlePF1NextChatAction(
       const n = Number(m[1]);
       if (!Number.isFinite(n) || n <= 0) return null;
       const unit = m[2]!;
-      if (unit.startsWith("r")) return { duration: { rounds: n } };
-      if (unit.startsWith("m")) return { duration: { seconds: n * 60 } };
-      if (unit.startsWith("h")) return { duration: { seconds: n * 3600 } };
-      return { duration: { seconds: n } };
+      const runtimeConfig = (runtime.CONFIG ?? (globalThis as { CONFIG?: Record<string, unknown> }).CONFIG) as
+        | { time?: { roundTime?: unknown } }
+        | undefined;
+      const roundTime = Number(runtimeConfig?.time?.roundTime) || 6;
+      let totalSeconds = n;
+      if (unit.startsWith("r")) totalSeconds = n * roundTime;
+      else if (unit.startsWith("m")) totalSeconds = n * 60;
+      else if (unit.startsWith("h")) totalSeconds = n * 3600;
+      // PF1 v14 ActiveEffectPF#isExpired() and ActorSheet#setCondition expect `{ duration: { value, expiry: null } }` in seconds.
+      return { duration: { value: totalSeconds, expiry: null } };
     };
     const parsedDurationData = parseNativeConditionDuration(payload.duration);
 
     let nativeApplied = 0;
-    let nativeDurationPersisted = false;
+    let durationTrackedCount = 0;
     let immuneOrSkippedCount = 0;
     const fallbackTargets: EnricherTargetActor[] = [];
     const appliedNames: string[] = [];
@@ -524,14 +530,26 @@ export async function handlePF1NextChatAction(
         if (typeof targetActor.setCondition === "function") {
           const enabledArg: boolean | Record<string, unknown> = parsedDurationData ?? true;
           const res = await targetActor.setCondition(payload.conditionId, enabledArg);
-          const emptyChangeMap = res !== null && typeof res === "object" && !Array.isArray(res) && Object.keys(res as Record<string, unknown>).length === 0;
-          if (res === false || emptyChangeMap) {
+          let wasApplied = false;
+          if (res === true) {
+            wasApplied = true;
+          } else if (res !== false && res !== null && res !== undefined && typeof res === "object" && !Array.isArray(res)) {
+            const rec = res as Record<string, unknown>;
+            if (payload.conditionId in rec) {
+              wasApplied = Boolean(rec[payload.conditionId]);
+            } else {
+              wasApplied = Object.values(rec).some((v) => Boolean(v));
+            }
+          } else if (res !== false && res !== null && res !== undefined) {
+            wasApplied = true;
+          }
+          if (!wasApplied) {
             immuneOrSkippedCount += 1;
             skippedNames.push(actorName);
             continue;
           }
           nativeApplied += 1;
-          if (parsedDurationData) nativeDurationPersisted = true;
+          if (parsedDurationData) durationTrackedCount += 1;
           appliedNames.push(actorName);
           continue;
         } else if (typeof targetActor.toggleStatusEffect === "function") {
@@ -565,10 +583,13 @@ export async function handlePF1NextChatAction(
         },
       });
       fallbackApplied = result.appliedCount;
+      if (payload.duration) {
+        durationTrackedCount += fallbackApplied;
+      }
     }
 
     const totalApplied = nativeApplied + fallbackApplied;
-    const durationWasTracked = (fallbackApplied > 0 && nativeApplied === 0) || nativeDurationPersisted;
+    const durationWasTracked = totalApplied > 0 && durationTrackedCount === totalApplied;
     const durSuffix = payload.duration
       ? (durationWasTracked ? ` (${payload.duration})` : ` (track duration: ${payload.duration})`)
       : "";
@@ -789,6 +810,181 @@ export function cacheGmAttackSnapshot(
   }
 }
 
+/**
+ * Discard any cached or persisted GM companion snapshot for a rolled-back chat message
+ * (for example, when post-chat ammunition debit fails and the attack card is deleted).
+ */
+export async function discardGmAttackSnapshot(
+  parentMessageId: string | null,
+  runtime?: FoundryRuntimeAdapter,
+): Promise<void> {
+  if (!parentMessageId) return;
+  const inflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
+  if (inflight) {
+    try {
+      await inflight;
+    } catch {
+      // Ignore inflight error before cleanup
+    }
+  }
+  const companionId = GM_SNAPSHOT_COMPANION_IDS.get(parentMessageId);
+  GM_SNAPSHOT_CACHE.delete(parentMessageId);
+  GM_SNAPSHOT_COMPANION_IDS.delete(parentMessageId);
+  gmSnapshotIndexSignature = "";
+  if (!runtime || !runtime.game?.user?.isGM) return;
+  const activeGM = runtime.game.users?.activeGM;
+  if (activeGM && activeGM.isSelf === false) return;
+  const list = readMessageRecords(runtime);
+  for (const entry of list) {
+    const isMatchingCompanion =
+      (companionId && entry.id === companionId)
+      || (entry.flags?.["pf1-next"]?.type === "gm-snapshot" && entry.flags["pf1-next"]?.parentMessageId === parentMessageId);
+    if (isMatchingCompanion && typeof entry.delete === "function") {
+      try {
+        await entry.delete();
+      } catch {
+        // Best-effort cleanup
+      }
+    }
+  }
+}
+
+function restoreBannerWithTargetName(
+  banner: TacticalBannerPayload | null,
+  gmName: string,
+): TacticalBannerPayload | null {
+  if (!banner || !gmName) return banner;
+  if (typeof banner.template === "string" && banner.template.includes("{target}")) {
+    return {
+      severity: banner.severity,
+      message: banner.template.replace("{target}", () => gmName),
+    };
+  }
+  return banner;
+}
+
+function resolveReplaySnapshotFromMessage(
+  pf1Flags: Record<string, unknown>,
+  runtime: FoundryRuntimeAdapter,
+  authoritative: boolean,
+): { readonly status: "resolved"; readonly snapshot: CachedGmCardSnapshot } | { readonly status: "target-missing" } | { readonly status: "none" } {
+  const replay = pf1Flags.gmReplay as {
+    actionInput?: Omit<ActionAttackInput, "target" | "rng">;
+    targetOverrides?: TargetProfileOverrides;
+    recordedDice?: readonly number[];
+    hadTarget?: boolean;
+  } | undefined;
+  if (!replay || typeof replay !== "object" || !replay.actionInput) {
+    return { status: "none" };
+  }
+
+  const targetTokenId = typeof pf1Flags.targetTokenId === "string" ? pf1Flags.targetTokenId : null;
+  const targetTokenUuid = typeof pf1Flags.targetTokenUuid === "string" ? pf1Flags.targetTokenUuid : null;
+  const bannerTargetTokenId = typeof pf1Flags.bannerTargetTokenId === "string" ? pf1Flags.bannerTargetTokenId : null;
+  const bannerTargetTokenUuid = typeof pf1Flags.bannerTargetTokenUuid === "string" ? pf1Flags.bannerTargetTokenUuid : null;
+  const tacticalBanner = (pf1Flags.tacticalBanner ?? null) as TacticalBannerPayload | null;
+  let hydratedTags = Array.isArray(pf1Flags.tacticalTags) ? [...(pf1Flags.tacticalTags as string[])] : [];
+  let hydratedBanner = tacticalBanner;
+
+  const hadTarget = Boolean(replay.hadTarget ?? targetTokenUuid ?? targetTokenId);
+  const found = hadTarget ? resolveTokenByRef(targetTokenId, targetTokenUuid, runtime) : null;
+  if (hadTarget && !found?.token) {
+    return { status: "target-missing" };
+  }
+  const liveTarget = found?.token
+    ? buildTargetCombatProfileFromToken(found.token, replay.targetOverrides ?? {})
+    : null;
+  const recorded = Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
+  const resolution = resolveAction({
+    ...replay.actionInput,
+    target: liveTarget,
+    gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
+    ...(recorded.length > 0 ? { rng: createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2))) } : {}),
+  });
+
+  // Reconstruct GM-only cover & concealment tags strictly on the GM client
+  const coverMap: Record<string, string> = {
+    partial: "Target Partial (+2 AC)",
+    cover: "Target Cover (+4 AC)",
+    improved: "Target Improved (+8 AC)",
+  };
+  const coverKey = replay.targetOverrides?.cover;
+  if (coverKey && coverMap[coverKey] && !hydratedTags.includes(coverMap[coverKey]!)) {
+    hydratedTags = [...hydratedTags, coverMap[coverKey]!];
+  }
+  if (liveTarget?.concealmentPercent && liveTarget.concealmentPercent > 0) {
+    const concTag = `Concealment ${liveTarget.concealmentPercent}%`;
+    if (!hydratedTags.includes(concTag)) hydratedTags = [...hydratedTags, concTag];
+  }
+
+  if (liveTarget?.name) {
+    hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${liveTarget.name}` : t));
+    hydratedBanner = restoreBannerWithTargetName(hydratedBanner, liveTarget.name);
+  } else if (hydratedBanner?.template && (bannerTargetTokenId || bannerTargetTokenUuid)) {
+    const bannerFound = resolveTokenByRef(bannerTargetTokenId, bannerTargetTokenUuid, runtime);
+    const gmBannerName =
+      (bannerFound?.token as { name?: string } | undefined)?.name
+      ?? (bannerFound?.actor as { name?: string } | undefined)?.name;
+    if (typeof gmBannerName === "string" && gmBannerName.length > 0) {
+      hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmBannerName}` : t));
+      hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmBannerName);
+    }
+  }
+
+  return {
+    status: "resolved",
+    snapshot: {
+      resolution,
+      tacticalTags: [...hydratedTags],
+      ...(hydratedBanner ? { tacticalBanner: hydratedBanner } : {}),
+      authoritative,
+    },
+  };
+}
+
+/**
+ * Capture and persist an authoritative attack-time GM snapshot immediately when ANY client
+ * (including a player client!) creates a `strike-attack` ChatMessage under `gmPrivacyMode`,
+ * so later target AC/DR/condition changes before the GM opens chat can never alter history.
+ */
+export async function captureGmAttackSnapshotOnCreate(
+  message: unknown,
+  runtime: FoundryRuntimeAdapter,
+): Promise<boolean> {
+  if (!runtime.game?.user?.isGM) return false;
+  const activeGM = runtime.game.users?.activeGM;
+  if (activeGM && activeGM.isSelf === false) return false;
+
+  const msg = message as {
+    id?: string;
+    flags?: Record<string, Record<string, unknown> | undefined>;
+  } | null;
+  const messageId = typeof msg?.id === "string" && msg.id.length > 0 ? msg.id : null;
+  const pf1Flags = msg?.flags?.["pf1-next"];
+  if (!messageId || !pf1Flags || pf1Flags.type !== "strike-attack" || !pf1Flags.gmPrivacyMode) {
+    return false;
+  }
+  if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
+    return false;
+  }
+
+  const existing = findPersistedGmSnapshot(messageId, runtime);
+  if (existing?.authoritative === true) {
+    if (!GM_SNAPSHOT_COMPANION_IDS.has(messageId) && !GM_SNAPSHOT_PERSIST_INFLIGHT.has(messageId)) {
+      await persistGmCompanionSnapshot(messageId, existing, runtime);
+    }
+    return true;
+  }
+
+  const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, true);
+  if (outcome.status !== "resolved") {
+    return false;
+  }
+  GM_SNAPSHOT_CACHE.set(messageId, outcome.snapshot);
+  await persistGmCompanionSnapshot(messageId, outcome.snapshot, runtime);
+  return true;
+}
+
 async function persistGmCompanionSnapshot(
   parentMessageId: string,
   snapshot: CachedGmCardSnapshot,
@@ -937,20 +1133,6 @@ export async function hydrateAttackCardForViewer(
   const tacticalBanner = (pf1Flags.tacticalBanner ?? null) as TacticalBannerPayload | null;
   const baseTags = Array.isArray(pf1Flags.tacticalTags) ? [...(pf1Flags.tacticalTags as string[])] : [];
 
-  const restoreBannerWithTargetName = (
-    banner: TacticalBannerPayload | null,
-    gmName: string,
-  ): TacticalBannerPayload | null => {
-    if (!banner || !gmName) return banner;
-    if (typeof banner.template === "string" && banner.template.includes("{target}")) {
-      return {
-        severity: banner.severity,
-        message: banner.template.replace("{target}", () => gmName),
-      };
-    }
-    return banner;
-  };
-
   const resolveBannerOnlyGmName = (): string | null => {
     if (!bannerTargetTokenId && !bannerTargetTokenUuid) return null;
     const found = resolveTokenByRef(bannerTargetTokenId, bannerTargetTokenUuid, runtime);
@@ -1001,65 +1183,40 @@ export async function hydrateAttackCardForViewer(
         }
       }
     } else if (pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
-      const replay = pf1Flags.gmReplay as {
-        actionInput?: Omit<ActionAttackInput, "target" | "rng">;
-        targetOverrides?: TargetProfileOverrides;
-        recordedDice?: readonly number[];
-        hadTarget?: boolean;
-      };
-      if (replay.actionInput) {
-        const hadTarget = Boolean(replay.hadTarget ?? targetTokenUuid ?? targetTokenId);
-        const found = hadTarget ? resolveTokenByRef(targetTokenId, targetTokenUuid, runtime) : null;
-        // If an explicit target token was deleted before snapshot capture, preserve persisted card HTML instead of corrupting it into untargeted!
-        if (hadTarget && !found?.token) {
-          pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
-          return false;
-        }
-        const liveTarget = found?.token
-          ? buildTargetCombatProfileFromToken(found.token, replay.targetOverrides ?? {})
-          : null;
-        const recorded = Array.isArray(replay.recordedDice) ? replay.recordedDice : [];
-        resolution = resolveAction({
-          ...replay.actionInput,
-          target: liveTarget,
-          gmPrivacyMode: Boolean(pf1Flags.gmPrivacyMode),
-          ...(recorded.length > 0 ? { rng: createSequenceRng(recorded, (sides) => Math.max(1, Math.ceil(sides / 2))) } : {}),
-        });
-        // Reconstruct GM-only cover & concealment tags strictly on the GM client
-        const coverMap: Record<string, string> = {
-          partial: "Target Partial (+2 AC)",
-          cover: "Target Cover (+4 AC)",
-          improved: "Target Improved (+8 AC)",
-        };
-        const coverKey = replay.targetOverrides?.cover;
-        if (coverKey && coverMap[coverKey] && !hydratedTags.includes(coverMap[coverKey]!)) {
-          hydratedTags = [...hydratedTags, coverMap[coverKey]!];
-        }
-        if (liveTarget?.concealmentPercent && liveTarget.concealmentPercent > 0) {
-          const concTag = `Concealment ${liveTarget.concealmentPercent}%`;
-          if (!hydratedTags.includes(concTag)) hydratedTags = [...hydratedTags, concTag];
-        }
-
-        if (liveTarget?.name) {
-          hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${liveTarget.name}` : t));
-          hydratedBanner = restoreBannerWithTargetName(hydratedBanner, liveTarget.name);
-        } else if (hydratedBanner?.template) {
-          const gmBannerName = resolveBannerOnlyGmName();
-          if (gmBannerName) {
-            hydratedTags = hydratedTags.map((t) => (t === "Auto-Target: Target" ? `Auto-Target: ${gmBannerName}` : t));
-            hydratedBanner = restoreBannerWithTargetName(hydratedBanner, gmBannerName);
+      const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, false);
+      if (outcome.status === "target-missing") {
+        // Explicit target was removed before any GM captured an attack-time snapshot:
+        // preserve the persisted card intact and annotate that original target defenses are unavailable.
+        const container = htmlRoot as {
+          querySelector?: (sel: string) => {
+            dataset?: Record<string, string | undefined>;
+            querySelector?: (sel: string) => unknown;
+            insertAdjacentHTML?: (pos: string, html: string) => void;
+          } | null;
+        } | null;
+        const cardEl = container?.querySelector?.(".pf1-next-card");
+        if (cardEl) {
+          if (cardEl.dataset) cardEl.dataset.gmSnapshotUnavailable = "true";
+          if (typeof cardEl.insertAdjacentHTML === "function" && !cardEl.querySelector?.("[data-gm-snapshot-unavailable]")) {
+            cardEl.insertAdjacentHTML(
+              "beforeend",
+              `<div class="pf1-next-tactical-banner pf1-next-tactical-banner--warning" data-gm-snapshot-unavailable="true">Original attack-time target state unavailable (target removed before GM capture).</div>`,
+            );
           }
         }
-        // Freeze the attack-time GM snapshot in memory & GM-only whispered companion message
+        pruneUnauthorizedChatButtons(htmlRoot, message, runtime);
+        return false;
+      }
+      if (outcome.status === "resolved") {
+        resolution = outcome.snapshot.resolution;
+        hydratedTags = [...outcome.snapshot.tacticalTags];
+        if (outcome.snapshot.tacticalBanner) {
+          hydratedBanner = outcome.snapshot.tacticalBanner;
+        }
+        // Freeze the GM snapshot in memory & GM-only whispered companion message
         if (messageId) {
-          const snapshot: CachedGmCardSnapshot = {
-            resolution,
-            tacticalTags: [...hydratedTags],
-            ...(hydratedBanner ? { tacticalBanner: hydratedBanner } : {}),
-            authoritative: false,
-          };
-          GM_SNAPSHOT_CACHE.set(messageId, snapshot);
-          void persistGmCompanionSnapshot(messageId, snapshot, runtime);
+          GM_SNAPSHOT_CACHE.set(messageId, outcome.snapshot);
+          void persistGmCompanionSnapshot(messageId, outcome.snapshot, runtime);
         }
       }
     }
@@ -1337,9 +1494,15 @@ export function registerPF1NextRuntime(
     registeredNpcSheet = true;
   }
 
-  // 4. Attach PF1e-Next per-viewer privacy hydration & interactive chat-card action delegation
+  // 4. Attach PF1e-Next attack-time GM snapshot capture, per-viewer privacy hydration, & interactive chat-card delegation
   let registeredChatHook = false;
   if (typeof runtime.Hooks?.on === "function") {
+    // Capture authoritative attack-time GM snapshot immediately when ANY client creates a strike-attack message
+    // so player-authored rolls freeze target AC/DR before the GM even renders or scrolls chat!
+    runtime.Hooks.on("createChatMessage", (message: unknown) => {
+      void captureGmAttackSnapshotOnCreate(message, runtime);
+    });
+
     runtime.Hooks.on("renderChatMessageHTML", (message: unknown, html: unknown) => {
       const root = html as {
         addEventListener?: (ev: string, cb: (e: Event) => void) => void;

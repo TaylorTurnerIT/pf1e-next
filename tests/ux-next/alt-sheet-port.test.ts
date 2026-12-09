@@ -19,6 +19,7 @@ import {
   evaluateLiveTacticalSituation,
   executeStrikeAttackRoll,
   executeStrikeDamageRoll,
+  extractAmmoStackMeta,
   extractStrikeItemInput,
   findActorCompatibleAmmo,
   hasTrackedMagazine,
@@ -4114,5 +4115,255 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       (globalThis as Record<string, unknown>).foundry = origFoundry;
       (globalThis as Record<string, unknown>).CONFIG = origConfig;
     }
+  });
+
+  it("preserves per-arrow Ghost Touch and magical flags on Clustered Shots energy damage lines with Apply parity", async () => {
+    const archer: any = {
+      id: "arch-r13-flaming-cs",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 18, mod: 4 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 18 } } },
+      },
+      items: [
+        { id: "cls-ftr", name: "Fighter", type: "class", system: { tag: "fighter", level: 6 } },
+        { id: "feat-cs", name: "Clustered Shots", type: "feat", system: {} },
+        {
+          id: "wpn-flaming-bow",
+          name: "Flaming Longbow",
+          type: "weapon",
+          system: {
+            equipped: true,
+            weaponSubtype: "ranged",
+            held: "2h",
+            enh: 0,
+            isProficient: true,
+            ammo: { type: "arrow" },
+            actions: {
+              a: {
+                actionType: "rwak",
+                range: { value: 100 },
+                ability: { critRange: 20, critMult: 3 },
+                damage: {
+                  parts: [
+                    { formula: "1d8", types: ["piercing"] },
+                    { formula: "1d6", types: ["fire"], label: "Flaming" },
+                  ],
+                },
+              },
+            },
+          },
+        },
+        { id: "arr-gt-r13", name: "+1 Ghost Touch Arrow", type: "ammo", system: { subType: "arrow", quantity: 1, enh: 1, mods: { m1: { type: "magic", name: "Ghost Touch" } } } },
+        { id: "arr-p1-r13", name: "+1 Arrow", type: "ammo", system: { subType: "arrow", quantity: 20, enh: 1 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async () => []),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-flaming-bow")!;
+    const tokArch = { id: "tok-a13f", name: "Harsk", x: 0, y: 0, document: { width: 1, height: 1, disposition: 1, hidden: false }, actor: archer };
+    const shadowActor = { id: "foe-sh13f", name: "Shadow", system: { attributes: { ac: { normal: { total: 10 }, touch: { total: 10 }, flatFooted: { total: 10 } } }, traits: { creatureSubtypes: ["incorporeal"] } } };
+    const tokShadow = { id: "tok-sh13f", name: "Shadow", x: 200, y: 0, document: { uuid: "Scene.s1.Token.tok-sh13f", width: 1, height: 1, disposition: -1, hidden: false }, actor: shadowActor };
+
+    // 2 attacks (d20=12, 12 -> both hit):
+    // Arrow 0 (+1 Ghost Touch): 8+1=9 piercing (100% -> 9) + 6 fire (100% -> 6) = 15
+    // Arrow 1 (+1 Magic): 8+1=9 piercing (50% -> 4) + 6 fire (50% -> 3) = 7
+    // Total = 22 on BOTH Engine and Apply!
+    const uniforms = [0.58, 0.58, 0.99, 0.99, 0.99, 0.99];
+    let uIdx = 0;
+    const storedMsgs: Array<Record<string, any>> = [];
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origConfig = (globalThis as Record<string, unknown>).CONFIG;
+    (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => uniforms[uIdx++] ?? 0.99 } };
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMsgs.length + 1}`, ...d }; storedMsgs.push(r); return r; }), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    try {
+      const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [tokArch], placeables: [tokArch, tokShadow] } }, userObj: { targets: new Set([tokShadow]), isGM: true } });
+      const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
+      expect(res.resolution!.clusteredDamage!.finalHpDamage).toBe(22);
+      const insts = storedMsgs[0]!.flags["pf1-next"].rawDamageInstancesByAttack.clustered;
+      const fireInsts = insts.filter((i: any) => i.damageType === "fire");
+      expect(fireInsts).toHaveLength(2);
+      expect(fireInsts[0]!.partGhostTouch).toBe(true);
+      expect(fireInsts[1]!.partGhostTouch).toBe(false);
+      const incDef = { dr: [], energyResistance: new Map<string, number>(), damageImmunities: new Set<string>(), conditionImmunities: new Set<string>(), vulnerabilities: new Set<string>(), hardness: 0, incorporeal: true };
+      expect(resolveIncomingDamage(incDef, insts).totalDamage).toBe(22);
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      (globalThis as Record<string, unknown>).CONFIG = origConfig;
+    }
+  });
+
+  it("extracts live PF1 AmmoModel system.mods MagicQuality entries (e.g. Ghost Touch)", () => {
+    const ammoDoc = {
+      id: "arr-mod-gt",
+      type: "ammo",
+      system: {
+        subType: "arrow",
+        quantity: 5,
+        enh: 1,
+        mods: {
+          q1: { type: "magic", name: "Ghost Touch" },
+          q2: { type: "magic", name: "Holy" },
+        },
+      },
+    };
+    const meta = extractAmmoStackMeta(ammoDoc);
+    expect(meta.traits).toContain("Ghost Touch");
+    expect(meta.traits).toContain("Holy");
+    expect(meta.enh).toBe(1);
+    expect(meta.masterwork).toBe(true);
+  });
+
+  it("models Magus Arcane Pool as a non-stacking enhancement bonus that grants DR bypass", () => {
+    const magus: any = {
+      id: "act-magus-r13",
+      name: "Seltyiel",
+      type: "character",
+      system: {
+        details: { level: { value: 12 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 16, mod: 3 }, dex: { total: 14, mod: 2 }, con: { total: 12, mod: 1 }, int: { total: 16, mod: 3 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 9 }, ac: { normal: { total: 20 } } },
+      },
+      items: [
+        { id: "cls-magus", name: "Magus", type: "class", system: { tag: "magus", level: 12 } },
+        { id: "feat-ap", name: "Arcane Pool", type: "feat", system: {} },
+        {
+          id: "buff-gmw3",
+          name: "Greater Magic Weapon +3",
+          type: "buff",
+          system: { active: true },
+          flags: {
+            "pf1-next": {
+              rules: [
+                { key: "FlatModifier", selector: "attack", value: 3, bonusType: "enhancement", sourceTag: "spell:gmw:atk", label: "GMW" },
+                { key: "FlatModifier", selector: "damage", value: 3, bonusType: "enhancement", sourceTag: "spell:gmw:dmg", label: "GMW" },
+              ],
+            },
+          },
+        },
+        { id: "wpn-scim", name: "Scimitar", type: "weapon", system: { equipped: true, weaponSubtype: "1h", held: "1h", enh: 0, isProficient: true, actions: { a: { actionType: "mwak", damage: { parts: [{ formula: "1d6", types: ["slashing"] }] } } } } },
+      ],
+    };
+    // Level 12 Magus Arcane Pool (+3 enhancement) + GMW (+3 enhancement) must NOT double-stack to +6!
+    const withBoth = buildPipelineBundleFromActor(magus, new Set(["self:mode:arcane-pool"]));
+    const scimBoth = withBoth.unifiedStrikes.find((s) => s.sourceItemId === "wpn-scim")!;
+    // BAB 9 + STR 3 + max(Arcane Pool +3, GMW +3) = +15 (NOT +18!)
+    expect(scimBoth.attacks[0]!.bonus).toBe(15);
+    expect(scimBoth.damageParts[0]!.flat).toBe(6); // STR 3 + enhancement 3
+    // Arcane Pool +3 enhances the weapon itself, bypassing DR/magic, coldIron, alchemicalSilver!
+    expect(scimBoth.drBypassTraits).toContain("magic");
+    expect(scimBoth.drBypassTraits).toContain("coldIron");
+    expect(scimBoth.drBypassTraits).toContain("alchemicalSilver");
+  });
+
+  it("rolls back the posted ChatMessage and returns blocked when post-chat ammo debit rejects", async () => {
+    const deleteSpy = vi.fn(async () => undefined);
+    const warnSpy = vi.fn();
+    const archer: any = {
+      id: "arch-ammo-fail-r13",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 3 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 16, mod: 3 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 3 }, ac: { normal: { total: 16 } } },
+      },
+      items: [
+        { id: "wpn-bow", name: "Longbow", type: "weapon", system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "arrow" }, actions: { a: { actionType: "rwak", range: { value: 100 }, damage: { parts: [{ formula: "1d8", types: ["piercing"] }] } } } } },
+        { id: "arr-1", name: "Arrows", type: "ammo", system: { subType: "arrow", quantity: 5 } },
+      ],
+      updateEmbeddedDocuments: vi.fn(async () => {
+        throw new Error("Inventory DB locked");
+      }),
+    };
+    const bowStrike = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-bow")!;
+    const origUi = (globalThis as Record<string, unknown>).ui;
+    const origChat = (globalThis as Record<string, unknown>).ChatMessage;
+    const origGame = (globalThis as Record<string, unknown>).game;
+    const origRoll = (globalThis as Record<string, unknown>).Roll;
+    const origFoundry = (globalThis as Record<string, unknown>).foundry;
+    const origErr = console.error;
+    (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: warnSpy } };
+    (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => ({ id: "msg-orphan-r13", delete: deleteSpy, ...d })), getSpeaker: () => ({}), applyMode: vi.fn() };
+    (globalThis as Record<string, unknown>).game = { user: { isGM: true }, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async () => "<article/>") } } };
+    (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
+    console.error = vi.fn();
+    try {
+      const sit = evaluateLiveTacticalSituation({ actor: archer, strike: bowStrike, canvasObj: { grid: { size: 100 }, tokens: { controlled: [], placeables: [] } }, userObj: { targets: new Set(), isGM: true } });
+      const res = await executeStrikeAttackRoll({ actor: archer, strike: bowStrike, mode: "single", tactical: sit, formState: buildDefaultAttackFormState(sit, bowStrike, archer, new Set()), isGM: true, gmPrivacyMode: false });
+      expect(deleteSpy).toHaveBeenCalledTimes(1);
+      expect(res.blocked).toBe(true);
+      expect(res.reason).toBe("ammo-commit-failed");
+      expect(res.chatMessage).toBeNull();
+      expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("could not debit ammunition"));
+    } finally {
+      (globalThis as Record<string, unknown>).ui = origUi;
+      (globalThis as Record<string, unknown>).ChatMessage = origChat;
+      (globalThis as Record<string, unknown>).game = origGame;
+      (globalThis as Record<string, unknown>).Roll = origRoll;
+      (globalThis as Record<string, unknown>).foundry = origFoundry;
+      console.error = origErr;
+    }
+  });
+
+  it("emits structured ammoBlockReason='reload-required', 'Reload required' preview summary, and fittedAttackCount on partial volleys", () => {
+    const xbow: any = {
+      id: "wpn-xbow-r13",
+      name: "Heavy Crossbow",
+      type: "weapon",
+      system: { equipped: true, weaponSubtype: "ranged", held: "2h", enh: 0, isProficient: true, ammo: { type: "bolt", capacity: 1 }, actions: { a: { actionType: "rwak", range: { value: 120 }, ammo: { type: "bolt", cost: 1 }, damage: { parts: [{ formula: "1d10", types: ["piercing"] }] } } } },
+      flags: { "pf1-next": { loadedAmmo: 0 } },
+      getFlag(s: string, k: string) {
+        return this.flags?.[s]?.[k];
+      },
+    };
+    const archer: any = {
+      id: "arch-xbow-r13",
+      name: "Harsk",
+      type: "character",
+      system: {
+        details: { level: { value: 6 } },
+        traits: { size: "med", reach: { total: { melee: 5 } } },
+        abilities: { str: { total: 10, mod: 0 }, dex: { total: 16, mod: 3 }, con: { total: 12, mod: 1 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 6 }, ac: { normal: { total: 16 } } },
+      },
+      items: [
+        xbow,
+        { id: "bolt-1", name: "Bolts", type: "ammo", system: { subType: "bolt", quantity: 10 } },
+      ],
+    };
+    const strikeEmpty = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-xbow-r13")!;
+    const sit = evaluateLiveTacticalSituation({ actor: archer, strike: strikeEmpty, canvasObj: { grid: { size: 100 }, tokens: { controlled: [], placeables: [] } }, userObj: { targets: new Set(), isGM: true } });
+    const blockedPreview = computeAttackDialogPreview({ strike: strikeEmpty, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, strikeEmpty, archer, new Set()), actor: archer });
+    expect(blockedPreview.ammoBlocked).toBe(true);
+    expect(blockedPreview.ammoBlockReason).toBe("reload-required");
+    expect(blockedPreview.attackPreviewSummary).toBe("Reload required");
+    expect(blockedPreview.fittedAttackCount).toBe(0);
+
+    // Load 1 bolt on a 2-attack BAB 6 character -> partial volley trims to 1 shot (`fittedAttackCount === 1`)
+    xbow.flags["pf1-next"].loadedAmmo = 1;
+    const strikeOne = buildPipelineBundleFromActor(archer, new Set()).unifiedStrikes.find((s) => s.sourceItemId === "wpn-xbow-r13")!;
+    const partialPreview = computeAttackDialogPreview({ strike: strikeOne, mode: "full", tactical: sit, formState: buildDefaultAttackFormState(sit, strikeOne, archer, new Set()), actor: archer });
+    expect(partialPreview.ammoBlocked).toBe(false);
+    expect(partialPreview.ammoBlockReason).toBeNull();
+    expect(partialPreview.fittedAttackCount).toBe(1);
+    expect(partialPreview.attackPreviewSummary).toBe("+9");
   });
 });

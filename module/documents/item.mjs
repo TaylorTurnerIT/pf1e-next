@@ -733,16 +733,17 @@ export class ItemPF extends foundry.documents.Item {
    *
    * @category User
    * @param {number} value - The amount of charges to add.
+   * @param {object} [options] - Optional charge context (e.g. `{ slotLevel }` for spontaneous metamagic casts).
    * @returns {Promise<this | void>} - Updated document or undefined if no update is possible.
    */
-  async addCharges(value = 0) {
+  async addCharges(value = 0, options = {}) {
     if (value === 0) return;
 
     // Add link charges
     const link = this.links.charges;
-    if (link) return link.addCharges(value);
+    if (link) return link.addCharges(value, options);
 
-    return this.system.addCharges(value);
+    return this.system.addCharges(value, options);
   }
 
   /**

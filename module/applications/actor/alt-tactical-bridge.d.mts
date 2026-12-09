@@ -19,23 +19,27 @@ export function getTrackedLoadedAmmoMeta(weaponItem: unknown): {
   material: string | null;
   traits: string[];
   enh: number;
+  masterwork: boolean;
   isActualAdamantine: boolean;
 } | null;
 export function extractAmmoStackMeta(stackItem: unknown): {
   material: string | null;
   traits: string[];
   enh: number;
+  masterwork: boolean;
   isActualAdamantine: boolean;
 };
 export function mergeDrawnAmmoMetas(drawnMetas: ReadonlyArray<{
   material: string | null;
   traits: string[];
   enh: number;
+  masterwork?: boolean;
   isActualAdamantine: boolean;
 }>): {
   material: string | null;
   traits: string[];
   enh: number;
+  masterwork: boolean;
   isActualAdamantine: boolean;
 };
 
@@ -208,6 +212,8 @@ export interface AttackDialogPreview {
   smiteDmgAdjust: number;
   suppressTargetedHit: boolean;
   ammoBlocked?: boolean;
+  ammoBlockReason?: "reload-required" | "out-of-ammo" | null;
+  fittedAttackCount?: number;
   ammoWarning?: string | null;
   coverKey: string;
   coverAcBonus: number;

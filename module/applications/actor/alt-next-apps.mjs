@@ -391,6 +391,8 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       name: String(actor?.name ?? savedPlan?.name ?? "Adventurer"),
       ...(savedPlan?.rulesetVariant ? { rulesetVariant: savedPlan.rulesetVariant } : {}),
       ...(savedPlan?.raceId ? { raceId: savedPlan.raceId } : {}),
+      ...(savedPlan?.racialAbilityBonus ? { racialAbilityBonus: savedPlan.racialAbilityBonus } : {}),
+      ...(savedPlan?.roleOverride ? { roleOverride: savedPlan.roleOverride } : {}),
       primaryClassTag,
       ...(effectiveClassLevels ? { classLevels: effectiveClassLevels } : {}),
       level: primaryLevel,
@@ -398,6 +400,9 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       baseAbilities: initialAbilities,
       ...(Array.isArray(savedPlan?.activeArchetypeIds) ? { activeArchetypeIds: savedPlan.activeArchetypeIds } : {}),
       ...(Array.isArray(savedPlan?.selectedFeats) ? { selectedFeats: savedPlan.selectedFeats } : {}),
+      ...(savedPlan?.choiceSelections && typeof savedPlan.choiceSelections === "object"
+        ? { choiceSelections: savedPlan.choiceSelections }
+        : {}),
       ...(savedPlan?.skillRanks && typeof savedPlan.skillRanks === "object" ? { skillRanks: savedPlan.skillRanks } : {}),
       ...(Array.isArray(savedPlan?.selectedSpellIds) ? { selectedSpellIds: savedPlan.selectedSpellIds } : {}),
     });
@@ -715,9 +720,16 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           alignment: result.alignment,
           raceId: result.raceId,
           raceName: result.raceName,
+          racialAbilityBonus: this.#state.racialAbilityBonus ?? null,
+          roleOverride: this.#state.roleOverride ?? null,
           classLevels: { ...this.#state.classLevels },
           activeArchetypeIds: [...this.#state.activeArchetypeIds],
-          selectedFeats: this.#state.selectedFeats.map((f) => f.featId),
+          selectedFeats: this.#state.selectedFeats.map((f) => ({
+            featId: f.featId,
+            name: f.name,
+            takenLevel: f.takenLevel,
+          })),
+          choiceSelections: { ...this.#state.choiceSelections },
           skillRanks: { ...this.#state.skillRanks },
           selectedSpellIds: [...this.#state.selectedSpellIds],
         };
@@ -738,6 +750,10 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         );
       }
       await this.close();
+    }
+    catch (err) {
+      console.error("pf1-next | Failed to save character build plan:", err);
+      ui.notifications?.warn?.(`Could not save build plan: ${err?.message ?? "unexpected error"}`);
     }
     finally {
       this.#finalizing = false;
@@ -1029,37 +1045,47 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     const itemId = target.dataset?.itemId;
     if (!itemId) return;
 
+    const prevState = this.#state;
     this.#busy = true;
     if (target && "disabled" in target) target.disabled = true;
 
     try {
       const res = recallSpellWithPearlOfPower(this.#state, itemId, target.dataset?.spellId);
-      this.#state = res.state;
       const errMsg = res.error?.message ?? res.state?.lastError?.message;
       if (!res.recalled) {
+        this.#state = res.state;
         ui.notifications?.warn?.(errMsg ?? "Could not recall spell slot.");
         this.render({ force: false });
         return;
       }
 
-      // Persist Pearl/Runestone charge decrement on the real Foundry item
+      // Verify BOTH live Foundry documents BEFORE mutating either one so a missing spell/profile
+      // never spends a Pearl/Runestone charge without restoring a slot!
       const recallItemDoc = this.actor?.items?.get?.(res.itemId)
         ?? Array.from(this.actor?.items ?? []).find((i) => String(i.id) === String(res.itemId));
-      if (recallItemDoc) {
-        const curUses = Number(recallItemDoc.system?.uses?.value ?? recallItemDoc.system?.uses?.max ?? 1);
-        await persistDocumentField(this.actor, recallItemDoc, "system.uses.value", Math.max(0, curUses - 1));
+      if (!recallItemDoc) {
+        ui.notifications?.warn?.("Recall item could not be found on this character.");
+        return;
+      }
+      const curUses = Number(recallItemDoc.system?.uses?.value ?? recallItemDoc.system?.uses?.max ?? 0);
+      if (curUses <= 0) {
+        ui.notifications?.warn?.(`${recallItemDoc.name} has 0 charges remaining.`);
+        return;
       }
 
-      // Persist recalled spell preparation (Pearl of Power) or spontaneous slot (Runestone of Power)
-      // Writes `system.levels.<lvl>.value` on live PF1 v12 `SpellcastingModel`, or `system.spells.spell<lvl>.value` on legacy books!
-      if (res.kind === "runestone-of-power" && Number.isInteger(res.recalledLevel) && this.#profile) {
+      let restoreSlotFn = null;
+      if (res.kind === "runestone-of-power") {
+        if (!Number.isInteger(res.recalledLevel) || !this.#profile) {
+          ui.notifications?.warn?.("Could not find a live spellbook profile to restore that spell slot.");
+          return;
+        }
         const isLevelsRoot = this.#profile.slotRootKey === "levels";
         const slotKey = isLevelsRoot ? String(res.recalledLevel) : `spell${res.recalledLevel}`;
         const curSlot = getSlotEntryForLevel(this.#profile.spells, res.recalledLevel) ?? {};
         const maxSlots = Math.max(1, getSlotEntryMax(curSlot) || 1);
         const nextVal = Math.min(maxSlots, Math.max(0, Number(curSlot.value ?? 0)) + 1);
         if (this.#profile.sourceType === "item" && this.#profile.doc) {
-          await persistDocumentField(
+          restoreSlotFn = () => persistDocumentField(
             this.actor,
             this.#profile.doc,
             `system.${this.#profile.slotRootKey}.${slotKey}.value`,
@@ -1067,32 +1093,62 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
           );
         }
         else if (this.actor && typeof this.actor.update === "function") {
-          await this.actor.update({
+          restoreSlotFn = () => this.actor.update({
             [`system.attributes.spells.spellbooks.${this.#profile.identifier}.spells.${slotKey}.value`]: nextVal,
           });
         }
-      }
-      else if (res.spellId) {
-        const recalledSpellDoc = this.actor?.items?.get?.(res.spellId)
-          ?? (String(this.#spellDoc?.id) === String(res.spellId) ? this.#spellDoc : null);
-        if (recalledSpellDoc) {
-          const prepMax = Math.max(1, Number(recalledSpellDoc.system?.preparation?.max ?? 1));
-          const prepVal = Math.max(0, Number(recalledSpellDoc.system?.preparation?.value ?? 0));
-          await persistDocumentField(
-            this.actor,
-            recalledSpellDoc,
-            "system.preparation.value",
-            Math.min(prepMax, prepVal + 1),
-          );
+        else {
+          ui.notifications?.warn?.("Could not update spontaneous spellbook slots on this actor.");
+          return;
         }
       }
+      else {
+        const recalledSpellDoc = res.spellId
+          ? (this.actor?.items?.get?.(res.spellId)
+            ?? (String(this.#spellDoc?.id) === String(res.spellId) ? this.#spellDoc : null))
+          : null;
+        if (!recalledSpellDoc) {
+          ui.notifications?.warn?.("Could not find the live spell document to restore its preparation.");
+          return;
+        }
+        const prepMax = Math.max(1, Number(recalledSpellDoc.system?.preparation?.max ?? 1));
+        const prepVal = Math.max(0, Number(recalledSpellDoc.system?.preparation?.value ?? 0));
+        restoreSlotFn = () => persistDocumentField(
+          this.actor,
+          recalledSpellDoc,
+          "system.preparation.value",
+          Math.min(prepMax, prepVal + 1),
+        );
+      }
 
+      // Debit Pearl/Runestone charge and restore slot/preparation; roll back the debit if restoration rejects!
+      await persistDocumentField(this.actor, recallItemDoc, "system.uses.value", Math.max(0, curUses - 1));
+      try {
+        await restoreSlotFn();
+      }
+      catch (restoreErr) {
+        try {
+          await persistDocumentField(this.actor, recallItemDoc, "system.uses.value", curUses);
+        }
+        catch {
+          // Best-effort rollback if storage is completely unavailable
+        }
+        throw restoreErr;
+      }
+
+      this.#state = res.state;
       const recalledName = res.state?.lastRecallEvent?.spellName
         ?? (res.recalledLevel ? `level ${res.recalledLevel} spell slot` : "spell slot");
       const itemName = res.state?.lastRecallEvent?.itemName ?? recallItemDoc?.name ?? "Recall item";
       ui.notifications?.info?.(
         `Recalled ${recalledName} with ${itemName} (${res.chargesRemaining ?? 0} charges remaining).`,
       );
+      this.render({ force: false });
+    }
+    catch (err) {
+      this.#state = prevState;
+      console.error("pf1-next | Failed to recall spell slot:", err);
+      ui.notifications?.warn?.(`Could not recall spell slot: ${err?.message ?? "unexpected error"}`);
       this.render({ force: false });
     }
     finally {
@@ -1149,10 +1205,43 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       const mods = [...activeFeats, ...(activeRod ? [String(activeRod)] : [])];
       const spellName = vm.spell?.name ?? "Spell";
       const displayLabel = mods.length > 0 ? `${mods.join(", ")} ${spellName}` : spellName;
+      const baseLevel = Number(vm.spell?.baseLevel ?? this.#spellDoc?.system?.level ?? 0);
+      const slOffset = vm.effectiveDcSpellLevel - baseLevel;
+      const summaryLabel = mods.length > 0
+        ? `${mods.join(", ")} (${vm.effectiveSlotLabel} slot, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel})`
+        : "";
+      const pf1NextMetamagic = mods.length > 0
+        ? {
+            appliedMetamagic: activeFeats,
+            appliedMetamagicKeys: activeFeatKeys,
+            activeRodId,
+            activeRodName: activeRod,
+            heightenTargetLevel,
+            effectiveSlotLevel: vm.effectiveSlotLevel,
+            effectiveDcSpellLevel: vm.effectiveDcSpellLevel,
+            castingTimeLabel: vm.castingTimeLabel,
+            slOffset,
+            summaryLabel,
+          }
+        : null;
 
-      // Cast path: invoke native spell `use()` FIRST so cancel/refusal writes NO flag and spends NO rod charge!
+      // Verify spontaneous effective slot availability BEFORE calling native use()
+      if (castImmediately && this.#state?.casterType === "spontaneous" && this.#profile && !this.#profile.doc?.system?.spellPoints?.enabled) {
+        const effSlotEntry = getSlotEntryForLevel(this.#profile.spells, vm.effectiveSlotLevel);
+        if (effSlotEntry && typeof effSlotEntry.value === "number" && effSlotEntry.value <= 0) {
+          ui.notifications?.warn?.(`No ${vm.effectiveSlotLabel}-level spell slots remaining to cast ${displayLabel}.`);
+          return;
+        }
+      }
+
+      // Cast path: pass resolved metamagic payload into native `spell.use(...)` so ActionUse applies
+      // Save DC `slOffset`, checks/spends the effective spontaneous slot level, and annotates the spell card!
+      // Cancel/refusal returns early with NO flag write and NO rod charge debit.
       if (castImmediately && this.#spellDoc && typeof this.#spellDoc.use === "function") {
-        const useRes = await this.#spellDoc.use();
+        const useOpts = pf1NextMetamagic
+          ? { slOffset: String(slOffset), pf1NextMetamagic }
+          : {};
+        const useRes = await this.#spellDoc.use(useOpts);
         const hasError = Boolean(useRes && typeof useRes === "object" && (useRes.err || useRes.error));
         if (useRes == null || useRes === false || hasError) {
           if (hasError) {
@@ -1170,30 +1259,49 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
       // Persist metamagic overlay plan on the spell (rehydrated automatically when drawer reopens)
       if (this.#spellDoc && typeof this.#spellDoc.setFlag === "function") {
-        await this.#spellDoc.setFlag("pf1-next", "metamagicOverlay", {
-          appliedMetamagic: activeFeats,
-          appliedMetamagicKeys: activeFeatKeys,
-          activeRodId,
-          activeRodName: activeRod,
-          heightenTargetLevel,
-          effectiveSlotLevel: vm.effectiveSlotLevel,
-          effectiveDcSpellLevel: vm.effectiveDcSpellLevel,
-          castingTimeLabel: vm.castingTimeLabel,
-        });
+        try {
+          await this.#spellDoc.setFlag("pf1-next", "metamagicOverlay", {
+            appliedMetamagic: activeFeats,
+            appliedMetamagicKeys: activeFeatKeys,
+            activeRodId,
+            activeRodName: activeRod,
+            heightenTargetLevel,
+            effectiveSlotLevel: vm.effectiveSlotLevel,
+            effectiveDcSpellLevel: vm.effectiveDcSpellLevel,
+            castingTimeLabel: vm.castingTimeLabel,
+          });
+        }
+        catch (flagErr) {
+          console.error("pf1-next | Failed to persist metamagic overlay flag:", flagErr);
+          if (!castImmediately) {
+            ui.notifications?.warn?.(`Could not save metamagic plan: ${flagErr?.message ?? "unexpected error"}`);
+            return;
+          }
+          ui.notifications?.warn?.(`Cast ${displayLabel}, but could not save metamagic overlay flag.`);
+        }
       }
 
       let rodChargesNote = "";
-      if (castImmediately && rodDoc) {
+      if (castImmediately && rodDoc && mods.length > 0) {
         const curUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 1);
         const nextUses = Math.max(0, curUses - 1);
-        await persistDocumentField(this.actor, rodDoc, "system.uses.value", nextUses);
-        rodChargesNote = ` (${rodDoc.name}: ${nextUses} charges left)`;
+        try {
+          await persistDocumentField(this.actor, rodDoc, "system.uses.value", nextUses);
+          rodChargesNote = ` (${rodDoc.name}: ${nextUses} charges left)`;
+        }
+        catch (rodErr) {
+          console.error("pf1-next | Failed to debit metamagic rod charge:", rodErr);
+          ui.notifications?.warn?.(`Cast ${displayLabel}, but could not debit ${rodDoc.name} charge.`);
+        }
       }
 
       if (castImmediately && this.#spellDoc && typeof this.#spellDoc.use === "function") {
         if (mods.length > 0) {
+          const slotNote = this.#state?.casterType === "spontaneous"
+            ? `${vm.effectiveSlotLabel} slot spent`
+            : `prepared cast spent (${vm.effectiveSlotLabel} effective slot)`;
           ui.notifications?.info?.(
-            `Cast ${displayLabel} — base slot spent; track ${vm.effectiveSlotLabel} slot & DC level ${vm.effectiveDcSpellLevel}${rodChargesNote}.`,
+            `Cast ${displayLabel} (${slotNote}, Save DC level ${vm.effectiveDcSpellLevel}, ${vm.castingTimeLabel})${rodChargesNote}.`,
           );
         }
         else {
@@ -1208,6 +1316,10 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       }
 
       await this.close();
+    }
+    catch (err) {
+      console.error("pf1-next | Metamagic commit failed:", err);
+      ui.notifications?.warn?.(`Metamagic action failed: ${err?.message ?? "unexpected error"}`);
     }
     finally {
       this.#busy = false;

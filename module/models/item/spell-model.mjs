@@ -1101,9 +1101,10 @@ export class SpellModel extends ActionItemModel {
    *
    * @override
    * @param {number} value - Number of charges to add
+   * @param {object} [options] - Optional charge context (`{ slotLevel }` overrides spontaneous slot level for metamagic)
    * @returns {Promise<this | void>} Updated document or undefined if no update is possible or required.
    */
-  async addCharges(value) {
+  async addCharges(value, options = {}) {
     if (this.atWill) return;
     if (!this.parent.actor) return;
 
@@ -1125,15 +1126,19 @@ export class SpellModel extends ActionItemModel {
     else {
       const { spontaneous: isSpontaneous } = profile.system;
       const { level } = this;
+      const requestedSlotLevel = options?.slotLevel;
+      const targetLevel = isSpontaneous && Number.isInteger(requestedSlotLevel) && profile.system.levels?.[requestedSlotLevel]
+        ? requestedSlotLevel
+        : level;
 
       let oldValue;
-      if (isSpontaneous) oldValue = profile.system.levels[level].value;
+      if (isSpontaneous) oldValue = profile.system.levels[targetLevel].value;
       else oldValue = this.preparation.value;
       const newValue = Math.max(0, oldValue + value);
 
-      // Spontaneous per-level casts
+      // Spontaneous per-level casts (supports metamagic slotLevel override)
       if (isSpontaneous) {
-        const key = `system.levels.${level}.value`;
+        const key = `system.levels.${targetLevel}.value`;
         return profile?.update({ [key]: newValue });
       }
       // Preparation in item itself

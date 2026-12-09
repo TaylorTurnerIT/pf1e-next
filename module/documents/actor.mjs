@@ -1531,32 +1531,21 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {import("@root/rules/index.ts").ResolvedIncomingDamage}
    */
   resolveDamageDefenses(instances = []) {
-    const nextDefenses = this.pf1eNext?.stage4?.derived?.defenses;
-    const dr = nextDefenses ? [...nextDefenses.dr] : [];
-    const energyResistance = new Map(nextDefenses?.energyResistance);
-    let hardness = nextDefenses?.hardness ?? 0;
-    const damageImmunities = new Set(nextDefenses?.damageImmunities);
-    const conditionImmunities = new Set(nextDefenses?.conditionImmunities);
-    const vulnerabilities = new Set(nextDefenses?.vulnerabilities);
-
-    // Merge live PF1 v12/v14 DataModel and legacy actor.system.traits defenses via shared pure-TS adapter
+    // Single canonical source of truth: merges BOTH PF1e-Next `stage4.derived.defenses` Rule Elements
+    // AND live Foundry v12/v14 `actor.system.traits` defenses (100% parity with Attack target profiles).
     const extracted = extractActorDefenses(this);
-    for (const entry of extracted.dr) {
-      dr.push({
-        value: entry.value,
-        bypassLogic: entry.bypassLogic,
-        bypassTraits: [...entry.bypassTraits],
-        poolMax: null,
-        sourceLabel: entry.sourceLabel ?? "Actor DR",
-      });
-    }
-    for (const er of extracted.energyResistance) {
-      energyResistance.set(er.energyType, Math.max(energyResistance.get(er.energyType) ?? 0, er.value));
-    }
-    for (const di of extracted.energyImmunity) damageImmunities.add(di);
-    for (const dv of extracted.energyVulnerability) vulnerabilities.add(dv);
-    for (const ci of extracted.conditionImmunity) conditionImmunities.add(ci);
-    if (extracted.hardness > hardness) hardness = extracted.hardness;
+    const dr = extracted.dr.map((entry) => ({
+      value: entry.value,
+      bypassLogic: entry.bypassLogic,
+      bypassTraits: [...entry.bypassTraits],
+      poolMax: null,
+      sourceLabel: entry.sourceLabel ?? "Actor DR",
+    }));
+    const energyResistance = new Map(extracted.energyResistance.map((er) => [er.energyType, er.value]));
+    const hardness = extracted.hardness;
+    const damageImmunities = new Set(extracted.energyImmunity);
+    const conditionImmunities = new Set(extracted.conditionImmunity);
+    const vulnerabilities = new Set(extracted.energyVulnerability);
 
     const normalized = instances.map((inst) => {
       const amount = Number(inst?.amount ?? inst?.value ?? 0);
@@ -1986,25 +1975,11 @@ export class ActorPF extends foundry.documents.Actor {
   async setConditions(conditions = {}, context = {}) {
     conditions = foundry.utils.deepClone(conditions);
 
-    // Handle Condition tracks
-    const tracks = pf1.registry.conditions.trackedConditions();
-    for (const conditionGroup of tracks) {
-      const newTrackState = conditionGroup.find((c) => conditions[c]);
-      if (!newTrackState) continue;
-      const disableTrackEntries = conditionGroup.filter((c) => c !== newTrackState);
-      for (const key of disableTrackEntries) {
-        conditions[key] = false;
-      }
-    }
-
     const isInteractive = context.pf1?.interactive === true;
-
-    // Create update data
-    const toDelete = [],
-      toCreate = [];
-
     const immunities = this.getConditionImmunities();
 
+    // Validate condition IDs and filter immunities BEFORE modifying condition tracks so
+    // an immune condition (e.g., frightened on a fear-immune actor) never removes a track sibling!
     for (const [conditionId, value] of Object.entries(conditions)) {
       const condition = pf1.registry.conditions.get(conditionId);
       if (!condition) {
@@ -2024,6 +1999,28 @@ export class ActorPF extends foundry.documents.Actor {
             console: false,
           });
         }
+        delete conditions[conditionId];
+      }
+    }
+
+    // Handle Condition tracks only for valid, non-immune enabled conditions
+    const tracks = pf1.registry.conditions.trackedConditions();
+    for (const conditionGroup of tracks) {
+      const newTrackState = conditionGroup.find((c) => conditions[c]);
+      if (!newTrackState) continue;
+      const disableTrackEntries = conditionGroup.filter((c) => c !== newTrackState);
+      for (const key of disableTrackEntries) {
+        conditions[key] = false;
+      }
+    }
+
+    // Create update data
+    const toDelete = [],
+      toCreate = [];
+
+    for (const [conditionId, value] of Object.entries(conditions)) {
+      const condition = pf1.registry.conditions.get(conditionId);
+      if (!condition) {
         delete conditions[conditionId];
         continue;
       }

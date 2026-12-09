@@ -454,8 +454,64 @@ export const AltSheetMixin = (BaseClass) =>
         }
       }, { signal });
 
-      // Keyboard Enter/Space support for role="button" and role="tab" controls
+      // Sync roving tabindex across every tablist on render (`0` for active tab, `-1` for inactive siblings)
+      if (typeof root.querySelectorAll === "function") {
+        const tabsByGroup = new Map();
+        for (const el of root.querySelectorAll('[role="tab"][data-tab]')) {
+          const grp = el.dataset?.group || "__default";
+          if (!tabsByGroup.has(grp)) tabsByGroup.set(grp, []);
+          tabsByGroup.get(grp).push(el);
+        }
+        for (const groupTabs of tabsByGroup.values()) {
+          const activeTab = groupTabs.find((t) => t.getAttribute?.("aria-selected") === "true") ?? groupTabs[0];
+          for (const t of groupTabs) {
+            t.setAttribute?.("tabindex", t === activeTab ? "0" : "-1");
+          }
+        }
+      }
+
+      // Keyboard navigation for role="tab" (ArrowLeft/ArrowRight/Home/End + roving focus) and Enter/Space activation
       root.addEventListener("keydown", (ev) => {
+        const tabEl = ev.target?.closest?.('[role="tab"][data-tab]');
+        if (tabEl && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(ev.key)) {
+          const group = tabEl.dataset?.group;
+          const allTabs = Array.from(root.querySelectorAll?.('[role="tab"][data-tab]') ?? [])
+            .filter((el) => (!group || !el.dataset?.group || el.dataset.group === group));
+          if (allTabs.length > 1) {
+            const idx = allTabs.indexOf(tabEl);
+            if (idx !== -1) {
+              let nextIdx = idx;
+              switch (ev.key) {
+                case "ArrowRight":
+                  nextIdx = (idx + 1) % allTabs.length;
+                  break;
+                case "ArrowLeft":
+                  nextIdx = (idx - 1 + allTabs.length) % allTabs.length;
+                  break;
+                case "Home":
+                  nextIdx = 0;
+                  break;
+                case "End":
+                  nextIdx = allTabs.length - 1;
+                  break;
+              }
+              const nextTab = allTabs[nextIdx];
+              ev.preventDefault();
+              for (const t of allTabs) {
+                t.setAttribute?.("tabindex", t === nextTab ? "0" : "-1");
+              }
+              nextTab.focus?.();
+              if (nextTab.dataset?.tab && typeof this.changeTab === "function") {
+                this.changeTab(nextTab.dataset.tab, nextTab.dataset.group);
+              }
+              else {
+                nextTab.click?.();
+              }
+              return;
+            }
+          }
+        }
+
         if (ev.key !== "Enter" && ev.key !== " ") return;
         const btnEl = ev.target?.closest?.('[role="button"][data-action]')
           ?? ev.target?.closest?.('[role="tab"][data-action]');
@@ -484,7 +540,9 @@ export const AltSheetMixin = (BaseClass) =>
       if (root && typeof root.querySelectorAll === "function") {
         for (const el of root.querySelectorAll('[role="tab"][data-tab]')) {
           if (group && el.dataset?.group && el.dataset.group !== group) continue;
-          el.setAttribute?.("aria-selected", el.dataset?.tab === tab ? "true" : "false");
+          const isSelected = el.dataset?.tab === tab;
+          el.setAttribute?.("aria-selected", isSelected ? "true" : "false");
+          el.setAttribute?.("tabindex", isSelected ? "0" : "-1");
         }
       }
       return res;
@@ -967,14 +1025,32 @@ export const AltSheetMixin = (BaseClass) =>
 
         const pf1Held = grip === "offhand" ? "oh" : grip;
         if (item.type === "weapon" && typeof item.update === "function" && ["1h", "2h", "oh"].includes(pf1Held)) {
-          await item.update({ "system.held": pf1Held });
-          if (Object.prototype.hasOwnProperty.call(this.#gripOverrides, itemId)) {
+          const hadOverride = Object.prototype.hasOwnProperty.call(this.#gripOverrides, itemId);
+          const prevOverrides = hadOverride ? { ...this.#gripOverrides } : null;
+          if (hadOverride) {
             const nextOverrides = { ...this.#gripOverrides };
             delete nextOverrides[itemId];
             if (typeof this.actor.setFlag === "function") {
               await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, nextOverrides);
             }
             this.#gripOverrides = nextOverrides;
+          }
+          try {
+            await item.update({ "system.held": pf1Held });
+          }
+          catch (updateErr) {
+            if (hadOverride && prevOverrides) {
+              try {
+                if (typeof this.actor.setFlag === "function") {
+                  await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STRIKE_GRIP_FLAG_KEY, prevOverrides);
+                }
+                this.#gripOverrides = prevOverrides;
+              }
+              catch {
+                // Best-effort flag rollback
+              }
+            }
+            throw updateErr;
           }
           ui.notifications?.info?.(`${item.name}: switched grip to ${gripLabel}.`);
           this.render({ parts: ["summary", "combat"] });
@@ -1109,6 +1185,7 @@ export const AltSheetMixin = (BaseClass) =>
             ui.notifications?.info?.(`Reloaded ${item.name} (+${draw}, now ${nextLoaded}/${cap}; ${leftNote}).`);
             return;
           }
+          ui.notifications?.info?.(`${item.name}: weapon has no reloadable magazine capacity.`);
           return;
         }
 
@@ -1170,14 +1247,27 @@ export const AltSheetMixin = (BaseClass) =>
       }
       const value = target.value;
       if (!option || !value) return;
-      const current = { ...this.actor.getFlag?.(ALT_SHEET_FLAG_SCOPE, STANCE_SUBOPTIONS_FLAG_KEY) };
-      current[option] = value;
-      this.#stanceSuboptions = current;
-      if (typeof this.actor.setFlag === "function") {
-        await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STANCE_SUBOPTIONS_FLAG_KEY, current);
+      this.#syncStancesFromActor();
+      const prevSuboptions = { ...this.#stanceSuboptions };
+      const prevValue = String(prevSuboptions[option] ?? "");
+      const nextSuboptions = { ...prevSuboptions, [option]: value };
+      try {
+        if (typeof this.actor.setFlag === "function") {
+          await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, STANCE_SUBOPTIONS_FLAG_KEY, nextSuboptions);
+          this.#stanceSuboptions = nextSuboptions;
+        }
+        else {
+          this.#stanceSuboptions = nextSuboptions;
+          this.render({ parts: ["summary", "combat"] });
+        }
       }
-      else {
-        this.render({ parts: ["summary", "combat"] });
+      catch (err) {
+        console.error("pf1-next | Failed to persist combat stance option:", err);
+        this.#stanceSuboptions = prevSuboptions;
+        if (target && "value" in target) {
+          target.value = prevValue;
+        }
+        ui.notifications?.warn?.(`Could not update combat stance option: ${err?.message ?? "unexpected error"}`);
       }
     }
 

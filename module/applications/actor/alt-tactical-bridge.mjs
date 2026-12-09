@@ -36,7 +36,7 @@ import {
   isSquareWithinReachFt,
   measureTokenDistanceFt,
 } from "../../ux-next/canvas/tactical-overlays.ts";
-import { cacheGmAttackSnapshot } from "../../ux-next/foundry-bindings.ts";
+import { cacheGmAttackSnapshot, discardGmAttackSnapshot } from "../../ux-next/foundry-bindings.ts";
 
 export const ATTACK_CARD_TEMPLATE = "systems/pf1-next/templates/chat/attack-next-card.hbs";
 export const DAMAGE_CARD_TEMPLATE = "systems/pf1-next/templates/chat/damage-next-card.hbs";
@@ -328,6 +328,33 @@ export function getTrackedLoadedAmmoMeta(weaponItem) {
   };
 }
 
+/**
+ * Extract magic weapon/ammo special qualities from BOTH PF1e-Next `system.specialQualities`
+ * AND live Foundry PF1 v12/v14 `AmmoModel`/`WeaponModel` `system.mods` (`MagicQuality` entries).
+ */
+function extractMagicModQualities(itemSystem) {
+  if (!itemSystem || typeof itemSystem !== "object") return [];
+  const out = [];
+  const rawQuals = itemSystem.specialQualities;
+  const qualList = Array.isArray(rawQuals)
+    ? rawQuals
+    : (rawQuals instanceof Set ? Array.from(rawQuals) : []);
+  for (const q of qualList) {
+    if (q) out.push(String(q).trim());
+  }
+  const rawMods = itemSystem.mods;
+  if (rawMods && typeof rawMods === "object") {
+    const modEntries = Array.isArray(rawMods) ? rawMods : Object.values(rawMods);
+    for (const mod of modEntries) {
+      if (!mod || typeof mod !== "object") continue;
+      if (mod.type === "magic" && mod.name) {
+        out.push(String(mod.name).trim());
+      }
+    }
+  }
+  return out.filter(Boolean);
+}
+
 export function extractAmmoStackMeta(stackItem) {
   if (!stackItem?.system) {
     return { material: null, traits: [], enh: 0, masterwork: false, isActualAdamantine: false };
@@ -345,19 +372,16 @@ export function extractAmmoStackMeta(stackItem) {
   const material = matNormal ? String(matNormal).trim() : null;
   const traitSet = new Set(matAddons.map(String).filter(Boolean));
 
-  // Read live PF1 AmmoModel alignments (e.g. good/evil/lawful/chaotic) & PF1e-Next specialQualities (e.g. ghostTouch/holy)
+  // Read live PF1 AmmoModel alignments (e.g. good/evil/lawful/chaotic), `system.mods` magic qualities
+  // (e.g. `{ type: "magic", name: "Ghost Touch" }`), and PF1e-Next `specialQualities`
   const rawAligns = stackItem.system.alignments;
   if (rawAligns && typeof rawAligns === "object") {
     for (const [k, enabled] of Object.entries(rawAligns)) {
       if (enabled && k) traitSet.add(String(k).trim());
     }
   }
-  const rawQuals = stackItem.system.specialQualities;
-  const qualList = Array.isArray(rawQuals)
-    ? rawQuals
-    : (rawQuals instanceof Set ? Array.from(rawQuals) : []);
-  for (const q of qualList) {
-    if (q) traitSet.add(String(q).trim());
+  for (const q of extractMagicModQualities(stackItem.system)) {
+    traitSet.add(q);
   }
 
   const traits = Array.from(traitSet);
@@ -623,6 +647,7 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     weaponGroups: sys.weaponGroups ?? [],
     material: sys.material,
     alignments: sys.alignments,
+    specialQualities: extractMagicModQualities(sys),
     rangeIncrementFt,
     ammo,
     isTouch,
@@ -744,13 +769,13 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}) {
     );
   }
 
-  // Arcane Pool (Magus: +1 per 4 levels, max +5)
+  // Arcane Pool (Magus: +1 per 4 levels, max +5 enhancement — never stacks with Magic Weapon/GMW, grants DR bypass)
   if (items.some((i) => /arcane\s+pool/i.test(String(i.name ?? ""))) && hasOption("self:mode:arcane-pool") && !hasCustomRuleFor("self:mode:arcane-pool")) {
     const magusLvl = Math.max(1, Number(classes.magus ?? 1));
     const bonus = Math.min(5, 1 + Math.floor((magusLvl - 1) / 4));
     rules.push(
-      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "untyped", sourceTag: "class:magus:arcane-pool:atk", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
-      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "untyped", sourceTag: "class:magus:arcane-pool:dmg", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
+      { key: "FlatModifier", selector: "attack", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:atk", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
+      { key: "FlatModifier", selector: "damage", value: bonus, bonusType: "enhancement", sourceTag: "class:magus:arcane-pool:dmg", label: "Arcane Pool", predicate: ["self:mode:arcane-pool"] },
     );
   }
 
@@ -2035,6 +2060,7 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
 
   let perChipAmmoAtkDeltas = [];
   let ammoBlocked = false;
+  let ammoBlockReason = null;
   let ammoWarning = null;
   let fittedChipCount = selectedChips.length;
   if (!skipAmmoPlan && actor && !isMelee && strike?.ammo && selectedChips.length > 0) {
@@ -2048,6 +2074,7 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     }
     if (previewAmmoPlan.blocked) {
       ammoBlocked = true;
+      ammoBlockReason = previewAmmoPlan.blockReason ?? "out-of-ammo";
       fittedChipCount = 0;
     }
     else if (previewAmmoPlan.hasPerSlotAmmo && previewAmmoPlan.fittedSlots.length > 0) {
@@ -2082,9 +2109,13 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
   const displayChips = fittedChipCount > 0 && fittedChipCount < previewChips.length
     ? previewChips.slice(0, fittedChipCount)
     : previewChips;
-  const attackPreviewSummary = ammoBlocked
-    ? "Out of ammo"
-    : displayChips.map((c) => c.formattedTotal).join(" / ");
+  let attackPreviewSummary;
+  if (ammoBlocked) {
+    attackPreviewSummary = ammoBlockReason === "reload-required" ? "Reload required" : "Out of ammo";
+  }
+  else {
+    attackPreviewSummary = displayChips.map((c) => c.formattedTotal).join(" / ");
+  }
 
   let damagePreviewSummary = strike?.category === "maneuver" ? "" : (strike?.damageSummary ?? "");
   if (situationalDamageDelta !== 0 && damagePreviewSummary) {
@@ -2102,6 +2133,8 @@ export function computeAttackDialogPreview({ strike, mode = "full", attackIndex 
     smiteDmgAdjust,
     suppressTargetedHit,
     ammoBlocked,
+    ammoBlockReason,
+    fittedAttackCount: fittedChipCount,
     ammoWarning,
     coverKey,
     coverAcBonus,
@@ -2254,11 +2287,11 @@ function findStrikeSourceItem(actor, strike) {
  */
 function planStrikeAmmunition(actor, strike, slots) {
   if (!actor || !strike || strike.category !== "ranged" || !strike.ammo) {
-    return { fittedSlots: slots, blocked: false, warning: null, commit: null, hasPerSlotAmmo: false };
+    return { fittedSlots: slots, blocked: false, blockReason: null, warning: null, commit: null, hasPerSlotAmmo: false };
   }
   const weaponItem = findStrikeSourceItem(actor, strike);
   if (!weaponItem) {
-    return { fittedSlots: slots, blocked: false, warning: null, commit: null, hasPerSlotAmmo: false };
+    return { fittedSlots: slots, blocked: false, blockReason: null, warning: null, commit: null, hasPerSlotAmmo: false };
   }
 
   const firstAction = getFirstItemAction(weaponItem);
@@ -2267,7 +2300,7 @@ function planStrikeAmmunition(actor, strike, slots) {
   const rawCost = hasExplicitPlanCost ? Number(rawCostVal) : 1;
   const perShot = Number.isFinite(rawCost) && rawCost >= 0 ? Math.floor(rawCost) : 1;
   if (perShot === 0) {
-    return { fittedSlots: slots, blocked: false, warning: null, commit: null, hasPerSlotAmmo: false };
+    return { fittedSlots: slots, blocked: false, blockReason: null, warning: null, commit: null, hasPerSlotAmmo: false };
   }
   const requestedAmmo = slots.reduce((sum, s) => sum + (s.isManyshot ? 2 * perShot : perShot), 0);
 
@@ -2277,6 +2310,7 @@ function planStrikeAmmunition(actor, strike, slots) {
       return {
         fittedSlots: [],
         blocked: true,
+        blockReason: "reload-required",
         warning: `${strike.label}: insufficient loaded ammunition (${loaded} loaded, needs ${perShot}). Click Reload first.`,
         commit: null,
         hasPerSlotAmmo: true,
@@ -2313,7 +2347,7 @@ function planStrikeAmmunition(actor, strike, slots) {
         }
       }
     };
-    return { fittedSlots: annotatedSlots, blocked: false, warning, commit, hasPerSlotAmmo: true };
+    return { fittedSlots: annotatedSlots, blocked: false, blockReason: null, warning, commit, hasPerSlotAmmo: true };
   }
 
   const { ammoType, stacks, totalStock, hasAbundant } = findActorCompatibleAmmo(actor, weaponItem);
@@ -2372,13 +2406,14 @@ function planStrikeAmmunition(actor, strike, slots) {
         }
       }
       : null;
-    return { fittedSlots: annotated, blocked: false, warning: null, commit, hasPerSlotAmmo: true };
+    return { fittedSlots: annotated, blocked: false, blockReason: null, warning: null, commit, hasPerSlotAmmo: true };
   }
   const ammoLabel = ammoType || "ammunition";
   if (totalStock < perShot) {
     return {
       fittedSlots: [],
       blocked: true,
+      blockReason: "out-of-ammo",
       warning: totalStock <= 0
         ? `${strike.label}: no compatible ${ammoLabel} remaining in inventory.`
         : `${strike.label}: only ${totalStock} ${ammoLabel} remaining (needs ${perShot} per shot).`,
@@ -2398,7 +2433,7 @@ function planStrikeAmmunition(actor, strike, slots) {
       }
     }
     : null;
-  return { fittedSlots: annotatedSlots, blocked: false, warning, commit, hasPerSlotAmmo: true };
+  return { fittedSlots: annotatedSlots, blocked: false, blockReason: null, warning, commit, hasPerSlotAmmo: true };
 }
 
 /**
@@ -2440,9 +2475,7 @@ function resolveStrikeWeaponBypassSpec(strike, weaponItemDoc) {
     masterwork: weaponMasterwork,
     materials: fallbackMaterials,
     alignments: fallbackAlignments,
-    specialQualities: Array.isArray(weaponItemDoc?.system?.specialQualities)
-      ? weaponItemDoc.system.specialQualities
-      : [],
+    specialQualities: extractMagicModQualities(weaponItemDoc?.system),
     isNaturalAttack: false,
     attackerDrTraits: [],
     isMagical: weaponEnhancement >= 1,
@@ -2859,14 +2892,18 @@ export async function executeStrikeAttackRoll({
     else if (isWeaponPhysicalLine && primarySecondaryTypes.length > 0) {
       secondaryDamageTypes = [...primarySecondaryTypes];
     }
-    const instTraits = overrides?.traits ?? volleyTraits;
-    const instEnh = overrides?.enhancementBonus ?? volleyEnhancement;
-    const instActualAdamantine = typeof overrides?.isActualAdamantine === "boolean"
-      ? overrides.isActualAdamantine
-      : isActualAdamantine;
-    const instMagical = typeof overrides?.isMagical === "boolean"
-      ? overrides.isMagical
-      : volleyIsMagical;
+    const instTraits = Array.isArray(line.hitTraits)
+      ? line.hitTraits
+      : (overrides?.traits ?? volleyTraits);
+    const instEnh = typeof line.hitEnhancementBonus === "number"
+      ? line.hitEnhancementBonus
+      : (overrides?.enhancementBonus ?? volleyEnhancement);
+    const instActualAdamantine = typeof line.hitIsActualAdamantine === "boolean"
+      ? line.hitIsActualAdamantine
+      : (typeof overrides?.isActualAdamantine === "boolean" ? overrides.isActualAdamantine : isActualAdamantine);
+    const instMagical = typeof line.hitIsMagical === "boolean"
+      ? line.hitIsMagical
+      : (typeof overrides?.isMagical === "boolean" ? overrides.isMagical : volleyIsMagical);
     return {
       label: line.label,
       damageType: line.damageType,
@@ -3022,9 +3059,44 @@ export async function executeStrikeAttackRoll({
     }
   }
 
-  // Commit ammunition debit ONLY after ChatMessage creation succeeds (no ammo lost on throw/cancel!)
+  // Commit ammunition debit ONLY after ChatMessage creation succeeds.
+  // If ammunition debit fails, roll back the posted attack card and any GM snapshot so no orphaned
+  // actionable card remains in chat!
   if (ammoPlan.commit && (!expectsChat || chatMessage)) {
-    await ammoPlan.commit();
+    try {
+      await ammoPlan.commit();
+    }
+    catch (ammoErr) {
+      console.error("pf1-next | Ammunition debit failed after chat creation; rolling back attack card:", ammoErr);
+      if (chatMessage?.id) {
+        await discardGmAttackSnapshot(String(chatMessage.id), {
+          systemId: "pf1-next",
+          game: typeof game === "undefined" ? undefined : game,
+          ChatMessage: typeof ChatMessage === "undefined" ? undefined : ChatMessage,
+        });
+      }
+      if (chatMessage && typeof chatMessage.delete === "function") {
+        try {
+          await chatMessage.delete();
+        }
+        catch (delErr) {
+          console.error("pf1-next | Could not delete orphaned attack card after ammo failure:", delErr);
+        }
+      }
+      const warning = `${strike.label}: could not debit ammunition (${ammoErr?.message ?? "write failed"}). Attack cancelled.`;
+      ui?.notifications?.warn?.(warning);
+      return {
+        blocked: true,
+        reason: "ammo-commit-failed",
+        warning,
+        resolution: null,
+        cardContext: null,
+        persistedCardContext: null,
+        preview,
+        rolls: [],
+        chatMessage: null,
+      };
+    }
   }
   if (ammoPlan.warning && (!expectsChat || chatMessage)) {
     ui?.notifications?.warn?.(ammoPlan.warning);
