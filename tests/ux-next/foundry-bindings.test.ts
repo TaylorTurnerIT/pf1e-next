@@ -11,11 +11,14 @@ import {
   discardGmAttackSnapshot,
   extractChatActionPayload,
   findPersistedGmSpellSnapshot,
+  getLocalGmSessionId,
   handlePF1NextChatAction,
   handlePF1NextSpellOrEnricherAction,
   handleSpellSaveSocketMessage,
   hydrateAttackCardForViewer,
   hydrateNextCardForViewer,
+  migrateLegacyGmSnapshots,
+  persistPrivateGmSnapshot,
   pruneUnauthorizedChatButtons,
   registerPF1NextRuntime,
   type FoundryRuntimeAdapter,
@@ -782,12 +785,21 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     };
 
     const gmCaptureBox: { ctx: Record<string, any> | null } = { ctx: null };
+    let gmClientStore: Record<string, any> = {};
+    const gmSettingsSet = vi.fn(async (_ns: string, key: string, val: unknown) => {
+      if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
+    });
     const makeGmRuntime = (tokenPresent: boolean): FoundryRuntimeAdapter => ({
       systemId: "pf1-next",
       game: {
         user: { id: "gm-1", isGM: true },
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: Object.assign(storedMessages, { contents: storedMessages }),
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: gmSettingsSet,
+        },
       },
       ChatMessage: { create: gmChatCreate, getWhisperRecipients: () => [{ id: "gm-1" }] },
       fromUuidSync: (u: string) => (tokenPresent && u === "Scene.s1.Token.tok-bandit" ? mutableToken : null),
@@ -803,17 +815,18 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       },
     });
 
-    // Attack time: Bandit is flat-footed (AC 14). Roll 11 + 5 = 16 -> HIT! Companion snapshot whispered to GM!
+    // Attack time: Bandit is flat-footed (AC 14). Roll 11 + 5 = 16 -> HIT! Stored strictly in client store (ZERO whispered ChatMessages)!
     const h1 = await hydrateAttackCardForViewer(
       { id: "msg-atk-1", flags: replayFlags },
       { querySelector: () => ({ outerHTML: "<article class=\"pf1-next-card\">orig</article>" }) },
       makeGmRuntime(true),
     );
+    await new Promise((r) => setTimeout(r, 10));
     expect(h1).toBe(true);
     expect(gmCaptureBox.ctx?.attacks?.[0]?.statusKey).toBe("hit");
-    expect(gmChatCreate).toHaveBeenCalledTimes(1);
-    expect(storedMessages[0]?.whisper).toEqual(["gm-1"]);
-    expect(storedMessages[0]?.flags?.["pf1-next"]?.type).toBe("gm-snapshot");
+    expect(gmChatCreate).not.toHaveBeenCalled();
+    expect(gmSettingsSet).toHaveBeenCalledTimes(1);
+    expect(gmClientStore["msg-atk-1"]).toBeDefined();
 
     // Next round: Flat-footed expires (AC 18 -> 16 would miss!) AND token deleted AND page reloaded (clearGmSnapshotCache)!
     mutableTargetActor.system.attributes.conditions.flatFooted = false;
@@ -921,6 +934,8 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
           "pf1-next": {
             type: "strike-attack",
             gmPrivacyMode: false,
+            authoringGmSessionId: getLocalGmSessionId(),
+            resolution: {},
             targetTokenId: "tok-tief",
             rawDamageInstancesByAttack: {
               "0": [{ label: "Fire Blade", damageType: "fire", amount: 20, traits: [] }],
@@ -960,6 +975,8 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
           "pf1-next": {
             type: "strike-attack",
             gmPrivacyMode: false,
+            authoringGmSessionId: getLocalGmSessionId(),
+            resolution: {},
             targetTokenId: "tok-other",
             rawDamageInstancesByAttack: {
               clustered: [{ label: "Clustered Fire", damageType: "fire", amount: 25, traits: [] }],
@@ -1371,20 +1388,25 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(unownedBtn.disabled).toBe(true);
   });
 
-  it("persists GM attack snapshots with sound: null and restores hit across reload and deleted token", async () => {
+  it("persists GM attack snapshots in client localStorage store with zero whispered ChatMessages and restores hit across reload and deleted token", async () => {
     clearGmSnapshotCache();
-    const storedMessages: Array<Record<string, any>> = [];
-    const gmChatCreate = vi.fn(async (data: Record<string, any>) => {
-      const rec = { id: `snap-${storedMessages.length + 1}`, ...data, delete: vi.fn(async () => true) };
-      storedMessages.push(rec);
-      return rec;
+    let gmClientStore: Record<string, any> = {};
+    const gmChatCreate = vi.fn(async () => ({ id: "should-not-exist" }));
+    const gmSettingsSet = vi.fn(async (_ns: string, key: string, val: unknown) => {
+      if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
     });
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
       game: {
+        world: { id: "world-a" },
         user: { isGM: true, id: "gm-1" },
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
-        messages: storedMessages,
+        messages: [],
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: gmSettingsSet,
+        },
       },
       ChatMessage: { create: gmChatCreate, getWhisperRecipients: () => [{ id: "gm-1" }] },
       foundry: {
@@ -1408,11 +1430,11 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
 
     cacheGmAttackSnapshot("msg-gm-1", gmRes, ["Auto-Target: Guard"], gmRuntime);
     await new Promise((r) => setTimeout(r, 10));
-    expect(gmChatCreate).toHaveBeenCalledTimes(1);
-    expect(storedMessages[0]?.sound).toBeNull();
-    expect(storedMessages[0]?.flags?.["pf1-next"]?.parentMessageId).toBe("msg-gm-1");
+    expect(gmChatCreate).not.toHaveBeenCalled();
+    expect(gmSettingsSet).toHaveBeenCalledTimes(1);
+    expect(gmClientStore["world-a:msg-gm-1"]?.authoritative).toBe(true);
 
-    // Full reload (`clearGmSnapshotCache`) with deleted target token still hydrates original hit from companion!
+    // Full reload (`clearGmSnapshotCache`) with deleted target token still hydrates original hit from client store!
     clearGmSnapshotCache();
     const cardEl = { outerHTML: '<article class="pf1-next-card">orig</article>' };
     const hydrated = await hydrateAttackCardForViewer(
@@ -1426,21 +1448,23 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
 
   it("deduplicates overlapping cacheGmAttackSnapshot and hydrateAttackCardForViewer saves via in-flight guard", async () => {
     clearGmSnapshotCache();
-    const storedMessages: Array<Record<string, any>> = [];
-    const gmChatCreate = vi.fn(async (data: Record<string, any>) => {
+    let gmClientStore: Record<string, any> = {};
+    const gmSettingsSet = vi.fn(async (_ns: string, key: string, val: unknown) => {
       await new Promise((r) => setTimeout(r, 25));
-      const rec = { id: `snap-race-${storedMessages.length + 1}`, ...data, delete: vi.fn(async () => true) };
-      storedMessages.push(rec);
-      return rec;
+      if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
     });
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
       game: {
         user: { isGM: true, id: "gm-1" },
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
-        messages: storedMessages,
+        messages: [],
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: gmSettingsSet,
+        },
       },
-      ChatMessage: { create: gmChatCreate, getWhisperRecipients: () => [{ id: "gm-1" }] },
       foundry: {
         applications: {
           handlebars: {
@@ -1460,7 +1484,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       rng: createSequenceRng([10]),
     });
 
-    // Fire cacheGmAttackSnapshot + two concurrent hydrateAttackCardForViewer calls before ChatMessage.create resolves
+    // Fire cacheGmAttackSnapshot + two concurrent hydrateAttackCardForViewer calls before settings.set resolves
     cacheGmAttackSnapshot("msg-race-1", gmRes, ["Auto-Target: Guard"], gmRuntime);
     const parentMsg = { id: "msg-race-1", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } };
     await Promise.all([
@@ -1468,36 +1492,34 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       hydrateAttackCardForViewer(parentMsg, { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] }, gmRuntime),
     ]);
     await new Promise((r) => setTimeout(r, 40));
-    expect(gmChatCreate).toHaveBeenCalledTimes(1);
-    expect(storedMessages).toHaveLength(1);
+    expect(gmSettingsSet).toHaveBeenCalledTimes(1);
+    expect(gmClientStore["msg-race-1"]).toBeDefined();
   });
 
-  it("re-persists companion snapshot after direct companion deletion", async () => {
+  it("re-persists client store snapshot on hydrate if evicted while in-memory cache still holds it", async () => {
     clearGmSnapshotCache();
-    const storedMessages: Array<Record<string, any>> = [];
-    const gmChatCreate = vi.fn(async (data: Record<string, any>) => {
-      const rec = { id: `snap-${storedMessages.length + 1}`, ...data, delete: vi.fn(async () => true) };
-      storedMessages.push(rec);
-      return rec;
+    let gmClientStore: Record<string, any> = {};
+    const gmSettingsSet = vi.fn(async (_ns: string, key: string, val: unknown) => {
+      if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
     });
-    const gmHooks = new Map<string, (...args: unknown[]) => unknown>();
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
-      Hooks: { on: (n, f) => gmHooks.set(n, f) },
       game: {
         user: { isGM: true, id: "gm-1" },
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
-        messages: storedMessages,
+        messages: [],
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: gmSettingsSet,
+        },
       },
-      ChatMessage: { create: gmChatCreate, getWhisperRecipients: () => [{ id: "gm-1" }] },
       foundry: {
         applications: {
           handlebars: { renderTemplate: vi.fn(async () => '<article class="pf1-next-card">ok</article>') },
         },
       },
     };
-    registerPF1NextRuntime(gmRuntime);
-    const deleteHook = gmHooks.get("deleteChatMessage")!;
     const gmRes = resolveAction({
       actionName: "Longsword",
       attackerName: "GM Knight",
@@ -1511,22 +1533,21 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
 
     cacheGmAttackSnapshot("msg-del-1", gmRes, [], gmRuntime);
     await new Promise((r) => setTimeout(r, 10));
-    expect(gmChatCreate).toHaveBeenCalledTimes(1);
+    expect(gmSettingsSet).toHaveBeenCalledTimes(1);
 
-    const oldSnap = storedMessages.pop()!;
-    deleteHook(oldSnap);
+    gmClientStore = {};
     await hydrateAttackCardForViewer(
       { id: "msg-del-1", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
       { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
       gmRuntime,
     );
     await new Promise((r) => setTimeout(r, 10));
-    expect(gmChatCreate).toHaveBeenCalledTimes(2);
+    expect(gmSettingsSet).toHaveBeenCalledTimes(2);
+    expect(gmClientStore["msg-del-1"]).toBeDefined();
   });
 
-  it("rebuilds snapshot index on same-length delete+create and deletes companion when parent is deleted", async () => {
+  it("removes client store entry when deleteChatMessage fires for parent card", async () => {
     clearGmSnapshotCache();
-    const companionDeleteSpy = vi.fn(async () => true);
     const gmRes = resolveAction({
       actionName: "Longsword",
       attackerName: "GM Knight",
@@ -1537,13 +1558,9 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       gmPrivacyMode: true,
       rng: createSequenceRng([10]),
     });
-    const storedMessages: Array<Record<string, any>> = [
-      {
-        id: "snap-old",
-        flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-old", resolution: gmRes, tacticalTags: [] } },
-        delete: vi.fn(async () => true),
-      },
-    ];
+    let gmClientStore: Record<string, any> = {
+      "msg-del-2": { authoritative: true, source: "live-gm", resolution: gmRes, tacticalTags: [], savedAt: Date.now() },
+    };
     const gmHooks = new Map<string, (...args: unknown[]) => unknown>();
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
@@ -1551,7 +1568,14 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       game: {
         user: { isGM: true, id: "gm-1" },
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
-        messages: storedMessages,
+        messages: [],
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: vi.fn(async (_ns: string, key: string, val: unknown) => {
+            if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
+          }),
+        },
       },
       foundry: {
         applications: {
@@ -1562,18 +1586,6 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     registerPF1NextRuntime(gmRuntime);
     const deleteHook = gmHooks.get("deleteChatMessage")!;
 
-    await hydrateAttackCardForViewer(
-      { id: "msg-old", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
-      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
-      gmRuntime,
-    );
-
-    storedMessages.pop();
-    storedMessages.push({
-      id: "snap-swapped",
-      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-del-2", resolution: gmRes, tacticalTags: [] } },
-      delete: companionDeleteSpy,
-    });
     const hydrated2 = await hydrateAttackCardForViewer(
       { id: "msg-del-2", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
       { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
@@ -1582,10 +1594,11 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(hydrated2).toBe(true);
 
     deleteHook({ id: "msg-del-2" });
-    expect(companionDeleteSpy).toHaveBeenCalledTimes(1);
+    await new Promise((r) => setTimeout(r, 15));
+    expect(gmClientStore["msg-del-2"]).toBeUndefined();
   });
 
-  it("cleans up duplicate companion snapshots on active GM while skipping deletion on non-active GM", async () => {
+  it("migrates legacy whispered companion messages on active GM only and skips deletion on non-active GM", async () => {
     clearGmSnapshotCache();
     const gmRes = resolveAction({
       actionName: "Longsword",
@@ -1605,28 +1618,20 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     ];
     const nonActiveRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
-      game: { user: { isGM: true, id: "gm-2" }, users: { activeGM: { isSelf: false } }, messages: storedMessages },
-      foundry: { applications: { handlebars: { renderTemplate: vi.fn(async () => '<article class="pf1-next-card">ok</article>') } } },
+      game: { user: { isGM: true, isActiveGM: false, id: "gm-2" }, users: { activeGM: { isSelf: false } }, messages: storedMessages },
     };
-    await hydrateAttackCardForViewer(
-      { id: "msg-dup", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
-      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
-      nonActiveRuntime,
-    );
+    const skipped = await migrateLegacyGmSnapshots(nonActiveRuntime);
+    expect(skipped.deletedCompanionMessages).toBe(0);
+    expect(firstDel).not.toHaveBeenCalled();
     expect(dupDel).not.toHaveBeenCalled();
 
-    clearGmSnapshotCache();
     const activeRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
-      game: { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
-      foundry: { applications: { handlebars: { renderTemplate: vi.fn(async () => '<article class="pf1-next-card">ok</article>') } } },
+      game: { user: { isGM: true, isActiveGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
     };
-    await hydrateAttackCardForViewer(
-      { id: "msg-dup", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
-      { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
-      activeRuntime,
-    );
-    expect(firstDel).not.toHaveBeenCalled();
+    const migrated = await migrateLegacyGmSnapshots(activeRuntime);
+    expect(migrated.deletedCompanionMessages).toBe(2);
+    expect(firstDel).toHaveBeenCalledTimes(1);
     expect(dupDel).toHaveBeenCalledTimes(1);
   });
 
@@ -1652,30 +1657,31 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       gmPrivacyMode: true,
       rng: createSequenceRng([10]),
     });
-    const updateSpy = vi.fn(async function (this: Record<string, any>, patch: Record<string, any>) {
-      if (patch["flags.pf1-next"]) {
-        this.flags = { "pf1-next": patch["flags.pf1-next"] };
-      }
-      return this;
+    let gmClientStore: Record<string, any> = {
+      "msg-auth-1": { authoritative: false, source: "render-replay", resolution: replayRes, tacticalTags: [], savedAt: 100 },
+    };
+    const setSpy = vi.fn(async (_ns: string, key: string, val: unknown) => {
+      if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
     });
-    const storedMessages: Array<Record<string, any>> = [
-      {
-        id: "snap-replay-1",
-        flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-auth-1", authoritative: false, resolution: replayRes, tacticalTags: [] } },
-        update: updateSpy,
-      },
-    ];
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
-      game: { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
-      ChatMessage: { create: vi.fn(), getWhisperRecipients: () => [{ id: "gm-1" }] },
+      game: {
+        user: { isGM: true, id: "gm-1" },
+        users: { activeGM: { isSelf: true } },
+        messages: [],
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: setSpy,
+        },
+      },
     };
 
     cacheGmAttackSnapshot("msg-auth-1", authRes, ["Authoritative"], gmRuntime, { severity: "warning", message: "Exact GM banner" });
     await new Promise((r) => setTimeout(r, 15));
-    expect(updateSpy).toHaveBeenCalledTimes(1);
-    expect(storedMessages[0]!.flags["pf1-next"].authoritative).toBe(true);
-    expect(storedMessages[0]!.flags["pf1-next"].resolution.hitCount).toBe(1);
+    expect(setSpy).toHaveBeenCalledTimes(1);
+    expect(gmClientStore["msg-auth-1"].authoritative).toBe(true);
+    expect(gmClientStore["msg-auth-1"].resolution.hitCount).toBe(1);
   });
 
   it("restores GM banner cleanly via structured template without corrupting literal Target words", async () => {
@@ -2065,7 +2071,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(captured.ctx?.targetTokenUuid).toBeNull();
   });
 
-  it("prefers keeping an authoritative duplicate companion over an earlier replay duplicate and restores Auto-Target tag on banner-only GM path", async () => {
+  it("prefers an authoritative client snapshot over a lower-priority replay snapshot and restores Auto-Target tag on banner-only GM path", async () => {
     clearGmSnapshotCache();
     const replayRes = resolveAction({
       actionName: "Longsword",
@@ -2087,16 +2093,24 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       gmPrivacyMode: true,
       rng: createSequenceRng([10]),
     });
-    const replayDel = vi.fn(async () => true);
-    const authDel = vi.fn(async () => true);
-    const storedMessages: Array<Record<string, any>> = [
-      { id: "snap-replay-old", flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-pref", authoritative: false, resolution: replayRes, tacticalTags: [] } }, delete: replayDel },
-      { id: "snap-auth-new", flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-pref", authoritative: true, resolution: authRes, tacticalTags: [] } }, delete: authDel },
-    ];
+    let gmClientStore: Record<string, any> = {
+      "msg-pref": { authoritative: true, source: "live-gm", resolution: authRes, tacticalTags: [], savedAt: 200 },
+    };
     const captured: { ctx: Record<string, any> | null } = { ctx: null };
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
-      game: { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true } }, messages: storedMessages },
+      game: {
+        user: { isGM: true, id: "gm-1" },
+        users: { activeGM: { isSelf: true } },
+        messages: [],
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: async (_ns: string, key: string, val: unknown) => {
+            if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
+          },
+        },
+      },
       canvas: {
         tokens: {
           placeables: [
@@ -2115,13 +2129,18 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         },
       },
     };
+    // Lower-priority render-replay MUST NOT overwrite an existing authoritative live-gm entry in the client store!
+    await persistPrivateGmSnapshot(
+      "msg-pref",
+      { authoritative: false, source: "render-replay", resolution: replayRes, tacticalTags: [] },
+      gmRuntime,
+    );
     await hydrateAttackCardForViewer(
       { id: "msg-pref", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true } } },
       { querySelector: () => ({ outerHTML: "" }), querySelectorAll: () => [] },
       gmRuntime,
     );
-    expect(replayDel).toHaveBeenCalledTimes(1);
-    expect(authDel).not.toHaveBeenCalled();
+    expect(gmClientStore["msg-pref"].authoritative).toBe(true);
     expect(captured.ctx?.attacks?.[0]?.statusKey).toBe("hit");
 
     // Banner-only GM path restores both banner AND Auto-Target tag!
@@ -2216,6 +2235,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     };
     const messages: Array<Record<string, unknown>> = [];
     const createdCompanions: Array<Record<string, unknown>> = [];
+    let gmClientStore: Record<string, any> = {};
     const hooks: Record<string, (...args: unknown[]) => void> = {};
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
@@ -2229,6 +2249,13 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         user: { id: "gm-1", isGM: true },
         users: { activeGM: { id: "gm-1", isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
         messages: { contents: messages },
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: async (_ns: string, key: string, val: unknown) => {
+            if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
+          },
+        },
       } as unknown as FoundryRuntimeAdapter["game"],
       ChatMessage: {
         create: vi.fn(async (data: Record<string, unknown>) => {
@@ -2288,8 +2315,9 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     // 1. Active GM receives createChatMessage at execution time while Goblin has AC 12 (both +6+10=16 and +1+14=15 hit!)
     const capturedOk = await captureGmAttackSnapshotOnCreate(playerMsg, gmRuntime);
     expect(capturedOk).toBe(true);
-    expect(createdCompanions).toHaveLength(1);
-    expect((createdCompanions[0]!.flags as Record<string, Record<string, unknown>>)["pf1-next"]!.authoritative).toBe(true);
+    expect(createdCompanions).toHaveLength(0);
+    expect(gmClientStore["msg-player-r13"]?.authoritative).toBe(true);
+    expect((playerMsg.flags["pf1-next"] as Record<string, unknown>).authoringGmSessionId).toBe(getLocalGmSessionId(gmRuntime));
 
     // 2. Target AC rises to 30 BEFORE the GM ever opens/renders the chat card
     liveAc = 30;
@@ -2590,11 +2618,11 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     }
   });
 
-  it("deletes a delayed GM companion snapshot when deleteChatMessage fires while ChatMessage.create is still in flight", async () => {
+  it("deletes a delayed client GM snapshot when deleteChatMessage fires while settings.set is still in flight", async () => {
     clearGmSnapshotCache();
-    let resolveCreate!: (val: unknown) => void;
-    const deletedCompanions: string[] = [];
-    const storedMessages: Array<Record<string, unknown>> = [];
+    let resolveFirstSet!: () => void;
+    let setCalls = 0;
+    let gmClientStore: Record<string, any> = {};
     const hooks: Record<string, (...args: unknown[]) => void> = {};
     const gmRuntime: FoundryRuntimeAdapter = {
       systemId: "pf1-next",
@@ -2602,11 +2630,18 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       game: {
         user: { id: "gm-1", isGM: true },
         users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
-        messages: storedMessages,
-      },
-      ChatMessage: {
-        create: vi.fn(() => new Promise((res) => { resolveCreate = res; })),
-        getWhisperRecipients: () => [{ id: "gm-1" }],
+        messages: [],
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: vi.fn(async (_ns: string, key: string, val: unknown) => {
+            setCalls += 1;
+            if (setCalls === 1) {
+              await new Promise<void>((res) => { resolveFirstSet = res; });
+            }
+            if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
+          }),
+        },
       },
     };
 
@@ -2622,28 +2657,18 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       rng: createSequenceRng([10]),
     });
 
-    // Kick off delayed companion creation
+    // Kick off delayed client-store write
     cacheGmAttackSnapshot("msg-race-r14", gmRes, [], gmRuntime);
     await new Promise((r) => setTimeout(r, 5));
 
-    // Parent attack card is deleted BEFORE ChatMessage.create resolves
+    // Parent attack card is deleted BEFORE settings.set resolves
     hooks.deleteChatMessage!({ id: "msg-race-r14", flags: { "pf1-next": { type: "strike-attack" } } });
 
-    // Now the delayed companion create finishes -> it MUST be deleted immediately so zero orphans survive!
-    const createdComp = {
-      id: "snap-delayed-r14",
-      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "msg-race-r14" } },
-      delete: vi.fn(async () => {
-        deletedCompanions.push("snap-delayed-r14");
-        const idx = storedMessages.indexOf(createdComp);
-        if (idx >= 0) storedMessages.splice(idx, 1);
-      }),
-    };
-    storedMessages.push(createdComp);
-    resolveCreate(createdComp);
-    await new Promise((r) => setTimeout(r, 15));
+    // Now the delayed write finishes -> queued discard removes it immediately so zero orphans survive!
+    resolveFirstSet();
+    await new Promise((r) => setTimeout(r, 20));
 
-    expect(deletedCompanions).toEqual(["snap-delayed-r14"]);
+    expect(gmClientStore["msg-race-r14"]).toBeUndefined();
   });
 
   it("blocks Apply clicks on cards flagged with ammoCommitFailed: true", async () => {
@@ -3272,6 +3297,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         "pf1-next": {
           type: "strike-attack",
           gmPrivacyMode: true,
+          authoringGmSessionId: getLocalGmSessionId(runtime),
           targetTokenId: "tok-gm-pool",
           targetTokenUuid: targetToken.document.uuid,
           rawDamageInstancesByAttack: { "0": [{ amount: 8, damageType: "slashing" }] },
@@ -3294,9 +3320,8 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(btn.dataset.pf1Applied).toBe("true");
   });
 
-  it("keeps live-gm companion over an earlier create-hook duplicate when reloading snapshot index", async () => {
+  it("keeps live-gm snapshot over an earlier create-hook entry in client store priority ordering", async () => {
     clearGmSnapshotCache();
-    const deletedIds: string[] = [];
     const baseRes = resolveAction({
       actionName: "Longsword",
       attackerName: "GM",
@@ -3311,20 +3336,24 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     const liveRes = { ...baseRes, actionName: "Longsword (Live GM)" };
     const hookRes = { ...baseRes, actionName: "Longsword (Create Hook)" };
 
-    const createHookMsg = {
-      id: "comp-hook-first",
-      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "parent-prio-1", authoritative: true, source: "create-hook", resolution: hookRes, tacticalTags: [] } },
-      delete: vi.fn(async () => { deletedIds.push("comp-hook-first"); }),
-    };
-    const liveGmMsg = {
-      id: "comp-live-second",
-      flags: { "pf1-next": { type: "gm-snapshot", parentMessageId: "parent-prio-1", authoritative: true, source: "live-gm", resolution: liveRes, tacticalTags: [] } },
-      delete: vi.fn(async () => { deletedIds.push("comp-live-second"); }),
+    let gmClientStore: Record<string, any> = {
+      "parent-prio-1": { authoritative: true, source: "create-hook", resolution: hookRes, tacticalTags: [], savedAt: 100 },
     };
     let renderedContext: any = null;
     const runtime: any = {
       systemId: "pf1-next",
-      game: { user: { id: "gm-1", isGM: true }, users: { activeGM: { isSelf: true } }, messages: { contents: [createHookMsg, liveGmMsg] } },
+      game: {
+        user: { id: "gm-1", isGM: true },
+        users: { activeGM: { isSelf: true } },
+        messages: { contents: [] },
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? gmClientStore : undefined),
+          set: async (_ns: string, key: string, val: unknown) => {
+            if (key === "gmAttackSnapshots") gmClientStore = val as Record<string, any>;
+          },
+        },
+      },
       foundry: {
         applications: {
           handlebars: {
@@ -3337,13 +3366,25 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       },
     };
 
+    // Live-GM supersedes create-hook; subsequent lower-priority create-hook CANNOT overwrite live-GM!
+    await persistPrivateGmSnapshot(
+      "parent-prio-1",
+      { authoritative: true, source: "live-gm", resolution: liveRes, tacticalTags: [] },
+      runtime,
+    );
+    await persistPrivateGmSnapshot(
+      "parent-prio-1",
+      { authoritative: true, source: "create-hook", resolution: hookRes, tacticalTags: [] },
+      runtime,
+    );
+    clearGmSnapshotCache();
     const card = { outerHTML: "<article class=\"pf1-next-card\"></article>" };
     await hydrateAttackCardForViewer(
       { id: "parent-prio-1", flags: { "pf1-next": { type: "strike-attack", gmPrivacyMode: true, gmReplay: {} } } },
       { querySelector: () => card, querySelectorAll: () => [] },
       runtime,
     );
-    expect(deletedIds).toEqual(["comp-hook-first"]);
+    expect(gmClientStore["parent-prio-1"]?.source).toBe("live-gm");
     expect(renderedContext?.actionName).toBe("Longsword (Live GM)");
   });
 
@@ -3525,7 +3566,14 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     const spellMessage: Record<string, any> = {
       id: "msg-spell-1",
       content: "<div>redacted</div>",
-      flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, spellName: "Fireball" } },
+      flags: {
+        "pf1-next": {
+          type: "spell-cast",
+          gmPrivacyMode: true,
+          authoringGmSessionId: getLocalGmSessionId(),
+          spellName: "Fireball",
+        },
+      },
       update: msgUpdate,
     };
 
@@ -3700,7 +3748,14 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     const spellMsg: Record<string, any> = {
       id: "msg-concurrent-1",
       content: "<div>initial</div>",
-      flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, spellName: "Cone of Cold" } },
+      flags: {
+        "pf1-next": {
+          type: "spell-cast",
+          gmPrivacyMode: true,
+          authoringGmSessionId: getLocalGmSessionId(),
+          spellName: "Cone of Cold",
+        },
+      },
       update: msgUpdate,
     };
     const storedSnapshots: Record<string, unknown> = {};
@@ -3848,6 +3903,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
         systemId: "pf1-next",
         game: {
           user: { id: "user-p1", isGM: false },
+          users: { activeGM: { id: "user-gm" } },
           socket: { emit: (_ch: string, payload: unknown) => emitted.push(payload) },
         },
         canvas: gmRuntime.canvas,

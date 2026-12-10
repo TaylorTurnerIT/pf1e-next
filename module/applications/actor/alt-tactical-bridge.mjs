@@ -46,7 +46,7 @@ import {
   isSquareWithinReachFt,
   measureTokenDistanceFt,
 } from "../../ux-next/canvas/tactical-overlays.ts";
-import { cacheGmAttackSnapshot, discardGmAttackSnapshot } from "../../ux-next/foundry-bindings.ts";
+import { cacheGmAttackSnapshot, discardGmAttackSnapshot, getLocalGmSessionId } from "../../ux-next/foundry-bindings.ts";
 
 export const ATTACK_CARD_TEMPLATE = "systems/pf1-next/templates/chat/attack-next-card.hbs";
 export const DAMAGE_CARD_TEMPLATE = "systems/pf1-next/templates/chat/damage-next-card.hbs";
@@ -3285,6 +3285,7 @@ export async function executeStrikeAttackRoll({
     const pf1NextFlags = {
       type: "strike-attack",
       gmPrivacyMode: Boolean(gmPrivacyMode),
+      ...(viewerIsGM ? { authoringGmSessionId: getLocalGmSessionId({ game: typeof game === "undefined" ? undefined : game }) } : {}),
       strikeId: strike.id,
       targetTokenId: targetProfile ? (tactical?.targetTokenId ?? null) : null,
       targetTokenUuid: targetProfile ? (tactical?.targetTokenUuid ?? null) : null,
@@ -3322,8 +3323,8 @@ export async function executeStrikeAttackRoll({
     };
     applyFoundryMessageMode(msgData, messageMode);
     chatMessage = await ChatMessage.create(msgData);
-    // For GM-authored rolls under privacy mode, freeze AND persist the exact attack-time snapshot immediately at creation!
-    if (viewerIsGM && gmPrivacyMode && chatMessage?.id) {
+    // For GM-authored rolls, freeze AND persist the exact attack-time snapshot immediately at creation!
+    if (viewerIsGM && chatMessage?.id) {
       cacheGmAttackSnapshot(
         String(chatMessage.id),
         resolution,

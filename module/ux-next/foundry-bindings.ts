@@ -29,11 +29,28 @@ import {
 } from "./sheets/character-sheet";
 import { serializeSpellCardMutation } from "./actor-lock";
 import {
+  acquireGmWriterLease,
+  clearGmWriterStateForTests,
+  evaluateCardAutomationEligibility,
+  getLocalGmSessionId,
+  hasActiveGM,
+  isActiveGmRuntime,
+  isGmWriterLeaseActive,
+  releaseGmWriterLease,
+  setLocalGmSessionIdForTests,
+  withExclusiveGmWriter,
+  type CardAutomationEligibility,
+  type GmWriterLeaseResult,
+} from "./gm-writer";
+import {
   ATTACK_NEXT_CARD_TEMPLATE,
   DAMAGE_NEXT_CARD_TEMPLATE,
+  MAX_PRIVATE_GM_SNAPSHOTS,
+  MAX_PRIVATE_GM_STORE_BYTES,
   PF1_NEXT_TEMPLATE_PATHS,
   SPELL_NEXT_CARD_TEMPLATE,
   buildChatButtonKey,
+  buildPrivateSnapshotKey,
   cacheGmAttackSnapshot,
   cacheGmSpellSnapshot,
   captureGmAttackSnapshotOnCreate,
@@ -44,17 +61,24 @@ import {
   findPersistedGmSpellSnapshot,
   handleDeletedChatMessageSnapshot,
   handlePF1NextChatAction,
+  hasPrivateClientSnapshotStore,
   hydrateAttackCardForViewer,
+  isAutoHiddenTargetMutationAllowed,
   isGmPrivacyEnforced,
   markChatButtonApplied,
+  migrateLegacyGmSnapshots,
+  persistPrivateGmSnapshot,
   pruneUnauthorizedChatButtons,
+  readHiddenOpReceipts,
   readPrivateAppliedButtons,
+  recordHiddenOpReceipt,
   recordPrivateAppliedButtons,
   restoreAppliedChatButtons,
   type ChatActionOutcome,
   type ChatActionPayload,
   type FoundryEnricherEntry,
   type FoundryRuntimeAdapter,
+  type HiddenOpReceiptRecord,
   type MessageLikeRecord,
   type PF1NextRuntimeRegistrationResult,
 } from "./public-privacy-serializer";
@@ -68,27 +92,50 @@ import {
 export {
   ATTACK_NEXT_CARD_TEMPLATE,
   DAMAGE_NEXT_CARD_TEMPLATE,
+  MAX_PRIVATE_GM_SNAPSHOTS,
+  MAX_PRIVATE_GM_STORE_BYTES,
   PF1_NEXT_TEMPLATE_PATHS,
   SPELL_NEXT_CARD_TEMPLATE,
+  acquireGmWriterLease,
+  buildPrivateSnapshotKey,
   cacheGmAttackSnapshot,
   cacheGmSpellSnapshot,
   captureGmAttackSnapshotOnCreate,
   captureGmSpellSnapshotOnCreate,
   clearGmSnapshotCache,
+  clearGmWriterStateForTests,
   discardGmAttackSnapshot,
+  evaluateCardAutomationEligibility,
   extractChatActionPayload,
+  findPersistedGmSnapshot,
   findPersistedGmSpellSnapshot,
+  getLocalGmSessionId,
   handlePF1NextChatAction,
   handlePF1NextSpellOrEnricherAction,
   handleSpellSaveSocketMessage,
+  hasActiveGM,
+  hasPrivateClientSnapshotStore,
   hydrateAttackCardForViewer,
   hydrateNextCardForViewer,
+  isActiveGmRuntime,
+  isAutoHiddenTargetMutationAllowed,
   isGmPrivacyEnforced,
+  isGmWriterLeaseActive,
+  migrateLegacyGmSnapshots,
+  persistPrivateGmSnapshot,
   pruneUnauthorizedChatButtons,
+  readHiddenOpReceipts,
+  recordHiddenOpReceipt,
+  releaseGmWriterLease,
+  setLocalGmSessionIdForTests,
+  withExclusiveGmWriter,
+  type CardAutomationEligibility,
   type ChatActionOutcome,
   type ChatActionPayload,
   type FoundryEnricherEntry,
   type FoundryRuntimeAdapter,
+  type GmWriterLeaseResult,
+  type HiddenOpReceiptRecord,
   type PF1NextRuntimeRegistrationResult,
 };
 
@@ -377,6 +424,15 @@ export function registerPF1NextRuntime(
   if (typeof runtime.Hooks?.on === "function") {
     runtime.Hooks.on("ready", () => {
       bindSystemSocket();
+      if (isActiveGmRuntime(runtime)) {
+        void acquireGmWriterLease(runtime).then((lease) => {
+          if (lease.acquired) {
+            void migrateLegacyGmSnapshots(runtime);
+          } else if (lease.message) {
+            runtime.ui?.notifications?.warn?.(lease.message);
+          }
+        });
+      }
     });
 
     // Capture authoritative attack/spell-time GM snapshot immediately when ANY client creates a PF1e-Next card
@@ -510,6 +566,30 @@ export function registerPF1NextRuntime(
           if (msgFlags?.ammoCommitFailed === true) {
             runtime.ui?.notifications?.warn?.("Attack was cancelled because ammunition debit failed.");
             return;
+          }
+          const clickedMsgIdForGate = typeof msgObj?.id === "string" && msgObj.id.length > 0 ? msgObj.id : null;
+          if (
+            runtime.game?.user?.isGM
+            && (msgFlags?.type === "strike-attack" || msgFlags?.type === "spell-cast")
+          ) {
+            const hasLocalSnap = msgFlags.type === "strike-attack"
+              ? Boolean(
+                  findPersistedGmSnapshot(clickedMsgIdForGate, runtime)
+                  || (msgFlags.gmPrivacyMode === false && msgFlags.resolution),
+                )
+              : Boolean(
+                  findPersistedGmSpellSnapshot(clickedMsgIdForGate, runtime)
+                  || (msgFlags.gmPrivacyMode === false && msgFlags.resolution),
+                );
+            const eligibility = evaluateCardAutomationEligibility({
+              messageFlags: msgFlags,
+              hasLocalSnapshot: hasLocalSnap,
+              runtime,
+            });
+            if (!eligibility.allowed) {
+              runtime.ui?.notifications?.warn?.(eligibility.reason ?? "Auto-apply is paused for this card.");
+              return;
+            }
           }
           const rawInstancesByAttack = msgFlags?.rawDamageInstancesByAttack as
             | Record<string, readonly Record<string, unknown>[]>
@@ -707,10 +787,20 @@ export function registerPF1NextRuntime(
               }
             }
           };
-          const runAction = (): Promise<void> =>
-            msgFlags?.type === "spell-cast"
-              ? serializeSpellCardMutation(clickedMsgId, executeRowAction)
-              : executeRowAction();
+          const runAction = async (): Promise<void> => {
+            const invoke = (): Promise<void> =>
+              msgFlags?.type === "spell-cast"
+                ? serializeSpellCardMutation(clickedMsgId, executeRowAction)
+                : executeRowAction();
+            if (runtime.game?.user?.isGM && (msgFlags?.type === "strike-attack" || msgFlags?.type === "spell-cast")) {
+              const exec = await withExclusiveGmWriter(runtime, invoke);
+              if (!exec.executed) {
+                runtime.ui?.notifications?.warn?.(exec.reason);
+              }
+              return;
+            }
+            await invoke();
+          };
 
           btn.dataset.pf1Busy = "true";
           btn.disabled = true;

@@ -30,6 +30,7 @@ import {
 import {
   SPELL_NEXT_CARD_TEMPLATE,
   cacheGmSpellSnapshot,
+  getLocalGmSessionId,
 } from "../../ux-next/foundry-bindings.ts";
 
 const SPELL_RESOURCE_COMMIT_QUEUE = new Map();
@@ -1564,6 +1565,7 @@ export async function executeSpellCast({
   const publicFlags = {
     type: "spell-cast",
     gmPrivacyMode: resolvedPrivacy,
+    ...(resolvedIsGM ? { authoringGmSessionId: getLocalGmSessionId({ game: gameObj }) } : {}),
     spellId: profile.spellId,
     spellName: profile.spellName,
     ...(omitNpcCasterStats ? {} : { casterActorUuid: actor?.uuid ?? null }),

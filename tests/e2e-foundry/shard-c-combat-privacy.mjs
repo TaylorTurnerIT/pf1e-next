@@ -222,9 +222,19 @@ export async function runShardC(port = 30103) {
         await waitMs(250);
 
         const gmPrivateStore = game.settings.get("pf1", "gmAttackSnapshots") ?? {};
-        const snapPayload = gmPrivateStore[attackMsgId] ?? null;
+        const scopedKey = game.world?.id ? `${game.world.id}:${attackMsgId}` : attackMsgId;
+        const snapPayload = gmPrivateStore[scopedKey] ?? null;
         ok("gm.snapshot_private_store_persisted", Boolean(snapPayload));
         ok("gm.snapshot_has_authoritative_resolution", Boolean(snapPayload && snapPayload.resolution?.targetName === "Xanthir Secret Boss"));
+
+        // Wave 3A zero-wire check: WorldSettings DB storage MUST contain ZERO secret boss data or gmAttackSnapshots docs!
+        const worldStorage = game.settings.storage?.get?.("world");
+        const worldDocs = Array.isArray(worldStorage)
+          ? worldStorage
+          : (worldStorage?.contents ?? (typeof worldStorage?.values === "function" ? Array.from(worldStorage.values()) : []));
+        const worldSerialized = JSON.stringify(worldDocs.map((d) => ({ key: d?.key, value: d?.value })));
+        ok("privacy.world_settings_zero_gm_snapshots", !worldDocs.some((d) => d?.key === "pf1.gmAttackSnapshots"));
+        ok("privacy.world_settings_zero_secret_boss", !worldSerialized.includes("Xanthir Secret Boss"));
 
         const cardEl = document.querySelector(`li.chat-message[data-message-id="${attackMsgId}"]`);
         ok("gm.card_dom_present", Boolean(cardEl));

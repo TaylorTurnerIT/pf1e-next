@@ -951,14 +951,30 @@ export function registerSystemSettings() {
   });
 
   /**
-   * Private GM-only attack-time hydration snapshots (strictly user-scoped so
-   * Foundry VTT never replicates NPC AC/DR/ER resolution data to player clients).
+   * Private GM-only attack & spell hydration snapshots stored strictly in client
+   * `window.localStorage` (`scope: "client"`, Master Spec v2.5 L7.1) so Foundry VTT
+   * NEVER writes secret target stats, hidden tokens, or private receipts to the world
+   * database or replicates them over the WebSocket wire.
    */
   game.settings.register("pf1", "gmAttackSnapshots", {
-    scope: "user",
+    scope: "client",
     config: false,
     type: new fields.ObjectField({ initial: {} }),
     default: {},
+  });
+
+  /**
+   * Optional table privacy toggle (Master Spec v2.5 L7.1): allows GMs to disable
+   * automatic HP/condition document mutations on hidden/SECRET targets so even ordinary
+   * Foundry actor updates stay off the wire until applied manually.
+   */
+  game.settings.register("pf1", "allowAutoHiddenTargetMutation", {
+    name: "Allow Automatic Hidden-Target Document Mutation",
+    hint: "When disabled, automatic chat-card Apply All skips hidden/SECRET targets so their Actor updates stay off the wire until applied manually.",
+    scope: "world",
+    config: true,
+    type: new fields.BooleanField({ initial: true }),
+    default: true,
   });
 
   // Define setting cache

@@ -1850,11 +1850,19 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       getWhisperRecipients: () => [{ id: "gm-1" }],
       applyMode: vi.fn(),
     };
+    let gmClientSnapStore: Record<string, unknown> = {};
     (globalThis as Record<string, unknown>).game = {
       user: { isGM: true, id: "gm-1" },
       users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
       messages: storedMsgs,
-      settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") },
+      settings: {
+        settings: new Set(["pf1.gmAttackSnapshots"]),
+        get: (_ns: string, k: string) =>
+          k === "gmAttackSnapshots" ? gmClientSnapStore : (k === "messageMode" ? "public" : "gm-only"),
+        set: async (_ns: string, k: string, v: Record<string, unknown>) => {
+          if (k === "gmAttackSnapshots") gmClientSnapStore = v;
+        },
+      },
     };
     (globalThis as Record<string, unknown>).foundry = {
       applications: {
@@ -2693,7 +2701,20 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
     (globalThis as Record<string, unknown>).CONFIG = { Dice: { randomUniform: () => 0.7 } };
     (globalThis as Record<string, unknown>).ui = { notifications: { info: vi.fn(), warn: vi.fn() } };
     (globalThis as Record<string, unknown>).ChatMessage = { create: vi.fn(async (d: Record<string, unknown>) => { const r = { id: `m-${storedMessages.length + 1}`, ...d }; storedMessages.push(r); return r; }), getSpeaker: () => ({}), getWhisperRecipients: () => [{ id: "gm-1" }], applyMode: vi.fn() };
-    (globalThis as Record<string, unknown>).game = { user: { isGM: true, id: "gm-1" }, users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] }, messages: storedMessages, settings: { get: (_ns: string, k: string) => (k === "messageMode" ? "public" : "gm-only") } };
+    let gmClientSnapStore: Record<string, unknown> = {};
+    (globalThis as Record<string, unknown>).game = {
+      user: { isGM: true, id: "gm-1" },
+      users: { activeGM: { isSelf: true }, filter: () => [{ id: "gm-1", isGM: true }] },
+      messages: storedMessages,
+      settings: {
+        settings: new Set(["pf1.gmAttackSnapshots"]),
+        get: (_ns: string, k: string) =>
+          k === "gmAttackSnapshots" ? gmClientSnapStore : (k === "messageMode" ? "public" : "gm-only"),
+        set: async (_ns: string, k: string, v: Record<string, unknown>) => {
+          if (k === "gmAttackSnapshots") gmClientSnapStore = v;
+        },
+      },
+    };
     (globalThis as Record<string, unknown>).foundry = { applications: { handlebars: { renderTemplate: vi.fn(async (_t: string, c: Record<string, any>) => `<article class="pf1-next-card">${String(c.attacks?.[0]?.statusKey ?? "")}</article>`) } } };
     (globalThis as Record<string, unknown>).Roll = class { total = 10; async evaluate() { return this; } };
     try {
@@ -2702,8 +2723,10 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       await new Promise((r) => setTimeout(r, 10));
 
       const attackMsg = storedMessages.find((m) => m.flags?.["pf1-next"]?.type === "strike-attack")!;
-      const snapMsg = storedMessages.find((m) => m.flags?.["pf1-next"]?.type === "gm-snapshot");
-      expect(snapMsg?.sound).toBeNull();
+      // Wave 3A: zero whispered gm-snapshot ChatMessages; snapshot lives in client store + card stamps session provenance
+      expect(storedMessages.filter((m) => m.flags?.["pf1-next"]?.type === "gm-snapshot")).toHaveLength(0);
+      expect(typeof attackMsg.flags?.["pf1-next"]?.authoringGmSessionId).toBe("string");
+      expect(gmClientSnapStore[attackMsg.id]).toBeDefined();
       foeActor.system.attributes.ac.normal.total = 40;
       clearGmSnapshotCache();
       const cardDom = { outerHTML: '<article class="pf1-next-card">orig</article>' };

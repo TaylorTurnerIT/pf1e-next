@@ -32,6 +32,12 @@ import {
 } from "../combat-next/target-defense-adapter";
 import type { DamagePart, SaveResolutionContext } from "../engine/resistance-dr";
 import type { SaveKey } from "../engine/types";
+import {
+  getLocalGmSessionId,
+  isActiveGmRuntime,
+  withExclusiveGmWriter,
+  type GmWriterRuntimeLike,
+} from "./gm-writer";
 import { NPC_COMPACT_TEMPLATE } from "./sheets/npc-compact-sheet";
 import { CHARACTER_SHEET_TEMPLATE } from "./sheets/character-sheet";
 import { STRIKES_NEXT_TEMPLATE } from "./sheets/strikes-part";
@@ -132,6 +138,7 @@ export interface FoundryRuntimeAdapter {
   readonly fromUuid?: (uuid: string) => Promise<unknown>;
   readonly fromUuidSync?: (uuid: string) => unknown;
   readonly game?: {
+    world?: { id?: string };
     system?: { id?: string };
     user?: {
       id?: string;
@@ -142,13 +149,14 @@ export interface FoundryRuntimeAdapter {
       targets?: Iterable<{ id?: string; uuid?: string; actor?: unknown; document?: { uuid?: string } }>;
     };
     users?: {
-      activeGM?: { isSelf?: boolean } | null;
+      activeGM?: { id?: string; isSelf?: boolean } | null;
       get?: (id: string) => unknown;
       filter?: (fn: (u: { id?: string; isGM?: boolean }) => boolean) => Array<{ id?: string }>;
+      [Symbol.iterator]?: () => Iterator<{ id?: string; isGM?: boolean; active?: boolean }>;
     };
     socket?: {
       on?: (channel: string, handler: (payload: unknown, senderId?: string) => unknown) => void;
-      emit?: (channel: string, payload: unknown) => void;
+      emit?: (channel: string, payload: unknown, options?: Record<string, unknown>, ack?: (...args: unknown[]) => void) => void;
     };
     messages?: Iterable<{ id?: string; flags?: Record<string, Record<string, unknown> | undefined> }> & {
       get?: (id: string) => unknown;
@@ -158,9 +166,21 @@ export interface FoundryRuntimeAdapter {
       get?: (scope: string, key: string) => unknown;
       set?: (scope: string, key: string, value: unknown) => Promise<unknown>;
       settings?: { has?: (fullKey: string) => boolean };
+      storage?: {
+        get?: (scope: string) => unknown;
+      };
     };
     actors?: { get?: (id: string) => unknown };
+    scenes?: {
+      get?: (id: string) => unknown;
+      active?: unknown;
+    };
   };
+  readonly navigator?: GmWriterRuntimeLike["navigator"];
+  readonly localStorage?: GmWriterRuntimeLike["localStorage"];
+  readonly BroadcastChannel?: GmWriterRuntimeLike["BroadcastChannel"];
+  readonly requireExplicitActiveGM?: boolean;
+  readonly requireWebLocks?: boolean;
   readonly ui?: {
     notifications?: {
       info?: (msg: string) => unknown;
@@ -895,13 +915,20 @@ interface CachedGmCardSnapshot {
   readonly source?: "live-gm" | "create-hook" | "render-replay";
 }
 
+export const MAX_PRIVATE_GM_SNAPSHOTS = 200;
+export const MAX_PRIVATE_GM_STORE_BYTES = 2 * 1024 * 1024;
+
+export interface HiddenOpReceiptRecord {
+  readonly state: "pending" | "committed";
+  readonly cardTimestamp: number;
+  readonly startedAt: number;
+}
+
 const GM_SNAPSHOT_CACHE = new Map<string, CachedGmCardSnapshot>();
 const GM_SPELL_SNAPSHOT_CACHE = new Map<string, SpellCastResolution>();
 const GM_PRIVATE_APPLIED_BUTTONS = new Map<string, Record<string, boolean>>();
-const GM_SNAPSHOT_COMPANION_IDS = new Map<string, string>();
 const GM_SNAPSHOT_PERSIST_INFLIGHT = new Map<string, Promise<void>>();
 const DELETED_PARENT_IDS = new Set<string>();
-let gmSnapshotIndexSignature = "";
 
 function markParentDeleted(parentMessageId: string): void {
   DELETED_PARENT_IDS.add(parentMessageId);
@@ -913,6 +940,54 @@ function markParentDeleted(parentMessageId: string): void {
 
 export function isParentMessageDeleted(parentMessageId: string): boolean {
   return DELETED_PARENT_IDS.has(parentMessageId);
+}
+
+/**
+ * Returns the world-scoped key (`${worldId}:${messageId}`) when `game.world?.id` is present,
+ * falling back to plain `messageId` in unit fixtures without a world ID (Master Spec v2.5 L7.1).
+ */
+export function buildPrivateSnapshotKey(
+  messageId: string,
+  runtime?: FoundryRuntimeAdapter,
+): string {
+  const worldId = runtime?.game?.world?.id;
+  if (typeof worldId === "string" && worldId.trim().length > 0) {
+    return `${worldId.trim()}:${messageId}`;
+  }
+  return messageId;
+}
+
+function extractSnapshotWorldPrefix(storageKey: string): string {
+  const idx = storageKey.lastIndexOf(":");
+  return idx > 0 ? storageKey.slice(0, idx) : "";
+}
+
+function measureSerializedBytes(value: unknown): number {
+  const json = JSON.stringify(value);
+  if (typeof TextEncoder === "function") {
+    return new TextEncoder().encode(json).length;
+  }
+  return json.length * 2;
+}
+
+function hasPendingHiddenReceipt(rec: Record<string, unknown> | undefined): boolean {
+  if (!rec || typeof rec !== "object") return false;
+  const receipts = rec.hiddenReceipts;
+  if (!receipts || typeof receipts !== "object") return false;
+  return Object.values(receipts as Record<string, { state?: unknown }>).some((r) => r?.state === "pending");
+}
+
+/**
+ * Returns false only when the world setting `pf1.allowAutoHiddenTargetMutation` is explicitly set to false.
+ */
+export function isAutoHiddenTargetMutationAllowed(runtime?: FoundryRuntimeAdapter): boolean {
+  try {
+    const val = runtime?.game?.settings?.get?.("pf1", "allowAutoHiddenTargetMutation");
+    if (val === false) return false;
+  } catch {
+    // Default to allowed when setting is unregistered in unit fixtures
+  }
+  return true;
 }
 
 export interface SpellReplayPayload {
@@ -964,10 +1039,8 @@ export function clearGmSnapshotCache(): void {
   GM_SNAPSHOT_CACHE.clear();
   GM_SPELL_SNAPSHOT_CACHE.clear();
   GM_PRIVATE_APPLIED_BUTTONS.clear();
-  GM_SNAPSHOT_COMPANION_IDS.clear();
   GM_SNAPSHOT_PERSIST_INFLIGHT.clear();
   DELETED_PARENT_IDS.clear();
-  gmSnapshotIndexSignature = "";
 }
 
 export type MessageLikeRecord = {
@@ -976,6 +1049,7 @@ export type MessageLikeRecord = {
   user?: string | null;
   flags?: Record<string, Record<string, unknown> | undefined>;
   update?: (data: Record<string, unknown>) => Promise<unknown>;
+  setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
   delete?: () => Promise<unknown>;
 };
 
@@ -995,15 +1069,6 @@ export function readMessageRecords(runtime: FoundryRuntimeAdapter): readonly Mes
   return [];
 }
 
-function computeMessageListSignature(list: readonly MessageLikeRecord[]): string {
-  const len = list.length;
-  if (len === 0) return "0";
-  const firstId = list[0]?.id ?? "";
-  const midId = list[Math.floor(len / 2)]?.id ?? "";
-  const lastId = list[len - 1]?.id ?? "";
-  return `${len}:${firstId}:${midId}:${lastId}`;
-}
-
 function getSnapshotPriority(meta: { readonly authoritative?: boolean; readonly source?: string } | null | undefined): number {
   if (!meta) return 0;
   let score = meta.authoritative === true ? 100 : 0;
@@ -1013,86 +1078,17 @@ function getSnapshotPriority(meta: { readonly authoritative?: boolean; readonly 
   return score;
 }
 
-function syncGmSnapshotIndex(runtime: FoundryRuntimeAdapter): void {
-  const list = readMessageRecords(runtime);
-  const sig = computeMessageListSignature(list);
-  if (sig === gmSnapshotIndexSignature) return;
-  gmSnapshotIndexSignature = sig;
-  const seenCompanions = new Map<string, { readonly entry: MessageLikeRecord; readonly priority: number }>();
-  const isActiveGm = Boolean(runtime.game?.user?.isGM) && runtime.game?.users?.activeGM?.isSelf !== false;
-  for (let i = 0; i < list.length; i += 1) {
-    const entry = list[i];
-    const f = entry?.flags?.["pf1-next"];
-    if (
-      f
-      && f.type === "gm-snapshot"
-      && typeof f.parentMessageId === "string"
-      && f.parentMessageId.length > 0
-      && !DELETED_PARENT_IDS.has(f.parentMessageId)
-      && f.resolution
-      && typeof f.resolution === "object"
-    ) {
-      const entryIsAuth = f.authoritative === true;
-      const entrySource: CachedGmCardSnapshot["source"] =
-        f.source === "live-gm" || f.source === "create-hook" || f.source === "render-replay"
-          ? f.source
-          : undefined;
-      const entryPriority = getSnapshotPriority({ authoritative: entryIsAuth, source: entrySource });
-      const prior = seenCompanions.get(f.parentMessageId);
-      if (prior) {
-        if (entryPriority > prior.priority) {
-          // Prefer higher-priority companion (`live-gm` > `create-hook` > `render-replay`, authoritative > non-authoritative)
-          if (isActiveGm && typeof prior.entry?.delete === "function") {
-            void prior.entry.delete().catch(() => undefined);
-          }
-        } else {
-          // Clean up any lower-priority or equal duplicate companion snapshot for the same parent attack card
-          if (isActiveGm && typeof entry?.delete === "function") {
-            void entry.delete().catch(() => undefined);
-          }
-          continue;
-        }
-      }
-      const existingCached = GM_SNAPSHOT_CACHE.get(f.parentMessageId);
-      const existingPriority = getSnapshotPriority(existingCached);
-      if (entryPriority >= existingPriority) {
-        GM_SNAPSHOT_CACHE.set(f.parentMessageId, {
-          resolution: f.resolution as FullAttackResolutionResult,
-          tacticalTags: Array.isArray(f.tacticalTags) ? [...(f.tacticalTags as string[])] : [],
-          ...(f.tacticalBanner && typeof f.tacticalBanner === "object"
-            ? {
-                tacticalBanner: f.tacticalBanner as TacticalBannerPayload,
-              }
-            : {}),
-          ...(typeof f.authoritative === "boolean" ? { authoritative: f.authoritative } : {}),
-          ...(entrySource ? { source: entrySource } : {}),
-        });
-      }
-      if (typeof entry?.id === "string" && entry.id.length > 0) {
-        GM_SNAPSHOT_COMPANION_IDS.set(f.parentMessageId, entry.id);
-        seenCompanions.set(f.parentMessageId, { entry, priority: entryPriority });
-      }
-    }
-  }
-  for (const parentId of Array.from(GM_SNAPSHOT_COMPANION_IDS.keys())) {
-    if (!seenCompanions.has(parentId)) {
-      GM_SNAPSHOT_COMPANION_IDS.delete(parentId);
-    }
-  }
-}
-
-const MAX_PRIVATE_GM_SNAPSHOTS = 200;
 let gmSnapshotStoreQueue: Promise<void> = Promise.resolve();
 
-function hasPrivateUserSnapshotStore(runtime: FoundryRuntimeAdapter): boolean {
+export function hasPrivateClientSnapshotStore(runtime: FoundryRuntimeAdapter): boolean {
   if (!runtime.game?.user?.isGM) return false;
   const settings = runtime.game.settings;
   if (!settings || typeof settings.get !== "function" || typeof settings.set !== "function") return false;
   return Boolean(settings.settings?.has?.("pf1.gmAttackSnapshots"));
 }
 
-function readPrivateUserSnapshotMap(runtime: FoundryRuntimeAdapter): Record<string, Record<string, unknown>> {
-  if (!hasPrivateUserSnapshotStore(runtime)) return {};
+function readPrivateClientSnapshotMap(runtime: FoundryRuntimeAdapter): Record<string, Record<string, unknown>> {
+  if (!hasPrivateClientSnapshotStore(runtime)) return {};
   try {
     const raw = runtime.game?.settings?.get?.("pf1", "gmAttackSnapshots");
     if (raw && typeof raw === "object" && !Array.isArray(raw)) {
@@ -1122,28 +1118,69 @@ function hydrateSnapshotFromPrivateRecord(rec: Record<string, unknown> | undefin
   };
 }
 
+/**
+ * Serialized cross-world read-modify-write on GM's `scope: "client"` (`window.localStorage`)
+ * snapshot store (`pf1.gmAttackSnapshots`), enforcing:
+ * - Max `MAX_PRIVATE_GM_SNAPSHOTS` (200) entries per world.
+ * - Max `MAX_PRIVATE_GM_STORE_BYTES` (2 MiB) total serialized size across all worlds.
+ * - Committed-only pruning (NEVER auto-evicting entries with `"pending"` hidden receipts).
+ * - Fail-closed rejection if pending entries or a storage error prevent a durable write.
+ */
 function enqueuePrivateSnapshotMutation(
   runtime: FoundryRuntimeAdapter,
   mutator: (current: Record<string, Record<string, unknown>>) => Record<string, Record<string, unknown>> | null,
+  protectedKey?: string,
 ): Promise<void> {
   const run = gmSnapshotStoreQueue.then(async () => {
-    if (!hasPrivateUserSnapshotStore(runtime)) return;
-    const current = { ...readPrivateUserSnapshotMap(runtime) };
+    if (!hasPrivateClientSnapshotStore(runtime)) return;
+    const current = { ...readPrivateClientSnapshotMap(runtime) };
     const next = mutator(current);
     if (!next) return;
-    const keys = Object.keys(next);
-    if (keys.length > MAX_PRIVATE_GM_SNAPSHOTS) {
-      keys.sort((a, b) => Number(next[a]?.savedAt ?? 0) - Number(next[b]?.savedAt ?? 0));
-      const dropCount = keys.length - MAX_PRIVATE_GM_SNAPSHOTS;
-      for (let i = 0; i < dropCount; i += 1) {
-        delete next[keys[i]!];
+
+    // 1. Enforce per-world entry quota (200/world), pruning oldest committed entries only
+    const byWorld = new Map<string, string[]>();
+    for (const key of Object.keys(next)) {
+      const worldPrefix = extractSnapshotWorldPrefix(key);
+      const list = byWorld.get(worldPrefix);
+      if (list) list.push(key);
+      else byWorld.set(worldPrefix, [key]);
+    }
+    for (const [, worldKeys] of byWorld) {
+      if (worldKeys.length <= MAX_PRIVATE_GM_SNAPSHOTS) continue;
+      const evictable = worldKeys
+        .filter((k) => k !== protectedKey && !hasPendingHiddenReceipt(next[k]))
+        .sort((a, b) => Number(next[a]?.savedAt ?? 0) - Number(next[b]?.savedAt ?? 0));
+      let excess = worldKeys.length - MAX_PRIVATE_GM_SNAPSHOTS;
+      for (const key of evictable) {
+        if (excess <= 0) break;
+        delete next[key];
+        excess -= 1;
+      }
+      if (excess > 0) {
+        throw new Error(
+          "Private GM snapshot store quota exceeded by unprunable pending hidden receipts; reconcile pending operations before continuing.",
+        );
       }
     }
-    try {
-      await runtime.game?.settings?.set?.("pf1", "gmAttackSnapshots", next);
-    } catch {
-      // Non-fatal: in-memory cache still stabilizes the GM session.
+
+    // 2. Enforce 2 MiB cross-world serialized byte cap, pruning oldest committed entries across all worlds
+    if (measureSerializedBytes(next) > MAX_PRIVATE_GM_STORE_BYTES) {
+      const evictableAll = Object.keys(next)
+        .filter((k) => k !== protectedKey && !hasPendingHiddenReceipt(next[k]))
+        .sort((a, b) => Number(next[a]?.savedAt ?? 0) - Number(next[b]?.savedAt ?? 0));
+      for (const key of evictableAll) {
+        if (measureSerializedBytes(next) <= MAX_PRIVATE_GM_STORE_BYTES) break;
+        delete next[key];
+      }
+      if (measureSerializedBytes(next) > MAX_PRIVATE_GM_STORE_BYTES) {
+        throw new Error(
+          "Private GM snapshot store exceeded 2 MiB limit with unprunable pending hidden receipts; reconcile pending operations before continuing.",
+        );
+      }
     }
+
+    // 3. Durable write — propagate storage/quota errors so callers fail closed!
+    await runtime.game?.settings?.set?.("pf1", "gmAttackSnapshots", next);
   });
   gmSnapshotStoreQueue = run.catch(() => undefined);
   return run;
@@ -1154,20 +1191,73 @@ export function findPersistedGmSnapshot(
   runtime: FoundryRuntimeAdapter,
 ): CachedGmCardSnapshot | null {
   if (!parentMessageId) return null;
-  const cached = GM_SNAPSHOT_CACHE.get(parentMessageId);
+  const key = buildPrivateSnapshotKey(parentMessageId, runtime);
+  const cached = GM_SNAPSHOT_CACHE.get(key) ?? (key !== parentMessageId ? GM_SNAPSHOT_CACHE.get(parentMessageId) : undefined);
   if (cached) return cached;
 
-  if (hasPrivateUserSnapshotStore(runtime)) {
-    const privateMap = readPrivateUserSnapshotMap(runtime);
-    const hydrated = hydrateSnapshotFromPrivateRecord(privateMap[parentMessageId]);
+  if (hasPrivateClientSnapshotStore(runtime)) {
+    const privateMap = readPrivateClientSnapshotMap(runtime);
+    const hydrated = hydrateSnapshotFromPrivateRecord(privateMap[key]);
     if (hydrated) {
-      GM_SNAPSHOT_CACHE.set(parentMessageId, hydrated);
+      GM_SNAPSHOT_CACHE.set(key, hydrated);
       return hydrated;
     }
   }
+  return null;
+}
 
-  syncGmSnapshotIndex(runtime);
-  return GM_SNAPSHOT_CACHE.get(parentMessageId) ?? null;
+/**
+ * Persist an attack snapshot into GM's private `scope: "client"` store (`window.localStorage`),
+ * rejecting on quota or storage write failure so callers can fail closed.
+ * Zero whispered `gm-snapshot` ChatMessages are ever created (retired in Wave 3A).
+ */
+export async function persistPrivateGmSnapshot(
+  parentMessageId: string,
+  snapshot: CachedGmCardSnapshot,
+  runtime: FoundryRuntimeAdapter,
+): Promise<void> {
+  if (!parentMessageId || DELETED_PARENT_IDS.has(parentMessageId) || !runtime.game?.user?.isGM) return;
+  if (!hasPrivateClientSnapshotStore(runtime)) return;
+
+  const key = buildPrivateSnapshotKey(parentMessageId, runtime);
+  const incomingPriority = getSnapshotPriority(snapshot);
+  const work = enqueuePrivateSnapshotMutation(
+    runtime,
+    (current) => {
+      if (DELETED_PARENT_IDS.has(parentMessageId)) return null;
+      const latestSnap = GM_SNAPSHOT_CACHE.get(key) ?? GM_SNAPSHOT_CACHE.get(parentMessageId) ?? snapshot;
+      const existing = current[key];
+      if (existing) {
+        const existingPriority = getSnapshotPriority({
+          authoritative: Boolean(existing.authoritative),
+          source: typeof existing.source === "string" ? existing.source : undefined,
+        });
+        if (Math.max(incomingPriority, getSnapshotPriority(latestSnap)) < existingPriority) {
+          return null;
+        }
+      }
+      current[key] = {
+        ...(existing?.appliedButtons && typeof existing.appliedButtons === "object"
+          ? { appliedButtons: existing.appliedButtons }
+          : {}),
+        ...(existing?.hiddenReceipts && typeof existing.hiddenReceipts === "object"
+          ? { hiddenReceipts: existing.hiddenReceipts }
+          : {}),
+        authoritative: Boolean(latestSnap.authoritative),
+        ...(latestSnap.source ? { source: latestSnap.source } : {}),
+        resolution: latestSnap.resolution,
+        tacticalTags: [...latestSnap.tacticalTags],
+        ...(latestSnap.tacticalBanner ? { tacticalBanner: latestSnap.tacticalBanner } : {}),
+        savedAt: Date.now(),
+      };
+      return current;
+    },
+    key,
+  ).finally(() => {
+    GM_SNAPSHOT_PERSIST_INFLIGHT.delete(key);
+  });
+  GM_SNAPSHOT_PERSIST_INFLIGHT.set(key, work);
+  await work;
 }
 
 /**
@@ -1183,6 +1273,7 @@ export function cacheGmAttackSnapshot(
   tacticalBanner?: TacticalBannerPayload | null,
 ): void {
   if (!parentMessageId || DELETED_PARENT_IDS.has(parentMessageId)) return;
+  const key = buildPrivateSnapshotKey(parentMessageId, runtime);
   const snap: CachedGmCardSnapshot = {
     resolution,
     tacticalTags: [...tacticalTags],
@@ -1190,16 +1281,19 @@ export function cacheGmAttackSnapshot(
     authoritative: true,
     source: "live-gm",
   };
-  GM_SNAPSHOT_CACHE.set(parentMessageId, snap);
+  GM_SNAPSHOT_CACHE.set(key, snap);
   if (runtime) {
-    void persistGmCompanionSnapshot(parentMessageId, snap, runtime);
+    void persistPrivateGmSnapshot(parentMessageId, snap, runtime).catch((err) => {
+      const notify = runtime.ui?.notifications;
+      const msg = err instanceof Error ? err.message : "storage write failed";
+      notify?.warn?.(`Could not persist private GM snapshot: ${msg}`);
+    });
   }
 }
 
 /**
- * Discard any cached or persisted GM companion snapshot for a rolled-back chat message
- * (for example, when post-chat ammunition debit fails and the attack card is deleted).
- * Awaits any in-flight companion creation so delayed companions are never orphaned.
+ * Discard any cached or persisted private GM snapshot for a rolled-back or deleted chat message.
+ * Awaits any in-flight private store write before cleanup so delayed writes cannot survive deletion.
  */
 export async function discardGmAttackSnapshot(
   parentMessageId: string | null,
@@ -1207,7 +1301,8 @@ export async function discardGmAttackSnapshot(
 ): Promise<void> {
   if (!parentMessageId) return;
   markParentDeleted(parentMessageId);
-  const inflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
+  const key = buildPrivateSnapshotKey(parentMessageId, runtime);
+  const inflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(key) ?? GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
   if (inflight) {
     try {
       await inflight;
@@ -1215,34 +1310,101 @@ export async function discardGmAttackSnapshot(
       // Ignore inflight error before cleanup
     }
   }
-  const companionId = GM_SNAPSHOT_COMPANION_IDS.get(parentMessageId);
+  GM_SNAPSHOT_CACHE.delete(key);
   GM_SNAPSHOT_CACHE.delete(parentMessageId);
+  GM_SPELL_SNAPSHOT_CACHE.delete(key);
   GM_SPELL_SNAPSHOT_CACHE.delete(parentMessageId);
-  GM_SNAPSHOT_COMPANION_IDS.delete(parentMessageId);
-  gmSnapshotIndexSignature = "";
+  GM_PRIVATE_APPLIED_BUTTONS.delete(key);
+  GM_PRIVATE_APPLIED_BUTTONS.delete(parentMessageId);
   if (!runtime || !runtime.game?.user?.isGM) return;
-  if (hasPrivateUserSnapshotStore(runtime)) {
-    await enqueuePrivateSnapshotMutation(runtime, (current) => {
-      if (!(parentMessageId in current)) return null;
-      delete current[parentMessageId];
-      return current;
-    });
+  if (hasPrivateClientSnapshotStore(runtime)) {
+    try {
+      await enqueuePrivateSnapshotMutation(runtime, (current) => {
+        const hadKey = key in current;
+        const hadPlain = key !== parentMessageId && parentMessageId in current;
+        if (!hadKey && !hadPlain) return null;
+        delete current[key];
+        if (hadPlain) delete current[parentMessageId];
+        return current;
+      });
+    } catch {
+      // Best-effort cleanup on deletion
+    }
   }
-  const activeGM = runtime.game.users?.activeGM;
-  if (activeGM && activeGM.isSelf === false) return;
-  const list = readMessageRecords(runtime);
-  for (const entry of list) {
-    const isMatchingCompanion =
-      (companionId && entry.id === companionId)
-      || (entry.flags?.["pf1-next"]?.type === "gm-snapshot" && entry.flags["pf1-next"]?.parentMessageId === parentMessageId);
-    if (isMatchingCompanion && typeof entry.delete === "function") {
+}
+
+/**
+ * Idempotent Wave 3A GM migration (Master Spec v2.5 L7.1):
+ * 1. Deletes any pre-existing legacy whispered `type === "gm-snapshot"` ChatMessages.
+ * 2. Deletes any pre-existing legacy world/user DB `Setting` documents for `pf1.gmAttackSnapshots`.
+ * Running repeatedly produces `{ deletedCompanionMessages: 0, clearedWorldSettings: 0 }`.
+ */
+export async function migrateLegacyGmSnapshots(
+  runtime: FoundryRuntimeAdapter,
+): Promise<{ readonly deletedCompanionMessages: number; readonly clearedWorldSettings: number }> {
+  if (!isActiveGmRuntime(runtime)) {
+    return Object.freeze({ deletedCompanionMessages: 0, clearedWorldSettings: 0 });
+  }
+
+  let deletedCompanionMessages = 0;
+  const messages = readMessageRecords(runtime);
+  for (const entry of messages) {
+    if (entry?.flags?.["pf1-next"]?.type === "gm-snapshot" && typeof entry.delete === "function") {
       try {
         await entry.delete();
+        deletedCompanionMessages += 1;
       } catch {
-        // Best-effort cleanup
+        // Continue best-effort migration
       }
     }
   }
+
+  let clearedWorldSettings = 0;
+  const storage = runtime.game?.settings?.storage;
+  const collectSettingsFromBucket = (bucket: unknown): Array<{ id?: string; key?: string; delete?: () => Promise<unknown> }> => {
+    if (!bucket || typeof bucket !== "object") return [];
+    if (Array.isArray(bucket)) return bucket as Array<{ id?: string; key?: string; delete?: () => Promise<unknown> }>;
+    const rec = bucket as { contents?: unknown[]; values?: () => Iterable<unknown> };
+    if (Array.isArray(rec.contents)) {
+      return rec.contents as Array<{ id?: string; key?: string; delete?: () => Promise<unknown> }>;
+    }
+    if (typeof rec.values === "function") {
+      return Array.from(rec.values()) as Array<{ id?: string; key?: string; delete?: () => Promise<unknown> }>;
+    }
+    return [];
+  };
+
+  for (const scopeName of ["world", "user"] as const) {
+    const bucket = storage?.get?.(scopeName);
+    if (!bucket) continue;
+    const docs = collectSettingsFromBucket(bucket);
+    for (const doc of docs) {
+      if (doc?.key !== "pf1.gmAttackSnapshots") continue;
+      if (typeof doc.delete === "function") {
+        try {
+          await doc.delete();
+          clearedWorldSettings += 1;
+        } catch {
+          // Continue best-effort migration
+        }
+      } else if (typeof (bucket as { delete?: (k: string) => boolean }).delete === "function") {
+        const deleted = (bucket as { delete: (k: string) => boolean }).delete(doc.id ?? doc.key);
+        if (deleted) clearedWorldSettings += 1;
+      }
+    }
+    // Also support plain Map<settingKey, value> test mocks on world storage
+    if (
+      docs.length === 0
+      && typeof (bucket as { has?: (k: string) => boolean; delete?: (k: string) => boolean }).has === "function"
+      && (bucket as { has: (k: string) => boolean }).has("pf1.gmAttackSnapshots")
+    ) {
+      if ((bucket as { delete?: (k: string) => boolean }).delete?.("pf1.gmAttackSnapshots")) {
+        clearedWorldSettings += 1;
+      }
+    }
+  }
+
+  return Object.freeze({ deletedCompanionMessages, clearedWorldSettings });
 }
 
 function restoreBannerWithTargetName(
@@ -1348,234 +1510,106 @@ function resolveReplaySnapshotFromMessage(
   };
 }
 
+async function stampAuthoringGmSessionIdOnMessage(
+  msg: MessageLikeRecord | null,
+  sessionId: string,
+): Promise<void> {
+  if (!msg) return;
+  const pf1Flags = msg.flags?.["pf1-next"];
+  if (pf1Flags?.authoringGmSessionId === sessionId) return;
+  if (typeof msg.update === "function") {
+    try {
+      await msg.update({ "flags.pf1-next.authoringGmSessionId": sessionId });
+    } catch {
+      // Non-fatal in mock fixtures
+    }
+  } else if (typeof msg.setFlag === "function") {
+    try {
+      await msg.setFlag("pf1-next", "authoringGmSessionId", sessionId);
+    } catch {
+      // Non-fatal in mock fixtures
+    }
+  }
+  if (pf1Flags && typeof pf1Flags === "object" && !pf1Flags.authoringGmSessionId) {
+    pf1Flags.authoringGmSessionId = sessionId;
+  }
+}
+
 /**
  * Capture and persist an authoritative attack-time GM snapshot immediately when a player
- * client creates a `strike-attack` ChatMessage under `gmPrivacyMode`, so later target
- * AC/DR/condition changes before the GM opens chat can never alter history.
+ * client creates a `strike-attack` ChatMessage, stamping `authoringGmSessionId` unconditionally
+ * (zero-bit-leak provenance) and storing secret target defenses in GM's `scope: "client"` store.
  */
 export async function captureGmAttackSnapshotOnCreate(
   message: unknown,
   runtime: FoundryRuntimeAdapter,
 ): Promise<boolean> {
-  if (!runtime.game?.user?.isGM) return false;
-  const activeGM = runtime.game.users?.activeGM;
-  if (activeGM && activeGM.isSelf === false) return false;
+  if (!isActiveGmRuntime(runtime)) return false;
 
-  const msg = message as {
-    id?: string;
-    author?: { id?: string } | string | null;
-    user?: string | null;
-    flags?: Record<string, Record<string, unknown> | undefined>;
-  } | null;
+  const msg = message as MessageLikeRecord | null;
   const messageId = typeof msg?.id === "string" && msg.id.length > 0 ? msg.id : null;
   const pf1Flags = msg?.flags?.["pf1-next"];
-  if (!messageId || DELETED_PARENT_IDS.has(messageId) || !pf1Flags || pf1Flags.type !== "strike-attack" || !pf1Flags.gmPrivacyMode) {
-    return false;
-  }
-  if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
+  if (!messageId || DELETED_PARENT_IDS.has(messageId) || !pf1Flags || pf1Flags.type !== "strike-attack") {
     return false;
   }
   // Live GM-authored rolls capture their exact in-execution snapshot via `cacheGmAttackSnapshot` immediately
   // after `ChatMessage.create` resolves; skip redundant hook replay so the two paths never race!
   const authorId = typeof msg?.author === "string" ? msg.author : (msg?.author?.id ?? msg?.user ?? null);
-  if (authorId && runtime.game.user.id && authorId === runtime.game.user.id) {
+  if (authorId && runtime.game?.user?.id && authorId === runtime.game.user.id) {
     return false;
   }
 
-  const existing = findPersistedGmSnapshot(messageId, runtime);
-  if (existing?.authoritative === true) {
-    if (!GM_SNAPSHOT_COMPANION_IDS.has(messageId) && !GM_SNAPSHOT_PERSIST_INFLIGHT.has(messageId)) {
-      await persistGmCompanionSnapshot(messageId, existing, runtime);
-    }
-    return true;
-  }
+  const exec = await withExclusiveGmWriter(runtime, async () => {
+    const key = buildPrivateSnapshotKey(messageId, runtime);
+    const sessionId = getLocalGmSessionId(runtime);
 
-  const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, true, "create-hook");
-  if (outcome.status !== "resolved" || DELETED_PARENT_IDS.has(messageId)) {
-    return false;
-  }
-  GM_SNAPSHOT_CACHE.set(messageId, outcome.snapshot);
-  await persistGmCompanionSnapshot(messageId, outcome.snapshot, runtime);
-  return true;
-}
-
-async function persistGmCompanionSnapshot(
-  parentMessageId: string,
-  snapshot: CachedGmCardSnapshot,
-  runtime: FoundryRuntimeAdapter,
-): Promise<void> {
-  if (!parentMessageId || DELETED_PARENT_IDS.has(parentMessageId) || !runtime.game?.user?.isGM) return;
-
-  // Prefer Foundry v14 private `scope: "user"` server storage when registered so ZERO
-  // GM snapshot documents or secret NPC flags ever replicate over the wire to players.
-  if (hasPrivateUserSnapshotStore(runtime)) {
-    const incomingPriority = getSnapshotPriority(snapshot);
-    const work = enqueuePrivateSnapshotMutation(runtime, (current) => {
-      if (DELETED_PARENT_IDS.has(parentMessageId)) return null;
-      const latestSnap = GM_SNAPSHOT_CACHE.get(parentMessageId) ?? snapshot;
-      const existing = current[parentMessageId];
-      if (existing) {
-        const existingPriority = getSnapshotPriority({
-          authoritative: Boolean(existing.authoritative),
-          source: typeof existing.source === "string" ? existing.source : undefined,
-        });
-        if (Math.max(incomingPriority, getSnapshotPriority(latestSnap)) < existingPriority) {
-          return null;
-        }
-      }
-      current[parentMessageId] = {
-        authoritative: Boolean(latestSnap.authoritative),
-        ...(latestSnap.source ? { source: latestSnap.source } : {}),
-        resolution: latestSnap.resolution,
-        tacticalTags: [...latestSnap.tacticalTags],
-        ...(latestSnap.tacticalBanner ? { tacticalBanner: latestSnap.tacticalBanner } : {}),
-        savedAt: Date.now(),
+    // Non-private card with public resolution: cache locally and stamp session provenance unconditionally
+    if (pf1Flags.resolution && typeof pf1Flags.resolution === "object") {
+      if (pf1Flags.gmPrivacyMode) return false;
+      const snap: CachedGmCardSnapshot = {
+        resolution: pf1Flags.resolution as FullAttackResolutionResult,
+        tacticalTags: Array.isArray(pf1Flags.tacticalTags) ? [...(pf1Flags.tacticalTags as string[])] : [],
+        ...(pf1Flags.tacticalBanner && typeof pf1Flags.tacticalBanner === "object"
+          ? { tacticalBanner: pf1Flags.tacticalBanner as TacticalBannerPayload }
+          : {}),
+        authoritative: true,
+        source: "create-hook",
       };
-      return current;
-    }).finally(() => {
-      GM_SNAPSHOT_PERSIST_INFLIGHT.delete(parentMessageId);
-    });
-    GM_SNAPSHOT_PERSIST_INFLIGHT.set(parentMessageId, work);
-    await work;
-    return;
-  }
-
-  const activeGM = runtime.game.users?.activeGM;
-  if (activeGM && activeGM.isSelf === false) return;
-
-  const isAuthoritative = Boolean(snapshot.authoritative);
-  const isLiveGm = snapshot.source === "live-gm";
-  const existingInflight = GM_SNAPSHOT_PERSIST_INFLIGHT.get(parentMessageId);
-  if (existingInflight) {
-    await existingInflight;
-    if (DELETED_PARENT_IDS.has(parentMessageId)) return;
-    if (!isAuthoritative) {
-      return;
+      GM_SNAPSHOT_CACHE.set(key, snap);
+      await persistPrivateGmSnapshot(messageId, snap, runtime);
+      await stampAuthoringGmSessionIdOnMessage(msg, sessionId);
+      return true;
     }
-  }
-  if (DELETED_PARENT_IDS.has(parentMessageId)) return;
 
-  const ChatMsg = runtime.ChatMessage
-    ?? (globalThis as { ChatMessage?: FoundryRuntimeAdapter["ChatMessage"] }).ChatMessage;
+    if (!pf1Flags.gmPrivacyMode) return false;
 
-  // Avoid duplicate companion snapshots for the same parent message using the O(1) index.
-  // Authoritative or live-GM snapshots update an earlier lower-priority companion in place.
-  syncGmSnapshotIndex(runtime);
-  const existingCompanionId = GM_SNAPSHOT_COMPANION_IDS.get(parentMessageId);
-  if (existingCompanionId) {
-    if (isAuthoritative) {
-      const existingMsg = readMessageRecords(runtime).find((m) => m?.id === existingCompanionId);
-      const existingFlags = existingMsg?.flags?.["pf1-next"];
-      const existingPriority = getSnapshotPriority({
-        authoritative: Boolean(existingFlags?.authoritative),
-        source: typeof existingFlags?.source === "string" ? existingFlags.source : undefined,
-      });
-      const incomingPriority = getSnapshotPriority(snapshot);
-      const shouldSupersede = incomingPriority > existingPriority;
-      if (existingMsg && shouldSupersede && typeof existingMsg.update === "function") {
-        const updateFlags = {
-          type: "gm-snapshot",
-          parentMessageId,
-          authoritative: true,
-          ...(snapshot.source ? { source: snapshot.source } : {}),
-          resolution: snapshot.resolution,
-          tacticalTags: [...snapshot.tacticalTags],
-          ...(snapshot.tacticalBanner ? { tacticalBanner: snapshot.tacticalBanner } : {}),
-        };
-        try {
-          await existingMsg.update({ "flags.pf1-next": updateFlags });
-          GM_SNAPSHOT_CACHE.set(parentMessageId, snapshot);
-          gmSnapshotIndexSignature = "";
-        } catch {
-          // Non-fatal: in-memory cache already holds the authoritative snapshot.
-        }
+    const existing = findPersistedGmSnapshot(messageId, runtime);
+    if (existing?.authoritative === true) {
+      if (!GM_SNAPSHOT_PERSIST_INFLIGHT.has(key)) {
+        await persistPrivateGmSnapshot(messageId, existing, runtime);
       }
+      await stampAuthoringGmSessionIdOnMessage(msg, sessionId);
+      return true;
     }
-    return;
-  }
 
-  if (!ChatMsg || typeof ChatMsg.create !== "function") return;
-
-  let gmIds: string[] = [];
-  if (typeof ChatMsg.getWhisperRecipients === "function") {
-    gmIds = ChatMsg.getWhisperRecipients("GM")
-      .map((u) => (typeof u === "string" ? u : String((u as { id?: string } | null)?.id ?? "")))
-      .filter((id) => id.length > 0);
-  } else if (typeof runtime.game.users?.filter === "function") {
-    gmIds = runtime.game.users.filter((u) => Boolean(u.isGM)).map((u) => String(u.id ?? "")).filter(Boolean);
-  } else if (runtime.game.user.id) {
-    gmIds = [runtime.game.user.id];
-  }
-  if (gmIds.length === 0) return;
-
-  const createMsg = ChatMsg.create.bind(ChatMsg);
-  // Register the in-flight promise BEFORE invoking `createMsg` so even synchronous re-entrant
-  // render hooks inside `ChatMessage.create` see the lock and never create a duplicate companion.
-  let releaseGate!: () => void;
-  const gate = new Promise<void>((resolve) => {
-    releaseGate = resolve;
+    const outcome = resolveReplaySnapshotFromMessage(pf1Flags, runtime, true, "create-hook");
+    if (outcome.status !== "resolved" || DELETED_PARENT_IDS.has(messageId)) {
+      return false;
+    }
+    GM_SNAPSHOT_CACHE.set(key, outcome.snapshot);
+    await persistPrivateGmSnapshot(messageId, outcome.snapshot, runtime);
+    await stampAuthoringGmSessionIdOnMessage(msg, sessionId);
+    return true;
   });
-  const work = (async (): Promise<void> => {
-    await gate;
-    try {
-      if (DELETED_PARENT_IDS.has(parentMessageId)) return;
-      const latestSnap = GM_SNAPSHOT_CACHE.get(parentMessageId) ?? snapshot;
-      const created = await createMsg({
-        content: `<div class="pf1-next-gm-snapshot" hidden></div>`,
-        whisper: gmIds,
-        sound: null,
-        flags: {
-          "pf1-next": {
-            type: "gm-snapshot",
-            parentMessageId,
-            authoritative: Boolean(latestSnap.authoritative),
-            ...(latestSnap.source ? { source: latestSnap.source } : {}),
-            resolution: latestSnap.resolution,
-            tacticalTags: [...latestSnap.tacticalTags],
-            ...(latestSnap.tacticalBanner ? { tacticalBanner: latestSnap.tacticalBanner } : {}),
-          },
-        },
-      }) as { id?: string; delete?: () => Promise<unknown> } | null | undefined;
-      // If the parent attack card was deleted while `createMsg` was in flight (e.g., ammo rollback or
-      // parent message deletion), immediately delete the newly created companion so no orphan whisper survives!
-      if (DELETED_PARENT_IDS.has(parentMessageId)) {
-        const createdRecord = created && typeof created.delete === "function"
-          ? created
-          : (created?.id ? readMessageRecords(runtime).find((m) => m.id === created.id) : null);
-        if (createdRecord && typeof createdRecord.delete === "function") {
-          try {
-            await createdRecord.delete();
-          } catch {
-            // Best-effort cleanup
-          }
-        }
-        GM_SNAPSHOT_CACHE.delete(parentMessageId);
-        GM_SNAPSHOT_COMPANION_IDS.delete(parentMessageId);
-        gmSnapshotIndexSignature = "";
-        return;
-      }
-      if (created && typeof created.id === "string" && created.id.length > 0) {
-        GM_SNAPSHOT_COMPANION_IDS.set(parentMessageId, created.id);
-      }
-      gmSnapshotIndexSignature = "";
-    } catch {
-      // Non-fatal: in-memory cache still stabilizes the GM session.
-    } finally {
-      GM_SNAPSHOT_PERSIST_INFLIGHT.delete(parentMessageId);
-    }
-  })();
 
-  GM_SNAPSHOT_PERSIST_INFLIGHT.set(parentMessageId, work);
-  releaseGate();
-  await work;
+  return exec.executed ? exec.result : false;
 }
 
 /**
  * Re-render a PF1e-Next strike chat card dynamically for GM clients without ever storing
  * secret NPC defense numbers in public ChatMessage flags:
  * - Players keep the already-redacted persisted HTML (zero redundant DOM swap).
- * - GMs hydrate from frozen GM-only snapshots (surviving target AC/condition changes,
- *   token deletion, and page reloads) before falling back to one-time deterministic replay.
+ * - GMs hydrate from frozen GM-only `scope: "client"` snapshots before falling back to deterministic replay.
  */
 export async function hydrateAttackCardForViewer(
   message: unknown,
@@ -1653,11 +1687,13 @@ export async function hydrateAttackCardForViewer(
       if (frozen.tacticalBanner) {
         hydratedBanner = frozen.tacticalBanner;
       }
-      // Ensure an in-memory snapshot from GM-authored rolls is also persisted (in-flight guarded against duplicates!)
       if (messageId) {
-        syncGmSnapshotIndex(runtime);
-        if (!GM_SNAPSHOT_COMPANION_IDS.has(messageId) && !GM_SNAPSHOT_PERSIST_INFLIGHT.has(messageId)) {
-          void persistGmCompanionSnapshot(messageId, frozen, runtime);
+        const key = buildPrivateSnapshotKey(messageId, runtime);
+        if (hasPrivateClientSnapshotStore(runtime) && !GM_SNAPSHOT_PERSIST_INFLIGHT.has(key)) {
+          const stored = readPrivateClientSnapshotMap(runtime)[key];
+          if (!stored) {
+            void persistPrivateGmSnapshot(messageId, frozen, runtime).catch(() => undefined);
+          }
         }
       }
     } else if (pf1Flags.gmReplay && typeof pf1Flags.gmReplay === "object") {
@@ -1698,10 +1734,12 @@ export async function hydrateAttackCardForViewer(
         if (outcome.snapshot.tacticalBanner) {
           hydratedBanner = outcome.snapshot.tacticalBanner;
         }
-        // Freeze the GM snapshot in memory & GM-only whispered companion message
+        // Freeze the GM snapshot in memory & GM's `scope: "client"` localStorage store
         if (messageId) {
-          GM_SNAPSHOT_CACHE.set(messageId, { ...outcome.snapshot, tacticalTags: [...hydratedTags] });
-          void persistGmCompanionSnapshot(messageId, { ...outcome.snapshot, tacticalTags: [...hydratedTags] }, runtime);
+          const key = buildPrivateSnapshotKey(messageId, runtime);
+          const viewSnap: CachedGmCardSnapshot = { ...outcome.snapshot, tacticalTags: [...hydratedTags] };
+          GM_SNAPSHOT_CACHE.set(key, viewSnap);
+          void persistPrivateGmSnapshot(messageId, viewSnap, runtime).catch(() => undefined);
         }
       }
     }
@@ -1736,8 +1774,9 @@ export async function hydrateAttackCardForViewer(
 
 /**
  * Freeze an authoritative spell-cast `SpellCastResolution` strictly inside GM's private
- * `scope: "user"` server setting (`pf1.gmAttackSnapshots`) so zero NPC saves, SR, Evasion,
- * Immunity, or hidden tokens ever replicate to player clients.
+ * `scope: "client"` (`window.localStorage`) store (`pf1.gmAttackSnapshots`) keyed by
+ * `${worldId}:${messageId}` so zero NPC saves, SR, Evasion, Immunity, or hidden tokens
+ * ever replicate over the wire.
  */
 export function cacheGmSpellSnapshot(
   parentMessageId: string | null,
@@ -1745,20 +1784,28 @@ export function cacheGmSpellSnapshot(
   runtime?: FoundryRuntimeAdapter,
 ): Promise<void> {
   if (!parentMessageId || DELETED_PARENT_IDS.has(parentMessageId)) return Promise.resolve();
-  GM_SPELL_SNAPSHOT_CACHE.set(parentMessageId, resolution);
-  if (runtime && hasPrivateUserSnapshotStore(runtime)) {
-    return enqueuePrivateSnapshotMutation(runtime, (current) => {
-      if (DELETED_PARENT_IDS.has(parentMessageId)) return null;
-      const prevApplied = current[parentMessageId]?.appliedButtons;
-      current[parentMessageId] = {
-        kind: "spell-cast",
-        authoritative: true,
-        resolution,
-        ...(prevApplied && typeof prevApplied === "object" ? { appliedButtons: prevApplied } : {}),
-        savedAt: Date.now(),
-      };
-      return current;
-    });
+  const key = buildPrivateSnapshotKey(parentMessageId, runtime);
+  GM_SPELL_SNAPSHOT_CACHE.set(key, resolution);
+  if (runtime && hasPrivateClientSnapshotStore(runtime)) {
+    return enqueuePrivateSnapshotMutation(
+      runtime,
+      (current) => {
+        if (DELETED_PARENT_IDS.has(parentMessageId)) return null;
+        const existing = current[key];
+        const prevApplied = existing?.appliedButtons;
+        const prevReceipts = existing?.hiddenReceipts;
+        current[key] = {
+          kind: "spell-cast",
+          authoritative: true,
+          resolution,
+          ...(prevApplied && typeof prevApplied === "object" ? { appliedButtons: prevApplied } : {}),
+          ...(prevReceipts && typeof prevReceipts === "object" ? { hiddenReceipts: prevReceipts } : {}),
+          savedAt: Date.now(),
+        };
+        return current;
+      },
+      key,
+    );
   }
   return Promise.resolve();
 }
@@ -1768,13 +1815,14 @@ export function readPrivateAppliedButtons(
   runtime?: FoundryRuntimeAdapter,
 ): Record<string, boolean> {
   if (!messageId) return {};
-  const mem = GM_PRIVATE_APPLIED_BUTTONS.get(messageId);
+  const key = buildPrivateSnapshotKey(messageId, runtime);
+  const mem = GM_PRIVATE_APPLIED_BUTTONS.get(key) ?? (key !== messageId ? GM_PRIVATE_APPLIED_BUTTONS.get(messageId) : undefined);
   if (mem) return mem;
-  if (runtime && runtime.game?.user?.isGM && hasPrivateUserSnapshotStore(runtime)) {
-    const rec = readPrivateUserSnapshotMap(runtime)[messageId];
+  if (runtime && runtime.game?.user?.isGM && hasPrivateClientSnapshotStore(runtime)) {
+    const rec = readPrivateClientSnapshotMap(runtime)[key];
     if (rec?.appliedButtons && typeof rec.appliedButtons === "object") {
       const map = { ...(rec.appliedButtons as Record<string, boolean>) };
-      GM_PRIVATE_APPLIED_BUTTONS.set(messageId, map);
+      GM_PRIVATE_APPLIED_BUTTONS.set(key, map);
       return map;
     }
   }
@@ -1787,22 +1835,66 @@ export async function recordPrivateAppliedButtons(
   runtime: FoundryRuntimeAdapter,
 ): Promise<void> {
   if (!messageId || Object.keys(keys).length === 0) return;
+  const storageKey = buildPrivateSnapshotKey(messageId, runtime);
   const merged = { ...readPrivateAppliedButtons(messageId, runtime), ...keys };
-  GM_PRIVATE_APPLIED_BUTTONS.set(messageId, merged);
-  if (runtime.game?.user?.isGM && hasPrivateUserSnapshotStore(runtime)) {
-    await enqueuePrivateSnapshotMutation(runtime, (current) => {
-      const prev = current[messageId] ?? {};
-      const prevMap = (prev.appliedButtons && typeof prev.appliedButtons === "object")
-        ? (prev.appliedButtons as Record<string, boolean>)
+  GM_PRIVATE_APPLIED_BUTTONS.set(storageKey, merged);
+  if (runtime.game?.user?.isGM && hasPrivateClientSnapshotStore(runtime)) {
+    await enqueuePrivateSnapshotMutation(
+      runtime,
+      (current) => {
+        const prev = current[storageKey] ?? {};
+        const prevMap = (prev.appliedButtons && typeof prev.appliedButtons === "object")
+          ? (prev.appliedButtons as Record<string, boolean>)
+          : {};
+        current[storageKey] = {
+          ...prev,
+          appliedButtons: { ...prevMap, ...keys },
+          savedAt: Date.now(),
+        };
+        return current;
+      },
+      storageKey,
+    );
+  }
+}
+
+export function readHiddenOpReceipts(
+  messageId: string | null,
+  runtime?: FoundryRuntimeAdapter,
+): Record<string, HiddenOpReceiptRecord> {
+  if (!messageId || !runtime?.game?.user?.isGM || !hasPrivateClientSnapshotStore(runtime)) return {};
+  const key = buildPrivateSnapshotKey(messageId, runtime);
+  const rec = readPrivateClientSnapshotMap(runtime)[key];
+  if (rec?.hiddenReceipts && typeof rec.hiddenReceipts === "object") {
+    return { ...(rec.hiddenReceipts as Record<string, HiddenOpReceiptRecord>) };
+  }
+  return {};
+}
+
+export async function recordHiddenOpReceipt(
+  messageId: string,
+  opId: string,
+  receipt: HiddenOpReceiptRecord,
+  runtime: FoundryRuntimeAdapter,
+): Promise<void> {
+  if (!messageId || !opId || !runtime.game?.user?.isGM || !hasPrivateClientSnapshotStore(runtime)) return;
+  const key = buildPrivateSnapshotKey(messageId, runtime);
+  await enqueuePrivateSnapshotMutation(
+    runtime,
+    (current) => {
+      const prev = current[key] ?? {};
+      const prevReceipts = (prev.hiddenReceipts && typeof prev.hiddenReceipts === "object")
+        ? (prev.hiddenReceipts as Record<string, HiddenOpReceiptRecord>)
         : {};
-      current[messageId] = {
+      current[key] = {
         ...prev,
-        appliedButtons: { ...prevMap, ...keys },
+        hiddenReceipts: { ...prevReceipts, [opId]: receipt },
         savedAt: Date.now(),
       };
       return current;
-    });
-  }
+    },
+    key,
+  );
 }
 
 export function findPersistedGmSpellSnapshot(
@@ -1810,15 +1902,16 @@ export function findPersistedGmSpellSnapshot(
   runtime: FoundryRuntimeAdapter,
 ): SpellCastResolution | null {
   if (!parentMessageId) return null;
-  const cached = GM_SPELL_SNAPSHOT_CACHE.get(parentMessageId);
+  const key = buildPrivateSnapshotKey(parentMessageId, runtime);
+  const cached = GM_SPELL_SNAPSHOT_CACHE.get(key) ?? (key !== parentMessageId ? GM_SPELL_SNAPSHOT_CACHE.get(parentMessageId) : undefined);
   if (cached) return cached;
 
-  if (hasPrivateUserSnapshotStore(runtime)) {
-    const privateMap = readPrivateUserSnapshotMap(runtime);
-    const rec = privateMap[parentMessageId];
+  if (hasPrivateClientSnapshotStore(runtime)) {
+    const privateMap = readPrivateClientSnapshotMap(runtime);
+    const rec = privateMap[key];
     if (rec && rec.kind === "spell-cast" && rec.resolution && typeof rec.resolution === "object") {
       const res = rec.resolution as SpellCastResolution;
-      GM_SPELL_SNAPSHOT_CACHE.set(parentMessageId, res);
+      GM_SPELL_SNAPSHOT_CACHE.set(key, res);
       return res;
     }
   }
@@ -1884,9 +1977,7 @@ export function restoreAppliedChatButtons(
 
 
 /**
- * Handles `deleteChatMessage` snapshot cleanup strictly inside Layer 1 so zero
- * cross-module mutable bindings (`gmSnapshotIndexSignature`, `GM_SNAPSHOT_COMPANION_IDS`)
- * escape this module.
+ * Handles `deleteChatMessage` snapshot cleanup strictly inside Layer 1.
  */
 export function handleDeletedChatMessageSnapshot(
   deletedMsg: unknown,
@@ -1894,21 +1985,13 @@ export function handleDeletedChatMessageSnapshot(
 ): void {
   const del = deletedMsg as { id?: string; flags?: Record<string, Record<string, unknown> | undefined> } | null;
   const delId = typeof del?.id === "string" ? del.id : null;
-  gmSnapshotIndexSignature = "";
   if (!delId) return;
 
   const delFlags = del?.flags?.["pf1-next"];
   if (delFlags?.type === "gm-snapshot") {
-    const parentId = typeof delFlags.parentMessageId === "string" ? delFlags.parentMessageId : null;
-    if (parentId) {
-      GM_SNAPSHOT_COMPANION_IDS.delete(parentId);
-    }
-    for (const [pId, cId] of Array.from(GM_SNAPSHOT_COMPANION_IDS.entries())) {
-      if (cId === delId) GM_SNAPSHOT_COMPANION_IDS.delete(pId);
-    }
     return;
   }
 
-  // Reuse in-flight-aware discard so delayed companion creation cannot survive parent deletion
+  // Reuse in-flight-aware discard so delayed writes cannot survive parent deletion
   void discardGmAttackSnapshot(delId, runtime);
 }
