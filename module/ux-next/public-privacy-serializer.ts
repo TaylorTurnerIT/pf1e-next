@@ -285,6 +285,7 @@ export interface ChatActionPayload {
   readonly cardTimestamp?: number | null;
   readonly isHiddenOrSecret?: boolean;
   readonly rawHitParts?: readonly DamagePart[];
+  readonly pinnedActors?: readonly unknown[];
   readonly _locksHeld?: boolean;
 }
 
@@ -293,6 +294,7 @@ export interface ChatActionOutcome {
   readonly count: number;
   readonly staleTarget?: boolean;
   readonly unauthorizedCount?: number;
+  readonly appliedOpIds?: readonly string[];
   readonly refusedCount?: number;
   readonly mitigatedZeroCount?: number;
   readonly immuneOrSkippedCount?: number;
@@ -642,6 +644,26 @@ export function buildNextAppliedOpsLedger(
   return { ids, prunedBefore };
 }
 
+export function buildRemovedAppliedOpsLedger(
+  existing: AppliedOpsLedger | null | undefined,
+  opIdsToRemove: readonly string[],
+): AppliedOpsLedger | null {
+  if (!existing?.ids || opIdsToRemove.length === 0) return null;
+  const ids: Record<string, number> = { ...existing.ids };
+  let removed = false;
+  for (const opId of opIdsToRemove) {
+    if (opId in ids) {
+      delete ids[opId];
+      removed = true;
+    }
+  }
+  if (!removed) return null;
+  const prunedBefore = typeof existing.prunedBefore === "number" && Number.isFinite(existing.prunedBefore)
+    ? existing.prunedBefore
+    : 0;
+  return { ids, prunedBefore };
+}
+
 /**
  * Recompute finite DR pool absorption and final HP damage against the target actor's
  * CURRENT live `flags["pf1-next"].drPoolRemaining` (called strictly inside `withActorLock`).
@@ -720,7 +742,10 @@ export async function handlePF1NextChatAction(
 ): Promise<ChatActionOutcome> {
   const notify = runtime.ui?.notifications ?? (globalThis as { ui?: FoundryRuntimeAdapter["ui"] }).ui?.notifications;
   const isGM = Boolean(runtime.game?.user?.isGM);
-  const { actors: targets, staleTarget, tokenRefsByActor } = resolveTargetActors(payload.targetId, payload.targetUuid, runtime);
+  const resolved = Array.isArray(payload.pinnedActors) && payload.pinnedActors.length > 0
+    ? { actors: [...payload.pinnedActors], staleTarget: false, tokenRefsByActor: new WeakMap<object, { id?: string; uuid?: string }>() }
+    : resolveTargetActors(payload.targetId, payload.targetUuid, runtime);
+  const { actors: targets, staleTarget, tokenRefsByActor } = resolved;
 
   if (staleTarget) {
     notify?.warn?.("Target token is no longer on the active scene. Target or select a token to apply manually.");
@@ -773,6 +798,7 @@ export async function handlePF1NextChatAction(
       let duplicateSkippedCount = 0;
       let pendingReconcileCount = 0;
       const appliedDetails: Array<{ name: string; applied: number }> = [];
+      const appliedOpIds: string[] = [];
       const mitigatedZeroNames: string[] = [];
       const unauthorizedNames: string[] = [];
 
@@ -797,11 +823,14 @@ export async function handlePF1NextChatAction(
         }
 
         const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
+        const semanticDamageAction = payload.applyMode === "heal"
+          ? "apply-heal"
+          : (payload.applyMode === "nonlethal" ? "apply-nonlethal" : "apply-damage");
         const canonicalOpId = baseOpId
           ?? (msgIdForReceipt
             ? buildCanonicalOpId({
                 messageId: msgIdForReceipt,
-                semanticAction: "apply-damage",
+                semanticAction: semanticDamageAction,
                 attackIndex: payload.attackIndex,
                 targetStorageKey,
               })
@@ -946,6 +975,7 @@ export async function handlePF1NextChatAction(
                 : (observedLoss !== null && observedLoss > 0 ? observedLoss : effectiveDelta);
 
             appliedCount += 1;
+            if (opId) appliedOpIds.push(opId);
             appliedDetails.push({ name: actorName, applied: actualApplied });
           } else if (typeof targetActor.update === "function") {
             const hpObj = (targetActor.system?.attributes?.hp ?? {}) as { value?: number; nonlethal?: number };
@@ -967,6 +997,7 @@ export async function handlePF1NextChatAction(
               );
             }
             appliedCount += 1;
+            if (opId) appliedOpIds.push(opId);
             appliedDetails.push({ name: actorName, applied: effectiveDelta });
           } else {
             refusedCount += 1;
@@ -1001,6 +1032,7 @@ export async function handlePF1NextChatAction(
       return {
         applied: appliedCount > 0,
         count: appliedCount,
+        ...(appliedOpIds.length > 0 ? { appliedOpIds } : {}),
         ...(unauthorizedCount > 0 ? { unauthorizedCount } : {}),
         ...(refusedCount > 0 ? { refusedCount } : {}),
         ...(mitigatedZeroCount > 0 ? { mitigatedZeroCount } : {}),
@@ -1334,7 +1366,7 @@ export function pruneUnauthorizedChatButtons(
 
   const msgFlags = (message as { flags?: Record<string, Record<string, unknown> | undefined> } | null)?.flags?.["pf1-next"];
   const actionButtonsSelector =
-    '[data-action="applyDamageNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-damage"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-apply-effect"]';
+    '[data-action="applyDamageNext"], [data-action="applyAllHitsNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-damage"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-apply-effect"]';
 
   const isGM = Boolean(runtime.game?.user?.isGM);
   const pendingAt = Number(msgFlags?.ammoCommitPendingAt ?? 0);
@@ -1384,11 +1416,12 @@ export function pruneUnauthorizedChatButtons(
 
   let hiddenCount = 0;
   for (const btn of container.querySelectorAll(
-    '[data-action="applyDamageNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-save"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-sr"], [data-action="pf1-next-check"], [data-action="pf1-next-confused"], [data-action="pf1-next-stop-bleed"], [data-action="pf1-next-concentration"], [data-pf1-next-action]',
+    '[data-action="applyDamageNext"], [data-action="applyAllHitsNext"], [data-action="applyConditionNext"], [data-action="pf1-next-apply-target-damage"], [data-action="pf1-next-save"], [data-action="pf1-next-apply-all-damage"], [data-action="pf1-next-roll-npc-saves"], [data-action="pf1-next-sr"], [data-action="pf1-next-check"], [data-action="pf1-next-confused"], [data-action="pf1-next-stop-bleed"], [data-action="pf1-next-concentration"], [data-pf1-next-action]',
   )) {
     const btnAction = btn.dataset?.action?.trim() || btn.dataset?.pf1NextAction?.trim() || "";
     if (
       btnAction === "pf1-next-apply-all-damage"
+      || btnAction === "applyAllHitsNext"
       || btnAction === "pf1-next-roll-npc-saves"
       || (btnAction === "pf1-next-sr" && hideNpcSrForPlayer)
     ) {
@@ -2523,13 +2556,45 @@ export function findPersistedGmSpellSnapshot(
 }
 
 
+export async function removeHiddenOpReceipts(
+  messageId: string,
+  opIds: readonly string[],
+  runtime: FoundryRuntimeAdapter,
+): Promise<void> {
+  if (!messageId || opIds.length === 0 || !runtime.game?.user?.isGM || !hasPrivateClientSnapshotStore(runtime)) return;
+  const key = buildPrivateSnapshotKey(messageId, runtime);
+  await enqueuePrivateSnapshotMutation(
+    runtime,
+    (current) => {
+      const prev = current[key];
+      if (!prev || !prev.hiddenReceipts || typeof prev.hiddenReceipts !== "object") return current;
+      const nextReceipts = { ...(prev.hiddenReceipts as Record<string, HiddenOpReceiptRecord>) };
+      let changed = false;
+      for (const opId of opIds) {
+        if (opId in nextReceipts) {
+          delete nextReceipts[opId];
+          changed = true;
+        }
+      }
+      if (!changed) return current;
+      return {
+        ...current,
+        [key]: { ...prev, hiddenReceipts: nextReceipts },
+      };
+    },
+  );
+}
+
+
 export function buildChatButtonKey(dataset: Record<string, string | undefined>): string {
   const action = dataset.action ?? "";
   const slot = dataset.clustered === "true" ? "clustered" : (dataset.attackIndex ?? "");
   const ratio = dataset.ratio ?? "1";
+  const rawMode = (dataset.applyMode ?? "").trim().toLowerCase();
+  const modeSegment = rawMode === "heal" || rawMode === "nonlethal" ? `:${rawMode}` : "";
   const cond = dataset.conditionId ?? dataset.condition ?? "";
   const target = dataset.targetUuid || dataset.targetId || "";
-  return `${action}:${slot}:${ratio}:${cond}:${target}`;
+  return `${action}:${slot}:${ratio}${modeSegment}:${cond}:${target}`;
 }
 
 export function markChatButtonApplied(btn: {

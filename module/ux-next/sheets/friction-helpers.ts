@@ -259,17 +259,96 @@ export interface SpellRecallMatch {
   readonly chargesRemaining: number;
 }
 
+export interface PreparedAttackSubmissionPlan {
+  readonly effectiveStances: readonly string[];
+  readonly pausedModes: readonly string[];
+  readonly conditionGates: ConditionLegalityResult;
+  readonly isBow: boolean;
+  readonly isCrossbow: boolean;
+  readonly blockedWithoutOverride: boolean;
+}
+
 /**
- * Match a spent prepared spell (`preparedValue === 0 && preparedMax > 0`) against an owned charged
- * Pearl of Power or Runestone of Power of matching spell level (confirm-first, never auto-cast!).
+ * Detect bow vs crossbow using structured weapon metadata first (`weaponGroups`, `tag`, `subType`),
+ * falling back to label matching only when metadata is absent.
+ */
+export function classifyBowOrCrossbow(weapon: {
+  readonly label?: string;
+  readonly tag?: string;
+  readonly weaponGroups?: readonly string[];
+}): { readonly isBow: boolean; readonly isCrossbow: boolean } {
+  const groups = (weapon.weaponGroups ?? []).map((g) => String(g).toLowerCase());
+  const text = `${weapon.tag ?? ""} ${weapon.label ?? ""}`.toLowerCase();
+  const isCrossbow = groups.some((g) => g.includes("crossbow")) || text.includes("crossbow");
+  const isBow = !isCrossbow && (
+    groups.some((g) => g === "bows" || g === "bow")
+    || /\b(longbow|shortbow|composite\s+bow|bow)\b/i.test(text)
+  );
+  return { isBow, isCrossbow };
+}
+
+/**
+ * Shared single-source attack preparation used by BOTH Attack Dialog preview AND submission
+ * so paused target-bound modes, strike-category filtering, and condition legality blocks never diverge!
+ */
+export function prepareAttackSubmissionPlan(input: {
+  readonly category: "melee" | "ranged";
+  readonly mode: "single" | "full";
+  readonly statuses: ReadonlySet<string> | readonly string[];
+  readonly weapon: { readonly label?: string; readonly tag?: string; readonly weaponGroups?: readonly string[]; readonly weaponGrip?: string };
+  readonly activeStances: readonly string[];
+  readonly stanceTargets?: Readonly<Record<string, string | null | undefined>>;
+  readonly currentTargetUuid?: string | null;
+  readonly overrideConditionBlocks?: boolean;
+}): PreparedAttackSubmissionPlan {
+  const { isBow, isCrossbow } = classifyBowOrCrossbow(input.weapon);
+  const targetBound = evaluateTargetBoundModes({
+    activeStances: input.activeStances,
+    stanceTargets: input.stanceTargets ?? {},
+    currentTargetUuid: input.currentTargetUuid ?? null,
+  });
+  const strikeFiltered = filterStancesForStrike(
+    targetBound.effectiveStances.map((id) => ({ id, label: id, active: true })),
+    { category: input.category, mode: input.mode },
+  );
+  const effectiveStances = strikeFiltered.filter((s) => !s.paused).map((s) => s.id);
+  const pausedModes = [
+    ...targetBound.pausedModes,
+    ...strikeFiltered.filter((s) => s.paused).map((s) => s.id),
+  ];
+  const conditionGates = evaluateConditionLegalityGates({
+    statuses: input.statuses,
+    isBow,
+    isCrossbow,
+    isTwoHanded: input.weapon.weaponGrip === "2h",
+    requestedStances: effectiveStances,
+  });
+  return {
+    effectiveStances,
+    pausedModes,
+    conditionGates,
+    isBow,
+    isCrossbow,
+    blockedWithoutOverride: conditionGates.blocks.length > 0 && !input.overrideConditionBlocks,
+  };
+}
+
+/**
+ * Match a spent spell against an owned charged Pearl of Power (prepared casters) or
+ * Runestone of Power (spontaneous casters) of matching spell level (confirm-first, never auto-cast!).
  */
 export function findMatchingSpellRecallItem(input: {
   readonly spellLevel: number;
   readonly preparedValue: number;
   readonly preparedMax: number;
+  /** Caster preparation mode: `"prepared"` matches Pearls of Power; `"spontaneous"` matches Runestones of Power. */
+  readonly preparationMode?: "prepared" | "spontaneous" | "auto";
   readonly ownedItems: readonly { readonly id: string; readonly name: string; readonly charges: number }[];
 }): SpellRecallMatch | null {
-  if (input.spellLevel <= 0 || input.preparedMax <= 0 || input.preparedValue > 0) return null;
+  const mode = input.preparationMode ?? "prepared";
+  if (input.spellLevel <= 0) return null;
+  if (mode === "prepared" && (input.preparedMax <= 0 || input.preparedValue > 0)) return null;
+  if (mode === "spontaneous" && input.preparedValue > 0) return null;
 
   const levelWordMap: Record<number, string> = {
     1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", 6: "6th", 7: "7th", 8: "8th", 9: "9th",
@@ -282,6 +361,8 @@ export function findMatchingSpellRecallItem(input: {
     const isPearl = lower.includes("pearl of power");
     const isRunestone = lower.includes("runestone of power");
     if (!isPearl && !isRunestone) continue;
+    if (mode === "prepared" && !isPearl) continue;
+    if (mode === "spontaneous" && !isRunestone) continue;
     const matchesLevel =
       (ord && lower.includes(ord))
       || new RegExp(`\\blevel\\s*${input.spellLevel}\\b`, "i").test(lower)

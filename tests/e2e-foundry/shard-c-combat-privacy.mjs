@@ -410,6 +410,74 @@ export async function runShardC(port = 30103) {
         const shakenAe = parityNpc.effects.find((e) => e.statuses?.has("shaken"));
         ok("conditions.non_immune_gets_seconds_duration", Boolean(shakenAe && shakenAe.duration?.seconds === 12));
 
+        // ------------------------------------------------------------------
+        // Phase 2/3 Live Foundry E2E: Delay/Ready/AFK Hold, Turn-Start Strip XSS+Action+Cleanup, & Live Archetype Level-Up Sync
+        // ------------------------------------------------------------------
+        const uxActorA = await Actor.create({
+          name: 'E2E <svg onload="globalThis.__pf1Xss=1"> StripPC',
+          type: "character",
+          system: {
+            attributes: { hp: { value: 12, max: 30 } },
+            traits: { fastHealing: "5" },
+          },
+        });
+        const uxActorB = await Actor.create({
+          name: "E2E HoldPartner",
+          type: "character",
+          system: { attributes: { hp: { value: 25, max: 25 } } },
+        });
+        const uxCombat = await Combat.create({ scene: canvas.scene?.id ?? null });
+        const [cA, cB] = await uxCombat.createEmbeddedDocuments("Combatant", [
+          { actorId: uxActorA.id, initiative: 20 },
+          { actorId: uxActorB.id, initiative: 10 },
+        ]);
+        await uxCombat.startCombat();
+        await new Promise((r) => setTimeout(r, 100));
+
+        // 1. Delay in Round 1 preserves flat-footed (`hasActed === false`)
+        await uxCombat.delayCombatant(cA.id);
+        await new Promise((r) => setTimeout(r, 80));
+        ok("phase2.delay_preserves_round1_flat_footed", cA.getFlag("pf1-next", "hasActed") === false && cA.getFlag("pf1-next", "turnPark")?.kind === "delay");
+
+        // 2. Ready + triggerReady inserts initiative BEFORE active combatant without jumping turn
+        await uxCombat.readyCombatant(cA.id, "Partner acts");
+        const turnBeforeReady = uxCombat.turn;
+        const readyRes = await uxCombat.triggerReady(cA.id);
+        ok("phase2.ready_triggers_before_without_turn_jump", Boolean(readyRes && readyRes.newInitiative > (cB.initiative ?? 0) && uxCombat.turn === turnBeforeReady));
+
+        // 3. AFK Hold -> Run Held Turn -> nextTurn returns to interrupted combatant cleanly
+        await uxCombat.update({ turn: 0 });
+        await uxCombat.holdCombatant(uxCombat.combatant.id);
+        const heldId = uxCombat.combatants.find((c) => c.getFlag("pf1-next", "turnPark")?.kind === "hold")?.id;
+        ok("phase2.afk_hold_parks_combatant", Boolean(heldId));
+        const interruptedBeforeRun = uxCombat.combatant?.id;
+        if (heldId) {
+          await uxCombat.runHeldTurn(heldId);
+          ok("phase2.run_held_turn_jumps_and_sets_return_ptr", uxCombat.combatant?.id === heldId && uxCombat.getFlag("pf1-next", "resumeAfterHeld")?.combatantId === interruptedBeforeRun);
+          await uxCombat.nextTurn();
+          ok("phase2.next_turn_resumes_interrupted_combatant", uxCombat.combatant?.id === interruptedBeforeRun && !uxCombat.getFlag("pf1-next", "resumeAfterHeld"));
+        }
+
+        // 4. Turn-Start Strip XSS safety + live Fast Healing click + deleteCombat cleanup
+        await uxCombat.update({ turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
+        await new Promise((r) => setTimeout(r, 80));
+        const stripDom = document.querySelector(".pf1-next-turn-strip");
+        ok("phase2.turn_strip_no_xss_execution", !globalThis.__pf1Xss && Boolean(stripDom) && !stripDom.innerHTML.includes("<svg"));
+        const fhBtn = stripDom?.querySelector?.('[data-prompt-kind="fast-healing"]');
+        ok("phase2.turn_strip_fast_healing_button_present", Boolean(fhBtn));
+        if (fhBtn) {
+          const hpBeforeFh = uxActorA.system.attributes.hp.value;
+          fhBtn.click();
+          await new Promise((r) => setTimeout(r, 150));
+          ok("phase2.turn_strip_fast_healing_heals_actor", uxActorA.system.attributes.hp.value > hpBeforeFh);
+        }
+        await uxCombat.delete();
+        await new Promise((r) => setTimeout(r, 50));
+        ok("phase2.turn_strip_clears_on_delete_combat", !document.querySelector(".pf1-next-turn-strip"));
+
+        await uxActorA.delete();
+        await uxActorB.delete();
+
         await paladinAuraPc.delete();
         await parityNpc.delete();
         await npc.delete();

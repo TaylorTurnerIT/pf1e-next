@@ -37,6 +37,7 @@ import {
 } from "../../rules/compiled-index.ts";
 import {
   applyArchetypesToLiveActor,
+  rollbackLastArchetypeApplication,
   validateActorArchetypeSelection,
 } from "../../ux-next/apps/actor-archetype-service.ts";
 import {
@@ -530,6 +531,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       selectClass: AltBuilderAppPF.#onSelectClass,
       adjustClassLevel: AltBuilderAppPF.#onAdjustClassLevel,
       toggleArchetype: AltBuilderAppPF.#onToggleArchetype,
+      undoLastArchetype: AltBuilderAppPF.#onUndoLastArchetype,
       adjustAbility: AltBuilderAppPF.#onAdjustAbility,
       adjustSkillRank: AltBuilderAppPF.#onAdjustSkillRank,
       filterFeatStatus: AltBuilderAppPF.#onFilterFeatStatus,
@@ -573,9 +575,13 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     const ctx = prepareCharacterBuilderContext(this.#state);
     const isOwner = this.actor?.isOwner !== false;
+    const rawArchHistory = this.actor?.getFlag?.("pf1-next", "archetypeHistory")
+      ?? this.actor?.flags?.["pf1-next"]?.archetypeHistory;
+    const hasArchetypeUndo = isOwner && Array.isArray(rawArchHistory) && rawArchHistory.length > 0;
     return {
       ...ctx,
       isOwner,
+      hasArchetypeUndo,
       canFinalize: Boolean(ctx.canFinalize && isOwner && !this.#finalizing),
       finalizeLabel: this.actor ? "Save Build Plan" : "Create Character",
       finalizeHint: this.actor
@@ -913,6 +919,22 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#finalizing = false;
       if (finalizeBtn) finalizeBtn.disabled = false;
     }
+  }
+
+  static async #onUndoLastArchetype() {
+    if (!this.actor || this.actor.isOwner === false) {
+      ui.notifications?.warn?.("Only the GM or owner can undo archetypes on this actor.");
+      return;
+    }
+    const outcome = await rollbackLastArchetypeApplication(this.actor);
+    if (!outcome.restored) {
+      ui.notifications?.warn?.(outcome.error ?? "Could not undo last archetype application.");
+      return;
+    }
+    const nextIds = this.actor.getFlag?.("pf1-next", "activeArchetypeIds") ?? [];
+    this.#state = { ...this.#state, activeArchetypeIds: Array.isArray(nextIds) ? [...nextIds] : [] };
+    ui.notifications?.info?.("Reverted the most recent live archetype application.");
+    await this.render({ force: false });
   }
 
   static #onClose() {

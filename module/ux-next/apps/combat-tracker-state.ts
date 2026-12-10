@@ -183,8 +183,9 @@ export function buildAfkHoldParkFlag(combatant: CombatantTrackerEntry, round: nu
 }
 
 /**
- * Compute permanent new initiative when a Delayed (or Readied) combatant clicks `Act Now` (CRB p. 195).
- * Places them cleanly before or after the active combatant without duplicating an adjacent initiative score.
+ * Compute permanent new initiative when a Delayed combatant clicks `Act Now` (CRB p. 203).
+ * Validates `turnPark.kind === "delay"` and places them cleanly before or after the active combatant
+ * without duplicating an adjacent initiative score.
  */
 export function computeActFromDelayPlan(
   snapshot: CombatTrackerSnapshot,
@@ -194,6 +195,7 @@ export function computeActFromDelayPlan(
   const actor = snapshot.combatants.find((c) => c.id === delayedCombatantId);
   const active = snapshot.combatants[snapshot.turn];
   if (!actor || !active) return null;
+  if (actor.turnPark && actor.turnPark.kind !== "delay") return null;
 
   const activeInit = Number(active.initiative ?? 0);
   const step = placement === "before" ? 0.01 : -0.01;
@@ -215,21 +217,58 @@ export function computeActFromDelayPlan(
 }
 
 /**
+ * Compute permanent new initiative when a Readied combatant triggers their Readied Action (CRB p. 203).
+ * RAW places the readier immediately BEFORE the triggering creature without jumping `combat.turn`
+ * (since a Readied action is an interrupt, not a new turn).
+ */
+export function computeTriggerReadyPlan(
+  snapshot: CombatTrackerSnapshot,
+  readiedCombatantId: string,
+): DelayActionResult | null {
+  const actor = snapshot.combatants.find((c) => c.id === readiedCombatantId);
+  const active = snapshot.combatants[snapshot.turn];
+  if (!actor || !active) return null;
+  if (actor.turnPark?.kind !== "ready") return null;
+
+  const activeInit = Number(active.initiative ?? 0);
+  const existingInits = new Set(
+    snapshot.combatants
+      .filter((c) => c.id !== readiedCombatantId && c.initiative !== null)
+      .map((c) => Number(c.initiative)),
+  );
+  let candidate = Number((activeInit + 0.01).toFixed(2));
+  while (existingInits.has(candidate)) {
+    candidate = Number((candidate + 0.01).toFixed(2));
+  }
+
+  const trig = actor.turnPark.triggerText ? ` (${actor.turnPark.triggerText})` : "";
+  return {
+    combatantId: readiedCombatantId,
+    newInitiative: candidate,
+    logMessage: `${actor.name} triggers Readied Action${trig} before ${active.name} (new Initiative: ${candidate}).`,
+  };
+}
+
+/**
  * Start a returning AFK player's Held Turn: records `resumeAfterHeld` pointing back to the
  * interrupted active combatant so their original initiative order stays untouched!
+ * Prevents nested held-turn overrides while an existing `resumeAfterHeld` return is active.
  */
 export function computeRunHeldTurnPlan(
   snapshot: CombatTrackerSnapshot,
   heldCombatantId: string,
 ): RunHeldTurnResult | null {
+  if (snapshot.resumeAfterHeld && snapshot.resumeAfterHeld.round === snapshot.round) {
+    return null;
+  }
   const held = snapshot.combatants.find((c) => c.id === heldCombatantId);
   if (!held || held.turnPark?.kind !== "hold") return null;
 
   const currentActive = snapshot.combatants[snapshot.turn];
   const resumeAfterHeld: ResumeAfterHeldPointer | null =
     currentActive && currentActive.id !== heldCombatantId
-      ? snapshot.resumeAfterHeld ?? { combatantId: currentActive.id, round: snapshot.round }
-      : snapshot.resumeAfterHeld ?? null;
+      ? { combatantId: currentActive.id, round: snapshot.round }
+      : null;
 
   return {
     targetCombatantId: heldCombatantId,

@@ -308,7 +308,9 @@ describe("Anticipatory UX Phase 1 — Drag Movement Planner & WotR AoO Visuals",
       privacyMode: "player",
     });
     expect(playerFull.acrobaticsChecks.every((c) => c.dc === null)).toBe(true);
-    expect(playerFull.acrobaticsChecks[0]?.authoritativeDc).toBe(31);
+    expect(playerFull.acrobaticsChecks.every((c) => c.authoritativeDc === undefined)).toBe(true);
+    expect(JSON.stringify(playerFull)).not.toContain("31");
+    expect(JSON.stringify(playerFull)).not.toContain("30");
   });
 });
 

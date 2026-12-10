@@ -957,7 +957,7 @@ export function registerSystemSettings() {
     name: "PF1.SETTINGS.Next.AutoPanOnTurn.Label",
     hint: "PF1.SETTINGS.Next.AutoPanOnTurn.Hint",
     scope: "client",
-    type: new fields.BooleanField({ initial: true }),
+    type: new fields.BooleanField({ initial: false }),
     config: true,
     onChange: (value) => {
       pf1.settings.autoPanOnTurn = value;

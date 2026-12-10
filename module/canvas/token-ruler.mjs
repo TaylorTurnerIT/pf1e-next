@@ -5,6 +5,20 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
   // static WAYPOINT_LABEL_TEMPLATE = "systems/pf1-next/templates/hud/waypoint-label.hbs";
 
   /** @override */
+  reset() {
+    globalThis.pf1?.uxNext?.tacticalOverlayController?.cancelDrag?.();
+    return super.reset?.();
+  }
+
+  /** @override */
+  refresh(plannedMovement) {
+    if (!plannedMovement || (Array.isArray(plannedMovement.waypoints) && plannedMovement.waypoints.length <= 1)) {
+      globalThis.pf1?.uxNext?.tacticalOverlayController?.cancelDrag?.();
+    }
+    return super.refresh?.(plannedMovement);
+  }
+
+  /** @override */
   _getWaypointLabelContext(waypoint, state) {
     const context = super._getWaypointLabelContext(waypoint, state);
 

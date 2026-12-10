@@ -838,6 +838,15 @@
   <footer class="pf1b-footer">
     <p class="pf1b-provenance">{{#if finalizeHint}}{{finalizeHint}}{{else}}{{provenance.summary}}{{/if}}</p>
     <div class="pf1b-footer-actions">
+      {{#if hasArchetypeUndo}}
+      <button
+        type="button"
+        class="pf1b-btn pf1b-btn--subtle"
+        data-action="undoLastArchetype"
+      >
+        Undo Last Archetype
+      </button>
+      {{/if}}
       <button
         type="button"
         class="pf1b-btn pf1b-btn--subtle"

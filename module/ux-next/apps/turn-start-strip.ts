@@ -177,6 +177,8 @@ export function buildTurnStartStripContext(
 export interface RageDropHazardInput {
   readonly currentHp: number;
   readonly barbarianLevel: number;
+  /** Total character Hit Dice (multiclass Core Barbarians lose `floor(conBonus/2) * totalHitDice`, CRB p. 32). Defaults to `barbarianLevel`. */
+  readonly totalHitDice?: number;
   readonly isUnchainedBarbarian: boolean;
   readonly rageConBonus?: number;
 }
@@ -191,17 +193,22 @@ export interface RageDropHazardResult {
 /**
  * Evaluate whether ending Rage on a Core Barbarian (whose Rage grants +Con HP rather than temp HP)
  * would drop the character to `<= 0` HP (Sudden Barbarian Death Syndrome!).
+ * Uses `barbarianLevel` for the Rage Con bonus tier (+4/+6/+8) and `totalHitDice` for total HP loss.
  * Unchained Barbarians use temporary HP so dropping Rage never drops real HP.
  */
 export function evaluateRageDropHazard(input: RageDropHazardInput): RageDropHazardResult {
-  const lvl = Math.max(0, Math.floor(Number(input.barbarianLevel)));
-  if (input.isUnchainedBarbarian || lvl <= 0) {
+  const barbLvl = Math.max(0, Math.floor(Number(input.barbarianLevel)));
+  if (input.isUnchainedBarbarian || barbLvl <= 0) {
     return { hazardous: false, hpLoss: 0, projectedHp: input.currentHp, warningText: null };
   }
+  const totalHd = Math.max(
+    barbLvl,
+    Math.floor(Number(input.totalHitDice ?? barbLvl)) || barbLvl,
+  );
   const conBonus = input.rageConBonus !== undefined
     ? Math.max(0, Math.floor(input.rageConBonus))
-    : (lvl >= 20 ? 8 : lvl >= 11 ? 6 : 4);
-  const hpLoss = Math.floor(conBonus / 2) * lvl;
+    : (barbLvl >= 20 ? 8 : barbLvl >= 11 ? 6 : 4);
+  const hpLoss = Math.floor(conBonus / 2) * totalHd;
   const projectedHp = input.currentHp - hpLoss;
   const hazardous = projectedHp <= 0;
   const warningText = hazardous

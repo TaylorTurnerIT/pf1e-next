@@ -445,9 +445,19 @@ export class TacticalOverlayController {
         this.renderHoverNow(this.#hoveredToken);
       }
     });
-    addHook("createWall", () => this.#wallCache.invalidate());
-    addHook("updateWall", () => this.#wallCache.invalidate());
-    addHook("deleteWall", () => this.#wallCache.invalidate());
+    const invalidateSceneGeometry = () => {
+      this.#wallCache.invalidate();
+      this.#lastRenderKey = null;
+      this.#lastDragPlan = null;
+      if (this.#dragActive) {
+        this.#recomputeActiveDrag();
+      } else if (this.#hoveredToken) {
+        this.renderHoverNow(this.#hoveredToken);
+      }
+    };
+    addHook("createWall", invalidateSceneGeometry);
+    addHook("updateWall", invalidateSceneGeometry);
+    addHook("deleteWall", invalidateSceneGeometry);
 
     if (this.#runtime.canvas?.ready && this.#runtime.canvas.interface) {
       this.mount();
@@ -680,8 +690,8 @@ export class TacticalOverlayController {
     const controlled = this.#runtime.canvas?.tokens?.controlled?.[0] ?? null;
 
     const hoveredAdapted = adaptCanvasTokenToTactical(hoveredToken, gridSizePx);
-    // Do not leak hidden/SECRET tokens to players on hover
-    if (!isGM && (hoveredAdapted.hidden || hoveredAdapted.rawDisposition === -2 || hoveredAdapted.visible === false)) {
+    // Do not leak hidden/SECRET/invisible tokens to players on hover (shares exact filter with nearby tokens!)
+    if (!isGM && (hoveredAdapted.hidden || hoveredAdapted.rawDisposition === -2 || hoveredAdapted.visible === false || hoveredAdapted.invisible)) {
       this.clearGraphics();
       return;
     }
@@ -841,10 +851,13 @@ export class TacticalOverlayController {
     }
 
     const placeables = this.#runtime.canvas?.tokens?.placeables ?? [];
-    const enemies = placeables
+    const adaptedOthers = placeables
       .filter((t) => t.id !== this.#dragMover?.id)
-      .map((t) => adaptCanvasTokenToTactical(t, gridSizePx))
+      .map((t) => adaptCanvasTokenToTactical(t, gridSizePx));
+    const enemies = adaptedOthers
       .filter((t) => t.disposition !== moverAdapted.disposition && t.disposition !== "neutral");
+    const occupants = adaptedOthers
+      .filter((t) => t.disposition === moverAdapted.disposition || t.disposition === "neutral");
 
     const walls = this.#getSceneWalls(moverAdapted.levelId);
     const baseSpeedFt = Number(this.#dragMover.actor?.system?.attributes?.speed?.land?.total ?? 30);
@@ -853,6 +866,7 @@ export class TacticalOverlayController {
       mover: moverAdapted,
       path: this.#dragPath,
       enemies,
+      occupants,
       walls,
       baseSpeedFt: Number.isFinite(baseSpeedFt) && baseSpeedFt > 0 ? baseSpeedFt : 30,
       withdrawActive: this.#withdrawActive,

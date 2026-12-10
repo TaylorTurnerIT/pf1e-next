@@ -30,6 +30,7 @@ import { AltBuilderAppPF, AltHpAdjustPopoverPF, AltInspectorAppPF, AltMetamagicA
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { evaluateRageDropHazard } from "../../ux-next/apps/turn-start-strip.ts";
 import { findMatchingSpellRecallItem } from "../../ux-next/sheets/friction-helpers.ts";
+import { getActorLockKey, withActorLock } from "../../ux-next/actor-lock.ts";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
 import { executeSpellCast } from "./alt-spell-bridge.mjs";
 import { computeBuffDurationBadge } from "../../combat-next/foundry-clock-bridge.mjs";
@@ -1249,18 +1250,23 @@ export const AltSheetMixin = (BaseClass) =>
       if (!enabling && toggleId === "self:mode:rage") {
         const classes = Array.from(this.actor?.itemTypes?.class ?? []);
         let barbLvl = 0;
+        let totalClassLevels = 0;
         let isUnchained = false;
         for (const cls of classes) {
+          const lvl = Number(cls?.system?.level ?? 0) || 0;
+          totalClassLevels += lvl;
           const nm = String(cls?.name ?? "").toLowerCase();
           if (nm.includes("barbarian")) {
-            barbLvl += Number(cls?.system?.level ?? 0) || 0;
+            barbLvl += lvl;
             if (nm.includes("unchained")) isUnchained = true;
           }
         }
+        const totalHd = Number(this.actor?.system?.attributes?.hd?.total ?? totalClassLevels) || totalClassLevels;
         const curHp = Number(this.actor?.system?.attributes?.hp?.value ?? 1);
         const hazard = evaluateRageDropHazard({
           currentHp: curHp,
           barbarianLevel: barbLvl,
+          totalHitDice: totalHd,
           isUnchainedBarbarian: isUnchained,
         });
         if (hazard.hazardous && hazard.warningText) {
@@ -1387,11 +1393,20 @@ export const AltSheetMixin = (BaseClass) =>
           return;
         }
         if (this.#rolling) return;
-        // Spent prepared spell (0/N): offer 1-click confirm Recall via matching charged Pearl/Runestone of Power (never auto-casts!)
-        const prepMax = Number(item.system?.preparation?.max ?? item.system?.preparation?.preparedAmount ?? 0);
-        const prepVal = Number(item.system?.preparation?.value ?? 0);
+        // Spent spell: distinguish prepared (Pearl of Power) vs spontaneous (Runestone of Power) and re-read under actor lock!
+        const sbKey = String(item.system?.spellbook || "primary");
+        const spellbook = this.actor?.system?.attributes?.spells?.spellbooks?.[sbKey];
+        const isSpontaneous = Boolean(spellbook?.spontaneous);
+        const prepMode = isSpontaneous ? "spontaneous" : "prepared";
         const spellLvl = Number(item.system?.level ?? 0);
-        if (prepMax > 0 && prepVal <= 0 && spellLvl > 0) {
+        const slotEntry = spellbook?.spells?.[`spell${spellLvl}`];
+        const prepMax = isSpontaneous
+          ? Number(slotEntry?.max ?? 0)
+          : Number(item.system?.preparation?.max ?? item.system?.preparation?.preparedAmount ?? 0);
+        const prepVal = isSpontaneous
+          ? Number(slotEntry?.value ?? 0)
+          : Number(item.system?.preparation?.value ?? 0);
+        if (spellLvl > 0 && prepVal <= 0 && (isSpontaneous ? prepMax >= 0 : prepMax > 0)) {
           const ownedRecallCandidates = Array.from(this.actor?.items ?? [], (i) => ({
             id: String(i.id ?? ""),
             name: String(i.name ?? ""),
@@ -1401,22 +1416,54 @@ export const AltSheetMixin = (BaseClass) =>
             spellLevel: spellLvl,
             preparedValue: prepVal,
             preparedMax: prepMax,
+            preparationMode: prepMode,
             ownedItems: ownedRecallCandidates,
           });
           if (recallMatch && typeof foundry?.applications?.api?.DialogV2?.confirm === "function") {
+            const actionVerb = isSpontaneous ? "restore 1 daily slot for" : "recall";
             const recallOk = await foundry.applications.api.DialogV2.confirm({
               window: { title: `Recall ${item.name}?` },
-              content: `<p><strong>${item.name}</strong> has 0 prepared casts left. Spend 1 charge of <strong>${recallMatch.itemName}</strong> (${recallMatch.chargesRemaining} left) to recall it?</p>`,
+              content: `<p><strong>${item.name}</strong> has 0 casts left. Spend 1 charge of <strong>${recallMatch.itemName}</strong> (${recallMatch.chargesRemaining} left) to ${actionVerb} it?</p>`,
             });
             if (recallOk) {
-              const recallDoc = this.actor.items?.get?.(recallMatch.itemId);
-              if (recallDoc && typeof this.actor.updateEmbeddedDocuments === "function") {
-                await this.actor.updateEmbeddedDocuments("Item", [
-                  { _id: item.id, "system.preparation.value": Math.min(prepMax, prepVal + 1) },
-                  { _id: recallDoc.id, "system.uses.value": Math.max(0, recallMatch.chargesRemaining - 1) },
-                ]);
-                ui.notifications?.info?.(`Recalled ${item.name} with ${recallMatch.itemName}.`);
-              }
+              await withActorLock(getActorLockKey(this.actor), async () => {
+                // Re-read live spell, slot, and recall item charges INSIDE actor lock to prevent stale debits!
+                const liveSpell = this.actor.items?.get?.(item.id);
+                const liveRecall = this.actor.items?.get?.(recallMatch.itemId);
+                const liveCharges = Number(liveRecall?.system?.uses?.value ?? 0);
+                if (!liveSpell || !liveRecall || liveCharges <= 0) {
+                  ui.notifications?.warn?.(`${recallMatch.itemName} no longer has charges available.`);
+                  return;
+                }
+                if (isSpontaneous) {
+                  const liveSlot = this.actor?.system?.attributes?.spells?.spellbooks?.[sbKey]?.spells?.[`spell${spellLvl}`];
+                  const liveSlotVal = Number(liveSlot?.value ?? 0);
+                  if (liveSlotVal > 0) {
+                    ui.notifications?.info?.(`Level ${spellLvl} spontaneous slots were already restored.`);
+                    return;
+                  }
+                  await this.actor.updateEmbeddedDocuments("Item", [
+                    { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
+                  ]);
+                  await this.actor.update?.({
+                    [`system.attributes.spells.spellbooks.${sbKey}.spells.spell${spellLvl}.value`]: liveSlotVal + 1,
+                  });
+                  ui.notifications?.info?.(`Restored 1 level-${spellLvl} spell slot with ${liveRecall.name}.`);
+                }
+                else {
+                  const livePrepVal = Number(liveSpell.system?.preparation?.value ?? 0);
+                  const livePrepMax = Number(liveSpell.system?.preparation?.max ?? liveSpell.system?.preparation?.preparedAmount ?? 0);
+                  if (livePrepVal > 0 || livePrepMax <= 0) {
+                    ui.notifications?.info?.(`${liveSpell.name} is already prepared.`);
+                    return;
+                  }
+                  await this.actor.updateEmbeddedDocuments("Item", [
+                    { _id: liveSpell.id, "system.preparation.value": Math.min(livePrepMax, livePrepVal + 1) },
+                    { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
+                  ]);
+                  ui.notifications?.info?.(`Recalled ${liveSpell.name} with ${liveRecall.name}.`);
+                }
+              });
               return;
             }
           }

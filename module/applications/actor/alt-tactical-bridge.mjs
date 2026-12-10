@@ -3285,6 +3285,7 @@ export async function executeStrikeAttackRoll({
     const pf1NextFlags = {
       type: "strike-attack",
       gmPrivacyMode: Boolean(gmPrivacyMode),
+      attackerActorUuid: actor?.uuid ?? (actor?.id ? `Actor.${actor.id}` : null),
       ...(viewerIsGM ? { authoringGmSessionId: getLocalGmSessionId({ game: typeof game === "undefined" ? undefined : game }) } : {}),
       strikeId: strike.id,
       targetTokenId: targetProfile ? (tactical?.targetTokenId ?? null) : null,

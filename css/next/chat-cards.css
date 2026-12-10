@@ -309,7 +309,7 @@
   padding: 0.3rem;
   border: 1px solid var(--pf1n-card-border-strong);
   border-radius: 6px;
-  background: var(--pf1n-card-bg);
+  background: var(--pf1n-card-surface);
   box-shadow: 0 6px 16px rgba(10, 14, 22, 0.32);
 }
 

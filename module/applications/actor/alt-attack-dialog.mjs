@@ -16,9 +16,9 @@ import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
 import { buildRollOptionsDockViewModel } from "../../ux-next/sheets/roll-options-dock.ts";
 import {
   buildReachPivotChip,
-  evaluateConditionLegalityGates,
-  evaluateTargetBoundModes,
+  evaluateZeroAmmoContinuity,
   filterStancesForStrike,
+  prepareAttackSubmissionPlan,
 } from "../../ux-next/sheets/friction-helpers.ts";
 import {
   ACTIVE_STANCES_FLAG_KEY,
@@ -28,6 +28,8 @@ import {
   computeAttackDialogPreview,
   evaluateLiveTacticalSituation,
   executeStrikeAttackRoll,
+  findActorCompatibleAmmo,
+  hasTrackedMagazine,
   refreshAutoAttackFormState,
   toggleStanceWithExclusivity,
 } from "./alt-tactical-bridge.mjs";
@@ -72,6 +74,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   #liveRenderTimer = null;
   #pendingFocus = null;
   #rolling = false;
+  #closing = false;
 
   constructor({ actor, strikeId, mode = "full", attackIndex = 0, activeStances, gripOverrides, sheet } = {}, options = {}) {
     const uniqueId = `pf1alt-attack-dialog-${sanitizeWindowKey(actor)}`;
@@ -154,11 +157,11 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   #scheduleLiveRefresh() {
-    if (!this.rendered || this.#rolling) return;
+    if (this.#closing || !this.rendered || this.#rolling) return;
     if (this.#liveRenderTimer !== null) clearTimeout(this.#liveRenderTimer);
     this.#liveRenderTimer = setTimeout(() => {
       this.#liveRenderTimer = null;
-      if (!this.rendered || this.#rolling) return;
+      if (this.#closing || !this.rendered || this.#rolling) return;
       this.#syncLiveDomInputs();
       this.#captureFocusedField();
       this.render({ force: false });
@@ -354,31 +357,34 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     });
     refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
 
-    // Condition legality gates (prone + bow, grappled + 2H, fatigued + Rage/Charge, blinded -> 50% concealment)
-    const strikeNameLower = String(strike?.label ?? "").toLowerCase();
-    const isCrossbow = strikeNameLower.includes("crossbow");
-    const isBow = !isCrossbow && (strikeNameLower.includes("bow") || (strikeCategory === "ranged" && strikeNameLower.includes("longbow")));
-    const condGates = evaluateConditionLegalityGates({
-      statuses: this.actor?.statuses ?? [],
-      isBow,
-      isCrossbow,
-      isTwoHanded: strike?.weaponGrip === "2h",
-      requestedStances: Array.from(this.#activeStances),
-    });
-    if (condGates.autoConcealmentPercent > 0 && !this.#formState.concealmentTouched) {
-      this.#formState.concealmentPercent = Math.max(Number(this.#formState.concealmentPercent || 0), condGates.autoConcealmentPercent);
-    }
-
-    // Target-bound mode pausing (Smite Evil / Challenge / Studied Target) without mutating sheet dock state
+    // Shared single-source attack preparation (used identically by BOTH preview and submission!)
+    const sourceItem = strike?.itemId ? this.actor?.items?.get?.(strike.itemId) : null;
+    const rawGroups = sourceItem?.system?.weaponGroups?.total ?? sourceItem?.system?.weaponGroups?.value ?? [];
+    const weaponGroups = Array.isArray(rawGroups)
+      ? rawGroups
+      : (rawGroups instanceof Set ? Array.from(rawGroups) : []);
     const stanceTargets = this.actor?.getFlag?.("pf1-next", "stanceTargets")
       ?? this.actor?.flags?.["pf1-next"]?.stanceTargets
       ?? {};
-    const targetBoundEval = evaluateTargetBoundModes({
+    const sharedPlan = prepareAttackSubmissionPlan({
+      category: strikeCategory,
+      mode: this.#mode === "full" ? "full" : "single",
+      statuses: this.actor?.statuses ?? [],
+      weapon: {
+        label: strike?.label,
+        tag: sourceItem?.system?.tag,
+        weaponGroups,
+        weaponGrip: strike?.weaponGrip,
+      },
       activeStances: Array.from(this.#activeStances),
       stanceTargets,
       currentTargetUuid: this.#tactical?.targetToken?.document?.uuid ?? this.#tactical?.targetToken?.id ?? null,
     });
-    const effectiveStancesForPreview = new Set(targetBoundEval.effectiveStances);
+    const condGates = sharedPlan.conditionGates;
+    if (condGates.autoConcealmentPercent > 0 && !this.#formState.concealmentTouched) {
+      this.#formState.concealmentPercent = Math.max(Number(this.#formState.concealmentPercent || 0), condGates.autoConcealmentPercent);
+    }
+    const effectiveStancesForPreview = new Set(sharedPlan.effectiveStances);
 
     // Single inline reach pivot chip (`Switch to <Backup>` or `Enable Lunge`) when in reach dead-zone or out of reach
     let reachRangeStatus = "in-reach";
@@ -416,10 +422,10 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       activeStances: effectiveStancesForPreview,
       actor: this.actor,
     });
-    if (condGates.blocks.length > 0 || targetBoundEval.pausedModes.length > 0) {
+    if (condGates.blocks.length > 0 || sharedPlan.pausedModes.length > 0) {
       const extraAdvisories = [
         ...condGates.blocks.map((b) => b.reason),
-        ...targetBoundEval.pausedModes.map((m) => `Paused ${m.replace("self:mode:", "")} (bound to a different target).`),
+        ...sharedPlan.pausedModes.map((m) => `Paused ${m.replace("self:mode:", "")} (unavailable for this strike/target).`),
       ];
       preview.advisoryWarnings = [...(preview.advisoryWarnings ?? []), ...extraAdvisories];
     }
@@ -435,13 +441,33 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
 
     const blockedByMeleeReach = Boolean(this.#tactical.noMeleeEnemyInReach && !this.#formState.manualRangeOverride);
     const blockedByAmmo = Boolean(preview.ammoBlocked);
+    let zeroAmmoAction = null;
+    if (blockedByAmmo && sourceItem) {
+      const compatStacks = findActorCompatibleAmmo(this.actor, sourceItem).map((st) => ({
+        id: String(st.id ?? ""),
+        name: String(st.name ?? "Ammo"),
+        quantity: Number(st.system?.quantity ?? 0),
+        isSpecialMaterial: Boolean(st.system?.material?.normal?.value && st.system.material.normal.value !== "steel"),
+      }));
+      const hasRapidReload = Array.from(this.actor?.items ?? []).some(
+        (i) => i.type === "feat" && /rapid\s+reload/i.test(String(i.name ?? "")),
+      );
+      zeroAmmoAction = evaluateZeroAmmoContinuity({
+        remainingAmmo: 0,
+        hasTrackedMagazine: hasTrackedMagazine(sourceItem),
+        hasRapidReload,
+        compatibleStacks: compatStacks,
+      });
+    }
     let confirmButtonLabel = `Roll Attack (${preview.attackPreviewSummary})`;
     if (!strike) confirmButtonLabel = "Weapon Unavailable";
     else if (blockedByMeleeReach) confirmButtonLabel = "Cannot Attack (No Enemy in Reach)";
     else if (blockedByAmmo) {
-      confirmButtonLabel = preview.ammoBlockReason === "reload-required"
-        ? "Cannot Attack (Reload Required)"
-        : "Cannot Attack (Out of Ammo)";
+      confirmButtonLabel = zeroAmmoAction
+        ? `Cannot Attack (${zeroAmmoAction.label})`
+        : (preview.ammoBlockReason === "reload-required"
+            ? "Cannot Attack (Reload Required)"
+            : "Cannot Attack (Out of Ammo)");
     }
     else if (this.#mode === "maneuver") confirmButtonLabel = `Roll ${strike.label} (${preview.attackPreviewSummary})`;
     else if (isFull) confirmButtonLabel = `Roll Full Attack (${preview.attackPreviewSummary})`;
@@ -472,8 +498,31 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     };
   }
 
+  render(options = {}, _options = {}) {
+    const isForced = options === true || Boolean(options?.force);
+    if (isForced) {
+      this.#closing = false;
+    }
+    else if (this.#closing) {
+      return Promise.resolve(this);
+    }
+    return super.render(options, _options);
+  }
+
+  _updatePosition(position) {
+    if (this.#closing || !this.element) return position;
+    return super._updatePosition(position);
+  }
+
+  async close(options = {}) {
+    this.#closing = true;
+    this.#unregisterLiveHooks();
+    return super.close(options);
+  }
+
   _onRender(context, options) {
     super._onRender?.(context, options);
+    if (this.#closing) return;
     this.#registerLiveHooks();
 
     this.#renderAbort?.abort();
@@ -529,6 +578,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   _onClose(options) {
+    this.#closing = true;
     this.#renderAbort?.abort();
     this.#renderAbort = null;
     this.#pendingFocus = null;
@@ -611,7 +661,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         return;
       }
 
-      // Recompute live geometry & untouched auto modifiers at confirmation time so movement/retargeting is never stale!
+      // Recompute live geometry & shared attack preparation (identical to preview!) at confirmation time!
       this.#tactical = evaluateLiveTacticalSituation({
         actor: this.actor,
         strike,
@@ -619,6 +669,48 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       });
       refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
 
+      const sourceItem = strike?.itemId ? this.actor?.items?.get?.(strike.itemId) : null;
+      const rawGroups = sourceItem?.system?.weaponGroups?.total ?? sourceItem?.system?.weaponGroups?.value ?? [];
+      const weaponGroups = Array.isArray(rawGroups)
+        ? rawGroups
+        : (rawGroups instanceof Set ? Array.from(rawGroups) : []);
+      const stanceTargets = this.actor?.getFlag?.("pf1-next", "stanceTargets")
+        ?? this.actor?.flags?.["pf1-next"]?.stanceTargets
+        ?? {};
+      const submitPlan = prepareAttackSubmissionPlan({
+        category: strike?.category === "ranged" ? "ranged" : "melee",
+        mode: this.#mode === "full" ? "full" : "single",
+        statuses: this.actor?.statuses ?? [],
+        weapon: {
+          label: strike?.label,
+          tag: sourceItem?.system?.tag,
+          weaponGroups,
+          weaponGrip: strike?.weaponGrip,
+        },
+        activeStances: Array.from(this.#activeStances),
+        stanceTargets,
+        currentTargetUuid: this.#tactical?.targetToken?.document?.uuid ?? this.#tactical?.targetToken?.id ?? null,
+      });
+
+      if (submitPlan.blockedWithoutOverride) {
+        const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+        if (typeof DialogV2?.confirm === "function") {
+          const reasonList = submitPlan.conditionGates.blocks.map((b) => `<li>${b.reason}</li>`).join("");
+          const overrideOk = await DialogV2.confirm({
+            window: { title: "Condition Restriction — Override Attack?" },
+            content: `<p>Current conditions restrict this attack:</p><ul>${reasonList}</ul><p>Roll anyway as a table override?</p>`,
+          });
+          if (!overrideOk) {
+            return;
+          }
+        }
+        else {
+          ui.notifications?.warn?.(submitPlan.conditionGates.blocks[0]?.reason ?? "Attack blocked by active condition.");
+          return;
+        }
+      }
+
+      const effectiveStancesForSubmit = new Set(submitPlan.effectiveStances);
       const gmSetting = typeof game === "undefined" ? "gm-only" : game.settings?.get?.("pf1", "showNpcDcAndAc");
       const gmPrivacyMode = gmSetting !== "always";
 
@@ -629,7 +721,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         attackIndex: this.#attackIndex,
         tactical: this.#tactical,
         formState: this.#formState,
-        activeStances: this.#activeStances,
+        activeStances: effectiveStancesForSubmit,
         isGM: Boolean(typeof game !== "undefined" && game.user?.isGM),
         gmPrivacyMode,
       });

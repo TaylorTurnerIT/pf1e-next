@@ -281,7 +281,13 @@ export class CombatTrackerPF extends foundry.applications.sidebar.tabs.CombatTra
 
   /** @this {CombatTrackerPF} */
   static async _onActFromDelay(_event, target) {
-    return this.viewed?.actFromDelay?.(target?.dataset?.combatantId, "after");
+    const combatantId = target?.dataset?.combatantId;
+    const c = this.viewed?.combatants?.get?.(combatantId);
+    const parkKind = c?.getFlag?.("pf1-next", "turnPark")?.kind;
+    if (parkKind === "ready") {
+      return this.viewed?.triggerReady?.(combatantId);
+    }
+    return this.viewed?.actFromDelay?.(combatantId, "after");
   }
 
   /** @this {CombatTrackerPF} */

@@ -9,6 +9,7 @@ import {
   buildReadyParkFlag,
   computeActFromDelayPlan,
   computeRunHeldTurnPlan,
+  computeTriggerReadyPlan,
   computeTurnStartStanceCleanup,
   getUnresolvedHeldCombatants,
   resolveNextTurnWithReturnPointer,
@@ -220,6 +221,25 @@ export class CombatPF extends foundry.documents.Combat {
    * @param {string} userId - Triggering user ID
    */
   async _onNewTurn(changed, context, userId) {
+    // Explicit AFK Hold / Run Held / Resume transitions (never double-process skipped turns or expire held 1-round buffs!)
+    if (context.pf1?.heldTurnRun) {
+      if (context.pf1.runDeferredTurnStart !== false) {
+        await this._processTurnStart(changed, context, userId);
+      }
+      return;
+    }
+    if (context.pf1?.resumeFromHeld) {
+      if (context.pf1.from) {
+        await this._processEndTurn(context.pf1.from, context);
+      }
+      return;
+    }
+    if (context.pf1?.holdPark) {
+      await this._processTurnStart(changed, context, userId);
+      await this._processInitiative(context);
+      return;
+    }
+
     if (!this._isForwardTime(changed, context)) return;
 
     if (context.pf1?.from) {
@@ -530,13 +550,18 @@ export class CombatPF extends foundry.documents.Combat {
 
     if (game.user?.isActiveGM) {
       // Mark Round-1 hasActed, reset AoO usage, and clear prior Delay/Hold park flag (Phase B3)
+      // Preserve an active same-round Delay park so Round-1 flat-footed stays intact until acting!
       try {
         if (typeof combatant.update === "function") {
-          await combatant.update({
-            "flags.pf1-next.hasActed": true,
-            "flags.pf1-next.aoosUsed": 0,
-            "flags.pf1-next.-=turnPark": null,
-          });
+          const curPark = combatant.getFlag?.("pf1-next", "turnPark");
+          const isSameRoundDelay = curPark?.kind === "delay" && Number(curPark.round) === Number(incomingRound);
+          if (!isSameRoundDelay) {
+            await combatant.update({
+              "flags.pf1-next.hasActed": true,
+              "flags.pf1-next.aoosUsed": 0,
+              "flags.pf1-next.-=turnPark": null,
+            });
+          }
         }
       }
       catch (error) {
@@ -781,7 +806,7 @@ export class CombatPF extends foundry.documents.Combat {
         await this.unsetFlag("pf1-next", "resumeAfterHeld").catch(() => {});
       }
       if (targetIdx !== -1) {
-        return this.update({ turn: targetIdx });
+        return this.update({ turn: targetIdx }, { pf1: { resumeFromHeld: true } });
       }
     }
     else if (resolution.clearResumePointer && typeof this.unsetFlag === "function") {
@@ -811,20 +836,27 @@ export class CombatPF extends foundry.documents.Combat {
     return super.nextRound();
   }
 
-  /** PF1e RAW Delay (CRB p. 195): voluntarily delay turn (GM or owning player). */
+  /** PF1e RAW Delay (CRB p. 203): voluntarily delay turn (GM or owning player). Preserves Round-1 flat-footed until acting. */
   async delayCombatant(combatantId) {
     const c = this.combatants.get(combatantId);
     if (!c || (!c.isOwner && !game.user?.isGM)) return null;
     const entry = this._toTrackerSnapshot().combatants.find((x) => x.id === c.id);
     if (!entry) return null;
-    await c.setFlag("pf1-next", "turnPark", buildDelayParkFlag(entry, this.round));
+    const updates = {
+      "flags.pf1-next.turnPark": buildDelayParkFlag(entry, this.round),
+    };
+    if (this.round <= 1) {
+      // CRB p. 203: A character who delays in Round 1 before acting remains flat-footed until they act!
+      updates["flags.pf1-next.hasActed"] = false;
+    }
+    await c.update(updates);
     if (this.combatant?.id === c.id) {
       await this.nextTurn();
     }
     return c;
   }
 
-  /** PF1e RAW Act Now from Delay (CRB p. 195): permanently updates initiative & jumps turn to combatant. */
+  /** PF1e RAW Act Now from Delay (CRB p. 203): permanently updates initiative, clears flat-footed, & jumps turn to combatant. */
   async actFromDelay(combatantId, placement = "after") {
     const c = this.combatants.get(combatantId);
     if (!c || (!c.isOwner && !game.user?.isGM)) return null;
@@ -832,6 +864,7 @@ export class CombatPF extends foundry.documents.Combat {
     if (!plan) return null;
     await c.update({
       initiative: plan.newInitiative,
+      "flags.pf1-next.hasActed": true,
       "flags.pf1-next.-=turnPark": null,
     });
     const nextIdx = (this.turns ?? []).findIndex((t) => t.id === c.id);
@@ -842,7 +875,22 @@ export class CombatPF extends foundry.documents.Combat {
     return plan;
   }
 
-  /** PF1e Ready Action parking (GM or owner). */
+  /** PF1e RAW Trigger Readied Action (CRB p. 203): interrupts BEFORE triggering creature without jumping `combat.turn`. */
+  async triggerReady(combatantId) {
+    const c = this.combatants.get(combatantId);
+    if (!c || (!c.isOwner && !game.user?.isGM)) return null;
+    const plan = computeTriggerReadyPlan(this._toTrackerSnapshot(), c.id);
+    if (!plan) return null;
+    await c.update({
+      initiative: plan.newInitiative,
+      "flags.pf1-next.hasActed": true,
+      "flags.pf1-next.-=turnPark": null,
+    });
+    await ChatMessage.create?.({ content: `<p>${plan.logMessage}</p>` });
+    return plan;
+  }
+
+  /** PF1e Ready Action parking (GM or owner, CRB p. 203). */
   async readyCombatant(combatantId, triggerText = "") {
     const c = this.combatants.get(combatantId);
     if (!c || (!c.isOwner && !game.user?.isGM)) return null;
@@ -855,7 +903,7 @@ export class CombatPF extends foundry.documents.Combat {
     return c;
   }
 
-  /** GM-only AFK Hold Turn: defers turn without changing initiative or expiring 1-round buffs. */
+  /** GM-only AFK Hold Turn: defers turn without changing initiative or firing end-of-turn buff expiry. */
   async holdCombatant(combatantId) {
     if (!game.user?.isGM) return null;
     const c = this.combatants.get(combatantId);
@@ -864,12 +912,19 @@ export class CombatPF extends foundry.documents.Combat {
     if (!entry) return null;
     await c.setFlag("pf1-next", "turnPark", buildAfkHoldParkFlag(entry, this.round));
     if (this.combatant?.id === c.id) {
-      await this.nextTurn();
+      const total = this.turns?.length ?? 0;
+      const nextIdx = total > 0 ? ((this.turn ?? 0) + 1) : -1;
+      if (nextIdx >= 0 && nextIdx < total) {
+        await this.update({ turn: nextIdx }, { pf1: { holdPark: true } });
+      }
+      else {
+        await this.nextRound();
+      }
     }
     return c;
   }
 
-  /** GM-only Run Held Turn: records `resumeAfterHeld` pointer & jumps straight to returning combatant. */
+  /** GM-only Run Held Turn: records `resumeAfterHeld` pointer & jumps straight to returning combatant with deferred turn-start only. */
   async runHeldTurn(combatantId) {
     if (!game.user?.isGM) return null;
     const c = this.combatants.get(combatantId);
@@ -882,7 +937,10 @@ export class CombatPF extends foundry.documents.Combat {
     await c.unsetFlag("pf1-next", "turnPark");
     const targetIdx = (this.turns ?? []).findIndex((t) => t.id === c.id);
     if (targetIdx !== -1) {
-      await this.update({ turn: targetIdx });
+      await this.update(
+        { turn: targetIdx },
+        { pf1: { heldTurnRun: true, runDeferredTurnStart: plan.runDeferredTurnStart } },
+      );
     }
     return plan;
   }

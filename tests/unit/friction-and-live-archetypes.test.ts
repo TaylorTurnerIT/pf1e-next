@@ -64,7 +64,12 @@ function setNestedPath(obj: Record<string, unknown>, path: string, value: unknow
     if (!cur[key] || typeof cur[key] !== "object") cur[key] = {};
     cur = cur[key] as Record<string, unknown>;
   }
-  cur[parts[parts.length - 1]!] = value;
+  const last = parts[parts.length - 1]!;
+  if (last.startsWith("-=")) {
+    delete cur[last.slice(2)];
+  } else {
+    cur[last] = value;
+  }
 }
 
 function createMockLiveActor(options: {
@@ -280,9 +285,10 @@ describe("Track A Step 7 — Live Actor Archetype Application Service", () => {
     const outcome = await applyArchetypesToLiveActor(actor, [vivi!.archetypeId]);
     expect(outcome.applied).toBe(false);
     expect(outcome.rolledBack).toBe(true);
-    // Bomb must be restored back to enabled after rollback!
+    // Bomb AND class activeArchetypes must be restored back to pre-mutation state after rollback!
     expect(actor._items.find((i) => i.id === "feat-bomb")!.system.disabled).toBe(false);
-    expect(actor._items.find((i) => i.id === "feat-bomb")!.flags["pf1-next"]?.replacedByArchetype).toBeNull();
+    expect(actor._items.find((i) => i.id === "feat-bomb")!.flags["pf1-next"]?.replacedByArchetype).toBeUndefined();
+    expect(actor._items.find((i) => i.id === "cls-alch")!.flags["pf1-next"]?.activeArchetypes).toBeUndefined();
   });
 });
 

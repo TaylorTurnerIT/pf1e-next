@@ -43,6 +43,7 @@ export interface LiveActorItemLike {
     readonly associations?: { readonly classes?: readonly string[] };
   };
   readonly flags?: Record<string, Record<string, unknown> | undefined>;
+  toObject?(): Record<string, unknown>;
 }
 
 export interface LiveActorLike {
@@ -55,7 +56,11 @@ export interface LiveActorLike {
   getFlag?(scope: string, key: string): unknown;
   setFlag?(scope: string, key: string, value: unknown): Promise<unknown>;
   update?(data: Record<string, unknown>): Promise<unknown>;
-  createEmbeddedDocuments?(type: string, data: Record<string, unknown>[]): Promise<readonly LiveActorItemLike[]>;
+  createEmbeddedDocuments?(
+    type: string,
+    data: Record<string, unknown>[],
+    options?: Record<string, unknown>,
+  ): Promise<readonly LiveActorItemLike[]>;
   updateEmbeddedDocuments?(type: string, data: Record<string, unknown>[]): Promise<unknown>;
   deleteEmbeddedDocuments?(type: string, ids: string[]): Promise<unknown>;
 }
@@ -89,10 +94,13 @@ export interface ArchetypeRollbackSnapshot {
   readonly appliedArchetypeIds: readonly string[];
   readonly priorItemStates: readonly {
     readonly id: string;
+    readonly itemType?: string;
     readonly disabled: boolean;
+    readonly preArchetypeDisabled?: boolean | null;
     readonly replacedByArchetype: string | null;
     readonly alteredByArchetype: string | null;
     readonly delayedUntilLevel: number | null;
+    readonly activeArchetypes?: readonly string[] | null;
   }[];
   readonly createdItemIds: readonly string[];
   readonly deletedItemData: readonly Record<string, unknown>[];
@@ -121,12 +129,26 @@ function getActorItems(actor: LiveActorLike): LiveActorItemLike[] {
   return actor.items ? Array.from(actor.items) : [];
 }
 
+function canonicalClassTag(raw: string): string {
+  const spaced = raw
+    .replace(/^class:/i, "")
+    .replaceAll(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .trim();
+  const norm = normalizeClassTag(spaced);
+  const compact = norm.replaceAll(/[-_\s]+/g, "_");
+  if (compact === "monk_unchained" || compact === "unchained_monk") return "unchained-monk";
+  if (compact === "barbarian_unchained" || compact === "unchained_barbarian") return "unchained-barbarian";
+  if (compact === "rogue_unchained" || compact === "unchained_rogue") return "unchained-rogue";
+  if (compact === "summoner_unchained" || compact === "unchained_summoner") return "unchained-summoner";
+  return norm;
+}
+
 function getActorClassLevels(items: readonly LiveActorItemLike[]): Map<string, { item: LiveActorItemLike; level: number; tag: string }> {
   const map = new Map<string, { item: LiveActorItemLike; level: number; tag: string }>();
   for (const item of items) {
     if (item.type !== "class") continue;
     const rawTag = item.system?.tag || item.name;
-    const normTag = normalizeClassTag(rawTag);
+    const normTag = canonicalClassTag(rawTag);
     const lvl = Math.max(0, Math.floor(Number(item.system?.level ?? 0)));
     map.set(normTag, { item, level: lvl, tag: normTag });
   }
@@ -177,11 +199,18 @@ function getFeatureLookupKeys(rawTag: string, classTag?: string): string[] {
 }
 
 function itemBelongsToBaseClass(item: LiveActorItemLike, baseClassTag: string): boolean {
-  const normBase = normalizeClassTag(baseClassTag);
+  const normBase = canonicalClassTag(baseClassTag);
   const assoc = item.system?.associations?.classes;
-  if (!Array.isArray(assoc) || assoc.length === 0) return true;
+  // Require class-feature provenance: ordinary feats (`subType === "feat"`) without class association
+  // must NEVER be suppressed by archetype feature replacements!
+  const subType = item.system?.subType;
+  const hasFeatureFlag = typeof item.flags?.["pf1-next"]?.featureTag === "string" && item.flags["pf1-next"].featureTag.length > 0;
+  if (subType && subType !== "classFeat") return false;
+  if (!Array.isArray(assoc) || assoc.length === 0) {
+    return subType === "classFeat" || hasFeatureFlag;
+  }
   return assoc.some((c) => {
-    const nc = normalizeClassTag(String(c));
+    const nc = canonicalClassTag(String(c));
     return nc === normBase || (normBase === "monk" && nc.includes("monk"));
   });
 }
@@ -190,12 +219,12 @@ function getArchetypeMatchesForClass(
   arch: CompiledArchetypeEntry,
   classMap: Map<string, { item: LiveActorItemLike; level: number; tag: string }>,
 ): { matchedClassTag: string; level: number; classItem: LiveActorItemLike } | null {
-  const baseTag = normalizeClassTag(arch.baseClassTag || arch.baseClass);
+  const baseTag = canonicalClassTag(arch.baseClassTag || arch.baseClass);
   const direct = classMap.get(baseTag);
   if (direct && direct.level > 0) {
     return { matchedClassTag: direct.tag, level: direct.level, classItem: direct.item };
   }
-  // Handle Unchained Monk compatibility explicitly (A_ARCH_02)
+  // Handle Unchained Monk compatibility explicitly (A_ARCH_02), including shipped `monkUnchained` tag!
   if (baseTag === "monk") {
     const uMonk = classMap.get("unchained-monk") ?? classMap.get("unchained_monk") ?? classMap.get("monk-unchained");
     if (uMonk && uMonk.level > 0) {
@@ -435,19 +464,26 @@ export function computeActorArchetypePlan(
 
     if (replacer) {
       if (!item.system?.disabled || pf1Flags.replacedByArchetype !== replacer) {
-        itemUpdates.push({
+        const patch: Record<string, unknown> = {
           _id: item.id,
           "system.disabled": true,
           "flags.pf1-next.replacedByArchetype": replacer,
           "flags.pf1-next.-=delayedUntilLevel": null,
           "flags.pf1-next.-=alteredByArchetype": null,
-        });
+        };
+        if (!wasReplaced && !wasDelayed && pf1Flags.preArchetypeDisabled === undefined) {
+          patch["flags.pf1-next.preArchetypeDisabled"] = Boolean(item.system?.disabled);
+        }
+        itemUpdates.push(patch);
         suppressedCount += 1;
       }
     } else if (alterInfo) {
       const stillDelayed =
         alterInfo.delayToLevel !== undefined && alterInfo.classLevel < alterInfo.delayToLevel;
-      const desiredDisabled = stillDelayed;
+      const priorDisabled = typeof pf1Flags.preArchetypeDisabled === "boolean"
+        ? pf1Flags.preArchetypeDisabled
+        : false;
+      const desiredDisabled = stillDelayed ? true : priorDisabled;
       if (
         Boolean(item.system?.disabled) !== desiredDisabled
         || pf1Flags.alteredByArchetype !== alterInfo.archetypeId
@@ -460,22 +496,30 @@ export function computeActorArchetypePlan(
           "flags.pf1-next.-=replacedByArchetype": null,
         };
         if (stillDelayed) {
+          if (!wasReplaced && !wasDelayed && pf1Flags.preArchetypeDisabled === undefined) {
+            patch["flags.pf1-next.preArchetypeDisabled"] = Boolean(item.system?.disabled);
+          }
           patch["flags.pf1-next.delayedUntilLevel"] = alterInfo.delayToLevel;
           delayedCount += 1;
         } else {
           patch["flags.pf1-next.-=delayedUntilLevel"] = null;
+          patch["flags.pf1-next.-=preArchetypeDisabled"] = null;
           if (wasDelayed) restoredCount += 1;
         }
         itemUpdates.push(patch);
       }
     } else if (wasReplaced || wasDelayed || wasAltered) {
-      // Archetype removed -> restore original base class feature cleanly!
+      // Archetype removed -> restore original base class feature AND its prior disabled state cleanly!
+      const restoredDisabled = typeof pf1Flags.preArchetypeDisabled === "boolean"
+        ? pf1Flags.preArchetypeDisabled
+        : false;
       itemUpdates.push({
         _id: item.id,
-        "system.disabled": false,
+        "system.disabled": restoredDisabled,
         "flags.pf1-next.-=replacedByArchetype": null,
         "flags.pf1-next.-=alteredByArchetype": null,
         "flags.pf1-next.-=delayedUntilLevel": null,
+        "flags.pf1-next.-=preArchetypeDisabled": null,
       });
       restoredCount += 1;
     }
@@ -582,7 +626,7 @@ export async function applyArchetypesToLiveActor(
       };
     }
 
-    // Capture full pre-mutation state for atomic rollback on failure or user Undo
+    // Capture exact full pre-mutation state (including class `activeArchetypes` and full deleted document sources with `_id`)
     const priorItemStates = plan.itemUpdates
       .map((u) => {
         const id = String(u._id ?? "");
@@ -591,23 +635,104 @@ export async function applyArchetypesToLiveActor(
         const pf1Flags = orig.flags?.["pf1-next"] ?? {};
         return {
           id,
+          itemType: orig.type,
           disabled: Boolean(orig.system?.disabled),
+          preArchetypeDisabled: typeof pf1Flags.preArchetypeDisabled === "boolean" ? pf1Flags.preArchetypeDisabled : null,
           replacedByArchetype: typeof pf1Flags.replacedByArchetype === "string" ? pf1Flags.replacedByArchetype : null,
           alteredByArchetype: typeof pf1Flags.alteredByArchetype === "string" ? pf1Flags.alteredByArchetype : null,
           delayedUntilLevel: typeof pf1Flags.delayedUntilLevel === "number" ? pf1Flags.delayedUntilLevel : null,
+          activeArchetypes: Array.isArray(pf1Flags.activeArchetypes)
+            ? [...(pf1Flags.activeArchetypes as string[])]
+            : null,
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
+    const cloneRecord = (obj: unknown): Record<string, unknown> => {
+      try {
+        return structuredClone(obj) as Record<string, unknown>;
+      } catch {
+        return JSON.parse(JSON.stringify(obj ?? {})) as Record<string, unknown>;
+      }
+    };
+
     const deletedItemData: Record<string, unknown>[] = plan.itemIdsToDelete
       .map((id) => itemsById.get(id))
       .filter((i): i is LiveActorItemLike => Boolean(i))
-      .map((i) => ({
-        name: i.name,
-        type: i.type,
-        system: i.system ? { ...i.system } : {},
-        flags: i.flags ? { ...i.flags } : {},
-      }));
+      .map((i) => {
+        if (typeof i.toObject === "function") {
+          const full = cloneRecord(i.toObject());
+          full._id = i.id;
+          return full;
+        }
+        return {
+          _id: i.id,
+          name: i.name,
+          type: i.type,
+          system: cloneRecord(i.system ?? {}),
+          flags: cloneRecord(i.flags ?? {}),
+        };
+      });
+
+    // Hydrate newly created archetype features from actual compendium document source when UUID resolves via Foundry `fromUuid`
+    const fromUuidFn = (globalThis as { fromUuid?: (uuid: string) => Promise<{ toObject?: () => Record<string, unknown> } | null> }).fromUuid;
+    const resolvedItemsToCreate: Record<string, unknown>[] = [];
+    for (const draft of plan.itemsToCreate) {
+      const pf1DraftFlags = ((draft.flags as Record<string, Record<string, unknown>> | undefined)?.["pf1-next"] ?? {});
+      const sourceUuid = typeof pf1DraftFlags.sourceUuid === "string" && pf1DraftFlags.sourceUuid.length > 0
+        ? pf1DraftFlags.sourceUuid
+        : null;
+      let merged = draft;
+      if (sourceUuid && typeof fromUuidFn === "function") {
+        try {
+          const srcDoc = await fromUuidFn(sourceUuid);
+          if (srcDoc && typeof srcDoc.toObject === "function") {
+            const srcObj = cloneRecord(srcDoc.toObject());
+            delete srcObj._id;
+            const srcFlags = (srcObj.flags && typeof srcObj.flags === "object" ? srcObj.flags : {}) as Record<string, unknown>;
+            merged = {
+              ...srcObj,
+              flags: {
+                ...srcFlags,
+                "pf1-next": {
+                  ...(typeof srcFlags["pf1-next"] === "object" && srcFlags["pf1-next"] !== null
+                    ? (srcFlags["pf1-next"] as Record<string, unknown>)
+                    : {}),
+                  ...pf1DraftFlags,
+                },
+              },
+            };
+          }
+        } catch {
+          // Fall back cleanly to structured compiled-index feature record
+        }
+      }
+      resolvedItemsToCreate.push(merged);
+    }
+
+    const buildRevertPatch = (st: ArchetypeRollbackSnapshot["priorItemStates"][number]): Record<string, unknown> => {
+      if (st.itemType === "class") {
+        return st.activeArchetypes === null || st.activeArchetypes === undefined
+          ? { _id: st.id, "flags.pf1-next.-=activeArchetypes": null }
+          : { _id: st.id, "flags.pf1-next.activeArchetypes": [...st.activeArchetypes] };
+      }
+      const patch: Record<string, unknown> = {
+        _id: st.id,
+        "system.disabled": st.disabled,
+      };
+      if (st.replacedByArchetype === null) patch["flags.pf1-next.-=replacedByArchetype"] = null;
+      else patch["flags.pf1-next.replacedByArchetype"] = st.replacedByArchetype;
+      if (st.alteredByArchetype === null) patch["flags.pf1-next.-=alteredByArchetype"] = null;
+      else patch["flags.pf1-next.alteredByArchetype"] = st.alteredByArchetype;
+      if (st.delayedUntilLevel === null) patch["flags.pf1-next.-=delayedUntilLevel"] = null;
+      else patch["flags.pf1-next.delayedUntilLevel"] = st.delayedUntilLevel;
+      if (st.preArchetypeDisabled === null || st.preArchetypeDisabled === undefined) {
+        patch["flags.pf1-next.-=preArchetypeDisabled"] = null;
+      } else {
+        patch["flags.pf1-next.preArchetypeDisabled"] = st.preArchetypeDisabled;
+      }
+      return patch;
+    };
 
     const createdItemIds: string[] = [];
     let didUpdate = false;
@@ -618,8 +743,8 @@ export async function applyArchetypesToLiveActor(
         await actor.updateEmbeddedDocuments("Item", [...plan.itemUpdates]);
         didUpdate = true;
       }
-      if (plan.itemsToCreate.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
-        const created = await actor.createEmbeddedDocuments("Item", [...plan.itemsToCreate]);
+      if (resolvedItemsToCreate.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
+        const created = await actor.createEmbeddedDocuments("Item", resolvedItemsToCreate);
         for (const c of created ?? []) {
           if (c?.id) createdItemIds.push(c.id);
         }
@@ -660,35 +785,44 @@ export async function applyArchetypesToLiveActor(
         summary: plan.summary,
       };
     } catch (err) {
-      // Atomic rollback on partial write failure!
-      try {
-        if (createdItemIds.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+      // Atomic rollback on partial write failure — track EVERY compensation step honestly!
+      const rollbackErrors: string[] = [];
+      if (createdItemIds.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+        try {
           await actor.deleteEmbeddedDocuments("Item", createdItemIds);
+        } catch (rbErr) {
+          rollbackErrors.push(`delete created items failed: ${rbErr instanceof Error ? rbErr.message : String(rbErr)}`);
         }
-        if (didDelete && deletedItemData.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
-          await actor.createEmbeddedDocuments("Item", deletedItemData);
+      }
+      if (didDelete && deletedItemData.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
+        try {
+          await actor.createEmbeddedDocuments("Item", deletedItemData, { keepId: true });
+        } catch (rbErr) {
+          rollbackErrors.push(`recreate deleted items failed: ${rbErr instanceof Error ? rbErr.message : String(rbErr)}`);
         }
-        if (didUpdate && priorItemStates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
-          const revertUpdates = priorItemStates.map((st) => ({
-            _id: st.id,
-            "system.disabled": st.disabled,
-            "flags.pf1-next.replacedByArchetype": st.replacedByArchetype,
-            "flags.pf1-next.alteredByArchetype": st.alteredByArchetype,
-            "flags.pf1-next.delayedUntilLevel": st.delayedUntilLevel,
-          }));
-          await actor.updateEmbeddedDocuments("Item", revertUpdates);
+      }
+      if (didUpdate && priorItemStates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+        try {
+          await actor.updateEmbeddedDocuments("Item", priorItemStates.map(buildRevertPatch));
+        } catch (rbErr) {
+          rollbackErrors.push(`revert updated items failed: ${rbErr instanceof Error ? rbErr.message : String(rbErr)}`);
         }
-        if (typeof actor.setFlag === "function") {
+      }
+      if (typeof actor.setFlag === "function") {
+        try {
           await actor.setFlag("pf1-next", "activeArchetypeIds", previousArchetypeIds);
+        } catch (rbErr) {
+          rollbackErrors.push(`restore activeArchetypeIds failed: ${rbErr instanceof Error ? rbErr.message : String(rbErr)}`);
         }
-      } catch {
-        // Preserve original error
       }
       const msg = err instanceof Error ? err.message : String(err);
+      const fullyRolledBack = rollbackErrors.length === 0;
       return {
         applied: false,
-        rolledBack: true,
-        errors: [`Archetype application rolled back after DB error: ${msg}`],
+        rolledBack: fullyRolledBack,
+        errors: fullyRolledBack
+          ? [`Archetype application rolled back after DB error: ${msg}`]
+          : [`Archetype application failed (${msg}) and rollback was incomplete: ${rollbackErrors.join("; ")}`],
         snapshotId: null,
         summary: plan.summary,
       };
@@ -697,7 +831,8 @@ export async function applyArchetypesToLiveActor(
 }
 
 /**
- * Roll back the most recent archetype application snapshot on a live actor.
+ * Roll back the most recent archetype application snapshot on a live actor transactionally,
+ * checking latest-state consistency and restoring class `activeArchetypes` + original `_id`s.
  */
 export async function rollbackLastArchetypeApplication(
   actor: LiveActorLike,
@@ -718,27 +853,70 @@ export async function rollbackLastArchetypeApplication(
     if (idx === -1) {
       return { restored: false, error: `Snapshot '${snapshotId}' not found.` };
     }
+    if (idx !== history.length - 1) {
+      return { restored: false, error: "Only the latest archetype snapshot can be rolled back safely." };
+    }
     const snap = history[idx]!;
+    const rawCurIds = typeof actor.getFlag === "function"
+      ? actor.getFlag("pf1-next", "activeArchetypeIds")
+      : actor.flags?.["pf1-next"]?.activeArchetypeIds;
+    const curIds = Array.isArray(rawCurIds) ? (rawCurIds as string[]) : [];
+    if (JSON.stringify(curIds) !== JSON.stringify(snap.appliedArchetypeIds)) {
+      return { restored: false, error: "Archetype state changed after this snapshot; rollback aborted to prevent corruption." };
+    }
 
+    const errors: string[] = [];
     if (snap.createdItemIds.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
       const existingIds = new Set(getActorItems(actor).map((i) => i.id));
       const toDelete = snap.createdItemIds.filter((id) => existingIds.has(id));
       if (toDelete.length > 0) {
-        await actor.deleteEmbeddedDocuments("Item", toDelete);
+        try {
+          await actor.deleteEmbeddedDocuments("Item", toDelete);
+        } catch (err) {
+          errors.push(err instanceof Error ? err.message : String(err));
+        }
       }
     }
-    if (snap.deletedItemData.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
-      await actor.createEmbeddedDocuments("Item", [...snap.deletedItemData]);
+    if (errors.length === 0 && snap.deletedItemData.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
+      try {
+        await actor.createEmbeddedDocuments("Item", [...snap.deletedItemData], { keepId: true });
+      } catch (err) {
+        errors.push(err instanceof Error ? err.message : String(err));
+      }
     }
-    if (snap.priorItemStates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
-      const revertUpdates = snap.priorItemStates.map((st) => ({
-        _id: st.id,
-        "system.disabled": st.disabled,
-        "flags.pf1-next.replacedByArchetype": st.replacedByArchetype,
-        "flags.pf1-next.alteredByArchetype": st.alteredByArchetype,
-        "flags.pf1-next.delayedUntilLevel": st.delayedUntilLevel,
-      }));
-      await actor.updateEmbeddedDocuments("Item", revertUpdates);
+    if (errors.length === 0 && snap.priorItemStates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+      const revertUpdates = snap.priorItemStates.map((st) => {
+        if (st.itemType === "class") {
+          return st.activeArchetypes === null || st.activeArchetypes === undefined
+            ? { _id: st.id, "flags.pf1-next.-=activeArchetypes": null }
+            : { _id: st.id, "flags.pf1-next.activeArchetypes": [...st.activeArchetypes] };
+        }
+        const patch: Record<string, unknown> = {
+          _id: st.id,
+          "system.disabled": st.disabled,
+        };
+        if (st.replacedByArchetype === null) patch["flags.pf1-next.-=replacedByArchetype"] = null;
+        else patch["flags.pf1-next.replacedByArchetype"] = st.replacedByArchetype;
+        if (st.alteredByArchetype === null) patch["flags.pf1-next.-=alteredByArchetype"] = null;
+        else patch["flags.pf1-next.alteredByArchetype"] = st.alteredByArchetype;
+        if (st.delayedUntilLevel === null) patch["flags.pf1-next.-=delayedUntilLevel"] = null;
+        else patch["flags.pf1-next.delayedUntilLevel"] = st.delayedUntilLevel;
+        if (st.preArchetypeDisabled === null || st.preArchetypeDisabled === undefined) {
+          patch["flags.pf1-next.-=preArchetypeDisabled"] = null;
+        } else {
+          patch["flags.pf1-next.preArchetypeDisabled"] = st.preArchetypeDisabled;
+        }
+        return patch;
+      });
+      try {
+        await actor.updateEmbeddedDocuments("Item", revertUpdates);
+      } catch (err) {
+        errors.push(err instanceof Error ? err.message : String(err));
+      }
+    }
+
+    if (errors.length > 0) {
+      return { restored: false, error: `Archetype rollback encountered errors: ${errors.join("; ")}` };
     }
 
     history.splice(idx, 1);

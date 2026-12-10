@@ -84,8 +84,8 @@ export interface AcrobaticsEnemyCheckPlan {
   readonly throughEnemySpace: boolean;
   /** Exact DC (exposed ONLY to GM; `null` in player privacy mode!). */
   readonly dc: number | null;
-  /** Internal DC retained for GM-side resolution / private snapshots. */
-  readonly authoritativeDc: number;
+  /** Internal DC retained ONLY in GM mode (omitted in player mode to prevent zero-wire CMD leaks). */
+  readonly authoritativeDc?: number;
   readonly stepIndex: number;
 }
 
@@ -108,6 +108,8 @@ export interface DragMovementPlanInput {
   readonly mover: TacticalToken & { readonly levelId?: string | null };
   readonly path: readonly GridCoord[];
   readonly enemies: readonly DragEnemyCandidate[];
+  /** Optional non-enemy tokens (allies / neutral obstacles) that obstruct Charge lanes. */
+  readonly occupants?: readonly DragEnemyCandidate[];
   readonly walls?: readonly WallSegment[];
   readonly baseSpeedFt?: number;
   readonly withdrawActive?: boolean;
@@ -215,6 +217,33 @@ function segmentCrossesWall(a: Point2D, b: Point2D, walls: readonly WallSegment[
   return false;
 }
 
+/**
+ * Expand sparse ruler waypoints (e.g. `[(0,0), (4,0)]`) into every traversed grid square
+ * using Chebyshev/Bresenham interpolation so Charge closest-square, occupancy, and AoO checks
+ * never skip intermediate squares.
+ */
+export function expandSparseGridPath(rawPath: readonly GridCoord[]): GridCoord[] {
+  if (rawPath.length <= 1) return rawPath.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }));
+  const out: GridCoord[] = [{ x: Math.round(rawPath[0]!.x), y: Math.round(rawPath[0]!.y) }];
+  for (let i = 1; i < rawPath.length; i += 1) {
+    const start = out[out.length - 1]!;
+    const end = { x: Math.round(rawPath[i]!.x), y: Math.round(rawPath[i]!.y) };
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const steps = Math.max(Math.abs(dx), Math.abs(dy));
+    if (steps === 0) continue;
+    for (let s = 1; s <= steps; s += 1) {
+      const cx = Math.round(start.x + (dx * s) / steps);
+      const cy = Math.round(start.y + (dy * s) / steps);
+      const prev = out[out.length - 1]!;
+      if (cx !== prev.x || cy !== prev.y) {
+        out.push({ x: cx, y: cy });
+      }
+    }
+  }
+  return out;
+}
+
 export function buildDragPathHash(
   moverId: string,
   path: readonly GridCoord[],
@@ -235,7 +264,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
   const baseSpeedFt = Math.max(5, Number(input.baseSpeedFt ?? 30));
   const withdrawActive = Boolean(input.withdrawActive);
   const acrobaticsState: AcrobaticsToggleState = input.acrobaticsState ?? "off";
-  const path = input.path;
+  const path = expandSparseGridPath(input.path);
   const pathHash = buildDragPathHash(input.mover.id, path, withdrawActive, acrobaticsState);
 
   if (path.length <= 1) {
@@ -259,8 +288,15 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
   const visibleEnemies = input.enemies.filter((e) =>
     e.id !== input.mover.id && isEnemyVisibleToPlanner(e, input.mover.levelId, privacyMode),
   );
+  const visibleOccupants = [
+    ...visibleEnemies,
+    ...(input.occupants ?? []).filter((o) =>
+      o.id !== input.mover.id && isEnemyVisibleToPlanner(o, input.mover.levelId, privacyMode),
+    ),
+  ];
 
-  // Determine Charge eligibility: straight line, >= 10 ft, <= 2x speed, unobstructed, ends within mover melee reach of a visible foe
+  // Determine Charge eligibility: straight line, >= 10 ft, <= 2x speed, unobstructed by walls OR creatures (swept footprint),
+  // stopping at the closest square along the line from which the mover threatens a visible foe (CRB p. 198).
   const moverConds = new Set((input.mover.conditions ?? []).map((c) => c.toLowerCase()));
   const blockedFromCharge = Boolean(input.difficultTerrain)
     || Array.from(moverConds).some((c) => CHARGE_BLOCKING_CONDITIONS.has(c));
@@ -276,7 +312,18 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     const startCenter: Point2D = { x: path[0]!.x + 0.5, y: path[0]!.y + 0.5 };
     const endCoord = path[path.length - 1]!;
     const endCenter: Point2D = { x: endCoord.x + 0.5, y: endCoord.y + 0.5 };
-    if (!segmentCrossesWall(startCenter, endCenter, walls)) {
+    // Check wall obstruction AND swept-footprint creature obstruction along every traversed square (except start)
+    const occupantFootprints = visibleOccupants.map((o) => getTokenOccupiedSquares(o));
+    let creatureBlockingLane = false;
+    for (let i = 1; i < path.length; i += 1) {
+      const sq = path[i]!;
+      const swept = getTokenOccupiedSquares({ ...input.mover, x: sq.x, y: sq.y });
+      if (occupantFootprints.some((fp) => squaresOverlap(swept, fp))) {
+        creatureBlockingLane = true;
+        break;
+      }
+    }
+    if (!creatureBlockingLane && !segmentCrossesWall(startCenter, endCenter, walls)) {
       const moverAtEnd: TacticalToken = { ...input.mover, x: endCoord.x, y: endCoord.y };
       const moverReach = computeReachRing(moverAtEnd, { offTurnOnly: false, gridSizePx });
       for (const foe of visibleEnemies) {
@@ -418,20 +465,31 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
       if (!seenAcroEnemy.has(foe.id)) {
         const additionalOpponents = seenAcroEnemy.size;
         seenAcroEnemy.add(foe.id);
-        const baseCmd = Number.isFinite(Number(foe.cmd)) ? Number(foe.cmd) : 15;
-        const authoritativeDc =
-          baseCmd
-          + (throughEnemySpace ? 5 : 0)
-          + additionalOpponents * 2
-          + (acrobaticsState === "full" ? 10 : 0);
-        acrobaticsChecks.push({
-          enemyId: foe.id,
-          enemyName: foe.name ?? "Enemy",
-          throughEnemySpace,
-          dc: privacyMode === "gm" ? authoritativeDc : null,
-          authoritativeDc,
-          stepIndex: prov.stepIndex,
-        });
+        if (privacyMode === "gm") {
+          const baseCmd = Number.isFinite(Number(foe.cmd)) ? Number(foe.cmd) : 15;
+          const authoritativeDc =
+            baseCmd
+            + (throughEnemySpace ? 5 : 0)
+            + additionalOpponents * 2
+            + (acrobaticsState === "full" ? 10 : 0);
+          acrobaticsChecks.push({
+            enemyId: foe.id,
+            enemyName: foe.name ?? "Enemy",
+            throughEnemySpace,
+            dc: authoritativeDc,
+            authoritativeDc,
+            stepIndex: prov.stepIndex,
+          });
+        } else {
+          // Strict zero-wire GM privacy: NEVER compute or expose NPC CMD-derived DCs in player mode!
+          acrobaticsChecks.push({
+            enemyId: foe.id,
+            enemyName: foe.name ?? "Enemy",
+            throughEnemySpace,
+            dc: null,
+            stepIndex: prov.stepIndex,
+          });
+        }
       }
     }
   }
@@ -489,12 +547,12 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     modeLabel = provokingCount > 0 ? `Withdraw [W] · ${provokingCount} AoO` : "Withdraw [W]";
   } else if (mode === "acrobatics-half") {
     const dcNote = privacyMode === "gm" && acrobaticsChecks.length > 0
-      ? ` (DC ${Math.max(...acrobaticsChecks.map((c) => c.authoritativeDc))})`
+      ? ` (DC ${Math.max(...acrobaticsChecks.map((c) => c.dc ?? 0))})`
       : "";
     modeLabel = `Acrobatics [A] · Half${dcNote}`;
   } else if (mode === "acrobatics-full") {
     const dcNote = privacyMode === "gm" && acrobaticsChecks.length > 0
-      ? ` (DC ${Math.max(...acrobaticsChecks.map((c) => c.authoritativeDc))})`
+      ? ` (DC ${Math.max(...acrobaticsChecks.map((c) => c.dc ?? 0))})`
       : " (+10 DC)";
     modeLabel = `Acrobatics [A] · Full${dcNote}`;
   } else if (mode === "charge") {

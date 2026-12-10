@@ -17,12 +17,16 @@ export interface ActorHealthSnapshot {
   readonly temp: number;
   readonly nonlethal: number;
   readonly vigor?: number;
+  readonly tempVigor?: number;
   readonly wounds?: number;
+  readonly defensePools?: Readonly<Record<string, number>>;
 }
 
 export interface AppliedUndoRecord {
   readonly buttonKey: string;
   readonly appliedAt: number;
+  readonly messageId?: string | null;
+  readonly appliedOpIds?: readonly string[];
   readonly entries: readonly {
     readonly actorUuid: string;
     readonly before: ActorHealthSnapshot;
@@ -167,12 +171,24 @@ export function checkUndoDrift(
       || cur.temp !== entry.after.temp
       || cur.nonlethal !== entry.after.nonlethal
       || (entry.after.vigor !== undefined && cur.vigor !== entry.after.vigor)
+      || (entry.after.tempVigor !== undefined && cur.tempVigor !== entry.after.tempVigor)
       || (entry.after.wounds !== undefined && cur.wounds !== entry.after.wounds);
     if (drifted) driftedActorUuids.push(entry.actorUuid);
 
     const deltaHp = entry.before.hp - entry.after.hp;
     const deltaTemp = entry.before.temp - entry.after.temp;
     const deltaNonlethal = entry.before.nonlethal - entry.after.nonlethal;
+    const defensePools: Record<string, number> = {};
+    if (entry.before.defensePools && entry.after.defensePools) {
+      for (const [poolId, beforeRem] of Object.entries(entry.before.defensePools)) {
+        const afterRem = entry.after.defensePools[poolId] ?? beforeRem;
+        const deltaPool = beforeRem - afterRem;
+        if (deltaPool !== 0) {
+          const curRem = cur.defensePools?.[poolId] ?? afterRem;
+          defensePools[poolId] = Math.max(0, curRem + deltaPool);
+        }
+      }
+    }
     revertPlans.push({
       actorUuid: entry.actorUuid,
       deltaHp,
@@ -186,9 +202,13 @@ export function checkUndoDrift(
         ...(entry.before.vigor !== undefined && cur.vigor !== undefined
           ? { vigor: cur.vigor + (entry.before.vigor - (entry.after.vigor ?? entry.before.vigor)) }
           : {}),
+        ...(entry.before.tempVigor !== undefined && cur.tempVigor !== undefined
+          ? { tempVigor: Math.max(0, cur.tempVigor + (entry.before.tempVigor - (entry.after.tempVigor ?? entry.before.tempVigor))) }
+          : {}),
         ...(entry.before.wounds !== undefined && cur.wounds !== undefined
           ? { wounds: cur.wounds + (entry.before.wounds - (entry.after.wounds ?? entry.before.wounds)) }
           : {}),
+        ...(Object.keys(defensePools).length > 0 ? { defensePools } : {}),
       },
     });
   }
