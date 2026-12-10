@@ -172,14 +172,33 @@ export class CombatPF extends foundry.documents.Combat {
     if (context.diff === false || context.recursive === false) return; // Don't diff if we were told not to diff
 
     if ("turn" in changed || "round" in changed) {
-      // Record origin turn and round
+      // Master Spec v2.5 L4.6: capture BOTH the departing occurrence AND pre-update initiative order
+      // BEFORE Foundry mutates turn/round so post-update turn-order changes never misidentify the departing turn!
+      const departingCombatant = this.turns?.at?.(this.turn) ?? this.combatant ?? null;
+      const preUpdateTurns = Array.isArray(this.turns)
+        ? this.turns.map((c) => ({
+            combatantId: c?.id ?? null,
+            tokenId: c?.tokenId ?? c?.token?.id ?? null,
+            actorUuid: c?.actor?.uuid ?? null,
+            combatant: c,
+          }))
+        : [];
       context.pf1 ??= {};
-      context.pf1.from = { turn: this.turn, round: this.round };
+      context.pf1.from = {
+        combatId: this.id ?? null,
+        turn: this.turn,
+        round: this.round,
+        combatantId: departingCombatant?.id ?? null,
+        tokenId: departingCombatant?.tokenId ?? departingCombatant?.token?.id ?? null,
+        actorUuid: departingCombatant?.actor?.uuid ?? null,
+        combatant: departingCombatant,
+        preUpdateTurns,
+      };
     }
   }
 
   /**
-   * New turn handling.
+   * New turn handling (Master Spec v2.5 L4.6 chronological occurrence dispatch).
    *
    * @internal
    * @param {object} changed - Changed data
@@ -190,16 +209,98 @@ export class CombatPF extends foundry.documents.Combat {
     if (!this._isForwardTime(changed, context)) return;
 
     if (context.pf1?.from) {
-      const skipped = this._detectSkippedTurns(context.pf1.from, context);
-      await this._handleSkippedTurns(skipped, context);
+      const from = context.pf1.from;
+      // 1. Dispatch the departing occurrence ONCE using the pre-update snapshot (never suppressed by post-update turns!)
+      await this._processEndTurn(from, context);
 
-      const previous = this.turns.at(this.turn - 1);
-      if (!skipped.has(previous)) await this._processEndTurn(context.pf1?.from, context);
+      // 2. Dispatch skipped occurrences strictly in chronological order, keyed by (combatId, round, combatantId)
+      const skippedOccurrences = this._collectSkippedOccurrences(from, context);
+      const skippedSet = new Set(skippedOccurrences.map((occ) => occ.combatant).filter(Boolean));
+      if (skippedSet.size > 0) {
+        pf1.utils.internal.callOldHook("pf1CombatTurnSkip", "pf1.combat.turnSkip", false, this, skippedSet, context);
+        Hooks.callAll("pf1.combat.turnSkip", this, skippedSet, context);
+        await this._handleSkippedTurns(skippedOccurrences, context);
+      }
     }
 
     await this._processTurnStart(changed, context, userId);
 
     await this._processInitiative(context);
+  }
+
+  /**
+   * Build chronological skipped occurrences between `(from.round, from.turn)` (exclusive) and
+   * `(this.round, this.turn)` (exclusive), supporting multi-round jumps and round wraps where
+   * the same linked combatant appears in multiple rounds.
+   *
+   * @internal
+   */
+  _collectSkippedOccurrences(from = {}, _context = {}) {
+    const startRound = Number(from.round ?? 0);
+    const startTurn = Number(from.turn ?? 0);
+    const endRound = Number(this.round ?? 0);
+    const endTurn = Number(this.turn ?? 0);
+    const turns = Array.isArray(this.turns) ? this.turns : [];
+    const preTurns = Array.isArray(from.preUpdateTurns) && from.preUpdateTurns.length > 0
+      ? from.preUpdateTurns
+      : turns.map((c) => ({
+          combatantId: c?.id ?? null,
+          tokenId: c?.tokenId ?? c?.token?.id ?? null,
+          actorUuid: c?.actor?.uuid ?? null,
+          combatant: c,
+        }));
+
+    if (turns.length === 0 || endRound < startRound) return [];
+    if (endRound === startRound && endTurn <= startTurn + 1) return [];
+
+    const occurrences = [];
+    const seenKeys = new Set();
+    const combatId = this.id ?? from.combatId ?? null;
+    const departingKey = from.combatantId ? `${combatId ?? ""}:${startRound}:${from.combatantId}` : null;
+
+    const pushOccurrence = (entry, occRound) => {
+      if (!entry?.combatant) return;
+      const cid = entry.combatantId ?? entry.combatant.id ?? null;
+      const key = `${combatId ?? ""}:${occRound}:${cid ?? ""}`;
+      if (departingKey && key === departingKey) return;
+      if (seenKeys.has(key)) return;
+      seenKeys.add(key);
+      occurrences.push({
+        combatId,
+        round: occRound,
+        combatantId: cid,
+        tokenId: entry.tokenId ?? entry.combatant.tokenId ?? entry.combatant.token?.id ?? null,
+        actorUuid: entry.actorUuid ?? entry.combatant.actor?.uuid ?? null,
+        combatant: entry.combatant,
+      });
+    };
+
+    if (endRound === startRound) {
+      for (let idx = startTurn + 1; idx < endTurn && idx < turns.length; idx += 1) {
+        const c = turns[idx];
+        pushOccurrence({ combatantId: c?.id ?? null, tokenId: c?.tokenId ?? c?.token?.id ?? null, actorUuid: c?.actor?.uuid ?? null, combatant: c }, startRound);
+      }
+      return occurrences;
+    }
+
+    // Remainder of startRound using pre-update turn order
+    for (let idx = startTurn + 1; idx < preTurns.length; idx += 1) {
+      pushOccurrence(preTurns[idx], startRound);
+    }
+    // Any intermediate full rounds (capped safely for pathological jumps)
+    const maxIntermediate = Math.min(endRound - 1, startRound + 100);
+    for (let r = startRound + 1; r <= maxIntermediate; r += 1) {
+      for (const c of turns) {
+        pushOccurrence({ combatantId: c?.id ?? null, tokenId: c?.tokenId ?? c?.token?.id ?? null, actorUuid: c?.actor?.uuid ?? null, combatant: c }, r);
+      }
+    }
+    // Leading turns of endRound before current turn
+    for (let idx = 0; idx < endTurn && idx < turns.length; idx += 1) {
+      const c = turns[idx];
+      pushOccurrence({ combatantId: c?.id ?? null, tokenId: c?.tokenId ?? c?.token?.id ?? null, actorUuid: c?.actor?.uuid ?? null, combatant: c }, endRound);
+    }
+
+    return occurrences;
   }
 
   /**
@@ -274,52 +375,102 @@ export class CombatPF extends foundry.documents.Combat {
    * @returns {Promise<void>}
    */
   async _handleSkippedTurns(skipped, context) {
-    if (skipped.size === 0) return;
+    const occurrences = Array.isArray(skipped)
+      ? skipped
+      : Array.from(skipped ?? [], (combatant) => ({
+          combatId: this.id ?? null,
+          round: this.round,
+          combatantId: combatant?.id ?? null,
+          tokenId: combatant?.tokenId ?? combatant?.token?.id ?? null,
+          actorUuid: combatant?.actor?.uuid ?? null,
+          combatant,
+        }));
+    if (occurrences.length === 0) return;
     if (!game.user.isActiveGM) return;
 
-    const currentTurn = this.turn;
-    const event = "turnEnd";
+    const currentRound = Number(this.round ?? 0);
+    const { worldTime } = context.pf1 ?? { worldTime: game.time?.worldTime ?? 0 };
+    const roundTime = Number(CONFIG?.time?.roundTime ?? 6) || 6;
 
-    const { worldTime } = context.pf1;
-
-    const promises = [];
-
-    // Expire effects for skipped combatants
-    for (const combatant of skipped) {
-      const actor = combatant.actor;
+    // Dispatch skipped occurrences sequentially in chronological order so round wraps
+    // visiting the same linked combatant in two rounds process strictly in order!
+    for (const occ of occurrences) {
+      const combatant = occ.combatant;
+      const actor = combatant?.actor;
       if (!actor) continue;
 
-      // Adjust expiration time for those who come after in initiative (their expiration was for previous round)
-      const turn = this.turns.indexOf(combatant);
-      const timeOffset = turn > currentTurn ? -CONFIG.time.roundTime : 0;
+      const occRound = Number(occ.round ?? currentRound);
+      const timeOffset = (occRound - currentRound) * roundTime;
+      const occSnapshot = {
+        combat: this,
+        worldTime,
+        timeOffset,
+        event: "turnEnd",
+        departingRound: occRound,
+        activeCombatantId: occ.combatantId ?? combatant.id ?? null,
+        activeTokenId: occ.tokenId ?? combatant.tokenId ?? combatant.token?.id ?? null,
+        activeActorUuid: occ.actorUuid ?? actor.uuid ?? null,
+      };
 
-      const p = actor.expireActiveEffects({ timeOffset, worldTime, combat: this, event });
-      promises.push(p);
+      try {
+        await processActorCombatTurnEnd(actor, {
+          combat: this,
+          worldTime: worldTime + timeOffset,
+          departingRound: occRound,
+          activeCombatantId: occSnapshot.activeCombatantId,
+          activeTokenId: occSnapshot.activeTokenId,
+          activeActorUuid: occSnapshot.activeActorUuid,
+          gameObj: game,
+          ChatMessageClass: ChatMessage,
+        });
+      }
+      catch (error) {
+        console.error(error, actor);
+      }
+
+      try {
+        await actor.expireActiveEffects(occSnapshot);
+      }
+      catch (error) {
+        console.error(error, actor);
+      }
     }
 
-    await Promise.all(promises);
-    console.debug("PF1 | Handled", skipped.size, "skipped combatants(s)");
+    console.debug("PF1 | Handled", occurrences.length, "skipped occurrence(s)");
   }
 
   /**
-   * Handle end of turn
+   * Handle end of turn using the pre-update departing occurrence snapshot.
    *
    * @internal
-   * @param {object} originTime - Origin time frame
-   * @param {number} originTime.turn - Turn that ended
-   * @param {number} originTime.round - Round on which the turn ended
+   * @param {object} originTime - Pre-update departing occurrence snapshot
    * @param {object} context - Context
    */
-  async _processEndTurn({ turn, round } = {}, context = {}) {
-    const previous = this.turns.at(turn);
+  async _processEndTurn(originTime = {}, context = {}) {
+    const previous = originTime.combatant ?? this.turns?.at?.(originTime.turn) ?? null;
     const actor = previous?.actor;
     if (!actor) return;
 
+    const departingRound = typeof originTime.round === "number" && Number.isFinite(originTime.round)
+      ? originTime.round
+      : this.round;
+    const activeCombatantId = originTime.combatantId ?? previous?.id ?? null;
+    const activeTokenId = originTime.tokenId ?? previous?.tokenId ?? previous?.token?.id ?? null;
+    const activeActorUuid = originTime.actorUuid ?? actor.uuid ?? null;
     const worldTime = context.pf1?.worldTime ?? game.time?.worldTime ?? 0;
 
     if (game.user?.isActiveGM) {
       try {
-        await processActorCombatTurnEnd(actor, { combat: this, worldTime, gameObj: game, ChatMessageClass: ChatMessage });
+        await processActorCombatTurnEnd(actor, {
+          combat: this,
+          worldTime,
+          departingRound,
+          activeCombatantId,
+          activeTokenId,
+          activeActorUuid,
+          gameObj: game,
+          ChatMessageClass: ChatMessage,
+        });
       }
       catch (error) {
         console.error(error, actor);
@@ -334,6 +485,10 @@ export class CombatPF extends foundry.documents.Combat {
         combat: this,
         worldTime,
         event: "turnEnd",
+        departingRound,
+        activeCombatantId,
+        activeTokenId,
+        activeActorUuid,
       });
     }
     catch (error) {
@@ -349,16 +504,25 @@ export class CombatPF extends foundry.documents.Combat {
    * @param {options} context Context options
    */
   async _processTurnStart(changed, context) {
-    const actor = this.combatant?.actor;
+    const combatant = this.combatant ?? null;
+    const actor = combatant?.actor;
     if (!actor) return;
 
     const worldTime = context.pf1?.worldTime ?? game.time?.worldTime ?? 0;
+    const incomingRound = this.round;
+    const activeCombatantId = combatant.id ?? null;
+    const activeTokenId = combatant.tokenId ?? combatant.token?.id ?? null;
+    const activeActorUuid = actor.uuid ?? null;
 
     if (game.user?.isActiveGM) {
       try {
         await processActorCombatTurnStart(actor, {
           combat: this,
           worldTime,
+          round: incomingRound,
+          activeCombatantId,
+          activeTokenId,
+          activeActorUuid,
           gameObj: game,
           canvasObj: canvas,
           ChatMessageClass: ChatMessage,
@@ -378,6 +542,10 @@ export class CombatPF extends foundry.documents.Combat {
         combat: this,
         worldTime,
         event: "turnStart",
+        round: incomingRound,
+        activeCombatantId,
+        activeTokenId,
+        activeActorUuid,
       });
     }
     catch (error) {

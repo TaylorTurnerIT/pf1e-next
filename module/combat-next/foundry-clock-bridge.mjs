@@ -167,14 +167,73 @@ export function collectAllWorldAndSceneActors({
 }
 
 /**
+ * Build a structured combat identity anchor (`combatantId > tokenId > actorUuid`) per Master Spec v2.5 L4.6.
+ */
+export function buildCombatAnchor({ combatant = null, token = null, actor = null, combatantId = null, tokenId = null, actorUuid = null } = {}) {
+  return {
+    combatantId: combatantId ?? combatant?.id ?? null,
+    tokenId: tokenId ?? token?.document?.id ?? token?.id ?? combatant?.tokenId ?? combatant?.token?.id ?? null,
+    actorUuid: actorUuid ?? actor?.uuid ?? combatant?.actor?.uuid ?? token?.actor?.uuid ?? null,
+  };
+}
+
+/**
+ * Match the strongest stored identity tier on `anchor` (`combatantId` -> `tokenId` -> `actorUuid`),
+ * or require two equal non-null actor UUIDs for legacy actor-only effects (Master Spec v2.5 L4.6).
+ */
+export function matchAnchorIdentity(anchor, legacyActorUuid, activeSnapshot) {
+  if (!activeSnapshot || typeof activeSnapshot !== "object") return false;
+  if (anchor && typeof anchor === "object") {
+    if (typeof anchor.combatantId === "string" && anchor.combatantId.length > 0) {
+      return typeof activeSnapshot.combatantId === "string" && activeSnapshot.combatantId === anchor.combatantId;
+    }
+    if (typeof anchor.tokenId === "string" && anchor.tokenId.length > 0) {
+      return typeof activeSnapshot.tokenId === "string" && activeSnapshot.tokenId === anchor.tokenId;
+    }
+    if (typeof anchor.actorUuid === "string" && anchor.actorUuid.length > 0) {
+      return typeof activeSnapshot.actorUuid === "string" && activeSnapshot.actorUuid === anchor.actorUuid;
+    }
+  }
+  return typeof legacyActorUuid === "string"
+    && legacyActorUuid.length > 0
+    && typeof activeSnapshot.actorUuid === "string"
+    && activeSnapshot.actorUuid.length > 0
+    && legacyActorUuid === activeSnapshot.actorUuid;
+}
+
+function findRunningOriginCombat(originCombatId, { combat = null, gameObj = defaultGame() } = {}) {
+  if (!originCombatId) return null;
+  const candidates = [];
+  if (combat) candidates.push(combat);
+  if (gameObj?.combat && gameObj.combat !== combat) candidates.push(gameObj.combat);
+  const allCombats = gameObj?.combats;
+  if (allCombats && typeof allCombats[Symbol.iterator] === "function") {
+    for (const c of allCombats) {
+      if (c && !candidates.includes(c)) candidates.push(c);
+    }
+  }
+  else if (Array.isArray(allCombats?.contents)) {
+    for (const c of allCombats.contents) {
+      if (c && !candidates.includes(c)) candidates.push(c);
+    }
+  }
+  return candidates.find((c) => c?.id === originCombatId && c?.started === true) ?? null;
+}
+
+/**
  * Check whether an ActiveEffect should expire on the current caster/target combat turn
- * (surviving Delay, Ready, and initiative ties by keying on `casterActorUuid`!).
+ * (Master Spec v2.5 L4.6: originCombatId matching, strongest-tier anchor identity
+ * `combatantId > tokenId > actorUuid`, and explicit pre-update departing-round snapshots!).
  */
 export function evaluateNextEffectTurnExpiry(effect, {
   event = "time",
   worldTime = 0,
   combat = null,
   activeActorUuid = null,
+  activeCombatantId = null,
+  activeTokenId = null,
+  departingRound = null,
+  round = null,
 } = {}) {
   const nextFlags = effect?.flags?.["pf1-next"];
   if (!nextFlags || typeof nextFlags !== "object") return null;
@@ -196,14 +255,30 @@ export function evaluateNextEffectTurnExpiry(effect, {
 
   if (!timing) return null;
 
-  const currentRound = Number(combat?.round ?? 0);
-  const casterUuid = typeof nextFlags.casterActorUuid === "string" ? nextFlags.casterActorUuid : null;
+  const originCombatId = typeof nextFlags.originCombatId === "string" && nextFlags.originCombatId.length > 0
+    ? nextFlags.originCombatId
+    : (typeof nextFlags.combat === "string" && nextFlags.combat.length > 0 ? nextFlags.combat : null);
+
+  if (originCombatId && combat?.id && combat.id !== originCombatId) {
+    return false;
+  }
+
+  const hasStructuredAnchor = Boolean(nextFlags.casterAnchor || nextFlags.targetAnchor || originCombatId);
+  const activeSnapshot = {
+    combatantId: activeCombatantId ?? null,
+    tokenId: activeTokenId ?? null,
+    actorUuid: activeActorUuid ?? null,
+  };
 
   if (timing === "caster-turn-start") {
     if (event !== "turnStart" && event !== "casterTurnStart") return false;
-    if (casterUuid && activeActorUuid && casterUuid !== activeActorUuid) return false;
-    if (expiresOnRound !== null && currentRound > 0) {
-      return currentRound >= expiresOnRound;
+    const casterUuid = typeof nextFlags.casterActorUuid === "string" ? nextFlags.casterActorUuid : null;
+    if (nextFlags.casterAnchor || casterUuid) {
+      if (!matchAnchorIdentity(nextFlags.casterAnchor, casterUuid, activeSnapshot)) return false;
+    }
+    const effectiveRound = typeof round === "number" && Number.isFinite(round) ? round : Number(combat?.round ?? 0);
+    if (expiresOnRound !== null && effectiveRound > 0) {
+      return effectiveRound >= expiresOnRound;
     }
     if (expiresAtWorldTime !== null) {
       return worldTime >= expiresAtWorldTime;
@@ -218,16 +293,29 @@ export function evaluateNextEffectTurnExpiry(effect, {
 
   if (timing === "target-turn-start") {
     if (event !== "turnStart") return false;
-    if (targetUuid && activeActorUuid && targetUuid !== activeActorUuid) return false;
-    if (expiresOnRound !== null && currentRound > 0) return currentRound >= expiresOnRound;
+    if (nextFlags.targetAnchor || targetUuid) {
+      if (!matchAnchorIdentity(nextFlags.targetAnchor, targetUuid, activeSnapshot)) return false;
+    }
+    const effectiveRound = typeof round === "number" && Number.isFinite(round) ? round : Number(combat?.round ?? 0);
+    if (expiresOnRound !== null && effectiveRound > 0) return effectiveRound >= expiresOnRound;
     if (expiresAtWorldTime !== null) return worldTime >= expiresAtWorldTime;
     return false;
   }
 
   if (timing === "target-turn-end") {
     if (event !== "turnEnd") return false;
-    if (targetUuid && activeActorUuid && targetUuid !== activeActorUuid) return false;
-    if (expiresOnRound !== null && currentRound > 0) return currentRound >= expiresOnRound;
+    // L4.6: A turn-end check without an explicit departing snapshot CANNOT expire an anchored effect!
+    const hasDepartingSnapshot = (typeof departingRound === "number" && Number.isFinite(departingRound))
+      || Boolean(activeCombatantId || activeTokenId || activeActorUuid);
+    if (hasStructuredAnchor && !hasDepartingSnapshot) return false;
+    if (nextFlags.targetAnchor && typeof departingRound !== "number") return false;
+    if (nextFlags.targetAnchor || targetUuid) {
+      if (!matchAnchorIdentity(nextFlags.targetAnchor, targetUuid, activeSnapshot)) return false;
+    }
+    const effectiveRound = typeof departingRound === "number" && Number.isFinite(departingRound)
+      ? departingRound
+      : Number(combat?.round ?? 0);
+    if (expiresOnRound !== null && effectiveRound > 0) return effectiveRound >= expiresOnRound;
     if (expiresAtWorldTime !== null) return worldTime >= expiresAtWorldTime;
     return false;
   }
@@ -350,8 +438,19 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
   canvasObj = defaultCanvas(),
   combat = null,
   worldTime,
+  activeCombatantId = null,
+  activeTokenId = null,
+  round = null,
 } = {}) {
-  if (!gameObj?.user?.isActiveGM || !casterActorUuid) return 0;
+  if (!gameObj?.user?.isActiveGM) return 0;
+  const activeActorUuid = typeof casterActorUuid === "string"
+    ? casterActorUuid
+    : (casterActorUuid?.actorUuid ?? null);
+  const resolvedCombatantId = activeCombatantId ?? (typeof casterActorUuid === "object" ? casterActorUuid?.combatantId ?? null : null);
+  const resolvedTokenId = activeTokenId ?? (typeof casterActorUuid === "object" ? casterActorUuid?.tokenId ?? null : null);
+  if (!activeActorUuid && !resolvedCombatantId && !resolvedTokenId) return 0;
+  const resolvedRound = round ?? (typeof casterActorUuid === "object" ? casterActorUuid?.round ?? null : null);
+
   const resolvedWorldTime = typeof worldTime === "number" && Number.isFinite(worldTime)
     ? worldTime
     : Number(gameObj?.time?.worldTime ?? 0);
@@ -365,13 +464,15 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
     const buffsToDeactivate = new Set();
     for (const eff of collectApplicableEffects(actor)) {
       const nextFlags = eff?.flags?.["pf1-next"];
-      if (!nextFlags || nextFlags.casterActorUuid !== casterActorUuid) continue;
-      if (nextFlags.expiryTiming !== "caster-turn-start") continue;
+      if (!nextFlags || nextFlags.expiryTiming !== "caster-turn-start") continue;
       const shouldExpire = evaluateNextEffectTurnExpiry(eff, {
         event: "casterTurnStart",
         worldTime: resolvedWorldTime,
         combat: activeCombat,
-        activeActorUuid: casterActorUuid,
+        activeActorUuid,
+        activeCombatantId: resolvedCombatantId,
+        activeTokenId: resolvedTokenId,
+        round: resolvedRound,
       });
       if (!shouldExpire) continue;
       if (eff.parent && eff.parent !== actor && eff.parent.type === "buff" && eff.parent.id) {
@@ -408,14 +509,17 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
 }
 
 /**
- * Auto-delete expired spell `RegionDocumentPF` documents on `canvas.scene` during
- * `updateWorldTime` or combat turn starts (strictly active GM only).
+ * Auto-delete expired spell `RegionDocumentPF` documents across scenes during
+ * `updateWorldTime`, combat turn starts, or combat end (strictly active GM only).
  */
 export async function expireSpellRegions({
   gameObj = defaultGame(),
   canvasObj = defaultCanvas(),
   combat = null,
   activeCasterActorUuid = null,
+  activeCombatantId = null,
+  activeTokenId = null,
+  round = null,
   event = "time",
   worldTime,
 } = {}) {
@@ -439,7 +543,14 @@ export async function expireSpellRegions({
   const resolvedWorldTime = typeof worldTime === "number" && Number.isFinite(worldTime)
     ? worldTime
     : Number(gameObj?.time?.worldTime ?? 0);
-  const currentRound = Number(combat?.round ?? gameObj?.combat?.round ?? 0);
+  const currentRound = typeof round === "number" && Number.isFinite(round)
+    ? round
+    : Number(combat?.round ?? gameObj?.combat?.round ?? 0);
+  const activeSnapshot = {
+    combatantId: activeCombatantId ?? null,
+    tokenId: activeTokenId ?? null,
+    actorUuid: activeCasterActorUuid ?? null,
+  };
   let totalDeleted = 0;
 
   for (const scene of scenes) {
@@ -470,22 +581,37 @@ export async function expireSpellRegions({
             : null);
 
       let expired = false;
-      const activeCombat = combat ?? gameObj?.combat ?? null;
-      const regionCombatId = flags.combat ?? flags.combatId ?? null;
-      const originatingCombatRunning = Boolean(
-        regionCombatId
-        && activeCombat?.started
-        && activeCombat.id === regionCombatId,
-      );
-      if (event === "turnStart" && activeCasterActorUuid && flags.casterActorUuid === activeCasterActorUuid) {
-        if (expiresOnRound !== null && currentRound > 0 && currentRound >= expiresOnRound) {
-          expired = true;
+      const regionCombatId = flags.originCombatId ?? flags.combat ?? flags.combatId ?? null;
+      const runningOriginCombat = findRunningOriginCombat(regionCombatId, { combat, gameObj });
+      // Also check if anchor combatant was removed from running origin combat -> allow world-time fallback!
+      let anchorRemovedFromCombat = false;
+      if (runningOriginCombat && flags.casterAnchor?.combatantId) {
+        const combatantList = Array.isArray(runningOriginCombat.combatants?.contents)
+          ? runningOriginCombat.combatants.contents
+          : Array.from(runningOriginCombat.combatants ?? []);
+        if (combatantList.length > 0 && !combatantList.some((c) => c?.id === flags.casterAnchor.combatantId)) {
+          anchorRemovedFromCombat = true;
         }
-        else if (expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
+      }
+      const deferWorldTime = Boolean(runningOriginCombat && !anchorRemovedFromCombat);
+
+      if (event === "turnStart") {
+        const combatMatches = !regionCombatId || !combat?.id || combat.id === regionCombatId;
+        if (combatMatches && matchAnchorIdentity(flags.casterAnchor, flags.casterActorUuid ?? null, activeSnapshot)) {
+          if (expiresOnRound !== null && currentRound > 0 && currentRound >= expiresOnRound) {
+            expired = true;
+          }
+          else if (expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
+            expired = true;
+          }
+        }
+      }
+      else if (event === "combatEnd") {
+        if (regionCombatId && combat?.id === regionCombatId && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
           expired = true;
         }
       }
-      else if (event === "time" && !originatingCombatRunning && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
+      else if (event === "time" && !deferWorldTime && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
         expired = true;
       }
 
@@ -550,6 +676,10 @@ function escapeTickHtml(str) {
 export async function processActorCombatTurnStart(actor, {
   combat = null,
   worldTime,
+  round = null,
+  activeCombatantId = null,
+  activeTokenId = null,
+  activeActorUuid = null,
   gameObj = defaultGame(),
   canvasObj = defaultCanvas(),
   ChatMessageClass = defaultChatMessage(),
@@ -559,20 +689,30 @@ export async function processActorCombatTurnStart(actor, {
   const resolvedWorldTime = typeof worldTime === "number" && Number.isFinite(worldTime)
     ? worldTime
     : Number(gameObj?.time?.worldTime ?? 0);
+  const resolvedActorUuid = activeActorUuid ?? actor.uuid ?? null;
+  const resolvedCombatantId = activeCombatantId ?? combat?.combatant?.id ?? null;
+  const resolvedTokenId = activeTokenId ?? combat?.combatant?.tokenId ?? combat?.combatant?.token?.id ?? null;
+  const resolvedRound = typeof round === "number" && Number.isFinite(round) ? round : (combat?.round ?? null);
 
   // 1. Expire caster-turn-start effects & spell Regions anchored to this combatant
-  if (actor.uuid) {
-    await expireCasterAnchoredEffects(actor.uuid, {
+  if (resolvedActorUuid || resolvedCombatantId || resolvedTokenId) {
+    await expireCasterAnchoredEffects(resolvedActorUuid, {
       gameObj,
       canvasObj,
       combat,
       worldTime: resolvedWorldTime,
+      activeCombatantId: resolvedCombatantId,
+      activeTokenId: resolvedTokenId,
+      round: resolvedRound,
     });
     await expireSpellRegions({
       gameObj,
       canvasObj,
       combat,
-      activeCasterActorUuid: actor.uuid,
+      activeCasterActorUuid: resolvedActorUuid,
+      activeCombatantId: resolvedCombatantId,
+      activeTokenId: resolvedTokenId,
+      round: resolvedRound,
       event: "turnStart",
       worldTime: resolvedWorldTime,
     });
@@ -741,6 +881,10 @@ export async function processActorCombatTurnStart(actor, {
 export async function processActorCombatTurnEnd(actor, {
   combat = null,
   worldTime,
+  departingRound = null,
+  activeCombatantId = null,
+  activeTokenId = null,
+  activeActorUuid = null,
   gameObj = defaultGame(),
   ChatMessageClass = defaultChatMessage(),
 } = {}) {
@@ -748,6 +892,7 @@ export async function processActorCombatTurnEnd(actor, {
   const resolvedWorldTime = typeof worldTime === "number" && Number.isFinite(worldTime)
     ? worldTime
     : Number(gameObj?.time?.worldTime ?? 0);
+  const resolvedActorUuid = activeActorUuid ?? actor.uuid ?? null;
 
   // Expire target-turn-end effects on this actor (including item-owned Buff trackers)
   const toDelete = [];
@@ -757,7 +902,10 @@ export async function processActorCombatTurnEnd(actor, {
       event: "turnEnd",
       worldTime: resolvedWorldTime,
       combat,
-      activeActorUuid: actor.uuid ?? null,
+      departingRound,
+      activeCombatantId,
+      activeTokenId,
+      activeActorUuid: resolvedActorUuid,
     });
     if (!shouldExpire) continue;
     if (eff.parent && eff.parent !== actor && eff.parent.type === "buff" && eff.parent.id) {

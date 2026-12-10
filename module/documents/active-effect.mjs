@@ -55,17 +55,36 @@ export class ActiveEffectPF extends foundry.documents.ActiveEffect {
    * @param {number} options.worldTime
    * @returns
    */
-  isExpired(event, { combat, initiative = null, worldTime, activeActorUuid = null } = {}) {
+  isExpired(
+    event,
+    {
+      combat,
+      initiative = null,
+      worldTime,
+      activeActorUuid = null,
+      activeCombatantId = null,
+      activeTokenId = null,
+      departingRound = null,
+      round = null,
+    } = {},
+  ) {
     if (!this.active) return false;
 
     if (event === "combat" && this.system.end === "combat") return true;
 
-    // PF1e-Next caster-turn-start / target-turn-end expiration (CRB p. 178, Delay/Ready/tie-safe)
+    // PF1e-Next caster-turn-start / target-turn-end expiration (CRB p. 178, Delay/Ready/tie-safe, pre-update snapshot)
+    const fallbackActorUuid = event === "turnEnd" ? null : (combat?.combatant?.actor?.uuid ?? null);
+    const fallbackCombatantId = event === "turnEnd" ? null : (combat?.combatant?.id ?? null);
+    const fallbackTokenId = event === "turnEnd" ? null : (combat?.combatant?.tokenId ?? combat?.combatant?.token?.id ?? null);
     const nextExpired = evaluateNextEffectTurnExpiry(this, {
       event,
       worldTime,
       combat,
-      activeActorUuid: activeActorUuid ?? combat?.combatant?.actor?.uuid ?? null,
+      activeActorUuid: activeActorUuid ?? fallbackActorUuid,
+      activeCombatantId: activeCombatantId ?? fallbackCombatantId,
+      activeTokenId: activeTokenId ?? fallbackTokenId,
+      departingRound,
+      round,
     });
     if (typeof nextExpired === "boolean") return nextExpired;
 

@@ -130,19 +130,23 @@ export function effectiveRealityFraction(
 }
 
 /**
- * Returns effective spell slot level (+1 for Solid Shadows metamagic unless rod/reducer).
+ * Returns effective spell slot level (+1 for Solid Shadows + any extra stacked metamagic unless rod/reducer).
  */
 export function effectiveShadowSlotLevel(input: {
   readonly spellKey: ShadowSpellKey;
   readonly solidShadows?: boolean;
+  readonly extraMetamagicAdjustment?: number;
   readonly metamagicReducer?: number;
   readonly metamagicRod?: boolean;
 }): number {
   const spec = getShadowSpell(input.spellKey);
-  if (!input.solidShadows || input.metamagicRod) {
+  const solidAdj = input.solidShadows && !input.metamagicRod ? 1 : 0;
+  const extraAdj = Math.max(0, Math.trunc(input.extraMetamagicAdjustment ?? 0));
+  const totalRaw = solidAdj + extraAdj;
+  if (totalRaw <= 0) {
     return spec.spellLevel;
   }
-  const adj = Math.max(0, 1 - Math.max(0, Math.trunc(input.metamagicReducer ?? 0)));
+  const adj = Math.max(0, totalRaw - Math.max(0, Math.trunc(input.metamagicReducer ?? 0)));
   return spec.spellLevel + adj;
 }
 
@@ -185,6 +189,7 @@ export interface ShadowCastInput {
   readonly secondarySaveFailProb?: number;
   readonly secondaryPartialMult?: number;
   readonly mimickedSpellLevel?: number;
+  readonly extraMetamagicAdjustment?: number;
   readonly metamagicReducer?: number;
   readonly metamagicRod?: boolean;
 }
@@ -245,6 +250,7 @@ export function evaluateShadowCast(input: ShadowCastInput): ShadowCastResult {
   const slotLvl = effectiveShadowSlotLevel({
     spellKey: input.spellKey,
     solidShadows,
+    extraMetamagicAdjustment: input.extraMetamagicAdjustment ?? 0,
     metamagicReducer: input.metamagicReducer ?? 0,
     metamagicRod: input.metamagicRod ?? false,
   });

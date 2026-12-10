@@ -25,7 +25,12 @@ import {
   STANCE_SUBOPTIONS_FLAG_KEY,
   buildPipelineBundleFromActor,
 } from "./alt-tactical-bridge.mjs";
-import { METAMAGIC_ADJUSTMENTS, normalizeMetamagicKey } from "../../engine/metamagic-resolver.ts";
+import {
+  METAMAGIC_ADJUSTMENTS,
+  classifyMetamagicRodItem,
+  normalizeMetamagicKey,
+} from "../../engine/metamagic-resolver.ts";
+import { classifySpellProfile } from "./alt-spell-bridge.mjs";
 import {
   ensureDefaultCompiledRuleIndex,
   hasDefaultCompiledRuleIndex,
@@ -940,32 +945,24 @@ function extractActorMetamagicInventory(actor, spellDoc) {
     }
   }
 
-  // Extract owned Metamagic Rods & Pearl/Runestone of Power from equipment/consumables
+  // Extract owned Metamagic Rods & Pearl/Runestone of Power using single canonical matcher (L4.3)
   const rods = [];
   const recallItems = [];
   for (const item of items) {
     const name = String(item.name ?? "");
     const lower = name.toLowerCase();
-    if (lower.includes("metamagic rod")) {
-      let tier = "normal";
-      if (lower.includes("lesser")) tier = "lesser";
-      else if (lower.includes("greater")) tier = "greater";
-      const matchedKey = Array.from(CANONICAL_METAMAGIC_KEYS).find((k) => {
-        const stem = k.replace(/\s+spell$/, "");
-        return lower.includes(stem);
+    const classifiedRod = classifyMetamagicRodItem(name);
+    if (classifiedRod.isRod && classifiedRod.metamagicKey) {
+      const maxCharges = Math.max(1, Number(item.system?.uses?.max ?? 3));
+      const remaining = Math.max(0, Number(item.system?.uses?.value ?? maxCharges));
+      rods.push({
+        id: String(item.id),
+        name,
+        metamagic: classifiedRod.metamagicKey,
+        tier: classifiedRod.tier,
+        chargesRemaining: remaining,
+        maxCharges,
       });
-      if (matchedKey) {
-        const maxCharges = Math.max(1, Number(item.system?.uses?.max ?? 3));
-        const remaining = Math.max(0, Number(item.system?.uses?.value ?? maxCharges));
-        rods.push({
-          id: String(item.id),
-          name,
-          metamagic: matchedKey,
-          tier,
-          chargesRemaining: remaining,
-          maxCharges,
-        });
-      }
     }
     else if (lower.includes("pearl of power") || lower.includes("runestone of power")) {
       const lvlMatch = /(\d+)(?:st|nd|rd|th)?/i.exec(name);
@@ -985,16 +982,23 @@ function extractActorMetamagicInventory(actor, spellDoc) {
 
   // Match spellbook profile (v12 item-based `system.levels` + `system.profile` OR classic actor spellbooks)
   const profiles = collectSpellbookProfiles(actor);
-  const targetBookId = String(spellDoc?.system?.profile ?? spellDoc?.system?.spellbook ?? "");
-  const profile = profiles.find((p) => p.identifier === targetBookId || p.id === targetBookId) ?? profiles[0] ?? null;
+  const targetBookId = String(spellDoc?.system?.profile ?? "");
+  const profile = (targetBookId
+    ? profiles.find((p) => p.identifier === targetBookId || p.id === targetBookId)
+    : null) ?? profiles[0] ?? null;
 
+  const classification = spellDoc ? classifySpellProfile(spellDoc, actor) : null;
   const casterType = profile?.spontaneous ? "spontaneous" : "prepared";
   const castAblKey = String(profile?.ability ?? "int");
   const castingAbilityScore = Number(sys.abilities?.[castAblKey]?.total ?? sys.abilities?.[castAblKey]?.value ?? 10);
 
-  // Derive real max castable spell level AND live spell slot pools from spellbook (`levels` or `spells`)
+  // L4.3: Derive real max castable spell level from the real spellcasting profile when present
+  // (falling back to spell.system.level ONLY when the actor lacks any spellcasting profile/book metadata).
   const maxSlotLvl = getProfileMaxSlotLevel(profile?.spells);
-  const maxCastableSpellLevel = Math.max(1, Number(spellDoc?.system?.level ?? 1), maxSlotLvl);
+  const hasRealSlotProfile = Boolean(profile?.spells && maxSlotLvl > 0);
+  const maxCastableSpellLevel = hasRealSlotProfile
+    ? maxSlotLvl
+    : Math.max(1, Number(spellDoc?.system?.level ?? 1));
   const spellSlots = {};
   if (profile?.spells && typeof profile.spells === "object") {
     for (let lvl = 1; lvl <= 9; lvl += 1) {
@@ -1018,6 +1022,7 @@ function extractActorMetamagicInventory(actor, spellDoc) {
     maxCastableSpellLevel,
     spellSlots,
     profile,
+    classification,
   };
 }
 
@@ -1175,13 +1180,16 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     });
 
     const maxSlotLvl = getProfileMaxSlotLevel(liveProfile?.spells);
-    const maxCastableSpellLevel = liveProfile
-      ? Math.max(1, Number(this.#spellDoc?.system?.level ?? 1), maxSlotLvl)
-      : this.#state.maxCastableSpellLevel;
+    const hasRealSlotProfile = Boolean(liveProfile?.spells && maxSlotLvl > 0);
+    const maxCastableSpellLevel = hasRealSlotProfile
+      ? maxSlotLvl
+      : (liveProfile ? Math.max(1, Number(this.#spellDoc?.system?.level ?? 1)) : this.#state.maxCastableSpellLevel);
 
     this.#state = {
       ...this.#state,
       maxCastableSpellLevel,
+      castingAbilityScore: inv.castingAbilityScore,
+      ownedMetamagicFeats: inv.ownedMetamagicFeats,
       spells: liveSpells,
       rods: inv.rods,
       recallItems: inv.recallItems,
@@ -1495,8 +1503,26 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
     }
 
     const liveProfile = this.#syncLiveResourcesToState();
+    const spellClass = this.#spellDoc ? classifySpellProfile(this.#spellDoc, this.actor) : null;
+    if (spellClass?.requiresExplicitClassification) {
+      ui.notifications?.warn?.(spellClass.ambiguityReason ?? "Spellcasting profile requires explicit classification.");
+      return;
+    }
     const preSelectedSpellId = this.#state.selectedSpellId;
     const preOverlay = preSelectedSpellId ? this.#state.overlaysBySpellId?.[preSelectedSpellId] : null;
+    const hasPendingMetamagic = Boolean(
+      (preOverlay?.appliedMetamagicKeys?.length ?? 0) > 0
+      || (preOverlay?.appliedMetamagic?.length ?? 0) > 0
+      || preOverlay?.activeRodId,
+    );
+    if (hasPendingMetamagic && (spellClass?.isSpellLike === true || spellClass?.isAlchemyExtract === true)) {
+      ui.notifications?.warn?.(
+        spellClass.isSpellLike
+          ? "Spell-like abilities cannot use standard metamagic feats or metamagic rods."
+          : "Alchemist extracts cannot use standard metamagic feats or metamagic rods.",
+      );
+      return;
+    }
     const preRodId = preOverlay?.activeRodId ?? null;
     if (preRodId) {
       const liveRodDoc = this.actor?.items?.get?.(preRodId)
@@ -1758,7 +1784,7 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
     const safeKey = String(markerId ?? "illusion").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
     super({ ...options, id: options.id ?? `pf1alt-disbelief-tracker-${safeKey}` });
     this.#markerId = String(markerId ?? "");
-    this.#managerState = managerState ?? { markers: {}, contingencies: {}, currentRound: 1 };
+    this.#managerState = managerState ?? { markers: {}, contingencies: {}, round: 1 };
     this.#placeableDoc = options.placeableDoc ?? null;
     this.#persistState = typeof options.persistState === "function" ? options.persistState : null;
     this.#rng = options.rng;

@@ -608,7 +608,7 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
       9,
     );
 
-    // 3. Shades (80%) + Solid Shadows (+20%) caps cleanly at 100% even when disbelieved via True Seeing
+    // 3. Shades (80%) + Solid Shadows (+20%, legally reduced via Magical Lineage -1) caps cleanly at 100%
     const shades = placeFigmentMarker(createFigmentManagerState(), {
       id: "shades-solid",
       spellName: "Shades",
@@ -618,6 +618,7 @@ describe("P2-4: Tier-C Creative Magic & Illusion State Machine", () => {
       shadowMagic: {
         spellKey: "shades",
         solidShadows: true,
+        metamagicReducer: 1,
         casterStatMod: 7,
       },
       observers: [

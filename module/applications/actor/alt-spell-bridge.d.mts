@@ -1,3 +1,15 @@
+export function classifySpellProfile(spell: any, actor: any): {
+  profileId: string;
+  profileItem: any;
+  isSpellLike: boolean | null;
+  requiresExplicitClassification: boolean;
+  ambiguityReason: string | null;
+  isAlchemyExtract: boolean;
+  isStatExempt: boolean;
+  kind: string;
+  abilityKey: string;
+  abilityTotal: number | null;
+};
 export function extractSpellActionProfile(spell: any, actor: any, options?: any): any;
 export function rollDeterministicFormula(formula: string, options?: any): number;
 export function rollSpellDamageParts(damageSpecs: any[], options?: any): Promise<{

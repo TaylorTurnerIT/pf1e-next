@@ -578,6 +578,8 @@ export interface PlaceFigmentMarkerResult {
   readonly state: FigmentManagerState;
   readonly marker: FigmentMarker;
   readonly metamagicWarnings: readonly string[];
+  readonly blocked?: boolean;
+  readonly blockedReason?: string | null;
 }
 
 function buildObserverRecord(
@@ -746,6 +748,23 @@ export function placeFigmentMarker(
       extraDcBonus: sm.extraDcBonus ?? input.extraDcBonus ?? 0,
       dcOverride: input.dc ?? sm.dcOverride,
     });
+    const extraNonSolidAdj = Math.max(
+      0,
+      (metamagicResolution ? metamagicResolution.rawMetamagicAdjustment - (solid ? 1 : 0) : 0),
+    );
+    const shadowEval = evaluateShadowCast({
+      spellKey: sm.spellKey,
+      targetWillMod: 0,
+      casterStatMod: sm.casterStatMod ?? input.caster.castingAbilityMod,
+      spellFocusBonus: sm.spellFocusBonus ?? 0,
+      solidShadows: solid,
+      extraMetamagicAdjustment: extraNonSolidAdj,
+      extraDcBonus: sm.extraDcBonus ?? input.extraDcBonus ?? 0,
+      dcOverride: shadowDc,
+      mimickedSpellLevel: sm.mimickedSpellLevel,
+      metamagicReducer: sm.metamagicReducer ?? (metamagicResolution?.effectiveReducerApplied ?? 0),
+      metamagicRod: sm.metamagicRod ?? Boolean(metamagicResolution?.rodCoveredMetamagic === "solid shadows"),
+    });
     computedDc = shadowDc;
     shadowMeta = Object.freeze({
       spellKey: sm.spellKey,
@@ -755,6 +774,56 @@ export function placeFigmentMarker(
       effectiveRealityPercent: Math.round(effReality * 100),
       disbeliefDc: shadowDc,
     });
+    if (!shadowEval.legal) {
+      const reason = shadowEval.blockedReason ?? "Illegal shadow magic placement.";
+      const blockedMarker: FigmentMarker = Object.freeze({
+        id: input.id ?? `blocked-shadow:${sm.spellKey}`,
+        spellKey,
+        spellUuid: input.spellUuid ?? `Compendium.pf1.spells.Item.${spellKey}`,
+        spellName,
+        spellLevel: baseSpellLevel,
+        effectiveSlotLevel: shadowEval.effectiveSlotLevel,
+        subschool,
+        casterId: input.caster.id,
+        casterName: input.caster.name,
+        casterUserId: input.caster.userId ?? null,
+        casterLevel,
+        dc: computedDc,
+        status: "dismissed",
+        mindBlankProtected: Boolean(input.mindBlankProtected),
+        isFleeting,
+        canSwiftDismiss: false,
+        dismissActionCost: "none",
+        requiresConcentration: false,
+        concentrationActive: false,
+        actionCost: "standard",
+        usesEffortlessTrickery: false,
+        maintainedThisRound: false,
+        roundsMaintained: 0,
+        baseDurationRounds: 0,
+        effectiveDurationRounds: 0,
+        remainingDurationRounds: 0,
+        awaitingTrigger: false,
+        durationHalvedByFleeting: false,
+        lingerRounds: 0,
+        extendedIllusionsBonusRounds: 0,
+        extendedIllusionsPermanentEligible: false,
+        lingerRemainingRounds: 0,
+        linkedEffectIds: Object.freeze([]),
+        shadowMagic: shadowMeta,
+        metamagicResolution,
+        observers: Object.freeze({}),
+        checkEnricherCommand: `@Check[will;dc=${computedDc};traits=illusion,disbelief]`,
+        originalBookVerified: false,
+      });
+      return {
+        state,
+        marker: blockedMarker,
+        metamagicWarnings: [...metamagicWarnings, reason],
+        blocked: true,
+        blockedReason: reason,
+      };
+    }
   } else {
     computedDc =
       input.dc !== undefined

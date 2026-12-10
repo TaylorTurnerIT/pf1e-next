@@ -83,10 +83,15 @@ import {
   type PF1NextRuntimeRegistrationResult,
 } from "./public-privacy-serializer";
 import {
+  bindPrePublicationSpellCapture,
   captureGmSpellSnapshotOnCreate,
+  clearPrePublicationCapturesForTests,
   handlePF1NextSpellOrEnricherAction,
+  handleSpellAoECaptureReplySocketMessage,
+  handleSpellAoECaptureSocketMessage,
   handleSpellSaveSocketMessage,
   hydrateNextCardForViewer,
+  requestPrePublicationSpellCapture,
 } from "./spell-card-controller";
 
 export {
@@ -97,6 +102,7 @@ export {
   PF1_NEXT_TEMPLATE_PATHS,
   SPELL_NEXT_CARD_TEMPLATE,
   acquireGmWriterLease,
+  bindPrePublicationSpellCapture,
   buildPrivateSnapshotKey,
   cacheGmAttackSnapshot,
   cacheGmSpellSnapshot,
@@ -104,6 +110,7 @@ export {
   captureGmSpellSnapshotOnCreate,
   clearGmSnapshotCache,
   clearGmWriterStateForTests,
+  clearPrePublicationCapturesForTests,
   discardGmAttackSnapshot,
   evaluateCardAutomationEligibility,
   extractChatActionPayload,
@@ -112,6 +119,8 @@ export {
   getLocalGmSessionId,
   handlePF1NextChatAction,
   handlePF1NextSpellOrEnricherAction,
+  handleSpellAoECaptureReplySocketMessage,
+  handleSpellAoECaptureSocketMessage,
   handleSpellSaveSocketMessage,
   hasActiveGM,
   hasPrivateClientSnapshotStore,
@@ -127,6 +136,7 @@ export {
   readHiddenOpReceipts,
   recordHiddenOpReceipt,
   releaseGmWriterLease,
+  requestPrePublicationSpellCapture,
   setLocalGmSessionIdForTests,
   withExclusiveGmWriter,
   type CardAutomationEligibility,
@@ -415,6 +425,8 @@ export function registerPF1NextRuntime(
     const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
     sock.on(channel, (payload: unknown, senderId?: string) => {
       void handleSpellSaveSocketMessage(payload, senderId, runtime);
+      void handleSpellAoECaptureSocketMessage(payload, senderId, runtime);
+      handleSpellAoECaptureReplySocketMessage(payload, senderId);
     });
   };
   bindSystemSocket();

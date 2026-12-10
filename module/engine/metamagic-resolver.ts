@@ -105,6 +105,10 @@ export interface MetamagicResolutionInput {
   readonly baseCastingTime?: BaseCastingTime;
   /** True when the caster has Spontaneous Metafocus or another exemption for this spell. */
   readonly spontaneousCastingTimeExempt?: boolean;
+  /** True when the cast is a Spell-Like Ability (barred from standard metamagic & rods; AbilityTypes.lean:163). */
+  readonly isSpellLike?: boolean;
+  /** True when the cast is an Alchemist Extract (barred from standard metamagic & rods; InheritedRules.lean:210). */
+  readonly isAlchemyExtract?: boolean;
 }
 
 export interface MetamagicViolation {
@@ -112,6 +116,7 @@ export interface MetamagicViolation {
     | "DUPLICATE_METAMAGIC"
     | "UNOWNED_METAMAGIC"
     | "UNBACKED_ROD"
+    | "UNUSED_METAMAGIC_ROD"
     | "ROD_LEVEL_CAP_EXCEEDED"
     | "ROD_CHARGES_EXHAUSTED"
     | "MULTIPLE_RODS_FORBIDDEN"
@@ -121,7 +126,11 @@ export interface MetamagicViolation {
     | "SPELL_PERFECTION_WRONG_SPELL"
     | "EXCEEDS_MAX_SLOT_LEVEL"
     | "CASTING_ABILITY_TOO_LOW"
-    | "INVALID_HEIGHTEN_LEVEL";
+    | "INVALID_HEIGHTEN_LEVEL"
+    | "SLA_METAMAGIC_FORBIDDEN"
+    | "EXTRACT_METAMAGIC_FORBIDDEN"
+    | "SPONTANEOUS_QUICKEN_FORBIDDEN"
+    | "LONG_CAST_QUICKEN_FORBIDDEN";
   readonly axiomId:
     | "A_METAMAGIC_01"
     | "A_METAMAGIC_02"
@@ -198,6 +207,93 @@ export function getMetamagicAdjustment(
 }
 
 /**
+ * Shared canonical PF1e Metamagic Rod name matcher (Master Spec v2.5 L4.3).
+ *
+ * Supports both `"Metamagic Rod"` and compendium `"Rod of <Metamagic>"` forms plus silent-`e`
+ * stems (`maximize` -> `maximize|maximized|maximizing`, `rime` -> `rime|rimed|riming`,
+ * `intensified` -> `intensify|intensified|intensifying`), with strict word boundaries so
+ * unrelated words like `"Primeval"` NEVER match `"rime"`.
+ */
+export function matchesMetamagicRodName(rodName: string, metamagicKey: string): boolean {
+  const lower = String(rodName ?? "").trim().toLowerCase();
+  if (!lower || !/\brod\b/.test(lower)) return false;
+
+  const normKey = normalizeMetamagicKey(metamagicKey);
+  if (!normKey) return false;
+  const stem = normKey.replace(/\s+spell$/, "").trim();
+  if (!stem) return false;
+
+  const escaped = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const variants = new Set<string>([stem]);
+
+  // Handle multi-word keys (e.g., "solid shadows") directly, plus single-word inflection stems
+  if (!stem.includes(" ")) {
+    if (stem.endsWith("ied")) {
+      const root = stem.slice(0, -3);
+      variants.add(`${root}y`);
+      variants.add(`${root}ying`);
+    } else if (stem.endsWith("ing")) {
+      const root = stem.slice(0, -3);
+      variants.add(root);
+      variants.add(`${root}e`);
+      variants.add(`${root}ed`);
+    } else if (stem.endsWith("ed")) {
+      const root = stem.slice(0, -2);
+      variants.add(root);
+      variants.add(`${root}e`);
+      variants.add(`${root}ing`);
+    } else if (stem.endsWith("e")) {
+      const root = stem.slice(0, -1);
+      variants.add(`${root}ed`);
+      variants.add(`${root}ing`);
+    } else {
+      variants.add(`${stem}ed`);
+      variants.add(`${stem}ing`);
+    }
+  }
+
+  const pattern = new RegExp(`\\b(?:${Array.from(variants).map(escaped).join("|")})\\b`, "i");
+  if (!pattern.test(lower)) return false;
+
+  // Require explicit "metamagic" OR "rod of ..." / "<metamagic> rod" phrasing
+  if (lower.includes("metamagic")) return true;
+  if (/\brod\s+of\b/.test(lower)) return true;
+  const adjRodPattern = new RegExp(
+    `\\b(?:${Array.from(variants).map(escaped).join("|")})(?:\\s+spell)?\\s+rod\\b`,
+    "i",
+  );
+  return adjRodPattern.test(lower);
+}
+
+/**
+ * Classifies an inventory item name as a PF1e Metamagic Rod using the single canonical matcher.
+ */
+export function classifyMetamagicRodItem(rodName: string): {
+  readonly isRod: boolean;
+  readonly metamagicKey: string | null;
+  readonly tier: MetamagicRodTier;
+} {
+  const lower = String(rodName ?? "").trim().toLowerCase();
+  if (!lower || !/\brod\b/.test(lower)) {
+    return { isRod: false, metamagicKey: null, tier: "normal" };
+  }
+  let tier: MetamagicRodTier = "normal";
+  if (/\blesser\b/.test(lower)) tier = "lesser";
+  else if (/\bgreater\b/.test(lower)) tier = "greater";
+
+  // Match longer keys first so "solid shadows" / "greater" never collide with shorter stems
+  const keys = Object.keys(METAMAGIC_ADJUSTMENTS)
+    .filter((k) => k !== "rimed spell")
+    .sort((a, b) => b.length - a.length);
+  for (const key of keys) {
+    if (matchesMetamagicRodName(rodName, key)) {
+      return { isRod: true, metamagicKey: key, tier };
+    }
+  }
+  return { isRod: false, metamagicKey: null, tier };
+}
+
+/**
  * Checks whether an actor satisfies the Spell Perfection feat prerequisites (APG p. 169-170):
  * Spellcraft >= 15 ranks AND at least 3 distinct metamagic feats.
  */
@@ -254,6 +350,22 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
       seenApplied.add(key);
       normalizedApplied.push(key);
     }
+  }
+
+  // 1b. SLAs and Alchemist Extracts are barred from standard metamagic feats and rods (L4.2)
+  if (input.isSpellLike && (normalizedApplied.length > 0 || Boolean(input.requestedRod))) {
+    violations.push({
+      code: "SLA_METAMAGIC_FORBIDDEN",
+      axiomId: "A_METAMAGIC_01",
+      message: `Spell-like ability "${input.spellName}" cannot use standard metamagic feats or metamagic rods (AbilityTypes.lean:163).`,
+    });
+  }
+  if (input.isAlchemyExtract && (normalizedApplied.length > 0 || Boolean(input.requestedRod))) {
+    violations.push({
+      code: "EXTRACT_METAMAGIC_FORBIDDEN",
+      axiomId: "A_METAMAGIC_01",
+      message: `Alchemist extract "${input.spellName}" cannot use standard metamagic feats or metamagic rods (InheritedRules.lean:210).`,
+    });
   }
 
   // 2. Heighten Spell validation
@@ -337,12 +449,20 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
             message: `Metamagic Rod "${input.requestedRod}" has 0 daily charges remaining.`,
           });
         } else {
-          rodUsed = charged[0] ?? null;
-          if (rodUsed) {
-            const rodMm = normalizeMetamagicKey(rodUsed.metamagic);
+          const candidateRod = charged[0] ?? null;
+          if (candidateRod) {
+            const rodMm = normalizeMetamagicKey(candidateRod.metamagic);
             if (seenApplied.has(rodMm)) {
+              rodUsed = candidateRod;
               rodCoveredMetamagic = rodMm;
               rodAdjustmentSaved = adjFor(rodMm);
+            } else {
+              // F2 / L4.3-A: NEVER consume or return rodUsed when the rod's metamagic is not applied!
+              violations.push({
+                code: "UNUSED_METAMAGIC_ROD",
+                axiomId: "A_METAMAGIC_04",
+                message: `Metamagic Rod "${candidateRod.name}" (${rodMm}) was requested without applying "${rodMm}" to "${input.spellName}".`,
+              });
             }
           }
         }
@@ -512,14 +632,31 @@ export function resolveMetamagic(input: MetamagicResolutionInput): MetamagicReso
     });
   }
 
-  // 7. Spontaneous casting time (CRB p. 113; Quicken Spell swift-action override)
+  // 7. Spontaneous casting time & Quicken Spell legality (CRB pp. 113, 128; RuleOverride.lean:151-154)
+  // PF1e CRB p. 128 Special: spontaneous casters CAN apply Quicken Spell to spells with casting time
+  // <= 1 full-round action (overriding spontaneous full-round conversion to swift), whereas spells
+  // with casting time > 1 full-round action ("longer") CANNOT be quickened by any caster.
   const baseTime: BaseCastingTime = input.baseCastingTime ?? "standard";
   let effectiveCastingTime: BaseCastingTime = baseTime;
   const hasQuicken = seenApplied.has("quicken spell");
   const hasNonQuicken = normalizedApplied.some((k) => k !== "quicken spell");
 
   if (hasQuicken) {
-    effectiveCastingTime = "swift";
+    const spontaneousExceedsFullRound =
+      Boolean(input.isSpontaneousCaster)
+      && baseTime === "full-round"
+      && hasNonQuicken
+      && !input.spontaneousCastingTimeExempt
+      && rodCoveredMetamagic !== "quicken spell";
+    if (baseTime === "longer" || spontaneousExceedsFullRound) {
+      violations.push({
+        code: "LONG_CAST_QUICKEN_FORBIDDEN",
+        axiomId: "A_METAMAGIC_01",
+        message: `Cannot apply Quicken Spell to "${input.spellName}" with a casting time longer than 1 full round (CRB p. 128).`,
+      });
+    } else {
+      effectiveCastingTime = "swift";
+    }
   } else if (
     input.isSpontaneousCaster &&
     hasNonQuicken &&

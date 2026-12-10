@@ -1134,10 +1134,17 @@ export class SpellcastingModel extends CompactingMixin(foundry.abstract.TypeData
 
     if (!casting.name) throw new Error("Can not create a nameless spellcasting profile");
 
+    const sourceClassId = cls?.id ?? cls?._id ?? null;
     const itemData = {
       name: casting.name,
       type: "spellcasting",
       img: casting.img || cls.img,
+      flags: {
+        "pf1-next": {
+          isSpellLike: false,
+          ...(sourceClassId ? { sourceClassId } : {}),
+        },
+      },
       system: {
         identifier: profileId,
         kind: casting.spells,

@@ -357,6 +357,7 @@ export interface SpellConditionSpec {
 export interface ShadowMagicSpellConfig {
   readonly spellKey: ShadowSpellKey;
   readonly solidShadows?: boolean;
+  readonly extraMetamagicAdjustment?: number;
   readonly disbeliefDc?: number;
   readonly casterStatMod?: number;
   readonly spellFocusBonus?: number;
@@ -369,6 +370,34 @@ export interface ShadowMagicSpellConfig {
    * (<= effectiveReality * 100) per CRB p. 340.
    */
   readonly rollNonDamagingRealityCheck?: boolean;
+}
+
+/**
+ * Psychic Emotion Component fear / negative-emotion block (Master Spec v2.5 L4.5;
+ * Tier4Systems.lean:33, Tier5Unified.lean:143).
+ */
+export const PSYCHIC_EMOTION_BLOCKING_CONDITIONS: ReadonlySet<string> = Object.freeze(
+  new Set(["shaken", "frightened", "panicked", "cowering"]),
+);
+
+export function evaluatePsychicEmotionRestriction(
+  statuses: Iterable<string> | null | undefined,
+  hasEmotionComponent: boolean,
+): { readonly allowed: boolean; readonly blockingCondition: string | null; readonly reason: string | null } {
+  if (!hasEmotionComponent) {
+    return Object.freeze({ allowed: true, blockingCondition: null, reason: null });
+  }
+  for (const raw of statuses ?? []) {
+    const key = String(raw ?? "").trim().toLowerCase();
+    if (PSYCHIC_EMOTION_BLOCKING_CONDITIONS.has(key)) {
+      return Object.freeze({
+        allowed: false,
+        blockingCondition: key,
+        reason: `Cannot cast a spell with an emotion component while affected by ${key} (OA p. 144).`,
+      });
+    }
+  }
+  return Object.freeze({ allowed: true, blockingCondition: null, reason: null });
 }
 
 export interface SpellCasterInput {
@@ -572,6 +601,8 @@ export interface SpellCastResolution {
   readonly minHpFloor?: number;
   readonly outcomes: readonly TargetSpellOutcome[];
   readonly skippedTargets: readonly SkippedSpellTarget[];
+  readonly blocked?: boolean;
+  readonly blockedReason?: string | null;
   readonly effectUuid: string | null;
   readonly effectLabel: string | null;
   readonly template: { readonly type: string; readonly distance: number } | null;
@@ -889,12 +920,53 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       casterStatMod: sm.casterStatMod,
       spellFocusBonus: sm.spellFocusBonus,
       solidShadows: sm.solidShadows,
+      extraMetamagicAdjustment: sm.extraMetamagicAdjustment,
       extraDcBonus: sm.extraDcBonus,
       dcOverride: shadowDisbeliefDc,
       mimickedSpellLevel: sm.mimickedSpellLevel,
       metamagicReducer: sm.metamagicReducer,
       metamagicRod: sm.metamagicRod,
     });
+
+    // Master Spec v2.5 L4.4 (Tier3Systems.lean:281, Tier5Unified.lean:120):
+    // Enforce cast-time shadow legality gate BEFORE emitting any target damage or outcomes!
+    if (!shadowAnalytics.legal) {
+      return {
+        spellId: input.id ?? input.spellName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        spellName: input.spellName,
+        spellLevel: Math.max(0, Math.trunc(input.spellLevel)),
+        school: input.school ?? null,
+        img: input.img ?? null,
+        caster: {
+          id: input.caster.id ?? "caster",
+          name: input.caster.name,
+          ...(input.caster.publicName ? { publicName: input.caster.publicName } : {}),
+          casterLevel,
+          spellPenetrationBonus: spBonus,
+          isNpc: casterIsNpc,
+        },
+        ...(input.spellContext ? { spellContext: input.spellContext } : {}),
+        srApplies: input.sr,
+        saveSpec: input.save ?? null,
+        saveResolutionMode,
+        targetFilter,
+        rawDamageTotal: 0,
+        rawDamageParts: [],
+        conditions: [],
+        shadowMagic: input.shadowMagic,
+        shadowAnalytics,
+        metamagicSummary: input.metamagicSummary ?? null,
+        damageFormulaLabel: input.damageFormulaLabel ?? null,
+        outcomes: [],
+        skippedTargets: skipped,
+        blocked: true,
+        blockedReason: shadowAnalytics.blockedReason ?? "Illegal shadow magic spell cast.",
+        effectUuid: input.effectUuid ?? null,
+        effectLabel: input.effectLabel ?? null,
+        template: input.template ?? null,
+        originalBookVerified: false,
+      };
+    }
   }
 
   const outcomes: TargetSpellOutcome[] = [];
@@ -1558,12 +1630,17 @@ export interface ConcentrationDCInput {
   readonly damageTaken?: number;
   /** Required for `grappled` (grappler's Combat Maneuver Bonus). */
   readonly enemyCmb?: number;
+  /** Psychic Thought component (+10 Concentration DC unless centered via move action; OA p. 144). */
+  readonly hasThoughtComponent?: boolean;
+  /** True when the psychic caster spent a move action to center themselves (removes +10 Thought penalty). */
+  readonly centeredSelf?: boolean;
 }
 
 export interface ConcentrationDCResult {
   readonly situation: ConcentrationSituation;
   readonly spellLevel: number;
   readonly dc: number;
+  readonly thoughtPenaltyApplied?: number;
   readonly formula: string;
   readonly breakdown: string;
   readonly citation: RuleCitation;
@@ -1571,7 +1648,7 @@ export interface ConcentrationDCResult {
 }
 
 /**
- * Computes exact PF1e Concentration DCs per CRB p. 206 Table 9-1.
+ * Computes exact PF1e Concentration DCs per CRB p. 206 Table 9-1 and OA p. 144 (Thought +10).
  *
  * Fixes upstream RE-010/RE-017 (+5 injury DC bug):
  * - Injury: 10 + damage + SL (NOT 15 + SL + damage)
@@ -1580,110 +1657,76 @@ export interface ConcentrationDCResult {
  * - Vigorous Motion: 10 + SL
  * - Violent Motion: 15 + SL
  * - Entangled: 15 + SL
+ * - Psychic Thought component (uncentered): +10 DC (`centeredSelf: true` -> +0)
  */
 export function computeConcentrationDC(input: ConcentrationDCInput): ConcentrationDCResult {
   const sl = Math.max(0, Math.trunc(input.spellLevel));
   const citation = createRuleCitation("CRB", { page: 206 });
+  const thoughtPenalty = input.hasThoughtComponent === true && input.centeredSelf !== true ? 10 : 0;
+
+  const finalize = (
+    situation: ConcentrationSituation,
+    baseDc: number,
+    baseFormula: string,
+    baseBreakdown: string,
+  ): ConcentrationDCResult => {
+    const dc = baseDc + thoughtPenalty;
+    const formula = thoughtPenalty > 0 ? `${baseFormula} + 10 (Thought)` : baseFormula;
+    const breakdown = thoughtPenalty > 0
+      ? `${baseBreakdown.replace(/ = \d+$/, "")} + 10 (Thought) = ${dc}`
+      : baseBreakdown;
+    return {
+      situation,
+      spellLevel: sl,
+      dc,
+      ...(thoughtPenalty > 0 ? { thoughtPenaltyApplied: thoughtPenalty } : {}),
+      formula,
+      breakdown,
+      citation,
+      originalBookVerified: false,
+    };
+  };
 
   switch (input.situation) {
     case "injury": {
       const dmg = Math.max(0, Math.trunc(input.damageTaken ?? 0));
       const dc = 10 + dmg + sl;
-      return {
-        situation: "injury",
-        spellLevel: sl,
-        dc,
-        formula: "10 + damage + SL",
-        breakdown: `10 (Base) + ${dmg} (Damage) + ${sl} (SL) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+      return finalize("injury", dc, "10 + damage + SL", `10 (Base) + ${dmg} (Damage) + ${sl} (SL) = ${dc}`);
     }
     case "continuous-damage": {
       const halfDmg = Math.floor(Math.max(0, Math.trunc(input.damageTaken ?? 0)) / 2);
       const dc = 10 + halfDmg + sl;
-      return {
-        situation: "continuous-damage",
-        spellLevel: sl,
+      return finalize(
+        "continuous-damage",
         dc,
-        formula: "10 + floor(damage / 2) + SL",
-        breakdown: `10 (Base) + ${halfDmg} (Half Continuous Damage) + ${sl} (SL) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+        "10 + floor(damage / 2) + SL",
+        `10 (Base) + ${halfDmg} (Half Continuous Damage) + ${sl} (SL) = ${dc}`,
+      );
     }
     case "defensive": {
       const dc = 15 + 2 * sl;
-      return {
-        situation: "defensive",
-        spellLevel: sl,
-        dc,
-        formula: "15 + 2*SL",
-        breakdown: `15 (Base) + ${2 * sl} (2 × SL ${sl}) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+      return finalize("defensive", dc, "15 + 2*SL", `15 (Base) + ${2 * sl} (2 × SL ${sl}) = ${dc}`);
     }
     case "grappled": {
       const cmb = Math.trunc(input.enemyCmb ?? 0);
       const dc = 10 + cmb + sl;
-      return {
-        situation: "grappled",
-        spellLevel: sl,
-        dc,
-        formula: "10 + enemyCMB + SL",
-        breakdown: `10 (Base) + ${cmb} (Grappler CMB) + ${sl} (SL) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+      return finalize("grappled", dc, "10 + enemyCMB + SL", `10 (Base) + ${cmb} (Grappler CMB) + ${sl} (SL) = ${dc}`);
     }
     case "vigorous": {
       const dc = 10 + sl;
-      return {
-        situation: "vigorous",
-        spellLevel: sl,
-        dc,
-        formula: "10 + SL",
-        breakdown: `10 (Base) + ${sl} (SL) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+      return finalize("vigorous", dc, "10 + SL", `10 (Base) + ${sl} (SL) = ${dc}`);
     }
     case "violent": {
       const dc = 15 + sl;
-      return {
-        situation: "violent",
-        spellLevel: sl,
-        dc,
-        formula: "15 + SL",
-        breakdown: `15 (Base) + ${sl} (SL) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+      return finalize("violent", dc, "15 + SL", `15 (Base) + ${sl} (SL) = ${dc}`);
     }
     case "extremely-violent": {
       const dc = 20 + sl;
-      return {
-        situation: "extremely-violent",
-        spellLevel: sl,
-        dc,
-        formula: "20 + SL",
-        breakdown: `20 (Base) + ${sl} (SL) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+      return finalize("extremely-violent", dc, "20 + SL", `20 (Base) + ${sl} (SL) = ${dc}`);
     }
     case "entangled": {
       const dc = 15 + sl;
-      return {
-        situation: "entangled",
-        spellLevel: sl,
-        dc,
-        formula: "15 + SL",
-        breakdown: `15 (Base) + ${sl} (SL) = ${dc}`,
-        citation,
-        originalBookVerified: false,
-      };
+      return finalize("entangled", dc, "15 + SL", `15 (Base) + ${sl} (SL) = ${dc}`);
     }
   }
 }

@@ -18,9 +18,11 @@
  *   Authoritative GM resolutions live strictly in GM's private `scope: "user"` store.
  */
 
+import { encodeElevationBound } from "../../combat-next/aoe-geometry.ts";
 import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
 import {
   buildSpellChatCardViewModel,
+  evaluatePsychicEmotionRestriction,
   resolveSpellCast,
 } from "../../combat-next/spell-resolver.ts";
 import {
@@ -28,9 +30,16 @@ import {
   getPublicTokenNameForPlayers,
 } from "../../combat-next/target-defense-adapter.ts";
 import {
+  ROD_MAX_SPELL_LEVEL,
+  classifyMetamagicRodItem,
+  matchesMetamagicRodName,
+} from "../../engine/metamagic-resolver.ts";
+import {
   SPELL_NEXT_CARD_TEMPLATE,
   cacheGmSpellSnapshot,
   getLocalGmSessionId,
+  hasActiveGM,
+  requestPrePublicationSpellCapture,
 } from "../../ux-next/foundry-bindings.ts";
 
 const SPELL_RESOURCE_COMMIT_QUEUE = new Map();
@@ -151,21 +160,143 @@ function getPrimarySpellAction(spell, actionId = null) {
   return null;
 }
 
+/**
+ * Non-deprecated PF1 v12 provenance-first spellcasting profile classification (Master Spec v2.5 L4.1):
+ * - Reads `spell.system.profile` and owned `spellcasting` Item via `spell.system.getProfile()`
+ *   (NEVER deprecated `spell.system.spellbook`, NEVER `slots.auto`).
+ * - Priority:
+ *   1. Explicit boolean `flags["pf1-next"].isSpellLike` or `profile.isSpellLike`
+ *   2. Verified owned-class provenance (`flags["pf1-next"].sourceClassId` or matching `cls.system.tag`)
+ *   3. Ambiguous unmarked `_hd`/`sl` guard beside a matching untagged casting class
+ *   4. Unambiguous legacy SLA ID (`sl`/`spelllike`/`_hd`) fallback
+ * - Keeps `isStatExempt` and `isAlchemyExtract` completely independent of `isSpellLike`.
+ */
+export function classifySpellProfile(spell, actor) {
+  const rawProfileId = typeof spell?.system?.profile === "string"
+    ? spell.system.profile.trim()
+    : "";
+  const allItems = Array.from(actor?.items ?? []);
+  const spellcastingItems = allItems.filter((i) => i?.type === "spellcasting");
+
+  let profileItem = null;
+  if (typeof spell?.system?.getProfile === "function") {
+    try {
+      const resolved = spell.system.getProfile();
+      if (resolved && typeof resolved === "object") {
+        profileItem = resolved;
+      }
+    }
+    catch {
+      profileItem = null;
+    }
+  }
+  if (!profileItem && rawProfileId) {
+    profileItem = spellcastingItems.find(
+      (i) => i.id === rawProfileId || i._id === rawProfileId || i.system?.identifier === rawProfileId || i.system?.tag === rawProfileId,
+    ) ?? null;
+  }
+  if (!profileItem && !rawProfileId) {
+    profileItem = spellcastingItems[0] ?? null;
+  }
+
+  const profileSys = profileItem?.system ?? null;
+  const profileId = rawProfileId || String(profileSys?.identifier ?? "").trim();
+
+  // 1. Explicit boolean SLA metadata wins first
+  const spellExplicit = spell?.flags?.["pf1-next"]?.isSpellLike;
+  const profileFlagExplicit = profileItem?.flags?.["pf1-next"]?.isSpellLike;
+  const profileSysExplicit = profileSys?.isSpellLike;
+
+  let isSpellLike = null;
+  if (spellExplicit === true || profileFlagExplicit === true || profileSysExplicit === true) {
+    isSpellLike = true;
+  }
+  else if (spellExplicit === false || profileFlagExplicit === false || profileSysExplicit === false) {
+    isSpellLike = false;
+  }
+
+  const ownedClasses = allItems.filter((i) => i?.type === "class");
+
+  // 2. Verified owned-class provenance wins next
+  if (isSpellLike === null) {
+    const sourceClassId = String(profileItem?.flags?.["pf1-next"]?.sourceClassId ?? "").trim();
+    const hasSourceClass = Boolean(
+      sourceClassId && ownedClasses.some((cls) => String(cls.id ?? cls._id ?? "") === sourceClassId),
+    );
+    const profileClassTag = String(profileSys?.class ?? "").trim();
+    const hasTaggedCastingClass = Boolean(
+      profileClassTag
+      && profileClassTag !== "_hd"
+      && ownedClasses.some((cls) => cls.system?.tag === profileClassTag && Boolean(cls.system?.casting?.type)),
+    );
+    if (hasSourceClass || hasTaggedCastingClass) {
+      isSpellLike = false;
+    }
+  }
+
+  // 3. Ambiguous unmarked `_hd`/`sl` guard beside a matching untagged casting class
+  let requiresExplicitClassification = false;
+  let ambiguityReason = null;
+  const looksLikeLegacySla = profileId === "sl" || profileId === "spelllike" || profileSys?.class === "_hd";
+  if (isSpellLike === null && looksLikeLegacySla) {
+    const profileType = String(profileSys?.type ?? profileSys?.spellPreparationMode ?? "prepared").trim().toLowerCase();
+    const profileKind = String(profileSys?.kind ?? "arcane").trim().toLowerCase();
+    const matchingUntaggedClass = ownedClasses.find((cls) => {
+      const clsTag = String(cls.system?.tag ?? "").trim();
+      const clsCastType = String(cls.system?.casting?.type ?? "").trim().toLowerCase();
+      const clsCastKind = String(cls.system?.casting?.spells ?? "arcane").trim().toLowerCase();
+      return !clsTag && Boolean(clsCastType) && clsCastType === profileType && clsCastKind === profileKind;
+    });
+    if (matchingUntaggedClass) {
+      requiresExplicitClassification = true;
+      ambiguityReason = `Ambiguous unmarked _hd/sl spellcasting profile "${profileItem?.name ?? profileId}" beside untagged casting class "${matchingUntaggedClass.name}"; set flags.pf1-next.isSpellLike explicitly before casting.`;
+    }
+    else {
+      // 4. Unambiguous legacy SLA ID / _hd fallback
+      isSpellLike = true;
+    }
+  }
+  else if (isSpellLike === null) {
+    isSpellLike = false;
+  }
+
+  const kind = String(profileSys?.kind ?? "").trim().toLowerCase();
+  const isAlchemyExtract = kind === "alchemy";
+  const abilityKey = String(profileSys?.ability ?? "").trim().toLowerCase();
+  const rawAbilityTotal = abilityKey ? actor?.system?.abilities?.[abilityKey]?.total : undefined;
+  const abilityTotal = typeof rawAbilityTotal === "number" && Number.isFinite(rawAbilityTotal)
+    ? rawAbilityTotal
+    : null;
+  const isStatExempt = isSpellLike === true
+    || profileSys?.noAbilityLimit === true
+    || !abilityKey
+    || abilityTotal === null;
+
+  return {
+    profileId,
+    profileItem,
+    isSpellLike,
+    requiresExplicitClassification,
+    ambiguityReason,
+    isAlchemyExtract,
+    isStatExempt,
+    kind,
+    abilityKey,
+    abilityTotal,
+  };
+}
+
 function resolveSpellbookInfo(actor, spell) {
-  const bookId = String(spell?.system?.spellbook ?? spell?.system?.profile ?? "primary");
+  const classification = classifySpellProfile(spell, actor);
+  const bookId = classification.profileId || String(spell?.system?.profile ?? "primary");
   const books = actor?.system?.attributes?.spells?.spellbooks ?? {};
   const legacyBook = books[bookId] ?? books.primary ?? Object.values(books)[0] ?? null;
-
-  // Check PF1 v11+ `spellcasting` item profiles as well
-  const spellcastingItems = Array.from(actor?.items ?? []).filter((i) => i?.type === "spellcasting");
-  const matchingProfileItem = spellcastingItems.find(
-    (i) => i.id === bookId || i.system?.tag === bookId || i.system?.identifier === bookId,
-  ) ?? spellcastingItems[0] ?? null;
+  const matchingProfileItem = classification.profileItem;
 
   const isSpontaneous = Boolean(
     matchingProfileItem?.system?.spontaneous
     ?? legacyBook?.spontaneous
-    ?? (String(matchingProfileItem?.system?.spellPreparationMode ?? legacyBook?.spellPreparationMode ?? "").toLowerCase() === "spontaneous"),
+    ?? (String(matchingProfileItem?.system?.type ?? matchingProfileItem?.system?.spellPreparationMode ?? legacyBook?.spellPreparationMode ?? "").toLowerCase() === "spontaneous"),
   );
   const usesSpellPoints = Boolean(
     matchingProfileItem?.system?.spellPoints?.enabled
@@ -177,6 +308,10 @@ function resolveSpellbookInfo(actor, spell) {
     ?? "int",
   ).toLowerCase();
   const castingStatMod = Math.trunc(Number(actor?.system?.abilities?.[abilityKey]?.mod ?? 0) || 0);
+  const rawAbilityTotal = actor?.system?.abilities?.[abilityKey]?.total;
+  const castingAbilityTotal = typeof rawAbilityTotal === "number" && Number.isFinite(rawAbilityTotal)
+    ? rawAbilityTotal
+    : null;
   const casterLevel = Math.max(
     1,
     Math.floor(Number(
@@ -187,6 +322,15 @@ function resolveSpellbookInfo(actor, spell) {
       ?? 1,
     ) || 1),
   );
+
+  const kind = classification.kind
+    || String(legacyBook?.kind ?? legacyBook?.spellcastingType ?? "").trim().toLowerCase()
+    || "arcane";
+  const asfEnabled = matchingProfileItem?.system?.asf?.enabled ?? legacyBook?.arcaneSpellFailure ?? (kind === "arcane");
+  const rawAsfTotal = asfEnabled
+    ? Number(matchingProfileItem?.system?.asf?.total ?? actor?.system?.asf?.total ?? actor?.system?.asf?.base ?? 0)
+    : 0;
+  const asfTotal = Number.isFinite(rawAsfTotal) && rawAsfTotal > 0 ? Math.min(100, Math.trunc(rawAsfTotal)) : 0;
 
   // Detect Spell Penetration / Greater Spell Penetration feat bonuses if not already folded in
   let spellPenetrationBonus = Math.trunc(Number(legacyBook?.cl?.spellPenetration ?? 0) || 0);
@@ -202,10 +346,17 @@ function resolveSpellbookInfo(actor, spell) {
     bookId,
     legacyBook,
     profileItem: matchingProfileItem,
+    classification,
+    isSpellLike: classification.isSpellLike,
+    isAlchemyExtract: classification.isAlchemyExtract,
+    isStatExempt: classification.isStatExempt,
+    kind,
+    asfTotal,
     isSpontaneous,
     usesSpellPoints,
     abilityKey,
     castingStatMod,
+    castingAbilityTotal,
     casterLevel,
     spellPenetrationBonus,
   };
@@ -396,8 +547,11 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     ?? (storedOverlay ? { ...storedOverlay, activeRodId: null, activeRodName: null } : null);
 
   const baseSpellLevel = Math.max(0, Math.min(9, Math.floor(Number(spell?.system?.level ?? 0) || 0)));
-  const effectiveSlotLevel = Number.isInteger(overlay?.effectiveSlotLevel)
-    ? Math.max(0, Math.min(9, overlay.effectiveSlotLevel))
+  const rawEffectiveSlot = overlay?.effectiveSlotLevel;
+  const rawEffectiveSlotInvalid = rawEffectiveSlot !== undefined
+    && (!Number.isInteger(rawEffectiveSlot) || rawEffectiveSlot < baseSpellLevel || rawEffectiveSlot > 9);
+  const effectiveSlotLevel = Number.isInteger(rawEffectiveSlot)
+    ? Math.max(0, Math.min(9, rawEffectiveSlot))
     : baseSpellLevel;
   const effectiveDcSpellLevel = Number.isInteger(overlay?.effectiveDcSpellLevel)
     ? Math.max(0, Math.min(9, overlay.effectiveDcSpellLevel))
@@ -414,10 +568,15 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     if (explicitKey) metamagicKeys.add(explicitKey);
   }
   else if (overlay?.activeRodName) {
-    const rodNameLower = String(overlay.activeRodName).toLowerCase();
-    for (const candidate of ["empower", "maximize", "persistent", "selective", "quicken", "extend", "reach", "piercing", "dazing", "rime", "intensified", "heighten"]) {
-      if (new RegExp(`\\b${candidate}(?:ed|ing)?\\b`, "i").test(rodNameLower)) {
-        metamagicKeys.add(candidate);
+    const classifiedRod = classifyMetamagicRodItem(String(overlay.activeRodName));
+    if (classifiedRod.isRod && classifiedRod.metamagicKey) {
+      metamagicKeys.add(normalizeMetamagicKey(classifiedRod.metamagicKey));
+    }
+    else {
+      for (const candidate of ["empower", "maximize", "persistent", "selective", "quicken", "extend", "reach", "piercing", "dazing", "rime", "intensified", "heighten", "still", "silent"]) {
+        if (matchesMetamagicRodName(String(overlay.activeRodName), candidate)) {
+          metamagicKeys.add(candidate);
+        }
       }
     }
   }
@@ -526,11 +685,26 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
       }) || 20),
     );
     const normalizedType = TEMPLATE_TYPE_MAP[String(rawTemplate.type).toLowerCase()] ?? "burst";
+    const rawTypeLower = String(rawTemplate.type).toLowerCase();
+    const expansionLower = String(rawTemplate.expansion ?? "").toLowerCase()
+      || (rawTypeLower === "spread" ? "spread" : (normalizedType === "emanation" ? "emanation" : "burst"));
+    const rangeUnits = String(action?.range?.units ?? spell?.system?.range?.units ?? "").trim().toLowerCase();
+    const selfOrigin = rawTemplate.selfOrigin === true
+      || (
+        rawTemplate.selfOrigin !== false
+        && (
+          normalizedType === "cone"
+          || normalizedType === "line"
+          || (normalizedType === "emanation" && (rangeUnits === "personal" || rangeUnits === "self"))
+        )
+      );
     templateSpec = {
-      rawType: String(rawTemplate.type).toLowerCase(),
+      rawType: rawTypeLower,
       type: normalizedType,
       distanceFt,
-      expansion: String(rawTemplate.expansion ?? "").toLowerCase() || (normalizedType === "emanation" ? "emanation" : "burst"),
+      expansion: expansionLower,
+      isSpread: rawTypeLower === "spread" || expansionLower === "spread",
+      selfOrigin,
       color: rawTemplate.color ?? null,
       isInstantaneous,
     };
@@ -608,6 +782,14 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     spellPointCost = resolvedCost;
   }
 
+  const comp = spell?.system?.components ?? {};
+  const components = {
+    verbal: Boolean(comp.verbal),
+    somatic: Boolean(comp.somatic),
+    emotion: Boolean(comp.emotion),
+    thought: Boolean(comp.thought),
+  };
+
   return {
     spellId: String(spell?.id ?? spell?.name ?? "spell"),
     spellName: String(spell?.name ?? "Spell"),
@@ -615,12 +797,23 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     school,
     baseSpellLevel,
     effectiveSlotLevel,
+    rawEffectiveSlotLevel: rawEffectiveSlot ?? baseSpellLevel,
+    rawEffectiveSlotInvalid,
     effectiveDcSpellLevel,
     slOffset,
     casterLevel: spellbook.casterLevel,
     castingStatMod: spellbook.castingStatMod,
+    castingAbilityTotal: spellbook.castingAbilityTotal,
+    abilityKey: spellbook.abilityKey,
     spellPenetrationBonus,
     casterIsNpc,
+    classification: spellbook.classification,
+    isSpellLike: spellbook.isSpellLike,
+    isAlchemyExtract: spellbook.isAlchemyExtract,
+    isStatExempt: spellbook.isStatExempt,
+    kind: spellbook.kind,
+    asfTotal: spellbook.asfTotal,
+    components,
     isSpontaneous: spellbook.isSpontaneous,
     usesSpellPoints: spellbook.usesSpellPoints,
     spellPointCost,
@@ -628,6 +821,7 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     spellbook,
     activeRodId: overlay?.activeRodId ?? null,
     activeRodName: overlay?.activeRodName ?? null,
+    activeRodMetamagicKey: overlay?.activeRodMetamagicKey ?? null,
     metamagicKeys,
     metamagicSummary,
     isEmpowered,
@@ -636,6 +830,7 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     isSelective,
     isQuickened,
     isExtended,
+    isStill: metamagicKeys.has("still"),
     selectiveMaxExclusions: isSelective && isInstantaneous && Boolean(templateSpec)
       ? Math.max(0, spellbook.castingStatMod)
       : 0,
@@ -811,7 +1006,16 @@ export function selectSelectiveExcludedIds(targetInputs, casterIsNpc, maxExclusi
  * launching template placement so users get immediate feedback.
  */
 export function validateSpellCastResources(actor, spell, profile) {
-  // Master Spec v2.5 L2.5 (CegarHardening.lean:388-419): Nauseated blocks ALL spells;
+  // 0a. L4.1 Ambiguous unmarked `_hd`/`sl` profile guard (must classify explicitly)
+  if (profile?.classification?.requiresExplicitClassification) {
+    return {
+      ok: false,
+      reason: profile.classification.ambiguityReason
+        ?? "Spellcasting profile requires explicit SLA vs class-book classification before casting.",
+    };
+  }
+
+  // 0b. Master Spec v2.5 L2.5 (CegarHardening.lean:388-419): Nauseated blocks ALL spells;
   // Staggered blocks full-round casting-time spells (`round` / `full`) while permitting standard/swift.
   const rawActivationType = String(
     profile?.activationType
@@ -827,6 +1031,51 @@ export function validateSpellCastResources(actor, spell, profile) {
     return { ok: false, reason: condCheck.message ?? "Action blocked by active condition." };
   }
 
+  // 0c. L4.5 Psychic Emotion Component fear-block (OA p. 144; Tier4Systems.lean:33)
+  const emotionCheck = evaluatePsychicEmotionRestriction(
+    actor?.statuses ?? [],
+    Boolean(profile?.components?.emotion || spell?.system?.components?.emotion),
+  );
+  if (!emotionCheck.allowed) {
+    return { ok: false, reason: emotionCheck.reason ?? "Emotion component spell blocked by fear condition." };
+  }
+
+  // 0d. L4.2 SLAs and Alchemist Extracts are barred from standard metamagic feats and rods
+  const hasAnyMetamagic = (profile?.metamagicKeys?.size ?? 0) > 0 || Boolean(profile?.activeRodId);
+  if (hasAnyMetamagic && profile?.isSpellLike === true) {
+    return {
+      ok: false,
+      reason: `Spell-like ability "${profile.spellName}" cannot use standard metamagic feats or metamagic rods.`,
+    };
+  }
+  if (hasAnyMetamagic && profile?.isAlchemyExtract === true) {
+    return {
+      ok: false,
+      reason: `Alchemist extract "${profile.spellName}" cannot use standard metamagic feats or metamagic rods.`,
+    };
+  }
+
+  // 0e. L4.3 Validate baseSpellLevel <= effectiveSlotLevel <= 9 on live profile
+  if (profile?.rawEffectiveSlotInvalid) {
+    return {
+      ok: false,
+      reason: `Effective spell slot level (${profile.rawEffectiveSlotLevel}) for "${profile.spellName}" must be between ${profile.baseSpellLevel} and 9.`,
+    };
+  }
+
+  // 0f. L4.1 Live casting ability total >= 10 + base/effectiveLevel (re-validated at debit!)
+  const liveClass = classifySpellProfile(spell, actor);
+  if (!liveClass.isStatExempt && liveClass.abilityTotal !== null) {
+    const reqLevel = hasAnyMetamagic ? profile.effectiveSlotLevel : profile.baseSpellLevel;
+    const requiredScore = 10 + reqLevel;
+    if (liveClass.abilityTotal < requiredScore) {
+      return {
+        ok: false,
+        reason: `${liveClass.abilityKey.toUpperCase()} ${liveClass.abilityTotal} is too low to cast level-${reqLevel} ${profile.spellName} (requires ${requiredScore}).`,
+      };
+    }
+  }
+
   if (profile.activeRodId) {
     const rodDoc = actor?.items?.get?.(profile.activeRodId)
       ?? Array.from(actor?.items ?? []).find((i) => String(i?.id) === String(profile.activeRodId));
@@ -836,6 +1085,26 @@ export function validateSpellCastResources(actor, spell, profile) {
     const rodUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 0);
     if (rodUses <= 0) {
       return { ok: false, reason: `${rodDoc.name} has 0 charges remaining.` };
+    }
+    // L4.3 Validate live rod tier cap (`Lesser <= 3`, `Normal <= 6`, `Greater <= 9`) and metamagic match
+    const classifiedRod = classifyMetamagicRodItem(String(rodDoc.name ?? ""));
+    if (classifiedRod.isRod) {
+      const maxLvl = ROD_MAX_SPELL_LEVEL[classifiedRod.tier] ?? 9;
+      if (profile.baseSpellLevel > maxLvl) {
+        return {
+          ok: false,
+          reason: `${rodDoc.name} (${classifiedRod.tier}, max level ${maxLvl}) cannot modify level-${profile.baseSpellLevel} ${profile.spellName}.`,
+        };
+      }
+      if (
+        profile.activeRodMetamagicKey
+        && !matchesMetamagicRodName(String(rodDoc.name ?? ""), String(profile.activeRodMetamagicKey))
+      ) {
+        return {
+          ok: false,
+          reason: `${rodDoc.name} does not match requested metamagic "${profile.activeRodMetamagicKey}".`,
+        };
+      }
     }
   }
 
@@ -1084,26 +1353,85 @@ function buildFullRegionGeometry(shape, {
   fallbackType = "circle",
   distanceFt = 20,
   pxPerFt = 20,
+  gridSizePx = null,
+  gridDistanceFt = 5,
+  isSpread = false,
   originPx = null,
   originElevationFt = 0,
+  elevation = null,
+  levels = null,
+  restriction = null,
+  shapes = null,
   levelId = null,
   sceneId = null,
 } = {}) {
   if (!shape) return null;
+  const levelsArray = levels
+    ? Array.from(levels).filter((l) => typeof l === "string" && l.length > 0)
+    : (levelId ? [levelId] : null);
+  const encodedElevation = elevation
+    ? {
+        bottom: encodeElevationBound(elevation.bottom),
+        top: encodeElevationBound(elevation.top),
+        ...(typeof elevation.topInclusive === "boolean" ? { topInclusive: elevation.topInclusive } : {}),
+      }
+    : null;
+  const serializedShapes = Array.isArray(shapes) && shapes.length > 0
+    ? shapes.map((s) => {
+        const out = { type: String(s?.type ?? fallbackType) };
+        if (typeof s?.x === "number") out.x = s.x;
+        if (typeof s?.y === "number") out.y = s.y;
+        if (typeof s?.radius === "number") out.radius = s.radius;
+        if (typeof s?.radiusX === "number") out.radiusX = s.radiusX;
+        if (typeof s?.radiusY === "number") out.radiusY = s.radiusY;
+        if (typeof s?.innerRadius === "number") out.innerRadius = s.innerRadius;
+        if (typeof s?.holeRadius === "number") out.holeRadius = s.holeRadius;
+        if (typeof s?.length === "number") out.length = s.length;
+        if (typeof s?.width === "number") out.width = s.width;
+        if (typeof s?.height === "number") out.height = s.height;
+        if (typeof s?.anchorX === "number") out.anchorX = s.anchorX;
+        if (typeof s?.anchorY === "number") out.anchorY = s.anchorY;
+        if (typeof s?.angle === "number") out.angle = s.angle;
+        if (typeof s?.rotation === "number") out.rotation = s.rotation;
+        if (typeof s?.curvature === "number") out.curvature = s.curvature;
+        if (typeof s?.gridBased === "boolean") out.gridBased = s.gridBased;
+        if (s?.hole === true) out.hole = true;
+        if (Array.isArray(s?.points)) out.points = s.points;
+        if (s?.base && typeof s.base === "object") out.base = s.base;
+        return out;
+      })
+    : null;
   return {
     type: String(shape.type ?? fallbackType),
     x: Number(shape.x ?? 0),
     y: Number(shape.y ?? 0),
     ...(typeof shape.radius === "number" ? { radius: shape.radius } : {}),
+    ...(typeof shape.radiusX === "number" ? { radiusX: shape.radiusX } : {}),
+    ...(typeof shape.radiusY === "number" ? { radiusY: shape.radiusY } : {}),
+    ...(typeof shape.innerRadius === "number" ? { innerRadius: shape.innerRadius } : {}),
+    ...(typeof shape.holeRadius === "number" ? { holeRadius: shape.holeRadius } : {}),
     ...(typeof shape.length === "number" ? { length: shape.length } : {}),
     ...(typeof shape.width === "number" ? { width: shape.width } : {}),
     ...(typeof shape.height === "number" ? { height: shape.height } : {}),
+    ...(typeof shape.anchorX === "number" ? { anchorX: shape.anchorX } : {}),
+    ...(typeof shape.anchorY === "number" ? { anchorY: shape.anchorY } : {}),
     ...(typeof shape.angle === "number" ? { angle: shape.angle } : {}),
     ...(typeof shape.rotation === "number" ? { rotation: shape.rotation } : {}),
+    ...(typeof shape.curvature === "number" ? { curvature: shape.curvature } : {}),
+    ...(typeof shape.gridBased === "boolean" ? { gridBased: shape.gridBased } : {}),
+    ...(Array.isArray(shape.points) ? { points: shape.points } : {}),
+    ...(shape.base && typeof shape.base === "object" ? { base: shape.base } : {}),
+    ...(serializedShapes ? { shapes: serializedShapes } : {}),
+    ...(isSpread ? { isSpread: true } : {}),
     distanceFt,
     pxPerFt,
+    ...(typeof gridSizePx === "number" && gridSizePx > 0 ? { gridSizePx } : {}),
+    gridDistanceFt,
     ...(originPx ? { originPx: { x: Number(originPx.x), y: Number(originPx.y) } } : {}),
     originElevationFt,
+    ...(encodedElevation ? { elevation: encodedElevation } : {}),
+    ...(levelsArray ? { levels: levelsArray } : {}),
+    ...(restriction ? { restriction: { enabled: Boolean(restriction.enabled), type: restriction.type, priority: restriction.priority } } : {}),
     levelId,
     sceneId,
   };
@@ -1130,10 +1458,31 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
         : null);
 
   const tplType = String(profile.templateSpec?.type ?? "burst").toLowerCase();
-  const isSelfOriginTemplate = tplType === "cone" || tplType === "line" || tplType === "ray" || tplType === "emanation";
+  const isSelfOriginTemplate = profile.templateSpec?.selfOrigin === true
+    || (profile.templateSpec?.selfOrigin !== false && (tplType === "cone" || tplType === "line" || tplType === "ray"));
   const distancePixels = Number(canvasObj?.dimensions?.distancePixels ?? 20) || 20;
   const gridDistance = Number(canvasObj?.grid?.distance ?? canvasObj?.dimensions?.distance ?? 5) || 5;
   const gridWidthPx = Math.max(1, Math.round(gridDistance * distancePixels));
+
+  const buildCasterRegionAnchor = (activeCombat) => {
+    const casterTokenId = casterToken?.document?.id ?? casterToken?.id ?? null;
+    const combatantList = activeCombat
+      ? (Array.isArray(activeCombat.combatants?.contents) ? activeCombat.combatants.contents : Array.from(activeCombat.combatants ?? []))
+      : [];
+    const casterCombatant = combatantList.find(
+      (c) => (casterTokenId && (c?.tokenId === casterTokenId || c?.token?.id === casterTokenId))
+        || (actor?.uuid && c?.actor?.uuid === actor.uuid),
+    ) ?? null;
+    return {
+      originCombatId: activeCombat?.id ?? null,
+      casterAnchor: {
+        combatantId: casterCombatant?.id ?? null,
+        tokenId: casterTokenId,
+        actorUuid: actor?.uuid ?? null,
+      },
+      targetAnchor: null,
+    };
+  };
 
   if (options.placedRegion) {
     const region = options.placedRegion;
@@ -1145,6 +1494,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       ? Array.from(region.getTokensWithin({
           checkElevation: true,
           checkLoE: true,
+          isSpread: Boolean(profile.templateSpec?.isSpread),
           originPx: isSelfOriginTemplate ? casterOriginPx : null,
           originElevationFt,
           radiusFt: profile.templateSpec?.distanceFt,
@@ -1156,10 +1506,17 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       fallbackType: profile.templateSpec?.type ?? "circle",
       distanceFt: profile.templateSpec?.distanceFt ?? 20,
       pxPerFt: distancePixels,
+      gridSizePx: gridWidthPx,
+      gridDistanceFt: gridDistance,
+      isSpread: Boolean(profile.templateSpec?.isSpread),
       originPx: isSelfOriginTemplate ? casterOriginPx : null,
       originElevationFt,
+      elevation: region.elevation ?? null,
+      levels: region.levels ?? null,
+      restriction: region.restriction ?? null,
+      shapes: region.shapes ?? null,
       levelId: casterToken?.document?.level ?? canvasObj?.level?.id ?? null,
-      sceneId: canvasObj?.scene?.id ?? null,
+      sceneId: region.parent?.id ?? canvasObj?.scene?.id ?? null,
     });
     const finalizePlacedRegion = async () => {
       if (profile.isInstantaneous && region.id && typeof region.delete === "function") {
@@ -1173,6 +1530,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       else if (!profile.isInstantaneous && typeof region.update === "function") {
         const currentWorldTime = Number(gameObj?.time?.worldTime ?? 0);
         const activeCombat = gameObj?.combat?.started ? gameObj.combat : null;
+        const anchorMeta = buildCasterRegionAnchor(activeCombat);
         const expiresAtWorldTime = profile.durationSeconds === null
           ? null
           : currentWorldTime + profile.durationSeconds;
@@ -1186,6 +1544,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
               spellId: profile.spellId,
               spellName: profile.spellName,
               casterActorUuid: actor?.uuid ?? null,
+              ...anchorMeta,
               isInstantaneous: false,
               created: currentWorldTime,
               duration: profile.durationSeconds,
@@ -1228,9 +1587,15 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
     );
     const currentWorldTime = Number(gameObj?.time?.worldTime ?? 0);
     const activeCombat = gameObj?.combat?.started ? gameObj.combat : null;
+    const anchorMeta = buildCasterRegionAnchor(activeCombat);
+    // Master Spec v2.5 L6: attach to caster token + caster level ONLY when `templateSpec.selfOrigin === true`!
     const attachToCasterToken = profile.templateSpec.type === "emanation"
+      && profile.templateSpec.selfOrigin === true
       && !profile.isInstantaneous
       && Boolean(casterToken?.document?.id);
+    const resolvedLevelId = attachToCasterToken && casterToken?.document?.level
+      ? casterToken.document.level
+      : (canvasObj.level?.id ?? null);
     const regionData = {
       name: `${profile.spellName} (${actor?.name ?? "Caster"})`,
       color: profile.templateSpec.color ?? gameObj?.user?.color ?? "#3a7ca5",
@@ -1239,7 +1604,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       displayMeasurements: false,
       visibility: globalThis.CONST?.REGION_VISIBILITY?.ALWAYS ?? 2,
       restriction: { enabled: true, type: "move", priority: 0 },
-      ...(canvasObj.level?.id ? { levels: [canvasObj.level.id] } : {}),
+      ...(resolvedLevelId ? { levels: [resolvedLevelId] } : {}),
       ...(attachToCasterToken ? { attachment: { token: casterToken.document.id } } : {}),
       flags: {
         "pf1-next": {
@@ -1247,6 +1612,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
           spellId: profile.spellId,
           spellName: profile.spellName,
           casterActorUuid: actor?.uuid ?? null,
+          ...anchorMeta,
           isInstantaneous: profile.isInstantaneous,
           created: currentWorldTime,
           duration: profile.durationSeconds,
@@ -1277,6 +1643,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       ? Array.from(placed.getTokensWithin({
           checkElevation: true,
           checkLoE: true,
+          isSpread: Boolean(profile.templateSpec?.isSpread),
           originPx: isSelfOriginTemplate ? casterOriginPx : null,
           originElevationFt,
           radiusFt: profile.templateSpec.distanceFt,
@@ -1289,10 +1656,17 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       fallbackType: profile.templateSpec.type,
       distanceFt: profile.templateSpec.distanceFt,
       pxPerFt: distancePixels,
+      gridSizePx: gridWidthPx,
+      gridDistanceFt: gridDistance,
+      isSpread: Boolean(profile.templateSpec?.isSpread),
       originPx: isSelfOriginTemplate ? casterOriginPx : null,
       originElevationFt,
-      levelId: canvasObj.level?.id ?? null,
-      sceneId: canvasObj.scene?.id ?? null,
+      elevation: placed.elevation ?? null,
+      levels: placed.levels ?? regionData.levels ?? null,
+      restriction: placed.restriction ?? regionData.restriction ?? null,
+      shapes: placed.shapes ?? null,
+      levelId: resolvedLevelId,
+      sceneId: placed.parent?.id ?? canvasObj.scene?.id ?? null,
     });
 
     let regionId = null;
@@ -1551,6 +1925,78 @@ export async function executeSpellCast({
     return { blocked: true, reason: "resource-commit-failed", error: err };
   }
 
+  // 7b. Master Spec v2.5 L4.6 Arcane Spell Failure (AbilityTypes.lean:175, CRB p. 83):
+  // Arcane somatic spells without Still Spell roll 1d100 vs ASF%; failure spends the slot and skips damage/saves!
+  const shouldRollAsf = profile.kind === "arcane"
+    && !profile.isSpellLike
+    && profile.components?.somatic === true
+    && !profile.isStill
+    && profile.asfTotal > 0;
+  if (shouldRollAsf) {
+    let asfRoll = null;
+    if (typeof rng === "function") {
+      asfRoll = Math.max(1, Math.min(100, Math.floor(rng() * 100) + 1));
+    }
+    else if (rng && typeof rng.rollDie === "function") {
+      asfRoll = Math.max(1, Math.min(100, Math.trunc(rng.rollDie(100))));
+    }
+    else if (typeof (runtime?.Roll ?? globalThis.Roll) === "function") {
+      const RollCtor = runtime?.Roll ?? globalThis.Roll;
+      try {
+        const r = new RollCtor("1d100");
+        await r.evaluate();
+        if (Number.isFinite(Number(r.total))) {
+          asfRoll = Math.max(1, Math.min(100, Math.trunc(Number(r.total))));
+        }
+      }
+      catch {
+        asfRoll = null;
+      }
+    }
+    if (asfRoll === null) {
+      asfRoll = Math.floor(Math.random() * 100) + 1;
+    }
+    if (asfRoll <= profile.asfTotal) {
+      await cleanupCreatedRegion();
+      const failureMsg = `Arcane Spell Failure! Rolled ${asfRoll}% vs ${profile.asfTotal}% ASF — ${profile.spellName} fails and its slot is expended.`;
+      uiObj?.notifications?.warn?.(failureMsg);
+      let failureChat = null;
+      if (ChatMsg && typeof ChatMsg.create === "function") {
+        try {
+          const speaker = typeof ChatMsg.getSpeaker === "function"
+            ? ChatMsg.getSpeaker({ actor })
+            : { alias: actor?.name ?? "Caster" };
+          failureChat = await ChatMsg.create({
+            speaker,
+            content: `<div class="pf1-next-card pf1-next-asf-failure"><strong>${profile.spellName} — Arcane Spell Failure</strong><p>${failureMsg}</p></div>`,
+            flags: {
+              "pf1-next": {
+                type: "spell-failure",
+                spellId: profile.spellId,
+                spellName: profile.spellName,
+                asfRoll,
+                asfTotal: profile.asfTotal,
+              },
+            },
+          });
+        }
+        catch {
+          // Slot is already spent per CRB p. 83; notification already displayed
+        }
+      }
+      return {
+        cast: false,
+        spellFailure: true,
+        asfRoll,
+        asfTotal: profile.asfTotal,
+        profile,
+        chatMessage: failureChat,
+        rodDebited: resourceTx.rodDebited,
+        rodRemainingUses: resourceTx.rodRemainingUses,
+      };
+    }
+  }
+
   // Build strictly player-safe public replay metadata (ZERO NPC defenses, ZERO NPC CL/SP/formula/identity, ZERO hidden/SECRET targets!)
   const visibleTargetRefs = targetInputs
     .filter((t) => !t.hidden && t.disposition !== "secret")
@@ -1613,6 +2059,67 @@ export async function executeSpellCast({
     ...(resolvedPrivacy ? {} : { resolution }),
   };
 
+  // 7c. Master Spec v2.5 L6: Reserve ChatMessage `_id` before publication and request authoritative
+  // originating-scene capture from the active GM on player AoE casts (using `{ keepId: true }`).
+  const randomIdFn = runtime?.foundry?.utils?.randomID ?? globalThis.foundry?.utils?.randomID;
+  const originSceneId = capture.regionGeometry?.sceneId
+    ?? casterToken?.document?.parent?.id
+    ?? canvasObj?.scene?.id
+    ?? null;
+  const shouldPrePubCapturePlayer = Boolean(
+    !resolvedIsGM
+    && capture.regionGeometry
+    && originSceneId
+    && gameObj?.socket?.emit,
+  );
+  const reservedMessageId = shouldPrePubCapturePlayer || typeof randomIdFn === "function"
+    ? (typeof randomIdFn === "function"
+        ? randomIdFn(16)
+        : `pf1msg${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`)
+    : null;
+
+  const adapterForCapture = runtime ?? {
+    systemId: gameObj?.system?.id ?? "pf1-next",
+    game: gameObj,
+    canvas: canvasObj,
+    ChatMessage: ChatMsg,
+  };
+
+  let prePubCaptureToken = null;
+  let prePubAuthoringGmSessionId = null;
+  let captureUnavailable = false;
+  if (shouldPrePubCapturePlayer && reservedMessageId) {
+    if (hasActiveGM({ game: gameObj })) {
+      const capRes = await requestPrePublicationSpellCapture({
+        reservedMessageId,
+        originSceneId,
+        casterTokenId: casterToken?.document?.id ?? casterToken?.id ?? null,
+        casterActorId: actor?.id ?? null,
+        casterActorUuid: actor?.uuid ?? null,
+        gmPrivacyMode: resolvedPrivacy,
+        spellReplay: publicFlags.spellReplay,
+        regionGeometry: capture.regionGeometry,
+        runtime: adapterForCapture,
+      });
+      if (capRes.ok && capRes.captureToken && capRes.authoringGmSessionId) {
+        prePubCaptureToken = capRes.captureToken;
+        prePubAuthoringGmSessionId = capRes.authoringGmSessionId;
+      }
+      else {
+        captureUnavailable = true;
+      }
+    }
+    else {
+      captureUnavailable = true;
+    }
+  }
+  if (prePubCaptureToken) publicFlags.captureToken = prePubCaptureToken;
+  if (prePubAuthoringGmSessionId && !publicFlags.authoringGmSessionId) {
+    publicFlags.authoringGmSessionId = prePubAuthoringGmSessionId;
+  }
+  if (reservedMessageId) publicFlags.reservedMessageId = reservedMessageId;
+  if (captureUnavailable) publicFlags.captureUnavailable = true;
+
   // 8. Post ChatMessage; roll back slot, rod, and newly created duration region atomically if ChatMessage.create fails
   let chatMessage = null;
   if (ChatMsg && typeof ChatMsg.create === "function") {
@@ -1624,6 +2131,7 @@ export async function executeSpellCast({
         ? { alias: casterPublicName }
         : (omitNpcCasterStats ? { ...baseSpeaker, alias: casterPublicName } : baseSpeaker);
       const messageData = {
+        ...(reservedMessageId ? { _id: reservedMessageId } : {}),
         speaker,
         content: htmlContent,
         ...(rolledDamage.rolls.length > 0 ? { rolls: rolledDamage.rolls } : {}),
@@ -1633,7 +2141,9 @@ export async function executeSpellCast({
         const mode = gameObj?.settings?.get?.("core", "messageMode") ?? "public";
         ChatMsg.applyMode(messageData, mode);
       }
-      chatMessage = await ChatMsg.create(messageData);
+      chatMessage = reservedMessageId
+        ? await ChatMsg.create(messageData, { keepId: true })
+        : await ChatMsg.create(messageData);
     }
     catch (err) {
       await resourceTx.rollback();
@@ -1643,19 +2153,31 @@ export async function executeSpellCast({
     }
   }
 
+  // Verify returned document ID matches reserved ID when `{ keepId: true }` was requested;
+  // treat any mismatch as unavailable capture and block automatic apply!
+  let reservedIdMismatch = false;
+  if (reservedMessageId && chatMessage && chatMessage.id !== reservedMessageId) {
+    reservedIdMismatch = true;
+    captureUnavailable = true;
+    publicFlags.captureUnavailable = true;
+    if (typeof chatMessage.setFlag === "function") {
+      try {
+        await chatMessage.setFlag("pf1-next", "captureUnavailable", true);
+      }
+      catch {
+        // Non-fatal
+      }
+    }
+  }
+
   // Finalize caller-provided placedRegion ONLY after commit + chat succeeded
   if (typeof capture.finalizePlacedRegion === "function") {
     await capture.finalizePlacedRegion();
   }
 
-  // 9. Freeze authoritative GM resolution in private user-scoped storage immediately on GM casts
-  if (resolvedIsGM && chatMessage?.id) {
-    const adapter = runtime ?? {
-      systemId: globalThis.game?.system?.id ?? "pf1-next",
-      game: gameObj,
-      ChatMessage: ChatMsg,
-    };
-    await cacheGmSpellSnapshot(chatMessage.id, resolution, adapter);
+  // 9. Freeze authoritative GM resolution in private client-scoped storage immediately on GM casts
+  if (resolvedIsGM && chatMessage?.id && !reservedIdMismatch) {
+    await cacheGmSpellSnapshot(chatMessage.id, resolution, adapterForCapture);
   }
 
   return {
@@ -1664,6 +2186,7 @@ export async function executeSpellCast({
     resolution,
     persistedViewModel,
     chatMessage,
+    captureUnavailable,
     regionId: capture.regionId,
     rodDebited: resourceTx.rodDebited,
     rodRemainingUses: resourceTx.rodRemainingUses,

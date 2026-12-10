@@ -6,6 +6,7 @@
  * modules (NEVER `spell-card-controller.ts` or `foundry-bindings.ts`).
  */
 
+import type { ReplayRegionGeometry } from "../combat-next/aoe-geometry";
 import {
   applyToAllTargets,
   type EnricherTargetActor,
@@ -96,6 +97,9 @@ export interface FoundryRuntimeAdapter {
     on?: (hook: string, fn: (...args: unknown[]) => unknown) => unknown;
   };
   readonly foundry?: {
+    utils?: {
+      randomID?: (length?: number) => string;
+    };
     applications?: {
       apps?: {
         DocumentSheetConfig?: {
@@ -124,7 +128,7 @@ export interface FoundryRuntimeAdapter {
   };
   readonly Actor?: unknown;
   readonly ChatMessage?: {
-    create?: (data: Record<string, unknown>) => Promise<unknown>;
+    create?: (data: Record<string, unknown>, options?: Record<string, unknown>) => Promise<unknown>;
     getWhisperRecipients?: (role: string) => unknown[];
     getSpeaker?: (options?: Record<string, unknown>) => Record<string, unknown>;
     applyMode?: (data: Record<string, unknown>, mode: string) => unknown;
@@ -1016,23 +1020,7 @@ export interface SpellReplayPayload {
   readonly metamagicSummary?: string | null;
   readonly damageFormulaLabel?: string | null;
   readonly visibleTargetRefs?: readonly { readonly id: string; readonly uuid: string | null }[];
-  readonly regionGeometry?: {
-    readonly type?: string;
-    readonly x: number;
-    readonly y: number;
-    readonly radius?: number;
-    readonly length?: number;
-    readonly width?: number;
-    readonly height?: number;
-    readonly angle?: number;
-    readonly rotation?: number;
-    readonly distanceFt?: number;
-    readonly pxPerFt?: number;
-    readonly originPx?: { readonly x: number; readonly y: number } | null;
-    readonly originElevationFt?: number;
-    readonly levelId?: string | null;
-    readonly sceneId?: string | null;
-  } | null;
+  readonly regionGeometry?: ReplayRegionGeometry | null;
 }
 
 export function clearGmSnapshotCache(): void {

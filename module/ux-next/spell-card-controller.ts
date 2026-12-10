@@ -11,7 +11,14 @@ import {
   parseDamageEnricher,
   type EnricherTargetActor,
 } from "../chat/next-enrichers";
-import { evaluateReplayGeometryContainsToken } from "../combat-next/aoe-geometry";
+import {
+  decodeRegionGeometryFromWire,
+  evaluateReplayGeometryContainsToken,
+  evaluateTokensOnSceneForGeometry,
+  serializeRegionGeometryForWire,
+  type ReplayRegionGeometry,
+  type ReplaySceneLike,
+} from "../combat-next/aoe-geometry";
 import {
   applyTargetSaveRoll,
   applyTargetSrRoll,
@@ -60,14 +67,113 @@ import {
 } from "./public-privacy-serializer";
 
 
+export interface PrePublicationCaptureRecord {
+  readonly captureToken: string;
+  readonly reservedMessageId: string;
+  readonly senderId: string;
+  readonly casterTokenId: string | null;
+  readonly originSceneId: string;
+  readonly authoringGmSessionId: string;
+  readonly resolution: SpellCastResolution;
+  readonly capturedCount: number;
+  readonly createdAt: number;
+  consumed: boolean;
+}
+
+export interface PrePublicationCaptureResult {
+  readonly ok: boolean;
+  readonly captureToken?: string;
+  readonly authoringGmSessionId?: string;
+  readonly reason?: string;
+}
+
+interface PendingCaptureRequest {
+  readonly requestId: string;
+  readonly expectedGmId: string;
+  readonly resolve: (res: PrePublicationCaptureResult) => void;
+  readonly timer: ReturnType<typeof setTimeout> | null;
+}
+
+const PENDING_PREPUB_CAPTURES = new Map<string, PrePublicationCaptureRecord>();
+const OUTSTANDING_CAPTURE_REQUESTS = new Map<string, PendingCaptureRequest>();
+const MAX_PENDING_PREPUB_CAPTURES = 128;
+
+function generateOpaqueToken(prefix: string, runtime?: FoundryRuntimeAdapter): string {
+  const rand = runtime?.foundry?.utils?.randomID
+    ?? (globalThis as { foundry?: { utils?: { randomID?: (n?: number) => string } } }).foundry?.utils?.randomID;
+  if (typeof rand === "function") {
+    return `${prefix}-${rand(16)}`;
+  }
+  const cryptoObj = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  if (typeof cryptoObj?.randomUUID === "function") {
+    return `${prefix}-${cryptoObj.randomUUID()}`;
+  }
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function getSceneTokenList(scene: ReplaySceneLike | undefined): unknown[] {
+  const tokensCol = scene?.tokens;
+  if (!tokensCol) return [];
+  if (Array.isArray(tokensCol)) return [...tokensCol];
+  const colObj = tokensCol as { readonly contents?: readonly unknown[]; [Symbol.iterator]?: () => Iterator<unknown> };
+  if (Array.isArray(colObj.contents)) return [...colObj.contents];
+  if (typeof colObj[Symbol.iterator] === "function") {
+    return Array.from(colObj as Iterable<unknown>);
+  }
+  return [];
+}
+
+function findTokenOnScene(
+  scene: ReplaySceneLike,
+  tokenId: string | null | undefined,
+  actorId: string | null | undefined,
+  actorUuid: string | null | undefined,
+): { token: unknown; actor: unknown } | null {
+  const tokensCol = scene.tokens as { get?: (id: string) => unknown } | undefined;
+  if (tokenId && typeof tokensCol?.get === "function") {
+    const found = tokensCol.get(tokenId) as { actor?: unknown } | undefined;
+    if (found) return { token: found, actor: found.actor ?? null };
+  }
+  const list = getSceneTokenList(scene);
+  for (const raw of list) {
+    if (!raw || typeof raw !== "object") continue;
+    const rec = raw as {
+      id?: string;
+      document?: { id?: string; actorId?: string };
+      actorId?: string;
+      actor?: { id?: string; uuid?: string };
+    };
+    const tid = String(rec.id ?? rec.document?.id ?? "");
+    if (tokenId && tid === tokenId) {
+      return { token: rec, actor: rec.actor ?? null };
+    }
+  }
+  if (!tokenId && (actorId || actorUuid)) {
+    for (const raw of list) {
+      if (!raw || typeof raw !== "object") continue;
+      const rec = raw as {
+        actorId?: string;
+        document?: { actorId?: string };
+        actor?: { id?: string; uuid?: string };
+      };
+      const a = rec.actor;
+      if ((actorUuid && a?.uuid === actorUuid) || (actorId && (a?.id === actorId || rec.actorId === actorId || rec.document?.actorId === actorId))) {
+        return { token: rec, actor: a ?? null };
+      }
+    }
+  }
+  return null;
+}
+
 function resolveSpellReplayFromMessage(
   pf1Flags: Record<string, unknown>,
   runtime: FoundryRuntimeAdapter,
+  options?: { readonly explicitOriginScene?: ReplaySceneLike | null; readonly decodedGeometry?: ReplayRegionGeometry | null },
 ): SpellCastResolution | null {
   const replay = pf1Flags.spellReplay as SpellReplayPayload | undefined;
   if (!replay || typeof replay !== "object" || !replay.spellName) return null;
   // When privacy omitted an NPC caster's CL/SP/DC from public flags, refuse to fabricate CL 1 math.
-  // The GM's private user-scoped snapshot (`findPersistedGmSpellSnapshot`) is the sole authority.
+  // The GM's private client-scoped snapshot (`findPersistedGmSpellSnapshot`) is the sole authority.
   if (pf1Flags.gmPrivacyMode !== false && typeof replay.caster?.casterLevel !== "number") {
     return null;
   }
@@ -83,19 +189,37 @@ function resolveSpellReplayFromMessage(
     matchedTokens.push(tok);
   };
 
-  // First capture all visible refs reported by the casting client
+  const rawGeom = options?.decodedGeometry ?? (replay.regionGeometry ? decodeRegionGeometryFromWire(replay.regionGeometry) : null);
+  const originScene = options?.explicitOriginScene
+    ?? (rawGeom?.sceneId ? (runtime.game?.scenes?.get?.(rawGeom.sceneId) as ReplaySceneLike | undefined) : undefined)
+    ?? null;
+
+  // First capture all visible refs reported by the casting client (preferring originating scene when explicit!)
   for (const ref of replay.visibleTargetRefs ?? []) {
-    const found = resolveTokenByRef(ref.id, ref.uuid, runtime);
-    if (found?.token) addToken(found.token);
+    if (originScene) {
+      const sceneTok = findTokenOnScene(originScene, ref.id, null, null);
+      if (sceneTok?.token) {
+        addToken(sceneTok.token);
+        continue;
+      }
+    }
+    if (!options?.explicitOriginScene) {
+      const found = resolveTokenByRef(ref.id, ref.uuid, runtime);
+      if (found?.token) addToken(found.token);
+    }
   }
 
-  // Also include GM-side tokens inside the exact placed AoE geometry + 3D sphere + wall LoE (including hidden/SECRET foes!)
-  if (replay.regionGeometry) {
-    const geom = replay.regionGeometry;
-    const placeables = runtime.canvas?.tokens?.placeables ?? [];
-    for (const tok of placeables) {
-      if (evaluateReplayGeometryContainsToken(geom, tok, runtime)) {
-        addToken(tok);
+  // Also include GM-side tokens inside the exact placed AoE geometry + 3D sphere + wall LoE / Spread Dijkstra (including hidden/SECRET foes!)
+  if (rawGeom) {
+    if (originScene) {
+      const captured = evaluateTokensOnSceneForGeometry(originScene, rawGeom, runtime as never, { isGM: true });
+      for (const tok of captured) addToken(tok);
+    } else if (!options?.explicitOriginScene) {
+      const placeables = runtime.canvas?.tokens?.placeables ?? [];
+      for (const tok of placeables) {
+        if (evaluateReplayGeometryContainsToken(rawGeom, tok as never, runtime as never)) {
+          addToken(tok);
+        }
       }
     }
   }
@@ -136,6 +260,303 @@ function resolveSpellReplayFromMessage(
     damageFormulaLabel: replay.damageFormulaLabel ?? null,
     targets: targetInputs,
   });
+}
+
+/**
+ * Player-side pre-publication originating-scene AoE capture request (Master Spec v2.5 L6).
+ * Uses Foundry's stock socket `recipients` targeting the active GM, treats relay callbacks
+ * strictly as transport acknowledgments, and accepts ONLY a separate GM reply whose BOTH
+ * `requestId` AND server-supplied sender match the outstanding request and selected GM.
+ */
+export async function requestPrePublicationSpellCapture(params: {
+  readonly reservedMessageId: string;
+  readonly originSceneId: string;
+  readonly casterTokenId?: string | null;
+  readonly casterActorId?: string | null;
+  readonly casterActorUuid?: string | null;
+  readonly spellReplay: SpellReplayPayload;
+  readonly regionGeometry: ReplayRegionGeometry;
+  readonly gmPrivacyMode?: boolean;
+  readonly runtime: FoundryRuntimeAdapter;
+  readonly timeoutMs?: number;
+}): Promise<PrePublicationCaptureResult> {
+  const { runtime } = params;
+  if (!hasActiveGM(runtime)) {
+    return { ok: false, reason: "no-active-gm" };
+  }
+  const activeGmId = runtime.game?.users?.activeGM?.id ?? null;
+  if (!activeGmId) {
+    return { ok: false, reason: "no-active-gm" };
+  }
+  const socket = runtime.game?.socket
+    ?? (globalThis as { game?: { socket?: FoundryRuntimeAdapter["game"] extends { socket?: infer S } ? S : never } }).game?.socket;
+  if (!socket || typeof socket.emit !== "function") {
+    return { ok: false, reason: "socket-unavailable" };
+  }
+
+  const requestId = generateOpaqueToken("capreq", runtime);
+  const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
+  const wireGeometry = serializeRegionGeometryForWire(params.regionGeometry);
+  const timeoutMs = Math.max(50, Math.floor(Number(params.timeoutMs ?? 4000)));
+
+  return new Promise<PrePublicationCaptureResult>((resolve) => {
+    const timer = setTimeout(() => {
+      OUTSTANDING_CAPTURE_REQUESTS.delete(requestId);
+      resolve({ ok: false, reason: "capture-timeout" });
+    }, timeoutMs);
+    if (typeof (timer as { unref?: () => void }).unref === "function") {
+      (timer as { unref: () => void }).unref();
+    }
+
+    OUTSTANDING_CAPTURE_REQUESTS.set(requestId, {
+      requestId,
+      expectedGmId: activeGmId,
+      resolve,
+      timer,
+    });
+
+    const wireReplay: Record<string, unknown> = {
+      ...params.spellReplay,
+      regionGeometry: wireGeometry,
+    };
+
+    try {
+      // Transport relay callback is strictly ignored for resolution; ONLY authenticated reply resolves!
+      socket.emit!(
+        channel,
+        {
+          eventType: "pf1NextSpellAoECapture",
+          requestId,
+          reservedMessageId: params.reservedMessageId,
+          originSceneId: params.originSceneId,
+          casterTokenId: params.casterTokenId ?? null,
+          casterActorId: params.casterActorId ?? null,
+          casterActorUuid: params.casterActorUuid ?? null,
+          gmPrivacyMode: params.gmPrivacyMode !== false,
+          spellReplay: wireReplay,
+          regionGeometry: wireGeometry,
+        },
+        { recipients: [activeGmId] },
+        () => {
+          // Relay transport ack only — do NOT resolve here!
+        },
+      );
+    } catch {
+      clearTimeout(timer);
+      OUTSTANDING_CAPTURE_REQUESTS.delete(requestId);
+      resolve({ ok: false, reason: "socket-emit-failed" });
+    }
+  });
+}
+
+/**
+ * Requester-side handler for `pf1NextSpellAoECaptureReply`.
+ * Accepts a reply ONLY when BOTH `requestId` AND server-supplied `senderId` match the
+ * outstanding request and selected GM.
+ */
+export function handleSpellAoECaptureReplySocketMessage(
+  data: unknown,
+  senderId: string | undefined,
+): boolean {
+  if (!data || typeof data !== "object") return false;
+  const msg = data as {
+    eventType?: string;
+    requestId?: string;
+    ok?: boolean;
+    captureToken?: string;
+    authoringGmSessionId?: string;
+    reason?: string;
+  };
+  if (msg.eventType !== "pf1NextSpellAoECaptureReply" || !msg.requestId) {
+    return false;
+  }
+  const pending = OUTSTANDING_CAPTURE_REQUESTS.get(msg.requestId);
+  if (!pending) return false;
+  // Authenticate server-supplied sender against the exact GM targeted by the request!
+  if (!senderId || senderId !== pending.expectedGmId) {
+    return false;
+  }
+  OUTSTANDING_CAPTURE_REQUESTS.delete(msg.requestId);
+  if (pending.timer) clearTimeout(pending.timer);
+  if (msg.ok === true && typeof msg.captureToken === "string" && msg.captureToken.length > 0 && typeof msg.authoringGmSessionId === "string" && msg.authoringGmSessionId.length > 0) {
+    pending.resolve({
+      ok: true,
+      captureToken: msg.captureToken,
+      authoringGmSessionId: msg.authoringGmSessionId,
+    });
+  } else {
+    pending.resolve({
+      ok: false,
+      reason: typeof msg.reason === "string" ? msg.reason : "capture-rejected",
+    });
+  }
+  return true;
+}
+
+/**
+ * Authoritative GM-side socket handler for `pf1NextSpellAoECapture` (Master Spec v2.5 L6).
+ * - Runs inside Wave 3A's exclusive GM writer.
+ * - Resolves strictly against `game.scenes.get(originSceneId)` (NEVER `canvas.scene`!).
+ * - Validates server-supplied sender identity, caster token on `originScene`, and OWNER permission.
+ * - Stores capture privately with reserved ID + sender + scene + GM session (preserving empty `[]`).
+ * - Replies via `recipients: [senderId]` with ONLY opaque `{ captureToken, authoringGmSessionId }`.
+ */
+export async function handleSpellAoECaptureSocketMessage(
+  data: unknown,
+  senderId: string | undefined,
+  runtime: FoundryRuntimeAdapter,
+): Promise<boolean> {
+  if (!isActiveGmRuntime(runtime)) return false;
+  if (!data || typeof data !== "object") return false;
+  const msg = data as {
+    eventType?: string;
+    requestId?: string;
+    reservedMessageId?: string;
+    originSceneId?: string;
+    casterTokenId?: string | null;
+    casterActorId?: string | null;
+    casterActorUuid?: string | null;
+    gmPrivacyMode?: boolean;
+    spellReplay?: SpellReplayPayload;
+    regionGeometry?: unknown;
+  };
+  if (msg.eventType !== "pf1NextSpellAoECapture" || !msg.requestId || !msg.reservedMessageId || !msg.originSceneId) {
+    return false;
+  }
+  const sender = senderId ? runtime.game?.users?.get?.(senderId) : null;
+  if (!sender || !senderId) return false;
+
+  const channel = `system.${runtime.game?.system?.id ?? runtime.systemId}`;
+  const sendReply = (payload: Record<string, unknown>): void => {
+    runtime.game?.socket?.emit?.(
+      channel,
+      { eventType: "pf1NextSpellAoECaptureReply", requestId: msg.requestId, ...payload },
+      { recipients: [senderId] },
+    );
+  };
+
+  const exec = await withExclusiveGmWriter(runtime, async () => {
+    const originScene = runtime.game?.scenes?.get?.(msg.originSceneId!) as ReplaySceneLike | undefined;
+    if (!originScene) {
+      sendReply({ ok: false, reason: "origin-scene-not-found" });
+      return false;
+    }
+
+    const senderIsGm = Boolean((sender as { isGM?: boolean }).isGM);
+    const ownerLevel = (globalThis as { CONST?: { DOCUMENT_OWNERSHIP_LEVELS?: { OWNER?: number } } }).CONST?.DOCUMENT_OWNERSHIP_LEVELS?.OWNER ?? 3;
+    const casterLookup = findTokenOnScene(
+      originScene,
+      msg.casterTokenId ?? null,
+      msg.casterActorId ?? null,
+      msg.casterActorUuid ?? null,
+    );
+    if (!casterLookup?.token || !casterLookup.actor) {
+      sendReply({ ok: false, reason: "caster-token-not-on-origin-scene" });
+      return false;
+    }
+    const casterActor = casterLookup.actor as {
+      testUserPermission?: (user: unknown, level: number) => boolean;
+      ownership?: Record<string, number>;
+    };
+    const ownsCaster = senderIsGm
+      || (typeof casterActor.testUserPermission === "function"
+        ? casterActor.testUserPermission(sender, ownerLevel)
+        : Number(casterActor.ownership?.[senderId] ?? 0) >= ownerLevel);
+    if (!ownsCaster) {
+      sendReply({ ok: false, reason: "caster-not-owned" });
+      return false;
+    }
+
+    const decodedGeometry = decodeRegionGeometryFromWire(msg.regionGeometry ?? msg.spellReplay?.regionGeometry);
+    if (!decodedGeometry) {
+      sendReply({ ok: false, reason: "invalid-geometry" });
+      return false;
+    }
+
+    const resolution = resolveSpellReplayFromMessage(
+      {
+        gmPrivacyMode: msg.gmPrivacyMode !== false,
+        spellReplay: msg.spellReplay,
+      },
+      runtime,
+      { explicitOriginScene: originScene, decodedGeometry },
+    );
+    if (!resolution) {
+      sendReply({ ok: false, reason: "replay-resolution-failed" });
+      return false;
+    }
+
+    const authoringGmSessionId = getLocalGmSessionId(runtime);
+    const captureToken = generateOpaqueToken("cap", runtime);
+    if (PENDING_PREPUB_CAPTURES.size >= MAX_PENDING_PREPUB_CAPTURES) {
+      const oldestKey = PENDING_PREPUB_CAPTURES.keys().next().value;
+      if (oldestKey) PENDING_PREPUB_CAPTURES.delete(oldestKey);
+    }
+    PENDING_PREPUB_CAPTURES.set(captureToken, {
+      captureToken,
+      reservedMessageId: msg.reservedMessageId!,
+      senderId,
+      casterTokenId: msg.casterTokenId ?? null,
+      originSceneId: msg.originSceneId!,
+      authoringGmSessionId,
+      resolution,
+      capturedCount: resolution.outcomes.length,
+      createdAt: Date.now(),
+      consumed: false,
+    });
+
+    // Return ONLY opaque captureToken + authoringGmSessionId — ZERO hidden target info on the wire!
+    sendReply({ ok: true, captureToken, authoringGmSessionId });
+    return true;
+  });
+
+  if (!exec.executed) {
+    sendReply({ ok: false, reason: exec.reason });
+    return false;
+  }
+  return exec.result;
+}
+
+/**
+ * Single-use binding of a GM pre-publication capture to a newly published `ChatMessage`.
+ * Verifies exact reserved `_id`, author/sender match, GM session match, and unconsumed state.
+ */
+export function bindPrePublicationSpellCapture(params: {
+  readonly captureToken: string;
+  readonly messageId: string;
+  readonly authorId: string | null;
+  readonly runtime?: FoundryRuntimeAdapter;
+}): { readonly bound: true; readonly resolution: SpellCastResolution; readonly authoringGmSessionId: string } | { readonly bound: false; readonly reason: string } {
+  const rec = PENDING_PREPUB_CAPTURES.get(params.captureToken);
+  if (!rec) {
+    return { bound: false, reason: "missing-capture" };
+  }
+  if (rec.consumed) {
+    return { bound: false, reason: "capture-already-consumed" };
+  }
+  if (rec.reservedMessageId !== params.messageId) {
+    return { bound: false, reason: "reserved-id-mismatch" };
+  }
+  if (!params.authorId || rec.senderId !== params.authorId) {
+    return { bound: false, reason: "author-mismatch" };
+  }
+  if (rec.authoringGmSessionId !== getLocalGmSessionId(params.runtime)) {
+    return { bound: false, reason: "session-mismatch" };
+  }
+  rec.consumed = true;
+  return {
+    bound: true,
+    resolution: rec.resolution,
+    authoringGmSessionId: rec.authoringGmSessionId,
+  };
+}
+
+export function clearPrePublicationCapturesForTests(): void {
+  for (const pending of OUTSTANDING_CAPTURE_REQUESTS.values()) {
+    if (pending.timer) clearTimeout(pending.timer);
+  }
+  OUTSTANDING_CAPTURE_REQUESTS.clear();
+  PENDING_PREPUB_CAPTURES.clear();
 }
 
 async function persistUpdatedSpellCard(
@@ -202,6 +623,9 @@ export async function captureGmSpellSnapshotOnCreate(
   if (!messageId || isParentMessageDeleted(messageId) || !pf1Flags || pf1Flags.type !== "spell-cast") {
     return false;
   }
+  if (pf1Flags.captureUnavailable === true) {
+    return false;
+  }
   const authorId = typeof msg?.author === "string" ? msg.author : (msg?.author?.id ?? msg?.user ?? null);
   if (authorId && runtime.game?.user?.id && authorId === runtime.game.user.id) {
     return false;
@@ -210,7 +634,34 @@ export async function captureGmSpellSnapshotOnCreate(
     return true;
   }
 
-  const resolution = resolveSpellReplayFromMessage(pf1Flags, runtime);
+  const rawCaptureToken = typeof pf1Flags.captureToken === "string" && pf1Flags.captureToken.trim().length > 0
+    ? pf1Flags.captureToken.trim()
+    : null;
+
+  let resolution: SpellCastResolution | null = null;
+  if (rawCaptureToken) {
+    const bound = bindPrePublicationSpellCapture({
+      captureToken: rawCaptureToken,
+      messageId,
+      authorId,
+      runtime,
+    });
+    if (!bound.bound) {
+      // Fail closed on missing capture, ID mismatch, author mismatch, or consumed token — NEVER fall back to canvas.scene!
+      pf1Flags.captureUnavailable = true;
+      if (typeof msg?.setFlag === "function") {
+        try {
+          await msg.setFlag("pf1-next", "captureUnavailable", true);
+        } catch {
+          // Non-fatal
+        }
+      }
+      return false;
+    }
+    resolution = bound.resolution;
+  } else {
+    resolution = resolveSpellReplayFromMessage(pf1Flags, runtime);
+  }
   if (!resolution || isParentMessageDeleted(messageId)) {
     return false;
   }

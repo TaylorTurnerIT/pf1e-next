@@ -321,6 +321,11 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
 
     // Create spell-like profile
     if (result.class === "_hd") {
+      itemData.flags = {
+        "pf1-next": {
+          isSpellLike: true,
+        },
+      };
       foundry.utils.mergeObject(itemData.system, {
         slots: {
           auto: false,
@@ -338,6 +343,14 @@ export class SpellcastingManager extends HandlebarsApplicationMixin(DocumentShee
     else if (result.class?.length) {
       const clsId = this.actor.classes[result.class]?._id;
       const casting = this.actor.items.get(clsId)?.system.toObject().casting;
+      if (clsId) {
+        itemData.flags = {
+          "pf1-next": {
+            isSpellLike: false,
+            sourceClassId: clsId,
+          },
+        };
+      }
       if (casting) {
         foundry.utils.mergeObject(itemData.system, {
           type: casting.type || "prepared",

@@ -39,6 +39,7 @@ export class BuffModel extends ActionItemModel {
           value: new pf1.models.fields.FormulaField(),
           units: new fields.StringField({ ...optional }),
           end: new fields.StringField({ blank: false, ...optional }),
+          start: new fields.NumberField({ ...optional }),
         },
         { ...optional },
       ),

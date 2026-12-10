@@ -381,6 +381,13 @@ export function evaluateCardAutomationEligibility(params: {
   readonly runtime?: GmWriterRuntimeLike;
 }): CardAutomationEligibility {
   const flags = params.messageFlags ?? {};
+  if (flags.captureUnavailable === true) {
+    return Object.freeze({
+      allowed: false,
+      mode: "manual-only",
+      reason: "Pre-publication AoE capture was unavailable or mismatched; automatic apply is blocked (use manual HP controls).",
+    });
+  }
   const rawSession = flags.authoringGmSessionId;
   const authoringGmSessionId = typeof rawSession === "string" && rawSession.trim().length > 0
     ? rawSession.trim()

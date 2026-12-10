@@ -1,24 +1,38 @@
+import {
+  buildMoveWallCollisionTester,
+  computeSpreadReachableCells,
+  extractTokenSamplePoints,
+  isElevationWithinRegionBounds,
+  testComposedRegionHorizontal,
+} from "../combat-next/aoe-geometry.ts";
+
 export class RegionDocumentPF extends foundry.documents.RegionDocument {
   /**
    * Determine tokens residing within the template bounds, honoring Foundry v14 scene levels,
+   * restriction single-level rules, `elevation.{bottom,top,topInclusive}`, composed Region
+   * `polygonTree` / ordered `hole` subtraction, Grid-Intersection 1-2-1-2 Spread Dijkstra,
    * 3D vertical elevation bounds, Line-of-Effect wall collision, and hidden/SECRET privacy.
    *
    * @public
    * @param {object} [options]
    * @param {boolean} [options.checkElevation=true] Enforce Region elevation bounds and spherical 3D radius checks.
    * @param {boolean} [options.checkLoE=true] Block targets behind movement-occluding walls from the cast/shape origin.
-   * @param {{ x: number, y: number }} [options.originPx] Optional explicit cast/template origin in canvas pixels for Line-of-Effect checks (especially line and rectangle templates).
+   * @param {boolean} [options.isSpread=false] Use PF1e Grid-Intersection 1-2-1-2 Spread Dijkstra as sole horizontal membership test.
+   * @param {{ x: number, y: number }} [options.originPx] Optional explicit cast/template origin in canvas pixels.
    * @param {number} [options.originElevationFt] Optional cast origin elevation in feet for 3D spherical checks.
-   * @param {number} [options.radiusFt] Optional blast radius in feet for 3D spherical elevation filtering.
+   * @param {number} [options.radiusFt] Optional blast/spread radius in feet.
+   * @param {object} [options.originScene] Optional originating Scene document (defaults to `this.parent ?? canvas.scene`).
    * @param {boolean} [options.excludeHiddenForPlayers=false] Omit hidden or SECRET-disposition tokens for non-GMs.
    * @returns {Set<pf1.canvas.TokenPF>} Tokens sufficiently within the region.
    */
   getTokensWithin({
     checkElevation = true,
     checkLoE = true,
+    isSpread = false,
     originPx = null,
     originElevationFt,
     radiusFt,
+    originScene = null,
     excludeHiddenForPlayers = false,
   } = {}) {
     /** @type {Set<pf1.canvas.TokenPF>} */
@@ -27,38 +41,78 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
     const isNonGm = excludeHiddenForPlayers && !globalThis.game?.user?.isGM;
     const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
 
-    const elevBottom = typeof this.elevation?.bottom === "number" && Number.isFinite(this.elevation.bottom)
-      ? this.elevation.bottom
-      : null;
-    const elevTop = typeof this.elevation?.top === "number" && Number.isFinite(this.elevation.top)
-      ? this.elevation.top
-      : null;
+    const scene = originScene ?? this.parent ?? canvas?.scene ?? null;
+    const isCanvasScene = !scene?.id || !canvas?.scene?.id || scene.id === canvas.scene.id;
+    let rawPlaceables = [];
+    if (isCanvasScene && Array.isArray(canvas?.tokens?.placeables)) {
+      rawPlaceables = canvas.tokens.placeables;
+    }
+    else if (Array.isArray(scene?.tokens?.contents)) {
+      rawPlaceables = scene.tokens.contents;
+    }
+    else if (Array.isArray(scene?.tokens)) {
+      rawPlaceables = scene.tokens;
+    }
+    else if (scene?.tokens?.[Symbol.iterator]) {
+      rawPlaceables = Array.from(scene.tokens);
+    }
+
+    // Foundry v14 common/documents/region.mjs:161: restriction.enabled constrains to single level
+    const rawLevels = this.levels ? Array.from(this.levels).filter(Boolean) : [];
+    const activeLevels = this.restriction?.enabled === true && rawLevels.length > 1
+      ? new Set([rawLevels[0]])
+      : new Set(rawLevels);
+
     const hasSphericalRadius
       = checkElevation
         && typeof originElevationFt === "number" && Number.isFinite(originElevationFt)
         && typeof radiusFt === "number" && Number.isFinite(radiusFt) && radiusFt > 0;
 
     /** @type {pf1.canvas.TokenPF[]} */
-    const relevantTokens = (canvas.tokens?.placeables ?? []).filter((t) => {
-      if (this.levels?.size && !this.levels.has(t.document?.level)) return false;
+    const relevantTokens = rawPlaceables.filter((t) => {
+      const doc = t?.document ?? t;
+      if (activeLevels.size > 0 && doc?.level && !activeLevels.has(doc.level)) return false;
       if (isNonGm) {
-        if (t.document?.hidden === true) return false;
-        if (t.document?.disposition === secretDisp) return false;
+        if (doc?.hidden === true) return false;
+        if (doc?.disposition === secretDisp) return false;
       }
       if (checkElevation) {
-        const tokElev = Number(t.document?.elevation ?? 0);
-        if (elevBottom !== null && tokElev < elevBottom) return false;
-        if (elevTop !== null && tokElev > elevTop) return false;
+        const tokElev = Number(doc?.elevation ?? 0);
+        if (!isElevationWithinRegionBounds(tokElev, this.elevation)) return false;
         if (hasSphericalRadius && Math.abs(tokElev - originElevationFt) > radiusFt) return false;
       }
       return true;
     });
 
-    const moveBackend = checkLoE ? globalThis.CONFIG?.Canvas?.polygonBackends?.move : null;
-    const canTestWallCollision = Boolean(
-      moveBackend && typeof moveBackend.testCollision === "function"
-      && (canvas.walls?.placeables?.length ?? 0) > 0,
-    );
+    if (relevantTokens.length === 0) return tokens;
+
+    const shapes = Array.isArray(this.shapes) ? this.shapes : [];
+    if (shapes.length === 0 && !isSpread) return tokens;
+
+    const gridDistFt = Number(
+      scene?.grid?.distance
+      ?? scene?.dimensions?.distance
+      ?? globalThis.canvas?.grid?.distance
+      ?? 5,
+    ) || 5;
+    const pxPerFt = Number(
+      scene?.dimensions?.distancePixels
+      ?? globalThis.canvas?.dimensions?.distancePixels
+      ?? 20,
+    ) || 20;
+    const gridPx = Number(
+      scene?.grid?.size
+      ?? scene?.dimensions?.size
+      ?? globalThis.canvas?.grid?.size
+      ?? (gridDistFt * pxPerFt),
+    ) || 100;
+
+    const wallTester = checkLoE
+      ? buildMoveWallCollisionTester(scene ?? undefined, {
+          canvas: typeof canvas === "undefined" ? undefined : canvas,
+          CONFIG: typeof CONFIG === "undefined" ? undefined : CONFIG,
+        })
+      : null;
 
     const explicitOrigin = originPx
       && typeof originPx.x === "number" && Number.isFinite(originPx.x)
@@ -66,7 +120,57 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
       ? { x: originPx.x, y: originPx.y }
       : null;
 
-    const resolveShapeOrigin = (shape) => {
+    const primaryShape = shapes.find((s) => s && s.hole !== true) ?? shapes[0] ?? null;
+
+    // Spread AoE: Grid-Intersection Seeded (gx, gy, diagParity) 1-2-1-2 Dijkstra is the sole horizontal test!
+    if (isSpread) {
+      const spreadOrigin = explicitOrigin
+        ?? (typeof primaryShape?.x === "number" && typeof primaryShape?.y === "number"
+          ? { x: primaryShape.x, y: primaryShape.y }
+          : null);
+      const effectiveRadiusFt = (typeof radiusFt === "number" && Number.isFinite(radiusFt) && radiusFt > 0)
+        ? radiusFt
+        : (typeof primaryShape?.radius === "number" && primaryShape.radius > 0
+            ? primaryShape.radius / pxPerFt
+            : 0);
+      if (!spreadOrigin || effectiveRadiusFt <= 0) return tokens;
+
+      const reachable = computeSpreadReachableCells({
+        originPx: spreadOrigin,
+        radiusFt: effectiveRadiusFt,
+        gridSizePx: gridPx,
+        gridDistanceFt: gridDistFt,
+        ...(wallTester ? { testWallCollision: wallTester } : {}),
+      });
+      const baseElev = typeof originElevationFt === "number" && Number.isFinite(originElevationFt)
+        ? originElevationFt
+        : (typeof this.elevation?.bottom === "number" && Number.isFinite(this.elevation.bottom)
+            ? this.elevation.bottom
+            : 0);
+
+      for (const t of relevantTokens) {
+        const doc = t?.document ?? t;
+        const tokElev = Number(doc?.elevation ?? 0);
+        const dzPx = (tokElev - baseElev) * pxPerFt;
+        const samplePts = extractTokenSamplePoints(t, gridPx);
+        const inside = samplePts.some((pt) => {
+          const gx = Math.floor(pt.x / gridPx);
+          const gy = Math.floor(pt.y / gridPx);
+          const cell = reachable.get(`${gx},${gy}`);
+          if (!cell) return false;
+          if (checkElevation && Math.abs(tokElev - baseElev) > 0) {
+            const horizPx = cell.costFt * pxPerFt;
+            const maxPx = effectiveRadiusFt * pxPerFt;
+            return horizPx * horizPx + dzPx * dzPx <= maxPx * maxPx + 1;
+          }
+          return true;
+        });
+        if (inside) tokens.add(t);
+      }
+      return tokens;
+    }
+
+    const resolvePrimaryOrigin = (shape) => {
       if (explicitOrigin && (shape?.type === "line" || shape?.type === "ray" || shape?.type === "rectangle")) {
         return explicitOrigin;
       }
@@ -86,47 +190,48 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
       return null;
     };
 
-    const hasClearLoE = (origin, targetPoint) => {
-      if (!canTestWallCollision || !origin || !targetPoint) return true;
-      const dx = targetPoint.x - origin.x;
-      const dy = targetPoint.y - origin.y;
+    const loeOrigin = resolvePrimaryOrigin(primaryShape);
+    const hasClearLoE = (targetPoint) => {
+      if (!wallTester || !loeOrigin || !targetPoint) return true;
+      const dx = targetPoint.x - loeOrigin.x;
+      const dy = targetPoint.y - loeOrigin.y;
       if (dx * dx + dy * dy < 1e-4) return true;
-      try {
-        return !moveBackend.testCollision(origin, targetPoint, { type: "move", mode: "any" });
-      }
-      catch {
-        return true;
-      }
+      return !wallTester(loeOrigin, targetPoint);
     };
 
-    for (const shape of this.shapes ?? []) {
-      const origin = resolveShapeOrigin(shape);
-      const isSphericalCircle = hasSphericalRadius
-        && (shape?.type === "circle" || shape?.type === "ellipse")
-        && typeof shape?.radius === "number" && shape.radius > 0
-        && typeof shape?.x === "number" && typeof shape?.y === "number";
-      const pxPerFt = isSphericalCircle ? shape.radius / radiusFt : (globalThis.canvas?.dimensions?.distancePixels ?? 20);
-      const pointInside3D = (pt, tokElev) => {
-        if (!shape.testPoint(pt)) return false;
-        if (!isSphericalCircle) return true;
-        const dx = pt.x - shape.x;
-        const dy = pt.y - shape.y;
-        const dzPx = (tokElev - originElevationFt) * pxPerFt;
-        return dx * dx + dy * dy + dzPx * dzPx <= shape.radius * shape.radius + 1;
-      };
-      for (const t of relevantTokens) {
-        const tokElev = Number(t.document?.elevation ?? 0);
-        if (pointInside3D(t.center, tokElev)) {
-          if (hasClearLoE(origin, t.center)) {
-            tokens.add(t);
-          }
-        }
-        else if (t.document?.isLarge && typeof t.getOccupiedCells === "function") {
-          const cells = t.getOccupiedCells({ center: true });
-          if (cells.some((c) => pointInside3D(c, tokElev) && hasClearLoE(origin, c))) {
-            tokens.add(t);
-          }
-        }
+    const primaryType = String(primaryShape?.type ?? "circle").toLowerCase();
+    const isSphericalShape = hasSphericalRadius
+      && (primaryType === "circle" || primaryType === "ellipse" || primaryType === "cone" || primaryType === "emanation" || primaryType === "ring")
+      && typeof primaryShape?.radius === "number" && primaryShape.radius > 0
+      && typeof primaryShape?.x === "number" && typeof primaryShape?.y === "number";
+    const sphericalPxPerFt = isSphericalShape ? primaryShape.radius / radiusFt : pxPerFt;
+    const isHorizontalLine = checkElevation && (primaryType === "line" || primaryType === "ray")
+      && !this.elevation?.top && !this.elevation?.bottom;
+    const lineHalfWidthFt = isHorizontalLine
+      ? Math.max((Number(primaryShape?.width ?? gridPx) / pxPerFt) / 2, gridDistFt / 2)
+      : null;
+    const lineOriginElev = typeof originElevationFt === "number" && Number.isFinite(originElevationFt) ? originElevationFt : 0;
+
+    // Composed Region polygon tree (Foundry v14 client/documents/region.mjs:303) or ordered hole composition
+    const polygonTree = this.polygonTree ?? null;
+    const pointInsideComposed3D = (pt, tokElev) => {
+      if (!testComposedRegionHorizontal(shapes, pt, polygonTree, pxPerFt)) return false;
+      if (isHorizontalLine && lineHalfWidthFt !== null) {
+        if (Math.abs(tokElev - lineOriginElev) > lineHalfWidthFt + 1e-6) return false;
+      }
+      if (!isSphericalShape) return true;
+      const dx = pt.x - primaryShape.x;
+      const dy = pt.y - primaryShape.y;
+      const dzPx = (tokElev - originElevationFt) * sphericalPxPerFt;
+      return dx * dx + dy * dy + dzPx * dzPx <= primaryShape.radius * primaryShape.radius + 1;
+    };
+
+    for (const t of relevantTokens) {
+      const doc = t?.document ?? t;
+      const tokElev = Number(doc?.elevation ?? 0);
+      const samplePts = extractTokenSamplePoints(t, gridPx);
+      if (samplePts.some((pt) => pointInsideComposed3D(pt, tokElev) && hasClearLoE(pt))) {
+        tokens.add(t);
       }
     }
 

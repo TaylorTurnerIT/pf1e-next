@@ -1202,7 +1202,18 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {void}
    */
   async expireActiveEffects(
-    { combat, timeOffset = 0, worldTime = null, event = null, initiative = null } = {},
+    {
+      combat,
+      timeOffset = 0,
+      worldTime = null,
+      event = null,
+      initiative = null,
+      departingRound = null,
+      round = null,
+      activeCombatantId = null,
+      activeTokenId = null,
+      activeActorUuid = null,
+    } = {},
     context = {},
   ) {
     if (!this.isOwner) throw new Error("Must be owner");
@@ -1215,7 +1226,20 @@ export class ActorPF extends foundry.documents.Actor {
     // Effects that have timed out
     const expiredEffects = [];
     for (const ae of this.allApplicableEffects()) {
-      if (ae.isExpired(event, { combat, initiative, worldTime })) expiredEffects.push(ae);
+      if (
+        ae.isExpired(event, {
+          combat,
+          initiative,
+          worldTime,
+          departingRound,
+          round,
+          activeCombatantId,
+          activeTokenId,
+          activeActorUuid,
+        })
+      ) {
+        expiredEffects.push(ae);
+      }
     }
 
     const updateAEs = [],
