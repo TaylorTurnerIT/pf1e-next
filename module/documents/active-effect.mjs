@@ -1,3 +1,5 @@
+import { evaluateNextEffectTurnExpiry } from "../combat-next/foundry-clock-bridge.mjs";
+
 /**
  * Active Effect extension for system properties.
  *
@@ -53,10 +55,19 @@ export class ActiveEffectPF extends foundry.documents.ActiveEffect {
    * @param {number} options.worldTime
    * @returns
    */
-  isExpired(event, { combat, initiative = null, worldTime } = {}) {
+  isExpired(event, { combat, initiative = null, worldTime, activeActorUuid = null } = {}) {
     if (!this.active) return false;
 
     if (event === "combat" && this.system.end === "combat") return true;
+
+    // PF1e-Next caster-turn-start / target-turn-end expiration (CRB p. 178, Delay/Ready/tie-safe)
+    const nextExpired = evaluateNextEffectTurnExpiry(this, {
+      event,
+      worldTime,
+      combat,
+      activeActorUuid: activeActorUuid ?? combat?.combatant?.actor?.uuid ?? null,
+    });
+    if (typeof nextExpired === "boolean") return nextExpired;
 
     const { seconds } = this.duration;
 

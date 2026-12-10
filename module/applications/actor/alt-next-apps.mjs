@@ -64,6 +64,17 @@ import {
   recallSpellWithPearlOfPower,
   setHeightenTargetLevel,
 } from "../../ux-next/apps/metamagic-drawer.ts";
+import {
+  DISBELIEF_TRACKER_TEMPLATE,
+  createDisbeliefTrackerState,
+  dispatchDisbeliefTrackerAction,
+  openDisbeliefTracker,
+  prepareDisbeliefTrackerContext,
+} from "../../ux-next/apps/disbelief-tracker.ts";
+import {
+  projectFigmentOpacityByUser,
+  syncCanvasFigmentOpacities,
+} from "../../ux-next/canvas/foundry-figment-bridge.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -1639,6 +1650,179 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
   static async #onCastNow() {
     await this.#commitMetamagic({ castImmediately: true });
+  }
+
+  static #onClose() {
+    this.close();
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  GM-Only Illusion Disbelief Tracker (On-Demand Click-to-Open)              */
+/* -------------------------------------------------------------------------- */
+
+export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
+  #managerState;
+  #uiState;
+  #markerId;
+  #placeableDoc;
+  #persistState;
+  #rng;
+  #busy = false;
+
+  constructor(markerId, managerState, options = {}) {
+    const safeKey = String(markerId ?? "illusion").replaceAll(/[^a-zA-Z0-9_-]/g, "_");
+    super({ ...options, id: options.id ?? `pf1alt-disbelief-tracker-${safeKey}` });
+    this.#markerId = String(markerId ?? "");
+    this.#managerState = managerState ?? { markers: {}, contingencies: {}, currentRound: 1 };
+    this.#placeableDoc = options.placeableDoc ?? null;
+    this.#persistState = typeof options.persistState === "function" ? options.persistState : null;
+    this.#rng = options.rng;
+    const isGm = Boolean(options.isGm ?? globalThis.game?.user?.isGM);
+    this.#uiState = openDisbeliefTracker(createDisbeliefTrackerState(), {
+      isGm,
+      markerId: this.#markerId,
+      interaction: "click",
+      selectedObserverIds: options.selectedObserverIds ?? [],
+    });
+  }
+
+  static DEFAULT_OPTIONS = {
+    classes: ["pf1-alt", "pf1alt-next-window", "pf1alt-disbelief-window", ALT_SHEET_DEFAULT_THEME],
+    tag: "div",
+    window: {
+      title: "Disbelief Tracker",
+      resizable: false,
+      minimizable: false,
+    },
+    position: {
+      width: 380,
+      height: "auto",
+    },
+    actions: {
+      setBeliefState: AltDisbeliefTrackerAppPF.#onSetBeliefState,
+      rollObserverDisbelief: AltDisbeliefTrackerAppPF.#onRollObserverDisbelief,
+      rollBatchDisbelief: AltDisbeliefTrackerAppPF.#onRollBatchDisbelief,
+      closeDisbeliefTracker: AltDisbeliefTrackerAppPF.#onClose,
+    },
+  };
+
+  static PARTS = {
+    tracker: {
+      template: DISBELIEF_TRACKER_TEMPLATE,
+      scrollable: [".pf1-next-dt-list"],
+    },
+  };
+
+  get managerState() {
+    return this.#managerState;
+  }
+
+  get uiState() {
+    return this.#uiState;
+  }
+
+  async render(options = {}) {
+    const isGm = Boolean(globalThis.game?.user?.isGM);
+    if (!isGm) {
+      globalThis.ui?.notifications?.warn?.("Disbelief Tracker is GM-only.");
+      return this;
+    }
+    return super.render(options);
+  }
+
+  async _prepareContext() {
+    const isGm = Boolean(globalThis.game?.user?.isGM);
+    const marker = this.#managerState?.markers?.[this.#markerId] ?? null;
+    // Return a shallow extensible copy so Foundry v14 HandlebarsApplicationMixin can attach `partId`.
+    return {
+      ...prepareDisbeliefTrackerContext({
+        isGm,
+        marker,
+        isOpen: this.#uiState.open,
+        selectedObserverIds: this.#uiState.selectedObserverIds,
+      }),
+    };
+  }
+
+  async #commitAction(action) {
+    if (this.#busy) return;
+    const isGm = Boolean(globalThis.game?.user?.isGM);
+    if (!isGm) return;
+    this.#busy = true;
+    try {
+      const next = dispatchDisbeliefTrackerAction(this.#managerState, this.#uiState, true, action);
+      if (!next.authorized) return;
+      this.#managerState = next.managerState;
+      this.#uiState = next.uiState;
+
+      if (!this.#uiState.open) {
+        await this.close();
+        return;
+      }
+
+      if (this.#persistState) {
+        await this.#persistState(this.#managerState);
+      }
+
+      // Sync ONLY privacy-safe per-user opacity projection onto the placed Tile/Token document
+      const marker = this.#managerState?.markers?.[this.#markerId];
+      if (marker && this.#placeableDoc && typeof this.#placeableDoc.update === "function") {
+        const users = Array.from(globalThis.game?.users ?? []);
+        const opacityByUser = projectFigmentOpacityByUser(marker, users);
+        await this.#placeableDoc.update({
+          "flags.pf1-next.isFigmentMarker": true,
+          "flags.pf1-next.figmentMarkerId": marker.id,
+          "flags.pf1-next.figmentOpacityByUser": opacityByUser,
+        });
+      }
+      syncCanvasFigmentOpacities();
+
+      if (this.rendered) {
+        await this.render({ force: true });
+      }
+    }
+    finally {
+      this.#busy = false;
+    }
+  }
+
+  static async #onSetBeliefState(_event, target) {
+    const observerId = target?.dataset?.observerId;
+    const beliefState = target?.dataset?.beliefState;
+    if (!observerId || !beliefState) return;
+    await this.#commitAction({
+      type: "setBeliefState",
+      observerId,
+      beliefState,
+    });
+  }
+
+  static async #onRollObserverDisbelief(_event, target) {
+    const observerId = target?.dataset?.observerId;
+    if (!observerId) return;
+    await this.#commitAction({
+      type: "rollObserverDisbelief",
+      observerId,
+      ...(this.#rng === undefined ? {} : { rng: this.#rng }),
+    });
+  }
+
+  static async #onRollBatchDisbelief() {
+    const isGm = Boolean(globalThis.game?.user?.isGM);
+    const marker = this.#managerState?.markers?.[this.#markerId] ?? null;
+    const ctx = prepareDisbeliefTrackerContext({
+      isGm,
+      marker,
+      isOpen: this.#uiState.open,
+      selectedObserverIds: this.#uiState.selectedObserverIds,
+    });
+    if (!ctx.batchTargetIds.length) return;
+    await this.#commitAction({
+      type: "rollBatchDisbelief",
+      observerIds: ctx.batchTargetIds,
+      ...(this.#rng === undefined ? {} : { rng: this.#rng }),
+    });
   }
 
   static #onClose() {

@@ -766,4 +766,163 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
     expect(fakeActor.pf1eNext.stage1._inputSnapshot.classes).toEqual({ fighter: 12 });
     expect(fakeActor.pf1eNext.stage1._inputSnapshot.baseSaves).toEqual({ fort: 8, ref: 4, will: 4 });
   });
+
+  it("enforces Evasion (including Mithral medium armor step-down), Improved Evasion, Mettle, legacy instances defense math, and Troll fire regen suppression in ActorPF#applyDamage", async () => {
+    const origGame = (globalThis as Record<string, unknown>).game;
+    (globalThis as Record<string, unknown>).game = {
+      settings: {
+        get: (_ns: string, key: string) =>
+          key === "healthConfig"
+            ? { getActorConfig: () => ({ rules: { useWoundsAndVigor: false } }) }
+            : undefined,
+      },
+      combat: { round: 2 },
+      time: { worldTime: 12 },
+    };
+    try {
+    // 1. Rogue with Evasion in Mithral Breastplate (medium -> light per CRB p. 154) takes 0 on Reflex half pass!
+    const rogueUpdate = vi.fn(async () => ({}));
+    const rogue: Record<string, any> = {
+      name: "Merisiel",
+      isOwner: true,
+      items: [
+        { type: "feat", name: "Evasion", system: {} },
+        { type: "equipment", name: "Mithral Breastplate", system: { subType: "armor", equipped: true, armor: { subType: "medium" }, material: { normal: { value: "mithral" } } } },
+      ],
+      system: {
+        attributes: { hp: { value: 40, max: 40, temp: 0, nonlethal: 0 } },
+        traits: { eres: { value: [] }, di: { value: [] }, dv: { value: [] } },
+      },
+      flags: {},
+      update: rogueUpdate,
+      resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+    };
+    await ActorPF.prototype.applyDamage.call(rogue, 30, {
+      damageInstances: [{ amount: 30, damageType: "fire" }],
+      resolveDefenses: true,
+      isSpellOrSupernatural: true,
+      save: { saveType: "ref", saveEffect: "half", result: "pass" },
+    });
+    expect(rogueUpdate).not.toHaveBeenCalled();
+
+    // 2. Same Rogue in regular Steel Breastplate (medium armor blocks Evasion!) takes half = 15!
+    const heavyRogueUpdate = vi.fn(async () => ({}));
+    const heavyRogue: Record<string, any> = {
+      ...rogue,
+      items: [
+        { type: "feat", name: "Evasion", system: {} },
+        { type: "equipment", name: "Breastplate", system: { subType: "armor", equipped: true, armor: { subType: "medium" }, material: { normal: { value: "steel" } } } },
+      ],
+      update: heavyRogueUpdate,
+    };
+    await ActorPF.prototype.applyDamage.call(heavyRogue, 30, {
+      damageInstances: [{ amount: 30, damageType: "fire" }],
+      resolveDefenses: true,
+      isSpellOrSupernatural: true,
+      save: { saveType: "ref", saveEffect: "half", result: "pass" },
+    });
+    expect(heavyRogueUpdate).toHaveBeenCalledWith(expect.objectContaining({ "system.attributes.hp.value": 25 }));
+
+    // 3. Improved Evasion takes half (15) even on FAILED Reflex save!
+    const impUpdate = vi.fn(async () => ({}));
+    const impRogue: Record<string, any> = {
+      ...rogue,
+      items: [{ type: "feat", name: "Improved Evasion", system: {} }],
+      update: impUpdate,
+    };
+    await ActorPF.prototype.applyDamage.call(impRogue, 30, {
+      damageInstances: [{ amount: 30, damageType: "fire" }],
+      resolveDefenses: true,
+      isSpellOrSupernatural: true,
+      save: { saveType: "ref", saveEffect: "half", result: "fail" },
+    });
+    expect(impUpdate).toHaveBeenCalledWith(expect.objectContaining({ "system.attributes.hp.value": 25 }));
+
+    // 4. Legacy Shift-click / options.instances path still resolves Fire Resistance 10 AND sets Troll regenSuppressed!
+    const trollUpdate = vi.fn(async () => ({}));
+    const troll: Record<string, any> = {
+      name: "Cave Troll",
+      isOwner: true,
+      items: [],
+      system: {
+        attributes: { hp: { value: 60, max: 63, temp: 0, nonlethal: 0 } },
+        traits: {
+          regen: "5 (acid or fire)",
+          eres: { value: [{ amount: 10, types: ["fire"] }] },
+          di: { value: [] },
+          dv: { value: [] },
+        },
+      },
+      flags: {},
+      update: trollUpdate,
+      resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+    };
+    await ActorPF.prototype.applyDamage.call(troll, 25, {
+      instances: [{ value: 25, types: new Set(["fire"]) }],
+      resolveDefenses: true,
+    });
+    expect(trollUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        "system.attributes.hp.value": 45, // 60 - (25 - 10 fire resist) = 45
+        "flags.pf1-next.regenSuppressed": expect.objectContaining({
+          suppressedBy: "fire",
+          turnsRemaining: 1,
+        }),
+      }),
+    );
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
+    }
+  });
+
+  it("escalates duplicate shaken -> frightened in ActorPF#setConditions and honors Paladin Aura of Courage vs Antipaladin Aura of Cowardice", async () => {
+    const deleteEmbeddedDocuments = vi.fn(async () => []);
+    const createEmbeddedDocuments = vi.fn(async () => []);
+    const goblin: Record<string, any> = {
+      name: "Goblin",
+      system: { getDefenses: () => ({ ci: new Set() }), traits: {} },
+      statuses: new Set(["shaken"]),
+      effects: [{ id: "ae-shaken", statuses: new Set(["shaken"]) }],
+      flags: {},
+      getConditionImmunities: ActorPF.prototype.getConditionImmunities,
+      _conditionToggleNotify: vi.fn(),
+      deleteEmbeddedDocuments,
+      createEmbeddedDocuments,
+    };
+
+    // Duplicate `shaken` escalates cleanly to `frightened`!
+    const res = await ActorPF.prototype.setConditions.call(goblin, { shaken: true });
+    expect(deleteEmbeddedDocuments).toHaveBeenCalledWith("ActiveEffect", ["ae-shaken"], expect.any(Object));
+    expect(createEmbeddedDocuments).toHaveBeenCalledWith(
+      "ActiveEffect",
+      [expect.objectContaining({ id: "ae-frightened" })],
+      expect.any(Object),
+    );
+    expect(res).toMatchObject({ frightened: true, shaken: false });
+
+    // Paladin with Aura of Courage (`grantedImmunities: ["fear"]`) blocks fear!
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      const paladinCreate = vi.fn(async () => []);
+      const paladin: Record<string, any> = {
+        ...goblin,
+        name: "Seelah",
+        statuses: new Set(),
+        effects: [],
+        flags: { "pf1-next": { auraState: { grantedImmunities: ["fear"], strippedImmunities: [] } } },
+        createEmbeddedDocuments: paladinCreate,
+      };
+      const blocked = await ActorPF.prototype.setConditions.call(paladin, { shaken: true });
+      expect(blocked).toEqual({});
+      expect(paladinCreate).not.toHaveBeenCalled();
+
+      // Antipaladin Aura of Cowardice (`strippedImmunities: ["fear"]`) overrides Paladin fear immunity!
+      paladin.flags["pf1-next"].auraState.strippedImmunities = ["fear"];
+      const stripped = await ActorPF.prototype.setConditions.call(paladin, { shaken: true });
+      expect(stripped).toMatchObject({ shaken: true });
+      expect(paladinCreate).toHaveBeenCalledTimes(1);
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
 });

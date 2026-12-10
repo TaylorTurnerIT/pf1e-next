@@ -16,9 +16,16 @@ import {
   normalizeDamageTrait,
   type DamageReductionSpec,
   type EnergyResistanceSpec,
+  type SaveDefenseFeatures,
   type TargetDefenseProfile,
 } from "../engine/resistance-dr";
 import type { TargetCombatProfile } from "./action-resolver";
+import {
+  normalizeDisposition,
+  type SpellTargetInput,
+  type TargetDisposition,
+  type TargetSaves,
+} from "./spell-resolver";
 
 const COVER_AC_BONUSES: Readonly<Record<string, number>> = Object.freeze({
   none: 0,
@@ -44,6 +51,9 @@ export interface ExtractedActorDefenses {
   readonly immunePrecision: boolean;
   readonly creatureTypes: readonly string[];
   readonly creatureSubtypes: readonly string[];
+  readonly sr: number;
+  readonly saves: TargetSaves;
+  readonly saveFeatures: SaveDefenseFeatures;
 }
 
 export interface TargetProfileOverrides {
@@ -337,6 +347,119 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   const traitHardness = Math.max(0, Number(traits.hardness ?? 0) || 0);
   const hardness = Math.max(nextHardness, traitHardness);
 
+  // Extract SR, Saves, and Save Defense Features (Evasion, Improved Evasion, Stalwart, Mettle, Improved Mettle, Armor Category)
+  const attrs = (rec.system?.attributes ?? {}) as {
+    sr?: { total?: unknown };
+    savingThrows?: {
+      fort?: { total?: unknown };
+      ref?: { total?: unknown };
+      will?: { total?: unknown };
+    };
+  };
+  const sr = Math.max(0, Math.floor(Number(attrs.sr?.total ?? 0) || 0));
+  const saves: TargetSaves = {
+    fort: Math.trunc(Number(attrs.savingThrows?.fort?.total ?? 0) || 0),
+    ref: Math.trunc(Number(attrs.savingThrows?.ref?.total ?? 0) || 0),
+    will: Math.trunc(Number(attrs.savingThrows?.will?.total ?? 0) || 0),
+  };
+
+  const actorItems = Array.from((actor as { items?: Iterable<Record<string, unknown>> } | null)?.items ?? []);
+  const isActiveActorItem = (item: Record<string, unknown>): boolean => {
+    const itemSys = item.system as { disabled?: boolean; active?: boolean; equipped?: boolean } | undefined;
+    if (itemSys?.disabled) return false;
+    if (item.type === "buff" && itemSys?.active === false) return false;
+    if (item.type === "equipment" && itemSys?.equipped === false) return false;
+    return true;
+  };
+
+  let evasion = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.evasion);
+  let improvedEvasion = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.improvedEvasion);
+  let stalwart = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.stalwart);
+  let mettle = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.mettle);
+  let improvedMettle = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.improvedMettle);
+
+  const ARMOR_RANK: Readonly<Record<"none" | "light" | "medium" | "heavy", number>> = {
+    none: 0,
+    light: 1,
+    medium: 2,
+    heavy: 3,
+  };
+  const RANK_TO_ARMOR: readonly ("none" | "light" | "medium" | "heavy")[] = ["none", "light", "medium", "heavy"];
+  let maxArmorRank = ARMOR_RANK[
+    ((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.armorCategory ?? "none")
+  ] ?? 0;
+
+  for (const item of actorItems) {
+    if (!isActiveActorItem(item)) continue;
+    const itemName = String(item.name ?? "");
+    const itemType = String(item.type ?? "").toLowerCase();
+    const itemSys = (item.system ?? {}) as {
+      subType?: string;
+      equipmentSubtype?: string;
+      tag?: string;
+      armor?: {
+        category?: string;
+        subType?: string;
+        material?: { base?: { value?: string }; normal?: { value?: string } };
+      };
+      material?: { normal?: { value?: string }; base?: { value?: string } };
+    };
+    const subType = String(itemSys.subType ?? "").toLowerCase();
+    const tag = String(itemSys.tag ?? "").toLowerCase();
+
+    if (itemType === "equipment" && subType === "armor") {
+      const rawCat = String(itemSys.equipmentSubtype ?? itemSys.armor?.category ?? itemSys.armor?.subType ?? "").toLowerCase();
+      let rank = 0;
+      if (rawCat.includes("heavy")) rank = 3;
+      else if (rawCat.includes("medium")) rank = 2;
+      else if (rawCat.includes("light")) rank = 1;
+      if (rank > 0) {
+        const matBase = String(
+          itemSys.armor?.material?.base?.value
+          ?? itemSys.armor?.material?.normal?.value
+          ?? itemSys.material?.normal?.value
+          ?? itemSys.material?.base?.value
+          ?? "",
+        ).toLowerCase();
+        const isMithral = matBase === "mithral" || /\bmithral\b/i.test(itemName);
+        if (isMithral && rank >= 2) {
+          // PF1e CRB p. 154: Mithral treats heavy armor as medium and medium armor as light for class features.
+          rank -= 1;
+        }
+        if (rank > maxArmorRank) maxArmorRank = rank;
+      }
+      continue;
+    }
+
+    if (/\bimproved\s+evasion\b/i.test(itemName) || tag === "improvedevasion" || tag === "improved-evasion") {
+      improvedEvasion = true;
+      evasion = true;
+    } else if (/\bevasion\b/i.test(itemName) || tag === "evasion") {
+      evasion = true;
+    }
+    if (/\bimproved\s+mettle\b/i.test(itemName) || tag === "improvedmettle" || tag === "improved-mettle") {
+      improvedMettle = true;
+      mettle = true;
+    } else if (/\bmettle\b/i.test(itemName) || tag === "mettle") {
+      mettle = true;
+    }
+    if (
+      (/\bstalwart\b/i.test(itemName) || tag === "stalwart")
+      && !(itemType === "feat" && subType === "feat" && !/inquisitor|save/i.test(itemName))
+    ) {
+      stalwart = true;
+    }
+  }
+
+  const saveFeatures: SaveDefenseFeatures = {
+    ...(evasion ? { evasion: true } : {}),
+    ...(improvedEvasion ? { improvedEvasion: true } : {}),
+    ...(stalwart ? { stalwart: true } : {}),
+    ...(mettle ? { mettle: true } : {}),
+    ...(improvedMettle ? { improvedMettle: true } : {}),
+    armorCategory: RANK_TO_ARMOR[maxArmorRank] ?? "none",
+  };
+
   return {
     dr,
     energyResistance,
@@ -350,6 +473,105 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     immunePrecision,
     creatureTypes,
     creatureSubtypes,
+    sr,
+    saves,
+    saveFeatures,
+  };
+}
+
+/**
+ * Resolve a player-safe display name honoring Foundry Token `displayName` privacy modes
+ * (`0` NONE, `10` CONTROL, `20` OWNER_HOVER, `40` OWNER hide names from non-owners).
+ */
+export function getPublicTokenNameForViewer(targetToken: unknown, isGM = false): string {
+  if (!targetToken || typeof targetToken !== "object") return "Target";
+  const tok = targetToken as {
+    name?: string;
+    displayName?: number;
+    document?: { name?: string; displayName?: number; hidden?: boolean; actor?: { isOwner?: boolean; name?: string } };
+    actor?: { isOwner?: boolean; name?: string };
+  };
+  const rawName = String(tok.name ?? tok.document?.name ?? tok.actor?.name ?? tok.document?.actor?.name ?? "Target");
+  if (isGM) return rawName;
+  const actor = tok.actor ?? tok.document?.actor;
+  if (actor?.isOwner === true) return rawName;
+  const displayMode = tok.document?.displayName ?? tok.displayName;
+  if (displayMode === 0 || displayMode === 10 || displayMode === 20 || displayMode === 40) {
+    return "Target";
+  }
+  return rawName;
+}
+
+/**
+ * Build a normalized `SpellTargetInput` directly from a live Foundry Token (or TokenDocument)
+ * with complete SR, Saves, Evasion/Mettle/Stalwart/Armor features, DR/ER/Immunity/Vulnerability,
+ * and hidden/SECRET privacy flags.
+ */
+export function buildSpellTargetInputFromToken(
+  targetToken: unknown,
+  options: { readonly isGM?: boolean } = {},
+): SpellTargetInput | null {
+  if (!targetToken || typeof targetToken !== "object") return null;
+  const tok = targetToken as {
+    id?: string;
+    uuid?: string;
+    name?: string;
+    hidden?: boolean;
+    disposition?: number | string;
+    document?: {
+      id?: string;
+      uuid?: string;
+      name?: string;
+      hidden?: boolean;
+      disposition?: number | string;
+      actor?: unknown;
+    };
+    actor?: {
+      id?: string;
+      name?: string;
+      type?: string;
+      hasPlayerOwner?: boolean;
+      isOwner?: boolean;
+    };
+  };
+  const actor = (tok.actor ?? tok.document?.actor ?? null) as typeof tok.actor | null;
+  if (!actor) return null;
+
+  const extracted = extractActorDefenses(actor);
+  const rawDisp = tok.document?.disposition ?? tok.disposition ?? 0;
+  const disposition: TargetDisposition = normalizeDisposition(
+    (typeof rawDisp === "number" || typeof rawDisp === "string" ? rawDisp : 0) as TargetDisposition | -2 | -1 | 0 | 1,
+  );
+  const hidden = Boolean(tok.document?.hidden ?? tok.hidden);
+  const actorType = String(actor.type ?? "").toLowerCase();
+  const isNpc = actorType === "npc"
+    ? true
+    : (actorType === "character" || actor.hasPlayerOwner === true ? false : disposition !== "friendly");
+
+  const defense: TargetDefenseProfile = {
+    ...(extracted.dr.length > 0 ? { dr: extracted.dr } : {}),
+    ...(extracted.energyResistance.length > 0 ? { energyResistance: extracted.energyResistance } : {}),
+    ...(extracted.energyImmunity.length > 0 ? { energyImmunity: extracted.energyImmunity } : {}),
+    ...(extracted.energyVulnerability.length > 0 ? { energyVulnerability: extracted.energyVulnerability } : {}),
+    ...(extracted.hardness > 0 ? { hardness: extracted.hardness } : {}),
+    ...(extracted.isObject ? { isObject: true } : {}),
+    ...(extracted.incorporeal ? { incorporeal: true } : {}),
+    ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
+    ...(extracted.immunePrecision ? { immunePrecision: true } : {}),
+    saveFeatures: extracted.saveFeatures,
+  };
+
+  return {
+    id: String(tok.id ?? tok.document?.id ?? actor.id ?? "target"),
+    targetUuid: tok.document?.uuid ?? tok.uuid ?? null,
+    name: String(tok.name ?? tok.document?.name ?? actor.name ?? "Target"),
+    publicName: getPublicTokenNameForViewer(targetToken, Boolean(options.isGM)),
+    disposition,
+    hidden,
+    isNpc,
+    sr: extracted.sr,
+    saves: extracted.saves,
+    defenses: defense,
   };
 }
 

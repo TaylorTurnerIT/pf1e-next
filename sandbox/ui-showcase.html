@@ -3526,6 +3526,30 @@
     font-weight: 600;
   }
 
+  .pf1alt-duration-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    min-width: 24px;
+    height: 17px;
+    border-radius: 3px;
+    border: 1px solid var(--pf1alt-border-color);
+    background: var(--pf1alt-attribute-content-bg);
+    color: var(--pf1alt-font-color-muted);
+    font-family: var(--pf1alt-simple-text-font);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .pf1alt-duration-badge.is-expiring {
+    border-color: var(--pf1alt-rollable-color);
+    background: color-mix(in srgb, var(--pf1alt-rollable-color) 16%, transparent);
+    color: var(--pf1alt-rollable-color);
+  }
+
   /* Compact Metamagic button inside Alt-Sheet Spells tab */
   .pf1alt-next-meta-btn {
     appearance: none;
@@ -6631,14 +6655,52 @@
 }
 
 .pf1-next-spell-card .target-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
   padding: 0.35rem 0.5rem;
   border-radius: 5px;
   background: var(--pf1n-card-subtle);
   border-left: 3px solid var(--pf1n-card-border-strong);
+}
+
+.pf1-next-spell-card .target-row-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pf1-next-spell-card .target-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.pf1-next-spell-card .target-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pf1-next-spell-card .spell-metamagic-tag {
+  color: var(--pf1n-card-accent);
+  font-weight: 600;
+}
+
+.pf1-next-action-btn--primary {
+  border-color: var(--pf1n-card-accent);
+  background: var(--pf1n-card-accent);
+  color: var(--pf1n-card-accent-text);
+}
+
+.pf1-next-action-btn--primary:not(:disabled):hover {
+  border-color: var(--pf1n-card-accent-hover);
+  background: var(--pf1n-card-accent-hover);
+}
+
+.pf1-next-spell-card .target-row.status-pending {
+  border-left-color: var(--pf1n-card-accent);
 }
 
 .pf1-next-spell-card .target-row.status-failed,
@@ -6646,6 +6708,7 @@
   border-left-color: var(--pf1n-fail-fg);
 }
 
+.pf1-next-spell-card .target-row.status-passed,
 .pf1-next-spell-card .target-row.status-saved,
 .pf1-next-spell-card .target-row.status-evaded,
 .pf1-next-spell-card .target-row.status-resisted,

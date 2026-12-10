@@ -17,6 +17,7 @@ const SHARDS = [
   { id: "C", name: "shard-c-combat-privacy", file: "tests/e2e-foundry/shard-c-combat-privacy.mjs", port: 30103 },
   { id: "D", name: "shard-d-spells-metamagic", file: "tests/e2e-foundry/shard-d-spells-metamagic.mjs", port: 30104 },
   { id: "E", name: "shard-e-sheet-ui", file: "tests/e2e-foundry/shard-e-sheet-ui.mjs", port: 30105 },
+  { id: "F", name: "shard-f-spells-auras-live", file: "tests/e2e-foundry/shard-f-spells-auras-live.mjs", port: 30106 },
 ];
 
 function runShardProcess(shard) {

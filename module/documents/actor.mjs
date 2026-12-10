@@ -1,4 +1,8 @@
 import { RollPF } from "@dice/roll.mjs";
+import {
+  escalateCondition,
+  resolveConditionId,
+} from "@root/combat-next/conditions-next.ts";
 import { extractActorDefenses } from "@root/combat-next/target-defense-adapter.ts";
 import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
@@ -1519,10 +1523,14 @@ export class ActorPF extends foundry.documents.Actor {
       will: computeBaseSave("will"),
     };
 
+    const activeAuraRules = Array.isArray(this.flags?.["pf1-next"]?.auraRules)
+      ? this.flags["pf1-next"].auraRules
+      : [];
+
     const prepared = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
       actorId: this.id ?? "actor",
       rulesetVariant,
-      rules: [],
+      rules: activeAuraRules,
       baseRollContext: { options: new Set(), values: new Map() },
       items,
       baseAbilities,
@@ -1559,18 +1567,20 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
-   * Domain-layer PF1e RAW damage defense resolution seam (DR, ER, Hardness, Immunity, Vulnerability).
+   * Domain-layer PF1e RAW damage defense resolution seam (DR, ER, Hardness, Immunity, Vulnerability,
+   * Evasion, Improved Evasion, Stalwart, Mettle, Improved Mettle).
    *
    * Evaluates incoming typed damage instances against both PF1e-Next `ResistanceDR` rule elements
-   * and legacy `actor.system.traits` defenses without UI dialog coupling (RE-001, RE-002, RE-008).
+   * and legacy `actor.system.traits` defenses without UI dialog coupling (RE-001, RE-002, RE-008, RE-010).
    *
    * @category PF1e-Next
    * @param {Array<object>} instances - Typed incoming damage instances.
+   * @param {object} [options] - Optional save/spell context (`save`, `isSpellOrSupernatural`).
    * @returns {import("@root/rules/index.ts").ResolvedIncomingDamage}
    */
-  resolveDamageDefenses(instances = []) {
+  resolveDamageDefenses(instances = [], options = {}) {
     // Single canonical source of truth: merges BOTH PF1e-Next `stage4.derived.defenses` Rule Elements
-    // AND live Foundry v12/v14 `actor.system.traits` defenses (100% parity with Attack target profiles).
+    // AND live Foundry v12/v14 `actor.system.traits` defenses (100% parity with Attack & Spell target profiles).
     const extracted = extractActorDefenses(this);
     const dr = extracted.dr.map((entry) => ({
       ...(entry.id ? { id: entry.id } : {}),
@@ -1631,8 +1641,13 @@ export class ActorPF extends foundry.documents.Actor {
         ...(extracted.immuneCritical ? { immuneCritical: true } : {}),
         ...(extracted.incorporeal ? { incorporeal: true } : {}),
         ...(extracted.isObject ? { isObject: true } : {}),
+        ...(extracted.saveFeatures ? { saveFeatures: extracted.saveFeatures } : {}),
       },
       normalized,
+      {
+        ...(options?.save ? { save: options.save } : {}),
+        ...(options?.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+      },
     );
   }
 
@@ -2013,34 +2028,109 @@ export class ActorPF extends foundry.documents.Actor {
    * @returns {Record<string,boolean>} Condition ID to boolean mapping of actual updates.
    */
   async setConditions(conditions = {}, context = {}) {
-    conditions = foundry.utils.deepClone(conditions);
+    const rawConditions = foundry.utils.deepClone(conditions);
 
     const isInteractive = context.pf1?.interactive === true;
+    const explicitEscalate = context.pf1?.escalate;
+    const allowFearEscalation = context.pf1?.allowFearEscalation !== false;
     const immunities = this.getConditionImmunities();
 
-    // Validate condition IDs and filter immunities BEFORE modifying condition tracks so
-    // an immune condition (e.g., frightened on a fear-immune actor) never removes a track sibling!
-    for (const [conditionId, value] of Object.entries(conditions)) {
-      const condition = pf1.registry.conditions.get(conditionId);
+    // Merge active canvas aura immunities and immunity strips (e.g., Paladin Aura of Courage vs Antipaladin Aura of Cowardice)
+    const auraState = this.flags?.["pf1-next"]?.auraState;
+    const auraGrantedImmunities = Array.isArray(auraState?.grantedImmunities) ? auraState.grantedImmunities : [];
+    const auraStrippedImmunities = Array.isArray(auraState?.strippedImmunities) ? auraState.strippedImmunities : [];
+    const strippedSet = new Set(auraStrippedImmunities.map((s) => String(s).trim().toLowerCase()));
+    const combinedImmunities = new Set(Array.from(immunities, (s) => String(s).trim().toLowerCase()));
+    for (const g of auraGrantedImmunities) {
+      combinedImmunities.add(String(g).trim().toLowerCase());
+    }
+    for (const st of strippedSet) {
+      combinedImmunities.delete(st);
+    }
+
+    const CANONICAL_TO_REGISTRY = {
+      blinded: "blind",
+      deafened: "deaf",
+      "flat-footed": "flatFooted",
+      unconscious: "sleep",
+    };
+
+    const resolveRegistryCondition = (rawId) => {
+      const direct = pf1.registry.conditions.get(rawId);
+      if (direct) return direct;
+      if (typeof pf1.registry.conditions.getAliased === "function") {
+        const aliased = pf1.registry.conditions.getAliased(rawId);
+        if (aliased) return aliased;
+      }
+      const canonical = resolveConditionId(rawId);
+      if (canonical) {
+        const mappedKey = CANONICAL_TO_REGISTRY[canonical] ?? canonical;
+        const mapped = pf1.registry.conditions.get(mappedKey)
+          ?? (typeof pf1.registry.conditions.getAliased === "function"
+            ? pf1.registry.conditions.getAliased(canonical)
+            : null);
+        if (mapped) return mapped;
+      }
+      return null;
+    };
+
+    // Normalize aliases (e.g. `blinded` -> `blind`, `flat-footed` -> `flatFooted`, `unconscious` -> `sleep`)
+    // and evaluate Fear (`shaken` -> `frightened` -> `panicked`) & Fatigue (`fatigued` -> `exhausted`) escalation!
+    conditions = {};
+    const currentStatuses = new Set(this.statuses);
+
+    for (const [rawId, value] of Object.entries(rawConditions)) {
+      const condition = resolveRegistryCondition(rawId);
       if (!condition) {
-        console.error("PF1 | Unrecognized condition:", conditionId);
-        delete conditions[conditionId];
+        console.error("PF1 | Unrecognized condition:", rawId);
         continue;
       }
 
-      if (Boolean(value) && immunities.has(conditionId)) {
-        console.warn(`PF1 | Actor "${this.name}" is immune to condition: ${condition.name}`);
-        if (isInteractive) {
-          ui.notifications.warn("PF1.Warning.ImmuneToCondition", {
-            format: {
-              name: this.name,
-              condition: condition.name,
-            },
-            console: false,
-          });
+      let targetId = condition.id;
+
+      if (value) {
+        const canonicalId = resolveConditionId(targetId) ?? resolveConditionId(rawId);
+        const escalated = canonicalId
+          ? escalateCondition(currentStatuses, canonicalId, {
+              immunities: combinedImmunities,
+              strippedImmunities: strippedSet,
+              allowFearEscalation,
+            })
+          : null;
+
+        const isImmuneLegacy = immunities.has(targetId) && !strippedSet.has(targetId) && !(condition.track && strippedSet.has(condition.track));
+        if (escalated?.blockedByImmunity || isImmuneLegacy) {
+          console.warn(`PF1 | Actor "${this.name}" is immune to condition: ${condition.name}`);
+          if (isInteractive) {
+            ui.notifications.warn("PF1.Warning.ImmuneToCondition", {
+              format: {
+                name: this.name,
+                condition: condition.name,
+              },
+              console: false,
+            });
+          }
+          continue;
         }
-        delete conditions[conditionId];
+
+        if (explicitEscalate === true && escalated?.reason === "already-at-or-above") {
+          continue;
+        }
+
+        const shouldEscalate
+          = explicitEscalate === true
+            || (explicitEscalate !== false && currentStatuses.has(targetId));
+        if (shouldEscalate && escalated?.reason === "escalated" && escalated.escalatedTo) {
+          const escCond = resolveRegistryCondition(escalated.escalatedTo);
+          if (escCond) {
+            targetId = escCond.id;
+          }
+        }
       }
+
+      conditions[targetId] = value;
+      if (value) currentStatuses.add(targetId);
+      else currentStatuses.delete(targetId);
     }
 
     // Handle Condition tracks only for valid, non-immune enabled conditions
@@ -2200,24 +2290,32 @@ export class ActorPF extends foundry.documents.Actor {
     // Re-establish value in case the hooks modified it
     value = options.value;
 
-    // PF1e-Next server-side damage defense seam (RE-001, RE-002, RE-008)
-    // Per PF1e RAW (CRB p. 178), apply half-damage save ratio BEFORE DR/ER/Immunity/Vulnerability.
+    // PF1e-Next server-side damage defense seam (RE-001, RE-002, RE-008, RE-010)
+    // Normalize legacy `options.instances` into typed instances so quick-apply / Shift-click can NEVER bypass DR/ER/Immunity/Vulnerability.
+    // Per PF1e RAW (CRB p. 178), apply half-damage save ratio BEFORE DR/ER/Immunity/Vulnerability (without double-halving when `options.save` is passed).
     let ratioAppliedBeforeDefenses = false;
     const preRatio = typeof options.ratio === "number" && Number.isFinite(options.ratio) ? options.ratio : 1;
+    const rawTypedInstances
+      = Array.isArray(options.damageInstances) && options.damageInstances.length > 0
+        ? options.damageInstances
+        : (Array.isArray(options.instances) && options.instances.length > 0 ? options.instances : null);
     if (
       value > 0
       && options.resolveDefenses !== false
       && !options._defensesResolved
-      && Array.isArray(options.damageInstances)
-      && options.damageInstances.length > 0
+      && rawTypedInstances
     ) {
-      const scaledInstances = preRatio === 1
-        ? options.damageInstances
-        : options.damageInstances.map((inst) => ({
+      const hasSaveContext = Boolean(options.save && typeof options.save === "object");
+      const scaledInstances = (hasSaveContext || preRatio === 1)
+        ? rawTypedInstances
+        : rawTypedInstances.map((inst) => ({
             ...inst,
             amount: Math.floor(Number(inst?.amount ?? inst?.value ?? 0) * preRatio),
           }));
-      const breakdown = this.resolveDamageDefenses(scaledInstances);
+      const breakdown = this.resolveDamageDefenses(scaledInstances, {
+        ...(hasSaveContext ? { save: options.save } : {}),
+        ...(options.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+      });
       options.defenseBreakdown = breakdown;
       options._defensesResolved = true;
       if (callerOptions) {
@@ -2398,6 +2496,47 @@ export class ActorPF extends foundry.documents.Actor {
     if (nextDrPoolFlag) {
       updateData["flags.pf1-next.drPoolRemaining"] = nextDrPoolFlag;
       Object.assign(updateData, staleDrPoolDeletes);
+    }
+
+    // Track Regeneration suppression when lethal damage of a suppressing type (e.g. fire/acid for a Troll) lands
+    if (value > 0 && !asNonlethal) {
+      const rawRegen = String(this.system?.traits?.regen ?? "").trim();
+      const explicitRegen = this.flags?.["pf1-next"]?.regeneration;
+      const suppressTypes = new Set();
+      if (Array.isArray(explicitRegen?.suppressedByDamageTypes)) {
+        for (const t of explicitRegen.suppressedByDamageTypes) {
+          const norm = String(t ?? "").trim().toLowerCase();
+          if (norm) suppressTypes.add(norm);
+        }
+      }
+      if (rawRegen) {
+        const paren = /\(([^)]+)\)/.exec(rawRegen)?.[1] ?? rawRegen;
+        for (const token of paren.toLowerCase().split(/\bor\b|\band\b|[,;/]+/)) {
+          const clean = token.replaceAll(/[^a-z-]/g, "").trim();
+          if (["fire", "acid", "cold", "electricity", "sonic", "good", "evil", "lawful", "chaotic", "silver", "cold-iron", "adamantine", "silvered"].includes(clean)) {
+            suppressTypes.add(clean === "silvered" ? "silver" : clean);
+          }
+        }
+      }
+      if (suppressTypes.size > 0) {
+        const appliedSources = Array.isArray(options.defenseBreakdown?.instances)
+          ? options.defenseBreakdown.instances.filter((i) => Number(i?.finalAmount ?? 0) > 0)
+          : (Array.isArray(rawTypedInstances) ? rawTypedInstances.filter((i) => Number(i?.amount ?? i?.value ?? 0) > 0) : []);
+        const matchedType = appliedSources
+          .map((i) => {
+            const dt = String(i?.damageType ?? (i?.types ? [...i.types][0] : "") ?? "").trim().toLowerCase();
+            return suppressTypes.has(dt) ? dt : null;
+          })
+          .find(Boolean);
+        if (matchedType) {
+          updateData["flags.pf1-next.regenSuppressed"] = {
+            suppressedBy: matchedType,
+            turnsRemaining: 1,
+            round: globalThis.game?.combat?.round ?? null,
+            worldTime: globalThis.game?.time?.worldTime ?? 0,
+          };
+        }
+      }
     }
 
     return this.update(updateData);

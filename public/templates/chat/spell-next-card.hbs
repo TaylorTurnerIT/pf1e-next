@@ -9,12 +9,13 @@
       <span class="spell-meta">
         {{caster.name}}
         {{#if spell.school}} · L{{spell.level}} {{spell.school}}{{else}} · Level {{spell.level}}{{/if}}
+        {{#if spell.metamagicSummary}} · <span class="spell-metamagic-tag">{{spell.metamagicSummary}}</span>{{/if}}
         {{#if spell.shadowTag}} · {{spell.shadowTag}}{{/if}}
       </span>
     </div>
   </header>
 
-  {{#if (or actions.save actions.srCheck actions.damage actions.effect actions.template actions.concentration)}}
+  {{#if (or actions.save actions.srCheck actions.damage actions.applyAll actions.rollNpcSaves actions.effect actions.template actions.concentration)}}
     <div class="card-actions">
       {{#if actions.save}}
         <button type="button" class="pf1-next-action-btn" data-action="pf1-next-save" data-save="{{actions.save.saveType}}"{{#if actions.save.dc}} data-dc="{{actions.save.dc}}"{{/if}}>
@@ -27,8 +28,18 @@
         </button>
       {{/if}}
       {{#if actions.damage}}
-        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-damage" data-total="{{actions.damage.totalRaw}}">
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-apply-damage" data-total="{{actions.damage.totalRaw}}" data-pre-mitigated="false">
           {{actions.damage.label}}
+        </button>
+      {{/if}}
+      {{#if actions.rollNpcSaves}}
+        <button type="button" class="pf1-next-action-btn" data-action="pf1-next-roll-npc-saves">
+          {{actions.rollNpcSaves.label}}
+        </button>
+      {{/if}}
+      {{#if actions.applyAll}}
+        <button type="button" class="pf1-next-action-btn pf1-next-action-btn--primary" data-action="pf1-next-apply-all-damage" data-total="{{actions.applyAll.totalDamage}}">
+          {{actions.applyAll.label}}
         </button>
       {{/if}}
       {{#if actions.effect}}
@@ -52,13 +63,36 @@
   {{#if targets.length}}
     <ul class="target-results">
       {{#each targets as |target|}}
-        <li class="target-row status-{{target.statusClass}}" data-target-id="{{target.targetId}}">
-          <span class="target-name">{{target.targetName}}</span>
-          <span class="target-outcome">{{target.summaryText}}</span>
-          {{#if target.canApplyDamage}}
-            <button type="button" class="target-apply-btn" data-action="pf1-next-apply-target-damage" data-target-id="{{target.targetId}}" data-damage="{{target.finalHpDamage}}" aria-label="Apply {{target.finalHpDamage}} damage to {{target.targetName}}">
-              Apply
-            </button>
+        <li class="target-row status-{{target.statusClass}}" data-target-id="{{target.targetId}}"{{#if target.targetUuid}} data-target-uuid="{{target.targetUuid}}"{{/if}}>
+          <div class="target-row-main">
+            <span class="target-name">{{target.targetName}}</span>
+            <span class="target-outcome">{{target.summaryText}}</span>
+            <span class="target-actions">
+              {{#if target.canRollSave}}
+                <button type="button" class="pf1-next-action-btn target-roll-save-btn" data-action="pf1-next-save" data-save="{{target.saveType}}" data-target-id="{{target.targetId}}"{{#if target.targetUuid}} data-target-uuid="{{target.targetUuid}}"{{/if}} aria-label="{{target.rollSaveLabel}} for {{target.targetName}}">
+                  {{target.rollSaveLabel}}
+                </button>
+              {{/if}}
+              {{#if target.canApplyDamage}}
+                <button type="button" class="target-apply-btn" data-action="pf1-next-apply-target-damage" data-target-id="{{target.targetId}}"{{#if target.targetUuid}} data-target-uuid="{{target.targetUuid}}"{{/if}} data-damage="{{target.finalHpDamage}}" data-ratio="1" data-pre-mitigated="{{#if target.preMitigated}}true{{else}}false{{/if}}"{{#if target.saveContextJson}} data-save-context="{{target.saveContextJson}}"{{/if}} aria-label="Apply {{target.finalHpDamage}} damage to {{target.targetName}}">
+                  Apply
+                </button>
+              {{/if}}
+              {{#if target.canApplyHalf}}
+                <button type="button" class="pf1-next-action-btn target-half-btn" data-action="pf1-next-apply-target-damage" data-target-id="{{target.targetId}}"{{#if target.targetUuid}} data-target-uuid="{{target.targetUuid}}"{{/if}} data-damage="{{target.rawDamageTotal}}" data-ratio="0.5" data-pre-mitigated="false" aria-label="Apply half raw damage before resistances to {{target.targetName}}">
+                  ½
+                </button>
+              {{/if}}
+            </span>
+          </div>
+          {{#if target.conditionActions.length}}
+            <div class="target-conditions">
+              {{#each target.conditionActions as |cond|}}
+                <button type="button" class="pf1-next-card__btn pf1-next-card__btn--condition" data-action="applyConditionNext" data-condition-id="{{cond.conditionId}}" data-target-id="{{../targetId}}"{{#if ../targetUuid}} data-target-uuid="{{../targetUuid}}"{{/if}}{{#if cond.duration}} data-duration="{{cond.duration}}"{{/if}}>
+                  Apply {{cond.label}}
+                </button>
+              {{/each}}
+            </div>
           {{/if}}
         </li>
       {{/each}}

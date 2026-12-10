@@ -1,0 +1,189 @@
+/**
+ * PF1e-Next Foundry VTT v14 Creative Magic & Figment Canvas Bridge.
+ *
+ * Pure-bridge architecture (zero hard globals):
+ * - Computes per-viewer ghost opacity (`0.3` ONLY for owners of disbelieving observers;
+ *   `1.0` for believers, allies who have not disbelieved, and GMs).
+ * - Projects ONLY a minimal `{ [userId]: 0.3 }` opacity map onto public Tile/Token
+ *   documents so illusion DCs, Mind Blank status, and full observer belief maps NEVER
+ *   leak to players.
+ * - Opens the GM-only `AltDisbeliefTrackerAppPF` strictly on explicit GM click of a
+ *   placed illusion marker (never on hover, never for players).
+ *
+ * Provenance: original_book_verified: false.
+ */
+
+import {
+  BELIEVED_OPACITY,
+  DISBELIEVED_OPACITY,
+  getUserCanvasOpacity,
+} from "../../combat-next/figment-manager.ts";
+
+/**
+ * Computes the minimal privacy-safe per-user opacity projection for a Figment marker.
+ * Only non-GM users whose owned observers have all disbelieved get an entry (`0.3`).
+ * Zero DCs, spell names, or Mind Blank metadata are included.
+ *
+ * @param {import("../../combat-next/figment-manager.ts").FigmentMarker} marker
+ * @param {Iterable<{ id: string, isGM?: boolean }>} [users]
+ * @returns {Record<string, number>}
+ */
+export function projectFigmentOpacityByUser(marker, users = []) {
+  const byUser = {};
+  if (!marker || !marker.observers) return byUser;
+
+  const userIds = new Set();
+  for (const u of users ?? []) {
+    if (u?.id && !u.isGM) userIds.add(String(u.id));
+  }
+  for (const obs of Object.values(marker.observers)) {
+    for (const uid of obs.ownerUserIds ?? []) {
+      if (uid) userIds.add(String(uid));
+    }
+  }
+
+  for (const userId of userIds) {
+    const opacity = getUserCanvasOpacity(marker, userId, { isGm: false });
+    if (opacity < BELIEVED_OPACITY) {
+      byUser[userId] = DISBELIEVED_OPACITY;
+    }
+  }
+  return byUser;
+}
+
+/**
+ * Computes the canvas opacity (`0.3` or `1.0`) for a placed Figment/Illusion marker
+ * for the active client viewer.
+ *
+ * @param {any} placeableOrDoc
+ * @param {Record<string, any>} [runtime]
+ * @returns {number}
+ */
+export function computeMarkerOpacityForViewer(placeableOrDoc, runtime = {}) {
+  const gameRef = runtime.game ?? globalThis.game;
+  const canvasRef = runtime.canvas ?? globalThis.canvas;
+  const isGm = Boolean(gameRef?.user?.isGM);
+  if (isGm) return BELIEVED_OPACITY;
+
+  const userId = String(gameRef?.user?.id ?? "");
+  if (!userId) return BELIEVED_OPACITY;
+
+  const doc = placeableOrDoc?.document ?? placeableOrDoc;
+  const flags = doc?.flags?.["pf1-next"] ?? {};
+
+  // 1. Prefer full marker evaluation when supplied privately in runtime/tests
+  const marker = runtime.marker ?? flags.figmentMarker ?? null;
+  if (marker && typeof marker === "object" && marker.observers) {
+    const controlledObserverIds = Array.from(
+      canvasRef?.tokens?.controlled ?? [],
+      (t) => String(t?.id ?? t?.document?.id ?? ""),
+    ).filter(Boolean);
+    return getUserCanvasOpacity(marker, userId, {
+      isGm: false,
+      ...(controlledObserverIds.length > 0 ? { controlledObserverIds } : {}),
+    });
+  }
+
+  // 2. Otherwise read the privacy-safe per-user opacity projection
+  const byUser = flags.figmentOpacityByUser;
+  if (byUser && typeof byUser === "object") {
+    const projected = Number(byUser[userId]);
+    if (Number.isFinite(projected) && projected < BELIEVED_OPACITY) {
+      return DISBELIEVED_OPACITY;
+    }
+  }
+
+  return BELIEVED_OPACITY;
+}
+
+/**
+ * Applies the viewer-specific ghost opacity (`0.3` or `1.0`) to a placed Tile/Token visual mesh.
+ *
+ * @param {any} placeable
+ * @param {Record<string, any>} [runtime]
+ * @returns {{ applied: boolean, opacity: number }}
+ */
+export function applyFigmentOpacityToPlaceable(placeable, runtime = {}) {
+  const doc = placeable?.document ?? placeable;
+  const flags = doc?.flags?.["pf1-next"];
+  if (!flags?.isFigmentMarker && !flags?.figmentMarkerId && !runtime.marker) {
+    return { applied: false, opacity: BELIEVED_OPACITY };
+  }
+
+  const opacity = computeMarkerOpacityForViewer(placeable, runtime);
+  if (placeable?.mesh && typeof placeable.mesh === "object") {
+    placeable.mesh.alpha = opacity;
+    return { applied: true, opacity };
+  }
+  if (placeable && typeof placeable === "object" && "alpha" in placeable) {
+    placeable.alpha = opacity;
+    return { applied: true, opacity };
+  }
+  return { applied: false, opacity };
+}
+
+/**
+ * Syncs per-observer ghost opacity across all placed illusion tiles and tokens on the active scene.
+ *
+ * @param {Record<string, any>} [runtime]
+ * @returns {{ updatedCount: number }}
+ */
+export function syncCanvasFigmentOpacities(runtime = {}) {
+  const canvasRef = runtime.canvas ?? globalThis.canvas;
+  let updatedCount = 0;
+
+  const candidates = [
+    ...Array.from(canvasRef?.tiles?.placeables ?? []),
+    ...Array.from(canvasRef?.tokens?.placeables ?? []),
+  ];
+
+  for (const placeable of candidates) {
+    const res = applyFigmentOpacityToPlaceable(placeable, runtime);
+    if (res.applied) updatedCount += 1;
+  }
+
+  return { updatedCount };
+}
+
+/**
+ * Registers client-side hooks to maintain per-observer `0.3` ghost opacity on illusion markers.
+ *
+ * @param {Record<string, any>} [runtime]
+ * @returns {{ registered: boolean, dispose: () => void }}
+ */
+export function registerCanvasFigmentBridge(runtime = {}) {
+  const hooksRef = runtime.Hooks ?? globalThis.Hooks;
+  const hookRecords = [];
+
+  const onHook = (event, fn) => {
+    if (typeof hooksRef?.on !== "function") return;
+    const id = hooksRef.on(event, fn);
+    hookRecords.push([event, id ?? fn]);
+  };
+
+  onHook("canvasReady", () => syncCanvasFigmentOpacities(runtime));
+  onHook("refreshTile", (tile) => applyFigmentOpacityToPlaceable(tile, runtime));
+  onHook("refreshToken", (token) => applyFigmentOpacityToPlaceable(token, runtime));
+  onHook("updateTile", () => syncCanvasFigmentOpacities(runtime));
+  onHook("updateToken", () => syncCanvasFigmentOpacities(runtime));
+  onHook("controlToken", () => syncCanvasFigmentOpacities(runtime));
+
+  const dispose = () => {
+    if (typeof hooksRef?.off === "function") {
+      for (const [event, ref] of hookRecords) {
+        try {
+          hooksRef.off(event, ref);
+        }
+        catch {
+          // Ignore teardown errors
+        }
+      }
+    }
+    hookRecords.length = 0;
+  };
+
+  return {
+    registered: hookRecords.length > 0,
+    dispose,
+  };
+}

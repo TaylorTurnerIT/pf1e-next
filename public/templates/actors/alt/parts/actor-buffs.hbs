@@ -77,7 +77,11 @@
                   <h4 class="item-name-text">{{item.name}}</h4>
                 </div>
                 <div class="item-detail item-duration">
-                  <span>{{#if item.labels.duration}}{{item.labels.duration}}{{/if}}</span>
+                  {{#if item.pf1NextDurationBadge}}
+                    <span class="pf1alt-duration-badge{{#if item.pf1NextDurationBadge.isExpiringSoon}} is-expiring{{/if}}" data-duration-label="{{item.pf1NextDurationBadge.shortLabel}}">{{item.pf1NextDurationBadge.shortLabel}}</span>
+                  {{else if item.labels.duration}}
+                    <span>{{item.labels.duration}}</span>
+                  {{/if}}
                 </div>
                 <div class="item-detail item-level">
                   <span class="text-box allow-relative wheel-adjust" data-dtype="Number" data-wheel-step="1" data-min="0" data-for="item.{{item.id}}" data-path="system.level">{{#if item.system.level}}{{item.system.level}}{{/if}}</span>

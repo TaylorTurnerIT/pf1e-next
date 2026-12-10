@@ -688,6 +688,31 @@ export class ItemPF extends foundry.documents.Item {
    * @returns {Promise<ActionUse | pf1.components.ActionUseData | void>} - Action use, shared data, or nothing.
    */
   async use(useOptions = {}) {
+    // Route PF1e-Next metamagic or spell-card casts cleanly through `alt-spell-bridge.mjs`
+    if (
+      this.type === "spell"
+      && this.actor
+      && useOptions?.legacy !== true
+      && (useOptions?.pf1NextMetamagic || useOptions?.pf1NextSpellCard === true)
+    ) {
+      const { executeSpellCast } = await import("../applications/actor/alt-spell-bridge.mjs");
+      const res = await executeSpellCast({
+        actor: this.actor,
+        spell: this,
+        pf1NextMetamagic: useOptions.pf1NextMetamagic ?? null,
+        skipRodDebit: Boolean(useOptions.pf1NextMetamagic),
+        skipTemplate: Boolean(useOptions.skipTemplate),
+        targets: useOptions.targets,
+        placedRegion: useOptions.placedRegion,
+      });
+      if (res?.cancelled) return null;
+      if (res?.blocked) return { err: res.reason ?? "blocked" };
+      return {
+        ...res,
+        shared: { totalChargeCost: res?.profile?.isAtWill ? 0 : 1 },
+      };
+    }
+
     // If datamodel has use function, prefer it.
     if (typeof this.system.use === "function") {
       return this.system.use(useOptions);

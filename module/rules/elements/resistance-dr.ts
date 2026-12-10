@@ -10,7 +10,10 @@ import {
   normalizeDamageTrait,
   resolveDamage,
   type DamagePart,
+  type DamageResolutionResult,
   type PoolUpdate,
+  type SaveDefenseFeatures,
+  type SaveResolutionContext,
   type TargetDefenseProfile,
 } from "../../engine/resistance-dr";
 import {
@@ -157,6 +160,7 @@ export interface EvaluatedDefenses {
   readonly immuneCritical?: boolean;
   readonly incorporeal?: boolean;
   readonly isObject?: boolean;
+  readonly saveFeatures?: SaveDefenseFeatures;
 }
 
 export function evaluateResistanceDR(
@@ -300,6 +304,13 @@ export interface ResolvedIncomingDamage {
   readonly totalDamage: number;
   readonly instances: readonly ResolvedDamageInstanceBreakdown[];
   readonly drPoolUpdates?: readonly PoolUpdate[];
+  readonly saveFeatureTriggered?: DamageResolutionResult["saveFeatureTriggered"];
+  readonly saveMultiplier?: number;
+}
+
+export interface ResolveIncomingDamageOptions {
+  readonly save?: SaveResolutionContext;
+  readonly isSpellOrSupernatural?: boolean;
 }
 
 /**
@@ -352,6 +363,7 @@ export function expandEffectiveAttackTraits(
 export function resolveIncomingDamage(
   defenses: EvaluatedDefenses,
   incoming: readonly IncomingDamageInstance[],
+  options: ResolveIncomingDamageOptions = {},
 ): ResolvedIncomingDamage {
   if (incoming.length === 0) {
     return { totalDamage: 0, instances: [] };
@@ -382,6 +394,7 @@ export function resolveIncomingDamage(
     incorporeal: Boolean(defenses.incorporeal),
     immunePrecision: Boolean(defenses.immunePrecision),
     immuneCritical: Boolean(defenses.immuneCritical),
+    ...(defenses.saveFeatures ? { saveFeatures: defenses.saveFeatures } : {}),
   };
 
   // Preserve original instance ordering while resolving each distinct hitGroup independently
@@ -402,6 +415,8 @@ export function resolveIncomingDamage(
   const breakdowns = new Array<ResolvedDamageInstanceBreakdown>(incoming.length);
   const allDrPoolUpdates: PoolUpdate[] = [];
   let totalDamage = 0;
+  let lastSaveFeature: DamageResolutionResult["saveFeatureTriggered"] = "none";
+  let lastSaveMultiplier = 1;
 
   for (const groupId of groupOrder) {
     const entries = groups.get(groupId)!;
@@ -469,9 +484,16 @@ export function resolveIncomingDamage(
         ...(isActualAdamantine !== undefined ? { isActualAdamantine } : {}),
         ...(isMagical !== undefined ? { isMagical } : {}),
         ...(anyRanged ? { isRanged: true } : {}),
+        ...(options.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+        ...(options.save ? { save: options.save } : {}),
       },
       { ...baseTargetDefense, dr: activeDrSpecs },
     );
+
+    if (resolved.saveFeatureTriggered !== "none") {
+      lastSaveFeature = resolved.saveFeatureTriggered;
+    }
+    lastSaveMultiplier = resolved.saveMultiplier;
 
     if (resolved.poolUpdates.length > 0) {
       const remById = new Map<string, number>();
@@ -511,6 +533,7 @@ export function resolveIncomingDamage(
     totalDamage,
     instances: breakdowns,
     ...(allDrPoolUpdates.length > 0 ? { drPoolUpdates: allDrPoolUpdates } : {}),
+    ...(options.save ? { saveFeatureTriggered: lastSaveFeature, saveMultiplier: lastSaveMultiplier } : {}),
   };
 }
 

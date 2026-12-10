@@ -360,6 +360,26 @@ export class Conditions extends Registry {
         ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
       },
     },
+    fascinated: {
+      aliases: ["fascinate", "fascinating"],
+      name: "PF1.Condition.fascinated",
+      texture: "icons/svg/daze.svg",
+      mechanics: {
+        changes: [
+          {
+            formula: -4,
+            target: "skill.per",
+            type: "untyped",
+          },
+        ],
+        contexts: ["skill.perception"],
+      },
+      showInAction: false,
+      showInDefense: false,
+      hud: {
+        ...foundry.utils.deepClone(this.HUD_EXCLUDE_INANIMATE),
+      },
+    },
     fatigued: {
       aliases: ["fatigue", "fatiguing"],
       name: "PF1.Condition.fatigued",
@@ -386,7 +406,7 @@ export class Conditions extends Registry {
       },
     },
     flatFooted: {
-      aliases: ["flatfooted"],
+      aliases: ["flatfooted", "flat-footed", "flat_footed"],
       name: "PF1.Condition.flatFooted",
       texture: "systems/pf1-next/icons/conditions/flat-footed.svg",
       journal: "Compendium.pf1-next.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.eSvkrrl3US7RJTai",
@@ -607,15 +627,9 @@ export class Conditions extends Registry {
       texture: "systems/pf1-next/icons/conditions/pinned.svg",
       journal: "Compendium.pf1-next.rules.JournalEntry.NSqfXaj4MevUR2uJ.JournalEntryPage.poCq8gXdDi5leaMT",
       mechanics: {
+        // PF1e CRB p. 568: Pinned denies Dex bonus to AC/CMD and imposes -4 AC/CMD WITHOUT
+        // zeroing global Dexterity modifier (preserving Reflex saves, Initiative, Escape Artist).
         changes: [
-          {
-            formula: "min(0, @abilities.dex.mod)",
-            target: "dexMod",
-            type: "untyped",
-            operator: "set",
-            priority: 1_001,
-            continuous: true,
-          },
           {
             formula: -4,
             target: "ac",
@@ -702,7 +716,7 @@ export class Conditions extends Registry {
           },
           {
             formula: -2,
-            target: "wdamage",
+            target: "damage",
             type: "untyped",
           },
           {
@@ -729,7 +743,7 @@ export class Conditions extends Registry {
       },
     },
     sleep: {
-      aliases: ["sleeping, asleep"],
+      aliases: ["sleeping", "asleep", "unconscious"],
       statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.sleep",
       texture: "icons/svg/sleep.svg",

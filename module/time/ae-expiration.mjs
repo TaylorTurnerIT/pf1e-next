@@ -1,37 +1,39 @@
 /**
  * Time Management
  *
- * Such as expiration of active effects when they expire.
+ * Global world-time & canvas-ready expiration of Active Effects, timed buffs, and spell Regions.
+ * Fixes RE-020: scans BOTH world `game.actors` (including off-scene party members, mounts,
+ * and familiars) AND unlinked `canvas.scene.tokens` strictly on `game.user.isActiveGM`.
  */
+
+import {
+  expireAllActorEffects,
+  expireSpellRegions,
+} from "../combat-next/foundry-clock-bridge.mjs";
 
 // On game time change
-Hooks.on("updateWorldTime", () => expireFromTokens());
+Hooks.on("updateWorldTime", (worldTime) => expireFromWorldAndScene(worldTime));
 
-// On canvas render ensure visible tokens have correct AE state
-Hooks.on("canvasReady", () => expireFromTokens());
+// On canvas render ensure visible tokens and off-scene actors have up-to-date AE state
+Hooks.on("canvasReady", () => expireFromWorldAndScene(game.time?.worldTime));
 
 /**
- * Expire Active Effects from Tokens
- *
- * Triggers duration end handling of active effects on currently viewed scene.
- *
- * Called with `updateWorldTime` and `canvasReady` events.
+ * Expire Active Effects, timed buffs, and expired spell Regions globally across world and scene.
  */
-function expireFromTokens() {
-  if (!game.user.isActiveGM) return;
+function expireFromWorldAndScene(worldTime) {
+  if (!game.user?.isActiveGM) return;
 
-  for (const t of canvas.tokens.placeables) {
-    if (!t.actor) continue;
+  void expireAllActorEffects({
+    gameObj: game,
+    canvasObj: canvas,
+    event: "time",
+    worldTime,
+  });
 
-    // Skip tokens in combat to avoid too early expiration
-    // TODO: Expire effects if the duration has explicitly run out.
-    if (t.combatant?.combat?.started) continue;
-
-    try {
-      t.actor.expireActiveEffects({ event: "time" });
-    }
-    catch (err) {
-      console.error(`PF1 | Failed to expire active effects from token: ${t.name} [${t.document?.uuid}]\n`, err);
-    }
-  }
+  void expireSpellRegions({
+    gameObj: game,
+    canvasObj: canvas,
+    event: "time",
+    worldTime,
+  });
 }

@@ -4,17 +4,22 @@ import { describe, expect, it, vi } from "vitest";
 import {
   PF1_NEXT_TEMPLATE_PATHS,
   cacheGmAttackSnapshot,
+  cacheGmSpellSnapshot,
   captureGmAttackSnapshotOnCreate,
   clearGmSnapshotCache,
   createPF1NextTextEnricher,
   discardGmAttackSnapshot,
   extractChatActionPayload,
   handlePF1NextChatAction,
+  handlePF1NextSpellOrEnricherAction,
+  handleSpellSaveSocketMessage,
   hydrateAttackCardForViewer,
+  hydrateNextCardForViewer,
   pruneUnauthorizedChatButtons,
   registerPF1NextRuntime,
   type FoundryRuntimeAdapter,
 } from "../../module/ux-next/foundry-bindings";
+import { resolveSpellCast } from "../../module/combat-next/spell-resolver";
 import { buildAttackChatCardContext, createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
 import { buildTargetCombatProfileFromToken, extractActorDefenses } from "../../module/combat-next/target-defense-adapter";
 import { resolveDamage as resolveEngineDamageDefenses } from "../../module/engine/resistance-dr";
@@ -3445,5 +3450,202 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(legacyMatches).toHaveLength(1);
     const legacyRendered = await enricher.enricher(legacyMatches[0]!);
     expect(legacyRendered).toBeNull();
+  });
+
+  it("hydrates private GM spell snapshots, verifies socket ownership on quiet PC save rolls, and resolves GM Roll NPC Saves + Apply All + Stop Bleed", async () => {
+    clearGmSnapshotCache();
+    const resolution = resolveSpellCast({
+      id: "spell-fb",
+      spellName: "Fireball",
+      spellLevel: 3,
+      caster: { id: "wiz-1", name: "Ezren", casterLevel: 10, spellPenetrationBonus: 0, isNpc: false },
+      sr: false,
+      save: { type: "ref", dc: 18, effect: "half" },
+      damageParts: [{ amount: 30, damageType: "fire" }],
+      saveResolutionMode: "auto-npc-prompt-pc",
+      targets: [
+        {
+          id: "tok-pc",
+          targetUuid: "Scene.sc1.Token.tok-pc",
+          name: "Valeros",
+          disposition: "friendly",
+          sr: 0,
+          saves: { fort: 8, ref: 6, will: 4 },
+          defenses: { energyResistance: [{ energyType: "fire", value: 5 }] },
+        },
+        {
+          id: "tok-rogue",
+          targetUuid: "Scene.sc1.Token.tok-rogue",
+          name: "Shadow Rogue",
+          disposition: "hostile",
+          sr: 0,
+          saves: { fort: 4, ref: 15, will: 4 },
+          defenses: { saveFeatures: { evasion: true, armorCategory: "light" } },
+        },
+      ],
+      rng: () => 0.5, // d20 = 11
+    });
+
+    // PC starts pending; NPC Rogue auto-passed with Evasion -> 0 dmg!
+    expect(resolution.outcomes[0]?.save?.status).toBe("pending");
+    expect(resolution.outcomes[1]?.damage?.saveFeatureTriggered).toBe("evasion");
+    expect(resolution.outcomes[1]?.finalHpDamage).toBe(0);
+
+    const pcApplyDamage = vi.fn(async () => ({}));
+    const pcSetCondition = vi.fn(async () => ({ bleed: false }));
+    const pcUpdate = vi.fn(async () => ({}));
+    const pcActor: Record<string, any> = {
+      id: "act-pc",
+      name: "Valeros",
+      isOwner: true,
+      testUserPermission: (user: any, level: number) => user?.id === "user-p1" && level <= 3,
+      system: {
+        attributes: { savingThrows: { fort: { total: 8 }, ref: { total: 6 }, will: { total: 4 } } },
+      },
+      applyDamage: pcApplyDamage,
+      setCondition: pcSetCondition,
+      update: pcUpdate,
+    };
+
+    const rogueApplyDamage = vi.fn(async () => ({}));
+    const rogueActor: Record<string, any> = {
+      id: "act-rogue",
+      name: "Shadow Rogue",
+      isOwner: true,
+      system: { attributes: { savingThrows: { fort: { total: 4 }, ref: { total: 15 }, will: { total: 4 } } } },
+      applyDamage: rogueApplyDamage,
+    };
+
+    const msgUpdate = vi.fn(async () => ({}));
+    const spellMessage: Record<string, any> = {
+      id: "msg-spell-1",
+      content: "<div>redacted</div>",
+      flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, spellName: "Fireball" } },
+      update: msgUpdate,
+    };
+
+    const storedSnapshots: Record<string, unknown> = {};
+    const gmRuntime: any = {
+      systemId: "pf1-next",
+      game: {
+        user: { id: "user-gm", isGM: true, isActiveGM: true },
+        users: {
+          activeGM: { isSelf: true },
+          get: (uid: string) =>
+            uid === "user-p1"
+              ? { id: "user-p1", isGM: false }
+              : (uid === "user-intruder" ? { id: "user-intruder", isGM: false } : null),
+        },
+        messages: {
+          contents: [spellMessage],
+          get: (id: string) => (id === "msg-spell-1" ? spellMessage : null),
+        },
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? storedSnapshots : "gm-only"),
+          set: vi.fn(async (_ns: string, _key: string, val: Record<string, unknown>) => {
+            Object.assign(storedSnapshots, val);
+          }),
+        },
+      },
+      canvas: {
+        tokens: {
+          placeables: [
+            { id: "tok-pc", document: { id: "tok-pc", uuid: "Scene.sc1.Token.tok-pc" }, actor: pcActor },
+            { id: "tok-rogue", document: { id: "tok-rogue", uuid: "Scene.sc1.Token.tok-rogue" }, actor: rogueActor },
+          ],
+          controlled: [],
+        },
+      },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_tpl: string, vm: any) =>
+              `<article data-viewer="${vm.viewer}" data-rows="${vm.targets.length}">${vm.targets.map((t: any) => `${t.targetName}:${t.summaryText}:${t.finalHpDamage}`).join("|")}</article>`),
+          },
+        },
+      },
+      ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+    };
+
+    cacheGmSpellSnapshot("msg-spell-1", resolution, gmRuntime);
+
+    // 1. GM hydration swaps in full Evasion breakdown privately
+    const cardEl = { outerHTML: "" };
+    await hydrateNextCardForViewer(
+      spellMessage,
+      { querySelector: () => cardEl, querySelectorAll: () => [] },
+      gmRuntime,
+    );
+    expect(cardEl.outerHTML).toContain("Evasion");
+
+    // 2. Unauthorized user spoofing Valeros's save over the socket MUST BE REJECTED!
+    const spoofed = await handleSpellSaveSocketMessage(
+      {
+        eventType: "pf1NextSpellSaveRoll",
+        messageId: "msg-spell-1",
+        targetId: "tok-pc",
+        targetUuid: "Scene.sc1.Token.tok-pc",
+        natural: 20,
+      },
+      "user-intruder",
+      gmRuntime,
+    );
+    expect(spoofed).toBe(false);
+
+    // 3. Authorized owner user-p1 rolls d20 = 14 (+6 Ref = 20 vs DC 18 -> pass -> half 15 - ER 5 = 10 dmg) quietly in place!
+    const legit = await handleSpellSaveSocketMessage(
+      {
+        eventType: "pf1NextSpellSaveRoll",
+        messageId: "msg-spell-1",
+        targetId: "tok-pc",
+        targetUuid: "Scene.sc1.Token.tok-pc",
+        natural: 14,
+      },
+      "user-p1",
+      gmRuntime,
+    );
+    expect(legit).toBe(true);
+    expect(msgUpdate).toHaveBeenCalled();
+
+    // 4. GM clicks Apply All -> Valeros takes 10 (half minus Fire Resist 5), Shadow Rogue takes 0 (Evasion, no HP debit!)
+    const applyAllRes = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-apply-all-damage",
+        value: 0,
+        ratio: 1,
+        targetId: null,
+        targetUuid: null,
+        conditionId: null,
+        duration: null,
+        attackIndex: null,
+        damageInstances: undefined,
+      },
+      spellMessage,
+      gmRuntime,
+    );
+    expect(applyAllRes.applied).toBe(true);
+    expect(pcApplyDamage).toHaveBeenCalledWith(10);
+    expect(rogueApplyDamage).not.toHaveBeenCalled();
+
+    // 5. Stop Bleed button clears bleed status and bleedAmount flag cleanly
+    const stopBleed = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-stop-bleed",
+        targetId: "tok-pc",
+        targetUuid: "Scene.sc1.Token.tok-pc",
+        value: 0,
+        ratio: 1,
+        conditionId: null,
+        duration: null,
+        attackIndex: null,
+        damageInstances: undefined,
+      },
+      null,
+      gmRuntime,
+    );
+    expect(stopBleed.applied).toBe(true);
+    expect(pcSetCondition).toHaveBeenCalledWith("bleed", false);
+    expect(pcUpdate).toHaveBeenCalledWith({ "flags.pf1-next.-=bleedAmount": null });
   });
 });

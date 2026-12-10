@@ -109,6 +109,9 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   // Initial layer
   #initialLayer;
 
+  // Snapshot of prior user targets so cancelling template placement restores them cleanly
+  #previousTargetIds = [];
+
   /**
    * Activate listeners for the template preview
    *
@@ -117,11 +120,12 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    */
   activatePreviewListeners(initialLayer) {
     this.#initialLayer = initialLayer;
+    this.#previousTargetIds = Array.from(game.user?.targets ?? [], (t) => t.id).filter(Boolean);
 
     const { resolve, reject, promise } = Promise.withResolvers();
 
-    // Kill targeting to not confuse template info and previous targeting
-    canvas.tokens.setTargets([]);
+    // Locally clear preview targets without broadcasting deletion of prior targets
+    game.user?._onUpdateTokenTargets?.([]);
 
     // Prepare events
     this.#events.resolve = resolve;
@@ -185,7 +189,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   _onCancel(event) {
     console.debug("PF1 | Cancelling template placement for", this.action?.item?.name ?? "unknown");
 
-    this._onFinish(event);
+    this._onFinish(event, { restorePreviousTargets: true });
     this.#events.reject();
   }
 
@@ -193,7 +197,7 @@ export class AbilityTemplate extends MeasuredTemplatePF {
   _onConfirm(event) {
     console.debug("PF1 | Placing template for", this.action?.item?.name ?? "unknown");
 
-    this._onFinish(event);
+    this._onFinish(event, { restorePreviousTargets: false });
 
     // Reject if template size is zero
     if (!this.document.distance) return this.#events.reject();
@@ -257,13 +261,15 @@ export class AbilityTemplate extends MeasuredTemplatePF {
 
   /**
    * @param {Event} event
+   * @param {object} [options]
+   * @param {boolean} [options.restorePreviousTargets=false]
    */
-  _onFinish(event) {
+  _onFinish(event, { restorePreviousTargets = false } = {}) {
     // Call Foundry's preview cleanup
     this.layer._onDragLeftCancel(event);
 
-    // Clear simulated targets (not-broadcast to others)
-    game.user._onUpdateTokenTargets([]);
+    // Restore prior targets on cancel; clear simulated local targets on confirm
+    game.user._onUpdateTokenTargets(restorePreviousTargets ? this.#previousTargetIds : []);
 
     // Remove event listeners
     this.#controller.abort();

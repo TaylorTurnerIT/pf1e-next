@@ -33,7 +33,7 @@ import type { PF1ConditionId } from "./conditions-next";
 /*  Spatial Token, Wall Blocker & Aura Types                                  */
 /* -------------------------------------------------------------------------- */
 
-export type TokenDisposition = "friendly" | "neutral" | "hostile";
+export type TokenDisposition = "friendly" | "neutral" | "hostile" | "secret";
 
 /**
  * PF1e ability/effect source category governing Antimagic Field suppression (CRB p. 241):
@@ -58,11 +58,17 @@ export interface SpatialToken {
   readonly y: number;
   /** Vertical elevation in feet (defaults to `0`). */
   readonly elevationFt?: number;
+  /** Foundry v14 scene level ID (tokens on distinct levels never exchange spatial auras). */
+  readonly levelId?: string | null;
   /** Token footprint width/height in grid squares (default `1` for Medium/Small, `2` for Large). */
   readonly footprintSquares?: number;
   readonly disposition: TokenDisposition;
   /** Optional explicit faction/team identifier (tokens with same team are allies). */
   readonly faction?: string;
+  /** True when the token is hidden/invisible to players (mechanical aura runs GM-side; UI ring hidden). */
+  readonly hidden?: boolean;
+  /** Facing angle in degrees for directional cone auras (`0` = East/+X, `90` = South/+Y). */
+  readonly facingDeg?: number;
   /** Optional base immunities carried by this token before aura resolution (e.g. `["fear"]`). */
   readonly baseImmunities?: readonly string[];
 }
@@ -102,6 +108,10 @@ export interface SpatialAuraSource {
   readonly grantedImmunities?: readonly string[];
   /** When false (e.g. Dirge of Doom), fear conditions from this aura cannot escalate existing fear. */
   readonly allowFearEscalation?: boolean;
+  /** Cone opening angle in degrees when `rule.shape === "cone"` (defaults to `90` per PF1e CRB). */
+  readonly coneAngleDeg?: number;
+  /** Optional player-visibility override for canvas hover aura rings. */
+  readonly showToPlayers?: boolean;
   readonly active?: boolean;
 }
 
@@ -126,6 +136,7 @@ export interface ActiveAuraApplication {
   readonly isOrigin: boolean;
   readonly rules: readonly PF1RuleElementSource[];
   readonly appliedConditions: readonly PF1ConditionId[];
+  readonly allowFearEscalation: boolean;
   readonly grantedImmunities: readonly string[];
   readonly strippedImmunities: readonly string[];
 }
@@ -151,6 +162,8 @@ export interface TokenAuraState {
   readonly blockedByLineOfEffect: readonly BlockedAuraRecord[];
   readonly activeRules: readonly PF1RuleElementSource[];
   readonly appliedConditions: readonly PF1ConditionId[];
+  /** Conditions applied by active auras that explicitly disallow fear escalation (e.g. Dirge of Doom). */
+  readonly nonEscalatingConditions: readonly PF1ConditionId[];
   readonly grantedImmunities: readonly string[];
   readonly strippedImmunities: readonly string[];
   /** Net active immunities after combining base + aura grants minus stripped immunities (e.g. Cowardice). */
@@ -869,7 +882,19 @@ function areAllies(emitter: SpatialToken, target: SpatialToken): boolean {
   if (emitter.faction && target.faction) {
     return emitter.faction === target.faction;
   }
+  if (emitter.disposition === "secret" || target.disposition === "secret") return false;
+  if (emitter.disposition === "neutral" || target.disposition === "neutral") return false;
   return emitter.disposition === target.disposition;
+}
+
+function areEnemies(emitter: SpatialToken, target: SpatialToken): boolean {
+  if (emitter.id === target.id) return false;
+  if (emitter.faction && target.faction) {
+    return emitter.faction !== target.faction;
+  }
+  if (emitter.disposition === "secret" || target.disposition === "secret") return false;
+  if (emitter.disposition === "neutral" || target.disposition === "neutral") return false;
+  return emitter.disposition !== target.disposition;
 }
 
 function auraAffectsTarget(
@@ -886,8 +911,36 @@ function auraAffectsTarget(
     case "allies":
       return !isSelf && areAllies(emitter, target);
     case "enemies":
-      return !isSelf && !areAllies(emitter, target);
+      return !isSelf && areEnemies(emitter, target);
   }
+}
+
+function normalizeLevelId(levelId: string | null | undefined): string | null {
+  if (typeof levelId !== "string") return null;
+  const trimmed = levelId.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+export function areTokensOnSameLevel(a: Pick<SpatialToken, "levelId">, b: Pick<SpatialToken, "levelId">): boolean {
+  return normalizeLevelId(a.levelId) === normalizeLevelId(b.levelId);
+}
+
+export function isTargetInsideAuraCone(
+  emitter: SpatialToken,
+  target: SpatialToken,
+  coneAngleDeg = 90,
+): boolean {
+  if (emitter.id === target.id) return true;
+  const p1 = tokenCenter(emitter);
+  const p2 = tokenCenter(target);
+  const dx = p2.x - p1.x;
+  const dy = p2.y - p1.y;
+  if (Math.abs(dx) < 1e-9 && Math.abs(dy) < 1e-9) return true;
+  const targetAngleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+  const facingDeg = Number.isFinite(emitter.facingDeg) ? Number(emitter.facingDeg) : 0;
+  const delta = Math.abs((((targetAngleDeg - facingDeg) % 360) + 540) % 360 - 180);
+  const halfAngle = Math.max(1, Number.isFinite(coneAngleDeg) ? coneAngleDeg : 90) / 2;
+  return delta <= halfAngle + 1e-6;
 }
 
 function resolveAuraRadiusFt(aura: SpatialAuraSource): number {
@@ -990,9 +1043,11 @@ export function evaluateSpatialAuras(
     if (radiusFt <= 0) continue;
 
     for (const target of tokens) {
+      if (!areTokensOnSameLevel(emitter, target)) continue;
       if (!auraAffectsTarget(amf.rule.affects, emitter, target)) continue;
       const distanceFt = measurePF1eDistanceFt(emitter, target, gridFeetPerSquare);
       if (distanceFt > radiusFt) continue;
+      if (amf.rule.shape === "cone" && !isTargetInsideAuraCone(emitter, target, amf.coneAngleDeg ?? 90)) continue;
 
       const loe = hasClearLoE(emitter, target, amf);
       const bucket = buckets.get(target.id)!;
@@ -1019,6 +1074,7 @@ export function evaluateSpatialAuras(
         isOrigin,
         rules: collectRulesForTarget(amf, isOrigin),
         appliedConditions: amf.appliedConditions ? [...amf.appliedConditions] : [],
+        allowFearEscalation: amf.allowFearEscalation !== false,
         grantedImmunities: [
           ...(isOrigin ? (amf.selfImmunities ?? []) : []),
           ...(amf.grantedImmunities ?? []),
@@ -1039,9 +1095,11 @@ export function evaluateSpatialAuras(
     const emitterInAmf = antimagicTokenIds.has(emitter.id);
 
     for (const target of tokens) {
+      if (!areTokensOnSameLevel(emitter, target)) continue;
       if (!auraAffectsTarget(aura.rule.affects, emitter, target)) continue;
       const distanceFt = measurePF1eDistanceFt(emitter, target, gridFeetPerSquare);
       if (distanceFt > radiusFt) continue;
+      if (aura.rule.shape === "cone" && !isTargetInsideAuraCone(emitter, target, aura.coneAngleDeg ?? 90)) continue;
 
       const loe = hasClearLoE(emitter, target, aura);
       const bucket = buckets.get(target.id)!;
@@ -1087,6 +1145,7 @@ export function evaluateSpatialAuras(
         isOrigin,
         rules: collectRulesForTarget(aura, isOrigin),
         appliedConditions: aura.appliedConditions ? [...aura.appliedConditions] : [],
+        allowFearEscalation: aura.allowFearEscalation !== false,
         grantedImmunities: [
           ...(isOrigin ? (aura.selfImmunities ?? []) : []),
           ...(aura.grantedImmunities ?? []),
@@ -1102,15 +1161,23 @@ export function evaluateSpatialAuras(
     const bucket = buckets.get(token.id)!;
     const activeRules: PF1RuleElementSource[] = [];
     const conditionSet = new Set<PF1ConditionId>();
+    const escalatingConditionSet = new Set<PF1ConditionId>();
+    const nonEscalatingCandidateSet = new Set<PF1ConditionId>();
     const grantedImmunitySet = new Set<string>();
     const strippedImmunitySet = new Set<string>();
 
     for (const app of bucket.activeAuras) {
       for (const r of app.rules) activeRules.push(r);
-      for (const c of app.appliedConditions) conditionSet.add(c);
+      for (const c of app.appliedConditions) {
+        conditionSet.add(c);
+        if (app.allowFearEscalation === false) nonEscalatingCandidateSet.add(c);
+        else escalatingConditionSet.add(c);
+      }
       for (const imm of app.grantedImmunities) grantedImmunitySet.add(imm.trim().toLowerCase());
       for (const strip of app.strippedImmunities) strippedImmunitySet.add(strip.trim().toLowerCase());
     }
+
+    const nonEscalatingConditions = [...nonEscalatingCandidateSet].filter((c) => !escalatingConditionSet.has(c));
 
     const effectiveImmunitySet = new Set<string>();
     for (const baseImm of token.baseImmunities ?? []) {
@@ -1130,6 +1197,7 @@ export function evaluateSpatialAuras(
       blockedByLineOfEffect: Object.freeze(bucket.blockedByLineOfEffect),
       activeRules: Object.freeze(activeRules),
       appliedConditions: Object.freeze([...conditionSet]),
+      nonEscalatingConditions: Object.freeze(nonEscalatingConditions),
       grantedImmunities: Object.freeze([...grantedImmunitySet]),
       strippedImmunities: Object.freeze([...strippedImmunitySet]),
       effectiveImmunities: Object.freeze([...effectiveImmunitySet]),

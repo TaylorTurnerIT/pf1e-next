@@ -29,6 +29,8 @@ import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
 import { AltBuilderAppPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
+import { executeSpellCast } from "./alt-spell-bridge.mjs";
+import { computeBuffDurationBadge } from "../../combat-next/foundry-clock-bridge.mjs";
 import {
   ACTIVE_STANCES_FLAG_KEY,
   LOADED_AMMO_FLAG_KEY,
@@ -133,6 +135,7 @@ export const AltSheetMixin = (BaseClass) =>
         toggleStance: AltActorSheetBase.#onToggleStance,
         advanceBuffClock: AltActorSheetBase.#onAdvanceBuffClock,
         openMetamagic: AltActorSheetBase.#onOpenMetamagic,
+        useItem: AltActorSheetBase.#onUseAltItem,
         openBuilder: AltActorSheetBase.#onOpenBuilder,
         openInspector: AltActorSheetBase.#onOpenInspector,
         editImage: AltActorSheetBase.#onEditImage,
@@ -383,6 +386,18 @@ export const AltSheetMixin = (BaseClass) =>
       context.altMaxDexLabel = altMaxDexLabel;
       context.altConditionsExposed = this.#conditionsExposed;
       context.pf1Next = this.#preparePF1NextContext(context);
+
+      if (Array.isArray(context.buffs)) {
+        const worldTimeSeconds = Number(typeof game === "undefined" ? 0 : game.time?.worldTime ?? 0);
+        const currentRound = typeof game !== "undefined" && game.combat?.started ? game.combat.round : null;
+        for (const section of context.buffs) {
+          if (!Array.isArray(section?.items)) continue;
+          for (const itemRow of section.items) {
+            const doc = itemRow?.document ?? this.actor?.items?.get?.(itemRow?.id) ?? itemRow;
+            itemRow.pf1NextDurationBadge = computeBuffDurationBadge(doc, worldTimeSeconds, currentRound);
+          }
+        }
+      }
 
       return context;
     }
@@ -1325,6 +1340,37 @@ export const AltSheetMixin = (BaseClass) =>
       }
       else {
         ui.notifications?.info?.(`Checked ${roundBuffs.length} round-based buff(s).`);
+      }
+    }
+
+    static async #onUseAltItem(event, target) {
+      const itemId = target?.dataset?.itemId || target?.closest?.("[data-item-id]")?.dataset?.itemId;
+      const item = itemId ? this.actor?.items?.get?.(itemId) : null;
+      if (item?.type === "spell" && !event?.altKey) {
+        if (this.actor?.isOwner === false) {
+          ui.notifications?.warn?.("Only the GM or owner can cast spells for this actor.");
+          return;
+        }
+        if (this.#rolling) return;
+        this.#rolling = true;
+        target?.classList?.toggle?.("is-busy", true);
+        try {
+          await executeSpellCast({ actor: this.actor, spell: item });
+        }
+        catch (err) {
+          console.error("pf1-next | Spell cast failed:", err);
+          ui.notifications?.warn?.(`Spell cast failed: ${err?.message ?? "unexpected error"}`);
+        }
+        finally {
+          this.#rolling = false;
+          target?.classList?.toggle?.("is-busy", false);
+        }
+        return;
+      }
+
+      const baseHandler = BaseClass.DEFAULT_OPTIONS?.actions?.useItem ?? BaseClass.prototype?._onUseItem;
+      if (typeof baseHandler === "function") {
+        return baseHandler.call(this, event, target);
       }
     }
 

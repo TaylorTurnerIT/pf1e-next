@@ -110,15 +110,17 @@ function normalizeRng(rng?: SpellRngInput): SpellRng {
 // Target, Disposition, and Spell Specifications
 // ============================================================================
 
-export type TargetDisposition = "hostile" | "friendly" | "neutral";
+export type TargetDisposition = "hostile" | "friendly" | "neutral" | "secret";
 export type TargetFilterMode = "hostile" | "friendly" | "all";
+export type SpellSaveResolutionMode = "auto-all" | "auto-npc-prompt-pc" | "prompt-all";
 
 /**
- * Normalizes symbolic or Foundry numeric token dispositions (-1, 0, 1).
+ * Normalizes symbolic or Foundry numeric token dispositions (-2, -1, 0, 1).
  */
 export function normalizeDisposition(
-  raw: TargetDisposition | -1 | 0 | 1,
+  raw: TargetDisposition | -2 | -1 | 0 | 1,
 ): TargetDisposition {
+  if (raw === -2 || raw === "secret") return "secret";
   if (raw === -1 || raw === "hostile") return "hostile";
   if (raw === 1 || raw === "friendly") return "friendly";
   return "neutral";
@@ -132,8 +134,13 @@ export interface TargetSaves {
 
 export interface SpellTargetInput {
   readonly id: string;
+  readonly targetUuid?: string | null;
   readonly name: string;
-  readonly disposition: TargetDisposition | -1 | 0 | 1;
+  /** Player-safe display name honoring Foundry token `displayName` privacy (defaults to `name`). */
+  readonly publicName?: string;
+  readonly disposition: TargetDisposition | -2 | -1 | 0 | 1;
+  /** True when the Foundry token is hidden (omitted completely from player-facing card views). */
+  readonly hidden?: boolean;
   readonly saves: TargetSaves;
   /** Spell Resistance value (0 or omitted means no SR). */
   readonly sr?: number;
@@ -229,6 +236,17 @@ export interface SpellCastInput {
   readonly targetFilter?: TargetFilterMode;
   /** Explicit target IDs excluded (e.g., via Selective Spell). */
   readonly excludedTargetIds?: readonly string[];
+  /**
+   * Controls whether saving throws resolve eagerly at cast time or wait for interactive clicks:
+   * - `"auto-all"` (default): resolves all targets immediately (deterministic simulation / tests).
+   * - `"auto-npc-prompt-pc"`: auto-resolves NPC targets privately while leaving PC targets `"pending"` for player clicks.
+   * - `"prompt-all"`: leaves all non-willing save targets `"pending"` until rolled individually or via GM batch button.
+   */
+  readonly saveResolutionMode?: SpellSaveResolutionMode;
+  /** Optional compact metamagic tag string shown in the card subtitle (e.g., `"Empowered, Persistent"`). */
+  readonly metamagicSummary?: string | null;
+  /** Optional rolled damage formula headline shown on the card (e.g., `"10d6 fire (35)"`). */
+  readonly damageFormulaLabel?: string | null;
   readonly targets: readonly SpellTargetInput[];
   readonly rng?: SpellRngInput;
 }
@@ -239,7 +257,7 @@ export interface SpellCastInput {
 
 export interface SpellResistanceOutcome {
   readonly checked: boolean;
-  readonly status: "not-applicable" | "no-sr" | "lowered" | "overcome" | "resisted";
+  readonly status: "not-applicable" | "no-sr" | "lowered" | "pending" | "overcome" | "resisted";
   readonly targetSr: number;
   readonly natural: number | null;
   readonly casterLevel: number;
@@ -273,7 +291,7 @@ export interface ShadowDisbeliefOutcome {
 
 export interface SavingThrowOutcome {
   readonly checked: boolean;
-  readonly status: "none" | "skipped-sr" | "forgone-willing" | "pass" | "fail";
+  readonly status: "none" | "pending" | "skipped-sr" | "forgone-willing" | "pass" | "fail";
   readonly saveType: SaveKey;
   readonly dc: number;
   readonly effect: "none" | "half" | "partial" | "negates";
@@ -294,19 +312,33 @@ export interface AppliedSpellCondition {
   readonly duration?: string;
 }
 
+export interface TargetSpellResolutionState {
+  readonly saves: TargetSaves;
+  readonly sr: number;
+  readonly willing?: boolean;
+  readonly lowersSr?: boolean;
+  readonly defenses?: TargetDefenseProfile;
+}
+
 export interface TargetSpellOutcome {
   readonly targetId: string;
+  readonly targetUuid: string | null;
   readonly targetName: string;
+  readonly publicName: string;
   readonly disposition: TargetDisposition;
+  readonly hidden: boolean;
   readonly isNpc: boolean;
   readonly affected: boolean;
   readonly sr: SpellResistanceOutcome;
   readonly shadow: ShadowDisbeliefOutcome | null;
   readonly save: SavingThrowOutcome | null;
   readonly damage: DamageResolutionResult | null;
+  readonly rawDamageParts: readonly DamagePart[];
   readonly finalHpDamage: number;
   readonly appliedConditions: readonly AppliedSpellCondition[];
   readonly notes: readonly string[];
+  /** Private target stats snapshot for deterministic interactive save/SR follow-ups (kept GM-only). */
+  readonly targetState?: TargetSpellResolutionState;
 }
 
 export interface SkippedSpellTarget {
@@ -331,9 +363,15 @@ export interface SpellCastResolution {
   };
   readonly srApplies: boolean;
   readonly saveSpec: SpellSaveSpec | null;
+  readonly saveResolutionMode: SpellSaveResolutionMode;
   readonly targetFilter: TargetFilterMode;
   readonly rawDamageTotal: number;
+  readonly rawDamageParts: readonly DamagePart[];
+  readonly conditions: readonly SpellConditionSpec[];
+  readonly shadowMagic: ShadowMagicSpellConfig | null;
   readonly shadowAnalytics: ShadowCastResult | null;
+  readonly metamagicSummary: string | null;
+  readonly damageFormulaLabel: string | null;
   readonly outcomes: readonly TargetSpellOutcome[];
   readonly skippedTargets: readonly SkippedSpellTarget[];
   readonly effectUuid: string | null;
@@ -420,15 +458,125 @@ function formatConditionLabel(spec: SpellConditionSpec): string {
     .join(" ");
 }
 
+function evaluateTargetDamageAndConditions(
+  rawParts: readonly DamagePart[],
+  conditions: readonly SpellConditionSpec[],
+  shadowMagic: ShadowMagicSpellConfig | null,
+  defenses: TargetDefenseProfile | undefined,
+  saveOutcome: SavingThrowOutcome | null,
+  saveSpec: SpellSaveSpec | null,
+  shadowOutcome: ShadowDisbeliefOutcome | null,
+  rng: SpellRng,
+  notes: string[],
+): {
+  readonly damage: DamageResolutionResult | null;
+  readonly finalHpDamage: number;
+  readonly appliedConditions: readonly AppliedSpellCondition[];
+} {
+  if (saveOutcome?.status === "pending") {
+    return {
+      damage: null,
+      finalHpDamage: 0,
+      appliedConditions: [],
+    };
+  }
+
+  let saveContextForDamage: SaveResolutionContext | undefined;
+  if (saveOutcome && saveSpec && (saveOutcome.status === "pass" || saveOutcome.status === "fail")) {
+    saveContextForDamage = {
+      saveType: saveSpec.type,
+      saveEffect: saveSpec.effect,
+      result: saveOutcome.status,
+      ...(saveSpec.partialMultiplier !== undefined
+        ? { partialMultiplier: saveSpec.partialMultiplier }
+        : {}),
+    };
+  }
+
+  let damageResult: DamageResolutionResult | null = null;
+  if (rawParts.length > 0) {
+    const realityMult = shadowOutcome ? shadowOutcome.realityMultiplier : 1.0;
+    const scaledParts: DamagePart[] = rawParts.map((part) => ({
+      ...part,
+      amount: realityMult === 1.0 ? part.amount : Math.floor(part.amount * realityMult),
+    }));
+
+    damageResult = resolveDamage(
+      {
+        parts: scaledParts,
+        isSpellOrSupernatural: true,
+        isMagical: true,
+        ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
+      },
+      defenses ?? {},
+    );
+  }
+
+  const appliedConditions: AppliedSpellCondition[] = [];
+  const savePassed = saveOutcome?.status === "pass";
+  const saveFailed = saveOutcome?.status === "fail" || saveOutcome?.status === "forgone-willing";
+  const negatedPartialRiderByFeature =
+    savePassed &&
+    (damageResult?.saveFeatureTriggered === "stalwart" ||
+      damageResult?.saveFeatureTriggered === "mettle" ||
+      damageResult?.saveFeatureTriggered === "improved-mettle");
+
+  for (const cond of conditions) {
+    let shouldApply = false;
+    switch (cond.applyOn) {
+      case "always":
+      case "sr-overcome":
+        shouldApply = true;
+        break;
+      case "fail":
+        shouldApply = !saveOutcome || saveFailed;
+        break;
+      case "pass":
+        shouldApply = savePassed && !negatedPartialRiderByFeature;
+        break;
+    }
+
+    if (
+      shouldApply &&
+      shadowOutcome?.disbelieved &&
+      shadowMagic?.rollNonDamagingRealityCheck &&
+      shadowOutcome.realityMultiplier < 1.0
+    ) {
+      const pctRoll = rng.rollDie(100);
+      if (pctRoll > shadowOutcome.realityPercent) {
+        shouldApply = false;
+        notes.push(`Disbelieved shadow condition (${cond.conditionId}) avoided`);
+      }
+    }
+
+    if (shouldApply) {
+      appliedConditions.push({
+        conditionId: cond.conditionId,
+        label: formatConditionLabel(cond),
+        ...(cond.duration !== undefined ? { duration: cond.duration } : {}),
+      });
+    }
+  }
+
+  return {
+    damage: damageResult,
+    finalHpDamage: damageResult?.finalHpDamage ?? 0,
+    appliedConditions,
+  };
+}
+
 /**
  * Resolves a single spell or AoE cast against all disposition-filtered targets.
  */
 export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
   const rng = normalizeRng(input.rng);
   const targetFilter = input.targetFilter ?? "all";
+  const saveResolutionMode: SpellSaveResolutionMode = input.saveResolutionMode ?? "auto-all";
   const spBonus = Math.trunc(input.caster.spellPenetrationBonus ?? 0);
   const casterLevel = Math.max(0, Math.trunc(input.caster.casterLevel));
   const casterIsNpc = Boolean(input.caster.isNpc);
+  const rawParts = (input.damageParts ?? []).map((p) => ({ ...p }));
+  const conditions = (input.conditions ?? []).map((c) => ({ ...c }));
 
   const { included, skipped } = filterTargetsByDisposition(
     input.targets,
@@ -470,8 +618,18 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
   for (const target of included) {
     const disposition = normalizeDisposition(target.disposition);
     const isNpc = target.isNpc ?? disposition !== "friendly";
+    const hidden = Boolean(target.hidden);
+    const publicName = target.publicName ?? target.name;
+    const targetUuid = target.targetUuid ?? null;
     const targetSr = Math.max(0, Math.trunc(target.sr ?? 0));
     const notes: string[] = [];
+    const targetState: TargetSpellResolutionState = {
+      saves: { ...target.saves },
+      sr: targetSr,
+      ...(target.willing !== undefined ? { willing: target.willing } : {}),
+      ...(target.lowersSr !== undefined ? { lowersSr: target.lowersSr } : {}),
+      ...(target.defenses ? { defenses: target.defenses } : {}),
+    };
 
     // 1. Spell Resistance Check (skipped cleanly when sr === false, target has no SR, or target lowers SR)
     let srOutcome: SpellResistanceOutcome;
@@ -545,17 +703,22 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
 
       outcomes.push({
         targetId: target.id,
+        targetUuid,
         targetName: target.name,
+        publicName,
         disposition,
+        hidden,
         isNpc,
         affected: false,
         sr: srOutcome,
         shadow: null,
         save: skippedSave,
         damage: null,
+        rawDamageParts: rawParts,
         finalHpDamage: 0,
         appliedConditions: [],
         notes,
+        targetState,
       });
       continue;
     }
@@ -627,11 +790,16 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
 
     // 3. Primary Saving Throw (Fort / Ref / Will)
     let saveOutcome: SavingThrowOutcome | null = null;
-    let saveContextForDamage: SaveResolutionContext | undefined;
 
     if (input.save) {
       const saveSpec = input.save;
       const saveBonus = target.saves[saveSpec.type];
+      const shouldDeferSave =
+        target.preRolled?.save === undefined && (
+          saveResolutionMode === "prompt-all" ||
+          (saveResolutionMode === "auto-npc-prompt-pc" && !isNpc)
+        );
+
       if (saveSpec.harmless && target.willing) {
         saveOutcome = {
           checked: false,
@@ -645,6 +813,18 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           autoResult: null,
         };
         notes.push("Willing target forgoes harmless save");
+      } else if (shouldDeferSave) {
+        saveOutcome = {
+          checked: false,
+          status: "pending",
+          saveType: saveSpec.type,
+          dc: saveSpec.dc,
+          effect: saveSpec.effect,
+          natural: null,
+          saveBonus,
+          total: null,
+          autoResult: null,
+        };
       } else {
         const firstRoll = rollSavingThrow(
           saveSpec.type,
@@ -689,99 +869,40 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
           autoResult: firstRoll.autoResult,
           ...(persistentReroll ? { persistentReroll } : {}),
         };
-
-        saveContextForDamage = {
-          saveType: saveSpec.type,
-          saveEffect: saveSpec.effect,
-          result: finalPassed ? "pass" : "fail",
-          ...(saveSpec.partialMultiplier !== undefined
-            ? { partialMultiplier: saveSpec.partialMultiplier }
-            : {}),
-        };
       }
     }
 
-    // 4. Damage Resolution via ResistanceDRResolver (Evasion, Improved Evasion, Stalwart, Mettle, ER, Immunity, Vulnerability)
-    let damageResult: DamageResolutionResult | null = null;
-    const rawParts = input.damageParts ?? [];
-    if (rawParts.length > 0) {
-      const realityMult = shadowOutcome ? shadowOutcome.realityMultiplier : 1.0;
-      const scaledParts: DamagePart[] = rawParts.map((part) => ({
-        ...part,
-        amount: realityMult === 1.0 ? part.amount : Math.floor(part.amount * realityMult),
-      }));
-
-      damageResult = resolveDamage(
-        {
-          parts: scaledParts,
-          isSpellOrSupernatural: true,
-          isMagical: true,
-          ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
-        },
-        target.defenses ?? {},
-      );
-    }
-
-    // 5. Condition Application
-    const appliedConditions: AppliedSpellCondition[] = [];
-    const savePassed = saveOutcome?.status === "pass";
-    const saveFailed = saveOutcome?.status === "fail" || saveOutcome?.status === "forgone-willing";
-    const negatedPartialRiderByFeature =
-      savePassed &&
-      (damageResult?.saveFeatureTriggered === "stalwart" ||
-        damageResult?.saveFeatureTriggered === "mettle" ||
-        damageResult?.saveFeatureTriggered === "improved-mettle");
-
-    for (const cond of input.conditions ?? []) {
-      let shouldApply = false;
-      switch (cond.applyOn) {
-        case "always":
-        case "sr-overcome":
-          shouldApply = true;
-          break;
-        case "fail":
-          shouldApply = !saveOutcome || saveFailed;
-          break;
-        case "pass":
-          shouldApply = savePassed && !negatedPartialRiderByFeature;
-          break;
-      }
-
-      if (
-        shouldApply &&
-        shadowOutcome?.disbelieved &&
-        input.shadowMagic?.rollNonDamagingRealityCheck &&
-        shadowOutcome.realityMultiplier < 1.0
-      ) {
-        const pctRoll = rng.rollDie(100);
-        if (pctRoll > shadowOutcome.realityPercent) {
-          shouldApply = false;
-          notes.push(`Disbelieved shadow condition (${cond.conditionId}) avoided`);
-        }
-      }
-
-      if (shouldApply) {
-        appliedConditions.push({
-          conditionId: cond.conditionId,
-          label: formatConditionLabel(cond),
-          ...(cond.duration !== undefined ? { duration: cond.duration } : {}),
-        });
-      }
-    }
+    // 4 & 5. Damage + Condition Resolution (deferred cleanly while save.status === "pending")
+    const evaluated = evaluateTargetDamageAndConditions(
+      rawParts,
+      conditions,
+      input.shadowMagic ?? null,
+      target.defenses,
+      saveOutcome,
+      input.save ?? null,
+      shadowOutcome,
+      rng,
+      notes,
+    );
 
     outcomes.push({
       targetId: target.id,
+      targetUuid,
       targetName: target.name,
+      publicName,
       disposition,
+      hidden,
       isNpc,
       affected: true,
       sr: srOutcome,
       shadow: shadowOutcome,
       save: saveOutcome,
-      damage: damageResult,
-      finalHpDamage: damageResult?.finalHpDamage ?? 0,
-      appliedConditions,
+      damage: evaluated.damage,
+      rawDamageParts: rawParts,
+      finalHpDamage: evaluated.finalHpDamage,
+      appliedConditions: evaluated.appliedConditions,
       notes,
+      targetState,
     });
   }
 
@@ -800,12 +921,18 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     },
     srApplies: input.sr,
     saveSpec: input.save ?? null,
+    saveResolutionMode,
     targetFilter,
-    rawDamageTotal: (input.damageParts ?? []).reduce(
+    rawDamageTotal: rawParts.reduce(
       (sum, part) => sum + Math.max(0, Math.floor(part.amount)),
       0,
     ),
+    rawDamageParts: rawParts,
+    conditions,
+    shadowMagic: input.shadowMagic ?? null,
     shadowAnalytics,
+    metamagicSummary: input.metamagicSummary ?? null,
+    damageFormulaLabel: input.damageFormulaLabel ?? null,
     outcomes,
     skippedTargets: skipped,
     effectUuid: input.effectUuid ?? null,
@@ -813,6 +940,257 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     template: input.template ?? null,
     originalBookVerified: false,
   };
+}
+
+/**
+ * Pure deterministic state transition for an interactive Spell Resistance caster-level roll
+ * (`1d20 + CL + SP >= SR`) against a specific target row on a spell resolution.
+ */
+export function applyTargetSrRoll(
+  resolution: SpellCastResolution,
+  targetId: string,
+  natural: number,
+  options: {
+    readonly rng?: SpellRngInput;
+    readonly autoResolveSave?: boolean;
+  } = {},
+): SpellCastResolution {
+  const rng = normalizeRng(options.rng);
+  const clampedNat = Math.max(1, Math.min(20, Math.trunc(natural)));
+
+  let changed = false;
+  const nextOutcomes = resolution.outcomes.map((outcome) => {
+    if (outcome.targetId !== targetId && outcome.targetUuid !== targetId) return outcome;
+    if (!resolution.srApplies) return outcome;
+    const targetSr = outcome.targetState?.sr ?? outcome.sr.targetSr;
+    if (targetSr <= 0) return outcome;
+
+    changed = true;
+    const total = clampedNat + resolution.caster.casterLevel + resolution.caster.spellPenetrationBonus;
+    const overcome = total >= targetSr;
+    const srOutcome: SpellResistanceOutcome = {
+      checked: true,
+      status: overcome ? "overcome" : "resisted",
+      targetSr,
+      natural: clampedNat,
+      casterLevel: resolution.caster.casterLevel,
+      spellPenetrationBonus: resolution.caster.spellPenetrationBonus,
+      total,
+      overcome,
+    };
+
+    const notes = outcome.notes.filter((n) => n !== "Spell resisted by SR");
+    if (!overcome) {
+      notes.push("Spell resisted by SR");
+      const skippedSave: SavingThrowOutcome | null = resolution.saveSpec
+        ? {
+          checked: false,
+          status: "skipped-sr",
+          saveType: resolution.saveSpec.type,
+          dc: resolution.saveSpec.dc,
+          effect: resolution.saveSpec.effect,
+          natural: null,
+          saveBonus: outcome.save?.saveBonus ?? outcome.targetState?.saves[resolution.saveSpec.type] ?? 0,
+          total: null,
+          autoResult: null,
+        }
+        : null;
+      return {
+        ...outcome,
+        affected: false,
+        sr: srOutcome,
+        save: skippedSave,
+        damage: null,
+        finalHpDamage: 0,
+        appliedConditions: [],
+        notes,
+      };
+    }
+
+    // SR overcome: transition save to pending (or auto-resolve if requested) and re-evaluate damage/conditions
+    let nextSave: SavingThrowOutcome | null = outcome.save;
+    if (resolution.saveSpec) {
+      const saveBonus = outcome.targetState?.saves[resolution.saveSpec.type] ?? outcome.save?.saveBonus ?? 0;
+      if (options.autoResolveSave) {
+        const roll = rollSavingThrow(resolution.saveSpec.type, resolution.saveSpec.dc, saveBonus, rng);
+        let finalPassed = roll.passed;
+        let persistentReroll: SavingThrowOutcome["persistentReroll"];
+        if (resolution.saveSpec.persistent && roll.passed) {
+          const second = rollSavingThrow(resolution.saveSpec.type, resolution.saveSpec.dc, saveBonus, rng);
+          finalPassed = second.passed;
+          persistentReroll = { natural: second.natural, total: second.total, passed: second.passed };
+        }
+        nextSave = {
+          checked: true,
+          status: finalPassed ? "pass" : "fail",
+          saveType: resolution.saveSpec.type,
+          dc: resolution.saveSpec.dc,
+          effect: resolution.saveSpec.effect,
+          natural: roll.natural,
+          saveBonus,
+          total: roll.total,
+          autoResult: roll.autoResult,
+          ...(persistentReroll ? { persistentReroll } : {}),
+        };
+      } else if (!nextSave || nextSave.status === "skipped-sr") {
+        nextSave = {
+          checked: false,
+          status: "pending",
+          saveType: resolution.saveSpec.type,
+          dc: resolution.saveSpec.dc,
+          effect: resolution.saveSpec.effect,
+          natural: null,
+          saveBonus,
+          total: null,
+          autoResult: null,
+        };
+      }
+    }
+
+    const evaluated = evaluateTargetDamageAndConditions(
+      outcome.rawDamageParts.length > 0 ? outcome.rawDamageParts : resolution.rawDamageParts,
+      resolution.conditions,
+      resolution.shadowMagic,
+      outcome.targetState?.defenses,
+      nextSave,
+      resolution.saveSpec,
+      outcome.shadow,
+      rng,
+      notes,
+    );
+
+    return {
+      ...outcome,
+      affected: true,
+      sr: srOutcome,
+      save: nextSave,
+      damage: evaluated.damage,
+      finalHpDamage: evaluated.finalHpDamage,
+      appliedConditions: evaluated.appliedConditions,
+      notes,
+    };
+  });
+
+  return changed ? { ...resolution, outcomes: nextOutcomes } : resolution;
+}
+
+/**
+ * Pure deterministic state transition for an interactive saving throw roll on a target row
+ * (e.g. a player clicking `Roll Reflex` quietly in place on a Fireball card).
+ * Automatically enforces Persistent Spell double-saves, Evasion, Improved Evasion, Stalwart,
+ * Mettle, ER, Immunity, and Vulnerability through the canonical `ResistanceDRResolver`.
+ */
+export function applyTargetSaveRoll(
+  resolution: SpellCastResolution,
+  targetId: string,
+  natural: number,
+  options: {
+    readonly persistentNatural?: number;
+    readonly saveBonusOverride?: number;
+    readonly rng?: SpellRngInput;
+  } = {},
+): SpellCastResolution {
+  if (!resolution.saveSpec) return resolution;
+  const saveSpec = resolution.saveSpec;
+  const rng = normalizeRng(options.rng);
+  const clampedNat = Math.max(1, Math.min(20, Math.trunc(natural)));
+
+  let changed = false;
+  const nextOutcomes = resolution.outcomes.map((outcome) => {
+    if (outcome.targetId !== targetId && outcome.targetUuid !== targetId) return outcome;
+    if (!outcome.sr.overcome) return outcome;
+
+    changed = true;
+    const saveBonus = options.saveBonusOverride !== undefined && Number.isFinite(options.saveBonusOverride)
+      ? Math.trunc(options.saveBonusOverride)
+      : (outcome.targetState?.saves[saveSpec.type] ?? outcome.save?.saveBonus ?? 0);
+
+    const firstRoll = rollSavingThrow(saveSpec.type, saveSpec.dc, saveBonus, rng, clampedNat);
+    const notes = outcome.notes.filter((n) => !n.startsWith("Persistent Spell "));
+    let finalPassed = firstRoll.passed;
+    let persistentReroll: SavingThrowOutcome["persistentReroll"];
+
+    if (saveSpec.persistent && firstRoll.passed) {
+      const secondRoll = rollSavingThrow(
+        saveSpec.type,
+        saveSpec.dc,
+        saveBonus,
+        rng,
+        options.persistentNatural !== undefined
+          ? Math.max(1, Math.min(20, Math.trunc(options.persistentNatural)))
+          : undefined,
+      );
+      finalPassed = secondRoll.passed;
+      persistentReroll = {
+        natural: secondRoll.natural,
+        total: secondRoll.total,
+        passed: secondRoll.passed,
+      };
+      notes.push(
+        secondRoll.passed
+          ? "Persistent Spell reroll passed"
+          : "Persistent Spell forced failed save on reroll",
+      );
+    }
+
+    const saveOutcome: SavingThrowOutcome = {
+      checked: true,
+      status: finalPassed ? "pass" : "fail",
+      saveType: saveSpec.type,
+      dc: saveSpec.dc,
+      effect: saveSpec.effect,
+      natural: firstRoll.natural,
+      saveBonus,
+      total: firstRoll.total,
+      autoResult: firstRoll.autoResult,
+      ...(persistentReroll ? { persistentReroll } : {}),
+    };
+
+    const evaluated = evaluateTargetDamageAndConditions(
+      outcome.rawDamageParts.length > 0 ? outcome.rawDamageParts : resolution.rawDamageParts,
+      resolution.conditions,
+      resolution.shadowMagic,
+      outcome.targetState?.defenses,
+      saveOutcome,
+      saveSpec,
+      outcome.shadow,
+      rng,
+      notes,
+    );
+
+    return {
+      ...outcome,
+      affected: true,
+      save: saveOutcome,
+      damage: evaluated.damage,
+      finalHpDamage: evaluated.finalHpDamage,
+      appliedConditions: evaluated.appliedConditions,
+      notes,
+    };
+  });
+
+  return changed ? { ...resolution, outcomes: nextOutcomes } : resolution;
+}
+
+/**
+ * Resolves all pending NPC saving throws in deterministic order (used by the GM's
+ * one-click `Roll All NPC Saves` batch action on spell matrix cards).
+ */
+export function resolvePendingNpcTargets(
+  resolution: SpellCastResolution,
+  rngInput?: SpellRngInput,
+): SpellCastResolution {
+  const rng = normalizeRng(rngInput);
+  let current = resolution;
+  for (const outcome of resolution.outcomes) {
+    if (!outcome.isNpc) continue;
+    if (!outcome.sr.overcome) continue;
+    if (outcome.save?.status === "pending") {
+      const nat = rng.rollDie(20);
+      current = applyTargetSaveRoll(current, outcome.targetId, nat, { rng });
+    }
+  }
+  return current;
 }
 
 // ============================================================================
@@ -1033,15 +1411,31 @@ export interface SpellChatCardOptions {
   readonly concentration?: ConcentrationDCInput;
 }
 
+export interface SpellChatConditionActionView {
+  readonly conditionId: string;
+  readonly label: string;
+  readonly duration: string | null;
+}
+
 export interface SpellChatTargetRowView {
   readonly targetId: string;
+  readonly targetUuid: string | null;
   readonly targetName: string;
-  readonly statusClass: "resisted" | "passed" | "failed" | "affected";
-  /** Clean compact PF2e-style summary, e.g. `Passed (Evasion: 0)` or `Failed (35 fire, Blinded)`. */
+  readonly isNpc: boolean;
+  readonly statusClass: "resisted" | "passed" | "failed" | "affected" | "pending";
+  /** Clean compact PF2e-style summary, e.g. `Passed (Evasion: 0)` (GM) or `Passed` (Player privacy). */
   readonly summaryText: string;
   readonly finalHpDamage: number;
+  readonly rawDamageTotal: number;
+  readonly canRollSave: boolean;
+  readonly saveType: SaveKey | null;
+  readonly rollSaveLabel: string | null;
   readonly canApplyDamage: boolean;
+  readonly canApplyHalf: boolean;
+  readonly preMitigated: boolean;
+  readonly saveContextJson: string | null;
   readonly appliedConditions: readonly string[];
+  readonly conditionActions: readonly SpellChatConditionActionView[];
 }
 
 export interface SpellChatDetailRowView {
@@ -1057,6 +1451,8 @@ export interface SpellChatCardViewModel {
     readonly school: string | null;
     readonly img: string | null;
     readonly shadowTag: string | null;
+    readonly metamagicSummary: string | null;
+    readonly damageFormulaLabel: string | null;
   };
   readonly caster: {
     readonly id: string;
@@ -1074,6 +1470,15 @@ export interface SpellChatCardViewModel {
     readonly damage: {
       readonly label: string;
       readonly totalRaw: number;
+    } | null;
+    readonly applyAll: {
+      readonly label: string;
+      readonly totalDamage: number;
+      readonly targetCount: number;
+    } | null;
+    readonly rollNpcSaves: {
+      readonly label: string;
+      readonly pendingCount: number;
     } | null;
     readonly effect: {
       readonly uuid: string;
@@ -1118,9 +1523,51 @@ function formatDamageSummary(damage: DamageResolutionResult): string {
   return positiveParts.map((p) => `${p.finalDamage} ${p.damageType}`).join(" + ");
 }
 
-function buildTargetSummaryText(outcome: TargetSpellOutcome): string {
+function buildTargetSummaryText(
+  outcome: TargetSpellOutcome,
+  redactNpcMath: boolean,
+  rawDamageTotal: number,
+): string {
   if (!outcome.sr.overcome) {
     return "Resisted (SR)";
+  }
+  if (outcome.sr.status === "pending") {
+    return "SR Pending";
+  }
+  if (outcome.save?.status === "pending") {
+    return "Pending";
+  }
+
+  // Strict GM Privacy Mode: for NPC targets viewed by players, NEVER leak Evasion, Improved Evasion,
+  // Stalwart, Mettle, Immunity, ER-reduced damage, or Vulnerability-amplified HP numbers.
+  if (redactNpcMath) {
+    const condLabels = outcome.appliedConditions.map((c) => c.label);
+    const condStr = condLabels.join(", ");
+    if (outcome.save) {
+      if (outcome.save.status === "pass") {
+        return condStr ? `Passed (${condStr})` : "Passed";
+      }
+      if (outcome.save.status === "fail") {
+        return condStr ? `Failed (${condStr})` : "Failed";
+      }
+      if (outcome.save.status === "forgone-willing") {
+        return condStr ? `Willing (${condStr})` : "Willing";
+      }
+    }
+    if (outcome.shadow) {
+      if (outcome.shadow.willing) {
+        return condStr ? `Willing (${condStr})` : "Willing";
+      }
+      if (outcome.shadow.disbelieved) {
+        return condStr ? `Disbelieved (${condStr})` : "Disbelieved";
+      }
+      return condStr ? `Believed (${condStr})` : "Believed";
+    }
+    if (condStr) return condStr;
+    if (rawDamageTotal > 0 && outcome.finalHpDamage === 0) {
+      return "Unaffected";
+    }
+    return "Affected";
   }
 
   const parts: string[] = [];
@@ -1213,7 +1660,7 @@ function buildTargetDetailLines(
     } else if (redactNpcMath) {
       const dcText = redactCasterDc ? "" : ` vs DC ${outcome.shadow.disbeliefDc}`;
       lines.push(
-        `Shadow Will${dcText}: ${outcome.shadow.disbelieved ? `Disbelieved (${outcome.shadow.realityPercent}% reality)` : "Failed disbelief (100% reality)"}`,
+        `Shadow Will${dcText}: ${outcome.shadow.disbelieved ? "Disbelieved" : "Failed disbelief"}`,
       );
     } else {
       const dcText = redactCasterDc ? "" : ` vs DC ${outcome.shadow.disbeliefDc}`;
@@ -1229,29 +1676,31 @@ function buildTargetDetailLines(
     const saveName = SAVE_LABELS[outcome.save.saveType];
     if (redactNpcMath) {
       const dcText = redactCasterDc ? "" : ` vs DC ${outcome.save.dc}`;
+      const persistentNote = outcome.save.persistentReroll ? " [Persistent]" : "";
       lines.push(
-        `${saveName} Save${dcText}: ${outcome.save.status === "pass" ? "Passed" : "Failed"}`,
+        `${saveName} Save${dcText}: ${outcome.save.status === "pass" ? "Passed" : "Failed"}${persistentNote}`,
       );
     } else {
       const sign = outcome.save.saveBonus >= 0 ? `+${outcome.save.saveBonus}` : `${outcome.save.saveBonus}`;
       const dcText = redactCasterDc ? "" : ` vs DC ${outcome.save.dc}`;
       const autoTag = outcome.save.autoResult ? ` [${outcome.save.autoResult}]` : "";
+      const persistentTag = outcome.save.persistentReroll
+        ? ` -> Persistent reroll d20(${outcome.save.persistentReroll.natural}) = ${outcome.save.persistentReroll.total} (${outcome.save.persistentReroll.passed ? "Passed" : "Failed"})`
+        : "";
       lines.push(
-        `${saveName} Save: d20(${outcome.save.natural}) ${sign} = ${outcome.save.total}${dcText}${autoTag} (${outcome.save.status === "pass" ? "Passed" : "Failed"})`,
+        `${saveName} Save: d20(${outcome.save.natural}) ${sign} = ${outcome.save.total}${dcText}${autoTag} (${outcome.save.status === "pass" ? "Passed" : "Failed"})${persistentTag}`,
       );
     }
+  } else if (outcome.save?.status === "pending") {
+    lines.push(`${SAVE_LABELS[outcome.save.saveType]} Save: Awaiting roll`);
   }
 
-  // Damage math details (DR, ER, Immunity, Vulnerability, Save multiplier)
-  if (outcome.damage) {
+  // Damage math details (strictly omitted for redacted NPC targets so ER/Immunity/Evasion/Vulnerability never leak)
+  if (outcome.damage && !redactNpcMath) {
     for (const part of outcome.damage.partBreakdowns) {
       const rawText = `${part.rawAmount} ${part.damageType}`;
-      if (redactNpcMath) {
-        lines.push(`Damage: ${part.finalDamage} ${part.damageType} applied`);
-      } else {
-        const noteText = part.notes.length > 0 ? ` (${part.notes.join("; ")})` : "";
-        lines.push(`Damage: ${rawText} -> ${part.finalDamage} ${part.damageType}${noteText}`);
-      }
+      const noteText = part.notes.length > 0 ? ` (${part.notes.join("; ")})` : "";
+      lines.push(`Damage: ${rawText} -> ${part.finalDamage} ${part.damageType}${noteText}`);
     }
   }
 
@@ -1274,7 +1723,7 @@ function buildTargetDetailLines(
 /**
  * Builds the compact, progressive-disclosure Handlebars view model for `spell-next-card.hbs`.
  * Strictly enforces GM Privacy Mode so players never see exact NPC Save bonuses, SR values,
- * or hidden NPC Spell DCs.
+ * NPC Evasion/Immunity/ER outcomes, hidden/SECRET tokens, or hidden NPC Spell DCs.
  */
 export function buildSpellChatCardViewModel(
   resolution: SpellCastResolution,
@@ -1296,14 +1745,18 @@ export function buildSpellChatCardViewModel(
     : null;
 
   const srCheckAction = resolution.srApplies
-    ? { label: `SR Check (+${resolution.caster.casterLevel + resolution.caster.spellPenetrationBonus})` }
+    ? {
+      label: hideSpellDc
+        ? "SR Check"
+        : `SR Check (+${resolution.caster.casterLevel + resolution.caster.spellPenetrationBonus})`,
+    }
     : null;
 
   const damageAction =
     resolution.rawDamageTotal > 0
       ? {
         totalRaw: resolution.rawDamageTotal,
-        label: "Apply Damage",
+        label: resolution.damageFormulaLabel ?? "Apply Damage",
       }
       : null;
 
@@ -1335,36 +1788,113 @@ export function buildSpellChatCardViewModel(
 
   const targetRows: SpellChatTargetRowView[] = [];
   const detailRows: SpellChatDetailRowView[] = [];
+  let gmApplyAllDamageTotal = 0;
+  let gmApplyAllTargetCount = 0;
+  let gmPendingNpcCount = 0;
 
   for (const outcome of resolution.outcomes) {
+    // Hidden or SECRET disposition tokens are strictly omitted from player-facing views!
+    if (isPlayerWithPrivacy && (outcome.hidden || outcome.disposition === "secret")) {
+      continue;
+    }
+
+    const redactNpcMath = isPlayerWithPrivacy && outcome.isNpc;
+    const displayName = isPlayerWithPrivacy ? (outcome.publicName || outcome.targetName) : outcome.targetName;
+    const isPending = outcome.save?.status === "pending" || outcome.sr.status === "pending";
+
     let statusClass: SpellChatTargetRowView["statusClass"] = "affected";
     if (!outcome.sr.overcome) {
       statusClass = "resisted";
+    } else if (isPending) {
+      statusClass = "pending";
     } else if (outcome.save?.status === "pass") {
       statusClass = "passed";
     } else if (outcome.save?.status === "fail") {
       statusClass = "failed";
     }
 
+    const canRollSave = Boolean(
+      outcome.sr.overcome
+      && outcome.save?.status === "pending"
+      && (!isPlayerWithPrivacy || !outcome.isNpc),
+    );
+    const saveType = outcome.save?.saveType ?? null;
+    const rollSaveLabel = canRollSave && saveType ? `Roll ${SAVE_LABELS[saveType]}` : null;
+
+    const canApplyDamage = !redactNpcMath && !isPending && outcome.finalHpDamage > 0;
+    const canApplyHalf = !redactNpcMath && !isPending && resolution.rawDamageTotal > 0 && outcome.sr.overcome;
+    const exposedDamage = redactNpcMath ? 0 : outcome.finalHpDamage;
+
+    let saveContextJson: string | null = null;
+    if (!redactNpcMath && outcome.save && (outcome.save.status === "pass" || outcome.save.status === "fail")) {
+      saveContextJson = JSON.stringify({
+        saveType: outcome.save.saveType,
+        saveEffect: outcome.save.effect,
+        result: outcome.save.status,
+      });
+    }
+
+    const conditionActions: SpellChatConditionActionView[] = redactNpcMath
+      ? []
+      : outcome.appliedConditions.map((c) => ({
+        conditionId: c.conditionId,
+        label: c.label,
+        duration: c.duration ?? null,
+      }));
+
+    if (viewer === "gm") {
+      if (!isPending && outcome.finalHpDamage > 0) {
+        gmApplyAllDamageTotal += outcome.finalHpDamage;
+        gmApplyAllTargetCount += 1;
+      }
+      if (outcome.isNpc && outcome.sr.overcome && outcome.save?.status === "pending") {
+        gmPendingNpcCount += 1;
+      }
+    }
+
     targetRows.push({
       targetId: outcome.targetId,
-      targetName: outcome.targetName,
+      targetUuid: outcome.targetUuid,
+      targetName: displayName,
+      isNpc: outcome.isNpc,
       statusClass,
-      summaryText: buildTargetSummaryText(outcome),
-      finalHpDamage: outcome.finalHpDamage,
-      canApplyDamage: outcome.finalHpDamage > 0,
+      summaryText: buildTargetSummaryText(outcome, redactNpcMath, resolution.rawDamageTotal),
+      finalHpDamage: exposedDamage,
+      rawDamageTotal: resolution.rawDamageTotal,
+      canRollSave,
+      saveType,
+      rollSaveLabel,
+      canApplyDamage,
+      canApplyHalf,
+      preMitigated: !redactNpcMath,
+      saveContextJson,
       appliedConditions: outcome.appliedConditions.map((c) => c.label),
+      conditionActions,
     });
 
-    const redactNpcMath = isPlayerWithPrivacy && outcome.isNpc;
     const lines = buildTargetDetailLines(outcome, resolution, redactNpcMath, hideSpellDc);
     if (lines.length > 0) {
       detailRows.push({
-        targetName: outcome.targetName,
+        targetName: displayName,
         lines,
       });
     }
   }
+
+  const applyAllAction = viewer === "gm" && gmApplyAllTargetCount > 0
+    ? {
+      label: `Apply All (${gmApplyAllDamageTotal})`,
+      totalDamage: gmApplyAllDamageTotal,
+      targetCount: gmApplyAllTargetCount,
+    }
+    : null;
+
+  const rollNpcSavesAction = viewer === "gm" && gmPendingNpcCount > 0
+    ? {
+      label: `Roll NPC Saves (${gmPendingNpcCount})`,
+      pendingCount: gmPendingNpcCount,
+    }
+    : null;
 
   const shadowTag = resolution.shadowAnalytics
     ? `Shadow (${Math.round(resolution.shadowAnalytics.effectiveReality * 100)}%)`
@@ -1378,6 +1908,8 @@ export function buildSpellChatCardViewModel(
       school: resolution.school,
       img: resolution.img,
       shadowTag,
+      metamagicSummary: resolution.metamagicSummary,
+      damageFormulaLabel: resolution.damageFormulaLabel,
     },
     caster: {
       id: resolution.caster.id,
@@ -1387,6 +1919,8 @@ export function buildSpellChatCardViewModel(
       save: saveAction,
       srCheck: srCheckAction,
       damage: damageAction,
+      applyAll: applyAllAction,
+      rollNpcSaves: rollNpcSavesAction,
       effect: effectAction,
       template: templateAction,
       concentration: concAction,

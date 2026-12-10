@@ -670,6 +670,7 @@ export interface EnricherTargetActor {
   setCondition?: (
     conditionId: string,
     enabled: boolean | Record<string, unknown>,
+    context?: Record<string, unknown>,
   ) => Promise<unknown> | unknown;
 }
 
@@ -812,10 +813,17 @@ export async function applyToAllTargets(
       if (effectPayload.conditions && effectPayload.conditions.length > 0 && actor.setCondition) {
         const condConfig =
           effectPayload.durationSeconds !== undefined
-            ? { duration: { seconds: effectPayload.durationSeconds } }
+            ? {
+                duration: {
+                  value: effectPayload.durationSeconds,
+                  units: "seconds",
+                  seconds: effectPayload.durationSeconds,
+                  expiry: null,
+                },
+              }
             : true;
         for (const conditionId of effectPayload.conditions) {
-          await actor.setCondition(conditionId, condConfig);
+          await actor.setCondition(conditionId, condConfig, { pf1: { escalate: true } });
           appliedConditions.push(conditionId);
         }
       }

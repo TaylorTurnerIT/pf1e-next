@@ -1,0 +1,342 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+  createPaladinAuraOfCourage,
+  evaluateSpatialAuras,
+  isTargetInsideAuraCone,
+  type SpatialAuraSource,
+  type SpatialToken,
+} from "../../module/combat-next/aura-manager";
+import {
+  createFigmentManagerState,
+  placeFigmentMarker,
+  setObserverBeliefState,
+} from "../../module/combat-next/figment-manager";
+import {
+  getVisibleHoverAurasForToken,
+  syncCanvasAuras,
+} from "../../module/ux-next/canvas/foundry-aura-bridge.mjs";
+import {
+  renderHoverTokenOverlay,
+} from "../../module/ux-next/canvas/foundry-overlay-layer.mjs";
+import {
+  applyFigmentOpacityToPlaceable,
+  computeMarkerOpacityForViewer,
+  projectFigmentOpacityByUser,
+} from "../../module/ux-next/canvas/foundry-figment-bridge.mjs";
+import { SpecificityTier, createRuleCitation } from "../../module/engine/types";
+
+function makeCanvasToken(id: string, name: string, opts: Record<string, any> = {}) {
+  const actor: Record<string, any> = {
+    id: `act-${id}`,
+    uuid: `Actor.act-${id}`,
+    name,
+    statuses: new Set(opts.statuses ?? []),
+    system: {
+      abilities: { cha: { mod: opts.chaMod ?? 3 } },
+      attributes: { hp: { value: opts.hp ?? 40, max: 40 } },
+      traits: { size: { value: opts.size ?? "med" } },
+    },
+    items: opts.items ?? [],
+    effects: opts.effects ?? [],
+    flags: structuredClone(opts.flags ?? {}),
+    update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+      this.flags["pf1-next"] ??= {};
+      if ("flags.pf1-next.auraRules" in patch) {
+        this.flags["pf1-next"].auraRules = patch["flags.pf1-next.auraRules"];
+      }
+      if ("flags.pf1-next.auraState" in patch) {
+        this.flags["pf1-next"].auraState = patch["flags.pf1-next.auraState"];
+      }
+      return this;
+    }),
+    createEmbeddedDocuments: vi.fn(async function (this: any, _type: string, docs: any[]) {
+      const created = docs.map((d, idx) => ({ id: `ae-new-${idx}`, ...d }));
+      this.effects.push(...created);
+      return created;
+    }),
+    deleteEmbeddedDocuments: vi.fn(async function (this: any, _type: string, ids: string[]) {
+      const idSet = new Set(ids);
+      this.effects = this.effects.filter((ae: any) => !idSet.has(ae.id));
+      return ids;
+    }),
+  };
+
+  return {
+    id,
+    name,
+    center: { x: (opts.gridX ?? 0) * 100 + 50, y: (opts.gridY ?? 0) * 100 + 50 },
+    document: {
+      id,
+      name,
+      x: (opts.gridX ?? 0) * 100,
+      y: (opts.gridY ?? 0) * 100,
+      width: opts.width ?? 1,
+      height: opts.height ?? 1,
+      elevation: opts.elevation ?? 0,
+      level: opts.level ?? null,
+      disposition: opts.disposition ?? 1,
+      hidden: Boolean(opts.hidden),
+      rotation: opts.rotation ?? 0,
+    },
+    actor,
+  };
+}
+
+function makeMockGraphics() {
+  return {
+    clear: vi.fn(),
+    lineStyle: vi.fn(),
+    beginFill: vi.fn(),
+    drawPolygon: vi.fn(),
+    drawCircle: vi.fn(),
+    endFill: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+  };
+}
+
+describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bridges", () => {
+  it("enforces v14 levelId isolation, neutral/secret disposition exclusion, and directional cone geometry", () => {
+    const tokens: SpatialToken[] = [
+      { id: "pal", name: "Seelah", x: 0, y: 0, levelId: "floor-1", disposition: "friendly", facingDeg: 0 },
+      { id: "ally-same", name: "Valeros", x: 1, y: 0, levelId: "floor-1", disposition: "friendly" },
+      { id: "ally-upstairs", name: "Kyra", x: 1, y: 0, levelId: "floor-2", disposition: "friendly" },
+      { id: "neutral-bystander", name: "Merchant", x: 1, y: 0, levelId: "floor-1", disposition: "neutral" },
+      { id: "secret-trap", name: "Hidden Trap", x: 1, y: 0, levelId: "floor-1", disposition: "secret" },
+      { id: "enemy-east", name: "Goblin East", x: 2, y: 0, levelId: "floor-1", disposition: "hostile" },
+      { id: "enemy-west", name: "Goblin West", x: -2, y: 0, levelId: "floor-1", disposition: "hostile" },
+    ];
+
+    const coneAura: SpatialAuraSource = {
+      id: "aura:cone-fear",
+      emitterTokenId: "pal",
+      powerType: "Su",
+      coneAngleDeg: 90,
+      rule: {
+        key: "Aura",
+        id: "aura:cone-fear",
+        label: "Conical Dread",
+        sourceTag: "feat:cone-dread",
+        specificityTier: SpecificityTier.CLASS_FEATURE,
+        slug: "cone-dread",
+        radiusFt: 15,
+        shape: "cone",
+        affects: "enemies",
+        requiresLineOfEffect: true,
+        suppressesMagic: false,
+        citation: createRuleCitation("Core Rulebook", { page: 175 }),
+        effects: [],
+      },
+    };
+
+    const res = evaluateSpatialAuras(tokens, [createPaladinAuraOfCourage("pal"), coneAura], 5);
+
+    // Same level ally gets Aura of Courage; different v14 levelId ally does NOT!
+    expect(res.byTokenId["ally-same"]!.activeAuras.some((a) => a.slug === "paladin-aura-of-courage")).toBe(true);
+    expect(res.byTokenId["ally-upstairs"]!.activeAuras).toHaveLength(0);
+
+    // Neutral bystander & SECRET trap are excluded from BOTH allies-only and enemies-only auras!
+    expect(res.byTokenId["neutral-bystander"]!.activeAuras).toHaveLength(0);
+    expect(res.byTokenId["secret-trap"]!.activeAuras).toHaveLength(0);
+
+    // Cone facing East (0 deg): hits Goblin East, misses Goblin West!
+    expect(isTargetInsideAuraCone(tokens[0]!, tokens[5]!, 90)).toBe(true);
+    expect(isTargetInsideAuraCone(tokens[0]!, tokens[6]!, 90)).toBe(false);
+    expect(res.byTokenId["enemy-east"]!.activeAuras.some((a) => a.slug === "cone-dread")).toBe(true);
+    expect(res.byTokenId["enemy-west"]!.activeAuras.some((a) => a.slug === "cone-dread")).toBe(false);
+  });
+
+  it("syncCanvasAuras is GM-authoritative, respects wall LoE & unconsciousness, cleans up on exit, and never escalates Dirge of Doom", async () => {
+    const paladin = makeCanvasToken("t-pal", "Seelah", {
+      gridX: 0,
+      gridY: 0,
+      disposition: 1,
+      items: [{ type: "feat", name: "Aura of Courage", system: {} }],
+    });
+    const bard = makeCanvasToken("t-bard", "Lem", {
+      gridX: 0,
+      gridY: 1,
+      disposition: 1,
+      items: [{ type: "buff", name: "Dirge of Doom", system: { active: true } }],
+    });
+    const ally = makeCanvasToken("t-ally", "Valeros", { gridX: 2, gridY: 0, disposition: 1 });
+    const goblin = makeCanvasToken("t-gob", "Goblin", { gridX: 1, gridY: 1, disposition: -1 });
+
+    // 1. Non-GM player MUST NOT write aura flags!
+    const playerSync = await syncCanvasAuras({
+      game: { user: { isGM: false, isActiveGM: false }, actors: [] },
+      canvas: { tokens: { placeables: [paladin, bard, ally, goblin] }, scene: { grid: { size: 100, distance: 5 } } },
+    });
+    expect(playerSync.synced).toBe(false);
+    expect(ally.actor.update).not.toHaveBeenCalled();
+
+    // 2. Active GM sync grants Paladin aura to Valeros and managed shaken (non-escalating) to Goblin!
+    const gmRuntime = {
+      game: {
+        user: { isGM: true, isActiveGM: true },
+        actors: [paladin.actor, bard.actor, ally.actor, goblin.actor],
+      },
+      canvas: {
+        tokens: { placeables: [paladin, bard, ally, goblin] },
+        scene: { grid: { size: 100, distance: 5 } },
+      },
+    };
+    const firstSync = await syncCanvasAuras(gmRuntime);
+    expect(firstSync.synced).toBe(true);
+    expect(ally.actor.flags["pf1-next"].auraState.activeAuraIds).toContain("aura:paladin-courage:t-pal");
+    expect(paladin.actor.flags["pf1-next"].auraState.grantedImmunities).toContain("fear");
+    expect(goblin.actor.effects.some((ae: any) => ae.flags?.["pf1-next"]?.auraManaged && ae.statuses.includes("shaken"))).toBe(true);
+
+    // 3. Move Valeros to 2 diagonals (15 ft -> outside 10 ft) & close wall blocking Bard -> Goblin
+    ally.document.x = 200;
+    ally.document.y = 200;
+    ally.center = { x: 250, y: 250 };
+
+    const wallBlockedSync = await syncCanvasAuras({
+      ...gmRuntime,
+      CONFIG: {
+        Canvas: {
+          polygonBackends: {
+            move: {
+              testCollision: (p1: any, p2: any) =>
+                (p1.x === bard.center.x && p2.x === goblin.center.x) || (p2.x === bard.center.x && p1.x === goblin.center.x),
+            },
+          },
+        },
+      },
+    });
+    expect(wallBlockedSync.synced).toBe(true);
+    expect(ally.actor.flags["pf1-next"].auraState.activeAuraIds).toEqual([]);
+    expect(ally.actor.flags["pf1-next"].auraRules).toEqual([]);
+    // Goblin's aura-managed shaken ActiveEffect was cleanly removed when wall blocked LoE!
+    expect(goblin.actor.effects.some((ae: any) => ae.flags?.["pf1-next"]?.auraManaged)).toBe(false);
+
+    // 4. Paladin goes unconscious (hp = -2) -> Aura of Courage pauses!
+    paladin.actor.system.attributes.hp.value = -2;
+    await syncCanvasAuras(gmRuntime);
+    expect(paladin.actor.flags["pf1-next"].auraState.activeAuraIds).toEqual([]);
+  });
+
+  it("hides aura rings and emitter names for hidden / SECRET emitters from non-GM viewers", async () => {
+    const hiddenAntipaladin = makeCanvasToken("t-sec", "Secret Antipaladin", {
+      gridX: 0,
+      gridY: 0,
+      disposition: -1,
+      hidden: true,
+      items: [{ type: "feat", name: "Aura of Cowardice", system: {} }],
+    });
+    const pc = makeCanvasToken("t-pc", "Seelah", { gridX: 1, gridY: 0, disposition: 1 });
+
+    // Hover rings: non-GM sees ZERO rings on hidden emitter; GM sees 1!
+    expect(getVisibleHoverAurasForToken(hiddenAntipaladin, { game: { user: { isGM: false } } })).toHaveLength(0);
+    expect(getVisibleHoverAurasForToken(hiddenAntipaladin, { game: { user: { isGM: true } } })).toHaveLength(1);
+
+    // Synced aura rules on PC sanitize the hidden emitter's name/sourceTag!
+    await syncCanvasAuras({
+      game: { user: { isGM: true, isActiveGM: true }, actors: [hiddenAntipaladin.actor, pc.actor] },
+      canvas: { tokens: { placeables: [hiddenAntipaladin, pc] }, scene: { grid: { size: 100, distance: 5 } } },
+    });
+    const pcRulesJson = JSON.stringify(pc.actor.flags["pf1-next"].auraRules);
+    expect(pcRulesJson).not.toContain("Cowardice");
+    expect(pcRulesJson).not.toContain("Secret Antipaladin");
+    expect(pc.actor.flags["pf1-next"].auraState.strippedImmunities).toContain("fear");
+  });
+
+  it("keeps opt-in hover overlays strictly OFF by default and clears cleanly on unhover", () => {
+    const paladin = makeCanvasToken("t-pal", "Seelah", {
+      gridX: 1,
+      gridY: 1,
+      disposition: 1,
+      items: [{ type: "feat", name: "Aura of Courage", system: {} }],
+    });
+    const gfx = makeMockGraphics();
+
+    // Default (`tacticalOverlaysEnabled: false`): emits ZERO draw calls!
+    const offRes = renderHoverTokenOverlay(gfx, paladin, true, {
+      game: { user: { isGM: false }, settings: { get: () => false } },
+      canvas: { scene: { grid: { size: 100, distance: 5 } } },
+    });
+    expect(offRes.rendered).toBe(false);
+    expect(offRes.reason).toBe("disabled-by-default");
+    expect(gfx.drawPolygon).not.toHaveBeenCalled();
+    expect(gfx.drawCircle).not.toHaveBeenCalled();
+
+    // Enabled (`tacticalOverlaysEnabled: true`) + hovered: draws reach polygon AND aura ring!
+    const onRes = renderHoverTokenOverlay(gfx, paladin, true, {
+      game: { user: { isGM: false }, settings: { get: () => true } },
+      canvas: { scene: { grid: { size: 100, distance: 5 } } },
+    });
+    expect(onRes.rendered).toBe(true);
+    expect(onRes.auraRingCount).toBe(1);
+    expect(gfx.drawPolygon).toHaveBeenCalled();
+    expect(gfx.drawCircle).toHaveBeenCalled();
+
+    // Unhover (`hovered: false`): clears graphics immediately and draws nothing!
+    gfx.drawPolygon.mockClear();
+    gfx.drawCircle.mockClear();
+    const unhoverRes = renderHoverTokenOverlay(gfx, paladin, false, {
+      game: { user: { isGM: false }, settings: { get: () => true } },
+      canvas: { scene: { grid: { size: 100, distance: 5 } } },
+    });
+    expect(unhoverRes.rendered).toBe(false);
+    expect(gfx.clear).toHaveBeenCalled();
+    expect(gfx.drawPolygon).not.toHaveBeenCalled();
+  });
+
+  it("projects privacy-safe per-user 0.3 ghost opacity for disbelieving illusion observers only", () => {
+    let state = createFigmentManagerState(1);
+    const placed = placeFigmentMarker(state, {
+      id: "ill-wall",
+      spellName: "Silent Image",
+      spellLevel: 1,
+      caster: {
+        id: "wiz-1",
+        name: "Ezren",
+        casterLevel: 5,
+        castingAbilityMod: 4,
+        feats: [],
+        classFeatures: [],
+      },
+      observers: [
+        { observerId: "obs-p1", name: "Valeros", willSaveBonus: 4, ownerUserIds: ["user-p1"] },
+        { observerId: "obs-p2", name: "Merisiel", willSaveBonus: 6, ownerUserIds: ["user-p2"] },
+      ],
+    });
+    state = setObserverBeliefState(placed.state, "ill-wall", "obs-p1", "disbelieved");
+    const marker = state.markers["ill-wall"]!;
+
+    // Privacy-safe projection contains ONLY user-p1: 0.3 (ZERO DCs, ZERO spell names, ZERO user-p2!)
+    const projection = projectFigmentOpacityByUser(marker, [
+      { id: "user-gm", isGM: true },
+      { id: "user-p1", isGM: false },
+      { id: "user-p2", isGM: false },
+    ]);
+    expect(projection).toEqual({ "user-p1": 0.3 });
+
+    const tilePlaceable = {
+      mesh: { alpha: 1.0 },
+      document: {
+        flags: {
+          "pf1-next": {
+            isFigmentMarker: true,
+            figmentMarkerId: "ill-wall",
+            figmentOpacityByUser: projection,
+          },
+        },
+      },
+    };
+
+    // Disbeliever gets 0.3 ghost opacity
+    expect(computeMarkerOpacityForViewer(tilePlaceable, { game: { user: { id: "user-p1", isGM: false } } })).toBe(0.3);
+    applyFigmentOpacityToPlaceable(tilePlaceable, { game: { user: { id: "user-p1", isGM: false } } });
+    expect(tilePlaceable.mesh.alpha).toBe(0.3);
+
+    // Believer still sees 1.0 solid opacity
+    applyFigmentOpacityToPlaceable(tilePlaceable, { game: { user: { id: "user-p2", isGM: false } } });
+    expect(tilePlaceable.mesh.alpha).toBe(1.0);
+
+    // GM always sees 1.0 solid opacity
+    applyFigmentOpacityToPlaceable(tilePlaceable, { game: { user: { id: "user-gm", isGM: true } } });
+    expect(tilePlaceable.mesh.alpha).toBe(1.0);
+  });
+});

@@ -698,28 +698,34 @@ describe("P1-4: Progressive-Disclosure Chat Card View Model, Template & GM Priva
       rng: createSequenceRng([15, 10, 5]),
     });
 
-    // Player view with GM Privacy Mode enabled: NEVER leaks NPC save bonuses (+11, +2), SR (22), or NPC spell DC (19)
+    // Player view with GM Privacy Mode enabled: NEVER leaks NPC save bonuses (+11, +2), SR (22),
+    // NPC spell DC (19), NPC Evasion/Immunity labels, or mitigated NPC HP damage
     const playerVm = buildSpellChatCardViewModel(resolution, {
       viewer: "player",
       gmPrivacyMode: true,
     });
     expect(playerVm.actions.save?.dc).toBeNull();
     expect(playerVm.actions.save?.label).toBe("Reflex Save");
-    expect(playerVm.targets[0]?.summaryText).toBe("Passed (Evasion: 0)");
-    expect(playerVm.targets[1]?.summaryText).toBe("Failed (35 fire, Blinded)");
+    expect(playerVm.targets[0]?.summaryText).toBe("Passed");
+    expect(playerVm.targets[0]?.summaryText).not.toContain("Evasion");
+    expect(playerVm.targets[1]?.summaryText).toBe("Failed (Blinded)");
+    expect(playerVm.targets[1]?.summaryText).not.toContain("35 fire");
 
     const playerDetailText = playerVm.detailRows.flatMap((r) => r.lines).join("\n");
     expect(playerDetailText).not.toContain("SR 22");
     expect(playerDetailText).not.toContain("+11");
     expect(playerDetailText).not.toContain("DC 19");
+    expect(playerDetailText).not.toContain("Evasion");
 
-    // GM view includes full itemized math inside collapsed disclosure details
+    // GM view includes full itemized math and exact Evasion/damage summary inside collapsed disclosure details
     const gmVm = buildSpellChatCardViewModel(resolution, {
       viewer: "gm",
       gmPrivacyMode: true,
     });
     expect(gmVm.actions.save?.dc).toBe(19);
     expect(gmVm.actions.save?.label).toBe("Reflex DC 19");
+    expect(gmVm.targets[0]?.summaryText).toBe("Passed (Evasion: 0)");
+    expect(gmVm.targets[1]?.summaryText).toBe("Failed (35 fire, Blinded)");
     const gmDetailText = gmVm.detailRows.flatMap((r) => r.lines).join("\n");
     expect(gmDetailText).toContain("SR 22");
     expect(gmDetailText).toContain("+11");

@@ -1,3 +1,5 @@
+import { processActorCombatTurnEnd, processActorCombatTurnStart } from "../combat-next/foundry-clock-bridge.mjs";
+
 /**
  * Duplicate Initiative context menu action handler
  *
@@ -313,10 +315,19 @@ export class CombatPF extends foundry.documents.Combat {
     const actor = previous?.actor;
     if (!actor) return;
 
+    const worldTime = context.pf1?.worldTime ?? game.time?.worldTime ?? 0;
+
+    if (game.user?.isActiveGM) {
+      try {
+        await processActorCombatTurnEnd(actor, { combat: this, worldTime, gameObj: game, ChatMessageClass: ChatMessage });
+      }
+      catch (error) {
+        console.error(error, actor);
+      }
+    }
+
     const owner = actor.activeOwner;
     if (!owner?.isSelf) return;
-
-    const { worldTime } = context.pf1;
 
     try {
       await actor.expireActiveEffects({
@@ -331,7 +342,7 @@ export class CombatPF extends foundry.documents.Combat {
   }
 
   /**
-   * Process current combatant: expire active effects & buffs.
+   * Process current combatant: expire active effects & buffs and run PF1e-Next periodic turn ticks.
    *
    * @internal
    * @param {object} changed Update data
@@ -341,11 +352,26 @@ export class CombatPF extends foundry.documents.Combat {
     const actor = this.combatant?.actor;
     if (!actor) return;
 
+    const worldTime = context.pf1?.worldTime ?? game.time?.worldTime ?? 0;
+
+    if (game.user?.isActiveGM) {
+      try {
+        await processActorCombatTurnStart(actor, {
+          combat: this,
+          worldTime,
+          gameObj: game,
+          canvasObj: canvas,
+          ChatMessageClass: ChatMessage,
+        });
+      }
+      catch (error) {
+        console.error(error, actor);
+      }
+    }
+
     // Attempt to perform expiration on owning active user
     const owner = actor.activeOwner;
     if (!owner?.isSelf) return;
-
-    const worldTime = context.pf1?.worldTime ?? game.time.worldTime;
 
     try {
       await actor.expireActiveEffects({

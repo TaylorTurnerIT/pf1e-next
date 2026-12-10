@@ -1,0 +1,26 @@
+export function collectAllWorldAndSceneActors(options?: { gameObj?: any; canvasObj?: any }): any[];
+export function evaluateNextEffectTurnExpiry(effect: any, options?: Record<string, any>): boolean | null;
+export function expireAllActorEffects(options?: Record<string, any>): Promise<{ checked: number; expired: number }>;
+export function expireCasterAnchoredEffects(casterActorUuid: string, options?: Record<string, any>): Promise<number>;
+export function expireSpellRegions(options?: Record<string, any>): Promise<number>;
+export function processActorCombatTurnStart(actor: any, options?: Record<string, any>): Promise<{
+  events: Array<Record<string, any>>;
+}>;
+export function processActorCombatTurnEnd(actor: any, options?: Record<string, any>): Promise<{
+  events: Array<Record<string, any>>;
+}>;
+export function computeBuffDurationBadge(
+  buffDoc: any,
+  worldTimeSeconds?: number,
+  currentRound?: number | null,
+): {
+  buffId: string;
+  name: string;
+  fractionRemaining: number;
+  shortLabel: string;
+  remainingSeconds: number | null;
+  remainingRounds: number | null;
+  isExpiringSoon: boolean;
+  isConcentration: boolean;
+  isPermanent: boolean;
+} | null;

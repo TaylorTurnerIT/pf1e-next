@@ -65,7 +65,7 @@ describe("Upstream Integration Seams (RE-005, RE-006, RE-014, RE-015, RE-025, Ba
 
     expect(src).toContain('from "@root/rules/index.ts"');
     expect(src).toContain("this._preparePf1eNext();");
-    expect(src).toContain("resolveDamageDefenses(instances = [])");
+    expect(src).toContain("resolveDamageDefenses(instances = [], options = {})");
     expect(src).toContain("options.defenseBreakdown = breakdown;");
     expect(src).toContain("options.amplification");
     expect(src).toContain('Hooks?.callAll?.("pf1.actor.preparePf1eNext"');

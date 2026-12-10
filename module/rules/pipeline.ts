@@ -10,6 +10,7 @@
  * Pure TypeScript — zero Foundry VTT globals.
  */
 
+import { compileActiveConditionRules } from "../combat-next/conditions-next";
 import { BonusLedger, type BonusLedgerEntry } from "../engine/bonus-ledger";
 import {
   ABILITY_KEYS,
@@ -518,12 +519,21 @@ export function createActorPreparationPipeline(
         input.rulesetVariant === "eitr_2021" ? "self:ruleset:eitr-2021" : "self:ruleset:paizo-1pp",
       );
 
+      const compiledConditions = input.conditions && input.conditions.length > 0
+        ? compileActiveConditionRules(input.conditions)
+        : null;
       if (input.conditions) {
         for (let i = 0; i < input.conditions.length; i += 1) {
           activeOptions.add(`self:condition:${input.conditions[i]!}`);
         }
       }
-      if (input.loseDexToAC) {
+      if (compiledConditions) {
+        for (const opt of compiledConditions.rollOptions) {
+          activeOptions.add(opt);
+        }
+      }
+      const effectiveLoseDexToAC = input.loseDexToAC === true || Boolean(compiledConditions?.denyDexToAC);
+      if (effectiveLoseDexToAC) {
         activeOptions.add("self:denied-dex");
       }
 
@@ -539,6 +549,7 @@ export function createActorPreparationPipeline(
 
       // Collect enabled items and build provenance envelopes
       const envelopes: RuleEnvelope[] = [];
+      const seenRuleIds = new Set<string>();
       const existingUuids = new Set<string>();
       const gearItems: PolymorphGearDescriptor[] = [];
       const mergedChoices: Record<string, string> = { ...(input.storedChoices ?? {}) };
@@ -547,6 +558,7 @@ export function createActorPreparationPipeline(
         const rule = input.rules[i]!;
         if (rule.ignored) continue;
         if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
+        if (rule.id) seenRuleIds.add(rule.id);
         envelopes.push({
           rule,
           itemId: null,
@@ -554,6 +566,21 @@ export function createActorPreparationPipeline(
           itemName: rule.label ?? null,
           isSizeSpell: false,
         });
+      }
+
+      if (compiledConditions) {
+        for (const condRule of compiledConditions.rules) {
+          if (condRule.ignored) continue;
+          if (condRule.id && seenRuleIds.has(condRule.id)) continue;
+          if (condRule.id) seenRuleIds.add(condRule.id);
+          envelopes.push({
+            rule: condRule,
+            itemId: null,
+            itemTag: condRule.sourceTag ?? null,
+            itemName: condRule.label ?? null,
+            isSizeSpell: false,
+          });
+        }
       }
 
       if (input.items) {
@@ -756,7 +783,7 @@ export function createActorPreparationPipeline(
         classes: Object.freeze(classes),
         armorMaxDex: input.armorMaxDex ?? null,
         equippedArmors: Object.freeze([...(input.equippedArmors ?? [])]),
-        loseDexToAC: input.loseDexToAC === true,
+        loseDexToAC: effectiveLoseDexToAC,
         gearItems: Object.freeze(gearItems),
         baseValues: stage1Values,
         knownSkills: Object.freeze([...(input.knownSkills ?? [])]),

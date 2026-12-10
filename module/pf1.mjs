@@ -55,6 +55,11 @@ import * as pf1eNextRules from "./rules/index.ts";
 import * as pf1eNextCombat from "./combat-next/index.ts";
 import * as pf1eNextUx from "./ux-next/index.ts";
 import * as pf1eNextCompat from "./compat/index.ts";
+import * as pf1eNextAuraBridge from "./ux-next/canvas/foundry-aura-bridge.mjs";
+import * as pf1eNextOverlayLayer from "./ux-next/canvas/foundry-overlay-layer.mjs";
+import * as pf1eNextFigmentBridge from "./ux-next/canvas/foundry-figment-bridge.mjs";
+import * as pf1eNextClockBridge from "./combat-next/foundry-clock-bridge.mjs";
+import * as pf1eNextSpellBridge from "./applications/actor/alt-spell-bridge.mjs";
 
 const pf1eNext = Object.freeze({
   systemId: PF1CONST.SYSTEM_ID,
@@ -64,6 +69,13 @@ const pf1eNext = Object.freeze({
   combat: pf1eNextCombat,
   ux: pf1eNextUx,
   compat: pf1eNextCompat,
+  bridges: Object.freeze({
+    aura: pf1eNextAuraBridge,
+    overlay: pf1eNextOverlayLayer,
+    figment: pf1eNextFigmentBridge,
+    clock: pf1eNextClockBridge,
+    spell: pf1eNextSpellBridge,
+  }),
 });
 
 // ESM exports, to be kept in sync with globalThis.pf1
@@ -293,6 +305,10 @@ Hooks.once("init", function pf1Init() {
 
   // Register PF1e-Next runtime bindings (optional Compact NPC Sheet, enrichers, chat delegates)
   pf1eNextUx.registerPF1NextRuntime({ systemId: PF1CONST.SYSTEM_ID });
+  // Register PF1e-Next live spatial canvas bridges (GM-authoritative auras, opt-in hover overlays, figment opacity)
+  pf1eNextAuraBridge.registerCanvasAuraBridge();
+  pf1eNextOverlayLayer.registerCanvasOverlayLayer();
+  pf1eNextFigmentBridge.registerCanvasFigmentBridge();
 
   for (const app of Object.values(applications.item)) {
     if (!app.SHEET_CONFIG) continue;

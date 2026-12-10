@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { buildPipelineBundleFromActor } from "../../module/applications/actor/alt-tactical-bridge.mjs";
+import { createFigmentManagerState, placeFigmentMarker } from "../../module/combat-next/figment-manager";
 
 interface FakeElement {
   dataset: Record<string, string>;
@@ -151,6 +152,7 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
   let AltInspectorAppPF: any;
   let AltBuilderAppPF: any;
   let AltMetamagicAppPF: any;
+  let AltDisbeliefTrackerAppPF: any;
   let AltAttackDialogPF: any;
   let AltSettingsEditorPF: any;
   let AltNoteEditorPF: any;
@@ -223,6 +225,7 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     AltInspectorAppPF = nextApps.AltInspectorAppPF;
     AltBuilderAppPF = nextApps.AltBuilderAppPF;
     AltMetamagicAppPF = nextApps.AltMetamagicAppPF;
+    AltDisbeliefTrackerAppPF = nextApps.AltDisbeliefTrackerAppPF;
 
     const atkMod = await importMjs("../../module/applications/actor/alt-attack-dialog.mjs");
     AltAttackDialogPF = atkMod.AltAttackDialogPF;
@@ -2817,5 +2820,77 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
     expect(ctx.legal).toBe(true);
     expect(ctx.effectiveSlotLevel).toBe(6);
     expect(ctx.effectiveDcSpellLevel).toBe(3);
+  });
+
+  it("AltDisbeliefTrackerAppPF enforces GM-only rendering, returns extensible context, and updates privacy-safe figmentOpacityByUser", async () => {
+    const placed = placeFigmentMarker(createFigmentManagerState(1), {
+      id: "ill-bridge",
+      spellName: "Silent Image",
+      spellLevel: 1,
+      caster: {
+        id: "wiz-1",
+        name: "Ezren",
+        casterLevel: 5,
+        castingAbilityMod: 4,
+        feats: [],
+        classFeatures: [],
+      },
+      observers: [
+        { observerId: "obs-1", name: "Valeros", willSaveBonus: 5, ownerUserIds: ["u-p1"] },
+        { observerId: "obs-2", name: "Merisiel", willSaveBonus: 4, ownerUserIds: ["u-p2"] },
+      ],
+    });
+
+    const origGame = (globalThis as Record<string, any>).game;
+    try {
+      // 1. Non-GM player is strictly blocked from rendering and sees ZERO illusion metadata
+      (globalThis as Record<string, any>).game = { user: { id: "u-p1", isGM: false }, users: [] };
+      const playerApp = new AltDisbeliefTrackerAppPF("ill-bridge", placed.state);
+      const playerCtx = await playerApp._prepareContext();
+      expect(Object.isExtensible(playerCtx)).toBe(true);
+      expect(playerCtx.authorized).toBe(false);
+      expect(playerCtx.visible).toBe(false);
+      expect(playerCtx.marker).toBeNull();
+      await playerApp.render();
+      expect(playerApp.rendered).toBe(false);
+
+      // 2. GM renders extensible context, toggles Valeros to disbelieved, and syncs ONLY { "u-p1": 0.3 }
+      const docUpdate = vi.fn(async () => undefined);
+      const persistState = vi.fn(async () => undefined);
+      (globalThis as Record<string, any>).game = {
+        user: { id: "u-gm", isGM: true },
+        users: [
+          { id: "u-gm", isGM: true },
+          { id: "u-p1", isGM: false },
+          { id: "u-p2", isGM: false },
+        ],
+      };
+      const gmApp = new AltDisbeliefTrackerAppPF("ill-bridge", placed.state, {
+        placeableDoc: { update: docUpdate },
+        persistState,
+        rng: () => 0.9,
+      });
+      await gmApp.render();
+      expect(gmApp.rendered).toBe(true);
+      const gmCtx = await gmApp._prepareContext();
+      expect(Object.isExtensible(gmCtx)).toBe(true);
+      gmCtx.partId = "tracker";
+      expect(gmCtx.authorized).toBe(true);
+      expect(gmCtx.marker?.dc).toBe(15);
+
+      await AltDisbeliefTrackerAppPF.DEFAULT_OPTIONS.actions.setBeliefState.call(
+        gmApp,
+        {},
+        makeFakeElement({ dataset: { observerId: "obs-1", beliefState: "disbelieved" } }),
+      );
+      expect(persistState).toHaveBeenCalledTimes(1);
+      expect(docUpdate).toHaveBeenCalledWith({
+        "flags.pf1-next.isFigmentMarker": true,
+        "flags.pf1-next.figmentMarkerId": "ill-bridge",
+        "flags.pf1-next.figmentOpacityByUser": { "u-p1": 0.3 },
+      });
+    } finally {
+      (globalThis as Record<string, any>).game = origGame;
+    }
   });
 });
