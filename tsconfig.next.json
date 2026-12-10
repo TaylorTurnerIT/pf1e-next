@@ -23,7 +23,9 @@
     "module/ux-next/**/*.ts",
     "module/compat/**/*.ts",
     "tests/**/*.ts",
-    "vitest.config.ts"
+    "vitest.aliases.ts",
+    "vitest.config.ts",
+    "vitest.invariants.config.ts"
   ],
   "exclude": [
     "node_modules",
