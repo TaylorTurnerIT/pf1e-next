@@ -875,11 +875,15 @@ export class CombatPF extends foundry.documents.Combat {
     const plan = computeActFromDelayPlan(this._toTrackerSnapshot(), c.id, placement);
     if (!plan) return null;
     const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
+    const forcedDeletion = foundry?.data?.operators?.ForcedDeletion;
+    const clearTurnParkPatch = typeof forcedDeletion?.create === "function"
+      ? { "flags.pf1-next.turnPark": forcedDeletion.create() }
+      : { "flags.pf1-next.-=turnPark": null };
     const moverPatch = {
       _id: c.id,
       initiative: plan.newInitiative,
       "flags.pf1-next.hasActed": true,
-      "flags.pf1-next.-=turnPark": null,
+      ...clearTurnParkPatch,
     };
     if (tiedUpdates.length > 0 && typeof this.updateEmbeddedDocuments === "function") {
       await this.updateEmbeddedDocuments("Combatant", [
@@ -891,7 +895,7 @@ export class CombatPF extends foundry.documents.Combat {
       await c.update({
         initiative: plan.newInitiative,
         "flags.pf1-next.hasActed": true,
-        "flags.pf1-next.-=turnPark": null,
+        ...clearTurnParkPatch,
       });
       for (const u of tiedUpdates) {
         const neighbor = this.combatants.get(u.combatantId);
@@ -915,6 +919,10 @@ export class CombatPF extends foundry.documents.Combat {
 
     const activeId = this.combatant?.id ?? null;
     const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
+    const forcedDeletion = foundry?.data?.operators?.ForcedDeletion;
+    const clearTurnParkPatch = typeof forcedDeletion?.create === "function"
+      ? { "flags.pf1-next.turnPark": forcedDeletion.create() }
+      : { "flags.pf1-next.-=turnPark": null };
     const initOverrides = new Map([[c.id, plan.newInitiative]]);
     for (const u of tiedUpdates) initOverrides.set(u.combatantId, u.newInitiative);
 
@@ -943,7 +951,7 @@ export class CombatPF extends foundry.documents.Combat {
             _id: c.id,
             initiative: plan.newInitiative,
             "flags.pf1-next.hasActed": true,
-            "flags.pf1-next.-=turnPark": null,
+            ...clearTurnParkPatch,
           },
           ...tiedUpdates.map((u) => ({ _id: u.combatantId, initiative: u.newInitiative })),
         ],
@@ -955,7 +963,7 @@ export class CombatPF extends foundry.documents.Combat {
         {
           initiative: plan.newInitiative,
           "flags.pf1-next.hasActed": true,
-          "flags.pf1-next.-=turnPark": null,
+          ...clearTurnParkPatch,
         },
         readyUpdateOpts,
       );

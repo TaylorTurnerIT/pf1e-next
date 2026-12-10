@@ -218,7 +218,8 @@ export class BuffModel extends ActionItemModel {
         }
         else {
           for (const rk of removedKeys) {
-            patch[`flags.pf1-next.${flagKey}.-=${encodeKey(rk)}`] = null;
+            const safeRk = rk.includes(".") ? encodeKey(rk) : rk;
+            patch[`flags.pf1-next.${flagKey}.-=${safeRk}`] = null;
           }
         }
       }

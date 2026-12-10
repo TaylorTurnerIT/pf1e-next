@@ -509,21 +509,64 @@ export async function runShardC(port = 30103) {
           if (c.getFlag("pf1-next", "turnPark")) await c.unsetFlag("pf1-next", "turnPark");
         }
 
-        // 3c. Real dotted-UUID appliedOps Apply -> Undo -> Apply round-trip via live Foundry v14 ForcedReplacement (zero throw!)
-        const testOpId = `e2e-r3|apply-damage|0|${uxActorA.uuid}|-`;
-        const encOpKey = testOpId.replaceAll("~", "~t").replaceAll(".", "~d");
-        await uxActorA.update({ "flags.pf1-next.appliedOps": { ids: { [encOpKey]: 12345 }, prunedBefore: 0 } });
-        const storedAfterApply = uxActorA.getFlag("pf1-next", "appliedOps")?.ids?.[encOpKey];
-        await uxActorA.update({
-          "flags.pf1-next.appliedOps.ids": foundry.data.operators.ForcedReplacement.create({}),
+        // 3c. Real live Foundry DOM Apply -> Undo -> Apply round-trip on dotted Actor.<id> UUID (v14 ForcedReplacement!)
+        const hpBeforeLiveApply = uxActorB.system.attributes.hp.value;
+        const liveCardMsg = await ChatMessage.create({
+          content: `<div class="pf1-next-card"><button type="button" data-action="applyDamageNext" data-attack-index="0" data-target-uuid="${uxActorB.uuid}" data-value="5" data-ratio="1">Apply</button><span data-undo-slot="0"></span></div>`,
+          flags: {
+            "pf1-next": {
+              type: "damage-card",
+            },
+          },
         });
-        const storedAfterUndo = uxActorA.getFlag("pf1-next", "appliedOps")?.ids?.[encOpKey];
-        ok("phase2.dotted_uuid_applied_ops_v14_roundtrip", storedAfterApply === 12345 && storedAfterUndo === undefined);
+        await new Promise((r) => setTimeout(r, 200));
+        const liveCardDom = document.querySelector(`li.chat-message[data-message-id="${liveCardMsg.id}"]`);
+        const liveApplyBtn = liveCardDom?.querySelector?.('[data-action="applyDamageNext"]');
+        ok("phase2.live_card_apply_btn_rendered", Boolean(liveApplyBtn));
+        if (liveApplyBtn) {
+          liveApplyBtn.click();
+          await new Promise((r) => setTimeout(r, 250));
+          const hpAfterApply1 = uxActorB.system.attributes.hp.value;
+          const opsAfterApply1 = Object.keys(uxActorB.getFlag("pf1-next", "appliedOps")?.ids ?? {});
+          const btnsAfterApply1 = Object.keys(liveCardMsg.getFlag("pf1-next", "appliedButtons") ?? {});
+          const liveUndoBtn = liveCardDom?.querySelector?.(".pf1-next-card__undo-btn");
+          ok(
+            "phase2.dotted_uuid_live_apply_commits_receipt_and_btn",
+            hpAfterApply1 === hpBeforeLiveApply - 5
+            && opsAfterApply1.some((k) => k.includes(liveCardMsg.id))
+            && btnsAfterApply1.length > 0
+            && Boolean(liveUndoBtn),
+          );
+          if (liveUndoBtn) {
+            liveUndoBtn.click();
+            await new Promise((r) => setTimeout(r, 250));
+            const hpAfterUndo = uxActorB.system.attributes.hp.value;
+            const opsAfterUndo = Object.keys(uxActorB.getFlag("pf1-next", "appliedOps")?.ids ?? {});
+            const btnsAfterUndo = Object.keys(liveCardMsg.getFlag("pf1-next", "appliedButtons") ?? {});
+            ok(
+              "phase2.dotted_uuid_live_undo_clears_receipt_and_btn",
+              hpAfterUndo === hpBeforeLiveApply
+              && !opsAfterUndo.some((k) => k.includes(liveCardMsg.id))
+              && btnsAfterUndo.length === 0,
+            );
+            // Re-click Apply after Undo -> MUST re-apply cleanly without duplicate block!
+            liveApplyBtn.click();
+            await new Promise((r) => setTimeout(r, 250));
+            ok(
+              "phase2.dotted_uuid_live_reapply_after_undo",
+              uxActorB.system.attributes.hp.value === hpBeforeLiveApply - 5,
+            );
+          }
+        }
+        await liveCardMsg.delete();
 
         // 4. Turn-Start Strip XSS safety + no duplicate Fast Healing (auto-resolved by clock) + live Bleed click + deleteCombat cleanup
         await uxCombat.update({ round: (uxCombat.round ?? 1) + 1, turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
-        await new Promise((r) => setTimeout(r, 200));
-        const stripDom = document.querySelector(".pf1-next-turn-strip");
+        let stripDom = null;
+        for (let i = 0; i < 15 && !stripDom; i += 1) {
+          await new Promise((r) => setTimeout(r, 80));
+          stripDom = document.querySelector(".pf1-next-turn-strip");
+        }
         ok("phase2.turn_strip_no_xss_execution", !globalThis.__pf1Xss && Boolean(stripDom) && !stripDom.innerHTML.includes("<svg"));
         const dupFhBtn = stripDom?.querySelector?.('[data-prompt-kind="fast-healing"]');
         ok("phase2.turn_strip_no_duplicate_fast_healing", !dupFhBtn);

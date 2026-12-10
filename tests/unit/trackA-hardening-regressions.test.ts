@@ -52,6 +52,7 @@ import {
 import { extractActorDefenses } from "../../module/combat-next/target-defense-adapter";
 import { evaluateResistanceDR, resolveIncomingDamage } from "../../module/rules/elements/resistance-dr";
 import { processActorCombatTurnStart } from "../../module/combat-next/foundry-clock-bridge.mjs";
+import { getActorLockKey, withActorLock } from "../../module/ux-next/actor-lock";
 import { getLocalGmSessionId, registerPF1NextRuntime } from "../../module/ux-next/foundry-bindings";
 import {
   createCompiledRuleIndex,
@@ -1649,5 +1650,367 @@ describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, 
     const mixinSrc = fs.readFileSync(path.resolve(process.cwd(), "module/applications/actor/alt-sheet-mixin.mjs"), "utf8");
     expect(mixinSrc).toContain("targetSpell.system.getProfile()");
     expect(mixinSrc).toContain("resolvedBookKey");
+  });
+
+  it("Stabilize roll dialog runs outside withActorLock and discards stale roll if resolved while open (Opus R3 P2)", async () => {
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    let clickFn: ((ev: unknown) => void) | null = null;
+    let mounted = false;
+    let stripRemoved = false;
+    const stabBtn = {
+      dataset: { promptId: "stabilize", promptKind: "stabilize", resolvedKey: "stabilize" },
+      disabled: false,
+      removed: false,
+      remove: function () { this.removed = true; },
+    };
+    const stripEl = {
+      addEventListener: (ev: string, fn: (e: unknown) => void) => {
+        if (ev === "click") clickFn = fn;
+      },
+      querySelectorAll: () => (stabBtn.removed ? [] : [stabBtn]),
+      remove: () => { stripRemoved = true; },
+    };
+    (globalThis as Record<string, unknown>).document = {
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+      body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+    };
+
+    try {
+      let resolveRollDialog: ((val: unknown) => void) | null = null;
+      const rollAbilitySpy = vi.fn(() => new Promise((res) => { resolveRollDialog = res; }));
+      const toggleStatusSpy = vi.fn(async () => true);
+      const flagsObj: Record<string, unknown> = {};
+      const updateSpy = vi.fn(async (patch: Record<string, unknown>) => {
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          flagsObj.turnStartResolved = patch["flags.pf1-next.turnStartResolved"];
+        }
+      });
+      const dyingPc = {
+        id: "pc-stab-lock",
+        uuid: "Actor.pc-stab-lock",
+        name: "Dying Cleric",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(["dying"]),
+        system: {
+          attributes: { hp: { value: -3, max: 20 } },
+          abilities: { con: { total: 12, mod: 1 } },
+          traits: {},
+          rollAbility: rollAbilitySpy,
+        },
+        flags: { "pf1-next": flagsObj },
+        toggleStatusEffect: toggleStatusSpy,
+        update: updateSpy,
+      };
+
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: { user: { id: "u-1", isGM: false }, settings: { settings: new Map(), get: () => false } } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) {
+        fn({ id: "c-lock", started: true, round: 2, turn: 0, combatant: { id: "cb-lock", actor: dyingPc } }, { round: 2, turn: 0 });
+      }
+      expect(clickFn).toBeTypeOf("function");
+
+      // Trigger Stabilize — roll dialog stays OPEN!
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 10));
+      expect(rollAbilitySpy).toHaveBeenCalledTimes(1);
+
+      // Concurrent actor write MUST acquire withActorLock IMMEDIATELY while Stabilize dialog is open!
+      let lockAcquiredWhileDialogOpen = false;
+      await withActorLock(getActorLockKey(dyingPc), async () => {
+        lockAcquiredWhileDialogOpen = true;
+      });
+      expect(lockAcquiredWhileDialogOpen).toBe(true);
+
+      // Now simulate another client resolving stabilize while the dialog was still open
+      flagsObj.turnStartResolved = {
+        combatId: "c-lock",
+        round: 2,
+        turnToken: "c-lock:2:cb-lock",
+        kinds: { stabilize: "c-lock:2:cb-lock" },
+      };
+      resolveRollDialog!({ roll: { total: 14 } });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(toggleStatusSpy).not.toHaveBeenCalled();
+      expect(updateSpy).not.toHaveBeenCalled();
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
+  });
+
+  it("fails closed on both Apply All and Single-Row Apply when stale ammoCommitPending clear write rejects (Sol R3 P2-1)", async () => {
+    clearGmSnapshotCache();
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    const confirmMock = vi.fn().mockResolvedValue(true);
+    const applyDamageSpy = vi.fn(async () => true);
+    const warnSpy = vi.fn();
+    const targetActor = {
+      id: "t-ammo-fail",
+      uuid: "Actor.t-ammo-fail",
+      name: "Orc",
+      isOwner: true,
+      system: { attributes: { hp: { value: 25, temp: 0, nonlethal: 0 } } },
+      applyDamage: applyDamageSpy,
+    };
+    const msgFlags: Record<string, unknown> = {
+      type: "strike-attack",
+      authoringGmSessionId: getLocalGmSessionId(),
+      ammoCommitPending: true,
+      ammoCommitPendingAt: Date.now() - 40_000,
+      rawDamageInstancesByAttack: { "0": [{ amount: 9, damageType: "piercing" }] },
+    };
+    const msgUpdateFail = vi.fn(async () => { throw new Error("DB write denied"); });
+    const msgObj = { id: "msg-ammo-fail", timestamp: 8100, flags: { "pf1-next": msgFlags }, update: msgUpdateFail };
+
+    const allBtn: Record<string, unknown> = {
+      dataset: { action: "applyAllHitsNext", attackIndices: "0", targetId: "tok-af", ratio: "1" },
+      disabled: false,
+      textContent: "Apply All",
+      classList: { add: vi.fn(), remove: vi.fn() },
+      querySelector: () => null,
+      closest: function (s: string) { return s.includes("data-action") ? this : null; },
+    };
+    const rowBtn: Record<string, unknown> = {
+      dataset: { action: "applyDamageNext", attackIndex: "0", targetId: "tok-af", value: "9", ratio: "1" },
+      disabled: false,
+      textContent: "Apply",
+      classList: { add: vi.fn(), remove: vi.fn() },
+      querySelector: () => null,
+      closest: function (s: string) { return s.includes("data-action") ? this : null; },
+    };
+
+    let clickCb: ((ev: unknown) => void) | null = null;
+    const root = {
+      dataset: {},
+      addEventListener: (_e: string, fn: (ev: unknown) => void) => { clickCb = fn; },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+    cacheGmAttackSnapshot("msg-ammo-fail", {} as never, []);
+    registerPF1NextRuntime({
+      systemId: "pf1-next",
+      Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+      foundry: { applications: { api: { DialogV2: { confirm: confirmMock } } } } as never,
+      game: { user: { id: "gm-1", isGM: true, isActiveGM: true }, users: { activeGM: { id: "gm-1", isSelf: true } } } as never,
+      canvas: { tokens: { get: () => ({ id: "tok-af", actor: targetActor, document: { id: "tok-af", hidden: false } }), controlled: [] } } as never,
+      ui: { notifications: { warn: warnSpy, info: vi.fn() } },
+    });
+    for (const fn of hooks.get("renderChatMessageHTML") ?? []) fn(msgObj, root);
+
+    // Apply All rejects -> fails closed, does NOT apply damage or clear local flag
+    clickCb!({ target: allBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(msgUpdateFail).toHaveBeenCalledTimes(1);
+    expect(applyDamageSpy).not.toHaveBeenCalled();
+    expect(msgFlags.ammoCommitPending).toBe(true);
+
+    // Single-Row Apply rejects -> fails closed, does NOT apply damage or clear local flag
+    clickCb!({ target: rowBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(msgUpdateFail).toHaveBeenCalledTimes(2);
+    expect(applyDamageSpy).not.toHaveBeenCalled();
+    expect(msgFlags.ammoCommitPending).toBe(true);
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("Could not clear pending ammunition flag"));
+  });
+
+  it("mounted Undo ignores orphaned drPoolRemaining/erPoolRemaining flags after buff removal and never resurrects them (Sol R3 P2-2)", async () => {
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    let undoClickFn: ((ev: { preventDefault?: () => void }) => void) | null = null;
+    const undoSlot = { innerHTML: "", appendChild: vi.fn() };
+    (globalThis as Record<string, unknown>).document = {
+      createElement: () => ({
+        type: "button",
+        className: "",
+        textContent: "",
+        disabled: false,
+        addEventListener: (_e: string, fn: (ev: { preventDefault?: () => void }) => void) => { undoClickFn = fn; },
+        remove: vi.fn(),
+      }),
+    };
+
+    try {
+      const updatePatches: Array<Record<string, unknown>> = [];
+      const activeDrDef = {
+        dr: [{ id: "Item.buf1.r0", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 50 }],
+        energyResistance: [],
+        energyResistancePools: [],
+      };
+      const actor: Record<string, unknown> = {
+        id: "a-stale-pool",
+        uuid: "Actor.a-stale-pool",
+        name: "Stoneskin Target",
+        isOwner: true,
+        system: { attributes: { hp: { value: 40, temp: 0, nonlethal: 0 } } },
+        pf1eNext: { stage4: { derived: { defenses: activeDrDef } } },
+        flags: { "pf1-next": { drPoolRemaining: { [encodeFoundryFlagKey("Item.buf1.r0")]: 50 } } },
+        applyDamage: vi.fn(async function (this: Record<string, unknown>, amt: number, opts?: Record<string, unknown>) {
+          const hp = (this.system as { attributes: { hp: { value: number } } }).attributes.hp;
+          hp.value -= amt;
+          const upds = (opts?.defenseBreakdown as { drPoolUpdates?: Array<{ id: string; remainingAfter: number }> } | undefined)?.drPoolUpdates;
+          if (upds?.[0]) {
+            ((this.flags as Record<string, Record<string, Record<string, number>>>)["pf1-next"]!.drPoolRemaining!)[encodeFoundryFlagKey(upds[0].id)] = upds[0].remainingAfter;
+          }
+          return true;
+        }),
+        update: vi.fn(async (patch: Record<string, unknown>) => {
+          updatePatches.push(patch);
+        }),
+      };
+
+      const msgObj = {
+        id: "msg-stale-undo",
+        timestamp: 9200,
+        flags: {
+          "pf1-next": {
+            type: "strike-attack",
+            authoringGmSessionId: getLocalGmSessionId(),
+            rawDamageInstancesByAttack: { "0": [{ amount: 15, damageType: "slashing" }] },
+          },
+        },
+        setFlag: vi.fn(async () => undefined),
+        update: vi.fn(async () => undefined),
+      };
+      const rowBtn: Record<string, unknown> = {
+        dataset: { action: "applyDamageNext", attackIndex: "0", targetId: "tok-sp", value: "15", ratio: "1" },
+        disabled: false,
+        textContent: "Apply",
+        classList: { add: vi.fn(), remove: vi.fn() },
+        querySelector: () => null,
+        closest: function (s: string) { return s.includes("data-action") ? this : null; },
+      };
+      let clickCb: ((ev: unknown) => void) | null = null;
+      const root = {
+        dataset: {},
+        addEventListener: (_e: string, fn: (ev: unknown) => void) => { clickCb = fn; },
+        querySelector: (sel: string) => (sel === '[data-undo-slot="0"]' ? undoSlot : null),
+        querySelectorAll: () => [],
+      };
+      const confirmDrift = vi.fn().mockResolvedValue(true);
+
+      cacheGmAttackSnapshot("msg-stale-undo", {} as never, []);
+      registerPF1NextRuntime({
+        systemId: "pf1-next",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        foundry: { applications: { api: { DialogV2: { confirm: confirmDrift } } } } as never,
+        game: { user: { id: "gm-1", isGM: true, isActiveGM: true }, users: { activeGM: { id: "gm-1", isSelf: true } } } as never,
+        canvas: { tokens: { get: () => ({ id: "tok-sp", actor, document: { id: "tok-sp", hidden: false } }), controlled: [] } } as never,
+        ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+      });
+      for (const fn of hooks.get("renderChatMessageHTML") ?? []) fn(msgObj, root);
+
+      // 1. Apply 15 slashing vs Stoneskin DR 10 (pool 50 -> 40, HP 40 -> 35)
+      clickCb!({ target: rowBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+      await new Promise((r) => setTimeout(r, 25));
+      expect(undoClickFn).toBeTypeOf("function");
+
+      // 2. Buff expires (removed from derived defenses), leaving behind an ORPHANED drPoolRemaining flag!
+      activeDrDef.dr = [];
+
+      // 3. Click Undo -> MUST detect drift (confirmDrift called) AND omit any drPoolRemaining key from patch!
+      undoClickFn!({ preventDefault: vi.fn() });
+      await new Promise((r) => setTimeout(r, 25));
+      expect(confirmDrift).toHaveBeenCalledTimes(1);
+      expect(updatePatches.length).toBe(1);
+      expect(updatePatches[0]!["system.attributes.hp.value"]).toBe(40);
+      expect(Object.keys(updatePatches[0]!).some((k) => k.includes("drPoolRemaining"))).toBe(false);
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
+  });
+
+  it("combat clock aborts HP mutation if turn-start claim write fails and rolls back claim if applyDamage throws (Sol R3 P2-3)", async () => {
+    // Case A: Claim write fails -> applyDamage MUST NOT be called, zero heal events!
+    const applyDamageA = vi.fn(async () => true);
+    const actorClaimFail = {
+      id: "clk-fail-1",
+      uuid: "Actor.clk-fail-1",
+      name: "Troll A",
+      statuses: new Set<string>(),
+      system: {
+        attributes: { hp: { value: 10, max: 30 } },
+        abilities: { con: { total: 16 } },
+        traits: { fastHealing: "5" },
+      },
+      flags: { "pf1-next": {} },
+      update: vi.fn(async () => { throw new Error("Claim write failed"); }),
+      applyDamage: applyDamageA,
+    };
+    const resA = await processActorCombatTurnStart(actorClaimFail, {
+      combat: { id: "c-clk", round: 1, combatant: { id: "cb-a" } },
+      round: 1,
+      gameObj: { user: { isActiveGM: true }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    });
+    expect(applyDamageA).not.toHaveBeenCalled();
+    expect(resA.events.filter((e) => e.kind === "fast-healing-tick")).toHaveLength(0);
+
+    // Case B: Claim succeeds, then applyDamage throws -> claim MUST be rolled back cleanly!
+    const flagsB: Record<string, unknown> = {};
+    const updatePatchesB: Array<Record<string, unknown>> = [];
+    const actorDamageFail = {
+      id: "clk-fail-2",
+      uuid: "Actor.clk-fail-2",
+      name: "Troll B",
+      statuses: new Set<string>(),
+      system: {
+        attributes: { hp: { value: 10, max: 30 } },
+        abilities: { con: { total: 16 } },
+        traits: { fastHealing: "5" },
+      },
+      flags: { "pf1-next": flagsB },
+      update: vi.fn(async (patch: Record<string, unknown>) => {
+        updatePatchesB.push(patch);
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          flagsB.turnStartResolved = patch["flags.pf1-next.turnStartResolved"];
+        }
+      }),
+      applyDamage: vi.fn(async () => { throw new Error("HP mutation failed"); }),
+    };
+    const resB = await processActorCombatTurnStart(actorDamageFail, {
+      combat: { id: "c-clk", round: 1, combatant: { id: "cb-b" } },
+      round: 1,
+      gameObj: { user: { isActiveGM: true }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    });
+    expect(resB.events.filter((e) => e.kind === "fast-healing-tick")).toHaveLength(0);
+    expect(updatePatchesB.length).toBe(2); // claim + rollback
+    const finalKinds = ((flagsB.turnStartResolved as { kinds?: Record<string, unknown> } | undefined)?.kinds) ?? {};
+    expect("fast-healing" in finalKinds).toBe(false);
+  });
+
+  it("keeps Delay/Ready tied-neighbor scores strictly monotonic and distinct even in narrow <6-decimal gaps (Sol R3 P2-4)", () => {
+    const narrowSnap: CombatTrackerSnapshot = {
+      started: true,
+      round: 2,
+      turn: 1,
+      combatants: [
+        { id: "d", name: "Delayer", initiative: 25, turnPark: buildDelayParkFlag({ id: "d", name: "Delayer", initiative: 25 }, 1) },
+        { id: "a", name: "Active", initiative: 20 },
+        { id: "t1", name: "Tied1", initiative: 20 },
+        { id: "t2", name: "Tied2", initiative: 20 },
+        { id: "t3", name: "Tied3", initiative: 20 },
+        { id: "t4", name: "Tied4", initiative: 20 },
+        { id: "low", name: "TightLower", initiative: 19.999998 },
+      ],
+    };
+    const plan = computeActFromDelayPlan(narrowSnap, "d", "after");
+    expect(plan).not.toBeNull();
+    expect(plan!.tiedNeighborUpdates?.length).toBe(4);
+    const seq = [
+      20,
+      plan!.newInitiative,
+      ...plan!.tiedNeighborUpdates!.map((u) => u.newInitiative),
+      19.999998,
+    ];
+    for (let i = 0; i < seq.length - 1; i += 1) {
+      expect(seq[i]!).toBeGreaterThan(seq[i + 1]!);
+    }
+    expect(new Set(seq).size).toBe(seq.length);
   });
 });

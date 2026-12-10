@@ -357,19 +357,25 @@ async function checkAndConfirmAmmoCommitGate(
   if (msgObj && typeof msgObj.update === "function") {
     try {
       await msgObj.update({ "flags.pf1-next.ammoCommitPending": false });
-    } catch {
-      if (msgFlags) msgFlags.ammoCommitPending = false;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      runtime.ui?.notifications?.warn?.(`Could not clear pending ammunition flag: ${msg}`);
+      return { allowed: false, clearedPending: false };
     }
+    if (msgFlags) msgFlags.ammoCommitPending = false;
   } else if (msgObj && typeof msgObj.setFlag === "function") {
     try {
       await msgObj.setFlag("pf1-next", "ammoCommitPending", false);
-    } catch {
-      if (msgFlags) msgFlags.ammoCommitPending = false;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      runtime.ui?.notifications?.warn?.(`Could not clear pending ammunition flag: ${msg}`);
+      return { allowed: false, clearedPending: false };
     }
-  } else if (msgFlags) {
-    msgFlags.ammoCommitPending = false;
+    if (msgFlags) msgFlags.ammoCommitPending = false;
+  } else {
+    runtime.ui?.notifications?.warn?.("Cannot override pending ammunition: message document cannot be updated.");
+    return { allowed: false, clearedPending: false };
   }
-  if (msgFlags) msgFlags.ammoCommitPending = false;
   return { allowed: true, clearedPending: true };
 }
 
@@ -378,34 +384,44 @@ function readActorHealthSnapshot(actor: SnapshotCapableActor): ActorHealthSnapsh
   const hp = attrs.hp ?? {};
   const defensePools: Record<string, number> = {};
   const erDefensePools: Record<string, number> = {};
-  // Capture baseline finite DR and Energy Resistance pool balances even BEFORE the first hit writes flags!
+  // Use active actor defenses (`extractActorDefenses`) as the authoritative source of pool existence so
+  // stale/orphaned pool balance flags from an expired or removed buff are NEVER treated as live pools on Undo!
+  // Normalize all pool keys once via `encodeFoundryFlagKey` so dotted IDs never duplicate or double-encode.
+  let hasStructuredDefenses = false;
   try {
+    const hasPf1eNext = Boolean((actor as { pf1eNext?: unknown }).pf1eNext);
+    if (hasPf1eNext) hasStructuredDefenses = true;
     const defs = extractActorDefenses(actor);
     for (const d of defs.dr) {
       if (d.id && typeof d.poolRemaining === "number" && Number.isFinite(d.poolRemaining)) {
-        defensePools[d.id] = d.poolRemaining;
+        defensePools[encodeFoundryFlagKey(d.id)] = d.poolRemaining;
       }
     }
     for (const e of defs.energyResistance) {
       if (e.id && typeof e.poolRemaining === "number" && Number.isFinite(e.poolRemaining)) {
-        erDefensePools[e.id] = e.poolRemaining;
+        erDefensePools[encodeFoundryFlagKey(e.id)] = e.poolRemaining;
       }
     }
   } catch {
     // Minimal actor mock without full defense schema
   }
-  const rawDrPools = actor.flags?.["pf1-next"]?.drPoolRemaining;
-  if (rawDrPools && typeof rawDrPools === "object") {
-    for (const [k, v] of Object.entries(rawDrPools as Record<string, unknown>)) {
-      const n = Number(v);
-      if (Number.isFinite(n) && !(k in defensePools)) defensePools[k] = n;
+  // Only fall back to raw flag balances for minimal mock actors that do not carry `pf1eNext` derived defenses
+  if (!hasStructuredDefenses) {
+    const rawDrPools = actor.flags?.["pf1-next"]?.drPoolRemaining;
+    if (rawDrPools && typeof rawDrPools === "object") {
+      for (const [k, v] of Object.entries(rawDrPools as Record<string, unknown>)) {
+        const n = Number(v);
+        const key = k.includes(".") ? encodeFoundryFlagKey(k) : k;
+        if (Number.isFinite(n) && !(key in defensePools)) defensePools[key] = n;
+      }
     }
-  }
-  const rawErPools = actor.flags?.["pf1-next"]?.erPoolRemaining;
-  if (rawErPools && typeof rawErPools === "object") {
-    for (const [k, v] of Object.entries(rawErPools as Record<string, unknown>)) {
-      const n = Number(v);
-      if (Number.isFinite(n) && !(k in erDefensePools)) erDefensePools[k] = n;
+    const rawErPools = actor.flags?.["pf1-next"]?.erPoolRemaining;
+    if (rawErPools && typeof rawErPools === "object") {
+      for (const [k, v] of Object.entries(rawErPools as Record<string, unknown>)) {
+        const n = Number(v);
+        const key = k.includes(".") ? encodeFoundryFlagKey(k) : k;
+        if (Number.isFinite(n) && !(key in erDefensePools)) erDefensePools[key] = n;
+      }
     }
   }
   return {
@@ -522,12 +538,14 @@ function mountInlineUndoButton(
               }
               if (plan.exactTarget.defensePools) {
                 for (const [poolId, rem] of Object.entries(plan.exactTarget.defensePools)) {
-                  patch[`flags.pf1-next.drPoolRemaining.${encodeFoundryFlagKey(poolId)}`] = rem;
+                  const safeKey = poolId.includes(".") ? encodeFoundryFlagKey(poolId) : poolId;
+                  patch[`flags.pf1-next.drPoolRemaining.${safeKey}`] = rem;
                 }
               }
               if (plan.exactTarget.erDefensePools) {
                 for (const [poolId, rem] of Object.entries(plan.exactTarget.erDefensePools)) {
-                  patch[`flags.pf1-next.erPoolRemaining.${encodeFoundryFlagKey(poolId)}`] = rem;
+                  const safeKey = poolId.includes(".") ? encodeFoundryFlagKey(poolId) : poolId;
+                  patch[`flags.pf1-next.erPoolRemaining.${safeKey}`] = rem;
                 }
               }
               // Foundry v14-safe dot-free receipt deletion (ForcedReplacement in v14; dot-free -= fallback in mocks)
@@ -549,12 +567,11 @@ function mountInlineUndoButton(
                 const prevMap = { ...((options.message.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>) };
                 const removedBtnKeys: string[] = [];
                 for (const rawKey of publicKeys) {
-                  const safeKey = rawKey.includes(".") ? encodeFoundryFlagKey(rawKey) : rawKey;
+                  const safeKey = Object.prototype.hasOwnProperty.call(prevMap, rawKey)
+                    ? rawKey
+                    : (rawKey.includes(".") ? encodeFoundryFlagKey(rawKey) : rawKey);
                   if (Object.prototype.hasOwnProperty.call(prevMap, safeKey)) {
                     delete prevMap[safeKey];
-                    removedBtnKeys.push(safeKey);
-                  } else if (Object.prototype.hasOwnProperty.call(prevMap, rawKey)) {
-                    delete prevMap[rawKey];
                     removedBtnKeys.push(safeKey);
                   } else {
                     removedBtnKeys.push(safeKey);
@@ -2055,97 +2072,115 @@ export function registerPF1NextRuntime(
             try {
               const kindKey = prompt.kind === "concentration" ? `concentration:${prompt.effectId ?? prompt.id}` : prompt.kind;
               let resolvedThisClick = false;
-              await withActorLock(getActorLockKey(activeActor), async () => {
-                // Re-check persisted per-turn resolution record inside actor lock so combat clock & GM+player clicks NEVER double-apply!
-                if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
-                  runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
-                  resolvedThisClick = true;
-                  return;
-                }
-                if (prompt.kind === "stabilize") {
-                  // CRB p. 190: DC 10 Constitution check with a penalty equal to negative HP total!
-                  const liveHp = Number(activeActor.system?.attributes?.hp?.value ?? 0);
-                  const negPenalty = Math.abs(Math.min(0, Math.floor(liveHp)));
-                  const conMod = Number(activeActor.system?.abilities?.con?.mod ?? 0) || 0;
-                  const rollOpts: Record<string, unknown> = {
-                    parts: negPenalty > 0 ? [`-${negPenalty}[Dying]`] : [],
-                    dc: 10,
-                    flavor: `Stabilize Check (DC 10${negPenalty > 0 ? `, -${negPenalty} negative HP` : ""})`,
-                  };
-                  let checkTotal: number | null = null;
-                  let cancelled = false;
-                  if (typeof activeActor.system?.rollAbility === "function") {
-                    const rollRes = await activeActor.system.rollAbility("con", rollOpts);
-                    if (rollRes == null) {
-                      cancelled = true;
-                    } else {
-                      const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
-                      const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
-                      if (Number.isFinite(totalVal)) checkTotal = totalVal;
-                    }
-                  } else if (typeof activeActor.rollAbilityTest === "function") {
-                    const rollRes = await activeActor.rollAbilityTest("con", rollOpts);
-                    if (rollRes == null) {
-                      cancelled = true;
-                    } else {
-                      const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
-                      const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
-                      if (Number.isFinite(totalVal)) checkTotal = totalVal;
-                    }
+              // Quick unlocked pre-check before any UI dialog prompt
+              if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
+                runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
+                resolvedThisClick = true;
+              } else if (prompt.kind === "stabilize") {
+                // Master Spec v2.5 L8: NEVER hold `withActorLock` while the interactive roll dialog is open!
+                // CRB p. 190: DC 10 Constitution check with a penalty equal to negative HP total.
+                const liveHp = Number(activeActor.system?.attributes?.hp?.value ?? 0);
+                const negPenalty = Math.abs(Math.min(0, Math.floor(liveHp)));
+                const conMod = Number(activeActor.system?.abilities?.con?.mod ?? 0) || 0;
+                const rollOpts: Record<string, unknown> = {
+                  parts: negPenalty > 0 ? [`-${negPenalty}[Dying]`] : [],
+                  dc: 10,
+                  flavor: `Stabilize Check (DC 10${negPenalty > 0 ? `, -${negPenalty} negative HP` : ""})`,
+                };
+                let checkTotal: number | null = null;
+                let cancelled = false;
+                if (typeof activeActor.system?.rollAbility === "function") {
+                  const rollRes = await activeActor.system.rollAbility("con", rollOpts);
+                  if (rollRes == null) {
+                    cancelled = true;
                   } else {
-                    const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
-                    if (typeof RollCtor === "function") {
-                      const roll = new RollCtor(`1d20 + ${conMod} - ${negPenalty}`);
-                      await roll.evaluate();
-                      checkTotal = Number(roll.total ?? 0);
-                    }
+                    const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
+                    const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
+                    if (Number.isFinite(totalVal)) checkTotal = totalVal;
                   }
-                  if (cancelled) {
+                } else if (typeof activeActor.rollAbilityTest === "function") {
+                  const rollRes = await activeActor.rollAbilityTest("con", rollOpts);
+                  if (rollRes == null) {
+                    cancelled = true;
+                  } else {
+                    const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
+                    const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
+                    if (Number.isFinite(totalVal)) checkTotal = totalVal;
+                  }
+                } else {
+                  const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
+                  if (typeof RollCtor === "function") {
+                    const roll = new RollCtor(`1d20 + ${conMod} - ${negPenalty}`);
+                    await roll.evaluate();
+                    checkTotal = Number(roll.total ?? 0);
+                  }
+                }
+                if (!cancelled) {
+                  await withActorLock(getActorLockKey(activeActor), async () => {
+                    // Re-check persisted per-turn record inside actor lock in case another client resolved it while dialog was open
+                    if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
+                      runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
+                      resolvedThisClick = true;
+                      return;
+                    }
+                    if (checkTotal !== null) {
+                      const postRollHp = Number(activeActor.system?.attributes?.hp?.value ?? 0);
+                      const stillNeedsStabilize = postRollHp < 0
+                        && !activeActor.statuses?.has?.("dead")
+                        && !activeActor.statuses?.has?.("stable");
+                      const stabilized = checkTotal >= 10;
+                      if (stabilized && stillNeedsStabilize && typeof activeActor.toggleStatusEffect === "function") {
+                        await activeActor.toggleStatusEffect("stable", { active: true });
+                      }
+                      runtime.ui?.notifications?.info?.(
+                        stabilized
+                          ? `${activeActor.name ?? "Actor"} stabilized (${checkTotal} vs DC 10, -${negPenalty} penalty).`
+                          : `${activeActor.name ?? "Actor"} failed to stabilize (${checkTotal} vs DC 10, -${negPenalty} penalty).`,
+                      );
+                    }
+                    await persistResolvedTurnStartKind(activeActor, kindKey);
+                    resolvedThisClick = true;
+                  });
+                }
+              } else {
+                await withActorLock(getActorLockKey(activeActor), async () => {
+                  // Re-check persisted per-turn resolution record inside actor lock so combat clock & GM+player clicks NEVER double-apply!
+                  if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
+                    runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
+                    resolvedThisClick = true;
                     return;
                   }
-                  if (checkTotal !== null) {
-                    const stabilized = checkTotal >= 10;
-                    if (stabilized && typeof activeActor.toggleStatusEffect === "function") {
-                      await activeActor.toggleStatusEffect("stable", { active: true });
+                  if (prompt.kind === "fast-healing" || prompt.kind === "regeneration") {
+                    const healAmt = Math.max(1, Math.floor(Number(prompt.amount ?? 1)));
+                    await persistResolvedTurnStartKind(activeActor, kindKey);
+                    if (typeof activeActor.applyDamage === "function") {
+                      await activeActor.applyDamage(-healAmt);
                     }
-                    runtime.ui?.notifications?.info?.(
-                      stabilized
-                        ? `${activeActor.name ?? "Actor"} stabilized (${checkTotal} vs DC 10, -${negPenalty} penalty).`
-                        : `${activeActor.name ?? "Actor"} failed to stabilize (${checkTotal} vs DC 10, -${negPenalty} penalty).`,
-                    );
+                    resolvedThisClick = true;
+                  } else if (prompt.kind === "bleed") {
+                    const formula = (prompt.formula || "1d6").trim();
+                    const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
+                    let total = 0;
+                    if (typeof RollCtor === "function") {
+                      const roll = new RollCtor(formula);
+                      await roll.evaluate();
+                      total = Math.max(0, Math.floor(Number(roll.total ?? 0)));
+                    } else {
+                      const parsed = Number.parseInt(formula, 10);
+                      total = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+                    }
+                    await persistResolvedTurnStartKind(activeActor, kindKey);
+                    if (total > 0 && typeof activeActor.applyDamage === "function") {
+                      await activeActor.applyDamage(total, { resolveDefenses: false });
+                    }
+                    resolvedThisClick = true;
+                  } else if (prompt.kind === "concentration") {
+                    runtime.ui?.notifications?.info?.(`Maintained concentration on ${prompt.label.replace(/^Maintain:\s*/, "")}.`);
+                    await persistResolvedTurnStartKind(activeActor, kindKey);
+                    resolvedThisClick = true;
                   }
-                  await persistResolvedTurnStartKind(activeActor, kindKey);
-                  resolvedThisClick = true;
-                } else if (prompt.kind === "fast-healing" || prompt.kind === "regeneration") {
-                  const healAmt = Math.max(1, Math.floor(Number(prompt.amount ?? 1)));
-                  await persistResolvedTurnStartKind(activeActor, kindKey);
-                  if (typeof activeActor.applyDamage === "function") {
-                    await activeActor.applyDamage(-healAmt);
-                  }
-                  resolvedThisClick = true;
-                } else if (prompt.kind === "bleed") {
-                  const formula = (prompt.formula || "1d6").trim();
-                  const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
-                  let total = 0;
-                  if (typeof RollCtor === "function") {
-                    const roll = new RollCtor(formula);
-                    await roll.evaluate();
-                    total = Math.max(0, Math.floor(Number(roll.total ?? 0)));
-                  } else {
-                    const parsed = Number.parseInt(formula, 10);
-                    total = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
-                  }
-                  await persistResolvedTurnStartKind(activeActor, kindKey);
-                  if (total > 0 && typeof activeActor.applyDamage === "function") {
-                    await activeActor.applyDamage(total, { resolveDefenses: false });
-                  }
-                  resolvedThisClick = true;
-                } else if (prompt.kind === "concentration") {
-                  runtime.ui?.notifications?.info?.(`Maintained concentration on ${prompt.label.replace(/^Maintain:\s*/, "")}.`);
-                  await persistResolvedTurnStartKind(activeActor, kindKey);
-                  resolvedThisClick = true;
-                }
-              });
+                });
+              }
               if (!resolvedThisClick) {
                 actionBtn.disabled = false;
                 return;

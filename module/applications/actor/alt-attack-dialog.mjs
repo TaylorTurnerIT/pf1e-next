@@ -510,7 +510,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   _updatePosition(position) {
-    if (this.#closing || !this.element) return position;
+    if (this.#closing || !this.element || !this.element.isConnected) return position;
     return super._updatePosition(position);
   }
 

@@ -743,9 +743,7 @@ export async function processActorCombatTurnStart(actor, {
     return out;
   };
   const isTurnStartKindResolved = (kind) => Object.prototype.hasOwnProperty.call(readCurrentTurnKinds(), kind);
-  const persistTurnStartClaim = async (kind) => {
-    if (typeof actor.update !== "function") return;
-    const nextKinds = { ...readCurrentTurnKinds(), [kind]: turnToken };
+  const buildTurnStartClaimValue = (nextKinds) => {
     const nextRecord = {
       combatId: combat?.id ?? null,
       round: resolvedRound,
@@ -756,15 +754,84 @@ export async function processActorCombatTurnStart(actor, {
     const value = typeof forcedReplacement?.create === "function"
       ? forcedReplacement.create(nextRecord)
       : nextRecord;
-    await actor.update({ "flags.pf1-next.turnStartResolved": value });
-    if (
-      actor.flags
-      && typeof actor.flags === "object"
-      && actor.flags["pf1-next"]?.turnStartResolved?.turnToken !== turnToken
-    ) {
+    return { nextRecord, value };
+  };
+  const syncLocalTurnStartRecord = (nextRecord, kind, present) => {
+    if (!actor.flags || typeof actor.flags !== "object") return;
+    const cur = actor.flags["pf1-next"]?.turnStartResolved;
+    const alreadySynced = cur?.turnToken === nextRecord.turnToken
+      && (present
+        ? cur?.kinds?.[kind] === nextRecord.turnToken
+        : !Object.prototype.hasOwnProperty.call(cur?.kinds ?? {}, kind));
+    if (!alreadySynced) {
       actor.flags["pf1-next"] ??= {};
       actor.flags["pf1-next"].turnStartResolved = nextRecord;
     }
+  };
+  const persistTurnStartClaim = async (kind, extraPatch = null) => {
+    if (typeof actor.update !== "function") return false;
+    const nextKinds = { ...readCurrentTurnKinds(), [kind]: turnToken };
+    const { nextRecord, value } = buildTurnStartClaimValue(nextKinds);
+    const patch = {
+      ...extraPatch,
+      "flags.pf1-next.turnStartResolved": value,
+    };
+    await actor.update(patch);
+    syncLocalTurnStartRecord(nextRecord, kind, true);
+    return true;
+  };
+  const rollbackTurnStartClaim = async (kind) => {
+    if (typeof actor.update !== "function") return;
+    const nextKinds = { ...readCurrentTurnKinds() };
+    delete nextKinds[kind];
+    const { nextRecord, value } = buildTurnStartClaimValue(nextKinds);
+    try {
+      await actor.update({ "flags.pf1-next.turnStartResolved": value });
+      syncLocalTurnStartRecord(nextRecord, kind, false);
+    }
+    catch {
+      // Best-effort rollback after failed HP write
+    }
+  };
+  const applyClaimedTurnStartHpDelta = async (kind, deltaAmount, applyOpts) => {
+    return withActorLock(getActorLockKey(actor), async () => {
+      if (isTurnStartKindResolved(kind)) return false;
+      if (typeof actor.applyDamage === "function") {
+        // Require persisted turn claim to succeed BEFORE modifying HP so duplicate ticks can never run!
+        if (typeof actor.update === "function") {
+          try {
+            await persistTurnStartClaim(kind);
+          }
+          catch {
+            return false;
+          }
+        }
+        try {
+          const res = applyOpts ? await actor.applyDamage(deltaAmount, applyOpts) : await actor.applyDamage(deltaAmount);
+          if (res === false) {
+            await rollbackTurnStartClaim(kind);
+            return false;
+          }
+          return true;
+        }
+        catch {
+          await rollbackTurnStartClaim(kind);
+          return false;
+        }
+      }
+      if (typeof actor.update === "function") {
+        // Commit HP change and turn claim in a single atomic actor update when applyDamage is absent!
+        try {
+          const liveHp = Number(actor.system?.attributes?.hp?.value ?? currentHp);
+          await persistTurnStartClaim(kind, { "system.attributes.hp.value": liveHp - deltaAmount });
+          return true;
+        }
+        catch {
+          return false;
+        }
+      }
+      return false;
+    });
   };
 
   const hpObj = actor.system?.attributes?.hp ?? {};
@@ -802,23 +869,7 @@ export async function processActorCombatTurnStart(actor, {
     else if (currentHp < maxHp) {
       const heal = Math.min(regenAmount, maxHp - currentHp);
       if (heal > 0) {
-        const applied = await withActorLock(getActorLockKey(actor), async () => {
-          if (isTurnStartKindResolved("regeneration")) return false;
-          // Persist authoritative claim BEFORE applying heal so concurrent clicks can NEVER double-heal!
-          try {
-            await persistTurnStartClaim("regeneration");
-          }
-          catch {
-            // Non-blocking bookkeeping failure
-          }
-          if (typeof actor.applyDamage === "function") {
-            await actor.applyDamage(-heal);
-          }
-          else if (typeof actor.update === "function") {
-            await actor.update({ "system.attributes.hp.value": currentHp + heal });
-          }
-          return true;
-        });
+        const applied = await applyClaimedTurnStartHpDelta("regeneration", -heal);
         if (applied) {
           currentHp += heal;
           events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: heal });
@@ -835,22 +886,7 @@ export async function processActorCombatTurnStart(actor, {
   if (fastHealing > 0 && currentHp > -conScore && currentHp < maxHp) {
     const heal = Math.min(fastHealing, maxHp - currentHp);
     if (heal > 0) {
-      const applied = await withActorLock(getActorLockKey(actor), async () => {
-        if (isTurnStartKindResolved("fast-healing")) return false;
-        try {
-          await persistTurnStartClaim("fast-healing");
-        }
-        catch {
-          // Non-blocking bookkeeping failure
-        }
-        if (typeof actor.applyDamage === "function") {
-          await actor.applyDamage(-heal);
-        }
-        else if (typeof actor.update === "function") {
-          await actor.update({ "system.attributes.hp.value": currentHp + heal });
-        }
-        return true;
-      });
+      const applied = await applyClaimedTurnStartHpDelta("fast-healing", -heal);
       if (applied) {
         currentHp += heal;
         events.push({ kind: "fast-healing-tick", actorId: actor.id, amountHealed: heal });
@@ -864,17 +900,7 @@ export async function processActorCombatTurnStart(actor, {
     || (statuses.has("bleed") ? 1 : 0);
   if (statuses.has("bleed") && bleedAmount > 0) {
     if (autoApply && typeof actor.applyDamage === "function") {
-      const applied = await withActorLock(getActorLockKey(actor), async () => {
-        if (isTurnStartKindResolved("bleed")) return false;
-        try {
-          await persistTurnStartClaim("bleed");
-        }
-        catch {
-          // Non-blocking bookkeeping failure
-        }
-        await actor.applyDamage(bleedAmount, { resolveDefenses: false });
-        return true;
-      });
+      const applied = await applyClaimedTurnStartHpDelta("bleed", bleedAmount, { resolveDefenses: false });
       if (applied) {
         lines.push(`Bleed deals ${bleedAmount} damage.`);
       }

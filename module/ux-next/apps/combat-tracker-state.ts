@@ -231,6 +231,33 @@ function computeAdjacentInitiativePlacement(
     return rounded > low && rounded < high ? rounded : exact;
   };
 
+  /**
+   * Allocate `count` strictly ascending, distinct scores inside `(low, high)`.
+   * Uses clean 6-decimal rounding ONLY if the ENTIRE rounded sequence stays strictly ordered
+   * inside `(low, high)`; otherwise uses exact IEEE-754 floats (or returns null if the gap
+   * is below IEEE-754 ULP resolution so the caller can widen across the next neighbor).
+   */
+  const allocateStrictlyAscending = (low: number, high: number, count: number): number[] | null => {
+    if (!(high > low) || count <= 0) return null;
+    const span = high - low;
+    const raw: number[] = [];
+    for (let i = 0; i < count; i += 1) {
+      raw.push(low + ((i + 1) / (count + 1)) * span);
+    }
+    const isStrictlyOrdered = (vals: readonly number[]): boolean => {
+      let prev = low;
+      for (const v of vals) {
+        if (!(v > prev && v < high)) return false;
+        prev = v;
+      }
+      return true;
+    };
+    const rounded = raw.map((v) => Number(v.toFixed(6)));
+    if (isStrictlyOrdered(rounded)) return rounded;
+    if (isStrictlyOrdered(raw)) return raw;
+    return null;
+  };
+
   if (direction === "before") {
     const earlierTied = activeOrderedIdx > 0
       ? ordered.slice(0, activeOrderedIdx).filter((c) => Number(c.initiative) === activeInit)
@@ -239,21 +266,43 @@ function computeAdjacentInitiativePlacement(
     const nextHigher = higher[0];
 
     if (earlierTied.length > 0) {
-      const upper = nextHigher !== undefined ? Math.min(nextHigher, activeInit + 0.01) : activeInit + 0.01;
-      const slots = earlierTied.length + 2;
-      const step = (upper - activeInit) / slots;
-      const tiedNeighborUpdates: TiedInitiativeAdjustment[] = earlierTied.map((c, idx) => {
-        const rankFromTop = earlierTied.length - idx;
-        const raw = activeInit + (rankFromTop + 1) * step;
-        const rounded = Number(raw.toFixed(6));
-        const val = rounded > activeInit && rounded < upper ? rounded : raw;
-        return { combatantId: c.id, newInitiative: val };
-      });
-      const rawMover = activeInit + step;
-      const roundedMover = Number(rawMover.toFixed(6));
-      const lowestTied = tiedNeighborUpdates[tiedNeighborUpdates.length - 1]!.newInitiative;
-      const moverInit = roundedMover > activeInit && roundedMover < lowestTied ? roundedMover : rawMover;
-      return { newInitiative: moverInit, tiedNeighborUpdates };
+      // Try placing `[mover, earlierTied_reversed]` strictly in `(activeInit, upper)`.
+      // If an extreme narrow gap hits IEEE-754 ULP exhaustion, progressively widen over higher neighbors.
+      const earlierList = ordered.slice(0, activeOrderedIdx);
+      let absorbedCount = earlierTied.length;
+      let scores: number[] | null = null;
+      while (absorbedCount <= earlierList.length) {
+        const group = earlierList.slice(earlierList.length - absorbedCount);
+        const boundAbove = earlierList.length - absorbedCount > 0
+          ? Number(earlierList[earlierList.length - absorbedCount - 1]!.initiative)
+          : undefined;
+        const upper = boundAbove !== undefined
+          ? Math.min(boundAbove, activeInit + 0.01 * Math.max(1, absorbedCount))
+          : activeInit + 0.01;
+        const effectiveUpper = boundAbove !== undefined && boundAbove < upper ? boundAbove : upper;
+        scores = allocateStrictlyAscending(activeInit, effectiveUpper, group.length + 1);
+        if (scores) {
+          // `scores` is strictly ascending: scores[0] is lowest (mover, right above activeInit);
+          // scores[1..k] go from lowest earlier neighbor up to highest earlier neighbor!
+          const moverInit = scores[0]!;
+          const tiedNeighborUpdates: TiedInitiativeAdjustment[] = group.map((c, idx) => ({
+            combatantId: c.id,
+            newInitiative: scores![group.length - idx]!,
+          }));
+          return { newInitiative: moverInit, tiedNeighborUpdates };
+        }
+        absorbedCount += 1;
+      }
+      // All higher combatants absorbed with no upper ceiling: allocate freely above activeInit
+      const allEarlier = earlierList;
+      const freeScores = allocateStrictlyAscending(activeInit, activeInit + 0.01 * (allEarlier.length + 2), allEarlier.length + 1)!;
+      return {
+        newInitiative: freeScores[0]!,
+        tiedNeighborUpdates: allEarlier.map((c, idx) => ({
+          combatantId: c.id,
+          newInitiative: freeScores[allEarlier.length - idx]!,
+        })),
+      };
     }
 
     const defaultStep = Number((activeInit + 0.01).toFixed(6));
@@ -276,20 +325,40 @@ function computeAdjacentInitiativePlacement(
   const nextLower = lower[0];
 
   if (laterTied.length > 0) {
-    const floor = nextLower !== undefined ? Math.max(nextLower, activeInit - 0.01) : activeInit - 0.01;
-    const slots = laterTied.length + 2;
-    const step = (activeInit - floor) / slots;
-    const rawMover = activeInit - step;
-    const roundedMover = Number(rawMover.toFixed(6));
-    const tiedNeighborUpdates: TiedInitiativeAdjustment[] = laterTied.map((c, idx) => {
-      const raw = activeInit - (idx + 2) * step;
-      const rounded = Number(raw.toFixed(6));
-      const val = rounded < activeInit && rounded > floor ? rounded : raw;
-      return { combatantId: c.id, newInitiative: val };
-    });
-    const highestLater = tiedNeighborUpdates[0]!.newInitiative;
-    const moverInit = roundedMover < activeInit && roundedMover > highestLater ? roundedMover : rawMover;
-    return { newInitiative: moverInit, tiedNeighborUpdates };
+    // Place `[mover, ...laterGroup]` strictly descending inside `(floor, activeInit)`.
+    const laterList = ordered.slice(activeOrderedIdx + 1);
+    let absorbedCount = laterTied.length;
+    let scores: number[] | null = null;
+    while (absorbedCount <= laterList.length) {
+      const group = laterList.slice(0, absorbedCount);
+      const boundBelow = absorbedCount < laterList.length
+        ? Number(laterList[absorbedCount]!.initiative)
+        : undefined;
+      const floor = boundBelow !== undefined
+        ? Math.max(boundBelow, activeInit - 0.01 * Math.max(1, absorbedCount))
+        : activeInit - 0.01;
+      const effectiveFloor = boundBelow !== undefined && boundBelow > floor ? boundBelow : floor;
+      scores = allocateStrictlyAscending(effectiveFloor, activeInit, group.length + 1);
+      if (scores) {
+        // `scores` is strictly ascending: highest (`scores[group.length]`) is mover right below activeInit;
+        // descending down to `scores[0]` for the last combatant in `group`!
+        const moverInit = scores[group.length]!;
+        const tiedNeighborUpdates: TiedInitiativeAdjustment[] = group.map((c, idx) => ({
+          combatantId: c.id,
+          newInitiative: scores![group.length - 1 - idx]!,
+        }));
+        return { newInitiative: moverInit, tiedNeighborUpdates };
+      }
+      absorbedCount += 1;
+    }
+    const freeScores = allocateStrictlyAscending(activeInit - 0.01 * (laterList.length + 2), activeInit, laterList.length + 1)!;
+    return {
+      newInitiative: freeScores[laterList.length]!,
+      tiedNeighborUpdates: laterList.map((c, idx) => ({
+        combatantId: c.id,
+        newInitiative: freeScores[laterList.length - 1 - idx]!,
+      })),
+    };
   }
 
   const defaultStep = Number((activeInit - 0.01).toFixed(6));
