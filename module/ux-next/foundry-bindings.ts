@@ -355,20 +355,34 @@ async function checkAndConfirmAmmoCommitGate(
     if (!overrideOk) return { allowed: false, clearedPending: false };
   }
   if (msgObj && typeof msgObj.update === "function") {
+    let updateRes: unknown;
     try {
-      await msgObj.update({ "flags.pf1-next.ammoCommitPending": false });
+      updateRes = await msgObj.update({ "flags.pf1-next.ammoCommitPending": false });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       runtime.ui?.notifications?.warn?.(`Could not clear pending ammunition flag: ${msg}`);
       return { allowed: false, clearedPending: false };
     }
+    const committed = (updateRes !== undefined && updateRes !== null && updateRes !== false)
+      || msgObj.flags?.["pf1-next"]?.ammoCommitPending === false;
+    if (!committed) {
+      runtime.ui?.notifications?.warn?.("Pending ammunition override was cancelled.");
+      return { allowed: false, clearedPending: false };
+    }
     if (msgFlags) msgFlags.ammoCommitPending = false;
   } else if (msgObj && typeof msgObj.setFlag === "function") {
+    let flagRes: unknown;
     try {
-      await msgObj.setFlag("pf1-next", "ammoCommitPending", false);
+      flagRes = await msgObj.setFlag("pf1-next", "ammoCommitPending", false);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       runtime.ui?.notifications?.warn?.(`Could not clear pending ammunition flag: ${msg}`);
+      return { allowed: false, clearedPending: false };
+    }
+    const committed = (flagRes !== undefined && flagRes !== null && flagRes !== false)
+      || msgObj.flags?.["pf1-next"]?.ammoCommitPending === false;
+    if (!committed) {
+      runtime.ui?.notifications?.warn?.("Pending ammunition override was cancelled.");
       return { allowed: false, clearedPending: false };
     }
     if (msgFlags) msgFlags.ammoCommitPending = false;
@@ -2117,6 +2131,40 @@ export function registerPF1NextRuntime(
                 }
                 if (!cancelled) {
                   await withActorLock(getActorLockKey(activeActor), async () => {
+                    // Reject stale rolls if combat moved to a newer turn/round while the Stabilize dialog was open!
+                    const gameCombatLookup = runtime.game as {
+                      combats?: { get?: (id: string) => { id?: string; started?: boolean; round?: number; combatant?: { id?: string } } | undefined };
+                      combat?: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } } | null;
+                    } | undefined;
+                    const liveCombat = (combatIdForStrip ? gameCombatLookup?.combats?.get?.(combatIdForStrip) : undefined)
+                      ?? (gameCombatLookup?.combat && (!combatIdForStrip || gameCombatLookup.combat.id === combatIdForStrip)
+                        ? gameCombatLookup.combat
+                        : undefined)
+                      ?? comb;
+                    const liveTurnMovedOn = Boolean(
+                      liveCombat
+                      && (
+                        liveCombat.started === false
+                        || (liveCombat.round !== undefined && Number(liveCombat.round) !== roundForStrip)
+                        || (activeComb?.id && liveCombat.combatant?.id && liveCombat.combatant.id !== activeComb.id)
+                      ),
+                    );
+                    const liveRec = activeActor.flags?.["pf1-next"]?.turnStartResolved as
+                      | { combatId?: string | null; round?: number; turnToken?: string }
+                      | undefined;
+                    const liveClaimAdvanced = Boolean(
+                      liveRec
+                      && liveRec.combatId === combatIdForStrip
+                      && (
+                        (Number.isFinite(Number(liveRec.round)) && Number(liveRec.round) > roundForStrip)
+                        || (typeof liveRec.turnToken === "string" && liveRec.turnToken !== turnTokenForStrip && Number(liveRec.round) >= roundForStrip)
+                      ),
+                    );
+                    if (liveTurnMovedOn || liveClaimAdvanced) {
+                      runtime.ui?.notifications?.info?.("Stabilize roll discarded because the combat turn has moved on.");
+                      resolvedThisClick = true;
+                      return;
+                    }
                     // Re-check persisted per-turn record inside actor lock in case another client resolved it while dialog was open
                     if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
                       runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);

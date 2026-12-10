@@ -510,6 +510,13 @@ export async function runShardC(port = 30103) {
         }
 
         // 3c. Real live Foundry DOM Apply -> Undo -> Apply round-trip on dotted Actor.<id> UUID (v14 ForcedReplacement!)
+        const waitForCond = async (predicate, maxTries = 25, stepMs = 50) => {
+          for (let i = 0; i < maxTries; i += 1) {
+            if (predicate()) return true;
+            await new Promise((r) => setTimeout(r, stepMs));
+          }
+          return predicate();
+        };
         const hpBeforeLiveApply = uxActorB.system.attributes.hp.value;
         const liveCardMsg = await ChatMessage.create({
           content: `<div class="pf1-next-card"><button type="button" data-action="applyDamageNext" data-attack-index="0" data-target-uuid="${uxActorB.uuid}" data-value="5" data-ratio="1">Apply</button><span data-undo-slot="0"></span></div>`,
@@ -519,13 +526,13 @@ export async function runShardC(port = 30103) {
             },
           },
         });
-        await new Promise((r) => setTimeout(r, 200));
+        await waitForCond(() => Boolean(document.querySelector(`li.chat-message[data-message-id="${liveCardMsg.id}"] [data-action="applyDamageNext"]`)));
         const liveCardDom = document.querySelector(`li.chat-message[data-message-id="${liveCardMsg.id}"]`);
         const liveApplyBtn = liveCardDom?.querySelector?.('[data-action="applyDamageNext"]');
         ok("phase2.live_card_apply_btn_rendered", Boolean(liveApplyBtn));
         if (liveApplyBtn) {
           liveApplyBtn.click();
-          await new Promise((r) => setTimeout(r, 250));
+          await waitForCond(() => uxActorB.system.attributes.hp.value === hpBeforeLiveApply - 5 && Boolean(liveCardDom?.querySelector?.(".pf1-next-card__undo-btn")));
           const hpAfterApply1 = uxActorB.system.attributes.hp.value;
           const opsAfterApply1 = Object.keys(uxActorB.getFlag("pf1-next", "appliedOps")?.ids ?? {});
           const btnsAfterApply1 = Object.keys(liveCardMsg.getFlag("pf1-next", "appliedButtons") ?? {});
@@ -539,7 +546,7 @@ export async function runShardC(port = 30103) {
           );
           if (liveUndoBtn) {
             liveUndoBtn.click();
-            await new Promise((r) => setTimeout(r, 250));
+            await waitForCond(() => uxActorB.system.attributes.hp.value === hpBeforeLiveApply && Object.keys(liveCardMsg.getFlag("pf1-next", "appliedButtons") ?? {}).length === 0);
             const hpAfterUndo = uxActorB.system.attributes.hp.value;
             const opsAfterUndo = Object.keys(uxActorB.getFlag("pf1-next", "appliedOps")?.ids ?? {});
             const btnsAfterUndo = Object.keys(liveCardMsg.getFlag("pf1-next", "appliedButtons") ?? {});
@@ -551,14 +558,13 @@ export async function runShardC(port = 30103) {
             );
             // Re-click Apply after Undo -> MUST re-apply cleanly without duplicate block!
             liveApplyBtn.click();
-            await new Promise((r) => setTimeout(r, 250));
+            await waitForCond(() => uxActorB.system.attributes.hp.value === hpBeforeLiveApply - 5);
             ok(
               "phase2.dotted_uuid_live_reapply_after_undo",
               uxActorB.system.attributes.hp.value === hpBeforeLiveApply - 5,
             );
           }
         }
-        await liveCardMsg.delete();
 
         // 4. Turn-Start Strip XSS safety + no duplicate Fast Healing (auto-resolved by clock) + live Bleed click + deleteCombat cleanup
         await uxCombat.update({ round: (uxCombat.round ?? 1) + 1, turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });

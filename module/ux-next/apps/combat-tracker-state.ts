@@ -258,6 +258,25 @@ function computeAdjacentInitiativePlacement(
     return null;
   };
 
+  /**
+   * Unbounded fallback allocation above or below `anchor` that scales past IEEE-754 ULP
+   * even at extreme magnitudes (`|anchor| >= 1e14`), guaranteeing a strictly ascending result.
+   */
+  const allocateUnbounded = (anchor: number, count: number, dir: "above" | "below"): number[] => {
+    let span = Math.max(0.01 * (count + 2), Math.abs(anchor) * Number.EPSILON * (count + 2) * 8, 1e-6 * (count + 2));
+    for (let attempt = 0; attempt < 64; attempt += 1) {
+      const res = dir === "above"
+        ? allocateStrictlyAscending(anchor, anchor + span, count)
+        : allocateStrictlyAscending(anchor - span, anchor, count);
+      if (res) return res;
+      span *= 2;
+    }
+    const step = Math.max(1, Math.abs(anchor) * Number.EPSILON * 4);
+    return Array.from({ length: count }, (_, i) => (
+      dir === "above" ? anchor + (i + 1) * step : anchor - (count - i) * step
+    ));
+  };
+
   if (direction === "before") {
     const earlierTied = activeOrderedIdx > 0
       ? ordered.slice(0, activeOrderedIdx).filter((c) => Number(c.initiative) === activeInit)
@@ -295,7 +314,7 @@ function computeAdjacentInitiativePlacement(
       }
       // All higher combatants absorbed with no upper ceiling: allocate freely above activeInit
       const allEarlier = earlierList;
-      const freeScores = allocateStrictlyAscending(activeInit, activeInit + 0.01 * (allEarlier.length + 2), allEarlier.length + 1)!;
+      const freeScores = allocateUnbounded(activeInit, allEarlier.length + 1, "above");
       return {
         newInitiative: freeScores[0]!,
         tiedNeighborUpdates: allEarlier.map((c, idx) => ({
@@ -305,9 +324,14 @@ function computeAdjacentInitiativePlacement(
       };
     }
 
-    const defaultStep = Number((activeInit + 0.01).toFixed(6));
+    const rawDefaultUp = Number((activeInit + 0.01).toFixed(6));
+    const defaultStep = rawDefaultUp > activeInit ? rawDefaultUp : allocateUnbounded(activeInit, 1, "above")[0]!;
     if (nextHigher !== undefined && nextHigher <= defaultStep) {
-      return { newInitiative: safeMid(activeInit, nextHigher), tiedNeighborUpdates: [] };
+      const mid = safeMid(activeInit, nextHigher);
+      return {
+        newInitiative: mid > activeInit && mid < nextHigher ? mid : allocateUnbounded(activeInit, 1, "above")[0]!,
+        tiedNeighborUpdates: [],
+      };
     }
     let candidate = defaultStep;
     while (existingSet.has(candidate) || (nextHigher !== undefined && candidate >= nextHigher)) {
@@ -351,7 +375,7 @@ function computeAdjacentInitiativePlacement(
       }
       absorbedCount += 1;
     }
-    const freeScores = allocateStrictlyAscending(activeInit - 0.01 * (laterList.length + 2), activeInit, laterList.length + 1)!;
+    const freeScores = allocateUnbounded(activeInit, laterList.length + 1, "below");
     return {
       newInitiative: freeScores[laterList.length]!,
       tiedNeighborUpdates: laterList.map((c, idx) => ({
@@ -361,9 +385,14 @@ function computeAdjacentInitiativePlacement(
     };
   }
 
-  const defaultStep = Number((activeInit - 0.01).toFixed(6));
+  const rawDefaultDown = Number((activeInit - 0.01).toFixed(6));
+  const defaultStep = rawDefaultDown < activeInit ? rawDefaultDown : allocateUnbounded(activeInit, 1, "below")[0]!;
   if (nextLower !== undefined && nextLower >= defaultStep) {
-    return { newInitiative: safeMid(nextLower, activeInit), tiedNeighborUpdates: [] };
+    const mid = safeMid(nextLower, activeInit);
+    return {
+      newInitiative: mid > nextLower && mid < activeInit ? mid : allocateUnbounded(activeInit, 1, "below")[0]!,
+      tiedNeighborUpdates: [],
+    };
   }
   let candidate = defaultStep;
   while (existingSet.has(candidate) || (nextLower !== undefined && candidate <= nextLower)) {

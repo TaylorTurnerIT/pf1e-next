@@ -776,7 +776,10 @@ export async function processActorCombatTurnStart(actor, {
       ...extraPatch,
       "flags.pf1-next.turnStartResolved": value,
     };
-    await actor.update(patch);
+    const updateRes = await actor.update(patch);
+    const committed = (updateRes !== undefined && updateRes !== null && updateRes !== false)
+      || actor.flags?.["pf1-next"]?.turnStartResolved?.kinds?.[kind] === turnToken;
+    if (!committed) return false;
     syncLocalTurnStartRecord(nextRecord, kind, true);
     return true;
   };
@@ -786,8 +789,12 @@ export async function processActorCombatTurnStart(actor, {
     delete nextKinds[kind];
     const { nextRecord, value } = buildTurnStartClaimValue(nextKinds);
     try {
-      await actor.update({ "flags.pf1-next.turnStartResolved": value });
-      syncLocalTurnStartRecord(nextRecord, kind, false);
+      const rbRes = await actor.update({ "flags.pf1-next.turnStartResolved": value });
+      const rolledBack = (rbRes !== undefined && rbRes !== null && rbRes !== false)
+        || !Object.prototype.hasOwnProperty.call(actor.flags?.["pf1-next"]?.turnStartResolved?.kinds ?? {}, kind);
+      if (rolledBack) {
+        syncLocalTurnStartRecord(nextRecord, kind, false);
+      }
     }
     catch {
       // Best-effort rollback after failed HP write
@@ -796,41 +803,46 @@ export async function processActorCombatTurnStart(actor, {
   const applyClaimedTurnStartHpDelta = async (kind, deltaAmount, applyOpts) => {
     return withActorLock(getActorLockKey(actor), async () => {
       if (isTurnStartKindResolved(kind)) return false;
+      // Require an updatable actor so turn-start claims are ALWAYS durably persisted before HP changes!
+      if (typeof actor.update !== "function") return false;
       if (typeof actor.applyDamage === "function") {
-        // Require persisted turn claim to succeed BEFORE modifying HP so duplicate ticks can never run!
-        if (typeof actor.update === "function") {
-          try {
-            await persistTurnStartClaim(kind);
-          }
-          catch {
-            return false;
-          }
+        let claimed;
+        try {
+          claimed = await persistTurnStartClaim(kind);
         }
+        catch {
+          return false;
+        }
+        if (!claimed) return false;
+        const hpBeforeApply = Number(actor.system?.attributes?.hp?.value ?? currentHp);
         try {
           const res = applyOpts ? await actor.applyDamage(deltaAmount, applyOpts) : await actor.applyDamage(deltaAmount);
           if (res === false) {
-            await rollbackTurnStartClaim(kind);
+            const hpAfterApply = Number(actor.system?.attributes?.hp?.value ?? hpBeforeApply);
+            if (hpAfterApply === hpBeforeApply) {
+              await rollbackTurnStartClaim(kind);
+            }
             return false;
           }
           return true;
         }
         catch {
-          await rollbackTurnStartClaim(kind);
+          // Only roll back the turn claim if HP did NOT already mutate (e.g., if a follow-up condition write threw after HP saved, KEEP the claim!)
+          const hpAfterApply = Number(actor.system?.attributes?.hp?.value ?? hpBeforeApply);
+          if (hpAfterApply === hpBeforeApply) {
+            await rollbackTurnStartClaim(kind);
+          }
           return false;
         }
       }
-      if (typeof actor.update === "function") {
-        // Commit HP change and turn claim in a single atomic actor update when applyDamage is absent!
-        try {
-          const liveHp = Number(actor.system?.attributes?.hp?.value ?? currentHp);
-          await persistTurnStartClaim(kind, { "system.attributes.hp.value": liveHp - deltaAmount });
-          return true;
-        }
-        catch {
-          return false;
-        }
+      // Commit HP change and turn claim in a single atomic actor update when applyDamage is absent!
+      try {
+        const liveHp = Number(actor.system?.attributes?.hp?.value ?? currentHp);
+        return await persistTurnStartClaim(kind, { "system.attributes.hp.value": liveHp - deltaAmount });
       }
-      return false;
+      catch {
+        return false;
+      }
     });
   };
 

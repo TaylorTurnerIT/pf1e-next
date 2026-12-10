@@ -2012,5 +2012,278 @@ describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, 
       expect(seq[i]!).toBeGreaterThan(seq[i + 1]!);
     }
     expect(new Set(seq).size).toBe(seq.length);
+
+    // Extreme magnitude fallback (`1e16`, both tied and untied) must produce strictly distinct ordered scores without throwing!
+    const hugeSnap: CombatTrackerSnapshot = {
+      started: true,
+      round: 2,
+      turn: 2,
+      combatants: [
+        { id: "r", name: "Readier", initiative: 1e16 + 100, turnPark: buildReadyParkFlag({ id: "r", name: "Readier", initiative: 1e16 + 100 }, 1, "Trigger") },
+        { id: "a", name: "EarlierTied", initiative: 1e16 },
+        { id: "t1", name: "Active", initiative: 1e16 },
+      ],
+    };
+    const hugePlan = computeTriggerReadyPlan(hugeSnap, "r");
+    expect(hugePlan).not.toBeNull();
+    expect(hugePlan!.tiedNeighborUpdates?.length).toBe(1);
+    expect(hugePlan!.tiedNeighborUpdates![0]!.newInitiative).toBeGreaterThan(hugePlan!.newInitiative);
+    expect(hugePlan!.newInitiative).toBeGreaterThan(1e16);
+  });
+
+  it("fails closed when Foundry cancels ammunition override update/setFlag by resolving undefined (Sol R4 P2-1)", async () => {
+    clearGmSnapshotCache();
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    const confirmMock = vi.fn().mockResolvedValue(true);
+    const applyDamageSpy = vi.fn(async () => true);
+    const warnSpy = vi.fn();
+    const targetActor = {
+      id: "t-ammo-cancel",
+      uuid: "Actor.t-ammo-cancel",
+      name: "Goblin",
+      isOwner: true,
+      system: { attributes: { hp: { value: 20, temp: 0, nonlethal: 0 } } },
+      applyDamage: applyDamageSpy,
+    };
+    const msgFlags: Record<string, unknown> = {
+      type: "strike-attack",
+      authoringGmSessionId: getLocalGmSessionId(),
+      ammoCommitPending: true,
+      ammoCommitPendingAt: Date.now() - 45_000,
+      rawDamageInstancesByAttack: { "0": [{ amount: 5, damageType: "piercing" }] },
+    };
+    // Foundry v14 preUpdate cancellation resolves `undefined` without clearing the persisted flag!
+    const msgObjUpdateCancel = {
+      id: "msg-ammo-cancel-u",
+      timestamp: 8200,
+      flags: { "pf1-next": msgFlags },
+      update: vi.fn(async () => undefined),
+    };
+    const msgObjSetFlagCancel = {
+      id: "msg-ammo-cancel-f",
+      timestamp: 8201,
+      flags: { "pf1-next": { ...msgFlags } },
+      setFlag: vi.fn(async () => undefined),
+    };
+    const rowBtn: Record<string, unknown> = {
+      dataset: { action: "applyDamageNext", attackIndex: "0", targetId: "tok-ac", value: "5", ratio: "1" },
+      disabled: false,
+      textContent: "Apply",
+      classList: { add: vi.fn(), remove: vi.fn() },
+      querySelector: () => null,
+      closest: function (s: string) { return s.includes("data-action") ? this : null; },
+    };
+    const clicks: Array<(ev: unknown) => void> = [];
+    const makeRoot = () => ({
+      dataset: {},
+      addEventListener: (_e: string, fn: (ev: unknown) => void) => { clicks.push(fn); },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    });
+    cacheGmAttackSnapshot("msg-ammo-cancel-u", {} as never, []);
+    cacheGmAttackSnapshot("msg-ammo-cancel-f", {} as never, []);
+    registerPF1NextRuntime({
+      systemId: "pf1-next",
+      Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+      foundry: { applications: { api: { DialogV2: { confirm: confirmMock } } } } as never,
+      game: { user: { id: "gm-1", isGM: true, isActiveGM: true }, users: { activeGM: { id: "gm-1", isSelf: true } } } as never,
+      canvas: { tokens: { get: () => ({ id: "tok-ac", actor: targetActor, document: { id: "tok-ac", hidden: false } }), controlled: [] } } as never,
+      ui: { notifications: { warn: warnSpy, info: vi.fn() } },
+    });
+    for (const fn of hooks.get("renderChatMessageHTML") ?? []) {
+      fn(msgObjUpdateCancel, makeRoot());
+      fn(msgObjSetFlagCancel, makeRoot());
+    }
+
+    clicks[0]!({ target: rowBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    clicks[1]!({ target: rowBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 25));
+    expect(applyDamageSpy).not.toHaveBeenCalled();
+    expect(msgFlags.ammoCommitPending).toBe(true);
+    expect(msgObjSetFlagCancel.flags["pf1-next"].ammoCommitPending).toBe(true);
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("cancelled"));
+  });
+
+  it("combat clock fails closed on canceled/missing claim writes and preserves claim if applyDamage throws after mutating HP (Sol R4 P2-2 & P2-3)", async () => {
+    // Case 1: Foundry cancels claim write by returning undefined without mutating flags -> MUST NOT call applyDamage!
+    const apply1 = vi.fn(async () => true);
+    const actorCancelClaim = {
+      id: "clk-cancel-1",
+      uuid: "Actor.clk-cancel-1",
+      name: "Cancel Claim Troll",
+      statuses: new Set<string>(),
+      system: { attributes: { hp: { value: 10, max: 30 } }, abilities: { con: { total: 16 } }, traits: { fastHealing: "5" } },
+      flags: { "pf1-next": {} },
+      update: vi.fn(async () => undefined),
+      applyDamage: apply1,
+    };
+    const r1 = await processActorCombatTurnStart(actorCancelClaim, {
+      combat: { id: "c-r4", round: 1, combatant: { id: "cb-1" } },
+      round: 1,
+      gameObj: { user: { isActiveGM: true }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    });
+    expect(apply1).not.toHaveBeenCalled();
+    expect(r1.events.filter((e) => e.kind === "fast-healing-tick")).toHaveLength(0);
+    expect((actorCancelClaim.flags["pf1-next"] as Record<string, unknown>).turnStartResolved).toBeUndefined();
+
+    // Case 2: Actor has applyDamage but NO update method -> MUST NOT mutate HP without a durable claim!
+    const apply2 = vi.fn(async () => true);
+    const actorNoUpdate = {
+      id: "clk-noupdate-2",
+      uuid: "Actor.clk-noupdate-2",
+      name: "No Update Troll",
+      statuses: new Set<string>(),
+      system: { attributes: { hp: { value: 10, max: 30 } }, abilities: { con: { total: 16 } }, traits: { fastHealing: "5" } },
+      flags: { "pf1-next": {} },
+      applyDamage: apply2,
+    };
+    const r2 = await processActorCombatTurnStart(actorNoUpdate, {
+      combat: { id: "c-r4", round: 1, combatant: { id: "cb-2" } },
+      round: 1,
+      gameObj: { user: { isActiveGM: true }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    });
+    expect(apply2).not.toHaveBeenCalled();
+    expect(r2.events.filter((e) => e.kind === "fast-healing-tick")).toHaveLength(0);
+
+    // Case 3: applyDamage saves HP (10 -> 15) and THEN throws on condition update -> claim MUST stay committed so retry never double-heals (15 stays 15)!
+    const flags3: Record<string, unknown> = {};
+    const actorMidThrow = {
+      id: "clk-midthrow-3",
+      uuid: "Actor.clk-midthrow-3",
+      name: "Mid-Throw Troll",
+      statuses: new Set<string>(),
+      system: { attributes: { hp: { value: 10, max: 30 } }, abilities: { con: { total: 16 } }, traits: { fastHealing: "5" } },
+      flags: { "pf1-next": flags3 },
+      update: vi.fn(async function (this: unknown, patch: Record<string, unknown>) {
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          flags3.turnStartResolved = patch["flags.pf1-next.turnStartResolved"];
+        }
+        return this;
+      }),
+      applyDamage: vi.fn(async function (this: { system: { attributes: { hp: { value: number } } } }, delta: number) {
+        this.system.attributes.hp.value -= delta; // HP mutates 10 -> 15 first!
+        throw new Error("Condition update failed after HP save");
+      }),
+    };
+    await processActorCombatTurnStart(actorMidThrow, {
+      combat: { id: "c-r4", round: 1, combatant: { id: "cb-3" } },
+      round: 1,
+      gameObj: { user: { isActiveGM: true }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    });
+    expect(actorMidThrow.system.attributes.hp.value).toBe(15);
+    expect(actorMidThrow.update).toHaveBeenCalledTimes(1); // Claim KEPT, NOT rolled back!
+
+    // Same-turn retry MUST be a no-op (HP stays 15, NOT 20!)
+    await processActorCombatTurnStart(actorMidThrow, {
+      combat: { id: "c-r4", round: 1, combatant: { id: "cb-3" } },
+      round: 1,
+      gameObj: { user: { isActiveGM: true }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    });
+    expect(actorMidThrow.system.attributes.hp.value).toBe(15);
+    expect(actorMidThrow.applyDamage).toHaveBeenCalledTimes(1);
+  });
+
+  it("discards a stale round-2 Stabilize dialog when combat has advanced to round 3 and preserves round-3 claims (Sol R4 P2-4)", async () => {
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    let clickFn: ((ev: unknown) => void) | null = null;
+    let mounted = false;
+    let stripRemoved = false;
+    const stabBtn = {
+      dataset: { promptId: "stabilize", promptKind: "stabilize", resolvedKey: "stabilize" },
+      disabled: false,
+      removed: false,
+      remove: function () { this.removed = true; },
+    };
+    const stripEl = {
+      addEventListener: (ev: string, fn: (e: unknown) => void) => { if (ev === "click") clickFn = fn; },
+      querySelectorAll: () => (stabBtn.removed ? [] : [stabBtn]),
+      remove: () => { stripRemoved = true; },
+    };
+    (globalThis as Record<string, unknown>).document = {
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+      body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+    };
+
+    try {
+      let resolveRound2Roll: ((val: unknown) => void) | null = null;
+      const rollAbilitySpy = vi.fn(() => new Promise((res) => { resolveRound2Roll = res; }));
+      const toggleStatusSpy = vi.fn(async () => true);
+      const flagsObj: Record<string, unknown> = {};
+      const updateSpy = vi.fn(async (patch: Record<string, unknown>) => {
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          flagsObj.turnStartResolved = patch["flags.pf1-next.turnStartResolved"];
+        }
+        return dyingPc;
+      });
+      const dyingPc = {
+        id: "pc-stale-r2",
+        uuid: "Actor.pc-stale-r2",
+        name: "Round 2 Dying PC",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(["dying"]),
+        system: {
+          attributes: { hp: { value: -4, max: 20 } },
+          abilities: { con: { total: 12, mod: 1 } },
+          traits: {},
+          rollAbility: rollAbilitySpy,
+        },
+        flags: { "pf1-next": flagsObj },
+        toggleStatusEffect: toggleStatusSpy,
+        update: updateSpy,
+      };
+      const liveCombat = {
+        id: "c-stale",
+        started: true,
+        round: 2,
+        turn: 0,
+        combatant: { id: "cb-pc", actor: dyingPc },
+      };
+
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: {
+          user: { id: "u-1", isGM: false },
+          combat: liveCombat,
+          combats: { get: (id: string) => (id === "c-stale" ? liveCombat : undefined) },
+          settings: { settings: new Map(), get: () => false },
+        } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) {
+        fn(liveCombat, { round: 2, turn: 0 });
+      }
+      expect(clickFn).toBeTypeOf("function");
+
+      // Open Stabilize dialog during Round 2
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 10));
+      expect(rollAbilitySpy).toHaveBeenCalledTimes(1);
+
+      // Advance combat to Round 3 and record a Round-3 turnStartResolved claim while Round-2 dialog is still open
+      liveCombat.round = 3;
+      const round3Claim = {
+        combatId: "c-stale",
+        round: 3,
+        turnToken: "c-stale:3:cb-pc",
+        kinds: { bleed: "c-stale:3:cb-pc" },
+      };
+      flagsObj.turnStartResolved = round3Claim;
+
+      // Now user finishes the stale Round-2 dialog with a passing roll (15 >= 10)
+      resolveRound2Roll!({ roll: { total: 15 } });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(toggleStatusSpy).not.toHaveBeenCalled();
+      expect(updateSpy).not.toHaveBeenCalled();
+      expect(flagsObj.turnStartResolved).toEqual(round3Claim);
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
   });
 });
