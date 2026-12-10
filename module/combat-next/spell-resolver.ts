@@ -115,6 +115,174 @@ export type TargetFilterMode = "hostile" | "friendly" | "all";
 export type SpellSaveResolutionMode = "auto-all" | "auto-npc-prompt-pc" | "prompt-all";
 
 /**
+ * Explicit opt-in energy polarity mode (Master Spec v2.5 L2.4, `CegarHardening.lean:588`).
+ * NEVER auto-inverts positive/negative damage inside `ActorPF#applyDamage`; polarity resolves
+ * at most once here in the action / spell layer.
+ */
+export type EnergyPolarityMode =
+  | "none"
+  | "heal-living-harm-undead"
+  | "harm-living-heal-undead"
+  | "damage-undead-only";
+
+export type EnergyPolarityOutcomeKind =
+  | "damage"
+  | "heal"
+  | "immune-construct"
+  | "unaffected";
+
+export interface EnergyPolarityTargetInfo {
+  readonly isUndead?: boolean;
+  /** Living creatures healed by negative energy and harmed by positive energy (e.g., Dhampir). */
+  readonly negativeEnergyAffinity?: boolean;
+  /** Constructs are immune to positive/negative energy healing and damage (CRB p. 307). */
+  readonly isConstruct?: boolean;
+  readonly currentHp?: number;
+  readonly maxHp?: number;
+}
+
+export interface EnergyPolarityResolution {
+  readonly mode: EnergyPolarityMode;
+  readonly effect: EnergyPolarityOutcomeKind;
+  readonly rawAmount: number;
+  readonly finalHpDamage: number;
+  readonly hpHealAmount: number;
+  readonly resultingHp: number | null;
+  readonly floorApplied: boolean;
+  readonly clampedAtMaxHp: boolean;
+}
+
+/**
+ * Resolves explicit opt-in action-layer positive/negative energy polarity against a single target.
+ * - `"none"` passes raw damage straight through without auto-inversion.
+ * - Constructs are immune to energy polarity effects (`immune-construct`, 0 damage / 0 heal).
+ * - Undead and living creatures with `negativeEnergyAffinity` (e.g., Dhampir) heal from negative
+ *   energy and take damage from positive energy.
+ * - Healing clamps at `target.maxHp` when provided; damage respects `minHpFloor` (e.g., *Harm* `1`).
+ */
+export function resolveActionEnergyPolarity(input: {
+  readonly energyPolarity?: EnergyPolarityMode;
+  readonly amount: number;
+  readonly target: EnergyPolarityTargetInfo;
+  readonly minHpFloor?: number;
+}): EnergyPolarityResolution {
+  const mode: EnergyPolarityMode = input.energyPolarity ?? "none";
+  const rawAmount = Math.max(0, Math.floor(Number.isFinite(input.amount) ? input.amount : 0));
+  const curHp = typeof input.target.currentHp === "number" && Number.isFinite(input.target.currentHp)
+    ? Math.trunc(input.target.currentHp)
+    : undefined;
+  const maxHp = typeof input.target.maxHp === "number" && Number.isFinite(input.target.maxHp)
+    ? Math.trunc(input.target.maxHp)
+    : undefined;
+  const floor = typeof input.minHpFloor === "number" && Number.isFinite(input.minHpFloor)
+    ? Math.trunc(input.minHpFloor)
+    : undefined;
+
+  if (mode === "none") {
+    return {
+      mode,
+      effect: "damage",
+      rawAmount,
+      finalHpDamage: rawAmount,
+      hpHealAmount: 0,
+      resultingHp: curHp !== undefined ? curHp - rawAmount : null,
+      floorApplied: false,
+      clampedAtMaxHp: false,
+    };
+  }
+
+  if (input.target.isConstruct === true) {
+    return {
+      mode,
+      effect: "immune-construct",
+      rawAmount,
+      finalHpDamage: 0,
+      hpHealAmount: 0,
+      resultingHp: curHp ?? null,
+      floorApplied: false,
+      clampedAtMaxHp: false,
+    };
+  }
+
+  const healedByNegative = Boolean(input.target.isUndead || input.target.negativeEnergyAffinity);
+
+  const applyHeal = (): EnergyPolarityResolution => {
+    if (curHp !== undefined && maxHp !== undefined) {
+      const missing = Math.max(0, maxHp - curHp);
+      const hpHealAmount = Math.min(rawAmount, missing);
+      return {
+        mode,
+        effect: "heal",
+        rawAmount,
+        finalHpDamage: 0,
+        hpHealAmount,
+        resultingHp: curHp + hpHealAmount,
+        floorApplied: false,
+        clampedAtMaxHp: hpHealAmount < rawAmount,
+      };
+    }
+    return {
+      mode,
+      effect: "heal",
+      rawAmount,
+      finalHpDamage: 0,
+      hpHealAmount: rawAmount,
+      resultingHp: curHp !== undefined ? curHp + rawAmount : null,
+      floorApplied: false,
+      clampedAtMaxHp: false,
+    };
+  };
+
+  const applyDamage = (): EnergyPolarityResolution => {
+    if (curHp !== undefined && floor !== undefined) {
+      const maxAllowedDamage = Math.max(0, curHp - floor);
+      const finalHpDamage = Math.min(rawAmount, maxAllowedDamage);
+      return {
+        mode,
+        effect: "damage",
+        rawAmount,
+        finalHpDamage,
+        hpHealAmount: 0,
+        resultingHp: curHp - finalHpDamage,
+        floorApplied: finalHpDamage < rawAmount,
+        clampedAtMaxHp: false,
+      };
+    }
+    return {
+      mode,
+      effect: "damage",
+      rawAmount,
+      finalHpDamage: rawAmount,
+      hpHealAmount: 0,
+      resultingHp: curHp !== undefined ? curHp - rawAmount : null,
+      floorApplied: false,
+      clampedAtMaxHp: false,
+    };
+  };
+
+  if (mode === "heal-living-harm-undead") {
+    return healedByNegative ? applyDamage() : applyHeal();
+  }
+  if (mode === "harm-living-heal-undead") {
+    return healedByNegative ? applyHeal() : applyDamage();
+  }
+  // mode === "damage-undead-only" (e.g., Disrupt Undead)
+  if (input.target.isUndead === true) {
+    return applyDamage();
+  }
+  return {
+    mode,
+    effect: "unaffected",
+    rawAmount,
+    finalHpDamage: 0,
+    hpHealAmount: 0,
+    resultingHp: curHp ?? null,
+    floorApplied: false,
+    clampedAtMaxHp: false,
+  };
+}
+
+/**
  * Normalizes symbolic or Foundry numeric token dispositions (-2, -1, 0, 1).
  */
 export function normalizeDisposition(
@@ -152,6 +320,12 @@ export interface SpellTargetInput {
   readonly lowersSr?: boolean;
   /** Target defensive profile wired into ResistanceDRResolver. */
   readonly defenses?: TargetDefenseProfile;
+  /** Opt-in energy polarity creature metadata (Master Spec v2.5 L2.4). */
+  readonly isUndead?: boolean;
+  readonly negativeEnergyAffinity?: boolean;
+  readonly isConstruct?: boolean;
+  readonly currentHp?: number;
+  readonly maxHp?: number;
   /** Optional pre-rolled d20 values for interactive table play or targeted overrides. */
   readonly preRolled?: {
     readonly sr?: number;
@@ -256,6 +430,10 @@ export interface SpellCastInput {
   readonly metamagicSummary?: string | null;
   /** Optional rolled damage formula headline shown on the card (e.g., `"10d6 fire (35)"`). */
   readonly damageFormulaLabel?: string | null;
+  /** Explicit opt-in positive/negative energy polarity mode (default `"none"`). */
+  readonly energyPolarity?: EnergyPolarityMode;
+  /** Optional minimum HP floor for damaging spells such as *Harm* (`minHpFloor: 1`). */
+  readonly minHpFloor?: number;
   readonly targets: readonly SpellTargetInput[];
   readonly rng?: SpellRngInput;
 }
@@ -327,6 +505,11 @@ export interface TargetSpellResolutionState {
   readonly willing?: boolean;
   readonly lowersSr?: boolean;
   readonly defenses?: TargetDefenseProfile;
+  readonly isUndead?: boolean;
+  readonly negativeEnergyAffinity?: boolean;
+  readonly isConstruct?: boolean;
+  readonly currentHp?: number;
+  readonly maxHp?: number;
 }
 
 export interface TargetSpellOutcome {
@@ -344,6 +527,8 @@ export interface TargetSpellOutcome {
   readonly damage: DamageResolutionResult | null;
   readonly rawDamageParts: readonly DamagePart[];
   readonly finalHpDamage: number;
+  readonly hpHealAmount?: number;
+  readonly polarityOutcome?: EnergyPolarityOutcomeKind;
   readonly appliedConditions: readonly AppliedSpellCondition[];
   readonly notes: readonly string[];
   /** Private target stats snapshot for deterministic interactive save/SR follow-ups (kept GM-only). */
@@ -383,6 +568,8 @@ export interface SpellCastResolution {
   readonly shadowAnalytics: ShadowCastResult | null;
   readonly metamagicSummary: string | null;
   readonly damageFormulaLabel: string | null;
+  readonly energyPolarity?: EnergyPolarityMode;
+  readonly minHpFloor?: number;
   readonly outcomes: readonly TargetSpellOutcome[];
   readonly skippedTargets: readonly SkippedSpellTarget[];
   readonly effectUuid: string | null;
@@ -479,15 +666,23 @@ function evaluateTargetDamageAndConditions(
   shadowOutcome: ShadowDisbeliefOutcome | null,
   rng: SpellRng,
   notes: string[],
+  polarityContext?: {
+    readonly energyPolarity?: EnergyPolarityMode;
+    readonly minHpFloor?: number;
+    readonly targetInfo?: EnergyPolarityTargetInfo;
+  },
 ): {
   readonly damage: DamageResolutionResult | null;
   readonly finalHpDamage: number;
+  readonly hpHealAmount: number;
+  readonly polarityOutcome?: EnergyPolarityOutcomeKind;
   readonly appliedConditions: readonly AppliedSpellCondition[];
 } {
   if (saveOutcome?.status === "pending") {
     return {
       damage: null,
       finalHpDamage: 0,
+      hpHealAmount: 0,
       appliedConditions: [],
     };
   }
@@ -505,22 +700,77 @@ function evaluateTargetDamageAndConditions(
   }
 
   let damageResult: DamageResolutionResult | null = null;
+  let finalHpDamage = 0;
+  let hpHealAmount = 0;
+  let polarityOutcome: EnergyPolarityOutcomeKind | undefined;
+  const polarityMode = polarityContext?.energyPolarity ?? "none";
+
   if (rawParts.length > 0) {
     const realityMult = shadowOutcome ? shadowOutcome.realityMultiplier : 1.0;
     const scaledParts: DamagePart[] = rawParts.map((part) => ({
       ...part,
       amount: realityMult === 1.0 ? part.amount : Math.floor(part.amount * realityMult),
     }));
+    const rawScaledTotal = scaledParts.reduce((sum, p) => sum + Math.max(0, Math.floor(p.amount)), 0);
 
-    damageResult = resolveDamage(
-      {
-        parts: scaledParts,
-        isSpellOrSupernatural: true,
-        isMagical: true,
-        ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
-      },
-      defenses ?? {},
-    );
+    if (polarityMode !== "none") {
+      const targetInfo = polarityContext?.targetInfo ?? {};
+      const probe = resolveActionEnergyPolarity({
+        energyPolarity: polarityMode,
+        amount: rawScaledTotal,
+        target: targetInfo,
+        minHpFloor: polarityContext?.minHpFloor,
+      });
+      polarityOutcome = probe.effect;
+      if (probe.effect === "heal") {
+        hpHealAmount = probe.hpHealAmount;
+        finalHpDamage = 0;
+        notes.push(
+          probe.clampedAtMaxHp
+            ? `Heals +${hpHealAmount} HP (clamped to max HP)`
+            : `Heals +${hpHealAmount} HP`,
+        );
+      } else if (probe.effect === "immune-construct") {
+        hpHealAmount = 0;
+        finalHpDamage = 0;
+        notes.push("Construct immune to positive/negative energy");
+      } else if (probe.effect === "unaffected") {
+        hpHealAmount = 0;
+        finalHpDamage = 0;
+        notes.push("Target unaffected by undead-only energy");
+      } else {
+        damageResult = resolveDamage(
+          {
+            parts: scaledParts,
+            isSpellOrSupernatural: true,
+            isMagical: true,
+            ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
+          },
+          defenses ?? {},
+        );
+        const postFloor = resolveActionEnergyPolarity({
+          energyPolarity: polarityMode,
+          amount: damageResult.finalHpDamage,
+          target: targetInfo,
+          minHpFloor: polarityContext?.minHpFloor,
+        });
+        finalHpDamage = postFloor.finalHpDamage;
+        if (postFloor.floorApplied && polarityContext?.minHpFloor !== undefined) {
+          notes.push(`Damage capped to leave target at ${polarityContext.minHpFloor} HP minimum`);
+        }
+      }
+    } else {
+      damageResult = resolveDamage(
+        {
+          parts: scaledParts,
+          isSpellOrSupernatural: true,
+          isMagical: true,
+          ...(saveContextForDamage ? { save: saveContextForDamage } : {}),
+        },
+        defenses ?? {},
+      );
+      finalHpDamage = damageResult.finalHpDamage;
+    }
   }
 
   const appliedConditions: AppliedSpellCondition[] = [];
@@ -592,7 +842,9 @@ function evaluateTargetDamageAndConditions(
 
   return {
     damage: damageResult,
-    finalHpDamage: damageResult?.finalHpDamage ?? 0,
+    finalHpDamage,
+    hpHealAmount,
+    ...(polarityOutcome ? { polarityOutcome } : {}),
     appliedConditions,
   };
 }
@@ -661,6 +913,11 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       ...(target.willing !== undefined ? { willing: target.willing } : {}),
       ...(target.lowersSr !== undefined ? { lowersSr: target.lowersSr } : {}),
       ...(target.defenses ? { defenses: target.defenses } : {}),
+      ...(target.isUndead !== undefined ? { isUndead: target.isUndead } : {}),
+      ...(target.negativeEnergyAffinity !== undefined ? { negativeEnergyAffinity: target.negativeEnergyAffinity } : {}),
+      ...(target.isConstruct !== undefined ? { isConstruct: target.isConstruct } : {}),
+      ...(target.currentHp !== undefined ? { currentHp: target.currentHp } : {}),
+      ...(target.maxHp !== undefined ? { maxHp: target.maxHp } : {}),
     };
 
     // 1. Spell Resistance Check (skipped cleanly when sr === false, target has no SR, or target lowers SR)
@@ -915,6 +1172,19 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       shadowOutcome,
       rng,
       notes,
+      input.energyPolarity && input.energyPolarity !== "none"
+        ? {
+          energyPolarity: input.energyPolarity,
+          ...(input.minHpFloor !== undefined ? { minHpFloor: input.minHpFloor } : {}),
+          targetInfo: {
+            isUndead: target.isUndead,
+            negativeEnergyAffinity: target.negativeEnergyAffinity,
+            isConstruct: target.isConstruct,
+            currentHp: target.currentHp,
+            maxHp: target.maxHp,
+          },
+        }
+        : undefined,
     );
 
     outcomes.push({
@@ -932,6 +1202,8 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
       damage: evaluated.damage,
       rawDamageParts: rawParts,
       finalHpDamage: evaluated.finalHpDamage,
+      ...(evaluated.hpHealAmount > 0 ? { hpHealAmount: evaluated.hpHealAmount } : {}),
+      ...(evaluated.polarityOutcome ? { polarityOutcome: evaluated.polarityOutcome } : {}),
       appliedConditions: evaluated.appliedConditions,
       notes,
       targetState,
@@ -967,6 +1239,8 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     shadowAnalytics,
     metamagicSummary: input.metamagicSummary ?? null,
     damageFormulaLabel: input.damageFormulaLabel ?? null,
+    ...(input.energyPolarity && input.energyPolarity !== "none" ? { energyPolarity: input.energyPolarity } : {}),
+    ...(input.minHpFloor !== undefined ? { minHpFloor: input.minHpFloor } : {}),
     outcomes,
     skippedTargets: skipped,
     effectUuid: input.effectUuid ?? null,
@@ -1094,6 +1368,19 @@ export function applyTargetSrRoll(
       outcome.shadow,
       rng,
       notes,
+      resolution.energyPolarity && resolution.energyPolarity !== "none"
+        ? {
+          energyPolarity: resolution.energyPolarity,
+          ...(resolution.minHpFloor !== undefined ? { minHpFloor: resolution.minHpFloor } : {}),
+          targetInfo: {
+            isUndead: outcome.targetState?.isUndead,
+            negativeEnergyAffinity: outcome.targetState?.negativeEnergyAffinity,
+            isConstruct: outcome.targetState?.isConstruct,
+            currentHp: outcome.targetState?.currentHp,
+            maxHp: outcome.targetState?.maxHp,
+          },
+        }
+        : undefined,
     );
 
     return {
@@ -1103,6 +1390,8 @@ export function applyTargetSrRoll(
       save: nextSave,
       damage: evaluated.damage,
       finalHpDamage: evaluated.finalHpDamage,
+      ...(evaluated.hpHealAmount > 0 ? { hpHealAmount: evaluated.hpHealAmount } : {}),
+      ...(evaluated.polarityOutcome ? { polarityOutcome: evaluated.polarityOutcome } : {}),
       appliedConditions: evaluated.appliedConditions,
       notes,
     };
@@ -1196,6 +1485,19 @@ export function applyTargetSaveRoll(
       outcome.shadow,
       rng,
       notes,
+      resolution.energyPolarity && resolution.energyPolarity !== "none"
+        ? {
+          energyPolarity: resolution.energyPolarity,
+          ...(resolution.minHpFloor !== undefined ? { minHpFloor: resolution.minHpFloor } : {}),
+          targetInfo: {
+            isUndead: outcome.targetState?.isUndead,
+            negativeEnergyAffinity: outcome.targetState?.negativeEnergyAffinity,
+            isConstruct: outcome.targetState?.isConstruct,
+            currentHp: outcome.targetState?.currentHp,
+            maxHp: outcome.targetState?.maxHp,
+          },
+        }
+        : undefined,
     );
 
     return {
@@ -1204,6 +1506,8 @@ export function applyTargetSaveRoll(
       save: saveOutcome,
       damage: evaluated.damage,
       finalHpDamage: evaluated.finalHpDamage,
+      ...(evaluated.hpHealAmount > 0 ? { hpHealAmount: evaluated.hpHealAmount } : {}),
+      ...(evaluated.polarityOutcome ? { polarityOutcome: evaluated.polarityOutcome } : {}),
       appliedConditions: evaluated.appliedConditions,
       notes,
     };

@@ -511,26 +511,37 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
             document: { uuid: "Actor.a1.Item.heroism" },
           },
         ],
-        flags: {
-          "pf1-next": {
-            auraRules: [
-              {
-                key: "FlatModifier",
-                selector: "will",
-                bonusType: "morale",
-                value: 4,
-                sourceTag: "aura:courage",
-                label: "Aura of Courage",
-                deferred: true,
-                predicate: ["save:against:fear"],
-              },
-            ],
-          },
-        },
       };
-      const delta = computeContextualSaveDeltaForActor(actor, "will", {
-        descriptors: ["fear"],
-      });
+      const courageSpatialState = {
+        tokenId: "tok-l13",
+        activeAuras: [],
+        suppressedAuras: [],
+        blockedByLineOfEffect: [],
+        activeRules: [
+          {
+            key: "FlatModifier" as const,
+            selector: "will",
+            bonusType: "morale" as const,
+            value: 4,
+            sourceTag: "aura:courage",
+            label: "Aura of Courage",
+            deferred: true,
+            predicate: ["save:against:fear"],
+          },
+        ],
+        appliedConditions: [],
+        nonEscalatingConditions: [],
+        grantedImmunities: [],
+        strippedImmunities: [],
+        effectiveImmunities: [],
+        inAntimagicField: false,
+      };
+      const delta = computeContextualSaveDeltaForActor(
+        actor,
+        "will",
+        { descriptors: ["fear"] },
+        { spatialState: courageSpatialState },
+      );
       expect(delta).toBe(2);
     });
 
@@ -573,23 +584,38 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
           { id: "c2", target: "will", type: "untyped", operator: "set", value: 8, isActive: true },
           { id: "c3", target: "will", type: "morale", operator: "add", value: 2, isActive: true },
         ],
-        flags: {
-          "pf1-next": {
-            auraRules: [
-              {
-                key: "FlatModifier",
-                selector: "will",
-                bonusType: "morale",
-                value: 4,
-                sourceTag: "aura:courage",
-                deferred: true,
-                predicate: ["save:against:fear"],
-              },
-            ],
-          },
-        },
       };
-      expect(computeContextualSaveDeltaForActor(setActor, "will", { descriptors: ["fear"] })).toBe(2);
+      const setAuraState = {
+        tokenId: "tok-l13-set",
+        activeAuras: [],
+        suppressedAuras: [],
+        blockedByLineOfEffect: [],
+        activeRules: [
+          {
+            key: "FlatModifier" as const,
+            selector: "will",
+            bonusType: "morale" as const,
+            value: 4,
+            sourceTag: "aura:courage",
+            deferred: true,
+            predicate: ["save:against:fear"],
+          },
+        ],
+        appliedConditions: [],
+        nonEscalatingConditions: [],
+        grantedImmunities: [],
+        strippedImmunities: [],
+        effectiveImmunities: [],
+        inAntimagicField: false,
+      };
+      expect(
+        computeContextualSaveDeltaForActor(
+          setActor,
+          "will",
+          { descriptors: ["fear"] },
+          { spatialState: setAuraState },
+        ),
+      ).toBe(2);
     });
   });
 

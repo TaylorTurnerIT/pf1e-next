@@ -2203,6 +2203,15 @@ describe("Ported foundryvtt-pf1-alt-sheet + PF1e-Next Integration", () => {
       },
       items: [
         {
+          id: "atk-bite-prim",
+          name: "Bite",
+          type: "attack",
+          system: {
+            subType: "natural",
+            actions: { actBite: { actionType: "mwak", naturalAttack: { primary: true }, damage: { parts: [{ formula: "1d6", types: ["piercing"] }] } } },
+          },
+        },
+        {
           id: "atk-claw-sec",
           name: "Secondary Claw",
           type: "attack",

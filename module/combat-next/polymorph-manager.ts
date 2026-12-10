@@ -1058,13 +1058,18 @@ function synthesizeNaturalAttacks(
     totalAttackCount += def.count;
   }
   const hasSingleNaturalAttackOnly = totalAttackCount === 1;
+  const hasSingleNaturalType = defs.length === 1;
 
   return defs.map((def) => {
-    const attackBonus = bab + strMod + sizeAttackMod + (def.primary ? 0 : -5);
+    // Master Spec v2.5 L3.2 (Bestiary UMR): sole natural attack OR single natural attack type with
+    // multiple attacks (e.g. "2 Wings") is treated as primary (+0 attack); 1.5x Str applies strictly
+    // when totalAttackCount === 1.
+    const effectivePrimary = def.primary || hasSingleNaturalAttackOnly || hasSingleNaturalType;
+    const attackBonus = bab + strMod + sizeAttackMod + (effectivePrimary ? 0 : -5);
     let strDamageBonus: number;
     if (hasSingleNaturalAttackOnly) {
       strDamageBonus = strMod > 0 ? Math.floor(strMod * 1.5) : strMod;
-    } else if (def.primary) {
+    } else if (effectivePrimary) {
       strDamageBonus = strMod;
     } else {
       strDamageBonus = strMod > 0 ? Math.floor(strMod * 0.5) : strMod;
@@ -1077,7 +1082,7 @@ function synthesizeNaturalAttacks(
     return {
       name: def.name,
       count: def.count,
-      primary: def.primary,
+      primary: effectivePrimary,
       limbId: def.limbId,
       attackBonus,
       dice: def.dice,

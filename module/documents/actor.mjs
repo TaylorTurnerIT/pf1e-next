@@ -1,6 +1,8 @@
 import { RollPF } from "@dice/roll.mjs";
+import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "@root/combat-next/aura-manager.ts";
 import {
   escalateCondition,
+  evaluateNonlethalThresholds,
   resolveConditionId,
 } from "@root/combat-next/conditions-next.ts";
 import { extractActorDefenses } from "@root/combat-next/target-defense-adapter.ts";
@@ -461,6 +463,64 @@ export class ActorPF extends foundry.documents.Actor {
   }
 
   /**
+   * Master Spec v2.5 L2.6: exclude legacy `flags["pf1-next"].auraManaged` ActiveEffects
+   * from actor-wide preparation and condition inputs while preserving ordinary effects.
+   *
+   * @override
+   */
+  * allApplicableEffects() {
+    for (const effect of super.allApplicableEffects()) {
+      if (effect?.flags?.["pf1-next"]?.auraManaged === true) continue;
+      yield effect;
+    }
+  }
+
+  /**
+   * Returns actor statuses excluding any status backed solely by a legacy `auraManaged`
+   * ActiveEffect (safe in both live Foundry and plain-object unit test harnesses).
+   *
+   * @returns {Set<string>}
+   */
+  getNonAuraManagedStatuses() {
+    const rawStatuses = this.statuses instanceof Set
+      ? new Set(this.statuses)
+      : new Set(Array.isArray(this.statuses) ? this.statuses : []);
+    const directEffects = Array.from(this.effects ?? []);
+    if (directEffects.length === 0) return rawStatuses;
+
+    const legacyManagedStatuses = new Set();
+    const ordinaryStatuses = new Set();
+    for (const ae of directEffects) {
+      if (!ae || ae.disabled === true) continue;
+      const aeStatuses = ae.statuses ? Array.from(ae.statuses) : [];
+      if (ae.flags?.["pf1-next"]?.auraManaged === true) {
+        for (const s of aeStatuses) legacyManagedStatuses.add(s);
+      }
+      else {
+        for (const s of aeStatuses) ordinaryStatuses.add(s);
+      }
+    }
+    if (legacyManagedStatuses.size === 0) return rawStatuses;
+
+    // Also include ordinary item-transferred effects so we never strip a status backed by an item
+    for (const item of Array.from(this.items ?? [])) {
+      for (const ae of Array.from(item?.effects ?? [])) {
+        if (!ae || ae.disabled === true || ae.flags?.["pf1-next"]?.auraManaged === true) continue;
+        for (const s of ae.statuses ? Array.from(ae.statuses) : []) {
+          ordinaryStatuses.add(s);
+        }
+      }
+    }
+
+    for (const st of legacyManagedStatuses) {
+      if (!ordinaryStatuses.has(st)) {
+        rawStatuses.delete(st);
+      }
+    }
+    return rawStatuses;
+  }
+
+  /**
    * Prepare {@link changes} and {@link changeOverrides}
    *
    * @internal
@@ -488,8 +548,12 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    // Add conditions
-    for (const condId of this.statuses) {
+    const effectiveStatuses = typeof this.getNonAuraManagedStatuses === "function"
+      ? this.getNonAuraManagedStatuses()
+      : this.statuses;
+
+    // Add conditions (excluding legacy auraManaged effects)
+    for (const condId of effectiveStatuses) {
       const condition = pf1.registry.conditions.get(condId);
       const mechanics = condition?.mechanics;
       if (!mechanics) continue;
@@ -508,7 +572,7 @@ export class ActorPF extends foundry.documents.Actor {
     // Master Spec v2.5 L1.2 & L1.3: compute shared canonical DenyDexCauses & reset save replay segments
     this._nonStatusLoseDexToAC = hasNonStatusLoseDexFlag;
     this._denyDexCauses = collectDenyDexCauses({
-      statusIds: this.statuses,
+      statusIds: effectiveStatuses,
       hasNonStatusLoseDexFlag,
     });
     this._hasUncannyDodge = hasUncannyDodge(this);
@@ -1468,11 +1532,13 @@ export class ActorPF extends foundry.documents.Actor {
 
   /**
    * Prepare non-breaking PF1e-Next 5-stage acyclic rule-element pipeline state on `actor.pf1eNext`.
+   * Master Spec v2.5 L2.6: strictly token-scoped spatial state (never reads legacy actor-wide `auraRules`).
    *
    * @internal
    * @category PF1e-Next
+   * @param {{ spatialState?: any, spatialTokenRef?: { sceneId: string, tokenId: string } | null, spatialRegistry?: any, isPlayerAction?: boolean }} [spatialOptions]
    */
-  _preparePf1eNext() {
+  _preparePf1eNext(spatialOptions = {}) {
     let rulesetVariant = "paizo_1pp";
     try {
       const configured = globalThis.game?.settings?.get?.("pf1", "rulesetVariant");
@@ -1566,9 +1632,37 @@ export class ActorPF extends foundry.documents.Actor {
       will: computeBaseSave("will"),
     };
 
-    const activeAuraRules = Array.isArray(this.flags?.["pf1-next"]?.auraRules)
-      ? this.flags["pf1-next"].auraRules
+    // Master Spec v2.5 L2.6: resolve spatial aura rules & AMF strictly per token (NEVER actor-wide flags!)
+    const spatialRegistry = spatialOptions?.spatialRegistry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+    let resolvedSpatialState = spatialOptions?.spatialState ?? null;
+    let spatialRefusalReason = null;
+    if (!resolvedSpatialState) {
+      const explicitTokenRef = spatialOptions?.spatialTokenRef
+        ?? (this.isToken && this.token?.id
+          ? { sceneId: String(this.token.parent?.id ?? "default-scene"), tokenId: String(this.token.id) }
+          : null);
+      if (explicitTokenRef) {
+        const lookup = spatialRegistry.resolveSpatialStateForActor({
+          actorKey: String(this.uuid ?? this.id ?? ""),
+          tokenRef: explicitTokenRef,
+          isPlayerAction: spatialOptions?.isPlayerAction === true,
+        });
+        if (lookup.ok) {
+          resolvedSpatialState = lookup.state;
+        }
+        else if (lookup.reason !== "token-not-found") {
+          spatialRefusalReason = lookup.reason;
+        }
+      }
+    }
+
+    const activeAuraRules = Array.isArray(resolvedSpatialState?.activeRules)
+      ? resolvedSpatialState.activeRules
       : [];
+    const inAntimagicField = Boolean(resolvedSpatialState?.inAntimagicField);
+    const effectiveStatuses = typeof this.getNonAuraManagedStatuses === "function"
+      ? this.getNonAuraManagedStatuses()
+      : (this.statuses ?? new Set());
 
     const prepared = DEFAULT_ACTOR_PREPARATION_PIPELINE.prepare({
       actorId: this.id ?? "actor",
@@ -1593,11 +1687,12 @@ export class ActorPF extends foundry.documents.Actor {
       denyDexCauses: typeof this.getDenyDexCauses === "function"
         ? this.getDenyDexCauses()
         : collectDenyDexCauses({
-            statusIds: this.statuses,
+            statusIds: effectiveStatuses,
             hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
           }),
       hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(this),
-      conditions: this.statuses ? [...this.statuses] : [],
+      conditions: [...effectiveStatuses],
+      inAntimagicField,
       rollOptionToggles: this.flags?.pf1?.rollOptions ?? {},
       storedChoices: this.flags?.pf1?.choices ?? {},
     });
@@ -1608,6 +1703,9 @@ export class ActorPF extends foundry.documents.Actor {
       stage2: prepared.stage2,
       stage3: prepared.stage3,
       stage4: prepared.stage4,
+      spatialState: resolvedSpatialState,
+      inAntimagicField,
+      spatialRefusalReason,
       derived: prepared.stage4.derived,
       diagnostics: prepared.stage4.derived.diagnostics,
       evaluateRollContext: (domain, extraPredicates) =>
@@ -2088,8 +2186,41 @@ export class ActorPF extends foundry.documents.Actor {
     const allowFearEscalation = context.pf1?.allowFearEscalation !== false;
     const immunities = this.getConditionImmunities();
 
-    // Merge active canvas aura immunities and immunity strips (e.g., Paladin Aura of Courage vs Antipaladin Aura of Cowardice)
-    const auraState = this.flags?.["pf1-next"]?.auraState;
+    // Master Spec v2.5 L2.6: resolve token-scoped spatial immunities & immunity stripping
+    // strictly from explicit `context.pf1.spatialState` or `TokenSpatialRegistry` by `{sceneId, tokenId}`.
+    // NEVER read legacy actor-wide `flags["pf1-next"].auraState`!
+    let auraState = context.pf1?.spatialState ?? null;
+    if (!auraState) {
+      const spatialRegistry = context.pf1?.spatialRegistry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+      const explicitTokenRef = context.pf1?.spatialTokenRef
+        ?? (this.isToken && this.token?.id
+          ? { sceneId: String(this.token.parent?.id ?? "default-scene"), tokenId: String(this.token.id) }
+          : null);
+      const actorKey = String(this.uuid ?? this.id ?? "");
+      const hasRegistryRecords = actorKey ? spatialRegistry.getActorTokenRecords(actorKey).length > 0 : false;
+      if (explicitTokenRef || hasRegistryRecords || context.pf1?.isPlayerAction === true) {
+        const lookup = spatialRegistry.resolveSpatialStateForActor({
+          actorKey,
+          tokenRef: explicitTokenRef,
+          isPlayerAction: context.pf1?.isPlayerAction === true,
+        });
+        if (lookup.ok) {
+          auraState = lookup.state;
+        }
+        else if (lookup.reason === "ambiguous-linked-tokens" || lookup.reason === "authoritative-writer-unavailable") {
+          context.pf1 ??= {};
+          context.pf1.spatialRefusalReason = lookup.reason;
+          if (isInteractive && typeof ui !== "undefined") {
+            ui.notifications?.warn?.(
+              lookup.reason === "ambiguous-linked-tokens"
+                ? "Select a specific token before applying conditions to a linked actor with different spatial auras."
+                : "Authoritative GM spatial aura writer is unavailable; condition application paused.",
+            );
+          }
+          return {};
+        }
+      }
+    }
     const auraGrantedImmunities = Array.isArray(auraState?.grantedImmunities) ? auraState.grantedImmunities : [];
     const auraStrippedImmunities = Array.isArray(auraState?.strippedImmunities) ? auraState.strippedImmunities : [];
     const strippedSet = new Set(auraStrippedImmunities.map((s) => String(s).trim().toLowerCase()));
@@ -2138,7 +2269,9 @@ export class ActorPF extends foundry.documents.Actor {
     // Normalize aliases (e.g. `blinded` -> `blind`, `flat-footed` -> `flatFooted`, `unconscious` -> `unconscious`)
     // and evaluate Fear (`shaken` -> `frightened` -> `panicked`) & Fatigue (`fatigued` -> `exhausted`) escalation!
     conditions = {};
-    const currentStatuses = new Set(this.statuses);
+    const currentStatuses = typeof this.getNonAuraManagedStatuses === "function"
+      ? this.getNonAuraManagedStatuses()
+      : new Set(this.statuses);
     const escalatedFromMap = new Map();
 
     for (const [rawId, value] of Object.entries(rawConditions)) {
@@ -2538,7 +2671,9 @@ export class ActorPF extends foundry.documents.Actor {
 
     const updateData = {};
 
-    // Wounds & Vigor
+    // Wounds & Vigor vs Normal Hit Points
+    let nonlethalTransition = null;
+    let shouldClearBleedCondition = false;
     if (useWoundsAndVigor) {
       const currentHealth = hp.value;
       let woundAdjust = 0;
@@ -2607,10 +2742,28 @@ export class ActorPF extends foundry.documents.Actor {
       const dt = isHealing ? 0 : Math.min(tmp, value);
 
       // Create update data
-      if (nld !== 0) updateData["system.attributes.hp.nonlethal"] = Math.max(0, hp.nonlethal + nld);
+      const nextNonlethal = nld === 0 ? (hp.nonlethal || 0) : Math.max(0, (hp.nonlethal || 0) + nld);
+      if (nld !== 0) updateData["system.attributes.hp.nonlethal"] = nextNonlethal;
       if (dt !== 0) updateData["system.attributes.hp.temp"] = tmp - dt;
       const newHp = Math.min(hp.value - (value - dt), hp.max);
       if (newHp !== hp.value) updateData["system.attributes.hp.value"] = newHp;
+
+      // PF1e CRB p. 191 nonlethal thresholds: nonlethal === HP -> staggered, nonlethal > HP -> unconscious
+      nonlethalTransition = evaluateNonlethalThresholds(newHp, nextNonlethal);
+      options.nonlethalTransition = nonlethalTransition;
+      if (callerOptions) callerOptions.nonlethalTransition = nonlethalTransition;
+
+      // PF1e CRB p. 566: any magical HP healing stops HP Bleed (pass `mundaneHealing: true` to skip)
+      const wasBleeding = Boolean(
+        this.statuses?.has?.("bleed")
+        || Number(this.flags?.["pf1-next"]?.bleedAmount ?? 0) > 0,
+      );
+      if (isHealing && !asNonlethal && options.mundaneHealing !== true && wasBleeding) {
+        updateData["flags.pf1-next.-=bleedAmount"] = null;
+        shouldClearBleedCondition = true;
+        options.bleedStopped = true;
+        if (callerOptions) callerOptions.bleedStopped = true;
+      }
     }
 
     if (nextDrPoolFlag) {
@@ -2698,7 +2851,22 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    return this.update(updateData);
+    const updated = await this.update(updateData);
+
+    // Master Spec v2.5 L2.5: stop Bleed condition on magical HP healing & apply CRB p. 191 nonlethal thresholds
+    if (shouldClearBleedCondition && this.statuses?.has?.("bleed") && typeof this.setConditions === "function") {
+      await this.setConditions({ bleed: false });
+    }
+    if (
+      nonlethalTransition?.conditionToApply
+      && options.applyNonlethalConditions !== false
+      && typeof this.setConditions === "function"
+      && !this.statuses?.has?.(nonlethalTransition.conditionToApply)
+    ) {
+      await this.setConditions({ [nonlethalTransition.conditionToApply]: true });
+    }
+
+    return updated;
   }
 
   /**

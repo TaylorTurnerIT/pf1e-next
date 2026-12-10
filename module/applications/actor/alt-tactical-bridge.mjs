@@ -14,6 +14,7 @@
  */
 
 import { BonusLedger } from "../../engine/bonus-ledger.ts";
+import { DEFAULT_TOKEN_SPATIAL_REGISTRY } from "../../combat-next/aura-manager.ts";
 import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   extractPipelineItemMetadata,
@@ -29,6 +30,11 @@ import {
   createSequenceRng,
   resolveAction,
 } from "../../combat-next/action-resolver.ts";
+import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
+import {
+  detectActorRageImmunities,
+  evaluateRageEntryLegality,
+} from "../../ux-next/sheets/roll-options-dock.ts";
 import {
   buildTargetCombatProfileFromToken,
   hasWeaponProperty,
@@ -103,15 +109,62 @@ const MUTUALLY_EXCLUSIVE_STANCES = Object.freeze({
   "self:mode:defensive-stance": ["self:mode:rage", "self:mode:bloodrage"],
   "self:mode:fighting-defensively": ["self:mode:total-defense"],
   "self:mode:total-defense": ["self:mode:fighting-defensively"],
+  "self:mode:twf": ["self:mode:flurry-of-blows"],
+  "self:mode:two-weapon-fighting": ["self:mode:flurry-of-blows"],
+  "self:mode:flurry-of-blows": ["self:mode:twf", "self:mode:two-weapon-fighting"],
 });
 
 /**
- * Toggle a stance option while enforcing PF1e RAW mutual exclusivity (e.g., Rage vs Combat Expertise).
+ * Single shared PF1e firearm range & Touch AC decision (Master Spec v2.5 L3.1; Tier4Systems.lean:221-225):
+ * - Early firearm: Touch AC within <= 1 range increment; max range = 5 increments.
+ * - Advanced firearm: Touch AC within <= 5 range increments; max range = 10 increments.
  */
-export function toggleStanceWithExclusivity(activeStances, optionKey) {
+export function resolveFirearmRangeDecision({ isFirearm, firearmEra, distanceFt, rangeIncrementFt }) {
+  if (!isFirearm) {
+    return { isFirearmTouch: false, maxIncrements: 10 };
+  }
+  const era = firearmEra === "advanced" ? "advanced" : "early";
+  const touchMaxIncrements = era === "advanced" ? 5 : 1;
+  const maxIncrements = era === "advanced" ? 10 : 5;
+  if (!rangeIncrementFt || rangeIncrementFt <= 0 || distanceFt === null || distanceFt === undefined) {
+    return { isFirearmTouch: true, maxIncrements };
+  }
+  return {
+    isFirearmTouch: distanceFt <= rangeIncrementFt * touchMaxIncrements,
+    maxIncrements,
+  };
+}
+
+/**
+ * Toggle a stance option while enforcing PF1e RAW mutual exclusivity (e.g., Rage vs Combat Expertise,
+ * TWF vs Flurry of Blows) and Rage/Bloodrage condition-matched fatigue/exhaustion immunity (L3.4).
+ */
+export function toggleStanceWithExclusivity(activeStances, optionKey, actor = null) {
   const next = new Set(activeStances);
   const enabling = !next.has(optionKey);
   const disabledConflicts = [];
+
+  if (enabling && (optionKey === "self:mode:rage" || optionKey === "self:mode:bloodrage") && actor) {
+    const statuses = actor.statuses instanceof Set ? actor.statuses : new Set();
+    const imm = detectActorRageImmunities(actor);
+    const check = evaluateRageEntryLegality({
+      targetActive: true,
+      fatigued: statuses.has("fatigued"),
+      exhausted: statuses.has("exhausted"),
+      fatigueImmune: imm.fatigueImmune,
+      exhaustionImmune: imm.exhaustionImmune,
+    });
+    if (!check.legal) {
+      return {
+        nextStances: next,
+        enabling: false,
+        disabledConflicts: [],
+        blocked: true,
+        reason: check.reason,
+        message: check.message,
+      };
+    }
+  }
 
   if (enabling) {
     next.add(optionKey);
@@ -127,7 +180,7 @@ export function toggleStanceWithExclusivity(activeStances, optionKey) {
     next.delete(optionKey);
   }
 
-  return { nextStances: next, enabling, disabledConflicts };
+  return { nextStances: next, enabling, disabledConflicts, blocked: false, reason: "ok", message: null };
 }
 
 /**
@@ -610,6 +663,17 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
   const naturalPrimary = typeof firstAction?.naturalAttack?.primary === "boolean"
     ? firstAction.naturalAttack.primary
     : undefined;
+  // Master Spec v2.5 L3.2: extract `naturalCount` from leading/parenthetical counts (e.g. "2 Wings", "Claws (2)")
+  let naturalCount;
+  if (sys.subType === "natural") {
+    const rawName = String(item.name ?? "").trim();
+    const leadMatch = /^(\d+)\s+/.exec(rawName);
+    const parenMatch = /\((?:×|x)?(\d+)\)\s*$/i.exec(rawName);
+    const parsedCount = Number(leadMatch?.[1] ?? parenMatch?.[1] ?? 1);
+    if (Number.isFinite(parsedCount) && parsedCount >= 1) {
+      naturalCount = Math.floor(parsedCount);
+    }
+  }
 
   // Live PF1 `WeaponModel.proficient` defaults to `false` ("Force Proficient" override);
   // real proficiency lives on `sys.isProficient` / `item.isProficient` / `actor.hasWeaponProficiency(item)`!
@@ -656,6 +720,7 @@ export function extractStrikeItemInput(item, actorSystem = {}, gripOverrides = {
     ammo,
     isTouch,
     ...(naturalPrimary === undefined ? {} : { naturalPrimary }),
+    ...(naturalCount === undefined ? {} : { naturalCount }),
     actionId: firstAction?.id ?? null,
     system: sys,
   };
@@ -720,6 +785,14 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
       { key: "FlatModifier", selector: "melee-attack", value: 2, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:atk`, label, predicate: [modeOpt] },
       { key: "FlatModifier", selector: "melee-damage", value: 2, bonusType: "morale", sourceTag: `class:${label.toLowerCase()}:dmg`, label, predicate: [modeOpt] },
       { key: "FlatModifier", selector: "ac", value: -2, bonusType: "penalty", sourceTag: `class:${label.toLowerCase()}:ac`, label, predicate: [modeOpt] },
+    );
+  }
+
+  // EitR Defensive Stance (BAB >= 1 universal combat option: -step melee atk/CMB, +step dodge AC; Master Spec v2.5 L3.3)
+  if (hasOption("self:mode:defensive-stance") && !hasCustomRuleFor("self:mode:defensive-stance")) {
+    rules.push(
+      { key: "FlatModifier", selector: ["melee-attack", "cmb"], value: "-(1 + floor(@attributes.bab.total / 4))", bonusType: "penalty", sourceTag: "eitr:defensive-stance:penalty", label: "Defensive Stance", predicate: ["self:mode:defensive-stance", { gte: ["actor:bab", 1] }] },
+      { key: "FlatModifier", selector: "ac", value: "1 + floor(@attributes.bab.total / 4)", bonusType: "dodge", sourceTag: "eitr:defensive-stance:ac", label: "Defensive Stance", predicate: ["self:mode:defensive-stance", { gte: ["actor:bab", 1] }] },
     );
   }
 
@@ -832,7 +905,7 @@ export function synthesizeActorStanceRules(items, activeStances, classes = {}, s
  * Stage-3 PF1e-Next rules with standard Foundry PF1 actor sources (armor, shield, DEX,
  * size, natural armor, base saves, ability mods, BAB, initiative, and PF1 item changes).
  */
-export function buildReconciledActorBonusLedger(actor, preparedActor) {
+export function buildReconciledActorBonusLedger(actor, preparedActor, spatialOptions = {}) {
   const sys = actor?.system ?? {};
   const entries = [];
 
@@ -925,8 +998,10 @@ export function buildReconciledActorBonusLedger(actor, preparedActor) {
     pushIfMissing({ target: "ac", value: sizeAc, bonusType: "size", sourceTag: "actor:size-ac", sourceLabel: "Size" });
   }
 
-  // Resolve current AC subtotal (excluding live PF1e-Next canvas aura rules that aren't baked into native `sys.attributes.ac`)
-  const activeAuraRuleList = Array.isArray(actor?.flags?.["pf1-next"]?.auraRules) ? actor.flags["pf1-next"].auraRules : [];
+  // Resolve current AC subtotal (excluding live PF1e-Next token-scoped aura rules that aren't baked into native `sys.attributes.ac`)
+  const activeAuraRuleList = Array.isArray(spatialOptions?.spatialState?.activeRules)
+    ? spatialOptions.spatialState.activeRules
+    : [];
   const auraSourceTags = new Set(activeAuraRuleList.map((r) => String(r?.sourceTag ?? "")).filter(Boolean));
   const acNormalTotal = Number(sys.attributes?.ac?.normal?.total ?? 10);
   const nonAuraEntries = auraSourceTags.size > 0
@@ -1007,7 +1082,13 @@ export function resolveActiveRulesetVariant() {
  * Build complete PF1e-Next 5-stage pipeline input, reconciled `BonusLedger`, stance items,
  * and Unified Strikes from a Foundry actor.
  */
-export function buildPipelineBundleFromActor(actor, activeStances = new Set(), gripOverrides = {}, stanceSuboptions = {}) {
+export function buildPipelineBundleFromActor(
+  actor,
+  activeStances = new Set(),
+  gripOverrides = {},
+  stanceSuboptions = {},
+  spatialOptions = {},
+) {
   const sys = actor?.system ?? {};
   const items = Array.from(actor?.items ?? []);
   const classes = {};
@@ -1068,9 +1149,34 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
   const synthesizedRules = synthesizeActorStanceRules(items, activeStances, classes, stanceSuboptions);
   rules.push(...synthesizedRules);
 
-  // Merge active spatial canvas aura Rule Elements (Inspire Courage, Aura of Courage, Aura of Justice, Magic Circle)
-  const activeAuraRules = Array.isArray(actor?.flags?.["pf1-next"]?.auraRules)
-    ? actor.flags["pf1-next"].auraRules
+  // Master Spec v2.5 L2.6: resolve spatial aura rules & AMF strictly per token (NEVER actor-wide flags!)
+  const spatialRegistry = spatialOptions?.spatialRegistry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+  let resolvedSpatialState = spatialOptions?.spatialState ?? null;
+  let spatialRefusalReason = null;
+  if (!resolvedSpatialState) {
+    const explicitTokenRef = spatialOptions?.tokenRef
+      ?? (actor?.isToken && actor?.token?.id
+        ? { sceneId: String(actor.token.parent?.id ?? "default-scene"), tokenId: String(actor.token.id) }
+        : null);
+    const actorKey = String(actor?.uuid ?? actor?.id ?? "");
+    const hasRecords = actorKey ? spatialRegistry.getActorTokenRecords(actorKey).length > 0 : false;
+    if (explicitTokenRef || hasRecords || spatialOptions?.isPlayerAction === true) {
+      const lookup = spatialRegistry.resolveSpatialStateForActor({
+        actorKey,
+        tokenRef: explicitTokenRef,
+        isPlayerAction: spatialOptions?.isPlayerAction === true,
+      });
+      if (lookup.ok) {
+        resolvedSpatialState = lookup.state;
+      }
+      else if (lookup.reason === "ambiguous-linked-tokens" || lookup.reason === "authoritative-writer-unavailable") {
+        spatialRefusalReason = lookup.reason;
+      }
+    }
+  }
+
+  const activeAuraRules = Array.isArray(resolvedSpatialState?.activeRules)
+    ? resolvedSpatialState.activeRules
     : [];
   if (activeAuraRules.length > 0) {
     rules.push(...activeAuraRules);
@@ -1123,6 +1229,7 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
       will: Number(sys.attributes?.savingThrows?.will?.base ?? 0),
     },
     classes,
+    inAntimagicField: Boolean(resolvedSpatialState?.inAntimagicField),
     rollOptionToggles,
   };
 
@@ -1135,7 +1242,9 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
     gripOverrides,
   };
   const unifiedStrikes = buildUnifiedStrikes(preparedActor, strikeItems, strikeRollOptions);
-  const bonusLedger = buildReconciledActorBonusLedger(actor, preparedActor);
+  const bonusLedger = buildReconciledActorBonusLedger(actor, preparedActor, {
+    spatialState: resolvedSpatialState,
+  });
 
   return {
     rulesetVariant,
@@ -1145,6 +1254,9 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
     ownedStanceItems,
     strikeItems,
     unifiedStrikes,
+    spatialState: resolvedSpatialState,
+    inAntimagicField: Boolean(resolvedSpatialState?.inAntimagicField),
+    spatialRefusalReason,
   };
 }
 
@@ -1869,7 +1981,13 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
     }
   }
   else if (rangeIncrementFt) {
-    const maxIncrements = isThrown ? 5 : 10;
+    const firearmDecision = resolveFirearmRangeDecision({
+      isFirearm: Boolean(strike?.isFirearm),
+      firearmEra: strike?.firearmEra ?? null,
+      distanceFt,
+      rangeIncrementFt,
+    });
+    const maxIncrements = isThrown ? 5 : (strike?.isFirearm ? firearmDecision.maxIncrements : 10);
     const maxRange = rangeIncrementFt * maxIncrements;
     const extraIncrements = Math.max(0, Math.ceil(distanceFt / rangeIncrementFt) - 1);
     rangePenalty = extraIncrements * -2;
@@ -2668,6 +2786,31 @@ export async function executeStrikeAttackRoll({
   isGM,
   gmPrivacyMode = false,
 }) {
+  // Master Spec v2.5 L2.5: enforce Nauseated (move-only) & Staggered (no full-round; restricted Charge ok)
+  const actorStatuses = actor?.statuses instanceof Set ? actor.statuses : null;
+  if (actorStatuses && actorStatuses.size > 0) {
+    const requestedActionCategory = formState?.charge
+      ? "charge"
+      : (mode === "full" && (strike?.attacks?.length ?? 1) > 1 ? "full" : "standard");
+    const condCheck = evaluateActionConditionRestrictions(actorStatuses, requestedActionCategory);
+    if (!condCheck.allowed) {
+      const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
+      const warning = condCheck.message || "Action blocked by active condition.";
+      ui?.notifications?.warn?.(warning);
+      return {
+        blocked: true,
+        reason: condCheck.reason,
+        warning,
+        resolution: null,
+        cardContext: null,
+        persistedCardContext: null,
+        preview,
+        rolls: [],
+        chatMessage: null,
+      };
+    }
+  }
+
   // Block melee attacks when no target was selected and no enemy is within legal melee reach
   if (tactical?.noMeleeEnemyInReach && !formState?.manualRangeOverride) {
     const preview = computeAttackDialogPreview({ strike, mode, attackIndex, tactical, formState, activeStances, actor, skipAmmoPlan: true });
@@ -2690,7 +2833,23 @@ export async function executeStrikeAttackRoll({
 
   const isMelee = preview.isMelee;
   const isManeuver = strike.category === "maneuver" || mode === "maneuver";
-  const isTouch = Boolean(strike.isTouch);
+  const firearmRange = resolveFirearmRangeDecision({
+    isFirearm: Boolean(strike.isFirearm),
+    firearmEra: strike.firearmEra ?? null,
+    distanceFt: tactical?.distanceFt ?? null,
+    rangeIncrementFt: strike.rangeIncrementFt ?? null,
+  });
+  const isTouch = strike.isFirearm ? firearmRange.isFirearmTouch : Boolean(strike.isTouch);
+  const strikeRollOptions = [];
+  if (strike.isFirearm && firearmRange.isFirearmTouch) {
+    strikeRollOptions.push("attack:firearm-touch");
+  }
+  else if (isTouch) {
+    strikeRollOptions.push("attack:touch");
+  }
+  if (formState?.charge) strikeRollOptions.push("action:charge");
+  else if (mode === "full" && (preview.previewChips?.length ?? 1) > 1) strikeRollOptions.push("action:full-attack");
+  else strikeRollOptions.push("action:standard-attack");
 
   let attackKind = isMelee ? "melee" : "ranged";
   if (isManeuver) attackKind = "maneuver";
@@ -2906,6 +3065,7 @@ export async function executeStrikeAttackRoll({
     isActualAdamantine,
     isMagical: volleyIsMagical,
     attackModifiers,
+    rollOptions: strikeRollOptions,
     ...(clusteredShots ? { toggles: { clusteredShots: true } } : {}),
   };
 

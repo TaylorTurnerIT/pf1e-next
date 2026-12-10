@@ -255,7 +255,8 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     domain: "melee-attack",
     actionCost: "free",
     rulesetScope: "always",
-    matchKeys: ["two_weapon_fighting", "twf", "feat:two_weapon_fighting", "self:mode:twf"],
+    matchKeys: ["two_weapon_fighting", "twf", "feat:two_weapon_fighting", "self:mode:twf", "self:mode:two-weapon-fighting"],
+    mutuallyExclusiveWith: ["self:mode:flurry-of-blows"],
   },
   {
     option: "self:mode:lunge",
@@ -308,6 +309,7 @@ const CANONICAL_OWNED_TOGGLES: readonly CanonicalToggleDescriptor[] = Object.fre
     rulesetScope: "always",
     matchKeys: ["flurry_of_blows", "self:mode:flurry-of-blows"],
     featureTag: "flurry_of_blows",
+    mutuallyExclusiveWith: ["self:mode:twf"],
   },
   {
     option: "self:mode:conceal-spell",
@@ -1600,4 +1602,126 @@ export function applyToggleUpdate(
     preparedActor: updatedPreparedActor,
     stage5,
   });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Rage / Bloodrage Entry Legality (Master Spec v2.5 L3.4)                   */
+/* -------------------------------------------------------------------------- */
+
+export interface RageImmunityProfile {
+  /** Immune to the `fatigued` condition (e.g., Oracle Lame curse at 5th level; NOT Tireless Rage). */
+  readonly fatigueImmune: boolean;
+  /** Immune to the `exhausted` condition (separate from `fatigueImmune`; Lame curse L5 sets false). */
+  readonly exhaustionImmune: boolean;
+}
+
+export interface RageEntryCheckInput {
+  readonly targetActive: boolean;
+  readonly fatigued: boolean;
+  readonly exhausted: boolean;
+  readonly fatigueImmune: boolean;
+  readonly exhaustionImmune: boolean;
+}
+
+export interface RageEntryCheckResult {
+  readonly legal: boolean;
+  readonly reason: "ok" | "blocked-fatigued" | "blocked-exhausted";
+  readonly message: string | null;
+}
+
+/**
+ * Evaluates whether entering or exiting Rage / Bloodrage is RAW-legal given separate
+ * `fatigueImmune` and `exhaustionImmune` flags (Tier4Systems.lean:273-282, Master Spec v2.5 L3.4):
+ * - Exiting Rage (`targetActive === false`) is ALWAYS legal.
+ * - Entering Rage while `exhausted` requires `exhaustionImmune === true`.
+ * - Entering Rage while `fatigued` requires `fatigueImmune === true`.
+ */
+export function evaluateRageEntryLegality(input: RageEntryCheckInput): RageEntryCheckResult {
+  if (!input.targetActive) {
+    return Object.freeze({ legal: true, reason: "ok", message: null });
+  }
+  if (input.exhausted && !input.exhaustionImmune) {
+    return Object.freeze({
+      legal: false,
+      reason: "blocked-exhausted",
+      message: "Cannot enter Rage while Exhausted (requires Exhaustion immunity).",
+    });
+  }
+  if (input.fatigued && !input.fatigueImmune) {
+    return Object.freeze({
+      legal: false,
+      reason: "blocked-fatigued",
+      message: "Cannot enter Rage while Fatigued (requires Fatigue immunity).",
+    });
+  }
+  return Object.freeze({ legal: true, reason: "ok", message: null });
+}
+
+/**
+ * Derives separate `fatigueImmune` and `exhaustionImmune` flags from an actor's traits/items
+ * (Master Spec v2.5 L3.4: Oracle Lame curse at L5+ grants `fatigueImmune: true, exhaustionImmune: false`;
+ * Barbarian Tireless Rage grants NEITHER — it only prevents fatigue after ending Rage).
+ */
+export function detectActorRageImmunities(actor: unknown): RageImmunityProfile {
+  if (!actor || typeof actor !== "object") {
+    return Object.freeze({ fatigueImmune: false, exhaustionImmune: false });
+  }
+  const rec = actor as {
+    system?: {
+      traits?: { ci?: { total?: Iterable<string>; standard?: Iterable<string>; custom?: Iterable<string>; value?: Iterable<string> } };
+      details?: { level?: { value?: number } };
+    };
+    items?: Iterable<{ name?: string; type?: string; system?: { level?: number; tag?: string; disabled?: boolean } }>;
+  };
+
+  let fatigueImmune = false;
+  let exhaustionImmune = false;
+
+  const ciRaw = rec.system?.traits?.ci;
+  const ciTokens = new Set<string>();
+  const addCi = (src: unknown): void => {
+    if (!src || typeof src === "string") return;
+    if (typeof (src as Iterable<unknown>)[Symbol.iterator] === "function") {
+      for (const t of src as Iterable<unknown>) {
+        const s = String(t ?? "").trim().toLowerCase();
+        if (s) ciTokens.add(s);
+      }
+    }
+  };
+  if (ciRaw) {
+    addCi(ciRaw.total);
+    addCi(ciRaw.standard);
+    addCi(ciRaw.custom);
+    addCi(ciRaw.value);
+  }
+  if (ciTokens.has("fatigue") || ciTokens.has("fatigued")) fatigueImmune = true;
+  if (ciTokens.has("exhaustion") || ciTokens.has("exhausted")) exhaustionImmune = true;
+
+  const items = rec.items ? Array.from(rec.items) : [];
+  let oracleLevel = 0;
+  let totalLevel = Number(rec.system?.details?.level?.value ?? 0) || 0;
+  let hasLameCurse = false;
+  for (const item of items) {
+    if (item?.system?.disabled) continue;
+    const name = String(item?.name ?? "").trim().toLowerCase();
+    if (item?.type === "class") {
+      const lvl = Number(item.system?.level ?? 0) || 0;
+      if (name === "oracle" || String(item.system?.tag ?? "").toLowerCase() === "oracle") {
+        oracleLevel += lvl;
+      }
+      if (!rec.system?.details?.level?.value) totalLevel += lvl;
+    } else if (/\blame\b/.test(name) && (/curse|oracle/i.test(name) || item?.type === "feat")) {
+      hasLameCurse = true;
+    }
+  }
+  // Oracle Lame Curse effective level = oracleLevel + floor(otherLevels / 2); 5th+ grants fatigue immunity ONLY
+  if (hasLameCurse) {
+    const otherLevels = Math.max(0, totalLevel - oracleLevel);
+    const effectiveCurseLevel = oracleLevel + Math.floor(otherLevels / 2);
+    if (effectiveCurseLevel >= 5) {
+      fatigueImmune = true;
+    }
+  }
+
+  return Object.freeze({ fatigueImmune, exhaustionImmune });
 }

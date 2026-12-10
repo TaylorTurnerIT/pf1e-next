@@ -1116,22 +1116,28 @@ export function buildEitrSyntheticRules(
     rules.push(grappleMod);
   }
 
-  // 8. Two-Weapon Fighting consolidated scaling (+6 -> 2 off-hand, +11 -> 3 off-hand)
+  // 8. Two-Weapon Fighting / Greater Two-Weapon Fighting scaling (ElephantInTheRoom.lean:241, Master Spec v2.5 L3.3)
+  // Requires BOTH TWF and GTWF for 2 (BAB 6..10) or 3 (BAB >= 11) off-hand attacks; TWF alone grants 1 off-hand attack.
   if (owned.has("feat:two_weapon_fighting")) {
+    const hasGtwfOwned = owned.has("feat:greater_two_weapon_fighting");
     const twfScale: FlatModifierRule = {
       key: "FlatModifier",
       id: "eitr-twf-consolidated-scaling",
-      label: "Two-Weapon Fighting (EitR Consolidated Off-Hand Scaling)",
+      label: hasGtwfOwned
+        ? "Greater Two-Weapon Fighting (EitR Off-Hand Scaling)"
+        : "Two-Weapon Fighting (1 Off-Hand Attack)",
       sourceTag: "eitr:twf-scaling",
       selector: "twf-offhand-attacks",
-      value: {
-        field: "actor:bab",
-        brackets: [
-          { start: 0, end: 5, value: 1 },
-          { start: 6, end: 10, value: 2 },
-          { start: 11, value: 3 },
-        ],
-      },
+      value: hasGtwfOwned
+        ? {
+          field: "actor:bab",
+          brackets: [
+            { start: 0, end: 5, value: 1 },
+            { start: 6, end: 10, value: 2 },
+            { start: 11, value: 3 },
+          ],
+        }
+        : 1,
       bonusType: "untyped",
       rulesetScope: "eitr_2021",
       citation: CITE_EITR(19),
@@ -1240,12 +1246,14 @@ export function evaluateEitrActorCapabilities(
   if (hasPowerful) maneuverNoAoo.push(...EITR_POWERFUL_MANEUVERS_CONSOLIDATED);
   if (hasUnarmed) maneuverNoAoo.push("grapple");
 
+  // Canonical EitR GTWF rule (formal/PF1e/ElephantInTheRoom.lean:241, Master Spec v2.5 L3.3):
+  // TWF alone grants 1 off-hand attack; TWF + GTWF grants 2 at BAB 6..10 and 3 at BAB >= 11.
   const twfAutoGrantedTiers: ("itwf" | "gtwf")[] = [];
-  if (hasTwf && bab >= 6) twfAutoGrantedTiers.push("itwf");
-  if (hasTwf && bab >= 11) twfAutoGrantedTiers.push("gtwf");
+  if (hasTwf && hasGtwf && bab >= 6) twfAutoGrantedTiers.push("itwf");
+  if (hasTwf && hasGtwf && bab >= 11) twfAutoGrantedTiers.push("gtwf");
 
-  const twfConsolidatedOffhand = !hasTwf ? 0 : bab >= 11 ? 3 : bab >= 6 ? 2 : 1;
   const gtwfStrictPdfOffhand = getEitrGtwfOffhandAttacks(bab, hasTwf, hasGtwf);
+  const twfConsolidatedOffhand = gtwfStrictPdfOffhand;
   const blockedOwnedRemovedFeats = ownedList.filter((fid) => isEitrRemovedFeat(fid));
 
   return Object.freeze({

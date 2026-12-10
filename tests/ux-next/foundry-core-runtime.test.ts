@@ -910,17 +910,24 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
         name: "Seelah",
         statuses: new Set(),
         effects: [],
-        flags: { "pf1-next": { auraState: { grantedImmunities: ["fear"], strippedImmunities: [] } } },
+        flags: {},
         createEmbeddedDocuments: paladinCreate,
       };
-      const blocked = await ActorPF.prototype.setConditions.call(paladin, { shaken: true });
+      const blocked = await ActorPF.prototype.setConditions.call(
+        paladin,
+        { shaken: true },
+        { pf1: { spatialState: { grantedImmunities: ["fear"], strippedImmunities: [] } } },
+      );
       expect(blocked).toEqual({});
       expect(paladinCreate).not.toHaveBeenCalled();
 
       // Antipaladin Aura of Cowardice (`strippedImmunities: ["fear"]`) overrides Paladin fear immunity AND native ci: ["fear"]!
-      paladin.flags["pf1-next"].auraState.strippedImmunities = ["fear"];
       paladin.system = { getDefenses: () => ({ ci: new Set(["fear"]) }), traits: {} };
-      const stripped = await ActorPF.prototype.setConditions.call(paladin, { shaken: true });
+      const stripped = await ActorPF.prototype.setConditions.call(
+        paladin,
+        { shaken: true },
+        { pf1: { spatialState: { grantedImmunities: ["fear"], strippedImmunities: ["fear"] } } },
+      );
       expect(stripped).toMatchObject({ shaken: true });
       expect(paladinCreate).toHaveBeenCalledTimes(1);
 

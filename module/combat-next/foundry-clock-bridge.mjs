@@ -22,6 +22,7 @@ import {
   formatShortDurationLabel,
   getDurationRingMetadata,
 } from "./buff-clock-manager.ts";
+import { mergeBleedAmounts } from "./conditions-next.ts";
 
 const defaultGame = () => (typeof game === "undefined" ? undefined : game);
 const defaultCanvas = () => (typeof canvas === "undefined" ? undefined : canvas);
@@ -904,5 +905,37 @@ export function computeBuffDurationBadge(buffDoc, worldTimeSeconds = 0, currentR
     isExpiringSoon: totalSeconds <= SECONDS_PER_ROUND,
     isConcentration: false,
     isPermanent: false,
+  };
+}
+
+/**
+ * Applies or merges an HP Bleed value onto an actor per PF1e CRB p. 565:
+ * overlapping HP bleed effects take the maximum value (`mergeBleedAmounts`) and NEVER stack.
+ *
+ * @param {any} actor
+ * @param {number} incomingBleed
+ * @param {{ setCondition?: boolean }} [options]
+ * @returns {Promise<{ previousBleed: number, incomingBleed: number, effectiveBleed: number }>}
+ */
+export async function applyBleedToActor(actor, incomingBleed, { setCondition = true } = {}) {
+  const safeIncoming = Math.max(0, Math.floor(Number(incomingBleed) || 0));
+  const statuses = actor?.statuses instanceof Set ? actor.statuses : new Set();
+  const previousBleed = parseLeadingPositiveInt(actor?.flags?.["pf1-next"]?.bleedAmount)
+    || (statuses.has("bleed") ? 1 : 0);
+  const effectiveBleed = mergeBleedAmounts(previousBleed, safeIncoming);
+
+  if (actor && effectiveBleed > 0) {
+    if (effectiveBleed !== previousBleed && typeof actor.update === "function") {
+      await actor.update({ "flags.pf1-next.bleedAmount": effectiveBleed });
+    }
+    if (setCondition && !statuses.has("bleed") && typeof actor.setConditions === "function") {
+      await actor.setConditions({ bleed: true });
+    }
+  }
+
+  return {
+    previousBleed,
+    incomingBleed: safeIncoming,
+    effectiveBleed,
   };
 }

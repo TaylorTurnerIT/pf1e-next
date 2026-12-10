@@ -515,10 +515,17 @@ function buildStage5RollContext(input: ActionAttackInput): RollContext {
 
   if (isMeleeKind(input.attackKind)) options.push("attack:melee");
   if (isRangedKind(input.attackKind)) options.push("attack:ranged");
+  const hasFirearmTouch = Boolean(
+    input.rollOptions?.includes("attack:firearm-touch") ||
+    input.rollContext?.options.has("attack:firearm-touch"),
+  );
   if (input.attackKind === "melee-touch" || input.attackKind === "ranged-touch") {
-    options.push("attack:touch");
+    if (!hasFirearmTouch) {
+      options.push("attack:touch");
+    }
   }
   if (input.fullAttack) options.push("action:full-attack");
+  else options.push("action:standard-attack");
   if (input.weaponGrip) options.push(`item:held:${input.weaponGrip}`);
 
   const toggles = input.toggles ?? {};
@@ -530,7 +537,7 @@ function buildStage5RollContext(input: ActionAttackInput): RollContext {
   if (toggles.manyshot && isRangedKind(input.attackKind)) options.push("self:mode:manyshot");
   if (toggles.clusteredShots && isRangedKind(input.attackKind)) options.push("self:feat:clustered-shots");
   if (toggles.blindFight) options.push("self:feat:blind-fight");
-  if (toggles.charge && isMeleeKind(input.attackKind)) options.push("attack:charge");
+  if (toggles.charge && isMeleeKind(input.attackKind)) options.push("attack:charge", "action:charge");
   if (toggles.highGround && isMeleeKind(input.attackKind)) options.push("attack:high-ground");
   if (toggles.pointBlankShot && isRangedKind(input.attackKind)) options.push("attack:point-blank-shot");
 
@@ -574,6 +581,11 @@ function synthesizeTacticalModifiers(input: ActionAttackInput): {
   const isMelee = isMeleeKind(input.attackKind);
   const isRanged = isRangedKind(input.attackKind);
   const isTouch = input.attackKind === "melee-touch" || input.attackKind === "ranged-touch";
+  const isFirearmTouch = Boolean(
+    input.rollOptions?.includes("attack:firearm-touch") ||
+    input.rollContext?.options.has("attack:firearm-touch"),
+  );
+  const isRayOrNonFirearmTouch = isTouch && !isFirearmTouch;
   const bab = Math.max(0, Math.floor(input.bab ?? Math.max(0, input.baseAttackBonus)));
   const scaleTier = 1 + Math.floor(bab / 4);
   const attackTarget = isMelee ? "melee" : "ranged";
@@ -601,7 +613,9 @@ function synthesizeTacticalModifiers(input: ActionAttackInput): {
     });
   }
 
-  if (toggles.deadlyAim && isRanged && !isTouch) {
+  // Master Spec v2.5 L3.1: Deadly Aim applies to firearm touch attacks (`attack:firearm-touch`),
+  // while remaining blocked on spell rays / non-firearm touch attacks (Tier4Systems.lean, InheritedRules.lean).
+  if (toggles.deadlyAim && isRanged && !isRayOrNonFirearmTouch) {
     attackEntries.push({
       target: attackTarget,
       bonusType: "penalty",

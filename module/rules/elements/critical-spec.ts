@@ -142,6 +142,23 @@ export interface EvaluatedCriticalSpec {
   }[];
 }
 
+/**
+ * PF1e CRB p. 12 additive damage multiplier composition (e.g., Spirited Charge x2 + Mounted Lance x2 = x3;
+ * Lance Critical x3 + Spirited Charge x2 = x4): `1 + sum(max(1, m) - 1)`.
+ */
+export function composeAdditiveDamageMultiplier(
+  baseMultiplier: number,
+  ...extraMultipliers: readonly number[]
+): number {
+  let total = Math.max(1, Math.floor(Number.isFinite(baseMultiplier) ? baseMultiplier : 1));
+  for (let i = 0; i < extraMultipliers.length; i += 1) {
+    const m = extraMultipliers[i]!;
+    if (!Number.isFinite(m) || m <= 1) continue;
+    total += Math.floor(m) - 1;
+  }
+  return total;
+}
+
 export function evaluateCriticalSpec(
   rules: readonly CriticalSpecRule[],
   baseThreatMin: number,

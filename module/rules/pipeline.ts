@@ -10,6 +10,7 @@
  * Pure TypeScript — zero Foundry VTT globals.
  */
 
+import { filterEffectsForAntimagic, type AuraPowerType } from "../combat-next/aura-manager";
 import { compileActiveConditionRules } from "../combat-next/conditions-next";
 import { BonusLedger, resolveBonusLedger, type BonusLedgerEntry } from "../engine/bonus-ledger";
 import {
@@ -146,6 +147,7 @@ export interface ActorItemInput {
   readonly isConstantMagicBonus?: boolean;
   readonly hasWildEnchant?: boolean;
   readonly isSizeSpell?: boolean;
+  readonly powerType?: AuraPowerType;
   readonly createdTime?: number | null;
 }
 
@@ -173,6 +175,8 @@ export interface ActorPipelineInput {
   /** Explicit Uncanny Dodge override (also auto-detected from active items / `self:feature:uncanny-dodge`). */
   readonly hasUncannyDodge?: boolean;
   readonly conditions?: readonly string[];
+  /** Token-scoped Antimagic Field flag (Master Spec v2.5 L2.6 — never read from actor-wide flags). */
+  readonly inAntimagicField?: boolean;
   readonly rollOptionToggles?: Readonly<Record<string, boolean | string>>;
   readonly storedChoices?: Readonly<Record<string, string>>;
   readonly knownSkills?: readonly string[];
@@ -185,6 +189,40 @@ interface RuleEnvelope {
   readonly itemName: string | null;
   readonly itemCreatedTime?: number | null;
   readonly isSizeSpell: boolean;
+  readonly powerType: AuraPowerType;
+}
+
+const VALID_POWER_TYPES = new Set<AuraPowerType>(["Ex", "Su", "Sp", "spell", "magic-item", "mundane"]);
+
+function inferEnvelopePowerType(
+  rule: PF1RuleElementSource,
+  item?: ActorItemInput | null,
+): AuraPowerType {
+  const rulePower = (rule as { readonly powerType?: unknown }).powerType;
+  if (typeof rulePower === "string" && VALID_POWER_TYPES.has(rulePower as AuraPowerType)) {
+    return rulePower as AuraPowerType;
+  }
+  if (item?.powerType && VALID_POWER_TYPES.has(item.powerType)) {
+    return item.powerType;
+  }
+  const lowerName = String(item?.name ?? rule.label ?? "").toLowerCase();
+  const lowerTag = String(rule.sourceTag ?? item?.tag ?? "").toLowerCase();
+  if (/\(ex\)|\bextraordinary\b|\bmundane\b/.test(lowerName) || lowerTag.startsWith("ex:")) {
+    return "Ex";
+  }
+  if (/\(su\)|\bsupernatural\b/.test(lowerName) || lowerTag.startsWith("su:")) {
+    return "Su";
+  }
+  if (/\(sp\)|\bspell-like\b/.test(lowerName) || lowerTag.startsWith("sp:")) {
+    return "Sp";
+  }
+  if (item?.type === "buff" || item?.type === "spell" || item?.isSizeSpell === true || lowerTag.startsWith("spell:") || lowerTag.startsWith("buff:")) {
+    return "spell";
+  }
+  if (item?.isConstantMagicBonus === true || lowerTag.startsWith("magic:")) {
+    return "magic-item";
+  }
+  return "mundane";
 }
 
 export interface PipelineStage1State {
@@ -199,6 +237,8 @@ export interface PipelineStage1State {
   readonly activeClassFeatures: readonly ResolvedClassFeature[];
   readonly rollOptions: readonly EvaluatedRollOption[];
   readonly suppressedRollOptions: readonly { option: string; suppressedBy: string }[];
+  readonly inAntimagicField: boolean;
+  readonly suppressedAntimagicCount: number;
   /** Internal frozen Stage 1 carrier for downstream acyclic stages. */
   readonly _envelopes: readonly RuleEnvelope[];
   readonly _inputSnapshot: NormalizedActorBaseline;
@@ -595,8 +635,13 @@ export function createActorPreparationPipeline(
       }
       const level = input.level ?? Math.max(1, computedLevel);
 
+      const inAntimagicField = input.inAntimagicField === true;
+      if (inAntimagicField) {
+        activeOptions.add("self:in-antimagic-field");
+      }
+
       // Collect enabled items and build provenance envelopes
-      const envelopes: RuleEnvelope[] = [];
+      const rawEnvelopes: RuleEnvelope[] = [];
       const seenRuleIds = new Set<string>();
       const existingUuids = new Set<string>();
       const gearItems: PolymorphGearDescriptor[] = [];
@@ -607,12 +652,13 @@ export function createActorPreparationPipeline(
         if (rule.ignored) continue;
         if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
         if (rule.id) seenRuleIds.add(rule.id);
-        envelopes.push({
+        rawEnvelopes.push({
           rule,
           itemId: null,
           itemTag: rule.sourceTag ?? null,
           itemName: rule.label ?? null,
           isSizeSpell: false,
+          powerType: inferEnvelopePowerType(rule, null),
         });
       }
 
@@ -621,12 +667,13 @@ export function createActorPreparationPipeline(
           if (condRule.ignored) continue;
           if (condRule.id && seenRuleIds.has(condRule.id)) continue;
           if (condRule.id) seenRuleIds.add(condRule.id);
-          envelopes.push({
+          rawEnvelopes.push({
             rule: condRule,
             itemId: null,
             itemTag: condRule.sourceTag ?? null,
             itemName: condRule.label ?? null,
             isSizeSpell: false,
+            powerType: "mundane",
           });
         }
       }
@@ -658,18 +705,26 @@ export function createActorPreparationPipeline(
               const rule = item.rules[r]!;
               if (rule.ignored) continue;
               if (!matchesRulesetScope(rule.rulesetScope, input.rulesetVariant)) continue;
-              envelopes.push({
+              rawEnvelopes.push({
                 rule,
                 itemId: item.id,
                 itemTag: rule.sourceTag ?? itemTag,
                 itemName: rule.label ?? item.name,
                 ...(item.createdTime != null ? { itemCreatedTime: item.createdTime } : {}),
                 isSizeSpell: item.isSizeSpell === true,
+                powerType: inferEnvelopePowerType(rule, item),
               });
             }
           }
         }
       }
+
+      // Master Spec v2.5 L2.6 (AbilityTypes.lean:193): apply token-scoped Antimagic Field filtering
+      // via canonical `filterEffectsForAntimagic`, suppressing Su/Sp/spell/magic-item rules while
+      // leaving Ex and mundane rules 100% active.
+      const amfFiltered = filterEffectsForAntimagic(rawEnvelopes, inAntimagicField);
+      const envelopes: RuleEnvelope[] = [...amfFiltered.active];
+      const suppressedAntimagicCount = amfFiltered.suppressed.length;
 
       if (input.equippedArmors) {
         for (let i = 0; i < input.equippedArmors.length; i += 1) {
@@ -739,6 +794,7 @@ export function createActorPreparationPipeline(
             itemTag: pr.sourceTag ?? "archetype-patch",
             itemName: pr.label ?? "Archetype Patch",
             isSizeSpell: false,
+            powerType: inferEnvelopePowerType(pr, null),
           });
         }
       }
@@ -819,6 +875,10 @@ export function createActorPreparationPipeline(
             ? (rawBaseSize as SizeKey)
             : "med";
 
+      const effectiveEquippedArmors = inAntimagicField
+        ? (input.equippedArmors ?? []).map((a) => ({ ...a, enhAC: 0 }))
+        : [...(input.equippedArmors ?? [])];
+
       const baseline: NormalizedActorBaseline = Object.freeze({
         baseAbilities: Object.freeze(baseAbilities),
         abilityDamage: Object.freeze(abilityDamage),
@@ -830,7 +890,7 @@ export function createActorPreparationPipeline(
         baseSaves: Object.freeze(baseSaves),
         classes: Object.freeze(classes),
         armorMaxDex: input.armorMaxDex ?? null,
-        equippedArmors: Object.freeze([...(input.equippedArmors ?? [])]),
+        equippedArmors: Object.freeze(effectiveEquippedArmors),
         loseDexToAC: effectiveLoseDexToAC,
         denyDexCauses,
         hasUncannyDodge: actorHasUncannyDodge,
@@ -855,6 +915,8 @@ export function createActorPreparationPipeline(
         activeClassFeatures: Object.freeze(archetypeResolution.activeFeatures),
         rollOptions: Object.freeze(rollOptionRes.entries),
         suppressedRollOptions: Object.freeze(rollOptionRes.suppressedConflicts),
+        inAntimagicField,
+        suppressedAntimagicCount,
         _envelopes: Object.freeze(envelopes),
         _inputSnapshot: baseline,
       });

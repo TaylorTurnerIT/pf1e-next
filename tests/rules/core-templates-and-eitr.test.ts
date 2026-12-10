@@ -837,18 +837,32 @@ describe("Phase 2-2: EitR 2021 Ruleset Engine (14/14 Parity & Strict 1PP Isolati
     expect(checkEitrFeatLegality("feat:greater_grapple", state).legal).toBe(true);
   });
 
-  it("EitR Check 8: Two-Weapon Fighting consolidated scaling (ITWF at BAB +6 -> 2 off-hand, GTWF at BAB +11 -> 3 off-hand; plus GTWF Dex 15 / BAB 6 parity)", () => {
+  it("EitR Check 8: Two-Weapon Fighting / Greater Two-Weapon Fighting scaling (ElephantInTheRoom.lean:241 — TWF alone = 1 off-hand; TWF+GTWF = 2 at BAB 6, 3 at BAB 11)", () => {
     const twfBab5 = evaluateEitrActorCapabilities({ bab: 5, ownedFeats: ["Two-Weapon Fighting"] }, "eitr_2021");
     expect(twfBab5.twfOffhandAttacks).toBe(1);
     expect(twfBab5.twfAutoGrantedTiers).toEqual([]);
 
-    const twfBab6 = evaluateEitrActorCapabilities({ bab: 6, ownedFeats: ["Two-Weapon Fighting"] }, "eitr_2021");
-    expect(twfBab6.twfOffhandAttacks).toBe(2);
-    expect(twfBab6.twfAutoGrantedTiers).toEqual(["itwf"]);
+    const twfOnlyBab6 = evaluateEitrActorCapabilities({ bab: 6, ownedFeats: ["Two-Weapon Fighting"] }, "eitr_2021");
+    expect(twfOnlyBab6.twfOffhandAttacks).toBe(1);
+    expect(twfOnlyBab6.twfAutoGrantedTiers).toEqual([]);
 
-    const twfBab11 = evaluateEitrActorCapabilities({ bab: 11, ownedFeats: ["Two-Weapon Fighting"] }, "eitr_2021");
-    expect(twfBab11.twfOffhandAttacks).toBe(3);
-    expect(twfBab11.twfAutoGrantedTiers).toEqual(["itwf", "gtwf"]);
+    const twfOnlyBab11 = evaluateEitrActorCapabilities({ bab: 11, ownedFeats: ["Two-Weapon Fighting"] }, "eitr_2021");
+    expect(twfOnlyBab11.twfOffhandAttacks).toBe(1);
+    expect(twfOnlyBab11.twfAutoGrantedTiers).toEqual([]);
+
+    const gtwfBab6 = evaluateEitrActorCapabilities(
+      { bab: 6, ownedFeats: ["Two-Weapon Fighting", "Greater Two-Weapon Fighting"] },
+      "eitr_2021",
+    );
+    expect(gtwfBab6.twfOffhandAttacks).toBe(2);
+    expect(gtwfBab6.twfAutoGrantedTiers).toEqual(["itwf"]);
+
+    const gtwfBab11 = evaluateEitrActorCapabilities(
+      { bab: 11, ownedFeats: ["Two-Weapon Fighting", "Greater Two-Weapon Fighting"] },
+      "eitr_2021",
+    );
+    expect(gtwfBab11.twfOffhandAttacks).toBe(3);
+    expect(gtwfBab11.twfAutoGrantedTiers).toEqual(["itwf", "gtwf"]);
 
     // Exact EitR_Legal_05 parity: TWF + GTWF at BAB 12 gives 3 off-hand attacks (Dex 15 suffices!)
     const gtwfCheck = checkEitrFeatLegality(
@@ -1051,10 +1065,11 @@ describe("Phase 2-2: EitR 2021 Ruleset Engine (14/14 Parity & Strict 1PP Isolati
     expect(adaptedChoice?.choices).toEqual({ query: "weapon-groups" });
 
     // All synthetic EitR rules pass validateRuleElement() and prepare cleanly
+    // (ElephantInTheRoom.lean:241: TWF + GTWF grants 3 off-hand attacks at BAB 12)
     const caps = evaluateEitrActorCapabilities(
       {
         bab: 12,
-        ownedFeats: ["Dodge", "Deft Maneuvers", "Powerful Maneuvers", "Unarmed Combatant", "Two-Weapon Fighting"],
+        ownedFeats: ["Dodge", "Deft Maneuvers", "Powerful Maneuvers", "Unarmed Combatant", "Two-Weapon Fighting", "Greater Two-Weapon Fighting"],
       },
       "eitr_2021",
     );

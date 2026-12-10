@@ -2002,3 +2002,126 @@ export function compileActiveConditionRules(
     concentrationRequirements: Object.freeze(concentrationRequirements),
   });
 }
+
+export type CombatActionCategory =
+  | "move"
+  | "standard"
+  | "full"
+  | "swift"
+  | "charge"
+  | "spell-standard"
+  | "spell-full"
+  | "spell-swift";
+
+export interface ActionConditionRestrictionResult {
+  readonly allowed: boolean;
+  readonly reason: "ok" | "nauseated-move-only" | "staggered-no-full-round" | "incapacitated";
+  readonly message: string | null;
+  /** True when Staggered permits a CRB p. 198 restricted standard-action Charge (half movement up to speed). */
+  readonly restrictedChargeHalfMove: boolean;
+}
+
+/**
+ * Evaluates PF1e RAW action-economy restrictions from active conditions (Master Spec v2.5 L2.5;
+ * CegarHardening.lean:388-419):
+ * - `nauseated` (`self:action:move-only`): blocks ALL attacks, ALL spells, ALL full-round actions,
+ *   and ALL swift actions (permits 1 move action only).
+ * - `staggered` (`self:cannot-full-round`): permits 1 move OR 1 standard action (including restricted
+ *   standard-action Charge at half movement up to speed, CRB p. 198), and blocks ALL full-round
+ *   actions (`"full"`, `"spell-full"`).
+ */
+export function evaluateActionConditionRestrictions(
+  rawConditions: Iterable<string> | null | undefined,
+  action: CombatActionCategory,
+): ActionConditionRestrictionResult {
+  const compiled = compileActiveConditionRules(rawConditions ? Array.from(rawConditions) : []);
+
+  if (compiled.actionRestriction === "none") {
+    return Object.freeze({
+      allowed: false,
+      reason: "incapacitated",
+      message: "Incapacitated: cannot take actions.",
+      restrictedChargeHalfMove: false,
+    });
+  }
+
+  if (compiled.rollOptions.has("self:action:move-only") || compiled.actionRestriction === "move-only") {
+    if (action === "move") {
+      return Object.freeze({
+        allowed: true,
+        reason: "ok",
+        message: null,
+        restrictedChargeHalfMove: false,
+      });
+    }
+    return Object.freeze({
+      allowed: false,
+      reason: "nauseated-move-only",
+      message: "Nauseated: may only take a single move action (cannot attack, cast spells, or take swift/full-round actions).",
+      restrictedChargeHalfMove: false,
+    });
+  }
+
+  if (compiled.rollOptions.has("self:cannot-full-round") || compiled.actionRestriction === "single-move-or-standard") {
+    if (action === "full" || action === "spell-full") {
+      return Object.freeze({
+        allowed: false,
+        reason: "staggered-no-full-round",
+        message: "Staggered: may only take a single move or standard action (cannot take full-round actions).",
+        restrictedChargeHalfMove: false,
+      });
+    }
+    if (action === "charge") {
+      return Object.freeze({
+        allowed: true,
+        reason: "ok",
+        message: "Staggered: restricted standard-action Charge permitted (up to your speed only; CRB p. 198).",
+        restrictedChargeHalfMove: true,
+      });
+    }
+  }
+
+  return Object.freeze({
+    allowed: true,
+    reason: "ok",
+    message: null,
+    restrictedChargeHalfMove: false,
+  });
+}
+
+export interface NonlethalThresholdEvaluation {
+  readonly threshold: "none" | "staggered" | "unconscious";
+  readonly conditionToApply: "staggered" | "unconscious" | null;
+}
+
+/**
+ * Evaluates PF1e CRB p. 191 nonlethal damage thresholds:
+ * - When `nonlethal === currentHp` (and both `> 0`): creature becomes **Staggered**.
+ * - When `nonlethal > currentHp` (and `currentHp > 0`): creature falls **Unconscious**.
+ */
+export function evaluateNonlethalThresholds(
+  currentHp: number,
+  nonlethal: number,
+): NonlethalThresholdEvaluation {
+  const hp = Number.isFinite(currentHp) ? Math.trunc(currentHp) : 0;
+  const nld = Number.isFinite(nonlethal) ? Math.max(0, Math.trunc(nonlethal)) : 0;
+  if (nld > 0 && hp > 0) {
+    if (nld > hp) {
+      return Object.freeze({ threshold: "unconscious", conditionToApply: "unconscious" });
+    }
+    if (nld === hp) {
+      return Object.freeze({ threshold: "staggered", conditionToApply: "staggered" });
+    }
+  }
+  return Object.freeze({ threshold: "none", conditionToApply: null });
+}
+
+/**
+ * Merges overlapping HP Bleed effects per PF1e CRB p. 565:
+ * HP bleed effects do NOT stack — only the highest bleed value applies (`max`).
+ */
+export function mergeBleedAmounts(existingBleed: number, incomingBleed: number): number {
+  const prev = Number.isFinite(existingBleed) ? Math.max(0, Math.floor(existingBleed)) : 0;
+  const next = Number.isFinite(incomingBleed) ? Math.max(0, Math.floor(incomingBleed)) : 0;
+  return Math.max(prev, next);
+}

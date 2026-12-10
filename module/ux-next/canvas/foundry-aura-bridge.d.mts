@@ -9,10 +9,22 @@ export function createFoundryAuraLoEPredicate(
   placeablesById: Map<string, any>,
   runtime?: Record<string, any>,
 ): ((emitter: SpatialToken, target: SpatialToken, aura: SpatialAuraSource) => boolean) | undefined;
+export function migrateLegacyAuraManagedEffects(
+  actors: Iterable<any>,
+  runtime?: Record<string, any>,
+): Promise<{
+  migrated: boolean;
+  cleanedActors: number;
+  removedEffects: number;
+  clearedFlags: number;
+}>;
 export function syncCanvasAuras(runtime?: Record<string, any>): Promise<{
   synced: boolean;
+  sceneId: string;
+  updatedTokens: number;
   updatedActors: number;
   evaluation: any;
+  records: any[];
 }>;
 export function getVisibleHoverAurasForToken(
   tokenLike: any,

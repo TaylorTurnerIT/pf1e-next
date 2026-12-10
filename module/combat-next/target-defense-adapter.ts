@@ -37,6 +37,13 @@ import {
 } from "../engine/resistance-dr";
 import type { TargetCombatProfile } from "./action-resolver";
 import {
+  DEFAULT_TOKEN_SPATIAL_REGISTRY,
+  type SpatialResolutionFailureReason,
+  type SpatialTokenRef,
+  type TokenAuraState,
+  type TokenSpatialRegistry,
+} from "./aura-manager";
+import {
   normalizeDisposition,
   type SpellCastContextMetadata,
   type SpellTargetInput,
@@ -574,20 +581,44 @@ export function getPublicTokenNameForViewer(targetToken: unknown, isGM = false):
  * 3. `actor.pf1eNext?.stage3?.ledger` ONLY when no native replay state and no native save input exist, or
  * 4. Canonical Lean BonusAlgebra reduction of the contextual entries alone.
  */
-export function computeContextualSaveDeltaForActor(
+export interface ContextualSaveSpatialOptions {
+  readonly spatialState?: TokenAuraState | null;
+  readonly tokenRef?: SpatialTokenRef | null;
+  readonly spatialRegistry?: TokenSpatialRegistry;
+  readonly isPlayerAction?: boolean;
+}
+
+export type ContextualSaveDeltaResolution =
+  | { readonly ok: true; readonly delta: number }
+  | { readonly ok: false; readonly reason: SpatialResolutionFailureReason; readonly delta: 0 };
+
+/**
+ * Token-scoped contextual save modifier resolver (Master Spec v2.5 L1.3 & L2.6):
+ * Reads spatial aura rules strictly from explicit `spatialOptions.spatialState` or
+ * `TokenSpatialRegistry` keyed by `{sceneId, tokenId}` (NEVER legacy actor-wide `auraRules`).
+ */
+export function resolveContextualSaveDeltaForActor(
   actor: unknown,
   saveType: SaveKey,
   spellContext?: SpellCastContextMetadata | null,
-): number {
-  if (!actor || typeof actor !== "object" || !spellContext) return 0;
+  spatialOptions: ContextualSaveSpatialOptions = {},
+): ContextualSaveDeltaResolution {
+  if (!actor || typeof actor !== "object" || !spellContext) {
+    return { ok: true, delta: 0 };
+  }
   const descriptors = (spellContext.descriptors ?? [])
     .map((d) => String(d ?? "").trim().toLowerCase())
     .filter(Boolean);
   const casterIsEvil = Boolean(spellContext.casterIsEvil);
-  if (descriptors.length === 0 && !casterIsEvil) return 0;
+  if (descriptors.length === 0 && !casterIsEvil) {
+    return { ok: true, delta: 0 };
+  }
 
   const actorObj = actor as {
-    flags?: { "pf1-next"?: { auraRules?: unknown[] } };
+    id?: string;
+    uuid?: string;
+    isToken?: boolean;
+    token?: { id?: string; parent?: { id?: string } };
     _pf1NextSaveReplaySegments?: Record<string, SaveReplaySegment | undefined>;
     changes?: Iterable<unknown> | readonly unknown[];
     system?: {
@@ -612,8 +643,33 @@ export function computeContextualSaveDeltaForActor(
     };
   };
 
-  const auraRules = actorObj.flags?.["pf1-next"]?.auraRules;
-  if (!Array.isArray(auraRules) || auraRules.length === 0) return 0;
+  let resolvedState: TokenAuraState | null = spatialOptions.spatialState ?? null;
+  if (!resolvedState) {
+    const registry = spatialOptions.spatialRegistry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+    const explicitTokenRef = spatialOptions.tokenRef
+      ?? (actorObj.isToken && actorObj.token?.id
+        ? { sceneId: String(actorObj.token.parent?.id ?? "default-scene"), tokenId: String(actorObj.token.id) }
+        : null);
+    const actorKey = String(actorObj.uuid ?? actorObj.id ?? "");
+    const hasRecords = actorKey ? registry.getActorTokenRecords(actorKey).length > 0 : false;
+    if (explicitTokenRef || hasRecords || spatialOptions.isPlayerAction === true) {
+      const lookup = registry.resolveSpatialStateForActor({
+        actorKey,
+        tokenRef: explicitTokenRef,
+        isPlayerAction: spatialOptions.isPlayerAction === true,
+      });
+      if (lookup.ok) {
+        resolvedState = lookup.state;
+      } else if (lookup.reason === "ambiguous-linked-tokens" || lookup.reason === "authoritative-writer-unavailable") {
+        return { ok: false, reason: lookup.reason, delta: 0 };
+      }
+    }
+  }
+
+  const auraRules = resolvedState?.activeRules;
+  if (!Array.isArray(auraRules) || auraRules.length === 0) {
+    return { ok: true, delta: 0 };
+  }
 
   const options = new Set<string>();
   for (const desc of descriptors) {
@@ -660,14 +716,14 @@ export function computeContextualSaveDeltaForActor(
     });
   }
 
-  if (contextualOps.length === 0) return 0;
+  if (contextualOps.length === 0) return { ok: true, delta: 0 };
 
   const savePath = `system.attributes.savingThrows.${saveType}.total`;
 
   // 1. Prefer exact recorded native save replay segment from `Change#applyChange`
   const recordedSegment = actorObj._pf1NextSaveReplaySegments?.[savePath];
   if (recordedSegment) {
-    return replayOrderedSaveOperations(recordedSegment, contextualOps);
+    return { ok: true, delta: replayOrderedSaveOperations(recordedSegment, contextualOps) };
   }
 
   // 2. Otherwise reconstruct ordered post-`set` segment from native `actor.changes` if any match this save
@@ -761,15 +817,18 @@ export function computeContextualSaveDeltaForActor(
       }
     }
 
-    return replayOrderedSaveOperations(
-      {
-        targetPath: savePath,
-        baseValue,
-        orderedOperations,
-        preparedTotal: nativePrepared,
-      },
-      contextualOps,
-    );
+    return {
+      ok: true,
+      delta: replayOrderedSaveOperations(
+        {
+          targetPath: savePath,
+          baseValue,
+          orderedOperations,
+          preparedTotal: nativePrepared,
+        },
+        contextualOps,
+      ),
+    };
   }
 
   // 3. Fallback to `actor.pf1eNext.stage3.ledger` ONLY when no native replay state and no native save input exist
@@ -795,12 +854,21 @@ export function computeContextualSaveDeltaForActor(
     if (baselineOps.length > 0) {
       const baseTotal = computeLegacyBucketTotal(savePath, baselineOps);
       const withContextTotal = computeLegacyBucketTotal(savePath, [...baselineOps, ...contextualOps]);
-      return withContextTotal - baseTotal;
+      return { ok: true, delta: withContextTotal - baseTotal };
     }
   }
 
   // 4. Pure contextual entries when actor has no native or pipeline save modifiers
-  return computeLegacyBucketTotal(savePath, contextualOps);
+  return { ok: true, delta: computeLegacyBucketTotal(savePath, contextualOps) };
+}
+
+export function computeContextualSaveDeltaForActor(
+  actor: unknown,
+  saveType: SaveKey,
+  spellContext?: SpellCastContextMetadata | null,
+  spatialOptions: ContextualSaveSpatialOptions = {},
+): number {
+  return resolveContextualSaveDeltaForActor(actor, saveType, spellContext, spatialOptions).delta;
 }
 
 /**
@@ -810,7 +878,12 @@ export function computeContextualSaveDeltaForActor(
  */
 export function buildSpellTargetInputFromToken(
   targetToken: unknown,
-  options: { readonly isGM?: boolean; readonly spellContext?: SpellCastContextMetadata | null } = {},
+  options: {
+    readonly isGM?: boolean;
+    readonly spellContext?: SpellCastContextMetadata | null;
+    readonly spatialState?: TokenAuraState | null;
+    readonly spatialRegistry?: TokenSpatialRegistry;
+  } = {},
 ): SpellTargetInput | null {
   if (!targetToken || typeof targetToken !== "object") return null;
   const tok = targetToken as {
@@ -819,12 +892,14 @@ export function buildSpellTargetInputFromToken(
     name?: string;
     hidden?: boolean;
     disposition?: number | string;
+    scene?: { id?: string };
     document?: {
       id?: string;
       uuid?: string;
       name?: string;
       hidden?: boolean;
       disposition?: number | string;
+      parent?: { id?: string };
       actor?: unknown;
     };
     actor?: {
@@ -862,11 +937,19 @@ export function buildSpellTargetInputFromToken(
     saveFeatures: extracted.saveFeatures,
   };
 
+  const tokenId = String(tok.document?.id ?? tok.id ?? "");
+  const sceneId = String(tok.document?.parent?.id ?? tok.scene?.id ?? "default-scene");
+  const spatialOpts: ContextualSaveSpatialOptions = {
+    ...(options.spatialState !== undefined ? { spatialState: options.spatialState } : {}),
+    ...(tokenId ? { tokenRef: { sceneId, tokenId } } : {}),
+    ...(options.spatialRegistry ? { spatialRegistry: options.spatialRegistry } : {}),
+  };
+
   const saves: TargetSaves = options.spellContext
     ? {
-        fort: extracted.saves.fort + computeContextualSaveDeltaForActor(actor, "fort", options.spellContext),
-        ref: extracted.saves.ref + computeContextualSaveDeltaForActor(actor, "ref", options.spellContext),
-        will: extracted.saves.will + computeContextualSaveDeltaForActor(actor, "will", options.spellContext),
+        fort: extracted.saves.fort + computeContextualSaveDeltaForActor(actor, "fort", options.spellContext, spatialOpts),
+        ref: extracted.saves.ref + computeContextualSaveDeltaForActor(actor, "ref", options.spellContext, spatialOpts),
+        will: extracted.saves.will + computeContextualSaveDeltaForActor(actor, "will", options.spellContext, spatialOpts),
       }
     : extracted.saves;
 

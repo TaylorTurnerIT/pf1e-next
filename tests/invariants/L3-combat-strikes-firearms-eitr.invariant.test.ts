@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { buildUnifiedStrikes } from "../../module/combat-next/strike-factory";
 import { resolveAction, createSequenceRng } from "../../module/combat-next/action-resolver";
 import { evaluateEitrActorCapabilities } from "../../module/rules/eitr-ruleset";
-import { expectDefectWitness } from "./_defect-witness";
+import { composeAdditiveDamageMultiplier } from "../../module/rules/elements/critical-spec";
+import { evaluateRageEntryLegality } from "../../module/ux-next/sheets/roll-options-dock";
+import { resolveFirearmRangeDecision } from "../../module/applications/actor/alt-tactical-bridge.mjs";
 
 /**
  * Domain L3 — Strikes, Firearms vs Rays, Natural Attack Routines, Haste, EitR GTWF & Rage.
@@ -36,10 +38,12 @@ describe("L3 — Combat Strikes, Firearms, Natural Routines & EitR Invariants", 
       );
       const pistol = strikes.find((s) => s.label === "Early Pistol");
       expect(pistol).toBeDefined();
-      const hasIsTouchField = "isTouch" in pistol!;
-      expectDefectWitness(hasIsTouchField, true, false, "L3.1-A-vm");
+      expect(pistol!.isTouch).toBe(true);
+      expect(pistol!.isFirearm).toBe(true);
+      expect(pistol!.firearmEra).toBe("early");
+      expect(pistol!.isRayOrSpellTouch).toBe(false);
 
-      // Action resolver currently blocks Deadly Aim on ALL touch attacks (including firearm touch)
+      // Action resolver allows Deadly Aim on firearm touch attacks (`attack:firearm-touch`)
       const resolvedFirearm = resolveAction({
         actionName: "Early Pistol",
         attackKind: "ranged-touch",
@@ -52,8 +56,27 @@ describe("L3 — Combat Strikes, Firearms, Natural Routines & EitR Invariants", 
         target: { tokenId: "tok-bandit", name: "Bandit", ac: 18, touchAc: 12, flatFootedAc: 16 },
         rng: createSequenceRng([15, 4]),
       });
-      // BAB +6 => Deadly Aim gives -2 atk / +4 dmg on firearm touch (raw damage 4 + 4 = 8; currently blocked -> 4)
-      expectDefectWitness(resolvedFirearm.attacks[0]!.finalHpDamage, 8, 4, "L3.1-A-resolver");
+      // BAB +6 => Deadly Aim gives -2 atk / +4 dmg on firearm touch (raw damage 4 + 4 = 8)
+      expect(resolvedFirearm.attacks[0]!.finalHpDamage).toBe(8);
+    });
+
+    it("[L3.1-B] enforces Early (1 inc touch / 5x max) and Advanced (5 inc touch / 10x max) firearm range law", () => {
+      expect(resolveFirearmRangeDecision({ isFirearm: true, firearmEra: "early", distanceFt: 20, rangeIncrementFt: 20 })).toEqual({
+        isFirearmTouch: true,
+        maxIncrements: 5,
+      });
+      expect(resolveFirearmRangeDecision({ isFirearm: true, firearmEra: "early", distanceFt: 30, rangeIncrementFt: 20 })).toEqual({
+        isFirearmTouch: false,
+        maxIncrements: 5,
+      });
+      expect(resolveFirearmRangeDecision({ isFirearm: true, firearmEra: "advanced", distanceFt: 100, rangeIncrementFt: 20 })).toEqual({
+        isFirearmTouch: true,
+        maxIncrements: 10,
+      });
+      expect(resolveFirearmRangeDecision({ isFirearm: true, firearmEra: "advanced", distanceFt: 120, rangeIncrementFt: 20 })).toEqual({
+        isFirearmTouch: false,
+        maxIncrements: 10,
+      });
     });
 
     it("Deadly Aim remains blocked on spell rays", () => {
@@ -109,8 +132,108 @@ describe("L3 — Combat Strikes, Firearms, Natural Routines & EitR Invariants", 
         ["self:buff:haste", "self:feat:multiattack"],
       );
       const wing = strikes.find((s) => s.label === "Wing")!;
-      // Two wings + 1 Haste extra wing = 3 chips under published CRB Haste; currently suppressed -> 2 chips
-      expectDefectWitness(wing.attacks.length, 3, 2, "L3.2-A");
+      // Two wings + 1 Haste extra wing = 3 chips; BAB 8 + Str 6 - 2 (Multiattack) + 1 (Haste) = +13; Str dmg = floor(6 * 0.5) = +3
+      expect(wing.attacks.length).toBe(3);
+      expect(wing.attacks[0]!.bonus).toBe(13);
+      expect(wing.breakdown.damageTotal).toBe(3);
+    });
+
+    it("[L3.2-B] enforces sole-natural 1.5x Str, single-type multi-natural +0/1.0x Str, occupied limb rejection, and Speed+Haste non-stacking", () => {
+      // Single natural attack type with 2 attacks ("2 Wings"): promoted to primary (+0, 1.0x Str — NOT 1.5x Str!)
+      const twoWings = buildUnifiedStrikes(
+        { bab: 6, abilityMods: { str: 4, dex: 0, con: 2, int: 0, wis: 0, cha: 0 } },
+        [
+          {
+            id: "nat-wings",
+            name: "2 Wings",
+            type: "attack",
+            subType: "natural",
+            equipped: true,
+            proficient: true,
+            naturalPrimary: false,
+            naturalCount: 2,
+            damageDice: "1d6",
+            damageTypes: ["bludgeoning"],
+          },
+        ],
+      );
+      expect(twoWings[0]!.attacks.length).toBe(2);
+      expect(twoWings[0]!.attacks[0]!.bonus).toBe(10); // BAB 6 + Str 4 + 0 (primary!)
+      expect(twoWings[0]!.breakdown.damageTotal).toBe(4); // 1.0x Str (NOT 1.5x!)
+
+      // Sole natural attack ("1 Wing"): promoted to primary (+0, 1.5x Str = +6!)
+      const soleWing = buildUnifiedStrikes(
+        { bab: 6, abilityMods: { str: 4, dex: 0, con: 2, int: 0, wis: 0, cha: 0 } },
+        [
+          {
+            id: "nat-wing-sole",
+            name: "Wing",
+            type: "attack",
+            subType: "natural",
+            equipped: true,
+            proficient: true,
+            naturalPrimary: false,
+            naturalCount: 1,
+            damageDice: "1d6",
+            damageTypes: ["bludgeoning"],
+          },
+        ],
+      );
+      expect(soleWing[0]!.attacks[0]!.bonus).toBe(10);
+      expect(soleWing[0]!.breakdown.damageTotal).toBe(6); // 1.5x Str!
+
+      // Occupied limb rejection (CombatRules.lean:53-60): Claw on right-hand blocked when sword occupies right-hand
+      const occupiedLimb = buildUnifiedStrikes(
+        { bab: 6, abilityMods: { str: 4, dex: 0, con: 2, int: 0, wis: 0, cha: 0 } },
+        [
+          {
+            id: "wpn-sword",
+            name: "Longsword",
+            type: "weapon",
+            equipped: true,
+            proficient: true,
+            weaponSubtype: "1h",
+            limbId: "right-hand",
+            damageDice: "1d8",
+            damageTypes: ["slashing"],
+          },
+          {
+            id: "nat-claw-r",
+            name: "Right Claw",
+            type: "attack",
+            subType: "natural",
+            equipped: true,
+            proficient: true,
+            naturalPrimary: true,
+            limbId: "right-hand",
+            damageDice: "1d4",
+            damageTypes: ["slashing"],
+          },
+        ],
+        ["attack:mixed-natural-routine"],
+      );
+      expect(occupiedLimb.some((s) => s.label === "Right Claw")).toBe(false);
+
+      // Speed + Haste never stack (at most 1 extra top-BAB attack)
+      const speedHaste = buildUnifiedStrikes(
+        { bab: 6, abilityMods: { str: 4, dex: 0, con: 2, int: 0, wis: 0, cha: 0 } },
+        [
+          {
+            id: "wpn-speed",
+            name: "Speed Longsword",
+            type: "weapon",
+            equipped: true,
+            proficient: true,
+            weaponSubtype: "1h",
+            properties: ["spd"],
+            damageDice: "1d8",
+            damageTypes: ["slashing"],
+          },
+        ],
+        ["self:buff:haste"],
+      );
+      // BAB 6 => 2 base iteratives + 1 extra (Speed/Haste non-stacking) = 3, NOT 4!
+      expect(speedHaste[0]!.attacks.length).toBe(3);
     });
 
     it("Manyshot applies crit multiplier and precision damage to Arrow 1 only (holding boundary)", () => {
@@ -136,18 +259,73 @@ describe("L3 — Combat Strikes, Firearms, Natural Routines & EitR Invariants", 
     });
   });
 
-  describe("L3.3 — EitR GTWF Reconciliation (ElephantInTheRoom.lean:241)", () => {
+  describe("L3.3–L3.5 — EitR GTWF, Rage Immunities & Additive Multipliers (ElephantInTheRoom.lean:241, Tier4Systems.lean:273)", () => {
     it("[L3.3-A] EitR requires BOTH TWF and GTWF for 2+ off-hand attacks (TWF alone grants 1 off-hand attack)", () => {
-      const caps = evaluateEitrActorCapabilities(
+      const twfOnly = evaluateEitrActorCapabilities(
         {
           bab: 11,
           ownedFeats: ["two-weapon-fighting"],
         },
         "eitr_2021",
       );
-      // Lean ElephantInTheRoom.lean:241 requires hasTwf && hasGtwf for 2/3 off-hand attacks;
-      // TWF alone yields 1 off-hand attack (currently eitr-ruleset grants 3 without GTWF)
-      expectDefectWitness(caps.twfOffhandAttacks, 1, 3, "L3.3-A");
+      expect(twfOnly.twfOffhandAttacks).toBe(1);
+
+      const twfPlusGtwf = evaluateEitrActorCapabilities(
+        {
+          bab: 11,
+          ownedFeats: ["two-weapon-fighting", "greater-two-weapon-fighting"],
+        },
+        "eitr_2021",
+      );
+      expect(twfPlusGtwf.twfOffhandAttacks).toBe(3);
+    });
+
+    it("[L3.4-A] separates fatigueImmune vs exhaustionImmune for Rage entry (Lame Oracle L5 allows fatigued but blocks exhausted)", () => {
+      expect(
+        evaluateRageEntryLegality({
+          targetActive: true,
+          fatigued: true,
+          exhausted: false,
+          fatigueImmune: true,
+          exhaustionImmune: false,
+        }).legal,
+      ).toBe(true);
+
+      expect(
+        evaluateRageEntryLegality({
+          targetActive: true,
+          fatigued: false,
+          exhausted: true,
+          fatigueImmune: true,
+          exhaustionImmune: false,
+        }).legal,
+      ).toBe(false);
+
+      expect(
+        evaluateRageEntryLegality({
+          targetActive: true,
+          fatigued: false,
+          exhausted: true,
+          fatigueImmune: false,
+          exhaustionImmune: true,
+        }).legal,
+      ).toBe(true);
+
+      // Exiting Rage is always permitted even while exhausted
+      expect(
+        evaluateRageEntryLegality({
+          targetActive: false,
+          fatigued: false,
+          exhausted: true,
+          fatigueImmune: false,
+          exhaustionImmune: false,
+        }).legal,
+      ).toBe(true);
+    });
+
+    it("[L3.5-A] composes PF1e additive damage multipliers (Spirited Charge x2 + Lance crit x3 => x4, x2 + x2 => x3)", () => {
+      expect(composeAdditiveDamageMultiplier(2, 2)).toBe(3);
+      expect(composeAdditiveDamageMultiplier(3, 2)).toBe(4);
     });
   });
 });

@@ -1310,3 +1310,247 @@ export class AuraManager {
     this.lastEvaluation = null;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Strict Token-Scoped Spatial State Registry (Master Spec v2.5 L2.6)        */
+/* -------------------------------------------------------------------------- */
+
+export interface SpatialTokenRef {
+  readonly sceneId: string;
+  readonly tokenId: string;
+}
+
+export function formatSpatialTokenKey(ref: SpatialTokenRef): string {
+  return `${ref.sceneId}:${ref.tokenId}`;
+}
+
+export interface PublicTokenSpatialProjection {
+  readonly sceneId: string;
+  readonly tokenId: string;
+  readonly activeAuraIds: readonly string[];
+  readonly activeRules: readonly PF1RuleElementSource[];
+  readonly appliedConditions: readonly PF1ConditionId[];
+  readonly nonEscalatingConditions: readonly PF1ConditionId[];
+  readonly grantedImmunities: readonly string[];
+  readonly strippedImmunities: readonly string[];
+  readonly inAntimagicField: boolean;
+}
+
+export interface TokenSpatialRecord {
+  readonly sceneId: string;
+  readonly tokenId: string;
+  readonly actorKey: string;
+  readonly hidden: boolean;
+  readonly state: TokenAuraState;
+  /** Allowlisted public projection for visible tokens ONLY (`null` for hidden / SECRET tokens). */
+  readonly publicProjection: PublicTokenSpatialProjection | null;
+}
+
+export type SpatialResolutionFailureReason =
+  | "authoritative-writer-unavailable"
+  | "ambiguous-linked-tokens"
+  | "token-not-found";
+
+export type SpatialStateLookupResult =
+  | {
+    readonly ok: true;
+    readonly state: TokenAuraState;
+    readonly tokenRef: SpatialTokenRef;
+  }
+  | {
+    readonly ok: false;
+    readonly reason: SpatialResolutionFailureReason;
+    readonly candidateTokenRefs?: readonly SpatialTokenRef[];
+  };
+
+/**
+ * Compares two token spatial states for exact functional equivalence (AMF, auras, rules,
+ * conditions, and immunities). Used to detect linked actors whose tokens occupy distinct
+ * spatial states so callers without an explicit `{sceneId, tokenId}` fail closed.
+ */
+export function areTokenSpatialStatesEquivalent(a: TokenAuraState, b: TokenAuraState): boolean {
+  if (Boolean(a.inAntimagicField) !== Boolean(b.inAntimagicField)) return false;
+
+  const sortCopy = (arr: readonly string[] | undefined): string[] =>
+    [...(arr ?? [])].map(String).sort((x, y) => x.localeCompare(y));
+
+  const eqLists = (x: readonly string[], y: readonly string[]): boolean => {
+    if (x.length !== y.length) return false;
+    for (let i = 0; i < x.length; i += 1) {
+      if (x[i] !== y[i]) return false;
+    }
+    return true;
+  };
+
+  if (!eqLists(sortCopy(a.activeAuras.map((x) => x.auraId)), sortCopy(b.activeAuras.map((x) => x.auraId)))) {
+    return false;
+  }
+  if (!eqLists(sortCopy(a.appliedConditions), sortCopy(b.appliedConditions))) return false;
+  if (!eqLists(sortCopy(a.nonEscalatingConditions), sortCopy(b.nonEscalatingConditions))) return false;
+  if (!eqLists(sortCopy(a.grantedImmunities), sortCopy(b.grantedImmunities))) return false;
+  if (!eqLists(sortCopy(a.strippedImmunities), sortCopy(b.strippedImmunities))) return false;
+  if (!eqLists(sortCopy(a.effectiveImmunities), sortCopy(b.effectiveImmunities))) return false;
+
+  return JSON.stringify(a.activeRules) === JSON.stringify(b.activeRules);
+}
+
+let authoritativeSpatialWriterReady = false;
+
+/**
+ * Wave 2 -> Wave 3A rollout gate (Master Spec v2.5 L2.6):
+ * Authoritative player-initiated spatial actions stay disabled until Wave 3A's designated
+ * single-tab GM writer is active.
+ */
+export function isAuthoritativeSpatialWriterReady(): boolean {
+  return authoritativeSpatialWriterReady;
+}
+
+export function setAuthoritativeSpatialWriterReady(ready: boolean): void {
+  authoritativeSpatialWriterReady = Boolean(ready);
+}
+
+/**
+ * GM-private token-scoped spatial state store keyed strictly by `${sceneId}:${tokenId}`.
+ * Replaces all legacy actor-wide `auraRules`/`auraState`/`auraManaged` flags and effects.
+ */
+export class TokenSpatialRegistry {
+  private readonly byTokenKey = new Map<string, TokenSpatialRecord>();
+  private readonly tokenKeysByScene = new Map<string, Set<string>>();
+  private readonly tokenKeysByActor = new Map<string, Set<string>>();
+
+  setSceneStates(sceneId: string, records: readonly TokenSpatialRecord[]): void {
+    const cleanSceneId = String(sceneId ?? "").trim() || "default-scene";
+    this.clearScene(cleanSceneId);
+
+    const sceneKeySet = new Set<string>();
+    for (const rec of records) {
+      const tokId = String(rec.tokenId ?? "").trim();
+      if (!tokId) continue;
+      const key = formatSpatialTokenKey({ sceneId: cleanSceneId, tokenId: tokId });
+      const normalized: TokenSpatialRecord = Object.freeze({
+        ...rec,
+        sceneId: cleanSceneId,
+        tokenId: tokId,
+        actorKey: String(rec.actorKey ?? ""),
+        publicProjection: rec.hidden ? null : rec.publicProjection,
+      });
+      this.byTokenKey.set(key, normalized);
+      sceneKeySet.add(key);
+
+      if (normalized.actorKey) {
+        let actorSet = this.tokenKeysByActor.get(normalized.actorKey);
+        if (!actorSet) {
+          actorSet = new Set<string>();
+          this.tokenKeysByActor.set(normalized.actorKey, actorSet);
+        }
+        actorSet.add(key);
+      }
+    }
+    this.tokenKeysByScene.set(cleanSceneId, sceneKeySet);
+  }
+
+  clearScene(sceneId: string): void {
+    const cleanSceneId = String(sceneId ?? "").trim() || "default-scene";
+    const existing = this.tokenKeysByScene.get(cleanSceneId);
+    if (!existing) return;
+    for (const key of existing) {
+      const rec = this.byTokenKey.get(key);
+      if (rec?.actorKey) {
+        const actorSet = this.tokenKeysByActor.get(rec.actorKey);
+        if (actorSet) {
+          actorSet.delete(key);
+          if (actorSet.size === 0) this.tokenKeysByActor.delete(rec.actorKey);
+        }
+      }
+      this.byTokenKey.delete(key);
+    }
+    this.tokenKeysByScene.delete(cleanSceneId);
+  }
+
+  clear(): void {
+    this.byTokenKey.clear();
+    this.tokenKeysByScene.clear();
+    this.tokenKeysByActor.clear();
+  }
+
+  getTokenRecord(ref: SpatialTokenRef): TokenSpatialRecord | null {
+    if (!ref?.sceneId || !ref?.tokenId) return null;
+    return this.byTokenKey.get(formatSpatialTokenKey(ref)) ?? null;
+  }
+
+  getTokenState(ref: SpatialTokenRef): TokenAuraState | null {
+    return this.getTokenRecord(ref)?.state ?? null;
+  }
+
+  getPublicProjection(ref: SpatialTokenRef): PublicTokenSpatialProjection | null {
+    const rec = this.getTokenRecord(ref);
+    if (!rec || rec.hidden) return null;
+    return rec.publicProjection;
+  }
+
+  getActorTokenRecords(actorKey: string): readonly TokenSpatialRecord[] {
+    const keys = this.tokenKeysByActor.get(String(actorKey ?? ""));
+    if (!keys || keys.size === 0) return [];
+    const out: TokenSpatialRecord[] = [];
+    for (const key of keys) {
+      const rec = this.byTokenKey.get(key);
+      if (rec) out.push(rec);
+    }
+    return out;
+  }
+
+  resolveSpatialStateForActor(params: {
+    readonly actorKey: string;
+    readonly tokenRef?: SpatialTokenRef | null;
+    readonly isPlayerAction?: boolean;
+    readonly requireAuthoritativeWriter?: boolean;
+  }): SpatialStateLookupResult {
+    if ((params.isPlayerAction || params.requireAuthoritativeWriter) && !isAuthoritativeSpatialWriterReady()) {
+      return { ok: false, reason: "authoritative-writer-unavailable" };
+    }
+
+    if (params.tokenRef?.sceneId && params.tokenRef?.tokenId) {
+      const rec = this.getTokenRecord(params.tokenRef);
+      if (!rec) {
+        return { ok: false, reason: "token-not-found" };
+      }
+      return {
+        ok: true,
+        state: rec.state,
+        tokenRef: { sceneId: rec.sceneId, tokenId: rec.tokenId },
+      };
+    }
+
+    const records = this.getActorTokenRecords(params.actorKey);
+    if (records.length === 0) {
+      return { ok: false, reason: "token-not-found" };
+    }
+    if (records.length === 1) {
+      const only = records[0]!;
+      return {
+        ok: true,
+        state: only.state,
+        tokenRef: { sceneId: only.sceneId, tokenId: only.tokenId },
+      };
+    }
+
+    const first = records[0]!;
+    for (let i = 1; i < records.length; i += 1) {
+      if (!areTokenSpatialStatesEquivalent(first.state, records[i]!.state)) {
+        return {
+          ok: false,
+          reason: "ambiguous-linked-tokens",
+          candidateTokenRefs: records.map((r) => ({ sceneId: r.sceneId, tokenId: r.tokenId })),
+        };
+      }
+    }
+
+    return {
+      ok: true,
+      state: first.state,
+      tokenRef: { sceneId: first.sceneId, tokenId: first.tokenId },
+    };
+  }
+}
+
+export const DEFAULT_TOKEN_SPATIAL_REGISTRY = new TokenSpatialRegistry();

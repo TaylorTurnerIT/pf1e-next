@@ -66,8 +66,22 @@ export function synthesizeActorStanceRules(
   activeStances: ReadonlySet<string>,
   classes?: Record<string, number>,
 ): readonly Record<string, unknown>[];
-export function buildReconciledActorBonusLedger(actor: unknown, preparedActor: PreparedActorState): BonusLedger;
+export function buildReconciledActorBonusLedger(
+  actor: unknown,
+  preparedActor: PreparedActorState,
+  spatialOptions?: Record<string, unknown>,
+): BonusLedger;
 export function resolveActiveRulesetVariant(): "paizo_1pp" | "eitr_2021";
+
+export function resolveFirearmRangeDecision(input: {
+  isFirearm: boolean;
+  firearmEra?: "early" | "advanced" | string | null;
+  distanceFt?: number | null;
+  rangeIncrementFt?: number | null;
+}): {
+  isFirearmTouch: boolean;
+  maxIncrements: number;
+};
 
 export interface PipelineActorBundle {
   rulesetVariant: "paizo_1pp" | "eitr_2021";
@@ -77,6 +91,9 @@ export interface PipelineActorBundle {
   ownedStanceItems: Record<string, unknown>[];
   strikeItems: StrikeItemInput[];
   unifiedStrikes: UnifiedStrikeViewModel[];
+  spatialState?: unknown;
+  inAntimagicField?: boolean;
+  spatialRefusalReason?: string | null;
 }
 
 export function buildPipelineBundleFromActor(
@@ -84,6 +101,7 @@ export function buildPipelineBundleFromActor(
   activeStances?: ReadonlySet<string>,
   gripOverrides?: Record<string, string>,
   stanceSuboptions?: Record<string, string>,
+  spatialOptions?: Record<string, unknown>,
 ): PipelineActorBundle;
 
 export function adaptFoundryTokenToTactical(

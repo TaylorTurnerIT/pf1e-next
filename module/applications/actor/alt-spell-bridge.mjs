@@ -18,6 +18,7 @@
  *   Authoritative GM resolutions live strictly in GM's private `scope: "user"` store.
  */
 
+import { evaluateActionConditionRestrictions } from "../../combat-next/conditions-next.ts";
 import {
   buildSpellChatCardViewModel,
   resolveSpellCast,
@@ -809,6 +810,22 @@ export function selectSelectiveExcludedIds(targetInputs, casterIsNpc, maxExclusi
  * launching template placement so users get immediate feedback.
  */
 export function validateSpellCastResources(actor, spell, profile) {
+  // Master Spec v2.5 L2.5 (CegarHardening.lean:388-419): Nauseated blocks ALL spells;
+  // Staggered blocks full-round casting-time spells (`round` / `full`) while permitting standard/swift.
+  const rawActivationType = String(
+    profile?.activationType
+    ?? spell?.system?.activation?.type
+    ?? Object.values(spell?.system?.actions ?? {})[0]?.activation?.type
+    ?? "standard",
+  ).trim().toLowerCase();
+  const spellActionCategory = (rawActivationType === "round" || rawActivationType === "full" || rawActivationType === "full-round")
+    ? "spell-full"
+    : (rawActivationType === "swift" || rawActivationType === "immediate" ? "spell-swift" : "spell-standard");
+  const condCheck = evaluateActionConditionRestrictions(actor?.statuses ?? [], spellActionCategory);
+  if (!condCheck.allowed) {
+    return { ok: false, reason: condCheck.message ?? "Action blocked by active condition." };
+  }
+
   if (profile.activeRodId) {
     const rodDoc = actor?.items?.get?.(profile.activeRodId)
       ?? Array.from(actor?.items ?? []).find((i) => String(i?.id) === String(profile.activeRodId));

@@ -16,6 +16,7 @@
 
 import {
   AuraManager,
+  DEFAULT_TOKEN_SPATIAL_REGISTRY,
   createAntimagicField,
   createAntipaladinAuraOfCowardice,
   createBardicDirgeOfDoom,
@@ -26,14 +27,6 @@ import {
   createPaladinAuraOfResolve,
   evaluateSpatialAuras,
 } from "../../combat-next/aura-manager.ts";
-import { resolveConditionId } from "../../combat-next/conditions-next.ts";
-
-const CANONICAL_TO_FOUNDRY_CONDITION = {
-  blinded: "blind",
-  deafened: "deaf",
-  "flat-footed": "flatFooted",
-  unconscious: "unconscious",
-};
 
 const INCAPACITATING_STATUSES = new Set(["dead", "unconscious", "sleep", "dying", "helpless"]);
 
@@ -99,13 +92,6 @@ export function extractActorBaseImmunities(actor) {
     }
     catch {
       // Ignore partial mock actors
-    }
-  }
-  // Remove immunities that only came from a prior aura sync so base immunities stay pure!
-  const priorAuraGrants = actor?.flags?.["pf1-next"]?.auraState?.grantedImmunities;
-  if (Array.isArray(priorAuraGrants)) {
-    for (const g of priorAuraGrants) {
-      out.delete(String(g ?? "").trim().toLowerCase());
     }
   }
   return [...out];
@@ -368,7 +354,7 @@ function sortStrings(arr) {
   return [...arr].sort((a, b) => a.localeCompare(b));
 }
 
-function buildPersistedAuraPayload(tokenState, emitterById) {
+function buildPublicTokenSpatialProjection(sceneId, tokenState, emitterById) {
   const sanitizedRules = sanitizeAuraRulesForActor(
     tokenState.activeRules,
     emitterById,
@@ -387,140 +373,110 @@ function buildPersistedAuraPayload(tokenState, emitterById) {
   const appliedConditions = sortStrings(tokenState.appliedConditions);
   const nonEscalatingConditions = sortStrings(tokenState.nonEscalatingConditions ?? []);
 
-  const auraState = {
+  return {
+    sceneId,
+    tokenId: tokenState.tokenId,
     activeAuraIds,
-    grantedImmunities,
-    strippedImmunities,
+    activeRules: sanitizedRules,
     appliedConditions,
     nonEscalatingConditions,
+    grantedImmunities,
+    strippedImmunities,
     inAntimagicField: Boolean(tokenState.inAntimagicField),
   };
-
-  return {
-    auraRules: sanitizedRules,
-    auraState,
-  };
 }
 
-function payloadsEqual(existingRules, existingState, nextPayload) {
-  const prev = {
-    auraRules: Array.isArray(existingRules) ? existingRules : [],
-    auraState: existingState && typeof existingState === "object"
-      ? {
-          activeAuraIds: Array.isArray(existingState.activeAuraIds) ? existingState.activeAuraIds : [],
-          grantedImmunities: Array.isArray(existingState.grantedImmunities) ? existingState.grantedImmunities : [],
-          strippedImmunities: Array.isArray(existingState.strippedImmunities) ? existingState.strippedImmunities : [],
-          appliedConditions: Array.isArray(existingState.appliedConditions) ? existingState.appliedConditions : [],
-          nonEscalatingConditions: Array.isArray(existingState.nonEscalatingConditions) ? existingState.nonEscalatingConditions : [],
-          inAntimagicField: Boolean(existingState.inAntimagicField),
-        }
-      : {
-          activeAuraIds: [],
-          grantedImmunities: [],
-          strippedImmunities: [],
-          appliedConditions: [],
-          nonEscalatingConditions: [],
-          inAntimagicField: false,
-        },
-  };
-  return JSON.stringify(prev) === JSON.stringify(nextPayload);
-}
-
-function toFoundryConditionId(canonicalId) {
-  const resolved = resolveConditionId(canonicalId) ?? String(canonicalId ?? "").trim();
-  return CANONICAL_TO_FOUNDRY_CONDITION[resolved] ?? resolved;
+function projectionsEqual(existing, nextProjection) {
+  if (!existing && !nextProjection) return true;
+  if (!existing || !nextProjection) return false;
+  return JSON.stringify(existing) === JSON.stringify(nextProjection);
 }
 
 /**
- * Synchronizes aura-managed ActiveEffects (e.g. Dirge of Doom `shaken`) onto an actor
- * without ever escalating non-escalating fear auras or touching non-aura conditions.
+ * Idempotent GM migration (Master Spec v2.5 L2.6):
+ * Removes pre-existing legacy `flags["pf1-next"].auraManaged` ActiveEffects and legacy
+ * actor-wide `flags["pf1-next"].auraRules` / `auraState` flags while preserving every
+ * ordinary ActiveEffect untouched.
  *
- * @param {any} actor
- * @param {readonly string[]} desiredConditions
- * @param {readonly string[]} nonEscalatingConditions
- * @param {readonly string[]} effectiveImmunities
+ * @param {Iterable<any>} actors
+ * @param {Record<string, any>} [runtime]
+ * @returns {Promise<{ migrated: boolean, cleanedActors: number, removedEffects: number, clearedFlags: number }>}
  */
-async function syncManagedAuraConditions(actor, desiredConditions, nonEscalatingConditions, effectiveImmunities) {
-  if (!actor) return;
-  const effects = Array.from(actor.effects ?? []);
-  const managedEffects = effects.filter((ae) => ae?.flags?.["pf1-next"]?.auraManaged === true);
-  const desiredSet = new Set(desiredConditions.map(toFoundryConditionId));
-  const nonEscalatingSet = new Set(nonEscalatingConditions.map(toFoundryConditionId));
-  const immuneSet = new Set(effectiveImmunities.map((s) => String(s).trim().toLowerCase()));
-
-  // 1. Delete stale aura-managed effects whose aura no longer covers this actor (or actor became immune)
-  const deleteIds = [];
-  const activeManagedIds = new Set();
-  for (const ae of managedEffects) {
-    const condId = toFoundryConditionId(ae.flags?.["pf1-next"]?.auraConditionId);
-    const isFear = condId === "shaken" || condId === "frightened" || condId === "panicked";
-    const blocked = immuneSet.has(condId) || (isFear && immuneSet.has("fear"));
-    if (!desiredSet.has(condId) || blocked) {
-      if (ae.id) deleteIds.push(ae.id);
-    }
-    else {
-      activeManagedIds.add(condId);
-    }
-  }
-  if (deleteIds.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
-    await actor.deleteEmbeddedDocuments("ActiveEffect", deleteIds);
+export async function migrateLegacyAuraManagedEffects(actors, runtime = {}) {
+  const gameRef = runtime.game ?? globalThis.game;
+  const isActiveGM = runtime.skipGmCheck === true || Boolean(
+    gameRef?.user?.isActiveGM
+    ?? (gameRef?.user?.isGM && !runtime.requireExplicitActiveGM),
+  );
+  if (!isActiveGM) {
+    return { migrated: false, cleanedActors: 0, removedEffects: 0, clearedFlags: 0 };
   }
 
-  // 2. Create missing aura-managed condition effects
-  const existingStatuses = actor.statuses instanceof Set
-    ? actor.statuses
-    : new Set(Array.isArray(actor.statuses) ? actor.statuses : []);
-  const toCreate = [];
-  for (const condId of desiredSet) {
-    if (activeManagedIds.has(condId)) continue;
-    const isFear = condId === "shaken" || condId === "frightened" || condId === "panicked";
-    if (immuneSet.has(condId) || (isFear && immuneSet.has("fear"))) continue;
+  let cleanedActors = 0;
+  let removedEffects = 0;
+  let clearedFlags = 0;
 
-    // Non-escalating fear (Dirge of Doom): NEVER escalate existing shaken/frightened/panicked!
-    if (nonEscalatingSet.has(condId) && isFear) {
-      if (existingStatuses.has("shaken") || existingStatuses.has("frightened") || existingStatuses.has("panicked")) {
-        continue;
+  for (const actor of Array.from(actors ?? [])) {
+    if (!actor) continue;
+    let actorTouched = false;
+
+    const legacyEffects = Array.from(actor.effects ?? []).filter(
+      (ae) => ae?.flags?.["pf1-next"]?.auraManaged === true && ae.id,
+    );
+    if (legacyEffects.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+      const ids = legacyEffects.map((ae) => ae.id);
+      await actor.deleteEmbeddedDocuments("ActiveEffect", ids);
+      removedEffects += ids.length;
+      actorTouched = true;
+    }
+
+    const nextFlags = actor.flags?.["pf1-next"];
+    const hasLegacyRules = nextFlags != null && Object.prototype.hasOwnProperty.call(nextFlags, "auraRules");
+    const hasLegacyState = nextFlags != null && Object.prototype.hasOwnProperty.call(nextFlags, "auraState");
+    if ((hasLegacyRules || hasLegacyState) && typeof actor.update === "function") {
+      const patch = {};
+      if (hasLegacyRules) {
+        patch["flags.pf1-next.-=auraRules"] = null;
+        clearedFlags += 1;
       }
+      if (hasLegacyState) {
+        patch["flags.pf1-next.-=auraState"] = null;
+        clearedFlags += 1;
+      }
+      await actor.update(patch, { pf1NextAuraMigration: true });
+      actorTouched = true;
     }
 
-    const condEntry = globalThis.pf1?.registry?.conditions?.get?.(condId);
-    toCreate.push({
-      name: condEntry?.name ?? `${condId.charAt(0).toUpperCase()}${condId.slice(1)} (Aura)`,
-      img: condEntry?.texture ?? "icons/svg/aura.svg",
-      statuses: [condId],
-      flags: {
-        "pf1-next": {
-          auraManaged: true,
-          auraConditionId: condId,
-          allowFearEscalation: !nonEscalatingSet.has(condId),
-        },
-      },
-    });
+    if (actorTouched) cleanedActors += 1;
   }
 
-  if (toCreate.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
-    await actor.createEmbeddedDocuments("ActiveEffect", toCreate);
-  }
+  return { migrated: true, cleanedActors, removedEffects, clearedFlags };
 }
 
 /**
- * Evaluates all active canvas spatial auras and syncs exact enter/exit diffs
- * onto scene actors (plus clears any departed actors that still hold stale aura flags).
+ * Evaluates all active canvas spatial auras and writes STRICTLY token-scoped state:
+ * - Full GM-private per-token `TokenAuraState` records into `TokenSpatialRegistry` keyed by
+ *   `{sceneId, tokenId}` (keeping hidden token keys and full emitter provenance GM-private).
+ * - Allowlisted redacted `flags["pf1-next"].tokenSpatialProjection` ONLY onto visible
+ *   (non-hidden, non-SECRET) TokenDocuments — ZERO actor-wide `auraRules`/`auraState` writes
+ *   and ZERO `auraManaged` ActiveEffects (Master Spec v2.5 L2.6).
  * Strictly GM-authoritative (`game.user.isActiveGM === true`).
  *
  * @param {Record<string, any>} [runtime]
- * @returns {Promise<{ synced: boolean, updatedActors: number, evaluation: any }>}
+ * @returns {Promise<{ synced: boolean, sceneId: string, updatedTokens: number, updatedActors: number, evaluation: any, records: any[] }>}
  */
 export async function syncCanvasAuras(runtime = {}) {
   const gameRef = runtime.game ?? globalThis.game;
   const canvasRef = runtime.canvas ?? globalThis.canvas;
+  const registry = runtime.registry ?? DEFAULT_TOKEN_SPATIAL_REGISTRY;
+  const sceneId = String(runtime.sceneId ?? canvasRef?.scene?.id ?? "default-scene");
 
   const isActiveGM = Boolean(
     gameRef?.user?.isActiveGM
     ?? (gameRef?.user?.isGM && !runtime.requireExplicitActiveGM),
   );
   if (!isActiveGM) {
-    return { synced: false, updatedActors: 0, evaluation: null };
+    return { synced: false, sceneId, updatedTokens: 0, updatedActors: 0, evaluation: null, records: [] };
   }
 
   const placeables = Array.from(canvasRef?.tokens?.placeables ?? []);
@@ -555,103 +511,47 @@ export async function syncCanvasAuras(runtime = {}) {
     ? manager.sync(spatialTokens, allAuras, gridFeetPerSquare, evalOptions).evaluation
     : evaluateSpatialAuras(spatialTokens, allAuras, gridFeetPerSquare, evalOptions);
 
-  // Merge per-actor states (handling linked actors that might have >1 token on a scene)
-  const actorMap = new Map();
+  const records = [];
+  let updatedTokens = 0;
+
   for (const spatial of spatialTokens) {
     const placeable = placeablesById.get(spatial.id);
-    const actor = placeable?.actor ?? placeable?.document?.actor ?? null;
-    if (!actor) continue;
-    const key = String(actor.uuid ?? actor.id ?? spatial.id);
+    const doc = placeable?.document ?? placeable;
+    const actor = placeable?.actor ?? doc?.actor ?? null;
+    const actorKey = String(actor?.uuid ?? actor?.id ?? doc?.actorId ?? "");
     const state = evaluation.byTokenId[spatial.id];
     if (!state) continue;
 
-    if (actorMap.has(key)) {
-      const merged = actorMap.get(key);
-      const existingIds = new Set(merged.activeAuras.map((a) => a.auraId));
-      for (const app of state.activeAuras) {
-        if (!existingIds.has(app.auraId)) {
-          merged.activeAuras.push(app);
-          for (const r of app.rules) merged.activeRules.push(r);
-        }
-      }
-      for (const c of state.appliedConditions) merged.appliedConditions.add(c);
-      for (const c of state.nonEscalatingConditions ?? []) merged.nonEscalatingConditions.add(c);
-      for (const g of state.grantedImmunities) merged.grantedImmunities.add(g);
-      for (const s of state.strippedImmunities) merged.strippedImmunities.add(s);
-      for (const e of state.effectiveImmunities) merged.effectiveImmunities.add(e);
-      merged.inAntimagicField = merged.inAntimagicField || state.inAntimagicField;
-    }
-    else {
-      actorMap.set(key, {
-        actor,
-        activeAuras: [...state.activeAuras],
-        activeRules: [...state.activeRules],
-        appliedConditions: new Set(state.appliedConditions),
-        nonEscalatingConditions: new Set(state.nonEscalatingConditions),
-        grantedImmunities: new Set(state.grantedImmunities),
-        strippedImmunities: new Set(state.strippedImmunities),
-        effectiveImmunities: new Set(state.effectiveImmunities),
-        inAntimagicField: state.inAntimagicField,
-      });
-    }
-  }
+    const isHiddenToken = Boolean(spatial.hidden || spatial.disposition === "secret");
+    const publicProjection = isHiddenToken
+      ? null
+      : buildPublicTokenSpatialProjection(sceneId, state, emitterById);
 
-  // Also clear any world actors that left the scene / had their token deleted while holding stale aura state
-  for (const worldActor of Array.from(gameRef?.actors ?? [])) {
-    if (!worldActor) continue;
-    const key = String(worldActor.uuid ?? worldActor.id ?? "");
-    if (!key || actorMap.has(key)) continue;
-    const staleState = worldActor.flags?.["pf1-next"]?.auraState;
-    const staleRules = worldActor.flags?.["pf1-next"]?.auraRules;
-    const hasManagedEffects = Array.from(worldActor.effects ?? []).some((ae) => ae?.flags?.["pf1-next"]?.auraManaged === true);
-    const hasStale = (Array.isArray(staleRules) && staleRules.length > 0)
-      || (Array.isArray(staleState?.activeAuraIds) && staleState.activeAuraIds.length > 0)
-      || Boolean(staleState?.inAntimagicField)
-      || hasManagedEffects;
-    if (hasStale) {
-      actorMap.set(key, {
-        actor: worldActor,
-        activeAuras: [],
-        activeRules: [],
-        appliedConditions: new Set(),
-        nonEscalatingConditions: new Set(),
-        grantedImmunities: new Set(),
-        strippedImmunities: new Set(),
-        effectiveImmunities: new Set(extractActorBaseImmunities(worldActor)),
-        inAntimagicField: false,
-      });
-    }
-  }
+    records.push({
+      sceneId,
+      tokenId: spatial.id,
+      actorKey,
+      hidden: isHiddenToken,
+      state,
+      publicProjection,
+    });
 
-  let updatedActors = 0;
-  for (const entry of actorMap.values()) {
-    const actor = entry.actor;
-    const nextPayload = buildPersistedAuraPayload(entry, emitterById);
-    const existingRules = actor.flags?.["pf1-next"]?.auraRules;
-    const existingState = actor.flags?.["pf1-next"]?.auraState;
-
-    if (!payloadsEqual(existingRules, existingState, nextPayload)) {
-      if (typeof actor.update === "function") {
-        await actor.update(
-          {
-            "flags.pf1-next.auraRules": nextPayload.auraRules,
-            "flags.pf1-next.auraState": nextPayload.auraState,
-          },
+    // Write public projection ONLY onto visible TokenDocuments (never hidden/SECRET tokens, never Actor docs!)
+    if (!isHiddenToken && doc && typeof doc.update === "function") {
+      const existingProjection = doc.flags?.["pf1-next"]?.tokenSpatialProjection ?? null;
+      if (!projectionsEqual(existingProjection, publicProjection)) {
+        await doc.update(
+          { "flags.pf1-next.tokenSpatialProjection": publicProjection },
           { pf1NextAuraSync: true },
         );
-        updatedActors += 1;
+        updatedTokens += 1;
       }
     }
-
-    await syncManagedAuraConditions(
-      actor,
-      [...entry.appliedConditions],
-      [...entry.nonEscalatingConditions],
-      [...entry.effectiveImmunities],
-    );
   }
 
-  return { synced: true, updatedActors, evaluation };
+  registry.setSceneStates(sceneId, records);
+
+  return { synced: true, sceneId, updatedTokens, updatedActors: 0, evaluation, records };
 }
 
 /**

@@ -10,7 +10,11 @@ import {
   validateSpellCastResources,
 } from "../../module/applications/actor/alt-spell-bridge.mjs";
 import { buildSpellChatCardViewModel } from "../../module/combat-next/spell-resolver";
-import { createPaladinAuraOfCourage, evaluateSpatialAuras } from "../../module/combat-next/aura-manager";
+import {
+  DEFAULT_TOKEN_SPATIAL_REGISTRY,
+  createPaladinAuraOfCourage,
+  evaluateSpatialAuras,
+} from "../../module/combat-next/aura-manager";
 import { buildSpellTargetInputFromToken } from "../../module/combat-next/target-defense-adapter";
 import {
   clearGmSnapshotCache,
@@ -941,11 +945,16 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
     );
     const braveInquisitor = makeToken("tok-inq", "Imrijka", { isNpc: false, will: 6 });
     braveInquisitor.actor.items = [{ id: "f-mettle", name: "Mettle", type: "feat", system: {} }];
-    braveInquisitor.actor.flags = {
-      "pf1-next": {
-        auraRules: auraEval.byTokenId["tok-inq"]!.activeRules,
+    DEFAULT_TOKEN_SPATIAL_REGISTRY.setSceneStates("default-scene", [
+      {
+        sceneId: "default-scene",
+        tokenId: "tok-inq",
+        actorKey: String(braveInquisitor.actor.uuid ?? braveInquisitor.actor.id),
+        hidden: false,
+        state: auraEval.byTokenId["tok-inq"]!,
+        publicProjection: null,
       },
-    };
+    ]);
     const causeFear = makeSpellDoc({
       id: "spell-cause-fear",
       name: "Cause Fear",

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  TokenSpatialRegistry,
   createBardicDirgeOfDoom,
   createBardicInspireCourage,
   createPaladinAuraOfCourage,
@@ -68,23 +69,34 @@ function makeCanvasToken(id: string, name: string, opts: Record<string, any> = {
     }),
   };
 
+  const docFlags: Record<string, any> = {};
+  const documentObj: Record<string, any> = {
+    id,
+    name,
+    x: (opts.gridX ?? 0) * 100,
+    y: (opts.gridY ?? 0) * 100,
+    width: opts.width ?? 1,
+    height: opts.height ?? 1,
+    elevation: opts.elevation ?? 0,
+    level: opts.level ?? null,
+    disposition: opts.disposition ?? 1,
+    hidden: Boolean(opts.hidden),
+    rotation: opts.rotation ?? 0,
+    flags: docFlags,
+    update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+      this.flags["pf1-next"] ??= {};
+      if ("flags.pf1-next.tokenSpatialProjection" in patch) {
+        this.flags["pf1-next"].tokenSpatialProjection = patch["flags.pf1-next.tokenSpatialProjection"];
+      }
+      return this;
+    }),
+  };
+
   return {
     id,
     name,
     center: { x: (opts.gridX ?? 0) * 100 + 50, y: (opts.gridY ?? 0) * 100 + 50 },
-    document: {
-      id,
-      name,
-      x: (opts.gridX ?? 0) * 100,
-      y: (opts.gridY ?? 0) * 100,
-      width: opts.width ?? 1,
-      height: opts.height ?? 1,
-      elevation: opts.elevation ?? 0,
-      level: opts.level ?? null,
-      disposition: opts.disposition ?? 1,
-      hidden: Boolean(opts.hidden),
-      rotation: opts.rotation ?? 0,
-    },
+    document: documentObj,
     actor,
   };
 }
@@ -177,22 +189,28 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
     expect(playerSync.synced).toBe(false);
     expect(ally.actor.update).not.toHaveBeenCalled();
 
-    // 2. Active GM sync grants Paladin aura to Valeros and managed shaken (non-escalating) to Goblin!
+    // 2. Active GM sync records token-scoped states in registry & visible TokenDocument projections ONLY (zero actor-wide writes or auraManaged effects!)
+    const registry = new TokenSpatialRegistry();
     const gmRuntime = {
+      sceneId: "scene-auras-1",
+      registry,
       game: {
         user: { isGM: true, isActiveGM: true },
         actors: [paladin.actor, bard.actor, ally.actor, goblin.actor],
       },
       canvas: {
         tokens: { placeables: [paladin, bard, ally, goblin] },
-        scene: { grid: { size: 100, distance: 5 } },
+        scene: { id: "scene-auras-1", grid: { size: 100, distance: 5 } },
       },
     };
     const firstSync = await syncCanvasAuras(gmRuntime);
     expect(firstSync.synced).toBe(true);
-    expect(ally.actor.flags["pf1-next"].auraState.activeAuraIds).toContain("aura:paladin-courage:t-pal");
-    expect(paladin.actor.flags["pf1-next"].auraState.grantedImmunities).toContain("fear");
-    expect(goblin.actor.effects.some((ae: any) => ae.flags?.["pf1-next"]?.auraManaged && ae.statuses.includes("shaken"))).toBe(true);
+    expect(ally.actor.update).not.toHaveBeenCalled();
+    expect(goblin.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
+    expect(ally.document.flags["pf1-next"].tokenSpatialProjection.activeAuraIds).toContain("aura:paladin-courage:t-pal");
+    expect(registry.getTokenState({ sceneId: "scene-auras-1", tokenId: "t-pal" })?.grantedImmunities).toContain("fear");
+    expect(registry.getTokenState({ sceneId: "scene-auras-1", tokenId: "t-gob" })?.appliedConditions).toContain("shaken");
+    expect(registry.getTokenState({ sceneId: "scene-auras-1", tokenId: "t-gob" })?.nonEscalatingConditions).toContain("shaken");
 
     // 3. Move Valeros to 2 diagonals (15 ft -> outside 10 ft) & close wall blocking Bard -> Goblin
     ally.document.x = 200;
@@ -213,15 +231,15 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
       },
     });
     expect(wallBlockedSync.synced).toBe(true);
-    expect(ally.actor.flags["pf1-next"].auraState.activeAuraIds).toEqual([]);
-    expect(ally.actor.flags["pf1-next"].auraRules).toEqual([]);
-    // Goblin's aura-managed shaken ActiveEffect was cleanly removed when wall blocked LoE!
-    expect(goblin.actor.effects.some((ae: any) => ae.flags?.["pf1-next"]?.auraManaged)).toBe(false);
+    expect(ally.document.flags["pf1-next"].tokenSpatialProjection.activeAuraIds).toEqual([]);
+    expect(ally.document.flags["pf1-next"].tokenSpatialProjection.activeRules).toEqual([]);
+    // Goblin's token-scoped shaken condition is cleanly removed when wall blocks LoE!
+    expect(registry.getTokenState({ sceneId: "scene-auras-1", tokenId: "t-gob" })?.appliedConditions).toEqual([]);
 
     // 4. Paladin goes unconscious (hp = -2) -> Aura of Courage pauses!
     paladin.actor.system.attributes.hp.value = -2;
     await syncCanvasAuras(gmRuntime);
-    expect(paladin.actor.flags["pf1-next"].auraState.activeAuraIds).toEqual([]);
+    expect(paladin.document.flags["pf1-next"].tokenSpatialProjection.activeAuraIds).toEqual([]);
   });
 
   it("hides aura rings and emitter names for hidden / SECRET emitters from non-GM viewers", async () => {
@@ -238,15 +256,22 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
     expect(getVisibleHoverAurasForToken(hiddenAntipaladin, { game: { user: { isGM: false } } })).toHaveLength(0);
     expect(getVisibleHoverAurasForToken(hiddenAntipaladin, { game: { user: { isGM: true } } })).toHaveLength(1);
 
-    // Synced aura rules on PC sanitize the hidden emitter's name/sourceTag!
+    // Synced public token projection on PC sanitizes the hidden emitter's name/sourceTag,
+    // and writes ZERO public projection onto the hidden emitter token!
+    const registry = new TokenSpatialRegistry();
     await syncCanvasAuras({
+      sceneId: "scene-sec",
+      registry,
       game: { user: { isGM: true, isActiveGM: true }, actors: [hiddenAntipaladin.actor, pc.actor] },
-      canvas: { tokens: { placeables: [hiddenAntipaladin, pc] }, scene: { grid: { size: 100, distance: 5 } } },
+      canvas: { tokens: { placeables: [hiddenAntipaladin, pc] }, scene: { id: "scene-sec", grid: { size: 100, distance: 5 } } },
     });
-    const pcRulesJson = JSON.stringify(pc.actor.flags["pf1-next"].auraRules);
+    expect(hiddenAntipaladin.document.update).not.toHaveBeenCalled();
+    expect(registry.getPublicProjection({ sceneId: "scene-sec", tokenId: "t-sec" })).toBeNull();
+    const pcProj = pc.document.flags["pf1-next"].tokenSpatialProjection;
+    const pcRulesJson = JSON.stringify(pcProj.activeRules);
     expect(pcRulesJson).not.toContain("Cowardice");
     expect(pcRulesJson).not.toContain("Secret Antipaladin");
-    expect(pc.actor.flags["pf1-next"].auraState.strippedImmunities).toContain("fear");
+    expect(pcProj.strippedImmunities).toContain("fear");
   });
 
   it("keeps opt-in hover overlays strictly OFF by default and clears cleanly on unhover", () => {
@@ -423,10 +448,13 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
       flags: {},
     };
     const withoutAura = buildPipelineBundleFromActor(baseFighter);
-    const withAura = buildPipelineBundleFromActor({
-      ...baseFighter,
-      flags: { "pf1-next": { auraRules: inspireRules } },
-    });
+    const withAura = buildPipelineBundleFromActor(
+      baseFighter,
+      new Set(),
+      {},
+      {},
+      { spatialState: { activeRules: inspireRules, inAntimagicField: false } },
+    );
 
     const baseAtk = withoutAura.unifiedStrikes[0]!.attacks[0]!.bonus;
     const inspiredAtk = withAura.unifiedStrikes[0]!.attacks[0]!.bonus;
@@ -469,15 +497,19 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
       gridY: 0,
       disposition: 1,
     });
+    const secRegistry = new TokenSpatialRegistry();
     await syncCanvasAuras({
+      sceneId: "scene-hidden-scrub",
+      registry: secRegistry,
       game: { user: { isActiveGM: true } },
-      canvas: { scene: { grid: { size: 100, distance: 5 } }, tokens: { placeables: [hiddenEvil, pcTarget] } },
+      canvas: { scene: { id: "scene-hidden-scrub", grid: { size: 100, distance: 5 } }, tokens: { placeables: [hiddenEvil, pcTarget] } },
     });
-    const writtenState = pcTarget.actor.flags["pf1-next"]?.auraState;
-    expect(writtenState?.strippedImmunities).toContain("fear");
-    expect(writtenState?.activeAuraIds).toEqual(["aura:hidden"]);
-    expect(JSON.stringify(writtenState)).not.toContain("tok-hidden-antipal");
-    expect(JSON.stringify(pcTarget.actor.flags["pf1-next"]?.auraRules ?? [])).not.toContain("tok-hidden-antipal");
+    const writtenProj = pcTarget.document.flags["pf1-next"]?.tokenSpatialProjection;
+    expect(writtenProj?.strippedImmunities).toContain("fear");
+    expect(writtenProj?.activeAuraIds).toEqual(["aura:hidden"]);
+    expect(JSON.stringify(writtenProj)).not.toContain("tok-hidden-antipal");
+    expect(JSON.stringify(writtenProj?.activeRules ?? [])).not.toContain("tok-hidden-antipal");
+    expect(pcTarget.actor.update).not.toHaveBeenCalled();
 
     // 3. Per-observer figment opacity switches dynamically when a player controls a believing vs disbelieving token!
     let figState = createFigmentManagerState(1);

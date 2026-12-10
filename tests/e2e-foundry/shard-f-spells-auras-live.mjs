@@ -426,17 +426,23 @@ export async function runShardF(port = 30106) {
         await pf1.next.bridges.clock.processActorCombatTurnStart(troll, { combat: { round: 3 } });
         eq("troll_regen_resumed_turn_2", troll.system.attributes.hp.value, 45);
 
-        // 3E. Spatial Canvas Auras: Paladin Aura of Courage enter/exit 1-2-1-2 symmetry & fear immunity!
+        // 3E. Spatial Canvas Auras: Paladin Aura of Courage enter/exit 1-2-1-2 symmetry & fear immunity (token-scoped L2.6)!
         const paladin = game.actors.get(ids.paladinId);
         const gridPx = canvas.scene.grid.size || 100;
+        const palTokDoc = canvas.scene.tokens.find((t) => t.actorId === ids.paladinId);
         const valTokDoc = canvas.scene.tokens.find((t) => t.actorId === ids.valerosId);
         // Valeros is at (4,4), Paladin at (2,4) -> 10 ft orthogonal -> INSIDE Aura of Courage!
         await pf1.next.bridges.aura.syncCanvasAuras();
         await waitMs(120);
-        ok("paladin_self_fear_immune", paladin.flags?.["pf1-next"]?.auraState?.grantedImmunities?.includes("fear"));
-        ok("valeros_in_aura_10ft", valeros.flags?.["pf1-next"]?.auraState?.activeAuraIds?.some((id) => id.includes("paladin-courage")));
-        // Paladin blocks fear via Aura of Courage!
-        await paladin.setConditions({ shaken: true });
+        const palProj = palTokDoc?.flags?.["pf1-next"]?.tokenSpatialProjection;
+        const valProj = valTokDoc?.flags?.["pf1-next"]?.tokenSpatialProjection;
+        ok("paladin_self_fear_immune", palProj?.grantedImmunities?.includes("fear"));
+        ok("valeros_in_aura_10ft", valProj?.activeAuraIds?.some((id) => id.includes("paladin-courage")));
+        // Paladin blocks fear via token-scoped Aura of Courage!
+        await paladin.setConditions(
+          { shaken: true },
+          { pf1: { spatialTokenRef: { sceneId: canvas.scene.id, tokenId: palTokDoc.id } } },
+        );
         ok("paladin_blocks_shaken_via_aura", !paladin.statuses.has("shaken"));
 
         // Move Valeros to (4, 6) -> 2 diagonals from (2,4) = 15 ft -> OUTSIDE 10 ft aura!
@@ -444,8 +450,9 @@ export async function runShardF(port = 30106) {
         await waitMs(150);
         await pf1.next.bridges.aura.syncCanvasAuras();
         await waitMs(150);
-        const exitAuraIds = valeros.flags?.["pf1-next"]?.auraState?.activeAuraIds ?? [];
-        const exitAuraRules = valeros.flags?.["pf1-next"]?.auraRules ?? [];
+        const exitProj = valTokDoc?.flags?.["pf1-next"]?.tokenSpatialProjection;
+        const exitAuraIds = exitProj?.activeAuraIds ?? [];
+        const exitAuraRules = exitProj?.activeRules ?? [];
         eq(`valeros_aura_cleaned_on_exit (pos=${valTokDoc.x},${valTokDoc.y} grid=${gridPx} ids=${JSON.stringify(exitAuraIds)})`, exitAuraIds.length, 0);
         eq("valeros_aura_rules_cleaned_on_exit", exitAuraRules.length, 0);
 
