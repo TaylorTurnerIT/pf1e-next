@@ -279,8 +279,67 @@
 .pf1-next-card__btn:focus-visible,
 .pf1-next-action-btn:focus-visible,
 .pf1-next-spell-card .target-apply-btn:focus-visible {
-  outline: 2px solid var(--pf1n-gold, #dca650);
+  outline: 2px solid var(--pf1n-card-accent, #5b89b8);
   outline-offset: 1px;
+}
+
+.pf1-next-card__more-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.pf1-next-card__more-trigger {
+  list-style: none;
+  padding: 0.2rem 0.36rem;
+}
+
+.pf1-next-card__more-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.pf1-next-card__more-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 96px;
+  padding: 0.3rem;
+  border: 1px solid var(--pf1n-card-border-strong);
+  border-radius: 6px;
+  background: var(--pf1n-card-bg);
+  box-shadow: 0 6px 16px rgba(10, 14, 22, 0.32);
+}
+
+.pf1-next-card__apply-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--pf1n-card-border);
+}
+
+.pf1-next-card__btn--apply-all {
+  flex: 1 1 auto;
+}
+
+.pf1-next-card__undo-slot:empty {
+  display: none;
+}
+
+.pf1-next-card__undo-btn {
+  padding: 0.16rem 0.42rem;
+  font-size: 0.68rem;
+  border-color: var(--pf1n-card-border-strong);
+  color: var(--pf1n-card-muted);
+}
+
+.pf1-next-card__undo-btn:hover {
+  color: var(--pf1n-card-text);
+  background: var(--pf1n-card-subtle);
 }
 
 .pf1-next-card__conditions {

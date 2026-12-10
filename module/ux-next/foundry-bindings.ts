@@ -35,6 +35,23 @@ import {
 import { findDefeatedTargetsToClear } from "./apps/combat-tracker-state";
 import { buildTurnStartStripContext, type TurnStartActorInput } from "./apps/turn-start-strip";
 import {
+  applyArchetypesToLiveActor,
+  computeActorArchetypePlan,
+  rollbackLastArchetypeApplication,
+  syncActorArchetypesOnLevelChange,
+  validateActorArchetypeSelection,
+  type LiveActorLike,
+} from "./apps/actor-archetype-service";
+import {
+  buildSequentialMultiHitPlan,
+  checkUndoDrift,
+  evaluateSelfDamageGuard,
+  resolveApplyModeAdjustment,
+  type ActorHealthSnapshot,
+  type AppliedUndoRecord,
+} from "./chat/apply-history";
+import { evaluateShieldGripStep } from "./sheets/friction-helpers";
+import {
   clearLockStateForTests,
   deferAfterLocks,
   getActorLockKey,
@@ -99,6 +116,7 @@ import {
   recordHiddenOpReceipt,
   recordPrivateAppliedButtons,
   renderPendingHiddenReconciliationStrip,
+  resolveTargetActors,
   restoreAppliedChatButtons,
   type AppliedOpsLedger,
   type ChatActionOutcome,
@@ -132,23 +150,28 @@ export {
   PF1_NEXT_TEMPLATE_PATHS,
   SPELL_NEXT_CARD_TEMPLATE,
   acquireGmWriterLease,
+  applyArchetypesToLiveActor,
   bindPrePublicationSpellCapture,
   buildCanonicalOpId,
   buildNextAppliedOpsLedger,
   buildPrivateSnapshotKey,
+  buildSequentialMultiHitPlan,
   cacheGmAttackSnapshot,
   cacheGmSpellSnapshot,
   captureGmAttackSnapshotOnCreate,
   captureGmSpellSnapshotOnCreate,
   checkAppliedOpsEligibility,
   checkHiddenOpReceiptEligibility,
+  checkUndoDrift,
   clearGmSnapshotCache,
   clearGmWriterStateForTests,
   clearLockStateForTests,
   clearPrePublicationCapturesForTests,
+  computeActorArchetypePlan,
   deferAfterLocks,
   discardGmAttackSnapshot,
   evaluateCardAutomationEligibility,
+  evaluateSelfDamageGuard,
   extractChatActionPayload,
   findPersistedGmSnapshot,
   findPersistedGmSpellSnapshot,
@@ -182,7 +205,11 @@ export {
   releaseGmWriterLease,
   renderPendingHiddenReconciliationStrip,
   requestPrePublicationSpellCapture,
+  resolveApplyModeAdjustment,
+  rollbackLastArchetypeApplication,
   setLocalGmSessionIdForTests,
+  syncActorArchetypesOnLevelChange,
+  validateActorArchetypeSelection,
   withActorLock,
   withCardLock,
   withExclusiveGmWriter,
@@ -199,6 +226,119 @@ export {
 };
 
 const BOUND_SOCKETS = new WeakSet<object>();
+
+interface SnapshotCapableActor {
+  readonly id?: string;
+  readonly uuid?: string;
+  readonly name?: string;
+  readonly isOwner?: boolean;
+  readonly system?: {
+    readonly attributes?: {
+      readonly hp?: { readonly value?: number; readonly temp?: number; readonly nonlethal?: number };
+      readonly vigor?: { readonly value?: number };
+      readonly wounds?: { readonly value?: number };
+    };
+  };
+  update?(data: Record<string, unknown>): Promise<unknown>;
+}
+
+function readActorHealthSnapshot(actor: SnapshotCapableActor): ActorHealthSnapshot {
+  const attrs = actor.system?.attributes ?? {};
+  const hp = attrs.hp ?? {};
+  return {
+    actorUuid: String(actor.uuid ?? actor.id ?? "unknown"),
+    hp: Number(hp.value ?? 0),
+    temp: Number(hp.temp ?? 0),
+    nonlethal: Number(hp.nonlethal ?? 0),
+    ...(typeof attrs.vigor?.value === "number" ? { vigor: attrs.vigor.value } : {}),
+    ...(typeof attrs.wounds?.value === "number" ? { wounds: attrs.wounds.value } : {}),
+  };
+}
+
+function mountInlineUndoButton(
+  root: unknown,
+  slotKey: string,
+  record: AppliedUndoRecord,
+  actorsByUuid: ReadonlyMap<string, SnapshotCapableActor>,
+  runtime: FoundryRuntimeAdapter,
+): void {
+  const rootEl = root as { querySelector?: (sel: string) => unknown } | null;
+  const slot = rootEl?.querySelector?.(`[data-undo-slot="${slotKey}"]`) as {
+    innerHTML?: string;
+    appendChild?: (node: unknown) => void;
+  } | null;
+  const doc = (globalThis as {
+    document?: { createElement?: (tag: string) => {
+      type: string;
+      className: string;
+      textContent: string;
+      disabled: boolean;
+      addEventListener: (ev: string, fn: (e: { preventDefault?: () => void }) => void) => void;
+      remove?: () => void;
+    } };
+  }).document;
+  if (!slot || !doc?.createElement || record.entries.length === 0) return;
+
+  slot.innerHTML = "";
+  const undoBtn = doc.createElement("button");
+  undoBtn.type = "button";
+  undoBtn.className = "pf1-next-card__btn pf1-next-card__undo-btn";
+  undoBtn.textContent = "Undo";
+  undoBtn.addEventListener("click", (ev) => {
+    ev.preventDefault?.();
+    undoBtn.disabled = true;
+    void (async () => {
+      try {
+        const currentByUuid = new Map<string, ActorHealthSnapshot>();
+        for (const [uuid, actor] of actorsByUuid) {
+          currentByUuid.set(uuid, readActorHealthSnapshot(actor));
+        }
+        const drift = checkUndoDrift(record, currentByUuid);
+        if (drift.hasDrift) {
+          const confirmFn =
+            runtime.foundry?.applications?.api?.DialogV2?.confirm
+            ?? (globalThis as { foundry?: { applications?: { api?: { DialogV2?: { confirm?: (o: Record<string, unknown>) => Promise<boolean> } } } } }).foundry?.applications?.api?.DialogV2?.confirm;
+          if (typeof confirmFn === "function") {
+            const ok = await confirmFn({
+              window: { title: "Undo with HP Drift?" },
+              content: "<p>Target HP changed since this card was applied. Apply the relative Undo delta anyway?</p>",
+            });
+            if (!ok) {
+              undoBtn.disabled = false;
+              return;
+            }
+          }
+        }
+        const targets = Array.from(actorsByUuid.values());
+        await withOrderedLocks({ actorKeys: targets.map((a) => getActorLockKey(a)) }, async () => {
+          for (const plan of drift.revertPlans) {
+            const actor = actorsByUuid.get(plan.actorUuid);
+            if (!actor || typeof actor.update !== "function") continue;
+            const patch: Record<string, unknown> = {
+              "system.attributes.hp.value": plan.exactTarget.hp,
+              "system.attributes.hp.temp": plan.exactTarget.temp,
+              "system.attributes.hp.nonlethal": plan.exactTarget.nonlethal,
+            };
+            if (plan.exactTarget.vigor !== undefined) {
+              patch["system.attributes.vigor.value"] = plan.exactTarget.vigor;
+            }
+            if (plan.exactTarget.wounds !== undefined) {
+              patch["system.attributes.wounds.value"] = plan.exactTarget.wounds;
+            }
+            await actor.update(patch);
+          }
+        });
+        undoBtn.remove?.();
+        runtime.ui?.notifications?.info?.("Reverted applied HP adjustment.");
+      } catch (err) {
+        undoBtn.disabled = false;
+        const msg = err instanceof Error ? err.message : "unexpected error";
+        runtime.ui?.notifications?.warn?.(`Could not undo HP adjustment: ${msg}`);
+      }
+    })();
+  });
+  slot.appendChild?.(undoBtn);
+}
 
 const NEXT_ENRICHER_PATTERN = /@(Check|Damage|Effect|Template)\[((?:[^[\]]|\[[^[\]]*\])+)\](?:\{([^}]*)\})?/g;
 
@@ -667,6 +807,130 @@ export function registerPF1NextRuntime(
         }
 
         if (
+          basePayload.action === "applyAllHitsNext"
+          && Array.isArray(basePayload.attackIndices)
+          && basePayload.attackIndices.length > 0
+        ) {
+          event.preventDefault();
+          const msgObj = message as {
+            id?: string;
+            timestamp?: number;
+            speaker?: { actor?: string };
+            flags?: Record<string, Record<string, unknown> | undefined>;
+            setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
+          } | null;
+          const msgFlags = msgObj?.flags?.["pf1-next"];
+          const clickedMsgId = typeof msgObj?.id === "string" && msgObj.id.length > 0 ? msgObj.id : null;
+          const indices = basePayload.attackIndices;
+          const rawInstancesByAttack = msgFlags?.rawDamageInstancesByAttack as
+            | Record<string, readonly Record<string, unknown>[]>
+            | undefined;
+
+          // Self-damage safety guard for untargeted self-only applies
+          const preResolved = resolveTargetActors(basePayload.targetId, basePayload.targetUuid, runtime);
+          const resolvedSnapshots = preResolved.actors as SnapshotCapableActor[];
+          const attackerUuid = typeof msgFlags?.attackerActorUuid === "string"
+            ? msgFlags.attackerActorUuid
+            : (msgObj?.speaker?.actor ? `Actor.${msgObj.speaker.actor}` : null);
+          const selfGuard = evaluateSelfDamageGuard({
+            cardHadExplicitTarget: Boolean(basePayload.targetId || basePayload.targetUuid || msgFlags?.targetTokenId),
+            attackerActorUuid: attackerUuid,
+            resolvedRecipientUuids: resolvedSnapshots.map((a) => String(a.uuid ?? (a.id ? `Actor.${a.id}` : ""))),
+            mode: basePayload.applyMode ?? "damage",
+            alreadyArmedSelfConfirm: btn.dataset.pf1SelfConfirm === "true",
+          });
+          if (selfGuard.requireConfirm) {
+            btn.dataset.pf1SelfConfirm = "true";
+            (btn as unknown as { textContent?: string }).textContent = selfGuard.promptLabel ?? "Apply to self?";
+            return;
+          }
+          delete btn.dataset.pf1SelfConfirm;
+
+          const runSequentialAll = async (): Promise<void> => {
+            const beforeByUuid = new Map<string, ActorHealthSnapshot>();
+            const actorsByUuid = new Map<string, SnapshotCapableActor>();
+            for (const a of resolvedSnapshots) {
+              const snap = readActorHealthSnapshot(a);
+              beforeByUuid.set(snap.actorUuid, snap);
+              actorsByUuid.set(snap.actorUuid, a);
+            }
+            const cardTimestamp = Number(msgObj?.timestamp ?? Date.now()) || Date.now();
+            let anyApplied = false;
+            const executeAll = async (): Promise<void> => {
+              for (const idx of indices) {
+                const rowBtn = (root as { querySelector?: (sel: string) => { dataset?: Record<string, string | undefined> } | null })
+                  ?.querySelector?.(`[data-action="applyDamageNext"][data-attack-index="${idx}"][data-ratio="1"]`);
+                const rowVal = rowBtn?.dataset?.value !== undefined ? Number(rowBtn.dataset.value) : null;
+                const rowRawInst = rawInstancesByAttack?.[String(idx)];
+                const rowRawTotal = Array.isArray(rowRawInst)
+                  ? rowRawInst.reduce((sum, inst) => sum + Math.max(0, Number(inst?.amount ?? inst?.value ?? 0)), 0)
+                  : null;
+                const rowPreMit = rowBtn?.dataset?.preMitigated === "true";
+                const rawHitParts = Array.isArray(rowRawInst) && rowRawInst.length > 0
+                  ? rowRawInst
+                      .map((inst) => ({
+                        amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
+                        damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
+                        ...(Array.isArray(inst?.traits) ? { traits: inst.traits as readonly string[] } : {}),
+                      }))
+                      .filter((p) => p.amount > 0)
+                  : undefined;
+                const hitPayload: ChatActionPayload = {
+                  ...basePayload,
+                  action: "applyDamageNext",
+                  attackIndex: idx,
+                  value: !rowPreMit && rowRawTotal !== null && rowRawTotal > 0 ? rowRawTotal : (rowVal ?? 0),
+                  ...(clickedMsgId ? { messageId: clickedMsgId, cardTimestamp } : {}),
+                  ...(rawHitParts && rawHitParts.length > 0 ? { rawHitParts } : {}),
+                  ...(!rowPreMit && Array.isArray(rowRawInst) && rowRawInst.length > 0
+                    ? { damageInstances: rowRawInst, resolveDefenses: true }
+                    : {}),
+                };
+                const outcome = await handlePF1NextChatAction(hitPayload, runtime);
+                if (outcome.applied || (outcome.mitigatedZeroCount ?? 0) > 0) {
+                  anyApplied = true;
+                  if (rowBtn) markChatButtonApplied(rowBtn as never);
+                }
+              }
+            };
+            const invokeAll = (): Promise<void> =>
+              clickedMsgId ? withCardLock(clickedMsgId, executeAll) : executeAll();
+            if (runtime.game?.user?.isGM && msgFlags?.type === "strike-attack") {
+              const exec = await withExclusiveGmWriter(runtime, invokeAll);
+              if (!exec.executed) {
+                runtime.ui?.notifications?.warn?.(exec.reason);
+                return;
+              }
+            } else {
+              await invokeAll();
+            }
+            if (anyApplied) {
+              markChatButtonApplied(btn);
+              const entries = Array.from(actorsByUuid.entries()).map(([uuid, a]) => ({
+                actorUuid: uuid,
+                before: beforeByUuid.get(uuid)!,
+                after: readActorHealthSnapshot(a),
+              }));
+              mountInlineUndoButton(
+                root,
+                "all",
+                { buttonKey: buildChatButtonKey(btn.dataset ?? {}), appliedAt: Date.now(), entries },
+                actorsByUuid,
+                runtime,
+              );
+            }
+          };
+
+          btn.dataset.pf1Busy = "true";
+          btn.disabled = true;
+          void runSequentialAll().finally(() => {
+            if (btn.dataset) delete btn.dataset.pf1Busy;
+            btn.disabled = false;
+          });
+          return;
+        }
+
+        if (
           basePayload.action === "applyDamageNext" ||
           basePayload.action === "applyConditionNext" ||
           basePayload.action === "pf1-next-apply-damage" ||
@@ -965,9 +1229,57 @@ export function registerPF1NextRuntime(
                 }
               }
 
+              const isDamageAction =
+                effectivePayload.action === "applyDamageNext"
+                || effectivePayload.action === "pf1-next-apply-damage"
+                || effectivePayload.action === "pf1-next-apply-target-damage";
+              const preTargets = isDamageAction
+                ? (resolveTargetActors(effectivePayload.targetId, effectivePayload.targetUuid, runtime).actors as SnapshotCapableActor[])
+                : [];
+              if (isDamageAction) {
+                const speakerActorId = (msgObj as { speaker?: { actor?: string } } | null)?.speaker?.actor;
+                const attackerUuid = typeof msgFlags?.attackerActorUuid === "string"
+                  ? msgFlags.attackerActorUuid
+                  : (speakerActorId ? `Actor.${speakerActorId}` : null);
+                const selfGuard = evaluateSelfDamageGuard({
+                  cardHadExplicitTarget: Boolean(effectivePayload.targetId || effectivePayload.targetUuid || msgFlags?.targetTokenId),
+                  attackerActorUuid: attackerUuid,
+                  resolvedRecipientUuids: preTargets.map((a) => String(a.uuid ?? (a.id ? `Actor.${a.id}` : ""))),
+                  mode: effectivePayload.applyMode ?? "damage",
+                  alreadyArmedSelfConfirm: btn.dataset?.pf1SelfConfirm === "true",
+                });
+                if (selfGuard.requireConfirm) {
+                  if (btn.dataset) btn.dataset.pf1SelfConfirm = "true";
+                  (btn as unknown as { textContent?: string }).textContent = selfGuard.promptLabel ?? "Apply to self?";
+                  return;
+                }
+                if (btn.dataset) delete btn.dataset.pf1SelfConfirm;
+              }
+              const beforeSnaps = new Map<string, ActorHealthSnapshot>();
+              const actorsByUuid = new Map<string, SnapshotCapableActor>();
+              for (const a of preTargets) {
+                const snap = readActorHealthSnapshot(a);
+                beforeSnaps.set(snap.actorUuid, snap);
+                actorsByUuid.set(snap.actorUuid, a);
+              }
+
               const res = await handlePF1NextChatAction(effectivePayload, runtime);
               if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
                 markChatButtonApplied(btn);
+                if (isDamageAction && res.applied && actorsByUuid.size > 0 && effectivePayload.attackIndex !== null) {
+                  const entries = Array.from(actorsByUuid.entries()).map(([uuid, a]) => ({
+                    actorUuid: uuid,
+                    before: beforeSnaps.get(uuid)!,
+                    after: readActorHealthSnapshot(a),
+                  }));
+                  mountInlineUndoButton(
+                    root,
+                    String(effectivePayload.attackIndex),
+                    { buttonKey: btnKey, appliedAt: Date.now(), entries },
+                    actorsByUuid,
+                    runtime,
+                  );
+                }
                 // Persist applied state durably; keep hidden/SECRET target receipts strictly in GM private store (unconditional)!
                 const storePrivately = targetOutcomeIsHiddenOrSecret;
                 if (storePrivately) {
@@ -1146,6 +1458,59 @@ export function registerPF1NextRuntime(
           "beforeend",
           `<aside class="pf1-next-turn-strip" data-actor-id="${ctx.actorId}"><span class="pf1-next-turn-strip__actor">${ctx.actorName}</span><div class="pf1-next-turn-strip__actions">${btns}</div><button type="button" class="pf1-next-turn-strip__dismiss" aria-label="Dismiss">&times;</button></aside>`,
         );
+      }
+    });
+
+    // 7. Phase 3 Live Actor Archetype Level-Up Sync & Non-Buckler Shield 2H->1H Grip Stepping
+    runtime.Hooks.on("updateItem", (item: unknown, changed: unknown) => {
+      const it = item as {
+        id?: string;
+        name?: string;
+        type?: string;
+        system?: { subType?: string; equipped?: boolean; level?: number };
+        parent?: LiveActorLike & {
+          items?: Iterable<{ id: string; name: string; type: string; system?: { held?: string; subType?: string; properties?: Record<string, boolean> } }>;
+          updateEmbeddedDocuments?: (type: string, data: Record<string, unknown>[]) => Promise<unknown>;
+        };
+      } | null;
+      const ch = changed as { system?: { level?: number; equipped?: boolean } } | null;
+      const parent = it?.parent;
+      if (!parent || parent.isOwner === false) return;
+
+      // 7a. Class level change -> automatically unlock/reconcile delayed archetype features (e.g. Cave Druid Wild Shape L6)
+      if (it?.type === "class" && ch?.system?.level !== undefined) {
+        void syncActorArchetypesOnLevelChange(parent).catch((err) => {
+          console.error("pf1-next | Failed to sync live actor archetypes on level change:", err);
+        });
+      }
+
+      // 7b. Equipping a non-buckler shield while holding a versatile 2H weapon steps grip to 1H
+      if (it?.type === "equipment" && it.system?.subType === "shield" && ch?.system?.equipped === true) {
+        const heldWeapons = Array.from(parent.items ?? [])
+          .filter((w) => w.type === "weapon" && w.system?.held === "2h")
+          .map((w) => ({
+            id: w.id,
+            name: w.name,
+            held: String(w.system?.held ?? "1h"),
+            versatile1hCapable: w.system?.subType !== "2h",
+          }));
+        const steps = evaluateShieldGripStep({
+          equippedShieldName: String(it.name ?? "Shield"),
+          heldWeapons,
+        });
+        if (steps.length > 0 && typeof parent.updateEmbeddedDocuments === "function") {
+          void parent
+            .updateEmbeddedDocuments(
+              "Item",
+              steps.map((s) => ({ _id: s.itemId, "system.held": s.nextHeld })),
+            )
+            .then(() => {
+              runtime.ui?.notifications?.info?.(
+                `Equipped ${it.name}: stepped ${steps.map((s) => s.weaponName).join(", ")} to 1-handed grip.`,
+              );
+            })
+            .catch(() => undefined);
+        }
       }
     });
   }

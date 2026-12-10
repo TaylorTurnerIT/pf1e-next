@@ -29,6 +29,7 @@ import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
 import { AltBuilderAppPF, AltHpAdjustPopoverPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
 import { evaluateRageDropHazard } from "../../ux-next/apps/turn-start-strip.ts";
+import { findMatchingSpellRecallItem } from "../../ux-next/sheets/friction-helpers.ts";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
 import { executeSpellCast } from "./alt-spell-bridge.mjs";
 import { computeBuffDurationBadge } from "../../combat-next/foundry-clock-bridge.mjs";
@@ -1386,6 +1387,40 @@ export const AltSheetMixin = (BaseClass) =>
           return;
         }
         if (this.#rolling) return;
+        // Spent prepared spell (0/N): offer 1-click confirm Recall via matching charged Pearl/Runestone of Power (never auto-casts!)
+        const prepMax = Number(item.system?.preparation?.max ?? item.system?.preparation?.preparedAmount ?? 0);
+        const prepVal = Number(item.system?.preparation?.value ?? 0);
+        const spellLvl = Number(item.system?.level ?? 0);
+        if (prepMax > 0 && prepVal <= 0 && spellLvl > 0) {
+          const ownedRecallCandidates = Array.from(this.actor?.items ?? [], (i) => ({
+            id: String(i.id ?? ""),
+            name: String(i.name ?? ""),
+            charges: Number(i.system?.uses?.value ?? 0),
+          }));
+          const recallMatch = findMatchingSpellRecallItem({
+            spellLevel: spellLvl,
+            preparedValue: prepVal,
+            preparedMax: prepMax,
+            ownedItems: ownedRecallCandidates,
+          });
+          if (recallMatch && typeof foundry?.applications?.api?.DialogV2?.confirm === "function") {
+            const recallOk = await foundry.applications.api.DialogV2.confirm({
+              window: { title: `Recall ${item.name}?` },
+              content: `<p><strong>${item.name}</strong> has 0 prepared casts left. Spend 1 charge of <strong>${recallMatch.itemName}</strong> (${recallMatch.chargesRemaining} left) to recall it?</p>`,
+            });
+            if (recallOk) {
+              const recallDoc = this.actor.items?.get?.(recallMatch.itemId);
+              if (recallDoc && typeof this.actor.updateEmbeddedDocuments === "function") {
+                await this.actor.updateEmbeddedDocuments("Item", [
+                  { _id: item.id, "system.preparation.value": Math.min(prepMax, prepVal + 1) },
+                  { _id: recallDoc.id, "system.uses.value": Math.max(0, recallMatch.chargesRemaining - 1) },
+                ]);
+                ui.notifications?.info?.(`Recalled ${item.name} with ${recallMatch.itemName}.`);
+              }
+              return;
+            }
+          }
+        }
         this.#rolling = true;
         target?.classList?.toggle?.("is-busy", true);
         try {

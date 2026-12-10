@@ -18,6 +18,9 @@
  */
 
 import {
+  buildSequentialMultiHitPlan,
+} from "../ux-next/chat/apply-history";
+import {
   resolveBonusLedger,
   type BonusLedgerEntry,
   type BonusResolution,
@@ -362,6 +365,16 @@ export interface AttackNextCardContext {
     readonly hitCount: number;
     readonly arrowCount: number;
     readonly qualitativeNotes: readonly string[];
+  } | null;
+  readonly applyAllSummary?: {
+    readonly eligible: boolean;
+    readonly hitCount: number;
+    readonly orderedAttackIndices: readonly number[];
+    readonly indicesCsv: string;
+    readonly sequentialPerHit: boolean;
+    readonly displayTotal: number;
+    readonly buttonLabel: string;
+    readonly canApply: boolean;
   } | null;
   readonly conditions: readonly {
     readonly conditionId: string;
@@ -2161,6 +2174,27 @@ export function buildAttackChatCardContext(
       );
   const tacticalBanner = options.tacticalBanner ?? null;
 
+  const applyAllPlan = buildSequentialMultiHitPlan(
+    rows.map((row) => ({
+      attackIndex: row.index,
+      hit: row.statusKey === "hit" || row.statusKey === "critical-hit" || (row.statusKey === "untargeted" && row.hasDamage),
+      rawTotal: row.rawDamage,
+      postDrTotal: row.finalDamage,
+    })),
+    {
+      clusteredShotsApplied: result.clusteredShotsApplied,
+      gmPrivacyMode: result.gmPrivacyMode,
+      viewerIsGM: isGM || targetOwnedByViewer,
+    },
+  );
+  const applyAllSummary = applyAllPlan.eligible
+    ? {
+        ...applyAllPlan,
+        indicesCsv: applyAllPlan.orderedAttackIndices.join(","),
+        canApply: isGM || !result.gmPrivacyMode || targetOwnedByViewer,
+      }
+    : null;
+
   return {
     actionName: result.actionName,
     attackerName: result.attackerName,
@@ -2178,6 +2212,7 @@ export function buildAttackChatCardContext(
     isClustered: result.clusteredShotsApplied && clusteredSummary !== null,
     attacks: rows,
     clusteredSummary,
+    applyAllSummary,
     conditions,
     details: {
       hasContent,

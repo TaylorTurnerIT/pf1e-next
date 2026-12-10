@@ -87,7 +87,48 @@
                   data-pre-mitigated="false"
                   aria-label="Apply half damage"
                 >½</button>
+                <details class="pf1-next-card__more-menu">
+                  <summary class="pf1-next-card__btn pf1-next-card__btn--subtle pf1-next-card__more-trigger" aria-label="More apply modes">▾</summary>
+                  <div class="pf1-next-card__more-popover">
+                    <button
+                      type="button"
+                      class="pf1-next-card__btn pf1-next-card__btn--subtle"
+                      data-action="applyDamageNext"
+                      data-attack-index="{{this.index}}"
+                      data-target-id="{{../targetTokenId}}"
+                      data-target-uuid="{{../targetTokenUuid}}"
+                      data-value="{{this.finalDamage}}"
+                      data-ratio="2"
+                      data-pre-mitigated="false"
+                    >×2</button>
+                    <button
+                      type="button"
+                      class="pf1-next-card__btn pf1-next-card__btn--subtle"
+                      data-action="applyDamageNext"
+                      data-attack-index="{{this.index}}"
+                      data-target-id="{{../targetTokenId}}"
+                      data-target-uuid="{{../targetTokenUuid}}"
+                      data-value="{{this.finalDamage}}"
+                      data-ratio="1"
+                      data-apply-mode="nonlethal"
+                      data-pre-mitigated="false"
+                    >Nonlethal</button>
+                    <button
+                      type="button"
+                      class="pf1-next-card__btn pf1-next-card__btn--subtle"
+                      data-action="applyDamageNext"
+                      data-attack-index="{{this.index}}"
+                      data-target-id="{{../targetTokenId}}"
+                      data-target-uuid="{{../targetTokenUuid}}"
+                      data-value="{{this.finalDamage}}"
+                      data-ratio="1"
+                      data-apply-mode="heal"
+                      data-pre-mitigated="false"
+                    >Heal</button>
+                  </div>
+                </details>
                 {{/if}}
+                <span class="pf1-next-card__undo-slot" data-undo-slot="{{this.index}}"></span>
               </div>
             {{/if}}
           </div>
@@ -140,6 +181,24 @@
         </div>
       </section>
     {{/with}}
+  {{/if}}
+
+  {{#if applyAllSummary}}
+    {{#if applyAllSummary.canApply}}
+      <section class="pf1-next-card__apply-all" aria-label="Apply all hitting attacks sequentially">
+        <button
+          type="button"
+          class="pf1-next-card__btn pf1-next-card__btn--apply pf1-next-card__btn--apply-all"
+          data-action="applyAllHitsNext"
+          data-attack-indices="{{applyAllSummary.indicesCsv}}"
+          data-target-id="{{targetTokenId}}"
+          data-target-uuid="{{targetTokenUuid}}"
+          data-value="{{applyAllSummary.displayTotal}}"
+          data-ratio="1"
+        >{{applyAllSummary.buttonLabel}}</button>
+        <span class="pf1-next-card__undo-slot" data-undo-slot="all"></span>
+      </section>
+    {{/if}}
   {{/if}}
 
   {{#if conditions.length}}

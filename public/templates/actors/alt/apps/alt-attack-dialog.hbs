@@ -35,6 +35,25 @@
     </div>
   </section>
 
+  {{#if reachPivotChip}}
+    <div class="pf1alt-atk-override-row" data-section="reach-pivot">
+      {{#if (eq reachPivotChip.kind "switch-backup")}}
+        <button
+          type="button"
+          class="pf1alt-atk-toggle-pill is-active"
+          data-action="pivotReachStrike"
+          data-backup-id="{{reachPivotChip.backupItemId}}"
+        >{{reachPivotChip.label}}</button>
+      {{else}}
+        <button
+          type="button"
+          class="pf1alt-atk-toggle-pill is-active"
+          data-action="enableLungePivot"
+        >{{reachPivotChip.label}}</button>
+      {{/if}}
+    </div>
+  {{/if}}
+
   {{#if showManualRangeOverride}}
     <div class="pf1alt-atk-override-row" data-section="range-override">
       <button

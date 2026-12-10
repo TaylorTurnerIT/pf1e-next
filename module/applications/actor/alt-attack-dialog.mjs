@@ -15,6 +15,12 @@ import { SYSTEM_PATH } from "../../const.mjs";
 import { ALT_SHEET_DEFAULT_THEME } from "./alt-helpers.mjs";
 import { buildRollOptionsDockViewModel } from "../../ux-next/sheets/roll-options-dock.ts";
 import {
+  buildReachPivotChip,
+  evaluateConditionLegalityGates,
+  evaluateTargetBoundModes,
+  filterStancesForStrike,
+} from "../../ux-next/sheets/friction-helpers.ts";
+import {
   ACTIVE_STANCES_FLAG_KEY,
   STANCE_SUBOPTIONS_FLAG_KEY,
   buildDefaultAttackFormState,
@@ -105,6 +111,8 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       toggleFlankingOverride: AltAttackDialogPF.#onToggleFlankingOverride,
       resetFlankingAuto: AltAttackDialogPF.#onResetFlankingAuto,
       toggleDialogStance: AltAttackDialogPF.#onToggleDialogStance,
+      pivotReachStrike: AltAttackDialogPF.#onPivotReachStrike,
+      enableLungePivot: AltAttackDialogPF.#onEnableLungePivot,
       confirmAttack: AltAttackDialogPF.#onConfirmAttack,
       cancelAttack: AltAttackDialogPF.#onCancelAttack,
     },
@@ -325,7 +333,19 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         Array.from(this.#activeStances, (opt) => [opt, this.#stanceSuboptions[opt] ?? true]),
       ),
     });
-    const ownedStances = dockVm.topBarToggles.filter((t) => !t.isUniversal);
+    const rawOwnedStances = dockVm.topBarToggles.filter((t) => !t.isUniversal);
+    const strikeCategory = strike?.category === "ranged" ? "ranged" : "melee";
+    const filteredMeta = filterStancesForStrike(
+      rawOwnedStances.map((t) => ({ id: t.option, label: t.label, active: Boolean(t.active) })),
+      { category: strikeCategory, mode: this.#mode === "full" ? "full" : "single" },
+    );
+    const filteredById = new Map(filteredMeta.map((f) => [f.id, f]));
+    const ownedStances = rawOwnedStances
+      .filter((t) => filteredById.has(t.option))
+      .map((t) => {
+        const meta = filteredById.get(t.option);
+        return { ...t, paused: Boolean(meta?.paused), pauseReason: meta?.pauseReason ?? null };
+      });
 
     this.#tactical = evaluateLiveTacticalSituation({
       actor: this.actor,
@@ -334,15 +354,75 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     });
     refreshAutoAttackFormState(this.#formState, this.#tactical, strike, this.actor, this.#activeStances);
 
+    // Condition legality gates (prone + bow, grappled + 2H, fatigued + Rage/Charge, blinded -> 50% concealment)
+    const strikeNameLower = String(strike?.label ?? "").toLowerCase();
+    const isCrossbow = strikeNameLower.includes("crossbow");
+    const isBow = !isCrossbow && (strikeNameLower.includes("bow") || (strikeCategory === "ranged" && strikeNameLower.includes("longbow")));
+    const condGates = evaluateConditionLegalityGates({
+      statuses: this.actor?.statuses ?? [],
+      isBow,
+      isCrossbow,
+      isTwoHanded: strike?.weaponGrip === "2h",
+      requestedStances: Array.from(this.#activeStances),
+    });
+    if (condGates.autoConcealmentPercent > 0 && !this.#formState.concealmentTouched) {
+      this.#formState.concealmentPercent = Math.max(Number(this.#formState.concealmentPercent || 0), condGates.autoConcealmentPercent);
+    }
+
+    // Target-bound mode pausing (Smite Evil / Challenge / Studied Target) without mutating sheet dock state
+    const stanceTargets = this.actor?.getFlag?.("pf1-next", "stanceTargets")
+      ?? this.actor?.flags?.["pf1-next"]?.stanceTargets
+      ?? {};
+    const targetBoundEval = evaluateTargetBoundModes({
+      activeStances: Array.from(this.#activeStances),
+      stanceTargets,
+      currentTargetUuid: this.#tactical?.targetToken?.document?.uuid ?? this.#tactical?.targetToken?.id ?? null,
+    });
+    const effectiveStancesForPreview = new Set(targetBoundEval.effectiveStances);
+
+    // Single inline reach pivot chip (`Switch to <Backup>` or `Enable Lunge`) when in reach dead-zone or out of reach
+    let reachRangeStatus = "in-reach";
+    if (this.#tactical?.hasTargetToken && !this.#tactical?.inRange) {
+      const minReach = Number(strike?.minReachFt ?? 0);
+      const distFt = Number(this.#tactical?.distanceFt ?? 0);
+      reachRangeStatus = minReach > 5 && distFt > 0 && distFt < minReach ? "reach-dead-zone" : "out-of-reach";
+    }
+    const backupWeapons = bundle.unifiedStrikes
+      .filter((s) => s.id !== strike?.id && s.category === "melee")
+      .map((s) => ({
+        id: s.id,
+        name: s.label,
+        minReachFt: Number(s.minReachFt ?? 5),
+        maxReachFt: Number(s.reachFt ?? 5),
+      }));
+    const hasLungeFeat = rawOwnedStances.some((t) => t.option === "self:mode:lunge");
+    const reachPivotChip = strikeCategory === "melee" && this.#tactical?.hasTargetToken
+      ? buildReachPivotChip({
+          rangeStatus: reachRangeStatus,
+          targetDistanceFt: Number(this.#tactical?.distanceFt ?? 0),
+          backupWeapons,
+          hasLunge: hasLungeFeat,
+          lungeActive: this.#activeStances.has("self:mode:lunge"),
+          currentMaxReachFt: Number(strike?.reachFt ?? 5),
+        })
+      : null;
+
     const preview = computeAttackDialogPreview({
       strike,
       mode: this.#mode,
       attackIndex: this.#attackIndex,
       tactical: this.#tactical,
       formState: this.#formState,
-      activeStances: this.#activeStances,
+      activeStances: effectiveStancesForPreview,
       actor: this.actor,
     });
+    if (condGates.blocks.length > 0 || targetBoundEval.pausedModes.length > 0) {
+      const extraAdvisories = [
+        ...condGates.blocks.map((b) => b.reason),
+        ...targetBoundEval.pausedModes.map((m) => `Paused ${m.replace("self:mode:", "")} (bound to a different target).`),
+      ];
+      preview.advisoryWarnings = [...(preview.advisoryWarnings ?? []), ...extraAdvisories];
+    }
 
     const effectiveAttackCount = preview.ammoBlocked
       ? preview.previewChips.length
@@ -387,6 +467,7 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
       formState: this.#formState,
       ownedStances,
       hasOwnedStances: ownedStances.length > 0,
+      reachPivotChip,
       showPointBlankShot: !preview.isMelee && this.#formState.ownsPointBlankShot && !this.#formState.pbsAlreadyOnDock,
     };
   }
@@ -487,6 +568,22 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
     if (!option) return;
     this.#syncLiveDomInputs();
     const { nextStances } = toggleStanceWithExclusivity(this.#activeStances, option);
+    this.#activeStances = nextStances;
+    this.#stancesDirty = true;
+    this.render({ force: false });
+  }
+
+  static #onPivotReachStrike(_event, target) {
+    const backupId = target.dataset?.backupId;
+    if (!backupId) return;
+    this.#syncLiveDomInputs();
+    this.#strikeId = backupId;
+    this.render({ force: false });
+  }
+
+  static #onEnableLungePivot() {
+    this.#syncLiveDomInputs();
+    const { nextStances } = toggleStanceWithExclusivity(this.#activeStances, "self:mode:lunge");
     this.#activeStances = nextStances;
     this.#stancesDirty = true;
     this.render({ force: false });

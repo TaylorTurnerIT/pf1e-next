@@ -36,6 +36,10 @@ import {
   hasDefaultCompiledRuleIndex,
 } from "../../rules/compiled-index.ts";
 import {
+  applyArchetypesToLiveActor,
+  validateActorArchetypeSelection,
+} from "../../ux-next/apps/actor-archetype-service.ts";
+import {
   BUILD_INSPECTOR_TEMPLATE,
   createBuildInspectorState,
   inferBuildInspectorRole,
@@ -852,6 +856,24 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           selectedSpellIds: [...this.#state.selectedSpellIds],
         };
 
+        const liveClassItems = Array.from(this.actor.items ?? []).filter((i) => i?.type === "class");
+        const prevLiveArchetypes = this.actor.getFlag?.("pf1-next", "activeArchetypeIds")
+          ?? this.actor.flags?.["pf1-next"]?.activeArchetypeIds
+          ?? [];
+        const hasLiveArchetypeWork = liveClassItems.length > 0 && (
+          this.#state.activeArchetypeIds.length > 0
+          || (Array.isArray(prevLiveArchetypes) && prevLiveArchetypes.length > 0)
+        );
+        if (hasLiveArchetypeWork) {
+          const liveValidation = validateActorArchetypeSelection(this.actor, this.#state.activeArchetypeIds, {
+            rulesetVariant: result.rulesetVariant,
+          });
+          if (!liveValidation.valid) {
+            ui.notifications?.warn?.(`Cannot apply live archetypes: ${liveValidation.errors.join("; ")}`);
+            return;
+          }
+        }
+
         const updateData = {
           name: result.name,
           "system.details.alignment": pf1Align,
@@ -863,8 +885,22 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         }
         await this.actor.update(updateData);
 
+        let archNote = "existing class/feat/spell items kept unchanged";
+        if (hasLiveArchetypeWork) {
+          const archOutcome = await applyArchetypesToLiveActor(this.actor, this.#state.activeArchetypeIds, {
+            rulesetVariant: result.rulesetVariant,
+          });
+          if (archOutcome.applied) {
+            const s = archOutcome.summary;
+            archNote = `live archetypes synced (${s.suppressedCount} replaced, ${s.delayedCount} delayed, ${s.createdCount} granted)`;
+          }
+          else {
+            ui.notifications?.warn?.(`Build plan saved, but live archetype sync failed: ${archOutcome.errors.join("; ")}`);
+          }
+        }
+
         ui.notifications?.info?.(
-          `Saved ${result.name}'s build plan (${result.alignment}, base abilities updated; existing class/feat/spell items kept unchanged).`,
+          `Saved ${result.name}'s build plan (${result.alignment}, base abilities updated; ${archNote}).`,
         );
       }
       await this.close();

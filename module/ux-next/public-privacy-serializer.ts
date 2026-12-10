@@ -41,6 +41,10 @@ import {
 import type { SaveKey } from "../engine/types";
 import { getActorLockKey, withOrderedLocks } from "./actor-lock";
 import {
+  resolveApplyModeAdjustment,
+  type SmartApplyMode,
+} from "./chat/apply-history";
+import {
   getLocalGmSessionId,
   isActiveGmRuntime,
   withExclusiveGmWriter,
@@ -251,8 +255,10 @@ export interface ChatActionPayload {
   readonly targetId: string | null;
   readonly targetUuid: string | null;
   readonly attackIndex: number | null;
+  readonly attackIndices?: readonly number[];
   readonly value: number | null;
   readonly ratio: number;
+  readonly applyMode?: SmartApplyMode;
   readonly conditionId: string | null;
   readonly duration: string | null;
   readonly damageInstances?: readonly Record<string, unknown>[];
@@ -370,14 +376,27 @@ export function extractChatActionPayload(dataset: Record<string, string | undefi
   const damageTypes = typeof dataset.damageTypes === "string" && dataset.damageTypes.trim().length > 0
     ? dataset.damageTypes.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
     : undefined;
+  const rawApplyMode = dataset.applyMode?.trim().toLowerCase();
+  const applyMode: SmartApplyMode | undefined =
+    rawApplyMode === "heal" || rawApplyMode === "nonlethal" || rawApplyMode === "damage"
+      ? rawApplyMode
+      : undefined;
+  const attackIndices = typeof dataset.attackIndices === "string" && dataset.attackIndices.trim().length > 0
+    ? dataset.attackIndices
+        .split(",")
+        .map((s) => Number(s.trim()))
+        .filter((n) => Number.isInteger(n) && n >= 0)
+    : undefined;
 
   return {
     action,
     targetId: dataset.targetId?.trim() || null,
     targetUuid: dataset.targetUuid?.trim() || null,
     attackIndex: parsedIdx !== null && Number.isInteger(parsedIdx) && parsedIdx >= 0 ? parsedIdx : null,
+    ...(attackIndices && attackIndices.length > 0 ? { attackIndices } : {}),
     value: parsedValue !== null && Number.isFinite(parsedValue) ? parsedValue : null,
     ratio: Number.isFinite(parsedRatio) && parsedRatio > 0 ? parsedRatio : 1,
+    ...(applyMode ? { applyMode } : {}),
     conditionId: dataset.conditionId?.trim() || null,
     duration: dataset.duration?.trim() || null,
     ...(damageInstances && damageInstances.length > 0 ? { damageInstances } : {}),
@@ -823,11 +842,15 @@ export async function handlePF1NextChatAction(
 
         try {
           // Live finite DR pool recomputation inside actor lock (Master Spec v2.5 L8)
-          let effectiveDelta = delta;
-          let effectiveDrPoolUpdates = payload.drPoolUpdates;
-          let effectivePreMitigatedParts = payload.preMitigatedParts;
+          const applyMode: SmartApplyMode = payload.applyMode ?? "damage";
+          const modeAdjusted = resolveApplyModeAdjustment(delta, applyMode, 1);
+          const isHealMode = applyMode === "heal";
+          const isNonlethalMode = applyMode === "nonlethal";
+          let effectiveDelta = isHealMode ? modeAdjusted.amount : delta;
+          let effectiveDrPoolUpdates = isHealMode ? undefined : payload.drPoolUpdates;
+          let effectivePreMitigatedParts = isHealMode ? undefined : payload.preMitigatedParts;
           let liveRecomputed = false;
-          if (Array.isArray(payload.rawHitParts) && payload.rawHitParts.length > 0) {
+          if (!isHealMode && Array.isArray(payload.rawHitParts) && payload.rawHitParts.length > 0) {
             const liveRes = recomputeLiveDrPoolDamageForActor(targetActor, {
               rawHitParts: payload.rawHitParts,
               ratio: payload.ratio,
@@ -845,11 +868,11 @@ export async function handlePF1NextChatAction(
           if (typeof targetActor.applyDamage === "function") {
             const hpBefore = Number(targetActor.system?.attributes?.hp?.value ?? Number.NaN);
             const tempBefore = Number(targetActor.system?.attributes?.hp?.temp ?? 0) || 0;
-            const hasTypedInstances = !liveRecomputed && Array.isArray(payload.damageInstances) && payload.damageInstances.length > 0;
-            const hasPreMitigatedPools = !hasTypedInstances
+            const hasTypedInstances = !isHealMode && !liveRecomputed && Array.isArray(payload.damageInstances) && payload.damageInstances.length > 0;
+            const hasPreMitigatedPools = !isHealMode && !hasTypedInstances
               && Array.isArray(effectiveDrPoolUpdates)
               && effectiveDrPoolUpdates.length > 0;
-            const hasPreMitigatedParts = !hasTypedInstances
+            const hasPreMitigatedParts = !isHealMode && !hasTypedInstances
               && Array.isArray(effectivePreMitigatedParts)
               && effectivePreMitigatedParts.length > 0;
 
@@ -859,12 +882,14 @@ export async function handlePF1NextChatAction(
                 ratio: payload.ratio,
                 damageInstances: payload.damageInstances,
                 resolveDefenses: payload.resolveDefenses !== false,
+                ...(isNonlethalMode ? { asNonlethal: true } : {}),
                 ...(payload.saveContext ? { save: payload.saveContext } : {}),
                 ...(payload.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
                 ...(nextVisibleAppliedOps ? { appliedOpsUpdate: nextVisibleAppliedOps } : {}),
               };
-            } else if (hasPreMitigatedPools || hasPreMitigatedParts || nextVisibleAppliedOps) {
+            } else if (hasPreMitigatedPools || hasPreMitigatedParts || nextVisibleAppliedOps || isNonlethalMode) {
               applyOpts = {
+                ...(isNonlethalMode ? { asNonlethal: true } : {}),
                 ...(hasPreMitigatedPools || hasPreMitigatedParts
                   ? {
                       defenseBreakdown: {
@@ -923,8 +948,12 @@ export async function handlePF1NextChatAction(
             appliedCount += 1;
             appliedDetails.push({ name: actorName, applied: actualApplied });
           } else if (typeof targetActor.update === "function") {
-            const currentHp = Number(targetActor.system?.attributes?.hp?.value ?? 0);
-            const patch: Record<string, unknown> = { "system.attributes.hp.value": currentHp - effectiveDelta };
+            const hpObj = (targetActor.system?.attributes?.hp ?? {}) as { value?: number; nonlethal?: number };
+            const currentHp = Number(hpObj.value ?? 0);
+            const currentNonlethal = Number(hpObj.nonlethal ?? 0);
+            const patch: Record<string, unknown> = isNonlethalMode
+              ? { "system.attributes.hp.nonlethal": currentNonlethal + Math.abs(effectiveDelta) }
+              : { "system.attributes.hp.value": currentHp - effectiveDelta };
             if (nextVisibleAppliedOps) {
               patch["flags.pf1-next.appliedOps"] = nextVisibleAppliedOps;
             }
