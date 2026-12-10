@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { installFoundryModuleShims } from "./_foundry-stub";
 import {
   evaluatePolymorphState,
   filterBonusEntriesForPolymorph,
@@ -292,6 +293,100 @@ describe("L2 — Polymorph, Defenses & Conditions Invariants", () => {
         },
       );
       expect(res.finalHpDamage).toBe(0);
+    });
+
+    it("[L2.3-SINGLE-PASS] ApplyDamage enforces Adamantine < 20, preserves manual bonus, avoids double-DR reduction, and hoists regen normalization", async () => {
+      const restore = installFoundryModuleShims();
+      const updates: Record<string, unknown>[] = [];
+      try {
+        // @ts-expect-error -- Foundry .mjs module without .d.ts declarations
+        const { ApplyDamage } = await import("../../module/applications/apply-damage.mjs");
+        // @ts-expect-error -- Foundry .mjs module without .d.ts declarations
+        const { ActorPF } = await import("../../module/documents/actor.mjs");
+
+        // Adamantine threshold strictly < 20
+        const dialogShim = {
+          constructor: { ADAMANTINE_THRESHOLD: 20 },
+          adamantine: true,
+          value: 20,
+          bonus: 5,
+          bonusType: "slashing",
+          isHealing: false,
+          isMagic: false,
+          materials: new Set(["coldIron"]),
+          reduction: 0,
+          damageOptions: {},
+          extraOptions: {},
+          instances: [{ value: 20, types: ["slashing"] }],
+          targets: new Map<string, Record<string, unknown>>(),
+        };
+        expect(ApplyDamage.prototype._needsHardnessAdjust.call(dialogShim, {}, 19)).toBe(true);
+        expect(ApplyDamage.prototype._needsHardnessAdjust.call(dialogShim, {}, 20)).toBe(false);
+        expect(ApplyDamage.prototype._applyHardnessAdjust.call(dialogShim, {}, 19)).toBe(0);
+        expect(ApplyDamage.prototype._applyHardnessAdjust.call(dialogShim, {}, 20)).toBe(20);
+
+        // Single canonical defense pass with AND DR + manual bonus + manual reduction delta (zero double reduction)
+        (globalThis as Record<string, unknown>).pf1 = {
+          utils: {
+            deepClone: <T>(x: T): T => JSON.parse(JSON.stringify(x)),
+            internal: { callOldHook: () => {} },
+          },
+          registry: {
+            damageTypes: { get: (t: string) => ({ id: t, isPhysical: t === "slashing", isEnergy: t === "fire" }) },
+          },
+        };
+
+        const targetActor: Record<string, unknown> = {
+          name: "Pit Fiend",
+          uuid: "Actor.pf1",
+          isOwner: true,
+          system: {
+            attributes: { hp: { value: 100, max: 100, temp: 0, nonlethal: 0 } },
+            traits: {
+              dr: [{ amount: 10, types: ["coldIron", "good"], operator: false }], // PF1 schema: operator=false => AND compound DR 10/cold iron AND good
+              regen: "",
+            },
+          },
+          flags: {
+            "pf1-next": {
+              regeneration: {
+                suppressedByDamageTypes: ["Alchemical Silver", "cold_iron"],
+              },
+            },
+          },
+          update: async (patch: Record<string, unknown>) => {
+            updates.push(patch);
+            return targetActor;
+          },
+        };
+        targetActor.resolveDamageDefenses = ActorPF.prototype.resolveDamageDefenses.bind(targetActor);
+        targetActor.applyDamage = ActorPF.prototype.applyDamage.bind(targetActor);
+
+        const targetEntry: Record<string, unknown> = {
+          uuid: "Actor.pf1",
+          actor: targetActor,
+          ratio: 1,
+          reduction: { manual: 2, total: 0 },
+          amplification: { total: 0 },
+        };
+        dialogShim.targets.set("Actor.pf1", targetEntry);
+
+        ApplyDamage.prototype._refreshTarget.call(dialogShim, "Actor.pf1");
+        // Raw 20 + bonus 5 = 25 slashing (coldIron only -> blocked by DR 10/coldIron AND good -> 15) - manual 2 = 13
+        expect(targetEntry.total).toBe(13);
+
+        const opts = ApplyDamage.prototype._getTargetDamageOptions.call(dialogShim, targetEntry);
+        expect(opts.reduction).toBe(2); // ONLY manual delta, NOT 12!
+
+        await (targetActor.applyDamage as (v: number, o: Record<string, unknown>) => Promise<unknown>)(25, opts);
+        expect(updates).toHaveLength(1);
+        // 100 - 13 = 87 HP (proves bonus preserved, AND DR enforced ONCE, zero double reduction!)
+        expect(updates[0]!["system.attributes.hp.value"]).toBe(87);
+        // Hoisted normalizeBypassToken normalized "cold_iron" -> "cold-iron" and matched incoming coldIron damage!
+        expect((updates[0]!["flags.pf1-next.regenSuppressed"] as { suppressedBy?: string })?.suppressedBy).toBe("cold-iron");
+      } finally {
+        restore();
+      }
     });
   });
 

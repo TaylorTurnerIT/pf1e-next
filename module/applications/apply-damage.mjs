@@ -935,8 +935,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     if (hardness <= 0) return false;
     if (!this.adamantine) return false;
 
-    // Adamantine has effect only on hardness of 20 or less
-    return hardness <= (this.constructor.ADAMANTINE_THRESHOLD || 0);
+    // PF1e RAW (CRB p. 154, CegarHardening.lean:464): Adamantine bypasses hardness strictly less than 20
+    return hardness < (this.constructor.ADAMANTINE_THRESHOLD || 0);
   }
 
   /**
@@ -947,8 +947,8 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @returns {number} - New hardness
    */
   _applyHardnessAdjust(target, hardness) {
-    // Adamantine ignores hardness of 20 or less. It does not flat reduce hardness like you would expect
-    if (hardness <= (this.constructor.ADAMANTINE_THRESHOLD || 0)) return 0;
+    // PF1e RAW (CRB p. 154, CegarHardening.lean:464): Adamantine ignores hardness strictly less than 20
+    if (hardness < (this.constructor.ADAMANTINE_THRESHOLD || 0)) return 0;
 
     return hardness;
   }
@@ -1079,6 +1079,29 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       types: [this.bonusType],
     });
 
+    // Master Spec v2.5 L2.3: snapshot un-mutated pre-defense instances (including non-zero manual bonus
+    // and dialog bypass traits) for single canonical defense resolution at preview and commit.
+    const dialogTraits = new Set();
+    if (this.isMagic) dialogTraits.add("magic");
+    if (this.adamantine) dialogTraits.add("adamantine");
+    if (this.materials) {
+      for (const mat of this.materials) {
+        if (mat) dialogTraits.add(mat);
+      }
+    }
+    target._rawPreDefenseInstances = target.instances
+      .filter((inst) => Number(inst?.amount ?? inst?.value ?? 0) !== 0 || target.instances.length === 1)
+      .map((inst) => {
+        const cloned = pf1.utils.deepClone(inst);
+        const existingTraits = Array.isArray(cloned.traits) ? cloned.traits : [];
+        if (dialogTraits.size > 0) {
+          cloned.traits = [...new Set([...existingTraits, ...dialogTraits])];
+        }
+        if (this.adamantine) cloned.isActualAdamantine = true;
+        if (this.isMagic) cloned.isMagical = true;
+        return cloned;
+      });
+
     // Initialize instances to this actor
     for (const instance of target.instances) {
       instance.total = Math.floor(instance.value * (target.ratio ?? 0));
@@ -1087,7 +1110,7 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
 
       instance.reduced = 0;
 
-      const types = instance.typeIds.map(
+      const types = [...instance.typeIds].map(
         (t) => pf1.registry.damageTypes.get(t) || { id: t, isPhysical: false, isEnergy: false },
       );
 
@@ -1097,6 +1120,32 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
       instance.isUntyped = !instance.isPhysical && !instance.isEnergy; // Neither
     }
 
+    // Canonical single-pass preview when actor provides PF1e-Next `resolveDamageDefenses` (honors AND DR & finite pools)
+    if (!this.isHealing && typeof target.actor?.resolveDamageDefenses === "function") {
+      const previewRatio = target.ratio ?? 1;
+      const scaledPreview = target._rawPreDefenseInstances.map((inst) => ({
+        ...inst,
+        amount: Math.floor(Number(inst.amount ?? inst.value ?? 0) * previewRatio),
+      }));
+      const scaledInputTotal = scaledPreview.reduce((acc, inst) => acc + Math.max(0, inst.amount), 0);
+      const canonicalPreview = target.actor.resolveDamageDefenses(scaledPreview, {
+        ...(this.damageOptions?.save ? { save: this.damageOptions.save } : {}),
+        ...(this.damageOptions?.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+      });
+      const targetReduction = target.reduction.manual || 0;
+      const generalReduction = this.reduction || 0;
+      const manualDelta = targetReduction + generalReduction;
+      target.reduction.general = generalReduction;
+      target.reduction.individual = targetReduction;
+      target.reduction.manualDelta = manualDelta;
+      target.reduction.canonicalPreview = canonicalPreview;
+      target.value = Math.max(0, canonicalPreview.totalDamage - manualDelta);
+      target.total = target.value;
+      target.reduction.total = Math.max(0, scaledInputTotal - target.value);
+      return;
+    }
+
+    // Legacy fallback when actor has no PF1e-Next `resolveDamageDefenses`
     // Vulnerabilities
     const amplified = this._processVulnerabilities(target);
     target.amplification.total += amplified;
@@ -1190,12 +1239,9 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
     // This causes clicks to go through the dialog
     this.element.inert = true;
 
-    // Applied value with general damage reduction accounted for
-    let value = Math.max(0, this.value);
-    if (this.isHealing) value = -value; // Flip healing
-
-    // Add bonus to value
-    value += this.bonus || 0;
+    // Applied value with manual bonus preserved cleanly for both damage and healing (Master Spec v2.5 L2.3)
+    const rawTotal = Math.max(0, (Math.max(0, this.value) + (this.bonus || 0)));
+    const value = this.isHealing ? -rawTotal : rawTotal;
 
     const updated = [];
     try {
@@ -1245,17 +1291,30 @@ export class ApplyDamage extends HandlebarsApplicationMixin(NoAutocomplete(Appli
    * @returns {object} - Options
    */
   _getTargetDamageOptions(target) {
+    const useCanonicalSinglePass = typeof target.actor?.resolveDamageDefenses === "function";
+    const manualReductionDelta = (target.reduction.manual || 0) + (this.reduction || 0);
+    const sourceInstances = (useCanonicalSinglePass && Array.isArray(target._rawPreDefenseInstances))
+      ? target._rawPreDefenseInstances
+      : target.instances;
+
     const options = {
       ...this.damageOptions, // Spread damage options in, allowing modules to extend the options and slip in extra data
       ...this.extraOptions, // Additional options that might otherwise be lost
-      reduction: target.reduction.total || 0,
+      reduction: useCanonicalSinglePass ? manualReductionDelta : (target.reduction.total || 0),
+      manualReductionDelta,
       ratio: target.ratio ?? 1,
-      instances: target.instances.map((i) => {
-        const ins = new pf1.models.action.DamagePartModel(pf1.utils.deepClone(i));
-        for (const [k, value] of Object.entries(i)) {
-          ins[k] = value;
+      ...(this.isHealing ? { resolveDefenses: false } : {}),
+      instances: sourceInstances.map((i) => {
+        const cloned = pf1.utils.deepClone(i);
+        const DamagePartModel = pf1?.models?.action?.DamagePartModel;
+        if (typeof DamagePartModel === "function") {
+          const ins = new DamagePartModel(cloned);
+          for (const [k, val] of Object.entries(cloned)) {
+            ins[k] = val;
+          }
+          return ins;
         }
-        return ins;
+        return cloned;
       }),
     };
 

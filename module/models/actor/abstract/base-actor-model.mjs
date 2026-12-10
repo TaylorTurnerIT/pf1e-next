@@ -265,8 +265,10 @@ export class BaseActorModel extends CompactingMixin(foundry.abstract.TypeDataMod
       result.conditions[condId] = true;
     }
 
-    // Add denied Dex to AC as condition
-    result.conditions.loseDexToAC = this.parent.changeFlags.has("loseDexToAC");
+    // Add denied Dex to AC as condition (Master Spec v2.5 L1.2 Site #5)
+    result.conditions.loseDexToAC = typeof this.parent.getEffectiveLoseDexToAC === "function"
+      ? this.parent.getEffectiveLoseDexToAC()
+      : this.parent.changeFlags.has("loseDexToAC");
 
     return result;
   }

@@ -28,6 +28,11 @@
  */
 
 import {
+  effectiveDenyDex,
+  flatFootedDeniesDex,
+  type DenyDexCause,
+} from "./deny-dex";
+import {
   ABILITY_KEYS,
   PF1_BONUS_TYPE_RANK,
   PF1_STACKING_BONUS_TYPES,
@@ -233,7 +238,9 @@ export interface RejectedModifierDiagnostic {
 }
 
 export interface BonusResolveOptions {
-  /** True when the actor has Uncanny Dodge (retains Dex & Dodge bonuses while Flat-Footed). */
+  /** Active Dex-denial causes on the actor/target (Master Spec v2.5 L1.2). */
+  readonly denyDexCauses?: ReadonlySet<DenyDexCause>;
+  /** True when the actor has Uncanny Dodge (retains Dex & Dodge bonuses while Flat-Footed / vs invisible attacker). */
   readonly hasUncannyDodge?: boolean;
   /**
    * When true, positive inherent bonuses targeting non-ability statistics are rejected
@@ -632,7 +639,12 @@ export function resolveBonusLedger(
 ): BonusResolution {
   const normTarget = normalizeTarget(target);
   const targetIsAbility = isAbilityTarget(normTarget);
-  const hasUncannyDodge = Boolean(options.hasUncannyDodge);
+  const actorHasUncannyDodge = Boolean(options.hasUncannyDodge);
+  const denyDexCauses = options.denyDexCauses;
+  const denyOnNormalAc = denyDexCauses !== undefined && effectiveDenyDex(denyDexCauses, actorHasUncannyDodge);
+  const denyOnFlatFootedAc = denyDexCauses !== undefined
+    ? flatFootedDeniesDex(denyDexCauses, actorHasUncannyDodge)
+    : !actorHasUncannyDodge;
   const rejectInherentOnNonAbility = Boolean(options.rejectInherentOnNonAbility);
 
   const shadowedModifiers: ShadowedModifierDiagnostic[] = [];
@@ -694,10 +706,28 @@ export function resolveBonusLedger(
       continue;
     }
 
-    // Flat-Footed AC excludes positive dodge and Dexterity bonuses unless Uncanny Dodge applies (CRB p. 179).
+    // AC / Touch / CMD exclude positive dodge & Dexterity bonuses when effectiveDenyDex is true (Master Spec v2.5 L1.2).
     if (
-      normTarget === "flatFooted" &&
-      !hasUncannyDodge &&
+      (normTarget === "ac" || normTarget === "ac-normal" || normTarget === "touch" || normTarget === "ac-touch" || normTarget === "cmd") &&
+      denyOnNormalAc &&
+      entry.effectiveValue > 0 &&
+      (entry.bonusType === "dodge" || entry.abilitySource === "dex")
+    ) {
+      rejectedModifiers.push({
+        target: normTarget,
+        bonusType: entry.bonusType,
+        rawValue: entry.rawValue,
+        sourceLabel: entry.sourceLabel,
+        sourceTag: entry.sourceTag,
+        reason: "ineligible-for-flat-footed-ac",
+      });
+      continue;
+    }
+
+    // Flat-Footed AC / FF CMD exclude positive dodge and Dexterity bonuses iff flatFootedDeniesDex (CRB p. 179; Master Spec v2.5 L1.2).
+    if (
+      (normTarget === "flatFooted" || normTarget === "ac-ff" || normTarget === "cmd-ff") &&
+      denyOnFlatFootedAc &&
       entry.effectiveValue > 0 &&
       (entry.bonusType === "dodge" || entry.abilitySource === "dex")
     ) {

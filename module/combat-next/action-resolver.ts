@@ -23,6 +23,11 @@ import {
   type BonusResolution,
 } from "../engine/bonus-ledger";
 import {
+  effectiveDenyDex,
+  flatFootedDeniesDex,
+  type DenyDexCause,
+} from "../engine/deny-dex";
+import {
   createRollContext,
   evaluatePredicate,
   mergeRollContexts,
@@ -128,6 +133,8 @@ export interface TargetCombatProfile {
   readonly flatFootedCmd?: number;
   readonly isFlatFooted?: boolean;
   readonly hasUncannyDodge?: boolean;
+  /** Canonical core-normalized Dex-denial causes (Master Spec v2.5 L1.2). */
+  readonly denyDexCauses?: ReadonlySet<DenyDexCause>;
   /** Concealment miss chance percentage (e.g. `20` for Blur/Dim Light, `50` for Total/Displacement). */
   readonly concealmentPercent?: number;
   /** Invisible targets grant 50% concealment and disable Mirror Image (CRB p. 314). */
@@ -407,19 +414,27 @@ function resolveDefaultDefenseKind(
   return "ac";
 }
 
+function getTargetDenyDexCauses(target: TargetCombatProfile): ReadonlySet<DenyDexCause> {
+  if (target.denyDexCauses) return target.denyDexCauses;
+  return target.isFlatFooted ? new Set<DenyDexCause>(["flatFooted"]) : new Set<DenyDexCause>();
+}
+
 function resolveTargetDefenseValue(
   target: TargetCombatProfile,
   defenseKind: TargetDefenseKind,
 ): { readonly value: number; readonly effectiveKind: TargetDefenseKind; readonly label: string } {
-  const flatFootedActive = Boolean(target.isFlatFooted) && !Boolean(target.hasUncannyDodge);
+  const causes = getTargetDenyDexCauses(target);
+  const hasUD = Boolean(target.hasUncannyDodge);
+  const ffDenies = flatFootedDeniesDex(causes, hasUD);
+  const flatFootedActive = ffDenies && causes.has("flatFooted");
   switch (defenseKind) {
     case "touch":
       return { value: target.touchAc, effectiveKind: "touch", label: "Touch AC" };
     case "flat-footed":
       return {
-        value: target.hasUncannyDodge ? target.ac : target.flatFootedAc,
-        effectiveKind: target.hasUncannyDodge ? "ac" : "flat-footed",
-        label: target.hasUncannyDodge ? "AC" : "Flat-Footed AC",
+        value: ffDenies ? target.flatFootedAc : target.ac,
+        effectiveKind: ffDenies ? "flat-footed" : "ac",
+        label: ffDenies ? "Flat-Footed AC" : "AC",
       };
     case "cmd": {
       if (flatFootedActive && target.flatFootedCmd !== undefined) {
@@ -524,8 +539,13 @@ function buildStage5RollContext(input: ActionAttackInput): RollContext {
   }
 
   if (input.target) {
-    if (input.target.isFlatFooted && !input.target.hasUncannyDodge) {
-      options.push("target:condition:flat-footed", "target:condition:denied-dex");
+    const targetCauses = getTargetDenyDexCauses(input.target);
+    const targetUD = Boolean(input.target.hasUncannyDodge);
+    if (targetCauses.has("flatFooted") && !targetUD) {
+      options.push("target:condition:flat-footed");
+    }
+    if (effectiveDenyDex(targetCauses, targetUD)) {
+      options.push("target:condition:denied-dex");
     }
     if (input.target.rollOptions) {
       options.push(...input.target.rollOptions);

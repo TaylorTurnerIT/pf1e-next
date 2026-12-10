@@ -2538,7 +2538,21 @@ export class BaseCharacterModel extends BaseActorModel {
       let acAblMod = this.abilities[acAbl]?.mod ?? 0;
       let acTouchAblMod = this.abilities[acTouchAbl]?.mod ?? 0;
       let cmdDexAblMod = this.abilities[cmdDexAbl]?.mod ?? 0;
-      if (chFlags.has("loseDexToAC")) {
+      const effLoseDex = typeof this.parent?.getEffectiveLoseDexToAC === "function"
+        ? this.parent.getEffectiveLoseDexToAC()
+        : chFlags.has("loseDexToAC");
+      const ffLoseDex = typeof this.parent?.getFlatFootedDeniesDex === "function"
+        ? this.parent.getFlatFootedDeniesDex()
+        : true;
+      const effDexZero = typeof this.parent?.hasEffectiveDexZero === "function"
+        ? this.parent.hasEffectiveDexZero()
+        : false;
+      if (effDexZero) {
+        if (acAbl === "dex") acAblMod = -5;
+        if (acTouchAbl === "dex") acTouchAblMod = -5;
+        if (cmdDexAbl === "dex") cmdDexAblMod = -5;
+      }
+      if (effLoseDex) {
         acAblMod = Math.min(acAblMod, 0);
         acTouchAblMod = Math.min(acTouchAblMod, 0);
         // RE-015: losing Dex to AC also clamps positive Dex and strips positive Dodge bonuses on CMD
@@ -2559,14 +2573,15 @@ export class BaseCharacterModel extends BaseActorModel {
         }
       }
       const maxDex = this.attributes.maxDexBonus ?? null;
+      const cappedAcAblMod = maxDex === null ? acAblMod : Math.min(maxDex, acAblMod);
       const ac = {
-        normal: maxDex === null ? acAblMod : Math.min(maxDex, acAblMod),
+        normal: cappedAcAblMod,
         touch: maxDex === null ? acTouchAblMod : Math.min(maxDex, acTouchAblMod),
-        flatFooted: Math.min(0, acAblMod),
+        flatFooted: ffLoseDex ? Math.min(0, acAblMod) : cappedAcAblMod,
       };
       const cmd = {
         total: cmdDexAblMod,
-        flatFootedTotal: Math.min(0, cmdDexAblMod),
+        flatFootedTotal: ffLoseDex ? Math.min(0, cmdDexAblMod) : cmdDexAblMod,
       };
 
       for (const [k, v] of Object.entries(ac)) {
@@ -3824,13 +3839,20 @@ export class BaseCharacterModel extends BaseActorModel {
 
         switch (type) {
           case "dodge":
-          case "haste":
+          case "haste": {
             result.push("system.attributes.cmd.total");
+            const ffDenies = typeof this.parent?.getFlatFootedDeniesDex === "function"
+              ? this.parent.getFlatFootedDeniesDex()
+              : true;
+            if (!ffDenies) {
+              result.push("system.attributes.ac.flatFooted.total", "system.attributes.cmd.flatFootedTotal");
+            }
             // RE-006: AC penalties also apply to flat-footed CMD (CRB p. 199)
-            if (value < 0) {
+            else if (value < 0) {
               result.push("system.attributes.cmd.flatFootedTotal");
             }
             break;
+          }
           case "deflection":
           case "circumstance":
           case "insight":
@@ -3924,6 +3946,12 @@ export class BaseCharacterModel extends BaseActorModel {
       case "cmd":
         if (["dodge", "haste"].includes(type)) {
           result.push("system.attributes.cmd.total");
+          const ffDenies = typeof this.parent?.getFlatFootedDeniesDex === "function"
+            ? this.parent.getFlatFootedDeniesDex()
+            : true;
+          if (!ffDenies) {
+            result.push("system.attributes.cmd.flatFootedTotal");
+          }
           break;
         }
         result.push("system.attributes.cmd.total", "system.attributes.cmd.flatFootedTotal");
@@ -4354,9 +4382,12 @@ export class BaseCharacterModel extends BaseActorModel {
       case "system.attributes.ac.normal.total":
       case "system.attributes.ac.touch.total": {
         // Ability score
-        // Notify about no Dex to AC
+        // Notify about no Dex to AC (Master Spec v2.5 L1.2 Site #5)
         const flagId = "loseDexToAC";
-        if (actor.changeFlags.has(flagId)) {
+        const effLoseDex = typeof actor.getEffectiveLoseDexToAC === "function"
+          ? actor.getEffectiveLoseDexToAC()
+          : actor.changeFlags.has(flagId);
+        if (effLoseDex) {
           addChangeFlagSources(flagId, { negative: true, builtIn: true });
         }
         else {
@@ -4374,7 +4405,7 @@ export class BaseCharacterModel extends BaseActorModel {
       }
       case "system.attributes.ac.flatFooted.total": {
         const key = this.attributes.ac.normal.ability;
-        const mod = Math.min(0, this.attributes.ac.flatFooted.abilityMod);
+        const mod = this.attributes.ac.flatFooted.abilityMod;
         sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
         break;
       }
@@ -4388,7 +4419,10 @@ export class BaseCharacterModel extends BaseActorModel {
       }
       case "system.attributes.cmd.flatFootedTotal": {
         const key = this.attributes.cmd.dexAbility;
-        const mod = Math.min(0, this.attributes.cmd.abilityMod);
+        const ffDenies = typeof actor.getFlatFootedDeniesDex === "function"
+          ? actor.getFlatFootedDeniesDex()
+          : true;
+        const mod = ffDenies ? Math.min(0, this.attributes.cmd.abilityMod) : this.attributes.cmd.abilityMod;
         sources.push(new pf1.components.SourceInfo(mod, null, { name: pf1.config.abilities[key], builtIn: true }));
         break;
       }

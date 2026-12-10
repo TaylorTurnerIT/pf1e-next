@@ -1,4 +1,14 @@
 import { RollPF } from "@dice/roll.mjs";
+import {
+  collectDenyDexCauses,
+  effectiveDenyDex,
+  hasUncannyDodge,
+} from "@root/engine/deny-dex.ts";
+import {
+  computeIncrementalLegacyChangeDelta,
+  getCanonicalChangeSourceKey,
+  normalizeLegacyBucketKey,
+} from "@root/engine/legacy-change-reducer.ts";
 
 import { DocumentLikeModel } from "../abstract/document-like-model.mjs";
 import { ReplaceableSourceMixin } from "@models/mixins/replaceable-source.mjs";
@@ -496,6 +506,7 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
       if (!t) continue;
 
       const current = overrideOpSet[this.type];
+      const isSaveTotalPath = /^system\.attributes\.savingThrows\.(fort|ref|will)\.total$/.test(t);
 
       switch (operator) {
         case "add": {
@@ -513,39 +524,68 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           // TODO: Replace this type check with something else
           if (typeof value === "string") break;
 
-          // Skip positive dodge modifiers if lose dex to AC is in effect
-          if (actor.changeFlags.has("loseDexToAC") && value > 0 && this.type === "dodge" && this.isAC) continue;
+          // Skip positive dodge modifiers ONLY if effective Dex denial is active (Master Spec v2.5 L1.2 Site #4)
+          const dexDenied = typeof actor.getEffectiveLoseDexToAC === "function"
+            ? actor.getEffectiveLoseDexToAC()
+            : effectiveDenyDex(
+                actor._denyDexCauses ?? collectDenyDexCauses({
+                  statusIds: actor.statuses,
+                  hasNonStatusLoseDexFlag: actor._nonStatusLoseDexToAC ?? Boolean(actor.changeFlags?.has?.("loseDexToAC")),
+                }),
+                hasUncannyDodge(actor),
+              );
+          if (dexDenied && value > 0 && this.type === "dodge" && this.isAC) continue;
+
+          // Canonical Lean BonusAlgebra incremental reduction (Master Spec v2.5 L1.3 & L1.4)
+          overrideTarget._appliedOps ??= [];
+          const op = {
+            value,
+            sourceKey: getCanonicalChangeSourceKey(this, overrideTarget._appliedOps.length),
+            bonusType: normalizeLegacyBucketKey(this.type),
+            constraints: this.constraints ?? null,
+          };
+
+          if (isSaveTotalPath) {
+            actor._pf1NextSaveReplaySegments ??= Object.create(null);
+            actor._pf1NextSaveReplaySegments[t] ??= {
+              targetPath: t,
+              baseValue: base,
+              orderedOperations: [],
+              preparedTotal: base,
+            };
+          }
+
+          const diff = computeIncrementalLegacyChangeDelta(t, overrideTarget._appliedOps, op);
+          let newValue = base + diff;
+          if (this.constraints) {
+            newValue = Math.clamp(newValue, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
+          }
+
+          try {
+            foundry.utils.setProperty(actor, t, newValue);
+          }
+          catch (err) {
+            console.error("PF1 | Error |", t, newValue);
+            throw err;
+          }
+
+          overrideTarget._appliedOps.push(op);
 
           if (pf1.config.stackingBonusTypes.has(this.type)) {
-            // Add stacking bonus
-            let newValue = base + value;
-            if (this.constraints) {
-              newValue = Math.clamp(newValue, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
-            }
-
-            try {
-              foundry.utils.setProperty(actor, t, newValue);
-            }
-            catch (err) {
-              console.error("PF1 | Error |", t, newValue);
-              throw err;
-            }
             current.value ??= 0;
-            current.value += value;
-            overrideTarget.value = newValue;
+            current.value += diff;
+          }
+          else if (value > 0) {
+            current.value = Math.max(current.value ?? 0, value);
           }
           else {
-            // Use higher value only
-            const diff = current.value === null ? value : Math.max(0, value - (current.value ?? 0));
+            current.value ??= value;
+          }
+          overrideTarget.value = newValue;
 
-            let newValue = base + diff;
-            if (this.constraints) {
-              newValue = Math.clamp(newValue, this.constraints.min ?? -Infinity, this.constraints.max ?? Infinity);
-            }
-
-            foundry.utils.setProperty(actor, t, newValue);
-            current.value = Math.max(current.value ?? 0, value);
-            overrideTarget.value = newValue;
+          if (isSaveTotalPath) {
+            actor._pf1NextSaveReplaySegments[t].orderedOperations.push(op);
+            actor._pf1NextSaveReplaySegments[t].preparedTotal = newValue;
           }
           break;
         }
@@ -555,8 +595,25 @@ export class Change extends ReplaceableSourceMixin(CompactingMixin(DocumentLikeM
           }
 
           foundry.utils.setProperty(actor, t, value);
+          // A `set` resets all additive ledger buckets for this target path (Master Spec v2.5 L1.3 & L1.4)
+          overrideTarget._appliedOps = [];
+          if (overrideTarget.add) {
+            for (const bucket of Object.values(overrideTarget.add)) {
+              if (bucket && typeof bucket === "object") bucket.value = null;
+            }
+          }
           current.value = value;
           overrideTarget.value = value;
+
+          if (isSaveTotalPath) {
+            actor._pf1NextSaveReplaySegments ??= Object.create(null);
+            actor._pf1NextSaveReplaySegments[t] = {
+              targetPath: t,
+              baseValue: value,
+              orderedOperations: [],
+              preparedTotal: value,
+            };
+          }
           break;
       }
 

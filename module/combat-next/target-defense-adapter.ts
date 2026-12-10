@@ -12,6 +12,20 @@
  * AND legacy v10/mock shapes (`{ value: [...] }` and plain arrays/objects).
  */
 
+import {
+  collectDenyDexCauses,
+  hasUncannyDodge as actorHasUncannyDodge,
+  type DenyDexCause,
+} from "../engine/deny-dex";
+import {
+  computeLegacyBucketTotal,
+  getCanonicalChangeSourceKey,
+  normalizeLegacyBucketKey,
+  replayOrderedSaveOperations,
+  type LegacyChangeConstraints,
+  type SaveReplayOperation,
+  type SaveReplaySegment,
+} from "../engine/legacy-change-reducer";
 import { evaluatePredicate } from "../engine/predicate-evaluator";
 import type { PredicateStatement, SaveKey } from "../engine/types";
 import {
@@ -553,7 +567,12 @@ export function getPublicTokenNameForViewer(targetToken: unknown, isGM = false):
  * Compute contextual save modifier delta from active PF1e-Next deferred aura rules
  * (e.g., Paladin Aura of Courage `+4 morale` vs `fear`, Antipaladin Aura of Cowardice `-4` vs `fear`,
  * Bard Inspire Courage `+X morale` vs `charm`/`fear`, Magic Circle against Evil `+2 resistance` vs evil).
- * Respects PF1e same-type bonus stacking (only highest positive bonus per type applies; penalties stack).
+ *
+ * Uses Master Spec v2.5 L1.3 ordered unclamped save replay:
+ * 1. Recorded native save segment (`actor._pf1NextSaveReplaySegments[savePath]`), or
+ * 2. Native `actor.changes` matching the save path / `allSavingThrows` (reconstructed post-`set` with constraints), or
+ * 3. `actor.pf1eNext?.stage3?.ledger` ONLY when no native replay state and no native save input exist, or
+ * 4. Canonical Lean BonusAlgebra reduction of the contextual entries alone.
  */
 export function computeContextualSaveDeltaForActor(
   actor: unknown,
@@ -567,7 +586,33 @@ export function computeContextualSaveDeltaForActor(
   const casterIsEvil = Boolean(spellContext.casterIsEvil);
   if (descriptors.length === 0 && !casterIsEvil) return 0;
 
-  const auraRules = (actor as { flags?: { "pf1-next"?: { auraRules?: unknown[] } } }).flags?.["pf1-next"]?.auraRules;
+  const actorObj = actor as {
+    flags?: { "pf1-next"?: { auraRules?: unknown[] } };
+    _pf1NextSaveReplaySegments?: Record<string, SaveReplaySegment | undefined>;
+    changes?: Iterable<unknown> | readonly unknown[];
+    system?: {
+      attributes?: {
+        savingThrows?: Record<string, { base?: number; total?: number } | undefined>;
+      };
+    };
+    pf1eNext?: {
+      stage3?: {
+        ledger?: {
+          resolved?: {
+            entries?: ReadonlyMap<string, readonly {
+              value: number;
+              bonusType: string;
+              sourceTag: string;
+              abilitySource?: string | null;
+              abilityDerivation?: "untypedAbilityMod" | "typedFromAbility";
+            }[]>;
+          };
+        };
+      };
+    };
+  };
+
+  const auraRules = actorObj.flags?.["pf1-next"]?.auraRules;
   if (!Array.isArray(auraRules) || auraRules.length === 0) return 0;
 
   const options = new Set<string>();
@@ -580,18 +625,19 @@ export function computeContextualSaveDeltaForActor(
     options.add("source:alignment:evil");
   }
 
-  const bestPositiveByType = new Map<string, number>();
-  let totalPenalties = 0;
-  let untypedBonuses = 0;
-
-  for (const rawRule of auraRules) {
+  const contextualOps: SaveReplayOperation[] = [];
+  for (let idx = 0; idx < auraRules.length; idx += 1) {
+    const rawRule = auraRules[idx];
     if (!rawRule || typeof rawRule !== "object") continue;
     const rule = rawRule as {
+      id?: string;
       key?: string;
       selector?: string | readonly string[];
       value?: unknown;
       bonusType?: string;
       type?: string;
+      sourceTag?: string;
+      label?: string;
       predicate?: readonly PredicateStatement[];
       deferred?: boolean;
     };
@@ -604,20 +650,157 @@ export function computeContextualSaveDeltaForActor(
     }
     const val = Number(rule.value ?? 0);
     if (!Number.isFinite(val) || val === 0) continue;
-    const bType = String(rule.bonusType ?? rule.type ?? "untyped").trim().toLowerCase();
-    if (val < 0 || bType === "penalty") {
-      totalPenalties += val;
-    } else if (bType === "untyped" || bType === "dodge" || bType === "circumstance") {
-      untypedBonuses += val;
-    } else {
-      const prev = bestPositiveByType.get(bType) ?? 0;
-      if (val > prev) bestPositiveByType.set(bType, val);
+    const bType = normalizeLegacyBucketKey(rule.bonusType ?? rule.type ?? "untyped");
+    const sourceKey = String(rule.sourceTag ?? rule.id ?? `aura:save:${idx}`).trim() || `aura:save:${idx}`;
+    contextualOps.push({
+      value: val,
+      sourceKey,
+      bonusType: bType,
+      ...(rule.label ? { sourceLabel: rule.label } : {}),
+    });
+  }
+
+  if (contextualOps.length === 0) return 0;
+
+  const savePath = `system.attributes.savingThrows.${saveType}.total`;
+
+  // 1. Prefer exact recorded native save replay segment from `Change#applyChange`
+  const recordedSegment = actorObj._pf1NextSaveReplaySegments?.[savePath];
+  if (recordedSegment) {
+    return replayOrderedSaveOperations(recordedSegment, contextualOps);
+  }
+
+  // 2. Otherwise reconstruct ordered post-`set` segment from native `actor.changes` if any match this save
+  const rawChanges = actorObj.changes ? Array.from(actorObj.changes) : [];
+  const matchingNativeChanges: Array<{
+    id?: string | null;
+    _id?: string | null;
+    uniqueId?: string | null;
+    target?: string | null;
+    type?: string | null;
+    operator?: string | null;
+    value?: number | string | null;
+    isActive?: boolean;
+    document?: { uuid?: string | null } | null;
+    constraints?: LegacyChangeConstraints | null;
+  }> = [];
+
+  for (const rawCh of rawChanges) {
+    if (!rawCh || typeof rawCh !== "object") continue;
+    const ch = rawCh as {
+      id?: string | null;
+      _id?: string | null;
+      uniqueId?: string | null;
+      target?: string | null;
+      type?: string | null;
+      operator?: string | null;
+      value?: number | string | null;
+      isActive?: boolean;
+      document?: { uuid?: string | null } | null;
+      constraints?: LegacyChangeConstraints | null;
+    };
+    if (ch.isActive === false) continue;
+    const tgt = String(ch.target ?? "").trim();
+    if (tgt !== saveType && tgt !== "allSavingThrows" && tgt !== "all-saves" && tgt !== savePath) {
+      continue;
+    }
+    if (typeof ch.value !== "number" || !Number.isFinite(ch.value)) continue;
+    matchingNativeChanges.push(ch);
+  }
+
+  if (matchingNativeChanges.length > 0) {
+    let lastSetIdx = -1;
+    let baseValue: number | null = null;
+    for (let i = 0; i < matchingNativeChanges.length; i += 1) {
+      if (matchingNativeChanges[i]!.operator === "set") {
+        lastSetIdx = i;
+        let setVal = Number(matchingNativeChanges[i]!.value);
+        const c = matchingNativeChanges[i]!.constraints;
+        if (c) {
+          if (typeof c.min === "number" && Number.isFinite(c.min) && setVal < c.min) setVal = c.min;
+          if (typeof c.max === "number" && Number.isFinite(c.max) && setVal > c.max) setVal = c.max;
+        }
+        baseValue = setVal;
+      }
+    }
+
+    const postSetChanges = matchingNativeChanges.slice(lastSetIdx + 1);
+    const orderedOperations: SaveReplayOperation[] = [];
+    for (let i = 0; i < postSetChanges.length; i += 1) {
+      const ch = postSetChanges[i]!;
+      const opVal = Number(ch.value);
+      if (opVal === 0) continue;
+      orderedOperations.push({
+        value: opVal,
+        sourceKey: getCanonicalChangeSourceKey(ch, i),
+        bonusType: normalizeLegacyBucketKey(ch.type),
+        constraints: ch.constraints ?? null,
+      });
+    }
+
+    const saveObj = actorObj.system?.attributes?.savingThrows?.[saveType];
+    if (baseValue === null) {
+      baseValue = typeof saveObj?.base === "number" && Number.isFinite(saveObj.base) ? saveObj.base : 0;
+    }
+
+    // Compute exact native prepared total from `baseValue` + `orderedOperations` with constraints
+    let nativePrepared = baseValue;
+    const acc: SaveReplayOperation[] = [];
+    for (const op of orderedOperations) {
+      const before = computeLegacyBucketTotal(savePath, acc);
+      acc.push(op);
+      const after = computeLegacyBucketTotal(savePath, acc);
+      nativePrepared += after - before;
+      if (op.constraints) {
+        if (typeof op.constraints.min === "number" && Number.isFinite(op.constraints.min) && nativePrepared < op.constraints.min) {
+          nativePrepared = op.constraints.min;
+        }
+        if (typeof op.constraints.max === "number" && Number.isFinite(op.constraints.max) && nativePrepared > op.constraints.max) {
+          nativePrepared = op.constraints.max;
+        }
+      }
+    }
+
+    return replayOrderedSaveOperations(
+      {
+        targetPath: savePath,
+        baseValue,
+        orderedOperations,
+        preparedTotal: nativePrepared,
+      },
+      contextualOps,
+    );
+  }
+
+  // 3. Fallback to `actor.pf1eNext.stage3.ledger` ONLY when no native replay state and no native save input exist
+  const stage3EntriesMap = actorObj.pf1eNext?.stage3?.ledger?.resolved?.entries;
+  if (stage3EntriesMap instanceof Map) {
+    const baselineOps: SaveReplayOperation[] = [];
+    const seen = new Set<string>();
+    for (const key of [saveType, "all-saves"]) {
+      const list = stage3EntriesMap.get(key);
+      if (!Array.isArray(list)) continue;
+      for (let i = 0; i < list.length; i += 1) {
+        const entry = list[i]!;
+        const dedup = `${entry.sourceTag}:${entry.bonusType}:${entry.value}`;
+        if (seen.has(dedup)) continue;
+        seen.add(dedup);
+        baselineOps.push({
+          value: entry.value,
+          sourceKey: entry.sourceTag,
+          bonusType: normalizeLegacyBucketKey(entry.bonusType),
+        });
+      }
+    }
+    if (baselineOps.length > 0) {
+      const baseTotal = computeLegacyBucketTotal(savePath, baselineOps);
+      const withContextTotal = computeLegacyBucketTotal(savePath, [...baselineOps, ...contextualOps]);
+      return withContextTotal - baseTotal;
     }
   }
 
-  let total = untypedBonuses + totalPenalties;
-  for (const v of bestPositiveByType.values()) total += v;
-  return total;
+  // 4. Pure contextual entries when actor has no native or pipeline save modifiers
+  return computeLegacyBucketTotal(savePath, contextualOps);
 }
 
 /**
@@ -755,9 +938,30 @@ export function buildTargetCombatProfileFromToken(
     if (item.type === "equipment" && itemSys?.equipped === false) return false;
     return true;
   };
-  const hasUncannyDodge = items.some(
-    (i) => isItemActive(i) && /\buncanny\s+dodge\b/i.test(String(i.name ?? "")),
-  );
+  const hasUncannyDodge = actorHasUncannyDodge(actor);
+  const rawActorMeta = actor as {
+    _denyDexCauses?: ReadonlySet<DenyDexCause>;
+    _nonStatusLoseDexToAC?: boolean;
+    changeFlags?: { has?: (k: string) => boolean };
+    getDenyDexCauses?: () => ReadonlySet<DenyDexCause>;
+  } | null;
+  const denyDexCauses: ReadonlySet<DenyDexCause> =
+    typeof rawActorMeta?.getDenyDexCauses === "function"
+      ? rawActorMeta.getDenyDexCauses()
+      : rawActorMeta?._denyDexCauses instanceof Set
+        ? new Set(rawActorMeta._denyDexCauses)
+        : (() => {
+            const statusList = [...statuses];
+            if (conds.flatFooted && !statuses.has("flatFooted")) statusList.push("flatFooted");
+            const fromStatuses = collectDenyDexCauses({ statusIds: statusList });
+            const hasNonStatus =
+              rawActorMeta?._nonStatusLoseDexToAC === true ||
+              (Boolean(rawActorMeta?.changeFlags?.has?.("loseDexToAC")) && fromStatuses.size === 0);
+            return collectDenyDexCauses({
+              statusIds: statusList,
+              hasNonStatusLoseDexFlag: hasNonStatus,
+            });
+          })();
 
   let mirrorImages = 0;
   let fortificationPercent = 0;
@@ -802,6 +1006,7 @@ export function buildTargetCombatProfileFromToken(
     flatFootedCmd: Number(cmd.flatFootedTotal ?? 10),
     isFlatFooted: Boolean(conds.flatFooted ?? statuses.has("flatFooted")),
     hasUncannyDodge,
+    denyDexCauses,
     concealmentPercent,
     invisible,
     ...(mirrorImages > 0 ? { mirrorImages } : {}),

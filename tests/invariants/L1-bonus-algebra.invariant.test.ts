@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolveBonusLedger } from "../../module/engine/bonus-ledger";
 import {
@@ -8,13 +10,18 @@ import {
   hasUncannyDodge,
   normalizeDenyDexStatusId,
 } from "../../module/engine/deny-dex";
+import { replayOrderedSaveOperations } from "../../module/engine/legacy-change-reducer";
 import { RulesBonusLedger } from "../../module/rules/stacking";
 import { evaluateFlatModifier } from "../../module/rules/elements/flat-modifier";
 import { evaluateStatReplacements } from "../../module/rules/elements/stat-replacement";
 import { createActorPreparationPipeline } from "../../module/rules/pipeline";
 import { createRollContext } from "../../module/engine/predicate-evaluator";
-import { computeContextualSaveDeltaForActor } from "../../module/combat-next/target-defense-adapter";
-import { expectDefectWitness } from "./_defect-witness";
+import {
+  buildTargetCombatProfileFromToken,
+  computeContextualSaveDeltaForActor,
+} from "../../module/combat-next/target-defense-adapter";
+import { createSequenceRng, resolveAction } from "../../module/combat-next/action-resolver";
+import { installFoundryModuleShims } from "./_foundry-stub";
 
 /**
  * Domain L1 — Bonus Algebra, Stacking, Same-Ability Guard, Dex Denial, Contextual Saves & Rule Override.
@@ -181,10 +188,11 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
         ],
       });
       // Base 10 + Dex 4 = 14 (untyped Dex bonus must NOT double-stack to 18)
-      expectDefectWitness(prepared.stage4.derived.ac.normal, 14, 18, "L1.2-B");
+      expect(prepared.stage4.derived.ac.normal).toBe(14);
+      expect(prepared.stage4.derived.ac.touch).toBe(14);
     });
 
-    it("[L1.2-C] Uncanny Dodge retains positive Dex and Dodge while flat-footed in pipeline", () => {
+    it("[L1.2-C] Uncanny Dodge retains positive Dex and Dodge while flat-footed across pipeline, bonus-ledger, target-adapter, and action-resolver (Witness a)", () => {
       const pipeline = createActorPreparationPipeline();
       const prepared = pipeline.prepare({
         actorId: "actor-l12c",
@@ -204,32 +212,73 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
           },
         ],
       });
-      expectDefectWitness(
-        {
-          acNormal: prepared.stage4.derived.ac.normal,
-          acFlatFooted: prepared.stage4.derived.ac.flatFooted,
-          cmd: prepared.stage4.derived.cmd.total,
-          hasDeniedDexOpt: prepared.stage1.activeOptions.has("self:denied-dex"),
-        },
-        {
-          acNormal: 15,
-          acFlatFooted: 15,
-          cmd: 22,
-          hasDeniedDexOpt: false,
-        },
-        {
-          acNormal: 10,
-          acFlatFooted: 10,
-          cmd: 17,
-          hasDeniedDexOpt: true,
-        },
-        "L1.2-C",
+      expect({
+        acNormal: prepared.stage4.derived.ac.normal,
+        acFlatFooted: prepared.stage4.derived.ac.flatFooted,
+        cmd: prepared.stage4.derived.cmd.total,
+        cmdFlatFooted: prepared.stage4.derived.cmd.flatFooted,
+        hasDeniedDexOpt: prepared.stage1.activeOptions.has("self:denied-dex"),
+      }).toEqual({
+        acNormal: 15,
+        acFlatFooted: 15,
+        cmd: 22,
+        cmdFlatFooted: 22,
+        hasDeniedDexOpt: false,
+      });
+
+      // BonusLedger + TargetAdapter + ActionResolver agreement
+      const ffCauses = collectDenyDexCauses({ statusIds: ["flatFooted"] });
+      const ledgerAc = resolveBonusLedger(
+        "ac",
+        [{ target: "ac", bonusType: "dodge", value: 1, sourceTag: "feat:dodge" }],
+        { denyDexCauses: ffCauses, hasUncannyDodge: true },
       );
+      expect(ledgerAc.total).toBe(1);
+
+      const targetProfile = buildTargetCombatProfileFromToken({
+        id: "tok-ud",
+        name: "Barbarian",
+        actor: {
+          id: "act-ud",
+          statuses: new Set(["flatFooted"]),
+          items: [{ name: "Uncanny Dodge", type: "feat", system: {} }],
+          system: {
+            attributes: {
+              ac: { normal: { total: 15 }, touch: { total: 15 }, flatFooted: { total: 15 } },
+              cmd: { total: 22, flatFootedTotal: 22 },
+            },
+          },
+        },
+      })!;
+      expect(targetProfile.hasUncannyDodge).toBe(true);
+      expect(targetProfile.denyDexCauses?.has("flatFooted")).toBe(true);
+
+      const atkRes = resolveAction({
+        attackerName: "Goblin",
+        actionName: "Dagger",
+        attackKind: "melee",
+        baseAttackBonus: 5,
+        attackModifiers: [
+          {
+            target: "attack",
+            bonusType: "untyped",
+            value: 10,
+            sourceTag: "test:denied-dex-probe",
+            predicate: ["target:condition:denied-dex"],
+          },
+        ],
+        damageInstances: [{ formula: "1d4+1", damageType: "piercing", category: "weapon-base" }],
+        target: targetProfile,
+        rng: createSequenceRng([10, 3]), // d20 = 10 -> 10 + 5 = 15 (would be 25 if target:condition:denied-dex leaked!)
+      });
+      expect(atkRes.attacks[0]!.totalAttack).toBe(15);
     });
 
-    it("Uncanny Dodge + blinded boundary still denies Dex and Dodge in pipeline", () => {
+    it("[L1.2-W-BCD] Uncanny Dodge + blind / cowering / independent buff loseDexToAC still denies Dex and Dodge at all sites (Witnesses b, c, d)", () => {
       const pipeline = createActorPreparationPipeline();
-      const prepared = pipeline.prepare({
+
+      // (b) Blinded
+      const blindPrep = pipeline.prepare({
         actorId: "actor-l12-blind",
         rulesetVariant: "paizo_1pp",
         baseAbilities: { str: 14, dex: 18, con: 12, int: 10, wis: 10, cha: 10 },
@@ -248,7 +297,176 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
         ],
       });
       // Blinded also applies -2 AC penalty: 10 - 2 = 8 (Dex +4 and Dodge +1 denied)
-      expect(prepared.stage4.derived.ac.normal).toBe(8);
+      expect(blindPrep.stage4.derived.ac.normal).toBe(8);
+      expect(blindPrep.stage1.activeOptions.has("self:denied-dex")).toBe(true);
+
+      const blindCauses = collectDenyDexCauses({ statusIds: ["blind"] });
+      expect(
+        resolveBonusLedger(
+          "ac",
+          [{ target: "ac", bonusType: "dodge", value: 1, sourceTag: "feat:dodge" }],
+          { denyDexCauses: blindCauses, hasUncannyDodge: true },
+        ).total,
+      ).toBe(0);
+
+      // ActionResolver emits target:condition:denied-dex when UD target is blinded
+      const blindTarget = buildTargetCombatProfileFromToken({
+        id: "tok-blind-ud",
+        name: "Blinded Barbarian",
+        actor: {
+          id: "act-blind-ud",
+          statuses: new Set(["blind"]),
+          items: [{ name: "Uncanny Dodge", type: "feat", system: {} }],
+          system: {
+            attributes: {
+              ac: { normal: { total: 8 }, touch: { total: 8 }, flatFooted: { total: 8 } },
+              cmd: { total: 15, flatFootedTotal: 15 },
+            },
+          },
+        },
+      })!;
+      const blindAtk = resolveAction({
+        attackerName: "Rogue",
+        actionName: "Shortsword",
+        attackKind: "melee",
+        baseAttackBonus: 5,
+        attackModifiers: [
+          {
+            target: "attack",
+            bonusType: "untyped",
+            value: 2,
+            sourceTag: "test:denied-dex-probe",
+            predicate: ["target:condition:denied-dex"],
+          },
+        ],
+        damageInstances: [{ formula: "1d6", damageType: "piercing", category: "weapon-base" }],
+        target: blindTarget,
+        rng: createSequenceRng([10, 3]), // d20 = 10 -> 10 + 5 + 2 = 17
+      });
+      expect(blindAtk.attacks[0]!.totalAttack).toBe(17);
+
+      // (c) Cowering
+      const cowerPrep = pipeline.prepare({
+        actorId: "actor-l12-cower",
+        rulesetVariant: "paizo_1pp",
+        baseAbilities: { str: 14, dex: 18, con: 12, int: 10, wis: 10, cha: 10 },
+        bab: 5,
+        conditions: ["cowering"],
+        baseRollContext: createRollContext(["self:feature:uncanny-dodge"]),
+        rules: [
+          {
+            key: "FlatModifier",
+            selector: "ac",
+            value: 1,
+            bonusType: "dodge",
+            sourceTag: "feat:dodge",
+            label: "Dodge",
+          },
+        ],
+      });
+      // Cowering applies -2 AC penalty and denies Dex & Dodge
+      expect(cowerPrep.stage4.derived.ac.normal).toBe(8);
+      expect(cowerPrep.stage1.activeOptions.has("self:denied-dex")).toBe(true);
+
+      // (d) Uncanny Dodge + flatFooted + independent buff `loseDexToAC` ("other")
+      const ffPlusBuffCauses = collectDenyDexCauses({
+        statusIds: ["flatFooted"],
+        hasNonStatusLoseDexFlag: true,
+      });
+      const buffPrep = pipeline.prepare({
+        actorId: "actor-l12-buff",
+        rulesetVariant: "paizo_1pp",
+        baseAbilities: { str: 14, dex: 18, con: 12, int: 10, wis: 10, cha: 10 },
+        bab: 5,
+        conditions: ["flat-footed"],
+        denyDexCauses: ffPlusBuffCauses,
+        hasUncannyDodge: true,
+        baseRollContext: createRollContext(),
+        rules: [
+          {
+            key: "FlatModifier",
+            selector: "ac",
+            value: 1,
+            bonusType: "dodge",
+            sourceTag: "feat:dodge",
+            label: "Dodge",
+          },
+        ],
+      });
+      expect(buffPrep.stage4.derived.ac.normal).toBe(10);
+      expect(buffPrep.stage4.derived.ac.flatFooted).toBe(10);
+      expect(buffPrep.stage1.activeOptions.has("self:denied-dex")).toBe(true);
+    });
+
+    it("[L1.2-W-EF] Pipeline-vs-legacy ActorPF/rollData parity (Witness e) and registry-driven all-12 loseDexToAC statuses (Witness f)", async () => {
+      // (f) Registry-driven verification against actual module/registry/conditions.mjs source
+      const condSrc = fs.readFileSync(
+        path.resolve(__dirname, "../../module/registry/conditions.mjs"),
+        "utf8",
+      );
+      const entryRegex = /\n {4}([a-zA-Z0-9_]+): \{([\s\S]*?)(?=\n {4}[a-zA-Z0-9_]+: \{|\n {2}\};)/g;
+      const registryLoseDexIds: string[] = [];
+      let match: RegExpExecArray | null;
+      while ((match = entryRegex.exec(condSrc)) !== null) {
+        if (match[2]!.includes('"loseDexToAC"')) {
+          registryLoseDexIds.push(match[1]!);
+        }
+      }
+      expect(registryLoseDexIds.sort()).toEqual([...CORE_LOSE_DEX_STATUS_IDS].sort());
+      for (const id of registryLoseDexIds) {
+        const set = collectDenyDexCauses({ statusIds: [id] });
+        expect(set.has(normalizeDenyDexStatusId(id)!)).toBe(true);
+        expect(effectiveDenyDex(set, false)).toBe(true);
+        expect(effectiveDenyDex(set, true)).toBe(id !== "flatFooted");
+      }
+
+      // (e) ActorPF helper & BaseActorModel.getRollData agreement for Uncanny Dodge scenarios
+      const restore = installFoundryModuleShims();
+      try {
+        // @ts-expect-error -- Foundry .mjs module without .d.ts declarations
+        const { ActorPF } = await import("../../module/documents/actor.mjs");
+        // @ts-expect-error -- Foundry .mjs module without .d.ts declarations
+        const { BaseActorModel } = await import("../../module/models/actor/abstract/base-actor-model.mjs");
+
+        const makeActorShim = (statuses: string[], nonStatusLoseDex: boolean) => {
+          const shim: Record<string, unknown> = {
+            statuses: new Set(statuses),
+            items: [{ name: "Uncanny Dodge", type: "feat", system: {} }],
+            changeFlags: new Set(nonStatusLoseDex || statuses.length > 0 ? ["loseDexToAC"] : []),
+            _nonStatusLoseDexToAC: nonStatusLoseDex,
+          };
+          shim.getDenyDexCauses = ActorPF.prototype.getDenyDexCauses.bind(shim);
+          shim.getEffectiveLoseDexToAC = ActorPF.prototype.getEffectiveLoseDexToAC.bind(shim);
+          shim.getFlatFootedDeniesDex = ActorPF.prototype.getFlatFootedDeniesDex.bind(shim);
+          return shim as {
+            getEffectiveLoseDexToAC: () => boolean;
+            getFlatFootedDeniesDex: () => boolean;
+            statuses: Set<string>;
+            changeFlags: Set<string>;
+          };
+        };
+
+        const udFlat = makeActorShim(["flatFooted"], false);
+        expect(udFlat.getEffectiveLoseDexToAC()).toBe(false);
+        expect(udFlat.getFlatFootedDeniesDex()).toBe(false);
+
+        const udBlind = makeActorShim(["blind"], false);
+        expect(udBlind.getEffectiveLoseDexToAC()).toBe(true);
+        expect(udBlind.getFlatFootedDeniesDex()).toBe(true);
+
+        const udFlatPlusBuff = makeActorShim(["flatFooted"], true);
+        expect(udFlatPlusBuff.getEffectiveLoseDexToAC()).toBe(true);
+        expect(udFlatPlusBuff.getFlatFootedDeniesDex()).toBe(true);
+
+        expect(typeof BaseActorModel.prototype.getRollData).toBe("function");
+        const baseActorSrc = fs.readFileSync(
+          path.resolve(__dirname, "../../module/models/actor/abstract/base-actor-model.mjs"),
+          "utf8",
+        );
+        expect(baseActorSrc).toContain("this.parent.getEffectiveLoseDexToAC()");
+      } finally {
+        restore();
+      }
     });
 
     it("[L1.2-E] Helpless sets effective Dex to 0 (-5 modifier) instead of clamping at 0", () => {
@@ -262,8 +480,10 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
         baseRollContext: createRollContext(),
         rules: [],
       });
-      // Effective Dex 0 (-5 mod): AC = 10 + (-5) = 5; currently pipeline clamps min(0, +3) = 0 -> AC 10
-      expectDefectWitness(prepared.stage4.derived.ac.normal, 5, 10, "L1.2-E");
+      // Effective Dex 0 (-5 mod): AC = 10 + (-5) = 5, Touch AC = 5, FF AC = 5
+      expect(prepared.stage4.derived.ac.normal).toBe(5);
+      expect(prepared.stage4.derived.ac.touch).toBe(5);
+      expect(prepared.stage4.derived.ac.flatFooted).toBe(5);
     });
   });
 
@@ -311,7 +531,65 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
       const delta = computeContextualSaveDeltaForActor(actor, "will", {
         descriptors: ["fear"],
       });
-      expectDefectWitness(delta, 2, 4, "L1.3-A");
+      expect(delta).toBe(2);
+    });
+
+    it("[L1.3-CLAMP] ordered save replay handles clamp witness (12 -> 10 + contextual -1 -> delta 0), multi-clamp, and set reset", () => {
+      // Spec v2.5 L1.3 clamp witness: base 5 + untyped 7 (max 10) => prepared 10; contextual -1 => 5-1+7=11 -> max 10 => delta 0
+      const clampDelta = replayOrderedSaveOperations(
+        {
+          targetPath: "system.attributes.savingThrows.will.total",
+          baseValue: 5,
+          orderedOperations: [
+            { value: 7, sourceKey: "item:ward", bonusType: "untyped", constraints: { max: 10 } },
+          ],
+          preparedTotal: 10,
+        },
+        [{ value: -1, sourceKey: "aura:fear-penalty", bonusType: "penalty" }],
+      );
+      expect(clampDelta).toBe(0);
+
+      // Multi-clamp witness: base 2 + 5 (max 6) => 6 + 6 (max 10) => 10; contextual -2 => 0 + 5 = 5 (no clamp) + 6 = 11 -> max 10 => delta 0
+      const multiClampDelta = replayOrderedSaveOperations(
+        {
+          targetPath: "system.attributes.savingThrows.fort.total",
+          baseValue: 2,
+          orderedOperations: [
+            { value: 5, sourceKey: "item:a", bonusType: "untyped", constraints: { max: 6 } },
+            { value: 6, sourceKey: "item:b", bonusType: "untyped", constraints: { max: 10 } },
+          ],
+          preparedTotal: 10,
+        },
+        [{ value: -2, sourceKey: "aura:pen", bonusType: "penalty" }],
+      );
+      expect(multiClampDelta).toBe(0);
+
+      // Set reset witness on computeContextualSaveDeltaForActor: pre-set +6 morale wiped by set 8, post-set +2 morale shadowed by +4 morale aura => +2 delta
+      const setActor = {
+        id: "actor-l13-set",
+        system: { attributes: { savingThrows: { will: { base: 3, total: 10 } } } },
+        changes: [
+          { id: "c1", target: "will", type: "morale", operator: "add", value: 6, isActive: true },
+          { id: "c2", target: "will", type: "untyped", operator: "set", value: 8, isActive: true },
+          { id: "c3", target: "will", type: "morale", operator: "add", value: 2, isActive: true },
+        ],
+        flags: {
+          "pf1-next": {
+            auraRules: [
+              {
+                key: "FlatModifier",
+                selector: "will",
+                bonusType: "morale",
+                value: 4,
+                sourceTag: "aura:courage",
+                deferred: true,
+                predicate: ["save:against:fear"],
+              },
+            ],
+          },
+        },
+      };
+      expect(computeContextualSaveDeltaForActor(setActor, "will", { descriptors: ["fear"] })).toBe(2);
     });
   });
 

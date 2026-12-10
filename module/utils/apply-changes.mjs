@@ -1,3 +1,5 @@
+import { reduceLegacyChanges } from "@root/engine/legacy-change-reducer.ts";
+
 const CACHE = {
   /**
    * Bonus type prioritization map
@@ -264,36 +266,32 @@ export function getChangeFlat(actor, target, modifierType, value) {
 }
 
 /**
- * Reduces changes to the highest active values per stacking rules
+ * Reduces changes to the highest active values per canonical Lean BonusAlgebra stacking rules,
+ * returning both the winning original Change/MetaChange instances and their effective totals.
  *
- * Ignores and removes "set" operators
+ * Ignores and removes "set" operators.
+ *
+ * @param {pf1.models.components.Change[]} changes - An array containing all changes to check.
+ * @param {object} [options] - Additional options
+ * @param {boolean} [options.includeZeroValues=false] - Whether to include changes with falsy values
+ * @param {string} [options.targetPath=""] - Optional target path for ability-only inherent +5 clamping
+ * @returns {{ selected: pf1.models.components.Change[], total: number, effectiveValues: ReadonlyMap<pf1.models.components.Change, number>, byType: Readonly<Record<string, number>> }}
+ */
+export function getHighestChangesWithEffectiveTotals(changes, { includeZeroValues = false, targetPath = "" } = {}) {
+  return reduceLegacyChanges(changes ?? [], { includeZeroValues, targetPath });
+}
+
+/**
+ * Reduces changes to the highest active values per canonical Lean BonusAlgebra stacking rules.
+ *
+ * Ignores and removes "set" operators.
  *
  * @param {pf1.models.components.Change[]} changes - An array containing all changes to check. Must be called after they received a value (by {@link pf1.models.components.Change.applyChange()})
  * @param {object} [options] - Additional options
  * @param {boolean} [options.includeZeroValues=false] - Whether to include changes with falsy values
+ * @param {string} [options.targetPath=""] - Optional target path for ability-only inherent +5 clamping
  * @returns {pf1.models.components.Change[]} - A list of processed changes, excluding the lower-valued ones inserted (if they don't stack)
  */
-export function getHighestChanges(changes, { includeZeroValues = false } = {}) {
-  changes = changes.filter((c) => c.isActive && c.operator !== "set");
-  if (!changes.length) return changes;
-
-  const highest = Object.create(null);
-
-  /**
-   * To exclude filtering out formulas and stacking values as they're unaffected by highest logic
-   *
-   * @param {pf1.models.components.Change} change
-   */
-  const isNotReducible = (change) => typeof change.value !== "number" || pf1.config.stackingBonusTypes.has(change.type);
-
-  for (const c of changes) {
-    if (isNotReducible(c)) continue;
-
-    const previous = highest[c.type];
-    if (!previous || previous.value < c.value) {
-      highest[c.type] = c;
-    }
-  }
-
-  return changes.filter((c) => (includeZeroValues || c.value) && (isNotReducible(c) || highest[c.type] === c));
+export function getHighestChanges(changes, { includeZeroValues = false, targetPath = "" } = {}) {
+  return reduceLegacyChanges(changes ?? [], { includeZeroValues, targetPath }).selected;
 }

@@ -5,6 +5,13 @@ import {
 } from "@root/combat-next/conditions-next.ts";
 import { extractActorDefenses } from "@root/combat-next/target-defense-adapter.ts";
 import {
+  collectDenyDexCauses,
+  effectiveDenyDex,
+  flatFootedDeniesDex,
+  hasEffectiveDexZeroCause,
+  hasUncannyDodge,
+} from "@root/engine/deny-dex.ts";
+import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
   extractPipelineItemMetadata,
   resolveIncomingDamage,
@@ -461,6 +468,8 @@ export class ActorPF extends foundry.documents.Actor {
    */
   _prepareChanges() {
     this._prepareChangeFlags();
+    // Master Spec v2.5 L1.2: capture independent non-status `loseDexToAC` provenance BEFORE status flags merge
+    const hasNonStatusLoseDexFlag = this.changeFlags.has("loseDexToAC");
     this._prepareItemFlags();
 
     /** @type {pf1.models.components.Change[]} */
@@ -495,6 +504,18 @@ export class ActorPF extends foundry.documents.Actor {
         this.changeFlags.add(flag);
       }
     }
+
+    // Master Spec v2.5 L1.2 & L1.3: compute shared canonical DenyDexCauses & reset save replay segments
+    this._nonStatusLoseDexToAC = hasNonStatusLoseDexFlag;
+    this._denyDexCauses = collectDenyDexCauses({
+      statusIds: this.statuses,
+      hasNonStatusLoseDexFlag,
+    });
+    this._hasUncannyDodge = hasUncannyDodge(this);
+    this._effectiveLoseDexToAC = effectiveDenyDex(this._denyDexCauses, this._hasUncannyDodge);
+    this._flatFootedDeniesDex = flatFootedDeniesDex(this._denyDexCauses, this._hasUncannyDodge);
+    this._effectiveDexZero = hasEffectiveDexZeroCause(this._denyDexCauses);
+    this._pf1NextSaveReplaySegments = Object.create(null);
 
     // Call hook
     const tempChanges = [];
@@ -801,12 +822,56 @@ export class ActorPF extends foundry.documents.Actor {
    * @param {object} [options.rollData] - Roll data to use when evaluating change formulas
    * @returns {pf1.components.SourceInfo[]}
    */
+  /**
+   * Canonical Dex-denial cause set for this actor (Master Spec v2.5 L1.2).
+   *
+   * @returns {ReadonlySet<string>}
+   */
+  getDenyDexCauses() {
+    if (this._denyDexCauses instanceof Set) return this._denyDexCauses;
+    return collectDenyDexCauses({
+      statusIds: this.statuses,
+      hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
+    });
+  }
+
+  /**
+   * True iff this actor effectively loses positive Dex and Dodge bonuses to AC/CMD (Master Spec v2.5 L1.2).
+   *
+   * @returns {boolean}
+   */
+  getEffectiveLoseDexToAC() {
+    if (typeof this._effectiveLoseDexToAC === "boolean") return this._effectiveLoseDexToAC;
+    return effectiveDenyDex(this.getDenyDexCauses(), hasUncannyDodge(this));
+  }
+
+  /**
+   * True iff flat-footed AC / flat-footed CMD denies positive Dex and Dodge bonuses (Master Spec v2.5 L1.2).
+   *
+   * @returns {boolean}
+   */
+  getFlatFootedDeniesDex() {
+    if (typeof this._flatFootedDeniesDex === "boolean") return this._flatFootedDeniesDex;
+    return flatFootedDeniesDex(this.getDenyDexCauses(), hasUncannyDodge(this));
+  }
+
+  /**
+   * True iff a condition such as `helpless`, `paralyzed`, `petrified`, `sleep`, or `unconscious`
+   * forces effective Dexterity to 0 (-5 modifier).
+   *
+   * @returns {boolean}
+   */
+  hasEffectiveDexZero() {
+    if (typeof this._effectiveDexZero === "boolean") return this._effectiveDexZero;
+    return hasEffectiveDexZeroCause(this.getDenyDexCauses());
+  }
+
   getSourceDetails(paths, { rollData } = {}) {
     paths = Array.isArray(paths) ? paths : [paths];
     /** @type {pf1.components.SourceInfo[]} */
     const sources = [];
 
-    const dexDenied = this.changeFlags.has("loseDexToAC");
+    const dexDenied = this.getEffectiveLoseDexToAC();
 
     /** @type {Array<pf1.components.SourceInfo>} */
     const positive = [],
@@ -959,7 +1024,9 @@ export class ActorPF extends foundry.documents.Actor {
     for (const targetedEntries of Object.values(targetSources)) {
       const lastByType = Object.create(null);
       for (const entry of targetedEntries) {
-        if (!stacking.has(entry.type)) lastByType[entry.type] = entry;
+        if (!stacking.has(entry.type) && (typeof entry.value !== "number" || entry.value >= 0)) {
+          lastByType[entry.type] = entry;
+        }
       }
 
       // Sets are all in positive group before sources are re-merged, preserving priority order. Thus the last set wins.
@@ -1520,7 +1587,16 @@ export class ActorPF extends foundry.documents.Actor {
       classes,
       armorMaxDex: this.system?.attributes?.maxDexBonus ?? null,
       equippedArmors,
-      loseDexToAC: Boolean(this.changeFlags?.has?.("loseDexToAC")),
+      loseDexToAC: typeof this.getEffectiveLoseDexToAC === "function"
+        ? this.getEffectiveLoseDexToAC()
+        : Boolean(this.changeFlags?.has?.("loseDexToAC")),
+      denyDexCauses: typeof this.getDenyDexCauses === "function"
+        ? this.getDenyDexCauses()
+        : collectDenyDexCauses({
+            statusIds: this.statuses,
+            hasNonStatusLoseDexFlag: this._nonStatusLoseDexToAC ?? Boolean(this.changeFlags?.has?.("loseDexToAC")),
+          }),
+      hasUncannyDodge: typeof this._hasUncannyDodge === "boolean" ? this._hasUncannyDodge : hasUncannyDodge(this),
       conditions: this.statuses ? [...this.statuses] : [],
       rollOptionToggles: this.flags?.pf1?.rollOptions ?? {},
       storedChoices: this.flags?.pf1?.choices ?? {},
@@ -1924,9 +2000,10 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     // Bonuses from changes
-    result.changes = pf1.utils.changes.getHighestChanges(
-      this.changes.filter((c) => c.target === "bonusFeats"),
-    ).reduce((cur, c) => cur + c.value, 0);
+    const bonusFeatChanges = this.changes.filter((c) => c.target === "bonusFeats");
+    result.changes = typeof pf1.utils.changes.getHighestChangesWithEffectiveTotals === "function"
+      ? pf1.utils.changes.getHighestChangesWithEffectiveTotals(bonusFeatChanges).total
+      : pf1.utils.changes.getHighestChanges(bonusFeatChanges).reduce((cur, c) => cur + c.value, 0);
     result.max += result.changes;
 
     return result;
@@ -2058,7 +2135,7 @@ export class ActorPF extends foundry.documents.Actor {
       return null;
     };
 
-    // Normalize aliases (e.g. `blinded` -> `blind`, `flat-footed` -> `flatFooted`, `unconscious` -> `sleep`)
+    // Normalize aliases (e.g. `blinded` -> `blind`, `flat-footed` -> `flatFooted`, `unconscious` -> `unconscious`)
     // and evaluate Fear (`shaken` -> `frightened` -> `panicked`) & Fatigue (`fatigued` -> `exhausted`) escalation!
     conditions = {};
     const currentStatuses = new Set(this.statuses);
@@ -2543,34 +2620,34 @@ export class ActorPF extends foundry.documents.Actor {
 
     // Track Regeneration suppression when lethal damage of a suppressing type (e.g. fire/acid for a Troll) lands
     if (value > 0 && !asNonlethal) {
+      const normalizeBypassToken = (raw) => {
+        const kebab = String(raw ?? "")
+          .trim()
+          .replaceAll(/([a-z])([A-Z])/g, "$1-$2")
+          .toLowerCase()
+          .replaceAll(/[\s_]+/g, "-");
+        if (kebab === "alchemical-silver" || kebab === "silvered") return "silver";
+        return kebab;
+      };
       const rawRegen = String(this.system?.traits?.regen ?? "").trim();
       const explicitRegen = this.flags?.["pf1-next"]?.regeneration;
       const suppressTypes = new Set();
       if (Array.isArray(explicitRegen?.suppressedByDamageTypes)) {
         for (const t of explicitRegen.suppressedByDamageTypes) {
-          const norm = String(t ?? "").trim().toLowerCase();
+          const norm = normalizeBypassToken(t);
           if (norm) suppressTypes.add(norm);
         }
       }
       if (rawRegen) {
         const paren = /\(([^)]+)\)/.exec(rawRegen)?.[1] ?? rawRegen;
         for (const token of paren.toLowerCase().split(/\bor\b|\band\b|[,;/]+/)) {
-          const clean = token.trim().replaceAll(/[\s_]+/g, "-").replaceAll(/[^a-z-]/g, "");
-          if (["fire", "acid", "cold", "electricity", "sonic", "good", "evil", "lawful", "chaotic", "silver", "cold-iron", "adamantine", "silvered"].includes(clean)) {
-            suppressTypes.add(clean === "silvered" ? "silver" : clean);
+          const clean = normalizeBypassToken(token.replaceAll(/[^a-zA-Z\s_-]/g, ""));
+          if (["fire", "acid", "cold", "electricity", "sonic", "good", "evil", "lawful", "chaotic", "silver", "cold-iron", "adamantine"].includes(clean)) {
+            suppressTypes.add(clean);
           }
         }
       }
       if (suppressTypes.size > 0) {
-        const normalizeBypassToken = (raw) => {
-          const kebab = String(raw ?? "")
-            .trim()
-            .replaceAll(/([a-z])([A-Z])/g, "$1-$2")
-            .toLowerCase()
-            .replaceAll(/[\s_]+/g, "-");
-          if (kebab === "alchemical-silver" || kebab === "silvered") return "silver";
-          return kebab;
-        };
         const positiveAmount = (entry) => Number(
           entry?.finalAmount ?? entry?.finalDamage ?? entry?.amount ?? entry?.value ?? 0,
         ) > 0;

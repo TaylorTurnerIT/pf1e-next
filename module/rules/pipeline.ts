@@ -11,7 +11,15 @@
  */
 
 import { compileActiveConditionRules } from "../combat-next/conditions-next";
-import { BonusLedger, type BonusLedgerEntry } from "../engine/bonus-ledger";
+import { BonusLedger, resolveBonusLedger, type BonusLedgerEntry } from "../engine/bonus-ledger";
+import {
+  collectDenyDexCauses,
+  effectiveDenyDex,
+  flatFootedDeniesDex,
+  hasEffectiveDexZeroCause,
+  hasUncannyDodge,
+  type DenyDexCause,
+} from "../engine/deny-dex";
 import {
   ABILITY_KEYS,
   SIZE_KEYS,
@@ -160,6 +168,10 @@ export interface ActorPipelineInput {
   readonly armorMaxDex?: number | null;
   readonly equippedArmors?: readonly ActorEquipmentArmorInput[];
   readonly loseDexToAC?: boolean;
+  /** Canonical actor-supplied Dex-denial causes (merged with compiled conditions in Stage 1). */
+  readonly denyDexCauses?: ReadonlySet<DenyDexCause> | readonly DenyDexCause[];
+  /** Explicit Uncanny Dodge override (also auto-detected from active items / `self:feature:uncanny-dodge`). */
+  readonly hasUncannyDodge?: boolean;
   readonly conditions?: readonly string[];
   readonly rollOptionToggles?: Readonly<Record<string, boolean | string>>;
   readonly storedChoices?: Readonly<Record<string, string>>;
@@ -205,6 +217,10 @@ interface NormalizedActorBaseline {
   readonly armorMaxDex: number | null;
   readonly equippedArmors: readonly ActorEquipmentArmorInput[];
   readonly loseDexToAC: boolean;
+  readonly denyDexCauses: ReadonlySet<DenyDexCause>;
+  readonly hasUncannyDodge: boolean;
+  readonly flatFootedDeniesDex: boolean;
+  readonly effectiveDexZero: boolean;
   readonly gearItems: readonly PolymorphGearDescriptor[];
   readonly baseValues: ReadonlyMap<string, number | string>;
   readonly knownSkills: readonly string[];
@@ -243,6 +259,7 @@ export interface PipelineStage3State {
   readonly ledger: BonusLedger;
   /** Internal snapshots enabling non-mutating O(1)-clone Stage 5 evaluation. */
   readonly _unconditionalLedger: StackingLedgerLike;
+  readonly _stage3Ledger: StackingLedgerLike;
   readonly _predicatedOrDeferredFlatRules: readonly {
     rule: FlatModifierRule;
     sourceTag: string;
@@ -532,9 +549,40 @@ export function createActorPreparationPipeline(
           activeOptions.add(opt);
         }
       }
-      const effectiveLoseDexToAC = input.loseDexToAC === true || Boolean(compiledConditions?.denyDexToAC);
+
+      // Build canonical DenyDexCause set from compiled conditions (including implied conditions),
+      // raw condition IDs, actor-supplied denyDexCauses, and standalone loseDexToAC flag.
+      const conditionStatusIds: string[] = [];
+      if (input.conditions) conditionStatusIds.push(...input.conditions);
+      if (compiledConditions) {
+        for (const condId of compiledConditions.effectiveConditions) {
+          conditionStatusIds.push(condId);
+        }
+      }
+      const hasStandaloneNonStatusLoseDex =
+        input.loseDexToAC === true &&
+        !input.denyDexCauses &&
+        !compiledConditions?.denyDexToAC;
+      const denyDexCauses = collectDenyDexCauses({
+        statusIds: conditionStatusIds,
+        hasNonStatusLoseDexFlag: hasStandaloneNonStatusLoseDex,
+        extraCauses: input.denyDexCauses ?? null,
+      });
+      const actorHasUncannyDodge = hasUncannyDodge({
+        items: input.items,
+        rollOptions: activeOptions,
+        ...(input.hasUncannyDodge === true ? { hasUncannyDodge: true } : {}),
+      });
+      const effectiveLoseDexToAC = effectiveDenyDex(denyDexCauses, actorHasUncannyDodge);
+      const ffDeniesDex = flatFootedDeniesDex(denyDexCauses, actorHasUncannyDodge);
+      const effectiveDexZero =
+        Boolean(compiledConditions?.effectiveDexZero) || hasEffectiveDexZeroCause(denyDexCauses);
+
       if (effectiveLoseDexToAC) {
         activeOptions.add("self:denied-dex");
+      } else {
+        activeOptions.delete("self:denied-dex");
+        activeOptions.delete("self:lose-dex-to-ac");
       }
 
       const classes = input.classes ? { ...input.classes } : {};
@@ -784,6 +832,10 @@ export function createActorPreparationPipeline(
         armorMaxDex: input.armorMaxDex ?? null,
         equippedArmors: Object.freeze([...(input.equippedArmors ?? [])]),
         loseDexToAC: effectiveLoseDexToAC,
+        denyDexCauses,
+        hasUncannyDodge: actorHasUncannyDodge,
+        flatFootedDeniesDex: ffDeniesDex,
+        effectiveDexZero,
         gearItems: Object.freeze(gearItems),
         baseValues: stage1Values,
         knownSkills: Object.freeze([...(input.knownSkills ?? [])]),
@@ -1026,6 +1078,8 @@ export function createActorPreparationPipeline(
 
       const ledgerOpts: StackingLedgerOptions = {
         denyDexToAC: baseline.loseDexToAC,
+        denyDexCauses: baseline.denyDexCauses,
+        hasUncannyDodge: baseline.hasUncannyDodge,
         knownSkills: baseline.knownSkills,
       };
       const unconditionalLedger = createLedger(ledgerOpts);
@@ -1179,6 +1233,14 @@ export function createActorPreparationPipeline(
         }
       }
 
+      // 3C. Resolve StatReplacement rules
+      const statRepRes = evaluateStatReplacements(
+        statRepRules,
+        stage2.abilityMods,
+        stage3Context,
+        stage1.rulesetVariant,
+      );
+
       // Clone unconditional ledger and add Stage-3-active predicated (non-deferred) rules
       const stage3Ledger = unconditionalLedger.clone();
       for (let i = 0; i < predicatedOrDeferredFlatRules.length; i += 1) {
@@ -1204,14 +1266,6 @@ export function createActorPreparationPipeline(
         ...stage2.abilityShadowed,
         ...ledgerRes.shadowed,
       ];
-
-      // 3C. Resolve StatReplacement rules using frozen Stage 2 ability mods
-      const statRepRes = evaluateStatReplacements(
-        statRepRules,
-        stage2.abilityMods,
-        stage3Context,
-        stage1.rulesetVariant,
-      );
 
       // 3D. Resolve ResistanceDR & CriticalSpec
       const defenses = evaluateResistanceDR(
@@ -1256,6 +1310,7 @@ export function createActorPreparationPipeline(
         blockedAbilityCycleCount,
         ledger: new BonusLedger(publicLedgerEntries),
         _unconditionalLedger: unconditionalLedger,
+        _stage3Ledger: stage3Ledger,
         _predicatedOrDeferredFlatRules: Object.freeze(predicatedOrDeferredFlatRules),
         _rollData: rollData,
         _stage3Context: stage3Context,
@@ -1276,10 +1331,12 @@ export function createActorPreparationPipeline(
       const mods = stage2.abilityMods;
       const reps = stage3.statReplacements;
 
-      // 4A. AC / Touch / Flat-Footed (with StatReplacement + armor Max Dex cap + loseDexToAC)
+      // 4A. AC / Touch / Flat-Footed (with StatReplacement + armor Max Dex cap + effectiveDenyDex + Helpless Dex=0)
       const acDexRep = reps.get("ac:dex");
       const acAbility: AbilityKey = acDexRep ? acDexRep.effectiveAbility : "dex";
-      const rawAcAblMod = acDexRep ? acDexRep.effectiveMod : mods.dex;
+      const rawAcAblMod = baseline.effectiveDexZero && acAbility === "dex"
+        ? -5
+        : (acDexRep ? acDexRep.effectiveMod : mods.dex);
       const acRespectsMaxDex = acDexRep ? acDexRep.respectsArmorMaxDex : true;
       const acDenyFF = acDexRep ? acDexRep.denyWhenFlatFooted : true;
 
@@ -1292,31 +1349,73 @@ export function createActorPreparationPipeline(
       }
 
       let ffAcAblMod = rawAcAblMod;
-      if (acDenyFF) {
+      if (baseline.flatFootedDeniesDex && acDenyFF) {
         ffAcAblMod = Math.min(0, ffAcAblMod);
       } else if (stage3.effectiveArmorMaxDex !== null && acRespectsMaxDex) {
         ffAcAblMod = Math.min(stage3.effectiveArmorMaxDex, ffAcAblMod);
       }
 
-      const acNormal = 10 + stage2.sizeAcMod + appliedAcAblMod + (totals.get("ac-normal") ?? 0);
-      const acTouch = 10 + stage2.sizeAcMod + appliedAcAblMod + (totals.get("ac-touch") ?? 0);
-      const acFlatFooted = 10 + stage2.sizeAcMod + ffAcAblMod + (totals.get("ac-ff") ?? 0);
+      // Resolve Stage-4 AC/CMD with positive base ability contributions registered in the
+      // `untypedAbilityMod` bucket (Master Spec v2.5 L1.2) without polluting Stage-3 modifier-only
+      // totals returned by `evaluateRollContext`.
+      const resolveDerivedBucket = (
+        bucketTarget: "ac-normal" | "ac-touch" | "ac-ff" | "cmd" | "cmd-ff",
+        baseAbility: AbilityKey,
+        baseMod: number,
+        baseSourceTag: string,
+      ): number => {
+        const canonicalTarget = `__derived__:${bucketTarget}`;
+        const projected = typeof stage3._stage3Ledger.getProjectedEntriesFor === "function"
+          ? stage3._stage3Ledger.getProjectedEntriesFor(bucketTarget)
+          : [];
+        const bucketEntries: BonusLedgerEntry[] = projected.map((e) => ({
+          target: canonicalTarget,
+          value: e.value,
+          bonusType: e.bonusType,
+          sourceTag: e.sourceTag,
+          sourceLabel: e.sourceLabel,
+          ...(e.abilitySource !== undefined ? { abilitySource: e.abilitySource } : {}),
+          ...(e.abilityDerivation !== undefined ? { abilityDerivation: e.abilityDerivation } : {}),
+        }));
+        if (baseMod > 0) {
+          bucketEntries.push({
+            target: canonicalTarget,
+            value: baseMod,
+            bonusType: "untyped",
+            sourceTag: baseSourceTag,
+            sourceLabel: `${baseAbility.toUpperCase()} Modifier`,
+            abilitySource: baseAbility,
+            abilityDerivation: "untypedAbilityMod",
+          });
+        }
+        const negBase = baseMod < 0 ? baseMod : 0;
+        const resolved = resolveBonusLedger(canonicalTarget, bucketEntries);
+        return negBase + resolved.total;
+      };
 
-      // 4B. CMD & FF-CMD (RE-006 negative AC penalties + RE-015 loseDexToAC clamp & dodge strip)
+      const acNormal = 10 + stage2.sizeAcMod + resolveDerivedBucket("ac-normal", acAbility, appliedAcAblMod, "base:ac-ability");
+      const acTouch = 10 + stage2.sizeAcMod + resolveDerivedBucket("ac-touch", acAbility, appliedAcAblMod, "base:ac-ability");
+      const acFlatFooted = 10 + stage2.sizeAcMod + resolveDerivedBucket("ac-ff", acAbility, ffAcAblMod, "base:ac-ability");
+
+      // 4B. CMD & FF-CMD (RE-006 negative AC penalties + RE-015 loseDexToAC clamp & dodge strip + Helpless Dex=0)
       const cmdDexRep = reps.get("cmd:dex");
       const cmdDexAbility: AbilityKey = cmdDexRep ? cmdDexRep.effectiveAbility : "dex";
-      const rawCmdDexMod = cmdDexRep ? cmdDexRep.effectiveMod : mods.dex;
+      const rawCmdDexMod = baseline.effectiveDexZero && cmdDexAbility === "dex"
+        ? -5
+        : (cmdDexRep ? cmdDexRep.effectiveMod : mods.dex);
       const cmdDenyFF = cmdDexRep ? cmdDexRep.denyWhenFlatFooted : true;
 
       const appliedCmdDexMod = baseline.loseDexToAC && cmdDenyFF
         ? Math.min(0, rawCmdDexMod)
         : rawCmdDexMod;
-      const ffCmdDexMod = cmdDenyFF ? Math.min(0, rawCmdDexMod) : rawCmdDexMod;
+      const ffCmdDexMod = baseline.flatFootedDeniesDex && cmdDenyFF
+        ? Math.min(0, rawCmdDexMod)
+        : rawCmdDexMod;
 
-      const cmdTotal = 10 + baseline.bab + mods.str + appliedCmdDexMod + stage2.sizeSpecialMod
-        + (totals.get("cmd") ?? 0);
-      const cmdFlatFooted = 10 + baseline.bab + mods.str + ffCmdDexMod + stage2.sizeSpecialMod
-        + (totals.get("cmd-ff") ?? 0);
+      const cmdTotal = 10 + baseline.bab + mods.str + stage2.sizeSpecialMod
+        + resolveDerivedBucket("cmd", cmdDexAbility, appliedCmdDexMod, "base:cmd-dex-ability");
+      const cmdFlatFooted = 10 + baseline.bab + mods.str + stage2.sizeSpecialMod
+        + resolveDerivedBucket("cmd-ff", cmdDexAbility, ffCmdDexMod, "base:cmd-dex-ability");
 
       // 4C. CMB
       const cmbRep = reps.get("cmb");
