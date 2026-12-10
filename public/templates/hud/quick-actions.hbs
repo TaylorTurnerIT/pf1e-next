@@ -1,5 +1,45 @@
 <div class="col actions">
   <div class="below">
+    {{#if nextStrip}}
+    <div class="pf1-next-hud-strip" data-context="{{nextStrip.context}}">
+      {{#each nextStrip.visibleChips}}
+      <button type="button"
+        class="control-icon pf1-next-hud-chip{{#unless inReach}} is-out-of-reach{{/unless}}"
+        data-action="{{action}}"
+        data-chip-id="{{id}}"
+        {{#if itemId}}data-item-id="{{itemId}}"{{/if}}
+        {{#if itemType}}data-item-type="{{itemType}}"{{/if}}
+        {{#if sourceActorId}}data-source-actor-id="{{sourceActorId}}"{{/if}}
+        {{#if targetTokenId}}data-target-token-id="{{targetTokenId}}"{{/if}}
+        aria-label="{{label}}">
+        {{#if img}}<img src="{{img}}" width="24" height="24" inert>{{/if}}
+        <span class="pf1-next-hud-chip__label">{{label}}</span>
+        {{#if usesLabel}}<span class="pf1-next-hud-chip__uses">{{usesLabel}}</span>{{/if}}
+      </button>
+      {{/each}}
+      {{#if nextStrip.hasOverflow}}
+      <button type="button" class="control-icon pf1-next-hud-chip pf1-next-hud-chip--overflow"
+        data-action="hudOverflow" aria-expanded="false" aria-label="More actions">⋯</button>
+      <div class="pf1-next-hud-overflow" hidden>
+        {{#each nextStrip.overflowChips}}
+        <button type="button"
+          class="control-icon pf1-next-hud-chip{{#unless inReach}} is-out-of-reach{{/unless}}"
+          data-action="{{action}}"
+          data-chip-id="{{id}}"
+          {{#if itemId}}data-item-id="{{itemId}}"{{/if}}
+          {{#if itemType}}data-item-type="{{itemType}}"{{/if}}
+          {{#if sourceActorId}}data-source-actor-id="{{sourceActorId}}"{{/if}}
+          {{#if targetTokenId}}data-target-token-id="{{targetTokenId}}"{{/if}}
+          aria-label="{{label}}">
+          {{#if img}}<img src="{{img}}" width="24" height="24" inert>{{/if}}
+          <span class="pf1-next-hud-chip__label">{{label}}</span>
+          {{#if usesLabel}}<span class="pf1-next-hud-chip__uses">{{usesLabel}}</span>{{/if}}
+        </button>
+        {{/each}}
+      </div>
+      {{/if}}
+    </div>
+    {{else}}
     {{#each actions}}
     <div data-action="useItem" data-item-id="{{id}}" data-item-type="{{type}}"
       class="control-icon token-quick-action type-{{type}} draggable"
@@ -19,5 +59,6 @@
       {{/if}}
     </div>
     {{/each}}
+    {{/if}}
   </div>
 </div>

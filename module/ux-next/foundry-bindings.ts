@@ -29,6 +29,10 @@ import {
 } from "./sheets/character-sheet";
 import { migrateLegacyAuraManagedEffects } from "./canvas/foundry-aura-bridge.mjs";
 import {
+  createTacticalOverlayController,
+  type TacticalOverlayController,
+} from "./canvas/tactical-overlay-controller";
+import {
   clearLockStateForTests,
   deferAfterLocks,
   getActorLockKey,
@@ -1012,6 +1016,18 @@ export function registerPF1NextRuntime(
       });
     });
     registeredChatHook = true;
+  }
+
+  // 5. Register opt-in PIXI TacticalOverlayController (Phase B1 + C1) on globalThis.pf1.uxNext
+  let tacticalOverlayController: TacticalOverlayController | null = null;
+  if (typeof runtime.Hooks?.on === "function") {
+    tacticalOverlayController = createTacticalOverlayController(runtime as never);
+    tacticalOverlayController.registerHooks();
+    const pf1Root = (g.pf1 as Record<string, unknown> | undefined) ?? {};
+    const uxNextRoot = (pf1Root.uxNext as Record<string, unknown> | undefined) ?? {};
+    uxNextRoot.tacticalOverlayController = tacticalOverlayController;
+    pf1Root.uxNext = uxNextRoot;
+    g.pf1 = pf1Root;
   }
 
   return {

@@ -1,0 +1,523 @@
+/**
+ * Pure-TS Drag-Time Movement Mode, WotR-Style AoO Visuals & Acrobatics Tumble Planner (Phase C1).
+ *
+ * Strictly Paizo PF1e 1PP RAW (CRB pp. 87, 189, 193-198):
+ * - Classifies dragged grid paths into: `five-foot-step`, `move`, `withdraw`,
+ *   `acrobatics-half`, `acrobatics-full`, or `charge`.
+ * - Computes exact PF1e CRB p. 87 Acrobatics DCs:
+ *   * Moving through threatened squares: enemy CMD.
+ *   * Moving through an enemy's occupied space: enemy CMD + 5.
+ *   * Each additional enemy beyond the first: +2 cumulative DC.
+ *   * Moving at full speed instead of half speed: +10 DC.
+ * - Produces cool slate/steel-blue/muted-crimson WotR-style drag visual descriptors
+ *   (threatened enemy perimeter outlines, path tile highlights, provoking vector lines)
+ *   ONLY for visible, same-level, non-SECRET enemies (zero stealth sonar!).
+ * - Respects strict GM Privacy Mode: player views NEVER expose NPC CMD values or Combat Reflexes counts.
+ */
+
+import {
+  computeReachRing,
+  getTokenCenter,
+  getTokenFootprint,
+  getTokenOccupiedSquares,
+  previewMovementAoOs,
+  type GridCoord,
+  type MovementActionMode,
+  type Point2D,
+  type TacticalToken,
+  type WallSegment,
+} from "./tactical-overlays";
+
+export type DragMovementMode =
+  | "five-foot-step"
+  | "move"
+  | "withdraw"
+  | "acrobatics-half"
+  | "acrobatics-full"
+  | "charge";
+
+export type AcrobaticsToggleState = "off" | "half" | "full";
+
+export interface DragEnemyCandidate extends TacticalToken {
+  readonly hidden?: boolean;
+  readonly visible?: boolean;
+  /** Foundry token disposition number (-2 = SECRET). */
+  readonly rawDisposition?: number;
+  /** Optional scene level ID for Foundry v14 multi-level scenes. */
+  readonly levelId?: string | null;
+}
+
+export interface DragThreatPerimeter {
+  readonly enemyId: string;
+  readonly enemyName: string;
+  readonly squares: readonly GridCoord[];
+  readonly color: number;
+  readonly alpha: number;
+}
+
+export interface DragPathTileHighlight {
+  readonly square: GridCoord;
+  readonly stepIndex: number;
+  readonly kind: "provoking" | "acrobatics-tumble" | "withdraw-safe" | "charge-lane" | "five-foot-step";
+  readonly color: number;
+  readonly alpha: number;
+  readonly dashed: boolean;
+}
+
+export interface DragProvokingVector {
+  readonly enemyId: string;
+  readonly enemyName: string;
+  readonly fromGrid: Point2D;
+  readonly toGrid: Point2D;
+  readonly fromPx: Point2D;
+  readonly toPx: Point2D;
+  readonly stepIndex: number;
+  readonly throughEnemySpace: boolean;
+  readonly color: number;
+  readonly alpha: number;
+  readonly dashed: boolean;
+}
+
+export interface AcrobaticsEnemyCheckPlan {
+  readonly enemyId: string;
+  readonly enemyName: string;
+  readonly throughEnemySpace: boolean;
+  /** Exact DC (exposed ONLY to GM; `null` in player privacy mode!). */
+  readonly dc: number | null;
+  /** Internal DC retained for GM-side resolution / private snapshots. */
+  readonly authoritativeDc: number;
+  readonly stepIndex: number;
+}
+
+export interface DragMovementPlan {
+  readonly mode: DragMovementMode;
+  readonly modeLabel: string;
+  readonly totalDistanceFt: number;
+  readonly provokingEnemyCount: number;
+  readonly chargeTargetId: string | null;
+  readonly chargeEligible: boolean;
+  readonly threatPerimeters: readonly DragThreatPerimeter[];
+  readonly pathHighlights: readonly DragPathTileHighlight[];
+  readonly provokingVectors: readonly DragProvokingVector[];
+  readonly acrobaticsChecks: readonly AcrobaticsEnemyCheckPlan[];
+  readonly acrobaticsRollRequired: boolean;
+  readonly pathHash: string;
+}
+
+export interface DragMovementPlanInput {
+  readonly mover: TacticalToken & { readonly levelId?: string | null };
+  readonly path: readonly GridCoord[];
+  readonly enemies: readonly DragEnemyCandidate[];
+  readonly walls?: readonly WallSegment[];
+  readonly baseSpeedFt?: number;
+  readonly withdrawActive?: boolean;
+  readonly acrobaticsState?: AcrobaticsToggleState;
+  readonly privacyMode?: "player" | "gm";
+  readonly gridSizePx?: number;
+  readonly difficultTerrain?: boolean;
+}
+
+// Strict theme-default palette (zero amber/gold!)
+const COLOR_CRIMSON = 0xb54343;
+const COLOR_STEEL = 0x6eb8cc;
+const COLOR_SLATE = 0x6c8aa5;
+const COLOR_GREEN = 0x53c987;
+
+const CHARGE_BLOCKING_CONDITIONS = new Set([
+  "fatigued",
+  "exhausted",
+  "staggered",
+  "prone",
+  "grappled",
+  "entangled",
+  "paralyzed",
+  "stunned",
+  "dazed",
+  "nauseated",
+  "helpless",
+  "unconscious",
+  "dead",
+]);
+
+function isEnemyVisibleToPlanner(
+  enemy: DragEnemyCandidate,
+  moverLevelId: string | null | undefined,
+  privacyMode: "player" | "gm",
+): boolean {
+  if (moverLevelId && enemy.levelId && enemy.levelId !== moverLevelId) return false;
+  if (enemy.rawDisposition === -2) return false; // SECRET token never leaks threat perimeters
+  if (privacyMode === "player") {
+    if (enemy.hidden === true || enemy.visible === false || enemy.invisible === true || enemy.unseenByMover === true) {
+      return false;
+    }
+  } else {
+    // Even for GM preview, skip explicitly hidden tokens unless desired? Keep hidden excluded from drag sonar parity
+    if (enemy.hidden === true) return false;
+  }
+  return true;
+}
+
+function computePathDistanceFt(path: readonly GridCoord[]): number {
+  if (path.length <= 1) return 0;
+  let diagCount = 0;
+  let totalFt = 0;
+  for (let i = 1; i < path.length; i += 1) {
+    const dx = Math.abs(path[i]!.x - path[i - 1]!.x);
+    const dy = Math.abs(path[i]!.y - path[i - 1]!.y);
+    const diag = Math.min(dx, dy);
+    const orth = Math.max(dx, dy) - diag;
+    totalFt += orth * 5;
+    for (let d = 0; d < diag; d += 1) {
+      diagCount += 1;
+      totalFt += diagCount % 2 === 0 ? 10 : 5;
+    }
+  }
+  return totalFt;
+}
+
+function isStraightLinePath(path: readonly GridCoord[]): boolean {
+  if (path.length < 3) return path.length === 2;
+  const dx0 = Math.sign(path[1]!.x - path[0]!.x);
+  const dy0 = Math.sign(path[1]!.y - path[0]!.y);
+  if (dx0 === 0 && dy0 === 0) return false;
+  for (let i = 2; i < path.length; i += 1) {
+    const dx = Math.sign(path[i]!.x - path[i - 1]!.x);
+    const dy = Math.sign(path[i]!.y - path[i - 1]!.y);
+    if (dx !== dx0 || dy !== dy0) return false;
+  }
+  return true;
+}
+
+function squaresOverlap(a: readonly GridCoord[], b: readonly GridCoord[]): boolean {
+  for (const sa of a) {
+    for (const sb of b) {
+      if (sa.x === sb.x && sa.y === sb.y) return true;
+    }
+  }
+  return false;
+}
+
+function segmentCrossesWall(a: Point2D, b: Point2D, walls: readonly WallSegment[]): boolean {
+  const ccw = (p1: Point2D, p2: Point2D, p3: Point2D): number =>
+    (p3.y - p1.y) * (p2.x - p1.x) - (p2.y - p1.y) * (p3.x - p1.x);
+  for (const w of walls) {
+    if (w.blocksLineOfEffect === false) continue;
+    const p3: Point2D = { x: w.x1, y: w.y1 };
+    const p4: Point2D = { x: w.x2, y: w.y2 };
+    const d1 = ccw(a, b, p3);
+    const d2 = ccw(a, b, p4);
+    const d3 = ccw(p3, p4, a);
+    const d4 = ccw(p3, p4, b);
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function buildDragPathHash(
+  moverId: string,
+  path: readonly GridCoord[],
+  withdrawActive: boolean,
+  acrobaticsState: AcrobaticsToggleState,
+): string {
+  const coords = path.map((p) => `${p.x},${p.y}`).join(";");
+  return `${moverId}|${coords}|w:${withdrawActive ? 1 : 0}|a:${acrobaticsState}`;
+}
+
+/**
+ * Compute the complete WotR-style drag movement plan, Acrobatics tumble DCs, and canvas render descriptors.
+ */
+export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovementPlan {
+  const privacyMode = input.privacyMode ?? "player";
+  const gridSizePx = input.gridSizePx ?? 100;
+  const walls = input.walls ?? [];
+  const baseSpeedFt = Math.max(5, Number(input.baseSpeedFt ?? 30));
+  const withdrawActive = Boolean(input.withdrawActive);
+  const acrobaticsState: AcrobaticsToggleState = input.acrobaticsState ?? "off";
+  const path = input.path;
+  const pathHash = buildDragPathHash(input.mover.id, path, withdrawActive, acrobaticsState);
+
+  if (path.length <= 1) {
+    return {
+      mode: "move",
+      modeLabel: "",
+      totalDistanceFt: 0,
+      provokingEnemyCount: 0,
+      chargeTargetId: null,
+      chargeEligible: false,
+      threatPerimeters: [],
+      pathHighlights: [],
+      provokingVectors: [],
+      acrobaticsChecks: [],
+      acrobaticsRollRequired: false,
+      pathHash,
+    };
+  }
+
+  const totalDistanceFt = computePathDistanceFt(path);
+  const visibleEnemies = input.enemies.filter((e) =>
+    e.id !== input.mover.id && isEnemyVisibleToPlanner(e, input.mover.levelId, privacyMode),
+  );
+
+  // Determine Charge eligibility: straight line, >= 10 ft, <= 2x speed, unobstructed, ends within mover melee reach of a visible foe
+  const moverConds = new Set((input.mover.conditions ?? []).map((c) => c.toLowerCase()));
+  const blockedFromCharge = Boolean(input.difficultTerrain)
+    || Array.from(moverConds).some((c) => CHARGE_BLOCKING_CONDITIONS.has(c));
+  let chargeTargetId: string | null = null;
+  if (
+    !withdrawActive
+    && acrobaticsState === "off"
+    && !blockedFromCharge
+    && totalDistanceFt >= 10
+    && totalDistanceFt <= baseSpeedFt * 2
+    && isStraightLinePath(path)
+  ) {
+    const startCenter: Point2D = { x: path[0]!.x + 0.5, y: path[0]!.y + 0.5 };
+    const endCoord = path[path.length - 1]!;
+    const endCenter: Point2D = { x: endCoord.x + 0.5, y: endCoord.y + 0.5 };
+    if (!segmentCrossesWall(startCenter, endCenter, walls)) {
+      const moverAtEnd: TacticalToken = { ...input.mover, x: endCoord.x, y: endCoord.y };
+      const moverReach = computeReachRing(moverAtEnd, { offTurnOnly: false, gridSizePx });
+      for (const foe of visibleEnemies) {
+        const foeSquares = getTokenOccupiedSquares(foe);
+        if (!foeSquares.some((sq) => moverReach.threatenedKeySet.has(`${sq.x},${sq.y}`))) {
+          continue;
+        }
+        // PF1e CRB p. 198: Charge must stop at the closest square along the line from which you can attack the target.
+        let passedCloserReachSquare = false;
+        for (let i = 1; i < path.length - 1; i += 1) {
+          const mid = path[i]!;
+          const midReach = computeReachRing({ ...input.mover, x: mid.x, y: mid.y }, { offTurnOnly: false, gridSizePx });
+          if (foeSquares.some((sq) => midReach.threatenedKeySet.has(`${sq.x},${sq.y}`))) {
+            passedCloserReachSquare = true;
+            break;
+          }
+        }
+        if (!passedCloserReachSquare) {
+          chargeTargetId = foe.id;
+          break;
+        }
+      }
+    }
+  }
+  const chargeEligible = chargeTargetId !== null;
+
+  // Classify movement mode
+  const isFiveFootStep =
+    !withdrawActive
+    && acrobaticsState === "off"
+    && !input.difficultTerrain
+    && path.length === 2
+    && totalDistanceFt === 5;
+
+  let mode: DragMovementMode;
+  if (withdrawActive) {
+    mode = "withdraw";
+  } else if (acrobaticsState === "half") {
+    mode = "acrobatics-half";
+  } else if (acrobaticsState === "full") {
+    mode = "acrobatics-full";
+  } else if (isFiveFootStep) {
+    mode = "five-foot-step";
+  } else if (chargeEligible) {
+    mode = "charge";
+  } else {
+    mode = "move";
+  }
+
+  // Run AoO preview (using Withdraw immunity when withdrawActive, 5-ft step immunity when isFiveFootStep)
+  const movementMode: MovementActionMode = mode === "five-foot-step"
+    ? "five-foot-step"
+    : mode === "withdraw"
+      ? "withdraw"
+      : "normal";
+
+  const aooPreview = previewMovementAoOs(input.mover, path, visibleEnemies, {
+    movementMode,
+    difficultTerrain: input.difficultTerrain,
+    acrobaticsFullSpeed: acrobaticsState === "full",
+    walls,
+    gridSizePx,
+  });
+
+  // Collect provoking enemies, threat perimeters, and vectors ONLY for enemies that actually threaten the path
+  const enemyById = new Map<string, DragEnemyCandidate>();
+  const enemyRingById = new Map<string, ReturnType<typeof computeReachRing>>();
+  for (const e of visibleEnemies) {
+    enemyById.set(e.id, e);
+    enemyRingById.set(e.id, computeReachRing(e, { offTurnOnly: true, gridSizePx }));
+  }
+
+  const relevantEnemyIds = new Set<string>();
+  for (const prov of aooPreview.provocations) {
+    for (const det of prov.enemies) relevantEnemyIds.add(det.enemyId);
+  }
+  // Also highlight visible enemies whose threatened area intersects any square on the path (WotR perimeter cue)
+  for (const foe of visibleEnemies) {
+    const ring = enemyRingById.get(foe.id);
+    if (!ring) continue;
+    for (const sq of path) {
+      if (ring.threatenedKeySet.has(`${sq.x},${sq.y}`)) {
+        relevantEnemyIds.add(foe.id);
+        break;
+      }
+    }
+  }
+
+  const threatPerimeters: DragThreatPerimeter[] = [];
+  for (const enemyId of relevantEnemyIds) {
+    const foe = enemyById.get(enemyId);
+    const reach = enemyRingById.get(enemyId);
+    if (!foe || !reach || reach.threatenedSquares.length === 0) continue;
+    threatPerimeters.push({
+      enemyId: foe.id,
+      enemyName: foe.name ?? "Enemy",
+      squares: reach.threatenedSquares,
+      color: COLOR_CRIMSON,
+      alpha: 0.55,
+    });
+  }
+
+  // Build Acrobatics CRB p. 87 per-enemy DC plan (+5 through enemy space, +2 per additional foe, +10 full speed)
+  const acrobaticsChecks: AcrobaticsEnemyCheckPlan[] = [];
+  const provokingVectors: DragProvokingVector[] = [];
+  const provokingStepSet = new Set<number>();
+  const seenAcroEnemy = new Set<string>();
+
+  for (const prov of aooPreview.provocations) {
+    provokingStepSet.add(prov.stepIndex);
+    const stepCoord = prov.fromSquare;
+    const stepCenter: Point2D = { x: stepCoord.x + 0.5, y: stepCoord.y + 0.5 };
+    for (const det of prov.enemies) {
+      const foe = enemyById.get(det.enemyId);
+      if (!foe) continue;
+      const foeCenter = getTokenCenter(foe);
+
+      // Detect if any square along the path overlaps this foe's footprint (CMD + 5 through-space rule)
+      const foeFootprint = getTokenOccupiedSquares(foe);
+      const throughEnemySpace = det.throughEnemySpace || path.some((sq) => {
+        const moverAtSq: TacticalToken = { ...input.mover, x: sq.x, y: sq.y };
+        return squaresOverlap(getTokenOccupiedSquares(moverAtSq), foeFootprint);
+      });
+
+      provokingVectors.push({
+        enemyId: foe.id,
+        enemyName: foe.name ?? "Enemy",
+        fromGrid: foeCenter,
+        toGrid: stepCenter,
+        fromPx: { x: foeCenter.x * gridSizePx, y: foeCenter.y * gridSizePx },
+        toPx: { x: stepCenter.x * gridSizePx, y: stepCenter.y * gridSizePx },
+        stepIndex: prov.stepIndex,
+        throughEnemySpace,
+        color: acrobaticsState !== "off" ? COLOR_STEEL : COLOR_CRIMSON,
+        alpha: acrobaticsState !== "off" ? 0.72 : 0.85,
+        dashed: true,
+      });
+
+      if (!seenAcroEnemy.has(foe.id)) {
+        const additionalOpponents = seenAcroEnemy.size;
+        seenAcroEnemy.add(foe.id);
+        const baseCmd = Number.isFinite(Number(foe.cmd)) ? Number(foe.cmd) : 15;
+        const authoritativeDc =
+          baseCmd
+          + (throughEnemySpace ? 5 : 0)
+          + additionalOpponents * 2
+          + (acrobaticsState === "full" ? 10 : 0);
+        acrobaticsChecks.push({
+          enemyId: foe.id,
+          enemyName: foe.name ?? "Enemy",
+          throughEnemySpace,
+          dc: privacyMode === "gm" ? authoritativeDc : null,
+          authoritativeDc,
+          stepIndex: prov.stepIndex,
+        });
+      }
+    }
+  }
+
+  // Build path square highlights
+  const pathHighlights: DragPathTileHighlight[] = [];
+  for (let i = 0; i < path.length; i += 1) {
+    const sq = path[i]!;
+    if (mode === "five-foot-step" && i === 1) {
+      pathHighlights.push({
+        square: sq,
+        stepIndex: i,
+        kind: "five-foot-step",
+        color: COLOR_GREEN,
+        alpha: 0.28,
+        dashed: false,
+      });
+    } else if (mode === "withdraw" && i === 0) {
+      pathHighlights.push({
+        square: sq,
+        stepIndex: i,
+        kind: "withdraw-safe",
+        color: COLOR_STEEL,
+        alpha: 0.28,
+        dashed: true,
+      });
+    } else if (provokingStepSet.has(i)) {
+      const isTumble = acrobaticsState !== "off";
+      pathHighlights.push({
+        square: sq,
+        stepIndex: i,
+        kind: isTumble ? "acrobatics-tumble" : "provoking",
+        color: isTumble ? COLOR_STEEL : COLOR_CRIMSON,
+        alpha: isTumble ? 0.3 : 0.34,
+        dashed: isTumble,
+      });
+    } else if (mode === "charge" && i > 0) {
+      pathHighlights.push({
+        square: sq,
+        stepIndex: i,
+        kind: "charge-lane",
+        color: COLOR_SLATE,
+        alpha: 0.22,
+        dashed: false,
+      });
+    }
+  }
+
+  // Build concise waypoint mode label (strict GM privacy: never reveal NPC CMD to players!)
+  let modeLabel = "";
+  const provokingCount = seenAcroEnemy.size;
+  if (mode === "five-foot-step") {
+    modeLabel = "5-ft Step";
+  } else if (mode === "withdraw") {
+    modeLabel = provokingCount > 0 ? `Withdraw [W] · ${provokingCount} AoO` : "Withdraw [W]";
+  } else if (mode === "acrobatics-half") {
+    const dcNote = privacyMode === "gm" && acrobaticsChecks.length > 0
+      ? ` (DC ${Math.max(...acrobaticsChecks.map((c) => c.authoritativeDc))})`
+      : "";
+    modeLabel = `Acrobatics [A] · Half${dcNote}`;
+  } else if (mode === "acrobatics-full") {
+    const dcNote = privacyMode === "gm" && acrobaticsChecks.length > 0
+      ? ` (DC ${Math.max(...acrobaticsChecks.map((c) => c.authoritativeDc))})`
+      : " (+10 DC)";
+    modeLabel = `Acrobatics [A] · Full${dcNote}`;
+  } else if (mode === "charge") {
+    modeLabel = "Charge (+2)";
+  } else if (provokingCount > 0) {
+    modeLabel = `${provokingCount} AoO · [W] Withdraw / [A] Tumble`;
+  }
+
+  // Silence unused import lint while keeping bounds helper ready for multi-tile perimeters
+  void getTokenFootprint;
+
+  return {
+    mode,
+    modeLabel,
+    totalDistanceFt,
+    provokingEnemyCount: provokingCount,
+    chargeTargetId,
+    chargeEligible,
+    threatPerimeters,
+    pathHighlights,
+    provokingVectors,
+    acrobaticsChecks,
+    acrobaticsRollRequired: acrobaticsState !== "off" && acrobaticsChecks.length > 0,
+    pathHash,
+  };
+}

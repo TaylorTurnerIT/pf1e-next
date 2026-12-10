@@ -17,11 +17,30 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
       context.cost.delta = String(dist);
     }
 
-    /*
-    if (waypoint.stage === "planned") {
-      // TODO: Add extra info during planning phase.
+    // Notify PF1e-Next TacticalOverlayController of live drag waypoints & surface active mode label
+    const controller = globalThis.pf1?.uxNext?.tacticalOverlayController;
+    if (controller && typeof controller.onDragWaypoints === "function" && this.token) {
+      const gridSize = Number(this.token.scene?.grid?.size ?? 100) || 100;
+      const chain = [];
+      let wp = waypoint;
+      while (wp) {
+        if (typeof wp.x === "number" && typeof wp.y === "number") {
+          chain.push({ x: Math.round(wp.x / gridSize), y: Math.round(wp.y / gridSize) });
+        }
+        wp = wp.previous;
+      }
+      chain.reverse();
+      if (chain.length > 1) {
+        const plan = controller.onDragWaypoints(this.token, chain);
+        if (plan?.modeLabel) {
+          context.pf1NextModeLabel = plan.modeLabel;
+          if (context.cost && typeof context.cost === "object") {
+            const base = context.cost.total ?? context.cost.delta ?? "";
+            context.cost.total = base ? `${base} · ${plan.modeLabel}` : plan.modeLabel;
+          }
+        }
+      }
     }
-    */
 
     return context;
   }

@@ -488,6 +488,66 @@
   gap: 0.4rem;
 }
 
+/* Context-Aware Token HUD Quick Strip (Phase B2 — Slate-Grey / Steel-Blue) */
+.pf1-next-hud-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--pf1n-radius-md, 6px);
+  background: var(--pf1n-bg-elevated, rgba(22, 32, 42, 0.92));
+  border: 1px solid var(--pf1n-border-strong, #4c6276);
+  box-shadow: 0 4px 12px rgba(10, 18, 26, 0.32);
+}
+
+.pf1-next-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 28px;
+  width: auto;
+  padding: 0 0.5rem;
+  border-radius: var(--pf1n-radius-sm, 4px);
+  border: 1px solid var(--pf1n-accent-border, rgba(110, 184, 204, 0.45));
+  background: var(--pf1n-accent-surface, rgba(44, 96, 109, 0.18));
+  color: var(--pf1n-ink, #eaf2f7);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pf1-next-hud-chip:hover,
+.pf1-next-hud-chip:focus-visible {
+  background: var(--pf1n-primary, #2c606d);
+  color: var(--pf1n-primary-ink, #ffffff);
+  outline: none;
+}
+
+.pf1-next-hud-chip.is-out-of-reach {
+  opacity: 0.56;
+  border-color: var(--pf1n-border-subtle, #4b5d6e);
+}
+
+.pf1-next-hud-chip__uses {
+  font-size: 0.68rem;
+  opacity: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf1-next-hud-overflow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: 0.2rem;
+}
+
+.pf1-next-hud-overflow[hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-stance-dock .pf1-next-stance-pill,
   .pf1-next-stance-dock .pf1-next-situational-trigger {

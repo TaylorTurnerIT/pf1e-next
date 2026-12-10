@@ -290,7 +290,7 @@ export interface OverlayBadgeDescriptor {
   readonly positionGrid: Point2D;
   readonly positionPx: Point2D;
   readonly text: string;
-  readonly tone: "gold" | "amber" | "crimson" | "slate";
+  readonly tone: "steel" | "slate" | "crimson" | "green";
 }
 
 export interface TacticalOverlayRenderPlan {
@@ -893,6 +893,12 @@ export interface EvaluateFlankingOptions {
   readonly attackKind?: TacticalAttackKind;
   readonly walls?: readonly WallSegment[];
   readonly gridSizePx?: number;
+  /**
+   * Privacy view mode. Defaults to `"gm"` for authoritative evaluation.
+   * In `"player"` mode, target `cannotBeFlanked` / `allAroundVision` flags are ignored
+   * during canvas hover preview so hidden NPC defensive traits are never leaked.
+   */
+  readonly privacyMode?: "player" | "gm";
 }
 
 export interface FlankingEvaluationResult {
@@ -1127,7 +1133,7 @@ export function evaluateFlanking(
   if (isTokenIncapacitated(attacker)) {
     return fail("attacker-incapacitated");
   }
-  if (target.cannotBeFlanked || target.allAroundVision) {
+  if (options.privacyMode !== "player" && (target.cannotBeFlanked || target.allAroundVision)) {
     return fail("target-cannot-be-flanked", { attackerEligible: true, targetCannotBeFlanked: true });
   }
 
@@ -1314,8 +1320,8 @@ export function evaluateFlanking(
     toGrid,
     fromPx: gridPointToPixels(fromGrid, gridSizePx),
     toPx: gridPointToPixels(toGrid, gridSizePx),
-    color: outflankActive ? 0xf59e0b : 0xeab308,
-    alpha: 0.65,
+    color: outflankActive ? 0x6eb8cc : 0x4b93a8,
+    alpha: 0.72,
     widthPx: 2,
     dashed: packFlankingActive,
   };
@@ -1329,7 +1335,7 @@ export function evaluateFlanking(
     positionGrid: badgePosGrid,
     positionPx: gridPointToPixels(badgePosGrid, gridSizePx),
     text: outflankActive ? `+${flankingBonus} Outflank` : `+${flankingBonus} Flank`,
-    tone: "gold",
+    tone: "steel",
   };
 
   return {
@@ -1348,6 +1354,106 @@ export function evaluateFlanking(
     renderSegment,
     badge,
     citation,
+  };
+}
+
+export interface OneStepFlankCandidate {
+  readonly square: GridCoord;
+  readonly bonus: 2 | 4;
+  readonly outflankActive: boolean;
+  readonly allyId: string;
+}
+
+export interface FindOneStepFlankOptions extends EvaluateFlankingOptions {
+  /** Optional full list of tokens whose occupied squares cannot be stepped into. Defaults to `[target, ...allies]`. */
+  readonly blockingTokens?: readonly TacticalToken[];
+}
+
+/**
+ * Find at most ONE reachable 5-foot step square from which `attacker` would achieve strict PF1e flanking
+ * against `target` with one of `allies`. Returns `null` if already flanking or if no single 5-ft step works.
+ */
+export function findBestOneStepFlankSquare(
+  attacker: TacticalToken,
+  target: TacticalToken,
+  allies: readonly TacticalToken[],
+  options: FindOneStepFlankOptions = {},
+): OneStepFlankCandidate | null {
+  if (isTokenIncapacitated(attacker)) return null;
+  const current = evaluateFlanking(attacker, target, allies, options);
+  if (current.isFlanking) return null;
+
+  const walls = options.walls ?? [];
+  const blockers = options.blockingTokens ?? [target, ...allies];
+  const occupiedKeys = new Set<string>();
+  for (const tok of blockers) {
+    if (tok.id === attacker.id) continue;
+    for (const sq of getTokenOccupiedSquares(tok)) {
+      occupiedKeys.add(coordKey(sq.x, sq.y));
+    }
+  }
+
+  const startCenter = getTokenCenter(attacker);
+  const candidates: Array<OneStepFlankCandidate & { readonly isDiagonal: boolean }> = [];
+
+  for (let dx = -1; dx <= 1; dx += 1) {
+    for (let dy = -1; dy <= 1; dy += 1) {
+      if (dx === 0 && dy === 0) continue;
+      const candX = attacker.x + dx;
+      const candY = attacker.y + dy;
+      const shifted: TacticalToken = { ...attacker, x: candX, y: candY };
+      const shiftedSquares = getTokenOccupiedSquares(shifted);
+      if (shiftedSquares.some((sq) => occupiedKeys.has(coordKey(sq.x, sq.y)))) {
+        continue;
+      }
+
+      // Check step does not pass through a solid wall segment
+      const endCenter = getTokenCenter(shifted);
+      let wallBlocked = false;
+      for (const w of walls) {
+        if (w.blocksLineOfEffect === false) continue;
+        const p3: Point2D = { x: w.x1, y: w.y1 };
+        const p4: Point2D = { x: w.x2, y: w.y2 };
+        const ccw = (a: Point2D, b: Point2D, c: Point2D): number =>
+          (c.y - a.y) * (b.x - a.x) - (b.y - a.y) * (c.x - a.x);
+        const d1 = ccw(startCenter, endCenter, p3);
+        const d2 = ccw(startCenter, endCenter, p4);
+        const d3 = ccw(p3, p4, startCenter);
+        const d4 = ccw(p3, p4, endCenter);
+        if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) {
+          wallBlocked = true;
+          break;
+        }
+      }
+      if (wallBlocked) continue;
+
+      const evalRes = evaluateFlanking(shifted, target, allies, options);
+      if (evalRes.isFlanking && evalRes.winningMatch) {
+        candidates.push({
+          square: { x: candX, y: candY },
+          bonus: evalRes.winningMatch.bonus,
+          outflankActive: evalRes.outflankActive,
+          allyId: evalRes.winningMatch.allyId,
+          isDiagonal: dx !== 0 && dy !== 0,
+        });
+      }
+    }
+  }
+
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => {
+    if (b.bonus !== a.bonus) return b.bonus - a.bonus;
+    if (a.isDiagonal !== b.isDiagonal) return a.isDiagonal ? 1 : -1;
+    if (a.square.x !== b.square.x) return a.square.x - b.square.x;
+    return a.square.y - b.square.y;
+  });
+
+  const best = candidates[0]!;
+  return {
+    square: best.square,
+    bonus: best.bonus,
+    outflankActive: best.outflankActive,
+    allyId: best.allyId,
   };
 }
 
@@ -1878,8 +1984,8 @@ export function evaluateCover(
           toGrid: ray.targetCorner,
           fromPx: gridPointToPixels(ray.attackerCorner, gridSizePx),
           toPx: gridPointToPixels(ray.targetCorner, gridSizePx),
-          color: 0xd9383a,
-          alpha: 0.65,
+          color: 0xb54343,
+          alpha: 0.7,
           widthPx: 1.5,
           dashed: true,
         };
@@ -1891,8 +1997,8 @@ export function evaluateCover(
           toGrid: ray.targetCorner,
           fromPx: gridPointToPixels(ray.attackerCorner, gridSizePx),
           toPx: gridPointToPixels(ray.targetCorner, gridSizePx),
-          color: 0xf59e0b,
-          alpha: 0.55,
+          color: 0x6c8aa5,
+          alpha: 0.6,
           widthPx: 1.5,
           dashed: true,
         };
@@ -1903,8 +2009,8 @@ export function evaluateCover(
         toGrid: ray.targetCorner,
         fromPx: gridPointToPixels(ray.attackerCorner, gridSizePx),
         toPx: gridPointToPixels(ray.targetCorner, gridSizePx),
-        color: 0x22c55e,
-        alpha: 0.4,
+        color: 0x53c987,
+        alpha: 0.42,
         widthPx: 1,
         dashed: false,
       };
@@ -1929,7 +2035,7 @@ export function evaluateCover(
       positionGrid: badgePosGrid,
       positionPx: gridPointToPixels(badgePosGrid, gridSizePx),
       text: "+4 Cover",
-      tone: "amber",
+      tone: "crimson",
     };
   } else if (effectiveCoverLevel === "soft") {
     badge = {
@@ -1937,7 +2043,7 @@ export function evaluateCover(
       positionGrid: badgePosGrid,
       positionPx: gridPointToPixels(badgePosGrid, gridSizePx),
       text: `+${softCoverAcBonus} Soft Cover`,
-      tone: "amber",
+      tone: "slate",
     };
   }
 

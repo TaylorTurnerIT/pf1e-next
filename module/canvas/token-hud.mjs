@@ -1,3 +1,5 @@
+import { buildTokenHudQuickStrip } from "../ux-next/canvas/token-hud-context.ts";
+
 /**
  * Extension of core Token HUD
  *
@@ -17,6 +19,11 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     actions: {
       useItem: { handler: this._onUseItem, buttons: [0, 2] },
       openHpAdjust: { handler: this._onOpenHpAdjust, buttons: [0] },
+      hudStandUp: { handler: this._onHudStandUp, buttons: [0] },
+      hudQuickStrike: { handler: this._onHudQuickStrike, buttons: [0, 2] },
+      hudTarget: { handler: this._onHudTarget, buttons: [0] },
+      hudHeal: { handler: this._onHudHeal, buttons: [0] },
+      hudOverflow: { handler: this._onHudOverflow, buttons: [0] },
     },
   };
 
@@ -104,7 +111,7 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
   }
 
   /**
-   * Add quick action buttons to token HUD.
+   * Add context-aware quick action chips to token HUD (Phase B2).
    *
    * @param {TokenHUDPF} app - HUD app
    * @param {HTMLElement} html - HUD element
@@ -112,13 +119,88 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
   async addQuickActions(app, html) {
     const token = app.object;
     const actor = app.actor;
+    const isGM = Boolean(globalThis.game?.user?.isGM);
+    const controlledTokens = globalThis.canvas?.tokens?.controlled ?? [];
+    const controlledToken = controlledTokens[0] ?? null;
+    const controlledActor = controlledToken?.actor ?? null;
+    const userTargets = Array.from(globalThis.game?.user?.targets ?? []);
+    const primaryTarget = userTargets[0] ?? null;
 
-    const quickActions = actor?.getQuickActions?.();
+    const toStrikeSummary = (item) => {
+      const action = item?.defaultAction;
+      const isMelee = action ? action.isMelee !== false : item?.type !== "spell";
+      const isHealing = Boolean(
+        action?.isHealing
+        || /cure|heal|channel positive|lay on hands/i.test(String(item?.name ?? "")),
+      );
+      return {
+        id: String(item.id),
+        name: String(item.name ?? "Action"),
+        img: item.img,
+        itemType: String(item.type ?? "attack"),
+        isMelee,
+        minReachFt: Number(action?.minRange ?? 0) || 0,
+        maxReachFt: Number(action?.maxRange ?? (isMelee ? 5 : 30)) || (isMelee ? 5 : 30),
+        rangeIncrementFt: Number(action?.range?.value ?? 30) || 30,
+        uses: item.charges ?? item.system?.uses?.value ?? null,
+        maxUses: item.maxCharges ?? item.system?.uses?.max ?? null,
+        isCharged: Boolean(item.isCharged),
+        isHealing,
+      };
+    };
 
-    if (!quickActions?.length) return;
+    const computeTokenDistFt = (a, b) => {
+      if (!a || !b) return null;
+      const gridSize = Number(globalThis.canvas?.scene?.grid?.size ?? 100) || 100;
+      const gridDist = Number(globalThis.canvas?.scene?.grid?.distance ?? 5) || 5;
+      const dx = Math.abs(Math.round((Number(a.x ?? 0) - Number(b.x ?? 0)) / gridSize));
+      const dy = Math.abs(Math.round((Number(a.y ?? 0) - Number(b.y ?? 0)) / gridSize));
+      const diag = Math.min(dx, dy);
+      const orth = Math.max(dx, dy) - diag;
+      return (orth + diag + Math.floor(diag / 2)) * gridDist;
+    };
+
+    const rawDisp = Number(token?.document?.disposition ?? 0);
+    const isOwner = Boolean(actor?.isOwner || isGM);
+    const hudStrikes = (actor?.getQuickActions?.() ?? [])
+      .map((qa) => actor?.items?.get?.(qa.id))
+      .filter(Boolean)
+      .map(toStrikeSummary);
+    const controlledStrikes = (controlledActor?.getQuickActions?.() ?? [])
+      .map((qa) => controlledActor?.items?.get?.(qa.id))
+      .filter(Boolean)
+      .map(toStrikeSummary);
+
+    const nextStrip = token
+      ? buildTokenHudQuickStrip({
+          hudToken: {
+            id: String(token.id ?? ""),
+            name: String(token.name ?? actor?.name ?? "Token"),
+            isOwner,
+            isHostile: rawDisp <= -1,
+            isFriendly: rawDisp >= 1,
+            isProne: Boolean(actor?.statuses?.has?.("prone")),
+            distanceToControlledFt: controlledToken && controlledToken.id !== token.id
+              ? computeTokenDistFt(controlledToken, token)
+              : null,
+          },
+          hudStrikes,
+          controlledActorId: controlledActor?.id ? String(controlledActor.id) : null,
+          controlledStrikes,
+          currentTargetDistanceFt: primaryTarget && primaryTarget.id !== token.id
+            ? computeTokenDistFt(token, primaryTarget)
+            : null,
+          isAlreadyTargeted: userTargets.some((t) => t.id === token.id),
+          maxVisible: 5,
+        })
+      : null;
+
+    const quickActions = actor?.getQuickActions?.() ?? [];
+    if (!nextStrip?.visibleChips?.length && !quickActions.length) return;
 
     const templateData = {
       actions: quickActions,
+      nextStrip: nextStrip?.visibleChips?.length ? nextStrip : null,
     };
 
     const template = document.createElement("template");
@@ -133,7 +215,67 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     pf1.utils.internal.callOldHook("pf1RenderQuickActions", "pf1.hud.actions.render", false, app, token, fragment);
     Hooks.callAll("pf1.hud.actions.render", app, actor, token, fragment);
 
-    html.querySelector(".col.middle").after(fragment);
+    html.querySelector(".col.middle")?.after(fragment);
+  }
+
+  /** @this {TokenHUDPF} */
+  static async _onHudStandUp() {
+    const actor = this.actor;
+    if (!actor || (!actor.isOwner && !globalThis.game?.user?.isGM)) return;
+    if (typeof actor.setCondition === "function") {
+      await actor.setCondition("prone", false);
+    }
+  }
+
+  /** @this {TokenHUDPF} */
+  static async _onHudQuickStrike(event, target) {
+    const sourceActorId = target?.dataset?.sourceActorId;
+    const itemId = target?.dataset?.itemId;
+    const targetTokenId = target?.dataset?.targetTokenId;
+    const actor = sourceActorId
+      ? globalThis.game?.actors?.get?.(sourceActorId) ?? this.actor
+      : this.actor;
+    if (!actor || !itemId) return;
+    const item = actor.items?.get?.(itemId);
+    if (!item) return;
+
+    if (event.button === 2) {
+      return item.sheet?.render?.(true, { focus: true });
+    }
+    if (sourceActorId && targetTokenId) {
+      const targetTok = globalThis.canvas?.tokens?.get?.(targetTokenId);
+      targetTok?.setTarget?.(true, { releaseOthers: true });
+    }
+    return item.use?.({ event, token: this.document });
+  }
+
+  /** @this {TokenHUDPF} */
+  static _onHudTarget() {
+    const token = this.object;
+    if (!token || typeof token.setTarget !== "function") return;
+    const alreadyTargeted = Array.from(globalThis.game?.user?.targets ?? []).some((t) => t.id === token.id);
+    token.setTarget(!alreadyTargeted, { releaseOthers: !alreadyTargeted });
+  }
+
+  /** @this {TokenHUDPF} */
+  static async _onHudHeal(event, target) {
+    const sourceActorId = target?.dataset?.sourceActorId;
+    const itemId = target?.dataset?.itemId;
+    const actor = sourceActorId ? globalThis.game?.actors?.get?.(sourceActorId) : this.actor;
+    const item = actor?.items?.get?.(itemId);
+    if (!item) return;
+    // Confirm-first: open standard item use flow, never silently spend charges/consumables
+    return item.use?.({ event, token: this.document });
+  }
+
+  /** @this {TokenHUDPF} */
+  static _onHudOverflow(_event, target) {
+    const strip = target?.closest?.(".pf1-next-hud-strip");
+    const overflow = strip?.querySelector?.(".pf1-next-hud-overflow");
+    if (!overflow) return;
+    const nextHidden = !overflow.hidden;
+    overflow.hidden = nextHidden;
+    target?.setAttribute?.("aria-expanded", String(!nextHidden));
   }
 
   /**
@@ -155,11 +297,11 @@ export class TokenHUDPF extends CONFIG.Token.hudClass {
     this.#controller?.abort();
     this.#controller = new AbortController();
 
-    for (const el of html.querySelectorAll(".token-quick-action")) {
-      // Reach highlight on mouse hover
-
+    for (const el of html.querySelectorAll(".token-quick-action, .pf1-next-hud-chip[data-item-id]")) {
+      // Reach highlight on mouse hover (owned items only)
+      if (el.dataset.sourceActorId && el.dataset.sourceActorId !== actor.id) continue;
       const item = actor.items.get(el.dataset.itemId);
-      const action = item.defaultAction;
+      const action = item?.defaultAction;
 
       if (action) {
         el.addEventListener("pointerenter", () => pf1.canvas.attackReach.render(token, action), {
