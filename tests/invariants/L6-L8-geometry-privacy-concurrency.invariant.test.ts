@@ -2017,6 +2017,237 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
       clearGmSnapshotCache();
     });
 
+    it("Wave 5 follow-up: confirmed hidden Apply Again creates a durable pending receipt and blocks retry until GM reconciles", async () => {
+      clearGmWriterStateForTests();
+      clearLockStateForTests();
+      clearGmSnapshotCache();
+
+      let privateSetting: Record<string, unknown> = {};
+      let clickHandler: ((ev: Event) => void) | null = null;
+      let renderHandler: ((msg: unknown, html: unknown) => void) | null = null;
+      let condCalls = 0;
+      const hiddenActor: any = {
+        id: "act-spy-reapply",
+        uuid: "Actor.act-spy-reapply",
+        name: "Hidden Spy",
+        isOwner: true,
+        setCondition: vi.fn(async () => {
+          condCalls += 1;
+          if (condCalls === 1) return true; // initial apply commits cleanly
+          if (condCalls === 2) throw new Error("uncertain network drop on reapply");
+          return true; // post-reconcile retry succeeds
+        }),
+      };
+      const hiddenToken: any = {
+        id: "tok-spy-reapply",
+        document: { id: "tok-spy-reapply", uuid: "Token.tok-spy-reapply", hidden: true },
+        actor: hiddenActor,
+      };
+      const confirmFn = vi.fn(async () => true);
+      const notifyWarn = vi.fn();
+      const notifyInfo = vi.fn();
+      let nonceCounter = 0;
+
+      const gmRuntime: any = {
+        systemId: "pf1-next",
+        Hooks: {
+          on: (hook: string, fn: (...args: unknown[]) => void) => {
+            if (hook === "renderChatMessageHTML") renderHandler = fn as (msg: unknown, html: unknown) => void;
+          },
+        },
+        foundry: {
+          utils: {
+            randomID: () => `nonce${++nonceCounter}`,
+          },
+          applications: {
+            api: {
+              DialogV2: { confirm: confirmFn },
+            },
+          },
+        },
+        game: {
+          world: { id: "w-reapply" },
+          user: { id: "u-gm", isGM: true, isActiveGM: true },
+          users: { activeGM: { id: "u-gm" } },
+          settings: {
+            settings: new Map([
+              ["pf1.gmAttackSnapshots", {}],
+              ["pf1.allowAutoHiddenTargetMutation", {}],
+            ]),
+            get: (_ns: string, key: string) => {
+              if (key === "gmAttackSnapshots") return privateSetting;
+              if (key === "allowAutoHiddenTargetMutation") return true;
+              return false;
+            },
+            set: async (_ns: string, key: string, val: unknown) => {
+              if (key === "gmAttackSnapshots") privateSetting = val as Record<string, unknown>;
+            },
+          },
+        },
+        canvas: {
+          tokens: {
+            placeables: [hiddenToken],
+            controlled: [],
+            get: (id: string) => (id === "tok-spy-reapply" ? hiddenToken : null),
+          },
+        },
+        ui: { notifications: { info: notifyInfo, warn: notifyWarn, error: vi.fn() } },
+      };
+
+      const { registerPF1NextRuntime, renderPendingHiddenReconciliationStrip, getLocalGmSessionId } = await import(
+        "../../module/ux-next/foundry-bindings"
+      );
+      registerPF1NextRuntime(gmRuntime);
+      expect(renderHandler).toBeTypeOf("function");
+
+      const msgId = "msg-hidden-reapply-1";
+      await cacheGmSpellSnapshot(
+        msgId,
+        {
+          spellName: "Fear",
+          outcomes: [
+            {
+              targetId: "tok-spy-reapply",
+              targetUuid: "Token.tok-spy-reapply",
+              hidden: true,
+              disposition: "hostile",
+            },
+          ],
+        } as any,
+        gmRuntime,
+      );
+
+      const applyBtn: any = {
+        dataset: {
+          action: "applyConditionNext",
+          conditionId: "shaken",
+          targetId: "tok-spy-reapply",
+          targetUuid: "Token.tok-spy-reapply",
+        },
+        disabled: false,
+        textContent: "Apply Shaken",
+        classList: { add: vi.fn() },
+        querySelector: () => null,
+      };
+      const appendedStrips: any[] = [];
+      let activeStrip: any = null;
+      const rootHtml: any = {
+        dataset: {},
+        addEventListener: (_ev: string, cb: (ev: Event) => void) => {
+          clickHandler = cb;
+        },
+        querySelectorAll: () => [applyBtn],
+        querySelector: (sel: string) => {
+          if (sel === ".pf1-next-pending-reconcile") return activeStrip;
+          return null;
+        },
+        appendChild: (el: any) => {
+          activeStrip = el;
+          activeStrip.remove = () => {
+            activeStrip = null;
+          };
+          appendedStrips.push(el);
+        },
+      };
+      const origDoc = (globalThis as { document?: unknown }).document;
+      (globalThis as { document?: unknown }).document = {
+        createElement: () => ({ className: "", innerHTML: "", setAttribute: vi.fn() }),
+      };
+
+      try {
+        const msgObj: any = {
+          id: msgId,
+          timestamp: 1_700_000_000_000,
+          flags: {
+            "pf1-next": {
+              type: "spell-cast",
+              gmPrivacyMode: true,
+              authoringGmSessionId: getLocalGmSessionId(gmRuntime),
+            },
+          },
+        };
+        renderHandler!(msgObj, rootHtml);
+        await new Promise((r) => setTimeout(r, 15));
+        expect(clickHandler).toBeTypeOf("function");
+        // Zero idle clutter when no pending receipts exist
+        expect(renderPendingHiddenReconciliationStrip(rootHtml, msgObj, gmRuntime)).toBe(0);
+        expect(activeStrip).toBeNull();
+
+        // 1. Initial Apply commits cleanly
+        clickHandler!({
+          preventDefault: vi.fn(),
+          target: { closest: () => applyBtn },
+        } as unknown as Event);
+        await new Promise((r) => setTimeout(r, 25));
+        expect(condCalls).toBe(1);
+        expect(applyBtn.dataset.pf1Applied).toBe("true");
+        const receiptsAfter1 = readHiddenOpReceipts(msgId, gmRuntime);
+        expect(Object.values(receiptsAfter1).every((r) => r.state === "committed")).toBe(true);
+
+        // 2. Confirmed Apply Again encounters an uncertain failure -> MUST create a durable `"pending"` reapply receipt!
+        clickHandler!({
+          preventDefault: vi.fn(),
+          target: { closest: () => applyBtn },
+        } as unknown as Event);
+        await new Promise((r) => setTimeout(r, 25));
+        expect(confirmFn).toHaveBeenCalledTimes(1);
+        expect(condCalls).toBe(2);
+        const receiptsAfter2 = readHiddenOpReceipts(msgId, gmRuntime);
+        const pendingEntry = Object.entries(receiptsAfter2).find(([, r]) => r.state === "pending");
+        expect(pendingEntry).toBeDefined();
+        expect(pendingEntry![0]).toContain("|reapply:nonce1");
+        // GM reconciliation strip must now be visible with both actions!
+        expect(activeStrip).not.toBeNull();
+        expect(String(activeStrip.innerHTML)).toContain("pf1-next-reconcile-hidden");
+        expect(String(activeStrip.innerHTML)).toContain("Confirm Committed");
+        expect(String(activeStrip.innerHTML)).toContain("Authorize Retry");
+
+        // 3. A third click MUST be blocked before reaching the condition writer (and without even asking Apply Again)!
+        clickHandler!({
+          preventDefault: vi.fn(),
+          target: { closest: () => applyBtn },
+        } as unknown as Event);
+        await new Promise((r) => setTimeout(r, 25));
+        expect(condCalls).toBe(2);
+        expect(confirmFn).toHaveBeenCalledTimes(1);
+        expect(notifyWarn).toHaveBeenCalledWith(expect.stringMatching(/pending reconciliation/i));
+
+        // 4. GM clicks Authorize Retry on the card strip -> clears `"pending"`, removes strip, and allows next Apply Again!
+        const retryBtn: any = {
+          dataset: {
+            action: "pf1-next-reconcile-hidden",
+            decision: "authorize-retry",
+            opId: pendingEntry![0],
+          },
+          disabled: false,
+        };
+        clickHandler!({
+          preventDefault: vi.fn(),
+          target: { closest: () => retryBtn },
+        } as unknown as Event);
+        await new Promise((r) => setTimeout(r, 25));
+        expect(activeStrip).toBeNull();
+        expect(Object.values(readHiddenOpReceipts(msgId, gmRuntime)).some((r) => r.state === "pending")).toBe(false);
+
+        // 5. Subsequent confirmed Apply Again now succeeds cleanly and commits its fresh receipt!
+        clickHandler!({
+          preventDefault: vi.fn(),
+          target: { closest: () => applyBtn },
+        } as unknown as Event);
+        await new Promise((r) => setTimeout(r, 25));
+        expect(condCalls).toBe(3);
+        expect(confirmFn).toHaveBeenCalledTimes(2);
+        const finalReceipts = readHiddenOpReceipts(msgId, gmRuntime);
+        expect(Object.values(finalReceipts).some((r) => r.state === "pending")).toBe(false);
+        expect(Object.keys(finalReceipts).some((k) => k.includes("|reapply:nonce2"))).toBe(true);
+      } finally {
+        (globalThis as { document?: unknown }).document = origDoc;
+        clearGmWriterStateForTests();
+        clearLockStateForTests();
+        clearGmSnapshotCache();
+      }
+    });
+
     it("Wave 5 gate: zero expectDefectWitness calls remain across all invariant suites", () => {
       const dir = path.resolve(process.cwd(), "tests/invariants");
       const files = fs.readdirSync(dir).filter((f) => f.endsWith(".test.ts"));

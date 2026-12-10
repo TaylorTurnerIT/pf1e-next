@@ -92,6 +92,7 @@ import {
   reconcileHiddenOpReceipt,
   recordHiddenOpReceipt,
   recordPrivateAppliedButtons,
+  renderPendingHiddenReconciliationStrip,
   restoreAppliedChatButtons,
   type AppliedOpsLedger,
   type ChatActionOutcome,
@@ -173,6 +174,7 @@ export {
   reconcileHiddenOpReceipt,
   recordHiddenOpReceipt,
   releaseGmWriterLease,
+  renderPendingHiddenReconciliationStrip,
   requestPrePublicationSpellCapture,
   setLocalGmSessionIdForTests,
   withActorLock,
@@ -532,12 +534,14 @@ export function registerPF1NextRuntime(
 
       if (typeof root.addEventListener !== "function") return;
 
-      // Hydrate strike & spell cards dynamically for GM clients, prune unauthorized buttons, & restore durable Applied ✓ state
+      // Hydrate strike & spell cards dynamically for GM clients, prune unauthorized buttons, restore durable Applied ✓ state, & show pending hidden-write reconciliation strip if stranded
       void hydrateNextCardForViewer(message, root, runtime).then(() => {
         restoreAppliedChatButtons(root, message, runtime);
+        renderPendingHiddenReconciliationStrip(root, message, runtime);
       });
       pruneUnauthorizedChatButtons(root, message, runtime);
       restoreAppliedChatButtons(root, message, runtime);
+      renderPendingHiddenReconciliationStrip(root, message, runtime);
 
       if (root.dataset?.pf1NextBound === "true") return;
       if (root.dataset) root.dataset.pf1NextBound = "true";
@@ -569,6 +573,51 @@ export function registerPF1NextRuntime(
         } | null;
         const btn = target?.closest?.("[data-action]");
         if (!btn?.dataset || btn.dataset.pf1Busy === "true" || btn.disabled) return;
+
+        // GM-only reconciliation buttons for stranded `"pending"` hidden-target receipts (Wave 5 follow-up)
+        if (btn.dataset.action === "pf1-next-reconcile-hidden") {
+          event.preventDefault();
+          if (!runtime.game?.user?.isGM) {
+            runtime.ui?.notifications?.warn?.("Only the active GM can reconcile pending hidden-target writes.");
+            return;
+          }
+          const msgObj = message as { id?: string } | null;
+          const clickedMsgId = typeof msgObj?.id === "string" && msgObj.id.length > 0 ? msgObj.id : null;
+          const opId = typeof btn.dataset.opId === "string" ? btn.dataset.opId : "";
+          const decision = btn.dataset.decision === "confirm-committed" ? "confirm-committed" : "authorize-retry";
+          if (!clickedMsgId || !opId) return;
+
+          const runReconcile = async (): Promise<void> => {
+            const exec = await withExclusiveGmWriter(runtime, () =>
+              withCardLock(clickedMsgId, async () => {
+                const recOutcome = await reconcileHiddenOpReceipt(clickedMsgId, opId, decision, runtime);
+                if (recOutcome.reconciled) {
+                  runtime.ui?.notifications?.info?.(
+                    decision === "confirm-committed"
+                      ? "Confirmed hidden-target write as committed."
+                      : "Cleared pending receipt — retry is now authorized.",
+                  );
+                } else {
+                  runtime.ui?.notifications?.warn?.("Pending receipt was already resolved.");
+                }
+                renderPendingHiddenReconciliationStrip(root, message, runtime);
+                restoreAppliedChatButtons(root, message, runtime);
+              }),
+            );
+            if (!exec.executed) {
+              runtime.ui?.notifications?.warn?.(exec.reason);
+            }
+          };
+
+          btn.dataset.pf1Busy = "true";
+          btn.disabled = true;
+          void runReconcile().finally(() => {
+            if (btn.dataset) delete btn.dataset.pf1Busy;
+            btn.disabled = false;
+          });
+          return;
+        }
+
         const basePayload = extractChatActionPayload(btn.dataset);
         if (!basePayload) return;
 
@@ -837,6 +886,28 @@ export function registerPF1NextRuntime(
             }
             const existingPublicApplied = (msgFlags?.appliedButtons ?? {}) as Record<string, boolean>;
             const existingPrivateApplied = runtime.game?.user?.isGM ? readPrivateAppliedButtons(clickedMsgId, runtime) : {};
+            // Block blind reapplication if ANY hidden-target receipt for this card + semantic action + target is still `"pending"` reconciliation!
+            if (targetOutcomeIsHiddenOrSecret && clickedMsgId && runtime.game?.user?.isGM) {
+              const hiddenReceipts = readHiddenOpReceipts(clickedMsgId, runtime);
+              const semanticKind = basePayload.action === "applyConditionNext" ? "apply-condition" : "apply-damage";
+              const targetHint = basePayload.targetUuid || basePayload.targetId || "";
+              const hasPending = Object.entries(hiddenReceipts).some(([opKey, rec]) => {
+                if (rec?.state !== "pending") return false;
+                if (!opKey.includes(`|${semanticKind}|`)) return false;
+                if (basePayload.action === "applyConditionNext" && basePayload.conditionId && !opKey.includes(`|${basePayload.conditionId}`)) {
+                  return false;
+                }
+                if (targetHint && opKey.includes(targetHint)) return true;
+                return !targetHint || opKey.startsWith(`${clickedMsgId}|${semanticKind}|`);
+              });
+              if (hasPending) {
+                runtime.ui?.notifications?.warn?.(
+                  "A hidden-target write on this card is pending reconciliation. Use Confirm Committed or Authorize Retry on the card first.",
+                );
+                renderPendingHiddenReconciliationStrip(root, message, runtime);
+                return;
+              }
+            }
             const alreadyApplied =
               btn.dataset?.pf1Applied === "true"
               || Boolean(existingPublicApplied[btnKey])
@@ -853,8 +924,13 @@ export function registerPF1NextRuntime(
               }
             }
 
+            // Preserve `messageId` and canonical opId family on confirmed reapplication via unique `reapplyNonce`
+            // so hidden-target reapplications STILL create durable `"pending"` -> `"committed"` receipts!
+            const reapplyNonce = userConfirmedReapply
+              ? (runtime.foundry?.utils?.randomID?.(8) ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`)
+              : null;
             const effectivePayload: ChatActionPayload = userConfirmedReapply
-              ? { ...payload, messageId: null, opId: null }
+              ? { ...payload, reapplyNonce }
               : payload;
 
             const executeRowAction = async (): Promise<void> => {
@@ -920,6 +996,9 @@ export function registerPF1NextRuntime(
           void runAction().finally(() => {
             if (btn.dataset) delete btn.dataset.pf1Busy;
             btn.disabled = false;
+            if (targetOutcomeIsHiddenOrSecret && runtime.game?.user?.isGM) {
+              renderPendingHiddenReconciliationStrip(root, message, runtime);
+            }
           });
         }
       });

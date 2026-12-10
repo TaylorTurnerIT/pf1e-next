@@ -272,6 +272,7 @@ export interface ChatActionPayload {
   readonly situation?: ConcentrationSituation | null;
   /** Wave 4 L8 idempotency & live DR recomputation metadata (optional for direct callers). */
   readonly opId?: string | null;
+  readonly reapplyNonce?: string | null;
   readonly messageId?: string | null;
   readonly cardTimestamp?: number | null;
   readonly isHiddenOrSecret?: boolean;
@@ -720,6 +721,9 @@ export async function handlePF1NextChatAction(
     ? payload.cardTimestamp
     : Date.now();
   const baseOpId = typeof payload.opId === "string" && payload.opId.length > 0 ? payload.opId : null;
+  const reapplySuffix = typeof payload.reapplyNonce === "string" && payload.reapplyNonce.length > 0
+    ? `|reapply:${payload.reapplyNonce}`
+    : "";
   const msgIdForReceipt = typeof payload.messageId === "string" && payload.messageId.length > 0 ? payload.messageId : null;
   const isHiddenTarget = Boolean(payload.isHiddenOrSecret);
 
@@ -772,7 +776,7 @@ export async function handlePF1NextChatAction(
         }
 
         const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
-        const opId = baseOpId
+        const canonicalOpId = baseOpId
           ?? (msgIdForReceipt
             ? buildCanonicalOpId({
                 messageId: msgIdForReceipt,
@@ -781,6 +785,7 @@ export async function handlePF1NextChatAction(
                 targetStorageKey,
               })
             : null);
+        const opId = canonicalOpId ? `${canonicalOpId}${reapplySuffix}` : null;
 
         // Idempotency receipt pre-check
         let nextVisibleAppliedOps: AppliedOpsLedger | undefined;
@@ -1055,7 +1060,7 @@ export async function handlePF1NextChatAction(
         };
         const actorName = String(targetActor.name ?? "Target");
         const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
-        const opId = baseOpId
+        const canonicalOpId = baseOpId
           ?? (msgIdForReceipt
             ? buildCanonicalOpId({
                 messageId: msgIdForReceipt,
@@ -1065,6 +1070,7 @@ export async function handlePF1NextChatAction(
                 stableEffectKey: payload.conditionId,
               })
             : null);
+        const opId = canonicalOpId ? `${canonicalOpId}${reapplySuffix}` : null;
 
         let nextVisibleAppliedOps: AppliedOpsLedger | undefined;
         if (opId) {
@@ -2353,6 +2359,12 @@ export function checkHiddenOpReceiptEligibility(
   const receipts = (rec?.hiddenReceipts && typeof rec.hiddenReceipts === "object")
     ? (rec.hiddenReceipts as Record<string, HiddenOpReceiptRecord>)
     : {};
+  const familyRoot = opId.split("|reapply:")[0]!;
+  for (const [keyOp, recOp] of Object.entries(receipts)) {
+    if (recOp?.state === "pending" && (keyOp === familyRoot || keyOp.startsWith(`${familyRoot}|reapply:`))) {
+      return { allowed: false, reason: "pending-reconciliation" };
+    }
+  }
   const existing = receipts[opId];
   if (existing) {
     return existing.state === "pending"
@@ -2534,6 +2546,94 @@ export function restoreAppliedChatButtons(
       markChatButtonApplied(btn);
     }
   }
+}
+
+function escapeReconcileAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function summarizePendingHiddenOp(opId: string): string {
+  const base = opId.split("|reapply:")[0] ?? opId;
+  const parts = base.split("|");
+  const semantic = parts[1] ?? "action";
+  const effect = parts[4] ? ` (${parts[4]})` : "";
+  const isReapply = opId.includes("|reapply:");
+  const kindLabel = semantic === "apply-condition" ? "Condition" : semantic === "apply-damage" ? "Damage" : semantic;
+  return `${kindLabel}${effect}${isReapply ? " reapplication" : ""}`;
+}
+
+/**
+ * Renders (or removes) a compact GM-only reconciliation strip inside a chat card when
+ * stranded `"pending"` hidden-target receipts exist in the GM private client store.
+ * Strict zero-idle-clutter: adds zero DOM nodes when no pending receipts exist or on non-GM clients.
+ */
+export function renderPendingHiddenReconciliationStrip(
+  htmlRoot: unknown,
+  message: unknown,
+  runtime?: FoundryRuntimeAdapter,
+): number {
+  const container = htmlRoot as {
+    querySelector?: (sel: string) => { remove?: () => void; appendChild?: (child: unknown) => void } | null;
+    appendChild?: (child: unknown) => void;
+  } | null;
+  if (!container || typeof container.querySelector !== "function") return 0;
+
+  const existingStrip = container.querySelector(".pf1-next-pending-reconcile");
+  const msgRec = message as { id?: string } | null;
+  const msgId = typeof msgRec?.id === "string" && msgRec.id.length > 0 ? msgRec.id : null;
+  if (!runtime?.game?.user?.isGM || !msgId) {
+    existingStrip?.remove?.();
+    return 0;
+  }
+
+  const receipts = readHiddenOpReceipts(msgId, runtime);
+  const pendingEntries = Object.entries(receipts).filter(([, rec]) => rec?.state === "pending");
+  if (pendingEntries.length === 0) {
+    existingStrip?.remove?.();
+    return 0;
+  }
+
+  const doc = (globalThis as {
+    document?: {
+      createElement?: (tag: string) => {
+        className: string;
+        innerHTML: string;
+        setAttribute?: (k: string, v: string) => void;
+      };
+    };
+  }).document;
+  if (!doc || typeof doc.createElement !== "function") return pendingEntries.length;
+
+  existingStrip?.remove?.();
+  const strip = doc.createElement("div");
+  strip.className = "pf1-next-pending-reconcile";
+  strip.setAttribute?.("role", "status");
+  strip.setAttribute?.("data-gm-only", "true");
+  const rowsHtml = pendingEntries
+    .map(([opId]) => {
+      const escapedOpId = escapeReconcileAttr(opId);
+      const label = escapeReconcileAttr(summarizePendingHiddenOp(opId));
+      return (
+        `<div class="pf1-next-pending-reconcile__row">` +
+        `<span class="pf1-next-pending-reconcile__label">Pending hidden ${label}</span>` +
+        `<span class="pf1-next-pending-reconcile__actions">` +
+        `<button type="button" class="pf1-next-card__btn pf1-next-pending-reconcile__btn" ` +
+        `data-action="pf1-next-reconcile-hidden" data-decision="confirm-committed" data-op-id="${escapedOpId}">Confirm Committed</button>` +
+        `<button type="button" class="pf1-next-card__btn pf1-next-pending-reconcile__btn" ` +
+        `data-action="pf1-next-reconcile-hidden" data-decision="authorize-retry" data-op-id="${escapedOpId}">Authorize Retry</button>` +
+        `</span></div>`
+      );
+    })
+    .join("");
+  strip.innerHTML = rowsHtml;
+
+  const host = container.querySelector(".pf1-next-card, .pf1-next-spell-card") ?? container;
+  host.appendChild?.(strip);
+  return pendingEntries.length;
 }
 
 

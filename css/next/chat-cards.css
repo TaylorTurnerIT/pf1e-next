@@ -506,6 +506,44 @@
   white-space: nowrap;
 }
 
+/* GM-only stranded hidden-target pending receipt reconciliation strip (zero idle clutter when absent) */
+.pf1-next-pending-reconcile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-top: 0.4rem;
+  padding: 0.42rem 0.5rem;
+  border: 1px solid var(--pf1n-card-border);
+  border-left: 3px solid var(--pf1n-fail-fg);
+  border-radius: 5px;
+  background: var(--pf1n-card-surface-alt, rgba(28, 34, 42, 0.72));
+  font-size: 0.74rem;
+}
+
+.pf1-next-pending-reconcile__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.pf1-next-pending-reconcile__label {
+  color: var(--pf1n-card-fg);
+  font-weight: 600;
+}
+
+.pf1-next-pending-reconcile__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pf1-next-pending-reconcile__btn {
+  padding: 0.16rem 0.45rem;
+  font-size: 0.7rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pf1-next-card__chevron,
   .pf1-next-spell-card .pf1-next-disclosure > summary::before,
