@@ -746,7 +746,10 @@ export function registerPF1NextRuntime(
                 preMitigatedDrPoolUpdates = drOnly as unknown as readonly Record<string, unknown>[];
               }
             }
-          } else if (msgFlags?.type === "spell-cast" && basePayload.action === "pf1-next-apply-target-damage") {
+          } else if (
+            msgFlags?.type === "spell-cast"
+            && (basePayload.action === "pf1-next-apply-target-damage" || basePayload.action === "applyConditionNext")
+          ) {
             const spellRes =
               (runtime.game?.user?.isGM ? findPersistedGmSpellSnapshot(clickedMsgId, runtime) : null)
               ?? (msgFlags?.resolution && typeof msgFlags.resolution === "object"
@@ -759,7 +762,7 @@ export function registerPF1NextRuntime(
             );
             if (matchedOutcome) {
               targetOutcomeIsHiddenOrSecret = Boolean(matchedOutcome.hidden || matchedOutcome.disposition === "secret");
-              if (sameTargetAlreadyMitigated) {
+              if (basePayload.action === "pf1-next-apply-target-damage" && sameTargetAlreadyMitigated) {
                 const drOnly = (matchedOutcome.damage?.poolUpdates ?? [])
                   .filter((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0);
                 if (drOnly.length > 0) {

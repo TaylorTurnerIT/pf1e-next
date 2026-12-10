@@ -283,6 +283,20 @@ export async function acquireGmWriterLease(
 
     await resolved;
 
+    if (!isActiveGmRuntime(runtime)) {
+      if (acquired) {
+        (releaseLockFn as (() => void) | null)?.();
+      }
+      setAuthoritativeSpatialWriterReady(false);
+      return Object.freeze({
+        acquired: false,
+        worldId,
+        sessionId,
+        reason: "not-active-gm",
+        message: "Current user is no longer the active GM; authoritative automation disabled.",
+      });
+    }
+
     if (!acquired) {
       setAuthoritativeSpatialWriterReady(false);
       return Object.freeze({

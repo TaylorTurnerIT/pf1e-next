@@ -21,6 +21,7 @@ import {
 } from "../combat-next/action-resolver";
 import type {
   ConcentrationSituation,
+  ShadowMagicSpellConfig,
   SpellCastContextMetadata,
   SpellCastResolution,
   SpellConditionSpec,
@@ -1239,9 +1240,8 @@ export async function handlePF1NextChatAction(
                 runtime,
               );
             }
-          } else if (f.opId && isHiddenTarget && msgIdForReceipt) {
-            await reconcileHiddenOpReceipt(msgIdForReceipt, f.opId, "authorize-retry", runtime);
           }
+          // Failed fallback writes have uncertain mutation state: leave `"pending"` receipt intact for GM reconciliation!
         }
       }
 
@@ -1498,6 +1498,7 @@ export interface SpellReplayPayload {
   readonly conditions?: readonly SpellConditionSpec[];
   readonly effectUuid?: string | null;
   readonly effectLabel?: string | null;
+  readonly shadowMagic?: ShadowMagicSpellConfig | null;
   readonly template?: { readonly type: "burst" | "cone" | "line" | "emanation" | "ray" | "circle" | "rect"; readonly distance: number } | null;
   readonly excludedTargetIds?: readonly string[];
   readonly saveResolutionMode?: SpellSaveResolutionMode;

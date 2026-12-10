@@ -2124,6 +2124,7 @@ export async function executeSpellCast({
       conditions: profile.conditions,
       effectUuid: profile.effectUuid,
       effectLabel: profile.effectLabel,
+      ...(profile.shadowMagic && !omitNpcCasterStats ? { shadowMagic: profile.shadowMagic } : {}),
       template: profile.templateSpec ? { type: profile.templateSpec.type, distance: profile.templateSpec.distanceFt } : null,
       excludedTargetIds: publicExcludedTargetIds,
       saveResolutionMode,

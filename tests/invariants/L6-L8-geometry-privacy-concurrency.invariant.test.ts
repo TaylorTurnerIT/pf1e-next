@@ -1942,6 +1942,76 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
       const aoeSnap = findPersistedGmSpellSnapshot("msg-aoe-spoof", aoeRuntime);
       expect(aoeSnap?.outcomes.map((o) => o.targetId)).toEqual(["tok-near"]);
 
+      // 10. Hidden condition Apply honors `allowAutoHiddenTargetMutation: false` and never leaks into public `appliedButtons`;
+      //     hidden skipped targets are stripped from public resolution; Shadow badge stays invariant to hidden targets;
+      //     and `spellReplay.shadowMagic` propagates into GM AoE capture!
+      const hidCondBtn: any = {
+        dataset: { action: "applyConditionNext", conditionId: "shaken", targetId: "tok-hid-spy", targetUuid: "Scene.s1.Token.tok-hid-spy" },
+        disabled: false,
+        textContent: "Shaken",
+        classList: { add: vi.fn() },
+        querySelector: () => null,
+        closest: function (sel: string) {
+          return sel.includes("data-action") ? this : null;
+        },
+      };
+      hiddenTok.actor.setCondition.mockClear();
+      clickCb!({ target: hidCondBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+      await new Promise((r) => setTimeout(r, 15));
+      expect(hiddenTok.actor.setCondition).not.toHaveBeenCalled();
+
+      const { sanitizePublicSpellResolution } = await import("../../module/combat-next/spell-resolver");
+      const shadowWithHiddenRes = resolveSpellCast({
+        spellName: "Shadow Evocation",
+        spellLevel: 5,
+        caster: { id: "pc-1", name: "Ezren", casterLevel: 10, spellPenetrationBonus: 0, isNpc: false },
+        sr: false,
+        save: { type: "ref", dc: 19, effect: "half" },
+        damageParts: [{ amount: 20, damageType: "fire" }],
+        shadowMagic: { spellKey: "shadow_evocation", mimickedSpellLevel: 3, disbeliefDc: 19 },
+        excludedTargetIds: ["tok-hid-skip"],
+        targets: [
+          { id: "tok-vis-pc", targetUuid: "Scene.s1.Token.tok-vis-pc", name: "Valeros", disposition: "friendly", isNpc: false, saves: { fort: 5, ref: 5, will: 5 }, sr: 0 },
+          { id: "tok-hid-skip", targetUuid: "Scene.s1.Token.tok-hid-skip", name: "Hidden Selective Spy", disposition: "hostile", hidden: true, isNpc: true, saves: { fort: 2, ref: 2, will: 2 }, sr: 0 },
+          { id: "tok-hid-hit", targetUuid: "Scene.s1.Token.tok-hid-hit", name: "Hidden Hit Spy", disposition: "hostile", hidden: true, isNpc: true, saves: { fort: 2, ref: 2, will: 2 }, sr: 0 },
+        ],
+      });
+      const sanitizedShadow = sanitizePublicSpellResolution(shadowWithHiddenRes);
+      expect(sanitizedShadow.skippedTargets).toEqual([]);
+      expect(sanitizedShadow.outcomes.map((o) => o.targetId)).toEqual(["tok-vis-pc"]);
+      const vmWithHidden = buildSpellChatCardViewModel(shadowWithHiddenRes, { viewer: "player", gmPrivacyMode: false });
+      const vmWithoutHidden = buildSpellChatCardViewModel(sanitizedShadow, { viewer: "player", gmPrivacyMode: false });
+      expect(vmWithHidden.spell.shadowTag).toBe(vmWithoutHidden.spell.shadowTag);
+      expect(vmWithHidden.spell.shadowTag).toContain("Shadow");
+
+      const shadowReplayCard: any = {
+        id: "msg-aoe-shadow-replay",
+        author: { id: "u-p1" },
+        flags: {
+          "pf1-next": {
+            type: "spell-cast",
+            gmPrivacyMode: true,
+            spellReplay: {
+              spellId: "sp-se",
+              spellName: "Shadow Evocation",
+              spellLevel: 5,
+              caster: { id: "pc-1", name: "Ezren", casterLevel: 10, spellPenetrationBonus: 0, isNpc: false },
+              sr: false,
+              save: { type: "ref", dc: 19, effect: "half" },
+              rawDamageParts: [{ amount: 20, damageType: "fire" }],
+              shadowMagic: { spellKey: "shadow_evocation", mimickedSpellLevel: 3, disbeliefDc: 19 },
+              visibleTargetRefs: [],
+              regionGeometry: { type: "circle", x: 100, y: 100, radius: 100, distanceFt: 5, pxPerFt: 20, originElevationFt: 0, sceneId: "sc-aoe" },
+            },
+          },
+        },
+        update: vi.fn(async () => undefined),
+      };
+      expect(await captureGmSpellSnapshotOnCreate(shadowReplayCard, aoeRuntime)).toBe(true);
+      const shadowSnap = findPersistedGmSpellSnapshot("msg-aoe-shadow-replay", aoeRuntime);
+      expect(shadowSnap?.shadowAnalytics?.effectiveReality).toBeCloseTo(0.2, 5);
+      expect(shadowSnap?.outcomes[0]?.shadow).not.toBeNull();
+
       clearGmWriterStateForTests();
       clearLockStateForTests();
       clearGmSnapshotCache();

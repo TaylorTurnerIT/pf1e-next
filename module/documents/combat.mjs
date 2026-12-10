@@ -594,20 +594,24 @@ export class CombatPF extends foundry.documents.Combat {
   _onDelete(options, userId) {
     super._onDelete(options, userId);
 
+    // Active GM always expires combat-scoped spell regions, even if another user deleted the combat
+    if (game.user?.isActiveGM) {
+      void expireSpellRegions({
+        combat: this,
+        event: "combatEnd",
+        gameObj: game,
+        canvasObj: typeof canvas === "undefined" ? undefined : canvas,
+        worldTime: Number(game.time?.worldTime ?? 0),
+      });
+    }
+
     if (game.user.id !== userId) return;
 
-    // Remove End of combat effects and combat-scoped spell regions
+    // Remove End of combat effects
     const actors = new Set(this.combatants.map((c) => c.actor).filter(Boolean));
     for (const actor of actors) {
       actor.expireActiveEffects({ combat: this, event: "combat" });
     }
-    void expireSpellRegions({
-      combat: this,
-      event: "combatEnd",
-      gameObj: game,
-      canvasObj: typeof canvas === "undefined" ? undefined : canvas,
-      worldTime: Number(game.time?.worldTime ?? 0),
-    });
 
     // Show experience distributor after combat
     if (!this.started) return;

@@ -262,6 +262,7 @@ function resolveSpellReplayFromMessage(
       ? { conditions: replay.conditions }
       : {}),
     ...(replay.effectUuid ? { effectUuid: replay.effectUuid, effectLabel: replay.effectLabel ?? undefined } : {}),
+    ...(replay.shadowMagic ? { shadowMagic: replay.shadowMagic } : {}),
     ...(replay.template ? { template: replay.template } : {}),
     ...(Array.isArray(replay.excludedTargetIds) && replay.excludedTargetIds.length > 0
       ? { excludedTargetIds: replay.excludedTargetIds }

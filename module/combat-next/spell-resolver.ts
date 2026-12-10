@@ -568,6 +568,7 @@ export interface SkippedSpellTarget {
   readonly targetId: string;
   readonly targetName: string;
   readonly disposition: TargetDisposition;
+  readonly hidden?: boolean;
   readonly reason: "disposition-filtered" | "selective-excluded";
 }
 
@@ -636,6 +637,7 @@ export function filterTargetsByDisposition(
         targetId: target.id,
         targetName: target.name,
         disposition,
+        ...(target.hidden ? { hidden: true } : {}),
         reason: "selective-excluded",
       });
       continue;
@@ -645,6 +647,7 @@ export function filterTargetsByDisposition(
         targetId: target.id,
         targetName: target.name,
         disposition,
+        ...(target.hidden ? { hidden: true } : {}),
         reason: "disposition-filtered",
       });
       continue;
@@ -2111,18 +2114,16 @@ function buildTargetDetailLines(
 
 /**
  * Produce a strictly player-safe public `SpellCastResolution` copy that unconditionally
- * strips hidden and `SECRET` disposition targets (and any aggregate analytics derived from them),
+ * strips hidden and `SECRET` disposition targets from both `outcomes` and `skippedTargets`,
  * independent of `showNpcDcAndAc` / `gmPrivacyMode` (Master Spec v2.5 L7.1).
  */
 export function sanitizePublicSpellResolution(resolution: SpellCastResolution): SpellCastResolution {
   const visibleOutcomes = resolution.outcomes.filter((o) => !o.hidden && o.disposition !== "secret");
-  const strippedAny = visibleOutcomes.length !== resolution.outcomes.length;
-  const visibleSkipped = resolution.skippedTargets.filter((s) => s.disposition !== "secret");
+  const visibleSkipped = resolution.skippedTargets.filter((s) => !s.hidden && s.disposition !== "secret");
   return {
     ...resolution,
     outcomes: visibleOutcomes,
-    skippedTargets: strippedAny ? [] : visibleSkipped,
-    shadowAnalytics: strippedAny ? null : resolution.shadowAnalytics,
+    skippedTargets: visibleSkipped,
   };
 }
 
@@ -2142,7 +2143,6 @@ export function buildSpellChatCardViewModel(
   const visibleOutcomes = viewer === "player"
     ? resolution.outcomes.filter((o) => !o.hidden && o.disposition !== "secret")
     : resolution.outcomes;
-  const hasHiddenOmitted = visibleOutcomes.length !== resolution.outcomes.length;
 
   const saveAction = resolution.saveSpec
     ? {
@@ -2321,7 +2321,7 @@ export function buildSpellChatCardViewModel(
     : null;
 
   const hasRedactedNpcTarget = isPlayerWithPrivacy && visibleOutcomes.some((o) => o.isNpc);
-  const shadowTag = resolution.shadowAnalytics && !hasRedactedNpcTarget && !hasHiddenOmitted
+  const shadowTag = resolution.shadowAnalytics && !hasRedactedNpcTarget
     ? `Shadow (${Math.round(resolution.shadowAnalytics.effectiveReality * 100)}%)`
     : null;
 
