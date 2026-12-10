@@ -488,6 +488,38 @@ export async function runShardC(port = 30103) {
           ok("phase2.next_turn_resumes_interrupted_combatant", uxCombat.combatant?.id === interruptedBeforeRun && !uxCombat.getFlag("pf1-next", "resumeAfterHeld"));
         }
 
+        // 3b. AFK Hold on LAST runnable combatant wraps round AND advances worldTime by +6s via v14 worldTime.delta
+        const lastTurnIdx = uxCombat.turns.length - 1;
+        await uxCombat.update({ turn: lastTurnIdx });
+        const roundBeforeWrap = uxCombat.round;
+        const timeBeforeWrap = game.time.worldTime;
+        let sawCombatRoundHook = false;
+        const hookId = globalThis.Hooks.once("combatRound", () => {
+          sawCombatRoundHook = true;
+        });
+        await uxCombat.holdCombatant(uxCombat.combatant.id);
+        await new Promise((r) => setTimeout(r, 120));
+        globalThis.Hooks.off("combatRound", hookId);
+        ok(
+          "phase2.afk_hold_wrap_advances_world_time_and_hook",
+          uxCombat.round === roundBeforeWrap + 1 && game.time.worldTime >= timeBeforeWrap + 6 && sawCombatRoundHook,
+        );
+        // Clear hold flag on wrapped combatant before Turn-Start Strip check
+        for (const c of uxCombat.combatants) {
+          if (c.getFlag("pf1-next", "turnPark")) await c.unsetFlag("pf1-next", "turnPark");
+        }
+
+        // 3c. Real dotted-UUID appliedOps Apply -> Undo -> Apply round-trip via live Foundry v14 ForcedReplacement (zero throw!)
+        const testOpId = `e2e-r3|apply-damage|0|${uxActorA.uuid}|-`;
+        const encOpKey = testOpId.replaceAll("~", "~t").replaceAll(".", "~d");
+        await uxActorA.update({ "flags.pf1-next.appliedOps": { ids: { [encOpKey]: 12345 }, prunedBefore: 0 } });
+        const storedAfterApply = uxActorA.getFlag("pf1-next", "appliedOps")?.ids?.[encOpKey];
+        await uxActorA.update({
+          "flags.pf1-next.appliedOps.ids": foundry.data.operators.ForcedReplacement.create({}),
+        });
+        const storedAfterUndo = uxActorA.getFlag("pf1-next", "appliedOps")?.ids?.[encOpKey];
+        ok("phase2.dotted_uuid_applied_ops_v14_roundtrip", storedAfterApply === 12345 && storedAfterUndo === undefined);
+
         // 4. Turn-Start Strip XSS safety + no duplicate Fast Healing (auto-resolved by clock) + live Bleed click + deleteCombat cleanup
         await uxCombat.update({ round: (uxCombat.round ?? 1) + 1, turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
         await new Promise((r) => setTimeout(r, 200));

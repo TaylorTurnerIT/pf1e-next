@@ -5,7 +5,11 @@ import {
   evaluateNonlethalThresholds,
   resolveConditionId,
 } from "@root/combat-next/conditions-next.ts";
-import { extractActorDefenses } from "@root/combat-next/target-defense-adapter.ts";
+import {
+  buildFoundryFlagMapReplacePatch,
+  encodeFoundryFlagKey,
+  extractActorDefenses,
+} from "@root/combat-next/target-defense-adapter.ts";
 import {
   collectDenyDexCauses,
   effectiveDenyDex,
@@ -1765,7 +1769,23 @@ export class ActorPF extends foundry.documents.Actor {
       ...(entry.poolRemaining === undefined ? {} : { poolRemaining: entry.poolRemaining }),
       sourceLabel: entry.sourceLabel ?? "Actor DR",
     }));
-    const energyResistance = new Map(extracted.energyResistance.map((er) => [er.energyType, er.value]));
+    const energyResistance = new Map();
+    const energyResistancePools = [];
+    for (const er of extracted.energyResistance) {
+      if (er.poolRemaining !== undefined || er.poolMax !== undefined) {
+        energyResistancePools.push({
+          ...(er.id ? { id: er.id } : {}),
+          energyType: er.energyType,
+          value: er.value,
+          poolMax: er.poolMax ?? null,
+          ...(er.poolRemaining === undefined ? {} : { poolRemaining: er.poolRemaining }),
+          sourceLabel: er.sourceLabel ?? `ER ${er.value} (${er.energyType})`,
+        });
+      }
+      else {
+        energyResistance.set(er.energyType, Math.max(energyResistance.get(er.energyType) ?? 0, er.value));
+      }
+    }
     const hardness = extracted.hardness;
     const damageImmunities = new Set(extracted.energyImmunity);
     const conditionImmunities = new Set(extracted.conditionImmunity);
@@ -1807,6 +1827,7 @@ export class ActorPF extends foundry.documents.Actor {
       {
         dr,
         energyResistance,
+        ...(energyResistancePools.length > 0 ? { energyResistancePools } : {}),
         hardness,
         damageImmunities,
         conditionImmunities,
@@ -2683,36 +2704,41 @@ export class ActorPF extends foundry.documents.Actor {
 
     console.debug("PF1 | Apply Damage |", value, "to", this.name, `[${this.uuid}]`);
 
-    // Build updated finite DR pool balance patch (e.g., Stoneskin) if any DR pool absorbed damage
+    // Build updated finite DR and Energy Resistance pool balance patches (e.g., Stoneskin, Protection from Energy)
     const drPoolUpdates = options.defenseBreakdown?.drPoolUpdates;
     let nextDrPoolFlag = null;
-    const staleDrPoolDeletes = {};
+    const staleDrPoolKeys = [];
+    let nextErPoolFlag = null;
+    const staleErPoolKeys = [];
     if (Array.isArray(drPoolUpdates) && drPoolUpdates.length > 0) {
-      const existingPools = (this.flags?.["pf1-next"]?.drPoolRemaining ?? this.getFlag?.("pf1-next", "drPoolRemaining") ?? {});
       const extractedDefenses = extractActorDefenses(this);
-      const activePoolById = new Map();
-      for (const spec of extractedDefenses.dr) {
-        if (typeof spec.id === "string" && spec.id.length > 0) {
-          activePoolById.set(spec.id, spec);
+      const buildNextPoolFlag = (existingPools, specs, kind, staleKeysOut) => {
+        const relevant = drPoolUpdates.filter((u) => u?.kind === kind && typeof u.id === "string");
+        if (relevant.length === 0) return null;
+        const activePoolByEncoded = new Map();
+        for (const spec of specs) {
+          if (typeof spec.id === "string" && spec.id.length > 0) {
+            activePoolByEncoded.set(encodeFoundryFlagKey(spec.id), spec);
+          }
         }
-      }
-      nextDrPoolFlag = {};
-      for (const [key, val] of Object.entries(existingPools)) {
-        if (activePoolById.size === 0 || activePoolById.has(key)) {
-          nextDrPoolFlag[key] = val;
+        const nextFlag = {};
+        for (const [key, val] of Object.entries(existingPools ?? {})) {
+          const encKey = key.includes(".") ? encodeFoundryFlagKey(key) : key;
+          if (activePoolByEncoded.size === 0 || activePoolByEncoded.has(encKey)) {
+            nextFlag[encKey] = val;
+          }
+          else {
+            staleKeysOut.push(encKey);
+          }
         }
-        else {
-          staleDrPoolDeletes[`flags.pf1-next.drPoolRemaining.-=${key}`] = null;
-        }
-      }
-      for (const upd of drPoolUpdates) {
-        if (upd?.kind === "dr" && typeof upd.id === "string") {
+        for (const upd of relevant) {
+          const encId = encodeFoundryFlagKey(upd.id);
           const absorbed = Number(upd.absorbed);
           if (Number.isFinite(absorbed) && absorbed > 0) {
-            const spec = activePoolById.get(upd.id);
+            const spec = activePoolByEncoded.get(encId);
             let curRem;
-            if (typeof nextDrPoolFlag[upd.id] === "number" && Number.isFinite(nextDrPoolFlag[upd.id])) {
-              curRem = nextDrPoolFlag[upd.id];
+            if (typeof nextFlag[encId] === "number" && Number.isFinite(nextFlag[encId])) {
+              curRem = nextFlag[encId];
             }
             else if (typeof spec?.poolRemaining === "number") {
               curRem = spec.poolRemaining;
@@ -2723,26 +2749,49 @@ export class ActorPF extends foundry.documents.Actor {
             else {
               curRem = Number(upd.remainingAfter ?? 0) + absorbed;
             }
-            nextDrPoolFlag[upd.id] = Math.max(0, Math.floor(curRem - absorbed));
+            nextFlag[encId] = Math.max(0, Math.floor(curRem - absorbed));
           }
           else if (typeof upd.remainingAfter === "number" && Number.isFinite(upd.remainingAfter)) {
-            nextDrPoolFlag[upd.id] = Math.max(0, Math.floor(upd.remainingAfter));
+            nextFlag[encId] = Math.max(0, Math.floor(upd.remainingAfter));
           }
         }
-      }
+        return nextFlag;
+      };
+
+      const existingDrPools = this.flags?.["pf1-next"]?.drPoolRemaining ?? this.getFlag?.("pf1-next", "drPoolRemaining") ?? {};
+      nextDrPoolFlag = buildNextPoolFlag(existingDrPools, extractedDefenses.dr, "dr", staleDrPoolKeys);
+
+      const existingErPools = this.flags?.["pf1-next"]?.erPoolRemaining ?? this.getFlag?.("pf1-next", "erPoolRemaining") ?? {};
+      const finiteErSpecs = extractedDefenses.energyResistance.filter(
+        (s) => typeof s.id === "string" && (typeof s.poolRemaining === "number" || typeof s.poolMax === "number"),
+      );
+      nextErPoolFlag = buildNextPoolFlag(existingErPools, finiteErSpecs, "energy-resistance", staleErPoolKeys);
     }
+
+    const applyPoolMapToPatch = (targetPatch, flagPath, nextMap, staleKeys) => {
+      if (!nextMap) return;
+      if (staleKeys.length > 0 && typeof foundry?.data?.operators?.ForcedReplacement?.create === "function") {
+        targetPatch[flagPath] = foundry.data.operators.ForcedReplacement.create(nextMap);
+      }
+      else {
+        targetPatch[flagPath] = nextMap;
+        if (staleKeys.length > 0) {
+          Object.assign(targetPatch, buildFoundryFlagMapReplacePatch(flagPath, nextMap, staleKeys));
+        }
+      }
+    };
 
     const appliedOpsUpdate = options.appliedOpsUpdate && typeof options.appliedOpsUpdate === "object"
       ? options.appliedOpsUpdate
       : null;
 
     if (value === 0) {
-      if (nextDrPoolFlag && this.isOwner && typeof this.update === "function") {
-        await this.update({
-          "flags.pf1-next.drPoolRemaining": nextDrPoolFlag,
-          ...staleDrPoolDeletes,
-          ...(appliedOpsUpdate ? { "flags.pf1-next.appliedOps": appliedOpsUpdate } : {}),
-        });
+      if ((nextDrPoolFlag || nextErPoolFlag) && this.isOwner && typeof this.update === "function") {
+        const zeroPatch = {};
+        applyPoolMapToPatch(zeroPatch, "flags.pf1-next.drPoolRemaining", nextDrPoolFlag, staleDrPoolKeys);
+        applyPoolMapToPatch(zeroPatch, "flags.pf1-next.erPoolRemaining", nextErPoolFlag, staleErPoolKeys);
+        if (appliedOpsUpdate) zeroPatch["flags.pf1-next.appliedOps"] = appliedOpsUpdate;
+        await this.update(zeroPatch);
       }
       console.warn("Attempting to apply 0 damage.");
       return false;
@@ -2860,10 +2909,8 @@ export class ActorPF extends foundry.documents.Actor {
       }
     }
 
-    if (nextDrPoolFlag) {
-      updateData["flags.pf1-next.drPoolRemaining"] = nextDrPoolFlag;
-      Object.assign(updateData, staleDrPoolDeletes);
-    }
+    applyPoolMapToPatch(updateData, "flags.pf1-next.drPoolRemaining", nextDrPoolFlag, staleDrPoolKeys);
+    applyPoolMapToPatch(updateData, "flags.pf1-next.erPoolRemaining", nextErPoolFlag, staleErPoolKeys);
     if (appliedOpsUpdate) {
       updateData["flags.pf1-next.appliedOps"] = appliedOpsUpdate;
     }
@@ -4210,7 +4257,7 @@ export class ActorPF extends foundry.documents.Actor {
       since: "PF1 v12",
       until: "PF1 v13",
     });
-    this.system.rollAbility(abilityId, options);
+    return this.system.rollAbility(abilityId, options);
   }
 
   /* ----- INTERNAL ----- */

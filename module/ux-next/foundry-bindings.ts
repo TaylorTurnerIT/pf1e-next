@@ -87,6 +87,7 @@ import {
   SPELL_NEXT_CARD_TEMPLATE,
   buildCanonicalOpId,
   buildChatButtonKey,
+  buildFoundryFlagMapReplacePatch,
   buildNextAppliedOpsLedger,
   buildPrivateSnapshotKey,
   buildRemovedAppliedOpsLedger,
@@ -98,6 +99,7 @@ import {
   checkHiddenOpReceiptEligibility,
   clearGmSnapshotCache,
   discardGmAttackSnapshot,
+  encodeFoundryFlagKey,
   extractChatActionPayload,
   findPersistedGmSnapshot,
   findPersistedGmSpellSnapshot,
@@ -159,6 +161,7 @@ export {
   applyArchetypesToLiveActor,
   bindPrePublicationSpellCapture,
   buildCanonicalOpId,
+  buildFoundryFlagMapReplacePatch,
   buildNextAppliedOpsLedger,
   buildPrivateSnapshotKey,
   buildSequentialMultiHitPlan,
@@ -176,6 +179,7 @@ export {
   computeActorArchetypePlan,
   deferAfterLocks,
   discardGmAttackSnapshot,
+  encodeFoundryFlagKey,
   evaluateCardAutomationEligibility,
   evaluateSelfDamageGuard,
   extractChatActionPayload,
@@ -255,11 +259,126 @@ interface SnapshotCapableActor {
   update?(data: Record<string, unknown>): Promise<unknown>;
 }
 
+/**
+ * Shared typed-part mapper for live finite DR/ER pool recomputation across BOTH `Apply All` and single-row `Apply`,
+ * preserving `hitGroup` (e.g., Manyshot per-arrow Stoneskin math), materials, magic, precision, and crit metadata.
+ */
+function mapRawHitPartsForLivePools(
+  rawInstances: readonly Record<string, unknown>[] | undefined,
+): ChatActionPayload["rawHitParts"] {
+  if (!Array.isArray(rawInstances) || rawInstances.length === 0) return undefined;
+  const parts = rawInstances
+    .map((inst) => ({
+      ...inst,
+      amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
+      damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
+      ...(typeof inst?.hitGroup === "number" && Number.isFinite(inst.hitGroup) ? { hitGroup: inst.hitGroup } : {}),
+      ...(Array.isArray(inst?.traits) ? { traits: inst.traits as readonly string[] } : {}),
+    }))
+    .filter((p) => p.amount > 0);
+  return parts.length > 0 ? parts : undefined;
+}
+
+/**
+ * Shared per-recipient hidden/secret visibility resolver across BOTH `Apply All` and single-row `Apply`.
+ * Returns the exact set of actor storage keys whose resolved token is hidden or secret (`disposition === -2`)
+ * or whose card outcome was flagged hidden/secret.
+ */
+function resolveHiddenActorUuidsForTargets(
+  actors: readonly SnapshotCapableActor[],
+  tokenRefsByActor: { readonly get: (key: object) => unknown },
+  runtime: FoundryRuntimeAdapter,
+  fallbackAllHidden = false,
+  hiddenActors?: ReadonlySet<object>,
+): Set<string> {
+  const hidden = new Set<string>();
+  for (const a of actors) {
+    const storageKey = String(a.uuid ?? a.id ?? "unknown");
+    if (fallbackAllHidden || hiddenActors?.has(a as object)) {
+      hidden.add(storageKey);
+      continue;
+    }
+    const ref = tokenRefsByActor.get(a as object) as { tokenId?: string; id?: string; document?: { hidden?: boolean; disposition?: number }; hidden?: boolean; disposition?: number } | undefined;
+    const tid = ref?.tokenId ?? ref?.id;
+    const tok = tid ? runtime.canvas?.tokens?.get?.(tid) as { document?: { hidden?: boolean; disposition?: number } } | undefined : undefined;
+    if (
+      tok?.document?.hidden
+      || tok?.document?.disposition === -2
+      || ref?.document?.hidden
+      || ref?.document?.disposition === -2
+      || ref?.hidden
+      || ref?.disposition === -2
+    ) {
+      hidden.add(storageKey);
+    }
+  }
+  return hidden;
+}
+
+/**
+ * Shared ammunition-commit gate + 30-second GM stale-pending confirmation & durable flag clearing,
+ * used by BOTH `Apply All` and single-row `Apply`.
+ */
+async function checkAndConfirmAmmoCommitGate(
+  msgObj: {
+    flags?: Record<string, Record<string, unknown> | undefined>;
+    update?: (data: Record<string, unknown>) => Promise<unknown>;
+    setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
+  } | null,
+  runtime: FoundryRuntimeAdapter,
+): Promise<{ readonly allowed: boolean; readonly clearedPending: boolean }> {
+  const msgFlags = msgObj?.flags?.["pf1-next"];
+  if (msgFlags?.ammoCommitFailed === true) {
+    runtime.ui?.notifications?.warn?.("Cancelled: ammunition debit failed for this attack card.");
+    return { allowed: false, clearedPending: false };
+  }
+  if (msgFlags?.ammoCommitPending !== true) {
+    return { allowed: true, clearedPending: false };
+  }
+  const pendingAt = Number(msgFlags.ammoCommitPendingAt ?? 0);
+  const canGmOverrideStalePending = Boolean(runtime.game?.user?.isGM)
+    && Number.isFinite(pendingAt)
+    && pendingAt > 0
+    && (Date.now() - pendingAt) >= 30_000;
+  if (!canGmOverrideStalePending) {
+    runtime.ui?.notifications?.warn?.("Ammunition debit is still pending for this attack card.");
+    return { allowed: false, clearedPending: false };
+  }
+  const confirmFn =
+    runtime.foundry?.applications?.api?.DialogV2?.confirm
+    ?? (globalThis as { foundry?: { applications?: { api?: { DialogV2?: { confirm?: (o: Record<string, unknown>) => Promise<boolean> } } } } }).foundry?.applications?.api?.DialogV2?.confirm;
+  if (typeof confirmFn === "function") {
+    const overrideOk = await confirmFn({
+      window: { title: "Override Pending Ammunition?" },
+      content: "<p>Ammunition debit has been pending for over 30 seconds. Override and apply this card anyway?</p>",
+    });
+    if (!overrideOk) return { allowed: false, clearedPending: false };
+  }
+  if (msgObj && typeof msgObj.update === "function") {
+    try {
+      await msgObj.update({ "flags.pf1-next.ammoCommitPending": false });
+    } catch {
+      if (msgFlags) msgFlags.ammoCommitPending = false;
+    }
+  } else if (msgObj && typeof msgObj.setFlag === "function") {
+    try {
+      await msgObj.setFlag("pf1-next", "ammoCommitPending", false);
+    } catch {
+      if (msgFlags) msgFlags.ammoCommitPending = false;
+    }
+  } else if (msgFlags) {
+    msgFlags.ammoCommitPending = false;
+  }
+  if (msgFlags) msgFlags.ammoCommitPending = false;
+  return { allowed: true, clearedPending: true };
+}
+
 function readActorHealthSnapshot(actor: SnapshotCapableActor): ActorHealthSnapshot {
   const attrs = actor.system?.attributes ?? {};
   const hp = attrs.hp ?? {};
   const defensePools: Record<string, number> = {};
-  // Capture baseline finite DR/ER pool balances even BEFORE the first hit writes `flags.pf1-next.drPoolRemaining`!
+  const erDefensePools: Record<string, number> = {};
+  // Capture baseline finite DR and Energy Resistance pool balances even BEFORE the first hit writes flags!
   try {
     const defs = extractActorDefenses(actor);
     for (const d of defs.dr) {
@@ -269,17 +388,24 @@ function readActorHealthSnapshot(actor: SnapshotCapableActor): ActorHealthSnapsh
     }
     for (const e of defs.energyResistance) {
       if (e.id && typeof e.poolRemaining === "number" && Number.isFinite(e.poolRemaining)) {
-        defensePools[e.id] = e.poolRemaining;
+        erDefensePools[e.id] = e.poolRemaining;
       }
     }
   } catch {
     // Minimal actor mock without full defense schema
   }
-  const rawPools = actor.flags?.["pf1-next"]?.drPoolRemaining;
-  if (rawPools && typeof rawPools === "object") {
-    for (const [k, v] of Object.entries(rawPools as Record<string, unknown>)) {
+  const rawDrPools = actor.flags?.["pf1-next"]?.drPoolRemaining;
+  if (rawDrPools && typeof rawDrPools === "object") {
+    for (const [k, v] of Object.entries(rawDrPools as Record<string, unknown>)) {
       const n = Number(v);
-      if (Number.isFinite(n)) defensePools[k] = n;
+      if (Number.isFinite(n) && !(k in defensePools)) defensePools[k] = n;
+    }
+  }
+  const rawErPools = actor.flags?.["pf1-next"]?.erPoolRemaining;
+  if (rawErPools && typeof rawErPools === "object") {
+    for (const [k, v] of Object.entries(rawErPools as Record<string, unknown>)) {
+      const n = Number(v);
+      if (Number.isFinite(n) && !(k in erDefensePools)) erDefensePools[k] = n;
     }
   }
   return {
@@ -291,6 +417,7 @@ function readActorHealthSnapshot(actor: SnapshotCapableActor): ActorHealthSnapsh
     ...(typeof attrs.vigor?.temp === "number" ? { tempVigor: attrs.vigor.temp } : {}),
     ...(typeof attrs.wounds?.value === "number" ? { wounds: attrs.wounds.value } : {}),
     ...(Object.keys(defensePools).length > 0 ? { defensePools } : {}),
+    ...(Object.keys(erDefensePools).length > 0 ? { erDefensePools } : {}),
   };
 }
 
@@ -395,10 +522,15 @@ function mountInlineUndoButton(
               }
               if (plan.exactTarget.defensePools) {
                 for (const [poolId, rem] of Object.entries(plan.exactTarget.defensePools)) {
-                  patch[`flags.pf1-next.drPoolRemaining.${poolId}`] = rem;
+                  patch[`flags.pf1-next.drPoolRemaining.${encodeFoundryFlagKey(poolId)}`] = rem;
                 }
               }
-              // Explicit Foundry `-=` deletion keys so Foundry recursive `Document#update` truly removes undone `opId`s!
+              if (plan.exactTarget.erDefensePools) {
+                for (const [poolId, rem] of Object.entries(plan.exactTarget.erDefensePools)) {
+                  patch[`flags.pf1-next.erPoolRemaining.${encodeFoundryFlagKey(poolId)}`] = rem;
+                }
+              }
+              // Foundry v14-safe dot-free receipt deletion (ForcedReplacement in v14; dot-free -= fallback in mocks)
               if (opIds.length > 0 && !actorHidden) {
                 const delPatch = buildRemovedAppliedOpsPatch(readActorAppliedOps(actor), opIds);
                 for (const [k, v] of Object.entries(delPatch)) {
@@ -410,19 +542,34 @@ function mountInlineUndoButton(
             if (opIds.length > 0 && anyHiddenActor && record.messageId) {
               await removeHiddenOpReceipts(record.messageId, opIds, runtime);
             }
-            // Clear durable public & private `appliedButtons` keys so re-render/re-apply never shows stale Applied ✓!
+            // Clear durable public & private `appliedButtons` keys using v14-safe dot-free replacement so re-render never shows stale Applied ✓!
             const publicKeys = Array.from(new Set(options.publicButtonKeysToClear ?? []));
             if (publicKeys.length > 0 && options.message) {
               try {
-                if (typeof options.message.update === "function") {
-                  const msgPatch: Record<string, null> = {};
-                  for (const k of publicKeys) {
-                    msgPatch[`flags.pf1-next.appliedButtons.-=${k}`] = null;
+                const prevMap = { ...((options.message.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>) };
+                const removedBtnKeys: string[] = [];
+                for (const rawKey of publicKeys) {
+                  const safeKey = rawKey.includes(".") ? encodeFoundryFlagKey(rawKey) : rawKey;
+                  if (Object.prototype.hasOwnProperty.call(prevMap, safeKey)) {
+                    delete prevMap[safeKey];
+                    removedBtnKeys.push(safeKey);
+                  } else if (Object.prototype.hasOwnProperty.call(prevMap, rawKey)) {
+                    delete prevMap[rawKey];
+                    removedBtnKeys.push(safeKey);
+                  } else {
+                    removedBtnKeys.push(safeKey);
                   }
-                  await options.message.update(msgPatch);
+                }
+                if (typeof options.message.update === "function") {
+                  const msgPatch = buildFoundryFlagMapReplacePatch(
+                    "flags.pf1-next.appliedButtons",
+                    prevMap,
+                    removedBtnKeys,
+                  );
+                  if (Object.keys(msgPatch).length > 0) {
+                    await options.message.update(msgPatch);
+                  }
                 } else if (typeof options.message.setFlag === "function") {
-                  const prevMap = { ...((options.message.flags?.["pf1-next"]?.appliedButtons ?? {}) as Record<string, boolean>) };
-                  for (const k of publicKeys) delete prevMap[k];
                   await options.message.setFlag("pf1-next", "appliedButtons", prevMap);
                 }
               } catch {
@@ -935,6 +1082,7 @@ export function registerPF1NextRuntime(
             timestamp?: number;
             speaker?: { actor?: string };
             flags?: Record<string, Record<string, unknown> | undefined>;
+            update?: (data: Record<string, unknown>) => Promise<unknown>;
             setFlag?: (scope: string, key: string, value: unknown) => Promise<unknown>;
           } | null;
           const msgFlags = msgObj?.flags?.["pf1-next"];
@@ -944,7 +1092,7 @@ export function registerPF1NextRuntime(
             | Record<string, readonly Record<string, unknown>[]>
             | undefined;
 
-          // Shared preflight authorization, ammunition-commit (with 30s GM stale-pending override!), and hidden-target policy
+          // Synchronous preflight gate before locking/prompting (stale >=30s pending confirmed inside async runSequentialAll!)
           const pendingAtAll = Number(msgFlags?.ammoCommitPendingAt ?? 0);
           const canGmOverrideStalePendingAll = Boolean(runtime.game?.user?.isGM)
             && msgFlags?.ammoCommitPending === true
@@ -989,15 +1137,13 @@ export function registerPF1NextRuntime(
             runtime.ui?.notifications?.warn?.("Target or select a token before applying damage.");
             return;
           }
-          const hiddenActorUuidsAll = new Set<string>();
-          for (const a of resolvedSnapshots) {
-            const ref = preResolved.tokenRefsByActor.get(a as object) as { tokenId?: string; id?: string } | undefined;
-            const tid = ref?.tokenId ?? ref?.id;
-            const tok = tid ? runtime.canvas?.tokens?.get?.(tid) as { document?: { hidden?: boolean; disposition?: number } } | undefined : undefined;
-            if (tok?.document?.hidden || tok?.document?.disposition === -2) {
-              hiddenActorUuidsAll.add(String(a.uuid ?? a.id ?? "unknown"));
-            }
-          }
+          const hiddenActorUuidsAll = resolveHiddenActorUuidsForTargets(
+            resolvedSnapshots,
+            preResolved.tokenRefsByActor,
+            runtime,
+            false,
+            preResolved.hiddenActors,
+          );
           const hasAnyHiddenAll = hiddenActorUuidsAll.size > 0;
           const allRecipientsHidden = hiddenActorUuidsAll.size === resolvedSnapshots.length;
           if (hasAnyHiddenAll && !isAutoHiddenTargetMutationAllowed(runtime)) {
@@ -1029,6 +1175,10 @@ export function registerPF1NextRuntime(
           delete btn.dataset.pf1SelfConfirmRecipients;
 
           const runSequentialAll = async (): Promise<void> => {
+            // Confirm & clear durable stale pending ammo flag BEFORE acquiring locks (parity with single-row Apply!)
+            const ammoGate = await checkAndConfirmAmmoCommitGate(msgObj, runtime);
+            if (!ammoGate.allowed) return;
+
             const beforeByUuid = new Map<string, ActorHealthSnapshot>();
             const afterByUuid = new Map<string, ActorHealthSnapshot>();
             const actorsByUuid = new Map<string, SnapshotCapableActor>();
@@ -1039,7 +1189,17 @@ export function registerPF1NextRuntime(
             let anyApplied = false;
 
             const executeAll = async (): Promise<void> => {
-              // Acquire sorted actor locks INSIDE card lock so recipients, BEFORE+AFTER snapshots, and DR pools are atomic!
+              // Recheck live ammunition debit state INSIDE card lock before applying!
+              const liveFlagsAll = msgObj?.flags?.["pf1-next"];
+              if (liveFlagsAll?.ammoCommitFailed === true) {
+                runtime.ui?.notifications?.warn?.("Cancelled: ammunition debit failed for this attack card.");
+                return;
+              }
+              if (liveFlagsAll?.ammoCommitPending === true) {
+                runtime.ui?.notifications?.warn?.("Ammunition debit is still pending for this attack card.");
+                return;
+              }
+              // Acquire sorted actor locks INSIDE card lock so recipients, BEFORE+AFTER snapshots, and DR/ER pools are atomic!
               await withOrderedLocks({ actorKeys: resolvedSnapshots.map((a) => getActorLockKey(a)) }, async () => {
                 for (const a of resolvedSnapshots) {
                   const snap = readActorHealthSnapshot(a);
@@ -1055,18 +1215,7 @@ export function registerPF1NextRuntime(
                     ? rowRawInst.reduce((sum, inst) => sum + Math.max(0, Number(inst?.amount ?? inst?.value ?? 0)), 0)
                     : null;
                   const rowPreMit = rowBtn?.dataset?.preMitigated === "true";
-                  // Preserve complete typed hit metadata (including `hitGroup` for Manyshot, materials, magic, precision, etc.)
-                  const rawHitParts = Array.isArray(rowRawInst) && rowRawInst.length > 0
-                    ? rowRawInst
-                        .map((inst) => ({
-                          ...inst,
-                          amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
-                          damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
-                          ...(typeof inst?.hitGroup === "number" ? { hitGroup: inst.hitGroup } : {}),
-                          ...(Array.isArray(inst?.traits) ? { traits: inst.traits as readonly string[] } : {}),
-                        }))
-                        .filter((p) => p.amount > 0)
-                    : undefined;
+                  const rawHitParts = mapRawHitPartsForLivePools(rowRawInst);
                   const hitPayload: ChatActionPayload = {
                     ...basePayload,
                     action: "applyDamageNext",
@@ -1300,9 +1449,11 @@ export function registerPF1NextRuntime(
                   ];
                 }
               }
-              const drOnly = updates.filter((u) => u?.kind === "dr" && Number(u.absorbed ?? 0) > 0);
-              if (drOnly.length > 0) {
-                preMitigatedDrPoolUpdates = drOnly as unknown as readonly Record<string, unknown>[];
+              const finitePoolUpdates = updates.filter(
+                (u) => (u?.kind === "dr" || u?.kind === "energy-resistance") && Number(u.absorbed ?? 0) > 0,
+              );
+              if (finitePoolUpdates.length > 0) {
+                preMitigatedDrPoolUpdates = finitePoolUpdates as unknown as readonly Record<string, unknown>[];
               }
             }
           } else if (
@@ -1322,10 +1473,10 @@ export function registerPF1NextRuntime(
             if (matchedOutcome) {
               targetOutcomeIsHiddenOrSecret = Boolean(matchedOutcome.hidden || matchedOutcome.disposition === "secret");
               if (basePayload.action === "pf1-next-apply-target-damage" && sameTargetAlreadyMitigated) {
-                const drOnly = (matchedOutcome.damage?.poolUpdates ?? [])
-                  .filter((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0);
-                if (drOnly.length > 0) {
-                  preMitigatedDrPoolUpdates = drOnly as unknown as readonly Record<string, unknown>[];
+                const finitePoolUpdates = (matchedOutcome.damage?.poolUpdates ?? [])
+                  .filter((u) => (u.kind === "dr" || u.kind === "energy-resistance") && Number(u.absorbed ?? 0) > 0);
+                if (finitePoolUpdates.length > 0) {
+                  preMitigatedDrPoolUpdates = finitePoolUpdates as unknown as readonly Record<string, unknown>[];
                 }
                 const parts = (matchedOutcome.damage?.partBreakdowns ?? [])
                   .filter((p) => p.finalDamage > 0)
@@ -1337,20 +1488,27 @@ export function registerPF1NextRuntime(
             }
           }
 
+          // Resolve per-recipient hidden visibility up-front for BOTH strike and spell single-row actions!
+          const initialResolvedRow = resolveTargetActors(basePayload.targetId, basePayload.targetUuid, runtime);
+          const initialHiddenUuidsRow = resolveHiddenActorUuidsForTargets(
+            initialResolvedRow.actors as SnapshotCapableActor[],
+            initialResolvedRow.tokenRefsByActor,
+            runtime,
+            targetOutcomeIsHiddenOrSecret,
+            initialResolvedRow.hiddenActors,
+          );
+          const initialHasHiddenRow = targetOutcomeIsHiddenOrSecret || initialHiddenUuidsRow.size > 0;
+          const initialAllHiddenRow = initialResolvedRow.actors.length > 0
+            ? initialHiddenUuidsRow.size === initialResolvedRow.actors.length
+            : targetOutcomeIsHiddenOrSecret;
+
           const cardTimestamp = Number((msgObj as { timestamp?: number } | null)?.timestamp ?? Date.now()) || Date.now();
-          const rawHitPartsForLiveDr = Array.isArray(typedInstances) && typedInstances.length > 0
-            ? typedInstances
-                .map((inst) => ({
-                  amount: Math.max(0, Math.floor(Number(inst?.amount ?? inst?.value ?? 0))),
-                  damageType: String(inst?.damageType ?? inst?.type ?? "untyped"),
-                  ...(Array.isArray(inst?.traits) ? { traits: inst.traits as readonly string[] } : {}),
-                }))
-                .filter((p) => p.amount > 0)
-            : undefined;
+          const rawHitPartsForLiveDr = mapRawHitPartsForLivePools(typedInstances);
           const payload: ChatActionPayload = {
             ...basePayload,
             ...(msgFlags?.type === "spell-cast" ? { isSpellOrSupernatural: true } : {}),
-            ...(clickedMsgId ? { messageId: clickedMsgId, cardTimestamp, isHiddenOrSecret: targetOutcomeIsHiddenOrSecret } : {}),
+            ...(initialHiddenUuidsRow.size > 0 ? { hiddenActorUuids: initialHiddenUuidsRow } : {}),
+            ...(clickedMsgId ? { messageId: clickedMsgId, cardTimestamp, isHiddenOrSecret: initialAllHiddenRow } : {}),
             ...(rawHitPartsForLiveDr && rawHitPartsForLiveDr.length > 0 ? { rawHitParts: rawHitPartsForLiveDr } : {}),
             ...(useTypedDefenses && typedInstances
               ? {
@@ -1365,39 +1523,18 @@ export function registerPF1NextRuntime(
           };
 
           const btnKey = buildChatButtonKey(btn.dataset);
+          let rowHadHiddenTarget = initialHasHiddenRow;
           const runAction = async (): Promise<void> => {
             // Release/avoid holding ANY locks during UI confirmation prompts (Master Spec v2.5 L8)!
+            const ammoGate = await checkAndConfirmAmmoCommitGate(msgObj, runtime);
+            if (!ammoGate.allowed) return;
             const confirmFn =
               runtime.foundry?.applications?.api?.DialogV2?.confirm
               ?? (globalThis as { foundry?: { applications?: { api?: { DialogV2?: { confirm?: (o: Record<string, unknown>) => Promise<boolean> } } } } }).foundry?.applications?.api?.DialogV2?.confirm;
-            if (canGmOverrideStalePending) {
-              if (typeof confirmFn === "function") {
-                const overrideOk = await confirmFn({
-                  window: { title: "Override Pending Ammunition?" },
-                  content: "<p>Ammunition debit has been pending for over 30 seconds. Override and apply this card anyway?</p>",
-                });
-                if (!overrideOk) return;
-              }
-              if (msgObj && typeof msgObj.update === "function") {
-                try {
-                  await msgObj.update({ "flags.pf1-next.ammoCommitPending": false });
-                } catch {
-                  if (msgFlags) msgFlags.ammoCommitPending = false;
-                }
-              } else if (msgObj && typeof msgObj.setFlag === "function") {
-                try {
-                  await msgObj.setFlag("pf1-next", "ammoCommitPending", false);
-                } catch {
-                  if (msgFlags) msgFlags.ammoCommitPending = false;
-                }
-              } else if (msgFlags) {
-                msgFlags.ammoCommitPending = false;
-              }
-            }
             const existingPublicApplied = (msgFlags?.appliedButtons ?? {}) as Record<string, boolean>;
             const existingPrivateApplied = runtime.game?.user?.isGM ? readPrivateAppliedButtons(clickedMsgId, runtime) : {};
             // Block blind reapplication if ANY hidden-target receipt for this card + semantic action + target is still `"pending"` reconciliation!
-            if (targetOutcomeIsHiddenOrSecret && clickedMsgId && runtime.game?.user?.isGM) {
+            if (initialHasHiddenRow && clickedMsgId && runtime.game?.user?.isGM) {
               const hiddenReceipts = readHiddenOpReceipts(clickedMsgId, runtime);
               const semanticKind = basePayload.action === "applyConditionNext" ? "apply-condition" : "apply-damage";
               const targetHint = basePayload.targetUuid || basePayload.targetId || "";
@@ -1444,6 +1581,16 @@ export function registerPF1NextRuntime(
               : payload;
 
             const executeRowAction = async (): Promise<void> => {
+              // Recheck live ammunition debit state INSIDE card lock before applying!
+              const liveFlagsRow = msgObj?.flags?.["pf1-next"];
+              if (liveFlagsRow?.ammoCommitFailed === true) {
+                runtime.ui?.notifications?.warn?.("Attack was cancelled because ammunition debit failed.");
+                return;
+              }
+              if (liveFlagsRow?.ammoCommitPending === true) {
+                runtime.ui?.notifications?.warn?.("Ammunition debit is still completing — wait a moment and try again.");
+                return;
+              }
               if (msgFlags?.type === "strike-attack" || msgFlags?.type === "spell-cast") {
                 if (!runtime.game?.user?.isGM) {
                   runtime.ui?.notifications?.warn?.("Ask the active GM to apply this card action.");
@@ -1462,20 +1609,38 @@ export function registerPF1NextRuntime(
                   runtime.ui?.notifications?.warn?.(eligibility.reason ?? "Auto-apply is paused.");
                   return;
                 }
-
-                if (targetOutcomeIsHiddenOrSecret && !isAutoHiddenTargetMutationAllowed(runtime)) {
-                  runtime.ui?.notifications?.warn?.("Automatic hidden-target mutation is disabled.");
-                  return;
-                }
               }
 
               const isDamageAction =
                 effectivePayload.action === "applyDamageNext"
                 || effectivePayload.action === "pf1-next-apply-damage"
                 || effectivePayload.action === "pf1-next-apply-target-damage";
-              const preTargets = isDamageAction
-                ? (resolveTargetActors(effectivePayload.targetId, effectivePayload.targetUuid, runtime).actors as SnapshotCapableActor[])
-                : [];
+              const resolvedRow = resolveTargetActors(effectivePayload.targetId, effectivePayload.targetUuid, runtime);
+              const preTargets = resolvedRow.actors as SnapshotCapableActor[];
+              const hiddenActorUuidsRow = resolveHiddenActorUuidsForTargets(
+                preTargets,
+                resolvedRow.tokenRefsByActor,
+                runtime,
+                targetOutcomeIsHiddenOrSecret,
+                resolvedRow.hiddenActors,
+              );
+              const hasAnyHiddenRow = targetOutcomeIsHiddenOrSecret || hiddenActorUuidsRow.size > 0;
+              const allHiddenRow = preTargets.length > 0
+                ? hiddenActorUuidsRow.size === preTargets.length
+                : targetOutcomeIsHiddenOrSecret;
+              if (hasAnyHiddenRow) rowHadHiddenTarget = true;
+
+              if (hasAnyHiddenRow && !isAutoHiddenTargetMutationAllowed(runtime)) {
+                runtime.ui?.notifications?.warn?.("Automatic hidden-target mutation is disabled.");
+                return;
+              }
+
+              const rowActionPayload: ChatActionPayload = {
+                ...effectivePayload,
+                ...(hiddenActorUuidsRow.size > 0 ? { hiddenActorUuids: hiddenActorUuidsRow } : {}),
+                ...(clickedMsgId ? { isHiddenOrSecret: allHiddenRow } : {}),
+              };
+
               if (isDamageAction) {
                 const speakerActorId = (msgObj as { speaker?: { actor?: string } } | null)?.speaker?.actor;
                 const attackerUuid = typeof msgFlags?.attackerActorUuid === "string"
@@ -1520,7 +1685,7 @@ export function registerPF1NextRuntime(
                       actorsByUuid.set(snap.actorUuid, a);
                     }
                     const out = await handlePF1NextChatAction(
-                      { ...effectivePayload, pinnedActors: preTargets, _locksHeld: true },
+                      { ...rowActionPayload, pinnedActors: preTargets, _locksHeld: true },
                       runtime,
                     );
                     for (const [uuid, a] of actorsByUuid) {
@@ -1530,12 +1695,12 @@ export function registerPF1NextRuntime(
                   },
                 );
               } else {
-                res = await handlePF1NextChatAction(effectivePayload, runtime);
+                res = await handlePF1NextChatAction(rowActionPayload, runtime);
               }
               if (res.applied || (res.mitigatedZeroCount ?? 0) > 0) {
                 markChatButtonApplied(btn);
-                // Persist applied state durably; keep hidden/SECRET target receipts strictly in GM private store (unconditional)!
-                const storePrivately = targetOutcomeIsHiddenOrSecret;
+                // Persist applied state durably; keep ANY hidden/SECRET target button state strictly in GM private store!
+                const storePrivately = hasAnyHiddenRow;
                 if (storePrivately) {
                   await recordPrivateAppliedButtons(clickedMsgId, { [btnKey]: true }, runtime);
                 } else if (msgObj && typeof msgObj.setFlag === "function") {
@@ -1565,7 +1730,8 @@ export function registerPF1NextRuntime(
                     actorsByUuid,
                     runtime,
                     {
-                      isHiddenTarget: targetOutcomeIsHiddenOrSecret,
+                      isHiddenTarget: allHiddenRow,
+                      hiddenActorUuids: hiddenActorUuidsRow,
                       buttonsToReset: [btn],
                       publicButtonKeysToClear: storePrivately ? [] : [btnKey],
                       privateButtonKeysToClear: storePrivately ? [btnKey] : [],
@@ -1595,7 +1761,7 @@ export function registerPF1NextRuntime(
           void runAction().finally(() => {
             if (btn.dataset) delete btn.dataset.pf1Busy;
             btn.disabled = false;
-            if (targetOutcomeIsHiddenOrSecret && runtime.game?.user?.isGM) {
+            if (rowHadHiddenTarget && runtime.game?.user?.isGM) {
               renderPendingHiddenReconciliationStrip(root, message, runtime);
             }
           });
@@ -1644,10 +1810,12 @@ export function registerPF1NextRuntime(
             system?: {
               attributes?: { hp?: { value?: number; max?: number } };
               traits?: { fastHealing?: string; regen?: string };
-              abilities?: { con?: { mod?: number } };
+              abilities?: { con?: { mod?: number; total?: number; value?: number } };
+              rollAbility?: (ab: string, opts?: Record<string, unknown>) => Promise<unknown>;
             };
             flags?: Record<string, Record<string, unknown> | undefined>;
             rollAbilityTest?: (ab: string, opts?: Record<string, unknown>) => Promise<unknown>;
+            toggleStatusEffect?: (id: string, opts?: Record<string, unknown>) => Promise<unknown>;
             applyDamage?: (amt: number, opts?: unknown) => Promise<unknown>;
             update?: (data: Record<string, unknown>) => Promise<unknown>;
           } | null;
@@ -1726,14 +1894,24 @@ export function registerPF1NextRuntime(
       if (!activeActor || (!isGM && activeComb?.hidden)) return;
       const combatIdForStrip = comb.id ?? null;
       const roundForStrip = Number(comb.round ?? 0);
+      const turnTokenForStrip = `${combatIdForStrip ?? ""}:${roundForStrip}:${activeComb?.id ?? activeActor.id ?? ""}`;
       const readResolvedTurnStartKinds = (actorRec: typeof activeActor): Set<string> => {
         const rec = actorRec?.flags?.["pf1-next"]?.turnStartResolved as
-          | { combatId?: string | null; round?: number; kinds?: Record<string, unknown> }
+          | { combatId?: string | null; round?: number; turnToken?: string; kinds?: Record<string, unknown> }
           | undefined;
         const out = new Set<string>();
-        if (rec && rec.combatId === combatIdForStrip && Number(rec.round) === roundForStrip && rec.kinds && typeof rec.kinds === "object") {
+        if (rec?.kinds && typeof rec.kinds === "object") {
           for (const [k, v] of Object.entries(rec.kinds)) {
-            if (v) out.add(k);
+            if (typeof v === "string") {
+              if (v === turnTokenForStrip) out.add(k);
+            } else if (
+              v === true
+              && rec.turnToken === undefined
+              && rec.combatId === combatIdForStrip
+              && Number(rec.round) === roundForStrip
+            ) {
+              out.add(k);
+            }
           }
         }
         return out;
@@ -1741,16 +1919,27 @@ export function registerPF1NextRuntime(
       const persistResolvedTurnStartKind = async (actorRec: typeof activeActor, kind: string): Promise<void> => {
         if (!actorRec || typeof actorRec.update !== "function") return;
         const prev = readResolvedTurnStartKinds(actorRec);
-        const kindsObj: Record<string, boolean> = {};
-        for (const k of prev) kindsObj[k] = true;
-        kindsObj[kind] = true;
+        const kindsObj: Record<string, string> = {};
+        for (const k of prev) kindsObj[k] = turnTokenForStrip;
+        kindsObj[kind] = turnTokenForStrip;
+        const nextRecord = {
+          combatId: combatIdForStrip,
+          round: roundForStrip,
+          turnToken: turnTokenForStrip,
+          kinds: kindsObj,
+        };
+        const forcedReplacement = (globalThis as {
+          foundry?: { data?: { operators?: { ForcedReplacement?: { create?: (val: unknown) => unknown } } } };
+        }).foundry?.data?.operators?.ForcedReplacement;
         await actorRec.update({
-          "flags.pf1-next.turnStartResolved": {
-            combatId: combatIdForStrip,
-            round: roundForStrip,
-            kinds: kindsObj,
-          },
+          "flags.pf1-next.turnStartResolved": typeof forcedReplacement?.create === "function"
+            ? forcedReplacement.create(nextRecord)
+            : nextRecord,
         });
+        if (actorRec.flags && typeof actorRec.flags === "object") {
+          actorRec.flags["pf1-next"] ??= {};
+          actorRec.flags["pf1-next"].turnStartResolved = nextRecord;
+        }
       };
 
       const fhMatch = String(activeActor.flags?.["pf1-next"]?.fastHealing ?? activeActor.system?.traits?.fastHealing ?? "").match(/\d+/);
@@ -1788,6 +1977,29 @@ export function registerPF1NextRuntime(
       const conTotalVal = Number((activeActor.system as { abilities?: { con?: { total?: number; value?: number } } } | undefined)?.abilities?.con?.total
         ?? (activeActor.system as { abilities?: { con?: { total?: number; value?: number } } } | undefined)?.abilities?.con?.value
         ?? 10);
+      const initialResolvedForStrip = readResolvedTurnStartKinds(activeActor);
+      // Single-writer authority: when an active GM clock client is running in the live world,
+      // the GM combat clock owns automatic Fast Healing, non-suppressed Regeneration, and auto-Bleed
+      // so neither the GM nor players can double-apply via the ephemeral strip.
+      const gmClockActive = Boolean(
+        runtime.game?.users?.activeGM
+        || runtime.game?.user?.isActiveGM === true,
+      );
+      if (gmClockActive) {
+        initialResolvedForStrip.add("fast-healing");
+        if (!regenSuppressed) {
+          initialResolvedForStrip.add("regeneration");
+        }
+        let autoApplyBleed = false;
+        try {
+          autoApplyBleed = Boolean(runtime.game?.settings?.get?.("pf1", "autoApplyDamage"));
+        } catch {
+          autoApplyBleed = false;
+        }
+        if (autoApplyBleed) {
+          initialResolvedForStrip.add("bleed");
+        }
+      }
       const stripInput: TurnStartActorInput = {
         id: String(activeActor.id ?? ""),
         name: String(activeActor.name ?? "Actor"),
@@ -1803,7 +2015,7 @@ export function registerPF1NextRuntime(
         regenerationSuppressed: regenSuppressed,
         regenerationSuppressedReason: supObj?.suppressedBy ? `Suppressed (${supObj.suppressedBy})` : null,
         concentrationEffects: concentrationList,
-        resolvedKinds: readResolvedTurnStartKinds(activeActor),
+        resolvedKinds: initialResolvedForStrip,
       };
       const ctx = buildTurnStartStripContext(stripInput, { isGM });
       if (ctx.shouldDisplay && doc?.body?.insertAdjacentHTML) {
@@ -1821,7 +2033,7 @@ export function registerPF1NextRuntime(
           .join("");
         doc.body.insertAdjacentHTML(
           "beforeend",
-          `<aside class="pf1-next-turn-strip" data-actor-id="${escapeHtml(ctx.actorId)}" data-combat-id="${escapeHtml(combatIdForStrip ?? "")}" data-round="${escapeHtml(String(roundForStrip))}"><span class="pf1-next-turn-strip__actor">${escapeHtml(ctx.actorName)}</span><div class="pf1-next-turn-strip__actions">${btns}</div><button type="button" class="pf1-next-turn-strip__dismiss" aria-label="Dismiss">&times;</button></aside>`,
+          `<aside class="pf1-next-turn-strip" data-actor-id="${escapeHtml(ctx.actorId)}" data-combat-id="${escapeHtml(combatIdForStrip ?? "")}" data-round="${escapeHtml(String(roundForStrip))}" data-turn-token="${escapeHtml(turnTokenForStrip)}"><span class="pf1-next-turn-strip__actor">${escapeHtml(ctx.actorName)}</span><div class="pf1-next-turn-strip__actions">${btns}</div><button type="button" class="pf1-next-turn-strip__dismiss" aria-label="Dismiss">&times;</button></aside>`,
         );
         const stripEl = doc.querySelector?.(".pf1-next-turn-strip");
         stripEl?.addEventListener?.("click", (ev) => {
@@ -1842,30 +2054,44 @@ export function registerPF1NextRuntime(
           void (async () => {
             try {
               const kindKey = prompt.kind === "concentration" ? `concentration:${prompt.effectId ?? prompt.id}` : prompt.kind;
+              let resolvedThisClick = false;
               await withActorLock(getActorLockKey(activeActor), async () => {
                 // Re-check persisted per-turn resolution record inside actor lock so combat clock & GM+player clicks NEVER double-apply!
                 if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
                   runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
+                  resolvedThisClick = true;
                   return;
                 }
                 if (prompt.kind === "stabilize") {
                   // CRB p. 190: DC 10 Constitution check with a penalty equal to negative HP total!
                   const liveHp = Number(activeActor.system?.attributes?.hp?.value ?? 0);
                   const negPenalty = Math.abs(Math.min(0, Math.floor(liveHp)));
-                  const conMod = Number((activeActor.system as { abilities?: { con?: { mod?: number } } } | undefined)?.abilities?.con?.mod ?? 0) || 0;
+                  const conMod = Number(activeActor.system?.abilities?.con?.mod ?? 0) || 0;
+                  const rollOpts: Record<string, unknown> = {
+                    parts: negPenalty > 0 ? [`-${negPenalty}[Dying]`] : [],
+                    dc: 10,
+                    flavor: `Stabilize Check (DC 10${negPenalty > 0 ? `, -${negPenalty} negative HP` : ""})`,
+                  };
                   let checkTotal: number | null = null;
-                  if (typeof activeActor.rollAbilityTest === "function") {
-                    const rollRes = await (activeActor.rollAbilityTest as (ab: string, opts?: Record<string, unknown>) => Promise<unknown>)(
-                      "con",
-                      {
-                        parts: negPenalty > 0 ? [`-${negPenalty}[Dying]`] : [],
-                        dc: 10,
-                        flavor: `Stabilize Check (DC 10${negPenalty > 0 ? `, -${negPenalty} negative HP` : ""})`,
-                      },
-                    );
-                    const totalVal = Number((rollRes as { total?: number; rolls?: Array<{ total?: number }> } | null)?.total
-                      ?? (rollRes as { rolls?: Array<{ total?: number }> } | null)?.rolls?.[0]?.total);
-                    if (Number.isFinite(totalVal)) checkTotal = totalVal;
+                  let cancelled = false;
+                  if (typeof activeActor.system?.rollAbility === "function") {
+                    const rollRes = await activeActor.system.rollAbility("con", rollOpts);
+                    if (rollRes == null) {
+                      cancelled = true;
+                    } else {
+                      const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
+                      const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
+                      if (Number.isFinite(totalVal)) checkTotal = totalVal;
+                    }
+                  } else if (typeof activeActor.rollAbilityTest === "function") {
+                    const rollRes = await activeActor.rollAbilityTest("con", rollOpts);
+                    if (rollRes == null) {
+                      cancelled = true;
+                    } else {
+                      const typedRes = rollRes as { roll?: { total?: number }; total?: number; rolls?: Array<{ total?: number }> };
+                      const totalVal = Number(typedRes.roll?.total ?? typedRes.total ?? typedRes.rolls?.[0]?.total);
+                      if (Number.isFinite(totalVal)) checkTotal = totalVal;
+                    }
                   } else {
                     const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
                     if (typeof RollCtor === "function") {
@@ -1874,10 +2100,13 @@ export function registerPF1NextRuntime(
                       checkTotal = Number(roll.total ?? 0);
                     }
                   }
+                  if (cancelled) {
+                    return;
+                  }
                   if (checkTotal !== null) {
                     const stabilized = checkTotal >= 10;
-                    if (stabilized && typeof (activeActor as { toggleStatusEffect?: (id: string, opts?: Record<string, unknown>) => Promise<unknown> }).toggleStatusEffect === "function") {
-                      await (activeActor as { toggleStatusEffect: (id: string, opts?: Record<string, unknown>) => Promise<unknown> }).toggleStatusEffect("stable", { active: true });
+                    if (stabilized && typeof activeActor.toggleStatusEffect === "function") {
+                      await activeActor.toggleStatusEffect("stable", { active: true });
                     }
                     runtime.ui?.notifications?.info?.(
                       stabilized
@@ -1886,12 +2115,14 @@ export function registerPF1NextRuntime(
                     );
                   }
                   await persistResolvedTurnStartKind(activeActor, kindKey);
+                  resolvedThisClick = true;
                 } else if (prompt.kind === "fast-healing" || prompt.kind === "regeneration") {
                   const healAmt = Math.max(1, Math.floor(Number(prompt.amount ?? 1)));
+                  await persistResolvedTurnStartKind(activeActor, kindKey);
                   if (typeof activeActor.applyDamage === "function") {
                     await activeActor.applyDamage(-healAmt);
                   }
-                  await persistResolvedTurnStartKind(activeActor, kindKey);
+                  resolvedThisClick = true;
                 } else if (prompt.kind === "bleed") {
                   const formula = (prompt.formula || "1d6").trim();
                   const RollCtor = runtime.Roll ?? (g as { Roll?: FoundryRuntimeAdapter["Roll"] }).Roll;
@@ -1904,15 +2135,21 @@ export function registerPF1NextRuntime(
                     const parsed = Number.parseInt(formula, 10);
                     total = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
                   }
+                  await persistResolvedTurnStartKind(activeActor, kindKey);
                   if (total > 0 && typeof activeActor.applyDamage === "function") {
                     await activeActor.applyDamage(total, { resolveDefenses: false });
                   }
-                  await persistResolvedTurnStartKind(activeActor, kindKey);
+                  resolvedThisClick = true;
                 } else if (prompt.kind === "concentration") {
                   runtime.ui?.notifications?.info?.(`Maintained concentration on ${prompt.label.replace(/^Maintain:\s*/, "")}.`);
                   await persistResolvedTurnStartKind(activeActor, kindKey);
+                  resolvedThisClick = true;
                 }
               });
+              if (!resolvedThisClick) {
+                actionBtn.disabled = false;
+                return;
+              }
               actionBtn.remove?.();
               const remaining = Array.from(stripEl.querySelectorAll?.(".pf1-next-turn-strip__btn") ?? []);
               if (remaining.length === 0) {
@@ -1943,7 +2180,7 @@ export function registerPF1NextRuntime(
       const ch = changed as { flags?: Record<string, Record<string, unknown> | undefined> } | null;
       if (!act?.id) return;
       const resolvedRec = act.flags?.["pf1-next"]?.turnStartResolved as
-        | { combatId?: string | null; round?: number; kinds?: Record<string, unknown> }
+        | { combatId?: string | null; round?: number; turnToken?: string; kinds?: Record<string, unknown> }
         | undefined;
       if (!resolvedRec?.kinds || typeof resolvedRec.kinds !== "object") return;
       if (ch?.flags && !("pf1-next" in ch.flags) && ch.flags["pf1-next"] === undefined) return;
@@ -1963,11 +2200,23 @@ export function registerPF1NextRuntime(
       if (!stripEl || stripEl.dataset?.actorId !== act.id) return;
       const stripCombatId = stripEl.dataset?.combatId ?? "";
       const stripRound = Number(stripEl.dataset?.round ?? NaN);
-      if ((resolvedRec.combatId ?? "") !== stripCombatId || Number(resolvedRec.round) !== stripRound) return;
+      const stripToken = stripEl.dataset?.turnToken ?? "";
+      const matchesTurnValue = (val: unknown): boolean => {
+        if (typeof val === "string") {
+          if (stripToken) return val === stripToken;
+          return val.startsWith(`${stripCombatId}:${stripRound}:`);
+        }
+        return (
+          val === true
+          && resolvedRec.turnToken === undefined
+          && (resolvedRec.combatId ?? "") === stripCombatId
+          && Number(resolvedRec.round) === stripRound
+        );
+      };
       for (const btn of Array.from(stripEl.querySelectorAll?.(".pf1-next-turn-strip__btn") ?? [])) {
         const key = btn.dataset?.resolvedKey ?? btn.dataset?.promptKind ?? "";
         const kind = btn.dataset?.promptKind ?? "";
-        if ((key && resolvedRec.kinds[key]) || (kind && resolvedRec.kinds[kind])) {
+        if ((key && matchesTurnValue(resolvedRec.kinds[key])) || (kind && matchesTurnValue(resolvedRec.kinds[kind]))) {
           btn.remove?.();
         }
       }

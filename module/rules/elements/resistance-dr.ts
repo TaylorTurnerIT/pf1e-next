@@ -149,9 +149,19 @@ export interface ResolvedDREntry {
   readonly sourceLabel: string;
 }
 
+export interface ResolvedEnergyResistanceEntry {
+  readonly id?: string;
+  readonly energyType: string;
+  readonly value: number;
+  readonly poolMax: number | null;
+  readonly poolRemaining?: number | null;
+  readonly sourceLabel: string;
+}
+
 export interface EvaluatedDefenses {
   readonly dr: readonly ResolvedDREntry[];
   readonly energyResistance: ReadonlyMap<string, number>;
+  readonly energyResistancePools?: readonly ResolvedEnergyResistanceEntry[];
   readonly hardness: number;
   readonly damageImmunities: ReadonlySet<string>;
   readonly conditionImmunities: ReadonlySet<string>;
@@ -171,6 +181,7 @@ export function evaluateResistanceDR(
 ): EvaluatedDefenses {
   const drBySignature = new Map<string, ResolvedDREntry>();
   const energyResistance = new Map<string, number>();
+  const energyResistancePoolsBySig = new Map<string, ResolvedEnergyResistanceEntry>();
   let hardness = 0;
   const damageImmunities = new Set<string>();
   const conditionImmunities = new Set<string>();
@@ -232,8 +243,25 @@ export function evaluateResistanceDR(
         if (val <= 0 || !rule.energyTypes) break;
         for (const energy of rule.energyTypes) {
           const key = normalizeDamageTrait(energy);
-          const current = energyResistance.get(key) ?? 0;
-          energyResistance.set(key, stackingMode === "add-explicit" ? current + val : Math.max(current, val));
+          if (poolMax !== null) {
+            const entryId = typeof rule.id === "string" && rule.id.length > 0
+              ? (rule.energyTypes.length > 1 ? `${rule.id}:${key}` : rule.id)
+              : `re-er:${i}:${key}:${val}`;
+            const sig = `${key}:pool:${entryId}`;
+            const existing = energyResistancePoolsBySig.get(sig);
+            if (!existing || val > existing.value) {
+              energyResistancePoolsBySig.set(sig, {
+                id: entryId,
+                energyType: key,
+                value: val,
+                poolMax,
+                sourceLabel: rule.label ?? rule.sourceTag ?? `ER ${val} (${key})`,
+              });
+            }
+          } else {
+            const current = energyResistance.get(key) ?? 0;
+            energyResistance.set(key, stackingMode === "add-explicit" ? current + val : Math.max(current, val));
+          }
         }
         break;
       }
@@ -259,9 +287,11 @@ export function evaluateResistanceDR(
     }
   }
 
+  const energyResistancePools = [...energyResistancePoolsBySig.values()];
   return {
     dr: [...drBySignature.values()],
     energyResistance,
+    ...(energyResistancePools.length > 0 ? { energyResistancePools } : {}),
     hardness,
     damageImmunities,
     conditionImmunities,
@@ -382,11 +412,27 @@ export function resolveIncomingDamage(
       sourceLabel: entry.sourceLabel,
     };
   });
-  const baseTargetDefense: Omit<TargetDefenseProfile, "dr"> = {
-    energyResistance: Array.from(defenses.energyResistance.entries(), ([energyType, value]) => ({
+  let activeErSpecs = [
+    ...Array.from(defenses.energyResistance.entries(), ([energyType, value], idx) => ({
+      id: `er-${idx}:${energyType}`,
       energyType,
       value,
+      sourceLabel: `ER ${value} (${energyType})`,
     })),
+    ...(defenses.energyResistancePools ?? []).map((entry, idx) => {
+      const resolvedPoolRem = entry.poolRemaining !== undefined
+        ? entry.poolRemaining
+        : (entry.poolMax !== undefined ? entry.poolMax : null);
+      return {
+        id: entry.id ?? `er-pool-${idx}:${entry.energyType}`,
+        energyType: entry.energyType,
+        value: entry.value,
+        ...(resolvedPoolRem !== null ? { poolRemaining: resolvedPoolRem } : {}),
+        sourceLabel: entry.sourceLabel,
+      };
+    }),
+  ];
+  const baseTargetDefense: Omit<TargetDefenseProfile, "dr" | "energyResistance"> = {
     energyImmunity: [...defenses.damageImmunities],
     energyVulnerability: [...defenses.vulnerabilities],
     hardness: defenses.hardness,
@@ -487,7 +533,7 @@ export function resolveIncomingDamage(
         ...(options.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
         ...(options.save ? { save: options.save } : {}),
       },
-      { ...baseTargetDefense, dr: activeDrSpecs },
+      { ...baseTargetDefense, dr: activeDrSpecs, energyResistance: activeErSpecs },
     );
 
     if (resolved.saveFeatureTriggered !== "none") {
@@ -496,16 +542,25 @@ export function resolveIncomingDamage(
     lastSaveMultiplier = resolved.saveMultiplier;
 
     if (resolved.poolUpdates.length > 0) {
-      const remById = new Map<string, number>();
+      const drRemById = new Map<string, number>();
+      const erRemById = new Map<string, number>();
       for (const upd of resolved.poolUpdates) {
         if (upd.kind === "dr") {
           allDrPoolUpdates.push(upd);
-          remById.set(upd.id, upd.remainingAfter);
+          drRemById.set(upd.id, upd.remainingAfter);
+        } else if (upd.kind === "energy-resistance") {
+          allDrPoolUpdates.push(upd);
+          erRemById.set(upd.id, upd.remainingAfter);
         }
       }
-      if (remById.size > 0) {
+      if (drRemById.size > 0) {
         activeDrSpecs = activeDrSpecs.map((spec) =>
-          remById.has(spec.id) ? { ...spec, poolRemaining: remById.get(spec.id)! } : spec,
+          drRemById.has(spec.id) ? { ...spec, poolRemaining: drRemById.get(spec.id)! } : spec,
+        );
+      }
+      if (erRemById.size > 0) {
+        activeErSpecs = activeErSpecs.map((spec) =>
+          erRemById.has(spec.id) ? { ...spec, poolRemaining: erRemById.get(spec.id)! } : spec,
         );
       }
     }

@@ -20,6 +20,7 @@ export interface ActorHealthSnapshot {
   readonly tempVigor?: number;
   readonly wounds?: number;
   readonly defensePools?: Readonly<Record<string, number>>;
+  readonly erDefensePools?: Readonly<Record<string, number>>;
 }
 
 export interface AppliedUndoRecord {
@@ -178,26 +179,40 @@ export function checkUndoDrift(
     const deltaHp = entry.before.hp - entry.after.hp;
     const deltaTemp = entry.before.temp - entry.after.temp;
     const deltaNonlethal = entry.before.nonlethal - entry.after.nonlethal;
-    const poolIds = new Set<string>([
-      ...Object.keys(entry.before.defensePools ?? {}),
-      ...Object.keys(entry.after.defensePools ?? {}),
-    ]);
-    let poolDrifted = false;
-    const defensePools: Record<string, number> = {};
-    for (const poolId of poolIds) {
-      const hasBefore = Boolean(entry.before.defensePools && Object.prototype.hasOwnProperty.call(entry.before.defensePools, poolId));
-      const hasAfter = Boolean(entry.after.defensePools && Object.prototype.hasOwnProperty.call(entry.after.defensePools, poolId));
-      const beforeRem = hasBefore ? entry.before.defensePools![poolId]! : entry.after.defensePools![poolId]!;
-      const afterRem = hasAfter ? entry.after.defensePools![poolId]! : beforeRem;
-      const curRem = cur.defensePools?.[poolId];
-      if (hasAfter && curRem !== undefined && curRem !== afterRem) {
-        poolDrifted = true;
+    const evaluatePoolMapDrift = (
+      beforeMap: Readonly<Record<string, number>> | undefined,
+      afterMap: Readonly<Record<string, number>> | undefined,
+      curMap: Readonly<Record<string, number>> | undefined,
+    ): { readonly drifted: boolean; readonly restore: Record<string, number> } => {
+      const poolIds = new Set<string>([
+        ...Object.keys(beforeMap ?? {}),
+        ...Object.keys(afterMap ?? {}),
+      ]);
+      let mapDrifted = false;
+      const restore: Record<string, number> = {};
+      for (const poolId of poolIds) {
+        const hasBefore = Boolean(beforeMap && Object.prototype.hasOwnProperty.call(beforeMap, poolId));
+        const hasAfter = Boolean(afterMap && Object.prototype.hasOwnProperty.call(afterMap, poolId));
+        const beforeRem = hasBefore ? beforeMap![poolId]! : afterMap![poolId]!;
+        const afterRem = hasAfter ? afterMap![poolId]! : beforeRem;
+        const hasCur = Boolean(curMap && Object.prototype.hasOwnProperty.call(curMap, poolId));
+        const curRem = hasCur ? curMap![poolId] : undefined;
+        // Detect BOTH balance drift AND vanished/removed pools (never resurrect a vanished pool on Undo!).
+        if (hasAfter && (!hasCur || curRem === undefined || curRem !== afterRem)) {
+          mapDrifted = true;
+        }
+        const deltaPool = beforeRem - afterRem;
+        if (hasCur && curRem !== undefined && deltaPool !== 0) {
+          restore[poolId] = Math.max(0, curRem + deltaPool);
+        }
       }
-      const deltaPool = beforeRem - afterRem;
-      if (deltaPool !== 0) {
-        defensePools[poolId] = Math.max(0, (curRem ?? afterRem) + deltaPool);
-      }
-    }
+      return { drifted: mapDrifted, restore };
+    };
+    const drPoolCheck = evaluatePoolMapDrift(entry.before.defensePools, entry.after.defensePools, cur.defensePools);
+    const erPoolCheck = evaluatePoolMapDrift(entry.before.erDefensePools, entry.after.erDefensePools, cur.erDefensePools);
+    const poolDrifted = drPoolCheck.drifted || erPoolCheck.drifted;
+    const defensePools = drPoolCheck.restore;
+    const erDefensePools = erPoolCheck.restore;
     if (poolDrifted && !drifted) {
       driftedActorUuids.push(entry.actorUuid);
     }
@@ -221,6 +236,7 @@ export function checkUndoDrift(
           ? { wounds: cur.wounds + (entry.before.wounds - (entry.after.wounds ?? entry.before.wounds)) }
           : {}),
         ...(Object.keys(defensePools).length > 0 ? { defensePools } : {}),
+        ...(Object.keys(erDefensePools).length > 0 ? { erDefensePools } : {}),
       },
     });
   }

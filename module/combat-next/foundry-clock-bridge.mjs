@@ -23,6 +23,7 @@ import {
   getDurationRingMetadata,
 } from "./buff-clock-manager.ts";
 import { mergeBleedAmounts } from "./conditions-next.ts";
+import { getActorLockKey, withActorLock } from "../ux-next/actor-lock.ts";
 
 const defaultGame = () => (typeof game === "undefined" ? undefined : game);
 const defaultCanvas = () => (typeof canvas === "undefined" ? undefined : canvas);
@@ -721,7 +722,51 @@ export async function processActorCombatTurnStart(actor, {
   const events = [];
   const lines = [];
   const actionsHtml = [];
-  const resolvedTurnStartKinds = {};
+  const turnToken = `${combat?.id ?? ""}:${resolvedRound ?? ""}:${resolvedCombatantId ?? actor.id ?? ""}`;
+  const readCurrentTurnKinds = () => {
+    const prevRec = actor.flags?.["pf1-next"]?.turnStartResolved;
+    const out = {};
+    if (!prevRec?.kinds || typeof prevRec.kinds !== "object") return out;
+    for (const [k, v] of Object.entries(prevRec.kinds)) {
+      if (typeof v === "string") {
+        if (v === turnToken) out[k] = turnToken;
+      }
+      else if (
+        v === true
+        && prevRec.turnToken === undefined
+        && prevRec.combatId === (combat?.id ?? null)
+        && Number(prevRec.round) === Number(resolvedRound)
+      ) {
+        out[k] = turnToken;
+      }
+    }
+    return out;
+  };
+  const isTurnStartKindResolved = (kind) => Object.prototype.hasOwnProperty.call(readCurrentTurnKinds(), kind);
+  const persistTurnStartClaim = async (kind) => {
+    if (typeof actor.update !== "function") return;
+    const nextKinds = { ...readCurrentTurnKinds(), [kind]: turnToken };
+    const nextRecord = {
+      combatId: combat?.id ?? null,
+      round: resolvedRound,
+      turnToken,
+      kinds: nextKinds,
+    };
+    const forcedReplacement = globalThis.foundry?.data?.operators?.ForcedReplacement;
+    const value = typeof forcedReplacement?.create === "function"
+      ? forcedReplacement.create(nextRecord)
+      : nextRecord;
+    await actor.update({ "flags.pf1-next.turnStartResolved": value });
+    if (
+      actor.flags
+      && typeof actor.flags === "object"
+      && actor.flags["pf1-next"]?.turnStartResolved?.turnToken !== turnToken
+    ) {
+      actor.flags["pf1-next"] ??= {};
+      actor.flags["pf1-next"].turnStartResolved = nextRecord;
+    }
+  };
+
   const hpObj = actor.system?.attributes?.hp ?? {};
   let currentHp = Number(hpObj.value ?? 0);
   const maxHp = Number(hpObj.max ?? currentHp);
@@ -757,16 +802,28 @@ export async function processActorCombatTurnStart(actor, {
     else if (currentHp < maxHp) {
       const heal = Math.min(regenAmount, maxHp - currentHp);
       if (heal > 0) {
-        if (typeof actor.applyDamage === "function") {
-          await actor.applyDamage(-heal);
+        const applied = await withActorLock(getActorLockKey(actor), async () => {
+          if (isTurnStartKindResolved("regeneration")) return false;
+          // Persist authoritative claim BEFORE applying heal so concurrent clicks can NEVER double-heal!
+          try {
+            await persistTurnStartClaim("regeneration");
+          }
+          catch {
+            // Non-blocking bookkeeping failure
+          }
+          if (typeof actor.applyDamage === "function") {
+            await actor.applyDamage(-heal);
+          }
+          else if (typeof actor.update === "function") {
+            await actor.update({ "system.attributes.hp.value": currentHp + heal });
+          }
+          return true;
+        });
+        if (applied) {
+          currentHp += heal;
+          events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: heal });
+          lines.push(`Regeneration heals +${heal} HP.`);
         }
-        else if (typeof actor.update === "function") {
-          await actor.update({ "system.attributes.hp.value": currentHp + heal });
-        }
-        currentHp += heal;
-        resolvedTurnStartKinds.regeneration = true;
-        events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: heal });
-        lines.push(`Regeneration heals +${heal} HP.`);
       }
     }
   }
@@ -778,16 +835,27 @@ export async function processActorCombatTurnStart(actor, {
   if (fastHealing > 0 && currentHp > -conScore && currentHp < maxHp) {
     const heal = Math.min(fastHealing, maxHp - currentHp);
     if (heal > 0) {
-      if (typeof actor.applyDamage === "function") {
-        await actor.applyDamage(-heal);
+      const applied = await withActorLock(getActorLockKey(actor), async () => {
+        if (isTurnStartKindResolved("fast-healing")) return false;
+        try {
+          await persistTurnStartClaim("fast-healing");
+        }
+        catch {
+          // Non-blocking bookkeeping failure
+        }
+        if (typeof actor.applyDamage === "function") {
+          await actor.applyDamage(-heal);
+        }
+        else if (typeof actor.update === "function") {
+          await actor.update({ "system.attributes.hp.value": currentHp + heal });
+        }
+        return true;
+      });
+      if (applied) {
+        currentHp += heal;
+        events.push({ kind: "fast-healing-tick", actorId: actor.id, amountHealed: heal });
+        lines.push(`Fast Healing restores +${heal} HP.`);
       }
-      else if (typeof actor.update === "function") {
-        await actor.update({ "system.attributes.hp.value": currentHp + heal });
-      }
-      currentHp += heal;
-      resolvedTurnStartKinds["fast-healing"] = true;
-      events.push({ kind: "fast-healing-tick", actorId: actor.id, amountHealed: heal });
-      lines.push(`Fast Healing restores +${heal} HP.`);
     }
   }
 
@@ -796,9 +864,20 @@ export async function processActorCombatTurnStart(actor, {
     || (statuses.has("bleed") ? 1 : 0);
   if (statuses.has("bleed") && bleedAmount > 0) {
     if (autoApply && typeof actor.applyDamage === "function") {
-      await actor.applyDamage(bleedAmount, { resolveDefenses: false });
-      resolvedTurnStartKinds.bleed = true;
-      lines.push(`Bleed deals ${bleedAmount} damage.`);
+      const applied = await withActorLock(getActorLockKey(actor), async () => {
+        if (isTurnStartKindResolved("bleed")) return false;
+        try {
+          await persistTurnStartClaim("bleed");
+        }
+        catch {
+          // Non-blocking bookkeeping failure
+        }
+        await actor.applyDamage(bleedAmount, { resolveDefenses: false });
+        return true;
+      });
+      if (applied) {
+        lines.push(`Bleed deals ${bleedAmount} damage.`);
+      }
     }
     else {
       lines.push(`Bleed: ${bleedAmount} damage at start of turn.`);
@@ -846,29 +925,6 @@ export async function processActorCombatTurnStart(actor, {
     const actionCost = activeConc.actionCost === "swift" ? "Swift" : "Standard";
     lines.push(`Concentrating on ${escapeTickHtml(activeConc.spellName ?? "spell")} (${actionCost} action to maintain).`);
     events.push({ kind: "concentration-prompt", actorId: actor.id, spellName: activeConc.spellName ?? "spell" });
-  }
-
-  // Persist shared per-turn resolution record so the ephemeral turn-start strip NEVER duplicates already-applied periodic ticks!
-  if (Object.keys(resolvedTurnStartKinds).length > 0 && typeof actor.update === "function") {
-    try {
-      const prevRec = actor.flags?.["pf1-next"]?.turnStartResolved;
-      const sameTurn = prevRec
-        && prevRec.combatId === (combat?.id ?? null)
-        && Number(prevRec.round) === Number(resolvedRound);
-      await actor.update({
-        "flags.pf1-next.turnStartResolved": {
-          combatId: combat?.id ?? null,
-          round: resolvedRound,
-          kinds: {
-            ...(sameTurn && prevRec.kinds && typeof prevRec.kinds === "object" ? prevRec.kinds : {}),
-            ...resolvedTurnStartKinds,
-          },
-        },
-      });
-    }
-    catch {
-      // Non-blocking bookkeeping update
-    }
   }
 
   // Post ONE compact quiet turn-tick card only when there is an actionable turn-start event

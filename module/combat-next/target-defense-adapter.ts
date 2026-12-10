@@ -62,9 +62,13 @@ export interface ExtractedDamageReductionSpec extends DamageReductionSpec {
   readonly poolMax?: number | null;
 }
 
+export interface ExtractedEnergyResistanceSpec extends EnergyResistanceSpec {
+  readonly poolMax?: number | null;
+}
+
 export interface ExtractedActorDefenses {
   readonly dr: readonly ExtractedDamageReductionSpec[];
-  readonly energyResistance: readonly EnergyResistanceSpec[];
+  readonly energyResistance: readonly ExtractedEnergyResistanceSpec[];
   readonly energyImmunity: readonly string[];
   readonly energyVulnerability: readonly string[];
   readonly conditionImmunity: readonly string[];
@@ -78,6 +82,46 @@ export interface ExtractedActorDefenses {
   readonly sr: number;
   readonly saves: TargetSaves;
   readonly saveFeatures: SaveDefenseFeatures;
+}
+
+/**
+ * Bijectively encode arbitrary keys (such as Foundry UUIDs containing `.` or `0.5` ratios) into
+ * dot-free flat object keys so Foundry VTT `expandObject` never splits them into nested paths
+ * and v14 `Document#update` flag patches never throw or silently miss entries.
+ */
+export function encodeFoundryFlagKey(rawKey: string): string {
+  return String(rawKey).replace(/~/g, "~t").replace(/\./g, "~d");
+}
+
+/**
+ * Build a Foundry v14-safe map update patch for removing keys from a flag object (`appliedOps.ids`,
+ * `appliedButtons`, `drPoolRemaining`, `erPoolRemaining`). Uses Foundry v14 `ForcedReplacement` when
+ * present (zero `-=` deprecation warnings, zero dotted-key errors) and falls back to dot-free `-=`
+ * deletion keys in unit-test environments without Foundry operators loaded.
+ */
+export function buildFoundryFlagMapReplacePatch(
+  flagPath: string,
+  nextMap: Record<string, unknown>,
+  removedKeys: readonly string[],
+): Record<string, unknown> {
+  if (removedKeys.length === 0) return {};
+  const forcedReplacement = (globalThis as {
+    foundry?: {
+      data?: {
+        operators?: {
+          ForcedReplacement?: { create?: (val: unknown) => unknown };
+        };
+      };
+    };
+  }).foundry?.data?.operators?.ForcedReplacement;
+  if (typeof forcedReplacement?.create === "function") {
+    return { [flagPath]: forcedReplacement.create(nextMap) };
+  }
+  const patch: Record<string, unknown> = {};
+  for (const key of removedKeys) {
+    patch[`${flagPath}.-=${key}`] = null;
+  }
+  return patch;
 }
 
 export interface TargetProfileOverrides {
@@ -217,7 +261,26 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
               poolMax?: number | null;
               sourceLabel?: string;
             }[];
-            energyResistance?: Map<string, number> | ReadonlyMap<string, number> | Record<string, number>;
+            energyResistance?:
+              | Map<string, number>
+              | ReadonlyMap<string, number>
+              | Record<string, number>
+              | readonly {
+                  id?: string;
+                  energyType?: unknown;
+                  value?: unknown;
+                  poolMax?: number | null;
+                  poolRemaining?: number | null;
+                  sourceLabel?: string;
+                }[];
+            energyResistancePools?: readonly {
+              id?: string;
+              energyType?: unknown;
+              value?: unknown;
+              poolMax?: number | null;
+              poolRemaining?: number | null;
+              sourceLabel?: string;
+            }[];
             hardness?: unknown;
             damageImmunities?: Iterable<string>;
             conditionImmunities?: Iterable<string>;
@@ -246,6 +309,18 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     actorRec?.flags?.["pf1-next"]?.drPoolRemaining
     ?? actorRec?.getFlag?.("pf1-next", "drPoolRemaining")
   ) as Record<string, unknown> | undefined;
+  const persistedErPools = (
+    actorRec?.flags?.["pf1-next"]?.erPoolRemaining
+    ?? actorRec?.getFlag?.("pf1-next", "erPoolRemaining")
+  ) as Record<string, unknown> | undefined;
+  const readPersistedPool = (map: Record<string, unknown> | undefined, poolId: string): number | null => {
+    if (!map || typeof map !== "object") return null;
+    const encoded = encodeFoundryFlagKey(poolId);
+    const raw = Object.prototype.hasOwnProperty.call(map, encoded)
+      ? map[encoded]
+      : (Object.prototype.hasOwnProperty.call(map, poolId) ? map[poolId] : undefined);
+    return typeof raw === "number" && Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : null;
+  };
 
   const dr: ExtractedDamageReductionSpec[] = [];
   if (Array.isArray(nextDefenses?.dr)) {
@@ -265,9 +340,7 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       const rawPoolMax = reEntry?.poolMax;
       const poolMax = typeof rawPoolMax === "number" && Number.isFinite(rawPoolMax) ? Math.max(0, Math.floor(rawPoolMax)) : null;
       const rawPoolRem = (reEntry as { poolRemaining?: unknown })?.poolRemaining;
-      const persistedRem = persistedDrPools && typeof persistedDrPools[entryId] === "number" && Number.isFinite(persistedDrPools[entryId])
-        ? Math.max(0, Math.floor(persistedDrPools[entryId] as number))
-        : null;
+      const persistedRem = readPersistedPool(persistedDrPools, entryId);
       let poolRemaining: number | null = null;
       if (persistedRem !== null) {
         poolRemaining = poolMax !== null ? Math.min(poolMax, persistedRem) : persistedRem;
@@ -311,8 +384,65 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
   }
 
   const energyResMap = new Map<string, number>();
+  const finiteErPools: ExtractedEnergyResistanceSpec[] = [];
+  const pushFiniteErEntry = (
+    reEntry: {
+      id?: unknown;
+      energyType?: unknown;
+      value?: unknown;
+      poolMax?: unknown;
+      poolRemaining?: unknown;
+      sourceLabel?: unknown;
+    } | null | undefined,
+    idx: number,
+  ): void => {
+    const value = Number(reEntry?.value ?? 0);
+    if (!(value > 0)) return;
+    const energyType = normalizeDamageTrait(String(reEntry?.energyType ?? ""));
+    if (!energyType) return;
+    const entryId = typeof reEntry?.id === "string" && reEntry.id.length > 0
+      ? reEntry.id
+      : `re-er:${idx}:${energyType}:${value}`;
+    const rawPoolMax = reEntry?.poolMax;
+    const poolMax = typeof rawPoolMax === "number" && Number.isFinite(rawPoolMax)
+      ? Math.max(0, Math.floor(rawPoolMax))
+      : null;
+    const rawPoolRem = reEntry?.poolRemaining;
+    const persistedRem = readPersistedPool(persistedErPools, entryId);
+    let poolRemaining: number | null = null;
+    if (persistedRem !== null) {
+      poolRemaining = poolMax !== null ? Math.min(poolMax, persistedRem) : persistedRem;
+    } else if (typeof rawPoolRem === "number" && Number.isFinite(rawPoolRem)) {
+      poolRemaining = Math.max(0, Math.floor(rawPoolRem));
+    } else if (poolMax !== null) {
+      poolRemaining = poolMax;
+    }
+    if (poolRemaining === null && poolMax === null) {
+      energyResMap.set(energyType, Math.max(energyResMap.get(energyType) ?? 0, value));
+      return;
+    }
+    finiteErPools.push({
+      id: entryId,
+      energyType,
+      value,
+      ...(poolMax !== null ? { poolMax } : {}),
+      ...(poolRemaining !== null ? { poolRemaining } : {}),
+      sourceLabel: typeof reEntry?.sourceLabel === "string" && reEntry.sourceLabel.length > 0
+        ? reEntry.sourceLabel
+        : `ER ${value} (${energyType})`,
+    });
+  };
+  if (Array.isArray(nextDefenses?.energyResistancePools)) {
+    for (let idx = 0; idx < nextDefenses.energyResistancePools.length; idx += 1) {
+      pushFiniteErEntry(nextDefenses.energyResistancePools[idx], idx);
+    }
+  }
   const rawNextEr = nextDefenses?.energyResistance;
-  if (rawNextEr instanceof Map) {
+  if (Array.isArray(rawNextEr)) {
+    for (let idx = 0; idx < rawNextEr.length; idx += 1) {
+      pushFiniteErEntry(rawNextEr[idx], idx);
+    }
+  } else if (rawNextEr instanceof Map) {
     for (const [k, v] of rawNextEr.entries()) {
       const val = Number(v ?? 0);
       if (!(val > 0)) continue;
@@ -337,11 +467,14 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       energyResMap.set(key, Math.max(energyResMap.get(key) ?? 0, value));
     }
   }
-  const energyResistance: EnergyResistanceSpec[] = Array.from(energyResMap, ([energyType, value]) => ({
-    energyType,
-    value,
-    sourceLabel: `ER ${value} (${energyType})`,
-  }));
+  const energyResistance: ExtractedEnergyResistanceSpec[] = [
+    ...finiteErPools,
+    ...Array.from(energyResMap, ([energyType, value]) => ({
+      energyType,
+      value,
+      sourceLabel: `ER ${value} (${energyType})`,
+    })),
+  ];
 
   const nextDamageImmunities = nextDefenses?.damageImmunities
     ? Array.from(nextDefenses.damageImmunities, (s) => normalizeDamageTrait(String(s))).filter(Boolean)

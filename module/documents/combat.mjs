@@ -874,11 +874,30 @@ export class CombatPF extends foundry.documents.Combat {
     if (!c || (!c.isOwner && !game.user?.isGM)) return null;
     const plan = computeActFromDelayPlan(this._toTrackerSnapshot(), c.id, placement);
     if (!plan) return null;
-    await c.update({
+    const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
+    const moverPatch = {
+      _id: c.id,
       initiative: plan.newInitiative,
       "flags.pf1-next.hasActed": true,
       "flags.pf1-next.-=turnPark": null,
-    });
+    };
+    if (tiedUpdates.length > 0 && typeof this.updateEmbeddedDocuments === "function") {
+      await this.updateEmbeddedDocuments("Combatant", [
+        moverPatch,
+        ...tiedUpdates.map((u) => ({ _id: u.combatantId, initiative: u.newInitiative })),
+      ]);
+    }
+    else {
+      await c.update({
+        initiative: plan.newInitiative,
+        "flags.pf1-next.hasActed": true,
+        "flags.pf1-next.-=turnPark": null,
+      });
+      for (const u of tiedUpdates) {
+        const neighbor = this.combatants.get(u.combatantId);
+        if (neighbor) await neighbor.update({ initiative: u.newInitiative });
+      }
+    }
     const nextIdx = (this.turns ?? []).findIndex((t) => t.id === c.id);
     if (nextIdx !== -1) {
       await this.update({ turn: nextIdx });
@@ -895,26 +914,56 @@ export class CombatPF extends foundry.documents.Combat {
     if (!plan) return null;
 
     const activeId = this.combatant?.id ?? null;
+    const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
+    const initOverrides = new Map([[c.id, plan.newInitiative]]);
+    for (const u of tiedUpdates) initOverrides.set(u.combatantId, u.newInitiative);
+
     const predictedOrder = Array.isArray(this.turns)
-      ? this.turns.map((t) => (t.id === c.id ? { id: t.id, initiative: plan.newInitiative, name: t.name, tokenId: t.tokenId } : t))
+      ? this.turns.map((t) => (
+          initOverrides.has(t.id)
+            ? { id: t.id, initiative: initOverrides.get(t.id), name: t.name, tokenId: t.tokenId }
+            : t
+        ))
       : [];
     const sortFn = typeof this._sortCombatants === "function"
       ? (a, b) => this._sortCombatants(a, b)
-      : (a, b) => (Number(b.initiative ?? -Infinity) - Number(a.initiative ?? -Infinity)) || String(a.id ?? "").localeCompare(String(b.id ?? ""));
+      : (a, b) => (Number(b.initiative ?? -Infinity) - Number(a.initiative ?? -Infinity)) || (a.id > b.id ? 1 : (a.id < b.id ? -1 : 0));
     predictedOrder.sort(sortFn);
     const predictedActiveTurn = activeId ? predictedOrder.findIndex((t) => t.id === activeId) : -1;
 
-    await c.update(
-      {
-        initiative: plan.newInitiative,
-        "flags.pf1-next.hasActed": true,
-        "flags.pf1-next.-=turnPark": null,
-      },
-      {
-        ...(predictedActiveTurn >= 0 ? { combatTurn: predictedActiveTurn } : {}),
-        turnEvents: false,
-      },
-    );
+    const readyUpdateOpts = {
+      ...(predictedActiveTurn >= 0 ? { combatTurn: predictedActiveTurn } : {}),
+      turnEvents: false,
+    };
+    if (tiedUpdates.length > 0 && typeof this.updateEmbeddedDocuments === "function") {
+      await this.updateEmbeddedDocuments(
+        "Combatant",
+        [
+          {
+            _id: c.id,
+            initiative: plan.newInitiative,
+            "flags.pf1-next.hasActed": true,
+            "flags.pf1-next.-=turnPark": null,
+          },
+          ...tiedUpdates.map((u) => ({ _id: u.combatantId, initiative: u.newInitiative })),
+        ],
+        readyUpdateOpts,
+      );
+    }
+    else {
+      await c.update(
+        {
+          initiative: plan.newInitiative,
+          "flags.pf1-next.hasActed": true,
+          "flags.pf1-next.-=turnPark": null,
+        },
+        readyUpdateOpts,
+      );
+      for (const u of tiedUpdates) {
+        const neighbor = this.combatants.get(u.combatantId);
+        if (neighbor) await neighbor.update({ initiative: u.newInitiative }, readyUpdateOpts);
+      }
+    }
 
     const actualActiveTurn = activeId ? (this.turns ?? []).findIndex((t) => t.id === activeId) : -1;
     if (actualActiveTurn >= 0 && actualActiveTurn !== this.turn) {
@@ -962,17 +1011,35 @@ export class CombatPF extends foundry.documents.Combat {
         }
       }
       if (nextIdx >= 0 && nextIdx < total) {
-        await this.update({ turn: nextIdx }, { direction: 1, pf1: { holdPark: true } });
+        const delta = typeof this.getTimeDelta === "function"
+          ? this.getTimeDelta(this.round, this.turn, this.round, nextIdx)
+          : 0;
+        const updateData = { round: this.round, turn: nextIdx };
+        const updateOptions = {
+          direction: 1,
+          worldTime: { delta },
+          pf1: { holdPark: true },
+        };
+        globalThis.Hooks?.callAll?.("combatTurn", this, updateData, updateOptions);
+        await this.update(updateData, updateOptions);
       }
       else {
-        // Holding the LAST runnable combatant wraps to next round while STILL carrying `holdPark: true` so held buffs never expire!
+        // Holding the LAST runnable combatant wraps to next round using Foundry v14's exact
+        // `worldTime: { delta }` + `combatRound` hook contract while STILL carrying `holdPark: true`!
         let firstIdx = turns.findIndex((t) => isRunnable(t));
         if (firstIdx < 0) firstIdx = 0;
-        const advanceTime = Number(CONFIG?.time?.roundTime ?? 6) || 6;
-        await this.update(
-          { round: (this.round ?? 0) + 1, turn: firstIdx },
-          { direction: 1, advanceTime, pf1: { holdPark: true } },
-        );
+        const nextRound = (this.round ?? 0) + 1;
+        const delta = typeof this.getTimeDelta === "function"
+          ? this.getTimeDelta(this.round, this.turn, nextRound, firstIdx)
+          : (Number(CONFIG?.time?.roundTime ?? 6) || 6);
+        const updateData = { round: nextRound, turn: firstIdx };
+        const updateOptions = {
+          direction: 1,
+          worldTime: { delta },
+          pf1: { holdPark: true },
+        };
+        globalThis.Hooks?.callAll?.("combatRound", this, updateData, updateOptions);
+        await this.update(updateData, updateOptions);
       }
     }
     return c;

@@ -61,10 +61,17 @@ export interface AoOPipViewModel {
   readonly redacted: boolean;
 }
 
+export interface TiedInitiativeAdjustment {
+  readonly combatantId: string;
+  readonly newInitiative: number;
+}
+
 export interface DelayActionResult {
   readonly combatantId: string;
   readonly newInitiative: number;
   readonly logMessage: string;
+  /** Optional tie-breaking nudges for combatants tied with the active turn so ordering stays exact without skipping them. */
+  readonly tiedNeighborUpdates?: readonly TiedInitiativeAdjustment[];
 }
 
 export interface RunHeldTurnResult {
@@ -191,61 +198,117 @@ export function buildAfkHoldParkFlag(
 }
 
 /**
- * Compute an initiative score strictly between `activeInit` and the nearest adjacent combatant
- * in `direction` (`"before"` places above `activeInit`, `"after"` places below `activeInit`),
- * so placing a Delayed or Readied combatant NEVER skips past an intermediate neighbor (e.g. `10.01`).
+ * Compute an initiative score strictly between `active` and its actual ordered neighbor in
+ * `direction` (`"before"` places immediately before `active`, `"after"` places immediately after
+ * `active`), matching Foundry v14's `_sortCombatants` tie ordering and explicitly handling
+ * combatants tied at `active.initiative` so Ready/Delay NEVER skips a tied combatant or crosses
+ * an adjacent decimal neighbor.
  */
-function computeAdjacentInitiativeScore(
+function computeAdjacentInitiativePlacement(
   snapshot: CombatTrackerSnapshot,
   movingCombatantId: string,
-  activeInit: number,
+  activeCombatant: CombatantTrackerEntry,
   direction: "before" | "after",
-): number {
-  const others = snapshot.combatants
-    .filter((c) => c.id !== movingCombatantId && c.initiative !== null)
-    .map((c) => Number(c.initiative))
-    .filter((n) => Number.isFinite(n));
-  const existingSet = new Set(others);
+): {
+  readonly newInitiative: number;
+  readonly tiedNeighborUpdates: readonly TiedInitiativeAdjustment[];
+} {
+  const activeInit = Number(activeCombatant.initiative ?? 0);
+  const others = snapshot.combatants.filter((c) => c.id !== movingCombatantId && c.initiative !== null && Number.isFinite(Number(c.initiative)));
+  // Match Foundry v14 `Combat#_sortCombatants`: descending initiative, ascending lexicographical id on tie
+  const ordered = [...others].sort((a, b) => {
+    const diff = Number(b.initiative) - Number(a.initiative);
+    if (diff !== 0) return diff;
+    return a.id > b.id ? 1 : (a.id < b.id ? -1 : 0);
+  });
+  const activeOrderedIdx = ordered.findIndex((c) => c.id === activeCombatant.id);
+  const otherScores = ordered.map((c) => Number(c.initiative));
+  const existingSet = new Set(otherScores);
+
+  const safeMid = (low: number, high: number): number => {
+    const exact = (low + high) / 2;
+    const rounded = Number(exact.toFixed(6));
+    return rounded > low && rounded < high ? rounded : exact;
+  };
 
   if (direction === "before") {
-    const higher = others.filter((n) => n > activeInit).sort((a, b) => a - b);
+    const earlierTied = activeOrderedIdx > 0
+      ? ordered.slice(0, activeOrderedIdx).filter((c) => Number(c.initiative) === activeInit)
+      : [];
+    const higher = otherScores.filter((n) => n > activeInit).sort((a, b) => a - b);
     const nextHigher = higher[0];
-    if (nextHigher !== undefined && nextHigher <= activeInit + 0.01) {
-      let mid = Number(((activeInit + nextHigher) / 2).toFixed(6));
-      if (mid <= activeInit || mid >= nextHigher) {
-        mid = (activeInit + nextHigher) / 2;
-      }
-      return mid;
+
+    if (earlierTied.length > 0) {
+      const upper = nextHigher !== undefined ? Math.min(nextHigher, activeInit + 0.01) : activeInit + 0.01;
+      const slots = earlierTied.length + 2;
+      const step = (upper - activeInit) / slots;
+      const tiedNeighborUpdates: TiedInitiativeAdjustment[] = earlierTied.map((c, idx) => {
+        const rankFromTop = earlierTied.length - idx;
+        const raw = activeInit + (rankFromTop + 1) * step;
+        const rounded = Number(raw.toFixed(6));
+        const val = rounded > activeInit && rounded < upper ? rounded : raw;
+        return { combatantId: c.id, newInitiative: val };
+      });
+      const rawMover = activeInit + step;
+      const roundedMover = Number(rawMover.toFixed(6));
+      const lowestTied = tiedNeighborUpdates[tiedNeighborUpdates.length - 1]!.newInitiative;
+      const moverInit = roundedMover > activeInit && roundedMover < lowestTied ? roundedMover : rawMover;
+      return { newInitiative: moverInit, tiedNeighborUpdates };
     }
-    let candidate = Number((activeInit + 0.01).toFixed(2));
-    while (existingSet.has(candidate)) {
-      candidate = Number(((activeInit + candidate) / 2).toFixed(6));
-      if (candidate <= activeInit) break;
+
+    const defaultStep = Number((activeInit + 0.01).toFixed(6));
+    if (nextHigher !== undefined && nextHigher <= defaultStep) {
+      return { newInitiative: safeMid(activeInit, nextHigher), tiedNeighborUpdates: [] };
     }
-    return candidate;
+    let candidate = defaultStep;
+    while (existingSet.has(candidate) || (nextHigher !== undefined && candidate >= nextHigher)) {
+      const nextCand = safeMid(activeInit, candidate);
+      if (nextCand <= activeInit || nextCand === candidate) break;
+      candidate = nextCand;
+    }
+    return { newInitiative: candidate, tiedNeighborUpdates: [] };
   }
 
-  const lower = others.filter((n) => n < activeInit).sort((a, b) => b - a);
+  const laterTied = activeOrderedIdx >= 0
+    ? ordered.slice(activeOrderedIdx + 1).filter((c) => Number(c.initiative) === activeInit)
+    : [];
+  const lower = otherScores.filter((n) => n < activeInit).sort((a, b) => b - a);
   const nextLower = lower[0];
-  if (nextLower !== undefined && nextLower >= activeInit - 0.01) {
-    let mid = Number(((activeInit + nextLower) / 2).toFixed(6));
-    if (mid >= activeInit || mid <= nextLower) {
-      mid = (activeInit + nextLower) / 2;
-    }
-    return mid;
+
+  if (laterTied.length > 0) {
+    const floor = nextLower !== undefined ? Math.max(nextLower, activeInit - 0.01) : activeInit - 0.01;
+    const slots = laterTied.length + 2;
+    const step = (activeInit - floor) / slots;
+    const rawMover = activeInit - step;
+    const roundedMover = Number(rawMover.toFixed(6));
+    const tiedNeighborUpdates: TiedInitiativeAdjustment[] = laterTied.map((c, idx) => {
+      const raw = activeInit - (idx + 2) * step;
+      const rounded = Number(raw.toFixed(6));
+      const val = rounded < activeInit && rounded > floor ? rounded : raw;
+      return { combatantId: c.id, newInitiative: val };
+    });
+    const highestLater = tiedNeighborUpdates[0]!.newInitiative;
+    const moverInit = roundedMover < activeInit && roundedMover > highestLater ? roundedMover : rawMover;
+    return { newInitiative: moverInit, tiedNeighborUpdates };
   }
-  let candidate = Number((activeInit - 0.01).toFixed(2));
-  while (existingSet.has(candidate)) {
-    candidate = Number(((activeInit + candidate) / 2).toFixed(6));
-    if (candidate >= activeInit) break;
+
+  const defaultStep = Number((activeInit - 0.01).toFixed(6));
+  if (nextLower !== undefined && nextLower >= defaultStep) {
+    return { newInitiative: safeMid(nextLower, activeInit), tiedNeighborUpdates: [] };
   }
-  return candidate;
+  let candidate = defaultStep;
+  while (existingSet.has(candidate) || (nextLower !== undefined && candidate <= nextLower)) {
+    const nextCand = safeMid(candidate, activeInit);
+    if (nextCand >= activeInit || nextCand === candidate) break;
+    candidate = nextCand;
+  }
+  return { newInitiative: candidate, tiedNeighborUpdates: [] };
 }
 
 /**
  * Compute permanent new initiative when a Delayed combatant clicks `Act Now` (CRB p. 203).
  * Validates `turnPark.kind === "delay"` and places them cleanly before or after the active combatant
- * without skipping adjacent combatants or duplicating an initiative score.
+ * without skipping adjacent or tied combatants or duplicating an initiative score.
  */
 export function computeActFromDelayPlan(
   snapshot: CombatTrackerSnapshot,
@@ -257,20 +320,25 @@ export function computeActFromDelayPlan(
   if (!actor || !active) return null;
   if (actor.turnPark && actor.turnPark.kind !== "delay") return null;
 
-  const activeInit = Number(active.initiative ?? 0);
-  const candidate = computeAdjacentInitiativeScore(snapshot, delayedCombatantId, activeInit, placement);
+  const { newInitiative, tiedNeighborUpdates } = computeAdjacentInitiativePlacement(
+    snapshot,
+    delayedCombatantId,
+    active,
+    placement,
+  );
 
   return {
     combatantId: delayedCombatantId,
-    newInitiative: candidate,
-    logMessage: `${actor.name} acts from Delay (new Initiative: ${candidate}).`,
+    newInitiative,
+    logMessage: `${actor.name} acts from Delay (new Initiative: ${newInitiative}).`,
+    ...(tiedNeighborUpdates.length > 0 ? { tiedNeighborUpdates } : {}),
   };
 }
 
 /**
  * Compute permanent new initiative when a Readied combatant triggers their Readied Action (CRB p. 203).
- * RAW places the readier immediately BEFORE the triggering creature without skipping adjacent initiatives
- * and without jumping `combat.turn` (since a Readied action is an interrupt, not a new turn).
+ * RAW places the readier immediately BEFORE the triggering creature without skipping adjacent or tied
+ * initiatives and without jumping `combat.turn` (since a Readied action is an interrupt, not a new turn).
  */
 export function computeTriggerReadyPlan(
   snapshot: CombatTrackerSnapshot,
@@ -281,14 +349,19 @@ export function computeTriggerReadyPlan(
   if (!actor || !active) return null;
   if (actor.turnPark?.kind !== "ready") return null;
 
-  const activeInit = Number(active.initiative ?? 0);
-  const candidate = computeAdjacentInitiativeScore(snapshot, readiedCombatantId, activeInit, "before");
+  const { newInitiative, tiedNeighborUpdates } = computeAdjacentInitiativePlacement(
+    snapshot,
+    readiedCombatantId,
+    active,
+    "before",
+  );
 
   const trig = actor.turnPark.triggerText ? ` (${actor.turnPark.triggerText})` : "";
   return {
     combatantId: readiedCombatantId,
-    newInitiative: candidate,
-    logMessage: `${actor.name} triggers Readied Action${trig} before ${active.name} (new Initiative: ${candidate}).`,
+    newInitiative,
+    logMessage: `${actor.name} triggers Readied Action${trig} before ${active.name} (new Initiative: ${newInitiative}).`,
+    ...(tiedNeighborUpdates.length > 0 ? { tiedNeighborUpdates } : {}),
   };
 }
 

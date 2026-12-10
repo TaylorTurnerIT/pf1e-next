@@ -765,17 +765,8 @@ export async function applyArchetypesToLiveActor(
       const history = Array.isArray(rawHist) ? [...(rawHist as ArchetypeRollbackSnapshot[])] : [];
 
       if (isLevelSync) {
-        // Level-up sync must NOT hijack the user's "Undo Last Archetype" stack!
-        // Instead, merge newly unlocked created item IDs into the latest matching user snapshot if present.
-        if (createdItemIds.length > 0 && history.length > 0) {
-          const latest = history[history.length - 1]!;
-          if (JSON.stringify(latest.appliedArchetypeIds) === JSON.stringify(plan.targetArchetypeIds)) {
-            history[history.length - 1] = {
-              ...latest,
-              createdItemIds: Array.from(new Set([...latest.createdItemIds, ...createdItemIds])),
-            };
-          }
-        }
+        // Level-up sync must NOT mutate or hijack the user's "Undo Last Archetype" snapshots!
+        // Archetype-managed items are tagged with `sourceArchetypeId` and reconciled by active archetype set on rollback.
       } else if (snapshotId) {
         const snapshot: ArchetypeRollbackSnapshot = {
           snapshotId,
@@ -877,6 +868,7 @@ export async function applyArchetypesToLiveActor(
 export async function rollbackLastArchetypeApplication(
   actor: LiveActorLike,
   snapshotId?: string,
+  options: { readonly index?: CompiledRuleIndex; readonly rulesetVariant?: RulesetVariant } = {},
 ): Promise<{ readonly restored: boolean; readonly error?: string }> {
   if (!actor || actor.isOwner === false) {
     return { restored: false, error: "Only the GM or actor owner can roll back archetypes." };
@@ -922,9 +914,33 @@ export async function rollbackLastArchetypeApplication(
       }
     }
 
+    const retainedArchSet = new Set(snap.previousArchetypeIds);
+    const removedArchSet = new Set(snap.appliedArchetypeIds.filter((id) => !retainedArchSet.has(id)));
+    const curItemsById = new Map(curItems.map((i) => [i.id, i]));
+
     const errors: string[] = [];
-    if (snap.createdItemIds.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
-      const toDelete = snap.createdItemIds.filter((id) => existingIds.has(id));
+    if (typeof actor.deleteEmbeddedDocuments === "function") {
+      // Delete items created by the rolled-back snapshot (never deleting items belonging to a retained archetype!)
+      // PLUS any level-synced archetypeManaged items owned by removed archetypes.
+      const deleteIdSet = new Set<string>();
+      for (const id of snap.createdItemIds) {
+        if (!existingIds.has(id)) continue;
+        const item = curItemsById.get(id);
+        const srcArch = typeof item?.flags?.["pf1-next"]?.sourceArchetypeId === "string"
+          ? String(item.flags["pf1-next"].sourceArchetypeId)
+          : null;
+        if (srcArch && retainedArchSet.has(srcArch)) continue;
+        deleteIdSet.add(id);
+      }
+      for (const item of curItems) {
+        const pf1Flags = item.flags?.["pf1-next"];
+        if (pf1Flags?.archetypeManaged === true && typeof pf1Flags.sourceArchetypeId === "string") {
+          if (removedArchSet.has(pf1Flags.sourceArchetypeId) && existingIds.has(item.id)) {
+            deleteIdSet.add(item.id);
+          }
+        }
+      }
+      const toDelete = Array.from(deleteIdSet);
       if (toDelete.length > 0) {
         try {
           await actor.deleteEmbeddedDocuments("Item", toDelete);
@@ -988,6 +1004,30 @@ export async function rollbackLastArchetypeApplication(
 
     if (errors.length > 0) {
       return { restored: false, error: `Archetype rollback encountered errors: ${errors.join("; ")}` };
+    }
+
+    // Reconcile the restored archetype set at the actor's CURRENT class level so retained archetypes
+    // (e.g., Archetype A after rolling back B following a level-up) keep every level-unlocked feature!
+    if (snap.previousArchetypeIds.length > 0) {
+      const reconcilePlan = computeActorArchetypePlan(actor, snap.previousArchetypeIds, options);
+      if (reconcilePlan.validation.valid) {
+        try {
+          if (reconcilePlan.itemUpdates.length > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+            await actor.updateEmbeddedDocuments("Item", [...reconcilePlan.itemUpdates]);
+          }
+          if (reconcilePlan.itemsToCreate.length > 0 && typeof actor.createEmbeddedDocuments === "function") {
+            await actor.createEmbeddedDocuments("Item", [...reconcilePlan.itemsToCreate]);
+          }
+          if (reconcilePlan.itemIdsToDelete.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+            await actor.deleteEmbeddedDocuments("Item", [...reconcilePlan.itemIdsToDelete]);
+          }
+        } catch (err) {
+          return {
+            restored: false,
+            error: `Archetype rollback reconciliation failed: ${err instanceof Error ? err.message : String(err)}`,
+          };
+        }
+      }
     }
 
     // Remove the rolled-back user snapshot AND any trailing legacy level-sync entries cleanly

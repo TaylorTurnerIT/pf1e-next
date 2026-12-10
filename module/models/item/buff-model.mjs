@@ -167,23 +167,24 @@ export class BuffModel extends ActionItemModel {
   }
 
   /**
-   * Prune finite DR pool balances (e.g., Stoneskin) associated with this buff from the owning actor
-   * so deactivating, deleting, or re-activating the buff resets its pool cleanly.
+   * Prune finite DR and Energy Resistance pool balances (e.g., Stoneskin, Protection from Energy)
+   * associated with this buff from the owning actor so deactivating, deleting, or re-activating
+   * the buff resets its pool cleanly.
    *
    * @internal
    * @param {pf1.documents.actor.ActorPF} actor - Owning actor
    */
   async _clearFiniteDrPools(actor) {
     if (!actor || actor.isOwner === false || typeof actor.update !== "function") return;
-    const pools = actor.flags?.["pf1-next"]?.drPoolRemaining ?? actor.getFlag?.("pf1-next", "drPoolRemaining");
-    if (!pools || typeof pools !== "object") return;
     const itemId = typeof this.parent?.id === "string" ? this.parent.id : "";
+    const encodeKey = (raw) => String(raw).replaceAll("~", "~t").replaceAll(".", "~d");
     const ruleIds = new Set();
     const collectRules = (list) => {
       if (!Array.isArray(list)) return;
       for (const r of list) {
         if (r && r.key === "ResistanceDR" && typeof r.id === "string" && r.id.length > 0) {
           ruleIds.add(r.id);
+          ruleIds.add(encodeKey(r.id));
         }
       }
     };
@@ -192,13 +193,34 @@ export class BuffModel extends ActionItemModel {
 
     const patch = {};
     let hasRemovals = false;
-    for (const key of Object.keys(pools)) {
-      if (
-        (itemId.length > 0 && (key === itemId || key.startsWith(`${itemId}:`)))
-        || ruleIds.has(key)
-      ) {
-        patch[`flags.pf1-next.drPoolRemaining.-=${key}`] = null;
+    const encodedItemId = itemId.length > 0 ? encodeKey(itemId) : "";
+    const forcedReplacement = globalThis.foundry?.data?.operators?.ForcedReplacement;
+    for (const flagKey of ["drPoolRemaining", "erPoolRemaining"]) {
+      const pools = actor.flags?.["pf1-next"]?.[flagKey] ?? actor.getFlag?.("pf1-next", flagKey);
+      if (!pools || typeof pools !== "object") continue;
+      const nextMap = {};
+      const removedKeys = [];
+      for (const [key, val] of Object.entries(pools)) {
+        const matchesItem = itemId.length > 0
+          && (key === itemId || key.startsWith(`${itemId}:`) || key === encodedItemId || key.startsWith(`${encodedItemId}:`));
+        const matchesRule = ruleIds.has(key) || Array.from(ruleIds).some((rid) => key.startsWith(`${rid}:`));
+        if (matchesItem || matchesRule) {
+          removedKeys.push(key);
+        }
+        else {
+          nextMap[key] = val;
+        }
+      }
+      if (removedKeys.length > 0) {
         hasRemovals = true;
+        if (typeof forcedReplacement?.create === "function") {
+          patch[`flags.pf1-next.${flagKey}`] = forcedReplacement.create(nextMap);
+        }
+        else {
+          for (const rk of removedKeys) {
+            patch[`flags.pf1-next.${flagKey}.-=${encodeKey(rk)}`] = null;
+          }
+        }
       }
     }
     if (!hasRemovals) return;

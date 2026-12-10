@@ -29,16 +29,30 @@ import {
 import { createTacticalOverlayController } from "../../module/ux-next/canvas/tactical-overlay-controller";
 import { checkUndoDrift } from "../../module/ux-next/chat/apply-history";
 import {
+  buildCanonicalOpId,
   buildChatButtonKey,
+  buildFoundryFlagMapReplacePatch,
+  buildNextAppliedOpsLedger,
   buildRemovedAppliedOpsLedger,
   buildRemovedAppliedOpsPatch,
+  cacheGmAttackSnapshot,
+  checkAppliedOpsEligibility,
+  clearGmSnapshotCache,
+  encodeFoundryFlagKey,
+  handlePF1NextChatAction,
   markChatButtonApplied,
   pruneUnauthorizedChatButtons,
+  readActorAppliedOps,
+  readHiddenOpReceipts,
+  readPrivateAppliedButtons,
   recomputeLiveDrPoolDamageForActor,
   unmarkChatButtonApplied,
   type FoundryRuntimeAdapter,
 } from "../../module/ux-next/public-privacy-serializer";
-import { registerPF1NextRuntime } from "../../module/ux-next/foundry-bindings";
+import { extractActorDefenses } from "../../module/combat-next/target-defense-adapter";
+import { evaluateResistanceDR, resolveIncomingDamage } from "../../module/rules/elements/resistance-dr";
+import { processActorCombatTurnStart } from "../../module/combat-next/foundry-clock-bridge.mjs";
+import { getLocalGmSessionId, registerPF1NextRuntime } from "../../module/ux-next/foundry-bindings";
 import {
   createCompiledRuleIndex,
   getDefaultCompiledRuleIndex,
@@ -800,5 +814,840 @@ describe("Track A Final Review Hardening — Ready vs Delay, Archetypes, Rage HD
     } finally {
       (globalThis as Record<string, unknown>).document = prevDoc;
     }
+  });
+});
+
+/** Minimal faithful mirror of Foundry v14 `expandObject` + recursive `mergeObject` to verify dotted keys & merges. */
+function foundryExpandObject(flat: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(flat)) {
+    const parts = k.split(".");
+    let cur = out;
+    for (let i = 0; i < parts.length - 1; i += 1) {
+      const seg = parts[i]!;
+      if (!cur[seg] || typeof cur[seg] !== "object") cur[seg] = {};
+      cur = cur[seg] as Record<string, unknown>;
+    }
+    cur[parts[parts.length - 1]!] = v;
+  }
+  return out;
+}
+
+function foundryMergeObject(
+  target: Record<string, unknown>,
+  source: Record<string, unknown>,
+): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...target };
+  for (const [k, v] of Object.entries(source)) {
+    if (k.startsWith("-=")) {
+      const realKey = k.slice(2);
+      if (v !== null) {
+        throw new Error(`deprecated -= deletion syntax requires the value of ${k} to be null`);
+      }
+      delete out[realKey];
+      continue;
+    }
+    if (v && typeof v === "object" && (v as { __forcedReplacement?: boolean }).__forcedReplacement === true) {
+      out[k] = { ...((v as { value: Record<string, unknown> }).value) };
+      continue;
+    }
+    if (v && typeof v === "object" && !Array.isArray(v) && out[k] && typeof out[k] === "object" && !Array.isArray(out[k])) {
+      out[k] = foundryMergeObject(out[k] as Record<string, unknown>, v as Record<string, unknown>);
+    } else {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, Turn-Start, Finite ER & Combat", () => {
+  it("encodes dotted UUID opIds and button keys so Foundry expandObject/mergeObject Apply -> Undo -> Apply never splits or throws", () => {
+    const opId = buildCanonicalOpId({
+      messageId: "msg-r3",
+      semanticAction: "apply-damage",
+      attackIndex: 0,
+      targetStorageKey: "Actor.abc123",
+    });
+    expect(opId).toContain("Actor.abc123");
+
+    // 1. Store ledger via Foundry expandObject + mergeObject -> key stays flat numeric (not nested under `Actor`)
+    const ledger1 = buildNextAppliedOpsLedger({ ids: {}, prunedBefore: 0 }, opId, 5000);
+    const storedKey = encodeFoundryFlagKey(opId);
+    expect(storedKey).not.toContain(".");
+    expect(ledger1.ids[storedKey]).toBe(5000);
+
+    let actorDoc: Record<string, unknown> = { flags: { "pf1-next": {} } };
+    actorDoc = foundryMergeObject(actorDoc, foundryExpandObject({ "flags.pf1-next.appliedOps": ledger1 }));
+    const readBack = readActorAppliedOps(actorDoc);
+    expect(checkAppliedOpsEligibility(readBack, opId, 5000)).toEqual({ allowed: false, reason: "duplicate-op" });
+
+    // 2. Second op on same actor does NOT double-encode the first key!
+    const opId2 = buildCanonicalOpId({
+      messageId: "msg-r3",
+      semanticAction: "apply-damage",
+      attackIndex: 1,
+      targetStorageKey: "Scene.s1.Token.t2",
+    });
+    const ledger2 = buildNextAppliedOpsLedger(readBack, opId2, 5001);
+    expect(ledger2.ids[storedKey]).toBe(5000);
+    expect(ledger2.ids[encodeFoundryFlagKey(opId2)]).toBe(5001);
+    actorDoc = foundryMergeObject(actorDoc, foundryExpandObject({ "flags.pf1-next.appliedOps": ledger2 }));
+
+    // 3. Undo via `-=` fallback (no ForcedReplacement) deletes op1 cleanly with ZERO throw
+    const delPatchFallback = buildRemovedAppliedOpsPatch(readActorAppliedOps(actorDoc), [opId]);
+    expect(() => foundryMergeObject(actorDoc, foundryExpandObject(delPatchFallback))).not.toThrow();
+    const afterUndoFallback = foundryMergeObject(actorDoc, foundryExpandObject(delPatchFallback));
+    expect(checkAppliedOpsEligibility(readActorAppliedOps(afterUndoFallback), opId, 5000).allowed).toBe(true);
+    expect(checkAppliedOpsEligibility(readActorAppliedOps(afterUndoFallback), opId2, 5001).allowed).toBe(false);
+
+    // 4. Undo via Foundry v14 ForcedReplacement replaces map cleanly with ZERO `-=` keys
+    const prevFoundry = (globalThis as Record<string, unknown>).foundry;
+    (globalThis as Record<string, unknown>).foundry = {
+      data: {
+        operators: {
+          ForcedReplacement: {
+            create: (value: unknown) => ({ __forcedReplacement: true, value }),
+          },
+        },
+      },
+    };
+    try {
+      const delPatchV14 = buildRemovedAppliedOpsPatch(readActorAppliedOps(actorDoc), [opId]);
+      expect(Object.keys(delPatchV14)).toEqual(["flags.pf1-next.appliedOps.ids"]);
+      const afterUndoV14 = foundryMergeObject(actorDoc, foundryExpandObject(delPatchV14));
+      expect(checkAppliedOpsEligibility(readActorAppliedOps(afterUndoV14), opId, 5000).allowed).toBe(true);
+      expect(checkAppliedOpsEligibility(readActorAppliedOps(afterUndoV14), opId2, 5001).allowed).toBe(false);
+
+      // Button key with dotted Scene.s1.Token.t2 AND 0.5 ratio is dot-free and deletes cleanly via ForcedReplacement
+      const btnKey = buildChatButtonKey({ action: "applyDamageNext", attackIndex: "0", ratio: "0.5", targetUuid: "Scene.s1.Token.t2" });
+      expect(btnKey).not.toContain(".");
+      const msgPatch = buildFoundryFlagMapReplacePatch("flags.pf1-next.appliedButtons", {}, [btnKey]);
+      expect(Object.keys(msgPatch)).toEqual(["flags.pf1-next.appliedButtons"]);
+    } finally {
+      (globalThis as Record<string, unknown>).foundry = prevFoundry;
+    }
+  });
+
+  it("keeps Round 2 Stabilize prompt active even when Foundry mergeObject merges Round 1 stabilize token with Round 2 fast-healing, and clock claims BEFORE heal", async () => {
+    const callOrder: string[] = [];
+    let actorFlags: Record<string, unknown> = {
+      fastHealing: 5,
+      turnStartResolved: {
+        combatId: "comb-m",
+        round: 1,
+        turnToken: "comb-m:1:c1",
+        kinds: { stabilize: "comb-m:1:c1" },
+      },
+    };
+    const dyingActor = {
+      id: "a-merge",
+      uuid: "Actor.a-merge",
+      name: "Dying Hero",
+      isOwner: true,
+      hasPlayerOwner: true,
+      statuses: new Set<string>(["dying"]),
+      system: {
+        attributes: { hp: { value: -4, max: 30 } },
+        abilities: { con: { total: 14, mod: 2 } },
+        traits: { fastHealing: "5" },
+      },
+      flags: { "pf1-next": actorFlags },
+      update: vi.fn(async (patch: Record<string, unknown>) => {
+        callOrder.push("update-claim");
+        const merged = foundryMergeObject(
+          { flags: { "pf1-next": actorFlags } },
+          foundryExpandObject(patch),
+        );
+        actorFlags = (merged.flags as Record<string, Record<string, unknown>>)["pf1-next"]!;
+        dyingActor.flags["pf1-next"] = actorFlags;
+      }),
+      applyDamage: vi.fn(async (amt: number) => {
+        callOrder.push(`applyDamage:${amt}`);
+        dyingActor.system.attributes.hp.value -= amt;
+      }),
+    };
+
+    // 1. GM clock processes Round 2 -> MUST claim turnStartResolved BEFORE calling applyDamage(-5)
+    await processActorCombatTurnStart(dyingActor, {
+      combat: { id: "comb-m", round: 2, combatant: { id: "c1" } },
+      round: 2,
+      activeCombatantId: "c1",
+      gameObj: { user: { isActiveGM: true }, time: { worldTime: 12 }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    });
+    expect(callOrder[0]).toBe("update-claim");
+    expect(callOrder[1]).toBe("applyDamage:-5");
+
+    // 2. Simulate Round 2 actor still at -2 HP with merged Round-1 stabilize token STILL present in `kinds`!
+    dyingActor.system.attributes.hp.value = -2;
+    const mergedRec = actorFlags.turnStartResolved as { kinds: Record<string, unknown> };
+    expect(mergedRec.kinds.stabilize).toBe("comb-m:1:c1");
+    expect(mergedRec.kinds["fast-healing"]).toBe("comb-m:2:c1");
+
+    // Mount strip on Round 2 with activeGM present -> fast-healing is omitted (GM clock owns it), Stabilize IS shown!
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    const insertedHtml: string[] = [];
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    (globalThis as Record<string, unknown>).document = {
+      querySelector: () => null,
+      body: { insertAdjacentHTML: (_pos: string, html: string) => insertedHtml.push(html) },
+    };
+    try {
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: {
+          user: { id: "gm-1", isGM: true, isActiveGM: true },
+          users: { activeGM: { id: "gm-1", isSelf: true } },
+          settings: { settings: new Map(), get: () => false },
+        } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) {
+        fn({ id: "comb-m", started: true, round: 2, turn: 0, combatant: { id: "c1", actor: dyingActor } }, { round: 2, turn: 0 });
+      }
+      expect(insertedHtml.length).toBe(1);
+      expect(insertedHtml[0]).toContain('data-prompt-kind="stabilize"');
+      expect(insertedHtml[0]).not.toContain('data-prompt-kind="fast-healing"');
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
+  });
+
+  it("Stabilize calls system.rollAbility with dying penalty, preserves prompt on cancel, and applies stable on >= 10", async () => {
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    let clickFn: ((ev: { target?: unknown; preventDefault?: () => void }) => void) | null = null;
+    let mounted = false;
+    let stripRemoved = false;
+    const stabBtn = {
+      dataset: { promptId: "stabilize", promptKind: "stabilize", resolvedKey: "stabilize" },
+      disabled: false,
+      removed: false,
+      remove() { this.removed = true; },
+    };
+    const stripEl = {
+      addEventListener: (ev: string, fn: (e: { target?: unknown; preventDefault?: () => void }) => void) => {
+        if (ev === "click") clickFn = fn;
+      },
+      querySelectorAll: () => (stabBtn.removed ? [] : [stabBtn]),
+      remove: () => { stripRemoved = true; },
+    };
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    (globalThis as Record<string, unknown>).document = {
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+      body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+    };
+    try {
+      const rollAbilitySpy = vi.fn()
+        .mockResolvedValueOnce(null) // 1st click: user cancels dialog!
+        .mockResolvedValueOnce({ roll: { total: 12 }, message: {} }); // 2nd click: rolls 12 >= 10!
+      const toggleStatusSpy = vi.fn(async () => true);
+      const updateSpy = vi.fn(async () => true);
+      const dyingPc = {
+        id: "a-stab",
+        uuid: "Actor.a-stab",
+        name: "Kyra",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(["dying"]),
+        system: {
+          attributes: { hp: { value: -4, max: 25 } },
+          abilities: { con: { total: 14, mod: 2 } },
+          traits: {},
+          rollAbility: rollAbilitySpy,
+        },
+        flags: { "pf1-next": {} },
+        toggleStatusEffect: toggleStatusSpy,
+        update: updateSpy,
+      };
+
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: { user: { id: "u-1", isGM: false }, settings: { settings: new Map(), get: () => false } } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) {
+        fn({ id: "c-stab", started: true, round: 1, turn: 0, combatant: { id: "cb-1", actor: dyingPc } }, { round: 1, turn: 0 });
+      }
+      expect(clickFn).toBeTypeOf("function");
+
+      // Click 1: Cancelled -> button re-enabled, NOT resolved, NOT stable!
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(rollAbilitySpy).toHaveBeenCalledWith("con", expect.objectContaining({
+        parts: ["-4[Dying]"],
+        dc: 10,
+      }));
+      expect(stabBtn.disabled).toBe(false);
+      expect(stabBtn.removed).toBe(false);
+      expect(toggleStatusSpy).not.toHaveBeenCalled();
+      expect(updateSpy).not.toHaveBeenCalled();
+
+      // Click 2: Succeeds with total 12 -> toggles `stable` active & persists turnStartResolved!
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(toggleStatusSpy).toHaveBeenCalledWith("stable", { active: true });
+      expect(updateSpy).toHaveBeenCalledTimes(1);
+      expect(stabBtn.removed).toBe(true);
+      expect(stripRemoved).toBe(true);
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
+  });
+
+  it("routes single-row hidden strikes privately, preserves Manyshot hitGroup on single-row Apply, and commits fallback hidden receipts", async () => {
+    clearGmSnapshotCache();
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    const clientStore: Record<string, unknown> = {};
+    const warnSpy = vi.fn();
+    const infoSpy = vi.fn();
+    let allowHiddenAuto = false;
+
+    const hiddenActor: Record<string, unknown> = {
+      id: "hid-1",
+      uuid: "Actor.hid-1",
+      name: "Invisible Stalker",
+      isOwner: true,
+      system: { attributes: { hp: { value: 40, temp: 0, nonlethal: 0 } } },
+      pf1eNext: {
+        stage4: {
+          derived: {
+            defenses: {
+              dr: [{ id: "stoneskin", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 100 }],
+            },
+          },
+        },
+      },
+      flags: { "pf1-next": { drPoolRemaining: { stoneskin: 100 } } },
+      applyDamage: vi.fn(async function (this: Record<string, unknown>, amt: number, opts?: Record<string, unknown>) {
+        // Verify ZERO appliedOps written onto hidden actor!
+        expect(opts?.appliedOpsUpdate).toBeUndefined();
+        const hp = (this.system as { attributes: { hp: { value: number } } }).attributes.hp;
+        hp.value -= amt;
+        const poolUps = (opts?.defenseBreakdown as { drPoolUpdates?: Array<{ id: string; remainingAfter: number }> } | undefined)?.drPoolUpdates;
+        if (poolUps?.[0]) {
+          ((this.flags as Record<string, Record<string, Record<string, number>>>)["pf1-next"]!.drPoolRemaining!)[poolUps[0].id] = poolUps[0].remainingAfter;
+        }
+        return amt > 0;
+      }),
+    };
+
+    const setFlagSpy = vi.fn(async () => undefined);
+    const strikeMsg = {
+      id: "msg-hid-row",
+      timestamp: 9000,
+      flags: {
+        "pf1-next": {
+          type: "strike-attack",
+          authoringGmSessionId: getLocalGmSessionId(),
+          targetTokenId: "tok-hid",
+          rawDamageInstancesByAttack: {
+            "0": [
+              { amount: 8, damageType: "piercing", hitGroup: 0 },
+              { amount: 8, damageType: "piercing", hitGroup: 1 },
+            ],
+          },
+        },
+      },
+      setFlag: setFlagSpy,
+    };
+
+    const rowBtn: Record<string, unknown> = {
+      dataset: { action: "applyDamageNext", targetId: "tok-hid", attackIndex: "0", value: "16", ratio: "1", preMitigated: "false" },
+      disabled: false,
+      textContent: "Apply",
+      classList: { add: vi.fn(), remove: vi.fn() },
+      querySelector: () => null,
+      closest: function (sel: string) { return sel.includes("data-action") ? this : null; },
+    };
+
+    let clickCb: ((ev: unknown) => void) | null = null;
+    const root = {
+      dataset: {},
+      addEventListener: (_ev: string, fn: (ev: unknown) => void) => { clickCb = fn; },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+
+    const runtime: FoundryRuntimeAdapter = {
+      systemId: "pf1-next",
+      Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+      game: {
+        user: { id: "gm-1", isGM: true, isActiveGM: true },
+        users: { activeGM: { id: "gm-1", isSelf: true } },
+        settings: {
+          settings: new Map([["pf1.gmAttackSnapshots", true], ["pf1.allowAutoHiddenTargetMutation", true]]),
+          get: (_s: string, k: string) => (k === "gmAttackSnapshots" ? clientStore : k === "allowAutoHiddenTargetMutation" ? allowHiddenAuto : undefined),
+          set: async (_s: string, k: string, v: unknown) => {
+            if (k === "gmAttackSnapshots") {
+              for (const oldK of Object.keys(clientStore)) delete clientStore[oldK];
+              Object.assign(clientStore, v);
+            }
+          },
+        },
+      } as never,
+      canvas: {
+        tokens: {
+          get: (id: string) => (id === "tok-hid" ? { id: "tok-hid", actor: hiddenActor, document: { id: "tok-hid", hidden: true, disposition: -1 } } : undefined),
+          controlled: [],
+        },
+      } as never,
+      ui: { notifications: { warn: warnSpy, info: infoSpy } },
+    };
+
+    cacheGmAttackSnapshot("msg-hid-row", {} as never, []);
+    registerPF1NextRuntime(runtime);
+    for (const fn of hooks.get("renderChatMessageHTML") ?? []) fn(strikeMsg, root);
+
+    // 1. When allowAutoHiddenTargetMutation is false, single-row hidden strike MUST be blocked!
+    clickCb!({ target: rowBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(hiddenActor.applyDamage).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("Automatic hidden-target mutation is disabled"));
+
+    // 2. When allowed: Manyshot 8 + 8 against Stoneskin DR 10 deals 0 HP, absorbs 16 pool (100 -> 84),
+    //    writes ZERO public appliedButtons, and records BOTH hidden op receipt & private appliedButton!
+    allowHiddenAuto = true;
+    clickCb!({ target: rowBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(hiddenActor.applyDamage).toHaveBeenCalledWith(0, expect.anything());
+    expect((hiddenActor.flags as Record<string, Record<string, Record<string, number>>>)["pf1-next"]!.drPoolRemaining!.stoneskin).toBe(84);
+    expect(setFlagSpy).not.toHaveBeenCalled();
+    expect(Object.keys(readPrivateAppliedButtons("msg-hid-row", runtime)).length).toBeGreaterThan(0);
+    expect(Object.values(readHiddenOpReceipts("msg-hid-row", runtime)).some((r) => r.state === "committed")).toBe(true);
+
+    // 3. Fallback `actor.update` path (no `applyDamage`) on a mixed batch commits hidden actor's receipt!
+    const fallbackHidden = {
+      id: "fb-hid",
+      uuid: "Actor.fb-hid",
+      name: "Fallback Hidden",
+      isOwner: true,
+      system: { attributes: { hp: { value: 20, nonlethal: 0 } } },
+      update: vi.fn(async () => true),
+    };
+    await handlePF1NextChatAction(
+      {
+        action: "applyDamageNext",
+        targetId: null,
+        targetUuid: null,
+        attackIndex: 0,
+        value: 5,
+        ratio: 1,
+        conditionId: null,
+        duration: null,
+        messageId: "msg-fb-mix",
+        cardTimestamp: 9500,
+        pinnedActors: [fallbackHidden],
+        hiddenActorUuids: new Set(["Actor.fb-hid"]),
+        isHiddenOrSecret: false,
+      },
+      runtime,
+    );
+    expect(Object.values(readHiddenOpReceipts("msg-fb-mix", runtime)).some((r) => r.state === "committed")).toBe(true);
+  });
+
+  it("preserves finite Protection from Energy pools end-to-end and never resurrects vanished pools on Undo", () => {
+    const evalDef = evaluateResistanceDR(
+      [
+        {
+          key: "ResistanceDR",
+          id: "prot-fire",
+          label: "Protection from Energy (Fire)",
+          kind: "energy-resistance",
+          value: 60,
+          energyTypes: ["fire"],
+          poolMax: 60,
+          stackingMode: "highest-only",
+          predicate: [],
+          priority: 100,
+          ignored: false,
+          rulesetScope: "always",
+        },
+      ],
+      { options: new Set(), values: new Map() },
+      {},
+    );
+    expect(evalDef.energyResistance.has("fire")).toBe(false);
+    expect(evalDef.energyResistancePools?.length).toBe(1);
+    expect(evalDef.energyResistancePools?.[0]).toMatchObject({ id: "prot-fire", energyType: "fire", poolMax: 60 });
+
+    const erActor = {
+      id: "a-er",
+      uuid: "Actor.a-er",
+      pf1eNext: { stage4: { derived: { defenses: evalDef } } },
+      flags: { "pf1-next": { erPoolRemaining: { "prot-fire": 60 } } },
+    };
+    const extracted = extractActorDefenses(erActor);
+    expect(extracted.energyResistance[0]).toMatchObject({ id: "prot-fire", energyType: "fire", poolRemaining: 60, poolMax: 60 });
+
+    const liveRes = recomputeLiveDrPoolDamageForActor(erActor, {
+      rawHitParts: [
+        { label: "Scorching Ray 1", amount: 40, damageType: "fire", hitGroup: 0 },
+        { label: "Scorching Ray 2", amount: 30, damageType: "fire", hitGroup: 1 },
+      ],
+      ratio: 1,
+    });
+    expect(liveRes.recomputed).toBe(true);
+    expect(liveRes.finalHpDamage).toBe(10); // 60 absorbed across both rays, 10 leaks through!
+    expect(liveRes.drPoolUpdates).toEqual([
+      expect.objectContaining({ kind: "energy-resistance", id: "prot-fire", absorbed: 60, remainingAfter: 0 }),
+    ]);
+
+    // Also verify resolveIncomingDamage preserves & threads finite energyResistancePools directly
+    const directRes = resolveIncomingDamage(evalDef, [
+      { amount: 40, damageType: "fire", hitGroup: 0 },
+      { amount: 30, damageType: "fire", hitGroup: 1 },
+    ]);
+    expect(directRes.totalDamage).toBe(10);
+    expect(directRes.drPoolUpdates?.filter((u) => u.kind === "energy-resistance").length).toBe(2);
+
+    // Vanished pool Undo guard (Sol P2-3): removing a pool marks drift AND omits it from exactTarget!
+    const vanishedDrift = checkUndoDrift(
+      {
+        buttonKey: "applyDamageNext:0:1::",
+        appliedAt: 1000,
+        entries: [
+          {
+            actorUuid: "Actor.a-er",
+            before: { actorUuid: "Actor.a-er", hp: 50, temp: 0, nonlethal: 0, defensePools: { stoneskin: 40 }, erDefensePools: { "prot-fire": 60 } },
+            after: { actorUuid: "Actor.a-er", hp: 50, temp: 0, nonlethal: 0, defensePools: { stoneskin: 30 }, erDefensePools: { "prot-fire": 20 } },
+          },
+        ],
+      },
+      new Map([
+        ["Actor.a-er", { actorUuid: "Actor.a-er", hp: 50, temp: 0, nonlethal: 0 }], // Both pools vanished!
+      ]),
+    );
+    expect(vanishedDrift.hasDrift).toBe(true);
+    expect(vanishedDrift.revertPlans[0]!.exactTarget.defensePools).toBeUndefined();
+    expect(vanishedDrift.revertPlans[0]!.exactTarget.erDefensePools).toBeUndefined();
+  });
+
+  it("requires confirmation and clears stale ammoCommitPending on Apply All before applying", async () => {
+    clearGmSnapshotCache();
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    const confirmMock = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    const applyDamageSpy = vi.fn(async () => true);
+    const targetActor = {
+      id: "t-ammo",
+      uuid: "Actor.t-ammo",
+      name: "Goblin",
+      isOwner: true,
+      system: { attributes: { hp: { value: 20, temp: 0, nonlethal: 0 } } },
+      applyDamage: applyDamageSpy,
+    };
+    const msgFlags: Record<string, unknown> = {
+      type: "strike-attack",
+      authoringGmSessionId: getLocalGmSessionId(),
+      ammoCommitPending: true,
+      ammoCommitPendingAt: Date.now() - 35_000,
+      rawDamageInstancesByAttack: { "0": [{ amount: 7, damageType: "piercing" }], "1": [{ amount: 6, damageType: "piercing" }] },
+    };
+    const msgUpdateSpy = vi.fn(async (patch: Record<string, unknown>) => {
+      if (patch["flags.pf1-next.ammoCommitPending"] === false) msgFlags.ammoCommitPending = false;
+    });
+    const msgObj = { id: "msg-stale-all", timestamp: 8000, flags: { "pf1-next": msgFlags }, update: msgUpdateSpy };
+    const allBtn: Record<string, unknown> = {
+      dataset: { action: "applyAllHitsNext", attackIndices: "0,1", targetId: "tok-a", ratio: "1" },
+      disabled: false,
+      textContent: "Apply All",
+      classList: { add: vi.fn(), remove: vi.fn() },
+      querySelector: () => null,
+      closest: function (s: string) { return s.includes("data-action") ? this : null; },
+    };
+    let clickCb: ((ev: unknown) => void) | null = null;
+    const root = {
+      dataset: {},
+      addEventListener: (_e: string, fn: (ev: unknown) => void) => { clickCb = fn; },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+    cacheGmAttackSnapshot("msg-stale-all", {} as never, []);
+    registerPF1NextRuntime({
+      systemId: "pf1-next",
+      Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+      foundry: { applications: { api: { DialogV2: { confirm: confirmMock } } } } as never,
+      game: { user: { id: "gm-1", isGM: true, isActiveGM: true }, users: { activeGM: { id: "gm-1", isSelf: true } } } as never,
+      canvas: { tokens: { get: () => ({ id: "tok-a", actor: targetActor, document: { id: "tok-a", hidden: false } }), controlled: [] } } as never,
+      ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+    });
+    for (const fn of hooks.get("renderChatMessageHTML") ?? []) fn(msgObj, root);
+
+    // 1. Declining confirmation aborts Apply All without mutating HP or clearing flag
+    clickCb!({ target: allBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(confirmMock).toHaveBeenCalledTimes(1);
+    expect(msgUpdateSpy).not.toHaveBeenCalled();
+    expect(applyDamageSpy).not.toHaveBeenCalled();
+
+    // 2. Accepting confirmation clears durable ammoCommitPending and applies both hits
+    clickCb!({ target: allBtn, preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    await new Promise((r) => setTimeout(r, 25));
+    expect(confirmMock).toHaveBeenCalledTimes(2);
+    expect(msgUpdateSpy).toHaveBeenCalledWith({ "flags.pf1-next.ammoCommitPending": false });
+    expect(applyDamageSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("places Readied combatant strictly between tied earlier combatant and active trigger, and handles >2-decimal neighbors without crossing", () => {
+    const tiedSnap: CombatTrackerSnapshot = {
+      started: true,
+      round: 2,
+      turn: 2,
+      combatants: [
+        { id: "r", name: "Readier", initiative: 15, turnPark: buildReadyParkFlag({ id: "r", name: "Readier", initiative: 15 }, 1, "Trigger acts") },
+        { id: "a", name: "EarlierTied", initiative: 10 },
+        { id: "b", name: "ActiveTrigger", initiative: 10 },
+      ],
+    };
+    const plan = computeTriggerReadyPlan(tiedSnap, "r");
+    expect(plan).not.toBeNull();
+    expect(plan!.tiedNeighborUpdates?.length).toBe(1);
+    expect(plan!.tiedNeighborUpdates![0]!.combatantId).toBe("a");
+    const aInit = plan!.tiedNeighborUpdates![0]!.newInitiative;
+    const rInit = plan!.newInitiative;
+    // Strict Foundry sort order: EarlierTied (aInit) > Readier (rInit) > ActiveTrigger (10)!
+    expect(aInit).toBeGreaterThan(rInit);
+    expect(rInit).toBeGreaterThan(10);
+    expect(aInit).toBeLessThan(15);
+
+    // Decimal neighbor (10.004 active, 10.013 higher): must NOT round to 10.014 or 10.02 and cross 10.013!
+    const decSnap: CombatTrackerSnapshot = {
+      started: true,
+      round: 2,
+      turn: 2,
+      combatants: [
+        { id: "r", name: "Readier", initiative: 15, turnPark: buildReadyParkFlag({ id: "r", name: "Readier", initiative: 15 }, 1, "Trigger") },
+        { id: "m", name: "Neighbor", initiative: 10.013 },
+        { id: "b", name: "Active", initiative: 10.004 },
+      ],
+    };
+    const decPlan = computeTriggerReadyPlan(decSnap, "r");
+    expect(decPlan).not.toBeNull();
+    expect(decPlan!.newInitiative).toBeGreaterThan(10.004);
+    expect(decPlan!.newInitiative).toBeLessThan(10.013);
+  });
+
+  it("keeps Archetype A level-synced features intact when rolling back Archetype B after a level-up (Sol P2-8)", async () => {
+    const customIndex = createCompiledRuleIndex({
+      archetypeRules: {
+        schemaVersion: "1.0.0",
+        original_book_verified: false,
+        totalCount: 2,
+        archetypes: [
+          {
+            archetypeId: "arch-a",
+            name: "Arch A",
+            baseClass: "Fighter",
+            baseClassTag: "fighter",
+            sourceBook: "test",
+            stackingNotes: "",
+            rule: {
+              key: "ArchetypeReplace",
+              id: "arch-a-rule",
+              label: "Arch A",
+              baseClassTag: "fighter",
+              replaces: [{ featureTag: "bravery" }],
+              alters: [],
+              adds: [
+                { featureTag: "arch_a_l1", level: 1, uuid: "" },
+                { featureTag: "arch_a_l2", level: 2, uuid: "" },
+              ],
+              predicate: [],
+              priority: 100,
+              ignored: false,
+              rulesetScope: "always",
+            },
+          },
+          {
+            archetypeId: "arch-b",
+            name: "Arch B",
+            baseClass: "Fighter",
+            baseClassTag: "fighter",
+            sourceBook: "test",
+            stackingNotes: "",
+            rule: {
+              key: "ArchetypeReplace",
+              id: "arch-b-rule",
+              label: "Arch B",
+              baseClassTag: "fighter",
+              replaces: [{ featureTag: "armor_training" }],
+              alters: [],
+              adds: [
+                { featureTag: "arch_b_l1", level: 1, uuid: "" },
+                { featureTag: "arch_b_l2", level: 2, uuid: "" },
+              ],
+              predicate: [],
+              priority: 100,
+              ignored: false,
+              rulesetScope: "always",
+            },
+          },
+        ],
+      },
+    });
+
+    const flags: Record<string, unknown> = {};
+    let nextId = 1;
+    const items: Array<Record<string, unknown>> = [
+      { id: "cls-f", name: "Fighter", type: "class", system: { tag: "fighter", level: 1 }, flags: {} },
+      { id: "f-brav", name: "Bravery", type: "feat", system: { tag: "bravery", disabled: false }, flags: {} },
+      { id: "f-at", name: "Armor Training", type: "feat", system: { tag: "armor_training", disabled: false }, flags: {} },
+    ];
+    const actor: LiveActorLike = {
+      id: "a-ab",
+      name: "Stacked Fighter",
+      isOwner: true,
+      items: items as never,
+      flags: { "pf1-next": flags },
+      getFlag: (_s, k) => flags[k],
+      update: async (patch) => {
+        for (const [k, v] of Object.entries(patch)) {
+          if (k.startsWith("flags.pf1-next.")) flags[k.slice("flags.pf1-next.".length)] = v;
+        }
+      },
+      createEmbeddedDocuments: async (_t, docs) => {
+        const created = docs.map((d) => {
+          const rec = { ...d, id: typeof d._id === "string" ? d._id : `gen-${nextId++}` };
+          items.push(rec);
+          return rec;
+        });
+        return created as never;
+      },
+      deleteEmbeddedDocuments: async (_t, ids) => {
+        for (const id of ids) {
+          const idx = items.findIndex((i) => i.id === id);
+          if (idx >= 0) items.splice(idx, 1);
+        }
+      },
+      updateEmbeddedDocuments: async (_t, patches) => {
+        for (const p of patches) {
+          const it = items.find((i) => i.id === p._id);
+          if (!it) continue;
+          if ("system.disabled" in p) (it.system as Record<string, unknown>).disabled = p["system.disabled"];
+          for (const [k, v] of Object.entries(p)) {
+            if (k.startsWith("flags.pf1-next.-=")) {
+              delete ((it.flags as Record<string, Record<string, unknown>>)["pf1-next"] ?? {})[k.slice("flags.pf1-next.-=".length)];
+            } else if (k.startsWith("flags.pf1-next.")) {
+              (it.flags as Record<string, Record<string, unknown>>)["pf1-next"] ??= {};
+              (it.flags as Record<string, Record<string, unknown>>)["pf1-next"]![k.slice("flags.pf1-next.".length)] = v;
+            }
+          }
+        }
+      },
+    };
+
+    // 1. Apply A at level 1, then add compatible B at level 1
+    expect((await applyArchetypesToLiveActor(actor, ["arch-a"], { index: customIndex })).applied).toBe(true);
+    expect((await applyArchetypesToLiveActor(actor, ["arch-a", "arch-b"], { index: customIndex })).applied).toBe(true);
+
+    // 2. Level up Fighter to level 2 -> sync unlocks BOTH arch_a_l2 AND arch_b_l2!
+    (items[0]!.system as Record<string, unknown>).level = 2;
+    await syncActorArchetypesOnLevelChange(actor, { index: customIndex });
+    expect(items.some((i) => (i.system as Record<string, unknown>)?.tag === "arch_a_l2")).toBe(true);
+    expect(items.some((i) => (i.system as Record<string, unknown>)?.tag === "arch_b_l2")).toBe(true);
+
+    // 3. Roll back B -> MUST preserve BOTH arch_a_l1 AND arch_a_l2 while deleting BOTH arch_b_l1 AND arch_b_l2!
+    const rb = await rollbackLastArchetypeApplication(actor, undefined, { index: customIndex });
+    expect(rb.restored).toBe(true);
+    expect(flags.activeArchetypeIds).toEqual(["arch-a"]);
+    expect(items.some((i) => (i.system as Record<string, unknown>)?.tag === "arch_a_l1")).toBe(true);
+    expect(items.some((i) => (i.system as Record<string, unknown>)?.tag === "arch_a_l2")).toBe(true);
+    expect(items.some((i) => (i.system as Record<string, unknown>)?.tag === "arch_b_l1")).toBe(false);
+    expect(items.some((i) => (i.system as Record<string, unknown>)?.tag === "arch_b_l2")).toBe(false);
+    expect((items.find((i) => i.id === "f-at")!.system as Record<string, unknown>).disabled).toBe(false);
+  });
+
+  it("TokenRulerPF ignores completed passedWaypoints history and retains overlay during path search (Sol P2-7)", async () => {
+    const prevConfig = (globalThis as Record<string, unknown>).CONFIG;
+    const prevPf1 = (globalThis as Record<string, unknown>).pf1;
+    const prevGame = (globalThis as Record<string, unknown>).game;
+
+    class BaseRulerStub {
+      token: unknown;
+      constructor(token: unknown) { this.token = token; }
+      clear() {}
+      destroy() {}
+      refresh(_data: unknown) {}
+      _getWaypointLabelContext(_wp: unknown, _state: unknown) { return { cost: { total: "10 ft." } }; }
+    }
+    const onDragWaypoints = vi.fn(() => ({ modeLabel: "Charge" }));
+    const cancelDrag = vi.fn();
+
+    (globalThis as Record<string, unknown>).CONFIG = { Token: { rulerClass: BaseRulerStub } };
+    (globalThis as Record<string, unknown>).game = { user: { id: "u-me" } };
+    (globalThis as Record<string, unknown>).pf1 = {
+      uxNext: {
+        tacticalOverlayController: {
+          onDragWaypoints,
+          cancelDrag,
+          getActiveDragMoverId: () => "tok-1",
+        },
+      },
+    };
+    try {
+      // @ts-expect-error ESM Foundry ruler class without ambient .d.ts
+      const { TokenRulerPF } = await import("../../module/canvas/token-ruler.mjs");
+      const ruler = new TokenRulerPF({ id: "tok-1", scene: { grid: { size: 100 } } });
+
+      // 1. Active drag via current user's plannedMovement.foundPath calls onDragWaypoints and labels active waypoint
+      ruler.refresh({
+        plannedMovement: { "u-me": { foundPath: [{ x: 0, y: 0 }, { x: 200, y: 0 }] } },
+        pendingWaypoints: [],
+        passedWaypoints: [],
+      });
+      expect(onDragWaypoints).toHaveBeenCalledTimes(1);
+      expect(cancelDrag).not.toHaveBeenCalled();
+      const activeCtx = ruler._getWaypointLabelContext({ x: 200, y: 0, userId: "u-me", stage: "planned" }, {});
+      expect(activeCtx?.pf1NextModeLabel).toBe("Charge");
+
+      // 2. While path search is momentarily running (userPlan exists with empty foundPath), MUST NOT flicker/cancel!
+      ruler.refresh({
+        plannedMovement: { "u-me": { foundPath: [] } },
+        pendingWaypoints: [],
+        passedWaypoints: [],
+      });
+      expect(cancelDrag).not.toHaveBeenCalled();
+
+      // 3. Completed movement with ONLY passedWaypoints cancels drag and _getWaypointLabelContext NEVER restarts it!
+      onDragWaypoints.mockClear();
+      ruler.refresh({
+        plannedMovement: {},
+        pendingWaypoints: [],
+        passedWaypoints: [{ x: 0, y: 0 }, { x: 200, y: 0 }],
+      });
+      expect(cancelDrag).toHaveBeenCalledTimes(1);
+      const passedCtx = ruler._getWaypointLabelContext(
+        { x: 200, y: 0, userId: "u-me", stage: "passed", previous: { x: 0, y: 0 } },
+        {},
+      );
+      expect(onDragWaypoints).not.toHaveBeenCalled();
+      expect(passedCtx?.pf1NextModeLabel).toBeUndefined();
+    } finally {
+      (globalThis as Record<string, unknown>).CONFIG = prevConfig;
+      (globalThis as Record<string, unknown>).pf1 = prevPf1;
+      (globalThis as Record<string, unknown>).game = prevGame;
+    }
+  });
+
+  it("ActorPF#rollAbilityTest returns promise and BaseCharacterModel preserves caller parts & flavor (Sol P1-4)", () => {
+    const actorSrc = fs.readFileSync(path.resolve(process.cwd(), "module/documents/actor.mjs"), "utf8");
+    expect(actorSrc).toContain("return this.system.rollAbility(abilityId, options);");
+
+    const baseCharSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "module/models/actor/abstract/base-character-model.mjs"),
+      "utf8",
+    );
+    expect(baseCharSrc).toContain("parts.push(...options.parts.filter");
+    expect(baseCharSrc).toContain("flavor: options.flavor ?? _loc(");
+
+    const combatSrc = fs.readFileSync(path.resolve(process.cwd(), "module/documents/combat.mjs"), "utf8");
+    expect(combatSrc).toContain('worldTime: { delta }');
+    expect(combatSrc).toContain('Hooks?.callAll?.("combatRound"');
+    expect(combatSrc).toContain("tiedNeighborUpdates");
+
+    const mixinSrc = fs.readFileSync(path.resolve(process.cwd(), "module/applications/actor/alt-sheet-mixin.mjs"), "utf8");
+    expect(mixinSrc).toContain("targetSpell.system.getProfile()");
+    expect(mixinSrc).toContain("resolvedBookKey");
   });
 });

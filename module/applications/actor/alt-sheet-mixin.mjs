@@ -1397,14 +1397,28 @@ export const AltSheetMixin = (BaseClass) =>
         // vs spontaneous (Runestone of Power), require max > 0, and re-read + compensate cleanly under actor lock!
         const resolveRecallSlotInfo = (targetActor, targetSpell) => {
           const lvl = Math.max(0, Math.min(9, Math.floor(Number(targetSpell?.system?.level ?? 0) || 0)));
-          const bookId = String(targetSpell?.system?.spellbook || targetSpell?.system?.profile || "primary");
+          const bookId = String(targetSpell?.system?.profile || targetSpell?.system?.spellbook || "primary");
           const books = targetActor?.system?.attributes?.spells?.spellbooks ?? {};
-          const legacyBook = books[bookId] ?? books.primary ?? null;
-          const profileItem = Array.from(targetActor?.items ?? []).find((i) => {
+          const resolvedBookKey = Object.prototype.hasOwnProperty.call(books, bookId)
+            ? bookId
+            : (Object.prototype.hasOwnProperty.call(books, "primary") ? "primary" : bookId);
+          const legacyBook = books[resolvedBookKey] ?? null;
+          // Reuse canonical `spell.system.getProfile()` first (matches `system.identifier` in Foundry v14 PF1),
+          // then fall back to matching `system.identifier`, `id`, `tag`, `bookId`, or `name`.
+          const profileItem = (typeof targetSpell?.system?.getProfile === "function"
+            ? targetSpell.system.getProfile()
+            : null)
+          ?? Array.from(targetActor?.items ?? []).find((i) => {
             if (i?.type !== "spellcasting" && i?.type !== "spellbook") return false;
+            const identifier = String(i.system?.identifier ?? "");
             const pid = String(i.id ?? i.system?.tag ?? i.system?.bookId ?? "");
-            return pid === bookId || String(i.name ?? "").toLowerCase() === bookId.toLowerCase();
-          }) ?? null;
+            return (
+              (identifier.length > 0 && identifier === bookId)
+              || pid === bookId
+              || String(i.name ?? "").toLowerCase() === bookId.toLowerCase()
+            );
+          })
+          ?? null;
           const isSpontaneous = Boolean(
             profileItem?.system?.spontaneous
             ?? legacyBook?.spontaneous
@@ -1422,7 +1436,7 @@ export const AltSheetMixin = (BaseClass) =>
               max: Number(targetSpell?.system?.preparation?.max ?? targetSpell?.system?.preparation?.preparedAmount ?? 0),
             };
           }
-          const itemLevelEntry = profileItem?.system?.levels?.[String(lvl)];
+          const itemLevelEntry = profileItem?.system?.levels?.[String(lvl)] ?? profileItem?.system?.levels?.[lvl];
           if (itemLevelEntry && typeof itemLevelEntry === "object") {
             return {
               spellLvl: lvl,
@@ -1444,7 +1458,7 @@ export const AltSheetMixin = (BaseClass) =>
             prepMode: "spontaneous",
             sourceType: "actor",
             doc: null,
-            path: `system.attributes.spells.spellbooks.${bookId}.spells.${slotKey}.value`,
+            path: `system.attributes.spells.spellbooks.${resolvedBookKey}.spells.${slotKey}.value`,
             val: Number(legacyEntry?.value ?? 0),
             max: Number(legacyEntry?.max ?? legacyEntry?.total ?? 0),
           };

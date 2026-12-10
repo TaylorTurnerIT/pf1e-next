@@ -29,7 +29,9 @@ import type {
   SpellSaveSpec,
 } from "../combat-next/spell-resolver";
 import {
+  buildFoundryFlagMapReplacePatch,
   buildTargetCombatProfileFromToken,
+  encodeFoundryFlagKey,
   extractActorDefenses,
   type TargetProfileOverrides,
 } from "../combat-next/target-defense-adapter";
@@ -428,6 +430,8 @@ interface ResolvedTargetResult {
   readonly actors: unknown[];
   readonly staleTarget: boolean;
   readonly tokenRefsByActor: WeakMap<object, ResolvedSpatialTokenRef>;
+  /** Exact set of resolved actor objects whose backing token is hidden or secret (`disposition === -2`). */
+  readonly hiddenActors: ReadonlySet<object>;
 }
 
 export function extractSpatialTokenRef(
@@ -523,8 +527,29 @@ export function resolveTargetActors(
   runtime: FoundryRuntimeAdapter,
 ): ResolvedTargetResult {
   const tokenRefsByActor = new WeakMap<object, ResolvedSpatialTokenRef>();
+  const hiddenActors = new Set<object>();
+  const isTokenHiddenOrSecret = (tok: unknown, actor: unknown): boolean => {
+    const rec = tok as {
+      hidden?: boolean;
+      disposition?: number;
+      document?: { hidden?: boolean; disposition?: number };
+    } | null | undefined;
+    if (
+      rec?.document?.hidden === true
+      || rec?.document?.disposition === -2
+      || rec?.hidden === true
+      || rec?.disposition === -2
+    ) {
+      return true;
+    }
+    const actorTok = (actor as { token?: { hidden?: boolean; disposition?: number } } | null | undefined)?.token;
+    return actorTok?.hidden === true || actorTok?.disposition === -2;
+  };
   const registerTokenRef = (tok: unknown, actor: unknown, fallbackUuid?: string | null): void => {
     if (!actor || typeof actor !== "object") return;
+    if (isTokenHiddenOrSecret(tok, actor)) {
+      hiddenActors.add(actor);
+    }
     if (tokenRefsByActor.has(actor)) return;
     const ref = extractSpatialTokenRef(tok, fallbackUuid, runtime);
     if (ref) tokenRefsByActor.set(actor, ref);
@@ -540,6 +565,7 @@ export function resolveTargetActors(
       actors: found?.actor ? dedupeTargetActors([found.actor]) : [],
       staleTarget: !found?.actor,
       tokenRefsByActor,
+      hiddenActors,
     };
   }
 
@@ -553,6 +579,7 @@ export function resolveTargetActors(
       actors: dedupeTargetActors(targeted.map((t) => t.actor)),
       staleTarget: false,
       tokenRefsByActor,
+      hiddenActors,
     };
   }
 
@@ -564,6 +591,7 @@ export function resolveTargetActors(
     actors: dedupeTargetActors(controlled.map((t) => t.actor)),
     staleTarget: false,
     tokenRefsByActor,
+    hiddenActors,
   };
 }
 
@@ -590,6 +618,8 @@ export function buildCanonicalOpId(params: {
   return `${params.messageId}|${params.semanticAction}|${atk}|${params.targetStorageKey}|${eff}`;
 }
 
+export { buildFoundryFlagMapReplacePatch, encodeFoundryFlagKey };
+
 export function readActorAppliedOps(actor: unknown): AppliedOpsLedger {
   const rec = actor as {
     flags?: Record<string, Record<string, unknown> | undefined>;
@@ -611,7 +641,12 @@ export function checkAppliedOpsEligibility(
   opId: string,
   cardTimestamp: number,
 ): { readonly allowed: boolean; readonly reason: "ok" | "duplicate-op" | "pruned-before-window" } {
-  if (ledger?.ids && Object.prototype.hasOwnProperty.call(ledger.ids, opId)) {
+  const safeId = encodeFoundryFlagKey(opId);
+  if (
+    ledger?.ids
+    && (Object.prototype.hasOwnProperty.call(ledger.ids, safeId)
+      || Object.prototype.hasOwnProperty.call(ledger.ids, opId))
+  ) {
     return { allowed: false, reason: "duplicate-op" };
   }
   const prunedBefore = typeof ledger?.prunedBefore === "number" && Number.isFinite(ledger.prunedBefore) ? ledger.prunedBefore : 0;
@@ -627,8 +662,13 @@ export function buildNextAppliedOpsLedger(
   cardTimestamp: number,
   maxEntries = MAX_APPLIED_OPS,
 ): AppliedOpsLedger {
-  const ids: Record<string, number> = { ...(existing?.ids ?? {}) };
-  ids[opId] = cardTimestamp;
+  const ids: Record<string, number> = {};
+  for (const [k, v] of Object.entries(existing?.ids ?? {})) {
+    if (typeof v === "number" && Number.isFinite(v)) {
+      ids[k.includes(".") ? encodeFoundryFlagKey(k) : k] = v;
+    }
+  }
+  ids[encodeFoundryFlagKey(opId)] = cardTimestamp;
   let prunedBefore = typeof existing?.prunedBefore === "number" && Number.isFinite(existing.prunedBefore) ? existing.prunedBefore : 0;
 
   const keys = Object.keys(ids);
@@ -654,7 +694,12 @@ export function buildRemovedAppliedOpsLedger(
   const ids: Record<string, number> = { ...existing.ids };
   let removed = false;
   for (const opId of opIdsToRemove) {
-    if (opId in ids) {
+    const safeId = encodeFoundryFlagKey(opId);
+    if (Object.prototype.hasOwnProperty.call(ids, safeId)) {
+      delete ids[safeId];
+      removed = true;
+    }
+    if (safeId !== opId && Object.prototype.hasOwnProperty.call(ids, opId)) {
       delete ids[opId];
       removed = true;
     }
@@ -667,21 +712,32 @@ export function buildRemovedAppliedOpsLedger(
 }
 
 /**
- * Build explicit Foundry `-=` deletion keys for removing undone `opId`s from `flags.pf1-next.appliedOps.ids`
- * so Foundry VTT's recursive `Document#update` merge actually deletes those keys instead of retaining them!
+ * Build a Foundry v14-safe update patch for removing undone `opId`s from `flags.pf1-next.appliedOps.ids`.
+ * All keys are dot-free (`encodeFoundryFlagKey`) so real Actor/Token UUIDs never split under Foundry
+ * `expandObject`, and uses `ForcedReplacement` in Foundry v14 (zero `-=` deprecation warnings).
  */
 export function buildRemovedAppliedOpsPatch(
   existing: AppliedOpsLedger | null | undefined,
   opIdsToRemove: readonly string[],
-): Record<string, null> {
-  const patch: Record<string, null> = {};
-  if (!existing?.ids || opIdsToRemove.length === 0) return patch;
+): Record<string, unknown> {
+  if (!existing?.ids || opIdsToRemove.length === 0) return {};
+  const nextIds: Record<string, number> = {};
+  for (const [k, v] of Object.entries(existing.ids)) {
+    if (typeof v === "number" && Number.isFinite(v)) nextIds[k] = v;
+  }
+  const removedKeys: string[] = [];
   for (const opId of opIdsToRemove) {
-    if (Object.prototype.hasOwnProperty.call(existing.ids, opId)) {
-      patch[`flags.pf1-next.appliedOps.ids.-=${opId}`] = null;
+    const safeId = encodeFoundryFlagKey(opId);
+    if (Object.prototype.hasOwnProperty.call(nextIds, safeId)) {
+      delete nextIds[safeId];
+      removedKeys.push(safeId);
+    } else if (safeId !== opId && Object.prototype.hasOwnProperty.call(nextIds, opId)) {
+      delete nextIds[opId];
+      removedKeys.push(opId.includes(".") ? safeId : opId);
     }
   }
-  return patch;
+  if (removedKeys.length === 0) return {};
+  return buildFoundryFlagMapReplacePatch("flags.pf1-next.appliedOps.ids", nextIds, removedKeys);
 }
 
 /**
@@ -759,17 +815,20 @@ export function recomputeLiveDrPoolDamageForActor(
     for (const u of res.poolUpdates ?? []) {
       const absorbed = Number(u.absorbed ?? 0);
       if (absorbed <= 0) continue;
-      if (u.kind === "dr") {
-        const existing = drPoolMap.get(u.id);
-        drPoolMap.set(u.id, {
-          kind: "dr",
+      if (u.kind === "dr" || u.kind === "energy-resistance") {
+        const mapKey = `${u.kind}:${u.id}`;
+        const existing = drPoolMap.get(mapKey);
+        drPoolMap.set(mapKey, {
+          kind: u.kind,
           id: u.id,
           absorbed: (existing?.absorbed ?? 0) + absorbed,
           remainingAfter: u.remainingAfter,
         });
-        activeDr = activeDr.map((d) => (d.id === u.id ? { ...d, poolRemaining: u.remainingAfter } : d));
-      } else if (u.kind === "energy-resistance") {
-        activeEr = activeEr.map((e) => (e.id === u.id ? { ...e, poolRemaining: u.remainingAfter } : e));
+        if (u.kind === "dr") {
+          activeDr = activeDr.map((d) => (d.id === u.id ? { ...d, poolRemaining: u.remainingAfter } : d));
+        } else {
+          activeEr = activeEr.map((e) => (e.id === u.id ? { ...e, poolRemaining: u.remainingAfter } : e));
+        }
       }
     }
   }
@@ -1061,7 +1120,7 @@ export async function handlePF1NextChatAction(
               patch["flags.pf1-next.appliedOps"] = nextVisibleAppliedOps;
             }
             await targetActor.update(patch);
-            if (opId && isHiddenTarget && msgIdForReceipt) {
+            if (opId && isActorHidden && msgIdForReceipt) {
               await recordHiddenOpReceipt(
                 msgIdForReceipt,
                 opId,
@@ -2712,7 +2771,7 @@ export function buildChatButtonKey(dataset: Record<string, string | undefined>):
   const modeSegment = rawMode === "heal" || rawMode === "nonlethal" ? `:${rawMode}` : "";
   const cond = dataset.conditionId ?? dataset.condition ?? "";
   const target = dataset.targetUuid || dataset.targetId || "";
-  return `${action}:${slot}:${ratio}${modeSegment}:${cond}:${target}`;
+  return encodeFoundryFlagKey(`${action}:${slot}:${ratio}${modeSegment}:${cond}:${target}`);
 }
 
 export function markChatButtonApplied(btn: {

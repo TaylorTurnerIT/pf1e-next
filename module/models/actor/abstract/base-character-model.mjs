@@ -3029,6 +3029,11 @@ export class BaseCharacterModel extends BaseActorModel {
       parts.push(`-@attributes.woundThresholds.penalty[${label}]`);
     }
 
+    // Preserve any caller-supplied situational roll parts (e.g., Stabilize negative-HP dying penalty)
+    if (Array.isArray(options.parts) && options.parts.length > 0) {
+      parts.push(...options.parts.filter((p) => typeof p === "string" && p.length > 0));
+    }
+
     /** @type {pf1.dice.D20RollChatOptions["notes"]} */
     const notes = {
       generic: genericNotes,
@@ -3041,7 +3046,7 @@ export class BaseCharacterModel extends BaseActorModel {
       ...options,
       parts,
       rollData,
-      flavor: _loc("PF1.Check", { type: label }),
+      flavor: options.flavor ?? _loc("PF1.Check", { type: label }),
       subject: { ability: abilityId },
       notes,
       speaker: ChatMessage.getSpeaker({ actor: actor, token }),
