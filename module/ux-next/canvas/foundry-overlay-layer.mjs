@@ -102,7 +102,7 @@ export function drawHoverAuraRings(graphics, tokenLike, auras, gridSizePx, gridF
     graphics.beginFill(ring.color, ring.alpha);
     if (ring.shape === "cone") {
       const halfRad = ((ring.coneAngleDeg ?? 90) * Math.PI) / 360;
-      const facingRad = ((ring.facingDeg ?? 90) * Math.PI) / 180;
+      const facingRad = ((ring.facingDeg ?? 0) * Math.PI) / 180;
       const steps = 16;
       const pts = [cx, cy];
       for (let i = 0; i <= steps; i += 1) {

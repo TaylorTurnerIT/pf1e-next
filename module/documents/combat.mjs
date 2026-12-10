@@ -476,8 +476,14 @@ export class CombatPF extends foundry.documents.Combat {
     // Avoid handling actors with duplicated initiative early
     if (this.combatants.some((t) => t.actor === actor)) return;
 
-    // Remove End of combat effects
-    actor.expireActiveEffects({ combat: this, event: "combat" });
+    // Remove End of combat effects (strictly on the active owner/GM to avoid multi-client conflicts)
+    if (!actor.activeOwner?.isSelf) return;
+    try {
+      await actor.expireActiveEffects({ combat: this, event: "combat" });
+    }
+    catch (error) {
+      console.error(error, actor);
+    }
   }
 
   /**

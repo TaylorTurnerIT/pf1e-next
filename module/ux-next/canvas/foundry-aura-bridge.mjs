@@ -125,6 +125,7 @@ export function buildSpatialTokenFromPlaceable(tokenLike, gridSizePx = 100) {
   const rawX = Number(doc?.x ?? tokenLike?.x ?? 0);
   const rawY = Number(doc?.y ?? tokenLike?.y ?? 0);
   const footprintSquares = Math.max(1, Math.round(Number(doc?.width ?? 1)));
+  const footprintHeightSquares = Math.max(1, Math.round(Number(doc?.height ?? doc?.width ?? 1)));
   const rawLevel = doc?.level;
   const levelId = typeof rawLevel === "string" && rawLevel.trim().length > 0 ? rawLevel.trim() : null;
   const disp = mapFoundryDisposition(doc?.disposition);
@@ -141,6 +142,7 @@ export function buildSpatialTokenFromPlaceable(tokenLike, gridSizePx = 100) {
     elevationFt: Number(doc?.elevation ?? 0),
     levelId,
     footprintSquares,
+    footprintHeightSquares,
     disposition: disp,
     ...(typeof faction === "string" && faction.trim() ? { faction: faction.trim() } : {}),
     hidden: Boolean(doc?.hidden || disp === "secret"),

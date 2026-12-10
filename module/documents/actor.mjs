@@ -2044,15 +2044,23 @@ export class ActorPF extends foundry.documents.Actor {
     for (const g of auraGrantedImmunities) {
       combinedImmunities.add(String(g).trim().toLowerCase());
     }
+    const FEAR_TRACK_TOKENS = ["fear", "shaken", "frightened", "panicked", "cowering"];
+    const FATIGUE_TRACK_TOKENS = ["fatigue", "fatigued", "exhausted"];
     for (const st of strippedSet) {
       combinedImmunities.delete(st);
+      if (st === "fear") {
+        for (const t of FEAR_TRACK_TOKENS) combinedImmunities.delete(t);
+      }
+      else if (st === "fatigue") {
+        for (const t of FATIGUE_TRACK_TOKENS) combinedImmunities.delete(t);
+      }
     }
 
     const CANONICAL_TO_REGISTRY = {
       blinded: "blind",
       deafened: "deaf",
       "flat-footed": "flatFooted",
-      unconscious: "sleep",
+      unconscious: "unconscious",
     };
 
     const resolveRegistryCondition = (rawId) => {
@@ -2078,6 +2086,7 @@ export class ActorPF extends foundry.documents.Actor {
     // and evaluate Fear (`shaken` -> `frightened` -> `panicked`) & Fatigue (`fatigued` -> `exhausted`) escalation!
     conditions = {};
     const currentStatuses = new Set(this.statuses);
+    const escalatedFromMap = new Map();
 
     for (const [rawId, value] of Object.entries(rawConditions)) {
       const condition = resolveRegistryCondition(rawId);
@@ -2098,7 +2107,9 @@ export class ActorPF extends foundry.documents.Actor {
             })
           : null;
 
-        const isImmuneLegacy = immunities.has(targetId) && !strippedSet.has(targetId) && !(condition.track && strippedSet.has(condition.track));
+        const normTarget = String(targetId).trim().toLowerCase();
+        const normTrack = condition.track ? String(condition.track).trim().toLowerCase() : null;
+        const isImmuneLegacy = combinedImmunities.has(normTarget) || Boolean(normTrack && combinedImmunities.has(normTrack));
         if (escalated?.blockedByImmunity || isImmuneLegacy) {
           console.warn(`PF1 | Actor "${this.name}" is immune to condition: ${condition.name}`);
           if (isInteractive) {
@@ -2113,7 +2124,11 @@ export class ActorPF extends foundry.documents.Actor {
           continue;
         }
 
-        if (explicitEscalate === true && escalated?.reason === "already-at-or-above") {
+        if (
+          explicitEscalate !== false
+          && !isInteractive
+          && (escalated?.reason === "already-at-higher-tier" || escalated?.reason === "already-active")
+        ) {
           continue;
         }
 
@@ -2123,7 +2138,28 @@ export class ActorPF extends foundry.documents.Actor {
         if (shouldEscalate && escalated?.reason === "escalated" && escalated.escalatedTo) {
           const escCond = resolveRegistryCondition(escalated.escalatedTo);
           if (escCond) {
+            escalatedFromMap.set(escCond.id, escalated.escalatedFrom ?? condition.id);
             targetId = escCond.id;
+          }
+        }
+        else if (
+          explicitEscalate !== false
+          && !isInteractive
+          && escalated?.reason === "escalated"
+          && escalated.escalatedFrom
+        ) {
+          const TRACK_SEVERITY = {
+            shaken: 1,
+            frightened: 2,
+            panicked: 3,
+            cowering: 4,
+            fatigued: 1,
+            exhausted: 2,
+          };
+          const existingRank = TRACK_SEVERITY[escalated.escalatedFrom] ?? 0;
+          const incomingRank = TRACK_SEVERITY[targetId] ?? 0;
+          if (existingRank > incomingRank && incomingRank > 0) {
+            continue;
           }
         }
       }
@@ -2171,6 +2207,37 @@ export class ActorPF extends foundry.documents.Actor {
             "duration.expiry": null,
             "flags.pf1-next.autoDelete": true,
           });
+
+          // Carry over prior track duration & expiry metadata when escalating (e.g. shaken 5r -> frightened 5r)
+          const priorConditionId = escalatedFromMap.get(conditionId);
+          if (priorConditionId && typeof value !== "object") {
+            const priorAe = this.effects.find((eff) => eff.statuses?.has?.(priorConditionId));
+            if (priorAe) {
+              const inherited = {};
+              if (priorAe.duration && typeof priorAe.duration === "object") {
+                const clonedDuration = foundry.utils.deepClone(priorAe.duration);
+                if (
+                  clonedDuration.seconds != null
+                  || clonedDuration.rounds != null
+                  || clonedDuration.turns != null
+                  || clonedDuration.startTime != null
+                  || clonedDuration.startRound != null
+                ) {
+                  inherited.duration = clonedDuration;
+                }
+              }
+              const priorNextFlags = priorAe.flags?.["pf1-next"];
+              if (priorNextFlags && typeof priorNextFlags === "object") {
+                inherited["flags.pf1-next"] = {
+                  ...foundry.utils.deepClone(priorNextFlags),
+                  autoDelete: true,
+                };
+              }
+              if (Object.keys(inherited).length > 0) {
+                ae.updateSource(inherited);
+              }
+            }
+          }
 
           if (condition.statuses?.size) {
             const statuses = [...new Set([...ae.statuses, ...condition.statuses])];

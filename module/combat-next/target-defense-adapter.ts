@@ -400,9 +400,17 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
       armor?: {
         category?: string;
         subType?: string;
-        material?: { base?: { value?: string }; normal?: { value?: string } };
+        material?: {
+          base?: { value?: string };
+          normal?: { value?: string };
+          addon?: Iterable<string>;
+        };
       };
-      material?: { normal?: { value?: string }; base?: { value?: string } };
+      material?: {
+        normal?: { value?: string };
+        base?: { value?: string };
+        addon?: Iterable<string>;
+      };
     };
     const subType = String(itemSys.subType ?? "").toLowerCase();
     const tag = String(itemSys.tag ?? "").toLowerCase();
@@ -421,7 +429,11 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
           ?? itemSys.material?.base?.value
           ?? "",
         ).toLowerCase();
-        const isMithral = matBase === "mithral" || /\bmithral\b/i.test(itemName);
+        const addonValues = [
+          ...(itemSys.armor?.material?.addon ? Array.from(itemSys.armor.material.addon) : []),
+          ...(itemSys.material?.addon ? Array.from(itemSys.material.addon) : []),
+        ].map((v) => String(v ?? "").trim().toLowerCase());
+        const isMithral = matBase === "mithral" || addonValues.includes("mithral") || /\bmithral\b/i.test(itemName);
         if (isMithral && rank >= 2) {
           // PF1e CRB p. 154: Mithral treats heavy armor as medium and medium armor as light for class features.
           rank -= 1;
@@ -451,12 +463,22 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     }
   }
 
+  const actorStatuses = Array.from(
+    (actor as { statuses?: Iterable<string> } | null)?.statuses ?? [],
+    (s) => String(s ?? "").trim().toLowerCase(),
+  );
+  const helpless = Boolean((nextDefenses as { saveFeatures?: SaveDefenseFeatures } | undefined)?.saveFeatures?.helpless)
+    || actorStatuses.some((s) =>
+      s === "helpless" || s === "paralyzed" || s === "unconscious" || s === "sleep" || s === "petrified" || s === "dying",
+    );
+
   const saveFeatures: SaveDefenseFeatures = {
     ...(evasion ? { evasion: true } : {}),
     ...(improvedEvasion ? { improvedEvasion: true } : {}),
     ...(stalwart ? { stalwart: true } : {}),
     ...(mettle ? { mettle: true } : {}),
     ...(improvedMettle ? { improvedMettle: true } : {}),
+    ...(helpless ? { helpless: true } : {}),
     armorCategory: RANK_TO_ARMOR[maxArmorRank] ?? "none",
   };
 
@@ -477,6 +499,28 @@ export function extractActorDefenses(actor: unknown): ExtractedActorDefenses {
     saves,
     saveFeatures,
   };
+}
+
+/**
+ * Resolve a strictly player-safe public name honoring Foundry Token `displayName` privacy modes
+ * (`0` NONE, `10` CONTROL, `20` OWNER_HOVER, `40` OWNER hide NPC names from non-GM players),
+ * independent of whether the current executing client is a GM or owner.
+ */
+export function getPublicTokenNameForPlayers(targetToken: unknown, isNpc = true): string {
+  if (!targetToken || typeof targetToken !== "object") return "Target";
+  const tok = targetToken as {
+    name?: string;
+    displayName?: number;
+    document?: { name?: string; displayName?: number; actor?: { name?: string } };
+    actor?: { name?: string };
+  };
+  const rawName = String(tok.name ?? tok.document?.name ?? tok.actor?.name ?? tok.document?.actor?.name ?? "Target");
+  if (!isNpc) return rawName;
+  const displayMode = tok.document?.displayName ?? tok.displayName;
+  if (displayMode === 0 || displayMode === 10 || displayMode === 20 || displayMode === 40) {
+    return "Target";
+  }
+  return rawName;
 }
 
 /**
@@ -565,7 +609,7 @@ export function buildSpellTargetInputFromToken(
     id: String(tok.id ?? tok.document?.id ?? actor.id ?? "target"),
     targetUuid: tok.document?.uuid ?? tok.uuid ?? null,
     name: String(tok.name ?? tok.document?.name ?? actor.name ?? "Target"),
-    publicName: getPublicTokenNameForViewer(targetToken, Boolean(options.isGM)),
+    publicName: getPublicTokenNameForPlayers(targetToken, isNpc),
     disposition,
     hidden,
     isNpc,

@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  createBardicInspireCourage,
   createPaladinAuraOfCourage,
   evaluateSpatialAuras,
   isTargetInsideAuraCone,
+  measurePF1eDistanceFt,
   type SpatialAuraSource,
   type SpatialToken,
 } from "../../module/combat-next/aura-manager";
@@ -12,6 +14,7 @@ import {
   setObserverBeliefState,
 } from "../../module/combat-next/figment-manager";
 import {
+  buildSpatialTokenFromPlaceable,
   getVisibleHoverAurasForToken,
   syncCanvasAuras,
 } from "../../module/ux-next/canvas/foundry-aura-bridge.mjs";
@@ -21,8 +24,10 @@ import {
 import {
   applyFigmentOpacityToPlaceable,
   computeMarkerOpacityForViewer,
+  openDisbeliefTrackerForMarker,
   projectFigmentOpacityByUser,
 } from "../../module/ux-next/canvas/foundry-figment-bridge.mjs";
+import { buildPipelineBundleFromActor } from "../../module/applications/actor/alt-tactical-bridge.mjs";
 import { SpecificityTier, createRuleCitation } from "../../module/engine/types";
 
 function makeCanvasToken(id: string, name: string, opts: Record<string, any> = {}) {
@@ -283,7 +288,7 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
     expect(gfx.drawPolygon).not.toHaveBeenCalled();
   });
 
-  it("projects privacy-safe per-user 0.3 ghost opacity for disbelieving illusion observers only", () => {
+  it("projects privacy-safe per-user 0.3 ghost opacity for disbelieving illusion observers only", async () => {
     let state = createFigmentManagerState(1);
     const placed = placeFigmentMarker(state, {
       id: "ill-wall",
@@ -338,5 +343,95 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
     // GM always sees 1.0 solid opacity
     applyFigmentOpacityToPlaceable(tilePlaceable, { game: { user: { id: "user-gm", isGM: true } } });
     expect(tilePlaceable.mesh.alpha).toBe(1.0);
+
+    // GM-only Disbelief Tracker opener rejects non-GM players and opens cleanly for GM
+    const mockRender = vi.fn(async () => ({}));
+    class MockTrackerApp {
+      opts: any;
+      constructor(opts: any) { this.opts = opts; }
+      render = mockRender;
+    }
+    const denied = await openDisbeliefTrackerForMarker(tilePlaceable, state, {
+      game: { user: { id: "user-p1", isGM: false } },
+      AppClass: MockTrackerApp,
+    });
+    expect(denied.opened).toBe(false);
+    expect(denied.reason).toBe("gm-only");
+
+    const opened = await openDisbeliefTrackerForMarker(tilePlaceable, state, {
+      game: { user: { id: "user-gm", isGM: true } },
+      AppClass: MockTrackerApp,
+    });
+    expect(opened.opened).toBe(true);
+    expect(mockRender).toHaveBeenCalledTimes(1);
+  });
+
+  it("handles non-square token footprints (width:2, height:1) and merges live auraRules (Inspire Courage +2) into buildPipelineBundleFromActor Strikes", () => {
+    // 1. Non-square token footprint (2x1): y-adjacent target at (0, 2) is 10 ft away (not 5 ft!)
+    const longHorse = buildSpatialTokenFromPlaceable({
+      id: "tok-horse",
+      document: { id: "tok-horse", name: "Warhorse", x: 0, y: 0, width: 2, height: 1, disposition: 1 },
+    }, 100);
+    const riderEast = buildSpatialTokenFromPlaceable({
+      id: "tok-east",
+      document: { id: "tok-east", name: "East", x: 200, y: 0, width: 1, height: 1, disposition: 1 },
+    }, 100);
+    const riderSouth = buildSpatialTokenFromPlaceable({
+      id: "tok-south",
+      document: { id: "tok-south", name: "South", x: 0, y: 200, width: 1, height: 1, disposition: 1 },
+    }, 100);
+    expect(longHorse.footprintSquares).toBe(2);
+    expect(longHorse.footprintHeightSquares).toBe(1);
+    expect(measurePF1eDistanceFt(longHorse, riderEast)).toBe(5);
+    expect(measurePF1eDistanceFt(longHorse, riderSouth)).toBe(10);
+
+    // 2. Live Inspire Courage +2 competence auraRules flow directly into Unified Strikes attack & damage!
+    const bardAura = createBardicInspireCourage("tok-bard", 2);
+    const evaluated = evaluateSpatialAuras(
+      [
+        { id: "tok-bard", name: "Lem", x: 0, y: 0, disposition: "friendly" },
+        { id: "tok-f", name: "Valeros", x: 1, y: 0, disposition: "friendly" },
+      ],
+      [bardAura],
+    );
+    const inspireRules = evaluated.byTokenId["tok-f"]!.activeRules;
+    const baseFighter: Record<string, any> = {
+      id: "act-valeros",
+      name: "Valeros",
+      system: {
+        abilities: { str: { total: 16, mod: 3 }, dex: { total: 14, mod: 2 }, con: { total: 14, mod: 2 }, int: { total: 10, mod: 0 }, wis: { total: 10, mod: 0 }, cha: { total: 10, mod: 0 } },
+        attributes: { bab: { total: 5 }, ac: { normal: { total: 12 } }, savingThrows: { fort: { base: 4, total: 6 }, ref: { base: 1, total: 3 }, will: { base: 1, total: 1 } } },
+        details: { level: { value: 5 } },
+        traits: { size: "med" },
+      },
+      items: [
+        {
+          id: "w-sword",
+          name: "Longsword",
+          type: "weapon",
+          system: {
+            equipped: true,
+            carried: true,
+            subType: "martial",
+            weaponSubtype: "1h",
+            actions: { a1: { name: "Attack", actionType: "mwak", damage: { parts: [["1d8", "slashing"]] } } },
+          },
+        },
+      ],
+      flags: {},
+    };
+    const withoutAura = buildPipelineBundleFromActor(baseFighter);
+    const withAura = buildPipelineBundleFromActor({
+      ...baseFighter,
+      flags: { "pf1-next": { auraRules: inspireRules } },
+    });
+
+    const baseAtk = withoutAura.unifiedStrikes[0]!.attacks[0]!.bonus;
+    const inspiredAtk = withAura.unifiedStrikes[0]!.attacks[0]!.bonus;
+    expect(inspiredAtk - baseAtk).toBe(2);
+    expect(
+      withAura.unifiedStrikes[0]!.breakdown.damageTotal
+      - withoutAura.unifiedStrikes[0]!.breakdown.damageTotal,
+    ).toBe(2);
   });
 });

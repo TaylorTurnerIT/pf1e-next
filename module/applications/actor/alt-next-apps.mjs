@@ -1573,15 +1573,21 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
 
       let rodChargesNote = "";
       if (castImmediately && rodDoc && mods.length > 0) {
-        const curUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 1);
-        const nextUses = Math.max(0, curUses - 1);
-        try {
-          await persistDocumentField(this.actor, rodDoc, "system.uses.value", nextUses);
-          rodChargesNote = ` (${rodDoc.name}: ${nextUses} charges left)`;
+        if (castUseRes?.rodDebited === true) {
+          const remaining = Number(castUseRes.rodRemainingUses ?? rodDoc.system?.uses?.value ?? 0);
+          rodChargesNote = ` (${rodDoc.name}: ${remaining} charges left)`;
         }
-        catch (rodErr) {
-          console.error("pf1-next | Failed to debit metamagic rod charge:", rodErr);
-          ui.notifications?.warn?.(`Cast ${displayLabel}, but could not debit ${rodDoc.name} charge.`);
+        else {
+          const curUses = Number(rodDoc.system?.uses?.value ?? rodDoc.system?.uses?.max ?? 1);
+          const nextUses = Math.max(0, curUses - 1);
+          try {
+            await persistDocumentField(this.actor, rodDoc, "system.uses.value", nextUses);
+            rodChargesNote = ` (${rodDoc.name}: ${nextUses} charges left)`;
+          }
+          catch (rodErr) {
+            console.error("pf1-next | Failed to debit metamagic rod charge:", rodErr);
+            ui.notifications?.warn?.(`Cast ${displayLabel}, but could not debit ${rodDoc.name} charge.`);
+          }
         }
       }
 

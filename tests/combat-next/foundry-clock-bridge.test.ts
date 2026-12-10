@@ -14,6 +14,7 @@ function makeMockActor(id: string, opts: Record<string, any> = {}) {
     id,
     uuid: opts.uuid ?? `Actor.${id}`,
     name: opts.name ?? id,
+    isToken: Boolean(opts.isToken),
     statuses: new Set(opts.statuses ?? []),
     system: {
       attributes: {
@@ -31,6 +32,7 @@ function makeMockActor(id: string, opts: Record<string, any> = {}) {
     effects: opts.effects ?? [],
     items: opts.items ?? [],
     temporaryEffects: opts.temporaryEffects ?? [],
+    ...(typeof opts.allApplicableEffects === "function" ? { allApplicableEffects: opts.allApplicableEffects } : {}),
     update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
       if ("system.attributes.hp.value" in patch) {
         this.system.attributes.hp.value = patch["system.attributes.hp.value"];
@@ -50,6 +52,7 @@ function makeMockActor(id: string, opts: Record<string, any> = {}) {
     }),
     expireActiveEffects: vi.fn(async () => undefined),
     deleteEmbeddedDocuments: vi.fn(async () => []),
+    updateEmbeddedDocuments: vi.fn(async () => []),
     setCondition: vi.fn(async () => ({})),
   };
   return actor;
@@ -263,5 +266,84 @@ describe("Foundry Clock Bridge — RE-020 Off-Scene Expiry, Caster-Turn Timing &
     expect(computeBuffDurationBadge({ id: "b4", name: "Mage Armor", system: { active: true, duration: { units: "hour", value: "3", total: 3, start: 0 } } }, 0, null)?.shortLabel).toBe("3h");
     expect(computeBuffDurationBadge({ id: "b5", name: "Silent Image", system: { active: true, duration: { units: "concentration" } } }, 0, null)?.shortLabel).toBe("C");
     expect(computeBuffDurationBadge({ id: "b6", name: "See Invisibility", system: { active: true, duration: { units: "perm" } } }, 0, null)?.shortLabel).toBe("∞");
+    // Formula @cl & tenMin (10 min/lvl = 600s/lvl) resolve cleanly; inactive buff returns null
+    expect(computeBuffDurationBadge({ id: "b7", name: "Barkskin", system: { active: true, level: 6, duration: { units: "tenMin", value: "@cl" } } }, 0, null)?.shortLabel).toBe("1h");
+    expect(computeBuffDurationBadge({ id: "b8", name: "Inactive Buff", system: { active: false, duration: { units: "minute", value: "5" } } }, 0, null)).toBeNull();
+  });
+
+  it("deactivates item-owned caster-turn-start buff trackers, expires off-combat unlinked tokens without colliding with in-combat siblings, and skips Regeneration when dead", async () => {
+    // 1. Item-parented caster-turn-start buff tracker via allApplicableEffects()
+    const buffItem = { id: "buff-daze", type: "buff", name: "Daze", parent: null as any };
+    const itemTrackerEff = {
+      id: "ae-tracker",
+      parent: buffItem,
+      flags: {
+        "pf1-next": {
+          casterActorUuid: "Actor.ezren",
+          expiryTiming: "caster-turn-start",
+          expiresOnRound: 2,
+        },
+      },
+    };
+    const targetActor = makeMockActor("gob-tracker", {
+      allApplicableEffects: () => [itemTrackerEff],
+    });
+    buffItem.parent = targetActor;
+    const gameObj = {
+      user: { isActiveGM: true },
+      time: { worldTime: 100 },
+      actors: [targetActor],
+      scenes: [],
+    };
+    const expired = await expireCasterAnchoredEffects("Actor.ezren", {
+      combat: { round: 2 },
+      gameObj,
+      canvasObj: null,
+    });
+    expect(expired).toBe(1);
+    expect(targetActor.updateEmbeddedDocuments).toHaveBeenCalledWith("Item", [
+      { _id: "buff-daze", "system.active": false },
+    ]);
+
+    // 2. Off-combat unlinked token sharing base actor ID with an in-combat unlinked token STILL expires on world time
+    const inCombatOrc = makeMockActor("orc-base", {
+      uuid: "Scene.s1.Token.tok-1.Actor.orc-base",
+      isToken: true,
+      effects: [{ id: "ae-in", flags: { "pf1-next": { expiresAtWorldTime: 500 } } }],
+    });
+    const offCombatOrc = makeMockActor("orc-base", {
+      uuid: "Scene.s1.Token.tok-2.Actor.orc-base",
+      isToken: true,
+      effects: [{ id: "ae-off", flags: { "pf1-next": { expiresAtWorldTime: 500 } } }],
+    });
+    const combat = {
+      started: true,
+      combatants: [{ actorId: "orc-base", tokenId: "tok-1", actor: inCombatOrc }],
+    };
+    await expireAllActorEffects({
+      worldTime: 600,
+      combat,
+      gameObj: { user: { isActiveGM: true }, time: { worldTime: 600 }, actors: [], scenes: [] },
+      canvasObj: { scene: { tokens: [{ actor: inCombatOrc }, { actor: offCombatOrc }] } },
+    });
+    expect(inCombatOrc.deleteEmbeddedDocuments).not.toHaveBeenCalled();
+    expect(offCombatOrc.deleteEmbeddedDocuments).toHaveBeenCalledWith("ActiveEffect", ["ae-off"]);
+
+    // 3. Dead troll with Regeneration does NOT regenerate HP
+    const deadTroll = makeMockActor("dead-troll", {
+      hp: -25,
+      maxHp: 63,
+      con: 20,
+      regen: "5 (acid or fire)",
+      statuses: ["dead"],
+    });
+    const deadRes = await processActorCombatTurnStart(deadTroll, {
+      combat: { round: 4 },
+      gameObj: { user: { isActiveGM: true }, time: { worldTime: 100 }, actors: [deadTroll], scenes: [] },
+      canvasObj: null,
+      ChatMessageClass: { create: vi.fn() },
+    });
+    expect(deadRes.events.some((e: any) => e.kind === "regeneration-tick")).toBe(false);
+    expect(deadTroll.applyDamage).not.toHaveBeenCalled();
   });
 });

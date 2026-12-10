@@ -88,7 +88,7 @@
           {{#if target.conditionActions.length}}
             <div class="target-conditions">
               {{#each target.conditionActions as |cond|}}
-                <button type="button" class="pf1-next-card__btn pf1-next-card__btn--condition" data-action="applyConditionNext" data-condition-id="{{cond.conditionId}}" data-target-id="{{../targetId}}"{{#if ../targetUuid}} data-target-uuid="{{../targetUuid}}"{{/if}}{{#if cond.duration}} data-duration="{{cond.duration}}"{{/if}}>
+                <button type="button" class="pf1-next-card__btn pf1-next-card__btn--condition" data-action="applyConditionNext" data-condition-id="{{cond.conditionId}}" data-target-id="{{cond.targetId}}"{{#if cond.targetUuid}} data-target-uuid="{{cond.targetUuid}}"{{/if}}{{#if cond.duration}} data-duration="{{cond.duration}}"{{/if}}>
                   Apply {{cond.label}}
                 </button>
               {{/each}}

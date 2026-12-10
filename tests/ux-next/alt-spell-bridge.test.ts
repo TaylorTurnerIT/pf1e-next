@@ -1,12 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   buildRegionShapeForTemplate,
+  commitSpellResources,
   executeSpellCast,
   extractSpellActionProfile,
+  rollDeterministicFormula,
   rollSpellDamageParts,
   selectSelectiveExcludedIds,
+  validateSpellCastResources,
 } from "../../module/applications/actor/alt-spell-bridge.mjs";
 import { buildSpellChatCardViewModel } from "../../module/combat-next/spell-resolver";
+import { buildSpellTargetInputFromToken } from "../../module/combat-next/target-defense-adapter";
 import {
   clearGmSnapshotCache,
   findPersistedGmSpellSnapshot,
@@ -415,5 +419,275 @@ describe("Alt Spell Bridge — Metamagic Math, Privacy Redaction, Templates & Ro
     expect(profile.effectiveDcSpellLevel).toBe(4);
     expect(profile.saveSpec?.dc).toBe(19); // 10 + 4 + 5 Int
     expect(profile.metamagicSummary).toContain("Empower");
+  });
+
+  it("enforces NPC caster privacy (omits CL/SP/DC & displayName-hidden NPC names from public flags/DOM) and hides hidden exclusions", async () => {
+    const npcCaster = makeCasterActor({
+      id: "act-lich",
+      name: "Runelord Lich",
+      type: "npc",
+      cl: 14,
+      intMod: 6,
+      items: [{ id: "f-sp", name: "Spell Penetration", type: "feat", system: {} }],
+    });
+    const spell = makeSpellDoc();
+
+    const pcTarget = makeToken("tok-pc", "Valeros", {
+      isNpc: false,
+      disposition: 1,
+      ref: 8,
+      sr: 18,
+    });
+    const hiddenNameNpc = makeToken("tok-nameless", "Secret Assassin", {
+      isNpc: true,
+      disposition: 0, // Neutral NPC: affected by the NPC caster's Selective Fireball, NOT auto-excluded as ally!
+      ref: 20,
+      items: [{ id: "f-ev", name: "Evasion", type: "feat", system: {} }],
+    });
+    hiddenNameNpc.document.displayName = 0; // NONE — hidden from players!
+    const hiddenAlly = makeToken("tok-hidden-ally", "Invisible Minion", {
+      isNpc: true,
+      disposition: -1,
+      hidden: true,
+    });
+
+    const createdMessages: any[] = [];
+    const res = await executeSpellCast({
+      actor: npcCaster,
+      spell,
+      isGM: true,
+      gmPrivacyMode: true,
+      pf1NextMetamagic: {
+        appliedMetamagic: ["Selective Spell"],
+        appliedMetamagicKeys: ["selective"],
+        effectiveSlotLevel: 4,
+        effectiveDcSpellLevel: 3,
+      },
+      excludedTargetIds: ["tok-hidden-ally"],
+      targets: [pcTarget, hiddenNameNpc, hiddenAlly],
+      skipTemplate: true,
+      rng: { rollDie: (s: number) => (s === 20 ? 15 : 4) },
+      runtime: {
+        ChatMessage: {
+          create: vi.fn(async (data: any) => {
+            const msg = { id: "msg-npc-priv", ...data };
+            createdMessages.push(msg);
+            return msg;
+          }),
+        },
+        game: { user: { id: "gm", isGM: true } },
+        ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+      },
+    });
+
+    expect(res.cast).toBe(true);
+    const pubFlags = createdMessages[0].flags["pf1-next"];
+    // NPC caster CL, SP, and isNpc are omitted from public replay flags
+    expect(pubFlags.spellReplay.caster.casterLevel).toBeUndefined();
+    expect(pubFlags.spellReplay.caster.spellPenetrationBonus).toBeUndefined();
+    expect(pubFlags.spellReplay.caster.isNpc).toBeUndefined();
+    // Hidden/SECRET token ID is excluded from public `excludedTargetIds`
+    expect(pubFlags.spellReplay.excludedTargetIds).not.toContain("tok-hidden-ally");
+
+    // Player view model hides displayName:0 NPC name, hides NPC caster CL/SP in PC details, and never leaks Evasion/Unaffected
+    const playerVm = res.persistedViewModel;
+    const npcRow = playerVm.targets.find((t: any) => t.targetId === "tok-nameless");
+    expect(npcRow).toBeDefined();
+    expect(npcRow.targetName).toBe("Target");
+    expect(npcRow.summaryText).toBe("Passed");
+    expect(npcRow.summaryText).not.toContain("Evasion");
+    expect(npcRow.summaryText).not.toContain("Unaffected");
+    expect(npcRow.summaryText).not.toContain("0 dmg");
+
+    const serializedDetails = JSON.stringify(playerVm.details ?? []);
+    expect(serializedDetails).not.toContain("14 CL");
+    expect(serializedDetails).not.toContain("SP");
+    expect(serializedDetails).not.toContain("Secret Assassin");
+
+    // GM view model sees the real NPC name and Evasion result privately
+    const gmVm = buildSpellChatCardViewModel(res.resolution, { viewer: "gm", gmPrivacyMode: true });
+    const gmNpcRow = gmVm.targets.find((t: any) => t.targetId === "tok-nameless");
+    expect(gmNpcRow?.targetName).toBe("Secret Assassin");
+  });
+
+  it("ignores stored metamagicOverlay on plain sheet casts so rods never double-debit, enforces Spell Points balance, caps Selective exclusions, and cleans up duration Regions on render failure", async () => {
+    // 1. Plain cast must NOT consume stored rod overlay
+    const rodItem = {
+      id: "rod-emp",
+      name: "Lesser Empower Metamagic Rod",
+      type: "equipment",
+      system: { uses: { value: 3, max: 3 } },
+      update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+        if ("system.uses.value" in patch) this.system.uses.value = patch["system.uses.value"];
+        return this;
+      }),
+    };
+    const spellWithSavedPlan = makeSpellDoc({
+      flags: {
+        "pf1-next": {
+          metamagicOverlay: {
+            appliedMetamagic: ["Empower Spell"],
+            appliedMetamagicKeys: ["empower"],
+            activeRodId: "rod-emp",
+            activeRodName: "Lesser Empower Metamagic Rod",
+            effectiveSlotLevel: 3,
+            effectiveDcSpellLevel: 3,
+          },
+        },
+      },
+    });
+    const caster = makeCasterActor({ items: [rodItem] });
+    const plainProfile = extractSpellActionProfile(spellWithSavedPlan, caster);
+    expect(plainProfile.isEmpowered).toBe(false);
+    expect(plainProfile.activeRodId).toBeNull();
+    expect(rollDeterministicFormula("10d6*2")).toBe(0);
+
+    // 2. Selective Spell strictly enforces cap (including cap <= 0 and explicit IDs)
+    expect(selectSelectiveExcludedIds([{ id: "a1", disposition: "friendly" }], false, 0, ["a1"])).toEqual([]);
+    expect(
+      selectSelectiveExcludedIds(
+        [{ id: "a1", disposition: "friendly" }, { id: "a2", disposition: "friendly" }],
+        false,
+        1,
+        ["nonexistent", "a1", "a2"],
+      ),
+    ).toEqual(["a1"]);
+
+    // 3. Spell Points: checks balance against real cost, blocks insufficient points, debits exact cost & rolls back
+    const spCaster = makeCasterActor({
+      items: [{
+        id: "prof-sp",
+        type: "spellcasting",
+        system: {
+          tag: "primary",
+          ability: "int",
+          cl: { total: 10 },
+          spellPoints: { enabled: true, value: 3, max: 20 },
+        },
+        update: vi.fn(async function (this: any, patch: Record<string, unknown>) {
+          if ("system.spellPoints.value" in patch) this.system.spellPoints.value = patch["system.spellPoints.value"];
+          return this;
+        }),
+      }],
+    });
+    const spSpell = makeSpellDoc({
+      getDefaultChargeCost: () => 5,
+      addCharges: vi.fn(async (delta: number) => {
+        spCaster.items[0].system.spellPoints.value += delta;
+      }),
+    });
+    const spProfile = extractSpellActionProfile(spSpell, spCaster);
+    expect(spProfile.spellPointCost).toBe(5);
+    expect(validateSpellCastResources(spCaster, spSpell, spProfile).ok).toBe(false);
+
+    spCaster.items[0].system.spellPoints.value = 6;
+    expect(validateSpellCastResources(spCaster, spSpell, spProfile).ok).toBe(true);
+    const tx = await commitSpellResources(spCaster, spSpell, spProfile);
+    expect(spCaster.items[0].system.spellPoints.value).toBe(1);
+    await tx.rollback();
+    expect(spCaster.items[0].system.spellPoints.value).toBe(6);
+
+    // 4. Render error BEFORE commit spends ZERO slots and deletes newly created duration Region
+    const createdRegionDelete = vi.fn(async () => ({}));
+    const webSpell = makeSpellDoc({
+      id: "spell-web",
+      name: "Web",
+      system: {
+        level: 2,
+        school: "con",
+        profile: "primary",
+        sr: false,
+        preparation: { value: 2, max: 2 },
+        duration: { units: "minute", value: "@cl" },
+        actions: {
+          act1: {
+            save: { type: "ref", description: "Reflex negates" },
+            measureTemplate: { type: "circle", size: "20" },
+          },
+        },
+      },
+    });
+    const renderFailRes = await executeSpellCast({
+      actor: caster,
+      spell: webSpell,
+      isGM: true,
+      runtime: {
+        canvas: {
+          dimensions: { distancePixels: 20 },
+          level: { id: "lvl-1" },
+          regions: {
+            placeRegion: vi.fn(async () => ({
+              shapes: [{ type: "circle", x: 100, y: 100, radius: 400 }],
+              getTokensWithin: () => new Set(),
+              toObject: () => ({ name: "Web" }),
+            })),
+          },
+          scene: {
+            createEmbeddedDocuments: vi.fn(async () => [{ id: "reg-web-temp", delete: createdRegionDelete }]),
+          },
+        },
+        foundry: {
+          applications: {
+            handlebars: {
+              renderTemplate: vi.fn(async () => {
+                throw new Error("Template syntax error");
+              }),
+            },
+          },
+        },
+        game: { user: { id: "gm", isGM: true } },
+        ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+      },
+    });
+    expect(renderFailRes.blocked).toBe(true);
+    expect(renderFailRes.reason).toBe("render-failed");
+    expect(webSpell.system.preparation.value).toBe(2);
+    expect(createdRegionDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it("suppresses Evasion/Improved Evasion when helpless and steps down Mithral armor via v14 material.addon Set", () => {
+    const helplessRogue = makeToken("tok-helpless", "Helpless Merisiel", {
+      isNpc: false,
+      ref: 12,
+      items: [
+        { id: "f-ev", name: "Improved Evasion", type: "feat", system: {} },
+        {
+          id: "eq-bp",
+          name: "Mithral Breastplate",
+          type: "equipment",
+          system: {
+            subType: "armor",
+            equipped: true,
+            armor: { subType: "medium", material: { addon: new Set(["mithral"]) } },
+          },
+        },
+      ],
+    });
+    helplessRogue.actor.statuses = new Set(["paralyzed"]);
+    const input = buildSpellTargetInputFromToken(helplessRogue, { isGM: true })!;
+    expect(input.defenses?.saveFeatures?.evasion).toBe(true);
+    expect(input.defenses?.saveFeatures?.improvedEvasion).toBe(true);
+    expect(input.defenses?.saveFeatures?.armorCategory).toBe("light"); // Mithral stepped medium -> light!
+    expect(input.defenses?.saveFeatures?.helpless).toBe(true);
+
+    // Clear paralysis -> active Mithral Evasion works; while paralyzed -> Evasion & Improved Evasion suppressed!
+    const spell = makeSpellDoc();
+    const caster = makeCasterActor();
+    return executeSpellCast({
+      actor: caster,
+      spell,
+      isGM: true,
+      saveResolutionMode: "auto-all",
+      targets: [helplessRogue],
+      skipTemplate: true,
+      rng: { rollDie: (s: number) => (s === 20 ? 2 : 3) }, // 10*3 = 30 fire, fail Ref save (2 + 12 = 14 vs DC 18)
+      runtime: {
+        game: { user: { id: "gm", isGM: true } },
+        ui: { notifications: { warn: vi.fn(), info: vi.fn() } },
+      },
+    }).then((res) => {
+      // Helpless suppresses Improved Evasion -> takes full 30 instead of half 15!
+      expect(res.resolution.outcomes[0].finalHpDamage).toBe(30);
+    });
   });
 });

@@ -60,8 +60,10 @@ export interface SpatialToken {
   readonly elevationFt?: number;
   /** Foundry v14 scene level ID (tokens on distinct levels never exchange spatial auras). */
   readonly levelId?: string | null;
-  /** Token footprint width/height in grid squares (default `1` for Medium/Small, `2` for Large). */
+  /** Token footprint width in grid squares (default `1` for Medium/Small, `2` for Large). */
   readonly footprintSquares?: number;
+  /** Optional non-square token footprint height in grid squares (defaults to `footprintSquares ?? 1`). */
+  readonly footprintHeightSquares?: number;
   readonly disposition: TokenDisposition;
   /** Optional explicit faction/team identifier (tokens with same team are allies). */
   readonly faction?: string;
@@ -210,16 +212,18 @@ function axisSquareGap(aPos: number, aSize: number, bPos: number, bSize: number)
  *   Reduces identically to 2D when `dz = 0`.
  */
 export function measurePF1eDistanceFt(
-  a: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares">,
-  b: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares">,
+  a: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares" | "footprintHeightSquares">,
+  b: Pick<SpatialToken, "x" | "y" | "elevationFt" | "footprintSquares" | "footprintHeightSquares">,
   gridFeetPerSquare = 5,
 ): number {
   const stepFt = gridFeetPerSquare > 0 ? gridFeetPerSquare : 5;
-  const aSize = Math.max(1, Math.floor(a.footprintSquares ?? 1));
-  const bSize = Math.max(1, Math.floor(b.footprintSquares ?? 1));
+  const aW = Math.max(1, Math.floor(a.footprintSquares ?? 1));
+  const aH = Math.max(1, Math.floor(a.footprintHeightSquares ?? aW));
+  const bW = Math.max(1, Math.floor(b.footprintSquares ?? 1));
+  const bH = Math.max(1, Math.floor(b.footprintHeightSquares ?? bW));
 
-  const dx = axisSquareGap(a.x, aSize, b.x, bSize);
-  const dy = axisSquareGap(a.y, aSize, b.y, bSize);
+  const dx = axisSquareGap(a.x, aW, b.x, bW);
+  const dy = axisSquareGap(a.y, aH, b.y, bH);
   const dz = Math.abs((b.elevationFt ?? 0) - (a.elevationFt ?? 0)) / stepFt;
 
   const deltas = [dx, dy, dz].sort((u, v) => v - u);
@@ -236,10 +240,11 @@ export function measurePF1eDistanceFt(
 /* -------------------------------------------------------------------------- */
 
 function tokenCenter(token: SpatialToken): { readonly x: number; readonly y: number; readonly z: number } {
-  const size = Math.max(1, Math.floor(token.footprintSquares ?? 1));
+  const w = Math.max(1, Math.floor(token.footprintSquares ?? 1));
+  const h = Math.max(1, Math.floor(token.footprintHeightSquares ?? w));
   return {
-    x: token.x + size / 2,
-    y: token.y + size / 2,
+    x: token.x + w / 2,
+    y: token.y + h / 2,
     z: token.elevationFt ?? 0,
   };
 }

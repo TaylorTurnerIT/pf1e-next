@@ -1088,6 +1088,8 @@ export function applyTargetSaveRoll(
     readonly persistentNatural?: number;
     readonly saveBonusOverride?: number;
     readonly rng?: SpellRngInput;
+    /** Explicit override allowing re-rolling a non-pending save (defaults to `false` to prevent spoofed re-rolls). */
+    readonly forceOverwrite?: boolean;
   } = {},
 ): SpellCastResolution {
   if (!resolution.saveSpec) return resolution;
@@ -1099,6 +1101,7 @@ export function applyTargetSaveRoll(
   const nextOutcomes = resolution.outcomes.map((outcome) => {
     if (outcome.targetId !== targetId && outcome.targetUuid !== targetId) return outcome;
     if (!outcome.sr.overcome) return outcome;
+    if (!options.forceOverwrite && outcome.save?.status !== "pending") return outcome;
 
     changed = true;
     const saveBonus = options.saveBonusOverride !== undefined && Number.isFinite(options.saveBonusOverride)
@@ -1412,6 +1415,8 @@ export interface SpellChatCardOptions {
 }
 
 export interface SpellChatConditionActionView {
+  readonly targetId: string;
+  readonly targetUuid: string | null;
   readonly conditionId: string;
   readonly label: string;
   readonly duration: string | null;
@@ -1564,9 +1569,7 @@ function buildTargetSummaryText(
       return condStr ? `Believed (${condStr})` : "Believed";
     }
     if (condStr) return condStr;
-    if (rawDamageTotal > 0 && outcome.finalHpDamage === 0) {
-      return "Unaffected";
-    }
+    // Never reveal "Unaffected" for redacted NPCs on positive-damage spells (would leak total immunity/ER).
     return "Affected";
   }
 
@@ -1635,7 +1638,7 @@ function buildTargetDetailLines(
 
   // SR details
   if (outcome.sr.checked) {
-    if (redactNpcMath) {
+    if (redactNpcMath || redactCasterDc) {
       const checkInfo = redactCasterDc ? "" : ` (Caster Check ${outcome.sr.total})`;
       lines.push(
         `SR: ${outcome.sr.overcome ? "Overcome" : "Resisted"}${checkInfo}`,
@@ -1837,6 +1840,8 @@ export function buildSpellChatCardViewModel(
     const conditionActions: SpellChatConditionActionView[] = redactNpcMath
       ? []
       : outcome.appliedConditions.map((c) => ({
+        targetId: outcome.targetId,
+        targetUuid: outcome.targetUuid,
         conditionId: c.conditionId,
         label: c.label,
         duration: c.duration ?? null,
@@ -1896,7 +1901,8 @@ export function buildSpellChatCardViewModel(
     }
     : null;
 
-  const shadowTag = resolution.shadowAnalytics
+  const hasRedactedNpcTarget = isPlayerWithPrivacy && resolution.outcomes.some((o) => o.isNpc);
+  const shadowTag = resolution.shadowAnalytics && !hasRedactedNpcTarget
     ? `Shadow (${Math.round(resolution.shadowAnalytics.effectiveReality * 100)}%)`
     : null;
 

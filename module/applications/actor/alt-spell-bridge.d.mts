@@ -13,7 +13,12 @@ export function selectSelectiveExcludedIds(
   explicitExcludedIds?: string[],
 ): string[];
 export function validateSpellCastResources(actor: any, spell: any, profile: any): { ok: boolean; reason?: string };
-export function commitSpellResources(actor: any, spell: any, profile: any, options?: any): Promise<{ rollback: () => Promise<void> }>;
+export function commitSpellResources(
+  actor: any,
+  spell: any,
+  profile: any,
+  options?: any,
+): Promise<{ rollback: () => Promise<void>; rodDebited: boolean; rodRemainingUses: number | null }>;
 export function buildRegionShapeForTemplate(
   templateType: string,
   radiusPx: number,

@@ -120,6 +120,8 @@ export interface SaveDefenseFeatures {
   readonly improvedMettle?: boolean;
   /** Evasion requires light/no armor; Stalwart requires light/medium/no armor. */
   readonly armorCategory?: "none" | "light" | "medium" | "heavy";
+  /** CRB p. 69 / APG p. 40: Helpless creatures do not gain the benefit of Evasion, Improved Evasion, Stalwart, or Mettle. */
+  readonly helpless?: boolean;
 }
 
 export interface TargetDefenseProfile {
@@ -340,8 +342,9 @@ export function resolveSaveDamageMultiplier(
   }
 
   const armor = features.armorCategory ?? "none";
-  const evasionArmorOk = armor === "none" || armor === "light";
-  const stalwartArmorOk = armor === "none" || armor === "light" || armor === "medium";
+  const isHelpless = Boolean(features.helpless);
+  const evasionArmorOk = !isHelpless && (armor === "none" || armor === "light");
+  const stalwartArmorOk = !isHelpless && (armor === "none" || armor === "light" || armor === "medium");
 
   if (save.saveType === "ref" && save.saveEffect === "half" && evasionArmorOk) {
     if (features.improvedEvasion) {
@@ -358,6 +361,7 @@ export function resolveSaveDamageMultiplier(
   }
 
   if (
+    !isHelpless &&
     (save.saveType === "fort" || save.saveType === "will") &&
     (save.saveEffect === "half" || save.saveEffect === "partial")
   ) {

@@ -1,4 +1,4 @@
-import type { FigmentMarker } from "../../combat-next/figment-manager";
+import type { FigmentManagerState, FigmentMarker } from "../../combat-next/figment-manager";
 
 export function projectFigmentOpacityByUser(
   marker: FigmentMarker,
@@ -10,6 +10,11 @@ export function applyFigmentOpacityToPlaceable(
   runtime?: Record<string, any>,
 ): { applied: boolean; opacity: number };
 export function syncCanvasFigmentOpacities(runtime?: Record<string, any>): { updatedCount: number };
+export function openDisbeliefTrackerForMarker(
+  placeableOrDoc: any,
+  managerState: FigmentManagerState,
+  runtime?: Record<string, any>,
+): Promise<{ opened: boolean; reason: string | null; app: any }>;
 export function registerCanvasFigmentBridge(
   runtime?: Record<string, any>,
 ): { registered: boolean; dispose: () => void };

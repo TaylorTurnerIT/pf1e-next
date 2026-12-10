@@ -743,7 +743,7 @@ export class Conditions extends Registry {
       },
     },
     sleep: {
-      aliases: ["sleeping", "asleep", "unconscious"],
+      aliases: ["sleeping", "asleep"],
       statuses: ["helpless", "unconscious"], // Secondary statuses
       name: "PF1.Condition.sleep",
       texture: "icons/svg/sleep.svg",
@@ -899,8 +899,16 @@ export class Conditions extends Registry {
    * @returns {Condition | void}
    */
   getAliased(id) {
-    // TODO: Cache alias-to-condition mapping?
-    return this.get(id) ?? this.find((entry) => entry.aliases.has(id));
+    const direct = this.get(id);
+    if (direct) return direct;
+    const norm = String(id ?? "").trim().toLowerCase();
+    if (!norm) return;
+    return this.get(norm)
+      ?? this.find((entry) =>
+        entry.id.toLowerCase() === norm
+        || entry.aliases.has(id)
+        || entry.aliases.has(norm)
+        || Array.from(entry.aliases).some((a) => String(a).toLowerCase() === norm));
   }
 
   /**

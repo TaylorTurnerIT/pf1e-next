@@ -700,16 +700,19 @@ export class ItemPF extends foundry.documents.Item {
         actor: this.actor,
         spell: this,
         pf1NextMetamagic: useOptions.pf1NextMetamagic ?? null,
-        skipRodDebit: Boolean(useOptions.pf1NextMetamagic),
+        skipRodDebit: Boolean(useOptions.skipRodDebit),
         skipTemplate: Boolean(useOptions.skipTemplate),
         targets: useOptions.targets,
         placedRegion: useOptions.placedRegion,
       });
       if (res?.cancelled) return null;
       if (res?.blocked) return { err: res.reason ?? "blocked" };
+      const totalChargeCost = res?.profile?.isAtWill
+        ? 0
+        : (res?.profile?.usesSpellPoints ? (res?.profile?.spellPointCost ?? 1) : 1);
       return {
         ...res,
-        shared: { totalChargeCost: res?.profile?.isAtWill ? 0 : 1 },
+        shared: { totalChargeCost },
       };
     }
 

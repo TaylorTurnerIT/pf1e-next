@@ -27,6 +27,85 @@ const defaultGame = () => (typeof game === "undefined" ? undefined : game);
 const defaultCanvas = () => (typeof canvas === "undefined" ? undefined : canvas);
 const defaultChatMessage = () => (typeof ChatMessage === "undefined" ? undefined : ChatMessage);
 
+function collectApplicableEffects(actor) {
+  if (!actor) return [];
+  if (typeof actor.allApplicableEffects === "function") {
+    try {
+      return Array.from(actor.allApplicableEffects());
+    }
+    catch {
+      // Fall back to direct effects
+    }
+  }
+  return Array.from(actor.effects ?? []);
+}
+
+function resolveSimpleBuffFormulaValue(rawValue, buffDoc) {
+  if (typeof rawValue === "number" && Number.isFinite(rawValue)) return rawValue;
+  const raw = String(rawValue ?? "").trim();
+  if (!raw) return NaN;
+  if (/^-?\d+(?:\.\d+)?$/.test(raw)) return Number(raw);
+  const buffLevel = Number(
+    buffDoc?.system?.level
+    ?? buffDoc?.actor?.system?.details?.level?.value
+    ?? buffDoc?.parent?.system?.details?.level?.value
+    ?? 1,
+  ) || 1;
+  const replaced = raw
+    .replaceAll(/@item\.level\b/gi, String(buffLevel))
+    .replaceAll(/@cl\b/gi, String(buffLevel))
+    .replaceAll(/@attributes\.hd\.total\b/gi, String(buffLevel))
+    .replaceAll(/\bmin\s*\(\s*([^,]+)\s*,\s*([^)]+)\s*\)/gi, (_m, a, b) => {
+      const av = Number(a);
+      const bv = Number(b);
+      return Number.isFinite(av) && Number.isFinite(bv) ? String(Math.min(av, bv)) : "0";
+    })
+    .replaceAll(/\bmax\s*\(\s*([^,]+)\s*,\s*([^)]+)\s*\)/gi, (_m, a, b) => {
+      const av = Number(a);
+      const bv = Number(b);
+      return Number.isFinite(av) && Number.isFinite(bv) ? String(Math.max(av, bv)) : "0";
+    })
+    .replaceAll(/\bfloor\s*\(\s*([^)]+)\s*\)/gi, (_m, expr) => {
+      if (!/^[0-9+\-*/().\s]+$/.test(expr)) return "0";
+      try {
+        const v = new Function(`"use strict"; return (${expr});`)();
+        return typeof v === "number" && Number.isFinite(v) ? String(Math.floor(v)) : "0";
+      }
+      catch {
+        return "0";
+      }
+    });
+  if (/^[0-9+\-*/().\s]+$/.test(replaced)) {
+    try {
+      const val = new Function(`"use strict"; return (${replaced});`)();
+      if (typeof val === "number" && Number.isFinite(val)) return val;
+    }
+    catch {
+      return NaN;
+    }
+  }
+  return NaN;
+}
+
+function resolveBuffDurationSeconds(buffDoc) {
+  const dur = buffDoc?.system?.duration ?? {};
+  const units = String(dur.units ?? "").trim().toLowerCase();
+  if (!units || units === "perm" || units === "permanent" || units === "inst" || units === "conc" || units === "concentration") {
+    return NaN;
+  }
+  const rawTotal = typeof dur.total === "number" && Number.isFinite(dur.total) ? dur.total : NaN;
+  const rawVal = Number.isFinite(rawTotal) && rawTotal > 0
+    ? rawTotal
+    : resolveSimpleBuffFormulaValue(dur.value, buffDoc);
+  if (!Number.isFinite(rawVal) || rawVal <= 0) return NaN;
+  if (units.startsWith("round") || units === "turn") return rawVal * SECONDS_PER_ROUND;
+  if (units === "tenmin" || units === "10min") return rawVal * 600;
+  if (units.startsWith("min")) return rawVal * 60;
+  if (units.startsWith("hour")) return rawVal * 3_600;
+  if (units.startsWith("day")) return rawVal * 86_400;
+  return NaN;
+}
+
 /**
  * Collect all unique actors across BOTH `game.actors` (including off-scene party members,
  * familiars, mounts) AND unlinked synthetic tokens on the active scene (fixing RE-020).
@@ -131,7 +210,10 @@ export function evaluateNextEffectTurnExpiry(effect, {
     return false;
   }
 
-  const targetUuid = effect?.parent?.uuid ?? effect?.actor?.uuid ?? null;
+  const targetUuid = effect?.actor?.uuid
+    ?? (effect?.parent?.documentName === "Actor" ? effect.parent.uuid : effect?.parent?.parent?.uuid)
+    ?? effect?.parent?.uuid
+    ?? null;
 
   if (timing === "target-turn-start") {
     if (event !== "turnStart") return false;
@@ -169,10 +251,15 @@ export async function expireAllActorEffects({
     : Number(gameObj?.time?.worldTime ?? 0);
   const activeCombat = combat ?? (gameObj?.combat?.started ? gameObj.combat : null);
   const combatActorUuids = new Set();
+  const combatLinkedActorIds = new Set();
   if (activeCombat) {
     for (const c of activeCombat.combatants ?? []) {
-      if (c?.actor?.uuid) combatActorUuids.add(c.actor.uuid);
-      if (c?.actorId) combatActorUuids.add(c.actorId);
+      if (c?.actor?.uuid) {
+        combatActorUuids.add(c.actor.uuid);
+      }
+      else if (c?.actorId && !c?.tokenId) {
+        combatLinkedActorIds.add(c.actorId);
+      }
     }
   }
 
@@ -182,10 +269,13 @@ export async function expireAllActorEffects({
 
   for (const actor of actors) {
     // During an active combat, combatant effects expire on combat turns rather than plain world-time ticks,
-    // UNLESS the actor is NOT in the active combat (e.g. off-scene party member / familiar / mount!).
+    // UNLESS the actor is NOT in the active combat (e.g. off-scene party member, familiar, or off-combat unlinked token!).
     const isInActiveCombat = Boolean(
       activeCombat
-      && (combatActorUuids.has(actor.uuid) || combatActorUuids.has(actor.id)),
+      && (
+        (actor.uuid && combatActorUuids.has(actor.uuid))
+        || (!actor.isToken && actor.id && combatLinkedActorIds.has(actor.id))
+      ),
     );
     if (event === "time" && isInActiveCombat) continue;
 
@@ -227,16 +317,7 @@ export async function expireAllActorEffects({
         else {
           const dur = buff.system?.duration ?? {};
           const startTime = Number(dur.start ?? NaN);
-          const units = String(dur.units ?? "").trim().toLowerCase();
-          const rawVal = Number(dur.total ?? dur.value ?? NaN);
-          let durSec = NaN;
-          if (Number.isFinite(rawVal) && rawVal > 0) {
-            if (units.startsWith("round") || units === "turn") durSec = rawVal * SECONDS_PER_ROUND;
-            else if (units === "tenmin" || units === "10min") durSec = rawVal * 600;
-            else if (units.startsWith("min")) durSec = rawVal * 60;
-            else if (units.startsWith("hour")) durSec = rawVal * 3_600;
-            else if (units.startsWith("day")) durSec = rawVal * 86_400;
-          }
+          const durSec = resolveBuffDurationSeconds(buff);
           if (Number.isFinite(startTime) && Number.isFinite(durSec) && resolvedWorldTime >= startTime + durSec) {
             buffExpired = true;
           }
@@ -280,7 +361,8 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
 
   for (const actor of actors) {
     const toDelete = [];
-    for (const eff of actor.effects ?? []) {
+    const buffsToDeactivate = new Set();
+    for (const eff of collectApplicableEffects(actor)) {
       const nextFlags = eff?.flags?.["pf1-next"];
       if (!nextFlags || nextFlags.casterActorUuid !== casterActorUuid) continue;
       if (nextFlags.expiryTiming !== "caster-turn-start") continue;
@@ -290,7 +372,11 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
         combat: activeCombat,
         activeActorUuid: casterActorUuid,
       });
-      if (shouldExpire && eff.id) {
+      if (!shouldExpire) continue;
+      if (eff.parent && eff.parent !== actor && eff.parent.type === "buff" && eff.parent.id) {
+        buffsToDeactivate.add(eff.parent.id);
+      }
+      else if (eff.id) {
         toDelete.push(eff.id);
       }
     }
@@ -301,6 +387,18 @@ export async function expireCasterAnchoredEffects(casterActorUuid, {
       }
       catch (err) {
         console.error(`PF1e-Next | Failed caster-turn-start expiry on ${actor.name}:`, err);
+      }
+    }
+    if (buffsToDeactivate.size > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+      try {
+        await actor.updateEmbeddedDocuments(
+          "Item",
+          Array.from(buffsToDeactivate, (id) => ({ _id: id, "system.active": false })),
+        );
+        expiredCount += buffsToDeactivate.size;
+      }
+      catch (err) {
+        console.error(`PF1e-Next | Failed caster-turn-start buff expiry on ${actor.name}:`, err);
       }
     }
   }
@@ -487,11 +585,11 @@ export async function processActorCombatTurnStart(actor, {
     ? `data-target-uuid="${escapeTickHtml(actorToken.document.uuid)}"`
     : (actorToken?.id ? `data-target-id="${escapeTickHtml(actorToken.id)}"` : `data-target-uuid="${escapeTickHtml(actorUuid)}"`);
 
-  // 2. Regeneration (CRB p. 303: suppressed for 1 turn after taking fire/acid/etc. damage)
+  // 2. Regeneration (CRB p. 303: suppressed for 1 turn after taking fire/acid/etc. damage; never heals the dead)
   const regenAmount = parseLeadingPositiveInt(
     actor.flags?.["pf1-next"]?.regeneration?.amount ?? actor.system?.traits?.regen,
   );
-  if (regenAmount > 0) {
+  if (regenAmount > 0 && !statuses.has("dead")) {
     const sup = actor.flags?.["pf1-next"]?.regenSuppressed;
     const supTurns = Number(sup?.turnsRemaining ?? 0);
     if (supTurns > 0) {
@@ -640,20 +738,38 @@ export async function processActorCombatTurnEnd(actor, {
     ? worldTime
     : Number(gameObj?.time?.worldTime ?? 0);
 
-  // Expire target-turn-end effects on this actor
+  // Expire target-turn-end effects on this actor (including item-owned Buff trackers)
   const toDelete = [];
-  for (const eff of actor.effects ?? []) {
+  const buffsToDeactivate = new Set();
+  for (const eff of collectApplicableEffects(actor)) {
     const shouldExpire = evaluateNextEffectTurnExpiry(eff, {
       event: "turnEnd",
       worldTime: resolvedWorldTime,
       combat,
       activeActorUuid: actor.uuid ?? null,
     });
-    if (shouldExpire && eff.id) toDelete.push(eff.id);
+    if (!shouldExpire) continue;
+    if (eff.parent && eff.parent !== actor && eff.parent.type === "buff" && eff.parent.id) {
+      buffsToDeactivate.add(eff.parent.id);
+    }
+    else if (eff.id) {
+      toDelete.push(eff.id);
+    }
   }
   if (toDelete.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
     try {
       await actor.deleteEmbeddedDocuments("ActiveEffect", toDelete);
+    }
+    catch {
+      // Non-fatal
+    }
+  }
+  if (buffsToDeactivate.size > 0 && typeof actor.updateEmbeddedDocuments === "function") {
+    try {
+      await actor.updateEmbeddedDocuments(
+        "Item",
+        Array.from(buffsToDeactivate, (id) => ({ _id: id, "system.active": false })),
+      );
     }
     catch {
       // Non-fatal
@@ -665,6 +781,10 @@ export async function processActorCombatTurnEnd(actor, {
   if (statuses.has("burning")) {
     events.push({ kind: "burning-extinguish-prompt", actorId: actor.id, dc: 15 });
     if (ChatMessageClass && typeof ChatMessageClass.create === "function") {
+      const isNpc = String(actor.type ?? "").toLowerCase() === "npc";
+      const gmIds = isNpc && typeof ChatMessageClass.getWhisperRecipients === "function"
+        ? ChatMessageClass.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
+        : [];
       const content = [
         `<div class="pf1-next-card pf1-next-turn-tick">`,
         `<header class="card-header"><div class="spell-heading"><h3 class="spell-name">${escapeTickHtml(actor.name ?? "Combatant")} — Turn End</h3></div></header>`,
@@ -673,7 +793,12 @@ export async function processActorCombatTurnEnd(actor, {
         "</div>",
       ].join("");
       try {
-        await ChatMessageClass.create({ content, sound: null, flags: { "pf1-next": { type: "turn-tick" } } });
+        await ChatMessageClass.create({
+          content,
+          sound: null,
+          ...(gmIds.length > 0 ? { whisper: gmIds } : {}),
+          flags: { "pf1-next": { type: "turn-tick", actorUuid: actor.uuid ?? "" } },
+        });
       }
       catch {
         // Non-fatal
@@ -689,7 +814,7 @@ export async function processActorCombatTurnEnd(actor, {
  * for an Alt Sheet Buff row using `getDurationRingMetadata` from `buff-clock-manager.ts`.
  */
 export function computeBuffDurationBadge(buffDoc, worldTimeSeconds = 0, currentRound = null) {
-  if (!buffDoc) return null;
+  if (!buffDoc || buffDoc.system?.active === false) return null;
   const dur = buffDoc.system?.duration ?? {};
   const units = String(dur.units ?? "").trim().toLowerCase();
   const isConcentration = units === "conc" || units === "concentration";
@@ -739,8 +864,8 @@ export function computeBuffDurationBadge(buffDoc, worldTimeSeconds = 0, currentR
       isPermanent: false,
     };
   }
-  const rawVal = Number(dur.total ?? dur.value ?? NaN);
-  if (isPermanent || !Number.isFinite(rawVal) || rawVal <= 0) {
+  const totalSeconds = resolveBuffDurationSeconds(buffDoc);
+  if (isPermanent || !Number.isFinite(totalSeconds) || totalSeconds <= 0) {
     return {
       buffId: String(buffDoc.id ?? "buff"),
       name: String(buffDoc.name ?? "Buff"),
@@ -753,11 +878,6 @@ export function computeBuffDurationBadge(buffDoc, worldTimeSeconds = 0, currentR
       isPermanent: true,
     };
   }
-
-  let totalSeconds = rawVal * SECONDS_PER_ROUND;
-  if (units.startsWith("min")) totalSeconds = rawVal * 60;
-  else if (units.startsWith("hour")) totalSeconds = rawVal * 3_600;
-  else if (units.startsWith("day")) totalSeconds = rawVal * 86_400;
 
   return {
     buffId: String(buffDoc.id ?? "buff"),

@@ -7,8 +7,8 @@
  * - Projects ONLY a minimal `{ [userId]: 0.3 }` opacity map onto public Tile/Token
  *   documents so illusion DCs, Mind Blank status, and full observer belief maps NEVER
  *   leak to players.
- * - Opens the GM-only `AltDisbeliefTrackerAppPF` strictly on explicit GM click of a
- *   placed illusion marker (never on hover, never for players).
+ * - Exposes a GM-only `openDisbeliefTrackerForMarker` opener for `AltDisbeliefTrackerAppPF`
+ *   so GMs can manage illusion disbelief on explicit request (never on hover, never for players).
  *
  * Provenance: original_book_verified: false.
  */
@@ -71,8 +71,8 @@ export function computeMarkerOpacityForViewer(placeableOrDoc, runtime = {}) {
   const doc = placeableOrDoc?.document ?? placeableOrDoc;
   const flags = doc?.flags?.["pf1-next"] ?? {};
 
-  // 1. Prefer full marker evaluation when supplied privately in runtime/tests
-  const marker = runtime.marker ?? flags.figmentMarker ?? null;
+  // 1. Prefer full marker evaluation ONLY when supplied privately in runtime/tests (never from public document flags)
+  const marker = runtime.marker ?? null;
   if (marker && typeof marker === "object" && marker.observers) {
     const controlledObserverIds = Array.from(
       canvasRef?.tokens?.controlled ?? [],
@@ -143,6 +143,42 @@ export function syncCanvasFigmentOpacities(runtime = {}) {
   }
 
   return { updatedCount };
+}
+
+/**
+ * Opens the GM-only `AltDisbeliefTrackerAppPF` for a placed Figment/Illusion marker.
+ * Strictly refuses non-GM callers and never leaks illusion metadata to players.
+ *
+ * @param {any} placeableOrDoc
+ * @param {import("../../combat-next/figment-manager.ts").FigmentManagerState} managerState
+ * @param {Record<string, any>} [runtime]
+ * @returns {Promise<{ opened: boolean, reason: string | null, app: any }>}
+ */
+export async function openDisbeliefTrackerForMarker(placeableOrDoc, managerState, runtime = {}) {
+  const gameRef = runtime.game ?? globalThis.game;
+  if (!gameRef?.user?.isGM) {
+    return { opened: false, reason: "gm-only", app: null };
+  }
+  const doc = placeableOrDoc?.document ?? placeableOrDoc;
+  const markerId = String(
+    runtime.markerId
+    ?? doc?.flags?.["pf1-next"]?.figmentMarkerId
+    ?? doc?.id
+    ?? "",
+  );
+  if (!markerId || !managerState?.markers?.[markerId]) {
+    return { opened: false, reason: "marker-not-found", app: null };
+  }
+  const AppClass = runtime.AppClass
+    ?? (await import("../../applications/actor/alt-next-apps.mjs")).AltDisbeliefTrackerAppPF;
+  const app = new AppClass({
+    managerState,
+    markerId,
+    tileDoc: doc,
+    onStateChange: runtime.onStateChange,
+  });
+  await app.render({ force: true });
+  return { opened: true, reason: null, app };
 }
 
 /**

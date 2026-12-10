@@ -266,20 +266,28 @@ export class AbilityTemplate extends MeasuredTemplatePF {
    */
   _onFinish(event, { restorePreviousTargets = false } = {}) {
     // Call Foundry's preview cleanup
-    this.layer._onDragLeftCancel(event);
+    this.layer?._onDragLeftCancel?.(event);
 
-    // Restore prior targets on cancel; clear simulated local targets on confirm
-    game.user._onUpdateTokenTargets(restorePreviousTargets ? this.#previousTargetIds : []);
+    // Restore prior targets on cancel (filtering out deleted tokens); clear simulated local targets on confirm
+    const liveIds = restorePreviousTargets
+      ? this.#previousTargetIds.filter((id) => {
+          const placeables = canvas?.tokens?.placeables;
+          if (Array.isArray(placeables)) return placeables.some((t) => t?.id === id);
+          if (canvas?.scene?.tokens?.has) return canvas.scene.tokens.has(id);
+          return true;
+        })
+      : [];
+    game?.user?._onUpdateTokenTargets?.(liveIds);
 
     // Remove event listeners
-    this.#controller.abort();
+    this.#controller?.abort();
     this.#controller = null;
 
     // PIXI containers do not support AbortController
-    canvas.stage.off("pointermove", this.#events.move);
-    canvas.stage.off("click", this.#events.confirm);
+    canvas?.stage?.off?.("pointermove", this.#events?.move);
+    canvas?.stage?.off?.("click", this.#events?.confirm);
 
-    // Restore previously used later
-    this.#initialLayer.activate();
+    // Restore previously used layer
+    this.#initialLayer?.activate?.();
   }
 }

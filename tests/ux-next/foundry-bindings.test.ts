@@ -10,6 +10,7 @@ import {
   createPF1NextTextEnricher,
   discardGmAttackSnapshot,
   extractChatActionPayload,
+  findPersistedGmSpellSnapshot,
   handlePF1NextChatAction,
   handlePF1NextSpellOrEnricherAction,
   handleSpellSaveSocketMessage,
@@ -3647,5 +3648,154 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     expect(stopBleed.applied).toBe(true);
     expect(pcSetCondition).toHaveBeenCalledWith("bleed", false);
     expect(pcUpdate).toHaveBeenCalledWith({ "flags.pf1-next.-=bleedAmount": null });
+  });
+
+  it("hardens socket spell saves (rejects missing sender, invalid d20, spoofed saveBonus, duplicate rerolls, and serializes concurrent PC saves) and refuses unowned Concentration checks", async () => {
+    const { resolveSpellCast } = await import("../../module/combat-next/spell-resolver");
+    const resolution = resolveSpellCast({
+      id: "spell-cone",
+      spellName: "Cone of Cold",
+      spellLevel: 5,
+      caster: { id: "npc-1", name: "Frost Witch", casterLevel: 10, spellPenetrationBonus: 0, isNpc: true },
+      sr: false,
+      save: { type: "ref", dc: 20, effect: "half" },
+      damageParts: [{ amount: 40, damageType: "cold" }],
+      saveResolutionMode: "auto-npc-prompt-pc",
+      targets: [
+        { id: "tok-p1", targetUuid: "Scene.s1.Token.tok-p1", name: "Valeros", disposition: "friendly", isNpc: false, saves: { fort: 8, ref: 4, will: 4 }, sr: 0 },
+        { id: "tok-p2", targetUuid: "Scene.s1.Token.tok-p2", name: "Kyra", disposition: "friendly", isNpc: false, saves: { fort: 8, ref: 3, will: 10 }, sr: 0 },
+      ],
+    });
+
+    const p1Actor = {
+      id: "act-p1",
+      name: "Valeros",
+      system: { attributes: { savingThrows: { ref: { total: 4 } } } },
+      testUserPermission: (u: any) => u?.id === "user-p1",
+    };
+    const p2Actor = {
+      id: "act-p2",
+      name: "Kyra",
+      system: { attributes: { savingThrows: { ref: { total: 3 } } } },
+      testUserPermission: (u: any) => u?.id === "user-p2",
+    };
+
+    const msgUpdate = vi.fn(async () => {
+      await new Promise((r) => setTimeout(r, 5));
+      return {};
+    });
+    const spellMsg: Record<string, any> = {
+      id: "msg-concurrent-1",
+      content: "<div>initial</div>",
+      flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, spellName: "Cone of Cold" } },
+      update: msgUpdate,
+    };
+    const storedSnapshots: Record<string, unknown> = {};
+    const warn = vi.fn();
+    const gmRuntime: any = {
+      systemId: "pf1-next",
+      game: {
+        user: { id: "user-gm", isGM: true, isActiveGM: true },
+        users: {
+          activeGM: { isSelf: true },
+          get: (uid: string) =>
+            uid === "user-p1"
+              ? { id: "user-p1", isGM: false }
+              : (uid === "user-p2" ? { id: "user-p2", isGM: false } : null),
+        },
+        messages: { contents: [spellMsg], get: (id: string) => (id === "msg-concurrent-1" ? spellMsg : null) },
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? storedSnapshots : "gm-only"),
+          set: vi.fn(async (_ns: string, _key: string, val: Record<string, unknown>) => {
+            Object.assign(storedSnapshots, val);
+          }),
+        },
+      },
+      canvas: {
+        tokens: {
+          placeables: [
+            { id: "tok-p1", document: { id: "tok-p1", uuid: "Scene.s1.Token.tok-p1" }, actor: p1Actor },
+            { id: "tok-p2", document: { id: "tok-p2", uuid: "Scene.s1.Token.tok-p2" }, actor: p2Actor },
+          ],
+          controlled: [],
+        },
+      },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async (_tpl: string, vm: any) =>
+              vm.targets.map((t: any) => `${t.targetId}:${t.saveStatus}:${t.finalHpDamage}`).join("|")),
+          },
+        },
+      },
+      ui: { notifications: { info: vi.fn(), warn, error: vi.fn() } },
+    };
+
+    await cacheGmSpellSnapshot("msg-concurrent-1", resolution, gmRuntime);
+
+    // Reject missing sender and out-of-range d20 values
+    expect(await handleSpellSaveSocketMessage(
+      { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", natural: 15 },
+      undefined,
+      gmRuntime,
+    )).toBe(false);
+    expect(await handleSpellSaveSocketMessage(
+      { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", natural: 21 },
+      "user-p1",
+      gmRuntime,
+    )).toBe(false);
+
+    // Concurrent saves from BOTH players: Valeros sends spoofed saveBonus: 99 with d20=10 (must use real +4 = 14 -> fail -> 40 dmg!),
+    // while Kyra rolls d20=18 (+3 = 21 -> pass -> 20 dmg!). BOTH must persist in the final snapshot!
+    const [r1, r2] = await Promise.all([
+      handleSpellSaveSocketMessage(
+        { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", natural: 10, saveBonus: 99 },
+        "user-p1",
+        gmRuntime,
+      ),
+      handleSpellSaveSocketMessage(
+        { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p2", natural: 18 },
+        "user-p2",
+        gmRuntime,
+      ),
+    ]);
+    expect(r1).toBe(true);
+    expect(r2).toBe(true);
+
+    const latestSnap = findPersistedGmSpellSnapshot("msg-concurrent-1", gmRuntime)!;
+    const p1Out = latestSnap.outcomes.find((o) => o.targetId === "tok-p1")!;
+    const p2Out = latestSnap.outcomes.find((o) => o.targetId === "tok-p2")!;
+    expect(p1Out.save?.status).toBe("fail");
+    expect(p1Out.finalHpDamage).toBe(40); // Spoofed saveBonus: 99 ignored!
+    expect(p2Out.save?.status).toBe("pass");
+    expect(p2Out.finalHpDamage).toBe(20);
+
+    // Duplicate save reroll on already-resolved PC row MUST be rejected!
+    expect(await handleSpellSaveSocketMessage(
+      { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", natural: 20 },
+      "user-p1",
+      gmRuntime,
+    )).toBe(false);
+
+    // Concentration check with no owned caster/controlled token warns and returns applied: false
+    const concRes = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-concentration",
+        situation: "defensive",
+        value: 0,
+        ratio: 1,
+        targetId: null,
+        targetUuid: null,
+        conditionId: null,
+        duration: null,
+        attackIndex: null,
+        damageInstances: undefined,
+      },
+      null,
+      gmRuntime,
+    );
+    expect(concRes.applied).toBe(false);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Select the caster"));
   });
 });

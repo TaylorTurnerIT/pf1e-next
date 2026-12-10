@@ -921,9 +921,14 @@ export function buildReconciledActorBonusLedger(actor, preparedActor) {
     pushIfMissing({ target: "ac", value: sizeAc, bonusType: "size", sourceTag: "actor:size-ac", sourceLabel: "Size" });
   }
 
-  // Resolve current AC subtotal (including any Stage-3 AC entries) BEFORE computing residual actor AC difference
+  // Resolve current AC subtotal (excluding live PF1e-Next canvas aura rules that aren't baked into native `sys.attributes.ac`)
+  const activeAuraRuleList = Array.isArray(actor?.flags?.["pf1-next"]?.auraRules) ? actor.flags["pf1-next"].auraRules : [];
+  const auraSourceTags = new Set(activeAuraRuleList.map((r) => String(r?.sourceTag ?? "")).filter(Boolean));
   const acNormalTotal = Number(sys.attributes?.ac?.normal?.total ?? 10);
-  const currentAcLedger = new BonusLedger(entries).resolve("ac");
+  const nonAuraEntries = auraSourceTags.size > 0
+    ? entries.filter((e) => !auraSourceTags.has(String(e?.sourceTag ?? "")))
+    : entries;
+  const currentAcLedger = new BonusLedger(nonAuraEntries).resolve("ac");
   const acAccounted = 10 + currentAcLedger.total;
   const acRemainder = acNormalTotal - acAccounted;
   if (acRemainder !== 0) {
@@ -1086,6 +1091,14 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
 
   const synthesizedRules = synthesizeActorStanceRules(items, activeStances, classes, stanceSuboptions);
   rules.push(...synthesizedRules);
+
+  // Merge active spatial canvas aura Rule Elements (Inspire Courage, Aura of Courage, Aura of Justice, Magic Circle)
+  const activeAuraRules = Array.isArray(actor?.flags?.["pf1-next"]?.auraRules)
+    ? actor.flags["pf1-next"].auraRules
+    : [];
+  if (activeAuraRules.length > 0) {
+    rules.push(...activeAuraRules);
+  }
 
   const passiveFeatOptions = collectPassiveFeatOptions(items);
   const combinedOptions = new Set([...activeStances, ...passiveFeatOptions]);

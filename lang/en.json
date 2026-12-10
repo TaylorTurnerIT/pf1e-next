@@ -3686,6 +3686,28 @@
       }
     },
     "SETTINGS": {
+      "Next": {
+        "RulesetVariant": {
+          "Label": "PF1e-Next Ruleset Variant",
+          "Hint": "Select strict Paizo 1PP RAW (default) or Elephant in the Room (2021) feat-tax rules.",
+          "Paizo1PP": "Paizo 1PP RAW",
+          "EitR2021": "Elephant in the Room (2021)"
+        },
+        "ShowNpcDcAndAc": {
+          "Label": "NPC Defense & DC Privacy",
+          "Hint": "Control whether NPC AC, save bonuses, Spell Resistance, and spell DCs stay GM-only or appear to all players.",
+          "GmOnly": "GM Only (Strict Privacy)",
+          "Always": "Show to All Players"
+        },
+        "AutoApplyDamage": {
+          "Label": "Auto-Apply Turn-Start Damage",
+          "Hint": "Automatically apply periodic turn-start bleed damage instead of prompting with a chat button."
+        },
+        "TacticalOverlays": {
+          "Label": "Hover Tactical & Aura Overlays",
+          "Hint": "Opt-in canvas reach and aura rings shown only while hovering a token (off by default)."
+        }
+      },
       "NoManeuvers": "No Maneuvers",
       "DisableLLV": {
         "Label": "Disable LLV",

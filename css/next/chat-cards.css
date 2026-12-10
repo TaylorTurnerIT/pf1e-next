@@ -50,7 +50,7 @@
     --pf1n-card-text: var(--pf1n-ink, #e6edf3);
     --pf1n-card-muted: var(--pf1n-ink-muted, #93a5b8);
     --pf1n-card-accent: var(--pf1n-primary, #2e6e82);
-    --pf1n-card-accent-hover: var(--pf1n-primary-hover, #3a859c);
+    --pf1n-card-accent-hover: var(--pf1n-primary-hover, #33788e);
     --pf1n-hit-bg: var(--pf1n-green-surface, rgba(83, 201, 135, 0.15));
     --pf1n-hit-fg: var(--pf1n-green, #53c987);
     --pf1n-crit-bg: var(--pf1n-accent-surface, rgba(92, 155, 171, 0.2));
@@ -324,7 +324,9 @@
 
 .pf1-next-spell-card .target-actions {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  min-width: 0;
   gap: 0.22rem;
 }
 
@@ -337,6 +339,12 @@
 .pf1-next-spell-card .spell-metamagic-tag {
   color: var(--pf1n-card-accent);
   font-weight: 600;
+}
+
+@scope (.theme-dark) to (.themed) {
+  .pf1-next-spell-card .spell-metamagic-tag {
+    color: var(--pf1n-accent, #6eb8cc);
+  }
 }
 
 .pf1-next-action-btn--primary {

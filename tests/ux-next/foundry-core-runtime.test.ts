@@ -916,11 +916,47 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       expect(blocked).toEqual({});
       expect(paladinCreate).not.toHaveBeenCalled();
 
-      // Antipaladin Aura of Cowardice (`strippedImmunities: ["fear"]`) overrides Paladin fear immunity!
+      // Antipaladin Aura of Cowardice (`strippedImmunities: ["fear"]`) overrides Paladin fear immunity AND native ci: ["fear"]!
       paladin.flags["pf1-next"].auraState.strippedImmunities = ["fear"];
+      paladin.system = { getDefenses: () => ({ ci: new Set(["fear"]) }), traits: {} };
       const stripped = await ActorPF.prototype.setConditions.call(paladin, { shaken: true });
       expect(stripped).toMatchObject({ shaken: true });
       expect(paladinCreate).toHaveBeenCalledTimes(1);
+
+      // Escalation carries over prior ActiveEffect duration (`shaken` 5 rounds -> `frightened` 5 rounds),
+      // and automated lower tier (`shaken`) does NOT downgrade already-active `frightened`!
+      const timedCreate = vi.fn(async () => []);
+      const timedDelete = vi.fn(async () => []);
+      const timedTarget: Record<string, any> = {
+        ...goblin,
+        name: "Timed Bandit",
+        statuses: new Set(["shaken"]),
+        effects: [{
+          id: "ae-shaken-5r",
+          statuses: new Set(["shaken"]),
+          duration: { rounds: 5, seconds: 30, startRound: 1, startTime: 100 },
+          flags: { "pf1-next": { expiresOnRound: 6 } },
+        }],
+        createEmbeddedDocuments: timedCreate,
+        deleteEmbeddedDocuments: timedDelete,
+      };
+      await ActorPF.prototype.setConditions.call(timedTarget, { shaken: true });
+      expect(timedCreate).toHaveBeenCalledWith(
+        "ActiveEffect",
+        [expect.objectContaining({
+          id: "ae-frightened",
+          duration: expect.objectContaining({ rounds: 5, seconds: 30 }),
+        })],
+        expect.any(Object),
+      );
+
+      timedTarget.statuses = new Set(["frightened"]);
+      timedCreate.mockClear();
+      timedDelete.mockClear();
+      const downgraded = await ActorPF.prototype.setConditions.call(timedTarget, { shaken: true });
+      expect(downgraded).toEqual({});
+      expect(timedCreate).not.toHaveBeenCalled();
+      expect(timedDelete).not.toHaveBeenCalled();
     } finally {
       warnSpy.mockRestore();
     }
