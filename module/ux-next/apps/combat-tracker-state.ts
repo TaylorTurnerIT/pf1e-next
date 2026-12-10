@@ -497,10 +497,11 @@ export function computeTriggerReadyPlan(
   );
 
   const trig = actor.turnPark.triggerText ? ` (${actor.turnPark.triggerText})` : "";
+  const activeLabel = active.hidden ? "a hidden creature" : active.name;
   return {
     combatantId: readiedCombatantId,
     newInitiative,
-    logMessage: `${actor.name} triggers Readied Action${trig} before ${active.name} (new Initiative: ${newInitiative}).`,
+    logMessage: `${actor.name} triggers Readied Action${trig} before ${activeLabel} (new Initiative: ${newInitiative}).`,
     ...(tiedNeighborUpdates.length > 0 ? { tiedNeighborUpdates } : {}),
   };
 }

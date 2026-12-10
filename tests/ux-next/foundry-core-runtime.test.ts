@@ -1339,6 +1339,88 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
           expect.anything(),
         );
       }
+
+      // 4. Sol R7 P2-1/P2-2/P2-3/P2-4 + Opus Nit #4:
+      //    (a) Consumed/absent Delay marker rejected both directly AND via GM relay (`turn-park-consumed`)
+      //    (b) Non-GM player Act Now with normal open gap & no active GM updates BOTH initiative AND Combat.turn directly!
+      //    (c) Stale GM relay request carrying old round or active combatant rejected (`stale-turn`)
+      //    (d) Trigger Ready against a hidden active combatant masks the hidden name in public chat!
+      const chatCreateSpy = vi.fn(async () => ({}));
+      (globalThis as Record<string, unknown>).ChatMessage = { create: chatCreateSpy };
+      const { combatObj: openDelayCombat, pcMover: openDelayPc, npcHigher: openDelayNpc } = makeCombat("delay");
+      openDelayNpc.initiative = 10; // open gap: no unowned tied updates needed!
+      (globalThis as Record<string, unknown>).game = {
+        user: { id: "u-player", isGM: false },
+        users: { activeGM: null },
+        system: { id: "pf1" },
+      };
+      const directDelayPlan = await CombatPF.prototype.actFromDelay.call(openDelayCombat, openDelayPc.id, "after");
+      expect(directDelayPlan).not.toBeNull();
+      expect(openDelayCombat.update).toHaveBeenCalledWith(expect.objectContaining({ turn: expect.any(Number) }));
+
+      // Consumed Delay marker rejected directly AND over GM relay
+      (openDelayPc.flags["pf1-next"] as Record<string, unknown>).turnPark = null;
+      const replayedDirect = await CombatPF.prototype.actFromDelay.call(openDelayCombat, openDelayPc.id, "after");
+      expect(replayedDirect).toBeNull();
+      const gmUser4 = { id: "u-gm", isGM: true, isActiveGM: true, active: true };
+      const pUser4 = { id: "u-player", isGM: false, active: true };
+      const relayReplySpy = vi.fn();
+      const gmRt4 = {
+        systemId: "pf1",
+        game: {
+          user: gmUser4,
+          users: { activeGM: gmUser4, get: (id: string) => (id === "u-gm" ? gmUser4 : (id === "u-player" ? pUser4 : undefined)) },
+          combats: { get: (id: string) => (id === openDelayCombat.id ? openDelayCombat : undefined) },
+          system: { id: "pf1" },
+          socket: { emit: relayReplySpy },
+        },
+      };
+      await handleCombatTurnParkSocketMessage(
+        { eventType: "pf1NextCombatTurnParkAction", requestId: "consumed-1", action: "actFromDelay", combatId: openDelayCombat.id, combatantId: openDelayPc.id, expectedRound: 1, expectedActiveCombatantId: "c-act" },
+        pUser4.id,
+        gmRt4 as never,
+      );
+      expect(relayReplySpy).toHaveBeenCalledWith(
+        "system.pf1",
+        expect.objectContaining({ requestId: "consumed-1", ok: false, reason: "turn-park-consumed" }),
+        expect.anything(),
+      );
+
+      // Stale round / active combatant rejected (`stale-turn`)
+      (openDelayPc.flags["pf1-next"] as Record<string, unknown>).turnPark = { kind: "delay", round: 1 };
+      openDelayCombat.round = 2;
+      await handleCombatTurnParkSocketMessage(
+        { eventType: "pf1NextCombatTurnParkAction", requestId: "stale-1", action: "actFromDelay", combatId: openDelayCombat.id, combatantId: openDelayPc.id, expectedRound: 1, expectedActiveCombatantId: "c-act" },
+        pUser4.id,
+        gmRt4 as never,
+      );
+      expect(relayReplySpy).toHaveBeenCalledWith(
+        "system.pf1",
+        expect.objectContaining({ requestId: "stale-1", ok: false, reason: "stale-turn" }),
+        expect.anything(),
+      );
+
+      // Hidden active combatant name MUST NOT leak into public chat on triggerReady!
+      const { combatObj: hidReadyCombat, npcActive: hidActive, pcMover: hidReadier } = makeCombat("ready");
+      (hidActive as Record<string, unknown>).name = "Secret Assassin Boss";
+      (hidActive as Record<string, unknown>).hidden = true;
+      const origToSnap = hidReadyCombat._toTrackerSnapshot as () => Record<string, unknown>;
+      hidReadyCombat._toTrackerSnapshot = () => {
+        const s = origToSnap.call(hidReadyCombat) as { combatants: Array<Record<string, unknown>> };
+        for (const entry of s.combatants) {
+          if (entry.id === hidActive.id) entry.hidden = true;
+        }
+        return s;
+      };
+      (globalThis as Record<string, unknown>).game = { user: gmUser4, users: { activeGM: gmUser4 }, system: { id: "pf1" } };
+      chatCreateSpy.mockClear();
+      const hidPlan = await CombatPF.prototype.triggerReady.call(hidReadyCombat, hidReadier.id);
+      expect(hidPlan).not.toBeNull();
+      expect(hidPlan!.logMessage).not.toContain("Secret Assassin Boss");
+      expect(hidPlan!.logMessage).toContain("a hidden creature");
+      expect(chatCreateSpy).toHaveBeenCalledWith(
+        expect.objectContaining({ content: expect.not.stringContaining("Secret Assassin Boss") }),
+      );
     } finally {
       (globalThis as Record<string, unknown>).game = origGame;
       (globalThis as Record<string, unknown>).ui = origUi;

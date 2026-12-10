@@ -2681,4 +2681,81 @@ describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, 
       (globalThis as Record<string, unknown>).document = prevDoc;
     }
   });
+
+  it("blocks stale non-Stabilize turn-start prompts (Fast Healing & Bleed) when combat advances during the claim write (Sol R7 P2-5)", async () => {
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    let clickFn: ((ev: unknown) => void) | null = null;
+    let mounted = false;
+    let stripRemoved = false;
+    const fhBtn = {
+      dataset: { promptId: "fast-healing", promptKind: "fast-healing", resolvedKey: "fast-healing" },
+      disabled: false,
+      removed: false,
+      remove: function () { this.removed = true; },
+    };
+    const stripEl = {
+      addEventListener: (ev: string, fn: (e: unknown) => void) => { if (ev === "click") clickFn = fn; },
+      querySelectorAll: () => (fhBtn.removed ? [] : [fhBtn]),
+      remove: () => { stripRemoved = true; },
+    };
+    (globalThis as Record<string, unknown>).document = {
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+      body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+    };
+
+    try {
+      const flagsObj: Record<string, unknown> = {};
+      const applyDamageSpy = vi.fn(async () => true);
+      const liveCombat = {
+        id: "c-stale-fh",
+        started: true,
+        round: 2,
+        turn: 0,
+        combatant: { id: "cb-fh", actor: null as unknown },
+      };
+      const actor = {
+        id: "pc-stale-fh",
+        uuid: "Actor.pc-stale-fh",
+        name: "Stale FH PC",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(),
+        system: {
+          attributes: { hp: { value: 10, max: 20 } },
+          abilities: { con: { total: 12, mod: 1 } },
+          traits: { fastHealing: "5" },
+        },
+        flags: { "pf1-next": flagsObj },
+        applyDamage: applyDamageSpy,
+        update: vi.fn(async () => {
+          // Combat advances to Round 3 (with NO Round-3 claim yet) while the Round-2 Fast Healing claim awaits!
+          liveCombat.round = 3;
+          return actor;
+        }),
+      };
+      liveCombat.combatant.actor = actor;
+
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: {
+          user: { id: "u-1", isGM: false },
+          combat: liveCombat,
+          combats: { get: (id: string) => (id === "c-stale-fh" ? liveCombat : undefined) },
+          settings: { settings: new Map(), get: () => false },
+        } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) fn(liveCombat, { round: 2, turn: 0 });
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? fhBtn : null) } });
+      await new Promise((r) => setTimeout(r, 25));
+
+      // Stale Round-2 Fast Healing MUST NOT call applyDamage after combat moved to Round 3!
+      expect(applyDamageSpy).not.toHaveBeenCalled();
+      expect(fhBtn.removed).toBe(true);
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
+  });
 });

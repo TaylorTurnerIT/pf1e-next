@@ -2113,10 +2113,53 @@ export function registerPF1NextRuntime(
           actionBtn.disabled = true;
           void (async () => {
             try {
+              const isStaleStripTurn = (): boolean => {
+                const gameCombatLookup = runtime.game as {
+                  combats?: { get?: (id: string) => { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | undefined };
+                  combat?: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | null;
+                } | undefined;
+                let liveCombat: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | undefined;
+                if (combatIdForStrip) {
+                  if (gameCombatLookup?.combats && typeof gameCombatLookup.combats.get === "function") {
+                    liveCombat = gameCombatLookup.combats.get(combatIdForStrip);
+                  } else if (gameCombatLookup && "combat" in gameCombatLookup) {
+                    liveCombat = gameCombatLookup.combat && gameCombatLookup.combat.id === combatIdForStrip
+                      ? gameCombatLookup.combat
+                      : undefined;
+                  } else {
+                    liveCombat = comb;
+                  }
+                  if (!liveCombat) return true;
+                } else {
+                  liveCombat = gameCombatLookup?.combat ?? comb;
+                }
+                const liveTurnMovedOn = Boolean(
+                  liveCombat
+                  && (
+                    liveCombat.started === false
+                    || (liveCombat.round !== undefined && Number(liveCombat.round) !== roundForStrip)
+                    || (activeComb?.id && liveCombat.combatant !== undefined && liveCombat.combatant?.id !== activeComb.id)
+                  ),
+                );
+                if (liveTurnMovedOn) return true;
+                const liveRec = activeActor.flags?.["pf1-next"]?.turnStartResolved as
+                  | { combatId?: string | null; round?: number; turnToken?: string }
+                  | undefined;
+                return Boolean(
+                  liveRec
+                  && liveRec.combatId === combatIdForStrip
+                  && Number.isFinite(Number(liveRec.round))
+                  && Number(liveRec.round) > roundForStrip,
+                );
+              };
+
               const kindKey = prompt.kind === "concentration" ? `concentration:${prompt.effectId ?? prompt.id}` : prompt.kind;
               let resolvedThisClick = false;
               // Quick unlocked pre-check before any UI dialog prompt
-              if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
+              if (isStaleStripTurn()) {
+                runtime.ui?.notifications?.info?.(`${prompt.label} discarded because the combat turn has moved on.`);
+                resolvedThisClick = true;
+              } else if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
                 runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
                 resolvedThisClick = true;
               } else if (prompt.kind === "stabilize") {
@@ -2160,52 +2203,7 @@ export function registerPF1NextRuntime(
                 }
                 if (!cancelled) {
                   await withActorLock(getActorLockKey(activeActor), async () => {
-                    // Reject stale rolls if combat was deleted or moved to a newer turn/round while the dialog
-                    // or status write was pending!
-                    const isStaleStabilizeTurn = (): boolean => {
-                      const gameCombatLookup = runtime.game as {
-                        combats?: { get?: (id: string) => { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | undefined };
-                        combat?: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | null;
-                      } | undefined;
-                      let liveCombat: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | undefined;
-                      if (combatIdForStrip) {
-                        if (gameCombatLookup?.combats && typeof gameCombatLookup.combats.get === "function") {
-                          // Authoritative combat registry: missing entry means the combat was deleted!
-                          liveCombat = gameCombatLookup.combats.get(combatIdForStrip);
-                        } else if (gameCombatLookup && "combat" in gameCombatLookup) {
-                          liveCombat = gameCombatLookup.combat && gameCombatLookup.combat.id === combatIdForStrip
-                            ? gameCombatLookup.combat
-                            : undefined;
-                        } else {
-                          liveCombat = comb;
-                        }
-                        if (!liveCombat) return true;
-                      } else {
-                        liveCombat = gameCombatLookup?.combat ?? comb;
-                      }
-                      const liveTurnMovedOn = Boolean(
-                        liveCombat
-                        && (
-                          liveCombat.started === false
-                          || (liveCombat.round !== undefined && Number(liveCombat.round) !== roundForStrip)
-                          || (activeComb?.id && liveCombat.combatant !== undefined && liveCombat.combatant?.id !== activeComb.id)
-                        ),
-                      );
-                      if (liveTurnMovedOn) return true;
-                      const liveRec = activeActor.flags?.["pf1-next"]?.turnStartResolved as
-                        | { combatId?: string | null; round?: number; turnToken?: string }
-                        | undefined;
-                      // Only treat a saved claim as strictly newer if its round is strictly greater:
-                      // an earlier linked combatant sharing this actor can legitimately hold a same-round claim
-                      // while liveCombat confirms it is currently activeComb's turn.
-                      return Boolean(
-                        liveRec
-                        && liveRec.combatId === combatIdForStrip
-                        && Number.isFinite(Number(liveRec.round))
-                        && Number(liveRec.round) > roundForStrip,
-                      );
-                    };
-                    if (isStaleStabilizeTurn()) {
+                    if (isStaleStripTurn()) {
                       runtime.ui?.notifications?.info?.("Stabilize roll discarded because the combat turn has moved on.");
                       resolvedThisClick = true;
                       return;
@@ -2233,9 +2231,9 @@ export function registerPF1NextRuntime(
                     }
                     // Re-check liveness after awaited status write so a mid-await round advance or deletion
                     // never allows this stale handler to overwrite a newer round's turnStartResolved claim!
-                    if (!isStaleStabilizeTurn()) {
-                      const persisted = await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStabilizeTurn());
-                      resolvedThisClick = persisted || isStaleStabilizeTurn();
+                    if (!isStaleStripTurn()) {
+                      const persisted = await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStripTurn());
+                      resolvedThisClick = persisted || isStaleStripTurn();
                     } else {
                       resolvedThisClick = true;
                     }
@@ -2243,6 +2241,11 @@ export function registerPF1NextRuntime(
                 }
               } else {
                 await withActorLock(getActorLockKey(activeActor), async () => {
+                  if (isStaleStripTurn()) {
+                    runtime.ui?.notifications?.info?.(`${prompt.label} discarded because the combat turn has moved on.`);
+                    resolvedThisClick = true;
+                    return;
+                  }
                   // Re-check persisted per-turn resolution record inside actor lock so combat clock & GM+player clicks NEVER double-apply!
                   if (readResolvedTurnStartKinds(activeActor).has(kindKey)) {
                     runtime.ui?.notifications?.info?.(`${prompt.label} was already resolved this turn.`);
@@ -2251,7 +2254,10 @@ export function registerPF1NextRuntime(
                   }
                   if (prompt.kind === "fast-healing" || prompt.kind === "regeneration") {
                     const healAmt = Math.max(1, Math.floor(Number(prompt.amount ?? 1)));
-                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey))) return;
+                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStripTurn()))) {
+                      if (isStaleStripTurn()) resolvedThisClick = true;
+                      return;
+                    }
                     if (typeof activeActor.applyDamage === "function") {
                       await activeActor.applyDamage(-healAmt);
                     }
@@ -2268,13 +2274,23 @@ export function registerPF1NextRuntime(
                       const parsed = Number.parseInt(formula, 10);
                       total = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
                     }
-                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey))) return;
+                    if (isStaleStripTurn()) {
+                      resolvedThisClick = true;
+                      return;
+                    }
+                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStripTurn()))) {
+                      if (isStaleStripTurn()) resolvedThisClick = true;
+                      return;
+                    }
                     if (total > 0 && typeof activeActor.applyDamage === "function") {
                       await activeActor.applyDamage(total, { resolveDefenses: false });
                     }
                     resolvedThisClick = true;
                   } else if (prompt.kind === "concentration") {
-                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey))) return;
+                    if (!(await persistResolvedTurnStartKind(activeActor, kindKey, () => !isStaleStripTurn()))) {
+                      if (isStaleStripTurn()) resolvedThisClick = true;
+                      return;
+                    }
                     runtime.ui?.notifications?.info?.(`Maintained concentration on ${prompt.label.replace(/^Maintain:\s*/, "")}.`);
                     resolvedThisClick = true;
                   }

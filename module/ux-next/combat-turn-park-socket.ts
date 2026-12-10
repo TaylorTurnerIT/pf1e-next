@@ -36,9 +36,14 @@ export interface CombatTurnParkSocketRuntime extends GmWriterRuntimeLike {
     readonly combats?: {
       readonly get?: (id: string) => {
         readonly id?: string;
+        readonly started?: boolean;
+        readonly round?: number;
+        readonly combatant?: { readonly id?: string } | null;
         readonly combatants?: {
           readonly get?: (cid: string) => {
             readonly id?: string;
+            readonly flags?: Record<string, Record<string, unknown> | undefined>;
+            readonly getFlag?: (scope: string, key: string) => unknown;
             readonly testUserPermission?: (user: unknown, level: string) => boolean;
             readonly actor?: { readonly testUserPermission?: (user: unknown, level: string) => boolean } | null;
           } | undefined;
@@ -84,6 +89,8 @@ export function requestGmCombatTurnParkAction(params: {
   readonly combatId: string;
   readonly combatantId: string;
   readonly placement?: "before" | "after";
+  readonly expectedRound?: number;
+  readonly expectedActiveCombatantId?: string | null;
   readonly runtime?: CombatTurnParkSocketRuntime;
   readonly timeoutMs?: number;
 }): Promise<CombatTurnParkDelegationResult> {
@@ -130,6 +137,10 @@ export function requestGmCombatTurnParkAction(params: {
           combatId: params.combatId,
           combatantId: params.combatantId,
           ...(params.placement ? { placement: params.placement } : {}),
+          ...(params.expectedRound !== undefined ? { expectedRound: params.expectedRound } : {}),
+          ...(params.expectedActiveCombatantId !== undefined
+            ? { expectedActiveCombatantId: params.expectedActiveCombatantId }
+            : {}),
         },
         { recipients: [activeGmId] },
         () => {
@@ -151,7 +162,7 @@ export function handleCombatTurnParkReplySocketMessage(payload: unknown, senderI
   const requestId = typeof msg.requestId === "string" ? msg.requestId : "";
   const pending = PENDING_TURN_PARK_REQUESTS.get(requestId);
   if (!pending) return false;
-  if (senderId && pending.expectedGmId && senderId !== pending.expectedGmId) return false;
+  if (pending.expectedGmId && senderId !== pending.expectedGmId) return false;
 
   clearTimeout(pending.timer);
   PENDING_TURN_PARK_REQUESTS.delete(requestId);
@@ -179,6 +190,12 @@ export async function handleCombatTurnParkSocketMessage(
   const combatId = typeof msg.combatId === "string" ? msg.combatId : "";
   const combatantId = typeof msg.combatantId === "string" ? msg.combatantId : "";
   const placement = msg.placement === "before" ? "before" : "after";
+  const hasExpectedRound = typeof msg.expectedRound === "number" && Number.isFinite(msg.expectedRound);
+  const expectedRound = hasExpectedRound ? Number(msg.expectedRound) : undefined;
+  const hasExpectedActive = "expectedActiveCombatantId" in msg;
+  const expectedActiveCombatantId = hasExpectedActive
+    ? (typeof msg.expectedActiveCombatantId === "string" ? msg.expectedActiveCombatantId : null)
+    : undefined;
 
   const systemId = String(runtime.game?.system?.id ?? runtime.systemId ?? "pf1");
   const channel = `system.${systemId}`;
@@ -215,8 +232,30 @@ export async function handleCombatTurnParkSocketMessage(
       || (typeof combatant.actor?.testUserPermission === "function" && combatant.actor.testUserPermission(senderUser, "OWNER"))
     ),
   );
-  if (!authorized || !combat) {
+  if (!authorized || !combat || !combatant) {
     sendReply(false, null, "unauthorized");
+    return true;
+  }
+
+  // Reject stale relayed requests if combat ended, moved rounds, or changed active combatant in flight!
+  if (
+    combat.started === false
+    || (expectedRound !== undefined && Number(combat.round ?? 0) !== expectedRound)
+    || (expectedActiveCombatantId !== undefined && (combat.combatant?.id ?? null) !== expectedActiveCombatantId)
+  ) {
+    sendReply(false, null, "stale-turn");
+    return true;
+  }
+
+  // Require an active matching Delay/Ready turnPark flag so consumed or absent parks can never replay!
+  const parkFlag = (
+    typeof combatant.getFlag === "function"
+      ? combatant.getFlag("pf1-next", "turnPark")
+      : combatant.flags?.["pf1-next"]?.turnPark
+  ) as { kind?: string } | null | undefined;
+  const requiredParkKind = action === "triggerReady" ? "ready" : "delay";
+  if (parkFlag?.kind !== requiredParkKind) {
+    sendReply(false, null, "turn-park-consumed");
     return true;
   }
 

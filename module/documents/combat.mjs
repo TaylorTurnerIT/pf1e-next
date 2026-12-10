@@ -778,7 +778,7 @@ export class CombatPF extends foundry.documents.Combat {
         name: String(c.name ?? c.actor?.name ?? "Combatant"),
         initiative: c.initiative ?? null,
         defeated: Boolean(c.isDefeated ?? c.defeated),
-        hidden: Boolean(c.hidden),
+        hidden: Boolean(c.hidden || c.token?.hidden),
         isOwner: Boolean(c.isOwner),
         hasPlayerOwner: Boolean(c.actor?.hasPlayerOwner),
         hasActed: Boolean(c.getFlag?.("pf1-next", "hasActed")),
@@ -874,16 +874,22 @@ export class CombatPF extends foundry.documents.Combat {
     const c = this.combatants.get(combatantId);
     const isGm = Boolean(game.user?.isGM);
     if (!c || (!c.isOwner && !isGm)) return null;
+    const parkFlag = c.getFlag?.("pf1-next", "turnPark") ?? c.flags?.["pf1-next"]?.turnPark;
+    if (parkFlag?.kind !== "delay") return null;
     const plan = computeActFromDelayPlan(this._toTrackerSnapshot(), c.id, placement);
     if (!plan) return null;
     const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
     const hasUnownedTied = !isGm && tiedUpdates.some((u) => !this.combatants.get(u.combatantId)?.isOwner);
-    if (!isGm && (hasUnownedTied || !this.isOwner)) {
+    // Foundry v14 BaseCombat.#canUpdate allows players to update Combat.turn directly;
+    // delegate to the active GM strictly when unowned neighbor combatants must be adjusted.
+    if (!isGm && hasUnownedTied) {
       const delegated = await requestGmCombatTurnParkAction({
         action: "actFromDelay",
         combatId: this.id,
         combatantId: c.id,
         placement: placement === "before" ? "before" : "after",
+        expectedRound: Number(this.round ?? 0),
+        expectedActiveCombatantId: this.combatant?.id ?? null,
       });
       if (delegated.delegated) {
         if (!delegated.ok) {
@@ -891,12 +897,10 @@ export class CombatPF extends foundry.documents.Combat {
         }
         return delegated.plan;
       }
-      if (hasUnownedTied) {
-        globalThis.ui?.notifications?.warn?.(
-          "An active GM is required to adjust tied or adjacent NPC initiatives.",
-        );
-        return null;
-      }
+      globalThis.ui?.notifications?.warn?.(
+        "An active GM is required to adjust tied or adjacent NPC initiatives.",
+      );
+      return null;
     }
     const forcedDeletion = foundry?.data?.operators?.ForcedDeletion;
     const clearTurnParkPatch = typeof forcedDeletion?.create === "function"
@@ -926,10 +930,16 @@ export class CombatPF extends foundry.documents.Combat {
       }
     }
     const nextIdx = (this.turns ?? []).findIndex((t) => t.id === c.id);
-    if (nextIdx !== -1 && (isGm || this.isOwner)) {
+    if (nextIdx !== -1) {
       await this.update({ turn: nextIdx });
     }
-    await ChatMessage.create?.({ content: `<p>${plan.logMessage}</p>` });
+    const gmWhisper = (c.hidden || c.token?.hidden)
+      ? (ChatMessage.getWhisperRecipients?.("GM")?.map?.((u) => u.id ?? u) ?? [])
+      : null;
+    await ChatMessage.create?.({
+      content: `<p>${plan.logMessage}</p>`,
+      ...(gmWhisper ? { whisper: gmWhisper } : {}),
+    });
     return plan;
   }
 
@@ -938,17 +948,23 @@ export class CombatPF extends foundry.documents.Combat {
     const c = this.combatants.get(combatantId);
     const isGm = Boolean(game.user?.isGM);
     if (!c || (!c.isOwner && !isGm)) return null;
+    const parkFlag = c.getFlag?.("pf1-next", "turnPark") ?? c.flags?.["pf1-next"]?.turnPark;
+    if (parkFlag?.kind !== "ready") return null;
     const plan = computeTriggerReadyPlan(this._toTrackerSnapshot(), c.id);
     if (!plan) return null;
 
     const activeId = this.combatant?.id ?? null;
     const tiedUpdates = Array.isArray(plan.tiedNeighborUpdates) ? plan.tiedNeighborUpdates : [];
     const hasUnownedTied = !isGm && tiedUpdates.some((u) => !this.combatants.get(u.combatantId)?.isOwner);
-    if (!isGm && (hasUnownedTied || !this.isOwner)) {
+    // Foundry v14 BaseCombat.#canUpdate allows players to update Combat.turn directly;
+    // delegate to the active GM strictly when unowned neighbor combatants must be adjusted.
+    if (!isGm && hasUnownedTied) {
       const delegated = await requestGmCombatTurnParkAction({
         action: "triggerReady",
         combatId: this.id,
         combatantId: c.id,
+        expectedRound: Number(this.round ?? 0),
+        expectedActiveCombatantId: activeId,
       });
       if (delegated.delegated) {
         if (!delegated.ok) {
@@ -956,12 +972,10 @@ export class CombatPF extends foundry.documents.Combat {
         }
         return delegated.plan;
       }
-      if (hasUnownedTied) {
-        globalThis.ui?.notifications?.warn?.(
-          "An active GM is required to adjust tied or adjacent NPC initiatives.",
-        );
-        return null;
-      }
+      globalThis.ui?.notifications?.warn?.(
+        "An active GM is required to adjust tied or adjacent NPC initiatives.",
+      );
+      return null;
     }
     const forcedDeletion = foundry?.data?.operators?.ForcedDeletion;
     const clearTurnParkPatch = typeof forcedDeletion?.create === "function"
@@ -1018,11 +1032,17 @@ export class CombatPF extends foundry.documents.Combat {
     }
 
     const actualActiveTurn = activeId ? (this.turns ?? []).findIndex((t) => t.id === activeId) : -1;
-    if (actualActiveTurn >= 0 && actualActiveTurn !== this.turn && (isGm || this.isOwner)) {
+    if (actualActiveTurn >= 0 && actualActiveTurn !== this.turn) {
       await this.update({ turn: actualActiveTurn }, { turnEvents: false, pf1: { readyReindex: true } });
     }
 
-    await ChatMessage.create?.({ content: `<p>${plan.logMessage}</p>` });
+    const gmWhisper = (c.hidden || c.token?.hidden)
+      ? (ChatMessage.getWhisperRecipients?.("GM")?.map?.((u) => u.id ?? u) ?? [])
+      : null;
+    await ChatMessage.create?.({
+      content: `<p>${plan.logMessage}</p>`,
+      ...(gmWhisper ? { whisper: gmWhisper } : {}),
+    });
     return plan;
   }
 
