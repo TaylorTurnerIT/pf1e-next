@@ -71,8 +71,9 @@ function preloadApps(struct, templates) {
   for (const entry of Object.values(struct)) {
     if (!entry) continue;
     if (!foundry.utils.isSubclass(entry, foundry.applications.api.Application)) {
-      // Ignore unidentified classes and already instanced classes
-      if (["Function", "HelpBrowserPF"].includes(entry.constructor.name)) continue;
+      // Ignore primitives, unidentified classes, and already instanced classes
+      if (typeof entry !== "object") continue;
+      if (["Function", "HelpBrowserPF"].includes(entry.constructor?.name)) continue;
 
       children.push(entry);
       continue;

@@ -1921,7 +1921,7 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
 /*  Tracked Manual Damage & Healing Popover (± HP)                            */
 /* -------------------------------------------------------------------------- */
 
-export const HP_ADJUST_POPOVER_TEMPLATE = "systems/pf1-next/templates/ux-next/hp-adjust-popover.hbs";
+const HP_ADJUST_POPOVER_TEMPLATE = "systems/pf1-next/templates/ux-next/hp-adjust-popover.hbs";
 
 export class AltHpAdjustPopoverPF extends HandlebarsApplicationMixin(ApplicationV2) {
   #actor;
