@@ -101,6 +101,8 @@ export interface DragMovementPlan {
   readonly provokingVectors: readonly DragProvokingVector[];
   readonly acrobaticsChecks: readonly AcrobaticsEnemyCheckPlan[];
   readonly acrobaticsRollRequired: boolean;
+  /** Expanded per-square grid path corresponding to `stepIndex` values in `pathHighlights` and `acrobaticsChecks`. */
+  readonly expandedPath: readonly GridCoord[];
   readonly pathHash: string;
 }
 
@@ -177,15 +179,25 @@ function computePathDistanceFt(path: readonly GridCoord[]): number {
   return totalFt;
 }
 
-function isStraightLinePath(path: readonly GridCoord[]): boolean {
-  if (path.length < 3) return path.length === 2;
-  const dx0 = Math.sign(path[1]!.x - path[0]!.x);
-  const dy0 = Math.sign(path[1]!.y - path[0]!.y);
-  if (dx0 === 0 && dy0 === 0) return false;
-  for (let i = 2; i < path.length; i += 1) {
-    const dx = Math.sign(path[i]!.x - path[i - 1]!.x);
-    const dy = Math.sign(path[i]!.y - path[i - 1]!.y);
-    if (dx !== dx0 || dy !== dy0) return false;
+function isStraightLinePath(rawPath: readonly GridCoord[]): boolean {
+  if (rawPath.length < 2) return false;
+  const pts: GridCoord[] = [{ x: Math.round(rawPath[0]!.x), y: Math.round(rawPath[0]!.y) }];
+  for (let i = 1; i < rawPath.length; i += 1) {
+    const p = { x: Math.round(rawPath[i]!.x), y: Math.round(rawPath[i]!.y) };
+    const prev = pts[pts.length - 1]!;
+    if (p.x !== prev.x || p.y !== prev.y) pts.push(p);
+  }
+  if (pts.length < 2) return false;
+  if (pts.length === 2) return true;
+  // Evaluate straightness on the ORIGINAL unexpanded segments so non-45° straight Charge rays
+  // (e.g. `(0,0) -> (3,1)`) are NOT falsely rejected as staircase turns after grid expansion!
+  const dx0 = pts[1]!.x - pts[0]!.x;
+  const dy0 = pts[1]!.y - pts[0]!.y;
+  for (let i = 2; i < pts.length; i += 1) {
+    const dx = pts[i]!.x - pts[i - 1]!.x;
+    const dy = pts[i]!.y - pts[i - 1]!.y;
+    // Exact collinearity (cross product = 0) AND forward direction (dot product > 0)
+    if (dx0 * dy - dy0 * dx !== 0 || dx0 * dx + dy0 * dy <= 0) return false;
   }
   return true;
 }
@@ -280,6 +292,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
       provokingVectors: [],
       acrobaticsChecks: [],
       acrobaticsRollRequired: false,
+      expandedPath: path,
       pathHash,
     };
   }
@@ -307,7 +320,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     && !blockedFromCharge
     && totalDistanceFt >= 10
     && totalDistanceFt <= baseSpeedFt * 2
-    && isStraightLinePath(path)
+    && isStraightLinePath(input.path)
   ) {
     const startCenter: Point2D = { x: path[0]!.x + 0.5, y: path[0]!.y + 0.5 };
     const endCoord = path[path.length - 1]!;
@@ -576,6 +589,7 @@ export function buildDragMovementPlan(input: DragMovementPlanInput): DragMovemen
     provokingVectors,
     acrobaticsChecks,
     acrobaticsRollRequired: acrobaticsState !== "off" && acrobaticsChecks.length > 0,
+    expandedPath: path,
     pathHash,
   };
 }

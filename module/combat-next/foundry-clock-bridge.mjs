@@ -721,6 +721,7 @@ export async function processActorCombatTurnStart(actor, {
   const events = [];
   const lines = [];
   const actionsHtml = [];
+  const resolvedTurnStartKinds = {};
   const hpObj = actor.system?.attributes?.hp ?? {};
   let currentHp = Number(hpObj.value ?? 0);
   const maxHp = Number(hpObj.max ?? currentHp);
@@ -763,6 +764,7 @@ export async function processActorCombatTurnStart(actor, {
           await actor.update({ "system.attributes.hp.value": currentHp + heal });
         }
         currentHp += heal;
+        resolvedTurnStartKinds.regeneration = true;
         events.push({ kind: "regeneration-tick", actorId: actor.id, amountHealed: heal });
         lines.push(`Regeneration heals +${heal} HP.`);
       }
@@ -783,6 +785,7 @@ export async function processActorCombatTurnStart(actor, {
         await actor.update({ "system.attributes.hp.value": currentHp + heal });
       }
       currentHp += heal;
+      resolvedTurnStartKinds["fast-healing"] = true;
       events.push({ kind: "fast-healing-tick", actorId: actor.id, amountHealed: heal });
       lines.push(`Fast Healing restores +${heal} HP.`);
     }
@@ -794,6 +797,7 @@ export async function processActorCombatTurnStart(actor, {
   if (statuses.has("bleed") && bleedAmount > 0) {
     if (autoApply && typeof actor.applyDamage === "function") {
       await actor.applyDamage(bleedAmount, { resolveDefenses: false });
+      resolvedTurnStartKinds.bleed = true;
       lines.push(`Bleed deals ${bleedAmount} damage.`);
     }
     else {
@@ -842,6 +846,29 @@ export async function processActorCombatTurnStart(actor, {
     const actionCost = activeConc.actionCost === "swift" ? "Swift" : "Standard";
     lines.push(`Concentrating on ${escapeTickHtml(activeConc.spellName ?? "spell")} (${actionCost} action to maintain).`);
     events.push({ kind: "concentration-prompt", actorId: actor.id, spellName: activeConc.spellName ?? "spell" });
+  }
+
+  // Persist shared per-turn resolution record so the ephemeral turn-start strip NEVER duplicates already-applied periodic ticks!
+  if (Object.keys(resolvedTurnStartKinds).length > 0 && typeof actor.update === "function") {
+    try {
+      const prevRec = actor.flags?.["pf1-next"]?.turnStartResolved;
+      const sameTurn = prevRec
+        && prevRec.combatId === (combat?.id ?? null)
+        && Number(prevRec.round) === Number(resolvedRound);
+      await actor.update({
+        "flags.pf1-next.turnStartResolved": {
+          combatId: combat?.id ?? null,
+          round: resolvedRound,
+          kinds: {
+            ...(sameTurn && prevRec.kinds && typeof prevRec.kinds === "object" ? prevRec.kinds : {}),
+            ...resolvedTurnStartKinds,
+          },
+        },
+      });
+    }
+    catch {
+      // Non-blocking bookkeeping update
+    }
   }
 
   // Post ONE compact quiet turn-tick card only when there is an actionable turn-start event

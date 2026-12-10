@@ -2107,10 +2107,24 @@ export function evaluateLiveTacticalSituation({ actor, strike, activeStances = n
 /**
  * Canonical default form state shared identically by BOTH `AltAttackDialogPF` and `Shift+Click` fast-roll.
  */
+function isActorBlinded(actor) {
+  const statuses = actor?.statuses;
+  if (statuses instanceof Set && statuses.has("blinded")) return true;
+  if (Array.isArray(statuses) && statuses.some((s) => String(s).toLowerCase() === "blinded")) return true;
+  if (actor?.system?.attributes?.conditions?.blinded) return true;
+  return false;
+}
+
+function computeEffectiveAutoConcealment(tactical, actor) {
+  const baseAuto = Number(tactical?.autoConcealmentPercent ?? 0) || 0;
+  return isActorBlinded(actor) ? Math.max(baseAuto, 50) : baseAuto;
+}
+
 export function buildDefaultAttackFormState(tactical, strike, actor, activeStances = new Set()) {
   const ownsPointBlankShot = actorHasFeatOrFeature(actor, /point[- ]blank\s+shot/i);
   const pbsAlreadyOnDock = activeStances.has("self:mode:point-blank-shot");
   const within30Ft = tactical?.distanceFt !== null && tactical?.distanceFt !== undefined && tactical.distanceFt <= 30;
+  const effectiveAutoConcealment = computeEffectiveAutoConcealment(tactical, actor);
 
   return {
     /** Tri-state override: `null` follows live auto-detection, `true` forces ON, `false` forces OFF. */
@@ -2126,7 +2140,7 @@ export function buildDefaultAttackFormState(tactical, strike, actor, activeStanc
     applyRangePenalty: true,
     manualRangeOverride: false,
     cover: "none",
-    concealmentPercent: Number(tactical?.autoConcealmentPercent ?? 0),
+    concealmentPercent: effectiveAutoConcealment,
     concealmentTouched: false,
     miscAttack: 0,
     miscDamage: 0,
@@ -2135,7 +2149,8 @@ export function buildDefaultAttackFormState(tactical, strike, actor, activeStanc
 
 /**
  * Refresh untouched auto-computed situational modifiers whenever target or positions change,
- * ensuring stale prone / Point-Blank Shot / concealment defaults never bleed onto a new target.
+ * ensuring stale prone / Point-Blank Shot / concealment defaults never bleed onto a new target
+ * while preserving attacker blindness 50% concealment identically across preview and submit.
  */
 export function refreshAutoAttackFormState(formState, tactical, strike, actor, activeStances = new Set()) {
   if (!formState || typeof formState !== "object") {
@@ -2154,7 +2169,7 @@ export function refreshAutoAttackFormState(formState, tactical, strike, actor, a
     formState.pointBlankShot = Boolean(strike?.category === "ranged" && ownsPointBlankShot && !pbsAlreadyOnDock && within30Ft);
   }
   if (!formState.concealmentTouched) {
-    formState.concealmentPercent = Number(tactical?.autoConcealmentPercent ?? 0);
+    formState.concealmentPercent = computeEffectiveAutoConcealment(tactical, actor);
   }
   if (tactical?.inRange !== false) {
     formState.manualRangeOverride = false;
@@ -2965,11 +2980,13 @@ export async function executeStrikeAttackRoll({
         multiplyOnCrit: part.multiplyOnCrit ?? (idx === 0),
       }));
 
-  // Only pass player-selected target overrides into target profile & GM replay (never store secret target stats!)
+  // Only pass player-selected or attacker-condition (e.g. blinded 50%) overrides into target profile & GM replay (never store secret target stats!)
   const targetOverrides = {
     cover: preview.coverKey,
     targetProne: Boolean(formState.targetProne),
-    ...(formState.concealmentTouched ? { concealmentOverride: preview.concealmentPercent } : {}),
+    ...(formState.concealmentTouched || (isActorBlinded(actor) && preview.concealmentPercent > 0)
+      ? { concealmentOverride: preview.concealmentPercent }
+      : {}),
   };
 
   // Suppress targeted resolution for known illegal reach/range unless Manual Range Override is enabled

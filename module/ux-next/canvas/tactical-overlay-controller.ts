@@ -813,6 +813,10 @@ export class TacticalOverlayController {
 
   /* --- Drag Movement & WotR-Style AoO Pathing (Phase C1) --- */
 
+  getActiveDragMoverId(): string | null {
+    return this.#dragActive ? (this.#dragMover?.id ?? null) : null;
+  }
+
   onDragWaypoints(moverToken: CanvasTokenLike, waypointsGrid: readonly GridCoord[]): DragMovementPlan | null {
     this.#cancelHoverTimer();
     if (!moverToken || waypointsGrid.length <= 1) {
@@ -923,7 +927,7 @@ export class TacticalOverlayController {
     if (plan.acrobaticsRollRequired && this.isGmView()) {
       for (const chk of plan.acrobaticsChecks) {
         if (slot >= TEXT_POOL_SIZE || chk.dc === null) break;
-        const stepSq = this.#dragPath[chk.stepIndex] ?? dest;
+        const stepSq = plan.expandedPath[chk.stepIndex] ?? this.#dragPath[chk.stepIndex] ?? dest;
         if (!stepSq) continue;
         this.#setBadge(
           slot++,

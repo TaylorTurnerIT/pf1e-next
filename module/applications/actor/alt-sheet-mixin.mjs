@@ -1393,41 +1393,86 @@ export const AltSheetMixin = (BaseClass) =>
           return;
         }
         if (this.#rolling) return;
-        // Spent spell: distinguish prepared (Pearl of Power) vs spontaneous (Runestone of Power) and re-read under actor lock!
-        const sbKey = String(item.system?.spellbook || "primary");
-        const spellbook = this.actor?.system?.attributes?.spells?.spellbooks?.[sbKey];
-        const isSpontaneous = Boolean(spellbook?.spontaneous);
-        const prepMode = isSpontaneous ? "spontaneous" : "prepared";
-        const spellLvl = Number(item.system?.level ?? 0);
-        const slotEntry = spellbook?.spells?.[`spell${spellLvl}`];
-        const prepMax = isSpontaneous
-          ? Number(slotEntry?.max ?? 0)
-          : Number(item.system?.preparation?.max ?? item.system?.preparation?.preparedAmount ?? 0);
-        const prepVal = isSpontaneous
-          ? Number(slotEntry?.value ?? 0)
-          : Number(item.system?.preparation?.value ?? 0);
-        if (spellLvl > 0 && prepVal <= 0 && (isSpontaneous ? prepMax >= 0 : prepMax > 0)) {
+        // Spent spell: resolve live spellcasting profile (item-backed OR legacy spellbook), distinguish prepared (Pearl of Power)
+        // vs spontaneous (Runestone of Power), require max > 0, and re-read + compensate cleanly under actor lock!
+        const resolveRecallSlotInfo = (targetActor, targetSpell) => {
+          const lvl = Math.max(0, Math.min(9, Math.floor(Number(targetSpell?.system?.level ?? 0) || 0)));
+          const bookId = String(targetSpell?.system?.spellbook || targetSpell?.system?.profile || "primary");
+          const books = targetActor?.system?.attributes?.spells?.spellbooks ?? {};
+          const legacyBook = books[bookId] ?? books.primary ?? null;
+          const profileItem = Array.from(targetActor?.items ?? []).find((i) => {
+            if (i?.type !== "spellcasting" && i?.type !== "spellbook") return false;
+            const pid = String(i.id ?? i.system?.tag ?? i.system?.bookId ?? "");
+            return pid === bookId || String(i.name ?? "").toLowerCase() === bookId.toLowerCase();
+          }) ?? null;
+          const isSpontaneous = Boolean(
+            profileItem?.system?.spontaneous
+            ?? legacyBook?.spontaneous
+            ?? (String(profileItem?.system?.type ?? profileItem?.system?.spellPreparationMode ?? legacyBook?.spellPreparationMode ?? "").toLowerCase() === "spontaneous"),
+          );
+          if (!isSpontaneous) {
+            return {
+              spellLvl: lvl,
+              isSpontaneous: false,
+              prepMode: "prepared",
+              sourceType: "spell",
+              doc: targetSpell,
+              path: "system.preparation.value",
+              val: Number(targetSpell?.system?.preparation?.value ?? 0),
+              max: Number(targetSpell?.system?.preparation?.max ?? targetSpell?.system?.preparation?.preparedAmount ?? 0),
+            };
+          }
+          const itemLevelEntry = profileItem?.system?.levels?.[String(lvl)];
+          if (itemLevelEntry && typeof itemLevelEntry === "object") {
+            return {
+              spellLvl: lvl,
+              isSpontaneous: true,
+              prepMode: "spontaneous",
+              sourceType: "item",
+              doc: profileItem,
+              path: `system.levels.${lvl}.value`,
+              val: Number(itemLevelEntry.value ?? 0),
+              max: Number(itemLevelEntry.max ?? itemLevelEntry.total ?? 0),
+            };
+          }
+          const spellsObj = legacyBook?.spells;
+          const slotKey = spellsObj?.[`spell${lvl}`] ? `spell${lvl}` : (spellsObj?.[String(lvl)] ? String(lvl) : `spell${lvl}`);
+          const legacyEntry = spellsObj?.[slotKey];
+          return {
+            spellLvl: lvl,
+            isSpontaneous: true,
+            prepMode: "spontaneous",
+            sourceType: "actor",
+            doc: null,
+            path: `system.attributes.spells.spellbooks.${bookId}.spells.${slotKey}.value`,
+            val: Number(legacyEntry?.value ?? 0),
+            max: Number(legacyEntry?.max ?? legacyEntry?.total ?? 0),
+          };
+        };
+
+        const initialSlot = resolveRecallSlotInfo(this.actor, item);
+        if (initialSlot.spellLvl > 0 && initialSlot.val <= 0 && initialSlot.max > 0) {
           const ownedRecallCandidates = Array.from(this.actor?.items ?? [], (i) => ({
             id: String(i.id ?? ""),
             name: String(i.name ?? ""),
             charges: Number(i.system?.uses?.value ?? 0),
           }));
           const recallMatch = findMatchingSpellRecallItem({
-            spellLevel: spellLvl,
-            preparedValue: prepVal,
-            preparedMax: prepMax,
-            preparationMode: prepMode,
+            spellLevel: initialSlot.spellLvl,
+            preparedValue: initialSlot.val,
+            preparedMax: initialSlot.max,
+            preparationMode: initialSlot.prepMode,
             ownedItems: ownedRecallCandidates,
           });
           if (recallMatch && typeof foundry?.applications?.api?.DialogV2?.confirm === "function") {
-            const actionVerb = isSpontaneous ? "restore 1 daily slot for" : "recall";
+            const actionVerb = initialSlot.isSpontaneous ? "restore 1 daily slot for" : "recall";
             const recallOk = await foundry.applications.api.DialogV2.confirm({
               window: { title: `Recall ${item.name}?` },
               content: `<p><strong>${item.name}</strong> has 0 casts left. Spend 1 charge of <strong>${recallMatch.itemName}</strong> (${recallMatch.chargesRemaining} left) to ${actionVerb} it?</p>`,
             });
             if (recallOk) {
               await withActorLock(getActorLockKey(this.actor), async () => {
-                // Re-read live spell, slot, and recall item charges INSIDE actor lock to prevent stale debits!
+                // Re-read live spell, slot pool, and recall item charges INSIDE actor lock!
                 const liveSpell = this.actor.items?.get?.(item.id);
                 const liveRecall = this.actor.items?.get?.(recallMatch.itemId);
                 const liveCharges = Number(liveRecall?.system?.uses?.value ?? 0);
@@ -1435,30 +1480,49 @@ export const AltSheetMixin = (BaseClass) =>
                   ui.notifications?.warn?.(`${recallMatch.itemName} no longer has charges available.`);
                   return;
                 }
-                if (isSpontaneous) {
-                  const liveSlot = this.actor?.system?.attributes?.spells?.spellbooks?.[sbKey]?.spells?.[`spell${spellLvl}`];
-                  const liveSlotVal = Number(liveSlot?.value ?? 0);
-                  if (liveSlotVal > 0) {
-                    ui.notifications?.info?.(`Level ${spellLvl} spontaneous slots were already restored.`);
-                    return;
+                const liveSlot = resolveRecallSlotInfo(this.actor, liveSpell);
+                if (liveSlot.max <= 0 || liveSlot.val > 0) {
+                  ui.notifications?.info?.(
+                    liveSlot.isSpontaneous
+                      ? `Level ${liveSlot.spellLvl} spontaneous slots are already available.`
+                      : `${liveSpell.name} is already prepared.`,
+                  );
+                  return;
+                }
+                if (liveSlot.isSpontaneous) {
+                  const nextSlotVal = Math.min(liveSlot.max, liveSlot.val + 1);
+                  if (liveSlot.sourceType === "item" && liveSlot.doc?.id) {
+                    // Single atomic embedded-item update for item-backed spellcasting profile + Runestone charge!
+                    await this.actor.updateEmbeddedDocuments("Item", [
+                      { _id: liveSlot.doc.id, [liveSlot.path]: nextSlotVal },
+                      { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
+                    ]);
                   }
-                  await this.actor.updateEmbeddedDocuments("Item", [
-                    { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
-                  ]);
-                  await this.actor.update?.({
-                    [`system.attributes.spells.spellbooks.${sbKey}.spells.spell${spellLvl}.value`]: liveSlotVal + 1,
-                  });
-                  ui.notifications?.info?.(`Restored 1 level-${spellLvl} spell slot with ${liveRecall.name}.`);
+                  else {
+                    // Two-document write: debit charge and compensate cleanly if actor slot restoration throws!
+                    await this.actor.updateEmbeddedDocuments("Item", [
+                      { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
+                    ]);
+                    try {
+                      await this.actor.update?.({ [liveSlot.path]: nextSlotVal });
+                    }
+                    catch (slotErr) {
+                      try {
+                        await this.actor.updateEmbeddedDocuments("Item", [
+                          { _id: liveRecall.id, "system.uses.value": liveCharges },
+                        ]);
+                      }
+                      catch {
+                        // Compensation best-effort; rethrow original slot error
+                      }
+                      throw slotErr;
+                    }
+                  }
+                  ui.notifications?.info?.(`Restored 1 level-${liveSlot.spellLvl} spell slot with ${liveRecall.name}.`);
                 }
                 else {
-                  const livePrepVal = Number(liveSpell.system?.preparation?.value ?? 0);
-                  const livePrepMax = Number(liveSpell.system?.preparation?.max ?? liveSpell.system?.preparation?.preparedAmount ?? 0);
-                  if (livePrepVal > 0 || livePrepMax <= 0) {
-                    ui.notifications?.info?.(`${liveSpell.name} is already prepared.`);
-                    return;
-                  }
                   await this.actor.updateEmbeddedDocuments("Item", [
-                    { _id: liveSpell.id, "system.preparation.value": Math.min(livePrepMax, livePrepVal + 1) },
+                    { _id: liveSpell.id, "system.preparation.value": Math.min(liveSlot.max, liveSlot.val + 1) },
                     { _id: liveRecall.id, "system.uses.value": Math.max(0, liveCharges - 1) },
                   ]);
                   ui.notifications?.info?.(`Recalled ${liveSpell.name} with ${liveRecall.name}.`);

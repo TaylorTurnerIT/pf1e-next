@@ -413,14 +413,32 @@ export async function runShardC(port = 30103) {
         // ------------------------------------------------------------------
         // Phase 2/3 Live Foundry E2E: Delay/Ready/AFK Hold, Turn-Start Strip XSS+Action+Cleanup, & Live Archetype Level-Up Sync
         // ------------------------------------------------------------------
+        const fDocUxA = (await classesPack.getDocument(fEntry._id)).toObject();
+        delete fDocUxA._id;
+        fDocUxA.system.level = 5;
         const uxActorA = await Actor.create({
           name: 'E2E <svg onload="globalThis.__pf1Xss=1"> StripPC',
           type: "character",
+          flags: {
+            "pf1-next": {
+              bleedFormula: "2",
+            },
+          },
           system: {
-            attributes: { hp: { value: 12, max: 30 } },
+            abilities: {
+              str: { value: 14 },
+              dex: { value: 12 },
+              con: { value: 14 },
+              int: { value: 10 },
+              wis: { value: 10 },
+              cha: { value: 10 },
+            },
             traits: { fastHealing: "5" },
           },
+          items: [fDocUxA],
         });
+        // Deal 20 damage so uxActorA is alive and strictly below maxHp across Round 1 and Round 2
+        await uxActorA.applyDamage(20, { resolveDefenses: false });
         const uxActorB = await Actor.create({
           name: "E2E HoldPartner",
           type: "character",
@@ -432,18 +450,30 @@ export async function runShardC(port = 30103) {
           { actorId: uxActorB.id, initiative: 10 },
         ]);
         await uxCombat.startCombat();
-        await new Promise((r) => setTimeout(r, 100));
+        await new Promise((r) => setTimeout(r, 120));
 
         // 1. Delay in Round 1 preserves flat-footed (`hasActed === false`)
         await uxCombat.delayCombatant(cA.id);
-        await new Promise((r) => setTimeout(r, 80));
+        await new Promise((r) => setTimeout(r, 100));
         ok("phase2.delay_preserves_round1_flat_footed", cA.getFlag("pf1-next", "hasActed") === false && cA.getFlag("pf1-next", "turnPark")?.kind === "delay");
 
-        // 2. Ready + triggerReady inserts initiative BEFORE active combatant without jumping turn
-        await uxCombat.readyCombatant(cA.id, "Partner acts");
-        const turnBeforeReady = uxCombat.turn;
-        const readyRes = await uxCombat.triggerReady(cA.id);
-        ok("phase2.ready_triggers_before_without_turn_jump", Boolean(readyRes && readyRes.newInitiative > (cB.initiative ?? 0) && uxCombat.turn === turnBeforeReady));
+        // 2. Ready + triggerReady on LOWER-initiative readier (cB=10) interrupting HIGHER-initiative active (cA=20)
+        //    must keep `combat.combatant.id === cA.id` (re-indexing `combat.turn` cleanly!)
+        await uxCombat.update({ turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
+        await new Promise((r) => setTimeout(r, 80));
+        await uxCombat.readyCombatant(cB.id, "Actor A moves");
+        const activeIdBeforeReady = uxCombat.combatant?.id;
+        const activeInitBeforeReady = Number(uxCombat.combatant?.initiative ?? 0);
+        const readyRes = await uxCombat.triggerReady(cB.id);
+        await new Promise((r) => setTimeout(r, 80));
+        ok(
+          "phase2.ready_triggers_before_without_turn_jump",
+          Boolean(
+            readyRes
+            && readyRes.newInitiative > activeInitBeforeReady
+            && uxCombat.combatant?.id === activeIdBeforeReady,
+          ),
+        );
 
         // 3. AFK Hold -> Run Held Turn -> nextTurn returns to interrupted combatant cleanly
         await uxCombat.update({ turn: 0 });
@@ -458,21 +488,23 @@ export async function runShardC(port = 30103) {
           ok("phase2.next_turn_resumes_interrupted_combatant", uxCombat.combatant?.id === interruptedBeforeRun && !uxCombat.getFlag("pf1-next", "resumeAfterHeld"));
         }
 
-        // 4. Turn-Start Strip XSS safety + live Fast Healing click + deleteCombat cleanup
-        await uxCombat.update({ turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
-        await new Promise((r) => setTimeout(r, 80));
+        // 4. Turn-Start Strip XSS safety + no duplicate Fast Healing (auto-resolved by clock) + live Bleed click + deleteCombat cleanup
+        await uxCombat.update({ round: (uxCombat.round ?? 1) + 1, turn: uxCombat.turns.findIndex((t) => t.id === cA.id) });
+        await new Promise((r) => setTimeout(r, 200));
         const stripDom = document.querySelector(".pf1-next-turn-strip");
         ok("phase2.turn_strip_no_xss_execution", !globalThis.__pf1Xss && Boolean(stripDom) && !stripDom.innerHTML.includes("<svg"));
-        const fhBtn = stripDom?.querySelector?.('[data-prompt-kind="fast-healing"]');
-        ok("phase2.turn_strip_fast_healing_button_present", Boolean(fhBtn));
-        if (fhBtn) {
-          const hpBeforeFh = uxActorA.system.attributes.hp.value;
-          fhBtn.click();
-          await new Promise((r) => setTimeout(r, 150));
-          ok("phase2.turn_strip_fast_healing_heals_actor", uxActorA.system.attributes.hp.value > hpBeforeFh);
+        const dupFhBtn = stripDom?.querySelector?.('[data-prompt-kind="fast-healing"]');
+        ok("phase2.turn_strip_no_duplicate_fast_healing", !dupFhBtn);
+        const bleedBtn = stripDom?.querySelector?.('[data-prompt-kind="bleed"]');
+        ok("phase2.turn_strip_bleed_button_present", Boolean(bleedBtn));
+        if (bleedBtn) {
+          const hpBeforeBleed = uxActorA.system.attributes.hp.value;
+          bleedBtn.click();
+          await new Promise((r) => setTimeout(r, 160));
+          ok("phase2.turn_strip_bleed_applies_damage", uxActorA.system.attributes.hp.value < hpBeforeBleed);
         }
         await uxCombat.delete();
-        await new Promise((r) => setTimeout(r, 50));
+        await new Promise((r) => setTimeout(r, 60));
         ok("phase2.turn_strip_clears_on_delete_combat", !document.querySelector(".pf1-next-turn-strip"));
 
         await uxActorA.delete();

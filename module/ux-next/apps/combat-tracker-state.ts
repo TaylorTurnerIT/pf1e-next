@@ -18,6 +18,8 @@ export interface TurnParkFlag {
   readonly round: number;
   readonly originalInit?: number | null;
   readonly deferredTurnStart?: boolean;
+  /** True when the held combatant's turn start already ran in `round` before AFK Hold was invoked. */
+  readonly turnStartAlreadyProcessed?: boolean;
   readonly triggerText?: string;
 }
 
@@ -173,19 +175,77 @@ export function buildReadyParkFlag(
   };
 }
 
-export function buildAfkHoldParkFlag(combatant: CombatantTrackerEntry, round: number): TurnParkFlag {
+export function buildAfkHoldParkFlag(
+  combatant: CombatantTrackerEntry,
+  round: number,
+  options: { readonly turnStartAlreadyProcessed?: boolean } = {},
+): TurnParkFlag {
+  const alreadyStarted = Boolean(options.turnStartAlreadyProcessed);
   return {
     kind: "hold",
     round,
     originalInit: combatant.initiative,
-    deferredTurnStart: true,
+    deferredTurnStart: !alreadyStarted,
+    turnStartAlreadyProcessed: alreadyStarted,
   };
+}
+
+/**
+ * Compute an initiative score strictly between `activeInit` and the nearest adjacent combatant
+ * in `direction` (`"before"` places above `activeInit`, `"after"` places below `activeInit`),
+ * so placing a Delayed or Readied combatant NEVER skips past an intermediate neighbor (e.g. `10.01`).
+ */
+function computeAdjacentInitiativeScore(
+  snapshot: CombatTrackerSnapshot,
+  movingCombatantId: string,
+  activeInit: number,
+  direction: "before" | "after",
+): number {
+  const others = snapshot.combatants
+    .filter((c) => c.id !== movingCombatantId && c.initiative !== null)
+    .map((c) => Number(c.initiative))
+    .filter((n) => Number.isFinite(n));
+  const existingSet = new Set(others);
+
+  if (direction === "before") {
+    const higher = others.filter((n) => n > activeInit).sort((a, b) => a - b);
+    const nextHigher = higher[0];
+    if (nextHigher !== undefined && nextHigher <= activeInit + 0.01) {
+      let mid = Number(((activeInit + nextHigher) / 2).toFixed(6));
+      if (mid <= activeInit || mid >= nextHigher) {
+        mid = (activeInit + nextHigher) / 2;
+      }
+      return mid;
+    }
+    let candidate = Number((activeInit + 0.01).toFixed(2));
+    while (existingSet.has(candidate)) {
+      candidate = Number(((activeInit + candidate) / 2).toFixed(6));
+      if (candidate <= activeInit) break;
+    }
+    return candidate;
+  }
+
+  const lower = others.filter((n) => n < activeInit).sort((a, b) => b - a);
+  const nextLower = lower[0];
+  if (nextLower !== undefined && nextLower >= activeInit - 0.01) {
+    let mid = Number(((activeInit + nextLower) / 2).toFixed(6));
+    if (mid >= activeInit || mid <= nextLower) {
+      mid = (activeInit + nextLower) / 2;
+    }
+    return mid;
+  }
+  let candidate = Number((activeInit - 0.01).toFixed(2));
+  while (existingSet.has(candidate)) {
+    candidate = Number(((activeInit + candidate) / 2).toFixed(6));
+    if (candidate >= activeInit) break;
+  }
+  return candidate;
 }
 
 /**
  * Compute permanent new initiative when a Delayed combatant clicks `Act Now` (CRB p. 203).
  * Validates `turnPark.kind === "delay"` and places them cleanly before or after the active combatant
- * without duplicating an adjacent initiative score.
+ * without skipping adjacent combatants or duplicating an initiative score.
  */
 export function computeActFromDelayPlan(
   snapshot: CombatTrackerSnapshot,
@@ -198,16 +258,7 @@ export function computeActFromDelayPlan(
   if (actor.turnPark && actor.turnPark.kind !== "delay") return null;
 
   const activeInit = Number(active.initiative ?? 0);
-  const step = placement === "before" ? 0.01 : -0.01;
-  const existingInits = new Set(
-    snapshot.combatants
-      .filter((c) => c.id !== delayedCombatantId && c.initiative !== null)
-      .map((c) => Number(c.initiative)),
-  );
-  let candidate = Number((activeInit + step).toFixed(2));
-  while (existingInits.has(candidate)) {
-    candidate = Number((candidate + step).toFixed(2));
-  }
+  const candidate = computeAdjacentInitiativeScore(snapshot, delayedCombatantId, activeInit, placement);
 
   return {
     combatantId: delayedCombatantId,
@@ -218,8 +269,8 @@ export function computeActFromDelayPlan(
 
 /**
  * Compute permanent new initiative when a Readied combatant triggers their Readied Action (CRB p. 203).
- * RAW places the readier immediately BEFORE the triggering creature without jumping `combat.turn`
- * (since a Readied action is an interrupt, not a new turn).
+ * RAW places the readier immediately BEFORE the triggering creature without skipping adjacent initiatives
+ * and without jumping `combat.turn` (since a Readied action is an interrupt, not a new turn).
  */
 export function computeTriggerReadyPlan(
   snapshot: CombatTrackerSnapshot,
@@ -231,15 +282,7 @@ export function computeTriggerReadyPlan(
   if (actor.turnPark?.kind !== "ready") return null;
 
   const activeInit = Number(active.initiative ?? 0);
-  const existingInits = new Set(
-    snapshot.combatants
-      .filter((c) => c.id !== readiedCombatantId && c.initiative !== null)
-      .map((c) => Number(c.initiative)),
-  );
-  let candidate = Number((activeInit + 0.01).toFixed(2));
-  while (existingInits.has(candidate)) {
-    candidate = Number((candidate + 0.01).toFixed(2));
-  }
+  const candidate = computeAdjacentInitiativeScore(snapshot, readiedCombatantId, activeInit, "before");
 
   const trig = actor.turnPark.triggerText ? ` (${actor.turnPark.triggerText})` : "";
   return {
@@ -273,7 +316,7 @@ export function computeRunHeldTurnPlan(
   return {
     targetCombatantId: heldCombatantId,
     resumeAfterHeld,
-    runDeferredTurnStart: Boolean(held.turnPark.deferredTurnStart),
+    runDeferredTurnStart: Boolean(held.turnPark.deferredTurnStart) && !Boolean(held.turnPark.turnStartAlreadyProcessed),
   };
 }
 

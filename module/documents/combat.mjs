@@ -221,9 +221,15 @@ export class CombatPF extends foundry.documents.Combat {
    * @param {string} userId - Triggering user ID
    */
   async _onNewTurn(changed, context, userId) {
+    // Re-indexing `combat.turn` during Trigger Readied Action keeps the active combatant unchanged with zero spurious turn events!
+    if (context.pf1?.readyReindex) {
+      return;
+    }
     // Explicit AFK Hold / Run Held / Resume transitions (never double-process skipped turns or expire held 1-round buffs!)
     if (context.pf1?.heldTurnRun) {
-      if (context.pf1.runDeferredTurnStart !== false) {
+      const incomingRound = Number(this.round ?? 0);
+      const alreadyStartedRound = Number(this.combatant?.getFlag?.("pf1-next", "turnStartProcessedRound") ?? -1);
+      if (context.pf1.runDeferredTurnStart !== false && alreadyStartedRound !== incomingRound) {
         await this._processTurnStart(changed, context, userId);
       }
       return;
@@ -555,10 +561,16 @@ export class CombatPF extends foundry.documents.Combat {
         if (typeof combatant.update === "function") {
           const curPark = combatant.getFlag?.("pf1-next", "turnPark");
           const isSameRoundDelay = curPark?.kind === "delay" && Number(curPark.round) === Number(incomingRound);
-          if (!isSameRoundDelay) {
+          if (isSameRoundDelay) {
+            await combatant.update({
+              "flags.pf1-next.turnStartProcessedRound": incomingRound,
+            });
+          }
+          else {
             await combatant.update({
               "flags.pf1-next.hasActed": true,
               "flags.pf1-next.aoosUsed": 0,
+              "flags.pf1-next.turnStartProcessedRound": incomingRound,
               "flags.pf1-next.-=turnPark": null,
             });
           }
@@ -875,17 +887,40 @@ export class CombatPF extends foundry.documents.Combat {
     return plan;
   }
 
-  /** PF1e RAW Trigger Readied Action (CRB p. 203): interrupts BEFORE triggering creature without jumping `combat.turn`. */
+  /** PF1e RAW Trigger Readied Action (CRB p. 203): interrupts BEFORE triggering creature while keeping `combat.combatant` unchanged! */
   async triggerReady(combatantId) {
     const c = this.combatants.get(combatantId);
     if (!c || (!c.isOwner && !game.user?.isGM)) return null;
     const plan = computeTriggerReadyPlan(this._toTrackerSnapshot(), c.id);
     if (!plan) return null;
-    await c.update({
-      initiative: plan.newInitiative,
-      "flags.pf1-next.hasActed": true,
-      "flags.pf1-next.-=turnPark": null,
-    });
+
+    const activeId = this.combatant?.id ?? null;
+    const predictedOrder = Array.isArray(this.turns)
+      ? this.turns.map((t) => (t.id === c.id ? { id: t.id, initiative: plan.newInitiative, name: t.name, tokenId: t.tokenId } : t))
+      : [];
+    const sortFn = typeof this._sortCombatants === "function"
+      ? (a, b) => this._sortCombatants(a, b)
+      : (a, b) => (Number(b.initiative ?? -Infinity) - Number(a.initiative ?? -Infinity)) || String(a.id ?? "").localeCompare(String(b.id ?? ""));
+    predictedOrder.sort(sortFn);
+    const predictedActiveTurn = activeId ? predictedOrder.findIndex((t) => t.id === activeId) : -1;
+
+    await c.update(
+      {
+        initiative: plan.newInitiative,
+        "flags.pf1-next.hasActed": true,
+        "flags.pf1-next.-=turnPark": null,
+      },
+      {
+        ...(predictedActiveTurn >= 0 ? { combatTurn: predictedActiveTurn } : {}),
+        turnEvents: false,
+      },
+    );
+
+    const actualActiveTurn = activeId ? (this.turns ?? []).findIndex((t) => t.id === activeId) : -1;
+    if (actualActiveTurn >= 0 && actualActiveTurn !== this.turn) {
+      await this.update({ turn: actualActiveTurn }, { turnEvents: false, pf1: { readyReindex: true } });
+    }
+
     await ChatMessage.create?.({ content: `<p>${plan.logMessage}</p>` });
     return plan;
   }
@@ -903,22 +938,41 @@ export class CombatPF extends foundry.documents.Combat {
     return c;
   }
 
-  /** GM-only AFK Hold Turn: defers turn without changing initiative or firing end-of-turn buff expiry. */
+  /** GM-only AFK Hold Turn: defers turn without changing initiative, firing end-of-turn buff expiry, or landing on defeated combatants. */
   async holdCombatant(combatantId) {
     if (!game.user?.isGM) return null;
     const c = this.combatants.get(combatantId);
     if (!c) return null;
     const entry = this._toTrackerSnapshot().combatants.find((x) => x.id === c.id);
     if (!entry) return null;
-    await c.setFlag("pf1-next", "turnPark", buildAfkHoldParkFlag(entry, this.round));
-    if (this.combatant?.id === c.id) {
-      const total = this.turns?.length ?? 0;
-      const nextIdx = total > 0 ? ((this.turn ?? 0) + 1) : -1;
+    const isCurrentlyActive = this.combatant?.id === c.id;
+    const turnStartAlreadyProcessed = isCurrentlyActive
+      || Number(c.getFlag?.("pf1-next", "turnStartProcessedRound") ?? -1) === Number(this.round);
+    await c.setFlag("pf1-next", "turnPark", buildAfkHoldParkFlag(entry, this.round, { turnStartAlreadyProcessed }));
+    if (isCurrentlyActive) {
+      const turns = Array.isArray(this.turns) ? this.turns : [];
+      const total = turns.length;
+      const skipDefeated = Boolean(this.settings?.skipDefeated ?? true);
+      const isRunnable = (comb) => Boolean(comb) && (!skipDefeated || (!comb.isDefeated && !comb.defeated));
+      let nextIdx = -1;
+      for (let idx = (this.turn ?? 0) + 1; idx < total; idx += 1) {
+        if (isRunnable(turns[idx])) {
+          nextIdx = idx;
+          break;
+        }
+      }
       if (nextIdx >= 0 && nextIdx < total) {
-        await this.update({ turn: nextIdx }, { pf1: { holdPark: true } });
+        await this.update({ turn: nextIdx }, { direction: 1, pf1: { holdPark: true } });
       }
       else {
-        await this.nextRound();
+        // Holding the LAST runnable combatant wraps to next round while STILL carrying `holdPark: true` so held buffs never expire!
+        let firstIdx = turns.findIndex((t) => isRunnable(t));
+        if (firstIdx < 0) firstIdx = 0;
+        const advanceTime = Number(CONFIG?.time?.roundTime ?? 6) || 6;
+        await this.update(
+          { round: (this.round ?? 0) + 1, turn: firstIdx },
+          { direction: 1, advanceTime, pf1: { holdPark: true } },
+        );
       }
     }
     return c;

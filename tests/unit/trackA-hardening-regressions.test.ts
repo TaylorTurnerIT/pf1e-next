@@ -5,6 +5,7 @@ import {
   applyArchetypesToLiveActor,
   computeActorArchetypePlan,
   rollbackLastArchetypeApplication,
+  syncActorArchetypesOnLevelChange,
   validateActorArchetypeSelection,
   type LiveActorLike,
 } from "../../module/ux-next/apps/actor-archetype-service";
@@ -17,7 +18,10 @@ import {
   computeTriggerReadyPlan,
   type CombatTrackerSnapshot,
 } from "../../module/ux-next/apps/combat-tracker-state";
-import { evaluateRageDropHazard } from "../../module/ux-next/apps/turn-start-strip";
+import {
+  buildTurnStartStripContext,
+  evaluateRageDropHazard,
+} from "../../module/ux-next/apps/turn-start-strip";
 import {
   buildDragMovementPlan,
   expandSparseGridPath,
@@ -27,7 +31,11 @@ import { checkUndoDrift } from "../../module/ux-next/chat/apply-history";
 import {
   buildChatButtonKey,
   buildRemovedAppliedOpsLedger,
+  buildRemovedAppliedOpsPatch,
+  markChatButtonApplied,
   pruneUnauthorizedChatButtons,
+  recomputeLiveDrPoolDamageForActor,
+  unmarkChatButtonApplied,
   type FoundryRuntimeAdapter,
 } from "../../module/ux-next/public-privacy-serializer";
 import { registerPF1NextRuntime } from "../../module/ux-next/foundry-bindings";
@@ -519,5 +527,278 @@ describe("Track A Final Review Hardening — Ready vs Delay, Archetypes, Rage HD
     expect(findMatchingSpellRecallItem({ spellLevel: 1, preparedValue: 0, preparedMax: 1, preparationMode: "prepared", ownedItems: gear })?.kind).toBe("pearl-of-power");
     expect(findMatchingSpellRecallItem({ spellLevel: 1, preparedValue: 0, preparedMax: 4, preparationMode: "spontaneous", ownedItems: gear })?.kind).toBe("runestone-of-power");
     expect(findMatchingSpellRecallItem({ spellLevel: 1, preparedValue: 0, preparedMax: 1, preparationMode: "prepared", ownedItems: [gear[1]!] })).toBeNull();
+  });
+
+  it("enforces Opus/Sol Round-2 fixes: Manyshot hitGroup Stoneskin math, Undo -= deletion & button label reset, adjacent Ready midpoint, level-sync Undo isolation, sparse Charge straightness, and Turn-Start Strip deduplication + Stabilize penalty", async () => {
+    // 1. Manyshot two 8-pt arrows (distinct hitGroups) vs Stoneskin DR 10/adamantine pool 100 -> 0 HP damage, 16 pool spent!
+    const stoneskinActor = {
+      id: "a-stone",
+      uuid: "Actor.a-stone",
+      pf1eNext: {
+        stage4: {
+          derived: {
+            defenses: {
+              dr: [
+                { id: "stoneskin", value: 10, bypassLogic: "or", bypassTraits: ["adamantine"], poolMax: 100 },
+              ],
+            },
+          },
+        },
+      },
+      flags: { "pf1-next": { drPoolRemaining: { stoneskin: 100 } } },
+    };
+    const manyshotLive = recomputeLiveDrPoolDamageForActor(stoneskinActor, {
+      rawHitParts: [
+        { label: "Arrow 1", amount: 8, damageType: "piercing", hitGroup: 0 },
+        { label: "Arrow 2", amount: 8, damageType: "piercing", hitGroup: 1 },
+      ],
+      ratio: 1,
+    });
+    expect(manyshotLive.recomputed).toBe(true);
+    expect(manyshotLive.finalHpDamage).toBe(0);
+    expect(manyshotLive.drPoolUpdates.length).toBe(1);
+    expect(manyshotLive.drPoolUpdates[0]).toMatchObject({ absorbed: 16, remainingAfter: 84 });
+
+    // 2. Undo -= deletion patch & button label restoration ("Apply" -> "Applied ✓" -> "Apply")
+    const delPatch = buildRemovedAppliedOpsPatch({ ids: { "op-1": 100, "op-2": 200 }, prunedBefore: 0 }, ["op-1"]);
+    expect(delPatch).toEqual({ "flags.pf1-next.appliedOps.ids.-=op-1": null });
+
+    const btnMock = {
+      dataset: {} as Record<string, string | undefined>,
+      textContent: "Apply",
+      classList: {
+        classes: new Set<string>(),
+        add(c: string) { this.classes.add(c); },
+        remove(c: string) { this.classes.delete(c); },
+      },
+    };
+    markChatButtonApplied(btnMock);
+    expect(btnMock.textContent).toBe("Applied ✓");
+    expect(btnMock.dataset.pf1Applied).toBe("true");
+    unmarkChatButtonApplied(btnMock);
+    expect(btnMock.textContent).toBe("Apply");
+    expect(btnMock.dataset.pf1Applied).toBeUndefined();
+    expect(btnMock.classList.classes.has("is-applied")).toBe(false);
+
+    // 3. Ready midpoint with adjacent initiatives (10.01 and 10.00 -> 10.005, never skips 10.01!)
+    const adjacentSnap: CombatTrackerSnapshot = {
+      started: true,
+      round: 2,
+      turn: 2,
+      combatants: [
+        { id: "c-ready", name: "Readier", initiative: 15, turnPark: buildReadyParkFlag({ id: "c-ready", name: "Readier", initiative: 15 }, 1, "Enemy moves") },
+        { id: "c-mid", name: "Middle", initiative: 10.01 },
+        { id: "c-trig", name: "Trigger", initiative: 10.0 },
+      ],
+    };
+    const adjReady = computeTriggerReadyPlan(adjacentSnap, "c-ready");
+    expect(adjReady).not.toBeNull();
+    expect(adjReady!.newInitiative).toBeGreaterThan(10.0);
+    expect(adjReady!.newInitiative).toBeLessThan(10.01);
+
+    // AFK Hold already-started turn does NOT re-run deferredTurnStart
+    const startedHold = buildAfkHoldParkFlag({ id: "c-h", name: "Hero", initiative: 18 }, 1, { turnStartAlreadyProcessed: true });
+    const runPlan = computeRunHeldTurnPlan(
+      {
+        started: true,
+        round: 1,
+        turn: 1,
+        combatants: [
+          { id: "c-h", name: "Hero", initiative: 18, turnPark: startedHold },
+          { id: "c-b", name: "Partner", initiative: 12 },
+        ],
+      },
+      "c-h",
+    );
+    expect(runPlan?.runDeferredTurnStart).toBe(false);
+
+    // 4. Sparse non-45° straight Charge stays Charge-eligible & expandedPath aligns with Acrobatics stepIndex
+    const mover = { id: "pc", name: "Valeros", x: 0, y: 0, size: "med" as const, reachFt: 5, disposition: "friendly" as const };
+    const foeDiag = { id: "orc", name: "Orc", x: 4, y: 1, size: "med" as const, reachFt: 5, disposition: "hostile" as const, cmd: 20 };
+    const non45Charge = buildDragMovementPlan({
+      mover,
+      path: [{ x: 0, y: 0 }, { x: 3, y: 1 }],
+      enemies: [foeDiag],
+      privacyMode: "gm",
+    });
+    expect(non45Charge.chargeEligible).toBe(true);
+    expect(non45Charge.mode).toBe("charge");
+    expect(non45Charge.expandedPath.length).toBeGreaterThan(2);
+
+    // 5. Turn-Start Strip skips already-resolved periodic ticks & exposes dying penalty detail
+    const stripFiltered = buildTurnStartStripContext(
+      {
+        id: "pc-1",
+        name: "Valeros",
+        isOwner: true,
+        hasPlayerOwner: true,
+        hp: -6,
+        maxHp: 30,
+        fastHealing: 5,
+        regeneration: 5,
+        bleedFormula: "1d6",
+        resolvedKinds: ["fast-healing", "regeneration"],
+        concentrationEffects: [{ id: "e-1", name: "Silent Image" }],
+      },
+      { isGM: true },
+    );
+    expect(stripFiltered.prompts.some((p) => p.kind === "fast-healing")).toBe(false);
+    expect(stripFiltered.prompts.some((p) => p.kind === "regeneration")).toBe(false);
+    const stabPrompt = stripFiltered.prompts.find((p) => p.kind === "stabilize");
+    expect(stabPrompt?.detail).toContain("-6 penalty");
+    expect(stripFiltered.prompts.some((p) => p.kind === "concentration")).toBe(true);
+
+    // 6. Archetype level-sync does NOT hijack user Undo stack & preserves preArchetypeDisabled on unlock
+    const idx = getDefaultCompiledRuleIndex();
+    const caveDruid = idx.getAllCompiledArchetypes().find((a) => /cave[- ]druid/i.test(a.archetypeId) || /cave\s*druid/i.test(a.name));
+    if (caveDruid) {
+      const itemsMap = new Map<string, Record<string, unknown>>([
+        ["cls-drd", { id: "cls-drd", name: "Druid", type: "class", system: { tag: "druid", level: 5 }, flags: {} }],
+        ["cf-ws", { id: "cf-ws", name: "Wild Shape", type: "feat", system: { subType: "classFeat", tag: "wildShape", disabled: true, associations: { classes: ["druid"] } }, flags: {} }],
+      ]);
+      const actorFlags: Record<string, unknown> = {};
+      const applyDotPatch = (obj: Record<string, unknown>, patch: Record<string, unknown>) => {
+        for (const [k, v] of Object.entries(patch)) {
+          if (k === "_id") continue;
+          const parts = k.split(".");
+          let cur: Record<string, unknown> = obj;
+          for (let i = 0; i < parts.length - 1; i += 1) {
+            const p = parts[i]!;
+            if (!cur[p] || typeof cur[p] !== "object") cur[p] = {};
+            cur = cur[p] as Record<string, unknown>;
+          }
+          const last = parts[parts.length - 1]!;
+          if (last.startsWith("-=")) delete cur[last.slice(2)];
+          else cur[last] = v;
+        }
+      };
+      const druidActor: LiveActorLike = {
+        id: "a-cave",
+        isOwner: true,
+        get items() {
+          const arr = Array.from(itemsMap.values()) as never[];
+          return Object.assign(arr, { get: (id: string) => itemsMap.get(id) as never });
+        },
+        get flags() { return { "pf1-next": actorFlags }; },
+        getFlag: (_s, k) => actorFlags[k],
+        setFlag: async (_s, k, v) => { actorFlags[k] = v; },
+        update: async (patch) => {
+          for (const [k, v] of Object.entries(patch)) {
+            if (k.startsWith("flags.pf1-next.")) actorFlags[k.slice("flags.pf1-next.".length)] = v;
+          }
+        },
+        updateEmbeddedDocuments: async (_t, ups) => {
+          for (const u of ups) {
+            const target = itemsMap.get(String(u._id));
+            if (target) applyDotPatch(target, u);
+          }
+        },
+        createEmbeddedDocuments: async (_t, docs) => {
+          const out: unknown[] = [];
+          for (let i = 0; i < docs.length; i += 1) {
+            const d = { ...docs[i], id: String(docs[i]!._id ?? `gen-${itemsMap.size + i}`) };
+            itemsMap.set(d.id, d);
+            out.push(d);
+          }
+          return out as never;
+        },
+        deleteEmbeddedDocuments: async (_t, ids) => {
+          for (const id of ids) itemsMap.delete(id);
+        },
+      };
+      const firstApply = await applyArchetypesToLiveActor(druidActor, [caveDruid.archetypeId]);
+      expect(firstApply.applied).toBe(true);
+      const histAfterApply = actorFlags.archetypeHistory as unknown[];
+      expect(histAfterApply.length).toBe(1);
+
+      // Level up Druid 5 -> 6 and run level-sync: Wild Shape stays disabled (preserving preArchetypeDisabled=true) AND history length stays 1!
+      (itemsMap.get("cls-drd")!.system as { level: number }).level = 6;
+      await syncActorArchetypesOnLevelChange(druidActor);
+      expect((actorFlags.archetypeHistory as unknown[]).length).toBe(1);
+      expect((itemsMap.get("cf-ws")!.system as { disabled: boolean }).disabled).toBe(true);
+
+      // Single user Undo cleanly removes Cave Druid in ONE click!
+      const undoRes = await rollbackLastArchetypeApplication(druidActor);
+      expect(undoRes.restored).toBe(true);
+      expect(actorFlags.activeArchetypeIds).toEqual([]);
+    }
+  });
+
+  it("prunes Turn-Start Strip buttons live when updateActor writes turnStartResolved (no async clock race)", () => {
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    const fhBtn = {
+      dataset: { promptKind: "fast-healing", resolvedKey: "fast-healing" },
+      removed: false,
+      remove() { this.removed = true; },
+    };
+    const bleedBtn = {
+      dataset: { promptKind: "bleed", resolvedKey: "bleed" },
+      removed: false,
+      remove() { this.removed = true; },
+    };
+    let stripRemoved = false;
+    const stripEl = {
+      dataset: { actorId: "a-fh", combatId: "comb-1", round: "2" },
+      addEventListener: vi.fn(),
+      querySelectorAll: (sel: string) => {
+        if (sel === ".pf1-next-turn-strip__btn") {
+          return [fhBtn, bleedBtn].filter((b) => !b.removed);
+        }
+        return [];
+      },
+      remove() { stripRemoved = true; },
+    };
+    let mounted = false;
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    (globalThis as Record<string, unknown>).document = {
+      body: {
+        insertAdjacentHTML: (_pos: string, html: string) => {
+          if (html.includes("pf1-next-turn-strip")) mounted = true;
+        },
+      },
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+    };
+    try {
+      const actorFlags: Record<string, unknown> = { bleedFormula: "2" };
+      const actorObj = {
+        id: "a-fh",
+        name: "Trollen",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(),
+        system: { attributes: { hp: { value: 12, max: 30 } }, traits: { fastHealing: "5" } },
+        flags: { "pf1-next": actorFlags },
+      };
+      const runtime: FoundryRuntimeAdapter = {
+        Hooks: {
+          on: (name: string, fn: (...args: unknown[]) => unknown) => {
+            const arr = hooks.get(name) ?? [];
+            arr.push(fn);
+            hooks.set(name, arr);
+          },
+        },
+        game: { user: { id: "gm-1", isGM: true }, combat: { id: "comb-1", started: true, round: 2 } },
+      } as never;
+      registerPF1NextRuntime(runtime);
+
+      // 1. updateCombat mounts strip synchronously before async clock finishes
+      for (const fn of hooks.get("updateCombat") ?? []) {
+        fn({ id: "comb-1", started: true, round: 2, turn: 0, combatant: { id: "c1", actor: actorObj } }, { round: 2, turn: 0 });
+      }
+      expect(mounted).toBe(true);
+      expect(fhBtn.removed).toBe(false);
+      expect(bleedBtn.removed).toBe(false);
+
+      // 2. Async combat clock completes Fast Healing & broadcasts updateActor with turnStartResolved
+      actorFlags.turnStartResolved = { combatId: "comb-1", round: 2, kinds: { "fast-healing": true } };
+      for (const fn of hooks.get("updateActor") ?? []) {
+        fn(actorObj, { flags: { "pf1-next": { turnStartResolved: actorFlags.turnStartResolved } } });
+      }
+      expect(fhBtn.removed).toBe(true);
+      expect(bleedBtn.removed).toBe(false);
+      expect(stripRemoved).toBe(false);
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
   });
 });

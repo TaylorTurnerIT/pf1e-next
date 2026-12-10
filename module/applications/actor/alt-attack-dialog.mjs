@@ -692,6 +692,13 @@ export class AltAttackDialogPF extends HandlebarsApplicationMixin(ApplicationV2)
         currentTargetUuid: this.#tactical?.targetToken?.document?.uuid ?? this.#tactical?.targetToken?.id ?? null,
       });
 
+      if (submitPlan.conditionGates.autoConcealmentPercent > 0 && !this.#formState.concealmentTouched) {
+        this.#formState.concealmentPercent = Math.max(
+          Number(this.#formState.concealmentPercent || 0),
+          submitPlan.conditionGates.autoConcealmentPercent,
+        );
+      }
+
       if (submitPlan.blockedWithoutOverride) {
         const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
         if (typeof DialogV2?.confirm === "function") {

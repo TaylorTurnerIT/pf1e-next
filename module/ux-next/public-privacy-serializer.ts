@@ -284,7 +284,9 @@ export interface ChatActionPayload {
   readonly messageId?: string | null;
   readonly cardTimestamp?: number | null;
   readonly isHiddenOrSecret?: boolean;
-  readonly rawHitParts?: readonly DamagePart[];
+  /** Optional per-recipient hidden actor UUIDs for mixed visible/hidden batches (keeps visible recipients on public receipts). */
+  readonly hiddenActorUuids?: ReadonlySet<string>;
+  readonly rawHitParts?: readonly (DamagePart & { readonly hitGroup?: number })[];
   readonly pinnedActors?: readonly unknown[];
   readonly _locksHeld?: boolean;
 }
@@ -665,13 +667,33 @@ export function buildRemovedAppliedOpsLedger(
 }
 
 /**
- * Recompute finite DR pool absorption and final HP damage against the target actor's
+ * Build explicit Foundry `-=` deletion keys for removing undone `opId`s from `flags.pf1-next.appliedOps.ids`
+ * so Foundry VTT's recursive `Document#update` merge actually deletes those keys instead of retaining them!
+ */
+export function buildRemovedAppliedOpsPatch(
+  existing: AppliedOpsLedger | null | undefined,
+  opIdsToRemove: readonly string[],
+): Record<string, null> {
+  const patch: Record<string, null> = {};
+  if (!existing?.ids || opIdsToRemove.length === 0) return patch;
+  for (const opId of opIdsToRemove) {
+    if (Object.prototype.hasOwnProperty.call(existing.ids, opId)) {
+      patch[`flags.pf1-next.appliedOps.ids.-=${opId}`] = null;
+    }
+  }
+  return patch;
+}
+
+/**
+ * Recompute finite DR/ER pool absorption and final HP damage against the target actor's
  * CURRENT live `flags["pf1-next"].drPoolRemaining` (called strictly inside `withActorLock`).
+ * Resolves each distinct `hitGroup` independently (preserving Manyshot per-arrow Stoneskin/DR math!)
+ * while threading updated finite pool balances sequentially from group to group.
  */
 export function recomputeLiveDrPoolDamageForActor(
   actor: unknown,
   params: {
-    readonly rawHitParts: readonly DamagePart[];
+    readonly rawHitParts: readonly (DamagePart & { readonly hitGroup?: number })[];
     readonly ratio?: number;
     readonly saveContext?: SaveResolutionContext;
     readonly isSpellOrSupernatural?: boolean;
@@ -689,26 +711,73 @@ export function recomputeLiveDrPoolDamageForActor(
     return { recomputed: false, finalHpDamage: 0, drPoolUpdates: [], preMitigatedParts: [] };
   }
   const ratio = typeof params.ratio === "number" && Number.isFinite(params.ratio) && params.ratio > 0 ? params.ratio : 1;
-  const scaledParts: DamagePart[] = params.rawHitParts.map((p) => ({
+  const scaledParts = params.rawHitParts.map((p) => ({
     ...p,
     amount: Math.max(0, Math.floor(p.amount * ratio)),
   }));
-  const res = resolveDamage(
-    {
-      parts: scaledParts,
-      ...(params.saveContext ? { save: params.saveContext } : {}),
-      ...(params.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
-    },
-    liveDefenses,
-  );
-  const drPoolUpdates = (res.poolUpdates ?? [])
-    .filter((u) => u.kind === "dr" && Number(u.absorbed ?? 0) > 0) as unknown as readonly Record<string, unknown>[];
-  const preMitigatedParts = (res.partBreakdowns ?? [])
-    .filter((p) => p.finalDamage > 0)
-    .map((p) => ({ damageType: p.damageType, finalAmount: p.finalDamage }));
+
+  // Group parts by `hitGroup` while preserving original order (exact parity with resolveIncomingDamage)
+  const groupOrder: number[] = [];
+  const groups = new Map<number, DamagePart[]>();
+  for (const part of scaledParts) {
+    const gid = typeof part.hitGroup === "number" && Number.isFinite(part.hitGroup) ? part.hitGroup : 0;
+    let bucket = groups.get(gid);
+    if (!bucket) {
+      bucket = [];
+      groups.set(gid, bucket);
+      groupOrder.push(gid);
+    }
+    bucket.push(part);
+  }
+
+  let activeDr = liveDefenses.dr.map((d) => ({ ...d }));
+  let activeEr = liveDefenses.energyResistance.map((e) => ({ ...e }));
+  let totalFinalHpDamage = 0;
+  const drPoolMap = new Map<string, { readonly kind: string; readonly id: string; readonly absorbed: number; readonly remainingAfter: number }>();
+  const preMitigatedParts: { readonly damageType: string; readonly finalAmount: number }[] = [];
+
+  for (const gid of groupOrder) {
+    const groupParts = groups.get(gid)!;
+    const res = resolveDamage(
+      {
+        parts: groupParts,
+        ...(params.saveContext ? { save: params.saveContext } : {}),
+        ...(params.isSpellOrSupernatural ? { isSpellOrSupernatural: true } : {}),
+      },
+      {
+        ...liveDefenses,
+        dr: activeDr,
+        energyResistance: activeEr,
+      },
+    );
+    totalFinalHpDamage += res.finalHpDamage;
+    for (const p of res.partBreakdowns ?? []) {
+      if (p.finalDamage > 0) {
+        preMitigatedParts.push({ damageType: p.damageType, finalAmount: p.finalDamage });
+      }
+    }
+    for (const u of res.poolUpdates ?? []) {
+      const absorbed = Number(u.absorbed ?? 0);
+      if (absorbed <= 0) continue;
+      if (u.kind === "dr") {
+        const existing = drPoolMap.get(u.id);
+        drPoolMap.set(u.id, {
+          kind: "dr",
+          id: u.id,
+          absorbed: (existing?.absorbed ?? 0) + absorbed,
+          remainingAfter: u.remainingAfter,
+        });
+        activeDr = activeDr.map((d) => (d.id === u.id ? { ...d, poolRemaining: u.remainingAfter } : d));
+      } else if (u.kind === "energy-resistance") {
+        activeEr = activeEr.map((e) => (e.id === u.id ? { ...e, poolRemaining: u.remainingAfter } : e));
+      }
+    }
+  }
+
+  const drPoolUpdates = Array.from(drPoolMap.values()) as unknown as readonly Record<string, unknown>[];
   return {
     recomputed: true,
-    finalHpDamage: res.finalHpDamage,
+    finalHpDamage: totalFinalHpDamage,
     drPoolUpdates,
     preMitigatedParts,
   };
@@ -823,6 +892,9 @@ export async function handlePF1NextChatAction(
         }
 
         const targetStorageKey = String(targetActor.uuid ?? targetActor.id ?? "unknown");
+        const isActorHidden = payload.hiddenActorUuids
+          ? payload.hiddenActorUuids.has(targetStorageKey)
+          : isHiddenTarget;
         const semanticDamageAction = payload.applyMode === "heal"
           ? "apply-heal"
           : (payload.applyMode === "nonlethal" ? "apply-nonlethal" : "apply-damage");
@@ -837,10 +909,10 @@ export async function handlePF1NextChatAction(
             : null);
         const opId = canonicalOpId ? `${canonicalOpId}${reapplySuffix}` : null;
 
-        // Idempotency receipt pre-check
+        // Idempotency receipt pre-check (per-recipient visibility so mixed batches never leak or misplace receipts!)
         let nextVisibleAppliedOps: AppliedOpsLedger | undefined;
         if (opId) {
-          if (isHiddenTarget && msgIdForReceipt) {
+          if (isActorHidden && msgIdForReceipt) {
             const hiddenCheck = checkHiddenOpReceiptEligibility(msgIdForReceipt, opId, cardTs, runtime);
             if (!hiddenCheck.allowed) {
               if (hiddenCheck.reason === "pending-reconciliation") {
@@ -941,7 +1013,8 @@ export async function handlePF1NextChatAction(
               if ((breakdown && breakdown.totalDamage === 0) || hasPreMitigatedPools) {
                 mitigatedZeroCount += 1;
                 mitigatedZeroNames.push(actorName);
-                if (opId && isHiddenTarget && msgIdForReceipt) {
+                if (opId) appliedOpIds.push(opId);
+                if (opId && isActorHidden && msgIdForReceipt) {
                   await recordHiddenOpReceipt(
                     msgIdForReceipt,
                     opId,
@@ -955,7 +1028,7 @@ export async function handlePF1NextChatAction(
               continue;
             }
 
-            if (opId && isHiddenTarget && msgIdForReceipt) {
+            if (opId && isActorHidden && msgIdForReceipt) {
               await recordHiddenOpReceipt(
                 msgIdForReceipt,
                 opId,
@@ -2396,6 +2469,51 @@ export async function recordPrivateAppliedButtons(
   }
 }
 
+export async function removePrivateAppliedButtons(
+  messageId: string | null,
+  keysToRemove: readonly string[],
+  runtime: FoundryRuntimeAdapter,
+): Promise<void> {
+  if (!messageId || keysToRemove.length === 0) return;
+  const storageKey = buildPrivateSnapshotKey(messageId, runtime);
+  const existing = { ...readPrivateAppliedButtons(messageId, runtime) };
+  let changed = false;
+  for (const k of keysToRemove) {
+    if (k in existing) {
+      delete existing[k];
+      changed = true;
+    }
+  }
+  if (changed) {
+    GM_PRIVATE_APPLIED_BUTTONS.set(storageKey, existing);
+  }
+  if (runtime.game?.user?.isGM && hasPrivateClientSnapshotStore(runtime)) {
+    await enqueuePrivateSnapshotMutation(
+      runtime,
+      (current) => {
+        const prev = current[storageKey];
+        if (!prev?.appliedButtons || typeof prev.appliedButtons !== "object") return current;
+        const nextMap = { ...(prev.appliedButtons as Record<string, boolean>) };
+        let mutated = false;
+        for (const k of keysToRemove) {
+          if (k in nextMap) {
+            delete nextMap[k];
+            mutated = true;
+          }
+        }
+        if (!mutated) return current;
+        current[storageKey] = {
+          ...prev,
+          appliedButtons: nextMap,
+          savedAt: Date.now(),
+        };
+        return current;
+      },
+      storageKey,
+    );
+  }
+}
+
 export function readHiddenOpReceipts(
   messageId: string | null,
   runtime?: FoundryRuntimeAdapter,
@@ -2610,7 +2728,32 @@ export function markChatButtonApplied(btn: {
   if (labelTarget && typeof labelTarget.textContent === "string") {
     const trimmed = labelTarget.textContent.trim();
     if (!trimmed.endsWith("✓")) {
+      if (btn.dataset && !btn.dataset.pf1OriginalLabel) {
+        btn.dataset.pf1OriginalLabel = trimmed;
+      }
       labelTarget.textContent = trimmed === "½" ? "½ ✓" : (trimmed === "Apply" ? "Applied ✓" : `${trimmed} ✓`);
+    }
+  }
+}
+
+export function unmarkChatButtonApplied(btn: {
+  dataset?: Record<string, string | undefined>;
+  textContent?: string | null;
+  classList?: { remove?: (cls: string) => void };
+  querySelector?: (sel: string) => { textContent?: string | null } | null;
+}): void {
+  if (btn.dataset) delete btn.dataset.pf1Applied;
+  btn.classList?.remove?.("is-applied");
+  const hasIcon = Boolean(btn.querySelector?.("i, svg"));
+  const labelTarget = hasIcon ? btn.querySelector?.("span") : btn;
+  if (labelTarget && typeof labelTarget.textContent === "string") {
+    if (btn.dataset?.pf1OriginalLabel) {
+      labelTarget.textContent = btn.dataset.pf1OriginalLabel;
+      delete btn.dataset.pf1OriginalLabel;
+    } else {
+      const trimmed = labelTarget.textContent.trim();
+      if (trimmed === "Applied ✓") labelTarget.textContent = "Apply";
+      else if (trimmed.endsWith(" ✓")) labelTarget.textContent = trimmed.slice(0, -2);
     }
   }
 }

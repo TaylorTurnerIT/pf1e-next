@@ -5,17 +5,50 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
   // static WAYPOINT_LABEL_TEMPLATE = "systems/pf1-next/templates/hud/waypoint-label.hbs";
 
   /** @override */
-  reset() {
-    globalThis.pf1?.uxNext?.tacticalOverlayController?.cancelDrag?.();
-    return super.reset?.();
+  clear() {
+    const controller = globalThis.pf1?.uxNext?.tacticalOverlayController;
+    const activeMoverId = controller?.getActiveDragMoverId?.();
+    if (controller && (!activeMoverId || !this.token?.id || activeMoverId === this.token.id)) {
+      controller.cancelDrag?.();
+    }
+    return super.clear?.();
   }
 
   /** @override */
-  refresh(plannedMovement) {
-    if (!plannedMovement || (Array.isArray(plannedMovement.waypoints) && plannedMovement.waypoints.length <= 1)) {
-      globalThis.pf1?.uxNext?.tacticalOverlayController?.cancelDrag?.();
+  destroy() {
+    const controller = globalThis.pf1?.uxNext?.tacticalOverlayController;
+    const activeMoverId = controller?.getActiveDragMoverId?.();
+    if (controller && (!activeMoverId || !this.token?.id || activeMoverId === this.token.id)) {
+      controller.cancelDrag?.();
     }
-    return super.refresh?.(plannedMovement);
+    return super.destroy?.();
+  }
+
+  /** @override */
+  refresh(rulerData) {
+    const controller = globalThis.pf1?.uxNext?.tacticalOverlayController;
+    if (controller && typeof controller.cancelDrag === "function") {
+      const currentUserId = globalThis.game?.user?.id;
+      const plannedByUser = rulerData?.plannedMovement && typeof rulerData.plannedMovement === "object"
+        ? rulerData.plannedMovement
+        : null;
+      const userPlan = currentUserId && plannedByUser ? plannedByUser[currentUserId] : null;
+      const hasUserPlannedPath = Boolean(
+        userPlan
+        && (
+          (Array.isArray(userPlan.foundPath) && userPlan.foundPath.length > 1)
+          || (Array.isArray(userPlan.unreachableWaypoints) && userPlan.unreachableWaypoints.length > 0)
+        ),
+      );
+      const hasPending = Array.isArray(rulerData?.pendingWaypoints) && rulerData.pendingWaypoints.length > 1;
+      const hasLegacyWaypoints = Array.isArray(rulerData?.waypoints) && rulerData.waypoints.length > 1;
+      const activeMoverId = controller.getActiveDragMoverId?.();
+      const isActiveMover = !activeMoverId || !this.token?.id || activeMoverId === this.token.id;
+      if (isActiveMover && !hasUserPlannedPath && !hasPending && !hasLegacyWaypoints) {
+        controller.cancelDrag();
+      }
+    }
+    return super.refresh?.(rulerData);
   }
 
   /** @override */
@@ -31,9 +64,10 @@ export class TokenRulerPF extends CONFIG.Token.rulerClass {
       context.cost.delta = String(dist);
     }
 
-    // Notify PF1e-Next TacticalOverlayController of live drag waypoints & surface active mode label
+    // Notify PF1e-Next TacticalOverlayController of live drag waypoints & surface active mode label (current user only)
     const controller = globalThis.pf1?.uxNext?.tacticalOverlayController;
-    if (controller && typeof controller.onDragWaypoints === "function" && this.token) {
+    const isCurrentUserWaypoint = waypoint.userId === undefined || waypoint.userId === null || waypoint.userId === globalThis.game?.user?.id;
+    if (isCurrentUserWaypoint && controller && typeof controller.onDragWaypoints === "function" && this.token) {
       const gridSize = Number(this.token.scene?.grid?.size ?? 100) || 100;
       const chain = [];
       let wp = waypoint;

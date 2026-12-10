@@ -178,16 +178,28 @@ export function checkUndoDrift(
     const deltaHp = entry.before.hp - entry.after.hp;
     const deltaTemp = entry.before.temp - entry.after.temp;
     const deltaNonlethal = entry.before.nonlethal - entry.after.nonlethal;
+    const poolIds = new Set<string>([
+      ...Object.keys(entry.before.defensePools ?? {}),
+      ...Object.keys(entry.after.defensePools ?? {}),
+    ]);
+    let poolDrifted = false;
     const defensePools: Record<string, number> = {};
-    if (entry.before.defensePools && entry.after.defensePools) {
-      for (const [poolId, beforeRem] of Object.entries(entry.before.defensePools)) {
-        const afterRem = entry.after.defensePools[poolId] ?? beforeRem;
-        const deltaPool = beforeRem - afterRem;
-        if (deltaPool !== 0) {
-          const curRem = cur.defensePools?.[poolId] ?? afterRem;
-          defensePools[poolId] = Math.max(0, curRem + deltaPool);
-        }
+    for (const poolId of poolIds) {
+      const hasBefore = Boolean(entry.before.defensePools && Object.prototype.hasOwnProperty.call(entry.before.defensePools, poolId));
+      const hasAfter = Boolean(entry.after.defensePools && Object.prototype.hasOwnProperty.call(entry.after.defensePools, poolId));
+      const beforeRem = hasBefore ? entry.before.defensePools![poolId]! : entry.after.defensePools![poolId]!;
+      const afterRem = hasAfter ? entry.after.defensePools![poolId]! : beforeRem;
+      const curRem = cur.defensePools?.[poolId];
+      if (hasAfter && curRem !== undefined && curRem !== afterRem) {
+        poolDrifted = true;
       }
+      const deltaPool = beforeRem - afterRem;
+      if (deltaPool !== 0) {
+        defensePools[poolId] = Math.max(0, (curRem ?? afterRem) + deltaPool);
+      }
+    }
+    if (poolDrifted && !drifted) {
+      driftedActorUuids.push(entry.actorUuid);
     }
     revertPlans.push({
       actorUuid: entry.actorUuid,
