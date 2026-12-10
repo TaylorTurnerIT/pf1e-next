@@ -1453,5 +1453,19 @@ describe("L6–L8 — Geometry, Zero-Wire Confidentiality & Concurrency Invarian
         clearLockStateForTests();
       }
     });
+
+    it("Wave 5 gate: zero expectDefectWitness calls remain across all invariant suites", () => {
+      const dir = path.resolve(process.cwd(), "tests/invariants");
+      const files = fs.readdirSync(dir).filter((f) => f.endsWith(".test.ts"));
+      expect(files.length).toBeGreaterThanOrEqual(7);
+      const remaining: string[] = [];
+      for (const file of files) {
+        const content = fs.readFileSync(path.join(dir, file), "utf8");
+        if (/\bexpectDefectWitness\s*\(/.test(content)) {
+          remaining.push(file);
+        }
+      }
+      expect(remaining).toEqual([]);
+    });
   });
 });

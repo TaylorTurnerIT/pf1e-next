@@ -1983,4 +1983,3 @@ export async function handlePF1NextSpellOrEnricherAction(
 
   return { applied: false, count: 0 };
 }
-
