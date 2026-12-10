@@ -2579,22 +2579,61 @@ export class ActorPF extends foundry.documents.Actor {
       if (rawRegen) {
         const paren = /\(([^)]+)\)/.exec(rawRegen)?.[1] ?? rawRegen;
         for (const token of paren.toLowerCase().split(/\bor\b|\band\b|[,;/]+/)) {
-          const clean = token.replaceAll(/[^a-z-]/g, "").trim();
+          const clean = token.trim().replaceAll(/[\s_]+/g, "-").replaceAll(/[^a-z-]/g, "");
           if (["fire", "acid", "cold", "electricity", "sonic", "good", "evil", "lawful", "chaotic", "silver", "cold-iron", "adamantine", "silvered"].includes(clean)) {
             suppressTypes.add(clean === "silvered" ? "silver" : clean);
           }
         }
       }
       if (suppressTypes.size > 0) {
-        const appliedSources = Array.isArray(options.defenseBreakdown?.instances)
-          ? options.defenseBreakdown.instances.filter((i) => Number(i?.finalAmount ?? 0) > 0)
-          : (Array.isArray(rawTypedInstances) ? rawTypedInstances.filter((i) => Number(i?.amount ?? i?.value ?? 0) > 0) : []);
-        const matchedType = appliedSources
-          .map((i) => {
-            const dt = String(i?.damageType ?? (i?.types ? [...i.types][0] : "") ?? "").trim().toLowerCase();
-            return suppressTypes.has(dt) ? dt : null;
-          })
-          .find(Boolean);
+        const normalizeBypassToken = (raw) => {
+          const kebab = String(raw ?? "")
+            .trim()
+            .replaceAll(/([a-z])([A-Z])/g, "$1-$2")
+            .toLowerCase()
+            .replaceAll(/[\s_]+/g, "-");
+          if (kebab === "alchemical-silver" || kebab === "silvered") return "silver";
+          return kebab;
+        };
+        const positiveAmount = (entry) => Number(
+          entry?.finalAmount ?? entry?.finalDamage ?? entry?.amount ?? entry?.value ?? 0,
+        ) > 0;
+        let rawSources = [];
+        if (Array.isArray(options.defenseBreakdown?.instances)) {
+          rawSources = options.defenseBreakdown.instances.map((entry, idx) => ({
+            entry,
+            input: Array.isArray(rawTypedInstances) ? rawTypedInstances[idx] : null,
+          }));
+        }
+        else if (Array.isArray(options.defenseBreakdown?.partBreakdowns)) {
+          rawSources = options.defenseBreakdown.partBreakdowns.map((entry, idx) => ({
+            entry,
+            input: Array.isArray(rawTypedInstances) ? rawTypedInstances[idx] : null,
+          }));
+        }
+        else if (Array.isArray(rawTypedInstances)) {
+          rawSources = rawTypedInstances.map((entry) => ({ entry, input: entry }));
+        }
+        let matchedType = null;
+        for (const { entry, input } of rawSources) {
+          if (!positiveAmount(entry)) continue;
+          const candidates = [];
+          for (const src of [entry, input]) {
+            if (!src) continue;
+            if (src.damageType) candidates.push(src.damageType);
+            if (src.types) candidates.push(...src.types);
+            if (Array.isArray(src.traits)) candidates.push(...src.traits);
+            if (src.materials) candidates.push(...src.materials);
+          }
+          for (const rawCand of candidates) {
+            const norm = normalizeBypassToken(rawCand);
+            if (norm && suppressTypes.has(norm)) {
+              matchedType = norm;
+              break;
+            }
+          }
+          if (matchedType) break;
+        }
         if (matchedType) {
           updateData["flags.pf1-next.regenSuppressed"] = {
             suppressedBy: matchedType,

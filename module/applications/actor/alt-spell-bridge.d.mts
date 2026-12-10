@@ -24,6 +24,7 @@ export function buildRegionShapeForTemplate(
   radiusPx: number,
   origin?: { x: number; y: number },
   angleDeg?: number,
+  gridWidthPx?: number,
 ): Record<string, any>;
 export function placeAndCaptureSpellTemplate(actor: any, profile: any, options?: any): Promise<any>;
 export function executeSpellCast(options?: Record<string, any>): Promise<any>;

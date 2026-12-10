@@ -699,6 +699,7 @@ export class ItemPF extends foundry.documents.Item {
       const res = await executeSpellCast({
         actor: this.actor,
         spell: this,
+        actionId: useOptions.actionId ?? null,
         pf1NextMetamagic: useOptions.pf1NextMetamagic ?? null,
         skipRodDebit: Boolean(useOptions.skipRodDebit),
         skipTemplate: Boolean(useOptions.skipTemplate),

@@ -72,6 +72,7 @@ import {
   prepareDisbeliefTrackerContext,
 } from "../../ux-next/apps/disbelief-tracker.ts";
 import {
+  projectFigmentOpacityByObserver,
   projectFigmentOpacityByUser,
   syncCanvasFigmentOpacities,
 } from "../../ux-next/canvas/foundry-figment-bridge.mjs";
@@ -1529,8 +1530,8 @@ export class AltMetamagicAppPF extends HandlebarsApplicationMixin(ApplicationV2)
       let castUseRes = null;
       if (castImmediately && this.#spellDoc && typeof this.#spellDoc.use === "function") {
         const useOpts = pf1NextMetamagic
-          ? { slOffset: String(slOffset), pf1NextMetamagic }
-          : {};
+          ? { slOffset: String(slOffset), pf1NextMetamagic, pf1NextSpellCard: true }
+          : { pf1NextSpellCard: true };
         castUseRes = await this.#spellDoc.use(useOpts);
         const hasError = Boolean(castUseRes && typeof castUseRes === "object" && (castUseRes.err || castUseRes.error));
         if (castUseRes == null || castUseRes === false || hasError) {
@@ -1771,15 +1772,18 @@ export class AltDisbeliefTrackerAppPF extends HandlebarsApplicationMixin(Applica
         await this.#persistState(this.#managerState);
       }
 
-      // Sync ONLY privacy-safe per-user opacity projection onto the placed Tile/Token document
+      // Sync ONLY privacy-safe per-user / per-observer opacity projections onto the placed Tile/Token document
+      // Use Foundry `==` force-replace so reverting an observer back to Believes deletes stale 0.3 keys!
       const marker = this.#managerState?.markers?.[this.#markerId];
       if (marker && this.#placeableDoc && typeof this.#placeableDoc.update === "function") {
         const users = Array.from(globalThis.game?.users ?? []);
         const opacityByUser = projectFigmentOpacityByUser(marker, users);
+        const opacityByObserver = projectFigmentOpacityByObserver(marker);
         await this.#placeableDoc.update({
           "flags.pf1-next.isFigmentMarker": true,
           "flags.pf1-next.figmentMarkerId": marker.id,
-          "flags.pf1-next.figmentOpacityByUser": opacityByUser,
+          "flags.pf1-next.==figmentOpacityByUser": opacityByUser,
+          "flags.pf1-next.==figmentOpacityByObserver": opacityByObserver,
         });
       }
       syncCanvasFigmentOpacities();

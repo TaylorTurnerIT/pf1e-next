@@ -52,6 +52,25 @@ export function projectFigmentOpacityByUser(marker, users = []) {
 }
 
 /**
+ * Computes the minimal privacy-safe per-observer opacity projection (`{ [observerId]: 0.3 }`)
+ * so players controlling multiple tokens dynamically see `0.3` ONLY while controlling a
+ * disbelieving observer, with zero DCs, spell names, or Mind Blank metadata exposed.
+ *
+ * @param {import("../../combat-next/figment-manager.ts").FigmentMarker} marker
+ * @returns {Record<string, number>}
+ */
+export function projectFigmentOpacityByObserver(marker) {
+  const byObserver = {};
+  if (!marker || !marker.observers) return byObserver;
+  for (const [observerId, obs] of Object.entries(marker.observers)) {
+    if (obs?.beliefState === "disbelieved") {
+      byObserver[observerId] = DISBELIEVED_OPACITY;
+    }
+  }
+  return byObserver;
+}
+
+/**
  * Computes the canvas opacity (`0.3` or `1.0`) for a placed Figment/Illusion marker
  * for the active client viewer.
  *
@@ -70,21 +89,31 @@ export function computeMarkerOpacityForViewer(placeableOrDoc, runtime = {}) {
 
   const doc = placeableOrDoc?.document ?? placeableOrDoc;
   const flags = doc?.flags?.["pf1-next"] ?? {};
+  const controlledObserverIds = Array.from(
+    canvasRef?.tokens?.controlled ?? [],
+    (t) => String(t?.id ?? t?.document?.id ?? ""),
+  ).filter(Boolean);
 
   // 1. Prefer full marker evaluation ONLY when supplied privately in runtime/tests (never from public document flags)
   const marker = runtime.marker ?? null;
   if (marker && typeof marker === "object" && marker.observers) {
-    const controlledObserverIds = Array.from(
-      canvasRef?.tokens?.controlled ?? [],
-      (t) => String(t?.id ?? t?.document?.id ?? ""),
-    ).filter(Boolean);
     return getUserCanvasOpacity(marker, userId, {
       isGm: false,
       ...(controlledObserverIds.length > 0 ? { controlledObserverIds } : {}),
     });
   }
 
-  // 2. Otherwise read the privacy-safe per-user opacity projection
+  // 2. When the player actively controls token(s) and per-observer projection exists, evaluate the active observer(s)
+  const byObserver = flags.figmentOpacityByObserver;
+  if (controlledObserverIds.length > 0 && byObserver && typeof byObserver === "object") {
+    const allControlledDisbelieved = controlledObserverIds.every((id) => {
+      const val = Number(byObserver[id]);
+      return Number.isFinite(val) && val < BELIEVED_OPACITY;
+    });
+    return allControlledDisbelieved ? DISBELIEVED_OPACITY : BELIEVED_OPACITY;
+  }
+
+  // 3. Otherwise read the privacy-safe per-user opacity projection
   const byUser = flags.figmentOpacityByUser;
   if (byUser && typeof byUser === "object") {
     const projected = Number(byUser[userId]);
@@ -171,11 +200,11 @@ export async function openDisbeliefTrackerForMarker(placeableOrDoc, managerState
   }
   const AppClass = runtime.AppClass
     ?? (await import("../../applications/actor/alt-next-apps.mjs")).AltDisbeliefTrackerAppPF;
-  const app = new AppClass({
-    managerState,
-    markerId,
-    tileDoc: doc,
-    onStateChange: runtime.onStateChange,
+  const app = new AppClass(markerId, managerState, {
+    placeableDoc: doc,
+    persistState: runtime.onStateChange ?? runtime.persistState,
+    selectedObserverIds: runtime.selectedObserverIds ?? [],
+    isGm: true,
   });
   await app.render({ force: true });
   return { opened: true, reason: null, app };

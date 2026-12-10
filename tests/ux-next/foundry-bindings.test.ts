@@ -328,7 +328,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     });
     const outcome = await handlePF1NextChatAction(payload!, runtime);
     expect(outcome).toEqual({ applied: true, count: 2 });
-    expect(setCondition).toHaveBeenCalledWith("prone", true);
+    expect(setCondition).toHaveBeenCalledWith("prone", true, { pf1: { escalate: true } });
     expect(toggleStatusEffect).toHaveBeenCalledWith("prone", { active: true });
     expect(createEmbedded).not.toHaveBeenCalled();
   });
@@ -2168,7 +2168,11 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "2 rounds" },
       runtime as never,
     );
-    expect(setCondition).toHaveBeenCalledWith("shaken", { duration: { value: 12, units: "seconds", expiry: null } });
+    expect(setCondition).toHaveBeenCalledWith(
+      "shaken",
+      { duration: { value: 12, units: "seconds", expiry: null } },
+      { pf1: { escalate: true } },
+    );
     expect(infoSpy).toHaveBeenCalledWith("Applied shaken (2 rounds) to Goblin.");
 
     setCondition.mockClear();
@@ -2177,7 +2181,7 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       { action: "applyConditionNext", targetId: null, targetUuid: null, attackIndex: null, value: null, ratio: 1, conditionId: "shaken", duration: "1d4 rounds" },
       runtime as never,
     );
-    expect(setCondition).toHaveBeenCalledWith("shaken", true);
+    expect(setCondition).toHaveBeenCalledWith("shaken", true, { pf1: { escalate: true } });
     expect(infoSpy).toHaveBeenCalledWith("Applied shaken (track duration: 1d4 rounds) to Goblin.");
   });
 
@@ -3566,6 +3570,10 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
           },
         },
       },
+      Roll: class FixedRoll {
+        total = 14;
+        async evaluate() { return this; }
+      },
       ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
     };
 
@@ -3626,7 +3634,12 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       gmRuntime,
     );
     expect(applyAllRes.applied).toBe(true);
-    expect(pcApplyDamage).toHaveBeenCalledWith(10);
+    expect(pcApplyDamage).toHaveBeenCalledWith(10, {
+      defenseBreakdown: {
+        totalDamage: 10,
+        instances: [{ damageType: "fire", finalAmount: 10 }],
+      },
+    });
     expect(rogueApplyDamage).not.toHaveBeenCalled();
 
     // 5. Stop Bleed button clears bleed status and bleedAmount flag cleanly
@@ -3732,9 +3745,19 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       ui: { notifications: { info: vi.fn(), warn, error: vi.fn() } },
     };
 
+    const gmRollSequence = [10, 18];
+    let gmRollIdx = 0;
+    gmRuntime.Roll = class SeqRoll {
+      total: number;
+      constructor() {
+        this.total = gmRollSequence[gmRollIdx++] ?? 10;
+      }
+      async evaluate() { return this; }
+    };
+
     await cacheGmSpellSnapshot("msg-concurrent-1", resolution, gmRuntime);
 
-    // Reject missing sender and out-of-range d20 values
+    // Reject missing sender, out-of-range d20 values, AND mismatched targetId/targetUuid spoofing!
     expect(await handleSpellSaveSocketMessage(
       { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", natural: 15 },
       undefined,
@@ -3745,17 +3768,39 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
       "user-p1",
       gmRuntime,
     )).toBe(false);
+    // P0-1 / Opus P1-1 spoof: user-p1 owns tok-p1 and tries to resolve tok-p2 by passing tok-p1's UUID!
+    expect(await handleSpellSaveSocketMessage(
+      {
+        eventType: "pf1NextSpellSaveRoll",
+        messageId: "msg-concurrent-1",
+        targetId: "tok-p2",
+        targetUuid: "Scene.s1.Token.tok-p1",
+        natural: 1,
+      },
+      "user-p1",
+      gmRuntime,
+    )).toBe(false);
 
-    // Concurrent saves from BOTH players: Valeros sends spoofed saveBonus: 99 with d20=10 (must use real +4 = 14 -> fail -> 40 dmg!),
-    // while Kyra rolls d20=18 (+3 = 21 -> pass -> 20 dmg!). BOTH must persist in the final snapshot!
+    // Failed message.update MUST NOT poison GM snapshot cache — retry succeeds cleanly!
+    msgUpdate.mockRejectedValueOnce(new Error("temporary DB outage"));
+    expect(await handleSpellSaveSocketMessage(
+      { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", targetUuid: "Scene.s1.Token.tok-p1" },
+      "user-p1",
+      gmRuntime,
+    )).toBe(false);
+    expect(findPersistedGmSpellSnapshot("msg-concurrent-1", gmRuntime)!.outcomes.find((o) => o.targetId === "tok-p1")!.save?.status).toBe("pending");
+    gmRollIdx = 0; // Reset GM sequence for retry
+
+    // Concurrent saves from BOTH players: Valeros sends spoofed natural:20 + saveBonus:99 (BOTH ignored — GM rolls 10 + 4 = 14 -> fail -> 40 dmg!),
+    // while GM rolls 18 (+3 = 21 -> pass -> 20 dmg!) for Kyra. BOTH must persist!
     const [r1, r2] = await Promise.all([
       handleSpellSaveSocketMessage(
-        { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", natural: 10, saveBonus: 99 },
+        { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", targetUuid: "Scene.s1.Token.tok-p1", natural: 20, saveBonus: 99 },
         "user-p1",
         gmRuntime,
       ),
       handleSpellSaveSocketMessage(
-        { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p2", natural: 18 },
+        { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p2", targetUuid: "Scene.s1.Token.tok-p2", natural: 1 },
         "user-p2",
         gmRuntime,
       ),
@@ -3767,16 +3812,52 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     const p1Out = latestSnap.outcomes.find((o) => o.targetId === "tok-p1")!;
     const p2Out = latestSnap.outcomes.find((o) => o.targetId === "tok-p2")!;
     expect(p1Out.save?.status).toBe("fail");
-    expect(p1Out.finalHpDamage).toBe(40); // Spoofed saveBonus: 99 ignored!
+    expect(p1Out.save?.natural).toBe(10); // Spoofed natural:20 ignored!
+    expect(p1Out.finalHpDamage).toBe(40); // Spoofed saveBonus:99 ignored!
     expect(p2Out.save?.status).toBe("pass");
+    expect(p2Out.save?.natural).toBe(18);
     expect(p2Out.finalHpDamage).toBe(20);
 
     // Duplicate save reroll on already-resolved PC row MUST be rejected!
     expect(await handleSpellSaveSocketMessage(
-      { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", natural: 20 },
+      { eventType: "pf1NextSpellSaveRoll", messageId: "msg-concurrent-1", targetId: "tok-p1", targetUuid: "Scene.s1.Token.tok-p1" },
       "user-p1",
       gmRuntime,
     )).toBe(false);
+
+    // Non-author player clicking save on a NON-PRIVATE GM card still routes over socket (never fails message.update)
+    const emitted: unknown[] = [];
+    const nonPrivatePlayerRes = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-save",
+        targetId: "tok-p1",
+        targetUuid: "Scene.s1.Token.tok-p1",
+        value: 0,
+        ratio: 1,
+        conditionId: null,
+        duration: null,
+        attackIndex: null,
+      },
+      {
+        id: "msg-nonpriv",
+        author: { id: "user-gm" },
+        flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: false, resolution } },
+        update: vi.fn(async () => { throw new Error("players cannot edit GM messages"); }),
+      },
+      {
+        systemId: "pf1-next",
+        game: {
+          user: { id: "user-p1", isGM: false },
+          socket: { emit: (_ch: string, payload: unknown) => emitted.push(payload) },
+        },
+        canvas: gmRuntime.canvas,
+        ui: gmRuntime.ui,
+      },
+    );
+    expect(nonPrivatePlayerRes.applied).toBe(true);
+    expect(emitted).toHaveLength(1);
+    expect(emitted[0]).not.toHaveProperty("natural");
+    expect(emitted[0]).not.toHaveProperty("saveBonus");
 
     // Concentration check with no owned caster/controlled token warns and returns applied: false
     const concRes = await handlePF1NextSpellOrEnricherAction(
@@ -3797,5 +3878,199 @@ describe("PF1e-Next Foundry v14 Runtime Bindings", () => {
     );
     expect(concRes.applied).toBe(false);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("Select the caster"));
+  });
+
+  it("replays exact Cone geometry + wall LoE on GM create hook, keeps hidden apply receipts private, prunes NPC SR buttons, and binds turn-tick Stabilize/Extinguish/Confused actions", async () => {
+    const { captureGmSpellSnapshotOnCreate } = await import("../../module/ux-next/foundry-bindings");
+    const makeTok = (id: string, name: string, x: number, y: number, hidden = false) => ({
+      id,
+      center: { x, y },
+      document: { id, uuid: `Scene.s1.Token.${id}`, name, hidden, disposition: -1, elevation: 0, level: "lvl-1" },
+      actor: {
+        id: `act-${id}`,
+        name,
+        type: "npc",
+        system: { attributes: { savingThrows: { fort: { total: 4 }, ref: { total: 4 }, will: { total: 4 } }, sr: { total: 0 } } },
+        applyDamage: vi.fn(async () => ({})),
+        setCondition: vi.fn(async () => ({})),
+        setConditions: vi.fn(async () => ({})),
+      },
+    });
+    const inConeClear = makeTok("tok-in-cone", "Hidden Stalker", 250, 100, true);
+    const behindCaster = makeTok("tok-behind", "Behind Ally", 20, 100, false);
+    const behindWall = makeTok("tok-walled", "Walled Goblin", 300, 120, true);
+
+    const stored: Record<string, any> = {};
+    const setFlagSpy = vi.fn(async () => ({}));
+    const replayMsg: Record<string, any> = {
+      id: "msg-cone-replay",
+      author: { id: "user-p1" },
+      flags: {
+        "pf1-next": {
+          type: "spell-cast",
+          gmPrivacyMode: true,
+          spellName: "Cone of Cold",
+          spellReplay: {
+            spellId: "cone-of-cold",
+            spellName: "Cone of Cold",
+            spellLevel: 5,
+            caster: { id: "pc-1", name: "Ezren", casterLevel: 10, spellPenetrationBonus: 0, isNpc: false },
+            sr: false,
+            save: { type: "ref", dc: 19, effect: "half" },
+            rawDamageParts: [{ amount: 30, damageType: "cold" }],
+            visibleTargetRefs: [],
+            regionGeometry: {
+              type: "cone",
+              x: 100,
+              y: 100,
+              radius: 300,
+              angle: 90,
+              rotation: 0, // Facing East (+X)
+              distanceFt: 60,
+              pxPerFt: 5,
+              originElevationFt: 0,
+              levelId: "lvl-1",
+              sceneId: "s1",
+            },
+          },
+        },
+      },
+      update: vi.fn(async () => ({})),
+      setFlag: setFlagSpy,
+    };
+
+    const gmRuntime: any = {
+      systemId: "pf1-next",
+      CONFIG: {
+        Canvas: {
+          polygonBackends: {
+            move: {
+              // Wall blocks anything past x >= 280
+              testCollision: (_orig: any, target: any) => target.x >= 280,
+            },
+          },
+        },
+      },
+      game: {
+        user: { id: "user-gm", isGM: true, isActiveGM: true },
+        users: { activeGM: { isSelf: true } },
+        messages: { contents: [replayMsg], get: (id: string) => (id === "msg-cone-replay" ? replayMsg : null) },
+        settings: {
+          settings: new Set(["pf1.gmAttackSnapshots"]),
+          get: (_ns: string, key: string) => (key === "gmAttackSnapshots" ? stored : "gm-only"),
+          set: vi.fn(async (_ns: string, _key: string, val: Record<string, unknown>) => {
+            Object.assign(stored, val);
+          }),
+        },
+      },
+      canvas: {
+        scene: { id: "s1" },
+        walls: { placeables: [{ id: "wall-1" }] },
+        tokens: { placeables: [inConeClear, behindCaster, behindWall], controlled: [] },
+      },
+      foundry: {
+        applications: {
+          handlebars: {
+            renderTemplate: vi.fn(async () => "<div>updated</div>"),
+          },
+        },
+      },
+      Roll: class FixedRoll {
+        total = 18;
+        async evaluate() { return this; }
+      },
+      ui: { notifications: { info: vi.fn(), warn: vi.fn(), error: vi.fn() } },
+    };
+
+    await captureGmSpellSnapshotOnCreate(replayMsg, gmRuntime);
+    const snap = findPersistedGmSpellSnapshot("msg-cone-replay", gmRuntime)!;
+    // ONLY inConeClear is hit — behindCaster (behind cone) and behindWall (blocked by LoE) are excluded!
+    expect(snap.outcomes.map((o) => o.targetId)).toEqual(["tok-in-cone"]);
+
+    // Apply All on hidden target MUST NOT publish hidden token ID into public message appliedButtons flag!
+    const applyRes = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-apply-all-damage",
+        targetId: null,
+        targetUuid: null,
+        attackIndex: null,
+        value: 0,
+        ratio: 1,
+        conditionId: null,
+        duration: null,
+      },
+      replayMsg,
+      gmRuntime,
+    );
+    expect(applyRes.applied).toBe(true);
+    expect(setFlagSpy).not.toHaveBeenCalled();
+    expect(stored["msg-cone-replay"]?.appliedButtons).toBeDefined();
+
+    // pruneUnauthorizedChatButtons hides `pf1-next-sr` for players on NPC casts
+    const srBtn: any = { dataset: { action: "pf1-next-sr" }, disabled: false, hidden: false, setAttribute: vi.fn() };
+    pruneUnauthorizedChatButtons(
+      { querySelectorAll: () => [srBtn] },
+      { flags: { "pf1-next": { type: "spell-cast", gmPrivacyMode: true, spellReplay: { caster: { name: "Caster" } } } } },
+      { systemId: "pf1-next", game: { user: { isGM: false } } },
+    );
+    expect(srBtn.hidden).toBe(true);
+
+    // Bound Stabilize, Extinguish, and Confused actions target the bound token (not controlled) and commit condition changes!
+    const stabilizeRes = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-check",
+        targetId: "tok-in-cone",
+        targetUuid: "Scene.s1.Token.tok-in-cone",
+        checkType: "con",
+        checkAction: "stabilize",
+        dc: 12,
+        attackIndex: null,
+        value: null,
+        ratio: 1,
+        conditionId: null,
+        duration: null,
+      },
+      null,
+      gmRuntime,
+    );
+    expect(stabilizeRes.applied).toBe(true);
+    expect(inConeClear.actor.setConditions).toHaveBeenCalledWith({ dying: false, stable: true });
+
+    const extinguishRes = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-check",
+        targetId: "tok-in-cone",
+        targetUuid: "Scene.s1.Token.tok-in-cone",
+        checkType: "ref",
+        checkAction: "extinguish",
+        dc: 15,
+        attackIndex: null,
+        value: null,
+        ratio: 1,
+        conditionId: null,
+        duration: null,
+      },
+      null,
+      gmRuntime,
+    );
+    expect(extinguishRes.applied).toBe(true);
+    expect(inConeClear.actor.setCondition).toHaveBeenCalledWith("burning", false);
+
+    const confusedRes = await handlePF1NextSpellOrEnricherAction(
+      {
+        action: "pf1-next-confused",
+        targetId: "tok-in-cone",
+        targetUuid: "Scene.s1.Token.tok-in-cone",
+        attackIndex: null,
+        value: null,
+        ratio: 1,
+        conditionId: null,
+        duration: null,
+      },
+      null,
+      gmRuntime,
+    );
+    expect(confusedRes.applied).toBe(true);
+    expect(gmRuntime.ui.notifications.info).toHaveBeenCalledWith(expect.stringContaining("Act normally"));
   });
 });

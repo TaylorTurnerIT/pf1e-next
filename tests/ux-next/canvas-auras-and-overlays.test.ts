@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  createBardicDirgeOfDoom,
   createBardicInspireCourage,
   createPaladinAuraOfCourage,
   evaluateSpatialAuras,
@@ -25,6 +26,7 @@ import {
   applyFigmentOpacityToPlaceable,
   computeMarkerOpacityForViewer,
   openDisbeliefTrackerForMarker,
+  projectFigmentOpacityByObserver,
   projectFigmentOpacityByUser,
 } from "../../module/ux-next/canvas/foundry-figment-bridge.mjs";
 import { buildPipelineBundleFromActor } from "../../module/applications/actor/alt-tactical-bridge.mjs";
@@ -433,5 +435,91 @@ describe("Phase 3 — Spatial Canvas Auras, Opt-In Overlays & Creative Magic Bri
       withAura.unifiedStrikes[0]!.breakdown.damageTotal
       - withoutAura.unifiedStrikes[0]!.breakdown.damageTotal,
     ).toBe(2);
+  });
+
+  it("prevents Dirge of Doom -4 double-stacking and fear-immune leakage, scrubs hidden aura emitter IDs, and switches per-observer figment opacity across controlled tokens", async () => {
+    // 1. Dirge of Doom emits ONLY managed `shaken` (zero duplicate FlatModifier rules!) and skips fear-immune targets!
+    const dirgeAura = createBardicDirgeOfDoom("tok-bard");
+    const paladinAura = createPaladinAuraOfCourage("tok-pal", { radiusFt: 10 });
+    const dirgeEval = evaluateSpatialAuras(
+      [
+        { id: "tok-bard", name: "Evil Bard", x: 0, y: 0, disposition: "hostile" },
+        { id: "tok-pal", name: "Seelah", x: 2, y: 0, disposition: "friendly" },
+        { id: "tok-foe", name: "Militia", x: 1, y: 0, disposition: "friendly" },
+      ],
+      [dirgeAura, paladinAura],
+    );
+    // Militia gets `shaken` condition and ZERO extra FlatModifier penalties (so total penalty is -2, NOT -4!)
+    expect(dirgeEval.byTokenId["tok-foe"]!.appliedConditions).toEqual(["shaken"]);
+    expect(dirgeEval.byTokenId["tok-foe"]!.activeRules.filter((r) => r.key === "FlatModifier" && r.value === -2)).toHaveLength(0);
+    // Paladin is immune to fear via Aura of Courage -> receives neither `shaken` nor any Dirge penalty!
+    expect(dirgeEval.byTokenId["tok-pal"]!.appliedConditions).toEqual([]);
+    expect(dirgeEval.byTokenId["tok-pal"]!.activeRules.filter((r) => r.id?.includes("dirge"))).toHaveLength(0);
+
+    // 2. Hidden aura emitter MUST scrub its emitter-revealing auraId to "aura:hidden" in public token actor flags!
+    const hiddenEvil = makeCanvasToken("tok-hidden-antipal", "Hidden Antipaladin", {
+      gridX: 0,
+      gridY: 0,
+      disposition: -1,
+      hidden: true,
+      items: [{ type: "feat", name: "Aura of Cowardice", system: {} }],
+    });
+    const pcTarget = makeCanvasToken("tok-pc-victim", "Valeros", {
+      gridX: 1,
+      gridY: 0,
+      disposition: 1,
+    });
+    await syncCanvasAuras({
+      game: { user: { isActiveGM: true } },
+      canvas: { scene: { grid: { size: 100, distance: 5 } }, tokens: { placeables: [hiddenEvil, pcTarget] } },
+    });
+    const writtenState = pcTarget.actor.flags["pf1-next"]?.auraState;
+    expect(writtenState?.strippedImmunities).toContain("fear");
+    expect(writtenState?.activeAuraIds).toEqual(["aura:hidden"]);
+    expect(JSON.stringify(writtenState)).not.toContain("tok-hidden-antipal");
+    expect(JSON.stringify(pcTarget.actor.flags["pf1-next"]?.auraRules ?? [])).not.toContain("tok-hidden-antipal");
+
+    // 3. Per-observer figment opacity switches dynamically when a player controls a believing vs disbelieving token!
+    let figState = createFigmentManagerState(1);
+    const placed = placeFigmentMarker(figState, {
+      id: "ill-shared-player",
+      spellName: "Silent Image",
+      spellLevel: 1,
+      caster: { id: "wiz-1", name: "Ezren", casterLevel: 5, castingAbilityMod: 4, feats: [], classFeatures: [] },
+      observers: [
+        { observerId: "tok-pc", name: "Valeros", willSaveBonus: 4, ownerUserIds: ["user-p1"] },
+        { observerId: "tok-familiar", name: "Owl", willSaveBonus: 8, ownerUserIds: ["user-p1"] },
+      ],
+    });
+    figState = setObserverBeliefState(placed.state, "ill-shared-player", "tok-familiar", "disbelieved");
+    const marker = figState.markers["ill-shared-player"]!;
+    const byObserver = projectFigmentOpacityByObserver(marker);
+    expect(byObserver).toEqual({ "tok-familiar": 0.3 });
+
+    const tile = {
+      document: {
+        flags: {
+          "pf1-next": {
+            isFigmentMarker: true,
+            figmentMarkerId: "ill-shared-player",
+            figmentOpacityByUser: { "user-p1": 0.3 },
+            figmentOpacityByObserver: byObserver,
+          },
+        },
+      },
+    };
+    // Selecting believing PC -> sees 1.0 solid! Selecting disbelieving Owl -> sees 0.3 ghost!
+    expect(
+      computeMarkerOpacityForViewer(tile, {
+        game: { user: { id: "user-p1", isGM: false } },
+        canvas: { tokens: { controlled: [{ id: "tok-pc", actor: { id: "act-pc" } }] } },
+      }),
+    ).toBe(1.0);
+    expect(
+      computeMarkerOpacityForViewer(tile, {
+        game: { user: { id: "user-p1", isGM: false } },
+        canvas: { tokens: { controlled: [{ id: "tok-familiar", actor: { id: "act-owl" } }] } },
+      }),
+    ).toBe(0.3);
   });
 });

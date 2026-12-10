@@ -4,6 +4,9 @@ export function projectFigmentOpacityByUser(
   marker: FigmentMarker,
   users?: Iterable<{ id: string; isGM?: boolean }>,
 ): Record<string, number>;
+export function projectFigmentOpacityByObserver(
+  marker: FigmentMarker,
+): Record<string, number>;
 export function computeMarkerOpacityForViewer(placeableOrDoc: any, runtime?: Record<string, any>): number;
 export function applyFigmentOpacityToPlaceable(
   placeable: any,

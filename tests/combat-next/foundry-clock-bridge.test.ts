@@ -346,4 +346,53 @@ describe("Foundry Clock Bridge — RE-020 Off-Scene Expiry, Caster-Turn Timing &
     expect(deadRes.events.some((e: any) => e.kind === "regeneration-tick")).toBe(false);
     expect(deadTroll.applyDamage).not.toHaveBeenCalled();
   });
+
+  it("defers world-time expiration on combat-anchored spell Regions while their originating combat is still active", async () => {
+    const deleteEmbeddedDocuments = vi.fn(async () => []);
+    const activeRegion = {
+      id: "reg-web-combat",
+      flags: {
+        "pf1-next": {
+          spellRegion: true,
+          casterActorUuid: "Actor.ezren",
+          expiryTiming: "caster-turn-start",
+          combat: "cmb-1",
+          expiresOnRound: 5,
+          expiresAtWorldTime: 130,
+        },
+      },
+    };
+    const scene = {
+      regions: [activeRegion],
+      deleteEmbeddedDocuments,
+    };
+    const activeCombat = { id: "cmb-1", started: true, round: 3 };
+    const gameObj = {
+      user: { isActiveGM: true },
+      time: { worldTime: 200 }, // Past expiresAtWorldTime=130, yet combat cmb-1 is still on round 3!
+      combat: activeCombat,
+    };
+
+    // 1. Plain world-time tick while originating combat cmb-1 is active MUST NOT expire the Region prematurely!
+    const skipped = await expireSpellRegions({
+      event: "time",
+      worldTime: 200,
+      combat: activeCombat,
+      gameObj,
+      canvasObj: { scene },
+    });
+    expect(skipped).toBe(0);
+    expect(deleteEmbeddedDocuments).not.toHaveBeenCalled();
+
+    // 2. Once combat ends (combat: null), plain world-time tick cleans it up cleanly!
+    const afterCombat = await expireSpellRegions({
+      event: "time",
+      worldTime: 200,
+      combat: null,
+      gameObj: { ...gameObj, combat: null },
+      canvasObj: { scene },
+    });
+    expect(afterCombat).toBe(1);
+    expect(deleteEmbeddedDocuments).toHaveBeenCalledWith("Region", ["reg-web-combat"]);
+  });
 });

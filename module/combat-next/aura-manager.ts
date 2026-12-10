@@ -723,16 +723,6 @@ export function createBardicDirgeOfDoom(
             placement: "hidden",
             citation: CRB(38),
           },
-          {
-            key: "FlatModifier",
-            id: "aura:bard-dirge-of-doom:penalties",
-            label: "Dirge of Doom (Shaken -2 Attacks, Saves, Skills, Checks)",
-            sourceTag: "class:bard:dirge-of-doom",
-            selector: ["attack", "all-saves", "all-skills", "all-checks"],
-            value: -2,
-            bonusType: "penalty",
-            citation: CRB(38),
-          },
         ],
       },
     ],
@@ -1195,14 +1185,32 @@ export function evaluateSpatialAuras(
       effectiveImmunitySet.delete(stripped);
     }
 
+    const isFearImmune = effectiveImmunitySet.has("fear");
+    const filteredConditions = [...conditionSet].filter((c) => {
+      const lower = String(c).toLowerCase();
+      if (effectiveImmunitySet.has(lower)) return false;
+      if (isFearImmune && (lower === "shaken" || lower === "frightened" || lower === "panicked" || lower === "cowering")) {
+        return false;
+      }
+      return true;
+    });
+    const filteredNonEscalating = nonEscalatingConditions.filter((c) => filteredConditions.includes(c));
+    const filteredRules = isFearImmune
+      ? activeRules.filter((r) => {
+          const idLower = String(r.id ?? "").toLowerCase();
+          const optLower = r.key === "RollOption" ? String(r.option ?? "").toLowerCase() : "";
+          return !idLower.includes("dirge-of-doom") && !optLower.includes("dirge-of-doom");
+        })
+      : activeRules;
+
     byTokenId[token.id] = Object.freeze({
       tokenId: token.id,
       activeAuras: Object.freeze(bucket.activeAuras),
       suppressedAuras: Object.freeze(bucket.suppressedAuras),
       blockedByLineOfEffect: Object.freeze(bucket.blockedByLineOfEffect),
-      activeRules: Object.freeze(activeRules),
-      appliedConditions: Object.freeze([...conditionSet]),
-      nonEscalatingConditions: Object.freeze(nonEscalatingConditions),
+      activeRules: Object.freeze(filteredRules),
+      appliedConditions: Object.freeze(filteredConditions),
+      nonEscalatingConditions: Object.freeze(filteredNonEscalating),
       grantedImmunities: Object.freeze([...grantedImmunitySet]),
       strippedImmunities: Object.freeze([...strippedImmunitySet]),
       effectiveImmunities: Object.freeze([...effectiveImmunitySet]),

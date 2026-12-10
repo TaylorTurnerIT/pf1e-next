@@ -133,11 +133,12 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
     );
 
     g.foundry = {
-      documents: { Actor: StubDocument, Item: StubDocument, ActiveEffect: StubDocument },
+      documents: { Actor: StubDocument, Item: StubDocument, ActiveEffect: StubDocument, RegionDocument: StubDocument },
       abstract: { TypeDataModel: StubDataModel, DataModel: StubDataModel },
       data: { fields: fieldProxy },
       dice: { Roll: StubBaseRoll, terms: { Die: class {}, NumericTerm: class {}, OperatorTerm: class {}, ParentheticalTerm: class {} } },
       utils: {
+        Collection: Map,
         deepClone: <T>(v: T): T => structuredClone(v),
         setProperty: (obj: Record<string, any>, propPath: string, value: unknown) => {
           const parts = propPath.split(".");
@@ -959,6 +960,120 @@ describe("PF1e-Next Foundry Core Runtime Behavior", () => {
       expect(timedDelete).not.toHaveBeenCalled();
     } finally {
       warnSpy.mockRestore();
+    }
+  });
+
+  it("keeps sickened scoped to weapon damage (wdamage), normalizes space-separated 'cold iron' regen suppression, and suppresses regen on pre-mitigated spell defenseBreakdown", async () => {
+    // @ts-expect-error -- PF1 registry .mjs module
+    const { Conditions } = await import("../../module/registry/conditions.mjs");
+    expect(Conditions._defaultData.sickened.mechanics.changes.some((c: any) => c.target === "wdamage" && c.formula === -2)).toBe(true);
+    expect(Conditions._defaultData.sickened.mechanics.changes.some((c: any) => c.target === "damage")).toBe(false);
+
+    const origGame = (globalThis as Record<string, unknown>).game;
+    (globalThis as Record<string, unknown>).game = {
+      settings: {
+        get: (_ns: string, key: string) =>
+          key === "healthConfig"
+            ? { getActorConfig: () => ({ rules: { useWoundsAndVigor: false } }) }
+            : undefined,
+      },
+      combat: { round: 3 },
+      time: { worldTime: 18 },
+    };
+    try {
+      // 1. Space-separated "cold iron" in regen string matches canonical "cold-iron" / "coldIron" bypass trait!
+      const feyUpdate = vi.fn(async () => ({}));
+      const fey: Record<string, any> = {
+        name: "Fey Stalker",
+        isOwner: true,
+        items: [],
+        system: {
+          attributes: { hp: { value: 50, max: 50, temp: 0, nonlethal: 0 } },
+          traits: { regen: "5 (cold iron)", eres: { value: [] }, di: { value: [] }, dv: { value: [] } },
+        },
+        flags: {},
+        update: feyUpdate,
+        resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+      };
+      await ActorPF.prototype.applyDamage.call(fey, 12, {
+        damageInstances: [{ amount: 12, damageType: "slashing", traits: ["coldIron"] }],
+        resolveDefenses: true,
+      });
+      expect(feyUpdate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          "system.attributes.hp.value": 38,
+          "flags.pf1-next.regenSuppressed": expect.objectContaining({
+            suppressedBy: "cold-iron",
+            turnsRemaining: 1,
+          }),
+        }),
+      );
+
+      // 2. Pre-mitigated spell card Apply (`resolveDefenses: false` + `defenseBreakdown.instances`) suppresses Troll fire regen!
+      const trollUpdate = vi.fn(async () => ({}));
+      const troll: Record<string, any> = {
+        name: "Fire-Hit Troll",
+        isOwner: true,
+        items: [],
+        system: {
+          attributes: { hp: { value: 60, max: 63, temp: 0, nonlethal: 0 } },
+          traits: { regen: "5 (acid or fire)", eres: { value: [] }, di: { value: [] }, dv: { value: [] } },
+        },
+        flags: {},
+        update: trollUpdate,
+        resolveDamageDefenses: ActorPF.prototype.resolveDamageDefenses,
+      };
+      await ActorPF.prototype.applyDamage.call(troll, 18, {
+        resolveDefenses: false,
+        defenseBreakdown: {
+          instances: [{ amount: 18, damageType: "fire" }],
+        },
+      });
+      expect(trollUpdate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          "system.attributes.hp.value": 42,
+          "flags.pf1-next.regenSuppressed": expect.objectContaining({
+            suppressedBy: "fire",
+            turnsRemaining: 1,
+          }),
+        }),
+      );
+
+      // 3. RegionDocumentPF#getTokensWithin enforces true 3D spherical radius (dx²+dy²+dz² <= r²) on circle shapes!
+      // @ts-expect-error -- PF1 document .mjs module
+      const { RegionDocumentPF } = await import("../../module/documents/region.mjs");
+      const origCanvas = (globalThis as Record<string, unknown>).canvas;
+      const centerTok = { id: "t-center", center: { x: 550, y: 550 }, document: { id: "t-center", elevation: 0 } };
+      const cornerTok = { id: "t-corner", center: { x: 900, y: 550 }, document: { id: "t-corner", elevation: 20 } };
+      (globalThis as Record<string, unknown>).canvas = {
+        dimensions: { distancePixels: 20 },
+        tokens: { placeables: [centerTok, cornerTok] },
+        walls: { placeables: [] },
+      };
+      try {
+        const fakeRegion = {
+          elevation: { bottom: 0, top: null },
+          levels: new Set(),
+          shapes: [{
+            type: "circle",
+            x: 550,
+            y: 550,
+            radius: 400,
+            testPoint: (pt: { x: number; y: number }) => (pt.x - 550) ** 2 + (pt.y - 550) ** 2 <= 400 ** 2,
+          }],
+        };
+        const inside = RegionDocumentPF.prototype.getTokensWithin.call(fakeRegion, {
+          checkElevation: true,
+          checkLoE: false,
+          originElevationFt: 0,
+          radiusFt: 20,
+        });
+        expect(Array.from(inside).map((t: any) => t.id)).toEqual(["t-center"]);
+      } finally {
+        (globalThis as Record<string, unknown>).canvas = origCanvas;
+      }
+    } finally {
+      (globalThis as Record<string, unknown>).game = origGame;
     }
   });
 });

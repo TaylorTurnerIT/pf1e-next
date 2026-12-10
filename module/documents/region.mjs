@@ -101,15 +101,29 @@ export class RegionDocumentPF extends foundry.documents.RegionDocument {
 
     for (const shape of this.shapes ?? []) {
       const origin = resolveShapeOrigin(shape);
+      const isSphericalCircle = hasSphericalRadius
+        && (shape?.type === "circle" || shape?.type === "ellipse")
+        && typeof shape?.radius === "number" && shape.radius > 0
+        && typeof shape?.x === "number" && typeof shape?.y === "number";
+      const pxPerFt = isSphericalCircle ? shape.radius / radiusFt : (globalThis.canvas?.dimensions?.distancePixels ?? 20);
+      const pointInside3D = (pt, tokElev) => {
+        if (!shape.testPoint(pt)) return false;
+        if (!isSphericalCircle) return true;
+        const dx = pt.x - shape.x;
+        const dy = pt.y - shape.y;
+        const dzPx = (tokElev - originElevationFt) * pxPerFt;
+        return dx * dx + dy * dy + dzPx * dzPx <= shape.radius * shape.radius + 1;
+      };
       for (const t of relevantTokens) {
-        if (shape.testPoint(t.center)) {
+        const tokElev = Number(t.document?.elevation ?? 0);
+        if (pointInside3D(t.center, tokElev)) {
           if (hasClearLoE(origin, t.center)) {
             tokens.add(t);
           }
         }
         else if (t.document?.isLarge && typeof t.getOccupiedCells === "function") {
           const cells = t.getOccupiedCells({ center: true });
-          if (cells.some((c) => shape.testPoint(c) && hasClearLoE(origin, c))) {
+          if (cells.some((c) => pointInside3D(c, tokElev) && hasClearLoE(origin, c))) {
             tokens.add(t);
           }
         }

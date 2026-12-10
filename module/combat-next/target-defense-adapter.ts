@@ -12,6 +12,8 @@
  * AND legacy v10/mock shapes (`{ value: [...] }` and plain arrays/objects).
  */
 
+import { evaluatePredicate } from "../engine/predicate-evaluator";
+import type { PredicateStatement, SaveKey } from "../engine/types";
 import {
   normalizeDamageTrait,
   type DamageReductionSpec,
@@ -22,6 +24,7 @@ import {
 import type { TargetCombatProfile } from "./action-resolver";
 import {
   normalizeDisposition,
+  type SpellCastContextMetadata,
   type SpellTargetInput,
   type TargetDisposition,
   type TargetSaves,
@@ -547,13 +550,84 @@ export function getPublicTokenNameForViewer(targetToken: unknown, isGM = false):
 }
 
 /**
+ * Compute contextual save modifier delta from active PF1e-Next deferred aura rules
+ * (e.g., Paladin Aura of Courage `+4 morale` vs `fear`, Antipaladin Aura of Cowardice `-4` vs `fear`,
+ * Bard Inspire Courage `+X morale` vs `charm`/`fear`, Magic Circle against Evil `+2 resistance` vs evil).
+ * Respects PF1e same-type bonus stacking (only highest positive bonus per type applies; penalties stack).
+ */
+export function computeContextualSaveDeltaForActor(
+  actor: unknown,
+  saveType: SaveKey,
+  spellContext?: SpellCastContextMetadata | null,
+): number {
+  if (!actor || typeof actor !== "object" || !spellContext) return 0;
+  const descriptors = (spellContext.descriptors ?? [])
+    .map((d) => String(d ?? "").trim().toLowerCase())
+    .filter(Boolean);
+  const casterIsEvil = Boolean(spellContext.casterIsEvil);
+  if (descriptors.length === 0 && !casterIsEvil) return 0;
+
+  const auraRules = (actor as { flags?: { "pf1-next"?: { auraRules?: unknown[] } } }).flags?.["pf1-next"]?.auraRules;
+  if (!Array.isArray(auraRules) || auraRules.length === 0) return 0;
+
+  const options = new Set<string>();
+  for (const desc of descriptors) {
+    options.add(`save:against:${desc}`);
+    options.add(`check:descriptor:${desc}`);
+  }
+  if (casterIsEvil) {
+    options.add("target:trait:evil");
+    options.add("source:alignment:evil");
+  }
+
+  const bestPositiveByType = new Map<string, number>();
+  let totalPenalties = 0;
+  let untypedBonuses = 0;
+
+  for (const rawRule of auraRules) {
+    if (!rawRule || typeof rawRule !== "object") continue;
+    const rule = rawRule as {
+      key?: string;
+      selector?: string | readonly string[];
+      value?: unknown;
+      bonusType?: string;
+      type?: string;
+      predicate?: readonly PredicateStatement[];
+      deferred?: boolean;
+    };
+    if (rule.key !== "FlatModifier" || !rule.deferred) continue;
+    const selectors = Array.isArray(rule.selector) ? rule.selector : [rule.selector];
+    if (!selectors.includes("all-saves") && !selectors.includes(saveType)) continue;
+    const pred = rule.predicate;
+    if (Array.isArray(pred) && pred.length > 0) {
+      if (!evaluatePredicate(pred, { options, values: new Map() })) continue;
+    }
+    const val = Number(rule.value ?? 0);
+    if (!Number.isFinite(val) || val === 0) continue;
+    const bType = String(rule.bonusType ?? rule.type ?? "untyped").trim().toLowerCase();
+    if (val < 0 || bType === "penalty") {
+      totalPenalties += val;
+    } else if (bType === "untyped" || bType === "dodge" || bType === "circumstance") {
+      untypedBonuses += val;
+    } else {
+      const prev = bestPositiveByType.get(bType) ?? 0;
+      if (val > prev) bestPositiveByType.set(bType, val);
+    }
+  }
+
+  let total = untypedBonuses + totalPenalties;
+  for (const v of bestPositiveByType.values()) total += v;
+  return total;
+}
+
+/**
  * Build a normalized `SpellTargetInput` directly from a live Foundry Token (or TokenDocument)
  * with complete SR, Saves, Evasion/Mettle/Stalwart/Armor features, DR/ER/Immunity/Vulnerability,
- * and hidden/SECRET privacy flags.
+ * contextual aura save bonuses, and hidden/SECRET privacy flags.
  */
 export function buildSpellTargetInputFromToken(
   targetToken: unknown,
-  options: { readonly isGM?: boolean } = {},
+  options: { readonly isGM?: boolean; readonly spellContext?: SpellCastContextMetadata | null } = {},
 ): SpellTargetInput | null {
   if (!targetToken || typeof targetToken !== "object") return null;
   const tok = targetToken as {
@@ -605,6 +679,14 @@ export function buildSpellTargetInputFromToken(
     saveFeatures: extracted.saveFeatures,
   };
 
+  const saves: TargetSaves = options.spellContext
+    ? {
+        fort: extracted.saves.fort + computeContextualSaveDeltaForActor(actor, "fort", options.spellContext),
+        ref: extracted.saves.ref + computeContextualSaveDeltaForActor(actor, "ref", options.spellContext),
+        will: extracted.saves.will + computeContextualSaveDeltaForActor(actor, "will", options.spellContext),
+      }
+    : extracted.saves;
+
   return {
     id: String(tok.id ?? tok.document?.id ?? actor.id ?? "target"),
     targetUuid: tok.document?.uuid ?? tok.uuid ?? null,
@@ -614,7 +696,7 @@ export function buildSpellTargetInputFromToken(
     hidden,
     isNpc,
     sr: extracted.sr,
-    saves: extracted.saves,
+    saves,
     defenses: defense,
   };
 }

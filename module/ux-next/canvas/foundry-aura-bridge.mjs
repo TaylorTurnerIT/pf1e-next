@@ -32,7 +32,7 @@ const CANONICAL_TO_FOUNDRY_CONDITION = {
   blinded: "blind",
   deafened: "deaf",
   "flat-footed": "flatFooted",
-  unconscious: "sleep",
+  unconscious: "unconscious",
 };
 
 const INCAPACITATING_STATUSES = new Set(["dead", "unconscious", "sleep", "dying", "helpless"]);
@@ -351,9 +351,12 @@ function sanitizeAuraRulesForActor(rules, emitterById, appList) {
       }
     }
   }
+  let hiddenRuleIdx = 0;
   return rules.map((rule) => {
     const cloned = structuredClone(rule);
     if (cloned?.id && hiddenRuleIds.has(cloned.id)) {
+      hiddenRuleIdx += 1;
+      cloned.id = `aura:hidden:${hiddenRuleIdx}`;
       cloned.label = "Active Aura Effect";
       cloned.sourceTag = "aura:hidden";
     }
@@ -371,7 +374,14 @@ function buildPersistedAuraPayload(tokenState, emitterById) {
     emitterById,
     tokenState.activeAuras,
   );
-  const activeAuraIds = sortStrings(tokenState.activeAuras.map((a) => a.auraId));
+  // Redact hidden / SECRET emitter aura IDs so neither emitter token ID nor source class leaks to players
+  const activeAuraIds = sortStrings(tokenState.activeAuras.map((a) => {
+    const emitter = emitterById.get(a.emitterTokenId);
+    if (emitter && (emitter.hidden || emitter.disposition === "secret")) {
+      return "aura:hidden";
+    }
+    return a.auraId;
+  }));
   const grantedImmunities = sortStrings(tokenState.grantedImmunities);
   const strippedImmunities = sortStrings(tokenState.strippedImmunities);
   const appliedConditions = sortStrings(tokenState.appliedConditions);

@@ -716,7 +716,7 @@ export class Conditions extends Registry {
           },
           {
             formula: -2,
-            target: "damage",
+            target: "wdamage",
             type: "untyped",
           },
           {

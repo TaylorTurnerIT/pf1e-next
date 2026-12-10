@@ -200,11 +200,18 @@ export interface ShadowMagicSpellConfig {
 export interface SpellCasterInput {
   readonly id?: string;
   readonly name: string;
+  /** Optional player-safe display name honoring NPC caster token `displayName` privacy. */
+  readonly publicName?: string;
   readonly casterLevel: number;
   /** Combined Spell Penetration / Greater Spell Penetration / racial CL bonus vs SR. */
   readonly spellPenetrationBonus?: number;
   /** True if the caster is an NPC (used by GM Privacy Mode to hide spell DC from players). */
   readonly isNpc?: boolean;
+}
+
+export interface SpellCastContextMetadata {
+  readonly descriptors?: readonly string[];
+  readonly casterIsEvil?: boolean;
 }
 
 export interface SpellCastInput {
@@ -243,6 +250,8 @@ export interface SpellCastInput {
    * - `"prompt-all"`: leaves all non-willing save targets `"pending"` until rolled individually or via GM batch button.
    */
   readonly saveResolutionMode?: SpellSaveResolutionMode;
+  /** Optional spell descriptors (e.g. `["fear"]`, `["charm"]`) and caster alignment context for aura save modifiers. */
+  readonly spellContext?: SpellCastContextMetadata;
   /** Optional compact metamagic tag string shown in the card subtitle (e.g., `"Empowered, Persistent"`). */
   readonly metamagicSummary?: string | null;
   /** Optional rolled damage formula headline shown on the card (e.g., `"10d6 fire (35)"`). */
@@ -357,10 +366,12 @@ export interface SpellCastResolution {
   readonly caster: {
     readonly id: string;
     readonly name: string;
+    readonly publicName?: string;
     readonly casterLevel: number;
     readonly spellPenetrationBonus: number;
     readonly isNpc: boolean;
   };
+  readonly spellContext?: SpellCastContextMetadata;
   readonly srApplies: boolean;
   readonly saveSpec: SpellSaveSpec | null;
   readonly saveResolutionMode: SpellSaveResolutionMode;
@@ -515,11 +526,32 @@ function evaluateTargetDamageAndConditions(
   const appliedConditions: AppliedSpellCondition[] = [];
   const savePassed = saveOutcome?.status === "pass";
   const saveFailed = saveOutcome?.status === "fail" || saveOutcome?.status === "forgone-willing";
-  const negatedPartialRiderByFeature =
+  const saveFeatures = defenses?.saveFeatures;
+  const nonDamageMettleOrStalwart =
     savePassed &&
-    (damageResult?.saveFeatureTriggered === "stalwart" ||
-      damageResult?.saveFeatureTriggered === "mettle" ||
-      damageResult?.saveFeatureTriggered === "improved-mettle");
+    !damageResult &&
+    Boolean(saveSpec) &&
+    (saveSpec!.type === "fort" || saveSpec!.type === "will") &&
+    (saveSpec!.effect === "partial" || saveSpec!.effect === "half") &&
+    Boolean(saveFeatures) &&
+    saveFeatures!.helpless !== true &&
+    (
+      Boolean(saveFeatures!.mettle) ||
+      Boolean(saveFeatures!.improvedMettle) ||
+      (Boolean(saveFeatures!.stalwart) && saveFeatures!.armorCategory !== "heavy")
+    );
+  const negatedPartialRiderByFeature =
+    (savePassed &&
+      (damageResult?.saveFeatureTriggered === "stalwart" ||
+        damageResult?.saveFeatureTriggered === "mettle" ||
+        damageResult?.saveFeatureTriggered === "improved-mettle")) ||
+    nonDamageMettleOrStalwart;
+  if (nonDamageMettleOrStalwart && conditions.some((c) => c.applyOn === "pass")) {
+    const featName = saveFeatures!.improvedMettle
+      ? "Improved Mettle"
+      : (saveFeatures!.mettle ? "Mettle" : "Stalwart");
+    notes.push(`${featName} negated partial effect`);
+  }
 
   for (const cond of conditions) {
     let shouldApply = false;
@@ -915,10 +947,12 @@ export function resolveSpellCast(input: SpellCastInput): SpellCastResolution {
     caster: {
       id: input.caster.id ?? "caster",
       name: input.caster.name,
+      ...(input.caster.publicName ? { publicName: input.caster.publicName } : {}),
       casterLevel,
       spellPenetrationBonus: spBonus,
       isNpc: casterIsNpc,
     },
+    ...(input.spellContext ? { spellContext: input.spellContext } : {}),
     srApplies: input.sr,
     saveSpec: input.save ?? null,
     saveResolutionMode,
@@ -953,6 +987,8 @@ export function applyTargetSrRoll(
   options: {
     readonly rng?: SpellRngInput;
     readonly autoResolveSave?: boolean;
+    /** Explicit override allowing re-rolling an already-resolved SR check (defaults to `false`). */
+    readonly forceOverwrite?: boolean;
   } = {},
 ): SpellCastResolution {
   const rng = normalizeRng(options.rng);
@@ -962,6 +998,7 @@ export function applyTargetSrRoll(
   const nextOutcomes = resolution.outcomes.map((outcome) => {
     if (outcome.targetId !== targetId && outcome.targetUuid !== targetId) return outcome;
     if (!resolution.srApplies) return outcome;
+    if (!options.forceOverwrite && outcome.sr.status !== "pending") return outcome;
     const targetSr = outcome.targetState?.sr ?? outcome.sr.targetSr;
     if (targetSr <= 0) return outcome;
 
@@ -1747,19 +1784,25 @@ export function buildSpellChatCardViewModel(
     }
     : null;
 
-  const srCheckAction = resolution.srApplies
+  const hasPendingSrTarget = resolution.outcomes.some((o) => o.sr.status === "pending");
+  const showSrCheckButton = resolution.srApplies
+    && !hideSpellDc
+    && (resolution.outcomes.length === 0 || hasPendingSrTarget);
+  const srCheckAction = showSrCheckButton
     ? {
-      label: hideSpellDc
-        ? "SR Check"
-        : `SR Check (+${resolution.caster.casterLevel + resolution.caster.spellPenetrationBonus})`,
+      label: `SR Check (+${resolution.caster.casterLevel + resolution.caster.spellPenetrationBonus})`,
     }
     : null;
+
+  const redactedDamageLabel = hideSpellDc && resolution.rawDamageParts.length > 0
+    ? resolution.rawDamageParts.map((p) => `${Math.max(0, Math.floor(p.amount))} ${p.damageType}`).join(" + ")
+    : resolution.damageFormulaLabel;
 
   const damageAction =
     resolution.rawDamageTotal > 0
       ? {
         totalRaw: resolution.rawDamageTotal,
-        label: resolution.damageFormulaLabel ?? "Apply Damage",
+        label: redactedDamageLabel ?? "Apply Damage",
       }
       : null;
 
@@ -1915,11 +1958,11 @@ export function buildSpellChatCardViewModel(
       img: resolution.img,
       shadowTag,
       metamagicSummary: resolution.metamagicSummary,
-      damageFormulaLabel: resolution.damageFormulaLabel,
+      damageFormulaLabel: redactedDamageLabel,
     },
     caster: {
       id: resolution.caster.id,
-      name: resolution.caster.name,
+      name: hideSpellDc ? (resolution.caster.publicName || "Caster") : resolution.caster.name,
     },
     actions: {
       save: saveAction,

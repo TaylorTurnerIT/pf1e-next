@@ -469,6 +469,13 @@ export async function expireSpellRegions({
             : null);
 
       let expired = false;
+      const activeCombat = combat ?? gameObj?.combat ?? null;
+      const regionCombatId = flags.combat ?? flags.combatId ?? null;
+      const originatingCombatRunning = Boolean(
+        regionCombatId
+        && activeCombat?.started
+        && activeCombat.id === regionCombatId,
+      );
       if (event === "turnStart" && activeCasterActorUuid && flags.casterActorUuid === activeCasterActorUuid) {
         if (expiresOnRound !== null && currentRound > 0 && currentRound >= expiresOnRound) {
           expired = true;
@@ -477,7 +484,7 @@ export async function expireSpellRegions({
           expired = true;
         }
       }
-      else if (event === "time" && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
+      else if (event === "time" && !originatingCombatRunning && expiresAtWorldTime !== null && resolvedWorldTime >= expiresAtWorldTime) {
         expired = true;
       }
 
@@ -664,7 +671,7 @@ export async function processActorCombatTurnStart(actor, {
   if (statuses.has("burning")) {
     lines.push("Burning: takes 1d6 fire damage at start of turn.");
     actionsHtml.push(
-      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-damage" data-formula="1d6[fire]" data-damage-types="fire">Roll 1d6 Fire</button>`,
+      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-damage" ${targetRefAttr} data-formula="1d6[fire]" data-damage-types="fire">Roll 1d6 Fire</button>`,
     );
     events.push({ kind: "burning-tick", actorId: actor.id });
   }
@@ -674,7 +681,7 @@ export async function processActorCombatTurnStart(actor, {
     const dc = 10 + Math.abs(Math.min(0, currentHp));
     lines.push(`Dying: DC 10 Constitution check (penalty ${Math.min(0, currentHp)}, effective DC ${dc}) to stabilize.`);
     actionsHtml.push(
-      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" data-check-type="con" data-dc="${dc}">Stabilize (DC ${dc})</button>`,
+      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" ${targetRefAttr} data-check-type="con" data-check-action="stabilize" data-dc="${dc}">Stabilize (DC ${dc})</button>`,
     );
     events.push({ kind: "dying-stabilize-prompt", actorId: actor.id, dc });
   }
@@ -682,6 +689,9 @@ export async function processActorCombatTurnStart(actor, {
   // 7. Confused (CRB p. 566: d% behavior table)
   if (statuses.has("confused")) {
     lines.push("Confused: roll d% (01–25 act normally, 26–50 babble, 51–75 hit self 1d8+Str, 76–100 attack nearest).");
+    actionsHtml.push(
+      `<button type="button" class="pf1-next-action-btn" data-action="pf1-next-confused" ${targetRefAttr}>Roll Confused (d%)</button>`,
+    );
     events.push({ kind: "confused-prompt", actorId: actor.id });
   }
 
@@ -781,6 +791,11 @@ export async function processActorCombatTurnEnd(actor, {
   if (statuses.has("burning")) {
     events.push({ kind: "burning-extinguish-prompt", actorId: actor.id, dc: 15 });
     if (ChatMessageClass && typeof ChatMessageClass.create === "function") {
+      const actorUuid = actor.uuid ?? "";
+      const actorToken = typeof actor.getActiveTokens === "function" ? actor.getActiveTokens()[0] : null;
+      const targetRefAttr = actorToken?.document?.uuid
+        ? `data-target-uuid="${escapeTickHtml(actorToken.document.uuid)}"`
+        : (actorToken?.id ? `data-target-id="${escapeTickHtml(actorToken.id)}"` : `data-target-uuid="${escapeTickHtml(actorUuid)}"`);
       const isNpc = String(actor.type ?? "").toLowerCase() === "npc";
       const gmIds = isNpc && typeof ChatMessageClass.getWhisperRecipients === "function"
         ? ChatMessageClass.getWhisperRecipients("GM").map((u) => (typeof u === "string" ? u : u?.id)).filter(Boolean)
@@ -789,7 +804,7 @@ export async function processActorCombatTurnEnd(actor, {
         `<div class="pf1-next-card pf1-next-turn-tick">`,
         `<header class="card-header"><div class="spell-heading"><h3 class="spell-name">${escapeTickHtml(actor.name ?? "Combatant")} — Turn End</h3></div></header>`,
         `<ul class="detail-lines"><li>Burning: roll DC 15 Reflex save (+4 if rolling on ground) to extinguish flames.</li></ul>`,
-        `<div class="card-actions"><button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" data-check-type="ref" data-dc="15">Extinguish (Ref DC 15)</button></div>`,
+        `<div class="card-actions"><button type="button" class="pf1-next-action-btn" data-action="pf1-next-check" ${targetRefAttr} data-check-type="ref" data-check-action="extinguish" data-dc="15">Extinguish (Ref DC 15)</button></div>`,
         "</div>",
       ].join("");
       try {

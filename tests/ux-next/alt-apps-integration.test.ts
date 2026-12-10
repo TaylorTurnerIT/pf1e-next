@@ -2887,8 +2887,43 @@ describe("Alt-Sheet & PF1e-Next AppV2 Integration Suites", () => {
       expect(docUpdate).toHaveBeenCalledWith({
         "flags.pf1-next.isFigmentMarker": true,
         "flags.pf1-next.figmentMarkerId": "ill-bridge",
-        "flags.pf1-next.figmentOpacityByUser": { "u-p1": 0.3 },
+        "flags.pf1-next.==figmentOpacityByUser": { "u-p1": 0.3 },
+        "flags.pf1-next.==figmentOpacityByObserver": { "obs-1": 0.3 },
       });
+
+      // Reverting obs-1 back to believes MUST send empty == maps so Foundry force-replaces stale 0.3 entries!
+      docUpdate.mockClear();
+      await AltDisbeliefTrackerAppPF.DEFAULT_OPTIONS.actions.setBeliefState.call(
+        gmApp,
+        {},
+        makeFakeElement({ dataset: { observerId: "obs-1", beliefState: "believes" } }),
+      );
+      expect(docUpdate).toHaveBeenCalledWith({
+        "flags.pf1-next.isFigmentMarker": true,
+        "flags.pf1-next.figmentMarkerId": "ill-bridge",
+        "flags.pf1-next.==figmentOpacityByUser": {},
+        "flags.pf1-next.==figmentOpacityByObserver": {},
+      });
+
+      // 3. openDisbeliefTrackerForMarker wires positional (markerId, managerState, options) directly to real AltDisbeliefTrackerAppPF!
+      const { openDisbeliefTrackerForMarker } = await import("../../module/ux-next/canvas/foundry-figment-bridge.mjs");
+      const markerPlaceable = {
+        document: {
+          flags: { "pf1-next": { isFigmentMarker: true, figmentMarkerId: "ill-bridge" } },
+          update: docUpdate,
+        },
+      };
+      const opened = await openDisbeliefTrackerForMarker(markerPlaceable, placed.state, {
+        game: (globalThis as Record<string, any>).game,
+        AppClass: AltDisbeliefTrackerAppPF,
+        persistState,
+      });
+      expect(opened.opened).toBe(true);
+      expect(opened.app).toBeInstanceOf(AltDisbeliefTrackerAppPF);
+      const openedCtx = await opened.app._prepareContext();
+      expect(openedCtx.authorized).toBe(true);
+      expect(openedCtx.marker?.id).toBe("ill-bridge");
+      expect(openedCtx.marker?.spellName).toBe("Silent Image");
     } finally {
       (globalThis as Record<string, any>).game = origGame;
     }

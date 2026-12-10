@@ -24,11 +24,45 @@ import {
 } from "../../combat-next/spell-resolver.ts";
 import {
   buildSpellTargetInputFromToken,
+  getPublicTokenNameForPlayers,
 } from "../../combat-next/target-defense-adapter.ts";
 import {
   SPELL_NEXT_CARD_TEMPLATE,
   cacheGmSpellSnapshot,
 } from "../../ux-next/foundry-bindings.ts";
+
+const SPELL_RESOURCE_COMMIT_QUEUE = new Map();
+
+function serializeActorResourceCommit(actorKey, task) {
+  if (!actorKey) return task();
+  const prev = SPELL_RESOURCE_COMMIT_QUEUE.get(actorKey) ?? Promise.resolve();
+  const next = prev.catch(() => null).then(task);
+  SPELL_RESOURCE_COMMIT_QUEUE.set(actorKey, next);
+  next.finally(() => {
+    if (SPELL_RESOURCE_COMMIT_QUEUE.get(actorKey) === next) {
+      SPELL_RESOURCE_COMMIT_QUEUE.delete(actorKey);
+    }
+  });
+  return next;
+}
+
+const CANONICAL_FEAR_SPELLS = new Set([
+  "cause fear",
+  "fear",
+  "scare",
+  "phantasmal killer",
+  "weird",
+  "eyebite",
+  "doom",
+]);
+
+const CANONICAL_CHARM_SPELLS = new Set([
+  "charm person",
+  "charm monster",
+  "dominate person",
+  "dominate monster",
+  "suggestion",
+]);
 
 const CANONICAL_SPELL_CONDITIONS = Object.freeze({
   glitterdust: Object.freeze([{ conditionId: "blinded", label: "Blinded", applyOn: "fail", duration: "1 round/level" }]),
@@ -84,12 +118,25 @@ function normalizeMetamagicKey(raw) {
     .replaceAll(/[^a-z0-9]+/g, "");
 }
 
-function getPrimarySpellAction(spell) {
+function getPrimarySpellAction(spell, actionId = null) {
   if (!spell) return null;
+  const actions = spell.actions ?? spell.system?.actions;
+  if (actionId && actions) {
+    if (typeof actions.get === "function") {
+      const matched = actions.get(actionId);
+      if (matched && typeof matched === "object") return matched;
+    }
+    else if (Array.isArray(actions)) {
+      const matched = actions.find((a) => a?.id === actionId || a?._id === actionId);
+      if (matched && typeof matched === "object") return matched;
+    }
+    else if (typeof actions === "object" && actions[actionId] && typeof actions[actionId] === "object") {
+      return actions[actionId];
+    }
+  }
   if (spell.defaultAction && typeof spell.defaultAction === "object") {
     return spell.defaultAction;
   }
-  const actions = spell.actions ?? spell.system?.actions;
   if (!actions) return null;
   if (typeof actions.values === "function") {
     for (const a of actions.values()) return a;
@@ -210,6 +257,50 @@ function inferSaveEffect(saveDesc, hasDamage) {
   return hasDamage ? "half" : "negates";
 }
 
+function reduceNestedMathCalls(input) {
+  let out = String(input ?? "");
+  const evalSimpleExpr = (expr) => {
+    const trimmed = String(expr ?? "").trim();
+    if (!/^[0-9+\-*/().\s]+$/.test(trimmed)) return null;
+    try {
+      const v = new Function(`"use strict"; return (${trimmed});`)();
+      return typeof v === "number" && Number.isFinite(v) ? v : null;
+    }
+    catch {
+      return null;
+    }
+  };
+  for (let pass = 0; pass < 4; pass += 1) {
+    const before = out;
+    out = out.replaceAll(/\bfloor\s*\(\s*([^()]+)\s*\)/gi, (m, inner) => {
+      const v = evalSimpleExpr(inner);
+      return v === null ? m : String(Math.floor(v));
+    });
+    out = out.replaceAll(/\bceil\s*\(\s*([^()]+)\s*\)/gi, (m, inner) => {
+      const v = evalSimpleExpr(inner);
+      return v === null ? m : String(Math.ceil(v));
+    });
+    out = out.replaceAll(/\bmin\s*\(\s*([^(),]+)\s*,\s*([^(),]+)\s*\)/gi, (m, a, b) => {
+      const av = evalSimpleExpr(a);
+      const bv = evalSimpleExpr(b);
+      return av !== null && bv !== null ? String(Math.min(av, bv)) : m;
+    });
+    out = out.replaceAll(/\bmax\s*\(\s*([^(),]+)\s*,\s*([^(),]+)\s*\)/gi, (m, a, b) => {
+      const av = evalSimpleExpr(a);
+      const bv = evalSimpleExpr(b);
+      return av !== null && bv !== null ? String(Math.max(av, bv)) : m;
+    });
+    out = out.replaceAll(/\bclamp\s*\(\s*([^(),]+)\s*,\s*([^(),]+)\s*,\s*([^(),]+)\s*\)/gi, (m, vRaw, loRaw, hiRaw) => {
+      const v = evalSimpleExpr(vRaw);
+      const lo = evalSimpleExpr(loRaw);
+      const hi = evalSimpleExpr(hiRaw);
+      return v !== null && lo !== null && hi !== null ? String(Math.max(lo, Math.min(hi, v))) : m;
+    });
+    if (out === before) break;
+  }
+  return out;
+}
+
 function resolveSimpleFormulaValue(formula, rollData) {
   if (typeof formula === "number" && Number.isFinite(formula)) return formula;
   const raw = String(formula ?? "").trim();
@@ -217,15 +308,12 @@ function resolveSimpleFormulaValue(formula, rollData) {
   if (/^-?\d+(?:\.\d+)?$/.test(raw)) return Number(raw);
   const cl = Number(rollData?.cl ?? rollData?.item?.cl ?? 1) || 1;
   const sl = Number(rollData?.sl ?? rollData?.item?.level ?? 0) || 0;
-  const replaced = raw
-    .replaceAll(/@cl\b/gi, String(cl))
-    .replaceAll(/@sl\b/gi, String(sl))
-    .replaceAll(/@item\.level\b/gi, String(sl))
-    .replaceAll(/\bmin\s*\(\s*([^,]+)\s*,\s*([^)]+)\s*\)/gi, (_m, a, b) => {
-      const av = Number(a);
-      const bv = Number(b);
-      return Number.isFinite(av) && Number.isFinite(bv) ? String(Math.min(av, bv)) : "0";
-    });
+  const replaced = reduceNestedMathCalls(
+    raw
+      .replaceAll(/@cl\b/gi, String(cl))
+      .replaceAll(/@sl\b/gi, String(sl))
+      .replaceAll(/@item\.level\b/gi, String(sl)),
+  );
   if (/^[0-9+\-*/().\s]+$/.test(replaced)) {
     try {
       const val = new Function(`"use strict"; return (${replaced});`)();
@@ -248,10 +336,9 @@ function substituteFormulaVars(formula, casterLevel, spellLevel, castingStatMod)
     .replaceAll(/@item\.level\b/gi, String(spellLevel))
     .replaceAll(/@ablMod\b/gi, String(castingStatMod));
 
-  // Resolve simple `min(10, 12)` or `floor(10 / 2)` dice-count wrappers like `min(10, @cl)d6`
-  out = out.replaceAll(/min\(\s*(\d+)\s*,\s*(\d+)\s*\)/gi, (_m, a, b) => String(Math.min(Number(a), Number(b))));
-  out = out.replaceAll(/max\(\s*(\d+)\s*,\s*(\d+)\s*\)/gi, (_m, a, b) => String(Math.max(Number(a), Number(b))));
-  out = out.replaceAll(/floor\(\s*(\d+)\s*\/\s*(\d+)\s*\)/gi, (_m, a, b) => String(Math.floor(Number(a) / Math.max(1, Number(b)))));
+  // Iteratively evaluate nested `floor()`, `ceil()`, `min()`, `max()`, and `clamp()` wrappers
+  // so real compendium expressions like `(min(5, floor(@cl / 2)))d6` reduce cleanly to `5d6`!
+  out = reduceNestedMathCalls(out);
   out = out.replaceAll(/\((\d+)\)(?=d\d+)/gi, "$1");
   return out;
 }
@@ -297,7 +384,7 @@ function parseDamagePartsFromAction(action, casterLevel, spellLevel, castingStat
  */
 export function extractSpellActionProfile(spell, actor, options = {}) {
   const spellbook = resolveSpellbookInfo(actor, spell);
-  const action = getPrimarySpellAction(spell);
+  const action = getPrimarySpellAction(spell, options.actionId ?? null);
   const storedOverlay = options.useStoredOverlay === true
     ? (spell?.getFlag?.("pf1-next", "metamagicOverlay")
       ?? spell?.flags?.["pf1-next"]?.metamagicOverlay
@@ -320,10 +407,16 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     ...(Array.isArray(overlay?.appliedMetamagic) ? overlay.appliedMetamagic : []),
   ];
   const metamagicKeys = new Set(rawMetaKeys.map(normalizeMetamagicKey).filter(Boolean));
-  if (overlay?.activeRodName) {
+  if (overlay?.activeRodMetamagicKey) {
+    const explicitKey = normalizeMetamagicKey(overlay.activeRodMetamagicKey);
+    if (explicitKey) metamagicKeys.add(explicitKey);
+  }
+  else if (overlay?.activeRodName) {
     const rodNameLower = String(overlay.activeRodName).toLowerCase();
     for (const candidate of ["empower", "maximize", "persistent", "selective", "quicken", "extend", "reach", "piercing", "dazing", "rime", "intensified", "heighten"]) {
-      if (rodNameLower.includes(candidate)) metamagicKeys.add(candidate);
+      if (new RegExp(`\\b${candidate}(?:ed|ing)?\\b`, "i").test(rodNameLower)) {
+        metamagicKeys.add(candidate);
+      }
     }
   }
 
@@ -358,7 +451,15 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     let dc = 10 + effectiveDcSpellLevel + spellbook.castingStatMod;
     if (typeof action?.getDC === "function") {
       try {
-        const nativeDc = Number(action.getDC({ sl: effectiveDcSpellLevel, cl: spellbook.casterLevel, slOffset }));
+        const baseActionRollData = typeof action.getRollData === "function"
+          ? (action.getRollData() ?? {})
+          : (typeof spell?.getRollData === "function" ? (spell.getRollData() ?? {}) : {});
+        const nativeDc = Number(action.getDC({
+          ...baseActionRollData,
+          sl: effectiveDcSpellLevel,
+          cl: spellbook.casterLevel,
+          slOffset,
+        }));
         if (Number.isFinite(nativeDc) && nativeDc > 0) {
           dc = nativeDc;
         }
@@ -446,7 +547,29 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     : null;
 
   const casterIsNpc = String(actor?.type ?? "").toLowerCase() === "npc";
-  const isAtWill = Boolean(spell?.system?.atWill || baseSpellLevel === 0);
+  const isAtWill = spell?.system?.atWill === true || (baseSpellLevel === 0 && spell?.system?.atWill !== false);
+
+  const descriptorSet = new Set();
+  const rawDesc = spell?.system?.descriptors;
+  if (rawDesc) {
+    let entries = [];
+    if (rawDesc instanceof Set) entries = Array.from(rawDesc);
+    else if (Array.isArray(rawDesc)) entries = rawDesc;
+    else if (rawDesc.total instanceof Set) entries = Array.from(rawDesc.total);
+    else if (Array.isArray(rawDesc.value)) entries = rawDesc.value;
+    for (const d of entries) {
+      const clean = String(d ?? "").trim().toLowerCase();
+      if (clean) descriptorSet.add(clean);
+    }
+  }
+  if (CANONICAL_FEAR_SPELLS.has(canonicalKey)) descriptorSet.add("fear");
+  if (CANONICAL_CHARM_SPELLS.has(canonicalKey)) descriptorSet.add("charm");
+  const casterAlignment = String(actor?.system?.details?.alignment ?? "").trim().toLowerCase();
+  const casterIsEvil = /\bevil\b|^[lnc]e$/i.test(casterAlignment);
+  const spellContext = {
+    descriptors: Array.from(descriptorSet),
+    casterIsEvil,
+  };
 
   let spellPointCost = 0;
   if (spellbook.usesSpellPoints && !isAtWill) {
@@ -511,9 +634,12 @@ export function extractSpellActionProfile(spell, actor, options = {}) {
     isSelective,
     isQuickened,
     isExtended,
-    selectiveMaxExclusions: isSelective ? Math.max(0, spellbook.castingStatMod) : 0,
+    selectiveMaxExclusions: isSelective && isInstantaneous && Boolean(templateSpec)
+      ? Math.max(0, spellbook.castingStatMod)
+      : 0,
     sr,
     saveSpec,
+    spellContext,
     damageSpecs,
     templateSpec,
     conditions,
@@ -654,15 +780,20 @@ export function selectSelectiveExcludedIds(targetInputs, casterIsNpc, maxExclusi
   if (cap <= 0) return [];
 
   const eligibleIds = new Set((targetInputs ?? []).map((t) => String(t?.id ?? "")).filter(Boolean));
-  const excluded = new Set();
-  for (const rawId of explicitExcludedIds ?? []) {
-    if (excluded.size >= cap) break;
-    const id = String(rawId ?? "");
-    if (id && eligibleIds.has(id)) {
-      excluded.add(id);
+  const explicitList = Array.isArray(explicitExcludedIds) ? explicitExcludedIds : [];
+  if (explicitList.length > 0) {
+    const excluded = new Set();
+    for (const rawId of explicitList) {
+      if (excluded.size >= cap) break;
+      const id = String(rawId ?? "");
+      if (id && eligibleIds.has(id)) {
+        excluded.add(id);
+      }
     }
+    return Array.from(excluded);
   }
 
+  const excluded = new Set();
   const allyDisposition = casterIsNpc ? "hostile" : "friendly";
   for (const t of targetInputs ?? []) {
     if (excluded.size >= cap) break;
@@ -746,11 +877,24 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
       if (profile.usesSpellPoints) {
         const spCost = Math.max(0, Math.floor(Number(profile.spellPointCost ?? 1)));
         if (spCost > 0) {
+          const readSpBalance = () => {
+            const raw = profile.spellbook?.profileItem?.system?.spellPoints?.value
+              ?? profile.spellbook?.legacyBook?.spellPoints?.value
+              ?? (typeof spell?.getUses === "function" ? spell.getUses() : undefined);
+            return typeof raw === "number" && Number.isFinite(raw) ? raw : null;
+          };
+          const prevSpBalance = readSpBalance();
           if (typeof spell?.addCharges === "function") {
             await spell.addCharges(-spCost, { slotLevel: profile.effectiveSlotLevel });
-            undoOps.push(async () => {
-              await spell.addCharges(spCost, { slotLevel: profile.effectiveSlotLevel });
-            });
+            const afterSpBalance = readSpBalance();
+            const actualRefund = prevSpBalance !== null && afterSpBalance !== null
+              ? Math.max(0, prevSpBalance - afterSpBalance)
+              : spCost;
+            if (actualRefund > 0) {
+              undoOps.push(async () => {
+                await spell.addCharges(actualRefund, { slotLevel: profile.effectiveSlotLevel });
+              });
+            }
           }
           else if (
             profile.spellbook?.profileItem
@@ -760,7 +904,9 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
             const prevSp = profile.spellbook.profileItem.system.spellPoints.value;
             const nextSp = Math.max(0, prevSp - spCost);
             await profile.spellbook.profileItem.update({ "system.spellPoints.value": nextSp });
-            undoOps.push(async () => profile.spellbook.profileItem.update({ "system.spellPoints.value": prevSp }));
+            if (prevSp !== nextSp) {
+              undoOps.push(async () => profile.spellbook.profileItem.update({ "system.spellPoints.value": prevSp }));
+            }
           }
           else if (
             profile.spellbook?.legacyBook?.spellPoints
@@ -771,7 +917,9 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
             const prevSp = profile.spellbook.legacyBook.spellPoints.value;
             const nextSp = Math.max(0, prevSp - spCost);
             await actor.update({ [path]: nextSp });
-            undoOps.push(async () => actor.update({ [path]: prevSp }));
+            if (prevSp !== nextSp) {
+              undoOps.push(async () => actor.update({ [path]: prevSp }));
+            }
           }
         }
       }
@@ -860,10 +1008,18 @@ export async function commitSpellResources(actor, spell, profile, { skipRodDebit
 
 /**
  * Build a Foundry v14 `RegionDocument` shape payload for any PF1e AoE template type.
+ * PF1e lines are 1 grid square (5 ft) wide (`gridWidthPx = grid.distance * distancePixels`).
  */
-export function buildRegionShapeForTemplate(templateType, radiusPx, originParam, angleDeg = 90) {
+export function buildRegionShapeForTemplate(
+  templateType,
+  radiusPx,
+  originParam,
+  angleDeg = 90,
+  gridWidthPx = 100,
+) {
   const origin = originParam ?? { x: 0, y: 0 };
   const norm = String(templateType ?? "burst").toLowerCase();
+  const safeLineWidth = Math.max(1, Math.round(Number(gridWidthPx) > 0 ? Number(gridWidthPx) : 100));
   switch (norm) {
     case "cone":
       return {
@@ -881,7 +1037,7 @@ export function buildRegionShapeForTemplate(templateType, radiusPx, originParam,
         x: origin.x,
         y: origin.y,
         length: radiusPx,
-        width: Math.max(1, Math.round(radiusPx / 4)),
+        width: safeLineWidth,
         rotation: 0,
       };
     case "rect":
@@ -906,9 +1062,39 @@ export function buildRegionShapeForTemplate(templateType, radiusPx, originParam,
   }
 }
 
+function buildFullRegionGeometry(shape, {
+  fallbackType = "circle",
+  distanceFt = 20,
+  pxPerFt = 20,
+  originPx = null,
+  originElevationFt = 0,
+  levelId = null,
+  sceneId = null,
+} = {}) {
+  if (!shape) return null;
+  return {
+    type: String(shape.type ?? fallbackType),
+    x: Number(shape.x ?? 0),
+    y: Number(shape.y ?? 0),
+    ...(typeof shape.radius === "number" ? { radius: shape.radius } : {}),
+    ...(typeof shape.length === "number" ? { length: shape.length } : {}),
+    ...(typeof shape.width === "number" ? { width: shape.width } : {}),
+    ...(typeof shape.height === "number" ? { height: shape.height } : {}),
+    ...(typeof shape.angle === "number" ? { angle: shape.angle } : {}),
+    ...(typeof shape.rotation === "number" ? { rotation: shape.rotation } : {}),
+    distanceFt,
+    pxPerFt,
+    ...(originPx ? { originPx: { x: Number(originPx.x), y: Number(originPx.y) } } : {}),
+    originElevationFt,
+    levelId,
+    sceneId,
+  };
+}
+
 /**
  * Place a Foundry v14 AoE Region template (or use a provided region), capture tokens inside its
- * 3D elevation + Line-of-Effect volume, and auto-clear instantaneous Regions cleanly.
+ * 3D elevation + Line-of-Effect volume, and defer instantaneous deletion / duration flag stamping
+ * until post-commit confirmation so failed casts leave existing Regions untouched.
  */
 export async function placeAndCaptureSpellTemplate(actor, profile, options = {}) {
   const canvasObj = options.canvas ?? globalThis.canvas;
@@ -917,7 +1103,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
 
   const casterTokens = typeof actor?.getActiveTokens === "function" ? actor.getActiveTokens() : [];
   const casterToken = options.casterToken ?? casterTokens[0] ?? null;
-  const originElevationFt = Number(casterToken?.document?.elevation ?? 0);
+  const casterElevationFt = Number(casterToken?.document?.elevation ?? 0);
   const casterOriginPx = casterToken?.center
     && typeof casterToken.center.x === "number" && typeof casterToken.center.y === "number"
     ? { x: casterToken.center.x, y: casterToken.center.y }
@@ -925,70 +1111,86 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
         ? { x: casterToken.x, y: casterToken.y }
         : null);
 
+  const tplType = String(profile.templateSpec?.type ?? "burst").toLowerCase();
+  const isSelfOriginTemplate = tplType === "cone" || tplType === "line" || tplType === "ray" || tplType === "emanation";
+  const distancePixels = Number(canvasObj?.dimensions?.distancePixels ?? 20) || 20;
+  const gridDistance = Number(canvasObj?.grid?.distance ?? canvasObj?.dimensions?.distance ?? 5) || 5;
+  const gridWidthPx = Math.max(1, Math.round(gridDistance * distancePixels));
+
   if (options.placedRegion) {
     const region = options.placedRegion;
+    const regionElev = typeof region.elevation?.bottom === "number" && Number.isFinite(region.elevation.bottom)
+      ? region.elevation.bottom
+      : 0;
+    const originElevationFt = isSelfOriginTemplate ? casterElevationFt : regionElev;
     const rawTokens = typeof region.getTokensWithin === "function"
       ? Array.from(region.getTokensWithin({
           checkElevation: true,
           checkLoE: true,
-          originPx: casterOriginPx,
+          originPx: isSelfOriginTemplate ? casterOriginPx : null,
           originElevationFt,
           radiusFt: profile.templateSpec?.distanceFt,
           excludeHiddenForPlayers: !isGM,
         }))
       : [];
     const shape0 = region.shapes?.[0] ?? null;
-    const regionGeometry = shape0
-      ? {
-          type: shape0.type ?? profile.templateSpec?.type ?? "circle",
-          x: Number(shape0.x ?? 0),
-          y: Number(shape0.y ?? 0),
-          radius: Number(shape0.radius ?? 0),
-          distanceFt: profile.templateSpec?.distanceFt ?? 20,
-          originElevationFt,
-          levelId: casterToken?.document?.level ?? canvasObj?.level?.id ?? null,
+    const regionGeometry = buildFullRegionGeometry(shape0, {
+      fallbackType: profile.templateSpec?.type ?? "circle",
+      distanceFt: profile.templateSpec?.distanceFt ?? 20,
+      pxPerFt: distancePixels,
+      originPx: isSelfOriginTemplate ? casterOriginPx : null,
+      originElevationFt,
+      levelId: casterToken?.document?.level ?? canvasObj?.level?.id ?? null,
+      sceneId: canvasObj?.scene?.id ?? null,
+    });
+    const finalizePlacedRegion = async () => {
+      if (profile.isInstantaneous && region.id && typeof region.delete === "function") {
+        try {
+          await region.delete();
         }
-      : null;
-    if (profile.isInstantaneous && region.id && typeof region.delete === "function") {
-      try {
-        await region.delete();
+        catch {
+          // Non-fatal cleanup
+        }
       }
-      catch {
-        // Non-fatal cleanup
+      else if (!profile.isInstantaneous && typeof region.update === "function") {
+        const currentWorldTime = Number(gameObj?.time?.worldTime ?? 0);
+        const activeCombat = gameObj?.combat?.started ? gameObj.combat : null;
+        const expiresAtWorldTime = profile.durationSeconds === null
+          ? null
+          : currentWorldTime + profile.durationSeconds;
+        const expiresOnRound = activeCombat && profile.durationSeconds !== null
+          ? activeCombat.round + Math.max(1, Math.ceil(profile.durationSeconds / 6))
+          : null;
+        try {
+          await region.update({
+            "flags.pf1-next": {
+              spellRegion: true,
+              spellId: profile.spellId,
+              spellName: profile.spellName,
+              casterActorUuid: actor?.uuid ?? null,
+              isInstantaneous: false,
+              created: currentWorldTime,
+              duration: profile.durationSeconds,
+              expiresAtWorldTime,
+              combat: activeCombat?.id ?? null,
+              round: activeCombat?.round ?? null,
+              expiresOnRound,
+              expiryTiming: "caster-turn-start",
+            },
+          });
+        }
+        catch {
+          // Non-fatal
+        }
       }
-    }
-    else if (!profile.isInstantaneous && typeof region.update === "function") {
-      const currentWorldTime = Number(gameObj?.time?.worldTime ?? 0);
-      const activeCombat = gameObj?.combat?.started ? gameObj.combat : null;
-      const expiresAtWorldTime = profile.durationSeconds === null
-        ? null
-        : currentWorldTime + profile.durationSeconds;
-      const expiresOnRound = activeCombat && profile.durationSeconds !== null
-        ? activeCombat.round + Math.max(1, Math.ceil(profile.durationSeconds / 6))
-        : null;
-      try {
-        await region.update({
-          "flags.pf1-next": {
-            spellRegion: true,
-            spellId: profile.spellId,
-            spellName: profile.spellName,
-            casterActorUuid: actor?.uuid ?? null,
-            isInstantaneous: false,
-            created: currentWorldTime,
-            duration: profile.durationSeconds,
-            expiresAtWorldTime,
-            combat: activeCombat?.id ?? null,
-            round: activeCombat?.round ?? null,
-            expiresOnRound,
-            expiryTiming: "caster-turn-start",
-          },
-        });
-      }
-      catch {
-        // Non-fatal
-      }
-    }
-    return { cancelled: false, tokens: rawTokens, regionGeometry, regionId: profile.isInstantaneous ? null : (region.id ?? null) };
+    };
+    return {
+      cancelled: false,
+      tokens: rawTokens,
+      regionGeometry,
+      regionId: profile.isInstantaneous ? null : (region.id ?? null),
+      finalizePlacedRegion,
+    };
   }
 
   if (
@@ -998,16 +1200,19 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
     && canvasObj?.regions
     && typeof canvasObj.regions.placeRegion === "function"
   ) {
-    const distancePixels = Number(canvasObj.dimensions?.distancePixels ?? 20);
     const radiusPx = profile.templateSpec.distanceFt * distancePixels;
     const shapeData = buildRegionShapeForTemplate(
       profile.templateSpec.type,
       radiusPx,
       { x: 0, y: 0 },
       canvasObj.grid?.isHexagonal ? 60 : 90,
+      gridWidthPx,
     );
     const currentWorldTime = Number(gameObj?.time?.worldTime ?? 0);
     const activeCombat = gameObj?.combat?.started ? gameObj.combat : null;
+    const attachToCasterToken = profile.templateSpec.type === "emanation"
+      && !profile.isInstantaneous
+      && Boolean(casterToken?.document?.id);
     const regionData = {
       name: `${profile.spellName} (${actor?.name ?? "Caster"})`,
       color: profile.templateSpec.color ?? gameObj?.user?.color ?? "#3a7ca5",
@@ -1017,6 +1222,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       visibility: globalThis.CONST?.REGION_VISIBILITY?.ALWAYS ?? 2,
       restriction: { enabled: true, type: "move", priority: 0 },
       ...(canvasObj.level?.id ? { levels: [canvasObj.level.id] } : {}),
+      ...(attachToCasterToken ? { attachment: { token: casterToken.document.id } } : {}),
       flags: {
         "pf1-next": {
           spellRegion: true,
@@ -1045,11 +1251,15 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       return { cancelled: true, tokens: [], regionGeometry: null, regionId: null };
     }
 
+    const placedElev = typeof placed.elevation?.bottom === "number" && Number.isFinite(placed.elevation.bottom)
+      ? placed.elevation.bottom
+      : 0;
+    const originElevationFt = isSelfOriginTemplate ? casterElevationFt : placedElev;
     const captured = typeof placed.getTokensWithin === "function"
       ? Array.from(placed.getTokensWithin({
           checkElevation: true,
           checkLoE: true,
-          originPx: casterOriginPx,
+          originPx: isSelfOriginTemplate ? casterOriginPx : null,
           originElevationFt,
           radiusFt: profile.templateSpec.distanceFt,
           excludeHiddenForPlayers: !isGM,
@@ -1057,17 +1267,15 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
       : [];
 
     const s0 = placed.shapes[0];
-    const regionGeometry = s0
-      ? {
-          type: s0.type ?? profile.templateSpec.type,
-          x: Number(s0.x ?? 0),
-          y: Number(s0.y ?? 0),
-          radius: Number(s0.radius ?? radiusPx),
-          distanceFt: profile.templateSpec.distanceFt,
-          originElevationFt,
-          levelId: canvasObj.level?.id ?? null,
-        }
-      : null;
+    const regionGeometry = buildFullRegionGeometry(s0, {
+      fallbackType: profile.templateSpec.type,
+      distanceFt: profile.templateSpec.distanceFt,
+      pxPerFt: distancePixels,
+      originPx: isSelfOriginTemplate ? casterOriginPx : null,
+      originElevationFt,
+      levelId: canvasObj.level?.id ?? null,
+      sceneId: canvasObj.scene?.id ?? null,
+    });
 
     let regionId = null;
     let createdRegionDoc = null;
@@ -1117,6 +1325,7 @@ export async function placeAndCaptureSpellTemplate(actor, profile, options = {})
 export async function executeSpellCast({
   actor,
   spell,
+  actionId = null,
   pf1NextMetamagic = null,
   isGM,
   gmPrivacyMode,
@@ -1151,7 +1360,7 @@ export async function executeSpellCast({
     ? (gameObj?.settings?.get?.("pf1", "showNpcDcAndAc") !== "always")
     : Boolean(gmPrivacyMode);
 
-  const profile = extractSpellActionProfile(spell, actor, { pf1NextMetamagic });
+  const profile = extractSpellActionProfile(spell, actor, { pf1NextMetamagic, actionId });
 
   // 1. Validate resources upfront BEFORE opening template placement
   const validation = validateSpellCastResources(actor, spell, profile);
@@ -1161,10 +1370,19 @@ export async function executeSpellCast({
   }
 
   // 2. Capture targets via v14 Region placement or explicit user targets
+  const canvasObj = runtime?.canvas ?? globalThis.canvas;
+  const casterTokens = typeof actor?.getActiveTokens === "function" ? actor.getActiveTokens() : [];
+  const casterToken = casterTokens[0]
+    ?? actor?.token?.object
+    ?? (Array.isArray(canvasObj?.tokens?.placeables)
+      ? canvasObj.tokens.placeables.find((t) => t?.actor === actor || (actor?.id && t?.actor?.id === actor.id))
+      : null)
+    ?? null;
   const capture = await placeAndCaptureSpellTemplate(actor, profile, {
-    canvas: runtime?.canvas ?? globalThis.canvas,
+    canvas: canvasObj,
     game: gameObj,
     isGM: resolvedIsGM,
+    casterToken,
     targets,
     placedRegion,
     skipTemplate,
@@ -1174,9 +1392,12 @@ export async function executeSpellCast({
     return { cancelled: true };
   }
 
-  // 3. Build normalized target inputs (honoring hidden/SECRET & displayName privacy)
+  // 3. Build normalized target inputs (honoring hidden/SECRET, displayName privacy, and contextual aura save modifiers)
   const targetInputs = capture.tokens
-    .map((tok) => buildSpellTargetInputFromToken(tok, { isGM: resolvedIsGM }))
+    .map((tok) => buildSpellTargetInputFromToken(tok, {
+      isGM: resolvedIsGM,
+      spellContext: profile.spellContext,
+    }))
     .filter(Boolean);
 
   const selectiveExcluded = selectSelectiveExcludedIds(
@@ -1193,6 +1414,30 @@ export async function executeSpellCast({
     rng,
   });
 
+  const secretDisp = globalThis.CONST?.TOKEN_DISPOSITIONS?.SECRET ?? -2;
+  const casterTokenHidden = Boolean(
+    profile.casterIsNpc
+    && (casterToken?.document?.hidden === true || casterToken?.document?.disposition === secretDisp),
+  );
+  let rawPublicCaster = String(actor?.name ?? "Caster");
+  if (casterTokenHidden) {
+    rawPublicCaster = "Caster";
+  }
+  else if (casterToken) {
+    rawPublicCaster = getPublicTokenNameForPlayers(casterToken, profile.casterIsNpc);
+  }
+  else if (
+    profile.casterIsNpc
+    && [0, 10, 20, 40].includes(actor?.prototypeToken?.displayName)
+  ) {
+    rawPublicCaster = "Caster";
+  }
+  const casterPublicName = rawPublicCaster === "Target" ? "Caster" : rawPublicCaster;
+  const casterIdentityRedacted = Boolean(
+    profile.casterIsNpc
+    && (casterTokenHidden || casterPublicName !== String(actor?.name ?? "Caster")),
+  );
+
   // 5. Resolve spell cast via pure TS engine
   const resolution = resolveSpellCast({
     id: profile.spellId,
@@ -1203,10 +1448,12 @@ export async function executeSpellCast({
     caster: {
       id: String(actor?.id ?? "caster"),
       name: String(actor?.name ?? "Caster"),
+      publicName: casterPublicName,
       casterLevel: profile.casterLevel,
       spellPenetrationBonus: profile.spellPenetrationBonus,
       isNpc: profile.casterIsNpc,
     },
+    spellContext: profile.spellContext,
     sr: profile.sr,
     ...(profile.saveSpec ? { save: profile.saveSpec } : {}),
     ...(rolledDamage.parts.length > 0 ? { damageParts: rolledDamage.parts } : {}),
@@ -1261,10 +1508,24 @@ export async function executeSpellCast({
     return { blocked: true, reason: "render-failed", error: err };
   }
 
-  // 7. Commit spell slot/preparation and metamagic rod charge AFTER template confirmation and render
+  // 7. Serialize re-validation + atomic commit per actor so concurrent casts never double-spend!
+  const actorCommitKey = String(actor?.uuid ?? actor?.id ?? "");
   let resourceTx;
   try {
-    resourceTx = await commitSpellResources(actor, spell, profile, { skipRodDebit });
+    const commitOutcome = await serializeActorResourceCommit(actorCommitKey, async () => {
+      const recheck = validateSpellCastResources(actor, spell, profile);
+      if (!recheck.ok) {
+        return { blocked: true, reason: recheck.reason };
+      }
+      const tx = await commitSpellResources(actor, spell, profile, { skipRodDebit });
+      return { blocked: false, tx };
+    });
+    if (commitOutcome.blocked) {
+      await cleanupCreatedRegion();
+      uiObj?.notifications?.warn?.(commitOutcome.reason);
+      return { blocked: true, reason: commitOutcome.reason };
+    }
+    resourceTx = commitOutcome.tx;
   }
   catch (err) {
     await cleanupCreatedRegion();
@@ -1272,20 +1533,23 @@ export async function executeSpellCast({
     return { blocked: true, reason: "resource-commit-failed", error: err };
   }
 
-  // Build strictly player-safe public replay metadata (ZERO NPC defenses, ZERO NPC CL/SP, ZERO hidden/SECRET targets!)
+  // Build strictly player-safe public replay metadata (ZERO NPC defenses, ZERO NPC CL/SP/formula/identity, ZERO hidden/SECRET targets!)
   const visibleTargetRefs = targetInputs
     .filter((t) => !t.hidden && t.disposition !== "secret")
     .map((t) => ({ id: t.id, uuid: t.targetUuid ?? null }));
   const visibleTargetIdSet = new Set(visibleTargetRefs.map((ref) => ref.id));
   const publicExcludedTargetIds = selectiveExcluded.filter((id) => visibleTargetIdSet.has(String(id)));
   const omitNpcCasterStats = resolvedPrivacy && profile.casterIsNpc;
+  const publicDamageFormulaLabel = omitNpcCasterStats && rolledDamage.parts.length > 0
+    ? rolledDamage.parts.map((p) => `${Math.max(0, Math.floor(p.amount))} ${p.damageType}`).join(" + ")
+    : rolledDamage.formulaLabel;
 
   const publicFlags = {
     type: "spell-cast",
     gmPrivacyMode: resolvedPrivacy,
     spellId: profile.spellId,
     spellName: profile.spellName,
-    casterActorUuid: actor?.uuid ?? null,
+    ...(omitNpcCasterStats ? {} : { casterActorUuid: actor?.uuid ?? null }),
     rawDamageParts: rolledDamage.parts,
     saveSpec: profile.saveSpec && !omitNpcCasterStats
       ? profile.saveSpec
@@ -1300,8 +1564,8 @@ export async function executeSpellCast({
       img: profile.img,
       caster: omitNpcCasterStats
         ? {
-            id: String(actor?.id ?? "caster"),
-            name: String(actor?.name ?? "Caster"),
+            id: "npc-caster",
+            name: casterPublicName,
           }
         : {
             id: String(actor?.id ?? "caster"),
@@ -1310,6 +1574,9 @@ export async function executeSpellCast({
             spellPenetrationBonus: profile.spellPenetrationBonus,
             isNpc: profile.casterIsNpc,
           },
+      spellContext: omitNpcCasterStats
+        ? { descriptors: profile.spellContext.descriptors }
+        : profile.spellContext,
       sr: profile.sr,
       ...(profile.saveSpec && !omitNpcCasterStats ? { save: profile.saveSpec } : {}),
       rawDamageParts: rolledDamage.parts,
@@ -1320,7 +1587,7 @@ export async function executeSpellCast({
       excludedTargetIds: publicExcludedTargetIds,
       saveResolutionMode,
       metamagicSummary: profile.metamagicSummary,
-      damageFormulaLabel: rolledDamage.formulaLabel,
+      damageFormulaLabel: publicDamageFormulaLabel,
       visibleTargetRefs,
       regionGeometry: capture.regionGeometry,
     },
@@ -1331,9 +1598,12 @@ export async function executeSpellCast({
   let chatMessage = null;
   if (ChatMsg && typeof ChatMsg.create === "function") {
     try {
-      const speaker = typeof ChatMsg.getSpeaker === "function"
+      const baseSpeaker = typeof ChatMsg.getSpeaker === "function"
         ? ChatMsg.getSpeaker({ actor })
         : { alias: actor?.name ?? "Caster" };
+      const speaker = omitNpcCasterStats && casterIdentityRedacted
+        ? { alias: casterPublicName }
+        : (omitNpcCasterStats ? { ...baseSpeaker, alias: casterPublicName } : baseSpeaker);
       const messageData = {
         speaker,
         content: htmlContent,
@@ -1354,6 +1624,11 @@ export async function executeSpellCast({
     }
   }
 
+  // Finalize caller-provided placedRegion ONLY after commit + chat succeeded
+  if (typeof capture.finalizePlacedRegion === "function") {
+    await capture.finalizePlacedRegion();
+  }
+
   // 9. Freeze authoritative GM resolution in private user-scoped storage immediately on GM casts
   if (resolvedIsGM && chatMessage?.id) {
     const adapter = runtime ?? {
@@ -1361,7 +1636,7 @@ export async function executeSpellCast({
       game: gameObj,
       ChatMessage: ChatMsg,
     };
-    cacheGmSpellSnapshot(chatMessage.id, resolution, adapter);
+    await cacheGmSpellSnapshot(chatMessage.id, resolution, adapter);
   }
 
   return {
