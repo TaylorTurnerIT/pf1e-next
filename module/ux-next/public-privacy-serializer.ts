@@ -60,6 +60,7 @@ import { CHARACTER_BUILDER_TEMPLATE } from "./apps/character-builder";
 export const ATTACK_NEXT_CARD_TEMPLATE = "systems/pf1-next/templates/chat/attack-next-card.hbs" as const;
 export const DAMAGE_NEXT_CARD_TEMPLATE = "systems/pf1-next/templates/chat/damage-next-card.hbs" as const;
 export const SPELL_NEXT_CARD_TEMPLATE = "systems/pf1-next/templates/chat/spell-next-card.hbs" as const;
+export const TURN_START_STRIP_TEMPLATE = "systems/pf1-next/templates/ux-next/turn-start-strip.hbs" as const;
 
 export const PF1_NEXT_TEMPLATE_PATHS = Object.freeze([
   CHARACTER_SHEET_TEMPLATE,
@@ -75,6 +76,7 @@ export const PF1_NEXT_TEMPLATE_PATHS = Object.freeze([
   ATTACK_NEXT_CARD_TEMPLATE,
   DAMAGE_NEXT_CARD_TEMPLATE,
   SPELL_NEXT_CARD_TEMPLATE,
+  TURN_START_STRIP_TEMPLATE,
   "systems/pf1-next/templates/actors/alt/apps/alt-attack-dialog.hbs",
 ] as const);
 

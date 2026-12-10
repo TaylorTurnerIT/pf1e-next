@@ -1,0 +1,25 @@
+<aside class="pf1-next-turn-strip" data-actor-id="{{actorId}}" aria-label="Turn start prompts">
+  <span class="pf1-next-turn-strip__actor">{{actorName}}</span>
+  <div class="pf1-next-turn-strip__actions">
+    {{#each prompts}}
+    {{#if actionable}}
+    <button type="button"
+      class="pf1-next-turn-strip__btn is-{{tone}}"
+      data-action="turnStripPrompt"
+      data-prompt-kind="{{kind}}"
+      {{#if amount}}data-amount="{{amount}}"{{/if}}
+      {{#if formula}}data-formula="{{formula}}"{{/if}}
+      {{#if effectId}}data-effect-id="{{effectId}}"{{/if}}>
+      <span>{{label}}</span>
+      {{#if detail}}<small class="pf1-next-turn-strip__detail">{{detail}}</small>{{/if}}
+    </button>
+    {{else}}
+    <span class="pf1-next-turn-strip__note is-{{tone}}">
+      <span>{{label}}</span>
+      {{#if detail}}<small class="pf1-next-turn-strip__detail">{{detail}}</small>{{/if}}
+    </span>
+    {{/if}}
+    {{/each}}
+  </div>
+  <button type="button" class="pf1-next-turn-strip__dismiss" data-action="dismissTurnStrip" aria-label="Dismiss">&times;</button>
+</aside>

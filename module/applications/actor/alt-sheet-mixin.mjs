@@ -28,6 +28,7 @@ import {
 import { AltAttackDialogPF } from "./alt-attack-dialog.mjs";
 import { AltBuilderAppPF, AltHpAdjustPopoverPF, AltInspectorAppPF, AltMetamagicAppPF } from "./alt-next-apps.mjs";
 import { AltNoteEditorPF } from "./alt-note-editor.mjs";
+import { evaluateRageDropHazard } from "../../ux-next/apps/turn-start-strip.ts";
 import { AltSettingsEditorPF } from "./alt-settings.mjs";
 import { executeSpellCast } from "./alt-spell-bridge.mjs";
 import { computeBuffDurationBadge } from "../../combat-next/foundry-clock-bridge.mjs";
@@ -1242,6 +1243,38 @@ export const AltSheetMixin = (BaseClass) =>
       this.#syncStancesFromActor();
       const { nextStances, enabling, disabledConflicts } = toggleStanceWithExclusivity(this.#activeStances, toggleId);
       const label = target.textContent?.trim() || toggleId;
+
+      // Core Barbarian Rage-Drop Guard (Phase A3): warn before ending Rage when HP would drop to <= 0
+      if (!enabling && toggleId === "self:mode:rage") {
+        const classes = Array.from(this.actor?.itemTypes?.class ?? []);
+        let barbLvl = 0;
+        let isUnchained = false;
+        for (const cls of classes) {
+          const nm = String(cls?.name ?? "").toLowerCase();
+          if (nm.includes("barbarian")) {
+            barbLvl += Number(cls?.system?.level ?? 0) || 0;
+            if (nm.includes("unchained")) isUnchained = true;
+          }
+        }
+        const curHp = Number(this.actor?.system?.attributes?.hp?.value ?? 1);
+        const hazard = evaluateRageDropHazard({
+          currentHp: curHp,
+          barbarianLevel: barbLvl,
+          isUnchainedBarbarian: isUnchained,
+        });
+        if (hazard.hazardous && hazard.warningText) {
+          const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+          if (typeof DialogV2?.confirm === "function") {
+            const confirmed = await DialogV2.confirm({
+              window: { title: "Core Rage Drop Warning" },
+              content: `<p>${hazard.warningText}</p>`,
+              yes: { label: "End Rage" },
+              no: { label: "Keep Raging" },
+            });
+            if (!confirmed) return;
+          }
+        }
+      }
       try {
         if (typeof this.actor.setFlag === "function") {
           await this.actor.setFlag(ALT_SHEET_FLAG_SCOPE, ACTIVE_STANCES_FLAG_KEY, Array.from(nextStances));

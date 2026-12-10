@@ -951,6 +951,20 @@ export function registerSystemSettings() {
   });
 
   /**
+   * Opt-in gentle viewport pan & token selection when an owned combatant's turn starts
+   */
+  game.settings.register("pf1", "autoPanOnTurn", {
+    name: "PF1.SETTINGS.Next.AutoPanOnTurn.Label",
+    hint: "PF1.SETTINGS.Next.AutoPanOnTurn.Hint",
+    scope: "client",
+    type: new fields.BooleanField({ initial: true }),
+    config: true,
+    onChange: (value) => {
+      pf1.settings.autoPanOnTurn = value;
+    },
+  });
+
+  /**
    * Private GM-only attack & spell hydration snapshots stored strictly in client
    * `window.localStorage` (`scope: "client"`, Master Spec v2.5 L7.1) so Foundry VTT
    * NEVER writes secret target stats, hidden tokens, or private receipts to the world

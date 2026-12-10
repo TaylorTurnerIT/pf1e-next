@@ -980,7 +980,24 @@ export function buildTargetCombatProfileFromToken(
     id?: string;
     uuid?: string;
     name?: string;
-    document?: { uuid?: string; id?: string; name?: string; actor?: unknown };
+    combatant?: {
+      defeated?: boolean;
+      combat?: { started?: boolean; round?: number };
+      flags?: Record<string, Record<string, unknown> | undefined>;
+      getFlag?: (scope: string, key: string) => unknown;
+    } | null;
+    document?: {
+      uuid?: string;
+      id?: string;
+      name?: string;
+      actor?: unknown;
+      combatant?: {
+        defeated?: boolean;
+        combat?: { started?: boolean; round?: number };
+        flags?: Record<string, Record<string, unknown> | undefined>;
+        getFlag?: (scope: string, key: string) => unknown;
+      } | null;
+    };
     actor?: {
       id?: string;
       name?: string;
@@ -1022,20 +1039,37 @@ export function buildTargetCombatProfileFromToken(
     return true;
   };
   const hasUncannyDodge = actorHasUncannyDodge(actor);
+  const combatant = tok.combatant ?? tok.document?.combatant ?? null;
+  const comb = combatant?.combat;
+  const cFlags = combatant?.flags?.["pf1-next"];
+  const cHasActed = typeof combatant?.getFlag === "function"
+    ? Boolean(combatant.getFlag("pf1-next", "hasActed"))
+    : Boolean(cFlags?.hasActed);
+  const cSurpriseCleared = typeof combatant?.getFlag === "function"
+    ? Boolean(combatant.getFlag("pf1-next", "surpriseOverrideCleared"))
+    : Boolean(cFlags?.surpriseOverrideCleared);
+  const round1FlatFooted = Boolean(
+    comb?.started
+    && comb.round === 1
+    && !combatant?.defeated
+    && !cHasActed
+    && !cSurpriseCleared
+    && !hasUncannyDodge,
+  );
   const rawActorMeta = actor as {
     _denyDexCauses?: ReadonlySet<DenyDexCause>;
     _nonStatusLoseDexToAC?: boolean;
     changeFlags?: { has?: (k: string) => boolean };
     getDenyDexCauses?: () => ReadonlySet<DenyDexCause>;
   } | null;
-  const denyDexCauses: ReadonlySet<DenyDexCause> =
+  const baseDenyDexCauses: ReadonlySet<DenyDexCause> =
     typeof rawActorMeta?.getDenyDexCauses === "function"
       ? rawActorMeta.getDenyDexCauses()
       : rawActorMeta?._denyDexCauses instanceof Set
         ? new Set(rawActorMeta._denyDexCauses)
         : (() => {
             const statusList = [...statuses];
-            if (conds.flatFooted && !statuses.has("flatFooted")) statusList.push("flatFooted");
+            if ((conds.flatFooted || round1FlatFooted) && !statuses.has("flatFooted")) statusList.push("flatFooted");
             const fromStatuses = collectDenyDexCauses({ statusIds: statusList });
             const hasNonStatus =
               rawActorMeta?._nonStatusLoseDexToAC === true ||
@@ -1045,6 +1079,9 @@ export function buildTargetCombatProfileFromToken(
               hasNonStatusLoseDexFlag: hasNonStatus,
             });
           })();
+  const denyDexCauses: ReadonlySet<DenyDexCause> = round1FlatFooted && !baseDenyDexCauses.has("flatFooted")
+    ? new Set<DenyDexCause>([...baseDenyDexCauses, "flatFooted"])
+    : baseDenyDexCauses;
 
   let mirrorImages = 0;
   let fortificationPercent = 0;
@@ -1087,7 +1124,7 @@ export function buildTargetCombatProfileFromToken(
     flatFootedAc: Number(ac.flatFooted?.total ?? 10) + coverBonus,
     cmd: Number(cmd.total ?? 10),
     flatFootedCmd: Number(cmd.flatFootedTotal ?? 10),
-    isFlatFooted: Boolean(conds.flatFooted ?? statuses.has("flatFooted")),
+    isFlatFooted: Boolean(conds.flatFooted || statuses.has("flatFooted") || round1FlatFooted),
     hasUncannyDodge,
     denyDexCauses,
     concealmentPercent,

@@ -3,6 +3,16 @@ import {
   processActorCombatTurnEnd,
   processActorCombatTurnStart,
 } from "../combat-next/foundry-clock-bridge.mjs";
+import {
+  buildAfkHoldParkFlag,
+  buildDelayParkFlag,
+  buildReadyParkFlag,
+  computeActFromDelayPlan,
+  computeRunHeldTurnPlan,
+  computeTurnStartStanceCleanup,
+  getUnresolvedHeldCombatants,
+  resolveNextTurnWithReturnPointer,
+} from "../ux-next/apps/combat-tracker-state.ts";
 
 /**
  * Duplicate Initiative context menu action handler
@@ -519,6 +529,20 @@ export class CombatPF extends foundry.documents.Combat {
     const activeActorUuid = actor.uuid ?? null;
 
     if (game.user?.isActiveGM) {
+      // Mark Round-1 hasActed, reset AoO usage, and clear prior Delay/Hold park flag (Phase B3)
+      try {
+        if (typeof combatant.update === "function") {
+          await combatant.update({
+            "flags.pf1-next.hasActed": true,
+            "flags.pf1-next.aoosUsed": 0,
+            "flags.pf1-next.-=turnPark": null,
+          });
+        }
+      }
+      catch (error) {
+        console.error(error, combatant);
+      }
+
       try {
         await processActorCombatTurnStart(actor, {
           combat: this,
@@ -537,9 +561,27 @@ export class CombatPF extends foundry.documents.Combat {
       }
     }
 
-    // Attempt to perform expiration on owning active user
+    // Attempt to perform expiration & 1-round stance cleanup on owning active user
     const owner = actor.activeOwner;
     if (!owner?.isSelf) return;
+
+    try {
+      // Phase A3: Clear 1-round stances (Charge, Lunge, Fighting Defensively, Total Defense)
+      const activeStances = actor.getFlag?.("pf1-next", "activeStances");
+      if (Array.isArray(activeStances) && activeStances.length > 0) {
+        const cleanup = computeTurnStartStanceCleanup(activeStances);
+        if (cleanup.clearedModes.length > 0 && typeof actor.setFlag === "function") {
+          await actor.setFlag("pf1-next", "activeStances", [...cleanup.remainingModes]);
+        }
+      }
+      const tokenDoc = combatant.token;
+      if (tokenDoc?.getFlag?.("pf1-next", "armedCharge") && typeof tokenDoc.unsetFlag === "function") {
+        await tokenDoc.unsetFlag("pf1-next", "armedCharge");
+      }
+    }
+    catch (error) {
+      console.error(error, actor);
+    }
 
     try {
       await actor.expireActiveEffects({
@@ -679,5 +721,169 @@ export class CombatPF extends foundry.documents.Combat {
    */
   get initiative() {
     return this.combatant?.initiative;
+  }
+
+  /**
+   * Build a pure-TS snapshot of combatant states for Delay / AFK Hold / Round-1 FF helpers.
+   *
+   * @internal
+   */
+  _toTrackerSnapshot() {
+    const turns = Array.isArray(this.turns) ? this.turns : [];
+    return {
+      started: Boolean(this.started),
+      round: Number(this.round ?? 0),
+      turn: Number(this.turn ?? 0),
+      resumeAfterHeld: this.getFlag?.("pf1-next", "resumeAfterHeld") ?? null,
+      combatants: turns.map((c) => ({
+        id: String(c.id),
+        name: String(c.name ?? c.actor?.name ?? "Combatant"),
+        initiative: c.initiative ?? null,
+        defeated: Boolean(c.isDefeated ?? c.defeated),
+        hidden: Boolean(c.hidden),
+        isOwner: Boolean(c.isOwner),
+        hasPlayerOwner: Boolean(c.actor?.hasPlayerOwner),
+        hasActed: Boolean(c.getFlag?.("pf1-next", "hasActed")),
+        surpriseOverrideCleared: Boolean(c.getFlag?.("pf1-next", "surpriseOverrideCleared")),
+        aoosUsed: Number(c.getFlag?.("pf1-next", "aoosUsed") ?? 0),
+        turnPark: c.getFlag?.("pf1-next", "turnPark") ?? null,
+      })),
+    };
+  }
+
+  /** @override */
+  async startCombat() {
+    if (game.user?.isActiveGM) {
+      const updates = Array.from(this.combatants ?? [], (c) => ({
+        _id: c.id,
+        "flags.pf1-next.hasActed": false,
+        "flags.pf1-next.aoosUsed": 0,
+        "flags.pf1-next.surpriseOverrideCleared": false,
+        "flags.pf1-next.-=turnPark": null,
+      }));
+      if (updates.length > 0 && typeof this.updateEmbeddedDocuments === "function") {
+        await this.updateEmbeddedDocuments("Combatant", updates);
+      }
+      if (typeof this.unsetFlag === "function") {
+        await this.unsetFlag("pf1-next", "resumeAfterHeld").catch(() => {});
+      }
+    }
+    return super.startCombat();
+  }
+
+  /** @override */
+  async nextTurn() {
+    const snapshot = this._toTrackerSnapshot();
+    const resolution = resolveNextTurnWithReturnPointer(snapshot);
+    if (resolution.action === "resume-held-pointer" && resolution.nextCombatantId) {
+      const targetIdx = (this.turns ?? []).findIndex((c) => c.id === resolution.nextCombatantId);
+      if (resolution.clearResumePointer && typeof this.unsetFlag === "function") {
+        await this.unsetFlag("pf1-next", "resumeAfterHeld").catch(() => {});
+      }
+      if (targetIdx !== -1) {
+        return this.update({ turn: targetIdx });
+      }
+    }
+    else if (resolution.clearResumePointer && typeof this.unsetFlag === "function") {
+      await this.unsetFlag("pf1-next", "resumeAfterHeld").catch(() => {});
+    }
+    return super.nextTurn();
+  }
+
+  /** @override */
+  async nextRound() {
+    if (game.user?.isGM) {
+      const unresolved = getUnresolvedHeldCombatants(this._toTrackerSnapshot());
+      if (unresolved.length > 0) {
+        const names = unresolved.map((c) => c.name).join(", ");
+        const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+        if (typeof DialogV2?.confirm === "function") {
+          const proceed = await DialogV2.confirm({
+            window: { title: "Unresolved Held Turns" },
+            content: `<p>${names} still ${unresolved.length === 1 ? "has" : "have"} a held turn from Round ${this.round}. Advance to Round ${this.round + 1} anyway?</p>`,
+            yes: { label: "Skip Held & Advance" },
+            no: { label: "Stay in Round" },
+          });
+          if (!proceed) return this;
+        }
+      }
+    }
+    return super.nextRound();
+  }
+
+  /** PF1e RAW Delay (CRB p. 195): voluntarily delay turn (GM or owning player). */
+  async delayCombatant(combatantId) {
+    const c = this.combatants.get(combatantId);
+    if (!c || (!c.isOwner && !game.user?.isGM)) return null;
+    const entry = this._toTrackerSnapshot().combatants.find((x) => x.id === c.id);
+    if (!entry) return null;
+    await c.setFlag("pf1-next", "turnPark", buildDelayParkFlag(entry, this.round));
+    if (this.combatant?.id === c.id) {
+      await this.nextTurn();
+    }
+    return c;
+  }
+
+  /** PF1e RAW Act Now from Delay (CRB p. 195): permanently updates initiative & jumps turn to combatant. */
+  async actFromDelay(combatantId, placement = "after") {
+    const c = this.combatants.get(combatantId);
+    if (!c || (!c.isOwner && !game.user?.isGM)) return null;
+    const plan = computeActFromDelayPlan(this._toTrackerSnapshot(), c.id, placement);
+    if (!plan) return null;
+    await c.update({
+      initiative: plan.newInitiative,
+      "flags.pf1-next.-=turnPark": null,
+    });
+    const nextIdx = (this.turns ?? []).findIndex((t) => t.id === c.id);
+    if (nextIdx !== -1) {
+      await this.update({ turn: nextIdx });
+    }
+    await ChatMessage.create?.({ content: `<p>${plan.logMessage}</p>` });
+    return plan;
+  }
+
+  /** PF1e Ready Action parking (GM or owner). */
+  async readyCombatant(combatantId, triggerText = "") {
+    const c = this.combatants.get(combatantId);
+    if (!c || (!c.isOwner && !game.user?.isGM)) return null;
+    const entry = this._toTrackerSnapshot().combatants.find((x) => x.id === c.id);
+    if (!entry) return null;
+    await c.setFlag("pf1-next", "turnPark", buildReadyParkFlag(entry, this.round, triggerText));
+    if (this.combatant?.id === c.id) {
+      await this.nextTurn();
+    }
+    return c;
+  }
+
+  /** GM-only AFK Hold Turn: defers turn without changing initiative or expiring 1-round buffs. */
+  async holdCombatant(combatantId) {
+    if (!game.user?.isGM) return null;
+    const c = this.combatants.get(combatantId);
+    if (!c) return null;
+    const entry = this._toTrackerSnapshot().combatants.find((x) => x.id === c.id);
+    if (!entry) return null;
+    await c.setFlag("pf1-next", "turnPark", buildAfkHoldParkFlag(entry, this.round));
+    if (this.combatant?.id === c.id) {
+      await this.nextTurn();
+    }
+    return c;
+  }
+
+  /** GM-only Run Held Turn: records `resumeAfterHeld` pointer & jumps straight to returning combatant. */
+  async runHeldTurn(combatantId) {
+    if (!game.user?.isGM) return null;
+    const c = this.combatants.get(combatantId);
+    if (!c) return null;
+    const plan = computeRunHeldTurnPlan(this._toTrackerSnapshot(), c.id);
+    if (!plan) return null;
+    if (plan.resumeAfterHeld && typeof this.setFlag === "function") {
+      await this.setFlag("pf1-next", "resumeAfterHeld", plan.resumeAfterHeld);
+    }
+    await c.unsetFlag("pf1-next", "turnPark");
+    const targetIdx = (this.turns ?? []).findIndex((t) => t.id === c.id);
+    if (targetIdx !== -1) {
+      await this.update({ turn: targetIdx });
+    }
+    return plan;
   }
 }

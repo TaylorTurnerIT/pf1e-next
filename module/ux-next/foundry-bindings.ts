@@ -32,6 +32,8 @@ import {
   createTacticalOverlayController,
   type TacticalOverlayController,
 } from "./canvas/tactical-overlay-controller";
+import { findDefeatedTargetsToClear } from "./apps/combat-tracker-state";
+import { buildTurnStartStripContext, type TurnStartActorInput } from "./apps/turn-start-strip";
 import {
   clearLockStateForTests,
   deferAfterLocks,
@@ -1028,6 +1030,124 @@ export function registerPF1NextRuntime(
     uxNextRoot.tacticalOverlayController = tacticalOverlayController;
     pf1Root.uxNext = uxNextRoot;
     g.pf1 = pf1Root;
+
+    // 6. Phase A3 Turn-Handoff Hygiene (opt-in autoPanOnTurn, dead-target cleanup, ephemeral Turn-Start Action Strip)
+    runtime.Hooks.on("updateCombat", (combat: unknown, changed: unknown) => {
+      const comb = combat as {
+        started?: boolean;
+        round?: number;
+        turn?: number;
+        combatant?: {
+          id?: string;
+          hidden?: boolean;
+          token?: { id?: string; object?: { x?: number; y?: number; control?: (opts?: unknown) => void } } | null;
+          actor?: {
+            id?: string;
+            name?: string;
+            isOwner?: boolean;
+            hasPlayerOwner?: boolean;
+            statuses?: ReadonlySet<string>;
+            system?: {
+              attributes?: { hp?: { value?: number; max?: number } };
+              traits?: { fastHealing?: string; regen?: string };
+            };
+            flags?: Record<string, Record<string, unknown> | undefined>;
+            rollAbilityTest?: (ab: string) => Promise<unknown>;
+            applyDamage?: (amt: number, opts?: unknown) => Promise<unknown>;
+          } | null;
+        } | null;
+      } | null;
+      const ch = changed as { turn?: number; round?: number } | null;
+      if (!comb?.started || (ch?.turn === undefined && ch?.round === undefined)) return;
+
+      const isGM = Boolean(runtime.game?.user?.isGM);
+      const activeComb = comb.combatant ?? null;
+      const activeActor = activeComb?.actor ?? null;
+
+      // 6a. Dead-target hygiene: clear ONLY defeated/dead targets, NEVER living unconscious targets!
+      const rawTargets = Array.from((runtime.game?.user as { targets?: Iterable<unknown> } | undefined)?.targets ?? []);
+      const targetCandidates = rawTargets.map((t) => {
+        const tok = t as {
+          id?: string;
+          name?: string;
+          combatant?: { isDefeated?: boolean; defeated?: boolean };
+          actor?: { statuses?: ReadonlySet<string> };
+          setTarget?: (targeted: boolean, opts?: unknown) => void;
+        };
+        return {
+          id: String(tok.id ?? ""),
+          name: String(tok.name ?? "Target"),
+          defeated: Boolean(tok.combatant?.isDefeated || tok.combatant?.defeated),
+          statuses: tok.actor?.statuses,
+          _tok: tok,
+        };
+      });
+      const toClear = findDefeatedTargetsToClear(targetCandidates);
+      for (const item of toClear) {
+        const matched = targetCandidates.find((c) => c.id === item.id);
+        matched?._tok?.setTarget?.(false, { releaseOthers: false });
+      }
+      if (toClear.length > 0) {
+        runtime.ui?.notifications?.info?.(
+          `Cleared defeated target${toClear.length === 1 ? "" : "s"}: ${toClear.map((t) => t.name).join(", ")}`,
+        );
+      }
+
+      // 6b. Opt-in gentle auto-pan & control on owned, non-hidden active token
+      let autoPan = true;
+      try {
+        const settings = runtime.game?.settings as { get?: (s: string, k: string) => unknown; settings?: { has?: (k: string) => boolean } } | undefined;
+        if (settings?.settings?.has?.("pf1.autoPanOnTurn")) {
+          autoPan = Boolean(settings.get?.("pf1", "autoPanOnTurn"));
+        }
+      } catch {
+        autoPan = true;
+      }
+      const tokObj = activeComb?.token?.object;
+      if (autoPan && activeActor?.isOwner && !activeComb?.hidden && tokObj) {
+        tokObj.control?.({ releaseOthers: true });
+        const canvasPan = (runtime.canvas as { animatePan?: (opts: { x: number; y: number; duration: number }) => void } | undefined)?.animatePan;
+        if (typeof canvasPan === "function" && typeof tokObj.x === "number" && typeof tokObj.y === "number") {
+          canvasPan({ x: tokObj.x, y: tokObj.y, duration: 250 });
+        }
+      }
+
+      // 6c. Ephemeral Turn-Start Action Strip (zero idle clutter when no mandatory triggers exist)
+      const doc = (g as { document?: { querySelector?: (sel: string) => { remove?: () => void } | null; body?: { insertAdjacentHTML?: (pos: string, html: string) => void } } }).document;
+      doc?.querySelector?.(".pf1-next-turn-strip")?.remove?.();
+      if (!activeActor) return;
+      const fhMatch = String(activeActor.system?.traits?.fastHealing ?? "").match(/\d+/);
+      const rgMatch = String(activeActor.system?.traits?.regen ?? "").match(/\d+/);
+      const stripInput: TurnStartActorInput = {
+        id: String(activeActor.id ?? ""),
+        name: String(activeActor.name ?? "Actor"),
+        isOwner: Boolean(activeActor.isOwner),
+        hasPlayerOwner: Boolean(activeActor.hasPlayerOwner),
+        hp: Number(activeActor.system?.attributes?.hp?.value ?? 1),
+        maxHp: Number(activeActor.system?.attributes?.hp?.max ?? 1),
+        statuses: activeActor.statuses,
+        bleedFormula: typeof activeActor.flags?.["pf1-next"]?.bleedFormula === "string"
+          ? String(activeActor.flags["pf1-next"].bleedFormula)
+          : null,
+        fastHealing: fhMatch ? Number(fhMatch[0]) : 0,
+        regeneration: rgMatch ? Number(rgMatch[0]) : 0,
+        regenerationSuppressed: Boolean(activeActor.flags?.["pf1-next"]?.regenerationSuppressed),
+      };
+      const ctx = buildTurnStartStripContext(stripInput, { isGM });
+      if (ctx.shouldDisplay && doc?.body?.insertAdjacentHTML) {
+        const btns = ctx.prompts
+          .map((p) =>
+            p.actionable
+              ? `<button type="button" class="pf1-next-turn-strip__btn is-${p.tone}" data-prompt-kind="${p.kind}">${p.label}</button>`
+              : `<span class="pf1-next-turn-strip__note is-${p.tone}">${p.label}</span>`,
+          )
+          .join("");
+        doc.body.insertAdjacentHTML(
+          "beforeend",
+          `<aside class="pf1-next-turn-strip" data-actor-id="${ctx.actorId}"><span class="pf1-next-turn-strip__actor">${ctx.actorName}</span><div class="pf1-next-turn-strip__actions">${btns}</div><button type="button" class="pf1-next-turn-strip__dismiss" aria-label="Dismiss">&times;</button></aside>`,
+        );
+      }
+    });
   }
 
   return {
