@@ -2996,6 +2996,10 @@ export class ActorPF extends foundry.documents.Actor {
     }
 
     const updated = await this.update(updateData);
+    // If a preUpdateActor hook cancelled a non-empty HP update, do not run follow-up condition transitions.
+    if (Object.keys(updateData).length > 0 && (updated === undefined || updated === null || updated === false)) {
+      return updated;
+    }
 
     // Master Spec v2.5 L2.5: stop Bleed condition on magical HP healing & apply CRB p. 191 nonlethal thresholds
     if (shouldClearBleedCondition && this.statuses?.has?.("bleed") && typeof this.setConditions === "function") {

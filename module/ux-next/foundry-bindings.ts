@@ -2131,36 +2131,52 @@ export function registerPF1NextRuntime(
                 }
                 if (!cancelled) {
                   await withActorLock(getActorLockKey(activeActor), async () => {
-                    // Reject stale rolls if combat moved to a newer turn/round while the Stabilize dialog was open!
-                    const gameCombatLookup = runtime.game as {
-                      combats?: { get?: (id: string) => { id?: string; started?: boolean; round?: number; combatant?: { id?: string } } | undefined };
-                      combat?: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } } | null;
-                    } | undefined;
-                    const liveCombat = (combatIdForStrip ? gameCombatLookup?.combats?.get?.(combatIdForStrip) : undefined)
-                      ?? (gameCombatLookup?.combat && (!combatIdForStrip || gameCombatLookup.combat.id === combatIdForStrip)
-                        ? gameCombatLookup.combat
-                        : undefined)
-                      ?? comb;
-                    const liveTurnMovedOn = Boolean(
-                      liveCombat
-                      && (
-                        liveCombat.started === false
-                        || (liveCombat.round !== undefined && Number(liveCombat.round) !== roundForStrip)
-                        || (activeComb?.id && liveCombat.combatant?.id && liveCombat.combatant.id !== activeComb.id)
-                      ),
-                    );
-                    const liveRec = activeActor.flags?.["pf1-next"]?.turnStartResolved as
-                      | { combatId?: string | null; round?: number; turnToken?: string }
-                      | undefined;
-                    const liveClaimAdvanced = Boolean(
-                      liveRec
-                      && liveRec.combatId === combatIdForStrip
-                      && (
-                        (Number.isFinite(Number(liveRec.round)) && Number(liveRec.round) > roundForStrip)
-                        || (typeof liveRec.turnToken === "string" && liveRec.turnToken !== turnTokenForStrip && Number(liveRec.round) >= roundForStrip)
-                      ),
-                    );
-                    if (liveTurnMovedOn || liveClaimAdvanced) {
+                    // Reject stale rolls if combat was deleted or moved to a newer turn/round while the dialog
+                    // or status write was pending!
+                    const isStaleStabilizeTurn = (): boolean => {
+                      const gameCombatLookup = runtime.game as {
+                        combats?: { get?: (id: string) => { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | undefined };
+                        combat?: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | null;
+                      } | undefined;
+                      let liveCombat: { id?: string; started?: boolean; round?: number; combatant?: { id?: string } | null } | undefined;
+                      if (combatIdForStrip) {
+                        if (gameCombatLookup?.combats && typeof gameCombatLookup.combats.get === "function") {
+                          // Authoritative combat registry: missing entry means the combat was deleted!
+                          liveCombat = gameCombatLookup.combats.get(combatIdForStrip);
+                        } else if (gameCombatLookup && "combat" in gameCombatLookup) {
+                          liveCombat = gameCombatLookup.combat && gameCombatLookup.combat.id === combatIdForStrip
+                            ? gameCombatLookup.combat
+                            : undefined;
+                        } else {
+                          liveCombat = comb;
+                        }
+                        if (!liveCombat) return true;
+                      } else {
+                        liveCombat = gameCombatLookup?.combat ?? comb;
+                      }
+                      const liveTurnMovedOn = Boolean(
+                        liveCombat
+                        && (
+                          liveCombat.started === false
+                          || (liveCombat.round !== undefined && Number(liveCombat.round) !== roundForStrip)
+                          || (activeComb?.id && liveCombat.combatant !== undefined && liveCombat.combatant?.id !== activeComb.id)
+                        ),
+                      );
+                      if (liveTurnMovedOn) return true;
+                      const liveRec = activeActor.flags?.["pf1-next"]?.turnStartResolved as
+                        | { combatId?: string | null; round?: number; turnToken?: string }
+                        | undefined;
+                      // Only treat a saved claim as strictly newer if its round is strictly greater:
+                      // an earlier linked combatant sharing this actor can legitimately hold a same-round claim
+                      // while liveCombat confirms it is currently activeComb's turn.
+                      return Boolean(
+                        liveRec
+                        && liveRec.combatId === combatIdForStrip
+                        && Number.isFinite(Number(liveRec.round))
+                        && Number(liveRec.round) > roundForStrip,
+                      );
+                    };
+                    if (isStaleStabilizeTurn()) {
                       runtime.ui?.notifications?.info?.("Stabilize roll discarded because the combat turn has moved on.");
                       resolvedThisClick = true;
                       return;
@@ -2186,7 +2202,11 @@ export function registerPF1NextRuntime(
                           : `${activeActor.name ?? "Actor"} failed to stabilize (${checkTotal} vs DC 10, -${negPenalty} penalty).`,
                       );
                     }
-                    await persistResolvedTurnStartKind(activeActor, kindKey);
+                    // Re-check liveness after awaited status write so a mid-await round advance or deletion
+                    // never allows this stale handler to overwrite a newer round's turnStartResolved claim!
+                    if (!isStaleStabilizeTurn()) {
+                      await persistResolvedTurnStartKind(activeActor, kindKey);
+                    }
                     resolvedThisClick = true;
                   });
                 }

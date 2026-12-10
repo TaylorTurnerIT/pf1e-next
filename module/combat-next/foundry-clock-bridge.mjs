@@ -800,6 +800,24 @@ export async function processActorCombatTurnStart(actor, {
       // Best-effort rollback after failed HP write
     }
   };
+  const readHpStateSnapshot = () => {
+    const attrs = actor.system?.attributes ?? {};
+    return {
+      hp: Number(attrs.hp?.value ?? currentHp),
+      temp: Number(attrs.hp?.temp ?? 0),
+      nonlethal: Number(attrs.hp?.nonlethal ?? 0),
+      vigor: Number(attrs.vigor?.value ?? 0),
+      vigorTemp: Number(attrs.vigor?.temp ?? 0),
+      wounds: Number(attrs.wounds?.value ?? 0),
+    };
+  };
+  const hpStateChanged = (before, after) =>
+    before.hp !== after.hp
+    || before.temp !== after.temp
+    || before.nonlethal !== after.nonlethal
+    || before.vigor !== after.vigor
+    || before.vigorTemp !== after.vigorTemp
+    || before.wounds !== after.wounds;
   const applyClaimedTurnStartHpDelta = async (kind, deltaAmount, applyOpts) => {
     return withActorLock(getActorLockKey(actor), async () => {
       if (isTurnStartKindResolved(kind)) return false;
@@ -814,12 +832,14 @@ export async function processActorCombatTurnStart(actor, {
           return false;
         }
         if (!claimed) return false;
-        const hpBeforeApply = Number(actor.system?.attributes?.hp?.value ?? currentHp);
+        const hpBeforeApply = readHpStateSnapshot();
         try {
           const res = applyOpts ? await actor.applyDamage(deltaAmount, applyOpts) : await actor.applyDamage(deltaAmount);
-          if (res === false) {
-            const hpAfterApply = Number(actor.system?.attributes?.hp?.value ?? hpBeforeApply);
-            if (hpAfterApply === hpBeforeApply) {
+          const hpAfterApply = readHpStateSnapshot();
+          const didMutate = hpStateChanged(hpBeforeApply, hpAfterApply);
+          // Foundry preUpdateActor cancellation resolves undefined/null/false without mutating HP pools.
+          if (res === false || ((res === undefined || res === null) && !didMutate)) {
+            if (!didMutate) {
               await rollbackTurnStartClaim(kind);
             }
             return false;
@@ -827,9 +847,9 @@ export async function processActorCombatTurnStart(actor, {
           return true;
         }
         catch {
-          // Only roll back the turn claim if HP did NOT already mutate (e.g., if a follow-up condition write threw after HP saved, KEEP the claim!)
-          const hpAfterApply = Number(actor.system?.attributes?.hp?.value ?? hpBeforeApply);
-          if (hpAfterApply === hpBeforeApply) {
+          // Only roll back the turn claim if NONE of the HP/temp/nonlethal/vigor/wounds pools mutated!
+          const hpAfterApply = readHpStateSnapshot();
+          if (!hpStateChanged(hpBeforeApply, hpAfterApply)) {
             await rollbackTurnStartClaim(kind);
           }
           return false;

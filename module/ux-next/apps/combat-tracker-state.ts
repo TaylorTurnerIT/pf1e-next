@@ -278,28 +278,41 @@ function computeAdjacentInitiativePlacement(
   };
 
   if (direction === "before") {
-    const earlierTied = activeOrderedIdx > 0
-      ? ordered.slice(0, activeOrderedIdx).filter((c) => Number(c.initiative) === activeInit)
-      : [];
+    const earlierList = activeOrderedIdx > 0 ? ordered.slice(0, activeOrderedIdx) : [];
+    const earlierTied = earlierList.filter((c) => Number(c.initiative) === activeInit);
     const higher = otherScores.filter((n) => n > activeInit).sort((a, b) => a - b);
     const nextHigher = higher[0];
 
-    if (earlierTied.length > 0) {
-      // Try placing `[mover, earlierTied_reversed]` strictly in `(activeInit, upper)`.
-      // If an extreme narrow gap hits IEEE-754 ULP exhaustion, progressively widen over higher neighbors.
-      const earlierList = ordered.slice(0, activeOrderedIdx);
-      let absorbedCount = earlierTied.length;
-      let scores: number[] | null = null;
+    const absorbAndAllocateAbove = (initialCount: number): {
+      readonly newInitiative: number;
+      readonly tiedNeighborUpdates: readonly TiedInitiativeAdjustment[];
+    } => {
+      if (earlierList.length === 0) {
+        return { newInitiative: allocateUnbounded(activeInit, 1, "above")[0]!, tiedNeighborUpdates: [] };
+      }
+      let absorbedCount = Math.min(Math.max(1, initialCount), earlierList.length);
       while (absorbedCount <= earlierList.length) {
         const group = earlierList.slice(earlierList.length - absorbedCount);
         const boundAbove = earlierList.length - absorbedCount > 0
           ? Number(earlierList[earlierList.length - absorbedCount - 1]!.initiative)
           : undefined;
-        const upper = boundAbove !== undefined
-          ? Math.min(boundAbove, activeInit + 0.01 * Math.max(1, absorbedCount))
-          : activeInit + 0.01;
-        const effectiveUpper = boundAbove !== undefined && boundAbove < upper ? boundAbove : upper;
-        scores = allocateStrictlyAscending(activeInit, effectiveUpper, group.length + 1);
+        let scores: number[] | null = null;
+        const preferredUpper = activeInit + 0.01 * Math.max(1, absorbedCount);
+        if (boundAbove !== undefined) {
+          if (preferredUpper > activeInit && preferredUpper < boundAbove) {
+            scores = allocateStrictlyAscending(activeInit, preferredUpper, group.length + 1);
+          }
+          if (!scores) {
+            scores = allocateStrictlyAscending(activeInit, boundAbove, group.length + 1);
+          }
+        } else {
+          scores = preferredUpper > activeInit
+            ? allocateStrictlyAscending(activeInit, preferredUpper, group.length + 1)
+            : null;
+          if (!scores) {
+            scores = allocateUnbounded(activeInit, group.length + 1, "above");
+          }
+        }
         if (scores) {
           // `scores` is strictly ascending: scores[0] is lowest (mover, right above activeInit);
           // scores[1..k] go from lowest earlier neighbor up to highest earlier neighbor!
@@ -313,25 +326,30 @@ function computeAdjacentInitiativePlacement(
         absorbedCount += 1;
       }
       // All higher combatants absorbed with no upper ceiling: allocate freely above activeInit
-      const allEarlier = earlierList;
-      const freeScores = allocateUnbounded(activeInit, allEarlier.length + 1, "above");
+      const freeScores = allocateUnbounded(activeInit, earlierList.length + 1, "above");
       return {
         newInitiative: freeScores[0]!,
-        tiedNeighborUpdates: allEarlier.map((c, idx) => ({
+        tiedNeighborUpdates: earlierList.map((c, idx) => ({
           combatantId: c.id,
-          newInitiative: freeScores[allEarlier.length - idx]!,
+          newInitiative: freeScores[earlierList.length - idx]!,
         })),
       };
+    };
+
+    if (earlierTied.length > 0) {
+      return absorbAndAllocateAbove(earlierTied.length);
     }
 
     const rawDefaultUp = Number((activeInit + 0.01).toFixed(6));
     const defaultStep = rawDefaultUp > activeInit ? rawDefaultUp : allocateUnbounded(activeInit, 1, "above")[0]!;
     if (nextHigher !== undefined && nextHigher <= defaultStep) {
       const mid = safeMid(activeInit, nextHigher);
-      return {
-        newInitiative: mid > activeInit && mid < nextHigher ? mid : allocateUnbounded(activeInit, 1, "above")[0]!,
-        tiedNeighborUpdates: [],
-      };
+      if (mid > activeInit && mid < nextHigher && !existingSet.has(mid)) {
+        return { newInitiative: mid, tiedNeighborUpdates: [] };
+      }
+      // No representable IEEE-754 float exists strictly between activeInit and nextHigher:
+      // absorb the adjacent higher neighbor(s) so mover stays strictly below them and strictly above activeInit!
+      return absorbAndAllocateAbove(1);
     }
     let candidate = defaultStep;
     while (existingSet.has(candidate) || (nextHigher !== undefined && candidate >= nextHigher)) {
@@ -339,30 +357,47 @@ function computeAdjacentInitiativePlacement(
       if (nextCand <= activeInit || nextCand === candidate) break;
       candidate = nextCand;
     }
-    return { newInitiative: candidate, tiedNeighborUpdates: [] };
+    if (candidate > activeInit && !existingSet.has(candidate) && (nextHigher === undefined || candidate < nextHigher)) {
+      return { newInitiative: candidate, tiedNeighborUpdates: [] };
+    }
+    return absorbAndAllocateAbove(1);
   }
 
-  const laterTied = activeOrderedIdx >= 0
-    ? ordered.slice(activeOrderedIdx + 1).filter((c) => Number(c.initiative) === activeInit)
-    : [];
+  const laterList = activeOrderedIdx >= 0 ? ordered.slice(activeOrderedIdx + 1) : [];
+  const laterTied = laterList.filter((c) => Number(c.initiative) === activeInit);
   const lower = otherScores.filter((n) => n < activeInit).sort((a, b) => b - a);
   const nextLower = lower[0];
 
-  if (laterTied.length > 0) {
-    // Place `[mover, ...laterGroup]` strictly descending inside `(floor, activeInit)`.
-    const laterList = ordered.slice(activeOrderedIdx + 1);
-    let absorbedCount = laterTied.length;
-    let scores: number[] | null = null;
+  const absorbAndAllocateBelow = (initialCount: number): {
+    readonly newInitiative: number;
+    readonly tiedNeighborUpdates: readonly TiedInitiativeAdjustment[];
+  } => {
+    if (laterList.length === 0) {
+      return { newInitiative: allocateUnbounded(activeInit, 1, "below")[0]!, tiedNeighborUpdates: [] };
+    }
+    let absorbedCount = Math.min(Math.max(1, initialCount), laterList.length);
     while (absorbedCount <= laterList.length) {
       const group = laterList.slice(0, absorbedCount);
       const boundBelow = absorbedCount < laterList.length
         ? Number(laterList[absorbedCount]!.initiative)
         : undefined;
-      const floor = boundBelow !== undefined
-        ? Math.max(boundBelow, activeInit - 0.01 * Math.max(1, absorbedCount))
-        : activeInit - 0.01;
-      const effectiveFloor = boundBelow !== undefined && boundBelow > floor ? boundBelow : floor;
-      scores = allocateStrictlyAscending(effectiveFloor, activeInit, group.length + 1);
+      let scores: number[] | null = null;
+      const preferredFloor = activeInit - 0.01 * Math.max(1, absorbedCount);
+      if (boundBelow !== undefined) {
+        if (preferredFloor < activeInit && preferredFloor > boundBelow) {
+          scores = allocateStrictlyAscending(preferredFloor, activeInit, group.length + 1);
+        }
+        if (!scores) {
+          scores = allocateStrictlyAscending(boundBelow, activeInit, group.length + 1);
+        }
+      } else {
+        scores = preferredFloor < activeInit
+          ? allocateStrictlyAscending(preferredFloor, activeInit, group.length + 1)
+          : null;
+        if (!scores) {
+          scores = allocateUnbounded(activeInit, group.length + 1, "below");
+        }
+      }
       if (scores) {
         // `scores` is strictly ascending: highest (`scores[group.length]`) is mover right below activeInit;
         // descending down to `scores[0]` for the last combatant in `group`!
@@ -383,16 +418,20 @@ function computeAdjacentInitiativePlacement(
         newInitiative: freeScores[laterList.length - 1 - idx]!,
       })),
     };
+  };
+
+  if (laterTied.length > 0) {
+    return absorbAndAllocateBelow(laterTied.length);
   }
 
   const rawDefaultDown = Number((activeInit - 0.01).toFixed(6));
   const defaultStep = rawDefaultDown < activeInit ? rawDefaultDown : allocateUnbounded(activeInit, 1, "below")[0]!;
   if (nextLower !== undefined && nextLower >= defaultStep) {
     const mid = safeMid(nextLower, activeInit);
-    return {
-      newInitiative: mid > nextLower && mid < activeInit ? mid : allocateUnbounded(activeInit, 1, "below")[0]!,
-      tiedNeighborUpdates: [],
-    };
+    if (mid > nextLower && mid < activeInit && !existingSet.has(mid)) {
+      return { newInitiative: mid, tiedNeighborUpdates: [] };
+    }
+    return absorbAndAllocateBelow(1);
   }
   let candidate = defaultStep;
   while (existingSet.has(candidate) || (nextLower !== undefined && candidate <= nextLower)) {
@@ -400,7 +439,10 @@ function computeAdjacentInitiativePlacement(
     if (nextCand >= activeInit || nextCand === candidate) break;
     candidate = nextCand;
   }
-  return { newInitiative: candidate, tiedNeighborUpdates: [] };
+  if (candidate < activeInit && !existingSet.has(candidate) && (nextLower === undefined || candidate > nextLower)) {
+    return { newInitiative: candidate, tiedNeighborUpdates: [] };
+  }
+  return absorbAndAllocateBelow(1);
 }
 
 /**

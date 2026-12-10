@@ -2286,4 +2286,316 @@ describe("Track A Round-3 Sign-Off Hardening — Foundry v14 Fidelity, Privacy, 
       (globalThis as Record<string, unknown>).document = prevDoc;
     }
   });
+
+  it("keeps turn-start Bleed claim when temp HP absorbs damage before a post-save throw, and rolls back when applyDamage resolves undefined with no HP mutation (Sol R5 P2-1/P2-2)", async () => {
+    // 1. Bleed absorbed entirely by temp HP + follow-up setConditions throws -> claim MUST stay so retry does NOT double-apply!
+    let bleedFlags: Record<string, unknown> = { bleedAmount: 2 };
+    let bleedCalls = 0;
+    const tempActor: Record<string, unknown> = {
+      id: "a-bleed-temp",
+      name: "Temp Shielded Bleeder",
+      statuses: new Set(["bleed"]),
+      system: {
+        attributes: { hp: { value: 20, max: 20, temp: 4, nonlethal: 0 } },
+        abilities: { con: { total: 12 } },
+        traits: {},
+      },
+      flags: { "pf1-next": bleedFlags },
+      update: vi.fn(async (patch: Record<string, unknown>) => {
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          bleedFlags = { ...bleedFlags, turnStartResolved: patch["flags.pf1-next.turnStartResolved"] };
+          (tempActor.flags as Record<string, unknown>)["pf1-next"] = bleedFlags;
+        }
+        return tempActor;
+      }),
+      applyDamage: vi.fn(async (amt: number) => {
+        bleedCalls += 1;
+        const hp = (tempActor.system as { attributes: { hp: { temp: number } } }).attributes.hp;
+        hp.temp = Math.max(0, hp.temp - amt);
+        throw new Error("post-save setConditions threw");
+      }),
+    };
+    const bleedCtx = {
+      combat: { id: "c-r6-1", round: 2, combatant: { id: "cb-temp" } },
+      round: 2,
+      activeCombatantId: "cb-temp",
+      gameObj: { user: { isActiveGM: true }, time: { worldTime: 12 }, settings: { get: (_s: string, k: string) => k === "autoApplyDamage" } },
+      ChatMessageClass: null,
+    };
+    await processActorCombatTurnStart(tempActor, bleedCtx);
+    expect((tempActor.system as { attributes: { hp: { temp: number } } }).attributes.hp.temp).toBe(2);
+    expect(bleedCalls).toBe(1);
+    // Same-turn retry MUST NOT bleed temp HP a second time (stays at 2, NOT 0)!
+    await processActorCombatTurnStart(tempActor, bleedCtx);
+    expect((tempActor.system as { attributes: { hp: { temp: number } } }).attributes.hp.temp).toBe(2);
+    expect(bleedCalls).toBe(1);
+
+    // 2. Claim saves, then applyDamage resolves undefined without mutating HP (preUpdateActor cancelled)
+    //    -> MUST roll back claim, NOT report fast-healing-tick, and allow a same-turn retry!
+    let fhFlags: Record<string, unknown> = { fastHealing: 5 };
+    let cancelDamageWrite = true;
+    const fhActor: Record<string, unknown> = {
+      id: "a-fh-cancel",
+      name: "Cancelled Fast Healer",
+      statuses: new Set<string>(),
+      system: {
+        attributes: { hp: { value: 10, max: 20, temp: 0, nonlethal: 0 } },
+        abilities: { con: { total: 12 } },
+        traits: {},
+      },
+      flags: { "pf1-next": fhFlags },
+      update: vi.fn(async (patch: Record<string, unknown>) => {
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          fhFlags = { ...fhFlags, turnStartResolved: patch["flags.pf1-next.turnStartResolved"] };
+          (fhActor.flags as Record<string, unknown>)["pf1-next"] = fhFlags;
+        }
+        return fhActor;
+      }),
+      applyDamage: vi.fn(async (amt: number) => {
+        if (cancelDamageWrite) return undefined;
+        const hp = (fhActor.system as { attributes: { hp: { value: number } } }).attributes.hp;
+        hp.value -= amt;
+        return fhActor;
+      }),
+    };
+    const fhCtx = {
+      combat: { id: "c-r6-2", round: 2, combatant: { id: "cb-fh" } },
+      round: 2,
+      activeCombatantId: "cb-fh",
+      gameObj: { user: { isActiveGM: true }, time: { worldTime: 12 }, settings: { get: () => false } },
+      ChatMessageClass: null,
+    };
+    const res1 = await processActorCombatTurnStart(fhActor, fhCtx);
+    expect((fhActor.system as { attributes: { hp: { value: number } } }).attributes.hp.value).toBe(10);
+    expect(res1.events.some((e) => e.kind === "fast-healing-tick")).toBe(false);
+    // Retry once update is allowed -> heals 10 -> 15 and reports fast-healing-tick!
+    cancelDamageWrite = false;
+    const res2 = await processActorCombatTurnStart(fhActor, fhCtx);
+    expect((fhActor.system as { attributes: { hp: { value: number } } }).attributes.hp.value).toBe(15);
+    expect(res2.events.some((e) => e.kind === "fast-healing-tick")).toBe(true);
+  });
+
+  it("allows linked combatants sharing an actor to Stabilize in the same round, discards after combat deletion, and never overwrites a newer round claim after awaited status write (Sol R5 P2-3/P2-4)", async () => {
+    const prevDoc = (globalThis as Record<string, unknown>).document;
+    const hooks = new Map<string, ((...args: unknown[]) => unknown)[]>();
+    let clickFn: ((ev: unknown) => void) | null = null;
+    let mounted = false;
+    let stripRemoved = false;
+    const makeBtn = () => ({
+      dataset: { promptId: "stabilize", promptKind: "stabilize", resolvedKey: "stabilize" },
+      disabled: false,
+      removed: false,
+      remove: function () { this.removed = true; },
+    });
+    let stabBtn = makeBtn();
+    const stripEl = {
+      addEventListener: (ev: string, fn: (e: unknown) => void) => { if (ev === "click") clickFn = fn; },
+      querySelectorAll: () => (stabBtn.removed ? [] : [stabBtn]),
+      remove: () => { stripRemoved = true; },
+    };
+    (globalThis as Record<string, unknown>).document = {
+      querySelector: (sel: string) => (sel === ".pf1-next-turn-strip" && mounted && !stripRemoved ? stripEl : null),
+      body: { insertAdjacentHTML: vi.fn(() => { mounted = true; stripRemoved = false; }) },
+    };
+
+    try {
+      // Case A: Linked combatant B in Round 2 succeeds even when earlier combatant A holds a Round-2 claim on the shared actor
+      const linkedFlags: Record<string, unknown> = {
+        turnStartResolved: {
+          combatId: "c-linked",
+          round: 2,
+          turnToken: "c-linked:2:cb-A",
+          kinds: { stabilize: "c-linked:2:cb-A" },
+        },
+      };
+      const linkedToggle = vi.fn(async () => true);
+      const linkedUpdate = vi.fn(async (patch: Record<string, unknown>) => {
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          linkedFlags.turnStartResolved = patch["flags.pf1-next.turnStartResolved"];
+        }
+        return linkedActor;
+      });
+      const linkedActor = {
+        id: "pc-linked",
+        uuid: "Actor.pc-linked",
+        name: "Linked Actor",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(["dying"]),
+        system: {
+          attributes: { hp: { value: -3, max: 20 } },
+          abilities: { con: { total: 12, mod: 1 } },
+          traits: {},
+          rollAbility: vi.fn(async () => ({ roll: { total: 14 } })),
+        },
+        flags: { "pf1-next": linkedFlags },
+        toggleStatusEffect: linkedToggle,
+        update: linkedUpdate,
+      };
+      const combatMap = new Map<string, { id: string; started: boolean; round: number; turn: number; combatant: { id: string; actor: unknown } }>();
+      const linkedCombat = { id: "c-linked", started: true, round: 2, turn: 1, combatant: { id: "cb-B", actor: linkedActor } };
+      combatMap.set("c-linked", linkedCombat);
+
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: {
+          user: { id: "u-1", isGM: false },
+          combat: linkedCombat,
+          combats: { get: (id: string) => combatMap.get(id) },
+          settings: { settings: new Map(), get: () => false },
+        } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) fn(linkedCombat, { round: 2, turn: 1 });
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(linkedToggle).toHaveBeenCalledWith("stable", { active: true });
+      expect((linkedFlags.turnStartResolved as { turnToken: string }).turnToken).toBe("c-linked:2:cb-B");
+
+      // Case B: Combat deleted from game.combats while dialog is open -> roll discarded (no fallback to stale comb!)
+      hooks.clear();
+      clickFn = null;
+      stabBtn = makeBtn();
+      let resolveDeletedRoll: ((v: unknown) => void) | null = null;
+      const delToggle = vi.fn(async () => true);
+      const delUpdate = vi.fn(async () => delActor);
+      const delActor = {
+        id: "pc-del",
+        uuid: "Actor.pc-del",
+        name: "Deleted Combat PC",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(["dying"]),
+        system: {
+          attributes: { hp: { value: -2, max: 20 } },
+          abilities: { con: { total: 12, mod: 1 } },
+          traits: {},
+          rollAbility: vi.fn(() => new Promise((res) => { resolveDeletedRoll = res; })),
+        },
+        flags: { "pf1-next": {} },
+        toggleStatusEffect: delToggle,
+        update: delUpdate,
+      };
+      const delCombat = { id: "c-del", started: true, round: 2, turn: 0, combatant: { id: "cb-del", actor: delActor } };
+      combatMap.set("c-del", delCombat);
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: {
+          user: { id: "u-1", isGM: false },
+          combat: null,
+          combats: { get: (id: string) => combatMap.get(id) },
+          settings: { settings: new Map(), get: () => false },
+        } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) fn(delCombat, { round: 2, turn: 0 });
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 10));
+      combatMap.delete("c-del");
+      resolveDeletedRoll!({ roll: { total: 16 } });
+      await new Promise((r) => setTimeout(r, 20));
+      expect(delToggle).not.toHaveBeenCalled();
+      expect(delUpdate).not.toHaveBeenCalled();
+
+      // Case C: Combat advances to Round 3 DURING awaited toggleStatusEffect -> stale handler MUST NOT overwrite Round-3 claim!
+      hooks.clear();
+      clickFn = null;
+      stabBtn = makeBtn();
+      const midFlags: Record<string, unknown> = {};
+      const midUpdate = vi.fn(async (patch: Record<string, unknown>) => {
+        if ("flags.pf1-next.turnStartResolved" in patch) {
+          midFlags.turnStartResolved = patch["flags.pf1-next.turnStartResolved"];
+        }
+        return midActor;
+      });
+      const r3Claim = { combatId: "c-mid", round: 3, turnToken: "c-mid:3:cb-mid", kinds: { bleed: "c-mid:3:cb-mid" } };
+      const midCombat = { id: "c-mid", started: true, round: 2, turn: 0, combatant: { id: "cb-mid", actor: null as unknown } };
+      const midActor = {
+        id: "pc-mid",
+        uuid: "Actor.pc-mid",
+        name: "Mid-Await PC",
+        isOwner: true,
+        hasPlayerOwner: true,
+        statuses: new Set<string>(["dying"]),
+        system: {
+          attributes: { hp: { value: -2, max: 20 } },
+          abilities: { con: { total: 12, mod: 1 } },
+          traits: {},
+          rollAbility: vi.fn(async () => ({ roll: { total: 15 } })),
+        },
+        flags: { "pf1-next": midFlags },
+        toggleStatusEffect: vi.fn(async () => {
+          // Simulate combat advancing to Round 3 & saving Round 3's claim while status toggle awaits!
+          midCombat.round = 3;
+          midFlags.turnStartResolved = r3Claim;
+          return true;
+        }),
+        update: midUpdate,
+      };
+      midCombat.combatant.actor = midActor;
+      combatMap.set("c-mid", midCombat);
+      registerPF1NextRuntime({
+        systemId: "pf1",
+        Hooks: { on: (n, f) => { hooks.set(n, [...(hooks.get(n) ?? []), f]); } },
+        game: {
+          user: { id: "u-1", isGM: false },
+          combat: midCombat,
+          combats: { get: (id: string) => combatMap.get(id) },
+          settings: { settings: new Map(), get: () => false },
+        } as never,
+        ui: { notifications: { info: vi.fn(), warn: vi.fn() } },
+      });
+      for (const fn of hooks.get("updateCombat") ?? []) fn(midCombat, { round: 2, turn: 0 });
+      clickFn!({ preventDefault: vi.fn(), target: { closest: (s: string) => (s === ".pf1-next-turn-strip__btn" ? stabBtn : null) } });
+      await new Promise((r) => setTimeout(r, 25));
+      expect(midUpdate).not.toHaveBeenCalled();
+      expect(midFlags.turnStartResolved).toEqual(r3Claim);
+    } finally {
+      (globalThis as Record<string, unknown>).document = prevDoc;
+    }
+  });
+
+  it("preserves strict neighbor order for 1-ULP adjacent Ready/Delay initiatives at 20 and 1e16 (Sol R5 precision boundary)", () => {
+    const cases: Array<{ active: number; higher: number }> = [
+      { active: 20, higher: 20.000000000000004 },
+      { active: 1e16, higher: 1e16 + 2 },
+    ];
+    for (const { active, higher } of cases) {
+      const snap: CombatTrackerSnapshot = {
+        round: 1,
+        turn: 1,
+        started: true,
+        combatants: [
+          { id: "c-high", name: "Higher", initiative: higher },
+          { id: "c-act", name: "Active", initiative: active },
+          { id: "c-rdy", name: "Readier", initiative: 10, turnPark: { kind: "ready", round: 1, triggerText: "spell" } },
+        ],
+      };
+      const plan = computeTriggerReadyPlan(snap, "c-rdy");
+      expect(plan).not.toBeNull();
+      const bumpedHigh = plan!.tiedNeighborUpdates?.find((u) => u.combatantId === "c-high")?.newInitiative ?? higher;
+      expect(plan!.newInitiative).toBeGreaterThan(active);
+      expect(plan!.newInitiative).toBeLessThan(bumpedHigh);
+      expect(bumpedHigh).toBeGreaterThan(plan!.newInitiative);
+    }
+
+    // Symmetric 1-ULP Delay ("after") boundary
+    const delaySnap: CombatTrackerSnapshot = {
+      round: 1,
+      turn: 0,
+      started: true,
+      combatants: [
+        { id: "c-act", name: "Active", initiative: 20 },
+        { id: "c-low", name: "Lower", initiative: 19.999999999999996 },
+        { id: "c-dly", name: "Delayer", initiative: 25, turnPark: { kind: "delay", round: 1 } },
+      ],
+    };
+    const dPlan = computeActFromDelayPlan(delaySnap, "c-dly", "after");
+    expect(dPlan).not.toBeNull();
+    const bumpedLow = dPlan!.tiedNeighborUpdates?.find((u) => u.combatantId === "c-low")?.newInitiative ?? 19.999999999999996;
+    expect(dPlan!.newInitiative).toBeLessThan(20);
+    expect(dPlan!.newInitiative).toBeGreaterThan(bumpedLow);
+  });
 });
