@@ -6,6 +6,7 @@
  */
 
 import {
+  PF1_STACKING_BONUS_TYPES,
   SpecificityTier,
   type AbilityDerivation,
   type FlatModifierRule,
@@ -182,8 +183,9 @@ export function evaluateFlatModifier(
   const sourceTag = rule.sourceTag ?? options.defaultSourceTag ?? rule.id ?? rule.label ?? "flat-modifier";
   const sourceLabel = rule.label ?? options.defaultSourceLabel ?? sourceTag;
   const abilitySource = rule.abilitySource ?? null;
+  const isStackingType = (PF1_STACKING_BONUS_TYPES as readonly string[]).includes(rule.bonusType);
   const abilityDerivation: AbilityDerivation = rule.abilityDerivation
-    ?? (abilitySource ? (rule.bonusType === "untyped" ? "untypedAbilityMod" : "typedFromAbility") : "none");
+    ?? (abilitySource ? (isStackingType ? "untypedAbilityMod" : "typedFromAbility") : "none");
 
   const resolved: EvaluatedFlatModifier[] = [];
   for (let i = 0; i < selectors.length; i += 1) {

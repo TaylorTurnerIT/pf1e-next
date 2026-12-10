@@ -10,6 +10,7 @@ export const PF1E_NEXT_ENGINE_VERSION = "12.0.0-next.0" as const;
 
 export * from "./types";
 export * from "./bonus-ledger";
+export * from "./deny-dex";
 export * from "./predicate-evaluator";
 export * from "./resistance-dr";
 export * from "./prerequisite-dag";

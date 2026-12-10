@@ -6,6 +6,7 @@ import {
 import { extractActorDefenses } from "@root/combat-next/target-defense-adapter.ts";
 import {
   DEFAULT_ACTOR_PREPARATION_PIPELINE,
+  extractPipelineItemMetadata,
   resolveIncomingDamage,
 } from "@root/rules/index.ts";
 
@@ -1455,38 +1456,13 @@ export class ActorPF extends foundry.documents.Actor {
     const equippedArmors = [];
     if (this.items) {
       for (const item of this.items) {
-        const sys = item.system ?? {};
-        const itemRules = Array.isArray(sys.rules) ? sys.rules : [];
-        const isEquipment = item.type === "equipment";
-        const isArmorOrShield = isEquipment && (sys.subType === "armor" || sys.subType === "shield");
-
-        if (isArmorOrShield && sys.equipped) {
-          equippedArmors.push({
-            id: item.id,
-            name: item.name,
-            kind: sys.subType === "shield" ? "shield" : "armor",
-            baseAC: sys.armor?.value || 0,
-            enhAC: sys.armor?.enh || 0,
-            maxDex: sys.armor?.dex ?? null,
-            isBroken: Boolean(sys.isBroken),
-            equipped: true,
-          });
+        const extracted = extractPipelineItemMetadata(item, this);
+        if (extracted.equippedArmor) {
+          equippedArmors.push(extracted.equippedArmor);
         }
 
-        if (itemRules.length > 0 || item.isPhysical) {
-          items.push({
-            id: item.id,
-            name: item.name,
-            tag: sys.tag || item.id,
-            type: item.type,
-            uuid: item.uuid,
-            enabled: item.isActive !== false,
-            rules: itemRules,
-            choices: item.flags?.pf1?.choices ?? {},
-            isPhysicalGear: Boolean(item.isPhysical),
-            isArmorOrShield,
-            ...(typeof item._stats?.createdTime === "number" ? { createdTime: item._stats.createdTime } : {}),
-          });
+        if (extracted.rules.length > 0 || extracted.isPhysicalGear || extracted.isSizeSpell) {
+          items.push(extracted.pipelineItem);
         }
       }
     }

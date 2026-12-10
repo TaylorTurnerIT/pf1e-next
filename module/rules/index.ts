@@ -219,6 +219,19 @@ export {
 } from "./stacking";
 
 export {
+  computeArmorTrainingMaxDexBonus,
+  computeEffectiveArmorMaxDex,
+  detectItemConstantMagicBonus,
+  detectItemIsSizeSpell,
+  detectItemWildEnchant,
+  extractPipelineItemMetadata,
+  mergeDeduplicatedItemRules,
+  type ExtractedPipelineItemMetadata,
+  type FoundryLikeActorContext,
+  type FoundryLikeItem,
+} from "./pipeline-item-metadata";
+
+export {
   cloneRollContext,
   evaluateNumericValue,
   evaluatePredicateStatement,

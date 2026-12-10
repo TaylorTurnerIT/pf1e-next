@@ -475,13 +475,14 @@
           <div class="pf1b-selected-tray" data-section="selected-feats">
             <ul class="pf1b-selected-list" role="list">
               {{#each selectedFeats}}
-              <li class="pf1b-selected-chip" data-feat-id="{{featId}}">
+              <li class="pf1b-selected-chip" data-feat-id="{{featId}}" data-pick-id="{{pickId}}">
                 <span>{{name}}</span>
                 <button
                   type="button"
                   class="pf1b-chip-remove"
                   data-action="unpickFeat"
                   data-feat-id="{{featId}}"
+                  data-pick-id="{{pickId}}"
                   aria-label="Remove {{name}}"
                 >
                   ×
@@ -497,18 +498,19 @@
             <h4 class="pf1b-sub-heading">Required Feat Choices</h4>
             <ul class="pf1b-choiceset-list" role="list">
               {{#each activeChoiceSets}}
-              <li class="pf1b-choiceset-row{{#if unresolved}} is-unresolved{{/if}}" data-feat-id="{{featId}}" data-query="{{effectiveQuery}}">
+              <li class="pf1b-choiceset-row{{#if unresolved}} is-unresolved{{/if}}" data-feat-id="{{featId}}" data-pick-id="{{pickId}}" data-query="{{effectiveQuery}}">
                 <div class="pf1b-choiceset-info">
-                  <label class="pf1b-choiceset-label" for="pf1b-choice-{{featId}}">{{prompt}}</label>
+                  <label class="pf1b-choiceset-label" for="pf1b-choice-{{#if pickId}}{{pickId}}{{else}}{{featId}}{{/if}}">{{prompt}}</label>
                   {{#if upgradedToWeaponGroup}}
                   <span class="pf1b-eitr-tag">EitR Fighter Weapon Group</span>
                   {{/if}}
                 </div>
                 <select
-                  id="pf1b-choice-{{featId}}"
+                  id="pf1b-choice-{{#if pickId}}{{pickId}}{{else}}{{featId}}{{/if}}"
                   class="pf1b-select"
                   data-action="resolveChoiceSet"
                   data-feat-id="{{featId}}"
+                  data-pick-id="{{pickId}}"
                   data-flag="{{flag}}"
                 >
                   <option value="">Select…</option>
@@ -586,7 +588,17 @@
               </div>
 
               <div class="pf1b-feat-action">
-                {{#if selected}}
+                {{#if repeatable}}
+                <button
+                  type="button"
+                  class="pf1b-btn{{#if selected}} pf1b-btn--active{{/if}}"
+                  data-action="pickFeat"
+                  data-feat-id="{{featId}}"
+                  {{#unless selectable}}disabled{{/unless}}
+                >
+                  {{#if selected}}Pick Again{{else}}Pick{{/if}}
+                </button>
+                {{else if selected}}
                 <button
                   type="button"
                   class="pf1b-btn pf1b-btn--active"

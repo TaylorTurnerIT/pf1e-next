@@ -167,6 +167,8 @@ export interface DamageDiceResolution {
   readonly effectiveSizeSteps: number;
   readonly totalSizeSteps: number;
   readonly overrideBaseDie: string | null;
+  readonly outcome: "resolved" | "ambiguous-gm-ruling";
+  readonly ambiguities: readonly { readonly tiedOverrides: readonly string[]; readonly tier: SpecificityTier }[];
 }
 
 export function stepDamageDie(baseDie: string, steps: number): string {
@@ -180,15 +182,20 @@ export function evaluateDamageDice(
   rules: readonly DamageDiceRule[],
   context: RollContext,
   rollData: FormulaRollData,
-  options: { rulesetVariant?: RulesetVariant; selectorFilter?: string } = {},
+  options: { rulesetVariant?: RulesetVariant; selectorFilter?: string; polymorphActive?: boolean } = {},
 ): DamageDiceResolution {
   const extraDice: EvaluatedDamageDiePart[] = [];
   let maxActualPositive = 0;
   let minActualNegative = 0;
   let maxEffectivePositive = 0;
   let minEffectiveNegative = 0;
-  let overrideBaseDie: string | null = null;
-  let overrideTier = -1;
+  const overrideCandidates: Array<{
+    readonly die: string;
+    readonly tier: SpecificityTier;
+    readonly priority: number;
+    readonly index: number;
+  }> = [];
+  const polymorphActive = Boolean(options.polymorphActive);
 
   for (let i = 0; i < rules.length; i += 1) {
     const rule = rules[i]!;
@@ -205,8 +212,11 @@ export function evaluateDamageDice(
     if (rule.sizeStepDelta) {
       const { steps, kind } = rule.sizeStepDelta;
       if (kind === "actual") {
-        if (steps > maxActualPositive) maxActualPositive = steps;
-        if (steps < minActualNegative) minActualNegative = steps;
+        // Under Polymorph, non-polymorph actual size spells are suppressed (CombatRules.lean:119-142).
+        if (!polymorphActive) {
+          if (steps > maxActualPositive) maxActualPositive = steps;
+          if (steps < minActualNegative) minActualNegative = steps;
+        }
       } else {
         if (steps > maxEffectivePositive) maxEffectivePositive = steps;
         if (steps < minEffectiveNegative) minEffectiveNegative = steps;
@@ -214,11 +224,12 @@ export function evaluateDamageDice(
     }
 
     if (rule.overrideBaseDie) {
-      const tier = rule.specificityTier ?? SCHEMA_METADATA.specificityTier;
-      if (tier >= overrideTier) {
-        overrideTier = tier;
-        overrideBaseDie = rule.overrideBaseDie;
-      }
+      overrideCandidates.push({
+        die: rule.overrideBaseDie,
+        tier: (rule.specificityTier ?? SCHEMA_METADATA.specificityTier) as SpecificityTier,
+        priority: rule.priority ?? 0,
+        index: i,
+      });
     }
 
     if (rule.diceNumber !== undefined && rule.dieSize) {
@@ -240,6 +251,28 @@ export function evaluateDamageDice(
     }
   }
 
+  let overrideBaseDie: string | null = null;
+  const ambiguities: Array<{ readonly tiedOverrides: readonly string[]; readonly tier: SpecificityTier }> = [];
+  if (overrideCandidates.length > 0) {
+    overrideCandidates.sort((a, b) => {
+      if (b.tier !== a.tier) return b.tier - a.tier;
+      if (b.priority !== a.priority) return b.priority - a.priority;
+      return b.index - a.index;
+    });
+    const winner = overrideCandidates[0]!;
+    overrideBaseDie = winner.die;
+    const topTied = overrideCandidates.filter(
+      (c) => c.tier === winner.tier && c.priority === winner.priority,
+    );
+    const distinctDice = new Set(topTied.map((c) => c.die));
+    if (distinctDice.size > 1) {
+      ambiguities.push({
+        tiedOverrides: topTied.map((c) => c.die),
+        tier: winner.tier,
+      });
+    }
+  }
+
   // Paizo Size-Increase FAQ: at most one actual + one effective size increase stack
   const actualSizeSteps = maxActualPositive + minActualNegative;
   const effectiveSizeSteps = maxEffectivePositive + minEffectiveNegative;
@@ -250,6 +283,8 @@ export function evaluateDamageDice(
     effectiveSizeSteps,
     totalSizeSteps: actualSizeSteps + effectiveSizeSteps,
     overrideBaseDie,
+    outcome: ambiguities.length > 0 ? "ambiguous-gm-ruling" : "resolved",
+    ambiguities,
   };
 }
 

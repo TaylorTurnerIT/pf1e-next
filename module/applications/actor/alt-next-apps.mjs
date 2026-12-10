@@ -415,9 +415,65 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     }
 
+    // Align default rulesetVariant with pf1.rulesetVariant when savedPlan does not pin one
+    let worldRuleset = "paizo_1pp";
+    try {
+      const configured = globalThis.game?.settings?.get?.("pf1", "rulesetVariant");
+      if (configured === "paizo_1pp" || configured === "eitr_2021") {
+        worldRuleset = configured;
+      }
+    }
+    catch {
+      worldRuleset = "paizo_1pp";
+    }
+    const rulesetVariant = savedPlan?.rulesetVariant ?? worldRuleset;
+
+    // Restore abilityGenMode / baseAbilities / budget / levelIncreases and detect live ability divergence
+    const builderWarnings = [];
+    const savedBase = savedPlan?.baseAbilities && typeof savedPlan.baseAbilities === "object"
+      ? savedPlan.baseAbilities
+      : null;
+    let effectiveBaseAbilities = initialAbilities;
+    let effectiveAbilityGenMode = savedPlan?.abilityGenMode ?? (actor ? "imported" : "point-buy");
+    const effectiveExClassPolicy = savedPlan?.exClassPolicy ?? (actor ? "allow-existing" : "strict");
+
+    if (savedBase) {
+      const diverged = ["str", "dex", "con", "int", "wis", "cha"].some(
+        (ab) => savedBase[ab] !== undefined && Number(savedBase[ab]) !== Number(initialAbilities[ab]),
+      );
+      if (diverged) {
+        effectiveBaseAbilities = initialAbilities;
+        effectiveAbilityGenMode = "imported";
+        const msg = "Actor base abilities changed outside the builder; loaded live scores in imported mode.";
+        builderWarnings.push(msg);
+        globalThis.ui?.notifications?.warn?.(msg);
+      }
+      else {
+        effectiveBaseAbilities = {
+          str: Number(savedBase.str ?? initialAbilities.str),
+          dex: Number(savedBase.dex ?? initialAbilities.dex),
+          con: Number(savedBase.con ?? initialAbilities.con),
+          int: Number(savedBase.int ?? initialAbilities.int),
+          wis: Number(savedBase.wis ?? initialAbilities.wis),
+          cha: Number(savedBase.cha ?? initialAbilities.cha),
+        };
+      }
+    }
+
+    const useFractionalBaseBonuses = Boolean(
+      savedPlan?.useFractionalBaseBonuses ?? globalThis.pf1?.settings?.fractional ?? false,
+    );
+
     this.#state = createCharacterBuilderState({
       name: String(actor?.name ?? savedPlan?.name ?? "Adventurer"),
-      ...(savedPlan?.rulesetVariant ? { rulesetVariant: savedPlan.rulesetVariant } : {}),
+      rulesetVariant,
+      abilityGenMode: effectiveAbilityGenMode,
+      exClassPolicy: effectiveExClassPolicy,
+      useFractionalBaseBonuses,
+      ...(typeof savedPlan?.pointBuyBudget === "number" ? { pointBuyBudget: savedPlan.pointBuyBudget } : {}),
+      ...(savedPlan?.levelAbilityIncreases && typeof savedPlan.levelAbilityIncreases === "object"
+        ? { levelAbilityIncreases: savedPlan.levelAbilityIncreases }
+        : {}),
       ...(savedPlan?.raceId ? { raceId: savedPlan.raceId } : {}),
       ...(savedPlan?.racialAbilityBonus ? { racialAbilityBonus: savedPlan.racialAbilityBonus } : {}),
       ...(savedPlan?.roleOverride ? { roleOverride: savedPlan.roleOverride } : {}),
@@ -425,7 +481,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
       ...(effectiveClassLevels ? { classLevels: effectiveClassLevels } : {}),
       level: primaryLevel,
       alignment,
-      baseAbilities: initialAbilities,
+      baseAbilities: effectiveBaseAbilities,
       ...(Array.isArray(savedPlan?.activeArchetypeIds) ? { activeArchetypeIds: savedPlan.activeArchetypeIds } : {}),
       ...(Array.isArray(savedPlan?.selectedFeats) ? { selectedFeats: savedPlan.selectedFeats } : {}),
       ...(savedPlan?.choiceSelections && typeof savedPlan.choiceSelections === "object"
@@ -433,6 +489,7 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         : {}),
       ...(savedPlan?.skillRanks && typeof savedPlan.skillRanks === "object" ? { skillRanks: savedPlan.skillRanks } : {}),
       ...(Array.isArray(savedPlan?.selectedSpellIds) ? { selectedSpellIds: savedPlan.selectedSpellIds } : {}),
+      ...(builderWarnings.length > 0 ? { warnings: builderWarnings } : {}),
     });
   }
 
@@ -560,10 +617,16 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const selectEl of root.querySelectorAll('select[data-action="resolveChoiceSet"]')) {
       selectEl.addEventListener("change", (ev) => {
         const el = ev.currentTarget;
-        const featId = el.dataset?.featId;
+        const pickId = el.dataset?.pickId;
+        const key = pickId || el.dataset?.featId;
         const flag = el.dataset?.flag;
-        if (featId && el.value) {
-          this.#state = resolveChoiceSet(this.#state, featId, el.value, flag ? { flag } : undefined);
+        if (key && el.value) {
+          this.#state = resolveChoiceSet(
+            this.#state,
+            key,
+            el.value,
+            { ...(pickId ? { pickId } : {}), ...(flag ? { flag } : {}) },
+          );
           this.render({ force: false });
         }
       }, { signal });
@@ -691,9 +754,9 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onUnpickFeat(_event, target) {
-    const featId = target.dataset?.featId;
-    if (!featId) return;
-    this.#state = unpickFeat(this.#state, featId);
+    const key = target.dataset?.pickId || target.dataset?.featId;
+    if (!key) return;
+    this.#state = unpickFeat(this.#state, key);
     this.render({ force: false });
   }
 
@@ -753,6 +816,12 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
         const buildPlan = {
           name: result.name,
           rulesetVariant: result.rulesetVariant,
+          abilityGenMode: this.#state.abilityGenMode,
+          exClassPolicy: this.#state.exClassPolicy,
+          useFractionalBaseBonuses: this.#state.useFractionalBaseBonuses,
+          pointBuyBudget: this.#state.pointBuyBudget,
+          baseAbilities: { ...this.#state.baseAbilities },
+          levelAbilityIncreases: { ...this.#state.levelAbilityIncreases },
           alignment: result.alignment,
           raceId: result.raceId,
           raceName: result.raceName,
@@ -761,9 +830,11 @@ export class AltBuilderAppPF extends HandlebarsApplicationMixin(ApplicationV2) {
           classLevels: { ...this.#state.classLevels },
           activeArchetypeIds: [...this.#state.activeArchetypeIds],
           selectedFeats: this.#state.selectedFeats.map((f) => ({
+            pickId: f.pickId,
             featId: f.featId,
             name: f.name,
             takenLevel: f.takenLevel,
+            ...(f.choiceValue ? { choiceValue: f.choiceValue } : {}),
           })),
           choiceSelections: { ...this.#state.choiceSelections },
           skillRanks: { ...this.#state.skillRanks },

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { resolveBonusLedger } from "../../module/engine/bonus-ledger";
+import {
+  CORE_LOSE_DEX_STATUS_IDS,
+  collectDenyDexCauses,
+  effectiveDenyDex,
+  flatFootedDeniesDex,
+  hasUncannyDodge,
+  normalizeDenyDexStatusId,
+} from "../../module/engine/deny-dex";
 import { RulesBonusLedger } from "../../module/rules/stacking";
 import { evaluateFlatModifier } from "../../module/rules/elements/flat-modifier";
 import { evaluateStatReplacements } from "../../module/rules/elements/stat-replacement";
@@ -66,7 +74,7 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
         sourceLabel: "Dragon Scales (Enhancement)",
       });
       const resolved = ledger.resolve();
-      expectDefectWitness(resolved.totals.get("ac-normal") ?? 0, 5, 3, "L1.1-A");
+      expect(resolved.totals.get("ac-normal") ?? 0).toBe(5);
     });
 
     it("[L1.1-B] RulesBonusLedger must allow typedFromAbility deflection and untypedAbilityMod from the same source", () => {
@@ -90,7 +98,7 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
         abilityDerivation: "untypedAbilityMod",
       });
       const resolved = ledger.resolve();
-      expectDefectWitness(resolved.totals.get("ac-normal") ?? 0, 8, 4, "L1.1-B");
+      expect(resolved.totals.get("ac-normal") ?? 0).toBe(8);
     });
   });
 
@@ -111,7 +119,45 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
         {},
       );
       expect(evaluated).toHaveLength(1);
-      expectDefectWitness(evaluated[0]!.abilityDerivation, "untypedAbilityMod", "typedFromAbility", "L1.2-A");
+      expect(evaluated[0]!.abilityDerivation).toBe("untypedAbilityMod");
+    });
+
+    it("[L1.2-HELPERS] pure deny-dex helpers normalize all 12 core loseDexToAC statuses, preserve independent non-status flags, and enforce Uncanny Dodge exemptions", () => {
+      expect(CORE_LOSE_DEX_STATUS_IDS).toHaveLength(12);
+      for (const id of CORE_LOSE_DEX_STATUS_IDS) {
+        expect(normalizeDenyDexStatusId(id)).toBe(id);
+      }
+      expect(normalizeDenyDexStatusId("flat-footed")).toBe("flatFooted");
+      expect(normalizeDenyDexStatusId("flat_footed")).toBe("flatFooted");
+      expect(normalizeDenyDexStatusId("blinded")).toBe("blind");
+
+      // Uncanny Dodge exempts flatFooted and invisible-attacker
+      const ffOnly = collectDenyDexCauses({ statusIds: ["flat-footed", "invisible-attacker"] });
+      expect(effectiveDenyDex(ffOnly, false)).toBe(true);
+      expect(effectiveDenyDex(ffOnly, true)).toBe(false);
+      expect(flatFootedDeniesDex(ffOnly, true)).toBe(false);
+
+      // Uncanny Dodge does NOT exempt blind, cowering, pinned, stunned, helpless, etc.
+      for (const nonExempt of ["blind", "cowering", "dying", "helpless", "paralyzed", "petrified", "pinned", "sleep", "stable", "stunned", "unconscious", "feinted"] as const) {
+        const set = collectDenyDexCauses({ statusIds: [nonExempt] });
+        expect(effectiveDenyDex(set, true)).toBe(true);
+        expect(flatFootedDeniesDex(set, true)).toBe(true);
+      }
+
+      // Independent non-status loseDexToAC flag survives even when flatFooted is also active
+      const ffPlusBuff = collectDenyDexCauses({
+        statusIds: ["flatFooted"],
+        hasNonStatusLoseDexFlag: true,
+      });
+      expect(ffPlusBuff.has("flatFooted")).toBe(true);
+      expect(ffPlusBuff.has("other")).toBe(true);
+      expect(effectiveDenyDex(ffPlusBuff, true)).toBe(true);
+      expect(flatFootedDeniesDex(ffPlusBuff, true)).toBe(true);
+
+      // Shared hasUncannyDodge detects active feature item OR roll option
+      expect(hasUncannyDodge(["self:feature:uncanny-dodge"])).toBe(true);
+      expect(hasUncannyDodge({ items: [{ name: "Uncanny Dodge", isActive: true }] })).toBe(true);
+      expect(hasUncannyDodge({ items: [{ name: "Uncanny Dodge", isActive: false }] })).toBe(false);
     });
 
     it("[L1.2-B] pipeline registers base AC ability contribution in untypedAbilityMod bucket (no double Dex)", () => {
@@ -298,8 +344,7 @@ describe("L1 — Bonus Algebra, Stacking & Dex-Denial Invariants", () => {
         createRollContext(),
       );
       expect(res.ambiguities).toHaveLength(1);
-      const outcome = (res as unknown as { outcome?: string }).outcome;
-      expectDefectWitness(outcome, "ambiguous-gm-ruling", undefined, "L1.5-A");
+      expect(res.outcome).toBe("ambiguous-gm-ruling");
     });
   });
 });

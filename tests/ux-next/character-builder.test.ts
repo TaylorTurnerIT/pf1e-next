@@ -338,7 +338,11 @@ describe("Phase 3-1: Guided WotR-Style Character Builder & Archetype Diff Swappe
         activeStep: "feats-choices",
       });
       state = selectClass(state, "fighter", 4, { index });
-      state = setAbilityScores(state, { str: 16, dex: 16, con: 14, int: 10, wis: 12, cha: 10 });
+      state = setAbilityScores(
+        state,
+        { str: 16, dex: 16, con: 14, int: 10, wis: 12, cha: 10 },
+        { pointBuyBudget: 27 },
+      );
 
       // Under strict Paizo 1PP: Power Attack & Weapon Finesse are legal, EitR-exclusive feats hidden, Weapon Focus uses single weapon
       state = pickFeat(state, "feat:power_attack", { index });
@@ -486,7 +490,7 @@ describe("Phase 3-1: Guided WotR-Style Character Builder & Archetype Diff Swappe
     wizard = setAbilityScores(
       wizard,
       { str: 8, dex: 14, con: 14, int: 18, wis: 12, cha: 10 },
-      { levelAbilityIncreases: { int: 3 } },
+      { levelAbilityIncreases: { int: 3 }, pointBuyBudget: 27 },
     );
     wizard = allocateSkillRanks(wizard, {
       spellcraft: 12,

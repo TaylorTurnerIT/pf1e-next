@@ -14,7 +14,11 @@
  */
 
 import { BonusLedger } from "../../engine/bonus-ledger.ts";
-import { DEFAULT_ACTOR_PREPARATION_PIPELINE, stepDamageDie } from "../../rules/index.ts";
+import {
+  DEFAULT_ACTOR_PREPARATION_PIPELINE,
+  extractPipelineItemMetadata,
+  stepDamageDie,
+} from "../../rules/index.ts";
 import {
   buildUnifiedStrikes,
   collectDrBypassTraits,
@@ -1019,26 +1023,10 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
       classes[tag] = Number(item.system?.level ?? 1);
     }
 
-    const itemRules = Array.isArray(item.flags?.["pf1-next"]?.rules) ? item.flags["pf1-next"].rules : [];
-    const enabled
-      = item.type === "buff"
-        ? Boolean(item.system?.active)
-        : (item.type === "weapon" || item.type === "equipment"
-            ? Boolean(item.system?.equipped ?? true)
-            : !item.system?.disabled);
+    const extracted = extractPipelineItemMetadata(item, actor);
+    const enabled = extracted.enabled;
 
-    pipelineItems.push({
-      id: String(item.id),
-      name: String(item.name ?? tag),
-      tag,
-      type: String(item.type ?? "feat"),
-      enabled,
-      rules: itemRules,
-      ...(typeof item._stats?.createdTime === "number" ? { createdTime: item._stats.createdTime } : {}),
-    });
-    if (enabled && itemRules.length > 0) {
-      rules.push(...itemRules);
-    }
+    pipelineItems.push(extracted.pipelineItem);
 
     if (item.type === "feat" || item.type === "buff" || item.type === "class") {
       ownedStanceItems.push({
@@ -1065,20 +1053,8 @@ export function buildPipelineBundleFromActor(actor, activeStances = new Set(), g
       });
     }
 
-    if (item.type === "equipment" && item.system?.equipped) {
-      const sub = String(item.system?.subType ?? "").toLowerCase();
-      if (sub === "armor" || sub === "shield") {
-        equippedArmors.push({
-          id: String(item.id),
-          name: String(item.name ?? sub),
-          kind: sub,
-          baseAC: Number(item.system?.armor?.value ?? 0),
-          enhAC: Number(item.system?.armor?.enh ?? 0),
-          maxDex: item.system?.armor?.dex ?? null,
-          isBroken: Boolean(item.system?.broken),
-          equipped: true,
-        });
-      }
+    if (extracted.equippedArmor) {
+      equippedArmors.push(extracted.equippedArmor);
     }
 
     if (item.type === "weapon" || item.type === "attack") {

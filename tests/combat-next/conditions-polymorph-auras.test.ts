@@ -746,7 +746,9 @@ describe("P2-3: PolymorphManager — Catalog, Cave Druid Wild Shape, Gear Meldin
     const wildStatus = wildMgr.state.evaluation.gearStatuses.find((g) => g.itemId === "wild_plate");
     expect(wildStatus?.melded).toBe(true);
     expect(wildStatus?.armorAcRetained).toBe(true);
-    expect(wildStatus?.armorCheckPenaltyApplies).toBe(false);
+    // Wild armor preserves ACP/ASF/speed penalties while melded (FeatSchedule.lean:215; CRB p. 463).
+    expect(wildStatus?.armorCheckPenaltyApplies).toBe(true);
+    expect(wildStatus?.effectiveArmorCheckPenalty).toBe(-5);
     // AC bonus total = +9 armor +1 enh +4 NA -1 Large = +13!
     expect(wildMgr.state.acBonusTotal).toBe(13);
     expect(wildMgr.state.saveBonuses.will).toBe(3);

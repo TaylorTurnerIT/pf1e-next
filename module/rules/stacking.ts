@@ -1,23 +1,20 @@
 /**
- * Pure algebraic PF1e modifier stacking engine for Stage 3 and Stage 5.
+ * Pure algebraic PF1e modifier stacking adapter for Stage 3 and Stage 5.
  *
- * Enforces all laws from formal/PF1e/BonusAlgebra.lean and docs/audit/pf1e_next_architecture.md:
- * 1. Commutativity & associativity (order-independent totals and deterministic diagnostics).
- * 2. Exact 23-type separation + explicit penalties.
- * 3. Same-source deduplication (max(+) for bonuses, min(-) for penalties).
- * 4. Paizo FAQ #v5748eaic9sgk double-ability-modifier guard for untypedAbilityMod.
- * 5. Inherent +5 cap on ability score targets (str..cha).
- * 6. Hierarchical target projection (all-saves -> fort/ref/will; ac -> ac-normal/ac-touch/ac-ff/cmd/cmd-ff;
- *    attack -> melee-attack/ranged-attack; damage -> melee-damage/ranged-damage).
- * 7. Shadowed-bonus diagnostics and non-mutating clone() for Stage 5 roll-time evaluation.
+ * Delegates all algebraic reduction to the single canonical `resolveBonusLedger()`
+ * implementation in `module/engine/bonus-ledger.ts` (mirroring `formal/PF1e/BonusAlgebra.lean:110-202`),
+ * eliminating duplicate stacking engines permanently (Master Spec v2.5 L1.1).
  *
- * Designed with a narrow StackingLedgerLike interface so `module/engine/bonus-ledger.ts`
- * plugs directly into ActorPreparationPipeline upon Wave 0B-1 merge.
+ * Provenance: original_book_verified: false.
  */
 
 import {
-  ABILITY_KEYS,
-  PF1_STACKING_BONUS_TYPES,
+  isAbilityTarget,
+  resolveBonusLedger,
+  type BonusLedgerEntry,
+} from "../engine/bonus-ledger";
+import type { DenyDexCause } from "../engine/deny-dex";
+import {
   type AbilityDerivation,
   type AbilityKey,
   type PF1BonusType,
@@ -49,11 +46,10 @@ export interface StackingLedgerLike {
 
 export interface StackingLedgerOptions {
   readonly denyDexToAC?: boolean;
+  readonly denyDexCauses?: ReadonlySet<DenyDexCause>;
+  readonly hasUncannyDodge?: boolean;
   readonly knownSkills?: readonly string[];
 }
-
-const STACKING_TYPES = new Set<PF1BonusType>(PF1_STACKING_BONUS_TYPES);
-const ABILITY_TARGET_SET = new Set<string>(ABILITY_KEYS);
 
 const TOUCH_EXCLUDED_AC_TYPES = new Set<PF1BonusType>([
   "armor",
@@ -90,23 +86,15 @@ const CMD_FF_POSITIVE_AC_TYPES = new Set<PF1BonusType>([
   "sacred",
 ]);
 
-function compareEntriesDeterministically(a: LedgerModifierEntry, b: LedgerModifierEntry): number {
-  const tagCmp = a.sourceTag.localeCompare(b.sourceTag);
-  if (tagCmp !== 0) return tagCmp;
-  const labelCmp = a.sourceLabel.localeCompare(b.sourceLabel);
-  if (labelCmp !== 0) return labelCmp;
-  return a.bonusType.localeCompare(b.bonusType);
-}
-
 /**
- * Project a broad PF1e selector into canonical leaf targets before max/min reduction.
+ * Project a broad PF1e selector into canonical leaf targets before canonical `resolveBonusLedger` reduction.
  */
 export function projectTargetSelectors(
   entry: LedgerModifierEntry,
   options: StackingLedgerOptions = {},
 ): LedgerModifierEntry[] {
   const { target, value, bonusType } = entry;
-  const isPenalty = value < 0;
+  const isPenalty = value < 0 || bonusType === "penalty";
   const denyDex = options.denyDexToAC === true;
 
   if (target === "all-saves") {
@@ -131,7 +119,7 @@ export function projectTargetSelectors(
       projected.push({ ...entry, target: "ac-touch" });
     }
 
-    // ac-ff (never gets positive dodge; penalties and all other AC bonuses apply)
+    // ac-ff (never gets positive dodge unless Uncanny Dodge cutover applies in Wave 1B; penalties and all other AC bonuses apply)
     if (!isPositiveDodge) {
       projected.push({ ...entry, target: "ac-ff" });
     }
@@ -189,7 +177,11 @@ export function projectTargetSelectors(
 }
 
 /**
- * Default pure algebraic BonusLedger implementation for the rules pipeline.
+ * Thin adapter over `resolveBonusLedger()` (`module/engine/bonus-ledger.ts`).
+ * Preserves exact pipeline leaf target keys while guaranteeing single-engine
+ * Lean BonusAlgebra semantics (no cross-type dedup on non-stacking types,
+ * cross-stacking same-source merge, inherent +5 strictly on ability targets,
+ * order-independent totals and deterministic diagnostics).
  */
 export class RulesBonusLedger implements StackingLedgerLike {
   private readonly entries: LedgerModifierEntry[] = [];
@@ -246,217 +238,28 @@ export class RulesBonusLedger implements StackingLedgerLike {
     for (let t = 0; t < sortedTargets.length; t += 1) {
       const target = sortedTargets[t]!;
       const targetEntries = byTarget.get(target)!;
-      const total = resolveTargetEntries(target, targetEntries, shadowed);
-      totals.set(target, total);
+      const canonicalTarget = isAbilityTarget(target) ? target : `__leaf__:${target}`;
+      const ledgerEntries: BonusLedgerEntry[] = targetEntries.map((entry) => ({
+        target: canonicalTarget,
+        value: entry.value,
+        bonusType: entry.bonusType,
+        sourceTag: entry.sourceTag,
+        sourceLabel: entry.sourceLabel,
+        ...(entry.abilitySource !== undefined ? { abilitySource: entry.abilitySource } : {}),
+        ...(entry.abilityDerivation !== undefined ? { abilityDerivation: entry.abilityDerivation } : {}),
+      }));
+
+      const res = resolveBonusLedger(canonicalTarget, ledgerEntries);
+      totals.set(target, res.total);
+      for (let s = 0; s < res.shadowedModifiers.length; s += 1) {
+        const diag = res.shadowedModifiers[s]!;
+        shadowed.push({
+          ...diag,
+          target,
+        });
+      }
     }
 
     return { totals, shadowed };
   }
-}
-
-function resolveTargetEntries(
-  target: string,
-  entries: readonly LedgerModifierEntry[],
-  shadowed: ShadowedModifierDiagnostic[],
-): number {
-  const positives: LedgerModifierEntry[] = [];
-  const negatives: LedgerModifierEntry[] = [];
-
-  for (let i = 0; i < entries.length; i += 1) {
-    const entry = entries[i]!;
-    if (entry.value > 0) {
-      positives.push(entry);
-    } else if (entry.value < 0) {
-      negatives.push(entry);
-    }
-  }
-
-  // Sort deterministically so tie-breaking is 100% order-independent
-  positives.sort(compareEntriesDeterministically);
-  negatives.sort(compareEntriesDeterministically);
-
-  // 1. Penalties: same-source dedupe via min(-), then sum across distinct sources (CRB p. 208, RE-003)
-  const penaltyBySource = new Map<string, LedgerModifierEntry>();
-  for (let i = 0; i < negatives.length; i += 1) {
-    const entry = negatives[i]!;
-    const existing = penaltyBySource.get(entry.sourceTag);
-    if (!existing) {
-      penaltyBySource.set(entry.sourceTag, entry);
-    } else if (entry.value < existing.value) {
-      shadowed.push({
-        target,
-        bonusType: existing.bonusType,
-        lostValue: existing.value,
-        sourceLabel: existing.sourceLabel,
-        sourceTag: existing.sourceTag,
-        shadowedByLabel: entry.sourceLabel,
-        shadowedByTag: entry.sourceTag,
-        winningValue: entry.value,
-        reason: "same-source",
-      });
-      penaltyBySource.set(entry.sourceTag, entry);
-    } else {
-      shadowed.push({
-        target,
-        bonusType: entry.bonusType,
-        lostValue: entry.value,
-        sourceLabel: entry.sourceLabel,
-        sourceTag: entry.sourceTag,
-        shadowedByLabel: existing.sourceLabel,
-        shadowedByTag: existing.sourceTag,
-        winningValue: existing.value,
-        reason: "same-source",
-      });
-    }
-  }
-
-  let penaltyTotal = 0;
-  for (const pen of penaltyBySource.values()) {
-    penaltyTotal += pen.value;
-  }
-
-  // 2. Positive bonuses: same-source guard via max(+) before type bucketing (Trap_135)
-  const positiveBySource = new Map<string, LedgerModifierEntry>();
-  for (let i = 0; i < positives.length; i += 1) {
-    const entry = positives[i]!;
-    const existing = positiveBySource.get(entry.sourceTag);
-    if (!existing) {
-      positiveBySource.set(entry.sourceTag, entry);
-    } else if (entry.value > existing.value) {
-      shadowed.push({
-        target,
-        bonusType: existing.bonusType,
-        lostValue: existing.value,
-        sourceLabel: existing.sourceLabel,
-        sourceTag: existing.sourceTag,
-        shadowedByLabel: entry.sourceLabel,
-        shadowedByTag: entry.sourceTag,
-        winningValue: entry.value,
-        reason: "same-source",
-      });
-      positiveBySource.set(entry.sourceTag, entry);
-    } else {
-      shadowed.push({
-        target,
-        bonusType: entry.bonusType,
-        lostValue: entry.value,
-        sourceLabel: entry.sourceLabel,
-        sourceTag: entry.sourceTag,
-        shadowedByLabel: existing.sourceLabel,
-        shadowedByTag: existing.sourceTag,
-        winningValue: existing.value,
-        reason: "same-source",
-      });
-    }
-  }
-
-  // 3. Bucket surviving positive bonuses
-  const nonStackingBuckets = new Map<PF1BonusType, LedgerModifierEntry>();
-  const untypedAbilityBuckets = new Map<AbilityKey, LedgerModifierEntry>();
-  let stackingBonusTotal = 0;
-
-  for (const entry of positiveBySource.values()) {
-    if (entry.bonusType === "penalty") continue;
-
-    // Paizo FAQ #v5748eaic9sgk (Trap_118): untyped bonuses derived from the same ability never stack
-    if (
-      STACKING_TYPES.has(entry.bonusType)
-      && entry.abilityDerivation === "untypedAbilityMod"
-      && entry.abilitySource
-    ) {
-      const existing = untypedAbilityBuckets.get(entry.abilitySource);
-      if (!existing) {
-        untypedAbilityBuckets.set(entry.abilitySource, entry);
-      } else if (entry.value > existing.value) {
-        shadowed.push({
-          target,
-          bonusType: existing.bonusType,
-          lostValue: existing.value,
-          sourceLabel: existing.sourceLabel,
-          sourceTag: existing.sourceTag,
-          shadowedByLabel: entry.sourceLabel,
-          shadowedByTag: entry.sourceTag,
-          winningValue: entry.value,
-          reason: "same-ability-untyped",
-        });
-        untypedAbilityBuckets.set(entry.abilitySource, entry);
-      } else {
-        shadowed.push({
-          target,
-          bonusType: entry.bonusType,
-          lostValue: entry.value,
-          sourceLabel: entry.sourceLabel,
-          sourceTag: entry.sourceTag,
-          shadowedByLabel: existing.sourceLabel,
-          shadowedByTag: existing.sourceTag,
-          winningValue: existing.value,
-          reason: "same-ability-untyped",
-        });
-      }
-      continue;
-    }
-
-    if (STACKING_TYPES.has(entry.bonusType)) {
-      stackingBonusTotal += entry.value;
-      continue;
-    }
-
-    // Non-stacking bonusType: max(+)
-    const existing = nonStackingBuckets.get(entry.bonusType);
-    if (!existing) {
-      nonStackingBuckets.set(entry.bonusType, entry);
-    } else if (entry.value > existing.value) {
-      shadowed.push({
-        target,
-        bonusType: existing.bonusType,
-        lostValue: existing.value,
-        sourceLabel: existing.sourceLabel,
-        sourceTag: existing.sourceTag,
-        shadowedByLabel: entry.sourceLabel,
-        shadowedByTag: entry.sourceTag,
-        winningValue: entry.value,
-        reason: "non-stacking-type",
-      });
-      nonStackingBuckets.set(entry.bonusType, entry);
-    } else {
-      shadowed.push({
-        target,
-        bonusType: entry.bonusType,
-        lostValue: entry.value,
-        sourceLabel: entry.sourceLabel,
-        sourceTag: entry.sourceTag,
-        shadowedByLabel: existing.sourceLabel,
-        shadowedByTag: existing.sourceTag,
-        winningValue: existing.value,
-        reason: "non-stacking-type",
-      });
-    }
-  }
-
-  let positiveTotal = stackingBonusTotal;
-  for (const entry of untypedAbilityBuckets.values()) {
-    positiveTotal += entry.value;
-  }
-
-  for (const [bonusType, entry] of nonStackingBuckets) {
-    let val = entry.value;
-    // Inherent +5 clamp on ability scores (CRB p. 15, p. 537)
-    if (bonusType === "inherent" && ABILITY_TARGET_SET.has(target) && val > 5) {
-      shadowed.push({
-        target,
-        bonusType: "inherent",
-        lostValue: val - 5,
-        sourceLabel: entry.sourceLabel,
-        sourceTag: entry.sourceTag,
-        shadowedByLabel: "PF1e Inherent Bonus Cap (+5)",
-        shadowedByTag: "pf1:inherent-cap",
-        winningValue: 5,
-        reason: "inherent-cap",
-      });
-      val = 5;
-    }
-    positiveTotal += val;
-  }
-
-  return positiveTotal + penaltyTotal;
 }

@@ -119,6 +119,7 @@ export interface ResolvedStatReplacement {
 export interface StatReplacementResolution {
   readonly byTarget: ReadonlyMap<string, ResolvedStatReplacement>;
   readonly ambiguities: readonly { target: string; tiedSources: string[]; tier: SpecificityTier }[];
+  readonly outcome: "resolved" | "ambiguous-gm-ruling";
 }
 
 export function evaluateStatReplacements(
@@ -202,7 +203,11 @@ export function evaluateStatReplacements(
     });
   }
 
-  return { byTarget, ambiguities };
+  return {
+    byTarget,
+    ambiguities,
+    outcome: ambiguities.length > 0 ? "ambiguous-gm-ruling" : "resolved",
+  };
 }
 
 function resolveEffectiveMod(

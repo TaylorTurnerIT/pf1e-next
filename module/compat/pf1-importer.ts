@@ -20,8 +20,12 @@
  */
 
 import {
+  isAbilityTarget,
+  resolveBonusLedger,
+  type BonusLedgerEntry,
+} from "../engine/bonus-ledger";
+import {
   ABILITY_KEYS,
-  PF1_STACKING_BONUS_TYPES,
   createRuleCitation,
   type AbilityDerivation,
   type AbilityKey,
@@ -269,7 +273,6 @@ export interface StatblockLibraryEntryInput {
   readonly [key: string]: unknown;
 }
 
-const STACKING_TYPES: ReadonlySet<PF1BonusType> = new Set(PF1_STACKING_BONUS_TYPES);
 
 const SIZE_AC_MODIFIER: Readonly<Record<string, number>> = Object.freeze({
   fine: 8,
@@ -621,182 +624,25 @@ function resolveRawTarget(
   target: string,
   entries: readonly PreviewModifierEntry[],
 ): PreviewTargetResolution {
-  const shadowed: ShadowedModifierDiagnostic[] = [];
-
-  // Separate positive bonuses and penalties (value < 0 or bonusType === "penalty")
-  const positives: PreviewModifierEntry[] = [];
-  const penalties: PreviewModifierEntry[] = [];
-
+  const canonicalTarget = isAbilityTarget(target) ? target : `__leaf__:${target}`;
+  const ledgerEntries: BonusLedgerEntry[] = [];
   for (const entry of entries) {
     if (entry.value === 0) continue;
-    if (entry.value < 0 || entry.bonusType === "penalty") {
-      penalties.push(entry);
-    } else {
-      positives.push(entry);
-    }
+    ledgerEntries.push({
+      target: canonicalTarget,
+      value: entry.value,
+      bonusType: entry.bonusType,
+      sourceTag: entry.sourceTag,
+      sourceLabel: entry.sourceLabel,
+      ...(entry.abilitySource !== undefined ? { abilitySource: entry.abilitySource } : {}),
+      ...(entry.abilityDerivation !== undefined ? { abilityDerivation: entry.abilityDerivation } : {}),
+    });
   }
-
-  // Step 1: Same-source guard on positive bonuses across ALL bonus types (CRB p. 208 / Trap_135)
-  const positiveBySource = new Map<string, PreviewModifierEntry>();
-  for (const entry of positives) {
-    const existing = positiveBySource.get(entry.sourceTag);
-    if (!existing) {
-      positiveBySource.set(entry.sourceTag, entry);
-      continue;
-    }
-    if (entry.value > existing.value) {
-      shadowed.push({
-        target,
-        bonusType: existing.bonusType,
-        lostValue: existing.value,
-        sourceLabel: existing.sourceLabel,
-        sourceTag: existing.sourceTag,
-        shadowedByLabel: entry.sourceLabel,
-        shadowedByTag: entry.sourceTag,
-        winningValue: entry.value,
-        reason: "same-source",
-      });
-      positiveBySource.set(entry.sourceTag, entry);
-    } else {
-      shadowed.push({
-        target,
-        bonusType: entry.bonusType,
-        lostValue: entry.value,
-        sourceLabel: entry.sourceLabel,
-        sourceTag: entry.sourceTag,
-        shadowedByLabel: existing.sourceLabel,
-        shadowedByTag: existing.sourceTag,
-        winningValue: existing.value,
-        reason: "same-source",
-      });
-    }
-  }
-
-  // Step 2: Same-ability untyped guard (Paizo June 2013 FAQ / Trap_118)
-  const afterAbilityGuard: PreviewModifierEntry[] = [];
-  const untypedAbilityBest = new Map<AbilityKey, PreviewModifierEntry>();
-
-  for (const entry of positiveBySource.values()) {
-    if (
-      STACKING_TYPES.has(entry.bonusType) &&
-      entry.abilityDerivation === "untypedAbilityMod" &&
-      entry.abilitySource
-    ) {
-      const existing = untypedAbilityBest.get(entry.abilitySource);
-      if (!existing) {
-        untypedAbilityBest.set(entry.abilitySource, entry);
-      } else if (entry.value > existing.value) {
-        shadowed.push({
-          target,
-          bonusType: existing.bonusType,
-          lostValue: existing.value,
-          sourceLabel: existing.sourceLabel,
-          sourceTag: existing.sourceTag,
-          shadowedByLabel: entry.sourceLabel,
-          shadowedByTag: entry.sourceTag,
-          winningValue: entry.value,
-          reason: "same-ability-untyped",
-        });
-        untypedAbilityBest.set(entry.abilitySource, entry);
-      } else {
-        shadowed.push({
-          target,
-          bonusType: entry.bonusType,
-          lostValue: entry.value,
-          sourceLabel: entry.sourceLabel,
-          sourceTag: entry.sourceTag,
-          shadowedByLabel: existing.sourceLabel,
-          shadowedByTag: existing.sourceTag,
-          winningValue: existing.value,
-          reason: "same-ability-untyped",
-        });
-      }
-    } else {
-      afterAbilityGuard.push(entry);
-    }
-  }
-  for (const bestAbilityEntry of untypedAbilityBest.values()) {
-    afterAbilityGuard.push(bestAbilityEntry);
-  }
-
-  // Step 3: Non-stacking typed buckets take max(+); stacking types sum across distinct sources
-  let total = 0;
-  const typedBuckets = new Map<PF1BonusType, PreviewModifierEntry>();
-
-  for (const entry of afterAbilityGuard) {
-    if (STACKING_TYPES.has(entry.bonusType)) {
-      total += entry.value;
-      continue;
-    }
-
-    const existing = typedBuckets.get(entry.bonusType);
-    if (!existing) {
-      typedBuckets.set(entry.bonusType, entry);
-      continue;
-    }
-    if (entry.value > existing.value) {
-      shadowed.push({
-        target,
-        bonusType: existing.bonusType,
-        lostValue: existing.value,
-        sourceLabel: existing.sourceLabel,
-        sourceTag: existing.sourceTag,
-        shadowedByLabel: entry.sourceLabel,
-        shadowedByTag: entry.sourceTag,
-        winningValue: entry.value,
-        reason: "non-stacking-type",
-      });
-      typedBuckets.set(entry.bonusType, entry);
-    } else {
-      shadowed.push({
-        target,
-        bonusType: entry.bonusType,
-        lostValue: entry.value,
-        sourceLabel: entry.sourceLabel,
-        sourceTag: entry.sourceTag,
-        shadowedByLabel: existing.sourceLabel,
-        shadowedByTag: existing.sourceTag,
-        winningValue: existing.value,
-        reason: "non-stacking-type",
-      });
-    }
-  }
-
-  const isAbilityTarget = (ABILITY_KEYS as readonly string[]).includes(target);
-  for (const [bonusType, winner] of typedBuckets.entries()) {
-    if (bonusType === "inherent" && isAbilityTarget && winner.value > 5) {
-      total += 5;
-      shadowed.push({
-        target,
-        bonusType,
-        lostValue: winner.value - 5,
-        sourceLabel: winner.sourceLabel,
-        sourceTag: winner.sourceTag,
-        shadowedByLabel: "PF1e Inherent +5 Cap",
-        shadowedByTag: "rule:inherent-cap",
-        winningValue: 5,
-        reason: "inherent-cap",
-      });
-    } else {
-      total += winner.value;
-    }
-  }
-
-  // Step 4: Penalties stack across distinct sources, taking min(-) within same source
-  const penaltyBySource = new Map<string, PreviewModifierEntry>();
-  for (const pen of penalties) {
-    const existing = penaltyBySource.get(pen.sourceTag);
-    if (!existing) {
-      penaltyBySource.set(pen.sourceTag, pen);
-    } else if (pen.value < existing.value) {
-      penaltyBySource.set(pen.sourceTag, pen);
-    }
-  }
-  for (const pen of penaltyBySource.values()) {
-    total += pen.value;
-  }
-
-  return { total, shadowed };
+  const res = resolveBonusLedger(canonicalTarget, ledgerEntries);
+  return {
+    total: res.total,
+    shadowed: res.shadowedModifiers.map((diag) => ({ ...diag, target })),
+  };
 }
 
 /**

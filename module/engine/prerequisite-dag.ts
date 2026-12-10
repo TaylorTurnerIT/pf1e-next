@@ -712,6 +712,12 @@ export interface FeatDefinition {
   readonly prerequisites: readonly PrerequisiteClause[];
   /** Optional EitR 2021 alternate prerequisites replacing 1PP prerequisites when EitR is active. */
   readonly eitrPrerequisites?: readonly PrerequisiteClause[];
+  /** True when this feat can only be selected at character level 1 (FeatSchedule.lean). */
+  readonly firstLevelOnly?: boolean;
+  /** True when this feat may be taken multiple times. */
+  readonly repeatable?: boolean;
+  /** True when repeated picks must select distinct choice values (e.g. Weapon Focus). */
+  readonly requiresDistinctChoice?: boolean;
 }
 
 export interface ActorPrerequisiteState {
@@ -764,12 +770,25 @@ function getEffectiveClassLevel(
     }
   }
 
-  // Official Fighter-level equivalences for feat prerequisites (Brawler, Swashbuckler, Warpriest, Magus 10+).
+  // Official Fighter-level equivalences for feat prerequisites (additive stacking per PF1e RAW:
+  // Brawler Martial Training, Swashbuckler Finesse, Magus Fighter Training 1/2 level at L10+).
   if (reqNorm === "fighter") {
-    const brawler = state.classLevels.brawler ?? state.classLevels["class:brawler"] ?? 0;
-    const swash = state.classLevels.swashbuckler ?? state.classLevels["class:swashbuckler"] ?? 0;
-    const magus = state.classLevels.magus ?? state.classLevels["class:magus"] ?? 0;
-    total = Math.max(total, brawler, swash, magus >= 10 ? magus - 3 : 0);
+    let brawler = 0;
+    let swash = 0;
+    let magus = 0;
+    for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+      const norm = normalizeClassTag(rawCls);
+      if (norm === "brawler") brawler += lvl;
+      else if (norm === "swashbuckler") swash += lvl;
+      else if (norm === "magus") magus += lvl;
+    }
+    const magusFighterEq = magus >= 10 ? Math.floor(magus / 2) : 0;
+    total += brawler + swash + magusFighterEq;
+  } else if (reqNorm === "monk") {
+    // Brawler Martial Training counts Brawler levels as Monk levels for feat prerequisites (stacking with Monk).
+    for (const [rawCls, lvl] of Object.entries(state.classLevels)) {
+      if (normalizeClassTag(rawCls) === "brawler") total += lvl;
+    }
   }
 
   if (state.effectiveClassLevels) {
@@ -1170,19 +1189,111 @@ export function validateFeatSchedule(
     }
   }
 
-  // 2. Evaluate picks in chronological order (takenLevel, then selectionOrder).
-  const ordered = [...picks].sort((a, b) => {
-    if (a.takenLevel !== b.takenLevel) return a.takenLevel - b.takenLevel;
-    return (a.selectionOrder ?? 0) - (b.selectionOrder ?? 0);
-  });
+  // 2. Group picks by takenLevel (strict ascending chronological order).
+  // Within the same level:
+  // - If explicit distinct selectionOrder values are given, preserve exact selectionOrder
+  //   so dependent feats cannot precede their prerequisites (`takenLevel < depLevel || (takenLevel === depLevel && selectionOrder < depOrder)`).
+  // - If selectionOrder is omitted or tied, topologically sort same-level picks by feat dependencies
+  //   so valid same-level permutations (e.g., [Cleave@1, Power Attack@1]) are invariant while cycles still fail.
+  const indexedPicks = picks.map((pick, idx) => ({ pick, idx }));
+  const byLevel = new Map<number, Array<{ pick: ScheduledFeatPick; idx: number }>>();
+  for (const item of indexedPicks) {
+    const list = byLevel.get(item.pick.takenLevel);
+    if (list) list.push(item);
+    else byLevel.set(item.pick.takenLevel, [item]);
+  }
+
+  const ordered: ScheduledFeatPick[] = [];
+  const sortedLevels = [...byLevel.keys()].sort((a, b) => a - b);
+  for (const lvl of sortedLevels) {
+    const group = byLevel.get(lvl)!;
+    const hasExplicitOrdering =
+      group.length > 1 &&
+      group.every((g) => g.pick.selectionOrder !== undefined) &&
+      new Set(group.map((g) => g.pick.selectionOrder)).size === group.length;
+
+    if (hasExplicitOrdering) {
+      group.sort((a, b) => (a.pick.selectionOrder ?? 0) - (b.pick.selectionOrder ?? 0));
+      for (const g of group) ordered.push(g.pick);
+      continue;
+    }
+
+    // Topological sort within the same takenLevel (Kahn's algorithm, tie-broken by selectionOrder then original idx).
+    const sameLevelIds = new Set(group.map((g) => normalizeFeatId(g.pick.feat.id)));
+    const inDegree = new Map<number, number>();
+    const dependentsByFeatId = new Map<string, number[]>();
+
+    for (const item of group) {
+      const id = normalizeFeatId(item.pick.feat.id);
+      const rawDeps = extractRequiredFeatIds(item.pick.feat.prerequisites);
+      const eitrDeps = item.pick.feat.eitrPrerequisites
+        ? extractRequiredFeatIds(item.pick.feat.eitrPrerequisites)
+        : [];
+      const uniqueSameLevelDeps = new Set(
+        [...rawDeps, ...eitrDeps].filter((d) => d !== id && sameLevelIds.has(d)),
+      );
+      inDegree.set(item.idx, uniqueSameLevelDeps.size);
+      for (const depId of uniqueSameLevelDeps) {
+        const list = dependentsByFeatId.get(depId);
+        if (list) list.push(item.idx);
+        else dependentsByFeatId.set(depId, [item.idx]);
+      }
+    }
+
+    const ready = group
+      .filter((item) => (inDegree.get(item.idx) ?? 0) === 0)
+      .sort((a, b) => {
+        const ordDiff = (a.pick.selectionOrder ?? 0) - (b.pick.selectionOrder ?? 0);
+        return ordDiff !== 0 ? ordDiff : a.idx - b.idx;
+      });
+    const emittedIdx = new Set<number>();
+
+    while (ready.length > 0) {
+      const next = ready.shift()!;
+      if (emittedIdx.has(next.idx)) continue;
+      emittedIdx.add(next.idx);
+      ordered.push(next.pick);
+      const nextId = normalizeFeatId(next.pick.feat.id);
+      for (const depIdx of dependentsByFeatId.get(nextId) ?? []) {
+        const deg = (inDegree.get(depIdx) ?? 1) - 1;
+        inDegree.set(depIdx, deg);
+        if (deg === 0) {
+          const depItem = group.find((g) => g.idx === depIdx);
+          if (depItem && !emittedIdx.has(depItem.idx)) {
+            ready.push(depItem);
+            ready.sort((a, b) => {
+              const ordDiff = (a.pick.selectionOrder ?? 0) - (b.pick.selectionOrder ?? 0);
+              return ordDiff !== 0 ? ordDiff : a.idx - b.idx;
+            });
+          }
+        }
+      }
+    }
+
+    // Append any remaining cyclic picks in deterministic order so their missing prereqs are reported.
+    for (const item of group) {
+      if (!emittedIdx.has(item.idx)) {
+        ordered.push(item.pick);
+      }
+    }
+  }
 
   const priorFeats: string[] = [];
   const results: PrerequisiteCheckResult[] = [];
 
   for (const pick of ordered) {
     const state = stateAtLevel(pick.takenLevel, priorFeats);
-    const res = checkFeatPrerequisites(pick.feat, state);
-    results.push(res);
+    const baseRes = checkFeatPrerequisites(pick.feat, state);
+    if (pick.feat.firstLevelOnly && pick.takenLevel > 1) {
+      const msg = `${pick.feat.name} can only be taken at 1st level (taken at level ${pick.takenLevel}).`;
+      results.push({
+        ...baseRes,
+        legal: false,
+        missingPrerequisites: [...baseRes.missingPrerequisites, msg],
+      });
+    } else {
+      results.push(baseRes);
+    }
     priorFeats.push(normalizeFeatId(pick.feat.id));
   }
 

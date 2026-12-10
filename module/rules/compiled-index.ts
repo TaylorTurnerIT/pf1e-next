@@ -65,6 +65,8 @@ export interface CompiledFeatPrereqNode {
   readonly eitrStatus: CompiledEitrStatus;
   readonly eitrWeaponGroupUpgrade?: boolean;
   readonly firstLevelOnly?: boolean;
+  readonly repeatable?: boolean;
+  readonly requiresDistinctChoice?: boolean;
   readonly casterLevelMin?: number;
   readonly rulesetScope?: RulesetScope;
   readonly uuid?: string;
@@ -330,6 +332,15 @@ export function toFeatDefinition(node: CompiledFeatPrereqNode): FeatDefinition {
     prerequisites: node.prerequisites,
     ...(node.eitrPrerequisites !== undefined
       ? { eitrPrerequisites: node.eitrPrerequisites }
+      : {}),
+    ...(node.firstLevelOnly !== undefined
+      ? { firstLevelOnly: node.firstLevelOnly }
+      : {}),
+    ...(node.repeatable !== undefined
+      ? { repeatable: node.repeatable }
+      : {}),
+    ...(node.requiresDistinctChoice !== undefined
+      ? { requiresDistinctChoice: node.requiresDistinctChoice }
       : {}),
   };
 }

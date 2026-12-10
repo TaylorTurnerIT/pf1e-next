@@ -68,6 +68,7 @@ const CMD_APPLICABLE_AC_TYPES: ReadonlySet<PF1BonusType> = new Set<PF1BonusType>
 const BONUS_TYPE_ALIASES: Readonly<Record<string, PF1BonusType>> = Object.freeze({
   dodge: "dodge",
   untyped: "untyped",
+  untypedperm: "untyped",
   "": "untyped",
   circumstance: "circumstance",
   racial: "racial",

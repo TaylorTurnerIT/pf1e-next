@@ -3367,10 +3367,65 @@ def parse_feat_prerequisites(
     return clauses, caster_level_min
 
 
+CURATED_REPEATABLE_NO_CHOICE: Set[str] = {
+    "feat:extra_rage",
+    "feat:extra_ki",
+    "feat:extra_channel",
+    "feat:extra_performance",
+    "feat:fleet",
+    "feat:extra_bombs",
+    "feat:extra_lay_on_hands",
+    "feat:extra_panache",
+    "feat:extra_arcane_pool",
+    "feat:extra_bane",
+}
+
+CURATED_REPEATABLE_DISTINCT_CHOICE: Set[str] = {
+    "feat:weapon_focus",
+    "feat:greater_weapon_focus",
+    "feat:weapon_specialization",
+    "feat:greater_weapon_specialization",
+    "feat:spell_focus",
+    "feat:greater_spell_focus",
+    "feat:skill_focus",
+    "feat:improved_critical",
+    "feat:exotic_weapon_proficiency",
+    "feat:martial_weapon_proficiency",
+    "feat:elemental_focus",
+    "feat:greater_elemental_focus",
+    "feat:spell_specialization",
+}
+
+
+def infer_feat_repeatability(fid: str, desc_plain: str) -> Tuple[bool, bool]:
+    """Return (repeatable, requires_distinct_choice) from curated overrides + compendium Special text."""
+    if fid in CURATED_REPEATABLE_NO_CHOICE:
+        return True, False
+    if fid in CURATED_REPEATABLE_DISTINCT_CHOICE:
+        return True, True
+    if not desc_plain:
+        return False, False
+    lower = desc_plain.lower()
+    if not re.search(
+        r"you\s+can\s+(?:gain|take|select)\s+this\s+feat\s+multiple\s+times",
+        lower,
+    ):
+        return False, False
+    # Check if the Special text specifies distinct choices vs stacking choice-free repeats
+    m_spec = re.search(r"special\s*:(.*)", lower, re.DOTALL)
+    spec_text = m_spec.group(1) if m_spec else lower
+    if re.search(r"(?:its\s+effects\s+do\s+not\s+stack|applies\s+to\s+a\s+(?:new|different)|each\s+time.*?(?:new|different))", spec_text):
+        return True, True
+    if re.search(r"(?:its\s+effects\s+stack|these\s+bonuses\s+stack|the\s+effects\s+stack)", spec_text):
+        return True, False
+    return True, False
+
+
 def compile_feats_prereqs(
     ir_dir: Path,
     eitr_raw: Dict[str, Any],
     feat_uuid_by_norm: Dict[str, str],
+    feat_desc_by_norm: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     removed_ids = {normalize_feat_id(r["feat_id"]) for r in eitr_raw.get("removed_feats", []) if r.get("feat_id")}
     consolidated_map: Dict[str, Dict[str, Any]] = {}
@@ -3468,6 +3523,13 @@ def compile_feats_prereqs(
             entry["eitrWeaponGroupUpgrade"] = True
         if rec.get("first_level_only"):
             entry["firstLevelOnly"] = True
+        repeatable, req_distinct = infer_feat_repeatability(
+            fid,
+            (feat_desc_by_norm or {}).get(norm_name(name), ""),
+        )
+        if repeatable:
+            entry["repeatable"] = True
+            entry["requiresDistinctChoice"] = req_distinct
         if cl_min is not None:
             entry["casterLevelMin"] = cl_min
         matched_uuid = feat_uuid_by_norm.get(norm_name(name))
@@ -5206,10 +5268,15 @@ def compile_all(
     content_racial_traits = scan_yaml_pack(content_dir / "pf-racial-traits", "pf-content", "pf-racial-traits")
 
     feat_uuid_by_norm: Dict[str, str] = {}
+    feat_desc_by_norm: Dict[str, str] = {}
     for d in core_feats:
         feat_uuid_by_norm.setdefault(d["normName"], d["uuid"])
+        if d.get("desc"):
+            feat_desc_by_norm.setdefault(d["normName"], d["desc"])
     for d in content_feats:
         feat_uuid_by_norm.setdefault(d["normName"], d["uuid"])
+        if d.get("desc"):
+            feat_desc_by_norm.setdefault(d["normName"], d["desc"])
 
     class_ability_uuid_by_norm: Dict[str, str] = {}
     for d in core_class_abilities:
@@ -5247,7 +5314,7 @@ def compile_all(
     # ------------------------------------------------------------------
     # Stage 2: Generalized Rule-Shape Lowering
     # ------------------------------------------------------------------
-    feats_pack = compile_feats_prereqs(ir_dir, eitr_raw, feat_uuid_by_norm)
+    feats_pack = compile_feats_prereqs(ir_dir, eitr_raw, feat_uuid_by_norm, feat_desc_by_norm)
     spells_pack, spells_cov = compile_spell_effect_links(
         core_spells, core_buffs, content_buffs, ir_spells_by_norm
     )

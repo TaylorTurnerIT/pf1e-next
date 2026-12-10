@@ -103,6 +103,8 @@ export interface EquippedGearItem {
   readonly armorBonus?: number;
   readonly enhancementBonus?: number;
   readonly armorCheckPenalty?: number;
+  readonly arcaneSpellFailure?: number;
+  readonly speedPenalty?: number;
 }
 
 export interface ActiveSizeEffect {
@@ -123,6 +125,11 @@ export interface GearPolymorphStatus {
   readonly canActivate: boolean;
   readonly armorAcRetained: boolean;
   readonly armorCheckPenaltyApplies: boolean;
+  readonly arcaneSpellFailureApplies: boolean;
+  readonly speedPenaltyApplies: boolean;
+  readonly effectiveArmorCheckPenalty: number;
+  readonly effectiveArcaneSpellFailure: number;
+  readonly effectiveSpeedPenalty: number;
   readonly reason:
     | "not-polymorphed"
     | "resized-and-retained"
@@ -272,6 +279,7 @@ export function evaluatePolymorphState(input: {
 
   for (const item of input.gear) {
     if (!polymorphActive) {
+      const isArmorOrShield = item.slot === "armor" || item.slot === "shield";
       retainedItemIds.add(item.id);
       gearStatuses.push({
         itemId: item.id,
@@ -280,8 +288,13 @@ export function evaluatePolymorphState(input: {
         melded: false,
         active: true,
         canActivate: item.activationMode !== "constant",
-        armorAcRetained: item.slot === "armor" || item.slot === "shield",
-        armorCheckPenaltyApplies: item.slot === "armor" || item.slot === "shield",
+        armorAcRetained: isArmorOrShield,
+        armorCheckPenaltyApplies: isArmorOrShield,
+        arcaneSpellFailureApplies: isArmorOrShield,
+        speedPenaltyApplies: isArmorOrShield,
+        effectiveArmorCheckPenalty: isArmorOrShield ? (item.armorCheckPenalty ?? 0) : 0,
+        effectiveArcaneSpellFailure: isArmorOrShield ? (item.arcaneSpellFailure ?? 0) : 0,
+        effectiveSpeedPenalty: isArmorOrShield ? (item.speedPenalty ?? 0) : 0,
         reason: "not-polymorphed",
       });
       continue;
@@ -298,12 +311,18 @@ export function evaluatePolymorphState(input: {
         canActivate: false,
         armorAcRetained: item.slot === "armor" || item.slot === "shield",
         armorCheckPenaltyApplies: false,
+        arcaneSpellFailureApplies: false,
+        speedPenaltyApplies: false,
+        effectiveArmorCheckPenalty: 0,
+        effectiveArcaneSpellFailure: 0,
+        effectiveSpeedPenalty: 0,
         reason: "force-or-spell-effect-unaffected",
       });
       continue;
     }
 
     if (activeForm.meldGearPolicy === "resize-keep-worn" || activeForm.meldGearPolicy === "keep-all") {
+      const isArmorOrShield = item.slot === "armor" || item.slot === "shield";
       retainedItemIds.add(item.id);
       gearStatuses.push({
         itemId: item.id,
@@ -312,8 +331,13 @@ export function evaluatePolymorphState(input: {
         melded: false,
         active: true,
         canActivate: item.activationMode !== "constant",
-        armorAcRetained: item.slot === "armor" || item.slot === "shield",
-        armorCheckPenaltyApplies: item.slot === "armor" || item.slot === "shield",
+        armorAcRetained: isArmorOrShield,
+        armorCheckPenaltyApplies: isArmorOrShield,
+        arcaneSpellFailureApplies: isArmorOrShield,
+        speedPenaltyApplies: isArmorOrShield,
+        effectiveArmorCheckPenalty: isArmorOrShield ? (item.armorCheckPenalty ?? 0) : 0,
+        effectiveArcaneSpellFailure: isArmorOrShield ? (item.arcaneSpellFailure ?? 0) : 0,
+        effectiveSpeedPenalty: isArmorOrShield ? (item.speedPenalty ?? 0) : 0,
         reason: "resized-and-retained",
       });
       continue;
@@ -325,6 +349,8 @@ export function evaluatePolymorphState(input: {
     if (item.slot === "armor" || item.slot === "shield") {
       const respectsWild = activeForm.respectsWildArmorEnchant !== false;
       if (respectsWild && itemHasWildEnchant(item)) {
+        // PF1e Wild armor enchantment (CRB p. 463; FeatSchedule.lean:215):
+        // preserves armor/enhancement bonus AND retains ACP, ASF, and speed penalties while melded.
         retainedItemIds.add(item.id);
         retainedWildArmorIds.add(item.id);
         gearStatuses.push({
@@ -335,7 +361,12 @@ export function evaluatePolymorphState(input: {
           active: true,
           canActivate: false,
           armorAcRetained: true,
-          armorCheckPenaltyApplies: false,
+          armorCheckPenaltyApplies: true,
+          arcaneSpellFailureApplies: true,
+          speedPenaltyApplies: true,
+          effectiveArmorCheckPenalty: item.armorCheckPenalty ?? 0,
+          effectiveArcaneSpellFailure: item.arcaneSpellFailure ?? 0,
+          effectiveSpeedPenalty: item.speedPenalty ?? 0,
           reason: "wild-enchant-retains-ac",
         });
       } else {
@@ -349,6 +380,11 @@ export function evaluatePolymorphState(input: {
           canActivate: false,
           armorAcRetained: false,
           armorCheckPenaltyApplies: false,
+          arcaneSpellFailureApplies: false,
+          speedPenaltyApplies: false,
+          effectiveArmorCheckPenalty: 0,
+          effectiveArcaneSpellFailure: 0,
+          effectiveSpeedPenalty: 0,
           reason: "melded-armor-or-shield",
         });
       }
@@ -367,6 +403,11 @@ export function evaluatePolymorphState(input: {
         canActivate: false,
         armorAcRetained: false,
         armorCheckPenaltyApplies: false,
+        arcaneSpellFailureApplies: false,
+        speedPenaltyApplies: false,
+        effectiveArmorCheckPenalty: 0,
+        effectiveArcaneSpellFailure: 0,
+        effectiveSpeedPenalty: 0,
         reason: "constant-item-remains-active",
       });
       continue;
@@ -383,6 +424,11 @@ export function evaluatePolymorphState(input: {
       canActivate: false,
       armorAcRetained: false,
       armorCheckPenaltyApplies: false,
+      arcaneSpellFailureApplies: false,
+      speedPenaltyApplies: false,
+      effectiveArmorCheckPenalty: 0,
+      effectiveArcaneSpellFailure: 0,
+      effectiveSpeedPenalty: 0,
       reason: "melded-activated-item",
     });
   }
@@ -524,10 +570,38 @@ export interface PolymorphFilteredModifiers {
   }[];
 }
 
+function entryBelongsToRetainedWildItem(
+  entry: BonusLedgerEntry,
+  retainedWildArmorIds: ReadonlySet<string>,
+): boolean {
+  if (retainedWildArmorIds.size === 0) return false;
+  if (entry.id && retainedWildArmorIds.has(entry.id)) return true;
+
+  const normSrc = entry.sourceTag.trim().toLowerCase();
+  const strippedSrc = normSrc.startsWith("item:") ? normSrc.slice(5) : normSrc;
+
+  for (const wildId of retainedWildArmorIds) {
+    const normWild = wildId.trim().toLowerCase();
+    const strippedWild = normWild.startsWith("item:") ? normWild.slice(5) : normWild;
+    if (
+      normSrc === normWild ||
+      normSrc === `item:${strippedWild}` ||
+      strippedSrc === strippedWild ||
+      normSrc.startsWith(`${normWild}:`) ||
+      normSrc.startsWith(`item:${strippedWild}:`) ||
+      strippedSrc.startsWith(`${strippedWild}:`)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Filters BonusLedgerEntry values against an evaluated Polymorph state, stripping
- * melded physical armor/shield AC bonuses (unless Wild or spell armor like Mage Armor)
- * and non-polymorph size-spell bonuses (e.g. Enlarge Person).
+ * melded physical armor/shield AC bonuses (unless the specific entry comes from a
+ * retained Wild item or spell armor like Mage Armor) and non-polymorph size-spell
+ * bonuses (e.g. Enlarge Person).
  */
 export function filterBonusEntriesForPolymorph(
   entries: readonly BonusLedgerEntry[],
@@ -545,7 +619,6 @@ export function filterBonusEntriesForPolymorph(
 
   const meldsGear = polyState.activeForm.meldGearPolicy === "meld-all-non-constant";
   const suppressesSizeSpells = polyState.activeForm.suppressNonPolymorphSizeSpells !== false;
-  const hasWildArmor = polyState.retainedWildArmorIds.size > 0;
 
   for (const entry of entries) {
     const srcLower = `${entry.sourceTag} ${entry.sourceLabel ?? ""}`.toLowerCase();
@@ -572,7 +645,7 @@ export function filterBonusEntriesForPolymorph(
 
     if (
       meldsGear &&
-      !hasWildArmor &&
+      !entryBelongsToRetainedWildItem(entry, polyState.retainedWildArmorIds) &&
       (normTarget === "ac" || normTarget === "flatFooted") &&
       PHYSICAL_ARMOR_BONUS_TYPES.has(normType) &&
       entry.value > 0 &&

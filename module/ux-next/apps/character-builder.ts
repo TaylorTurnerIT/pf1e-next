@@ -42,10 +42,12 @@ import {
   normalizeFeatureTag,
   parseAlignmentRequirement,
   resolveClassFeaturesWithArchetypes,
+  validateFeatSchedule,
   type ActorPrerequisiteState,
   type BaseClassFeatureUnlock,
   type PF1Alignment,
   type PrerequisiteClause,
+  type ScheduledFeatPick,
 } from "../../engine/prerequisite-dag";
 import {
   ABILITY_KEYS,
@@ -1698,10 +1700,55 @@ const ROLE_CORE_RECOMMENDED_FEATS: Readonly<Record<BenchpressingRole, ReadonlySe
 /*  State & View-Model Contracts                                              */
 /* -------------------------------------------------------------------------- */
 
+export type AbilityGenMode = "point-buy" | "rolled" | "imported";
+export type ExClassPolicy = "strict" | "allow-existing";
+
+/**
+ * PF1e mutually exclusive class pairs (CharacterLegality.lean:509-534; CRB/ACG/PU).
+ */
+export const MUTUALLY_EXCLUSIVE_CLASS_PAIRS: readonly (readonly [string, string])[] = Object.freeze([
+  ["barbarian", "unchained_barbarian"],
+  ["monk", "unchained_monk"],
+  ["rogue", "unchained_rogue"],
+  ["summoner", "unchained_summoner"],
+  ["rogue", "ninja"],
+  ["paladin", "antipaladin"],
+  ["cavalier", "samurai"],
+]);
+
+/**
+ * Non-destructive validation of item modification purchase prices at UI/creation/audit boundaries
+ * (Master Spec v2.5 L5.3 — never mutates or rejects legacy documents via Foundry schema `min: 0`).
+ */
+export function validateModificationPurchasePrice(
+  priceValue: number | null | undefined,
+): { readonly valid: boolean; readonly reason: string | null } {
+  if (priceValue === null || priceValue === undefined) {
+    return { valid: true, reason: null };
+  }
+  if (!Number.isFinite(priceValue)) {
+    return { valid: false, reason: "Modification purchase price must be a finite number." };
+  }
+  if (priceValue < 0) {
+    return { valid: false, reason: `Modification purchase price (${priceValue}) cannot be negative.` };
+  }
+  return { valid: true, reason: null };
+}
+
 export interface SelectedBuilderFeat {
+  readonly pickId: string;
   readonly featId: string;
   readonly name: string;
   readonly takenLevel: number;
+  readonly choiceValue?: string | null;
+}
+
+export interface SelectedBuilderFeatInput {
+  readonly pickId?: string;
+  readonly featId: string;
+  readonly name?: string;
+  readonly takenLevel: number;
+  readonly choiceValue?: string | null;
 }
 
 export interface FeatBrowserFilterState {
@@ -1722,6 +1769,9 @@ export interface CharacterBuilderState {
   readonly id: string;
   readonly name: string;
   readonly rulesetVariant: RulesetVariant;
+  readonly abilityGenMode: AbilityGenMode;
+  readonly exClassPolicy: ExClassPolicy;
+  readonly useFractionalBaseBonuses: boolean;
   readonly activeStep: BuilderStepId;
   readonly alignment: PF1Alignment;
   readonly raceId: string;
@@ -1741,6 +1791,7 @@ export interface CharacterBuilderState {
   readonly statOverrides: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
   readonly missChancePct?: number;
   readonly sustainablePeakRoundsPerDay?: number;
+  readonly warnings: readonly string[];
   readonly lastFeedback: BuilderFeedbackMessage | null;
 }
 
@@ -1748,6 +1799,9 @@ export interface CreateCharacterBuilderStateInput {
   readonly id?: string;
   readonly name?: string;
   readonly rulesetVariant?: RulesetVariant;
+  readonly abilityGenMode?: AbilityGenMode;
+  readonly exClassPolicy?: ExClassPolicy;
+  readonly useFractionalBaseBonuses?: boolean;
   readonly activeStep?: BuilderStepId;
   readonly alignment?: PF1Alignment;
   readonly raceId?: string;
@@ -1760,7 +1814,7 @@ export interface CreateCharacterBuilderStateInput {
   readonly levelAbilityIncreases?: Partial<Record<AbilityKey, number>>;
   readonly pointBuyBudget?: number;
   readonly skillRanks?: Readonly<Record<string, number>>;
-  readonly selectedFeats?: readonly (SelectedBuilderFeat | string)[];
+  readonly selectedFeats?: readonly (SelectedBuilderFeatInput | string)[];
   readonly choiceSelections?: Readonly<Record<string, string>>;
   readonly selectedSpellIds?: readonly string[];
   readonly roleOverride?: BenchpressingRole | null;
@@ -1768,6 +1822,8 @@ export interface CreateCharacterBuilderStateInput {
   readonly statOverrides?: Readonly<Partial<Record<BenchpressingMetric, number | null>>>;
   readonly missChancePct?: number;
   readonly sustainablePeakRoundsPerDay?: number;
+  readonly warnings?: readonly string[];
+  readonly index?: CompiledRuleIndex;
 }
 
 export interface BuilderStepRailItem {
@@ -1866,6 +1922,7 @@ export interface ArchetypeDiffMatrixView {
 
 export interface BuilderChoiceSetPromptView {
   readonly key: string;
+  readonly pickId?: string;
   readonly featId: string;
   readonly featName: string;
   readonly flag: string;
@@ -1881,6 +1938,7 @@ export interface BuilderChoiceSetPromptView {
 }
 
 export interface BuilderFeatRowView {
+  readonly pickId?: string;
   readonly featId: string;
   readonly name: string;
   readonly types: readonly string[];
@@ -1891,6 +1949,8 @@ export interface BuilderFeatRowView {
   readonly selected: boolean;
   readonly selectable: boolean;
   readonly legal: boolean;
+  readonly repeatable?: boolean;
+  readonly requiresDistinctChoice?: boolean;
   readonly missingPrerequisites: readonly string[];
   readonly hasMissingPrerequisites: boolean;
   readonly eitrStatus: CompiledFeatPrereqNode["eitrStatus"];
@@ -1983,6 +2043,10 @@ export interface CharacterBuilderContext {
   readonly id: string;
   readonly characterName: string;
   readonly rulesetVariant: RulesetVariant;
+  readonly abilityGenMode: AbilityGenMode;
+  readonly exClassPolicy: ExClassPolicy;
+  readonly useFractionalBaseBonuses: boolean;
+  readonly warnings: readonly string[];
   readonly isPaizo1pp: boolean;
   readonly isEitr2021: boolean;
   readonly activeStep: BuilderStepId;
@@ -2114,10 +2178,12 @@ export interface CharacterBuilderContext {
 }
 
 export interface FinalizedFeatSpec {
+  readonly pickId: string;
   readonly featId: string;
   readonly name: string;
   readonly adjustedName: string;
   readonly takenLevel: number;
+  readonly choiceValue?: string | null;
   readonly choiceSelections: Readonly<Record<string, string>>;
   readonly rules: readonly PF1RuleElementSource[];
 }
@@ -2325,8 +2391,10 @@ function computeMaxSpellLevelForClass(
   return Math.min(tableMax, abilityCap);
 }
 
-function getChoiceStorageKey(featId: string, flag: string): string {
-  return `${normalizeFeatId(featId)}::${flag.trim()}`;
+function getChoiceStorageKey(subjectId: string, flag: string): string {
+  const trimmed = subjectId.trim();
+  const normSubject = trimmed.startsWith("pick:") ? trimmed : normalizeFeatId(trimmed);
+  return `${normSubject}::${flag.trim()}`;
 }
 
 function resolveChoiceOptionsForQuery(query: string): readonly BuilderChoiceOption[] {
@@ -2468,35 +2536,49 @@ function buildChoiceSetPromptView(
   rulesetVariant: RulesetVariant,
   choiceSelections: Readonly<Record<string, string>>,
   index: CompiledRuleIndex,
+  options?: { readonly pickId?: string; readonly pickChoiceValue?: string | null; readonly allowLegacyFeatKey?: boolean },
 ): BuilderChoiceSetPromptView | null {
   const rule = getChoiceSetRuleForFeat(featId, featName, rulesetVariant, index);
   if (!rule) return null;
 
   const normId = normalizeFeatId(featId);
+  const pickId = options?.pickId;
+  const allowLegacy = options?.allowLegacyFeatKey ?? true;
   const upgradedToWeaponGroup =
     rulesetVariant === "eitr_2021" &&
     !Array.isArray(rule.choices) &&
     rule.choices.query === "weapon-groups";
 
   const effectiveQuery = Array.isArray(rule.choices) ? "static" : rule.choices.query;
-  const options: readonly BuilderChoiceOption[] = Array.isArray(rule.choices)
+  const choiceOptions: readonly BuilderChoiceOption[] = Array.isArray(rule.choices)
     ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
     : resolveChoiceOptionsForQuery(rule.choices.query);
 
-  // Look up stored selection under feat::flag, feat::weapon/weaponGroup alias, or bare featId
-  const key = getChoiceStorageKey(normId, rule.flag);
+  // Per-pick key `${pickId}::${flag}` takes priority over legacy `${featId}::${flag}` aliases
+  const storageSubject = pickId ?? normId;
+  const key = getChoiceStorageKey(storageSubject, rule.flag);
   const rawStored =
-    choiceSelections[key] ??
-    choiceSelections[getChoiceStorageKey(normId, "weaponGroup")] ??
-    choiceSelections[getChoiceStorageKey(normId, "weapon")] ??
-    choiceSelections[normId] ??
-    "";
+    (pickId
+      ? choiceSelections[getChoiceStorageKey(pickId, rule.flag)] ??
+        choiceSelections[getChoiceStorageKey(pickId, "weaponGroup")] ??
+        choiceSelections[getChoiceStorageKey(pickId, "weapon")] ??
+        choiceSelections[pickId] ??
+        options?.pickChoiceValue ??
+        ""
+      : "") ||
+    (allowLegacy
+      ? choiceSelections[getChoiceStorageKey(normId, rule.flag)] ??
+        choiceSelections[getChoiceStorageKey(normId, "weaponGroup")] ??
+        choiceSelections[getChoiceStorageKey(normId, "weapon")] ??
+        choiceSelections[normId] ??
+        ""
+      : "");
 
   // Ensure a stored single-weapon value does not silently satisfy an EitR weapon-group ChoiceSet
-  const validOptionValues = new Set(options.map((o) => o.value));
-  const normalizedStored = rawStored ? normalizeChoiceValue(rawStored, options) : "";
+  const validOptionValues = new Set(choiceOptions.map((o) => o.value));
+  const normalizedStored = rawStored ? normalizeChoiceValue(rawStored, choiceOptions) : "";
   const matchedOption = normalizedStored && validOptionValues.has(normalizedStored)
-    ? options.find((o) => o.value === normalizedStored) ?? null
+    ? choiceOptions.find((o) => o.value === normalizedStored) ?? null
     : null;
 
   const storedMap: Record<string, string> = matchedOption
@@ -2518,13 +2600,14 @@ function buildChoiceSetPromptView(
     ? `Choose a Fighter Weapon Group for ${featName}`
     : rule.prompt;
 
-  const optionsWithSelected = options.map((o) => ({
+  const optionsWithSelected = choiceOptions.map((o) => ({
     ...o,
     selected: matchedOption !== null && o.value === matchedOption.value,
   }));
 
   return {
     key,
+    ...(pickId ? { pickId } : {}),
     featId: normId,
     featName,
     flag: rule.flag,
@@ -3215,9 +3298,16 @@ function computeDerivedMechanics(
   const primaryClass = resolveClassDef(state.primaryClassTag);
 
   let bab = 0;
+  let fractionalBabSum = 0;
   let baseFort = 0;
   let baseRef = 0;
   let baseWill = 0;
+  let fracFortSum = 0;
+  let fracRefSum = 0;
+  let fracWillSum = 0;
+  let hasGoodFort = false;
+  let hasGoodRef = false;
+  let hasGoodWill = false;
   let hpMax = 0;
   let skillRanksTotal = 0;
   let bonusFeatCount = race.bonusFeatAtLevel1 ? 1 : 0;
@@ -3242,10 +3332,21 @@ function computeDerivedMechanics(
     const clsLevel = Math.max(1, Math.trunc(clsLevelRaw));
     const def = resolveClassDef(clsTag);
 
-    bab += computeClassBab(def.babRate, clsLevel);
-    baseFort += computeClassSave(def.goodSaves.fort, clsLevel);
-    baseRef += computeClassSave(def.goodSaves.ref, clsLevel);
-    baseWill += computeClassSave(def.goodSaves.will, clsLevel);
+    if (state.useFractionalBaseBonuses) {
+      fractionalBabSum +=
+        def.babRate === "high" ? clsLevel : def.babRate === "med" ? clsLevel * 0.75 : clsLevel * 0.5;
+      fracFortSum += def.goodSaves.fort ? clsLevel * 0.5 : clsLevel / 3;
+      fracRefSum += def.goodSaves.ref ? clsLevel * 0.5 : clsLevel / 3;
+      fracWillSum += def.goodSaves.will ? clsLevel * 0.5 : clsLevel / 3;
+      if (def.goodSaves.fort) hasGoodFort = true;
+      if (def.goodSaves.ref) hasGoodRef = true;
+      if (def.goodSaves.will) hasGoodWill = true;
+    } else {
+      bab += computeClassBab(def.babRate, clsLevel);
+      baseFort += computeClassSave(def.goodSaves.fort, clsLevel);
+      baseRef += computeClassSave(def.goodSaves.ref, clsLevel);
+      baseWill += computeClassSave(def.goodSaves.will, clsLevel);
+    }
 
     const avgPerLevel = Math.floor(def.hd / 2) + 1;
     if (isFirstClass) {
@@ -3259,8 +3360,28 @@ function computeDerivedMechanics(
     skillRanksTotal += perLevelSkills * clsLevel;
 
     if (def.bonusFeatLevels) {
+      const clsReplaced = archInfo.allReplaced.filter(
+        (r) => normalizeClassTag(r.baseClassTag) === normalizeClassTag(def.tag),
+      );
+      const replacesBonusFeats = clsReplaced.some((r) => {
+        const normFeatTag = normalizeFeatureTag(r.featureTag);
+        return normFeatTag.includes("bonus_feat") || normFeatTag.includes("bonus_feats");
+      });
+      const isPactWizardBonusReplace =
+        replacesBonusFeats &&
+        clsReplaced.every(
+          (r) =>
+            !normalizeFeatureTag(r.featureTag).includes("bonus_feat") ||
+            r.archetypeId.includes("pact_wizard"),
+        );
+
       for (const lv of def.bonusFeatLevels) {
-        if (lv <= clsLevel) bonusFeatCount += 1;
+        if (lv > clsLevel) continue;
+        // Pact Wizard replaces ONLY the 5th-level bonus feat (`pact_wizard_loses_l5_bonus_feat`);
+        // other archetypes replacing `bonus_feats` deduct the replaced bonus feat slots.
+        if (isPactWizardBonusReplace && lv === 5) continue;
+        if (replacesBonusFeats && !isPactWizardBonusReplace) continue;
+        bonusFeatCount += 1;
       }
     }
 
@@ -3293,6 +3414,14 @@ function computeDerivedMechanics(
         primaryCastingAbility = castAb;
       }
     }
+  }
+
+  if (state.useFractionalBaseBonuses) {
+    // Matches actor.mjs:1503-1524 & PF1e Unchained Fractional Base Bonuses (single +2 initial good-save bonus).
+    bab = Math.floor(fractionalBabSum + 1e-9);
+    baseFort = Math.floor(fracFortSum + 1e-9) + (hasGoodFort ? 2 : 0);
+    baseRef = Math.floor(fracRefSum + 1e-9) + (hasGoodRef ? 2 : 0);
+    baseWill = Math.floor(fracWillSum + 1e-9) + (hasGoodWill ? 2 : 0);
   }
 
   if (race.bonusSkillRankPerLevel) {
@@ -3793,6 +3922,9 @@ function buildFeatRow(
   const recommendationReason =
     advice.badge !== "NEUTRAL" ? advice.reason : null;
 
+  const isRepeatable = Boolean(node.repeatable);
+  const requiresDistinctChoice = Boolean(node.requiresDistinctChoice);
+
   return {
     featId: normId,
     name: node.name,
@@ -3802,8 +3934,10 @@ function buildFeatRow(
     statusClass,
     statusLabel,
     selected,
-    selectable: legal && !selected,
+    selectable: legal && (!selected || isRepeatable),
     legal,
+    repeatable: isRepeatable,
+    requiresDistinctChoice,
     missingPrerequisites,
     hasMissingPrerequisites: missingPrerequisites.length > 0,
     eitrStatus: node.eitrStatus,
@@ -3914,10 +4048,139 @@ function formatRaceModsSummary(race: BuilderRaceDefinition): string {
 /*  Public Guided Builder State Machine API                                   */
 /* -------------------------------------------------------------------------- */
 
+function makeUniquePickId(normFeatId: string, existingIds: ReadonlySet<string>): string {
+  const slug = normFeatId.replace(/^feat:/, "");
+  let n = 1;
+  while (existingIds.has(`pick:${slug}:${n}`)) {
+    n += 1;
+  }
+  return `pick:${slug}:${n}`;
+}
+
+/**
+ * Normalizes legacy and modern `selectedFeats` + `choiceSelections` once on load (Master Spec v2.5 L5.3):
+ * - Preserves existing unique `pickId`s and assigns collision-free deterministic `pickId`s to missing picks.
+ * - Re-keys legacy `${featId}::${flag}` selections to `${pickId}::${flag}` and populates `pick.choiceValue`.
+ * - If a legacy `${featId}::${flag}` choice matches multiple picks of the same feat and cannot be uniquely
+ *   attributed, leaves those choices unresolved for user selection.
+ */
+function normalizeSelectedFeatsAndChoices(
+  rawFeats: readonly (SelectedBuilderFeatInput | string)[],
+  rawChoices: Readonly<Record<string, string>>,
+  totalLevel: number,
+  rulesetVariant: RulesetVariant,
+  index: CompiledRuleIndex,
+): { readonly selectedFeats: SelectedBuilderFeat[]; readonly choiceSelections: Record<string, string> } {
+  const usedPickIds = new Set<string>();
+  const preliminary = rawFeats.map((entry) => {
+    if (typeof entry === "string") {
+      const normId = normalizeFeatId(entry);
+      const pickId = makeUniquePickId(normId, usedPickIds);
+      usedPickIds.add(pickId);
+      return {
+        pickId,
+        featId: normId,
+        name: humanizeSlug(normId),
+        takenLevel: totalLevel,
+        choiceValue: null as string | null,
+      };
+    }
+    const normId = normalizeFeatId(entry.featId);
+    const requestedPickId = typeof entry.pickId === "string" && entry.pickId.trim().length > 0
+      ? entry.pickId.trim()
+      : null;
+    const pickId = requestedPickId && !usedPickIds.has(requestedPickId)
+      ? requestedPickId
+      : makeUniquePickId(normId, usedPickIds);
+    usedPickIds.add(pickId);
+    return {
+      pickId,
+      featId: normId,
+      name: entry.name || humanizeSlug(normId),
+      takenLevel: clampInt(entry.takenLevel, 1, 20),
+      choiceValue: typeof entry.choiceValue === "string" && entry.choiceValue.trim().length > 0
+        ? entry.choiceValue.trim()
+        : null,
+    };
+  });
+
+  const pickById = new Map(preliminary.map((p) => [p.pickId, p]));
+  const picksByFeat = new Map<string, typeof preliminary>();
+  for (const p of preliminary) {
+    const list = picksByFeat.get(p.featId);
+    if (list) list.push(p);
+    else picksByFeat.set(p.featId, [p]);
+  }
+
+  const migratedChoices: Record<string, string> = {};
+  const legacyEntries: Array<{ key: string; subject: string; flag: string | null; value: string }> = [];
+
+  for (const [k, v] of Object.entries(rawChoices)) {
+    const val = typeof v === "string" ? v.trim() : "";
+    if (!val) continue;
+    const sepIdx = k.indexOf("::");
+    const subject = sepIdx >= 0 ? k.slice(0, sepIdx) : k;
+    const flag = sepIdx >= 0 ? k.slice(sepIdx + 2) : null;
+
+    if (pickById.has(subject)) {
+      const targetPick = pickById.get(subject)!;
+      const rule = getChoiceSetRuleForFeat(targetPick.featId, targetPick.name, rulesetVariant, index);
+      const effectiveFlag = rule?.flag ?? flag ?? "choice";
+      migratedChoices[getChoiceStorageKey(targetPick.pickId, effectiveFlag)] = val;
+      if (!targetPick.choiceValue) {
+        targetPick.choiceValue = val;
+      }
+    } else {
+      legacyEntries.push({ key: k, subject, flag, value: val });
+    }
+  }
+
+  // Ensure any pick with explicit `choiceValue` also has a `${pickId}::${flag}` entry
+  for (const p of preliminary) {
+    if (p.choiceValue) {
+      const rule = getChoiceSetRuleForFeat(p.featId, p.name, rulesetVariant, index);
+      const effectiveFlag = rule?.flag ?? "choice";
+      const storageKey = getChoiceStorageKey(p.pickId, effectiveFlag);
+      if (!migratedChoices[storageKey]) {
+        migratedChoices[storageKey] = p.choiceValue;
+      }
+    }
+  }
+
+  // Migrate legacy `${featId}::${flag}` entries strictly when attribution to a single pick is unambiguous
+  for (const leg of legacyEntries) {
+    const normFeat = normalizeFeatId(leg.subject);
+    const candidates = (picksByFeat.get(normFeat) ?? []).filter((p) => !p.choiceValue);
+    if (candidates.length === 1) {
+      const sole = candidates[0]!;
+      const rule = getChoiceSetRuleForFeat(sole.featId, sole.name, rulesetVariant, index);
+      const effectiveFlag = rule?.flag ?? leg.flag ?? "choice";
+      migratedChoices[getChoiceStorageKey(sole.pickId, effectiveFlag)] = leg.value;
+      sole.choiceValue = leg.value;
+    }
+  }
+
+  return {
+    selectedFeats: preliminary.map((p) => ({
+      pickId: p.pickId,
+      featId: p.featId,
+      name: p.name,
+      takenLevel: p.takenLevel,
+      ...(p.choiceValue ? { choiceValue: p.choiceValue } : {}),
+    })),
+    choiceSelections: migratedChoices,
+  };
+}
+
 export function createCharacterBuilderState(
   input: CreateCharacterBuilderStateInput = {},
 ): CharacterBuilderState {
+  const index = input.index ?? getDefaultCompiledRuleIndex();
   const race = resolveRaceDef(input.raceId ?? "human");
+  const rulesetVariant: RulesetVariant = input.rulesetVariant ?? "paizo_1pp";
+  const abilityGenMode: AbilityGenMode = input.abilityGenMode ?? "point-buy";
+  const exClassPolicy: ExClassPolicy = input.exClassPolicy ?? "strict";
+  const useFractionalBaseBonuses = Boolean(input.useFractionalBaseBonuses);
   const initialClassLevels: Record<string, number> = {};
 
   if (input.classLevels && Object.keys(input.classLevels).length > 0) {
@@ -3937,12 +4200,12 @@ export function createCharacterBuilderState(
     "fighter";
 
   const baseAbilities: Record<AbilityKey, number> = {
-    str: clampInt(input.baseAbilities?.str ?? 10, 3, 30),
-    dex: clampInt(input.baseAbilities?.dex ?? 10, 3, 30),
-    con: clampInt(input.baseAbilities?.con ?? 10, 3, 30),
-    int: clampInt(input.baseAbilities?.int ?? 10, 3, 30),
-    wis: clampInt(input.baseAbilities?.wis ?? 10, 3, 30),
-    cha: clampInt(input.baseAbilities?.cha ?? 10, 3, 30),
+    str: clampInt(input.baseAbilities?.str ?? 10, 1, 30),
+    dex: clampInt(input.baseAbilities?.dex ?? 10, 1, 30),
+    con: clampInt(input.baseAbilities?.con ?? 10, 1, 30),
+    int: clampInt(input.baseAbilities?.int ?? 10, 1, 30),
+    wis: clampInt(input.baseAbilities?.wis ?? 10, 1, 30),
+    cha: clampInt(input.baseAbilities?.cha ?? 10, 1, 30),
   };
 
   const levelAbilityIncreases: Record<AbilityKey, number> = {
@@ -3955,17 +4218,13 @@ export function createCharacterBuilderState(
   };
 
   const totalLevel = computeTotalCharacterLevel(initialClassLevels);
-  const selectedFeats: SelectedBuilderFeat[] = (input.selectedFeats ?? []).map((entry) => {
-    if (typeof entry === "string") {
-      const normId = normalizeFeatId(entry);
-      return { featId: normId, name: humanizeSlug(normId), takenLevel: totalLevel };
-    }
-    return {
-      featId: normalizeFeatId(entry.featId),
-      name: entry.name || humanizeSlug(entry.featId),
-      takenLevel: clampInt(entry.takenLevel, 1, 20),
-    };
-  });
+  const { selectedFeats, choiceSelections } = normalizeSelectedFeatsAndChoices(
+    input.selectedFeats ?? [],
+    input.choiceSelections ?? {},
+    totalLevel,
+    rulesetVariant,
+    index,
+  );
 
   const skillRanks: Record<string, number> = {};
   if (input.skillRanks) {
@@ -3977,7 +4236,10 @@ export function createCharacterBuilderState(
   return {
     id: input.id?.trim() || "builder-character-1",
     name: input.name?.trim() || "New Character",
-    rulesetVariant: input.rulesetVariant ?? "paizo_1pp",
+    rulesetVariant,
+    abilityGenMode,
+    exClassPolicy,
+    useFractionalBaseBonuses,
     activeStep: input.activeStep ?? "identity-race",
     alignment: input.alignment ?? "N",
     raceId: race.id,
@@ -3991,7 +4253,7 @@ export function createCharacterBuilderState(
     pointBuyBudget: clampInt(input.pointBuyBudget ?? 20, 10, 40),
     skillRanks,
     selectedFeats,
-    choiceSelections: { ...(input.choiceSelections ?? {}) },
+    choiceSelections,
     selectedSpellIds: [...(input.selectedSpellIds ?? [])],
     roleOverride: input.roleOverride ?? null,
     featFilter: {
@@ -4005,6 +4267,7 @@ export function createCharacterBuilderState(
     ...(input.sustainablePeakRoundsPerDay !== undefined
       ? { sustainablePeakRoundsPerDay: input.sustainablePeakRoundsPerDay }
       : {}),
+    warnings: [...(input.warnings ?? [])],
     lastFeedback: null,
   };
 }
@@ -4171,13 +4434,14 @@ export function setAbilityScores(
     readonly racialAbilityBonus?: AbilityKey | null;
     readonly levelAbilityIncreases?: Partial<Record<AbilityKey, number>>;
     readonly pointBuyBudget?: number;
+    readonly abilityGenMode?: AbilityGenMode;
   },
 ): CharacterBuilderState {
   const nextBase: Record<AbilityKey, number> = { ...state.baseAbilities };
   for (const key of ABILITY_KEYS) {
     const val = scores[key];
     if (val !== undefined && Number.isFinite(val)) {
-      nextBase[key] = clampInt(val, 3, 30);
+      nextBase[key] = clampInt(val, 1, 30);
     }
   }
 
@@ -4204,6 +4468,9 @@ export function setAbilityScores(
     racialAbilityBonus: nextRacialBonus,
     ...(options?.pointBuyBudget !== undefined
       ? { pointBuyBudget: clampInt(options.pointBuyBudget, 10, 40) }
+      : {}),
+    ...(options?.abilityGenMode !== undefined
+      ? { abilityGenMode: options.abilityGenMode }
       : {}),
   };
 }
@@ -4253,35 +4520,53 @@ export function setRulesetVariant(
     nextSelectedFeats.push(feat);
   }
 
-  // Re-validate stored ChoiceSet selections for weapon-group <-> single-weapon transitions
+  // Re-validate stored ChoiceSet selections per pickId for weapon-group <-> single-weapon transitions
   const nextChoices: Record<string, string> = {};
-  for (const [k, v] of Object.entries(state.choiceSelections)) {
-    const featIdPart = k.includes("::") ? k.split("::")[0]! : k;
-    const normFeat = normalizeFeatId(featIdPart);
-    if (!nextSelectedFeats.some((f) => normalizeFeatId(f.featId) === normFeat)) {
-      continue;
+  const reconciledFeats: SelectedBuilderFeat[] = nextSelectedFeats.map((feat) => {
+    const normFeat = normalizeFeatId(feat.featId);
+    const rule = getChoiceSetRuleForFeat(normFeat, feat.name, variant, index);
+    const rawVal =
+      (rule ? state.choiceSelections[getChoiceStorageKey(feat.pickId, rule.flag)] : undefined) ??
+      state.choiceSelections[getChoiceStorageKey(feat.pickId, "weaponGroup")] ??
+      state.choiceSelections[getChoiceStorageKey(feat.pickId, "weapon")] ??
+      state.choiceSelections[feat.pickId] ??
+      feat.choiceValue ??
+      "";
+    if (!rawVal) {
+      return {
+        pickId: feat.pickId,
+        featId: feat.featId,
+        name: feat.name,
+        takenLevel: feat.takenLevel,
+      };
     }
-    const rule = getChoiceSetRuleForFeat(normFeat, humanizeSlug(normFeat), variant, index);
     if (!rule) {
-      nextChoices[k] = v;
-      continue;
+      nextChoices[getChoiceStorageKey(feat.pickId, "choice")] = rawVal;
+      return { ...feat, choiceValue: rawVal };
     }
     const options = Array.isArray(rule.choices)
       ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
       : resolveChoiceOptionsForQuery(rule.choices.query);
-    const normalizedVal = normalizeChoiceValue(v, options);
+    const normalizedVal = normalizeChoiceValue(rawVal, options);
     if (options.some((o) => o.value === normalizedVal)) {
-      nextChoices[getChoiceStorageKey(normFeat, rule.flag)] = normalizedVal;
+      nextChoices[getChoiceStorageKey(feat.pickId, rule.flag)] = normalizedVal;
+      return { ...feat, choiceValue: normalizedVal };
     }
     // Incompatible single-weapon selection under EitR weapon-group upgrade is intentionally cleared
     // so the builder prompts the player to choose a Fighter Weapon Group.
-  }
+    return {
+      pickId: feat.pickId,
+      featId: feat.featId,
+      name: feat.name,
+      takenLevel: feat.takenLevel,
+    };
+  });
 
   const label = variant === "eitr_2021" ? "Elephant in the Room (2021)" : "Paizo 1PP RAW";
   return {
     ...state,
     rulesetVariant: variant,
-    selectedFeats: nextSelectedFeats,
+    selectedFeats: reconciledFeats,
     choiceSelections: nextChoices,
     lastFeedback: {
       kind: "info",
@@ -4295,10 +4580,93 @@ export function setRulesetVariant(
   };
 }
 
+const FALLBACK_REPEATABLE_NO_CHOICE: ReadonlySet<string> = new Set([
+  "feat:extra_rage",
+  "feat:extra_ki",
+  "feat:extra_channel",
+  "feat:extra_performance",
+  "feat:fleet",
+  "feat:extra_bombs",
+  "feat:extra_lay_on_hands",
+  "feat:extra_panache",
+  "feat:extra_arcane_pool",
+  "feat:extra_bane",
+]);
+
+const FALLBACK_REPEATABLE_DISTINCT_CHOICE: ReadonlySet<string> = new Set([
+  "feat:weapon_focus",
+  "feat:greater_weapon_focus",
+  "feat:weapon_specialization",
+  "feat:greater_weapon_specialization",
+  "feat:spell_focus",
+  "feat:greater_spell_focus",
+  "feat:skill_focus",
+  "feat:improved_critical",
+  "feat:exotic_weapon_proficiency",
+  "feat:martial_weapon_proficiency",
+  "feat:elemental_focus",
+  "feat:greater_elemental_focus",
+  "feat:spell_specialization",
+]);
+
+function resolveFeatRepeatability(
+  normFeatId: string,
+  compiled: CompiledFeatPrereqNode | undefined,
+): { readonly repeatable: boolean; readonly requiresDistinctChoice: boolean } {
+  if (compiled?.repeatable !== undefined) {
+    return {
+      repeatable: Boolean(compiled.repeatable),
+      requiresDistinctChoice: Boolean(compiled.requiresDistinctChoice),
+    };
+  }
+  if (FALLBACK_REPEATABLE_NO_CHOICE.has(normFeatId)) {
+    return { repeatable: true, requiresDistinctChoice: false };
+  }
+  if (FALLBACK_REPEATABLE_DISTINCT_CHOICE.has(normFeatId)) {
+    return { repeatable: true, requiresDistinctChoice: true };
+  }
+  return { repeatable: false, requiresDistinctChoice: false };
+}
+
+function normalizePickChoiceForComparison(
+  featId: string,
+  featName: string,
+  rawChoice: string | null | undefined,
+  rulesetVariant: RulesetVariant,
+  index: CompiledRuleIndex,
+): string {
+  const trimmed = String(rawChoice ?? "").trim();
+  if (!trimmed) return "";
+  const rule = getChoiceSetRuleForFeat(featId, featName, rulesetVariant, index);
+  if (!rule) return trimmed.toLowerCase();
+  const choiceOptions = Array.isArray(rule.choices)
+    ? rule.choices.map((c) => ({ value: c.value, label: c.label }))
+    : resolveChoiceOptionsForQuery(rule.choices.query);
+  return normalizeChoiceValue(trimmed, choiceOptions).trim().toLowerCase();
+}
+
+function getStoredChoiceForPick(
+  pick: SelectedBuilderFeat,
+  choiceSelections: Readonly<Record<string, string>>,
+  rulesetVariant: RulesetVariant,
+  index: CompiledRuleIndex,
+): string {
+  const rule = getChoiceSetRuleForFeat(pick.featId, pick.name, rulesetVariant, index);
+  const raw =
+    (rule ? choiceSelections[getChoiceStorageKey(pick.pickId, rule.flag)] : undefined) ??
+    choiceSelections[getChoiceStorageKey(pick.pickId, "weaponGroup")] ??
+    choiceSelections[getChoiceStorageKey(pick.pickId, "weapon")] ??
+    choiceSelections[pick.pickId] ??
+    pick.choiceValue ??
+    "";
+  return normalizePickChoiceForComparison(pick.featId, pick.name, raw, rulesetVariant, index);
+}
+
 export function pickFeat(
   state: CharacterBuilderState,
   featIdOrName: string,
   options?: {
+    readonly pickId?: string;
     readonly takenLevel?: number;
     readonly choiceValue?: string;
     readonly index?: CompiledRuleIndex;
@@ -4309,17 +4677,47 @@ export function pickFeat(
   const compiled = index.getCompiledFeatPrereq(featIdOrName);
   const normId = compiled ? normalizeFeatId(compiled.featId) : normalizeFeatId(featIdOrName);
   const featName = compiled?.name ?? humanizeSlug(normId);
+  const existingPicksForFeat = state.selectedFeats.filter((f) => normalizeFeatId(f.featId) === normId);
+  const { repeatable: isRepeatable, requiresDistinctChoice } = resolveFeatRepeatability(normId, compiled);
 
-  if (state.selectedFeats.some((f) => normalizeFeatId(f.featId) === normId)) {
-    return {
-      ...state,
-      lastFeedback: {
-        kind: "info",
-        code: "feat-already-selected",
-        message: `${featName} is already selected.`,
-        reasons: [],
-      },
-    };
+  if (existingPicksForFeat.length > 0) {
+    if (!isRepeatable) {
+      return {
+        ...state,
+        lastFeedback: {
+          kind: "blocked",
+          code: "feat-already-selected",
+          message: `${featName} is already selected and cannot be taken multiple times.`,
+          reasons: [`${featName} is not repeatable.`],
+        },
+      };
+    }
+
+    if (requiresDistinctChoice && options?.choiceValue !== undefined) {
+      const candidateNorm = normalizePickChoiceForComparison(
+        normId,
+        featName,
+        options.choiceValue,
+        state.rulesetVariant,
+        index,
+      );
+      if (candidateNorm) {
+        const hasDupChoice = existingPicksForFeat.some(
+          (p) => getStoredChoiceForPick(p, state.choiceSelections, state.rulesetVariant, index) === candidateNorm,
+        );
+        if (hasDupChoice) {
+          return {
+            ...state,
+            lastFeedback: {
+              kind: "blocked",
+              code: "duplicate-feat-choice",
+              message: `${featName} (${options.choiceValue}) is already selected.`,
+              reasons: [`${featName} requires a distinct choice each time it is taken.`],
+            },
+          };
+        }
+      }
+    }
   }
 
   // Strict 1PP isolation: reject EitR-exclusive feats under paizo_1pp
@@ -4365,6 +4763,19 @@ export function pickFeat(
 
   const archInfo = computeArchetypeDiffMatrix(state, index);
   const derived = computeDerivedMechanics(state, archInfo);
+  const takenLevel = clampInt(options?.takenLevel ?? derived.level, 1, 20);
+
+  if (!options?.force && compiled?.firstLevelOnly && takenLevel > 1) {
+    return {
+      ...state,
+      lastFeedback: {
+        kind: "blocked",
+        code: "first-level-only",
+        message: `Cannot pick ${featName} at level ${takenLevel}.`,
+        reasons: [`${featName} can only be taken at 1st level.`],
+      },
+    };
+  }
 
   if (!options?.force && compiled) {
     const check = checkEitrFeatLegality(toFeatDefinition(compiled), derived.actorPrereqState);
@@ -4410,12 +4821,17 @@ export function pickFeat(
     }
   }
 
-  const takenLevel = clampInt(options?.takenLevel ?? derived.level, 1, 20);
+  const existingPickIds = new Set(state.selectedFeats.map((f) => f.pickId));
+  const requestedPickId = options?.pickId?.trim();
+  const pickId = requestedPickId && !existingPickIds.has(requestedPickId)
+    ? requestedPickId
+    : makeUniquePickId(normId, existingPickIds);
+
   let nextState: CharacterBuilderState = {
     ...state,
     selectedFeats: [
       ...state.selectedFeats,
-      { featId: normId, name: featName, takenLevel },
+      { pickId, featId: normId, name: featName, takenLevel },
     ],
     lastFeedback: {
       kind: "accepted",
@@ -4426,7 +4842,7 @@ export function pickFeat(
   };
 
   if (options?.choiceValue) {
-    nextState = resolveChoiceSet(nextState, normId, options.choiceValue, { index });
+    nextState = resolveChoiceSet(nextState, pickId, options.choiceValue, { index, pickId });
   }
 
   return nextState;
@@ -4434,18 +4850,36 @@ export function pickFeat(
 
 export function unpickFeat(
   state: CharacterBuilderState,
-  featIdOrName: string,
+  pickIdOrFeatId: string,
 ): CharacterBuilderState {
-  const normId = normalizeFeatId(featIdOrName);
-  const nextFeats = state.selectedFeats.filter((f) => normalizeFeatId(f.featId) !== normId);
-  if (nextFeats.length === state.selectedFeats.length) return state;
+  // Primary lookup: exact stable `pickId` (Master Spec v2.5 L5.3)
+  let targetIndex = state.selectedFeats.findIndex((f) => f.pickId === pickIdOrFeatId);
+  if (targetIndex < 0) {
+    // Backward-compatible fallback: remove the latest pick matching `featId`
+    const normId = normalizeFeatId(pickIdOrFeatId);
+    for (let i = state.selectedFeats.length - 1; i >= 0; i -= 1) {
+      if (normalizeFeatId(state.selectedFeats[i]!.featId) === normId) {
+        targetIndex = i;
+        break;
+      }
+    }
+  }
+  if (targetIndex < 0) return state;
+
+  const removedPick = state.selectedFeats[targetIndex]!;
+  const nextFeats = state.selectedFeats.filter((_, idx) => idx !== targetIndex);
+  const remainingSameFeat = nextFeats.some(
+    (f) => normalizeFeatId(f.featId) === normalizeFeatId(removedPick.featId),
+  );
 
   const nextChoices: Record<string, string> = {};
   for (const [k, v] of Object.entries(state.choiceSelections)) {
     const prefix = k.includes("::") ? k.split("::")[0]! : k;
-    if (normalizeFeatId(prefix) !== normId) {
-      nextChoices[k] = v;
+    if (prefix === removedPick.pickId) continue;
+    if (!remainingSameFeat && normalizeFeatId(prefix) === normalizeFeatId(removedPick.featId)) {
+      continue;
     }
+    nextChoices[k] = v;
   }
 
   return {
@@ -4457,17 +4891,32 @@ export function unpickFeat(
 
 export function resolveChoiceSet(
   state: CharacterBuilderState,
-  featIdOrKey: string,
+  pickIdOrFeatIdOrKey: string,
   value: string,
-  options?: { readonly flag?: string; readonly index?: CompiledRuleIndex },
+  options?: { readonly pickId?: string; readonly flag?: string; readonly index?: CompiledRuleIndex },
 ): CharacterBuilderState {
   const index = options?.index ?? getDefaultCompiledRuleIndex();
-  const [rawFeat, embeddedFlag] = featIdOrKey.includes("::")
-    ? featIdOrKey.split("::")
-    : [featIdOrKey, undefined];
-  const normFeat = normalizeFeatId(rawFeat ?? featIdOrKey);
+  const [rawSubject, embeddedFlag] = pickIdOrFeatIdOrKey.includes("::")
+    ? pickIdOrFeatIdOrKey.split("::")
+    : [pickIdOrFeatIdOrKey, undefined];
+
+  const requestedPickId = options?.pickId ?? rawSubject ?? pickIdOrFeatIdOrKey;
+  let targetPick = state.selectedFeats.find((f) => f.pickId === requestedPickId);
+
+  if (!targetPick) {
+    const normFeat = normalizeFeatId(rawSubject ?? pickIdOrFeatIdOrKey);
+    // Prefer an unresolved pick of that featId, else the first matching pick
+    const matching = state.selectedFeats.filter((f) => normalizeFeatId(f.featId) === normFeat);
+    targetPick =
+      matching.find((p) => !getStoredChoiceForPick(p, state.choiceSelections, state.rulesetVariant, index)) ??
+      matching[0];
+  }
+
+  const normFeat = targetPick
+    ? normalizeFeatId(targetPick.featId)
+    : normalizeFeatId(rawSubject ?? pickIdOrFeatIdOrKey);
   const compiled = index.getCompiledFeatPrereq(normFeat);
-  const featName = compiled?.name ?? humanizeSlug(normFeat);
+  const featName = targetPick?.name ?? compiled?.name ?? humanizeSlug(normFeat);
 
   const rule = getChoiceSetRuleForFeat(normFeat, featName, state.rulesetVariant, index);
   const flag = options?.flag ?? rule?.flag ?? embeddedFlag ?? "choice";
@@ -4486,12 +4935,41 @@ export function resolveChoiceSet(
     }
   }
 
-  const key = getChoiceStorageKey(normFeat, flag);
+  // Reject duplicate choice across repeated picks when requiresDistinctChoice === true
+  const { requiresDistinctChoice: choiceMustBeDistinct } = resolveFeatRepeatability(normFeat, compiled);
+  if (targetPick && choiceMustBeDistinct && normalizedValue.length > 0) {
+    const normCandidate = normalizedValue.toLowerCase();
+    const dupPick = state.selectedFeats.find(
+      (p) =>
+        p.pickId !== targetPick!.pickId &&
+        normalizeFeatId(p.featId) === normFeat &&
+        getStoredChoiceForPick(p, state.choiceSelections, state.rulesetVariant, index) === normCandidate,
+    );
+    if (dupPick) {
+      return {
+        ...state,
+        lastFeedback: {
+          kind: "blocked",
+          code: "duplicate-feat-choice",
+          message: `${featName} (${displayLabel}) is already selected on another pick.`,
+          reasons: [`${featName} requires a distinct choice for each pick.`],
+        },
+      };
+    }
+  }
+
+  const subjectKey = targetPick ? targetPick.pickId : normFeat;
+  const key = getChoiceStorageKey(subjectKey, flag);
   const nextSelections: Record<string, string> = { ...state.choiceSelections };
-  // Clean older flag aliases for the same feat (e.g. weapon vs weaponGroup)
+
+  // Clean older flag aliases ONLY for this specific pickId (leaving sibling picks untouched!)
   for (const existingKey of Object.keys(nextSelections)) {
-    const existingFeat = existingKey.includes("::") ? existingKey.split("::")[0]! : existingKey;
-    if (normalizeFeatId(existingFeat) === normFeat) {
+    const existingPrefix = existingKey.includes("::") ? existingKey.split("::")[0]! : existingKey;
+    if (targetPick) {
+      if (existingPrefix === targetPick.pickId) {
+        delete nextSelections[existingKey];
+      }
+    } else if (normalizeFeatId(existingPrefix) === normFeat) {
       delete nextSelections[existingKey];
     }
   }
@@ -4499,8 +4977,17 @@ export function resolveChoiceSet(
     nextSelections[key] = normalizedValue;
   }
 
+  const nextSelectedFeats = targetPick
+    ? state.selectedFeats.map((p) =>
+        p.pickId === targetPick!.pickId
+          ? { ...p, choiceValue: normalizedValue.length > 0 ? normalizedValue : null }
+          : p,
+      )
+    : state.selectedFeats;
+
   return {
     ...state,
+    selectedFeats: nextSelectedFeats,
     choiceSelections: nextSelections,
     lastFeedback: {
       kind: "accepted",
@@ -4655,29 +5142,48 @@ export function prepareCharacterBuilderContext(
     featById.set(row.featId, row);
   }
 
-  // Selected feats & active ChoiceSet prompts
+  // Selected feats & active ChoiceSet prompts (keyed per stable `pickId` — Master Spec v2.5 L5.3)
   const selectedFeats: BuilderFeatRowView[] = state.selectedFeats.map((sf) => {
     const normId = normalizeFeatId(sf.featId);
+    const compiledNode = index.getCompiledFeatPrereq(normId);
     const existing = featById.get(normId);
-    if (existing) return existing;
     const prompt = buildChoiceSetPromptView(
       normId,
       sf.name,
       state.rulesetVariant,
       state.choiceSelections,
       index,
+      {
+        pickId: sf.pickId,
+        pickChoiceValue: sf.choiceValue ?? null,
+        allowLegacyFeatKey: false,
+      },
     );
+    const displayName = prompt?.adjustedFeatName ?? sf.name;
+    if (existing) {
+      return {
+        ...existing,
+        pickId: sf.pickId,
+        name: displayName,
+        selected: true,
+        hasChoiceSet: prompt !== null,
+        choiceSetPrompt: prompt,
+      };
+    }
     return {
+      pickId: sf.pickId,
       featId: normId,
-      name: sf.name,
+      name: displayName,
       types: ["general"],
       primaryType: "general",
       status: "available",
       statusClass: "is-available",
       statusLabel: "Selected",
       selected: true,
-      selectable: false,
+      selectable: Boolean(compiledNode?.repeatable),
       legal: true,
+      repeatable: Boolean(compiledNode?.repeatable),
+      requiresDistinctChoice: Boolean(compiledNode?.requiresDistinctChoice),
       missingPrerequisites: [],
       hasMissingPrerequisites: false,
       eitrStatus: "retained",
@@ -4789,8 +5295,10 @@ export function prepareCharacterBuilderContext(
     ? `Alchemist formulae unlock up to ${formatOrdinal(derived.maxExtractLevel)}-level extracts, which do not count as arcane spellcasting for feat prerequisites (Paizo FAQ 2013).`
     : null;
 
-  // Blocking validation reasons
+  // Blocking validation reasons & non-blocking warnings (Master Spec v2.5 L5.1–L5.3)
   const blockingReasons: string[] = [];
+  const warnings: string[] = [...state.warnings];
+
   if (archInfo.allConflicts.length > 0) {
     for (const c of archInfo.allConflicts) {
       blockingReasons.push(c.message);
@@ -4801,14 +5309,146 @@ export function prepareCharacterBuilderContext(
       `Resolve ${unresolvedChoiceSetCount} pending ChoiceSet ${unresolvedChoiceSetCount === 1 ? "selection" : "selections"} before creating the character.`,
     );
   }
-  if (primaryClass.alignmentRequirement) {
-    const allowed = parseAlignmentRequirement(primaryClass.alignmentRequirement);
-    if (!allowed.has(state.alignment)) {
+
+  // L5.1: Validate alignment across EVERY active class in state.classLevels (+ archetype overrides)
+  const activeClassTags = new Set<string>();
+  for (const [clsTag, clsLvl] of Object.entries(state.classLevels)) {
+    if (clsLvl <= 0) continue;
+    const normCls = normalizeClassTag(clsTag);
+    activeClassTags.add(normCls);
+    const clsDef = resolveClassDef(normCls);
+    const archAlignOverride = archInfo.allActiveArchetypes.find((a) => {
+      const ruleObj = a.rule as unknown as { readonly alignmentAllowed?: string };
+      return normalizeClassTag(a.baseClassTag) === normCls && typeof ruleObj.alignmentAllowed === "string";
+    });
+    const effectiveAlignReq =
+      (archAlignOverride?.rule as unknown as { readonly alignmentAllowed?: string } | undefined)
+        ?.alignmentAllowed ?? clsDef.alignmentRequirement;
+    if (effectiveAlignReq) {
+      const allowed = parseAlignmentRequirement(effectiveAlignReq);
+      if (!allowed.has(state.alignment)) {
+        const msg = `${clsDef.name} requires ${effectiveAlignReq} alignment (currently ${state.alignment}).`;
+        if (state.exClassPolicy === "allow-existing") {
+          warnings.push(`Ex-class alignment notice: ${msg}`);
+        } else {
+          blockingReasons.push(msg);
+        }
+      }
+    }
+  }
+
+  // L5.1: Mutually exclusive class pairs (CharacterLegality.lean:509-534)
+  for (const [clsA, clsB] of MUTUALLY_EXCLUSIVE_CLASS_PAIRS) {
+    if (activeClassTags.has(clsA) && activeClassTags.has(clsB)) {
       blockingReasons.push(
-        `${primaryClass.name} requires ${primaryClass.alignmentRequirement} alignment (currently ${state.alignment}).`,
+        `${resolveClassDef(clsA).name} and ${resolveClassDef(clsB).name} are mutually exclusive classes and cannot be multiclassed together.`,
       );
     }
   }
+
+  // L5.2: Hard bounds across ALL generation modes
+  for (const key of ABILITY_KEYS) {
+    const score = state.baseAbilities[key];
+    if (score < 3 || score > 25) {
+      blockingReasons.push(
+        `Base ${ABILITY_LABELS[key]} (${score}) must be between 3 and 25.`,
+      );
+    }
+  }
+  const totalLevelInc = ABILITY_KEYS.reduce((sum, key) => sum + state.levelAbilityIncreases[key], 0);
+  const maxLevelInc = Math.floor(derived.level / 4);
+  if (totalLevelInc > maxLevelInc) {
+    blockingReasons.push(
+      `Level-up ability increases (${totalLevelInc}) exceed maximum allowed at level ${derived.level} (${maxLevelInc}).`,
+    );
+  }
+  for (const sk of skillRows) {
+    if (sk.exceedsMaxRank) {
+      blockingReasons.push(
+        `Skill "${sk.name}" has ${sk.ranks} ranks, exceeding character level (${derived.level}).`,
+      );
+    }
+  }
+
+  // L5.2: Mode-gated point-buy [7, 18] + budget blockers
+  const pointBuyOverBudget = customRange || pointBuySpent > state.pointBuyBudget;
+  if (state.abilityGenMode === "point-buy") {
+    if (customRange) {
+      const outOfRange = ABILITY_KEYS.filter(
+        (key) => state.baseAbilities[key] < 7 || state.baseAbilities[key] > 18,
+      ).map((key) => `${key.toUpperCase()} ${state.baseAbilities[key]}`);
+      blockingReasons.push(
+        `Point-buy base abilities must stay within [7, 18] (out of range: ${outOfRange.join(", ")}).`,
+      );
+    } else if (pointBuySpent > state.pointBuyBudget) {
+      blockingReasons.push(
+        `Point-buy spent (${pointBuySpent}) exceeds budget (${state.pointBuyBudget}).`,
+      );
+    }
+    if (skillsSpent > derived.skillRanksTotal) {
+      blockingReasons.push(
+        `Skill ranks spent (${skillsSpent}) exceed available budget (${derived.skillRanksTotal}).`,
+      );
+    }
+    if (state.selectedFeats.length > derived.featSlotsTotal) {
+      blockingReasons.push(
+        `Selected feats (${state.selectedFeats.length}) exceed available feat slots (${derived.featSlotsTotal}).`,
+      );
+    }
+  } else {
+    if (skillsSpent > derived.skillRanksTotal) {
+      warnings.push(
+        `Skill ranks spent (${skillsSpent}) exceed calculated budget (${derived.skillRanksTotal}).`,
+      );
+    }
+    if (state.selectedFeats.length > derived.featSlotsTotal) {
+      warnings.push(
+        `Selected feats (${state.selectedFeats.length}) exceed calculated feat slots (${derived.featSlotsTotal}).`,
+      );
+    }
+  }
+
+  // L5.3: Repeatable feat & distinct-choice validation
+  const picksGroupedByFeat = new Map<string, SelectedBuilderFeat[]>();
+  for (const sf of state.selectedFeats) {
+    const normId = normalizeFeatId(sf.featId);
+    const list = picksGroupedByFeat.get(normId);
+    if (list) list.push(sf);
+    else picksGroupedByFeat.set(normId, [sf]);
+  }
+  for (const [normId, picks] of picksGroupedByFeat.entries()) {
+    const compiled = index.getCompiledFeatPrereq(normId);
+    const featName = compiled?.name ?? picks[0]?.name ?? humanizeSlug(normId);
+    const { repeatable: isRepeatable, requiresDistinctChoice: reqDistinct } = resolveFeatRepeatability(
+      normId,
+      compiled,
+    );
+
+    if (picks.length > 1 && !isRepeatable) {
+      blockingReasons.push(
+        `Feat "${featName}" is selected ${picks.length} times but is not repeatable.`,
+      );
+    } else if (picks.length > 1 && reqDistinct) {
+      const seenChoices = new Set<string>();
+      for (const p of picks) {
+        const ch = getStoredChoiceForPick(p, state.choiceSelections, state.rulesetVariant, index);
+        if (!ch) {
+          blockingReasons.push(
+            `Feat "${featName}" requires a distinct non-empty choice for each pick.`,
+          );
+        } else if (seenChoices.has(ch)) {
+          blockingReasons.push(
+            `Feat "${featName}" cannot select duplicate choice "${ch}" more than once.`,
+          );
+        } else {
+          seenChoices.add(ch);
+        }
+      }
+    }
+  }
+
+  const dedupedBlockingReasons = [...new Set(blockingReasons)];
+  const dedupedWarnings = [...new Set(warnings)];
 
   // Step rail state
   const activeStepIdx = BUILDER_STEPS.findIndex((s) => s.id === state.activeStep);
@@ -4832,6 +5472,10 @@ export function prepareCharacterBuilderContext(
     id: state.id,
     characterName: state.name,
     rulesetVariant: state.rulesetVariant,
+    abilityGenMode: state.abilityGenMode,
+    exClassPolicy: state.exClassPolicy,
+    useFractionalBaseBonuses: state.useFractionalBaseBonuses,
+    warnings: dedupedWarnings,
     isPaizo1pp: state.rulesetVariant === "paizo_1pp",
     isEitr2021: state.rulesetVariant === "eitr_2021",
     activeStep: state.activeStep,
@@ -4846,9 +5490,9 @@ export function prepareCharacterBuilderContext(
       activeStepIdx >= 0 &&
       activeStepIdx < BUILDER_STEPS.length - 1 &&
       !(state.activeStep === "class-archetypes" && archInfo.allConflicts.length > 0),
-    canFinalize: blockingReasons.length === 0,
-    blockingReasons,
-    hasBlockingReasons: blockingReasons.length > 0,
+    canFinalize: dedupedBlockingReasons.length === 0,
+    blockingReasons: dedupedBlockingReasons,
+    hasBlockingReasons: dedupedBlockingReasons.length > 0,
     lastFeedback: state.lastFeedback,
 
     alignment: state.alignment,
@@ -4893,7 +5537,7 @@ export function prepareCharacterBuilderContext(
       budget: state.pointBuyBudget,
       spent: pointBuySpent,
       remaining: state.pointBuyBudget - pointBuySpent,
-      overBudget: !customRange && pointBuySpent > state.pointBuyBudget,
+      overBudget: pointBuyOverBudget,
       customRange,
     },
     skillRows,
@@ -5017,6 +5661,39 @@ export function finalizeBuilderToActorSpec(
   const items: ActorItemInput[] = [];
   const storedChoices: Record<string, string> = {};
 
+  // L5.3: Validate full feat schedule chronologically (firstLevelOnly, acyclicity, prerequisite ordering)
+  if (state.selectedFeats.length > 0) {
+    const scheduledPicks: ScheduledFeatPick[] = state.selectedFeats.map((sf) => {
+      const normId = normalizeFeatId(sf.featId);
+      const compiledNode = index.getCompiledFeatPrereq(normId);
+      const featDef = compiledNode
+        ? toFeatDefinition(compiledNode)
+        : { id: normId, name: sf.name, prerequisites: [] };
+      return { feat: featDef, takenLevel: sf.takenLevel };
+    });
+    const sched = validateFeatSchedule(scheduledPicks, (_lvl, priorFeats) => {
+      const expandedPrior = [...priorFeats];
+      if (state.rulesetVariant === "eitr_2021") {
+        const priorSet = new Set(priorFeats);
+        if (priorSet.has("feat:weapon_focus")) expandedPrior.push("feat:weapon_focus_selected_weapon_group");
+        if (priorSet.has("feat:greater_weapon_focus")) expandedPrior.push("feat:greater_weapon_focus_selected_weapon_group");
+        if (priorSet.has("feat:weapon_specialization")) expandedPrior.push("feat:weapon_specialization_selected_weapon_group");
+      }
+      return {
+        ...derived.actorPrereqState,
+        ownedFeats: expandedPrior,
+      };
+    });
+    if (sched.hasCycle) {
+      blockingReasons.push(`Feat prerequisite cycle detected: ${sched.cycleNodes.join(" -> ")}.`);
+    }
+    for (const res of sched.results) {
+      if (!res.legal && res.missingPrerequisites.length > 0) {
+        blockingReasons.push(`Feat "${res.featId}" schedule invalid: ${res.missingPrerequisites.join("; ")}.`);
+      }
+    }
+  }
+
   for (const sf of state.selectedFeats) {
     const normId = normalizeFeatId(sf.featId);
     const featRow = ctx.featById.get(normId);
@@ -5034,6 +5711,11 @@ export function finalizeBuilderToActorSpec(
       state.rulesetVariant,
       state.choiceSelections,
       index,
+      {
+        pickId: sf.pickId,
+        pickChoiceValue: sf.choiceValue ?? null,
+        allowLegacyFeatKey: false,
+      },
     );
 
     const featChoices: Record<string, string> = {};
@@ -5052,16 +5734,18 @@ export function finalizeBuilderToActorSpec(
 
     const adjustedName = prompt?.adjustedFeatName ?? sf.name;
     featSpecs.push({
+      pickId: sf.pickId,
       featId: normId,
       name: sf.name,
       adjustedName,
       takenLevel: sf.takenLevel,
+      ...(prompt?.selectedValue ? { choiceValue: prompt.selectedValue } : sf.choiceValue ? { choiceValue: sf.choiceValue } : {}),
       choiceSelections: featChoices,
       rules: finalFeatRules,
     });
 
     items.push({
-      id: normId,
+      id: sf.pickId,
       name: adjustedName,
       tag: normId,
       type: "feat",
@@ -5294,15 +5978,15 @@ export function createCharacterBuilderActionHandlers(
       if (featId) callbacks.onPickFeat?.(featId);
     },
     unpickFeat: (_event, target) => {
-      const featId = target.dataset?.featId;
-      if (featId) callbacks.onUnpickFeat?.(featId);
+      const key = target.dataset?.pickId || target.dataset?.featId;
+      if (key) callbacks.onUnpickFeat?.(key);
     },
     resolveChoiceSet: (_event, target) => {
-      const featId = target.dataset?.featId;
+      const key = target.dataset?.pickId || target.dataset?.featId;
       const flag = target.dataset?.flag;
       const value = target.value ?? target.dataset?.value ?? "";
-      if (featId && value) {
-        callbacks.onResolveChoiceSet?.(featId, value, flag);
+      if (key && value) {
+        callbacks.onResolveChoiceSet?.(key, value, flag);
       }
     },
     toggleSpell: (_event, target) => {

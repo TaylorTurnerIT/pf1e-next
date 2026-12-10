@@ -73,7 +73,7 @@ describe("PolymorphEngine — Melded Gear, Wild Armor & Size-Spell Suppression",
     expect(bootsStatus?.reason).toBe("melded-activated-item");
   });
 
-  it("retains Wild armor AC without armor check penalty during Wild Shape / Polymorph", () => {
+  it("retains Wild armor AC along with actual ACP, ASF, and speed penalties during Wild Shape (FeatSchedule.lean:215)", () => {
     const engine = new PolymorphEngine();
     const state = engine.evaluate({
       baseSize: "med",
@@ -88,6 +88,8 @@ describe("PolymorphEngine — Melded Gear, Wild Armor & Size-Spell Suppression",
           armorBonus: 6,
           enhancementBonus: 1,
           armorCheckPenalty: -3,
+          arcaneSpellFailure: 25,
+          speedPenalty: 10,
         },
       ],
     });
@@ -97,7 +99,12 @@ describe("PolymorphEngine — Melded Gear, Wild Armor & Size-Spell Suppression",
     const status = state.gearStatuses[0]!;
     expect(status.melded).toBe(true);
     expect(status.armorAcRetained).toBe(true);
-    expect(status.armorCheckPenaltyApplies).toBe(false);
+    expect(status.armorCheckPenaltyApplies).toBe(true);
+    expect(status.arcaneSpellFailureApplies).toBe(true);
+    expect(status.speedPenaltyApplies).toBe(true);
+    expect(status.effectiveArmorCheckPenalty).toBe(-3);
+    expect(status.effectiveArcaneSpellFailure).toBe(25);
+    expect(status.effectiveSpeedPenalty).toBe(10);
     expect(status.reason).toBe("wild-enchant-retains-ac");
   });
 

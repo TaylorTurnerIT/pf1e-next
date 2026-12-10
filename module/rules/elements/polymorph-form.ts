@@ -204,6 +204,8 @@ export interface EvaluatedPolymorphResult {
   readonly meldedItemIds: ReadonlySet<string>;
   readonly suppressNonPolymorphSizeSpells: boolean;
   readonly abilityBonuses: Partial<Record<AbilityKey, { value: number; bonusType: "size" | "polymorph" }>>;
+  readonly outcome: "resolved" | "ambiguous-gm-ruling";
+  readonly ambiguities: readonly { readonly tiedForms: readonly string[]; readonly tier: SpecificityTier }[];
 }
 
 export function evaluatePolymorphForms(
@@ -223,6 +225,8 @@ export function evaluatePolymorphForms(
       meldedItemIds: new Set<string>(),
       suppressNonPolymorphSizeSpells: false,
       abilityBonuses: {},
+      outcome: "resolved",
+      ambiguities: [],
     };
   }
 
@@ -238,6 +242,18 @@ export function evaluatePolymorphForms(
   });
 
   const activeForm = indexed[0]!.rule;
+  const topTier = (activeForm.specificityTier ?? SCHEMA_METADATA.specificityTier) as SpecificityTier;
+  const topPrio = activeForm.priority ?? 0;
+  const topTied = indexed.filter(
+    (x) =>
+      (x.rule.specificityTier ?? SCHEMA_METADATA.specificityTier) === topTier &&
+      (x.rule.priority ?? 0) === topPrio,
+  );
+  const distinctTopForms = new Set(topTied.map((x) => x.rule.formName));
+  const ambiguities: Array<{ readonly tiedForms: readonly string[]; readonly tier: SpecificityTier }> =
+    distinctTopForms.size > 1
+      ? [{ tiedForms: topTied.map((x) => x.rule.formName), tier: topTier }]
+      : [];
   const suppressedForms = indexed.slice(1).map((x) => x.rule.formName);
   const meldedItemIds = new Set<string>();
 
@@ -258,6 +274,8 @@ export function evaluatePolymorphForms(
     meldedItemIds,
     suppressNonPolymorphSizeSpells: activeForm.suppressNonPolymorphSizeSpells ?? true,
     abilityBonuses: activeForm.abilityBonuses,
+    outcome: ambiguities.length > 0 ? "ambiguous-gm-ruling" : "resolved",
+    ambiguities,
   };
 }
 
